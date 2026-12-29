@@ -565,7 +565,7 @@ void clMnSelYes::DrawCredits() {
         texts[i].color = col;
         texts[i].SetPos(scaleX * tx + (x + slideX), scaleY * (dy + oy) + (y + slideY));
         texts[i].SetScale(scaleX, scaleY);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], lay);
+        TextRenderer::GetInstance()->Draw(&texts[i], lay);
     }
 }
 
@@ -662,7 +662,7 @@ void clMnSelNo::DrawLabel() {
             texts[i].SetPos(scaleX * tx + (x + slideX),
                           scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
             texts[i].SetScale(scaleX, scaleY);
-            TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], lay);
+            TextRenderer::GetInstance()->Draw(&texts[i], lay);
         }
     }
 }

@@ -3,6 +3,7 @@
  * from frame 120 (g_countdownPhase 3, 2, 1) and all blue at frame 300
  * (phase 0), lets go at g_lakituStartReleaseFrame and is drawn until the
  * animation ends. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/clCamera.h"
 #include "game/RaceSound.h"
@@ -34,7 +35,7 @@ float g_lakituStartEndFrame = 330.0f;
 float g_lakituStartOffsetX = 18.0f;
 float g_lakituStartOffsetY = -27.0f;
 float g_lakituStartOffsetZ = 60.0f;
-float g_lakituStartYawOffset = 2.8797932f;
+float g_lakituStartYawOffset = MTXDegToRad(165.0f);
 float g_lakituStartInitScale = 1.0f;
 /* The signal lamps, red 1..3 then blue 1..3. */
 const char *g_lakituCountdownJointNames[6] = {
@@ -80,7 +81,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     SetCountdownHoldFrames(0);
 }
 
-/* Deletes the Lakitu's model (clNormal3D). / */
+/* Deletes Lakitu's model. */
 LakituStart::~LakituStart() {
     if (model != 0) {
         delete model;
@@ -178,7 +179,7 @@ unsigned char LakituStart::UpdateCountdown() {
             ShowCountdownJoint(2);
             SoundMgr_PlaySE(SE_COUNTDOWN);
         }
-    } else if (true) {
+    } else {
         if (phase < LAKITU_PHASE_GO) {
             phase = LAKITU_PHASE_GO;
             HideCountdown();

@@ -3,7 +3,7 @@
  * offset, scale and chain; IsValidResourceId and the ResourceTable_Get*
  * lookups. */
 #include "game/ResourceTable.h"
-/* --- owned .rodata 0x80332678..0x80355078 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x80332678..0x80355078. */
 const char *const kResourcePathTable[4804] = {
     "adjust.tpl",
     "at_sp_aouver.tpl",
@@ -4825,8 +4825,9 @@ const char *const g_namcamPhotoNames[4] = {
     "namcam_photo3",
     "namcam_photo4"
 };
-/* --- owned .data 0x80422208..0x8048DAA8 (tools/own_data.py) --- */
-/* One sprite/texture resource record (stride 0x28). Field meanings from the accessors below. */
+/* This unit's .data, 0x80422208..0x8048DAA8. */
+/* One sprite/texture resource record (stride 0x28). Field meanings from the
+ * accessors below. */
 struct ResourceTableEntry {
     short id;                /* 0x00 */
     short pad02;            /* 0x02 always 0 */

@@ -152,7 +152,7 @@ clFlowRoulette::clFlowRoulette() :
     SetupBgSprites(1);
     ItemDisplay_GetOrCreate();
     ItemDisplay_GetOrCreate()->Start(0x1AE7);
-    PreloadResource(0x17AB);
+    PreloadResource(RES_ITEMINFO_HOW_TO_GET);
     ticks = 0;
     stage = STAGE_SPIN;
     result = -1;
@@ -169,9 +169,9 @@ clFlowRoulette::clFlowRoulette() :
     SpriteGroup_CreateOrInit(&groups[2], &sRouletteSlotRightId, 0, 524.0f, 160.0f);
     SpriteGroup_CreateOrInit(&groups[3], &sRouletteBottomId, 0, 320.0f, 360.0f);
     for (i = 0; i < 3; ++i) {
-        groups[i]->SetAnimParamCached(0x1ECF, RES_BLANK);
-        groups[i]->SetAnimParamCached(0x1ED1, RES_BLANK);
-        groups[i]->SetAnimParamCached(0x1ED3, RES_BLANK);
+        groups[i]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
+        groups[i]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
+        groups[i]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
         for (int j = 0; j < 4; ++j) {
             textures[i][j]->color = 0xFFFFFF00;
             textures[i][j]->ApplyAlign();
@@ -179,7 +179,7 @@ clFlowRoulette::clFlowRoulette() :
     }
     ResCtrl local;
     local.Clear();
-    local.resId = 0x17AB;
+    local.resId = RES_ITEMINFO_HOW_TO_GET;
     local.Show(320.0f, 360.0f, 1.0f);
     sprite[0] = local.CreateHandle(5);
     if ((character = g_characterId) < 0 || character >= CHARA_COUNT) {
@@ -194,7 +194,7 @@ clFlowRoulette::clFlowRoulette() :
     child->SetFrontPos(346.0f, 454.0f);
     child->SetFrontHandlePos(400.0f, 450.0f);
     resource.Clear();
-    resource.resId = 0x17A3;
+    resource.resId = RES_ITEMINFO_PANEL_RED;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
         random[i] = new RandomState(g_itemSelectWeights[i], g_itemReelSizes[i], unlocked);
@@ -241,11 +241,11 @@ clFlowRoulette::clFlowRoulette() :
         for (j = 0; j < g_itemReelSizes[i]; ++j) {
             int id = g_itemSelectWeights[i][j].id;
             PreloadResource(Item_GetIconSprite(id, 0));
-            PreloadResource(Item_GetOverlayIcon(id) + 0x1E1D);
-            PreloadResource(Item_GetTier(id) + 0x17A3);
+            PreloadResource(Item_GetOverlayIcon(id) + RES_ITEM_OVERLAY_0);
+            PreloadResource(Item_GetTier(id) + RES_ITEMINFO_PANEL_RED);
         }
     }
-    PreloadResource(0x17AB);
+    PreloadResource(RES_ITEMINFO_HOW_TO_GET);
     InitRumbleController(1);
 }
 
@@ -362,7 +362,7 @@ int clFlowRoulette::Update() {
     SpriteHandle_RecomputeCull(sprite[0]);
     child->Tick();
     if (stage <= STAGE_PRESSED) {
-        timeLeft -= 0.016666668f;
+        timeLeft -= 1.0f / 60.0f;
         if (timeLeft < 0.0f) {
             timeLeft = -1.0f;
         }
@@ -378,7 +378,7 @@ int clFlowRoulette::Update() {
 /* Local declaration order drives register allocation. */
 void clFlowRoulette::Draw() {
     int k;
-    void *ctx;
+    TextRenderer *ctx;
     int i;
 
     for (k = 0; k < 5; k++) {
@@ -386,10 +386,10 @@ void clFlowRoulette::Draw() {
             groups[k]->sprite->Draw();
         }
     }
-    ctx = TextRenderer_GetInstance();
+    ctx = TextRenderer::GetInstance();
     for (i = 0; i < 3; i++) {
         for (int j = 0; j < 4; j++) {
-            TextRenderer_Draw(ctx, textures[i][j], 5);
+            ctx->Draw(textures[i][j], 5);
         }
     }
     child->Draw();
@@ -514,15 +514,15 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
 
     groups[slot]->sprite->Sample(RES_BLANK, &pos);
     textures[slot][0]->SetPos(pos.x, pos.y);
-    groups[slot]->sprite->Sample(0x1ECF, &pos);
+    groups[slot]->sprite->Sample(RES_SYSFONT_DIGIT_0, &pos);
     textures[slot][1]->SetPos(pos.x, pos.y);
-    groups[slot]->sprite->Sample(0x1ED1, &pos);
+    groups[slot]->sprite->Sample(RES_SYSFONT_DIGIT_0 + 2, &pos);
     textures[slot][2]->SetPos(pos.x, pos.y);
-    groups[slot]->sprite->Sample(0x1ED3, &pos);
+    groups[slot]->sprite->Sample(RES_SYSFONT_DIGIT_0 + 4, &pos);
     textures[slot][3]->SetPos(pos.x, pos.y);
 
     groups[slot]->sprite->SetAnimTime(savedTime);
-    groups[slot]->SetAnimParamCached(0x1ECF, RES_BLANK);
-    groups[slot]->SetAnimParamCached(0x1ED1, RES_BLANK);
-    groups[slot]->SetAnimParamCached(0x1ED3, RES_BLANK);
+    groups[slot]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
+    groups[slot]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
+    groups[slot]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
 }

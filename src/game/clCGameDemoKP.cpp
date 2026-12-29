@@ -8,7 +8,11 @@
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/SoundIds.h"
+#include "game/types/clJobRunner.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -146,11 +150,11 @@ int clCGameDemoKP::Update() {
     } else {
         time += 1.0f;
         if (time >= 380.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     if (75.0f == time) {
-        SoundMgr_Play(0xB5);
+        SoundMgr_Play(SE_HEAVY_LAND);
     }
     normal->SetAnimFrame(time);
     normal->Exec();
@@ -213,12 +217,12 @@ int clCGameDemoKP::Update() {
     JObjTree_TranslateTObjs(sceneJoints[1], 0.0f, -0.002f);
     JObjTree_TranslateTObjs(sceneJoints[2], 0.0f, -0.002f);
     skyDomeYaw += 0.00087266444f;
-    if (skyDomeYaw >= 6.283184f) {
-        skyDomeYaw -= 6.283184f;
+    if (skyDomeYaw >= DEG_TO_RAD(360.0f)) {
+        skyDomeYaw -= DEG_TO_RAD(360.0f);
     }
     skyCloudYaw += 0.0005817763f;
-    if (skyCloudYaw >= 6.283184f) {
-        skyCloudYaw -= 6.283184f;
+    if (skyCloudYaw >= DEG_TO_RAD(360.0f)) {
+        skyCloudYaw -= DEG_TO_RAD(360.0f);
     }
     HSD_JObjSetRotationY(sceneJoints[3], skyDomeYaw);
     HSD_JObjSetRotationY(sceneJoints[4], skyCloudYaw);
@@ -251,9 +255,9 @@ int clCGameDemoKP::Update() {
     VfxSlotMgr_Update(eye, target);
     vfx->Update();
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
-        return 0xF;
+        return SCENE_CHALLENGE;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the scene, Bowser, kart, items and effects, then the fade at the
@@ -271,6 +275,6 @@ void clCGameDemoKP::Draw() {
         DrawManager_FlushFrame();
         DemoScene_DrawFade(&this->scene, time, 380.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

@@ -6,6 +6,7 @@
  * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
  * Item_Tick_SmokeCloud) by the kart once it runs out and frees the item. All
  * four item timers tick down every frame. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/types/Vec.h"
@@ -74,7 +75,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             self->sprite.alpha = 0.0f;
             self->step++;
         case ITEM_STEP_HELD:
-            Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(135.0f), 1.2f, self, 1);
             Item_HideInFirstPerson(self, self->common.driver);
             switch (self->common.launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -133,7 +134,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             Item_HideInFirstPerson(self, self->common.driver);
             Mtx_TransposeToMtx44(root, self->common.driver->GetKartRootMtx());
             Matrix4_Identity(local);
-            Matrix4_PreMultiplyRotX(0.087266445f, local, local);
+            Matrix4_PreMultiplyRotX(DEG_TO_RAD(5.0f), local, local);
             Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
             Matrix4_Multiply(m, local, root);
             Matrix4_Identity(local);
@@ -171,7 +172,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
         if (work->fx[0] != 0) {
             work->fx[0]->slot.BindResource(FXMODEL_IT_B_01_HIGH_BEAM);
             work->fx[0]->slot.SetMatrixSourceEnabled(1);
-            work->fx[0]->slot.flags = 4;
+            work->fx[0]->slot.flags = SPRITE_OWN_ANIM;
             work->fx[0]->slot.SetAnimSpeed(0.3f);
             work->fx[0]->slot.visible = 0;
         }
@@ -180,7 +181,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
             if (work->fx[i] != 0) {
                 work->fx[i]->slot.BindResource(FXMODEL_MARUBOKE_G);
                 work->fx[i]->slot.SetMatrixSourceEnabled(1);
-                work->fx[i]->slot.flags = 4;
+                work->fx[i]->slot.flags = SPRITE_OWN_ANIM;
                 work->fx[i]->slot.visible = 0;
             }
         }
@@ -271,7 +272,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     if (e != 0) {
         if (blocked) {
             Vec3_Copy(&e->pos, &hit);
-            e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&nrm));
+            e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
             e->scale = reach / dist;
             if (e->scale < 0.2f) {
                 e->scale = 0.2f;
@@ -285,7 +286,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 e->slot.alpha = 1.0f;
             }
             stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
-                         1.570796f) +
+                         DEG_TO_RAD(90.0f)) +
                  1.0f;
             Vec3_Subtract_DestFirst(&rel, &center, &e->pos);
             Vec2_RotateY(&rel, &rel, -e->rot.y);
@@ -330,17 +331,15 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 }
                 stretchZ = 3.0 * ((0.2617993298918009 -
                              Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
-                            0.26179933547973633) +
+                            DEG_TO_RAD(15.0f)) +
                      1.0;
                 if (4.0f < stretchZ) {
                     stretchZ = 4.0f;
                 }
                 Matrix4_Identity(ringMtx);
-                Matrix4_PreMultiplyRotX(-1.570796f, ringMtx, ringMtx);
+                Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ringMtx, ringMtx);
                 Mtx44_Scale_PerAxis(ringMtx, ringMtx, e->scale, e->scale, e->scale * stretchZ);
-                Matrix4_PreMultiplyRotZ(e->rot.z, ringMtx, ringMtx);
-                Matrix4_PreMultiplyRotX(e->rot.x, ringMtx, ringMtx);
-                Matrix4_PreMultiplyRotY(e->rot.y, ringMtx, ringMtx);
+                Matrix4_RotateZXY(ringMtx, e->rot);
                 Mtx44_Translate(ringMtx, ringMtx, e->pos);
                 Mtx_TransposeFromMtx44(e->slot.mtx, ringMtx);
                 e->slot.visible = 1;
@@ -383,17 +382,15 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     }
                     float stretchZ = 3.0 * ((0.2617993298918009 -
                                        Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
-                                      0.26179933547973633) +
+                                      DEG_TO_RAD(15.0f)) +
                                1.0;
                     if (4.0f < stretchZ) {
                         stretchZ = 4.0f;
                     }
                     Matrix4_Identity(ring2Mtx);
-                    Matrix4_PreMultiplyRotX(-1.570796f, ring2Mtx, ring2Mtx);
+                    Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ring2Mtx, ring2Mtx);
                     Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, e->scale, e->scale, e->scale * stretchZ);
-                    Matrix4_PreMultiplyRotZ(e->rot.z, ring2Mtx, ring2Mtx);
-                    Matrix4_PreMultiplyRotX(e->rot.x, ring2Mtx, ring2Mtx);
-                    Matrix4_PreMultiplyRotY(e->rot.y, ring2Mtx, ring2Mtx);
+                    Matrix4_RotateZXY(ring2Mtx, e->rot);
                     Mtx44_Translate(ring2Mtx, ring2Mtx, e->pos);
                     Mtx_TransposeFromMtx44(e->slot.mtx, ring2Mtx);
                     e->slot.visible = 1;
@@ -407,7 +404,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     }
 }
 
-/* Wario's gas: on use the gas effect and sound 0xB7, then 10 frames later
+/* Wario's gas: on use the gas effect and SE_ONARA, then 10 frames later
  * the gas cloud (ITEM_ONARA_HIT) behind the kart; then the item goes. */
 void Item_Tick_Onara(ItemObject *self) {
     Vec pos;

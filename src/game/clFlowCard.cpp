@@ -112,16 +112,16 @@ typedef nsMenuUtil::clStringNode TextNode;
         t.SetPos(320.0f, 240.0f);                    \
         t.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));         \
         t.ApplyAlign();                                                \
-        TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
+        TextRenderer::GetInstance()->Draw(&t, 7);                              \
         t.SetPos(320.0f, 270.0f);                    \
         t.SetTexture(TEX);                                     \
         t.ApplyAlign();                                                \
-        TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
+        TextRenderer::GetInstance()->Draw(&t, 7);                              \
         if (COND) {                                                     \
             t.SetPos(320.0f, 300.0f);                \
             t.SetTexture("E%d", CODE);                         \
             t.ApplyAlign();                                            \
-            TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                          \
+            TextRenderer::GetInstance()->Draw(&t, 7);                          \
         }                                                               \
     }
 

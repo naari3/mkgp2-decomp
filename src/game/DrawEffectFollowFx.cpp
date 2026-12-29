@@ -3,6 +3,7 @@
  * balloon, the star rings, the refresh standby glow, the boss garaga beam, the
  * guru swirl, the shield spheres, the uso alarm lights, the shell shards and
  * the ink splats. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
@@ -34,8 +35,8 @@ unsigned char g_goldShellShardResIds[6] = {
 };
 
 /* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU)
- * and two rings (FXMODEL_9SYU_RING) that DrawEffect::Kyuusyuu_FollowItem places each
- * frame; frees them when finished. */
+ * and two rings (FXMODEL_9SYU_RING) that DrawEffect::Kyuusyuu_FollowItem
+ * places each frame; frees them when finished. */
 void Effect_Kyuusyuu_Init(DrawEffect *self) {
     int i, j;
     DrawEffectWork *group = &self->work;
@@ -73,7 +74,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
             group->children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[4]) {
                 group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND, 0);
-                group->children[4]->slot.SetUVScroll(0.0f, -0.033333335f);
+                group->children[4]->slot.SetUVScroll(0.0f, -(1.0f / 30.0f));
                 group->children[4]->slot.visible = 0;
                 group->kyuusyuu.spin = 0.0f;
             }
@@ -119,12 +120,11 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                         if (90.0f < group->kyuusyuu.childPhase[index]) {
                             group->kyuusyuu.childPhase[index] -= 90.0f;
                         }
-                        child->rot.z = Angle_Wrap(0.017453289f *
-                                                               (-6.0f * group->kyuusyuu.childPhase[index]));
-                        child->scale *= -0.006666667f * group->kyuusyuu.childPhase[index] + 1.0f;
+                        child->rot.z = Angle_Wrap(DEG_TO_RAD(-6.0f * group->kyuusyuu.childPhase[index]));
+                        child->scale *= -(1.0f / 150.0f) * group->kyuusyuu.childPhase[index] + 1.0f;
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
+                            child->slot.alpha *= (1.0f / 15.0f) * group->kyuusyuu.childPhase[index];
                         } else if (15.0f <= group->kyuusyuu.childPhase[index] &&
                                    group->kyuusyuu.childPhase[index] <= 70.0f) {
                         } else if (70.0f <= group->kyuusyuu.childPhase[index] &&
@@ -150,7 +150,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                         }
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
+                            child->slot.alpha *= (1.0f / 15.0f) * group->kyuusyuu.childPhase[index];
                         }
                     }
                     DrawEffect_PlaceSlot(child);
@@ -173,7 +173,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                 float inv = 1.0f / Vec3_Magnitude(&delta);
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
-                child->rot.z = Angle_Wrap(0.017453289f * (-group->kyuusyuu.spin));
+                child->rot.z = Angle_Wrap(DEG_TO_RAD(-group->kyuusyuu.spin));
                 DrawEffect_PlaceSlot(child);
                 child->slot.visible = 1;
             }
@@ -219,7 +219,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     self->work.ramp.t += 0.1f;
     self->scale = 45.0f * self->work.ramp.t;
     Matrix4_Identity(matrix);
-    Matrix4_PreMultiplyRotX(-1.570796f, matrix, matrix);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), matrix, matrix);
     Mtx44_Scale_Uniform(self->scale, matrix, matrix);
     Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
@@ -296,7 +296,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 float t = group->ramp.t / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
-                    group->children[i]->rot.z = 3.141592f * t;
+                    group->children[i]->rot.z = DEG_TO_RAD(180.0f) * t;
                     group->children[i]->scale = t * self->scale;
                     ShowChild(group->children[i], self);
                 } else {
@@ -308,7 +308,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 float t = (group->ramp.t - 6.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
-                    group->children[i]->rot.z = 3.141592f * t;
+                    group->children[i]->rot.z = DEG_TO_RAD(180.0f) * t;
                     group->children[i]->scale = self->scale;
                     if (t < 0.3f) {
                         group->children[i]->scale *= t / 0.3f;
@@ -325,7 +325,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 float t = (group->ramp.t - 12.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
-                    group->children[i]->rot.z = 1.570796f * t;
+                    group->children[i]->rot.z = DEG_TO_RAD(90.0f) * t;
                     group->children[i]->scale = 1.5f * self->scale;
                     ShowChild(group->children[i], self);
                 } else {
@@ -337,7 +337,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 float t = (group->ramp.t - 12.0f) / 12.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
-                    group->children[i]->rot.z = 6.283184f * t;
+                    group->children[i]->rot.z = DEG_TO_RAD(360.0f) * t;
                     group->children[i]->scale = (0.6f * (1.0f + 2.0f * t)) * self->scale;
                     group->children[i]->slot.alpha = 1.0f - 0.5f * t;
                     ShowChild(group->children[i], self);
@@ -440,17 +440,17 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
         Vec3_Copy(&pos, &position);
         Vec *camera = &g_drawEffectCamera.eye;
         Vec3_Subtract_DestFirst(&delta, camera, &pos);
-        Vec3_Scale(0.5f * (1.0f / Vec3_Magnitude(&delta)), &delta, &delta);
+        Vec3_SetLength(&delta, &delta, 0.5f);
         Vec3_Add_DestFirst(&pos, &pos, &delta);
         this->scale = 0.5f * scale;
         slot.alpha = alpha;
         slot.visible = 1;
-        work.turn.yaw = Angle_Wrap(0.10471973f + work.turn.yaw);
-        float yaw = Angle_Wrap(-0.5235987f + Vec3_HorizontalYawTo(&pos, camera));
+        work.turn.yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + work.turn.yaw);
+        float yaw = Angle_Wrap(DEG_TO_RAD(-30.0f) + Vec3_HorizontalYawTo(&pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(this->scale, matrix, matrix);
         Matrix4_PreMultiplyRotY(work.turn.yaw, matrix, matrix);
-        Matrix4_PreMultiplyRotX(0.5235987f, matrix, matrix);
+        Matrix4_PreMultiplyRotX(DEG_TO_RAD(30.0f), matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
         Mtx44_Translate(matrix, matrix, pos);
         Mtx_TransposeFromMtx44(slot.mtx, matrix);
@@ -570,7 +570,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                 group->guruSwirl.fade = 0.0f;
             }
         }
-        group->guruSwirl.turn += 0.0033333334f;
+        group->guruSwirl.turn += 1.0f / 300.0f;
         if (1.0f < group->guruSwirl.turn) {
             group->guruSwirl.turn -= 1.0f;
         }
@@ -579,7 +579,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                 if (group->children[i]) {
                     Vec3_Copy(&group->children[i]->pos, &position);
                     if (i == 0) {
-                        group->children[i]->rot.z = -18.849552f * group->guruSwirl.turn;
+                        group->children[i]->rot.z = DEG_TO_RAD(-1080.0f) * group->guruSwirl.turn;
                     } else {
                         group->children[i]->rot.z = -31.41592f * group->guruSwirl.turn;
                     }
@@ -624,8 +624,8 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
     }
     if (variant) {
         float uv = Vec3_Distance(&work.offset, &position) / 100.0f;
-        if (0.033333335f < uv) {
-            uv = 0.033333335f;
+        if ((1.0f / 30.0f) < uv) {
+            uv = 1.0f / 30.0f;
         }
         if (uv < 0.001f) {
             uv = 0.001f;
@@ -636,8 +636,7 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
     this->scale = scale;
     Vec3_Copy(&pos, &position);
     Vec3_Subtract_DestFirst(&offset, &g_drawEffectCamera.eye, &pos);
-    float reciprocal = 1.0f / Vec3_Magnitude(&offset);
-    Vec3_Scale((2.0f * scale) * reciprocal, &offset, &offset);
+    Vec3_SetLength(&offset, &offset, 2.0f * scale);
     Vec3_Add_DestFirst(&pos, &pos, &offset);
     slot.alpha = alpha;
     slot.visible = 1;
@@ -714,8 +713,8 @@ void Effect_ShellShard_Update(DrawEffect *self) {
             self->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)], 0);
             break;
         }
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.roll.step = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat(-20.0f, 20.0f));
         self->work.timers[0] = Rand_RangeInt(0, 15);
         if (self->work.driver) {
             Vec root;
@@ -765,7 +764,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         }
         float speed = Rand_RangeFloat(0.7f, 1.3f);
         Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
-        Vec2_RotateZ(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(30.0f, 60.0f));
+        Vec2_RotateZ(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(30.0f, 60.0f)));
         if (self->work.flags[0]) {
             self->vel.x *= -1.0f;
         }
@@ -808,9 +807,9 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     self->vel.x *= 0.99f;
     self->rot.z = atan2f(self->vel.x, self->vel.y);
     if (self->work.flags[0]) {
-        self->rot.z = Angle_Wrap(1.570796f + self->rot.z);
+        self->rot.z = Angle_Wrap(DEG_TO_RAD(90.0f) + self->rot.z);
     } else {
-        self->rot.z = Angle_Wrap(self->rot.z - 1.570796f);
+        self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(90.0f));
     }
     Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &self->vel);
     if (self->work.driver) {

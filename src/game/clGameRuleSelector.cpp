@@ -5,6 +5,7 @@
  * -inline deferred the functions are written in reverse .text order. */
 
 #include "game/clGame.h"
+#include "game/InputButtons.h"
 #include "game/WrapInRange.h"
 #include "game/Profiler.h"
 
@@ -42,7 +43,7 @@ extern "C" clJobRunner *VSModeIntro_Ctor()
  * with 0x400, else -2. */
 int clGameRuleSelector::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    unsigned char pressed = pad->IsPressed(1);
+    unsigned char pressed = pad->IsPressed(INPUT_DECIDE);
 
     switch (cursor) {
     case 0:
@@ -65,21 +66,21 @@ int clGameRuleSelector::Update() {
         break;
     }
 
-    if (pad->IsPressed(0x40) == 1) {
+    if (pad->IsPressed(INPUT_UP) == 1) {
         cursor--;
-    } else if (pad->IsPressed(0x80) == 1) {
+    } else if (pad->IsPressed(INPUT_DOWN) == 1) {
         cursor++;
     }
     cursor = WrapInRange(cursor, 0, 2);
 
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
-        return -1;
+        return FLOWJUMP_NEXT;
     }
     OverlayText(2, 2, 4, "Select stage %d max %d", cup, 0x11);
     OverlayText(2, 2, 5, "Select type  0 is short 1 is long %d", longRound);
     OverlayText(2, 2, 6, "Select player %d", player);
     OverlayText(2, 0, cursor + 4, "=>");
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clGameRuleSelector::Draw() {}

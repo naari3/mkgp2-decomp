@@ -3,7 +3,9 @@
  * (magic_stick, magic_pink, magic_white). clKPTrap gives one to each of its
  * walls. Built with -inline deferred, which emits the functions in reverse
  * source order (target: draw, update, destructor, constructor). */
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/SoundIds.h"
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
@@ -63,7 +65,7 @@ const EffectKey g_magicPinkInazumaKeys[5] = {
     { EFFKEY_LERP, 4.0f, 1.0f, 0.3f, 0.0f },
     { EFFKEY_LERP, 10.0f, 1.0f, 1.5f, 0.18430677f },
     { EFFKEY_LERP, 3.0f, 1.0f, 2.8f, 0.6447246f },
-    { EFFKEY_END, 0.0f, 0.0f, 3.0f, 0.7853982f }
+    { EFFKEY_END, 0.0f, 0.0f, 3.0f, MTXDegToRad(45.0f) }
 };
 const EffectKey g_magicPinkObiKeys[5] = {
     { EFFKEY_HIDE, 46.0f, 0.0f, 0.0f, 0.0f },
@@ -229,7 +231,7 @@ void MapEffectFA::Update() {
     }
     if (state == STATE_CAST && phase > 30.0f && !soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
-            if (SoundMgr_PlaySE(0x35)) {
+            if (SoundMgr_PlaySE(SE_FA_CAST)) {
                 soundPlayed = 1;
             }
         }

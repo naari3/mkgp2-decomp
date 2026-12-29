@@ -1,12 +1,13 @@
-/*
- * 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning, pickup
- * and drawing.
+/* 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning,
+ * pickup and drawing.
  *
- * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target has
- * two separate 0.0f pool entries (the one at 0x806D73E0 used only before
+ * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target
+ * has two separate 0.0f pool entries (the one at 0x806D73E0 used only before
  * 0x80138CE4, 0.0f only from here on), and MWCC pools every 0.0f literal of
- * one TU into a single constant, so this was an original TU boundary.
- */
+ * one TU into a single constant, so this was an original TU boundary. */
+#include "game/DegToRad.h"
+#include "game/SoundIds.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/CoinSystem.h"
 #include "game/RaceSound.h"
@@ -60,7 +61,7 @@ void CoinRows_Draw();
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
-/* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x8035C240..0x8035C678. */
 
 /* Defined below. */
 static void ReturnToRow(Coin *coin);
@@ -82,9 +83,9 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
     g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
     g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
-    g_itemCoinModel->SetFlags(0x40000000, 0);
-    g_marioCoinModel->SetFlags(0x40000000, 0);
-    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
+    g_itemCoinModel->SetFlags(RENDER_XLU, 0);
+    g_marioCoinModel->SetFlags(RENDER_XLU, 0);
+    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), JOBJ_BILLBOARD);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
     g_coinRowCount = 0;
@@ -108,7 +109,7 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
         g_coinRows[i].count = -1;
         g_coinRows[i].timer = 0.0f;
         g_coinRows[i].scale = 0.0f;
-        if ((table[i].flags & 1) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
+        if ((table[i].flags & SPAWN_ON_GROUND) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
             g_coinRows[i].pos.y = height;
         }
         for (int k = 0; k < COIN_SPARKS; k++) {
@@ -204,11 +205,11 @@ extern "C" void CoinSystem_TimedUpdate()
 
 /* Brings the spin angle back into one turn. */
 inline void Coin::WrapSpin() {
-    if (spin < 6.283184f) {
-        spin += 6.283184f;
+    if (spin < DEG_TO_RAD(360.0f)) {
+        spin += DEG_TO_RAD(360.0f);
     }
-    if (spin >= 6.283184f) {
-        spin -= 6.283184f;
+    if (spin >= DEG_TO_RAD(360.0f)) {
+        spin -= DEG_TO_RAD(360.0f);
     }
 }
 
@@ -336,15 +337,15 @@ void CoinSystem_UpdateAll() {
                 }
                 if (c->owner->localPlayer == 1) {
                     if (c->mode == COIN_KIND_MARIO) {
-                        if (SoundMgr_IsActive(0x71) == 1) {
-                            SoundMgr_Stop(0x71);
+                        if (SoundMgr_IsActive(SE_MARIO_COIN) == 1) {
+                            SoundMgr_Stop(SE_MARIO_COIN);
                         }
-                        SoundMgr_PlaySE(0x71);
+                        SoundMgr_PlaySE(SE_MARIO_COIN);
                     } else {
-                        if (SoundMgr_IsActive(0xAB) == 1) {
-                            SoundMgr_Stop(0xAB);
+                        if (SoundMgr_IsActive(SE_COIN) == 1) {
+                            SoundMgr_Stop(SE_COIN);
                         }
-                        SoundMgr_PlaySE(0xAB);
+                        SoundMgr_PlaySE(SE_COIN);
                     }
                 }
             }
@@ -388,7 +389,7 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_HOMING: {
             c->StartHoming();
-            c->spin += 0.26179934f;
+            c->spin += DEG_TO_RAD(15.0f);
             c->WrapSpin();
             a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
             b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
@@ -416,7 +417,7 @@ void CoinSystem_UpdateAll() {
                 c->timer -= 1.0f;
             } else {
                 c->timer = 0.0f;
-                c->rot = 1.570796f * g_randTable48[g_coinSparkYIdx] - 0.785398f;
+                c->rot = DEG_TO_RAD(90.0f) * g_randTable48[g_coinSparkYIdx] - DEG_TO_RAD(45.0f);
                 c->scale = 0.0f;
                 c->state = (c->state == COIN_DROP_WAIT_2) ? COIN_DROP_2 : COIN_DROP;
                 if (++g_coinSparkYIdx >= 48) {
@@ -440,7 +441,7 @@ void CoinSystem_UpdateAll() {
                 dir.y = c->owner->GetKartRootMtx()[1][2];
                 dir.z = c->owner->GetKartRootMtx()[2][2];
             }
-            PSMTXRotRad(m, 'Y', 3.141592f + c->rot);
+            PSMTXRotRad(m, 'Y', DEG_TO_RAD(180.0f) + c->rot);
             PSMTXMultVec(m, &dir, &dir);
             PSVECScale(&dir, &dir, t * (50.0f * c->owner->GetVelocityMagnitude()));
             PSVECAdd(&c->cur, &dir, &c->cur);
@@ -450,9 +451,9 @@ void CoinSystem_UpdateAll() {
             dir.z = c->owner->GetKartRootMtx()[2][1];
             PSVECScale(&dir, &dir, 15.0f * s + 10.0f);
             PSVECAdd(&c->cur, &dir, &c->cur);
-            c->spin += 0.5235987f;
-            if (c->spin >= 6.283184f) {
-                c->spin -= 6.283184f;
+            c->spin += DEG_TO_RAD(30.0f);
+            if (c->spin >= DEG_TO_RAD(360.0f)) {
+                c->spin -= DEG_TO_RAD(360.0f);
             }
             if ((c->timer += 1.0f) < 10.0f) {
                 c->scale = 1.0f;
@@ -538,7 +539,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
-            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
+            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_ITEM) {
                 g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
@@ -548,7 +549,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
-            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
+            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
@@ -558,7 +559,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
+        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
@@ -567,7 +568,7 @@ extern "C" void CoinRows_Draw()
         }
     }
     {
-        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
                 for (int i = 0; i < COIN_SPARKS; i++) {

@@ -1,5 +1,6 @@
 /* 0x80100284..0x80100F64: the mushroom powder item (ITEM_KINOKO_NO_KONA,
  * it_q_03_kinoko_powder.dat). */
+#include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -109,7 +110,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(sub->child, 1, -0.8f, 2.356194f, 1.2f);
+            self->HoldOnItemSetHand(sub->child, 1, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
             g = sub->child;
             if (g != 0) {
                 self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);
@@ -146,7 +147,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->velocity.y += -0.1f;
         self->HomingScanAndSteer(&self->rotation.y, 1);
-        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -221,7 +222,7 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
     self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
@@ -253,10 +254,10 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) 
 }
 
 static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w) {
-    Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
-    Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

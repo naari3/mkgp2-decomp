@@ -1,6 +1,7 @@
 /* Item_MameBlock (0x80198ABC..0x801998F8): the MameBlock item: its tick
  * (Item_Tick_MameBlock, with the seek for the nearest kart ahead) and its
  * hit on a kart (Item_MameBlock_HitKart). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/MathLib.h"
@@ -34,7 +35,7 @@ const float kMameBlockCharacterLift[12] = {
     3.0f, 3.0f, 1.0f, 0.0f
 };
 Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
-Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
+Vec g_mameBlockHeldRot = {DEG_TO_RAD(20.0f), DEG_TO_RAD(150.0f), 0.0f};
 struct KartDriver;
 
 float g_mameBlockHeldScale = 2.0f;
@@ -158,7 +159,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     self->AccelClampVelocity(maxSpeed, step);
     self->EaseScale(2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,
-                                                         Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
+                                                         Vec3_ToYaw(&self->velocity), DEG_TO_RAD(45.0f), 30.0f);
     if (state->target != 0) {
         self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
@@ -331,7 +332,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
 static void Fade(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->rotation.z = 0.785398f;
+        self->rotation.z = DEG_TO_RAD(45.0f);
         state->timers[0] = 10;
         self->step++;
     case ITEM_STEP_RUN:
@@ -359,7 +360,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
     self->EaseScale(2.0f);
-    if (self->OrbitAnchorKart(&state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->sprite.animated = 0;
         Item_SetState(self, ITEM_STATE_DONE);
     }

@@ -1,11 +1,11 @@
-/* clGameBattle: the linked versus race, GAMEMODE_VS (.text 0x8009E0D4..0x800A06D0,
- * .rodata 0x80320960..0x80321178, .data 0x8040E728..0x8040E780,
- * .sdata 0x806CF150..0x806CF160).
+/* clGameBattle: the linked versus race, GAMEMODE_VS (.text
+ * 0x8009E0D4..0x800A06D0, .rodata 0x80320960..0x80321178, .data
+ * 0x8040E728..0x8040E780, .sdata 0x806CF150..0x806CF160).
  *
  * Original layout, read off the data: a keyed class (clGameBattle, key = the
  * destructor) and a keyless pure base (clGameWorld). The file is compiled in
- * deferred mode, so the definitions below are in REVERSE address order:
- * the class action of clGameBattle runs first (base list, vtable, names
+ * deferred mode, so the definitions below are in REVERSE address order: the
+ * class action of clGameBattle runs first (base list, vtable, names
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
  * destructor (0x800A0688), queued by the constructor's base vtable store. */
@@ -17,6 +17,7 @@
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
+#include "game/types/clJobRunner.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -488,13 +489,13 @@ clGameBattle::~clGameBattle() {
             g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
-        if (this->finalObject) {
-            delete this->finalObject;
-            this->finalObject = 0;
+        if (finalObject) {
+            delete finalObject;
+            finalObject = 0;
         }
         ProcessSystemTick("OK Prize free!");
-        delete this->ai;
-        delete this->collision;
+        delete ai;
+        delete collision;
         ProcessSystemTick("coll free!");
         for (int i=0; i<4; ++i) {
             if (g_itemSelects[i]) delete g_itemSelects[i];
@@ -503,20 +504,20 @@ clGameBattle::~clGameBattle() {
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
-        delete this->hud;
-        delete this->scene;
-        delete this->lakitu;
-        delete this->flag;
-        delete this->reverseFlag;
-        delete this->lapBanner;
+        delete hud;
+        delete scene;
+        delete lakitu;
+        delete flag;
+        delete reverseFlag;
+        delete lapBanner;
         delete g_vsPathManager;
         ProcessSystemTick("cdisp camera jugemu center free!");
         for (int i=0; i<CAR_SLOTS; ++i) {
             if (g_carObjects[i]) delete g_carObjects[i];
             g_carObjects[i] = 0;
         }
-        if (this->camera) delete this->camera;
-        delete this->environment;
+        if (camera) delete camera;
+        delete environment;
         ProcessSystemTick("car shadow free!");
         if (g_vsShadowLight) {
             HsdRef_Unref(g_vsShadowLight);
@@ -526,13 +527,13 @@ clGameBattle::~clGameBattle() {
         VfxSlotMgr_Shutdown();
         GetRaceContextPtr()->ClearSlots();
         ClRomTable_PurgeAll();
-        this->lakitu = 0;
-        this->flag = 0;
-        this->reverseFlag = 0;
-        this->lapBanner = 0;
+        lakitu = 0;
+        flag = 0;
+        reverseFlag = 0;
+        lapBanner = 0;
         g_vsPathManager = 0;
-        this->scene = 0;
-        this->environment = 0;
+        scene = 0;
+        environment = 0;
         SetPlayerCarObject(0);
         teSingleton<clItemBoxManager>::DeleteInstance();
         CoinSystem_Shutdown();
@@ -597,7 +598,7 @@ int clGameBattle::Update()
             SetSyncTarget(SYNC_RACE_WAIT);
             DebugPrintf("---RACE WAIT -----------------------------------\n");
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
     if (g_currentSceneState == SYNC_RACE_WAIT) {
         if (IsSyncReached()) {
@@ -612,13 +613,13 @@ int clGameBattle::Update()
             g_vsSeedDelay = g_isCommHost ? 0 : 2;
             DebugPrintf("---RACE ----------------------------------------\n");
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
     if (g_vsSeedDelay != 0) {
         if (--g_vsSeedDelay == 0) {
             VsSeedRandom();
         }
-        return -2;
+        return FLOWJUMP_STAY;
     }
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
@@ -654,7 +655,7 @@ int clGameBattle::Update()
             Timer_Decrement();
             PCBComm_Process(1, 0);
             if (g_pcbLinkError == 1) {
-                return -2;
+                return FLOWJUMP_STAY;
             }
         }
     } else if (!CommBroadcast_PendingCount()) {
@@ -667,7 +668,7 @@ int clGameBattle::Update()
             PCBComm_Process(0, 1);
             got = CommBroadcast_PendingCount();
             if (g_pcbLinkError == 1) {
-                return -2;
+                return FLOWJUMP_STAY;
             }
         } while (got <= 1);
     }
@@ -710,7 +711,7 @@ int clGameBattle::Update()
                     stats->HandleRaceResult(pos, 0);
                 }
             }
-            return 0xD;
+            return SCENE_RESULT;
         }
     } else if (g_sceneTransitionTimer > 0) {
         if (RaceVoice_IsSilent()) {
@@ -995,7 +996,7 @@ int clGameBattle::Update()
 
     if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
         if (g_isCommHost == 1) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
         } else {
             g_raceTimeRemaining = RingBuffer_GetEntryHead()->timeRemaining;
         }
@@ -1092,9 +1093,9 @@ int clGameBattle::Update()
         }
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
-        return 4;
+        return SCENE_GAME_MAIN;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 #undef self
 #undef VfxSlotMgr_Update
@@ -1183,6 +1184,6 @@ void clGameBattle::Draw()
         if (finalObject != 0) {
             finalObject->Draw();
         }
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

@@ -5,6 +5,7 @@
  * two wall-hit animations); INPUT_CANCEL skips it. This unit also
  * emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
@@ -53,7 +54,7 @@ inline void clACamera::SetSceneFrame(float frame) {
     DemoScene_SeekCamera(this, frame);
 }
 
-/* One frame: the map, camera and blossoms at frame `time`, the kart on the
+/* One frame: the map, camera and blossoms at frame `frame`, the kart on the
  * joint with the hand pose due at this frame. Returns 15 after 270 frames
  * or when INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoWC::Update() {
@@ -63,7 +64,7 @@ int clCGameDemoWC::Update() {
         first = 0;
     } else {
         if (270.0f <= (frame += 1.0f)) {
-            return 15;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(frame);
@@ -100,19 +101,19 @@ int clCGameDemoWC::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 15 : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? SCENE_CHALLENGE : FLOWJUMP_STAY;
 }
 
 void clCGameDemoWC::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
         normal->RenderJObjTree(7);
-        driver->RenderTimed(0, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         blossom->Draw();
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, frame, 270.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 

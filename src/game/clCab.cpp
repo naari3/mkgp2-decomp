@@ -7,6 +7,7 @@
  * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
  * are all owned here. */
 
+#include "game/InputButtons.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/clJobRunner.h"
 #include "game/StrPcbDevice.h"
@@ -91,14 +92,14 @@ int clCab::Update() {
         pedalRange[i].Track(pedals[i]);
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    if (pad->IsPressed(0x401) == 1) {
-        return -4;
+    if (pad->IsPressed(INPUT_DECIDE | INPUT_CANCEL) == 1) {
+        return FLOWJUMP_MENU;
     }
     posData = StrPcb_GetInstance()->GetReceivedPosData();
-    if (pad->IsPressed(0x40) == 1) {
+    if (pad->IsPressed(INPUT_UP) == 1) {
         StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE | STRPCB_LAMP_RED, 0);
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* The page: the wheel's current value (/64) and each pedal's highest value. */

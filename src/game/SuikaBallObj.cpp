@@ -5,6 +5,7 @@
  * the order of the source: the constructor's two zero bounds, then the two
  * zero probe sets of UpdatePhysics. All four are the images of local
  * aggregate initialisers. */
+#include "game/DegToRad.h"
 #include "game/types/SuikaBallObj.h"
 #include "game/clNormal3D.h"
 #include "game/types/size_t.h"
@@ -18,13 +19,7 @@
 #include "game/types/BallProbes.h"
 #include "game/Terrain.h"
 
-/* Declarations SuikaBallObj::UpdatePhysics (0x801240E4) uses; the ball is a
- * SuikaBallObj (game/types/SuikaBallObj.h).
- * Vec/Mtx mirror dolphin/mtx.h; that header currently requires unavailable
- * standard headers through dolphin/types.h in this TU flag recipe. */
-
-/* The constructor (0x80124984) loads the suika ball model and sizes it from
- * its bounding box. */
+/* Loads the suika ball model and sizes it from its bounding box. */
 SuikaBallObj::SuikaBallObj(const char *file) {
     obj = 0;
     SetPos(0.0f, 0.0f, 0.0f);
@@ -121,7 +116,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
                         if (side < 0.0f) {
                             ratio *= -1.0f;
                         }
-                        PSMTXRotRad(kick_rotation, 'Y', 0.017453292f * (45.0f * ratio));
+                        PSMTXRotRad(kick_rotation, 'Y', MTXDegToRad((45.0f * ratio)));
                         PSMTXConcat(kart, kick_rotation, kick_rotation);
                         velocity.x += 1.5f * (kick_rotation[0][2] * speed);
                         velocity.y += 1.5f * (kick_rotation[1][2] * speed) + 1.0f;
@@ -213,7 +208,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     }
     if (obj) {
         if (spin != 0.0f) {
-            PSMTXRotAxisRad(rolling_rotation, &spinAxis, 0.01f * (3.1415927f * spin));
+            PSMTXRotAxisRad(rolling_rotation, &spinAxis, 0.01f * (MTXDegToRad(180.0f) * spin));
             PSMTXConcat(rolling_rotation, mtx, mtx);
         } else {
             work.x = velocity.z;
@@ -221,7 +216,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             work.z = -velocity.x;
             float speed = PSVECMag(&work);
             if (speed > 0.0f) {
-                PSMTXRotAxisRad(rolling_rotation, &work, 0.01f * (3.1415927f * speed));
+                PSMTXRotAxisRad(rolling_rotation, &work, 0.01f * (MTXDegToRad(180.0f) * speed));
                 PSMTXConcat(rolling_rotation, mtx, mtx);
             }
         }

@@ -66,6 +66,22 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 
 }
 
+#ifdef __cplusplus
+/* `src` scaled to the given length; it must not be the zero vector. */
+inline void Vec3_SetLength(Vec *dst, const Vec *src, float length) {
+    Vec3_Scale(length * (1.0f / Vec3_Magnitude(src)), dst, src);
+}
+#endif
+
+#ifdef __cplusplus
+/* Turns what `matrix` transforms by `rotation`: z, then x, then y. */
+static inline void Matrix4_RotateZXY(float matrix[4][4], const Vec &rotation) {
+    Matrix4_PreMultiplyRotZ(rotation.z, matrix, matrix);
+    Matrix4_PreMultiplyRotX(rotation.x, matrix, matrix);
+    Matrix4_PreMultiplyRotY(rotation.y, matrix, matrix);
+}
+#endif
+
 struct EulerAngles;
 struct MgrVec;
 struct Mtx34;

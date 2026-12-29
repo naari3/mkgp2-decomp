@@ -850,7 +850,7 @@ CharEntry g_cardCharSjisTable[815] = {
 {0x32F,0x40,0,0,0},
 };
 
-void *g_textRenderer;
+TextRenderer *g_textRenderer;
 
 /*
  * The TextManager setters, 0x801F8E90..0x801F9518 (types/TextManager.h):
@@ -1140,9 +1140,9 @@ void TextManager::ApplyAlign() {
     }
 }
 
-void *TextRenderer_GetInstance(void) {
+TextRenderer *TextRenderer::GetInstance() {
     if (g_textRenderer == 0) {
-        g_textRenderer = operator new(1);
+        g_textRenderer = new TextRenderer;
     }
     return g_textRenderer;
 }
@@ -1185,7 +1185,7 @@ unsigned short CardChar_ToSjis(unsigned short c) {
     return ret;
 }
 
-extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
+void TextRenderer::Draw(TextManager *manager, int layer) {
     /* Text and layer kept together in one local struct: as two plain locals
      * the register use differs from the target. */
     struct {

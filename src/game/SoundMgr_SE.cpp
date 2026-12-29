@@ -1,6 +1,7 @@
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
 #include "game/RaceSound.h"
+#include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
@@ -14,21 +15,20 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
         return -1;
     }
     for (int i = 0; i < 8; i++) {
-        if (!SoundMgr_IsActive(id | ((i << 27) & 0x78000000))) {
+        if (!SoundMgr_IsActive(id | ((i << 27) & SE_CHANNEL_MASK))) {
             return i;
         }
     }
     return -1;
 }
 
-/* Start a sound effect and set its
- * volume and pan from a world position.
+/* Start a sound effect and set its volume and pan from a world position.
  *
  * The position is moved into camera space with the active camera's 4x4
- * matrix; the distance gives the volume (full up to 400 units, silent at 800)
- * and the camera-space x/z give the pan and the surround (64 = centre), each clamped
- * to 0..127.  SE 0xBF is special-cased; ch > 0 tags the id with a channel.
- */
+ * matrix; the distance gives the volume (full up to 400 units, silent at
+ * 800) and the camera-space x/z give the pan and the surround (64 = centre),
+ * each clamped to 0..127. SE 0xBF is special-cased; ch > 0 tags the id with
+ * a channel. */
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;
 
@@ -40,7 +40,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
         return;
     }
     if (ch > 0) {
-        se |= (ch & 0xF) << 27;
+        se |= SE_CHANNEL(ch);
     }
     SoundMgr_PlaySE(se);
 
@@ -80,7 +80,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
 void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
     if (id != 0 && id != 0xbf) {
         if (channel > 0) {
-            id |= (channel & 0xf) << 27;
+            id |= SE_CHANNEL(channel);
         }
         SoundMgr_SetPos(id, &pos);
     }
@@ -92,7 +92,7 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
             RaceSound_CountDuckLoopBF(0);
         } else {
             if (channel > 0) {
-                id |= (channel & 0xf) << 27;
+                id |= SE_CHANNEL(channel);
             }
             SoundMgr_Stop(id);
         }

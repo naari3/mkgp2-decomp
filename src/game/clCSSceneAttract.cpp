@@ -24,6 +24,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
 #include "game/clstream/ClStream.h"
 #include "game/G2DLoad.h"
@@ -67,11 +68,32 @@ class clACamera;
 #include "game/clCSSceneAttract.h"
 #include "game/clCSSceneCreators.h"
 
+/* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
+ * joins PLAYDEMO and SALES2, so that every name after them is one off). */
+enum AttractKind {
+    ATTRACT_NINTENDO = 0,
+    ATTRACT_NAMCO = 1,
+    ATTRACT_SALES = 2,
+    ATTRACT_EXPLAIN = 3,
+    ATTRACT_RANKING = 4,
+    ATTRACT_TITLE = 5,
+    ATTRACT_TITLE_C = 6,
+    ATTRACT_NAMCAM = 7,
+    ATTRACT_PLAYDEMO = 8,
+    ATTRACT_SALES2 = 9,
+    ATTRACT_NINTENDO_LOGO = 10,
+    ATTRACT_BNG_NAME = 11,
+    ATTRACT_NAMCO_LOGO = 12,
+    ATTRACT_BNG_LOGO = 13,
+    ATTRACT_NAMCAM2 = 14,
+    ATTRACT_KINDS = 15 /* from here on: the end of the loop */
+};
+
 /* One step of the attract loop (g_attractStatusEntries): kind picks the
  * part (the switch in clCSSceneAttract::Update), arg its parameter;
  * showCredits draws the coin/credit banner during the step. */
 struct AttractStep {
-    unsigned int kind;
+    unsigned int kind; /* AttractKind */
     unsigned int arg;
     unsigned char showCredits;
 };
@@ -252,6 +274,19 @@ struct SprEntry {
     float y;
     float w;
     float h;
+};
+
+/* AttractScriptEntry::type. */
+enum AttractScriptType {
+    SCRIPT_SPRITE = 0,       /* draw sales sprite arg and free the others */
+    SCRIPT_EFFECT = 1,       /* spawn effect arg at joint */
+    SCRIPT_BGM = 2,          /* play stream arg */
+    SCRIPT_VOICE = 3,        /* play voice clip arg */
+    SCRIPT_FREE_KARTS = 4,
+    SCRIPT_KART = 5,         /* build the karts of character arg */
+    SCRIPT_FREE_CAMERA = 6,  /* the environment, camera and lights */
+    SCRIPT_COIN = 7,         /* load the coin model */
+    SCRIPT_LOAD_SPRITE = 8   /* sales sprite arg */
 };
 
 /* One step of the attract script, run when the scene index (mode) and its
@@ -485,21 +520,21 @@ static const CourseSprKey kSprKeys5[5] = {
     {440.0f, 142.0f, 240.0f, 2.0f, 2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {460.0f, 142.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {495.0f, 142.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {505.0f, -90.0f, 78.0f, 0.9f, 0.9f, -0.9075712f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {505.0f, -90.0f, 78.0f, 0.9f, 0.9f, MTXDegToRad(-52.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys6[5] = {
     {450.0f, 294.0f, 240.0f, 2.0f, 2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {470.0f, 294.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {495.0f, 294.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {505.0f, 308.0f, -82.0f, 0.9f, 0.9f, -0.36651915f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {505.0f, 308.0f, -82.0f, 0.9f, 0.9f, MTXDegToRad(-21.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys7[5] = {
     {460.0f, 476.0f, 240.0f, 2.0f, 2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {480.0f, 476.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {495.0f, 476.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {505.0f, 702.0f, -1.0f, 0.9f, 0.9f, 1.2740903f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {505.0f, 702.0f, -1.0f, 0.9f, 0.9f, MTXDegToRad(73.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys8[5] = {
@@ -559,17 +594,17 @@ static const CourseSprKey kSprKeys15[5] = {
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys16[5] = {
-    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {899.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {899.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys17[5] = {
-    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f},
-    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {862.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f},
+    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 0.0f},
+    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {862.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 0.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys18[5] = {
@@ -1617,14 +1652,14 @@ inline void clCSPartsNamcam::Update() {
     float y2 = 876.0f - 1120.0f * u;
     if (japanese == 1) {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x72, 0);
-        Draw2D_Sprite(0, x, 95.0f, 0x71, 1);
-        Draw2D_Sprite(0, y1, 288.0f, 0x71, 1);
-        Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x70, 0);
+        Draw2D_Sprite(0, x, 95.0f, 0x71, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, 0x71, DRAW2D_ADD);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70, 0);
     } else {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x9, 0);
-        Draw2D_Sprite(0, x, 95.0f, 0x8, 1);
-        Draw2D_Sprite(0, y1, 288.0f, 0x8, 1);
-        Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x7, 0);
+        Draw2D_Sprite(0, x, 95.0f, 0x8, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, 0x8, DRAW2D_ADD);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7, 0);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO, 0);
     if (noCam) {
@@ -1694,12 +1729,12 @@ inline void clCSPartsExplain::Draw() {
         stage->RenderJObjTree(7);
         for (int j = 0; j < 2; j++) {
             if (jobjs[j] != 0) {
-                HSD_JObjClearFlagsAll(jobjs[j], 0x10);
+                HSD_JObjClearFlagsAll(jobjs[j], JOBJ_HIDDEN);
                 objs[j]->effect->DispatchEffectRenderByState();
                 HSD_JObjDispAll(jobjs[j], 0, 7, 0);
                 objs[j]->effect->EndRenderOverride();
                 objs[j]->effect->SubmitRender();
-                HSD_JObjSetFlagsAll(jobjs[j], 0x10);
+                HSD_JObjSetFlagsAll(jobjs[j], JOBJ_HIDDEN);
             }
         }
         scene->RenderJObjTree(7);
@@ -2311,33 +2346,33 @@ inline void clCSPartsRanking::Update() {
     switch (cup) {
     case 1:
         sx = 244.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 2:
         sx = 244.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 3:
         sx = 276.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 4:
         sx = 256.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 5:
         sx = 260.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 6:
         sx = 296.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     }
     Draw2D_Sprite(0, 256.0f, 240.0f, idL, 0);
@@ -2349,13 +2384,13 @@ inline void clCSPartsRanking::Update() {
     } else {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
     }
-    Draw2D_Sprite(0, 320.0f + slideL, 137.0f, 0x76A, 0);
+    Draw2D_Sprite(0, 320.0f + slideL, 137.0f, RES_TITLE_LINE, 0);
     Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + RES_SEL4_COURSE_NAME_0, 0);
     Draw2D_Sprite(0, slideL + sx, 127.0f, RES_SEL4_RANK_1ST, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 157.0f, RES_SEL4_NORMAL, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 214.0f, RES_SEL4_REVERSE, 0);
-    Draw2D_Sprite(0, 320.0f + slideL, 317.0f, 0x76A, 0);
-    Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + 0x751, 0);
+    Draw2D_Sprite(0, 320.0f + slideL, 317.0f, RES_TITLE_LINE, 0);
+    Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + RES_COURSE_LOGO_0, 0);
     Draw2D_Sprite(0, slideL + sx, 307.0f, RES_SEL4_RANK_1ST, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 337.0f, RES_SEL4_NORMAL, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 394.0f, RES_SEL4_REVERSE, 0);
@@ -2486,12 +2521,12 @@ inline void clCSPartsSales::Draw() {
         stage->RenderJObjTree(7);
         for (int j = 0; j < 6; j++) {
             if (jobjs[j] != 0) {
-                HSD_JObjClearFlagsAll(jobjs[j], 0x10);
+                HSD_JObjClearFlagsAll(jobjs[j], JOBJ_HIDDEN);
                 effects[j]->DispatchEffectRenderByState();
                 HSD_JObjDispAll(jobjs[j], 0, 7, 0);
                 effects[j]->EndRenderOverride();
                 effects[j]->SubmitRender();
-                HSD_JObjSetFlagsAll(jobjs[j], 0x10);
+                HSD_JObjSetFlagsAll(jobjs[j], JOBJ_HIDDEN);
             }
         }
         scene->RenderJObjTree(7);
@@ -2727,10 +2762,10 @@ inline void clCSPartsSales::Update() {
         }
         arr->SetPos(280.0f, 16.0f);
         arr->SetScale(1.0f, 1.0f);
-        TextRenderer_Draw(TextRenderer_GetInstance(), arr, 0);
+        TextRenderer::GetInstance()->Draw(arr, 0);
         arr[1].SetPos(280.0f, 32.0f);
         arr[1].SetScale(1.0f, 1.0f);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &arr[1], 0);
+        TextRenderer::GetInstance()->Draw(&arr[1], 0);
     }
     {
         Vec eye;
@@ -2908,7 +2943,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         this->mode = mode;
     }
     scriptIdx = 0;
-    this->cardOn = card;
+    cardOn = card;
     cardSlot = -1;
     env = 0;
     camera = 0;
@@ -2976,10 +3011,10 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     FileLoader_Open(g_effectModelTable[ToonSmokeS].archive);
     for (i = 0; i < scriptCount; i++) {
         AttractScriptEntry *e = &script[i];
-        int type = e->type;
-        if (type == 4 || (unsigned int)(type - 5) <= 2 || type == 8) {
+        if (e->type == SCRIPT_FREE_KARTS || e->type == SCRIPT_KART || e->type == SCRIPT_FREE_CAMERA ||
+            e->type == SCRIPT_COIN || e->type == SCRIPT_LOAD_SPRITE) {
             if (e->scene < this->mode) {
-                ApplyScriptPart(type, e->arg);
+                ApplyScriptPart(e->type, e->arg);
             }
         }
     }
@@ -3082,7 +3117,7 @@ void clCSPartsSales2::Update() {
             break;
         }
         switch (script[scriptIdx].type) {
-        case 0: {
+        case SCRIPT_SPRITE: {
             int j;
             int idx = script[scriptIdx].arg;
             for (j = 0; j < 48; j++) {
@@ -3103,7 +3138,7 @@ void clCSPartsSales2::Update() {
             }
             break;
         }
-        case 1: {
+        case SCRIPT_EFFECT: {
             DrawEffect *eff = DrawEffect_SpawnByType(script[scriptIdx].arg);
             if (eff != 0) {
                 Vec pos = { 0.0f, 0.0f, 0.0f };
@@ -3119,7 +3154,7 @@ void clCSPartsSales2::Update() {
             }
             break;
         }
-        case 2:
+        case SCRIPT_BGM:
             if (cardOn) {
                 if (cardSlot != -1) {
                     if (clStream_IsPlaying(cardSlot)) {
@@ -3133,7 +3168,7 @@ void clCSPartsSales2::Update() {
                 }
             }
             break;
-        case 3:
+        case SCRIPT_VOICE:
             if (cardOn) {
                 if (stream != -1) {
                     ClStream_Stop(stream);
@@ -3145,11 +3180,11 @@ void clCSPartsSales2::Update() {
                 }
             }
             break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case SCRIPT_FREE_KARTS:
+        case SCRIPT_KART:
+        case SCRIPT_FREE_CAMERA:
+        case SCRIPT_COIN:
+        case SCRIPT_LOAD_SPRITE:
             ApplyScriptPart(script[scriptIdx].type, script[scriptIdx].arg);
             break;
         }
@@ -3181,7 +3216,7 @@ void clCSPartsSales2::Update() {
                     Mtx44_GetTranslation_RowMajor(&to, mtx[i]);
                     float yaw1 = Mtx_GetYawOfPosZ(mtx[i]);
                     float dist = Vec3_Distance(&from, &to);
-                    drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
+                    drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / DEG_TO_RAD(1.0f) / 90.0f, dist);
                     int col = 0;
                     if (timer < g_salesPages[mode].tintUntil) {
                         col = 0x20;
@@ -3237,7 +3272,7 @@ void clCSPartsSales2::Update() {
             if (t >= 0 && t <= 40) {
                 rot = 0.6283184f * (float)t;
             } else if (t >= 40 && t <= 58) {
-                rot = 0.34906578f * ((float)t - 40.0f);
+                rot = DEG_TO_RAD(20.0f) * ((float)t - 40.0f);
             }
             x = 320.0f;
             if (t >= 0 && t <= 20) {
@@ -3388,46 +3423,46 @@ void clCSPartsSales2::Release() {
     delete this;
 }
 clCSPartsSales2::~clCSPartsSales2() {
-    if (this->coin != 0) {
-        delete this->coin;
+    if (coin != 0) {
+        delete coin;
     }
     PreviewModel_FreeLists();
-    if (this->cardOn && this->cardSlot != -1 && clStream_IsPlaying(this->cardSlot)) {
-        clStream_stop(this->cardSlot);
+    if (cardOn && cardSlot != -1 && clStream_IsPlaying(cardSlot)) {
+        clStream_stop(cardSlot);
     }
-    if (this->env != 0) {
-        delete this->env;
+    if (env != 0) {
+        delete env;
     }
     g_raceCamera = 0;
     Frame_SetHook(0, 0);
-    if (this->camera != 0) {
-        delete this->camera;
+    if (camera != 0) {
+        delete camera;
     }
-    if (this->lights != 0) {
-        HsdRef_Unref(this->lights);
+    if (lights != 0) {
+        HsdRef_Unref(lights);
     }
     for (int i = 0; i < 21; i++) {
-        if (this->objs[i] != 0) {
-            delete this->objs[i];
+        if (objs[i] != 0) {
+            delete objs[i];
         }
-        if (this->lists[i] != 0) {
-            delete this->lists[i];
+        if (lists[i] != 0) {
+            delete lists[i];
         }
-        if (this->models[i] != 0) {
-            delete this->models[i];
+        if (models[i] != 0) {
+            delete models[i];
         }
     }
     for (int i = 0; i < 11; i++) {
-        if (this->drivers[i] != 0) {
-            delete this->drivers[i];
+        if (drivers[i] != 0) {
+            delete drivers[i];
         }
-        if (this->effects[i] != 0) {
-            delete this->effects[i];
+        if (effects[i] != 0) {
+            delete effects[i];
         }
     }
     for (int i = 0; i < 48; i++) {
-        if (this->sprites[i] != 0) {
-            delete this->sprites[i];
+        if (sprites[i] != 0) {
+            delete sprites[i];
         }
     }
     SetCourseScene3D(0);
@@ -3443,12 +3478,10 @@ clCSPartsSales2::~clCSPartsSales2() {
 unsigned char clCSPartsSales2::IsDone() {
     return done;
 }
-/* Loads or frees what a script entry of type 4..8 names: 4 frees the karts,
- * 5 builds the karts of character arg, 6 frees the environment, camera and
- * lights, 7 loads the coin model, 8 loads sales sprite arg. */
+/* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above names. */
 void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     switch (part) {
-    case 4:
+    case SCRIPT_FREE_KARTS:
         for (int i = 0; i < 11; i++) {
             if (drivers[i] != 0) {
                 delete drivers[i];
@@ -3463,7 +3496,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
             g_playerRenderObj = 0;
         }
         break;
-    case 5: {
+    case SCRIPT_KART: {
         const RaceKartDescR *k = g_salesKarts;
         for (int i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
@@ -3480,7 +3513,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         }
         break;
     }
-    case 6:
+    case SCRIPT_FREE_CAMERA:
         if (env != 0) {
             delete env;
         }
@@ -3496,12 +3529,12 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         camera = 0;
         lights = 0;
         break;
-    case 7:
+    case SCRIPT_COIN:
         coin = new clCSModel("mario_coin.dat", 0);
         coin->SetScreenScale(0.0f, 1.0f);
         coin->SetAlpha(0.0f);
         break;
-    case 8:
+    case SCRIPT_LOAD_SPRITE:
         if (sprites[arg] == 0) {
             if (g_salesSpriteIds[arg] != -1) {
                 sprites[arg] = new Sprite(g_salesSpriteIds[arg], 1, 0);
@@ -3529,18 +3562,18 @@ void clCSPartsSales2::LoadModeModel(int mode) {
             models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), JOBJ_HIDDEN);
         }
     }
 }
@@ -3590,7 +3623,7 @@ void clCSPartsRogo2::Update() {
     timer++;
     switch (state) {
     case 0:
-        alpha += 0.016666668f;
+        alpha += 1.0f / 60.0f;
         if (1.0f < alpha) {
             alpha = 1.0f;
         }
@@ -3599,7 +3632,7 @@ void clCSPartsRogo2::Update() {
         break;
     case 2:
         if (timer > 180) {
-            alpha -= 0.016666668f;
+            alpha -= 1.0f / 60.0f;
             if (alpha < 0.0f) {
                 alpha = 0.0f;
             }
@@ -3619,13 +3652,13 @@ void clCSPartsRogo2::Draw() {
         text[0].SetScale(1.0f, 1.0f);
         unsigned int col = 0xFFFFFF00 | ((int)(255.0f * a) & 0xFF);
         text[0].color = col;
-        void *r = TextRenderer_GetInstance();
-        TextRenderer_Draw(r, &text[0], 0);
+        TextRenderer *r = TextRenderer::GetInstance();
+        r->Draw(&text[0], 0);
         text[1].SetPos(153.0f, 442.0f);
         text[1].SetScale(1.0f, 1.0f);
         text[1].color = col;
-        r = TextRenderer_GetInstance();
-        TextRenderer_Draw(r, &text[1], 0);
+        r = TextRenderer::GetInstance();
+        r->Draw(&text[1], 0);
     }
     SpriteHandle_DrawSingleLayer(0);
 }
@@ -3803,18 +3836,18 @@ extern const char *g_attractKindNames[15] = {
 };
 
 extern const AttractStep g_attractStatusEntries[12] = {
-    {11, 0, 0},
-    {10, 0, 0},
-    {13, 0, 0},
-    {12, 0, 0},
-    {9, 0, 1},
-    {5, 180, 1},
-    {3, 0, 1},
-    {5, 180, 1},
-    {8, 0, 1},
-    {14, 0, 1},
-    {6, 600, 1},
-    {16, 0, 0},
+    {ATTRACT_BNG_NAME, 0, 0},
+    {ATTRACT_NINTENDO_LOGO, 0, 0},
+    {ATTRACT_BNG_LOGO, 0, 0},
+    {ATTRACT_NAMCO_LOGO, 0, 0},
+    {ATTRACT_SALES2, 0, 1},
+    {ATTRACT_TITLE, 180, 1},
+    {ATTRACT_EXPLAIN, 0, 1},
+    {ATTRACT_TITLE, 180, 1},
+    {ATTRACT_PLAYDEMO, 0, 1},
+    {ATTRACT_NAMCAM2, 0, 1},
+    {ATTRACT_TITLE_C, 600, 1},
+    {ATTRACT_KINDS + 1, 0, 0},
 };
 
 extern "C" clSceneInterface *clCSSceneAttract_Create(void) {
@@ -3842,7 +3875,7 @@ clCSSceneAttract::clCSSceneAttract() {
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
     unused38 = 0;
-    if (g_backupData.options.region == 2) {
+    if (g_backupData.options.region == REGION_ENG) {
         rumble = 0;
     } else {
         rumble = 1;
@@ -3936,10 +3969,10 @@ void clCSSceneAttract::Update() {
     if (coinsNeeded != prev) {
         creditChanged = 1;
         const AttractStep *e = g_attractStatusEntries;
-        if (e[index].kind != 6) {
+        if (e[index].kind != ATTRACT_TITLE_C) {
             int i = 0;
             while (1) {
-                if (e->kind >= 15) {
+                if (e->kind >= ATTRACT_KINDS) {
                     break;
                 }
                 if (e->kind == 6) {
@@ -3966,13 +3999,13 @@ void clCSSceneAttract::Update() {
         }
         do {
             index++;
-            if (g_attractStatusEntries[index].kind == 13) {
+            if (g_attractStatusEntries[index].kind == ATTRACT_BNG_LOGO) {
                 if (g_attractKind13Seen == 1) {
                     index++;
                 }
                 g_attractKind13Seen = 1;
             }
-            if (g_attractStatusEntries[index].kind >= 15) {
+            if (g_attractStatusEntries[index].kind >= ATTRACT_KINDS) {
                 index = 1;
                 firstLoop = 0;
                 clRankLog *db = teSingleton<clRankLog>::GetInstance();
@@ -3980,13 +4013,13 @@ void clCSSceneAttract::Update() {
                     db->OnAttract();
                 }
             }
-        } while (g_attractStatusEntries[index].kind == 6);
+        } while (g_attractStatusEntries[index].kind == ATTRACT_TITLE_C);
     }
     if (scene == 0) {
         const AttractStep *table = g_attractStatusEntries;
         kind = table[index].kind;
         switch (kind) {
-        case 0:
+        case ATTRACT_NINTENDO:
             loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
@@ -3995,22 +4028,22 @@ void clCSSceneAttract::Update() {
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNintendo;
             break;
-        case 1:
+        case ATTRACT_NAMCO:
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNamco;
             break;
-        case 2:
+        case ATTRACT_SALES:
             if (firstLoop) {
                 scene = clCSPartsSales_Create(0);
             } else {
                 scene = clCSPartsSales_Create(1);
             }
             break;
-        case 3:
+        case ATTRACT_EXPLAIN:
             scene = clCSPartsExplain_Create();
             break;
-        case 4:
+        case ATTRACT_RANKING:
             if (table[index].arg == 1 && course != 0 && course != 3) {
                 if (course > 3) {
                     course = 0;
@@ -4024,7 +4057,7 @@ void clCSSceneAttract::Update() {
                 course = 0;
             }
             break;
-        case 5: {
+        case ATTRACT_TITLE: {
             int arg = table[index].arg;
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
@@ -4032,25 +4065,25 @@ void clCSSceneAttract::Update() {
             Draw();
             break;
         }
-        case 6: {
+        case ATTRACT_TITLE_C: {
             int arg = table[index].arg;
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsTitle(arg, 0);
             break;
         }
-        case 7:
+        case ATTRACT_NAMCAM:
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNamcam;
             break;
-        case 8:
+        case ATTRACT_PLAYDEMO:
             scene = (clTaskInterface *)clCSPartsPlayDemo_Create(demoIndex);
             if (++demoIndex >= 4) {
                 demoIndex = 0;
             }
             break;
-        case 9:
+        case ATTRACT_SALES2:
             if (firstLoop) {
                 Frame_PostDrawOverlay();
                 Frame_UpdatePerFrameState();
@@ -4061,7 +4094,7 @@ void clCSSceneAttract::Update() {
                 scene = new clCSPartsSales2(1, -1);
             }
             break;
-        case 10:
+        case ATTRACT_NINTENDO_LOGO:
             loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
@@ -4073,16 +4106,16 @@ void clCSSceneAttract::Update() {
             }
             rogoShown = 1;
             break;
-        case 11:
+        case ATTRACT_BNG_NAME:
             scene = new clCSPartsRogo2(1, 0);
             break;
-        case 12:
+        case ATTRACT_NAMCO_LOGO:
             scene = new clCSPartsRogo2(2, 2);
             break;
-        case 13:
+        case ATTRACT_BNG_LOGO:
             scene = new clCSPartsRogo2(3, 1);
             break;
-        case 14:
+        case ATTRACT_NAMCAM2:
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNamcam2;
@@ -4125,7 +4158,7 @@ void clCSSceneAttract::Draw() {
             bannerPhase = 0;
         }
         SpriteHandle_DrawSingleLayer(6);
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 inline clCSPartsSales::clCSPartsSales(int noBgm)
@@ -4187,7 +4220,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     confetti = new ConfettiField;
     confetti->spawnInterval = 3;
     confetti->size = 0.22f;
-    confetti->spinSpeed = 0.05235988f;
+    confetti->spinSpeed = MTXDegToRad(3.0f);
     confetti->swaySpeed = 0.05f;
     confetti->fallSpeed = 0.15f;
     pair = new VObjPair;
@@ -4426,7 +4459,7 @@ unsigned char clCSSceneAttract::UpdatePage() {
 
 void clCSSceneAttract::DrawPage() {
     scene->Draw();
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 /* The scenes' fade length in frames; clCSScenePlayDemo reads it too.

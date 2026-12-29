@@ -12,6 +12,7 @@ struct clNormal3D;
 #include "game/types/clModelMgr.h"
 #include "game/types/clRom.h"
 #include "game/types/CollisionFile.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/ShadowCaster.h"
 #include "game/types/ZoneVisibility.h"
 #include "game/types/SwitchList.h"
@@ -34,7 +35,7 @@ extern "C" {
 
 struct clMapAnimManager;
 
-/* The course's object and zone tables (CourseEnvironment.cpp). */
+/* The course's object and zone tables. */
 /* ZoneObject::kind. */
 enum ZoneObjectKind {
     ZONEOBJ_END = -1,
@@ -134,6 +135,8 @@ static ZoneObject g_zoneObjects_YIA_boo[] = {
     { ZONEOBJ_JOINT, -1, -1, 0, "YI_land_boo_in_joint" },
     { ZONEOBJ_MODEL, -1, -1, "YIA_boo.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 },
+    /* Not reached: the walk stops at the END above, and no zone points
+     * at these rows. */
     { ZONEOBJ_MODEL, -1, -1, "YIA_world_s.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_MODEL, -1, -1, "YIA_train_s.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_JOINT, -1, -1, 0, "YI_land_cake_out_joint" },
@@ -192,7 +195,8 @@ static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_b_2[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
-/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and CourseZone tables */
+/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
+ * CourseZone tables */
 static ZoneObject g_zoneObjects_YIA_balloon_to_booB_c[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_MODEL, -1, -1, "YIA_circus_b.dat", "YI_land_YIA_anime_joint" },
@@ -393,7 +397,8 @@ static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_4[] = {
     { ZONEOBJ_MODEL, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
-/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and CourseZone tables */
+/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
+ * CourseZone tables */
 static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a[] = {
     { ZONEOBJ_MODEL, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { ZONEOBJ_MODEL, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
@@ -481,8 +486,9 @@ enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 
 #include "game/types/teSingleton.h"
 
-/* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance). Nothing here reads it; see
- * YamanaScene_Create.cpp for why its slot is this unit's. */
+/* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance).
+ * Nothing here reads it; see YamanaScene_Create.cpp for why its slot is this
+ * unit's. */
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
@@ -498,71 +504,71 @@ CourseEnvironment::CourseEnvironment() {
 CourseEnvironment::~CourseEnvironment() {
     Occluder_FreeAll();
     for (int i = 0; i < COURSE_MODELS; ++i) {
-        if (this->renderers[i]) {
-            delete this->renderers[i];
+        if (renderers[i]) {
+            delete renderers[i];
         }
-        this->renderers[i] = 0;
+        renderers[i] = 0;
     }
-    if (this->secondaryRenderer) {
-        delete this->secondaryRenderer;
+    if (secondaryRenderer) {
+        delete secondaryRenderer;
     }
-    this->secondaryRenderer = 0;
-    if (this->zoneVisibility) {
-        delete this->zoneVisibility;
+    secondaryRenderer = 0;
+    if (zoneVisibility) {
+        delete zoneVisibility;
     }
-    this->zoneVisibility = 0;
-    if (this->effects) {
-        delete this->effects;
+    zoneVisibility = 0;
+    if (effects) {
+        delete effects;
     }
-    this->effects = 0;
+    effects = 0;
     ProcessSystemTick(0);
-    if (this->subsystem) {
-        delete this->subsystem;
+    if (subsystem) {
+        delete subsystem;
     }
-    this->subsystem = 0;
-    if (this->objectManager) {
-        delete this->objectManager;
+    subsystem = 0;
+    if (objectManager) {
+        delete objectManager;
     }
-    this->objectManager = 0;
+    objectManager = 0;
     ProcessSystemTick(0);
-    if (this->zoneManager) {
-        delete this->zoneManager;
+    if (zoneManager) {
+        delete zoneManager;
     }
-    this->zoneManager = 0;
+    zoneManager = 0;
     for (int j = 0; j < COURSE_MODELS; ++j) {
-        if (this->models[j]) {
-            delete this->models[j];
+        if (models[j]) {
+            delete models[j];
         }
-        this->models[j] = 0;
+        models[j] = 0;
     }
-    if (this->secondaryModel) {
-        delete this->secondaryModel;
+    if (secondaryModel) {
+        delete secondaryModel;
     }
-    this->secondaryModel = 0;
-    delete this->collision;
-    this->collision = 0;
+    secondaryModel = 0;
+    delete collision;
+    collision = 0;
     ProcessSystemTick(0);
-    if (this->objects) {
-        for (int k = 0; this->objects[k].filename; ++k) {
-            if (this->objects[k].model) {
-                delete this->objects[k].model;
+    if (objects) {
+        for (int k = 0; objects[k].filename; ++k) {
+            if (objects[k].model) {
+                delete objects[k].model;
             }
-            this->objects[k].model = 0;
+            objects[k].model = 0;
         }
     }
     ProcessSystemTick(0);
-    SceneLights_RemoveByOwner(this->lightsOwner);
-    delete this->archive;
-    this->archive = 0;
+    SceneLights_RemoveByOwner(lightsOwner);
+    delete archive;
+    archive = 0;
     teSingleton<clPlaneHitManager>::DeleteInstance();
     WarpDashMgr_Cleanup();
     ShadowAreaMgr_Destroy();
     ProcessSystemTick(0);
     for (int l = 0; l < COURSE_ZONE_SLOTS; ++l) {
-        if (this->slots[l].model) {
-            delete this->slots[l].model;
+        if (slots[l].model) {
+            delete slots[l].model;
         }
-        this->slots[l].model = 0;
+        slots[l].model = 0;
     }
     ProcessSystemTick(0);
 }
@@ -789,11 +795,11 @@ int CourseEnvironment::Load(int course) {
     ProcessSystemTick(0);
     if (models[0]) {
         if (shareRoadJoint) {
-            models[0]->SetFlags(0x4000000, shareRoadJoint);
+            models[0]->SetFlags(RENDER_SHADOW, shareRoadJoint);
         }
         if (!g_longRoundFlag) {
             if (shortRoadJoint) {
-                models[0]->SetFlags(0x4000000, shortRoadJoint);
+                models[0]->SetFlags(RENDER_SHADOW, shortRoadJoint);
             }
             ShowJoint(shortBranchJoint);
             ShowJoint(shortRoadJoint);
@@ -820,7 +826,7 @@ int CourseEnvironment::Load(int course) {
             }
         } else {
             if (longRoadJoint) {
-                models[0]->SetFlags(0x4000000, longRoadJoint);
+                models[0]->SetFlags(RENDER_SHADOW, longRoadJoint);
             }
             ShowJoint(longBranchJoint);
             ShowJoint(longRoadJoint);
@@ -910,7 +916,9 @@ void CourseEnvironment::UpdateAndCullZones_Timed() {
     UpdateAndCullZones();
 }
 
-/* The byte result keeps the same conditional islands as the inline geometry test. */
+/* 1 when (x, z) is on the inner side of the edge a..b of a zone quad. The
+ * byte result keeps the same conditional islands as the inline geometry
+ * test. */
 static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
     if ((bx - ax) * (z - az) - (bz - az) * (x - ax) > 0.0f) {
         return 0;
@@ -918,6 +926,7 @@ static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x,
     return 1;
 }
 
+/* The same test for the quad's closing edge. */
 static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
@@ -1091,11 +1100,10 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
 }
 
 /* Renders a joint chain: every joint whose depth from the camera (the
- * environment's view and eye) is in
- * [lo, hi], then its first child. The compiler expands the function into
- * itself four levels deep; the accessor has to return the matrix as a
- * `float (*)[4]` (as jobj.h does) and hold no cast, or the register numbers
- * of the outermost level change. */
+ * environment's view and eye) is in [lo, hi], then its first child. The
+ * compiler expands the function into itself four levels deep; the accessor
+ * has to return the matrix as a `float (*)[4]` (as jobj.h does) and hold no
+ * cast, or the register numbers of the outermost level change. */
 void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);

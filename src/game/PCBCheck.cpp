@@ -1,5 +1,4 @@
-/*
- * The link between the cabinets, 0x8008299C..0x80086A0C: this cabinet's state
+/* The link between the cabinets, 0x8008299C..0x80086A0C: this cabinet's state
  * is broadcast to the other three, theirs is received, the host computes what
  * all must agree on (class, course, items, start order), and the race runs
  * from a ring of input entries. Also the boot-time link check, the debug
@@ -14,10 +13,11 @@
  *   6 CardRow           a packed player card
  *
  * The functions are written last address first (-inline deferred,auto):
- * PCBComm_Init, PCBComm_ComputeSyncState and PcbSync_CountJoinedPcbsAdvancedKarts
- * hold expanded calls of functions with a higher address. Functions marked
- * "no symbol" are expanded everywhere; their names are guesses.
- */
+ * PCBComm_Init, PCBComm_ComputeSyncState and
+ * PcbSync_CountJoinedPcbsAdvancedKarts hold expanded calls of functions with
+ * a higher address. Functions marked "no symbol" are expanded everywhere;
+ * their names are guesses. */
+#include "game/InputButtons.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/types/CourseSelectEntry.h"
@@ -340,7 +340,7 @@ int DrawLinkErrorOverlay(void)
         tex.SetTexture("Please call an attendant.");
         tex.SetPos(102.0f, 210.0f);
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
+    TextRenderer::GetInstance()->Draw(&tex, 0);
     tex.SetPos(178.0f, 242.0f);
     if (isEnglishVersion() == 0) {
         tex.SetTexture("通信エラーが発生しました");
@@ -348,7 +348,7 @@ int DrawLinkErrorOverlay(void)
         tex.SetTexture("   Link error occurred.");
         tex.SetPos(128.0f, 242.0f);
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
+    TextRenderer::GetInstance()->Draw(&tex, 0);
     SpriteHandle_DrawSingleLayer(0);
     return 1;
 }
@@ -953,7 +953,7 @@ int PCBComm_UpdateSyncPhase1(void)
     }
     unsigned char idle = 1;
     if (roleCount > 0) {
-        g_pcbSyncPhaseTimers[0] -= 0.016666668f;
+        g_pcbSyncPhaseTimers[0] -= 1.0f / 60.0f;
         if (truncate) g_pcbSyncPhaseTimers[0] = (int)g_pcbSyncPhaseTimers[0];
         if (reset) g_pcbSyncPhaseTimers[0] = 15.0f;
         for (int i = 0; i < 4; ++i) {
@@ -1010,7 +1010,7 @@ int PCBComm_UpdateSyncPhase5(void)
     }
     unsigned char idle = 1;
     if (roleCount > 0) {
-        g_pcbSyncPhaseTimers[1] -= 0.016666668f;
+        g_pcbSyncPhaseTimers[1] -= 1.0f / 60.0f;
         if (truncate) g_pcbSyncPhaseTimers[1] = (int)g_pcbSyncPhaseTimers[1];
         if (reset) g_pcbSyncPhaseTimers[1] = 20.0f;
         for (int i = 0; i < LINK_PCBS; ++i) {
@@ -1455,7 +1455,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->steering = QuantizeInput(input->GetSteering());
     slot->accelerator = QuantizeInput(input->GetAccelerator());
     slot->brake = QuantizeInput(input->GetBrake());
-    slot->buttons = input->GetPressed(0xE7FF);
+    slot->buttons = input->GetPressed(INPUT_ANY);
     unsigned char count = 0;
     int read = g_ringReadIdx;
     int write = g_ringWriteIdx;

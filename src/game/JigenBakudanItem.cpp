@@ -1,8 +1,10 @@
 /* 0x800E69E8..0x800E8818: the two time bombs and the two viruses (steering
  * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
  * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemSpriteAnim.h"
+#include "game/types/SpriteSlot.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTimer.h"
@@ -62,7 +64,7 @@ static void EaseToKindScale(ItemObject *item)
     }
 }
 
-/* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
+/* This unit's .rodata, 0x8032EAB0..0x8032EEAC. */
 extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
 {
     unsigned int ones, tens;
@@ -78,7 +80,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
         case ITEM_HANDLE_KIN: item->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS); break;
         case ITEM_MEMAI_KIN: item->sprite.Init(ITEMMODEL_IT_D_03_MEMAI_VIRUS); break;
         }
-        item->sprite.flags = 4;
+        item->sprite.flags = SPRITE_OWN_ANIM;
         switch (item->kind) {
         case ITEM_JIGEN_BAKUDAN_SMALL:
         case ITEM_JIGEN_BAKUDAN_BIG:
@@ -87,7 +89,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 if (context->children[i]) {
                     context->children[i]->sprite.Init(ITEMMODEL_IT_D_00_TIME_BOMB_S_TIME);
                     context->children[i]->sprite.SetMatrixSourceEnabled(1);
-                    context->children[i]->sprite.flags = 4;
+                    context->children[i]->sprite.flags = SPRITE_OWN_ANIM;
                 }
             }
             break;
@@ -96,7 +98,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
             if (context->children[0]) {
                 context->children[0]->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS_HANDOLE);
                 context->children[0]->sprite.SetMatrixSourceEnabled(1);
-                context->children[0]->sprite.flags = 4;
+                context->children[0]->sprite.flags = SPRITE_OWN_ANIM;
             }
             break;
         case ITEM_MEMAI_KIN:
@@ -171,7 +173,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                     else JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "item_left_time_joint");
                 }
                 Matrix4_Identity(rotationMatrix);
-                Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix, rotationMatrix);
+                Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rotationMatrix, rotationMatrix);
                 Matrix4_Multiply(jointMatrix, rotationMatrix, jointMatrix);
                 Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix);
                 unsigned int digit = ones;
@@ -264,16 +266,16 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         case ITEM_STEP_RUN:
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL:
-                Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
                 break;
             case ITEM_JIGEN_BAKUDAN_BIG:
-                Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
                 break;
             case ITEM_HANDLE_KIN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, item, 1);
                 break;
             case ITEM_MEMAI_KIN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, item, 1);
                 break;
             }
             if (context->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
@@ -406,7 +408,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             context->timers[1] = 10;
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
                 context->effect = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
-            SoundMgr_PlaySE_Positional(0x98, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position, 0);
             ++item->subStep;
             item->mode = 0;
         }
@@ -417,8 +419,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             case ITEM_HANDLE_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             case ITEM_MEMAI_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             }
-            if (item->sprite.anim == 1) context->u14.t += 0.016666668f;
-            else context->u14.t += 0.033333335f;
+            if (item->sprite.anim == 1) context->u14.t += 1.0f / 60.0f;
+            else context->u14.t += 1.0f / 30.0f;
             if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
             Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
@@ -434,10 +436,10 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 switch (item->kind) {
                 case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
                 case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
-                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
-                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
                 }
-                item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, 0.087266445f);
+                item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, DEG_TO_RAD(5.0f));
             } else {
                 float yaw = Vec3_HorizontalYawTo(&item->position, &targetPosition);
                 yaw = progress * yaw;
@@ -509,7 +511,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     } else {
                         Item_StartSpriteAnim(item, 4);
                     }
-                    SoundMgr_PlaySE_Positional(0x98, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TIME_BOMB_SET, item->position, 0);
                 }
                 if (item->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(item, 2);
@@ -582,17 +584,17 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         Mtx44_GetTranslation_RowMajor(&currentTranslation, context->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
     }
-    item->rotation.x = Angle_Wrap(-0.052359864f + item->rotation.x);
+    item->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + item->rotation.x);
     switch (item->mode) {
-    case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x); break;
-    case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - 0.052359864f); break;
+    case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x); break;
+    case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(3.0f)); break;
     case ITEM_REACT_TIMEOUT: default: break;
     }
     EaseToKindScale(item);
 }
 
 /* Goes off where it is and is gone: the small bomb explodes in place, the
- * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (sound 0x87), or
+ * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (SE_ITEM_BURST), or
  * when aliased explodes like the small bomb and hits its kart. */
 void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {
@@ -620,9 +622,9 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                     Vec3_Copy(&effect->pos, &item->position);
                     Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&effect->vel, &effect->vel,
-                        0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+                        DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
                     Vec2_RotateY(&effect->vel, &effect->vel,
-                        0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                        DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                     effect->work.flags[0] = 1;
                     effect->work.flags[1] = 1;
                     effect->work.flags[2] = 1;
@@ -649,7 +651,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: it stays beside that kart, spinning, and fades out
@@ -664,7 +666,7 @@ static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context
     case ITEM_STEP_RUN: break;
     }
     item->EaseScale(1.0f);
-    if (item->OrbitAnchorKart(&context->anchor, context->timers[0], 0.26179934f, 0.26179934f)) {
+    if (item->OrbitAnchorKart(&context->anchor, context->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(item);
         return;
     }

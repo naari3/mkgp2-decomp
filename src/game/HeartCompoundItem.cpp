@@ -1,13 +1,8 @@
-/*
- * HeartCompoundItem @ 0x800F2620..0x800F2D60.
- *
- * Held "heart" compound item. Update drives a three-state machine
- * (spawn / active / release); while active it alternates between the carry
- * phase (item orbits above the holder's kart) and the release phase (glow
- * effects on every other kart holding an item, then the item drifts away).
- * `sub` is the item's common work area.
- */
-
+/* 0x800F2620..0x800F2D60: the heart (ITEM_HEART, it_m_05_heart.dat). It
+ * bobs above the holder's hand until used; used, it sends six hearts around
+ * every other kart that holds an item, takes those items 20 frames later
+ * and rises away. */
+#include "game/DegToRad.h"
 #include "game/types/DrawEffect.h"
 #include "game/JointByName.h"
 #include "game/Item.h"
@@ -35,12 +30,12 @@
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
-Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
+Vec g_heartCarryRot = { 0.0f, DEG_TO_RAD(165.0f), 0.0f };
 /* The unit's initialised small data (.sdata 0x806CF3C8..0x806CF3E0). */
 int g_heartCompoundModelIndex = ITEMMODEL_IT_M_05_HEART;
 float g_heartCarryScale = 0.5f;
-float g_heartCarryPhaseStep = 0.043633223f;
-float g_heartCarryRollAmp = 0.17453289f;
+float g_heartCarryPhaseStep = DEG_TO_RAD(2.5f);
+float g_heartCarryRollAmp = DEG_TO_RAD(10.0f);
 float g_heartCarryBobAmp = 1.0f;
 
 /* Defined below. */
@@ -56,7 +51,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_heartCompoundModelIndex);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
         Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
@@ -153,7 +148,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* The sub steps of the used heart compound (0 is ITEM_STEP_SETUP). */
+/* The sub steps of the used heart (0 is ITEM_STEP_SETUP). */
 enum HeartCompoundSubStep {
     HEART_CIRCLE = 1, /* the hearts circle the other karts for 20 frames */
     HEART_TAKEN = 2   /* their items are gone */
@@ -183,7 +178,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
                 if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
                     for (int j = 0; j < 6; j++) {
                         DrawEffect *eff = DrawEffect_SpawnDirect(Effect_Heart_Update);
-                        eff->work.turn.yaw = 1.0471973f * j;
+                        eff->work.turn.yaw = DEG_TO_RAD(60.0f) * j;
                         eff->work.timers[0] = 0x28;
                         eff->work.driver = kart;
                     }
@@ -215,7 +210,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += 0.08f;
     }
     sub->u14.height += self->velocity.y;
-    sub->u18.angle += 0.69813156f;
+    sub->u18.angle += DEG_TO_RAD(40.0f);
     if (sub->timers[1] == 0) {
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);

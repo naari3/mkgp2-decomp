@@ -9,6 +9,7 @@
 #include "game/DemoKartScene.h"
 #include "game/InputButtons.h"
 #include "game/types/clDrawManager.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -100,7 +101,7 @@ int clCGameDemoYI::Update() {
         first = 0;
     } else {
         if ((time += 1.0f) >= 300.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(time);
@@ -137,7 +138,7 @@ int clCGameDemoYI::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? SCENE_CHALLENGE : FLOWJUMP_STAY;
 }
 
 void clCGameDemoYI::Draw() {
@@ -152,11 +153,11 @@ void clCGameDemoYI::Draw() {
         Cull_BeginFrame(scene->GetViewMatrix_Cached(), &frustum);
         SceneFog_Apply();
         normal->RenderJObjTree(7);
-        driver->RenderTimed(0, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         CoinRows_DrawTimed();
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, time, 300.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

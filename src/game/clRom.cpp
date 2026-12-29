@@ -37,25 +37,25 @@ extern "C" int Collision_RegisterSpecialFaces()
     if (teSingleton<clPlaneHitManager>::GetInstance() == 0) {
         return -1;
     }
-    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
-    TerrainGrid *cd = g_collisionData.grid;
+    clPlaneHitManager *manager = teSingleton<clPlaneHitManager>::GetInstance();
+    TerrainGrid *grid = g_collisionData.grid;
     int count = 0;
-    for (int i = 0; cd->cells[i].tris != 0; i++) {
-        TerrainTri *f = cd->cells[i].tris;
-        int n = cd->cells[i].triCount;
+    for (int i = 0; grid->cells[i].tris != 0; i++) {
+        TerrainTri *tri = grid->cells[i].tris;
+        int n = grid->cells[i].triCount;
         while (n-- > 0) {
-            if (f->attr & 0x80000000) {
+            if (tri->attr & 0x80000000) {
                 SpecialFaceSource face;
                 for (int v = 0; v < 3; v++) {
-                    face.vertices[v].x = f->verts[v].x;
-                    face.vertices[v].y = f->verts[v].y;
-                    face.vertices[v].z = f->verts[v].z;
+                    face.vertices[v].x = tri->verts[v].x;
+                    face.vertices[v].y = tri->verts[v].y;
+                    face.vertices[v].z = tri->verts[v].z;
                 }
                 face.count = 3;
-                mesh->AddFace(&face);
+                manager->AddFace(&face);
                 count++;
             }
-            f++;
+            tri++;
         }
     }
     return count;

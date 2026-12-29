@@ -7,6 +7,8 @@
  * address order, so the arrow's track helpers (0x80146160..0x801461B0)
  * close the file. Weak base destructors are discarded by the linker. */
 
+#include "game/DegToRad.h"
+#include "game/GameIds.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/CSAnimKey.h"
 #include "game/types/SelSlot.h"
@@ -32,26 +34,26 @@ static const CSAnimKey kArrowRightLateKeys[5] = {
 };
 
 static const CSAnimKey kArrowLeftKeys[4] = {
-    { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
-    { CSANIM_WAIT, 30, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
-    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
+    { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 1.0f },
+    { CSANIM_WAIT, 30, 294.0f, 300.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.3f },
+    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
 static const CSAnimKey kArrowLeftLateKeys[5] = {
-    { CSANIM_WAIT, 10, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
-    { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
-    { CSANIM_WAIT, 20, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
-    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
+    { CSANIM_WAIT, 10, 0.0f, 0.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.0f },
+    { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 1.0f },
+    { CSANIM_WAIT, 20, 294.0f, 300.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.3f },
+    { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
 clCSPartsWindowArrow::clCSPartsWindowArrow() {
-    PreloadResource(0x8CD);
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowRightKeys, 1));
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowRightLateKeys, 1));
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowLeftKeys, 0));
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowLeftLateKeys, 0));
+    PreloadResource(RES_CEREMONY_ARROW);
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowRightKeys, 1));
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowRightLateKeys, 1));
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowLeftKeys, 0));
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowLeftLateKeys, 0));
 }
 
 clCSPartsWindowArrow::~clCSPartsWindowArrow() {

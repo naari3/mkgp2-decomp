@@ -1,5 +1,6 @@
 /* 0x8011D118..0x8011D890: the bagubaguti item (ITEM_BAGUBAGUTI,
  * it_v_03_bag.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -32,7 +33,8 @@
  * 100 units from it, turning off walls and karts that deflect it. A kart
  * it bites loses its item (KartDriver::CancelItem) as a hit. It goes when
  * the hit registry drops it (ItemObject::RemoveHitEntry; the 900-frame
- * timer passed there is not used). */
+ * timer passed there is not used): the oldest dropped items go while more
+ * than three are on the course. */
 static void Item_Bagubaguti_Fade(ItemObject *self);
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
@@ -57,7 +59,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 2.0943947f, 1.0f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(120.0f), 1.0f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
@@ -93,9 +95,9 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* On the ground for up to 900 frames (counted in the item-hit registry):
- * after 10 frames it walks in a turning circle, turned back when it strays
- * 100 from where it stopped, and reacts to karts and walls. */
+/* On the ground: after 10 frames it walks in a turning circle, turned back
+ * when it strays 100 from where it stopped, and reacts to karts and walls.
+ * It goes once the item-hit registry marks it. */
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
@@ -126,8 +128,8 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        sub->u14.angle = Angle_Wrap(0.052359864f + sub->u14.angle);
-        sub->u18.angle = Angle_Wrap(0.052359864f + sub->u18.angle);
+        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(3.0f) + sub->u14.angle);
+        sub->u18.angle = Angle_Wrap(DEG_TO_RAD(3.0f) + sub->u18.angle);
         self->rotation.y = sub->u14.angle;
         sn = sinf(self->rotation.y);
         self->velocity.x = 0.5f * (3.0f * sn);
@@ -141,7 +143,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             dir.z = 100.0f * (dir.z / d);
             self->position.x = sub->anchor.x + dir.x;
             self->position.z = sub->anchor.z + dir.z;
-            sub->u14.angle = Angle_Wrap(1.570796f + sub->u14.angle);
+            sub->u14.angle = Angle_Wrap(DEG_TO_RAD(90.0f) + sub->u14.angle);
         }
         break;
     }
@@ -169,12 +171,12 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             self->DispatchHit(0, 0, 0);
         }
         ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[1] = 5;
+        sub->timers[1] = 5; /* overwritten at once, as in the target */
         sub->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-        sub->u14.angle = Angle_Wrap(3.141592f + sub->u14.angle);
+        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(180.0f) + sub->u14.angle);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
@@ -186,7 +188,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
-        sub->u14.angle = Angle_Wrap(0.17453289f + sub->u14.angle);
+        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(10.0f) + sub->u14.angle);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }

@@ -1,6 +1,7 @@
 /* 0x8015F0FC..0x801622C8: the get-title scene (clCSSceneGetTitle) and the
  * choice panel's functions (game/resultscene_gettitle_panel.h). */
 #include <vector>
+#include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
 struct Sprite;
@@ -89,7 +90,7 @@ void clCSSceneGetTitle::Update() {
 void clCSSceneGetTitle::Draw() {
     if (started) {
         sub->Draw();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 
@@ -101,7 +102,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     timer2 = 0.0f;
     hasTitle = 1;
     titleChanged = 0;
-    resource = 0x1ad9;
+    resource = RES_TITLE_NEW_TITLE_WON;
     title = 0;
     rank = 0;
     character = 0;
@@ -117,15 +118,15 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
         tracker->GetTitleResult(&title, &rank, &character);
     }
     InitRumbleController(1);
-    PreloadResource(0x1ad9);
-    PreloadResource(0x1ada);
+    PreloadResource(RES_TITLE_NEW_TITLE_WON);
+    PreloadResource(RES_TITLE_REPLACE_TITLE);
     anims[0] = 0;
     anims[1] = 0;
     anims[2] = 0;
     SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, -26.0f, 45.0f);
-    anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
+    anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
     anims[1]->sprite->alpha = 0.0f;
     anims[1]->sprite->SetLoop(1);
     texts[0] = new TextManager;
@@ -150,14 +151,14 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
         texts[1]->SetPos(370.0f, 191.0f);
     }
     texts[1]->ApplyAlign();
-    PreloadResource(0x152c);
+    PreloadResource(RES_TITLE_PLATE);
     ResCtrl r;
-    r.resId = 0x152c;
+    r.resId = RES_TITLE_PLATE;
     sprite = r.CreateHandle(1);
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);
-    prompt = new SpritePairOwner(0x74, -1, 0x1872, -1, 5);
+    prompt = new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5);
     prompt->SetFrontPos(286.0f, 454.0f);
     prompt->SetFrontHandlePos(345.0f, 450.0f);
     prompt->SetFrontHandleActive(0);
@@ -188,9 +189,9 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     DestroyRumbleController();
     ReleaseResource(0x971);
     ReleaseResource(0x972);
-    ReleaseResource(0x1ad9);
-    ReleaseResource(0x1ada);
-    ReleaseResource(0x152c);
+    ReleaseResource(RES_TITLE_NEW_TITLE_WON);
+    ReleaseResource(RES_TITLE_REPLACE_TITLE);
+    ReleaseResource(RES_TITLE_PLATE);
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
 }
 
@@ -212,7 +213,7 @@ void clCSPartsGetTitle::Update() {
         }
         if (timer >= 15.0f) {
             anims[2]->Reload(0x1dd);
-            anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
+            anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
             anims[0]->Reload(0x1c1);
             anims[1]->sprite->alpha = 1.0f;
             texts[0]->color = 0xFFFFFFFF;
@@ -233,8 +234,8 @@ void clCSPartsGetTitle::Update() {
                 SpriteHandle_SetCornerAlpha(sprite, 0);
                 SpriteHandle_SetActiveFlag(sprite, 1);
                 anims[2]->Reload(0xc7);
-                anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
-                prompt = new SpritePairOwner(0x74, 0x4a, 0x1874, 0x1875, 5);
+                anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
+                prompt = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
                 prompt->SetFrontPos(346.0f, 454.0f);
                 prompt->SetFrontHandlePos(400.0f, 450.0f);
                 prompt->SetBackPos(193.0f, 450.0f);
@@ -266,7 +267,7 @@ void clCSPartsGetTitle::Update() {
         }
         if (15.0f == timer) {
             anims[2]->Reload(0xc8);
-            anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
+            anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
         }
         if (timer >= 20.0f) {
             unsigned char v = 255.0f * ((timer - 20.0f) / 10.0f);
@@ -277,7 +278,7 @@ void clCSPartsGetTitle::Update() {
             state = STATE_ASK;
             timer = 0.0f;
             anims[2]->Reload(0x1dd);
-            anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
+            anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
             detail = new ChoicePanel(0, 1, 0);
             detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
             scale = 10.0f;
@@ -288,7 +289,7 @@ void clCSPartsGetTitle::Update() {
             detail = new ChoicePanel(0, 1, 0);
             detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
         }
-        scale -= 0.016666668f;
+        scale -= 1.0f / 60.0f;
         if (scale <= 0.0f) {
             scale = -1.0f;
             detail->Choose(1, 0);
@@ -366,9 +367,9 @@ void clCSPartsGetTitle::Draw() {
         SpriteAnimSample pos;
         anims[0]->sprite->Sample(0x23e5, &pos);
         texts[0]->SetPos(pos.x, 12.0f + pos.y);
-        void *mgr = TextRenderer_GetInstance();
+        TextRenderer *mgr = TextRenderer::GetInstance();
         for (int j = 0; j < 2; j++) {
-            TextRenderer_Draw(mgr, texts[j], 6);
+            mgr->Draw(texts[j], 6);
         }
     }
     if (detail) {

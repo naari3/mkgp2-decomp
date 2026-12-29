@@ -1,6 +1,7 @@
 /* Lakitu's "reverse" warning flag. Built with -inline deferred, which emits
  * the functions in reverse source order (target: SetState, Render, Tick,
  * destructor, constructor, SetEnable). */
+#include "game/DegToRad.h"
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/clNormal3D.h"
@@ -31,24 +32,24 @@ void JyugemuReverseFlag::SetEnable(unsigned char enable) {
  * hidden, with the warning sound off. */
 JyugemuReverseFlag::JyugemuReverseFlag(KartDriver *driver) {
     g_jyugemuReverseFlagEnabled = 1;
-    this->model = 0;
-    this->phase = 1.0f;
-    this->timer = 180;
+    model = 0;
+    phase = 1.0f;
+    timer = 180;
     RaceSound_SetReverseWarning(0);
-    this->state = 0;
-    this->model = new clNormal3D("jyugemu_reverse.dat", 0);
-    if (this->model == 0) {
+    state = 0;
+    model = new clNormal3D("jyugemu_reverse.dat", 0);
+    if (model == 0) {
         return;
     }
-    this->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 100.0f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec scale = { 0.75f, 0.75f, 0.75f };
-    HSD_JObjSetScale(this->model->GetRootJObj(), &scale);
+    HSD_JObjSetScale(model->GetRootJObj(), &scale);
     this->driver = driver;
 }
 
 JyugemuReverseFlag::~JyugemuReverseFlag() {
-    delete this->model;
-    this->model = 0;
+    delete model;
+    model = 0;
 }
 
 /* Lowers the sign over the kart while it drives the wrong way (state 1)
@@ -90,7 +91,7 @@ int JyugemuReverseFlag::Tick() {
         PSVECSubtract(&target, &eye, &direction);
         direction.y = 0.0f;
         PSVECNormalize(&direction, &direction);
-        HSD_JObjSetRotationY(model->GetRootJObj(), 3.1415927f + atan2f(direction.x, direction.z));
+        HSD_JObjSetRotationY(model->GetRootJObj(), MTXDegToRad(180.0f) + atan2f(direction.x, direction.z));
     }
     model->Exec();
     model->DriveAnimMatrix();

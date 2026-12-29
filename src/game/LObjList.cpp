@@ -12,7 +12,6 @@ extern "C" {
 HSD_LObj *g_sceneLights;
 }
 
-/* The constructor loads a scene archive and its lights into the list. */
 /* The lights a scene without its own gets: two infinite lights and the
  * ambient light that heads the list. */
 float g_sceneKeyLightShininess = 16.0f;
@@ -66,6 +65,7 @@ inline void LObjList::LoadSceneLights(unsigned char chainLights) {
     }
 }
 
+/* Loads a scene archive and its lights into the list. */
 LObjList::LObjList(const char* path, unsigned char chainLights) {
     archive = 0;
     for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) lights[i] = 0;

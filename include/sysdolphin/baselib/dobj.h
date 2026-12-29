@@ -24,6 +24,7 @@ typedef struct HSD_ShapeAnimDObj {
 
 /* Placeholder symbol names are kept while game code still refers to them. */
 void HSD_DObjSetCurrent(HSD_DObj* dobj);                    /* HSD_DObjSetCurrent */
+#define DOBJ_HIDDEN 0x1
 void HSD_DObjSetFlags(HSD_DObj* dobj, unsigned int flags);         /* HSD_DObjSetFlags */
 void HSD_DObjClearFlags(HSD_DObj* dobj, unsigned int flags);         /* HSD_DObjClearFlags */
 void HSD_DObjAddAnimAll(HSD_DObj* dobj, HSD_MatAnim* matanim,

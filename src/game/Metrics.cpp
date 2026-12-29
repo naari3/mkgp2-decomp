@@ -1,6 +1,6 @@
 /* The debug profiler's table, 0x80039B1C..0x80039E10: one time per slot
- * (SYSTEM, RENDER, ... METRIC_SLOT_COUNT), recorded each frame and drawn as
- * bars with the slot names. */
+ * (SYSTEM, RENDER, ... METRIC_SLOT_COUNT), recorded each frame and printed
+ * with the slot names as a share of a frame. */
 #include "game/Metrics.h"
 #include "game/ProfilerMetrics.h"
 #include "game/types/MetricSlot.h"
@@ -44,7 +44,7 @@ float Profiler_DrawBar(int x, int y, int index) {
     float ratio = 0.0f;
     value = g_metricsTable[index].value;
     if (value > ratio) {
-        ratio = value / 0.016666668f;
+        ratio = value / (1.0f / 60.0f);
     }
     OverlayText(1, x, y + 3, "%16s -> %2.5f", s_metricNames[index], ratio);
     return ratio;
@@ -57,7 +57,7 @@ float MetricsTable_Get(int index) {
     float value = g_metricsTable[index].value;
     float result = 0.0f;
     if (value > result) {
-        result = value / 0.016666668f;
+        result = value / (1.0f / 60.0f);
     }
     return result;
 }

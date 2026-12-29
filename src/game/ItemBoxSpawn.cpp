@@ -8,13 +8,15 @@
 
 #include "game/types/operator_new.h"
 
+/* The row's box: flag 1 sets it on the ground at (x, z), else at (x, y, z). */
 clItemBox *SpawnRow::CreateItemBox() const {
-    if (flags & 1) {
+    if (flags & SPAWN_ON_GROUND) {
         return new clItemBox(x, z);
     }
     return new clItemBox(x, y, z);
 }
 
+/* Flag 2 ends the table. */
 unsigned char SpawnRow::IsEnd() const {
     return (flags >> 1) & 1;
 }

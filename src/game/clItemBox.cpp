@@ -12,6 +12,7 @@
  * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
  */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/types/clItemBox.h"
 #include "game/clItemBox.h"
 #include "game/clNormal3D.h"
@@ -179,7 +180,7 @@ int clItemBox::Tick() {
 inline void clItemBox::DrawModel() {
     g_itemBoxModel->SetColorAlphaOnly(scale, 0);
     g_itemBoxModel->SetJObjPositionXYZ(position.x, 8.0f + position.y, position.z);
-    g_itemBoxModel->SetJObjRotationY(0.017453292519943295 * (360.0f * rotation));
+    g_itemBoxModel->SetJObjRotationY(DEG_TO_RAD_D(360.0f * rotation));
     if (g_itemBoxBoundChannel == 0) {
         g_itemBoxChannelA->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     } else {
@@ -241,7 +242,7 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     }
 }
 
-/* The item box was hit.  Switch to the debris step (state 2) and burst all
+/* The item box was hit. Switch to the debris step (state 2) and burst all
  * DEBRIS_PIECES debris pieces out of the box: each flies in a random
  * direction (flipped to the hit's side), biased by 1.5x the hit direction,
  * with a random scale and spin. */
@@ -274,7 +275,7 @@ void clItemBox::ResetTimer() {
 int clItemBox::PopOut() {
     timer += 1.0f / 60.0f;
     /* The animation converts degrees to float radians before calling sin. */
-    position.y = 3.0f * sinf(0.017453292519943295 * (90.0f * timer)) + baseHeight;
+    position.y = 3.0f * sinf(DEG_TO_RAD_D(90.0f * timer)) + baseHeight;
     scale = timer;
     rotation += 0.0125f;
     if (timer >= 1.0f) {
@@ -288,7 +289,7 @@ int clItemBox::PopOut() {
  * frames) and keep turning. */
 int clItemBox::Bobbing() {
     phase += 0.01f;
-    float wave = sinf(0.017453292519943295 * (360.0f * phase));
+    float wave = sinf(DEG_TO_RAD_D(360.0f * phase));
     position.y = 3.0f + baseHeight;
     position.y += 0.6f * (3.0f * wave);
     if (phase >= 1.0f) {

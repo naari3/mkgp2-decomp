@@ -1,13 +1,9 @@
 /*
  * PrintState, the card printer's cleaning job, 0x8008F074..0x8008F5D4: the
  * state handlers and cleaning screen, the state-call thunk, the destructor,
- * the cleaning start and the constructor, in source order.
- * Was five units (CardPrinterChecker_States.c,
- * CardTaskPrintJob_IsRunning_Thunk.cpp, CardTaskPrintJob_IsSuccess.c,
- * CardPrinterChecker_StartCleaning.c, CardTaskPrintJob_InitStateVector.c)
- * that wrote the class as C. The file name is a guess from the class name.
- * CardPrinterChecker_Draw.cpp, which follows, is a file of its own (its
- * .sdata2 repeats a constant this one pools).
+ * the cleaning start and the constructor, in source order. The file name is
+ * a guess from the class name. CardPrinterChecker_Draw.cpp, which follows,
+ * is a file of its own (its .sdata2 repeats a constant this one pools).
  */
 #include "game/types/PrintState.h"
 #include "game/types/BackupData.h"
@@ -35,9 +31,9 @@ void DrawTitle(void);
 
 PrintState::PrintState()
 {
-    PMF_CLEAR(this->state);
-    this->stage = CLEANSTAGE_NONE;
-    this->errorCode = 0;
+    PMF_CLEAR(state);
+    stage = CLEANSTAGE_NONE;
+    errorCode = 0;
 }
 
 void PrintState::StartCleaning()

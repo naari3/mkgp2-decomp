@@ -244,15 +244,15 @@ void clRsCardT1::DrawError() {
     text.SetPos(320.0f, 240.0f);
     text.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));
     text.ApplyAlign();
-    TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
+    TextRenderer::GetInstance()->Draw(&text, 7);
     text.SetPos(320.0f, 270.0f);
     text.SetTexture(GetLangText(g_printErrorCaptions[error].texture, -1));
     text.ApplyAlign();
-    TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
+    TextRenderer::GetInstance()->Draw(&text, 7);
     text.SetPos(320.0f, 300.0f);
     text.SetTexture("E%d", g_printErrorCaptions[error].code);
     text.ApplyAlign();
-    TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
+    TextRenderer::GetInstance()->Draw(&text, 7);
 }
 
 /* Waits for the card session to start, follows the write and print until
@@ -573,7 +573,7 @@ void clRsCard::Draw() {
         }
         list->Draw();
         message->Draw();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 

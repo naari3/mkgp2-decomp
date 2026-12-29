@@ -1,8 +1,9 @@
-/* The backup record (g_backupData, published as g_backupShadowCopy)
- * @ 0x80073F6C..0x80076370: the PCB id to IP address table lookups, factory
- * defaults, publishing, the card capture stamp, the time attack records, the clear commands of the test mode, the
- * operation clock, the opening-hours gate, the per-frame delayed write, the
- * shutdown commit and the boot-time load. */
+/* The backup record (g_backupData, published as g_backupShadowCopy),
+ * 0x80073F6C..0x80076370: the PCB id to IP address table lookups, factory
+ * defaults, publishing, the card capture stamp, the time attack records, the
+ * clear commands of the test mode, the operation clock, the opening-hours
+ * gate, the per-frame delayed write, the shutdown commit and the boot-time
+ * load. */
 
 #include "dolphin/os.h"
 #include "libc/wchar.h"
@@ -412,9 +413,9 @@ void Backup_PublishShadowCopy(void) {
 }
 
 /* Fills the backup working copy with the factory settings: game options,
- * calibration defaults and the coin/credit counters read back from the
- * coin unit, then stamps it with the current time.  Returns 0 when the
- * backup is unavailable or busy. */
+ * calibration defaults and the coin/credit counters read back from the coin
+ * unit, then stamps it with the current time. Returns 0 when the backup is
+ * unavailable or busy. */
 int Backup_LoadFromMemoryOrInit(void)
 {
     CoinStats coins;
@@ -426,16 +427,16 @@ int Backup_LoadFromMemoryOrInit(void)
         return 0;
     }
 
-    g_backupData.options.region = 0;
+    g_backupData.options.region = REGION_JPN;
     g_backupData.options.cabinet = 1;
     g_backupData.options.steeringPower = 2;
     g_backupData.options.camera = 1;
     g_backupData.options.debugDisplay = 0;
     g_backupData.options.b28 = 0;
     g_backupData.options.vsBonus = 0;
-    if (g_backupData.options.region == 0) {
+    if (g_backupData.options.region == REGION_JPN) {
         SetRegionOptions(1, 1, 1);
-    } else if (g_backupData.options.region == 1) {
+    } else if (g_backupData.options.region == REGION_ENG_A) {
         SetRegionOptions(1, 0, 1);
     } else {
         g_backupData.options.cardRw = 0;

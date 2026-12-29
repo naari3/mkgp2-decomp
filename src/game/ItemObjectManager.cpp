@@ -2,6 +2,7 @@
  * (0x800D78FC..0x800D8840): one TU, the pieces share one float pool.
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
+#include "game/DegToRad.h"
 #include "game/types/clNormal3D.h"
 #include "game/AnimState.h"
 #include "game/JointByName.h"
@@ -66,7 +67,7 @@ void ItemObjectManager::TickActiveItems() {
             if (a->tick) {
                 a->tick(a);
             }
-            if (!(a->sprite.flags & 4)) {
+            if (!(a->sprite.flags & SPRITE_OWN_ANIM)) {
                 a->sprite.TickAnim();
             }
             if (a->postTick) {
@@ -154,7 +155,7 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
     slot->center.y += 1.0f;
     shadowObj->BindMatrixSource(mtx, 0);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX(-1.570796f, m, m);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
     Mtx44_Scale_Uniform(scale, m, m);
     Matrix4_PreMultiplyRotZ(lat, m, m);
     Matrix4_PreMultiplyRotX(fwd, m, m);
@@ -178,7 +179,7 @@ void ItemObjectManager::RenderImpl() {
         if (!slot->inUse) {
             continue;
         }
-        if (slot->sprite.flags & 1) {
+        if (slot->sprite.flags & SPRITE_ALWAYS_VISIBLE) {
             slot->visible = 1;
         } else {
             slot->visible = Cull_SphereInFrustum(&slot->center, slot->radius);
@@ -361,7 +362,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
                 obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = ITEMHIT_SRC_ITEM;
                 Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
-                Vec3_Scale(rad[1 - i] * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+                Vec3_SetLength(&d, &d, rad[1 - i]);
                 Vec3_Add_DestFirst(&obj[i]->hitImpulse, &d, &obj[1 - i]->velocity);
             }
         }

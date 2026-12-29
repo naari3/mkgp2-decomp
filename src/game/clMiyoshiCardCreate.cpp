@@ -1,11 +1,12 @@
+#include "game/InputButtons.h"
 #include "game/types/operator_new.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/clInputInterface.h"
-/* clMiyoshi (0x80061054..0x8006178C): a debug
- * job that writes a made-up card. A menu picks the character, the clears of
- * each class, used / gold / location-test flags, the wins, the mileage and
- * the items; its last row builds g_playerData from them (Construct) and
- * saves it to the card. Also the card command and test-word name tables. */
+/* clMiyoshi (0x80061054..0x8006178C): a debug job that writes a made-up card.
+ * A menu picks the character, the clears of each class, used / gold /
+ * location-test flags, the wins, the mileage and the items; its last row
+ * builds g_playerData from them (Construct) and saves it to the card. Also
+ * the card command and test-word name tables. */
 extern "C" {
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
@@ -64,7 +65,7 @@ struct MiyoshiState {
         status = STATUS_MENU;
         counter = 0;
     }
-    bool MiyoshiState_IsDone() const;
+    bool IsDone() const;
 };
 /* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr
  * -inline deferred: the compiler emits the names, base list, table and the
@@ -97,7 +98,7 @@ clMiyoshi::~clMiyoshi() {
         g_displayContext = 0;
     }
 }
-inline bool MiyoshiState::MiyoshiState_IsDone() const {
+inline bool MiyoshiState::IsDone() const {
     if (status != MiyoshiState::STATUS_DONE) {
         return false;
     }
@@ -110,8 +111,8 @@ inline bool MiyoshiState::MiyoshiState_IsDone() const {
  * and -4 once the card is written. */
 int clMiyoshi::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
-    unsigned char decide = input->IsPressed(1);
-    unsigned char next = input->IsPressed(0x80);
+    unsigned char decide = input->IsPressed(INPUT_DECIDE);
+    unsigned char next = input->IsPressed(INPUT_DOWN);
     MiyoshiState *state = g_miyoshiState;
 
     if (state->status == MiyoshiState::STATUS_MENU) {
@@ -177,10 +178,10 @@ int clMiyoshi::Update() {
         }
     }
     state->counter++;
-    if (state->MiyoshiState_IsDone()) {
-        return -4;
+    if (state->IsDone()) {
+        return FLOWJUMP_MENU;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 /* The debug card maker's page: the card's character, cup clears per class,
  * flags, wins and mileage (shown as rows*100-1), with a blinking "*" at the

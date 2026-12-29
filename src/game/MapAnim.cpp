@@ -2,6 +2,7 @@
  * clMapAnim (key-frame joint tracks) and clMapAnimHSD, with the course track
  * tables. */
 #include "game/clNormal3D.h"
+#include "game/DegToRad.h"
 #include "game/GameIds.h"
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
@@ -534,17 +535,17 @@ void clMapAnim::Update() {
     }
     if (tracks->channels[3]) {
         float v = StepTrack(tracks->channels[3], &state[3]);
-        v = 0.017453292f * v;
+        v = MTXDegToRad(v);
         HSD_JObjSetRotationX(joint, v);
     }
     if (tracks->channels[4]) {
         float v = StepTrack(tracks->channels[4], &state[4]);
-        v = 0.017453292f * v;
+        v = MTXDegToRad(v);
         HSD_JObjSetRotationY(joint, v);
     }
     if (tracks->channels[5]) {
         float v = StepTrack(tracks->channels[5], &state[5]);
-        v = 0.017453292f * v;
+        v = MTXDegToRad(v);
         HSD_JObjSetRotationZ(joint, v);
     }
     if (tracks->channels[6]) {

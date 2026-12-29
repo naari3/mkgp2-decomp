@@ -5,6 +5,8 @@
  * space from normalized screen coordinates. Update also spawns them.
  */
 
+#include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/math_fns.h"
 
@@ -65,8 +67,8 @@ void DemoVfx::Update() {
         ScreenParticle *p = &parts[i];
 
         if (p->active) {
-            p->u += 0.0055555557f * LookupSin(p->phase) + 0.0055555557f;
-            p->v -= 0.008333334f * LookupCos(p->phase) + 0.008333334f;
+            p->u += (1.0f / 180.0f) * LookupSin(p->phase) + (1.0f / 180.0f);
+            p->v -= (1.0f / 120.0f) * LookupCos(p->phase) + (1.0f / 120.0f);
             p->alpha = 0.6f - 0.4f * LookupCos(2.0f * p->phase);
             if (p->u > 1.0f) {
                 p->u -= 1.0f;
@@ -79,10 +81,10 @@ void DemoVfx::Update() {
             } else {
                 p->phase += p->dphase;
                 if (p->phase < 0.0f) {
-                    p->phase += 6.2831855f;
+                    p->phase += MTXDegToRad(360.0f);
                 }
-                if (p->phase >= 6.2831855f) {
-                    p->phase -= 6.2831855f;
+                if (p->phase >= MTXDegToRad(360.0f)) {
+                    p->phase -= MTXDegToRad(360.0f);
                 }
             }
         } else if (spawnTimer == 0) {
@@ -94,7 +96,7 @@ void DemoVfx::Update() {
             p->scale = 0.02f * NextRand64(randC) + 0.01f;
             p->alpha = 1.0f;
             p->phase = 0.0f;
-            p->dphase = (12.566371f * NextRand48(randD) - 6.2831855f) / 60.0f;
+            p->dphase = (MTXDegToRad(720.0f) * NextRand48(randD) - MTXDegToRad(360.0f)) / 60.0f;
             spawnTimer = 4.0f * NextRand48(randE);
         }
     }
@@ -114,10 +116,10 @@ void DemoVfx::Draw() {
     scene = GetCourseScene3D();
     proj = scene->GetInvViewMatrix();
     scene->GetPerspective(&fov, &aspect);
-    float tanHalf = tanf(0.5f * (0.017453292f * fov));
+    float tanHalf = tanf(0.5f * (MTXDegToRad(fov)));
     float tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
-        GXChannel ch(roots[layer], HSD_JObjGetDObj(roots[layer]), 0x40000000, 1);
+        GXChannel ch(roots[layer], HSD_JObjGetDObj(roots[layer]), RENDER_XLU, 1);
 
         for (i = 0; i < 60; i++) {
             if (parts[i].active && parts[i].layer == layer) {

@@ -1,5 +1,6 @@
 /* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
  * ITEM_AMA_GUMO). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -91,7 +92,7 @@ void Item_Tick_Kumo(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_E_03_RAIN_MISSILE);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
@@ -185,7 +186,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(-15.0f), 1.7f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -406,7 +407,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
             }
-            SoundMgr_PlaySE_Positional(0x93, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position, 0);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
@@ -489,7 +490,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);
     float yaw = Vec3_HorizontalYawTo(camera, &target);
     self->rotation.x =
-        Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
+        Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -DEG_TO_RAD(15.0f) * sub->u14.grow);
     self->rotation.y =
         Angle_Wrap(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
     self->EaseScale(1.2f * sub->target->GetItemSizeFactor());
@@ -522,7 +523,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 }
             }
         }
-        scaleC = 0.39999998f * (x / 30.0f) + 1.0f;
+        scaleC = (1.4f - 1.0f) * (x / 30.0f) + 1.0f;
     } else {
         scaleB.x = curveB.x[4];
         scaleB.y = curveB.y[4];
@@ -573,7 +574,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
-    Item_ReturnToOwnerAnimFirst(self, &sub->u14.grow, &sub->tetherScale, 2, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwnerAnimFirst(self, &sub->u14.grow, &sub->tetherScale, 2, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: circles it for 30 frames. */
@@ -588,12 +589,12 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
         break;
     }
     self->EaseScale(3.0f);
-    if (self->OrbitAnchorKart(&sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&sub->offset, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }
 
-/* Bursts into four puffs of smoke tinted for the kind, with sound 0x87. */
+/* Bursts into four puffs of smoke tinted for the kind, with SE_ITEM_BURST. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
     Vec pos;
     Vec vel;
@@ -625,8 +626,8 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         if (e) {
             Vec3_Copy(&e->pos, &pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             e->work.flags[0] = 1;
             e->work.flags[1] = 2;
             e->work.flags[2] = 0;

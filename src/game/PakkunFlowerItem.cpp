@@ -1,5 +1,6 @@
 /* 0x800FEE8C..0x80100284: the Piranha Plant item (ITEM_PAKKUN_FLOWER,
  * it_m_03_peach_pakun.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/PakkunFlowerWork.h"
 #include "game/ItemMotionInline.h"
@@ -60,7 +61,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
         w->hand = ItemObject_AllocFromPool(Item_Tick_Null);
@@ -122,9 +123,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     if (w->thrown != 0) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
@@ -191,9 +190,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, 1);
             self->rotation.y =
-                Angle_Wrap(2.8797927f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
+                Angle_Wrap(DEG_TO_RAD(165.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
@@ -205,7 +204,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 w->thrown = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 if (w->hand != 0) {
-                    w->hand->rotation.y = 3.141592f + self->rotation.y;
+                    w->hand->rotation.y = DEG_TO_RAD(180.0f) + self->rotation.y;
                 }
                 Item_NextStep(self);
                 break;
@@ -310,9 +309,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             break;
         }
         p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, 0.052359864f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, DEG_TO_RAD(3.0f));
         p2 = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, 0.052359864f);
+        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, DEG_TO_RAD(3.0f));
         self->EaseScale(4.5f);
         switch (hit = self->CheckCollision()) {
         case ITEMCOLL_NONE:
@@ -430,8 +429,15 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     self->EaseScale(4.5f);
 }
 
-/* Pakkun flower homing state machine. State 1 picks the nearest racer within
- * 300 units, state 2 turns toward it (5 deg/frame) until within 100 units or
+/* PakkunFlowerReturnState::state. */
+enum PakkunFlowerState {
+    PAKKUN_IDLE = 0,
+    PAKKUN_PICK = 1,
+    PAKKUN_BITE = 2
+};
+
+/* Pakkun flower homing state machine. PICK takes the nearest racer within
+ * 300 units, BITE turns toward it (5 deg/frame) until within 100 units or
  * 30 frames, then swings back (10 deg/frame) until the tracker reports the
  * return. */
 void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work) {
@@ -442,11 +448,11 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         return;
     }
     switch (hand->flowerReturn.state) {
-    case 0:
+    case PAKKUN_IDLE:
         hand->sprite.SetAnim(1, 0.0f);
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
-    case 1: {
+    case PAKKUN_PICK: {
         switch (hand->flowerReturn.step) {
         case 0:
             hand->common.target = 0;
@@ -455,7 +461,9 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
-                    (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
+                    (slot->type == RACESLOT_KART_FIRST || slot->type == RACESLOT_KART_FIRST + 1 ||
+                     slot->type == RACESLOT_KART_FIRST + 2 || slot->type == RACESLOT_KART_LAST ||
+                     slot->type == RACESLOT_CPU_KART)) {
                     float m[4][4];
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
@@ -479,7 +487,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         }
         break;
     }
-    case 2: {
+    case PAKKUN_BITE: {
         Vec target;
 
         Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
@@ -490,22 +498,22 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             hand->common.timers[0] = 30;
             hand->flowerReturn.step++;
         case 1:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
             if (dist < 100.0f) {
                 hand->sprite.SetAnim(2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
-                SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position, 0);
                 hand->flowerReturn.step++;
             } else if (300.0f < dist || hand->common.timers[0] == 0) {
-                hand->flowerReturn.state = 1;
+                hand->flowerReturn.state = PAKKUN_PICK;
                 hand->flowerReturn.step = 0;
             }
             break;
         case 2:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(10.0f));
             if (hand->sprite.state == SPRITE_ANIM_DONE) {
                 ItemTracker_SetTrackPhase(hand, 0);
-                hand->flowerReturn.state = 0;
+                hand->flowerReturn.state = PAKKUN_IDLE;
             }
             break;
         }

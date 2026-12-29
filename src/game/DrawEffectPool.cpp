@@ -7,6 +7,7 @@
 #include "game/DrawEffectBurstFx.h"
 #include "game/ItemHitFlash.h"
 #include "game/DrawEffectKartFx.h"
+#include "game/types/SpriteSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
@@ -36,10 +37,10 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
 };
 }
 
-/* Pool shutdown: release every slot, then the model manager. */
+/* The model manager the slots take their models from. */
 extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
 
-/* The effect camera and the per-frame slot update. */
+/* The pool. */
 extern "C" {
 DrawEffect g_drawEffectSlots[0x200];
 }
@@ -53,6 +54,7 @@ extern "C" void VfxSlotMgr_Init() {
     TireSprite_Load();
 }
 
+/* The effect camera: at `origin`, looking at `target`. */
 static void BuildCamera(Vec origin, const Vec &target) {
     Vec rotation;
     Vec direction;
@@ -85,6 +87,7 @@ static void UpdateSlots(DrawEffect *slot) {
     } while (i < 512);
 }
 
+/* The effect camera and the per-frame slot update. */
 extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
     ScopedTimer timer(METRIC_EFFECT_EXEC);
     Vec eye = position;
@@ -93,6 +96,7 @@ extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
     UpdateSlots(g_drawEffectSlots);
 }
 
+/* Pool shutdown: release every slot, then the model manager. */
 extern "C" void VfxSlotMgr_Shutdown() {
     for (int i = 0; i < 512; ++i) {
         DrawEffect *slot = &g_drawEffectSlots[i];
@@ -111,7 +115,7 @@ static void TickDrawEffectPool() {
 
     for (int i = 0; i < 0x200; i++) {
         if (g_drawEffectSlots[i].active) {
-            if (g_drawEffectSlots[i].slot.flags & 1) {
+            if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
                 g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter,

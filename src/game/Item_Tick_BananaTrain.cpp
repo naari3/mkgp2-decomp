@@ -1,3 +1,4 @@
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteInline.h"
@@ -17,7 +18,7 @@
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
-/* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
+/* This unit's .data, 0x804220C8..0x80422188. */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 
 /* The banana train (ITEM_BANANA_TRAIN, it_k_03_triple_banana.dat): three
@@ -45,7 +46,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_95);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetAnim(3, 0.0f);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.animated = 0;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR, 0xFF);
@@ -54,7 +55,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
-                sub->items[i]->sprite.flags = 4;
+                sub->items[i]->sprite.flags = SPRITE_OWN_ANIM;
                 sub->items[i]->hitPriority = 3;
                 sub->items[i]->hitState = ITEMHIT_OFF;
             }
@@ -111,7 +112,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         }
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(170.0f), 1.0f, self, 1);
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
@@ -138,7 +139,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
                     sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
                     sub->items[i]->scale = Mtx44_GetZAxisScale(m);
                     Item_BendVelocityByGroundProbe(&sub->items[i]->velocity, sub->items[i]->position,
-                                                   self->rotation.y, 5.0f, -0.5235987f);
+                                                   self->rotation.y, 5.0f, DEG_TO_RAD(-30.0f));
                 }
             }
             Item_NextStep(self);

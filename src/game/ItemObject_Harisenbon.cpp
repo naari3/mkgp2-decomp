@@ -1,5 +1,6 @@
 /* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
  * it_c_04_harisenbon_A..C.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -77,10 +78,10 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     self->velocity.y += -0.1f;
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
         break;
     }
 }
@@ -100,7 +101,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_A);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         for (i = 0; i < 2; i++) {
             sub->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->children[i] != 0) {
@@ -109,7 +110,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 } else {
                     sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_C);
                 }
-                sub->children[i]->sprite.flags = 4;
+                sub->children[i]->sprite.flags = SPRITE_OWN_ANIM;
                 sub->children[i]->sprite.SetMatrixSourceEnabled(1);
                 sub->children[i]->sprite.animated = 0;
             }
@@ -232,7 +233,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-30.0f), 0.7f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -484,7 +485,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         w->u34.vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
-        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
@@ -495,7 +496,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
-    Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->u18.tetherScale, 3, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwnerStopAnim(self, &sub->groundY, &sub->u18.tetherScale, 3, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -511,7 +512,7 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
+    if (self->OrbitAnchorKart(&sub->u34.anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f)) != 0) {
         Item_Finish(self);
     }
 }

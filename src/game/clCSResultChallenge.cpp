@@ -5,6 +5,8 @@
  * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
+#include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/Vec.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
@@ -126,10 +128,10 @@ inline void ResTrio::Draw(int layer) {
 
 inline void HudResSet::Draw() {
     int i;
-    void *ctx = TextRenderer_GetInstance();
+    TextRenderer *ctx = TextRenderer::GetInstance();
     tail.Draw(layer);
     for (i = 0; i < 3; i++) {
-        TextRenderer_Draw(ctx, &texts[i], layer);
+        ctx->Draw(&texts[i], layer);
     }
     for (i = 0; i < 11; i++) {
         res[i].DrawOnce(layer);
@@ -157,16 +159,16 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int i;
     DebugPrintf("Param : %d, Coin : %d\n", score, coins);
     int idx = g_cupId - 8;
-    tail.res[0].resId = 0x1D56;
-    tail.res[1].resId = 0x1D57;
-    tail.res[2].resId = 0x1D58;
+    tail.res[0].resId = RES_MILEAGE_PLATE_LARGE;
+    tail.res[1].resId = RES_MILEAGE_PLATE_LARGE_MIDDLE;
+    tail.res[2].resId = RES_MILEAGE_PLATE_LARGE_END;
     tail.res[0].Show(156.5f, 360.0f, 1.0f);
     tail.res[1].Show(412.5f, 360.0f, 1.0f);
     tail.res[2].Show(576.0f, 360.0f, 1.0f);
     tail.res[0].SetScaleXY(1.0f, 0.0f);
     tail.res[1].SetScaleXY(1.0f, 0.0f);
     tail.res[2].SetScaleXY(1.0f, 0.0f);
-    res[0].resId = 0x16D8;
+    res[0].resId = RES_MILEAGE_COIN;
     res[0].Show(535.0f, 380.0f, 1.0f);
     short v = coins / 10 + RES_COIN_DIGIT_0;
     if (coins / 10 == 0) {
@@ -293,10 +295,10 @@ clCSResultChallenge::~clCSResultChallenge() {
     delete confetti;
     counter->Finish();
     CardName_ReleaseTexture();
-    ReleaseResource(0x16D8);
+    ReleaseResource(RES_MILEAGE_COIN);
     ReleaseResource(RES_COIN_DIGIT_0);
-    ReleaseResource(0x16D1);
-    ReleaseResource(0x16D2);
+    ReleaseResource(RES_MILEAGE_PLATE);
+    ReleaseResource(RES_MILEAGE_PLATE_END);
 }
 
 void clCSResultChallenge::Update() {
@@ -366,7 +368,7 @@ void clCSResultChallenge::Draw() {
     }
     step->Draw();
     coinModel->SetScreenPos(cx, cy);
-    coinModel->SetRotationY(0.017453292f * rot);
+    coinModel->SetRotationY(MTXDegToRad(rot));
     coinModel->Draw();
     /* The live sparks shrink and fade over their 10 frames. */
     for (int i = 0; i < 5; i++) {
@@ -451,11 +453,11 @@ inline void HudResSet::AnimExtra() {
     }
 }
 
-/* The same for the result line, with sound 0x71; at 90 the panel is finished.
+/* The same for the result line, with its sound; at 90 the panel is finished.
  * */
 inline void HudResSet::AnimResult() {
     if (1 == timer) {
-        SoundMgr_Play(0x71);
+        SoundMgr_Play(SE_MARIO_COIN);
     }
     if (timer < 20) {
         float t = timer / 20.0f;
@@ -539,10 +541,10 @@ void clCSResultChallenge::TickHud() {
 }
 
 extern "C" void clCSResultChallenge_Load(void) {
-    PreloadResource(0x16D8);
+    PreloadResource(RES_MILEAGE_COIN);
     PreloadResource(RES_COIN_DIGIT_0);
-    PreloadResource(0x16D1);
-    PreloadResource(0x16D2);
+    PreloadResource(RES_MILEAGE_PLATE);
+    PreloadResource(RES_MILEAGE_PLATE_END);
     TextManager tm;
     tm.font = 1;
     tm.SetTexture(GetLangText(LANG_CHALLENGE_COINS, -1));

@@ -52,14 +52,6 @@ void StrPcb_DrawErrorScreen(void); /* no header declares it */
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 
-/* What a scene's Update returns besides the flow entry to go to. */
-enum FlowJump {
-    FLOWJUMP_NEXT = -1, /* the next entry with a scene */
-    FLOWJUMP_STAY = -2,
-    FLOWJUMP_END = -3,  /* end the application */
-    FLOWJUMP_MENU = -4  /* the debug sequence menu */
-};
-
 /* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug sequence
  * menu first), counts its rows and clears the frame-time statistics. */
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
@@ -89,10 +81,9 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     DebugLog_LvIdMsg(0, 0, g_emptyLabel);
 }
 
-/* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions
- * reference it, so its one out-of-line copy (0x8002CCD8) is emitted after
- * FlowDispatcher_Create. */
+/* ~ScopedTimer stays inline (inlined in FlowDispatcher::MainLoop); MainLoop's
+ * cleanup actions reference it, so its one out-of-line copy (0x8002CCD8) is
+ * emitted after this function. */
 extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);
@@ -100,13 +91,12 @@ extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int sta
     return g_flowDispatcher;
 }
 
-/* The game's main loop. Each frame draws and then updates the current
- * scene (Scene_Update returns enum FlowJump or
- * the flow entry to go to), runs the PCB link and the per-frame state, and
- * with the debug display option on lets player 0 page through the debug
- * overlays. It leaves for test mode on the service button; on a link or
- * steering board error it shows the error until TEST is pressed. Then
- * Game_Shutdown. */
+/* The game's main loop. Each frame draws and then updates the current scene
+ * (Scene_Update returns enum FlowJump or the flow entry to go to), runs the
+ * PCB link and the per-frame state, and with the debug display option on lets
+ * player 0 page through the debug overlays. It leaves for test mode on the
+ * service button; on a link or steering board error it shows the error until
+ * TEST is pressed. Then Game_Shutdown. */
 void FlowDispatcher::MainLoop() {
     unsigned char error = 0;
     while (!error) {
@@ -155,8 +145,8 @@ void FlowDispatcher::MainLoop() {
             if (g_backupData.options.debugDisplay) {
                 clInputInterface *input = GetInputManager()->GetPlayer(0);
                 int change = 0;
-                if (input->IsPressed(0x40) == 1) change = -1;
-                else if (input->IsPressed(0x80) == 1) change = 1;
+                if (input->IsPressed(INPUT_UP) == 1) change = -1;
+                else if (input->IsPressed(INPUT_DOWN) == 1) change = 1;
                 overlay = WrapInRange(overlay + change, 0, 13);
             }
         }
@@ -319,7 +309,7 @@ void FlowDispatcher::DrawDebugOverlay() {
         accumulated += Profiler_DrawBar(2, 14, METRIC_ITEM_EXEC);
         accumulated += Profiler_DrawBar(2, 15, METRIC_ITEM_DRAW);
         accumulated += Profiler_DrawBar(2, 16, METRIC_PLAYER);
-        accumulated += Profiler_DrawBar(2, 17, METRIC_ENEMY) - 5.0f * (0.16666667f * drawTime);
+        accumulated += Profiler_DrawBar(2, 17, METRIC_ENEMY) - 5.0f * ((1.0f / 6.0f) * drawTime);
         OverlayText(1, 2, 20, "all %2.5f", accumulated);
         break;
     }

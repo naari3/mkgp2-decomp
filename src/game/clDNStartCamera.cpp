@@ -1,3 +1,5 @@
+#include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
@@ -48,7 +50,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     cam = new clNormal3D("DNA_cameraman_a.dat", 0);
     flash = new clNormal3D("ef_camflash.dat", 1);
     JObjTree_SetMObjBufferPreset(flash->GetRootJObj(), 1);
-    HSD_JObjSetFlags(flash->GetRootJObj(), 0x200);
+    HSD_JObjSetFlags(flash->GetRootJObj(), JOBJ_BILLBOARD);
     cam->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
         cam->SetJObjPositionX(HSD_JObjGetTranslationX(at));
@@ -125,7 +127,7 @@ void clDNStartCamera::Update() {
         for (int i = 0; i < 10; i++) {
             a = HSD_JObjGetTranslationX(men[i]) - x;
             a = atan2f(a, HSD_JObjGetTranslationZ(men[i]) - z);
-            HSD_JObjSetRotationY(men[i], 3.141592f + a);
+            HSD_JObjSetRotationY(men[i], DEG_TO_RAD(180.0f) + a);
         }
     }
     for (int i = 0; i < 6; i++) {
@@ -144,7 +146,7 @@ void clDNStartCamera::Draw() {
         return;
     }
     cam->RenderJObjTree(7);
-    GXChannel ch(flash->GetRootJObj(), HSD_JObjGetDObj(flash->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(flash->GetRootJObj(), HSD_JObjGetDObj(flash->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 6; i++) {
         if (flashes[i].fp.active) {
             PSMTXScale(m, flashes[i].fp.scale, flashes[i].fp.scale, flashes[i].fp.scale);

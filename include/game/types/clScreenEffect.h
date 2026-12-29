@@ -37,6 +37,7 @@ struct TransitionQuadInit : TransitionQuad {
     ~TransitionQuadInit() {}
 };
 #include "game/types/clNormal3D.h"
+#include "game/types/HSD_JObj.h"
 #include "game/TransitionEffectMembers.h"
 #include "game/types/GXStateSaver.h"
 struct TransitionRoulette {
@@ -46,7 +47,7 @@ struct TransitionRoulette {
     float elapsed;
     unsigned char active;
     TransitionRoulette() : model(new clNormal3D("warp.dat", 1)) {
-        model->SetJObjFlagsAll(0x200);
+        model->SetJObjFlagsAll(JOBJ_BILLBOARD);
         model->SetEnabled(1);
         remaining = 0.0f;
     }

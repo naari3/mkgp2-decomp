@@ -3,6 +3,7 @@
 
 #include "game/Debug.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/DegToRad.h"
 #include "game/UISeHelpers.h"
 #include "game/SpriteGroupCreate.h"
 
@@ -286,7 +287,7 @@ static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
             }
             sc = 0.05f * e->scale;
             p->a->SetScreenPos(e->x, e->y);
-            p->a->SetRotation(0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
+            p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
             p->a->SetScale(sc, sc, sc);
             p->a->Draw();
         }
@@ -408,9 +409,9 @@ struct ResultKartSlot {
         PSMTXScale(s, 1.0f, 1.0f, 1.0f);
         PSMTXIdentity(m);
         PSMTXConcat(s, m, m);
-        PSMTXRotRad(r, 'Z', 0.08726646f);
+        PSMTXRotRad(r, 'Z', MTXDegToRad(5.0f));
         PSMTXConcat(r, m, m);
-        PSMTXRotRad(r, 'Y', -1.570796f);
+        PSMTXRotRad(r, 'Y', DEG_TO_RAD(-90.0f));
         PSMTXConcat(r, m, m);
         PSMTXTrans(t, -100.0f, -100.0f, -40.0f);
         PSMTXConcat(t, m, out);
@@ -542,9 +543,9 @@ static inline void Slot_ResetPose(ResultKartSlot *k) {
     PSMTXScale(s, 1.0f, 1.0f, 1.0f);
     PSMTXIdentity(k->m);
     PSMTXConcat(s, k->m, k->m);
-    PSMTXRotRad(r, 'Z', 0.08726646f);
+    PSMTXRotRad(r, 'Z', MTXDegToRad(5.0f));
     PSMTXConcat(r, k->m, k->m);
-    PSMTXRotRad(r, 'Y', -1.570796f);
+    PSMTXRotRad(r, 'Y', DEG_TO_RAD(-90.0f));
     PSMTXConcat(r, k->m, k->m);
 }
 
@@ -556,9 +557,9 @@ static inline void Slot_Tilt(ResultKartSlot *k) {
         PSMTXScale(s, 1.0f, 1.0f, 1.0f);
         PSMTXIdentity(k->m);
         PSMTXConcat(s, k->m, k->m);
-        PSMTXRotRad(r, 'Z', 0.08726646f);
+        PSMTXRotRad(r, 'Z', MTXDegToRad(5.0f));
         PSMTXConcat(r, k->m, k->m);
-        PSMTXRotRad(r, 'Y', 0.017453292f * (10.0f * (1.0f - (x - -70.0f) / 140.0f)) + -1.570796f);
+        PSMTXRotRad(r, 'Y', MTXDegToRad((10.0f * (1.0f - (x - -70.0f) / 140.0f))) + -DEG_TO_RAD(90.0f));
         PSMTXConcat(r, k->m, k->m);
     }
 }

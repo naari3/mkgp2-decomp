@@ -1,5 +1,7 @@
 #ifndef GAME_NSWAKEUP_CLCARDPRINTERCHECKER_H
 #define GAME_NSWAKEUP_CLCARDPRINTERCHECKER_H
+#include "game/InputButtons.h"
+#include "game/types/nsWakeup.h"
 extern "C" {
 extern const char *const g_printerCheckerTexts[26] = {
     "係員を呼んでください",
@@ -113,8 +115,8 @@ struct clCardPrinterChecker : clInterface {
         ++frames;
         if (!selected) {
             clInputInterface *input=GetInputManager()->GetPlayer(0);
-            if (input->IsPressed(0x2000)==1) choice=0;
-            else if (input->IsPressed(0x400)==1) choice=1;
+            if (input->IsPressed(INPUT_ITEM)==1) choice=0;
+            else if (input->IsPressed(INPUT_CANCEL)==1) choice=1;
             if (choice!=-1) selected=1;
         }
         if (choice==0) {
@@ -136,12 +138,12 @@ struct clCardPrinterChecker : clInterface {
     }
     int Finish() { return state; }
     int WaitHandle() {
-        if (!GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) return CHECK_ERROR;
+        if (!GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) return CHECK_ERROR;
         step=PMF_OF_AS(CardStep, &clCardPrinterChecker::ReadCleaningChoice); result=2;
         return CHECK_ERROR;
     }
     int ReadCleaningChoice() {
-        return GetInputManager()->GetPlayer(0)->IsPressed(0x2400) == 0 ? 3 : 4;
+        return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM | INPUT_CANCEL) == 0 ? 3 : 4;
     }
     int CleaningError() {
         error=Sci2Card_ClassifyStatusToCode();

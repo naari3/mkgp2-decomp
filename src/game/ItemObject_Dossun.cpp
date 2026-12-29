@@ -1,5 +1,6 @@
 /* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
  * it_n_05_dosn.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -79,9 +80,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         float m[4][4];
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Matrix4_RotateZXY(m, self->rotation);
         { Mtx44_Translate(m, m, self->position); }
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
@@ -89,8 +88,8 @@ void Item_Tick_Dossun(ItemObject *self) {
 }
 
 static float Dossun_ClampPitch(float p) {
-    if (0.17453289f < Math_FAbs(p)) {
-        p = 0.17453289f * (p / Math_FAbs(p));
+    if (DEG_TO_RAD(10.0f) < Math_FAbs(p)) {
+        p = DEG_TO_RAD(10.0f) * (p / Math_FAbs(p));
     }
     return p;
 }
@@ -129,7 +128,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->sprite.SetAnim(0, 0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(-1.0f, DEG_TO_RAD(165.0f), 1.0f, self, 1);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -168,7 +167,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         self->HomingScanAndSteer(0, 1);
-        self->rotation.y = Angle_Wrap(0.17453289f + self->rotation.y);
+        self->rotation.y = Angle_Wrap(DEG_TO_RAD(10.0f) + self->rotation.y);
         self->EaseScale(5.0f);
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
@@ -229,7 +228,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
-                    SoundMgr_PlaySE_Positional(0xB5, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
@@ -286,21 +285,21 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         self->EaseScale(5.0f);
-        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, 0.17453289f);
+        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, DEG_TO_RAD(10.0f));
         if (self->subStep == DOSSUN_STOMP_FALL || self->subStep == DOSSUN_STOMP_WAIT) {
             self->rotation.x = AngleStepTowards_Shortest(
                 self->rotation.x,
                 Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f,
                                                                self->position.y - w->groundY)),
-                0.017453289f);
+                DEG_TO_RAD(1.0f));
             self->rotation.z = AngleStepTowards_Shortest(
                 self->rotation.z,
                 Dossun_ClampPitch(Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 10.0f,
                                                                self->position.y - w->groundY)),
-                0.017453289f);
+                DEG_TO_RAD(1.0f));
         } else {
-            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
-            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
+            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, DEG_TO_RAD(1.0f));
+            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, DEG_TO_RAD(1.0f));
         }
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
@@ -318,7 +317,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         case ITEMCOLL_DEFLECTED:
-            if (self->CheckCollision() == 3) {
+            if (self->CheckCollision() == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             ItemTracker_SetTrackPhase(self, 1);
@@ -389,7 +388,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (self->mode == ITEM_REACT_ITEM_HIT) {
-                if (1.570796f < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
+                if (DEG_TO_RAD(90.0f) < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
                                                                            self->rotation.y))) {
                     w->u18.spinDir = -1.0f;
                 } else {
@@ -440,23 +439,23 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(0.034906577f * w->u18.spinDir + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(2.0f) * w->u18.spinDir + self->rotation.x);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, DEG_TO_RAD(1.0f));
         break;
     case ITEM_REACT_HIT_KART:
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, DEG_TO_RAD(1.0f));
         break;
     case ITEM_REACT_TIMEOUT:
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, DEG_TO_RAD(1.0f));
         break;
     }
-    self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
+    self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, DEG_TO_RAD(1.0f));
 }
 
 /* A plain static helper of Item_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
-    Item_ReturnToOwner(self, &w->groundY, &w->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->groundY, &w->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

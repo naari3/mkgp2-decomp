@@ -1,5 +1,6 @@
 /* 0x8011CC34..0x8011D118: the sea urchin (ITEM_UNIBO, it_u_05_uni.dat) and
  * the urchin stuck on a kart. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
@@ -55,7 +56,7 @@ void Item_Tick_Unibo(ItemObject *self) {
 }
 
 /* One of the three urchins circling a kart (variant 0..2, 120 degrees
- * apart), 10 out from it, spinning, with sound 0xCC on the first: it hits
+ * apart), 10 out from it, spinning, with SE_UNIBO_LOOP on the first: it hits
  * the other karts it touches (then rests 5 frames), for up to 600 frames or
  * until the kart loses ITEMFX_UNIBO, then fades out. */
 void Item_Tick_UniboAttached(ItemObject *self) {
@@ -71,7 +72,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         w->u14.t = 0.0f;
         {
             /* Starting yaw of each of the three spiny balls: 0, 120 and 240 degrees. */
-            float tbl[3] = { 0.0f, 2.0943947f, 4.1887894f };
+            float tbl[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
 
             w->u18.angle = tbl[self->variant];
         }
@@ -95,7 +96,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
             SoundMgr_PlaySE_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
         }
     }
-    if (self->CheckCollision() == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
+    if (self->CheckCollision() == ITEMCOLL_HIT && w->driver != ItemTracker_GetTargetKart(self)) {
         self->DispatchHit(0, 0, 0);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
@@ -123,12 +124,12 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     if (1.0f < w->u14.t) {
         w->u14.t = 1.0f;
     }
-    w->u18.angle = Angle_Wrap(-0.087266445f + w->u18.angle);
+    w->u18.angle = Angle_Wrap(DEG_TO_RAD(-5.0f) + w->u18.angle);
     Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
     Vec2_RotateY(&self->position, &self->position, w->u18.angle);
     Mtx_TransposeToMtx44(m, w->driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->rotation.y = Angle_Wrap(-0.17453289f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(-10.0f) + self->rotation.y);
     self->scale = 0.8f * w->u14.t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);

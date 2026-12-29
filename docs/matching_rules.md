@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-29 02:45Z: write angles in degrees and frame fractions as fractions:
+  `DEG_TO_RAD(10.0f)` (the game's pi, 3.141592) or `MTXDegToRad(10.0f)` (the
+  SDK's factor), both from game/DegToRad.h, and `1.0f / 60.0f`, not
+  `0.17453289f` and `0.016666668f`. `tools/helpers/degrees.py` finds them
+  (`docs/thread_tips.md`, "Angles were written in degrees").
 - 2026-12-28 15:01Z (naari3): calls or statements written out one after another
   are not a fakematch when the loop form was tried and does not match. A loop
   that calls something is never unrolled by the compiler, so the original wrote

@@ -1,26 +1,27 @@
 /* nsCarBodyDamage: the car body's five damage actions (impact, tornado lift,
  * explosion tumble, slip, tractor-beam spin) under their abstract base
  * clDamageAction, and CarDamageActions, the per-car owner that creates them.
- * One original TU, 0x80052F20..0x80056150, merged from 21 units
- * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
+ * One original TU, 0x80052F20..0x80056150 (docs/notes/rtti_classes.md,
+ * "nsCarBodyDamage").
  *
- * GC/2.6 (the game's compiler), code generated as it is read: the
- * definitions are in address order. The compiler emits the base lists, the six vtables, the RTTI
- * records and names in the target's order: each derived class is queued
- * at its destructor (the key function), the base, whose destructor is
- * inline, when ~clDamage first names its table, and the queue is emitted
- * last in, first out. The out-of-line ~clDamageAction follows the
- * CarDamageActions constructor, whose exception table is its first user.
+ * GC/2.6 (the game's compiler), code generated as it is read: the definitions
+ * are in address order. The compiler emits the base lists, the six vtables,
+ * the RTTI records and names in the target's order: each derived class is
+ * queued at its destructor (the key function), the base, whose destructor is
+ * inline, when ~clDamage first names its table, and the queue is emitted last
+ * in, first out. The out-of-line ~clDamageAction follows the CarDamageActions
+ * constructor, whose exception table is its first user.
  * clTornadoDamage::Work, clFlyDamage::Snap and clTractorBeamDamage::Work are
  * inline and read in that order (the order of their initialiser images at
- * .rodata 0x802EDB20); the two Work copies come out behind their Tick.
- * The arming helpers that set a damage action up from outside (BossGrab,
- * the TryArm* functions, TornadoLift as CarDamageActions members;
+ * .rodata 0x802EDB20); the two Work copies come out behind their Tick. The
+ * arming helpers that set a damage action up from outside (BossGrab, the
+ * TryArm* functions, TornadoLift as CarDamageActions members;
  * clFlyDamage::Start and clDamage::Start) take the action objects directly.
  *
- * -sym on: the four weak auto_ptr destructors are the .text of
- * <memory>, so they land behind the Tick functions. */
+ * -sym on: the four weak auto_ptr destructors are the .text of <memory>, so
+ * they land behind the Tick functions. */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -145,7 +146,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (r > 0) {
         angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
     }
-    float amp = 45.0f * sinf(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
+    float amp = 45.0f * sinf(MTXDegToRad(180.0f) * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
     start.v[12] = amp * cosf(angle) + base.x;
     start.v[13] += axis.y;
@@ -160,7 +161,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    mtx.RotateY(0.10471976f);
+    mtx.RotateY(MTXDegToRad(6.0f));
     mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     axis.y += -0.85f;
     timer--;
@@ -206,7 +207,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    mtx.RotateY(0.20943952f);
+    mtx.RotateY(MTXDegToRad(12.0f));
     mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     timer--;
     owner->kart->SetMatrix(mtx.v);
@@ -548,7 +549,7 @@ unsigned char CarDamageActions::IsActive() {
     return active != 0;
 }
 
-/* 0x80052F20..0x80052FB0 (was ItemStateGuard.cpp): the item state's hold on
+/* 0x80052F20..0x80052FB0: the item state's hold on
  * the running damage action, dropped once its Tick reports it over. */
 unsigned char CarDamageActions::PruneIfDeadAndReport() {
     if (active == 0) {

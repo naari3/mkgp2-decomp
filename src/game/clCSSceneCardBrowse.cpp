@@ -6,6 +6,7 @@
  * bridged in tools/extab_user_renames.json.
  */
 
+#include "game/DegToRad.h"
 #include "game/Rumble.h"
 #include "game/PreviewModel.h"
 #include "game/clGame.h"
@@ -103,7 +104,7 @@ static unsigned int Item_NameSprite(int n) {
     if (n < 0) {
         r = -1;
     } else {
-        r = n + 0x4f3;
+        r = n + RES_CARD_ITEM_OVERLAY_0;
     }
     return r;
 }
@@ -172,15 +173,15 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     SetRumbleMode(1, RUMBLE_BLINK_SLOW, -1);
-    PreloadResource(0x63f);
-    PreloadResource(0x640);
+    PreloadResource(RES_CARD_PAGE);
+    PreloadResource(RES_CARD_PAGE_TABS);
     PreloadResource(RES_CARD_ROW_BGM_VOLUME);
     for (i = 0; i < 5; ++i) {
         PreloadResource(i + RES_CARD_VOLUME_0);
         PreloadResource(i + RES_CARD_VOLUME_0_GREY);
     }
     PreloadResource(RES_CARD_OPTION_FRAME);
-    PreloadResource(0x7cf);
+    PreloadResource(RES_CARD_SHADOW);
     PreloadResource(Item_GetIconSprite(0, 0));
     PreloadResource(RES_CARD_PLUS);
     for (i = 0; i < 60; ++i) {
@@ -188,14 +189,14 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         extra = Item_GetOverlayIcon(itemId);
         PreloadResource(Item_GetIconSprite(itemId, 0));
         if (extra >= 0) {
-            PreloadResource(extra + 0x4f3);
+            PreloadResource(extra + RES_CARD_ITEM_OVERLAY_0);
         }
     }
     PreloadResource(RES_CARD_MARIO_KART_LOGO);
-    PreloadResource(0x665);
-    PreloadResource(0x666);
-    PreloadResource(0x667);
-    PreloadResource(0x668);
+    PreloadResource(RES_CARD_BAR_PINK);
+    PreloadResource(RES_CARD_BAR_PINK_END);
+    PreloadResource(RES_CARD_BAR_BLUE);
+    PreloadResource(RES_CARD_BAR_BLUE_END);
     for (i = 0; i < 7; ++i) {
         PreloadResource(i + RES_CARD_CUP_LABEL_MARIO);
     }
@@ -208,9 +209,9 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     for (i = 0; i < 10; ++i) {
         PreloadResource(i + RES_GFONT64_DIGIT_0);
     }
-    PreloadResource(0x645);
-    PreloadResource(0x644);
-    PreloadResource(0x7db);
+    PreloadResource(RES_CARD_STAR_BLUE_1);
+    PreloadResource(RES_CARD_STAR_BLUE_0);
+    PreloadResource(RES_CARD_STAGE_PANEL);
     PreloadResource(RES_CARD_SLOT);
     PreloadResource(RES_CARD_NEW_GREEN);
     for (i = 0; i < 6; ++i) {
@@ -312,8 +313,8 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     texture = Chara_GetName(character, -1);
     Draw2D_TextF1Alpha(layer, 34.0f + x, 184.0f + y, alpha, texture);
     driver->SetViewOffset(140.0f + x, 370.0f + y);
-    driver->SetRotationY(-0.13962634f);
-    driver->SetRotationX(0.17453292f);
+    driver->SetRotationY(MTXDegToRad(-8.0f));
+    driver->SetRotationX(MTXDegToRad(10.0f));
     driver->SetScale(0.018f, 0.018f, 0.018f);
     driver->SetAlpha(alpha);
     driver->Animate();
@@ -382,7 +383,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             pulseAlpha = 1.0f - (t - 10.0f) / 10.0f;
         }
         Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y, pulseScale,
-                                 pulseScale, pulseAlpha * alpha, 0x67F, 0);
+                                 pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME, 0);
         t = fade54;
         if (t > 5.0f) {
             if (t < 15.0f) {
@@ -394,7 +395,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
                 pulseAlpha = 1.0f - (t - 15.0f) / 10.0f;
             }
             Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y,
-                                     pulseScale, pulseScale, pulseAlpha * alpha, 0x67F, 0);
+                                     pulseScale, pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME, 0);
         }
     }
 }
@@ -423,7 +424,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
             float cx = x + (46.0f * j + 65.0f);
-            Draw2D_SpriteAlpha(layer, cx, cy, alpha, 0x7cf, 0);
+            Draw2D_SpriteAlpha(layer, cx, cy, alpha, RES_CARD_SHADOW, 0);
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
@@ -433,7 +434,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                                                  Item_GetIconSprite(id, 0), 0);
                         if (special) {
                             Draw2D_SpriteScaledAlpha(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha,
-                                                     0x7c5, 0);
+                                                     RES_CARD_PLUS, 0);
                         }
                     } else {
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0, 0),
@@ -446,7 +447,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                                             Item_GetIconSprite(id, 0), 0);
                     if (special) {
                         Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
-                                                alpha, 0x7c5, 0);
+                                                alpha, RES_CARD_PLUS, 0);
                     }
                 } else {
                     Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
@@ -464,10 +465,10 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
                         Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha,
-                                                0x7d3, 0);
+                                                RES_CARD_NEW_RED, 0);
                     } else {
                         Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                                0x7d3, 0);
+                                                RES_CARD_NEW_RED, 0);
                     }
                 }
             }
@@ -528,7 +529,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         }
         cx2 = x + selX;
         cy2 = y + selY;
-        Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
+        Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_SHADOW, 0);
         if (player->unlockFlags[selItem]) {
             Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(id, 0), 0);
             if (special) {
@@ -576,14 +577,14 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
         float colX = 217.0f + x;
         float lineY = 48.0f * i + (162.0f + y);
         if ((flags[i] & 0x1F) == 0x1F) {
-            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, 0x665, 0);
-            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, 0x666, 0);
+            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_PINK, 0);
+            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_PINK_END, 0);
         } else {
             if (i < 5 && (flags[i] & 0xF) != 0xF) {
                 allSet = 0;
             }
-            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, 0x667, 0);
-            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, 0x668, 0);
+            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_BLUE, 0);
+            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_BLUE_END, 0);
         }
         if (i == 5 && !allSet) {
             Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, RES_CARD_CUP_LABEL_UNKNOWN, 0);
@@ -728,16 +729,16 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     for (int i = 0; i < 4; i++) {
         px = 60.0f + (120.0f * (float)i + (80.0f + x));
         by = 238.0f + y;
-        Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, 0x7db, 0);
+        Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, RES_CARD_STAGE_PANEL, 0);
         if (time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
             Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + 0x76c, 0);
+            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + RES_CARD_STAGE_MARIO, 0);
             if (kind[i] == 2) {
-                Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, 0x7b0, 0);
+                Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, RES_CARD_150CC_TAG, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
-                               0x7e4 + course[i] * 2 + mode[i], 0);
+                               RES_CARD_COURSE_NAME_0 + course[i] * 2 + mode[i], 0);
             if (reverse[i] != 0) {
                 if (isEnglishVersion() == 1) {
                     Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE, -1));
@@ -923,8 +924,8 @@ void clCSSceneCardBrowse::Update() {
             }
         }
     }
-    Draw2D_Sprite(0, 500.0f, 105.0f, 0x640, 0);
-    Draw2D_Sprite(0, 318.0f, 262.0f, 0x63f, 0);
+    Draw2D_Sprite(0, 500.0f, 105.0f, RES_CARD_PAGE_TABS, 0);
+    Draw2D_Sprite(0, 318.0f, 262.0f, RES_CARD_PAGE, 0);
     timeSpr->Update();
     pedalSpr->Update();
     badge->Update();
@@ -951,7 +952,7 @@ void clCSSceneCardBrowse::Update() {
         timer += 1.0f;
         t = timer / 15.0f;
         DrawPage(nextPage, 1, 0.0f, 0.0f, t);
-        Draw2D_Sprite(1, 318.0f - 640.0f * t, 262.0f, 0x63f, 0);
+        Draw2D_Sprite(1, 318.0f - 640.0f * t, 262.0f, RES_CARD_PAGE, 0);
         DrawPage(page, 2, -640.0f * t, 0.0f, 1.0f);
         if (timer >= 15.0f) {
             page = nextPage;
@@ -984,11 +985,11 @@ void clCSSceneCardBrowse::Draw() {
     if (done == 0 && active == 1) {
         timeSpr->Draw();
         pedalSpr->Draw();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
             SpriteHandle_DrawSingleLayer(i);
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

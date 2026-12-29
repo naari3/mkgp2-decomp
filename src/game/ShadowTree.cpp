@@ -197,11 +197,11 @@ Proxy::~Proxy() {
 Caster::Caster(HSD_JObj *root, unsigned char proxy) {
     this->root = 0;
     proxies = 0;
-    this->Setup(root, proxy);
+    Setup(root, proxy);
 }
 
 Caster::~Caster() {
-    this->Clear();
+    Clear();
 }
 
 /* Rebuilds the caster for root: with proxy, collects the instance joints;

@@ -552,7 +552,7 @@ int clCGameYI::Update() {
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         float remaining = g_raceTimeRemaining;
         if (remaining >= 0.0f) {
-            g_raceTimeRemaining = remaining - 0.016666668f;
+            g_raceTimeRemaining = remaining - (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 g_raceEnded = 1;
@@ -588,7 +588,7 @@ int clCGameYI::Update() {
         }
     }
     if (g_raceSound) g_raceSound->Update();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 #include "game/SceneDrawInline.h"
@@ -620,6 +620,6 @@ void clCGameYI::Draw() {
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

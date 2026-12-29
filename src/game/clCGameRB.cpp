@@ -110,7 +110,7 @@ struct RIRival {
 } /* extern "C" */
 
 
-/* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
+/* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
     { 4090.0376f, 301.0f, -1079.1754f }, { 4086.0151f, 301.0f, -1035.2985f }, { 4083.388f, 301.0f, -966.2849f },
     { 4084.1116f, 301.0f, -890.7938f }, { 4084.7517f, 301.0f, -824.0132f }, { 4085.4475f, 301.0f, -751.4257f },
@@ -1234,7 +1234,7 @@ int clCGameRB::Update() {
             finished = 1;
             car->GetDriver()->ResetOnTimeout();
         } else {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 finished = 1;
@@ -1269,7 +1269,7 @@ int clCGameRB::Update() {
     if (g_raceSound) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, both karts, the items and effects, the HUD and the
@@ -1300,14 +1300,14 @@ void clCGameRB::Draw() {
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 
-/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
- * type check puts the RTTI names "clCGameRB",
- * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
- * Lakitu file name; mwld strips the function. */
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an
+ * uncalled type check puts the RTTI names "clCGameRB", "clCGame" (.sdata2)
+ * and "clJobRunner" here in the pool, ahead of the Lakitu file name; mwld
+ * strips the function. */
 clCGameRB *clCGameRB::CheckType(clJobRunner *p) {
     return dynamic_cast<clCGameRB *>(p);
 }

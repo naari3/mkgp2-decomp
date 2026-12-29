@@ -208,85 +208,85 @@ clFlowRound::clFlowRound() {
     PreloadResource(RES_ROUND_PANEL);
     PreloadResource(RES_ROUND_PANEL_GLOW);
     first = 1;
-    this->mode = g_roundIndex >= 4;
-    this->unlocked = 0;
-    base = this->mode == clFlowRound::ROUNDS_URA ? 4 : 0;
+    mode = g_roundIndex >= 4;
+    unlocked = 0;
+    base = mode == clFlowRound::ROUNDS_URA ? 4 : 0;
     for (i = 0; i < 4; i++) {
-        this->slots[i].state = TILE_NONE;
-        this->slots[i].step = 0;
-        this->slots[i].frame = 0;
-        this->slots[i].spr = 0;
+        slots[i].state = TILE_NONE;
+        slots[i].step = 0;
+        slots[i].frame = 0;
+        slots[i].spr = 0;
         if (g_playerData.RoundIsUnlocked(i + base)) {
-            this->slots[i].variant = 0;
-            this->unlocked++;
+            slots[i].variant = 0;
+            unlocked++;
         } else if ((unsigned char)first) {
-            this->slots[i].variant = 1;
+            slots[i].variant = 1;
             first = 0;
-            this->unlocked++;
+            unlocked++;
         } else {
-            this->slots[i].variant = 2;
+            slots[i].variant = 2;
         }
-        this->SetTileState(i, TILE_APPEAR);
+        SetTileState(i, TILE_APPEAR);
     }
-    this->round = 0;
-    this->nextScene = -1;
-    this->phase = clFlowRound::PHASE_OPEN;
-    this->nextPhase = 0;
-    this->phaseTimer = 0;
-    this->spr28 = 0;
-    this->sprEC = 0;
-    this->modeFlag = 0;
-    this->title = 0;
-    this->titleState = 0;
-    this->timerOn = 0;
-    this->timeLeft = 20.0f;
-    this->cupBannerAlpha = 0.0f;
-    this->courseAlpha = 0.0f;
-    this->mirrorLabelAlpha = 0.0f;
-    this->spr28 = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    round = 0;
+    nextScene = -1;
+    phase = clFlowRound::PHASE_OPEN;
+    nextPhase = 0;
+    phaseTimer = 0;
+    spr28 = 0;
+    sprEC = 0;
+    modeFlag = 0;
+    title = 0;
+    titleState = 0;
+    timerOn = 0;
+    timeLeft = 20.0f;
+    cupBannerAlpha = 0.0f;
+    courseAlpha = 0.0f;
+    mirrorLabelAlpha = 0.0f;
+    spr28 = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
         if (g_playerData.RoundIsUnlocked(base + i) == 1) {
-            this->round = i == 3 ? 3 : i + 1;
+            round = i == 3 ? 3 : i + 1;
             break;
         }
     }
     level = 0;
-    if (g_playerData.RoundIsUnlocked(this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         level = 1;
     }
-    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, this->mode == clFlowRound::ROUNDS_URA ? 1 : 0)) {
+    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == clFlowRound::ROUNDS_URA ? 1 : 0)) {
         level = 2;
     }
-    this->cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
-    this->cupPanel.Show(1212.0f, 187.0f, 1.0f);
-    this->cupPanel.SetColor(-1);
-    if (g_playerData.RoundIsUnlocked(this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
-        this->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
+    cupPanel.Show(1212.0f, 187.0f, 1.0f);
+    cupPanel.SetColor(-1);
+    if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
+        sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
-    this->guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    this->guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
-    if (this->mode == clFlowRound::ROUNDS_URA) {
+    guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
+    if (mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(RES_CARDINFO_URA_STAR);
         PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
-        spr = this->guide;
+        spr = guide;
         spr->SetPos(-640.0f, 45.0f);
-        this->modePanel.resId = RES_CARDINFO_URA_STAR;
-        this->modePanel.Show(-612.0f, 45.0f, 1.0f);
+        modePanel.resId = RES_CARDINFO_URA_STAR;
+        modePanel.Show(-612.0f, 45.0f, 1.0f);
     } else {
-        this->modePanel.resId = RES_BLANK;
+        modePanel.resId = RES_BLANK;
     }
-    this->arrowLeft = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    this->arrowRight = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    this->showArrowLeft = 0;
-    this->showArrowRight = 0;
-    if (this->mode == clFlowRound::ROUNDS_URA) {
-        this->modeFlag = new SprFlag;
+    arrowLeft = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    arrowRight = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    showArrowLeft = 0;
+    showArrowRight = 0;
+    if (mode == clFlowRound::ROUNDS_URA) {
+        modeFlag = new SprFlag;
     }
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
-    FlowCaption_Open(0x1B, this->mode, 0);
+    FlowCaption_Open(0x1B, mode, 0);
     FlowCaption_Decide(0);
     InitBGM();
     SetupBgSprites(1);
@@ -612,7 +612,7 @@ int clFlowRound::CheckDecide() {
 
     switch (next) {
     case -1:
-        timeLeft -= 0.016666668f;
+        timeLeft -= 1.0f / 60.0f;
         GetInputManager()->GetPlayer(0);
         if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
             MenuInput_Disable();

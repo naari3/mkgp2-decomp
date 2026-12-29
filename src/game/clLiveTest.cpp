@@ -91,7 +91,7 @@ int clLiveTest::Update() {
     if (input->IsPressed(INPUT_CANCEL)) {
         RaceVoice_LiveTestButton();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clLiveTest::Draw() {

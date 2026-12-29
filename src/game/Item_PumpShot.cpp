@@ -1,5 +1,6 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
@@ -51,12 +52,12 @@
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
 int g_pumpModelIndex = ITEMMODEL_IT_W_09_PUMP;
 float g_pumpHandHeight = 1.0f;
-float g_pumpHandYaw = -2.6179934f;
+float g_pumpHandYaw = DEG_TO_RAD(-150.0f);
 float g_pumpHandScale = 0.8f;
-float g_pumpSwingStep = 0.069813155f;
-float g_pumpSwingMax = 1.0471973f;
+float g_pumpSwingStep = DEG_TO_RAD(4.0f);
+float g_pumpSwingMax = DEG_TO_RAD(60.0f);
 float g_pumpAimRadius = 100.0f;
-float g_pumpAimCone = 0.26179934f;
+float g_pumpAimCone = DEG_TO_RAD(15.0f);
 int g_pumpStandModelIndex = ITEMMODEL_IT_W_09_PUMP_DODAI; /* the stand on the kart */
 extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
@@ -64,7 +65,7 @@ extern Vec g_pumpMountOffsets[CHARA_COUNT];
 static const char sNozzleJoint[] = "item_jnt26_1_joint";
 static const char sBodyJoint[] = "item_jnt25_1_joint";
 
-/* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
+/* This unit's .data, 0x80421DC8..0x80421F20. */
 int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
 float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
 int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };
@@ -123,7 +124,7 @@ void Item_Tick_Pump(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_pumpModelIndex);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         sub->child = ItemObject_AllocFromPool(Item_Tick_Null);
         if (sub->child) {
             sub->child->sprite.Init(g_pumpStandModelIndex);
@@ -193,7 +194,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
         self->sprite.animated = 1;
     }
     Matrix4_Identity(rotMtx);
-    Matrix4_PreMultiplyRotY(1.570796f, rotMtx, rotMtx);
+    Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), rotMtx, rotMtx);
     Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
     Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
     Mtx_TransposeFromMtx44(self->sprite.matrix, spriteMtx);
@@ -221,7 +222,8 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     Mtx_TransposeFromMtx44(slot.mtx, m);
 }
 
-/* Steps the two joint-scale animations and applies them to the item's joints. */
+/* Steps the two joint-scale animations and applies them to the item's
+ * joints. */
 static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
     a->SetSpeed(0.0f);
     b->SetSpeed(0.0f);
@@ -246,7 +248,7 @@ enum PumpMountSubStep {
 
 /* The pump mounted on the kart for 600 frames (or until ITEMFX_PUMP
  * ends): swings left and right, and every cycle fires a shot (ITEM_PUMP_HIT)
- * at the nearest kart in the cone, with the nozzle splash and sound 0xD0;
+ * at the nearest kart in the cone, with the nozzle splash and SE_PUMP_FIRE;
  * then fades out. */
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float joint[4][4];
@@ -327,7 +329,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
 
     Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HEAD));
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotY(1.570796f, m, m);
+    Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), m, m);
     Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetCharaIndex()]);
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == PUMP_MOUNT) {
@@ -353,7 +355,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     self->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
     Matrix4_Identity(r);
     Matrix4_PreMultiplyTranslation(0.0f, -1.0f, 0.0f, r, r);
-    Matrix4_PreMultiplyRotY(1.570796f, r, r);
+    Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), r, r);
     Matrix4_PreMultiplyRotY(sub->swing, r, r);
     Mtx44_Scale_Uniform(self->scale, r, r);
     Matrix4_PreMultiplyRotX(self->rotation.x, r, r);
@@ -539,8 +541,8 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             e->work.driver = sub->target;
         }
     }
@@ -567,7 +569,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(3.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }
@@ -582,16 +584,16 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
             Vec2_RotateY(
                 &e->vel, &e->vel,
-                Angle_Wrap(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
+                Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + self->rotation.y));
         }
     }
     e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
-        Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
+        Vec3_Set(&e->rot, 0.0f, DEG_TO_RAD(180.0f) + self->rotation.y, 0.0f);
     }
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;

@@ -26,7 +26,7 @@ extern "C" void SceneLights_Init() {
     if (g_sceneLightsActive == 1) {
         return;
     }
-    for (int i = 0; i < 0x20; i++) {
+    for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         if (g_sceneLightSlots[i].owner != -1) {
             g_sceneLightSlots[i].owner = -1;
             g_sceneLightSlots[i].state = 5;

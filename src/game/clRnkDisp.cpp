@@ -5,6 +5,7 @@
  * is called. Deferred: definitions follow reverse target address order.
  */
 #include "game/clRnkDisp.h"
+#include "game/DegToRad.h"
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clRnkDisp.h"
@@ -129,7 +130,7 @@ void clRnkDisp::Update() {
             hideTimer = 0;
             state = STATE_SPIN_OUT;
             scale->Set(1.0f, 1.5f, 15);
-            rotation->Set(0.0f, 6.2744584f, 15);
+            rotation->Set(0.0f, MTXDegToRad(359.5f), 15);
         }
     }
     int resource;
@@ -158,7 +159,7 @@ void clRnkDisp::Update() {
     ScaleCounter_ContinuePop(scale);
     alpha->Step();
     if (alpha->Done()) {
-        unsigned char value = (unsigned char)alpha->Value();
+        unsigned char value = alpha->Value();
         if (value == 255) {
             alpha->Set(255, 0, 2);
         } else if (value == 0) {

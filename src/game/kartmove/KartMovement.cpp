@@ -6,6 +6,7 @@
  * kartmove/SpeedCurve.h: PhysicsStep is too long to expand them, so the
  * compiler generates one copy of each behind it. */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/KartMovement.h"
 #include "game/GameIds.h"
 #include "game/types/SuspParam.h"
@@ -120,7 +121,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
     yaw = angle;
     orientation.Identity();
-    orientation.RotateY(0.017453292519943295 * yaw);
+    orientation.RotateY(DEG_TO_RAD_D(yaw));
     previous.Set(orientation);
     matrixD8.Identity();
     heading.Set(0.0f, 0.0f, 0.0f);
@@ -227,7 +228,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     else {
         float v = absolute - 0.1f;
         if (quantized < 0.0f) v = -v;
-        turn = 1.1111112f * v;
+        turn = (10.0f / 9.0f) * v;
     }
     yawTurn = -turn;
     steerTurn = yawTurn;
@@ -244,7 +245,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     prevYaw = yaw;
     Matrix44 matrix;
     matrix.Set(orientation);
-    matrix.RotateY((float)(0.017453292519943295 * (1.2f * steerTurn)));
+    matrix.RotateY((float)(DEG_TO_RAD_D(1.2f * steerTurn)));
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f;
     heading.Set(0.0f, 0.0f, 1.0f);
     matrix.TransformPoint(&heading, heading);
@@ -345,7 +346,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             this->velocity.Add(velocity);
         }
     }
-    brake = Saturate<float>(spdScale * LUTTrig_SinRad(1.5707964f*(currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
+    brake = Saturate<float>(spdScale * LUTTrig_SinRad(MTXDegToRad(90.0f)*(currentSpeed/160.0f)+MTXDegToRad(270.0f))+1.0f, 0.3f, 1.0f);
     if (jumpBoost == 1 || unk2FD == 1) brake *= 0.9f*config->drag;
     else {
         Saturate<float>(0.3f+this->response, 0.0f, 1.0f);
@@ -359,7 +360,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float angle = SteeringMagnitude(1.2f*steerTurn);
         float speed = velocity.Length();
         if (angle > 0.0f && speed > 0.0f) {
-            float delta = (float)(57.29577951308232*asinf(speed/(brake/LUTTrig_SinRad((float)(0.017453292519943295*angle)))));
+            float delta = (float)(RAD_TO_DEG_D(asinf(speed/(brake/LUTTrig_SinRad((float)(DEG_TO_RAD_D(angle)))))));
             if (airborne == 1 || liftVelocity.y > 0.0f) delta = 0.0f;
             if (liftVelocity.y > 0.0f) delta += fabsf(3.5f*yawTurn);
             prevYaw = yaw;
@@ -403,7 +404,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         desired.Normalize();
         float angle = velocity.Cross(desired);
         angle = Saturate<float>(angle, -1.0f, 1.0f);
-        angle = (float)(57.29577951308232*asinf(angle));
+        angle = (float)(RAD_TO_DEG_D(asinf(angle)));
         angle = Saturate<float>(angle, -config->yawLimit, config->yawLimit);
         float yawCorrection = angle;
         if (fabsf(angle) > config->yawThreshold) {
@@ -449,11 +450,11 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float sign = this->velocity.Dot(forward) > 0.0f ? 1.0f : -1.0f;
         float invX = 1.0f/config->wheelRadius;
         float invY = 1.0f/config->driveWheelRadius;
-        wheelSpin += sign*(0.016666668f*(invX*this->velocity.Length()));
+        wheelSpin += sign*((1.0f / 60.0f)*(invX*this->velocity.Length()));
         float rotation = speedScale*(invY*(speedCurve.reverse == 0 ? speedCurve.driveSpeed : -speedCurve.driveSpeed));
         float minimum = invY*this->velocity.Length();
         if (fabsf(rotation) < fabsf(minimum)) rotation = minimum;
-        if (active == 1) driveWheelSpin += 0.016666668f*rotation;
+        if (active == 1) driveWheelSpin += (1.0f / 60.0f)*rotation;
     }
     ApplyYaw();
     hit = 0; frontHit = 0; rearHit = 0;
@@ -521,7 +522,7 @@ static void SetQuat(Quatc &q, float x, float y, float z, float w) {
 void KartMovement::ApplyYaw() {
     Vec3c direction(orientation.m[2][0], 0.0f, orientation.m[2][2]);
     direction.Normalize();
-    Vec3c target(LUTTrig_SinRad(0.017453292519943295 * yaw), 0.0f, LUTTrig_CosRad(0.017453292519943295 * yaw));
+    Vec3c target(LUTTrig_SinRad(DEG_TO_RAD_D(yaw)), 0.0f, LUTTrig_CosRad(DEG_TO_RAD_D(yaw)));
     Quatc q;
     target.Cross(direction);
     float angle = Sum(target);
@@ -613,7 +614,7 @@ void KartMovement::UpdateGroundContact() {
                 } else { compression = 0.0f; contact = 1; }
             } else {
                 compression = g_suspParams[i >> 1].limit;
-                float clearance = -10.0f * LUTTrig_SinRad(1.5707964f * up.y);
+                float clearance = -10.0f * LUTTrig_SinRad(MTXDegToRad(90.0f) * up.y);
                 float d = corner->y - h;
                 if (d < clearance) {
                     float delta = clearance - d;
@@ -759,7 +760,7 @@ void KartMovement::CollisionUpdate() {
             if (corner < 2) {
                 Saturate<float>(forward.Dot(hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * steerTurn;
-                double angle = 0.017453292519943295 * yawChange;
+                double angle = DEG_TO_RAD_D(yawChange);
                 yaw += yawChange;
                 Matrix44 identity;
                 identity.Identity();
@@ -931,7 +932,7 @@ float KartMovement::GetWheelDrop(int i) {
 void KartMovement::UpdateYaw() {
     Vec3c dir(orientation.m[2][0], 0.0f, orientation.m[2][2]);
     dir.Normalize();
-    yaw = 57.29577951308232 * atan2f(dir.x, dir.z);
+    yaw = RAD_TO_DEG_D(atan2f(dir.x, dir.z));
 }
 
 /* ---- KartMovement::SetRotation ---- */
@@ -987,7 +988,7 @@ void KartMovement::RotateByYaw(float angle) {
     Matrix44 transform;
     yaw += angle;
     transform.Identity();
-    transform.RotateY(0.017453292519943295 * angle);
+    transform.RotateY(DEG_TO_RAD_D(angle));
     transform.TransformPoint(&velocity, velocity);
     transform.TransformPoint(&impulse, impulse);
     orientation *= transform;

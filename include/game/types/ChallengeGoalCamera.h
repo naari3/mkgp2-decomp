@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CHALLENGEGOALCAMERA_H
 #define GAME_TYPES_CHALLENGEGOALCAMERA_H
 
+struct clCamera;
+
 struct clACamera;
 
 /* The camera the mini-games cut to at the goal: an animated clACamera

@@ -14,6 +14,7 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
 
@@ -263,7 +264,7 @@ void clRBBubble::Draw() {
     inv[1][3] = 0.0f;
     inv[2][3] = 0.0f;
     for (int i = 0; i < BUBBLE_SIZES; i++) {
-        GXChannel ch(models[i]->GetRootJObj(), HSD_JObjGetDObj(models[i]->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(models[i]->GetRootJObj(), HSD_JObjGetDObj(models[i]->GetRootJObj()), RENDER_XLU, 1);
         for (int j = 0; j < BUBBLE_PARTICLES; j++) {
             BubbleParticle *p = &parts[j];
             if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {

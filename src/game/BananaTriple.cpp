@@ -1,6 +1,7 @@
 /* 0x800E8818..0x800E9E94: the banana items 0x32..0x36 (ITEM_BANANA,
  * ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the banana cannon shots' hit
  * forms): held, thrown, on the road and stuck on a kart. */
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -39,9 +40,9 @@ extern const char g_bananaHitJointName[];
 /* .rodata 0x8032EFF0..0x8032F440: after the shared speed table, the held
  * banana render offsets. */
 static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
+static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-100.0f), DEG_TO_RAD(-100.0f) };
 static const Vec sJumboBananaHeldOffset = { -2.0f, 1.0f, 0.0f };
-static const Vec sJumboBananaHeldRotation = { -2.356194f, 0.0f, -1.570796f };
+static const Vec sJumboBananaHeldRotation = { DEG_TO_RAD(-135.0f), 0.0f, DEG_TO_RAD(-90.0f) };
 const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
@@ -101,7 +102,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
             break;
         }
         item->sprite.Init(g_bananaTripleModelIndex[state->variant]);
-        item->sprite.flags = 4;
+        item->sprite.flags = SPRITE_OWN_ANIM;
         item->sprite.SetMatrixSourceEnabled(1);
         state->applyTransform = 1;
         item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][0], JOBJ_HIDDEN, 1);
@@ -165,9 +166,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
     if (state->applyTransform) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
-        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
-        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
+        Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
         Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
@@ -198,7 +197,7 @@ static void BananaTriple_SetIdleAnim(ItemObject *self) {
 enum BananaThrownSubStep {
     BANANA_SHOT_FLY = 1, /* from the banana cannon's second hit: homes for 300 frames */
     BANANA_FALL = 2,
-    BANANA_ON_GROUND = 3 /* lies there for 900 frames */
+    BANANA_ON_GROUND = 3 /* lies there until the item-hit registry drops it */
 };
 
 /* Banana variants 0x32..0x36 while held on the kart (ITEM_STEP_HELD) and
@@ -387,7 +386,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         if (self->subStep == ITEM_STEP_SETUP || self->subStep == BANANA_SHOT_FLY) {
             result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
-                self->rotation.x = Angle_Wrap(1.570796f + Vec3_ToPitch(&self->velocity));
+                self->rotation.x = Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity));
             } else {
                 self->rotation.x = Vec3_ToPitch(&self->velocity);
             }
@@ -413,10 +412,10 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             }
             float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f,
                                                        self->position.y - groundY);
-            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, pitch, 0.087266445f);
+            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, pitch, DEG_TO_RAD(5.0f));
             float roll = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                       self->position.y - groundY);
-            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, 0.087266445f);
+            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, DEG_TO_RAD(5.0f));
         }
         if (result == ITEMCOLL_NONE) {
             Item_HitOff(self);
@@ -480,9 +479,9 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
         }
         item->velocity.y += -0.1f;
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->rotation.x = Angle_Wrap(item->rotation.x - 0.087266445f);
+            item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
         } else {
-            item->rotation.x = Angle_Wrap(0.087266445f + item->rotation.x);
+            item->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + item->rotation.x);
         }
     }
 }
@@ -539,7 +538,7 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
         }
         state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.087266445f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
         break;
     }
     Vec3_Add_DestFirst(&item->position, &root, &state->offset);
@@ -554,7 +553,7 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
-    Item_ReturnToOwner(item, &state->height, &state->u18.lift, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &state->height, &state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -573,7 +572,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state) {
     } else {
         item->EaseScale(8.0f);
     }
-    if (item->OrbitAnchorKart(&state->delta, state->timers[0], 0.26179934f, 0.26179934f)) {
+    if (item->OrbitAnchorKart(&state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(item);
     }
 }

@@ -2,6 +2,7 @@
  * kart drives backwards (clCarObject::SetReverse), with the camera turned
  * round, through a field of bananas to the goal line before time runs out.
  * The class's RTTI is emitted here. */
+#include "game/DegToRad.h"
 #include "game/types/ItemObject.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -160,7 +161,7 @@ clCGameWC::clCGameWC() {
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
-                          Angle_Wrap(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
+                          Angle_Wrap(GetCourseStartYaw() + DEG_TO_RAD(180.0f)), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();
@@ -267,9 +268,9 @@ int clCGameWC::Update() {
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
         Mtx44_GetTranslation_RowMajor(&kartPos, car->GetDriver()->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
-        Vec2_RotateY(&off, &off, 3.141592f);
+        Vec2_RotateY(&off, &off, DEG_TO_RAD(180.0f));
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
-        Vec2_RotateY(&dir, &dir, 3.141592f);
+        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(180.0f));
         Vec3_Add_DestFirst(&at, &eye, &dir);
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);
@@ -311,7 +312,7 @@ int clCGameWC::Update() {
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && finished == 0) {
         if (0.0f <= g_raceTimeRemaining) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 finished = 1;
@@ -357,7 +358,7 @@ int clCGameWC::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, kart, Lakitu, items and bananas, then the HUD. */
@@ -384,7 +385,7 @@ void clCGameWC::Draw() {
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 

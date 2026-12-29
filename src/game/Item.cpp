@@ -1,8 +1,9 @@
 /* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
  * collision with karts and the hit dispatch (ItemObject::CheckCollision,
- * ItemObject::DispatchHit), the held item's size and attach transform per character,
- * ground probes, launch and flight steps, wall bounces, hits spread to the
- * karts around, and the hit registry (ItemHitRegistry_*). */
+ * ItemObject::DispatchHit), the held item's size and attach transform per
+ * character, ground probes, launch and flight steps, wall bounces, hits
+ * spread to the karts around, and the hit registry (ItemHitRegistry_*). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
@@ -99,7 +100,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
                 float angle = Math_FAbs(Angle_Wrap(
                     Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
                 float distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
-                if (angle < 0.785398f && distance < 300.0f &&
+                if (angle < DEG_TO_RAD(45.0f) && distance < 300.0f &&
                     (bestDriver == 0 || angle < bestAngle)) {
                     bestDriver = driver;
                     bestAngle = angle;
@@ -141,16 +142,16 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,
                 probeDistances.value[index]);
             Vec2_RotateY(&avoidProbe, &avoidProbe, Angle_Wrap(
-                0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
+                DEG_TO_RAD(45.0f * turnFactors.value[index]) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
             if (ItemObject_RaycastWall(*origin, avoidProbe,
                 &avoidHit, &avoidNormal) != 0) {
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
                 float relativeYaw = Angle_Wrap(currentYaw);
                 if (0.0f < Angle_Wrap(currentYaw)) {
-                    return Angle_Wrap(1.570796f - relativeYaw);
+                    return Angle_Wrap(DEG_TO_RAD(90.0f) - relativeYaw);
                 }
-                return Angle_Wrap(-1.570796f - relativeYaw);
+                return Angle_Wrap(DEG_TO_RAD(-90.0f) - relativeYaw);
             }
         }
     }
@@ -293,7 +294,7 @@ int ItemObject::CheckCollision()
 
 /* Apply a hit item's effect to its target kart by the collision result:
  * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
- * by ITEMFX_SHIELD also plays SE 0xD4); ITEMCOLL_HIT knocks the
+ * by ITEMFX_SHIELD also plays SE_SHIELD_BLOCK); ITEMCOLL_HIT knocks the
  * target down, plays the owner's hit SE and logs the hit (clRankLog). */
 void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
 {
@@ -549,7 +550,8 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 }
 
 /* ==== per-character getters (0x800dc784..0x800dca70, last one first) ==== */
-/* The character as an index into per-character tables (an unknown id gives 0). */
+/* The character as an index into per-character tables (an unknown id gives
+ * 0). */
 int KartDriver::GetCharaIndex() const
 {
     switch (chara) {
@@ -692,7 +694,8 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 }
 
 /* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
-/* KartDriver::InFirstPersonView written out (a call to it builds other code). */
+/* KartDriver::InFirstPersonView written out (a call to it builds other
+ * code). */
 unsigned char KartDriver::IsFirstPersonViewer()
 {
     int active;
@@ -751,7 +754,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     ItemObject *e = ItemObject_AllocFromPool(Item_Tick_Null);
     if (e != 0) {
         e->sprite.Init(ITEMMODEL_ITEM_SET_PA);
-        e->sprite.flags = 4;
+        e->sprite.flags = SPRITE_OWN_ANIM;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {
             e->sprite.SetAnim(1, 0.0f);
@@ -766,12 +769,12 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     return e;
 }
 
-/* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's
- * hand joint (KARTJOINT_HAND), raised and scaled for the character, with its animation held in
- * step with the kart's (frame 10 waits until the kart's animation comes
- * round); dst gets its "gabyou_motion_EX_center_joint" matrix, where the
- * held item sits. Without an item, dst is the raised, scaled joint
- * transform itself. */
+/* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's hand
+ * joint (KARTJOINT_HAND), raised and scaled for the character, with its
+ * animation held in step with the kart's (frame 10 waits until the kart's
+ * animation comes round); dst gets its "gabyou_motion_EX_center_joint"
+ * matrix, where the held item sits. Without an item, dst is the raised,
+ * scaled joint transform itself. */
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
@@ -878,7 +881,7 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
             groundY = pos.y - groundY;
             probe.y = probeY + groundY;
             Vec3_Subtract_DestFirst(vel, &probe, &pos);
-            Vec3_Scale(speed * (1.0f / Vec3_Magnitude(vel)), vel, vel);
+            Vec3_SetLength(vel, vel, speed);
         }
     }
     BendInYawFrame(vel, pitch, &groundY);
@@ -967,7 +970,7 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
         nextSpeed = currentSpeed - 0.5f * step;
     }
     Vec3_ScaleXZ(velocity, velocity, nextSpeed);
-    Vec2_RotateY(velocity, velocity, 0.017453289f * (18.0f * step));
+    Vec2_RotateY(velocity, velocity, DEG_TO_RAD(18.0f * step));
     if (state == ITEM_STATE_REACT) return 1;
     return 0;
 }
@@ -1021,19 +1024,19 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
             firstHeight = origin->y - firstHeight;
             probe.y = secondHeight + firstHeight;
             Vec3_Subtract_DestFirst(&velocity, &probe, origin);
-            Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&velocity)), &velocity, &velocity);
+            Vec3_SetLength(&velocity, &velocity, 10.0f);
         }
     }
     firstHeight = Vec3_ToYaw(&velocity);
     Vec2_RotateY(&velocity, &velocity, -firstHeight);
-    Vec2_RotateX(&velocity, &velocity, -0.26179934f);
+    Vec2_RotateX(&velocity, &velocity, DEG_TO_RAD(-15.0f));
     Vec2_RotateY(&velocity, &velocity, firstHeight);
 }
 
 /* The blast of an item fired from the kart: turns the item along its
  * direction on the ground, throws six smoke pieces in random directions,
  * starts the bazooka blast effect where it is (relative to its driver's
- * kart) and plays sound 0x62 there. */
+ * kart) and plays SE_GROUND_EXPLOSION there. */
 void ItemObject::SpawnGroundExplosionAndFX()
 {
     float inverseMatrix[4][4];
@@ -1049,9 +1052,9 @@ void ItemObject::SpawnGroundExplosionAndFX()
                 Vec3_Copy(&effect->pos, &position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
                 Vec2_RotateX(&effect->vel, &effect->vel,
-                    0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 Vec2_RotateY(&effect->vel, &effect->vel,
-                    0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 effect->work.flags[1] = 1;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
@@ -1069,14 +1072,14 @@ void ItemObject::SpawnGroundExplosionAndFX()
 }
 
 /* ==== ItemObject::KnockOffStuckOnTarget (0x800db2b0) ==== */
-/* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
- * ITEM_MEMAI_KIN) already stuck on `target`. */
+/* Another jigen bakudan or kin already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
     for (int i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
         if (item->inUse && item->released == 0 && item != this) {
             unsigned char kind = item->kind;
-            if ((unsigned char)(kind - ITEM_JIGEN_BAKUDAN_SMALL) <= ITEM_HANDLE_KIN - ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_MEMAI_KIN) {
+            if (kind == ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_JIGEN_BAKUDAN_BIG ||
+                kind == ITEM_HANDLE_KIN || kind == ITEM_MEMAI_KIN) {
                 ItemWorkCommon *homing = &item->common;
                 if (item->state == ITEM_STATE_ACTIVE && homing->target == target &&
                     homing->u00.flag != 0) {
@@ -1195,9 +1198,10 @@ inline void ItemObject::FadeIn(float rate) {
     if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
-/* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)): scaled by scale and
- * the character's hand scale, raised by height (scaled) plus the
- * character's hand height, turned by yaw. Mode 1 also fades it in. */
+/* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
+ * scaled by scale and the character's hand scale, raised by height (scaled)
+ * plus the character's hand height, turned by yaw. Mode 1 also fades it
+ * in. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
@@ -1236,9 +1240,9 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 }
 
 /* ==== ItemObject::HoldInHand (0x800da890) ==== */
-/* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset and turned by
- * rotation, scaled by baseScale and the character's hand scale. Mode 1
- * fades it in, mode 2 grows it to full size over ten frames. */
+/* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset
+ * and turned by rotation, scaled by baseScale and the character's hand scale.
+ * Mode 1 fades it in, mode 2 grows it to full size over ten frames. */
 void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
 {
     Mtx44 root;
@@ -1356,8 +1360,7 @@ float yaw, float length, float bend)
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
-            float reciprocal = 1.0f / Vec3_Magnitude(velocity);
-            Vec3_Scale(length * reciprocal, velocity, velocity);
+            Vec3_SetLength(velocity, velocity, length);
         }
     }
     heightA = Vec3_ToYaw(velocity);
@@ -1377,9 +1380,9 @@ float matrix[4][4], float inverse[4][4]) {
     Mtx44_TransformVec3(&this->position, matrix, localPosition);
 }
 
-/* Starts an item thrown from its driver's kart: turned along its
- * direction, its velocity bent to land distance ahead (plus how far the
- * hand, hand joint (KARTJOINT_HAND), is in front of origin), its position kept clear of the
+/* Starts an item thrown from its driver's kart: turned along its direction,
+ * its velocity bent to land distance ahead (plus how far the hand, hand joint
+ * (KARTJOINT_HAND), is in front of origin), its position kept clear of the
  * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
@@ -1435,7 +1438,8 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
     }
 }
 
-/* ==== homing (0x800d9d74), with the inline functions at the top of the file ==== */
+/* ==== homing (0x800d9d74), with the inline functions at the top of the file
+ * ==== */
 void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
 {
     float currentYaw;
@@ -1513,13 +1517,13 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.y = verticalVelocity;
     item->velocity.x *= horizontalScale;
     item->velocity.z *= horizontalScale;
-    float wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
+    float wallYaw = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&normal));
     float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
-    if (1.0471973f < Math_FAbs(yawDifference)) {
+    if (DEG_TO_RAD(60.0f) < Math_FAbs(yawDifference)) {
         if (0.0f < yawDifference) {
-            yawDifference = Angle_Wrap(yawDifference - 1.0471973f);
+            yawDifference = Angle_Wrap(yawDifference - DEG_TO_RAD(60.0f));
         } else {
-            yawDifference = Angle_Wrap(1.0471973f + yawDifference);
+            yawDifference = Angle_Wrap(DEG_TO_RAD(60.0f) + yawDifference);
         }
         Vec2_RotateY(&item->velocity, &item->velocity, -yawDifference);
     }
@@ -1686,10 +1690,11 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
     return 0;
 }
 
-/* Pulls the item into teresa joint (KARTJOINT_TERESA) of the kart common.target, *progress
- * rising by 0.02 a frame: it moves that part of the way, shrinks from
- * tetherScale and spins by spinX / spinY. At the end the kart is given the
- * item (its hit alias) and the result is 1, as it is with no item. */
+/* Pulls the item into teresa joint (KARTJOINT_TERESA) of the kart
+ * common.target, *progress rising by 0.02 a frame: it moves that part of the
+ * way, shrinks from tetherScale and spins by spinX / spinY. At the end the
+ * kart is given the item (its hit alias) and the result is 1, as it is with
+ * no item. */
 int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *item, float *progress)
 {
     Vec jointPosition;
@@ -1733,7 +1738,7 @@ void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int 
     Vec3_Set(&velocity, 0.0f, 0.0f,
         0.0f);
     Vec3_Subtract_DestFirst(rebound, &position, &kartPosition);
-    Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude(rebound)), rebound, rebound);
+    Vec3_SetLength(rebound, rebound, 13.0f);
     if (common.target == 0) {
         allowed = 0;
     } else {

@@ -9,6 +9,7 @@
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 
+#include "game/DegToRad.h"
 #include "game/ItemViewer.h"
 #include "game/InputButtons.h"
 #include "game/FlowScene.h"
@@ -184,7 +185,7 @@ void clItemViewer::Update() {
     if (model) {
         float s = 0.02f * scale;
         model->SetPos(0.02f * pos[0], 0.02f * pos[1], 0.02f * pos[2]);
-        model->SetRotation(0.017453292f * rot[0], 0.017453292f * rot[1], 0.017453292f * rot[2]);
+        model->SetRotation(MTXDegToRad(rot[0]), MTXDegToRad(rot[1]), MTXDegToRad(rot[2]));
         model->SetScale(s, s, s);
     }
 }
@@ -201,45 +202,45 @@ void clItemViewer::Draw() {
         model->Draw();
     }
     if (showInfo == 1) {
-        void *ctx = TextRenderer_GetInstance();
+        TextRenderer *ctx = TextRenderer::GetInstance();
         TextManager text;
         text.color = 0xFFFFFFFF;
         text.SetPos(20.0f, 20.0f * field + 50.0f);
         text.SetTexture("ここ"); /* "here": marks the selected field */
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 50.0f);
         text.SetTexture("Pos   x=%3.1f", pos[0]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 70.0f);
         text.SetTexture("Pos   y=%3.1f", pos[1]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 90.0f);
         text.SetTexture("Pos   z=%3.1f", pos[2]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 110.0f);
         text.SetTexture("Rot   x=%3.1f", rot[0]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 130.0f);
         text.SetTexture("Rot   y=%3.1f", rot[1]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 150.0f);
         text.SetTexture("Rot   z=%3.1f", rot[2]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 170.0f);
         text.SetTexture("Scale  =%2.2f", scale);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 190.0f);
         text.SetTexture("Color r=%1.2f", color[0]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 210.0f);
         text.SetTexture("Color g=%1.2f", color[1]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 230.0f);
         text.SetTexture("Color b=%1.2f", color[2]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 250.0f);
         text.SetTexture("Next Item");
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
     }
     SpriteHandle_DrawAllLayersThunk2();
 }
@@ -257,7 +258,7 @@ void clItemViewer::LoadModel() {
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
         model->SetPos(0.02f * xf->pos.x, 0.02f * xf->pos.y, 0.02f * xf->pos.z);
-        model->SetRotation(0.017453292f * xf->rot.x, 0.017453292f * xf->rot.y, 0.017453292f * xf->rot.z);
+        model->SetRotation(MTXDegToRad(xf->rot.x), MTXDegToRad(xf->rot.y), MTXDegToRad(xf->rot.z));
         model->SetScale(s, s, s);
         pos[0] = xf->pos.x;
         pos[1] = xf->pos.y;
@@ -273,7 +274,7 @@ void clItemViewer::LoadModel() {
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
         model->SetPos(0.02f * e->xf.pos.x, 0.02f * e->xf.pos.y, 0.02f * e->xf.pos.z);
-        model->SetRotation(0.017453292f * e->xf.rot.x, 0.017453292f * e->xf.rot.y, 0.017453292f * e->xf.rot.z);
+        model->SetRotation(MTXDegToRad(e->xf.rot.x), MTXDegToRad(e->xf.rot.y), MTXDegToRad(e->xf.rot.z));
         model->SetScale(s, s, s);
         pos[0] = e->xf.pos.x;
         pos[1] = e->xf.pos.y;

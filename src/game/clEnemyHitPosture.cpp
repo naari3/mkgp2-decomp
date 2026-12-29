@@ -75,14 +75,14 @@ protected:
      * angle n is computed but not used, in all three hit postures. */
     void LiftForRoll(float ang) {
         float n = ang;
-        while (6.2831855f <= n) {
-            n -= 6.2831855f;
+        while (MTXDegToRad(360.0f) <= n) {
+            n -= MTXDegToRad(360.0f);
         }
         while (n < 0.0f) {
-            n += 6.2831855f;
+            n += MTXDegToRad(360.0f);
         }
         float h = kEnemyKartExtent[1];
-        if (ang < 1.5707964f || 4.712389f < ang) {
+        if (ang < MTXDegToRad(90.0f) || MTXDegToRad(270.0f) < ang) {
             float sv = sinf(ang);
             trans.m[3][0] = 0.0f;
             trans.m[3][1] = fabsf(h * sv);
@@ -236,7 +236,7 @@ void clEnemyHitFuttobi::Update() {
     float f = (1.0f / 60.0f) * (float)(60 - timer);
     rot.RotateX(angle * f);
     {
-        trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, 3.1415927f)), 70.0f), 0.0f);
+        trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, MTXDegToRad(180.0f))), 70.0f), 0.0f);
     }
 }
 
@@ -369,7 +369,7 @@ void clEnemyHitTornado::Update() {
     if (phase == 0) {
         float f;
         f = (float)e / 90.0f;
-        float a = 3.1415927f;
+        float a = MTXDegToRad(180.0f);
         a *= f;
         float spin = 37.699112f;
         spin *= f;
@@ -383,7 +383,7 @@ void clEnemyHitTornado::Update() {
         }
     } else if (phase == 1) {
         float f = (float)(e - 90) / 15.0f;
-        float a = 1.5707964f;
+        float a = MTXDegToRad(90.0f);
         a *= f;
         float c = cosf(a);
         MoveTo(0.0f, 50.0f * c, 0.0f);
@@ -420,7 +420,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
-    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f)), 5.0f), 0.0f);
+    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, MTXDegToRad(180.0f))), 5.0f), 0.0f);
 }
 
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
@@ -802,11 +802,11 @@ void DriveBehavior::ApplyDriveType(int item) {
         mtx.m[2][2] = 0.75f;
         break;
     case DRIVE_SQUASH: {
-        phase += 0.008333334f;
+        phase += 1.0f / 120.0f;
         if (phase > 1.0f) {
             phase -= 1.0f;
         }
-        float wave = sinf(3.1415927f * phase);
+        float wave = sinf(MTXDegToRad(180.0f) * phase);
         float first = 1.1f * wave + 0.1f;
         wave = 1.0f - wave;
         wave = 1.1f * wave + 0.1f;

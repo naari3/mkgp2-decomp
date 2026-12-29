@@ -39,38 +39,38 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
  * text entry table. Note: current is set up (colour 0xFF, scale 1) and then
  * cleared to zero again before the table is allocated. */
 DisplayContext::DisplayContext() {
-    this->font = 0;
-    this->current.x = 0;
-    this->current.y = 0;
-    this->current.color = 0xFF;
-    this->current.scale = 1.0f;
-    memset(this->current.text, 0, sizeof(this->current.text));
-    this->count = 0;
-    if (this->font == 0) {
+    font = 0;
+    current.x = 0;
+    current.y = 0;
+    current.color = 0xFF;
+    current.scale = 1.0f;
+    memset(current.text, 0, sizeof(current.text));
+    count = 0;
+    if (font == 0) {
         if (OSGetFontEncode() == 1) {
-            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_SJIS);
+            font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_SJIS);
         } else {
-            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_ANSI);
+            font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_ANSI);
         }
-        if (OSInitFont(this->font) == 0) {
-            OSFreeToHeap(__OSCurrHeap, this->font);
-            this->font = 0;
+        if (OSInitFont(font) == 0) {
+            OSFreeToHeap(__OSCurrHeap, font);
+            font = 0;
         }
     }
-    memset(&this->current, 0, sizeof(this->current));
-    this->entries = (TextEntry *)OSAllocFromHeap(__OSCurrHeap, DISPLAY_TEXT_ENTRIES * sizeof(TextEntry));
+    memset(&current, 0, sizeof(current));
+    entries = (TextEntry *)OSAllocFromHeap(__OSCurrHeap, DISPLAY_TEXT_ENTRIES * sizeof(TextEntry));
 
 }
 
 /* The destructor frees the entry table and the font buffer. */
 DisplayContext::~DisplayContext() {
-    if (this->entries != 0) {
-        OSFreeToHeap(__OSCurrHeap, this->entries);
-        this->entries = 0;
+    if (entries != 0) {
+        OSFreeToHeap(__OSCurrHeap, entries);
+        entries = 0;
     }
-    if (this->font != 0) {
-        OSFreeToHeap(__OSCurrHeap, this->font);
-        this->font = 0;
+    if (font != 0) {
+        OSFreeToHeap(__OSCurrHeap, font);
+        font = 0;
     }
 }
 

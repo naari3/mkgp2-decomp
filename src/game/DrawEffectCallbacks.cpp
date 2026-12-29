@@ -3,6 +3,7 @@
  * shell hit. One unit: DrawEffect_ItemHitBurst_Spawn reaches the ground
  * tints (.data 0x8041A4D0) through one pooled base, which CW only does for
  * objects its own unit defines. */
+#include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
@@ -45,7 +46,7 @@ extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind
             DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
-                e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&dir));
+                e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&dir));
                 e->work.flags[0] = kind;
             }
         }
@@ -105,7 +106,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             count = 8;
             break;
         }
-        yaw = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        yaw = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         spread = 0.5f * speed;
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
@@ -114,7 +115,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
                 self->pos.y += 1.5f;
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateY(&self->vel, &self->vel,
-                             Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw));
+                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw));
                 TransformVelocity(&self->vel, m);
                 switch (strength) {
                 case 1:
@@ -142,13 +143,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case 1:
-                yaw = Angle_Wrap(3.141592f + yaw);
+                yaw = Angle_Wrap(DEG_TO_RAD(180.0f) + yaw);
                 break;
             case 2:
-                yaw = Angle_Wrap(1.570796f + yaw);
+                yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw);
                 break;
             case 3:
-                yaw = Angle_Wrap(0.785398f + yaw);
+                yaw = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw);
                 break;
             }
         }
@@ -167,29 +168,29 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             count = 8;
             break;
         }
-        yaw2 = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        yaw2 = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         spread2 = 0.5f * speed;
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
-                Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
+                Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
                 Vec2_RotateY(&self->vel, &self->vel,
-                             Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw2));
+                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw2));
                 TransformVelocity(&self->vel, m);
                 self->work.flags[0] = strength;
                 self->work.flags[1] = ground;
             }
             switch (strength) {
             case 1:
-                yaw2 = Angle_Wrap(1.570796f + yaw2);
+                yaw2 = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw2);
                 break;
             case 2:
-                yaw2 = Angle_Wrap(0.785398f + yaw2);
+                yaw2 = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw2);
                 break;
             case 3:
-                yaw2 = Angle_Wrap(0.785398f + yaw2);
+                yaw2 = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw2);
                 break;
             }
         }
@@ -281,7 +282,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, &vel);
             Vec3_Scale(0.9f, &e->vel, &e->vel);
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f)));
             e->vel.y += 1.5f;
             e->work.flags[0] = kind;
             e->work.flags[1] = ground;
@@ -439,9 +440,9 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     }
 }
 
-/* Water ring (FXMODEL_PLATE_WATERRING) that waits 3 frames, then drifts with its
- * velocity while growing; the fade length (10/20/40 frames) and size depend
- * on the strength in work.flags[0]. */
+/* Water ring (FXMODEL_PLATE_WATERRING) that waits 3 frames, then drifts with
+ * its velocity while growing; the fade length (10/20/40 frames) and size
+ * depend on the strength in work.flags[0]. */
 void Effect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

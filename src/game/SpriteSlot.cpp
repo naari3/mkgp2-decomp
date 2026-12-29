@@ -124,7 +124,7 @@ void SpriteSlot::RegisterDraw() {
     Vec pos;
     clNormal3D *object;
 
-    if (this->object == 0 || !animated || (flags & 2)) {
+    if (this->object == 0 || !animated || (flags & SPRITE_HIDDEN)) {
         return;
     }
     if (alpha <= 0.0f) {
@@ -134,7 +134,7 @@ void SpriteSlot::RegisterDraw() {
     this->object->TranslateAndMul(translate_dx, translate_dy, 0);
     object = this->object;
     object->GetJObjPositionVec(&pos);
-    if (!(flags & 1)) {
+    if (!(flags & SPRITE_ALWAYS_VISIBLE)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     } else {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
@@ -221,8 +221,8 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
     translate_dy = dy;
 }
 
-/* Pose the model from this->matrix (enabled) or from its own transform again,
- * then show the current animation frame once more (unlike
+/* Pose the model from matrix (enabled) or from its own transform again, then
+ * show the current animation frame once more (unlike
  * VfxSlot::SetMatrixSourceEnabled). */
 void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     if (enabled) {

@@ -70,7 +70,8 @@ static const char *g_bootNoticeLines[10] = {
 #include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
 extern "C" {
-/* The file's zero data, in address order (.bss 0x804FE060, .sbss 0x806D0F88). */
+/* The file's zero data, in address order (.bss 0x804FE060, .sbss
+ * 0x806D0F88). */
 GXTexObj g_backupBufferTexObj;
 /* One 640x480 RGB565 frame. */
 char g_backupBufferTexture[640 * 480 * 2];
@@ -107,13 +108,10 @@ extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 static const unsigned char sUnreadBootBytes[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
 /* The two messages of Frame_PostDraw_BackupBuffer keep their names: as
  * literals they come out behind the "BD ID" strings of the overlay, whose
- * function is compiled first; the target has them ahead (docs/thread_tips.md). */
+ * function is compiled first; the target has them ahead
+ * (docs/thread_tips.md). */
 static const char sBackupBufferAlignError[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
 static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error buffer size over\n";
-
-#ifdef __MWERKS__
-#else
-#endif
 
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
@@ -312,7 +310,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_bootTextChars=new char[g_bootTextCells];
         memset(g_bootTextChars,0,g_bootTextCells);
     }
-    TextRenderer_GetInstance();
+    TextRenderer::GetInstance();
     int effect=g_backupData.options.cabinet-1;
     StrPcb_GetInstance()->BeginCabinetIdOutput(effect);
     StrPcb_GetInstance()->DrainInputBuffer();

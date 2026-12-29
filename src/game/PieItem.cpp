@@ -1,6 +1,8 @@
 /* 0x800FA3D8..0x800FBBD4: the cream pie (ITEM_PIE, it_b_02_pie.dat).
  * Held until used, thrown it homes in on karts, falls, and on landing
  * flips face down and slides to a stop; a kart it hits gets it in the face. */
+#include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -185,7 +187,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             item->DispatchHit(0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            SoundMgr_PlaySE_Positional(0x84,item->position,0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
             for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                 if (effect) {
@@ -202,7 +204,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            SoundMgr_PlaySE_Positional(0x84,item->position,0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
             Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
@@ -227,7 +229,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             i=0;
             item->hitState=ITEMHIT_OFF;
             if(item->hitSource==ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(0x84,item->position,0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                     if (effect) {
@@ -248,7 +250,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
                 context->u14.groundY=Vec3_ToYaw(&wall);
-                SoundMgr_PlaySE_Positional(0x84,item->position,0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
                 angle=context->u14.groundY;
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -262,16 +264,16 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         }
         if(item->subStep==PIE_FLY) {
             alive=Item_AdvanceProjectileSimple(15.0f, 15.0f, item, &context->u14.groundY);
-            item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,1.570796f+Vec3_ToPitch(&item->velocity),0.17453289f);
+            item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,DEG_TO_RAD(90.0f)+Vec3_ToPitch(&item->velocity),DEG_TO_RAD(10.0f));
         } else {
             if(item->subStep!=PIE_SLIDE) angle=5.0f*sinf(item->rotation.x);
             else angle=0.0f;
             alive=item->AdvanceFallingDrop(angle, &hitGround, &height);
             if(alive) switch(item->subStep) {
             case PIE_FALL:
-                item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,1.570796f+Vec3_ToPitch(&item->velocity),0.17453289f);
+                item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,DEG_TO_RAD(90.0f)+Vec3_ToPitch(&item->velocity),DEG_TO_RAD(10.0f));
                 if(hitGround) {
-                    SoundMgr_PlaySE_Positional(0x84,item->position,0);
+                    SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
                     context->u14.groundY=Vec3_Magnitude(&item->velocity);
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
@@ -286,8 +288,8 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
                     context->timers[1]=3;
                 }
-                groundPitch=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
-                item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,0.17453289f);
+                groundPitch=Angle_Wrap(DEG_TO_RAD(180.0f)+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
+                item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,DEG_TO_RAD(10.0f));
                 if(item->rotation.x==groundPitch) {
                     for (i = 0; i < 8; ++i) {
                         DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -308,7 +310,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
                     context->timers[1]=3;
                 }
-                item->rotation.x=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
+                item->rotation.x=Angle_Wrap(DEG_TO_RAD(180.0f)+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
                 Vec3_Scale(0.85f, &item->velocity, &item->velocity);
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude(&item->velocity)<0.3f) {
@@ -375,13 +377,13 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
         break;
     case ITEM_REACT_LANDED:
     default:
@@ -410,7 +412,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_SETUP: {
         float yaw = Vec3_ToYaw(&item->velocity);
         for (;;) {
-            if (Math_FAbs(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
+            if (Math_FAbs(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < DEG_TO_RAD(90.0f))
                 break;
             Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
         }
@@ -418,8 +420,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
         Mtx44_TransformVec3(&context->anchor, inverse.m, item->position);
         if (context->anchor.y < 0.0f)
             context->anchor.y = 0.0f;
-        float reciprocal = 1.0f / Vec3_Magnitude(&context->anchor);
-        Vec3_Scale(5.0f * reciprocal, &context->anchor, &context->anchor);
+        Vec3_SetLength(&context->anchor, &context->anchor, 5.0f);
         Item_Stop(item);
         context->timers[0] = 30;
         item->sprite.castShadow = 0;
@@ -440,21 +441,21 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     item->EaseScale(context->target->GetItemSizeFactor());
     Mtx44_TransformVec3(&item->position, world.m, context->anchor);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
-        Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
+        Vec3_HorizontalYawTo(&item->position, &hand), DEG_TO_RAD(10.0f));
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
-        Angle_Wrap(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
+        Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_PitchTo(&item->position, &hand)), DEG_TO_RAD(10.0f));
     if (context->target->IsFirstPersonViewer()) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
 
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_OrbitHitter(item, &context->anchor, &context->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(item, &context->anchor, &context->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* The pie's end: it tips onto its side and turns towards u14.angle more
@@ -464,7 +465,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         context->timers[0] = 10;
-        context->u18.spin = 0.34906578f;
+        context->u18.spin = DEG_TO_RAD(20.0f);
         item->sprite.castShadow = 0;
         ++item->step;
         break;
@@ -477,7 +478,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
         }
     }
     context->u18.spin *= 0.8f;
-    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 1.570796f, 0.17453289f);
+    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, DEG_TO_RAD(90.0f), DEG_TO_RAD(10.0f));
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.spin);
     item->EaseScale(2.0f);
 }
@@ -492,16 +493,16 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     Vec3_Copy(&effect->pos,&item->position);
     Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {
-        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
-        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
+        Vec2_RotateX(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-90.0f,-30.0f)));
+        Vec2_RotateY(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-180.0f,180.0f)));
     } else if(kind==1) {
         Vec3_Set(&velocity,0.0f,0.0f,0.0f);
     } else if(kind==2) {
-        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
-        Vec2_RotateY(&velocity,&velocity,Angle_Wrap(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
+        Vec2_RotateX(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-90.0f,-30.0f)));
+        Vec2_RotateY(&velocity,&velocity,Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f,270.0f))+angle));
     } else {
-        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
-        Vec2_RotateX(&velocity,&velocity,Angle_Wrap(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
+        Vec2_RotateY(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-180.0f,180.0f)));
+        Vec2_RotateX(&velocity,&velocity,Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(30.0f,90.0f))+item->rotation.x));
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }
     Vec3_Copy(&effect->vel,&velocity);

@@ -1,6 +1,7 @@
 /* Frees the global model bank and every model pair it holds. */
 #include "game/ModelBank.h"
 #include "game/types/clNormal3D.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/ModelBank.h"
 #include "game/GameIds.h"
 #include "game/mapobject/mapobject.h"
@@ -134,7 +135,7 @@ inline ItemModelSet::ItemModelSet() {
             }
         }
         extra[i] = new clNormal3D("./item_box.dat", 1);
-        extra[i]->HideJObj(extra[i]->ResolveJointByName("item_box_hahen_null1_joint"), 0x10);
+        extra[i]->HideJObj(extra[i]->ResolveJointByName("item_box_hahen_null1_joint"), JOBJ_HIDDEN);
     }
     DebugPrintf("Create item model...\n");
 }

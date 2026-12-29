@@ -1,6 +1,7 @@
 /* Lakitu's start flag. Built with -inline deferred, which emits the
  * functions in reverse source order (target: SetKartDriver, Render, Tick,
  * destructor, constructor). */
+#include "game/DegToRad.h"
 #include "game/JyugemuFlag.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/clNormal3D.h"
@@ -19,23 +20,23 @@ float g_jyugemuFlagAnimEndFrame = 120.0f;
 
 /* Loads the flag model (looping its animation) when there is a scene. */
 JyugemuFlag::JyugemuFlag(clCamera *scene_) {
-    this->model = 0;
+    model = 0;
     if (scene_ == 0) {
         return;
     }
-    this->model = new clNormal3D("jyugemu_flag.dat", 0);
-    clNormal3D *n = this->model;
+    model = new clNormal3D("jyugemu_flag.dat", 0);
+    clNormal3D *n = model;
     if (n == 0) {
         return;
     }
     n->SetAnimLoop(0.0f, 0, g_jyugemuFlagAnimSpeed, 0.0f, g_jyugemuFlagAnimEndFrame);
-    this->scene = scene_;
-    this->driver = 0;
+    scene = scene_;
+    driver = 0;
 }
 
 JyugemuFlag::~JyugemuFlag() {
-    delete this->model;
-    this->model = 0;
+    delete model;
+    model = 0;
 }
 
 /* The target keeps `this` live across the setters the way an inlined
@@ -54,7 +55,7 @@ inline int JyugemuFlag::Update() {
     HSD_JObjSetTranslateX(model->GetRootJObj(), scene->offsetX + matrix[0][3]);
     HSD_JObjSetTranslateY(model->GetRootJObj(), scene->offsetY + matrix[1][3]);
     HSD_JObjSetTranslateZ(model->GetRootJObj(), scene->offsetZ + matrix[2][3]);
-    HSD_JObjSetRotationY(model->GetRootJObj(), 0.017453292f * this->scene->yaw);
+    HSD_JObjSetRotationY(model->GetRootJObj(), MTXDegToRad(this->scene->yaw));
     model->Exec();
     model->DriveAnimMatrix();
     return 1;

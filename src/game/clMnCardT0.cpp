@@ -304,7 +304,7 @@ struct clMnCard : clSceneInterface {
     clMnCard() : seq(new clMnTaskManager), step(0) {
         SetSyncTarget(FLOW_CARD);
         g_cardMenuStep = 0;
-        TextRenderer_GetInstance();
+        TextRenderer::GetInstance();
         clMnYesNoManager_Load(6);
         clMnPopupManager_Load(7);
         clMnTaskManager *list = seq.get();
@@ -347,6 +347,6 @@ void clMnCard::Draw() {
         clMnYesNoManager_Draw();
         clMnPopupManager_Draw();
         SpriteHandle_DrawAllLayersThunk2();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

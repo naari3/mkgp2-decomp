@@ -6,6 +6,7 @@
  * times larger. Deferred generation emits
  * the definitions below in reverse source order. */
 
+#include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clSceneInterface.h"
@@ -117,7 +118,7 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
             interest.z = 0.0f;
             HSD_CObjSetEyePosition(camera, &g_adjEyePos);
             HSD_CObjSetInterest(camera, &interest);
-            HSD_CObjSetRoll(camera, 1.5707964f);
+            HSD_CObjSetRoll(camera, MTXDegToRad(90.0f));
             g_courseAdjFov = HSD_CObjGetFov(camera);
         }
     }
@@ -232,7 +233,7 @@ void clCSSceneCourceAdj::Update() {
         g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
         Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, 2.0f * g_adjCourseModels[g_adjCourse].iconScale,
                                     2.0f * g_adjCourseModels[g_adjCourse].iconScale,
-                                    0.017453292f * -g_adjCourseModels[g_adjCourse].iconAngle, 0.4f,
+                                    MTXDegToRad(-g_adjCourseModels[g_adjCourse].iconAngle), 0.4f,
                                     g_adjCourseModels[g_adjCourse].icon, 0);
         HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) {
@@ -250,5 +251,5 @@ void clCSSceneCourceAdj::Draw() {
         }
     }
     SpriteHandle_DrawAllLayersThunk2();
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }

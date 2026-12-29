@@ -1,5 +1,6 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
+#include "game/InputButtons.h"
 #include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"
@@ -9,6 +10,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
+#include "game/types/clJobRunner.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -456,31 +458,31 @@ clGameSingle::~clGameSingle() {
     VoiceSystem_Shutdown();
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    if (this->overlay != 0) {
-        delete this->overlay;
-        this->overlay = 0;
+    if (overlay != 0) {
+        delete overlay;
+        overlay = 0;
     }
     ProcessSystemTick("OK Prize free!");
-    delete this->ai;
-    delete this->coll;
+    delete ai;
+    delete coll;
     ProcessSystemTick("coll free!");
     delete g_itemSelects[0];
     Tachometer_Destroy();
     HitMessageOverlay_Destroy();
     ProcessSystemTick("citemsel tachometer hitface free!");
-    delete this->hud;
-    delete this->scene;
-    delete this->lakitu;
-    delete this->jyugemuFlag;
-    delete this->jyugemuReverse;
-    delete this->lapBanner;
+    delete hud;
+    delete scene;
+    delete lakitu;
+    delete jyugemuFlag;
+    delete jyugemuReverse;
+    delete lapBanner;
     delete g_pathManager;
     ProcessSystemTick("car shadow free!");
     delete g_carObjects[0];
-    if (this->camera != 0) {
-        delete this->camera;
+    if (camera != 0) {
+        delete camera;
     }
-    delete this->environment;
+    delete environment;
     ProcessSystemTick("car shadow map free!");
     if (g_raceLight != 0) {
         HsdRef_Unref(g_raceLight);
@@ -490,14 +492,14 @@ clGameSingle::~clGameSingle() {
     VfxSlotMgr_Shutdown();
     GetRaceContextPtr()->ClearSlots();
     ClRomTable_PurgeAll();
-    this->lakitu = 0;
-    this->jyugemuFlag = 0;
-    this->jyugemuReverse = 0;
-    this->lapBanner = 0;
+    lakitu = 0;
+    jyugemuFlag = 0;
+    jyugemuReverse = 0;
+    lapBanner = 0;
     g_carObjects[0] = 0;
     g_pathManager = 0;
-    this->scene = 0;
-    this->environment = 0;
+    scene = 0;
+    environment = 0;
     SetPlayerCarObject(0);
     teSingleton<clItemBoxManager>::DeleteInstance();
     CoinSystem_Shutdown();
@@ -548,7 +550,7 @@ int clGameSingle::Update() {
                 if (stats != 0) {
                     stats->FinalizeRaceWithRankSnapshot();
                 }
-                return 0xD;
+                return SCENE_RESULT;
             }
         } else {
             g_sceneTransitionTimer = 0xB4;
@@ -591,7 +593,7 @@ int clGameSingle::Update() {
         }
         steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
-        held = pad->GetPressed(0xE7FF);
+        held = pad->GetPressed(INPUT_ANY);
     } else {
         steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), g_pathManager, &accel, 0);
         brake = 0.0f;
@@ -654,7 +656,7 @@ int clGameSingle::Update() {
 
     if (g_currentSceneState != SYNC_RACE_EXIT && g_raceTimerOn == 1 && IsRaceStarted() == 1 &&
         g_raceTimeRemaining > 0.0f) {
-        g_raceTimeRemaining -= 0.016666668f;
+        g_raceTimeRemaining -= 1.0f / 60.0f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             if (!g_raceEnded) {
@@ -750,9 +752,9 @@ int clGameSingle::Update() {
         g_raceSound->Update();
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
-        return 2;
+        return SCENE_GAME;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the race: course, signs, CPU karts, items, effects, the player's
@@ -816,5 +818,5 @@ void clGameSingle::Draw() {
     if (overlay != 0) {
         overlay->Draw();
     }
-    HSD_StateInvalidate(0x7F);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }

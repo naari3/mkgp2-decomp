@@ -1,6 +1,8 @@
 /* 0x800FD784..0x800FEE8C: the scribble pen item (ITEM_RAKUGAKI_PEN,
  * it_j_00_rakugaki_pen.dat). */
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -37,7 +39,7 @@
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
-static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
+static const Vec sRenderRotation = { 0.0f, DEG_TO_RAD(90.0f), 0.0f };
 
 /* Defined below. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *, ItemWorkCommon *);
@@ -186,7 +188,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             Vec3_Copy(&item->position, &joint);
             item->sprite.SetAnim(0, 0.0f);
             item->sprite.SetSpeed(0.0f);
-            SoundMgr_PlaySE_Positional(0x84, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position, 0);
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -218,7 +220,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
-                SoundMgr_PlaySE_Positional(0x84, item->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position, 0);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -241,7 +243,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
-                Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
+                Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->u14.angle, 0.0f);
             }
             Item_React(item, ITEM_REACT_WALL);
             return;
@@ -305,13 +307,13 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
         break;
     case ITEM_REACT_TIMEOUT:
         item->rotation.x = Vec3_ToPitch(&item->velocity);
@@ -357,7 +359,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Mtx44_TransformVec3(&work->anchor, inverse, initialPosition);
             Vec3_Copy(&work->vel, &work->anchor);
             work->u14.t = 0.0f;
-            work->u18.step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
+            work->u18.step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / DEG_TO_RAD(10.0f));
             if (0.03f < work->u18.step) {
                 work->u18.step = 0.03f;
             }
@@ -410,7 +412,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
-            Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
+            Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));
         item->EaseScale(0.8f * work->target->GetItemSizeFactor());
         if (item->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
@@ -447,7 +449,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         Vec fallingRoot;
         Mtx44_GetTranslation_RowMajor(&fallingRoot, work->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     }
     }
@@ -457,12 +459,12 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
-    Item_OrbitHitter(item, &work->anchor, &work->timers[0], 1.0f, 0.5235987f, 0.26179934f);
+    Item_OrbitHitter(item, &work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* The steps of the pen's spin-down (0 is ITEM_STEP_SETUP). */
@@ -495,10 +497,10 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         }
         break;
     }
-    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->u14.angle, 0.008726644f);
+    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->u14.angle, DEG_TO_RAD(0.5f));
     item->rotation.x = Angle_Wrap(item->rotation.x + work->u18.spin);
-    if (item->rotation.x < -1.570796f) {
-        item->rotation.x = -1.570796f;
+    if (item->rotation.x < -DEG_TO_RAD(90.0f)) {
+        item->rotation.x = DEG_TO_RAD(-90.0f);
     }
     item->EaseScale(1.0f);
 }
@@ -527,13 +529,13 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             switch (signedKind) {
             case 0:
             case 3:
-                Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                Vec2_RotateY(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateX(&velocity, &velocity, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
+                Vec2_RotateY(&velocity, &velocity, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 break;
             case 1:
-                Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateX(&velocity, &velocity, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
                 Vec2_RotateY(&velocity, &velocity,
-                             Angle_Wrap(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
+                             Angle_Wrap(yaw + DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f))));
                 break;
             case 2:
                 Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);

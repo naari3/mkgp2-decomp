@@ -1,5 +1,6 @@
 /* 0x800F17F4..0x800F2620: the Kuppa (Bowser) shell item
  * (ITEM_KUPPA_NO_KOURA, it_n_01_koopa_shell.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -107,11 +108,11 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.5f, DEG_TO_RAD(10.0f), 1.4f, self, 1);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &w->launch, 5.0f, -0.17453289f, &w->launchPos);
+                Item_Throw(self, &w->launch, 5.0f, DEG_TO_RAD(-10.0f), &w->launchPos);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
@@ -140,7 +141,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
+        self->rotation.y = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.y);
         self->EaseScale(8.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -203,13 +204,13 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
                                              self->position.y - gy);
-                if (0.26179934f < Math_FAbs(self->rotation.z)) {
+                if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(self->rotation.z - 0.26179934f));
+                                     0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
                     } else {
                         Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(0.26179934f + self->rotation.z));
+                                     0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
                     }
                 }
             }
@@ -260,7 +261,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     self->velocity.y += -0.2f;
     self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.y);
     self->EaseScale(8.0f);
     if (self->CheckWallCollision(&n, 0)) {
         Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
@@ -269,11 +270,11 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (0.26179934f < Math_FAbs(self->rotation.z)) {
+        if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
             } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
             }
         }
     }
@@ -282,5 +283,5 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
 /* Plain static helpers of Item_Tick_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
-    Item_ReturnToOwner(self, &w->tether, &w->tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->tether, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

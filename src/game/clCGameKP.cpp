@@ -1,7 +1,10 @@
 /* clCGameKP, 0x8012BF5C..0x801313D0: the Koopa coin challenge
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
+#include "game/DegToRad.h"
+#include "game/InputButtons.h"
 #include "game/SoundIds.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/Clamp.h"
 #include "game/MenuInputReset.h"
@@ -218,8 +221,8 @@ struct BossKoopa {
     void UpdateAnim();
 };
 
-/* The black shell the player's kart throws at Koopa: its homing target effect, model, flight state and
- * the zone it must stay in. */
+/* The black shell the player's kart throws at Koopa: its homing target
+ * effect, model, flight state and the zone it must stay in. */
 struct BlackShell {
     /* state: what the shell is doing. It drops in from above, lands by the
      * kart, is picked up (fading in while the player's kart holds it), rolls when
@@ -294,7 +297,7 @@ inline void KoopaFireball::Draw() {
         return;
     }
     proj = GetCourseScene3D()->GetInvViewMatrix();
-    GXChannel channel(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
+    GXChannel channel(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 64; i++) {
         if (flames[i].life < 0.0f) {
             continue;
@@ -303,7 +306,7 @@ inline void KoopaFireball::Draw() {
         alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
-        PSMTXRotRad(rot, 'X', -0.7853982f);
+        PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
         PSMTXConcat(m, rot, m);
         SetTranslation(m, flames[i].pos);
         model->SetColorAlphaOnly(alpha, 0);
@@ -347,7 +350,8 @@ struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; str
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */
 
-/* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the target reads the seven floats after it. */
+/* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the
+ * target reads the seven floats after it. */
 extern "C" const float g_kpUnreadFloats[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
 static const ZoneSrc s_shellPathData = {
     { { -78.0f, 0.0f, -198.0f }, { 54.0f, 0.0f, -198.0f }, { 305.0f, 0.0f, 325.0f }, { -267.0f, 0.0f, 318.0f } },
@@ -401,7 +405,7 @@ inline void BlackShell::AttachToJoint() {
     if (joint != 0) {
         jm = HSD_JObjGetMtxPtr(joint);
         PSMTXCopy(jm, mtx);
-        PSMTXRotRad(m, 'Z', -1.5707964f);
+        PSMTXRotRad(m, 'Z', MTXDegToRad(-90.0f));
         PSMTXConcat(mtx, m, mtx);
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(mtx, m, mtx);
@@ -421,10 +425,10 @@ inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
         return;
     }
     DebugPrintf("Start to KPCoin. Coin kind is %d.  %s - %d\n", kind, "CGameCoin.hpp", 0x1F2);
-    if (SoundMgr_IsActive(0xAB) == 1) {
-        SoundMgr_Stop(0xAB);
+    if (SoundMgr_IsActive(SE_COIN) == 1) {
+        SoundMgr_Stop(SE_COIN);
     }
-    SoundMgr_PlaySE(0xAB);
+    SoundMgr_PlaySE(SE_COIN);
     int idx = 0;
     for (int i = 0; i < 6; i++) {
         if (shots[i].active == 0) {
@@ -536,7 +540,7 @@ inline void BlackShell::EndFlight() {
         state = BlackShell::SHELL_FADING;
         t = 0.0f;
         alpha = 1.0f;
-        SoundMgr_PlaySE(0xC9);
+        SoundMgr_PlaySE(SE_BLOCK_SHATTER);
     }
 }
 
@@ -546,7 +550,7 @@ inline void BlackShell::LaunchFromJoint() {
     HSD_JObj *j = joint;
     if (j != 0) {
         HSD_JObjSetupMatrix(j);
-        PSMTXRotRad(mtx, 'Y', 3.1415927f);
+        PSMTXRotRad(mtx, 'Y', MTXDegToRad(180.0f));
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(mtx, m, mtx);
         mtx[0][3] = 2.5f * mtx[0][1] + j->mtx[0][3];
@@ -590,7 +594,7 @@ inline void BlackShell::UpdateRolling() {
     Mtx_GetTranslation(&pos, mtx);
     PSMTXScale(m, 1.0f, 1.0f, 1.0f);
     PSMTXConcat(mtx, m, mtx);
-    PSMTXRotRad(m, 'Y', 0.5235988f);
+    PSMTXRotRad(m, 'Y', MTXDegToRad(30.0f));
     PSMTXConcat(mtx, m, mtx);
     pos.x += vel.x * speed;
     pos.y += vel.y * speed;
@@ -645,7 +649,7 @@ inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
     aim.z = 0.0f;
     effect = new EffectHandle;
     model = new clNormal3D("it_a_03_black_shell.dat", 1);
-    model->SetFlags(0x40000000, 0);
+    model->SetFlags(RENDER_XLU, 0);
     joint = hand;
     speed = spd;
     ground = new ZoneVolume(&s_shellPathData, 1);
@@ -953,7 +957,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
             if (flames[i].life < 0.0f) {
                 Mtx_GetTranslation(&flames[i].pos, mtx);
                 Mtx_GetAxisZ(&flames[i].vel, mtx);
-                PSMTXRotRad(m, 'X', 0.017453292f * angle);
+                PSMTXRotRad(m, 'X', MTXDegToRad(angle));
                 PSMTXMultVec(m, &flames[i].vel, &flames[i].vel);
                 flames[i].scale = g_koopaFlameScaleRange * NextRand64(rnd64) + g_koopaFlameScaleMin;
                 flames[i].grow = g_koopaFlameGrowRange * NextRand48(rnd48) + g_koopaFlameGrowMin;
@@ -1140,12 +1144,12 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     JObjTree_TranslateTObjs(spinB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(spinC, 0.0f, -0.002f);
     wheelAngleA += 0.00087266444f;
-    if (wheelAngleA >= 6.283184f) {
-        wheelAngleA -= 6.283184f;
+    if (wheelAngleA >= DEG_TO_RAD(360.0f)) {
+        wheelAngleA -= DEG_TO_RAD(360.0f);
     }
     wheelAngleB += 0.0005817763f;
-    if (wheelAngleB >= 6.283184f) {
-        wheelAngleB -= 6.283184f;
+    if (wheelAngleB >= DEG_TO_RAD(360.0f)) {
+        wheelAngleB -= DEG_TO_RAD(360.0f);
     }
     HSD_JObjSetRotationY(wheelA, wheelAngleA);
     HSD_JObjSetRotationY(wheelB, wheelAngleB);
@@ -1199,11 +1203,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     }
     if (!IsRaceStarted()) {
         if (startSePlaying == 0) {
-            SoundMgr_Play(0x33);
+            SoundMgr_Play(SE_KP_FOG);
             startSePlaying = 1;
         }
     } else if (startSePlaying == 1) {
-        ClSound_FadeOut(0x33, 1);
+        ClSound_FadeOut(SE_KP_FOG, 1);
         startSePlaying = 0;
     }
     teSingleton<clMenuInput>::GetInstance()->ProcessInput();
@@ -1242,7 +1246,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     shell.active->state = BlackShell::SHELL_DROPPING;
                     shell.active->t = 0.0f;
                     shell.active->alpha = 1.0f;
-                    PSMTXRotRad(shell.active->mtx, 'Y', -1.5707964f);
+                    PSMTXRotRad(shell.active->mtx, 'Y', MTXDegToRad(-90.0f));
                     PSMTXScale(spawnMtx, 0.8f, 0.8f, 0.8f);
                     PSMTXConcat(shell.active->mtx, spawnMtx, shell.active->mtx);
                     shell.active->mtx[0][3] = s_shellStart.x;
@@ -1269,7 +1273,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 break;
             case BlackShell::SHELL_HELD:
                 if (!busy) {
-                    if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) &&
+                    if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
                         playerKart->AnimThrowShell()) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
@@ -1365,7 +1369,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         }
 
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
-        PSMTXRotRad(stepMtx, 'Y', 0.017453292f * (180.0f + yaw));
+        PSMTXRotRad(stepMtx, 'Y', MTXDegToRad((180.0f + yaw)));
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
         PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
@@ -1428,7 +1432,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         scene->SetInterest(&at);
     } else if (defeated == 0) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
-        PSMTXRotRad(stepMtx, 'Y', 3.1415927f);
+        PSMTXRotRad(stepMtx, 'Y', MTXDegToRad(180.0f));
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
         PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
@@ -1448,12 +1452,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
     skydomeAngle += 0.00087266444f;
-    if (skydomeAngle >= 6.283184f) {
-        skydomeAngle -= 6.283184f;
+    if (skydomeAngle >= DEG_TO_RAD(360.0f)) {
+        skydomeAngle -= DEG_TO_RAD(360.0f);
     }
     skycloudAngle += 0.0005817763f;
-    if (skycloudAngle >= 6.283184f) {
-        skycloudAngle -= 6.283184f;
+    if (skycloudAngle >= DEG_TO_RAD(360.0f)) {
+        skycloudAngle -= DEG_TO_RAD(360.0f);
     }
     HSD_JObjSetRotationY(skydome, skydomeAngle);
     HSD_JObjSetRotationY(skycloud, skycloudAngle);
@@ -1465,7 +1469,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             SetRumbleOutput(0, 0);
             SetRumbleOutput(1, 0);
         } else if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 demoMode = 1;
@@ -1538,7 +1542,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         g_raceSound->Update();
     }
     RumbleUpdate();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 static inline void FlushWithEffects() {
@@ -1586,7 +1590,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(0x7F);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
 
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */

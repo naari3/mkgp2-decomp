@@ -14,6 +14,8 @@
 #include "game/types/ConfettiField.h"
 #include "game/types/ResCtrl.h"
 #include <memory>
+#include "game/clGame.h"
+#include "game/Debug.h"
 
 struct ResultKartSet;
 struct ResultFade;

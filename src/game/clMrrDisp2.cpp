@@ -3,6 +3,7 @@
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
 #include "game/clMrrDisp2.h"
+#include "game/DegToRad.h"
 #include "game/types/PathManager.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/PathCursor.h"
@@ -51,7 +52,7 @@ struct clMrrItemEffect {
     clMrrItemEffect(int l) : layer(l), x(0.0f), y(0.0f), scale(1.0f),
         grow(new clFloatCounter), size(new clFloatCounter), alpha(new clIntCounter) {
         grow->Set(0.0f, 1.0f, 10);
-        size->Set(0.0f, 1.5707964f, 20);
+        size->Set(0.0f, MTXDegToRad(90.0f), 20);
         alpha->Set(0,255,10);
     }
 };
@@ -310,7 +311,7 @@ void clMrrItem::Draw(unsigned char visible) {
     {
         float size = scale * zoom->Value();
         r.Clear();
-        r.resId = 0xc2d;
+        r.resId = RES_CP_ROUND_FRAME;
         offset *= scale;
         r.Show(x, y + offset, 1.0f);
         r.SetScale(size);
@@ -496,10 +497,10 @@ extern "C" void clMrrDisp2_Load(void) {
     int *items;
     PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(RES_CP_MARK_DOWN);
-    PreloadResource(0xC2D);
+    PreloadResource(RES_CP_ROUND_FRAME);
     PreloadResource(RES_NAM_EXPLOSION);
     PreloadResource(RES_NAM_TARGET_ALERT);
-    PreloadResource(0x1CD6);
+    PreloadResource(RES_NAM_TARGET_FRAME_WHITE);
     if (g_gameMode != GAMEMODE_TA) {
         for (int i = 0; i < 5; ++i) {
             round = g_roundIndex;
@@ -693,10 +694,10 @@ float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
 
 static void LoadRivalResources() {
     ReleaseResource(RES_CP_MARK_DOWN);
-    ReleaseResource(0xc2d);
+    ReleaseResource(RES_CP_ROUND_FRAME);
     ReleaseResource(RES_NAM_EXPLOSION);
-    ReleaseResource(0x1cd4);
-    ReleaseResource(0x1cd6);
+    ReleaseResource(RES_NAM_TARGET_ALERT);
+    ReleaseResource(RES_NAM_TARGET_FRAME_WHITE);
     if (g_gameMode != GAMEMODE_TA) {
         int *p;
         int mode, cup, round;

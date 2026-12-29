@@ -1,6 +1,7 @@
 #ifndef GAME_ITEMBOXDEBRISUPDATE_H
 #define GAME_ITEMBOXDEBRISUPDATE_H
 
+#include "game/DegToRad.h"
 #include "game/types/DebrisBurst.h"
 
 static inline unsigned char DebrisParticle_Tick(DebrisParticle *p)
@@ -20,8 +21,8 @@ static inline unsigned char DebrisParticle_Tick(DebrisParticle *p)
     p->vx *= 0.999f;
     p->vy *= 0.999f;
     p->vz *= 0.999f;
-    p->rotation += 0.10471976f;
-    p->spin += 0.10471976f;
+    p->rotation += MTXDegToRad(6.0f);
+    p->spin += MTXDegToRad(6.0f);
     return 1;
 }
 

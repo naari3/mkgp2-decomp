@@ -125,8 +125,8 @@ RaceSound::RaceSound(unsigned char kind) {
 }
 
 RaceSound::~RaceSound() {
-    ClSound_Stop(0x40000050);
-    ClSound_Stop(0x40000051);
+    ClSound_Stop(SE_KART_ENGINE | SE_CHANNEL(8));
+    ClSound_Stop(SE_KART_GRIP | SE_CHANNEL(8));
     if (bgm) {
         StopBgm(0);
         StopBgm(1);
@@ -476,28 +476,28 @@ void RaceSound::Update() {
                     PSVECSubtract(&p, &q, &delta);
                     float speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
                     unsigned short pitch = (int)(8191.0f * speed) + 0x2000;
-                    if (!SoundMgr_IsActive(0x40000050)) {
-                        SoundMgr_PlaySE(0x40000050);
-                        SoundMgr_SetVolumeScale(0x40000050, 0.8f);
+                    if (!SoundMgr_IsActive(SE_KART_ENGINE | SE_CHANNEL(8))) {
+                        SoundMgr_PlaySE(SE_KART_ENGINE | SE_CHANNEL(8));
+                        SoundMgr_SetVolumeScale(SE_KART_ENGINE | SE_CHANNEL(8), 0.8f);
                     }
-                    SoundMgr_SetPitch(0x40000050, pitch);
-                    SoundMgr_SetPos(0x40000050, &p);
+                    SoundMgr_SetPitch(SE_KART_ENGINE | SE_CHANNEL(8), pitch);
+                    SoundMgr_SetPos(SE_KART_ENGINE | SE_CHANNEL(8), &p);
                     if (speed < 0.2f) {
-                        if (SoundMgr_IsActive(0x40000051)) {
-                            SoundMgr_Stop(0x40000051);
+                        if (SoundMgr_IsActive(SE_KART_GRIP | SE_CHANNEL(8))) {
+                            SoundMgr_Stop(SE_KART_GRIP | SE_CHANNEL(8));
                         }
                     } else {
                         Mtx_GetAxisZ(&q, matrix[nearest]);
                         PSVECNormalize(&q, &q);
                         PSVECNormalize(&delta, &delta);
                         if (PSVECDotProduct(&q, &delta) < 0.98f) {
-                            if (!SoundMgr_IsActive(0x40000051)) {
-                                SoundMgr_PlaySE(0x40000051);
-                                SoundMgr_SetVolumeScale(0x40000051, 0.8f);
+                            if (!SoundMgr_IsActive(SE_KART_GRIP | SE_CHANNEL(8))) {
+                                SoundMgr_PlaySE(SE_KART_GRIP | SE_CHANNEL(8));
+                                SoundMgr_SetVolumeScale(SE_KART_GRIP | SE_CHANNEL(8), 0.8f);
                             }
-                            SoundMgr_SetPos(0x40000051, &p);
-                        } else if (SoundMgr_IsActive(0x40000051)) {
-                            SoundMgr_Stop(0x40000051);
+                            SoundMgr_SetPos(SE_KART_GRIP | SE_CHANNEL(8), &p);
+                        } else if (SoundMgr_IsActive(SE_KART_GRIP | SE_CHANNEL(8))) {
+                            SoundMgr_Stop(SE_KART_GRIP | SE_CHANNEL(8));
                         }
                     }
                 }
@@ -547,8 +547,8 @@ void RaceSound::Update() {
                 }
             }
             if (level > 0) {
-                if (!SoundMgr_IsActive(0xbf)) {
-                    SoundMgr_PlaySE(0xbf);
+                if (!SoundMgr_IsActive(SE_CONGA_LOOP)) {
+                    SoundMgr_PlaySE(SE_CONGA_LOOP);
                 }
                 loopBFFade += 0.02f;
                 if (loopBFFade > 1.0f) {
@@ -558,13 +558,13 @@ void RaceSound::Update() {
                 loopBFFade -= 0.02f;
                 if (loopBFFade < 0.0f) {
                     loopBFFade = 0.0f;
-                    if (SoundMgr_IsActive(0xbf)) {
-                        SoundMgr_Stop(0xbf);
+                    if (SoundMgr_IsActive(SE_CONGA_LOOP)) {
+                        SoundMgr_Stop(SE_CONGA_LOOP);
                     }
                 }
             }
-            if (SoundMgr_IsActive(0xbf)) {
-                SoundMgr_SetVolume(0xbf, 127.0f * loopBFFade);
+            if (SoundMgr_IsActive(SE_CONGA_LOOP)) {
+                SoundMgr_SetVolume(SE_CONGA_LOOP, 127.0f * loopBFFade);
             }
             duck =
                 1.0f - Saturate<float>(loopBFFade + (speakerLoopFade + powerUpLoopFade), 0.0f, 1.0f);

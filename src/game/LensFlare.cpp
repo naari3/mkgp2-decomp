@@ -10,9 +10,11 @@
  */
 
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/types/math_fns.h"
 
@@ -57,11 +59,11 @@ inline void clLensFlare::LoadModel(const char *res) {
         model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
         for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
-                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), RENDER_NO_ZUPDATE | RENDER_ZMODE_ALWAYS);
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {
-                HSD_DObjSetFlags(dobj, 1);
+                HSD_DObjSetFlags(dobj, DOBJ_HIDDEN);
             }
         }
     }
@@ -182,7 +184,7 @@ void clLensFlare::Update() {
     PSMTXMultVec(proj, &edge, &edge);
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
     PSVECSubtract(&edgeNeg, &edge, &edgeNeg);
-    model->SetJObjRotationZ(4.712389f + atan2f(v.y, v.x));
+    model->SetJObjRotationZ(MTXDegToRad(270.0f) + atan2f(v.y, v.x));
     if (probe.z < 0xFFFD34) {
         alpha -= 0x20;
     } else {
@@ -216,9 +218,9 @@ void clLensFlare::Draw() {
             if (dobjs[i]) {
                 for (int j = 0; j < dobjCount; j++) {
                     if (j == i) {
-                        HSD_DObjClearFlags(dobjs[j], 1);
+                        HSD_DObjClearFlags(dobjs[j], DOBJ_HIDDEN);
                     } else {
-                        HSD_DObjSetFlags(dobjs[j], 1);
+                        HSD_DObjSetFlags(dobjs[j], DOBJ_HIDDEN);
                     }
                 }
                 MObj_SetAdjustColorAlpha(HSD_DObjGetMObj(dobjs[i]), frame);

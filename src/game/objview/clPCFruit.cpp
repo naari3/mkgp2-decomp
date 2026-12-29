@@ -2,6 +2,7 @@
  * (PCA_anim_fruits.dat). Each child of PC_land_anim_fruits_joint turns 2
  * degrees about Y per frame and is drawn when its position is in view. */
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clMapEffectParts.h"
@@ -34,7 +35,7 @@ void clPCFruit::Update() {
         return;
     }
     for (HSD_JObj *jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
-        HSD_JObjAddRotationY(jobj, 0.034906585f);
+        HSD_JObjAddRotationY(jobj, MTXDegToRad(2.0f));
     }
 }
 void clPCFruit::Draw() {

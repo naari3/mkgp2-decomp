@@ -66,8 +66,8 @@ void clMnCardErr::Finish() {
 }
 
 void clMnCardErr::Update() {
-    TextRenderer_Draw(TextRenderer_GetInstance(), &texts[0], 7);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &texts[1], 7);
+    TextRenderer::GetInstance()->Draw(&texts[0], 7);
+    TextRenderer::GetInstance()->Draw(&texts[1], 7);
 }
 
 void clMnCardErr::Draw() {}

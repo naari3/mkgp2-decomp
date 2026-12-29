@@ -1,5 +1,6 @@
-/* PcbListener: the listening socket of the cabinet link (former units
- * joined by tools/join_units.py; the block comments name them). */
+/* PcbListener: the listening socket of the cabinet link, which takes the
+ * other cabinets' connections. It starts on port 5000 and moves one port on
+ * at each close, up to 5008 and around again. */
 
 #include "game/types/PcbListener.h"
 #include "triforce/acsocket.h"
@@ -7,8 +8,6 @@
 #include "game/TCPConn.h"
 #include "game/types/BackupData.h"
 #include "game/Backup.h"
-
-/* ---- accept ---- */
 
 /* A listener on port 5000. One that a previous listener left open (kept in
  * g_backupData.listenSocket by the destructor) is taken over, already
@@ -107,7 +106,7 @@ unsigned char PcbListener::PollOpen() {
     if (socket >= 0) {
         return 1;
     }
-    int result = acSocket(2, 1, 0);
+    int result = acSocket(AC_AF_INET, AC_SOCK_STREAM, 0);
     socket = result;
     if (result < 0) {
         TCPConn_LogError(socket, 0, "open");

@@ -1,5 +1,6 @@
 /* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
  * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -84,7 +85,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
         self->sprite.SetMatrixSourceEnabled(1);
         w->applyTransform = 1;
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
@@ -137,9 +138,7 @@ void Item_Tick_KartPart(ItemObject *self) {
     if (w->applyTransform) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
@@ -220,9 +219,9 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_ONBORO_HANDLE) {
-                Item_BuildLocalTransformFromHandJoint(3.0f, -0.785398f, 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, 1);
             } else {
-                Item_BuildLocalTransformFromHandJoint(3.0f, -0.26179934f, 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, 1);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -381,8 +380,8 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             e->work.flags[0] = 1;
             e->work.flags[1] = 2;
             e->work.driver = w->target;
@@ -453,12 +452,12 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w) {
-    Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w) {

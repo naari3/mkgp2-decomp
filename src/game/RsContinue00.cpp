@@ -99,7 +99,7 @@ void CoinCounter::Draw() {
 
 clRsContinueTask::clRsContinueTask(int id)
     : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), creditReady(0), started(0), counter(0),
-      detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
+      detail(0), prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)) {
     state = STATE_INIT;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
@@ -428,6 +428,6 @@ void clRsContinue00::Update() {
 void clRsContinue00::Draw() {
     if (!done) {
         list->Draw();
-        HSD_StateInvalidate(~0U);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

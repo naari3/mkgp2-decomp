@@ -43,7 +43,7 @@ void TevStageHook_End(void)
     HSD_MObjSetTevStageCallback(0);
     g_tevStageHook = 0;
     g_tevStageHookDone = 0;
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)

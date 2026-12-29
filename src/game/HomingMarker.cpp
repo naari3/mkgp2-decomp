@@ -2,6 +2,7 @@
  * shows over its target. EffectHandle and HomingReticle draw its layers,
  * HomingMarker follows and locks the target. The effect resource is shared:
  * the first HomingReticle creates it, the last one frees it. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/HomingMarker.h"
 #include "game/RaceSound.h"
@@ -259,7 +260,7 @@ void HomingMarker::Update() {
         break;
     case HomingReticle::PHASE_SEARCH:
         if (kart) {
-            blend += 0.033333335f;
+            blend += 1.0f / 30.0f;
             if (blend > 1.0f) {
                 blend = 1.0f;
                 reticle->SetActive(1);
@@ -269,7 +270,7 @@ void HomingMarker::Update() {
             cur.z += blend * (target.z - cur.z);
         } else {
             if (blend < 1.0f) {
-                blend += 0.016666668f;
+                blend += 1.0f / 60.0f;
                 if (blend > 1.0f) {
                     blend = 1.0f;
                 }
@@ -519,13 +520,13 @@ void HomingReticle::Update() {
         }
         if (this->t >= 13.0f) {
             float t = Clamp((this->t - 13.0f) / 17.0f);
-            subs[3].SetRGBA(-244.0f * t + 300.0f, 0.7853982f * (1.0f - t), kColorRed);
+            subs[3].SetRGBA(-244.0f * t + 300.0f, MTXDegToRad(45.0f) * (1.0f - t), kColorRed);
             subs[3].color[3] = Clamp((this->t - 13.0f) / 7.0f);
         }
         if (this->t >= 2.0f) {
             float t = 1.0f - Clamp((this->t - 2.0f) / 20.0f);
             if (t > 0.0f) {
-                subs[4].Set(800.0f * t, 0.7853982f * t, kColorRed, t);
+                subs[4].Set(800.0f * t, MTXDegToRad(45.0f) * t, kColorRed, t);
             } else {
                 subs[4].on = 0;
             }
@@ -559,7 +560,7 @@ void HomingReticle::Update() {
         subs[3].sy = 56.0f;
         subs[3].sx = 56.0f;
         t = WrapRange<float>(this->t, 0.0f, 30.0f) / 30.0f;
-        subs[3].rot = 0.7853982f * t;
+        subs[3].rot = MTXDegToRad(45.0f) * t;
         subs[3].SetColor(kColorRed);
         t = WrapRange<float>(this->t, 0.0f, 30.0f);
         if (t < 15.0f) {
@@ -578,7 +579,7 @@ void HomingReticle::Update() {
         subs[0].Blend(32.0f, 0.0f, kColorCyan, 1.0f, t);
         subs[1].Blend(42.0f, 0.0f, kColorCyan, 1.0f, t);
         subs[3].ApproachSize(300.0f, t);
-        subs[3].rot += (0.87266463f - subs[3].rot) * t;
+        subs[3].rot += (MTXDegToRad(50.0f) - subs[3].rot) * t;
         subs[3].SetColor(kColorRed);
         subs[3].color[3] += -subs[3].color[3] * t;
         t = Clamp(this->t / 5.0f);
@@ -602,7 +603,7 @@ void EffectHandle::Update() {
     if (scene) {
         scene->ProjectPoint(&screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y, anchor.z);
     }
-    blend += 0.033333335f;
+    blend += 1.0f / 30.0f;
     if (blend > 1.0f) {
         blend = 1.0f;
     }

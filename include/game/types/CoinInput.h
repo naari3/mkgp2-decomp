@@ -1,8 +1,12 @@
 #ifndef GAME_TYPES_COININPUT_H
 #define GAME_TYPES_COININPUT_H
 #include "game/Clamp.h"
+#include "game/InputButtons.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clMenuInput.h"
+#include "game/StrPcbDevice.h"
+#include "game/InputMgr.h"
+#include "game/CoinInputConst.h"
 /* The menu input's per-frame step (game/types/clMenuInput.h) as an inline
  * function. ASSUMED: a header of its own. clCGameKP.cpp (-sym on) is the
  * only user; the function's .text is a section of this file behind the coin
@@ -116,7 +120,7 @@ inline void clMenuInput::ProcessInput() {
     }
     buttons = 0;
     cmd = 0;
-    if (pl->GetHeld(0x2000)) {
+    if (pl->GetHeld(INPUT_ITEM)) {
         buttons |= g_kpHeldButtonBit;
     }
     if (pl->GetAccelerator() > g_kpPedalThreshold) {
@@ -126,7 +130,7 @@ inline void clMenuInput::ProcessInput() {
         cmd = 1;
     } else if (pl->GetBrake() > g_kpPedalThreshold) {
         cmd = 2;
-    } else if (pl->GetHeld(0x400)) {
+    } else if (pl->GetHeld(INPUT_CANCEL)) {
         cmd = 3;
     }
     if (cmd == edge) {

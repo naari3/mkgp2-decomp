@@ -1,5 +1,6 @@
 /* 0x8011C008..0x8011CC34: the shrinking medicine (ITEM_TIBIKKO_GUSURI,
  * it_v_05_chibi.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemMotionInline.h"
@@ -44,15 +45,15 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 
-/* Bursts into three puffs of pale smoke with sound 0x87 and is gone. */
+/* Bursts into three puffs of pale smoke with SE_ITEM_BURST and is gone. */
 static void Item_Explode(ItemObject *self) {
     for (int i = 0; i < 3; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             e->work.flags[0] = 1;
             e->work.flags[1] = 3;
             e->work.flags[2] = 0;
@@ -84,7 +85,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                 self->sprite.SetMatrixSourceEnabled(1);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(170.0f), 1.2f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
@@ -212,7 +213,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* After a kart hit: bounces off that kart, hits it, and bursts in smoke
- * with sound 0x87. */
+ * with SE_ITEM_BURST. */
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     Vec pos;
@@ -238,8 +239,8 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Copy(&e->pos, &self->position);
                 float r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, r);
-                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
+                Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 e->work.flags[0] = 1;
                 e->work.flags[1] = 3;
                 e->work.driver = sub->target;
@@ -255,7 +256,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: settles on the ground and fades. */

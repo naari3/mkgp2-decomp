@@ -25,7 +25,8 @@ inline void DrawBucket::Dispatch() {
     }
 }
 
-/* Deferred code generation: the functions below are in reverse address order. */
+/* Deferred code generation: the functions below are in reverse address
+ * order. */
 
 static inline void UnprojectDepth(float x, float y, float z, float *xx, float *yy, float *zz) {
     GetCourseScene3D()->UnprojectPoint(x, y, z, xx, yy, zz);

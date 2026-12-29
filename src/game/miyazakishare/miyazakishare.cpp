@@ -4,7 +4,9 @@
  * DObj/TObj/MObj tree helpers (translate, material buffers, render flags,
  * the AdjustColor MObj class), curves (sine arc, quadratic Bezier) and
  * debug line and quad drawing. */
+#include "game/DegToRad.h"
 #include "game/Scene3D.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
 #include "game/types/DListVtxDesc.h"
@@ -21,6 +23,7 @@ extern "C" {
 #include "game/types/HSD_TObj.h"
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
+#include <dolphin/gx/GXEnum.h>
 #include "game/types/VtxAttrEntry.h"
 #include "game/DListBoundsPrivate.h"
 #include "game/types/size_t.h"
@@ -614,7 +617,7 @@ static unsigned char HasAttr__DList_Indices(int attr) {
         return 0;
     }
     for (int i = 0; i < 22; i++) {
-        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
         }
         if (attr == g_dlistVtxAttrs[i].desc->attr) {
@@ -627,11 +630,11 @@ static unsigned char HasAttr__DList_Indices(int attr) {
  * layout says). 0 when the layout has no attr. */
 static unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int idx) {
     for (int i = 0; i < 22; i++) {
-        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
         }
         if (attr == g_dlistVtxAttrs[i].desc->attr) {
-            if (g_dlistVtxAttrs[i].desc->type == 3) {
+            if (g_dlistVtxAttrs[i].desc->type == GX_INDEX16) {
                 GXDATA_SET_U16(vtx + g_dlistVtxAttrs[i].offset, idx);
                 return 1;
             } else {
@@ -646,11 +649,11 @@ static unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int i
  * no attr. */
 static unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
     for (int i = 0; i < 22; i++) {
-        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
         }
         if (attr == g_dlistVtxAttrs[i].desc->attr) {
-            if (g_dlistVtxAttrs[i].desc->type == 3) {
+            if (g_dlistVtxAttrs[i].desc->type == GX_INDEX16) {
                 *out = GXDATA_U16(vtx + g_dlistVtxAttrs[i].offset);
                 return 1;
             } else {
@@ -699,7 +702,7 @@ float LUT_CosineDeg(float x) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupSin(float a) {
-    return LUT_Sin12Bit(57.29578f * a);
+    return LUT_Sin12Bit(MTXRadToDeg(a));
 }
 
 /* LookupCos (0x801868EC)
@@ -708,7 +711,7 @@ float LookupSin(float a) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupCos(float a) {
-    return LUT_Sin12Bit(57.29578f * a + 90.0f);
+    return LUT_Sin12Bit(MTXRadToDeg(a) + 90.0f);
 }
 
 /* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each
@@ -724,21 +727,21 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         g_dlistVtxAttrs[i].desc = verts;
         g_dlistVtxAttrs[i].offset = g_dlistVtxSize;
         switch (verts->attr) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case GX_VA_PNMTXIDX:
+        case GX_VA_TEX0MTXIDX:
+        case GX_VA_TEX1MTXIDX:
+        case GX_VA_TEX2MTXIDX:
+        case GX_VA_TEX3MTXIDX:
+        case GX_VA_TEX4MTXIDX:
+        case GX_VA_TEX5MTXIDX:
+        case GX_VA_TEX6MTXIDX:
+        case GX_VA_TEX7MTXIDX:
             g_dlistVtxSize++;
             break;
-        case 9:
-            if (verts->type == 3) {
+        case GX_VA_POS:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
-            } else if (verts->type == 2) {
+            } else if (verts->type == GX_INDEX8) {
                 g_dlistVtxSize++;
             } else {
                 DebugPrintf("GX_VA_POS\n");
@@ -747,52 +750,52 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
                 return;
             }
             break;
-        case 10:
-        case 25:
-            if (verts->type == 3) {
+        case GX_VA_NRM:
+        case GX_VA_NBT:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
             } else {
                 g_dlistVtxSize++;
             }
             break;
-        case 13:
-        case 14:
-        case 15:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-        case 20:
-            if (verts->type == 3) {
+        case GX_VA_TEX0:
+        case GX_VA_TEX1:
+        case GX_VA_TEX2:
+        case GX_VA_TEX3:
+        case GX_VA_TEX4:
+        case GX_VA_TEX5:
+        case GX_VA_TEX6:
+        case GX_VA_TEX7:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
             } else {
                 g_dlistVtxSize++;
             }
             break;
-        case 11:
-        case 12:
-            if (verts->type == 3) {
+        case GX_VA_CLR0:
+        case GX_VA_CLR1:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
-            } else if (verts->type == 2) {
+            } else if (verts->type == GX_INDEX8) {
                 g_dlistVtxSize++;
             } else {
                 switch (verts->format) {
-                case 0:
-                case 3:
+                case GX_RGB565:
+                case GX_RGBA4:
                     g_dlistVtxSize += 2;
                     break;
-                case 1:
-                case 4:
+                case GX_RGB8:
+                case GX_RGBA6:
                     g_dlistVtxSize += 3;
                     break;
-                case 2:
-                case 5:
+                case GX_RGBX8:
+                case GX_RGBA8:
                     g_dlistVtxSize += 4;
                     break;
                 }
             }
             break;
-        case 255:
+        case GX_VA_NULL:
             return;
         default:
             DebugPrintf("  who is this \n");
@@ -1717,7 +1720,7 @@ void Curve_SinArcPoint(const Vec *start, const Vec *peak, const Vec *end, Vec *o
     PSVECAdd(start, &mid, &mid);
     PSVECSubtract(peak, &mid, &side);
     PSVECScale(&dir, &dir, t);
-    PSVECScale(&side, &side, LookupSin(3.1415927f * t));
+    PSVECScale(&side, &side, LookupSin(MTXDegToRad(180.0f) * t));
     PSVECAdd(start, &dir, out);
     PSVECAdd(out, &side, out);
 }
@@ -1775,7 +1778,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
         DebugDraw_LoadView(cobj);
         GXBegin(GX_POINTS, GX_VTXFMT0, 1);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
-        HSD_StateInvalidate(0x7e);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
     }
 }
 
@@ -1795,7 +1798,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
         GXBegin(GX_LINES, GX_VTXFMT0, 2);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
-        HSD_StateInvalidate(0x7e);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
     }
 }
 
@@ -1817,7 +1820,7 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
         GXPosition3f32__DebugDraw(p2->x, p2->y, p2->z);
         GXPosition3f32__DebugDraw(p3->x, p3->y, p3->z);
-        HSD_StateInvalidate(0x7e);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
     }
 }
 
@@ -1834,7 +1837,7 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
     {
         GXColor color = { r, g, b, a };
         scene->GetPerspective(&fov, &aspect);
-        float h = depth * tanf(0.017453292f * (0.5f * fov));
+        float h = depth * tanf(MTXDegToRad((0.5f * fov)));
         w = h * aspect;
         GXClearVtxDesc();
         GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -1865,7 +1868,7 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
             GXPosition3f32__DebugDraw(w, nh, nd);
             GXPosition3f32__DebugDraw(nw, nh, nd);
         }
-        HSD_StateInvalidate(0x7e);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
     }
 }
 

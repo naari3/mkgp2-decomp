@@ -8,11 +8,16 @@
 
 struct TextManager;
 
+/* Draws the lines set up in a TextManager; an object without data. */
+class TextRenderer {
+public:
+    static TextRenderer *GetInstance();
+    void Draw(struct TextManager *manager, int layer);
+};
+
 extern "C" {
 
 void TexMgr_Apply(struct TextManager *mgr);
-void TextRenderer_Draw(void *a, struct TextManager *tm, int layer);
-void *TextRenderer_GetInstance(void);
 
 }
 

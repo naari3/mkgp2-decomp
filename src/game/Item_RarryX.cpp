@@ -1,5 +1,6 @@
 /* 0x80107040..0x80107B00: the Rally-X item (ITEM_RARRY_X,
  * it_s_03_rarry_x.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
@@ -35,7 +36,7 @@
  * the kart lets out a smoke screen three times, 30 frames apart
  * (ITEM_RARRY_X_HIT, Item_Tick_RarryXSmoke), and the item goes. */
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
+static const Vec sHeldRotation = { DEG_TO_RAD(15.0f), DEG_TO_RAD(145.0f), 0.0f };
 
 /* Defined below. */
 void Item_Tick_RarryXSmoke(ItemObject *self);
@@ -117,7 +118,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     }
 }
 
-/* Puffs the Rally-X smoke with sound 0x87, then shrinks away. */
+/* Puffs the Rally-X smoke with SE_ITEM_BURST, then shrinks away. */
 static void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     DrawEffect *e;
@@ -164,7 +165,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
-            SoundMgr_PlaySE_Positional(0xC1, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_RARRY_X, self->position, 0);
             self->step++;
         case ITEM_STEP_RUN:
             break;

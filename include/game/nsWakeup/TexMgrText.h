@@ -11,7 +11,7 @@ extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const c
     va_start(args,format); vsprintf(buffer,format,args); va_end(args);
     OSRestoreInterrupts(enabled);
     text.SetTexture(buffer);
-    TextRenderer_Draw(TextRenderer_GetInstance(),&text,0);
+    TextRenderer::GetInstance()->Draw(&text,0);
 }
 extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
     int r, int g, int b, int a, const char *format, ...) {
@@ -24,6 +24,6 @@ extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
     va_start(args,format); vsprintf(buffer,format,args); va_end(args);
     OSRestoreInterrupts(enabled);
     text.SetTexture(buffer);
-    TextRenderer_Draw(TextRenderer_GetInstance(),&text,0);
+    TextRenderer::GetInstance()->Draw(&text,0);
 }
 #endif

@@ -2,9 +2,11 @@
  * particle bursts, debris, the pump's ink, the ojama screen and frame, rising
  * text, the magnet ring and item models drawn on a kart (banana train, rabbit
  * ears). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Matrix44.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/math_fns.h"
@@ -220,35 +222,35 @@ struct RibbonUvIdx { int i[4][2]; };
 extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static int Ribbon_GetKind(int id) {
     switch (id) {
-    case 0xC49:
-    case 0xC4A:
-    case 0xC4B:
-    case 0xC4C:
-    case 0xC51:
-    case 0xC52:
-    case 0xC53:
-    case 0xC54:
-    case 0xC59:
-    case 0xC5A:
-    case 0xC5B:
-    case 0xC5C:
-    case 0xC5E:
-    case 0xC61:
-    case 0xC62:
+    case RES_CP_FACE_MARIO:
+    case RES_CP_FACE_LUIGI:
+    case RES_CP_FACE_WARIO:
+    case RES_CP_FACE_PEACH:
+    case RES_CP_FACE_BOWSER:
+    case RES_CP_FACE_TOAD:
+    case RES_CP_FACE_DK:
+    case RES_CP_FACE_YOSHI:
+    case RES_CP_FACE_PACMAN:
+    case RES_CP_FACE_MSPACMAN:
+    case RES_CP_FACE_BLINKY:
+    case RES_CP_FACE_WALUIGI:
+    case RES_CP_FACE_MAMETCH:
+    case RES_CP_FACE_ROBO_BLACK:
+    case RES_CP_FACE_ROBO_WHITE:
         return 0;
-    case 0xC32:
-    case 0xC33:
-    case 0xC34:
-    case 0xC35:
-    case 0xC36:
-    case 0xC37:
-    case 0xC38:
-    case 0xC39:
-    case 0xC3A:
-    case 0xC3B:
-    case 0xC3C:
-    case 0xC3D:
-    case 0xC3E:
+    case RES_CP_MARIO_CAP:
+    case RES_CP_CAP_LUIGI:
+    case RES_CP_CAP_PACMAN:
+    case RES_CP_CAP_WALUIGI:
+    case RES_CP_CAP_PEACH:
+    case RES_CP_CAP_YOSHI:
+    case RES_CP_CAP_BLINKY:
+    case RES_CP_CAP_MAMETCH:
+    case RES_CP_CAP_MSPACMAN:
+    case RES_CP_CAP_TOAD:
+    case RES_CP_CAP_WARIO:
+    case RES_CP_CAP_DK:
+    case RES_CP_CAP_BOWSER:
         return 1;
     default:
         return 2;
@@ -302,9 +304,10 @@ void Effect_ParticleBurst_Update(DrawEffect *self);
 void Item_RisingTextSprite_Update(ItemObject *self);
 void Effect_DebrisArray_DrawCb(DrawEffect *self);
 
-/* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
- * where the box breaks, at its position and velocity. A DebrisResponder owns
- * and moves the pieces; the effect is freed when they are done. */
+/* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako
+ * spawns it where the box breaks, at its position and velocity. A
+ * DebrisResponder owns and moves the pieces; the effect is freed when they
+ * are done. */
 extern "C" void Effect_DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -357,7 +360,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
-        self->sprite.flags = 1;
+        self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->sprite.SetAnim(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
@@ -395,8 +398,8 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-/* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out of the
- * screen centre, half of them a little later and behind, falling until
+/* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
+ * of the screen centre, half of them a little later and behind, falling until
  * they leave the screen. */
 void Effect_ParticleBurst_Update(DrawEffect *self) {
     float edge;
@@ -407,7 +410,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
     allDead = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->work.particles = new BurstParticle[36];
         for (i = 0; i < 36; i++) {
             BurstLayer late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
@@ -423,11 +426,11 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
             } else {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
-            float angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
+            float angle = DEG_TO_RAD(180.0f + Rand_RangeFloat(-90.0f, 90.0f));
             self->work.particles[i].vx = speed * sinf(angle);
             self->work.particles[i].vy = speed * cosf(angle);
-            self->work.particles[i].rot = Angle_Wrap(0.017453289f * Rand_RangeFloatMax(360.0f));
-            self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
+            self->work.particles[i].rot = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(360.0f)));
+            self->work.particles[i].vrot = Rand_RangeFloat(DEG_TO_RAD(5.0f), DEG_TO_RAD(10.0f));
             if (0.0f < self->work.particles[i].vx) {
                 self->work.particles[i].vrot *= -1.0f;
             }
@@ -497,7 +500,7 @@ void Effect_ParticleBurst_Draw(DrawEffect *self) {
     int g;
 
     HSD_StateSetCullMode(GX_CULL_NONE);
-    HSD_StateInitDirect(0, 0x40000002);
+    HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
     GXSetZMode(1, GX_LEQUAL, 1);
     float lo = 0.02f;
     lo = -lo;
@@ -587,7 +590,7 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
             ring.phaseSin -= 30.0f;
         }
         ring.phaseSin /= 30.0f;
-        ring.phaseSin = sinf(6.283184f * ring.phaseSin);
+        ring.phaseSin = sinf(DEG_TO_RAD(360.0f) * ring.phaseSin);
 
         {
             float stag[3] = { 0.0f, 15.0f, 30.0f };
@@ -647,7 +650,7 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
 
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
-            Matrix4_PreMultiplyRotZ(3.141592f, m, m);
+            Matrix4_PreMultiplyRotZ(DEG_TO_RAD(180.0f), m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
             Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
@@ -726,8 +729,9 @@ void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners (back
- * then front), the corner signs, two zeroed scratch rows and the uv corners. */
+/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners
+ * (back then front), the corner signs, two zeroed scratch rows and the uv
+ * corners. */
 static const RibbonPts sRibbonPts = {{
     {-1.61452f, 1.54501f, 0.28736f},
     {1.58029f, 1.54501f, 0.28736f},
@@ -743,13 +747,13 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* Draws the ojama frame's board. It sets
- * up a one-texture, vertex-colour GX pass, then draws the back panel
- * (work.handle[1], the line sprite) and the front picture (work.handle[0],
- * the name sprite) as quads through the effect's transposed world matrix.
- * Front sprites outside Ribbon_GetKind's kind 0 are rebuilt from the
- * texture's own size, centred on the panel. Its tables are file statics, which the compiler reads from
- * the first static object of .rodata (the speed table) plus an offset.
+/* Draws the ojama frame's board. It sets up a one-texture, vertex-colour GX
+ * pass, then draws the back panel (work.handle[1], the line sprite) and the
+ * front picture (work.handle[0], the name sprite) as quads through the
+ * effect's transposed world matrix. Front sprites outside Ribbon_GetKind's
+ * kind 0 are rebuilt from the texture's own size, centred on the panel. Its
+ * tables are file statics, which the compiler reads from the first static
+ * object of .rodata (the speed table) plus an offset.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
@@ -851,7 +855,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 GXTexCoord2f32(uv1[uvIdx[i][0]][0], uv1[uvIdx[i][1]][1]);
             }
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 
@@ -873,7 +877,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
         self->sprite.Init(ITEMMODEL_IT_W_01_OJAMA);
-        self->sprite.flags = 1;
+        self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->draw = (void (*)(void *))Item_OjamaScreen_AddDraw;
         self->drawArg = self;
         NameSprites_Select(c->names, c->thrower);
@@ -881,7 +885,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         c->skipDelay = 3;
         c->holdDelay = 3;
         for (int i = 0; i < 3; i++) {
-            Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
+            Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
             c->pos[i].x = 320.0f;
             c->pos[i].y = 240.0f;
             c->yaw[i] = (&yaw.x)[i];
@@ -928,41 +932,41 @@ void Item_OjamaScreen_Update(ItemObject *self) {
                 } else {
                     c->pos[i].y = 520.0f;
                 }
-                c->yaw[i] = Angle_Wrap(1.570796f + c->yaw[i]);
+                c->yaw[i] = Angle_Wrap(DEG_TO_RAD(90.0f) + c->yaw[i]);
                 c->yaw[i] *= -1.0f;
-                c->yaw[i] = Angle_Wrap(c->yaw[i] - 1.570796f);
+                c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(90.0f));
                 hit = 1;
             }
             if (hit) {
                 float a = c->yaw[i];
-                if (a < -1.570796f) {
-                    if (a < -2.356194f) {
+                if (a < -DEG_TO_RAD(90.0f)) {
+                    if (a < -DEG_TO_RAD(135.0f)) {
                         c->yaw[i] =
-                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                     }
                 } else if (a < 0.0f) {
-                    if (a < -0.785398f) {
+                    if (a < -DEG_TO_RAD(45.0f)) {
                         c->yaw[i] =
-                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                     }
-                } else if (a < 1.570796f) {
-                    if (a < 0.785398f) {
+                } else if (a < DEG_TO_RAD(90.0f)) {
+                    if (a < DEG_TO_RAD(45.0f)) {
                         c->yaw[i] =
-                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                     }
-                } else if (a < 2.356194f) {
-                    c->yaw[i] = Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                } else if (a < DEG_TO_RAD(135.0f)) {
+                    c->yaw[i] = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                 } else {
-                    c->yaw[i] = Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                    c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                 }
             }
         } else {
@@ -1096,7 +1100,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
                 }
             }
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 
@@ -1177,9 +1181,9 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
         child = DrawEffect_SpawnDirect(Effect_InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
-        Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
-        Vec2_RotateZ(&child->vel, &child->vel, 0.017453289f * (*angle + Rand_RangeFloat(-18.0f, 18.0f)));
-        Vec2_RotateY(&child->vel, &child->vel, -1.570796f);
+        Vec2_RotateX(&child->vel, &child->vel, DEG_TO_RAD(45.0f));
+        Vec2_RotateZ(&child->vel, &child->vel, DEG_TO_RAD(*angle + Rand_RangeFloat(-18.0f, 18.0f)));
+        Vec2_RotateY(&child->vel, &child->vel, DEG_TO_RAD(-90.0f));
         Mtx44_TransformVec3(&child->vel, m, child->vel);
         child->work.driver = self->work.driver;
         angle++;
@@ -1195,8 +1199,8 @@ void Effect_InkTip_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
-        self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->work.roll.step = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
+        self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
         self->work.timers[0] = 0x14;
         self->work.timers[1] = Rand_RangeInt(5, 0xF);
         if (self->work.driver != 0) {
@@ -1245,7 +1249,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->work.ramp.t += 0.14285715f;
+    self->work.ramp.t += 1.0f / 7.0f;
     if (1.0f < self->work.ramp.t) {
         self->Free();
         return;
@@ -1264,7 +1268,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
 void Effect_PompInkDrip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.flags = 1;
+        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
@@ -1334,10 +1338,10 @@ const Vec g_twinSpriteOffsets[7] = {
     {90.0f, -22.0f, 0.0f},
     {300.0f, -80.0f, 0.0f},
     {642.0f, -40.0f, 0.0f},
-    {1.7453289f, 0.0f, 3.4906578f},
+    {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)},
 };
 
-static const TwinYaws twinYaws = {{0.0f, 3.141592f}};
+static const TwinYaws twinYaws = {{0.0f, DEG_TO_RAD(180.0f)}};
 static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     Vec eye, at;
     g_courseScene3D->GetEyePosition(&eye);
@@ -1397,8 +1401,8 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
         Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
-        Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
-        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+        Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-90.0f), (-45.0f))));
+        Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f)));
         if (w->target != 0) {
             Mtx44_GetTranslation_RowMajor((&w->anchor), w->target->GetKartRootMtx());
         }
@@ -1414,7 +1418,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
             return;
         }
     }
-    self->rotation.x = Angle_Wrap((-0.17453289f) + self->rotation.x);
+    self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
     self->velocity.y += (-0.1f);
     if (w->target != 0) {
         Vec kartPos;
@@ -1444,7 +1448,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->FreeToPool();
         return;
     }
@@ -1548,11 +1552,11 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
-/* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll (DRAWFX_TOON_SMOKE):
- * waits its delay, then grows, drifts from its start to its end point and
- * fades. Its per-pop tables are file statics, read from the first static
- * object of .rodata (the speed table) with addi+lwzx. The pop number is the
- * effect's variant and its countdown timers[0]. */
+/* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
+ * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
+ * its end point and fades. Its per-pop tables are file statics, read from the
+ * first static object of .rodata (the speed table) with addi+lwzx. The pop
+ * number is the effect's variant and its countdown timers[0]. */
 void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1591,7 +1595,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
                 self->scale = 1.0f;
             }
         } else {
-            self->scale += 0.20000005f / (float)(celebDuration[self->variant] - 5);
+            self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
             self->slot.alpha -= 1.0f / (float)(celebDuration[self->variant] - 5);
             if (self->slot.alpha < 0.0f) {
                 self->slot.alpha = 0.0f;
@@ -1635,10 +1639,10 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the
- * 68-frame fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two frames ahead and
- * releasing the previous one, then fades in a full-screen overlay after
- * frame 110 and tears both sprites down after frame 190. */
+/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the 68-frame
+ * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
+ * frames ahead and releasing the previous one, then fades in a full-screen
+ * overlay after frame 110 and tears both sprites down after frame 190. */
 extern "C" void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {

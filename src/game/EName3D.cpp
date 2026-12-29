@@ -109,7 +109,7 @@ clEName3D::clEName3D(KartDriver *k, int p) {
     prio = p;
     big = 0;
     tex = new TextManager();
-    list = TextRenderer_GetInstance();
+    list = TextRenderer::GetInstance();
     int chara = k->chara;
     const char *name;
     if (isEnglishVersion() == 0) {
@@ -165,7 +165,7 @@ void clEName3D::Draw() {
         s *= 0.875f;
         tex->SetPosZ(px, pos.y, pos.z);
         tex->SetScale(s, s);
-        TextRenderer_Draw(list, tex, prio);
+        list->Draw(tex, prio);
     }
 }
 

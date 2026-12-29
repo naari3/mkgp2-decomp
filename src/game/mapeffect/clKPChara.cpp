@@ -11,6 +11,7 @@
  */
 /* The base class has only inline virtuals: this unit's dropped table is the
  * six zero words behind the clKPCharaData table (.data 0x80491200). */
+#include "game/DegToRad.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/GameIds.h"
 #include "game/types/clNormal3D.h"
@@ -41,18 +42,18 @@ static const CoursePropResource sKinds[3] = {
     { "KPC_mec_koopa.dat", 15.0f, 7.0f, 5.0f }
 };
 
-static const CoursePropData sNokoPata0 = { { 734.0f, 23.5f, -1962.5f }, -0.2617994f, KPCHARA_NOKO };
-static const CoursePropData sNokoPata0Rev = { { 153.0f, 24.0f, 2282.5f }, 3.1415927f, KPCHARA_NOKO };
-static const CoursePropData sNokoPata0Long = { { 972.0f, 23.5f, -1797.0f }, -1.5707964f, KPCHARA_NOKO };
-static const CoursePropData sNokoPata0LongRev = { { 931.0f, 42.5f, -1614.0f }, -2.3561945f, KPCHARA_NOKO };
-static const CoursePropData sNokoPata1 = { { 795.5f, 23.5f, -1944.0f }, -0.2617994f, KPCHARA_PATA };
-static const CoursePropData sNokoPata1Rev = { { 184.5f, 24.0f, 2279.0f }, 3.8397243f, KPCHARA_PATA };
-static const CoursePropData sNokoPata1Long = { { 963.5f, 23.5f, -1742.0f }, -1.5707964f, KPCHARA_PATA };
-static const CoursePropData sNokoPata1LongRev = { { 901.5f, 41.0f, -1528.0f }, -2.3561945f, KPCHARA_PATA };
+static const CoursePropData sNokoPata0 = { { 734.0f, 23.5f, -1962.5f }, MTXDegToRad(-15.0f), KPCHARA_NOKO };
+static const CoursePropData sNokoPata0Rev = { { 153.0f, 24.0f, 2282.5f }, MTXDegToRad(180.0f), KPCHARA_NOKO };
+static const CoursePropData sNokoPata0Long = { { 972.0f, 23.5f, -1797.0f }, MTXDegToRad(-90.0f), KPCHARA_NOKO };
+static const CoursePropData sNokoPata0LongRev = { { 931.0f, 42.5f, -1614.0f }, MTXDegToRad(-135.0f), KPCHARA_NOKO };
+static const CoursePropData sNokoPata1 = { { 795.5f, 23.5f, -1944.0f }, MTXDegToRad(-15.0f), KPCHARA_PATA };
+static const CoursePropData sNokoPata1Rev = { { 184.5f, 24.0f, 2279.0f }, MTXDegToRad(220.0f), KPCHARA_PATA };
+static const CoursePropData sNokoPata1Long = { { 963.5f, 23.5f, -1742.0f }, MTXDegToRad(-90.0f), KPCHARA_PATA };
+static const CoursePropData sNokoPata1LongRev = { { 901.5f, 41.0f, -1528.0f }, MTXDegToRad(-135.0f), KPCHARA_PATA };
 static const CoursePropData sMKoopa0 = { { -674.0f, 111.0f, -420.0f }, 0.0f, KPCHARA_MKOOPA };
-static const CoursePropData sMKoopa1 = { { -590.5f, 111.0f, -515.5f }, 1.5707964f, KPCHARA_MKOOPA };
-static const CoursePropData sMKoopa2 = { { -568.0f, 111.0f, 481.0f }, 3.4906585f, KPCHARA_MKOOPA };
-static const CoursePropData sMKoopa3 = { { -461.5f, 111.5f, 555.0f }, 2.3561945f, KPCHARA_MKOOPA };
+static const CoursePropData sMKoopa1 = { { -590.5f, 111.0f, -515.5f }, MTXDegToRad(90.0f), KPCHARA_MKOOPA };
+static const CoursePropData sMKoopa2 = { { -568.0f, 111.0f, 481.0f }, MTXDegToRad(200.0f), KPCHARA_MKOOPA };
+static const CoursePropData sMKoopa3 = { { -461.5f, 111.5f, 555.0f }, MTXDegToRad(135.0f), KPCHARA_MKOOPA };
 
 static const CoursePropData *sNormalProps[7] = {
     &sNokoPata0, &sNokoPata1, &sMKoopa0, &sMKoopa1, &sMKoopa2, &sMKoopa3, 0

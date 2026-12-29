@@ -4,6 +4,12 @@
 /* game/misc3d/Draw2D.cpp: 2D drawing helpers. `layer` is the sprite layer the
  * draw goes to (ResCtrl::CreateHandleEx stores it as the handle's type). */
 
+/* The flags of Draw2D_Sprite and its variants. */
+enum Draw2DFlag {
+    DRAW2D_ADD = 1, /* added to the picture behind it */
+    DRAW2D_TINT = 2 /* RESCTRL_TEV_TINT */
+};
+
 extern "C" {
 
 /* Sprites from the sprite manager, by sprite id. */

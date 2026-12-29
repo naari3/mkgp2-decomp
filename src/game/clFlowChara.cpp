@@ -156,23 +156,23 @@ clFlowChara::clFlowChara() {
     SetSyncTarget(FLOW_CHARA);
     SetCourseParams(CUP_YI, 0, 0, 0);
     PreloadResource(RES_CHARA_NAME);
-    PreloadResource(0x169b);
-    PreloadResource(0x16ac);
-    PreloadResource(0x16ae);
+    PreloadResource(RES_CHARASEL_MARIO);
+    PreloadResource(RES_CHARASEL_EXPERT);
+    PreloadResource(RES_CHARASEL_STAT_NAMES);
     PreloadResource(RES_CHARASEL_BAR);
-    PreloadResource(0x16af);
+    PreloadResource(RES_CHARASEL_STARS_EMPTY);
     for (int i = 0; i < 0xd; i++) {
         PreloadResource((int)g_charaFrameParams[i].animA);
         PreloadResource((int)g_charaFrameParams[i].animB);
     }
-    PreloadResource(0x16af);
-    PreloadResource(0x16a8);
-    PreloadResource(0x1d55);
+    PreloadResource(RES_CHARASEL_STARS_EMPTY);
+    PreloadResource(RES_CHARASEL_FRAME);
+    PreloadResource(RES_CHARASEL_FRAME_GLOW);
     PreloadResource(RES_CHARA_PORTRAIT_MARIO);
-    PreloadResource(0x186c);
-    PreloadResource(0x16b0);
-    PreloadResource(0x16cc);
-    PreloadResource(0x1d5c);
+    PreloadResource(RES_JOU_POINTER);
+    PreloadResource(RES_CHARASEL_STAR);
+    PreloadResource(RES_CHARASEL_STAR_ALPHA);
+    PreloadResource(RES_COIN_PRIZE_TUNE);
     for (int i = 0; i < 0xd; i++) {
         sprites[i] = 0;
         g_charaFrameParams[i].index = 0;
@@ -240,7 +240,7 @@ clFlowChara::clFlowChara() {
 
     tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS, -1));
     TexMgr_Apply(&tm);
-    resCtrl.resId = 0x1d5c;
+    resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
     resCtrl.Show(330.0f, 276.0f, 1.0f);
     {
@@ -282,12 +282,12 @@ clFlowChara::~clFlowChara() {
     lightList = 0;
     display = 0;
     ReleaseResource(RES_CHARA_NAME);
-    ReleaseResource(0x169B);
-    ReleaseResource(0x16AC);
-    ReleaseResource(0x16AE);
+    ReleaseResource(RES_CHARASEL_MARIO);
+    ReleaseResource(RES_CHARASEL_EXPERT);
+    ReleaseResource(RES_CHARASEL_STAT_NAMES);
     ReleaseResource(RES_CHARASEL_BAR);
-    ReleaseResource(0x16AF);
-    ReleaseResource(0x16A8);
+    ReleaseResource(RES_CHARASEL_STARS_EMPTY);
+    ReleaseResource(RES_CHARASEL_FRAME);
     {
         for (int i = 0; i < CHARA_COUNT; i++) {
             delete sprites[i];
@@ -674,7 +674,7 @@ void clFlowChara::Draw() {
         SprSlot_Create(RES_CHARASEL_BAR, 5, 0, 0, 0);
         SprSlot_SetPos(260.0f, 388.0f);
         SprSlot_Commit();
-        TextRenderer_Draw(TextRenderer_GetInstance(), texMgr, 6);
+        TextRenderer::GetInstance()->Draw(texMgr, 6);
         if (variants[cursor] == 2) {
             resCtrl.DrawOnce(5);
         }
@@ -689,7 +689,7 @@ int clFlowChara::HandleConfirm() {
     if (result != -1) {
         return result;
     }
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == 1 || timeLeft < 0.0f) {
@@ -739,8 +739,8 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     } else {
         sprites[slot]->SetupAnim(anim, 0, 0);
     }
-    sprites[slot]->SetAnimParam(0x169B, g_charaFrameParams[slot].animA);
-    sprites[slot]->SetAnimParam(0x16A8, g_charaFrameParams[slot].animB);
+    sprites[slot]->SetAnimParam(RES_CHARASEL_MARIO, g_charaFrameParams[slot].animA);
+    sprites[slot]->SetAnimParam(RES_CHARASEL_FRAME, g_charaFrameParams[slot].animB);
     sprites[slot]->Preload();
     sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index +
                                     g_charaFrameParams[slot].baseX,

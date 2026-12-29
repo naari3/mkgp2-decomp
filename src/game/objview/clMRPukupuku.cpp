@@ -3,6 +3,7 @@
  * course, each along its own arc (g_pukupukuArcs) for 90 frames, wiggling,
  * then under water for 60 frames before the next leap. Deferred emission
  * reverses these out-of-line definitions. */
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRPukupuku.h"
 #include "game/types/Path.h"
@@ -67,14 +68,14 @@ void clMRPukupuku::Update() {
             s->pos = g_pukupukuArcs[i].p0;
         }
         if (s->timer == 0) {
-            s->t += 0.011111111f;
+            s->t += 1.0f / 90.0f;
             float ox = s->pos.x;
             float oz = s->pos.z;
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,
                               s->t);
             s->yaw = atan2f(s->pos.x - ox, s->pos.z - oz);
-            s->bob = 3.1415927f * LookupSin(1.5707964f * s->t) - 1.5707964f;
-            s->yaw += 0.5235988f * LookupSin(6.0f * (6.2831855f * s->t));
+            s->bob = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * s->t) - MTXDegToRad(90.0f);
+            s->yaw += MTXDegToRad(30.0f) * LookupSin(6.0f * (MTXDegToRad(360.0f) * s->t));
             if (s->t > 1.0f) {
                 s->timer = 0x3c;
             }

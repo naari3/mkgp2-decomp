@@ -16,7 +16,8 @@ import argparse
 import re
 import sys
 
-DEF = re.compile(r'^(?:inline |static )*[A-Za-z_][\w \*&<>,:]*?\b(\w+)::~?(\w+)\s*\(', re.M)
+# The return type is optional, so constructors and destructors count too.
+DEF = re.compile(r'^(?:inline |static )*(?:[A-Za-z_][\w \*&<>,:]*?[\s\*&]+)?(\w+)::~?(\w+)\s*\(', re.M)
 
 
 def match_paren(s, i):

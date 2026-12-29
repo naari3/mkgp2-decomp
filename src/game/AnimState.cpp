@@ -56,26 +56,11 @@ void AnimStatePool_Free(void *state) {
     }
 }
 
-/* Rest values (no offsets, scale 1, values 1, speed 1), then Init. */
 AnimState::AnimState(AnimEntry *entries) {
-    current = -1;
-    for (int i = 0; i < 4; i++) {
-        pos[i].x = 0.0f;
-        pos[i].y = 0.0f;
-        pos[i].z = 0.0f;
-        rot[i].x = 0.0f;
-        rot[i].y = 0.0f;
-        rot[i].z = 0.0f;
-        scale[i].x = 1.0f;
-        scale[i].y = 1.0f;
-        scale[i].z = 1.0f;
-        value[i] = 1.0f;
-    }
-    SetSpeed(1.0f);
-    Init(entries);
+    Reset(entries);
 }
 
-/* As the constructor, for a state that is reused. */
+/* Rest values (no offsets, scale 1, values 1, speed 1), then Init. */
 void AnimState::Reset(AnimEntry *entries) {
     current = -1;
     for (int i = 0; i < 4; i++) {

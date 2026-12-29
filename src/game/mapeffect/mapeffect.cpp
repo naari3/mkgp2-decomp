@@ -14,6 +14,7 @@
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/DrawEffect.h"
@@ -797,8 +798,8 @@ inline clMapEffectWC::~clMapEffectWC() {
     if (SoundMgr_IsActive(SE_AMBIENCE_WC)) {
         SoundMgr_Stop(SE_AMBIENCE_WC);
     }
-    if (SoundMgr_IsActive(0x2F)) {
-        SoundMgr_Stop(0x2F);
+    if (SoundMgr_IsActive(SE_AMBIENCE_WC_START)) {
+        SoundMgr_Stop(SE_AMBIENCE_WC_START);
     }
 }
 
@@ -808,7 +809,7 @@ inline void clMapEffectWC::Update() {
     }
     if (g_gameMode == GAMEMODE_TA) {
         if (!done) {
-            done = SoundMgr_PlaySE(0x2F);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_WC_START);
         }
     } else if (!done) {
         if (!IsRaceStarted()) {
@@ -833,8 +834,8 @@ inline clMapEffectPC::~clMapEffectPC() {
     if (SoundMgr_IsActive(SE_AMBIENCE_PC)) {
         SoundMgr_Stop(SE_AMBIENCE_PC);
     }
-    if (SoundMgr_IsActive(0x32)) {
-        SoundMgr_Stop(0x32);
+    if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
+        SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
     }
 }
 
@@ -850,11 +851,11 @@ inline void clMapEffectPC::Update() {
     }
     if (zoneVis) {
         if (zoneVis->cur == 0) {
-            if (!SoundMgr_IsActive(0x32)) {
-                SoundMgr_PlaySE(0x32);
+            if (!SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
+                SoundMgr_PlaySE(SE_AMBIENCE_PC_ZONE);
             }
-        } else if (SoundMgr_IsActive(0x32) == 1) {
-            SoundMgr_Stop(0x32);
+        } else if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE) == 1) {
+            SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
         }
     }
     if (parts) {
@@ -913,7 +914,7 @@ inline clMapEffectKP::~clMapEffectKP() {
     }
     SceneFog_Release();
     if (zoneSe) {
-        SoundMgr_Stop(0x33);
+        SoundMgr_Stop(SE_KP_FOG);
     }
     if (introSe) {
         SoundMgr_Stop(SE_AMBIENCE_KP);
@@ -945,15 +946,15 @@ inline void clMapEffectKP::Update() {
     }
     if (skydome) {
         skydomeYaw += 0.00087266444f;
-        if (skydomeYaw >= 6.283184f) {
-            skydomeYaw -= 6.283184f;
+        if (skydomeYaw >= DEG_TO_RAD(360.0f)) {
+            skydomeYaw -= DEG_TO_RAD(360.0f);
         }
         HSD_JObjSetRotationY(skydome, skydomeYaw);
     }
     if (skycloud) {
         skycloudYaw += 0.0005817763f;
-        if (skycloudYaw >= 6.283184f) {
-            skycloudYaw -= 6.283184f;
+        if (skycloudYaw >= DEG_TO_RAD(360.0f)) {
+            skycloudYaw -= DEG_TO_RAD(360.0f);
         }
         HSD_JObjSetRotationY(skycloud, skycloudYaw);
     }
@@ -962,9 +963,9 @@ inline void clMapEffectKP::Update() {
 
         GetCourseScene3D()->GetEyePosition(&pos);
         if (zone->Contains(&pos)) {
-            zoneFog += 0.016666668f;
+            zoneFog += 1.0f / 60.0f;
         } else {
-            zoneFog -= 0.016666668f;
+            zoneFog -= 1.0f / 60.0f;
         }
         zoneFog = zoneFog < 0.0f ? 0.0f : (zoneFog > 1.0f ? 1.0f : zoneFog);
         if (zoneFog > 0.0f) {
@@ -978,11 +979,11 @@ inline void clMapEffectKP::Update() {
             unsigned char vol = 127.0f * zoneFog;
 
             if (!zoneSe) {
-                zoneSe = SoundMgr_PlaySE(0x33);
+                zoneSe = SoundMgr_PlaySE(SE_KP_FOG);
             }
-            SoundMgr_SetVolume(0x33, vol);
+            SoundMgr_SetVolume(SE_KP_FOG, vol);
         } else if (zoneSe) {
-            SoundMgr_Stop(0x33);
+            SoundMgr_Stop(SE_KP_FOG);
             zoneSe = 0;
         }
     }
@@ -1091,7 +1092,7 @@ inline clMapEffectDN::~clMapEffectDN() {
         delete parts;
     }
     if (done == 1) {
-        done = SoundMgr_Stop(0x42);
+        done = SoundMgr_Stop(SE_AMBIENCE_DN);
     }
     if (SoundMgr_IsActive(0x3C) == 1) {
         SoundMgr_Stop(0x3C);
@@ -1104,12 +1105,12 @@ inline void clMapEffectDN::Update() {
     }
     if (!IsRaceStarted()) {
         if (!done) {
-            SoundMgr_PlaySE(0x42);
-            SoundMgr_SetVolumeScale(0x42, 0.73f);
+            SoundMgr_PlaySE(SE_AMBIENCE_DN);
+            SoundMgr_SetVolumeScale(SE_AMBIENCE_DN, 0.73f);
             done = 1;
         }
     } else if (done == 1) {
-        SoundMgr_FadeOut(0x42, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_DN, 1);
         done = 0;
     }
 }
@@ -1139,8 +1140,8 @@ inline clMapEffectWCC::~clMapEffectWCC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(0x2F)) {
-        SoundMgr_Stop(0x2F);
+    if (SoundMgr_IsActive(SE_AMBIENCE_WC_START)) {
+        SoundMgr_Stop(SE_AMBIENCE_WC_START);
     }
 }
 
@@ -1150,11 +1151,11 @@ inline void clMapEffectWCC::Update() {
     }
     if (!IsRaceStarted()) {
         if (!done) {
-            done = SoundMgr_PlaySE(0x2F);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_WC_START);
         }
     } else if (done == 1) {
         done = 0;
-        SoundMgr_FadeOut(0x2F, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_WC_START, 1);
     }
 }
 
@@ -1185,19 +1186,19 @@ inline void clMapEffectKPC::Update() {
 inline void clMapEffectKPC::Draw(int mask) {}
 
 inline clMapEffectPCC::~clMapEffectPCC() {
-    if (SoundMgr_IsActive(0x32)) {
-        SoundMgr_Stop(0x32);
+    if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
+        SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
     }
 }
 
 inline void clMapEffectPCC::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
-            done = SoundMgr_PlaySE(0x32);
+            done = SoundMgr_PlaySE(SE_AMBIENCE_PC_ZONE);
         }
     } else if (done == 1) {
         done = 0;
-        SoundMgr_FadeOut(0x32, 1);
+        SoundMgr_FadeOut(SE_AMBIENCE_PC_ZONE, 1);
     }
 }
 

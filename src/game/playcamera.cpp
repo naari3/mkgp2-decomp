@@ -8,6 +8,7 @@
  * expanded, so its body follows this file's functions.
  */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/types/clPlayCamera.h"
 #include "game/types/math_fns.h"
 #include "game/types/Matrix44.h"
@@ -182,7 +183,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
 clPlayCamera::~clPlayCamera() {}
 
 void clPlayCamera::RotateByYaw(float yaw) {
-    view.m->RotateY(0.017453292519943295 * yaw);
+    view.m->RotateY(DEG_TO_RAD_D(yaw));
 }
 
 void clPlayCamera::BeginBoostScale() {
@@ -190,7 +191,7 @@ void clPlayCamera::BeginBoostScale() {
         return;
     }
     fade = 1.0f;
-    fadeStep = 0.033333335f;
+    fadeStep = 1.0f / 30.0f;
     fadeMode = 2;
 }
 
@@ -199,7 +200,7 @@ void clPlayCamera::BeginFadeCleanup() {
         return;
     }
     fade = 1.0f;
-    fadeStep = 0.016666668f;
+    fadeStep = 1.0f / 60.0f;
     fadeMode = 1;
 }
 
@@ -240,10 +241,10 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (lineCam != 0) {
-        y = 0.8333333f * g_playCamCharaTable[character][typeRow][0] + heightOffset;
-        x = 0.8333333f * g_playCamCharaTable[character][typeRow][1];
-        lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2];
-        float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
+        y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
+        x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
+        lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
+        float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
         src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec sh = shake.GetOffset();
@@ -348,7 +349,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 
     if (lineCam != 0) {
         if (introFade > 0.0f) {
-            introFade -= 0.0027777778f;
+            introFade -= 1.0f / 360.0f;
             if (introFade < 0.0f) {
                 introFade = 0.0f;
             }
@@ -397,10 +398,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             if (groundBump > 0.0f) {
                 groundBump *= 0.8f;
             }
-            float x = 0.8333333f * g_playCamCharaTable[character][typeRow][0];
-            float y = 0.8333333f * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2] + 0.8333333f * (15.0f * saturation);
-            float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
+            float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+            float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
             hi = FadedDistance(lo, hi);
             {
                 Matrix44 m;
@@ -451,7 +452,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 m2.Set(src->orientation);
-                m2.RotateY(0.017453292519943295 * 180.0f);
+                m2.RotateY(DEG_TO_RAD_D(180.0f));
                 m2.v[13] += 8.0f;
                 float dx = m2.v[12] - mtx.v[12];
                 float dz = m2.v[14] - mtx.v[14];
@@ -473,10 +474,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                     out[1][0] += sh.y;
                     out[2][0] += sh.z;
                 }
-                x = 0.8333333f * g_playCamCharaTable[character][typeRow][0];
-                y = 0.8333333f * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-                lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2] + 0.8333333f * (15.0f * saturation);
-                float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
+                x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+                y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+                lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+                float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
                 hi = FadedDistance(lo, hi);
                 lineCam->LinePath_Step(out[0], x, y, hi);
                 PSMTXInverse(out, out);
@@ -508,12 +509,12 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
             fade = 0.0f;
         }
         if (fadeMode == 1) {
-            v = 1.0f - sinf(0.017453292519943295 * PlayCam_FadeAngle(fade));
+            v = 1.0f - sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
                 fadeMode = 0;
             }
         } else {
-            v = sinf(0.017453292519943295 * PlayCam_FadeAngle(fade));
+            v = sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
         }
         hi = lo * v + hi * (1.0f - v);
     }
@@ -536,7 +537,7 @@ float PlayCam_Zoom(float sat) {
 }
 
 void Mtx44S_RotY180(Matrix44 *m) {
-    m->RotateY(0.017453292519943295 * 180.0f);
+    m->RotateY(DEG_TO_RAD_D(180.0f));
 }
 
 float PlayCam_YawFlipped(float yaw) {
@@ -590,7 +591,7 @@ void clPlayCamera::LerpView(const float *target, float t)
 }
 
 float PlayCam_Radians(float degrees) {
-    return 0.017453292519943295 * degrees;
+    return DEG_TO_RAD_D(degrees);
 }
 
 void PlayCamSpin::Start() {

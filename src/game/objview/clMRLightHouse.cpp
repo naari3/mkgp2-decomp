@@ -1,6 +1,7 @@
 /* clMRLightHouse (0x80187754..0x8018791C): the lighthouse beam of the Mario
  * Highway course (MRA_lighthouse_C.dat), at a fixed place, turning once
  * every 1000 frames. */
+#include "game/DegToRad.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/Debug.h"
@@ -25,8 +26,8 @@ clMRLightHouse::~clMRLightHouse() {
 void clMRLightHouse::Update() {
     if (model) {
         rot += 0.006283186f;
-        if (rot >= 6.2831855f) {
-            rot -= 6.2831855f;
+        if (rot >= MTXDegToRad(360.0f)) {
+            rot -= MTXDegToRad(360.0f);
         }
         model->SetJObjRotationY(rot);
     }

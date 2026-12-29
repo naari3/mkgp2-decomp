@@ -4,16 +4,16 @@
  * through clCarObject (scaled by StrPcbDevice's intensity), or reshapes the
  * steering input the kart reads (delay, scale, split, lock).
  *
- * clEffectSteering owns one action per effect type through std::auto_ptr<T>; each
- * action takes the steering wheel over in its own way while it is `input`.
+ * clEffectSteering owns one action per effect type through std::auto_ptr<T>;
+ * each action takes the steering wheel over in its own way while it is
+ * `input`.
  *
  * The actions are written wholly in their classes. That is why their
  * functions stand where they do in the image: each is generated behind the
  * first function that needs it (Reset behind the Init* that calls it, the
  * destructors behind the owner's), the rest with the tables behind the
  * owner's constructor. Built with -sym on, the holders' destructors sit in
- * <memory>'s .text after this file's functions.
- */
+ * <memory>'s .text after this file's functions. */
 #include "game/Clamp.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"

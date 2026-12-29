@@ -14,6 +14,7 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/MtxTranslationInline.h"
@@ -22,6 +23,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/pmf.h"
 
 #include "game/types/size_t.h"
@@ -144,14 +146,14 @@ float g_dnBressRangeDistSq[2] = {
 float g_dnBressAngleA0 = 45.0f;
 float g_dnBressAngleA1 = 60.0f;
 float g_dnBressAngleARad[2] = {
-    -(0.017453289f * g_dnBressAngleA0),
-    -(0.017453289f * g_dnBressAngleA1)
+    -(DEG_TO_RAD(g_dnBressAngleA0)),
+    -(DEG_TO_RAD(g_dnBressAngleA1))
 };
 float g_dnBressAngleB0 = 15.0f;
 float g_dnBressAngleB1 = 135.0f;
 float g_dnBressAngleBRad[2] = {
-    -(0.017453289f * g_dnBressAngleB0),
-    -(0.017453289f * g_dnBressAngleB1)
+    -(DEG_TO_RAD(g_dnBressAngleB0)),
+    -(DEG_TO_RAD(g_dnBressAngleB1))
 };
 float g_dnBressBreathDirX = 0.0f;
 float g_dnBressBreathDirY = 0.0f;
@@ -218,7 +220,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     if (fx) {
         fx->HideJObj(fx->GetRootJObj(), 4);
         JObjTree_SetMObjBufferPreset(fx->GetRootJObj(), 1);
-        HSD_JObjSetFlags(fx->GetRootJObj(), 0x200);
+        HSD_JObjSetFlags(fx->GetRootJObj(), JOBJ_BILLBOARD);
     }
     for (int i = 0; i < 20; i++) {
         breath[i].active = 0;
@@ -342,7 +344,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
     *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
-    float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
+    float a = DEG_TO_RAD(180.0f) * g_randTable48[randIdx] - DEG_TO_RAD(90.0f);
     freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
     freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
     freeSlot->dvy = -0.015f;
@@ -550,9 +552,9 @@ void clDNBress::Update() {
             HSD_JObjSetupMatrix(jobj);
             Mtx_GetTranslation(&pos, jobj->mtx);
             if (g_gameMode != GAMEMODE_VS) {
-                SoundMgr_PlaySE(0x3D);
-                SoundMgr_SetPos(0x3D, &pos);
-                SoundMgr_SetVolumeScale(0x3D, 0.9f);
+                SoundMgr_PlaySE(SE_DINO_WINDUP);
+                SoundMgr_SetPos(SE_DINO_WINDUP, &pos);
+                SoundMgr_SetVolumeScale(SE_DINO_WINDUP, 0.9f);
             }
         } else if (timer >= g_dnBressPhaseFrames[0][type]) {
             state = STATE_BREATHE;
@@ -608,7 +610,7 @@ void clDNBress::Draw() {
     if (fx == 0) {
         return;
     }
-    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 20; i++) {
         if (breath[i].active) {
             PSMTXScale(m, breath[i].scale, breath[i].scale, breath[i].scale);

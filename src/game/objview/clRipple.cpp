@@ -10,6 +10,7 @@
  * 0x806D9488..0x806D94C0; the compiler emits the class names, RTTI, base list
  * and vtable.
  */
+#include <dolphin/gx/GXEnum.h>
 #include "game/miyazakishare/DListUtil.h"
 #include "game/GameIds.h"
 #include "game/types/clMapEffectParts.h"
@@ -88,13 +89,13 @@ struct MorphNode {
             memcpy(copy[i], original[i], bytes);
             indices[i] = (unsigned short *)HSD_MemAlloc(count * sizeof(unsigned short));
             if (!indices[i]) goto fail;
-            if (!DList_GetIndices(handles[i], 9, indices[i], count)) goto fail;
+            if (!DList_GetIndices(handles[i], GX_VA_POS, indices[i], count)) goto fail;
             output[i] = (Vec *)HSD_MemAlloc(count * sizeof(Vec));
             if (!output[i]) goto fail;
-            if (!DList_GetIndices(handles[i], 9, indices[i], count)) goto fail;
+            if (!DList_GetIndices(handles[i], GX_VA_POS, indices[i], count)) goto fail;
         }
-        if (!DList_SetSequentialIndices(handles[0], 9)) goto fail;
-        if (!DList_SetSequentialIndices(handles[1], 9)) goto fail;
+        if (!DList_SetSequentialIndices(handles[0], GX_VA_POS)) goto fail;
+        if (!DList_SetSequentialIndices(handles[1], GX_VA_POS)) goto fail;
         for (int i = 0; i < 2; i++) {
             handles[i]->verts = copy[i];
             copy[i][sizes[i]].array = (float *)output[i];
@@ -112,7 +113,7 @@ struct MorphNode {
         for (int i = 0; i < 2; i++) {
             if (obj[i] != 0) {
                 HSD_PObj *t = obj[i] ? obj[i]->pobj : 0;
-                DList_SetIndices(t, 9, indices[i], count);
+                DList_SetIndices(t, GX_VA_POS, indices[i], count);
                 t->verts = original[i];
             }
             if (copy[i] != 0) HSD_Free(copy[i]);
@@ -188,7 +189,7 @@ inline void MorphNode::Sides(float angles[2]) {
             alpha = 2.0f * blend;
         } else {
             float t = (angles[side] - 90.0f) / 180.0f;
-            blend = 1.0f - 0.20000000298023224f * (1.0f - blend);
+            blend = 1.0f - 0.2f * (1.0f - blend);
             alpha = 1.0f - 1.5f * t;
         }
         blend = Clamp(blend);
@@ -286,7 +287,7 @@ clRipple::~clRipple() {
  * stays near the second copy and fades out while it falls (Sides). */
 void clRipple::Update() {
     if (model) {
-        phase += 0.6666666865348816f;
+        phase += 2.0f / 3.0f;
         if (phase >= 360.0f) {
             phase -= 360.0f;
         }

@@ -1,5 +1,6 @@
 /* 0x80111124..0x80111D8C: the princess bird (ITEM_PRINCESS_BIRD,
  * it_m_01_princess_bird.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -112,7 +113,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(2.0f, -0.6108651f, 1.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(-35.0f), 1.0f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -217,8 +218,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* Bounces off the kart it struck (the hit lands when the rebound ends) or
- * starts away at once, then sheds six feathers with sound 0xAE, rises, and
- * fades out after 60 frames. */
+ * starts away at once, then sheds six feathers with SE_PRINCESS_BIRD, rises,
+ * and fades out after 60 frames. */
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
@@ -278,7 +279,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwnerAnimFirst(self, &sub->u14.tether, &sub->u18.tetherScale, 1, 0.26179934f, 0.26179934f);
+    Item_ReturnToOwnerAnimFirst(self, &sub->u14.tether, &sub->u18.tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -292,7 +293,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(2.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }

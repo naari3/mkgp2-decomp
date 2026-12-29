@@ -1,6 +1,13 @@
 #ifndef GAME_VOICEIDS_H
 #define GAME_VOICEIDS_H
 
+/* Priorities of VoiceQueue_Push that are no rank among the lines (1 and up, a
+ * smaller number wins). */
+enum VoicePriority {
+    VOICE_PRIORITY_GOAL = -2,    /* passes even a queue muted for the goal */
+    VOICE_PRIORITY_ANY_TIME = -1 /* always passes VoiceQueue_CanPush */
+};
+
 /* Race announcer voice ids: the index into g_voiceClipTable
  * (voice/RaceVoice.cpp), named after the stream file of that row
  * (live_A01.dsp is VOICE_LIVE_A01). VoiceQueue_Push and the per-character

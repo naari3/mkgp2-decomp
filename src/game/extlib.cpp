@@ -71,8 +71,8 @@ GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, un
     this->jobj = jobj;
     this->dobj = dobj;
     this->renderMode = renderMode;
-    this->bound = 0;
-    this->viewMtx = 0;
+    bound = 0;
+    viewMtx = 0;
     if (bind == 1) {
         Bind();
     }
@@ -89,7 +89,7 @@ GXChannel::~GXChannel() {
  * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
  * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
  * setupArrayDesc/setupVtxDesc loops without the "previous list" cache) and
- * applies its cull mode.  Returns 0 when the channel is already bound.
+ * applies its cull mode. Returns 0 when the channel is already bound.
  */
 int GXChannel::Bind() {
     if (bound == 1) {
@@ -165,7 +165,7 @@ int GXChannel::Unbind() {
         HSD_MObjSetCurrent(0);
         HSD_DObjSetCurrent(0);
         HSD_ClearVtxDesc();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         bound = 0;
     }
     return 1;
@@ -302,7 +302,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
                 GXSetTevColor(kTevColorRegs[i - 4], reg[i]);
             }
         }
-        HSD_StateInvalidate(0x10);
+        HSD_StateInvalidate(HSD_STATE_TEV_REGISTER);
         GXPixModeSync();
     }
 }

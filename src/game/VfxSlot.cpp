@@ -63,7 +63,10 @@ void VfxSlot::StartVisible() {
     draw = VfxSlot_RegisterDraw;
 }
 
-/* Same guarded operation as VfxSlot::SetAnimFrame. */
+/* One frame of the animation (nothing while unbound). A mode 0 model
+ * animates itself; mode 1 counts animFrame up by speed to the table row's
+ * last frame, then wraps or stops, and poses the model at it. With update 0
+ * or while hidden the model is left as it is. */
 void VfxSlot::TickAnim(int update) {
     if (slot != 0) {
         switch (g_effectModelTable[(unsigned char)resource].mode) {
@@ -118,18 +121,18 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
     int flags;
 
-    if (self->slot == 0 || !self->visible || ((flags = self->flags) & 2)) {
+    if (self->slot == 0 || !self->visible || ((flags = self->flags) & SPRITE_HIDDEN)) {
         return;
     }
     if (self->alpha <= 0.0f) {
         return;
     }
-    if (!(flags & 8)) {
+    if (!(flags & SPRITE_FIXED_POS)) {
         self->slot->GetPosition(&pos.x);
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
-    if (!(self->flags & 1)) {
+    if (!(self->flags & SPRITE_ALWAYS_VISIBLE)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render,
                                                                         self, pos.x, pos.y, pos.z, 0.0f);
     } else {
@@ -146,6 +149,7 @@ void VfxSlot::Release() {
     }
 }
 
+/* Restarts the animation at `frame` (nothing while unbound). */
 void VfxSlot::SetAnimFrame(float frame) {
     if (slot != 0) {
         state = SPRITE_ANIM_PLAYING;
@@ -153,7 +157,7 @@ void VfxSlot::SetAnimFrame(float frame) {
     }
 }
 
-/* VfxSlot animation speed/frame setters; no-ops while the slot is unbound. */
+/* The animation speed (nothing while unbound). */
 void VfxSlot::SetAnimSpeed(float speed) {
     if (slot != 0) {
         this->speed = speed;
@@ -218,6 +222,8 @@ void VfxSlot::SetMatrixSourceEnabled(signed char enable) {
     }
 }
 
+/* The UV scroll per frame. The binary calls SpriteSlot's setter here: both
+ * slot types keep the scroll at 0x2C. */
 void VfxSlot::SetUVScroll(float dx, float dy) {
     ((SpriteSlot *)this)->SetTranslateDxDy(dx, dy);
 }

@@ -884,7 +884,7 @@ g_challengeMapMHFile
 g_challengeDemoMHPlayerJoint
 g_challengeMapPLFile
 g_challengeDemoPLPlayerJoint
-g_challengeMapFile
+g_challengeMapRLFile
 g_challengeDemoRLPlayerJoint
 g_roboMarioBFile
 g_roboMarioWFile

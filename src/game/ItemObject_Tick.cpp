@@ -1,6 +1,7 @@
 /* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
  * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
  * and others. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
@@ -66,7 +67,7 @@ static const PulseTable s_pulseTable = { {
 } };
 static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
 static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
-static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
+static const Vec s_congaHeldRotations = { 0.0f, DEG_TO_RAD(150.0f), 0.0f };
 
 /* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
 HammerPose g_hammerPoses[13][2] = {
@@ -228,7 +229,7 @@ void Item_Tick_Hammer(ItemObject *self) {
         break;
     }
 
-    if (self->CheckCollision() == 1) {
+    if (self->CheckCollision() == ITEMCOLL_HIT) {
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
@@ -265,7 +266,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             }
             w->trail = 0;
             if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(0x91, w->seCh);
+                SoundMgr_StopSE_OrSpecial(SE_ELECTRIC_LOOP, w->seCh);
                 w->seCh = -1;
             }
         }
@@ -288,7 +289,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             w->grow += 0.05f;
         }
     } else {
-        w->grow += 0.045454547f;
+        w->grow += 1.0f / 22.0f;
     }
     if (1.0f < w->grow) {
         w->grow = 1.0f;
@@ -299,16 +300,16 @@ void Item_Tick_Hammer(ItemObject *self) {
     self->scale =
         g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
-        self->scale *= (1.0f + sinf(3.141592f * w->grow));
+        self->scale *= (1.0f + sinf(DEG_TO_RAD(180.0f) * w->grow));
     }
     Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
-              sinf(3.141592f * w->grow));
+              sinf(DEG_TO_RAD(180.0f) * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(3.141592f * w->grow));
+        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(DEG_TO_RAD(180.0f) * w->grow));
     }
-    rot.x = 0.017453289f * g_hammerPoses[self->variant][0].rot.x;
-    rot.y = 0.017453289f * g_hammerPoses[self->variant][0].rot.y;
-    rot.z = 0.017453289f * g_hammerPoses[self->variant][0].rot.z;
+    rot.x = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.x);
+    rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
+    rot.z = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.z);
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
@@ -323,12 +324,12 @@ void Item_Tick_Hammer(ItemObject *self) {
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {
-                w->seCh = SoundMgr_FindFreeSEChannel(0x91);
+                w->seCh = SoundMgr_FindFreeSEChannel(SE_ELECTRIC_LOOP);
                 if (w->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional(0x91, self->position, w->seCh);
+                    SoundMgr_PlaySE_Positional(SE_ELECTRIC_LOOP, self->position, w->seCh);
                 }
             } else {
-                SoundMgr_PlaySE_WithChannel(0x91, self->position, w->seCh);
+                SoundMgr_PlaySE_WithChannel(SE_ELECTRIC_LOOP, self->position, w->seCh);
             }
         }
     }
@@ -415,7 +416,7 @@ void Item_Tick_Food(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_M_04_PRINCESS_DRINK);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         switch (self->kind) {
@@ -465,14 +466,14 @@ void Item_Tick_Food(ItemObject *self) {
     if (g_handheldItemPoses[self->variant].onKart) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
-        rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
-        rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
-        rot.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        rot.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
+        rot.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
+        rot.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
         self->sprite.BuildJoint12EulerTransform(w->driver, ofs, rot, self->scale);
     } else {
-        rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
-        rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
-        rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        rot2.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
+        rot2.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
+        rot2.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
         self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
@@ -567,7 +568,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_F_07_HEAVY_KINOKO);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
@@ -594,7 +595,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             w->child = ItemObject_AllocFromPool(Item_Tick_Null);
             if (w->child != 0) {
                 w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
-                w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
+                w->child->sprite.SetTranslateDxDy(0.0f, -(1.0f / 120.0f));
                 w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
                 w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
                 w->child->sprite.SetMatrixSourceEnabled(1);
@@ -617,9 +618,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        Item_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
     } else {
-        Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         PulseTable tbl = s_pulseTable;
@@ -702,7 +703,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
                 w->child->sprite.alpha = 0.0f;
             }
             Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &w->child->position);
-            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+            Vec3_SetLength(&d, &d, 0.1f);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);
             Mtx_TransposeFromMtx44(w->child->sprite.matrix, tm);
@@ -712,7 +713,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         }
         break;
     case ITEM_TOUMEI_KINOKO:
-        w->phase = Angle_Wrap(0.034906577f + w->phase);
+        w->phase = Angle_Wrap(DEG_TO_RAD(2.0f) + w->phase);
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
@@ -771,7 +772,7 @@ void Item_Tick_KartGear(ItemObject *self) {
             self->sprite.InitBillboard(ITEMMODEL_IT_G_01_REFLECT_SHIELD);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.spin = 0.0f;
@@ -808,11 +809,11 @@ void Item_Tick_KartGear(ItemObject *self) {
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    rot.x = 0.017453289f * g_kartGearPoses[self->variant].rot.x;
-    rot.y = 0.017453289f * g_kartGearPoses[self->variant].rot.y;
-    rot.z = 0.017453289f * g_kartGearPoses[self->variant].rot.z;
+    rot.x = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.x);
+    rot.y = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.y);
+    rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
     if (self->kind == ITEM_REIKONKA) {
-        w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
+        w->u14.spin = Angle_Wrap(DEG_TO_RAD(5.0f) + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, 0,
@@ -916,7 +917,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_E_04_USO_ALARM);
             break;
         }
-        self->sprite.flags = 4;
+        self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.alpha = 0.0f;
         sub->applyTransform = 1;
         sub->u14.angle = 0.0f;
@@ -950,12 +951,12 @@ void Item_Tick_Powerup(ItemObject *self) {
             self->sprite.alpha = 1.0f;
         }
         Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
-        rot.x = 0.017453289f * g_powerupPoses[self->variant].rot.x;
-        rot.y = 0.017453289f * g_powerupPoses[self->variant].rot.y;
-        rot.z = 0.017453289f * g_powerupPoses[self->variant].rot.z;
+        rot.x = DEG_TO_RAD(g_powerupPoses[self->variant].rot.x);
+        rot.y = DEG_TO_RAD(g_powerupPoses[self->variant].rot.y);
+        rot.z = DEG_TO_RAD(g_powerupPoses[self->variant].rot.z);
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
-            sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
+            sub->u14.angle = Angle_Wrap(DEG_TO_RAD(5.0f) + sub->u14.angle);
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
@@ -1100,7 +1101,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         work->u14.speed = 0.0f;
     }
     work->offset.y += work->u14.speed;
-    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
 
     if (work->driver != 0) {
         Mtx_TransposeToMtx44(m, work->driver->GetKartRootMtx());
@@ -1123,7 +1124,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 }
 
-/* With sound 0xAB, spins up off the kart (rising more slowly each frame),
+/* With the coin sound, spins up off the kart (rising more slowly each frame),
  * then fades out; kept at its offset from the kart. */
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
@@ -1131,7 +1132,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 2.0f;
-        SoundMgr_PlaySE_Positional(0xAB, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_COIN, self->position, 0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -1144,7 +1145,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
         }
     }
     sub->offset.y += sub->u14.angle;
-    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
@@ -1173,13 +1174,13 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         sub->timers[0] = 0;
         self->step++;
     case FAIRY_SPIRAL_OUT:
-        if (6.283184f < sub->u14.angle) {
-            sub->u14.angle -= 6.283184f;
+        if (DEG_TO_RAD(360.0f) < sub->u14.angle) {
+            sub->u14.angle -= DEG_TO_RAD(360.0f);
             self->step++;
         }
         break;
     case FAIRY_SPIRAL_IN:
-        if (6.283184f < sub->u14.angle) {
+        if (DEG_TO_RAD(360.0f) < sub->u14.angle) {
             self->step++;
         }
         break;
@@ -1203,14 +1204,14 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         Vec *p = &sub->offset;
         Vec3_ScaleXZ(p, p, h);
     }
-    Vec2_RotateY(&sub->offset, &sub->offset, 0.17453289f);
-    sub->u14.angle += 0.17453289f;
+    Vec2_RotateY(&sub->offset, &sub->offset, DEG_TO_RAD(10.0f));
+    sub->u14.angle += DEG_TO_RAD(10.0f);
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / DEG_TO_RAD(180.0f));
         } else {
-            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / 3.141592f);
+            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->u14.angle)) / DEG_TO_RAD(180.0f));
         }
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
@@ -1219,7 +1220,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
-            Angle_Wrap(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
+            Angle_Wrap(DEG_TO_RAD(90.0f) + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), DEG_TO_RAD(90.0f));
     }
     if (sub->timers[0] == 0) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
@@ -1252,12 +1253,12 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     case MSHIELD_GHOSTS_OUT: /* Children have been spawned; continue the orbit below. */
         break;
     case ITEM_STEP_SETUP:
-        w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
+        w->u14.angle = DEG_TO_RAD(360.0f) - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
         SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position, 0);
         self->step++;
     case MSHIELD_HALF_TURN:
-        if (w->u14.angle < 3.141592f) {
+        if (w->u14.angle < DEG_TO_RAD(180.0f)) {
             for (int i = 0; i < 3; i++) {
                 ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
@@ -1270,20 +1271,20 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         break;
     }
 
-    Vec2_RotateY(&w->offset, &w->offset, 0.20943946f);
-    w->u14.angle -= 0.20943946f;
+    Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(12.0f));
+    w->u14.angle -= DEG_TO_RAD(12.0f);
     if (w->u14.angle < 0.0f) {
         self->sprite.animated = 0;
         Item_SetState(self, ITEM_STATE_DONE);
         return;
     }
-    self->sprite.alpha = w->u14.angle / 3.141592f;
+    self->sprite.alpha = w->u14.angle / DEG_TO_RAD(180.0f);
     if (self->sprite.alpha < 0.0f) {
         self->sprite.alpha = 0.0f;
     }
     {
-        float span = w->angleStart - 3.141592f;
-        t = (span - (w->u14.angle - 3.141592f)) / span;
+        float span = w->angleStart - DEG_TO_RAD(180.0f);
+        t = (span - (w->u14.angle - DEG_TO_RAD(180.0f))) / span;
     }
     if (1.0f < t) {
         t = 1.0f;
@@ -1304,7 +1305,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     }
     if (w->driver != 0) {
         self->rotation.y =
-            Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
+            Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
     }
     Item_HideInFirstPerson(self, w->driver);
 }
@@ -1343,16 +1344,16 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         Vec3_Set(&w->offset, 0.0f, 3.0f, 5.0f);
         if (self->variant == 1) {
-            Vec2_RotateY(&w->offset, &w->offset, 2.0943947f);
+            Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(120.0f));
         }
         if (self->variant == 2) {
-            Vec2_RotateY(&w->offset, &w->offset, 4.1887894f);
+            Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(240.0f));
         }
         w->timers[0] = 600;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         self->scale = 2.0f * w->driver->GetItemSizeFactor();
-        Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
+        Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(5.0f));
         if (w->driver != 0) {
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Vec3_Scale(w->driver->GetItemSizeFactor(), &scaled, &w->offset);
@@ -1385,7 +1386,8 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Keep both terms when this general interpolation is inlined at a zero target. */
+/* Keep both terms when this general interpolation is inlined at a zero
+ * target. */
 static float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
@@ -1519,7 +1521,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 if (w->blast | (w->launch == ITEM_LAUNCH_RELEASE)) {
                     if (w->sePlaying == 0) {
-                        SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
+                        SoundMgr_PlaySE_Positional(SE_CONGA_LOOP, self->position, 0);
                         w->sePlaying = 1;
                     }
                     self->subStep = CONGA_FADE_OUT;
@@ -1532,7 +1534,7 @@ void Item_Tick_Conga(ItemObject *self) {
                         Item_SetStep(self, CONGA_BEAT);
                     } else {
                         if (w->sePlaying != 0) {
-                            SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                            SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                             w->sePlaying = 0;
                         }
                         self->sprite.animated = 0;
@@ -1568,7 +1570,7 @@ void Item_Tick_Conga(ItemObject *self) {
             case CONGA_FADE_OUT:
                 if (Item_FadeStep(self, 0.1f)) {
                     if (w->sePlaying != 0) {
-                        SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                        SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                         w->sePlaying = 0;
                     }
                     self->sprite.alpha = 0.0f;
@@ -1581,7 +1583,7 @@ void Item_Tick_Conga(ItemObject *self) {
             self->scale = 1.5f * w->driver->GetHeldItemScale();
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotY(3.141592f, m, m);
+            Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
             Matrix4_Multiply(root, m, root);
             Matrix4_Identity(m);
@@ -1594,7 +1596,7 @@ void Item_Tick_Conga(ItemObject *self) {
         if (w->launch == ITEM_LAUNCH_DISCARD) {
             w->launch = 0;
             if (w->sePlaying != 0) {
-                SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
                 w->sePlaying = 0;
             }
             self->sprite.animated = 0;

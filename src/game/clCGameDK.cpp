@@ -5,6 +5,7 @@
 #include "game/GameIds.h"
 #include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
+#include "game/SoundIds.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
@@ -214,10 +215,10 @@ inline int clCGameCoinBase::FindFreeShot() {
 inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
+        if (SoundMgr_IsActive(SE_COIN) == 1) {
+            SoundMgr_Stop(SE_COIN);
         }
-        SoundMgr_PlaySE(0xab);
+        SoundMgr_PlaySE(SE_COIN);
         int i = FindFreeShot();
         shots[i].active = 1;
         shots[i].timer = 0;
@@ -445,7 +446,7 @@ int clCGameDK::Update() {
     VfxSlotMgr_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 NokoNoko_StopAllAlive();
@@ -498,7 +499,7 @@ int clCGameDK::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, the kart, the Koopa Troopas, the coins, the items, the
@@ -532,5 +533,5 @@ void clCGameDK::Draw() {
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(0x7f);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }

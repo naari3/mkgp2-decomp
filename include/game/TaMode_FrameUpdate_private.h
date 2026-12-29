@@ -26,6 +26,7 @@
 #include "game/QuantizeInput.h"
 #include "game/TaDemoCamera.h"
 #include "game/types/mtx_fns.h"
+#include "game/TaModeInitPrivate.h"
 
 extern "C" {
 class clScreenEffect;

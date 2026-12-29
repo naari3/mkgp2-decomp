@@ -1,5 +1,6 @@
 /* 0x800B0454..0x800B0654: the laugh lines of the laughing bag
  * (ef_warai_line.dat, Item_WaraiBukuro). */
+#include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/DrawEffect.h"
@@ -30,7 +31,7 @@ void DrawEffect::WaraiLine_FollowItem(Vec pos, unsigned char visible, float scal
         slot.visible = visible;
         if (slot.visible) {
             int frames[3] = { 0, 1, 2 };
-            float angles[3] = { -0.5235987f, 0.0f, 0.0f };
+            float angles[3] = { DEG_TO_RAD(-30.0f), 0.0f, 0.0f };
             unsigned char shown[3] = { 1, 1, 0 };
 
             work.flags[0]++;

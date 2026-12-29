@@ -9,6 +9,7 @@
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero
  * tables are not referenced by any code that survives in this unit.
  */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
@@ -113,7 +114,7 @@ clCSPartsConquer::clCSPartsConquer() {
     SpriteGroup_CreateOrInit(&anims[1], &sResultSceneBottomId, 0, 320.0f, 384.0f);
     SpriteGroup_CreateOrInit(&anims[3], &sResultSceneTopFxId, 1, 320.0f, 85.0f);
     SpriteGroup_CreateOrInit(&anims[4], &sResultSceneBottomFxId, 1, 320.0f, 384.0f);
-    anims[0]->SetAnimParamCached(0x1529, s_cupAnim[slot]);
+    anims[0]->SetAnimParamCached(RES_CONQUER_YI, s_cupAnim[slot]);
     anims[3]->sprite->alpha = 0.0f;
     anims[4]->sprite->alpha = 0.0f;
     {
@@ -193,7 +194,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case STATE_SPIN:
-        trophy->SetRotationY(0.017453292f * (3.0f * t));
+        trophy->SetRotationY(MTXDegToRad((3.0f * t)));
         if (t >= 360.0f) {
             state = STATE_TO_SLOT;
             t = 0.0f;
@@ -245,7 +246,7 @@ void clCSPartsConquer::Update() {
         if (ClSound_IsActive(SE_FANFARE) == 1) {
             ClSound_FadeOut(SE_FANFARE, 1);
         }
-        SoundMgr_Play(0x23);
+        SoundMgr_Play(SE_CONQUER);
         bgmStarted = 1;
     }
     t += 1.0f;
@@ -263,7 +264,7 @@ void clCSPartsConquer::Draw() {
             anims[i]->sprite->Draw();
         }
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
+    TextRenderer::GetInstance()->Draw(&tm, 4);
 }
 
 void clCSPartsConquer::Stop() {

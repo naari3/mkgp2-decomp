@@ -1,6 +1,7 @@
 #ifndef GAME_CHOICEPANELINLINE_H
 #define GAME_CHOICEPANELINLINE_H
 
+#include "game/DegToRad.h"
 #include "game/UISeHelpers.h"
 
 /*
@@ -127,7 +128,7 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     UpdateCredits();
     frame->SetPos(320.0f, 250.0f);
     cursor->SetPos(320.0f, 250.0f);
-    cursor->rot = mode == 0 ? 0.0f : 3.141592f;
+    cursor->rot = mode == 0 ? 0.0f : DEG_TO_RAD(180.0f);
     prompt0->SetPos(193.0f, 450.0f);
     prompt0->SetLoop(1);
     prompt1->SetPos(346.0f, 454.0f);
@@ -223,7 +224,7 @@ inline void ChoicePanel::RefreshLayout() {
     sprites.at(1)->SetAnimParam(0x1565, 0x1566);
     sprites.at(1)->SetAnimParam(0x1cf5, 0x1cf6);
     sprites.at(1)->SetAnimParam(0x1563, 0x1564);
-    if (g_backupData.options.region == 2) {
+    if (g_backupData.options.region == REGION_ENG) {
         sprites.at(0)->SetAnimParam(0x1cfb, 0x1d01);
     }
     if (mode == 0) {
@@ -376,7 +377,7 @@ inline void ChoicePanel::Update(int step, bool confirm) {
         sprites.at(1)->SetupAnim(anim, 1, 0);
         sprites.at(0)->SetLoop(1);
         sprites.at(1)->SetLoop(1);
-        cursor->rot = mode == 0 ? 0.0f : 3.141592f;
+        cursor->rot = mode == 0 ? 0.0f : DEG_TO_RAD(180.0f);
         RefreshLayout();
         shownMode = mode;
     }
@@ -394,7 +395,7 @@ inline void ChoicePanel::Update(int step, bool confirm) {
 /* Draw the control once on a layer . */
 inline void ResCtrl::Draw(int layer) { DrawOnce(layer); }
 inline void ChoicePanel::Draw() {
-    void *mgr;
+    TextRenderer *mgr;
     if (showFrame) {
         ResCtrl r;
         r.mode = 2;
@@ -421,8 +422,8 @@ inline void ChoicePanel::Draw() {
         }
     }
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) (*it)->Draw();
-    mgr = TextRenderer_GetInstance();
-    for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) TextRenderer_Draw(mgr, *jt, 5);
+    mgr = TextRenderer::GetInstance();
+    for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) mgr->Draw(*jt, 5);
     cursor->Draw();
 }
 

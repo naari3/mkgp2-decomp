@@ -1,5 +1,6 @@
 /* 0x80117E08..0x80118858: the fake Mario coin (ITEM_NISE_MARIO_COIN,
  * it_u_03_coin.dat). */
+#include "game/DegToRad.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -26,10 +27,6 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 
-/* State tick of a floating item that bobs up and down on a sine wave, spins
- * slowly, and leaves the tracking state on a kart hit, a kart-held drop or
- * when its hit-registry lifetime expires. The hit call's last parameter is a
- * bool, so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
@@ -106,17 +103,17 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
-        sub->phase += 0.004166667f;
+        Item_BuildLocalTransformFromHandJoint(7.0f, DEG_TO_RAD(150.0f), 0.3f, self, 1);
+        sub->phase += 1.0f / 240.0f;
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
         }
-        self->rotation.y += 0.2f * sinf(0.017453289f * (360.0f * sub->phase));
-        if (self->rotation.y < 6.283184f) {
-            self->rotation.y += 6.283184f;
+        self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * sub->phase));
+        if (self->rotation.y < DEG_TO_RAD(360.0f)) {
+            self->rotation.y += DEG_TO_RAD(360.0f);
         }
-        if (6.283184f <= self->rotation.y) {
-            self->rotation.y -= 6.283184f;
+        if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
+            self->rotation.y -= DEG_TO_RAD(360.0f);
         }
         Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
         Matrix4_Identity(rotMtx);
@@ -142,13 +139,14 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
 }
 
 inline float BobItemWork::Bob() {
-    return 5.0f + 5.0f * sinf(0.017453289f * (720.0f * phase));
+    return 5.0f + 5.0f * sinf(DEG_TO_RAD(720.0f * phase));
 }
 
 /* The fake coin let go: slides on for 10 frames and stops, then hovers 8
  * over the ground, bobbing up to 10 higher every 120 frames and swaying
- * side to side every 240, for up to 900 frames. A kart that touches it is
- * hit (or blocked). */
+ * side to side every 240, until the item-hit registry drops it. A kart that
+ * touches it is hit (or blocked). The hit call's last parameter is a bool,
+ * so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
@@ -223,17 +221,17 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
     }
-    w->phase += 0.004166667f;
+    w->phase += 1.0f / 240.0f;
     if (1.0f <= w->phase) {
         w->phase = 0.0f;
     }
     self->position.y += w->Bob();
-    self->rotation.y += 0.2f * sinf(0.017453289f * (360.0f * w->phase));
-    if (self->rotation.y < 6.283184f) {
-        self->rotation.y += 6.283184f;
+    self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * w->phase));
+    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
+        self->rotation.y += DEG_TO_RAD(360.0f);
     }
-    if (6.283184f <= self->rotation.y) {
-        self->rotation.y -= 6.283184f;
+    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
+        self->rotation.y -= DEG_TO_RAD(360.0f);
     }
     if (self->RemoveHitEntry(w->timers[0], 0)) {
         Item_HitOffAndStop(self);
@@ -243,27 +241,27 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.8f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.8f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(0.8f);
-    float s = sinf(0.017453289f * (720.0f * sub->phase));
+    float s = sinf(DEG_TO_RAD(720.0f * sub->phase));
     self->position.y -= (5.0f * s + 5.0f);
-    sub->phase += 0.004166667f;
+    sub->phase += 1.0f / 240.0f;
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
-    s = sinf(0.017453289f * (720.0f * sub->phase));
+    s = sinf(DEG_TO_RAD(720.0f * sub->phase));
     self->position.y += (5.0f * s + 5.0f);
-    s = sinf(0.017453289f * (360.0f * sub->phase));
+    s = sinf(DEG_TO_RAD(360.0f * sub->phase));
     self->rotation.y += 0.2f * s;
-    if (self->rotation.y < 6.283184f) {
-        self->rotation.y += 6.283184f;
+    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
+        self->rotation.y += DEG_TO_RAD(360.0f);
     }
-    if (6.283184f <= self->rotation.y) {
-        self->rotation.y -= 6.283184f;
+    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
+        self->rotation.y -= DEG_TO_RAD(360.0f);
     }
     Item_FadeOut(self, 0.1f);
 }

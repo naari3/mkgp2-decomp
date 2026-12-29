@@ -181,7 +181,7 @@ void clCSPartsYNWindow::Update() {
     }
     switch (mode) {
     case YNWIN_OPENING: {
-        float k = 0.06666667f * modeTimer;
+        float k = (1.0f / 15.0f) * modeTimer;
         for (int i = 0; i < 2; i++) {
             slots[i].ox = 0.0f;
             slots[i].oy = 0.0f;
@@ -217,7 +217,7 @@ void clCSPartsYNWindow::Update() {
             if (i == cur && s->sel == 15.0f) {
                 float t = modeTimer;
                 if (t < 15.0f) {
-                    float k = 0.06666667f * t;
+                    float k = (1.0f / 15.0f) * t;
                     s->scx = 0.06f * k + 1.0f;
                     s->scy = 0.04f * k + 1.0f;
                 } else if (t < 20.0f) {
@@ -225,7 +225,7 @@ void clCSPartsYNWindow::Update() {
                     s->scx = 1.06f - 0.02f * r;
                     s->scy = 1.04f + 0.02f * r;
                 } else if (t < 35.0f) {
-                    float k = 0.06666667f * (t - 20.0f);
+                    float k = (1.0f / 15.0f) * (t - 20.0f);
                     s->scx = 1.04f - 0.08f * k;
                     s->scy = 1.06f - 0.12f * k;
                 } else if (t < 40.0f) {
@@ -308,7 +308,7 @@ void clCSPartsYNWindow::Update() {
                     s->scx = 0.8f - 0.05f * (0.2f * (modeTimer - 5.0f));
                     s->scy = s->scx;
                 } else if (t <= 25.0f) {
-                    float k = 0.06666667f * (t - 10.0f);
+                    float k = (1.0f / 15.0f) * (t - 10.0f);
                     s->ox = k * g_ynWindowBurstDirs[i].x;
                     s->oy = k * g_ynWindowBurstDirs[i].y;
                     s->scx = 1.75f * k + 0.75f;
@@ -331,7 +331,7 @@ void clCSPartsYNWindow::Update() {
             if (modeTimer <= 10.0f) {
                 s->alpha = 1.0f;
             } else if (modeTimer <= 25.0f) {
-                s->alpha = 0.06666667f * (25.0f - modeTimer);
+                s->alpha = (1.0f / 15.0f) * (25.0f - modeTimer);
             } else {
                 s->alpha = 0.0f;
             }
@@ -406,7 +406,7 @@ void clCSPartsYNWindow::Draw() {
         if (t >= 0.0f) {
             float sx, sy;
             if (t <= 15.0f) {
-                float k = 0.06666667f * t;
+                float k = (1.0f / 15.0f) * t;
                 sx = 0.15f * k + 2.5f;
                 sy = 0.1f * k + 2.5f;
             } else if (t <= 20.0f) {
@@ -414,7 +414,7 @@ void clCSPartsYNWindow::Draw() {
                 sx = 2.65f - 0.05f * r;
                 sy = 2.6f + 0.05f * r;
             } else if (t <= 35.0f) {
-                float k = 0.06666667f * (t - 20.0f);
+                float k = (1.0f / 15.0f) * (t - 20.0f);
                 sx = 2.6f - 0.2f * k;
                 sy = 2.65f - 0.3f * k;
             } else if (t <= 40.0f) {
@@ -432,7 +432,7 @@ void clCSPartsYNWindow::Draw() {
             } else if (t <= 35.0f) {
                 alpha = 1.0f;
             } else {
-                alpha = 0.06666667f * (50.0f - t);
+                alpha = (1.0f / 15.0f) * (50.0f - t);
             }
             Draw2D_SpriteScaledRGBA(obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx,
                                     s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, RES_SEL3_GLOW, 1);

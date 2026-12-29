@@ -3,6 +3,7 @@
  * ahead, they home on a kart and bounce off walls; a kart or item hit breaks
  * them into pieces (Item_ShellPile_Spawn); at the end of their time they fade
  * out, and one that drops off the course falls on while it fades. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -32,7 +33,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ShellPile.h"
 
-/* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x8032F598..0x8032F994. */
 
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
@@ -93,9 +94,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
     if (context->u00.matrixEnabled != 0) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
-        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
-        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
+        Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
         Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
@@ -104,13 +103,12 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_ShellPile_Spawn(item, context);
-    SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position, 0);
     Item_Finish(item);
 }
 
-/* In the hand until thrown or discarded; then it homes for up to 900
- * frames (counted in the item-hit registry) and reacts to karts, items,
- * walls and falls. */
+/* In the hand until thrown or discarded; then it homes and reacts to karts,
+ * items, walls and falls, until the item-hit registry drops it. */
 void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     Vec jointPosition;
     Vec wallNormal;
@@ -128,7 +126,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
             Item_HideInFirstPerson(item, context->driver);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -226,9 +224,9 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 }
                 Item_Stop(item);
                 float groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
-                item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, 0.087266445f);
+                item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, DEG_TO_RAD(5.0f));
                 float lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
-                item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, 0.087266445f);
+                item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, DEG_TO_RAD(5.0f));
             }
         } else {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
@@ -278,12 +276,12 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
     }
     item->EaseScale(3.0f);
     if (item->mode == ITEM_REACT_FELL) {
-        ApplyGravityAndTurn(item, 0.087266445f);
+        ApplyGravityAndTurn(item, DEG_TO_RAD(5.0f));
     }
 }
 
 /* Plain static helpers of Item_Tick_Block, inlined there: defined here,
  * in front of Item_Block_Active, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

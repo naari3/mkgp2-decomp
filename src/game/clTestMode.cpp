@@ -1101,7 +1101,8 @@ extern "C"{
 extern unsigned int AmJvs_GetBaseStatus(void);
 }
 
-/* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */
+/* clTestMode: the service menu (TEST button), RTTI "clTestMode :
+ * clJobRunner". */
 
 /* ==== functions, in reverse address order ====
  * The file is compiled with -inline deferred: the functions are emitted last
@@ -1136,30 +1137,30 @@ clTestMode::clTestMode(int pageId_)
     ClSound_StopAll();
     clStream_StopAll();
     Frame_SetClearColor(0, 0, 0, 0);
-    this->english = isEnglishVersion();
+    english = isEnglishVersion();
     DisplayContext_Ensure();
-    this->text = g_displayContext;
-    this->blink = 0;
-    this->ticks = 0;
-    this->cursor = 0;
-    this->sub = 0;
-    this->data = &g_backupData;
-    this->region = g_backupData.options.region;
-    this->state = -2;
-    this->ready = 0;
-    this->status = 1;
+    text = g_displayContext;
+    blink = 0;
+    ticks = 0;
+    cursor = 0;
+    sub = 0;
+    data = &g_backupData;
+    region = g_backupData.options.region;
+    state = -2;
+    ready = 0;
+    status = 1;
     if ((~AmJvs_GetBaseStatus() & 1) != 0) {
-        this->ready = 1;
+        ready = 1;
     }
     if (pageId_ == -1) {
-        this->pageCursor = 10;
-        this->next = 0;
-        this->openedByExtra = 0;
+        pageCursor = 10;
+        next = 0;
+        openedByExtra = 0;
         PreloadResource(RES_NAMCAM_GUIDE_MARIO);
     } else {
-        this->pageCursor = 1;
-        this->next = pageId_;
-        this->openedByExtra = 1;
+        pageCursor = 1;
+        next = pageId_;
+        openedByExtra = 1;
         UI_PageDispatcher(TESTPHASE_ENTER);
         Backup_PublishShadowCopy_Inline();
         teSingleton<clMenuInput>::DeleteInstance();
@@ -1177,7 +1178,7 @@ clTestMode::~clTestMode()
     SpriteSystem_End(0);
     SpriteSystem_EnsureInit();
     OperationClock_Commit();
-    if (this->openedByExtra == 0) {
+    if (openedByExtra == 0) {
         ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
     DisplayContext *ctx = g_displayContext;
@@ -1202,7 +1203,7 @@ int clTestMode::Update()
     if (blink > 0x32) {
         blink = 0;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clTestMode::Draw()
@@ -1227,7 +1228,7 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
             if (++pageCursor > 10) {
                 pageCursor = 0;
             }
-            if (region == 2 && pageCursor == 4) {
+            if (region == REGION_ENG && pageCursor == 4) {
                 pageCursor = 7;
             }
             if (rwAvailable == 0 && pageCursor == 4) {
@@ -1248,7 +1249,7 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        if (region == 2) {
+        if (region == REGION_ENG) {
             int selected = pageCursor;
             if (selected > 4) {
                 selected -= 3;
@@ -2409,7 +2410,8 @@ void clTestMode::LeaveCardTest(int line) {
     CardRW_TestTopMenu_Page(0, line);
 }
 
-/* Card test: runs the reader's cleaning with a cleaning card (g_cleaningTestSteps). */
+/* Card test: runs the reader's cleaning with a cleaning card
+ * (g_cleaningTestSteps). */
 int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2667,7 +2669,8 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Card test: reads a card and says whether it is a game card, a special card or no longer valid (g_cardCheckSteps). */
+/* Card test: reads a card and says whether it is a game card, a special card
+ * or no longer valid (g_cardCheckSteps). */
 int clTestMode::CardDataCheck_UI(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2785,7 +2788,8 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
     return 1;
 }
 
-/* Card test: reads a card, writes its data back and prints its face again (g_cardTransferSteps). */
+/* Card test: reads a card, writes its data back and prints its face again
+ * (g_cardTransferSteps). */
 int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3203,7 +3207,8 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Card test: reads a card, ejects it, and writes its data to a newly dispensed card (g_renewSteps). */
+/* Card test: reads a card, ejects it, and writes its data to a newly
+ * dispensed card (g_renewSteps). */
 int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3424,7 +3429,8 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Test mode: whether buying and renewing a card are free (freeCard.buy, freeCard.renew). */
+/* Test mode: whether buying and renewing a card are free (freeCard.buy,
+ * freeCard.renew). */
 int clTestMode::CardCostSetting_Page(int phase, int startCursor)
 {
     BackupData *cs;
@@ -3585,10 +3591,10 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST on NEXT goes to the card
- * page, on EXIT to the top menu; the other bookkeeping pages follow in turn
- * (card, Grand Prix, versus, time trial, staff ghost, character, then back
- * here). */
+/* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST
+ * on NEXT goes to the card page, on EXIT to the top menu; the other
+ * bookkeeping pages follow in turn (card, Grand Prix, versus, time trial,
+ * staff ghost, character, then back here). */
 int clTestMode::OperationTime_Page(int phase, int startCursor)
 {
     unsigned int play;
@@ -3673,7 +3679,7 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
         if (total == 0) {
             cardShare = outShare = ta100Share = ta150Share = vs50Share = vs100Share = vs150Share = gp50Share = gp100Share = gp150Share = 0.0f;
         }
-        if (region != 2) {
+        if (region != REGION_ENG) {
             TestPage_DrawItems(this, g_bookkeepingCardItems, cursor + 15);
             DrawText(text, 420, 48, 7, 1.0f, "%08d", this->data->stats.cardPlays);
             DrawText(text, 420, 72, 7, 1.0f, "%05.1f%%", 100.0f * cardShare);
@@ -3730,7 +3736,7 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
         if (total == 0) {
             ratio = 0.0f;
         }
-        if (region != 2) {
+        if (region != REGION_ENG) {
             TestPage_DrawItems(this, g_bookkeepingGpItems, cursor + 10);
             DrawText(text, 0x1A4, 0x60, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
             row = 6;
@@ -3750,7 +3756,8 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
 }
 extern "C" {
 
-/* Bookkeeping: versus plays and their share by course (see OperationTime_Page). */
+/* Bookkeeping: versus plays and their share by course (see
+ * OperationTime_Page). */
 int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) cursor = 0;
@@ -3809,8 +3816,8 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
             ratio17 = ratio18 = ratio19 = ratio20 = ratio21 = ratio22 = ratio23 = ratio24 = 0.0f;
             ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 0.0f;
         }
-        if (region != 2) {
-            if (region == 0)
+        if (region != REGION_ENG) {
+            if (region == REGION_JPN)
                 TestPage_DrawItems(this, g_bookkeepingVersusItemsJpn, cursor + 13);
             else
                 TestPage_DrawItems(this, g_bookkeepingVersusItemsEngA, cursor + 13);
@@ -3835,7 +3842,8 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
 }
 }
 
-/* Bookkeeping: time trial plays and their share by course (see OperationTime_Page). */
+/* Bookkeeping: time trial plays and their share by course (see
+ * OperationTime_Page). */
 int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
 {
     if (phase == TESTPHASE_ENTER) cursor = 0;
@@ -3894,8 +3902,8 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
             ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 0.0f;
         }
         int row;
-        if (region != 2) {
-            if (region == 0)
+        if (region != REGION_ENG) {
+            if (region == REGION_JPN)
                 TestPage_DrawItems(this, g_bookkeepingTaItemsJpn, cursor + 13);
             else
                 TestPage_DrawItems(this, g_bookkeepingTaItemsEngA, cursor + 13);
@@ -3946,7 +3954,7 @@ int clTestMode::Bookkeeping_StaffGhostPage(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         PlayStats *s = &data->stats;
-        if (region == 0) {
+        if (region == REGION_JPN) {
             DrawMenu(g_bookkeepingStaffGhostItems);
         } else {
             DrawMenu(g_bookkeepingStaffGhostItemsEng);
@@ -4005,7 +4013,7 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
         if (stats->nonCardPlays == 0) {
             noCardChar0 = noCardChar1 = noCardChar2 = noCardChar3 = noCardChar4 = noCardChar5 = noCardChar6 = noCardChar7 = noCardChar8 = noCardChar9 = noCardChar10 = noCardChar11 = noCardChar12 = 0.0f;
         }
-        if (region != 2) {
+        if (region != REGION_ENG) {
             PlayStats *s = &data->stats;
             float cardChar0 = (float)s->charMario.plays[0] / (float)s->cardBuys;
             float cardChar1 = (float)s->charLuigi.plays[0] / (float)s->cardBuys;
@@ -4023,7 +4031,7 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
             if (s->cardBuys == 0) {
                 cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
             }
-            if (region == 0)
+            if (region == REGION_JPN)
                 TestPage_DrawItems(this, g_bookkeepingCharaItemsJpn, cursor + 12);
             else
                 TestPage_DrawItems(this, g_bookkeepingCharaItemsEngA, cursor + 12);
@@ -4217,9 +4225,9 @@ int clTestMode::SystemInfo_UI(int phase, int startCursor)
             DrawText(text, 0xB6, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", year, month, day,
                 weekday, hour, minute, second);
             if (boot != 0) {
-                if (region == 0) {
+                if (region == REGION_JPN) {
                     DrawText(text, 0xB6, 0x60, 7, 1.0f, "MK2100-1-NA-MPR0-A36");
-                } else if (region == 1) {
+                } else if (region == REGION_ENG_A) {
                     DrawText(text, 0xB6, 0x60, 7, 1.0f, "MK2100-4-NA-MPR0-A36");
                 } else {
                     DrawText(text, 0xB6, 0x60, 7, 1.0f, "MK2100-3-NA-MPR0-A36");
@@ -4241,9 +4249,9 @@ int clTestMode::UI_PageDispatcher(int phase)
         GameTestTopMenu_Page(phase, -1);
         return 1;
     case TESTPAGE_GAME_OPTIONS:
-        if (region == 0) {
+        if (region == REGION_JPN) {
             GameSetting_Page(phase, -1);
-        } else if (region == 1) {
+        } else if (region == REGION_ENG_A) {
             GameSetting_Page_EngA(phase, -1);
         } else {
             GameSetting_Page_Eng(phase, -1);

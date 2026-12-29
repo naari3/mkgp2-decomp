@@ -57,6 +57,7 @@ typedef struct AcSockAddrIn {
 } AcSockAddrIn;
 
 enum { AC_AF_INET = 2 };
+enum { AC_SOCK_STREAM = 1 }; /* the socket type every caller asks for */
 
 #ifdef __cplusplus
 extern "C" {

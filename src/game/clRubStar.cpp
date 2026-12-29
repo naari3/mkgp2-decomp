@@ -157,7 +157,7 @@ void clRubStar::Update() {
         }
         text->color = 0xFFFFFF00 | (alpha & 0xFF);
         if (vis == 1) {
-            TextRenderer_Draw(TextRenderer_GetInstance(), text, 4);
+            TextRenderer::GetInstance()->Draw(text, 4);
         }
     }
 }

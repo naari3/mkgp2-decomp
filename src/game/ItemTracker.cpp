@@ -1,4 +1,7 @@
-/* Acquire, phase and release an item's slot in the race contact registry. */
+/* The item setters and getters other units call (launch, direction,
+ * position, owner, homing target, work bytes; each does nothing for a null
+ * item), and the item's slot in the race context: taken, opened or locked
+ * on a target, freed, and asked for its target kart. */
 #include "game/types/ItemObject.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -9,7 +12,7 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectAccess.h"
 
-/* Item kinds interpret this launch state as armed or pending release. */
+/* Sets the item's launch request (ITEM_LAUNCH_*), which its tick acts on. */
 void ItemObject_SetLaunch(ItemObject *item, int value) {
     if (item == 0) {
         return;

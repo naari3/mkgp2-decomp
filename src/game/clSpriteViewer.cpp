@@ -127,7 +127,7 @@ int clSpriteViewer::Update() {
     }
     SprSlot_ClearAll();
     sprite->AdvanceAnim(0.0165f);
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clSpriteViewer::Draw() {

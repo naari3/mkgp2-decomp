@@ -5,6 +5,7 @@
  * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
 #include "game/SoundIds.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
 #include "game/RaceSound.h"
@@ -47,29 +48,37 @@
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
 #include "game/unused_zero.h"
 static const int kCpuNameRes[30] = {
-    0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0xC52, 0xC53, 0xC54, 0xC59, 0xC5A,
-    0xC5B, 0xC5C, 0xC5E, 0xC61, 0xC62, 0xC4D, 0xC4E, 0xC4F, 0xC50, 0xC55,
-    0xC56, 0xC57, 0xC58, 0xC5D, 0xC5A, 0xC5B, 0xC60, 0xC5F, 0xC61, 0xC62
+    RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
+    RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
+    RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI, RES_CP_FACE_MAMETCH, RES_CP_FACE_ROBO_BLACK,
+    RES_CP_FACE_ROBO_WHITE, RES_CP_FACE_MARIO_HIT, RES_CP_FACE_LUIGI_HIT, RES_CP_FACE_WARIO_HIT,
+    RES_CP_FACE_PEACH_HIT, RES_CP_FACE_BOWSER_HIT,
+    RES_CP_FACE_TOAD_HIT, RES_CP_FACE_DK_HIT, RES_CP_FACE_YOSHI_HIT, RES_CP_FACE_PACMAN_HIT,
+    RES_CP_FACE_MSPACMAN, RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI_HIT, RES_CP_FACE_MAMETCH_HIT,
+    RES_CP_FACE_ROBO_BLACK, RES_CP_FACE_ROBO_WHITE
 };
 static const int kNameRes[13] = {
-    0xC32, /* CHARA_MARIO */
-    0xC33, /* CHARA_LUIGI */
-    0xC3C, /* CHARA_WARIO */
-    0xC36, /* CHARA_PEACH */
-    0xC3E, /* CHARA_BOWSER */
-    0xC3B, /* CHARA_TOAD */
-    0xC3D, /* CHARA_DK */
-    0xC37, /* CHARA_YOSHI */
-    0xC34, /* CHARA_PACMAN */
-    0xC3A, /* CHARA_MSPACMAN */
-    0xC38, /* CHARA_BLINKY */
-    0xC35, /* CHARA_WALUIGI */
-    0xC39 /* CHARA_MAMETCH */
+    RES_CP_MARIO_CAP, /* CHARA_MARIO */
+    RES_CP_CAP_LUIGI, /* CHARA_LUIGI */
+    RES_CP_CAP_WARIO, /* CHARA_WARIO */
+    RES_CP_CAP_PEACH, /* CHARA_PEACH */
+    RES_CP_CAP_BOWSER, /* CHARA_BOWSER */
+    RES_CP_CAP_TOAD, /* CHARA_TOAD */
+    RES_CP_CAP_DK, /* CHARA_DK */
+    RES_CP_CAP_YOSHI, /* CHARA_YOSHI */
+    RES_CP_CAP_PACMAN, /* CHARA_PACMAN */
+    RES_CP_CAP_MSPACMAN, /* CHARA_MSPACMAN */
+    RES_CP_CAP_BLINKY, /* CHARA_BLINKY */
+    RES_CP_CAP_WALUIGI, /* CHARA_WALUIGI */
+    RES_CP_CAP_MAMETCH /* CHARA_MAMETCH */
 };
 static const int kPhotoRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
-static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
+static const int kEmblemRes[4] = {
+    RES_CP_FACE_FRAME_RED, RES_CP_FACE_FRAME_YELLOW, RES_CP_FACE_FRAME_GREEN, RES_CP_FACE_FRAME_BLUE
+};
 static const int kModeRes[10] = {
-    RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
+    RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI,
+    RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
 /* Nothing reads this table. Element type read off the values (all floats):
  * pairs; pairs 19-27 are pairs 10-18 with x negated. */
@@ -189,9 +198,16 @@ struct RankKey {
 /* The win-streak emblems by tier: the score it takes, the name-plate picture
  * and the photo frame (tpl2_namCAMshot_frame*). */
 static EmblemRes sEmblems[10] = {
-    {0x46, 0xC44, 0x1CC9},  {0x136, 0xC40, 0x1CC5}, {0x226, 0xC3F, 0x1CC4}, {0x316, 0xC41, 0x1CC6},
-    {0x406, 0xC42, 0x1CC7}, {0x4F6, 0xC45, 0x1CCA}, {0x5E6, 0xC47, 0x1CCC}, {0x6D6, 0xC43, 0x1CC8},
-    {0x7C6, 0xC48, 0x1CCD}, {0x8B6, 0xC46, 0x1CCB},
+    {0x46, RES_CP_WIG_PROFESSOR, RES_NAMCAM_FRAME_WIG_PROFESSOR},
+    {0x136, RES_CP_WIG_COWBOY, RES_NAMCAM_FRAME_WIG_COWBOY},
+    {0x226, RES_CP_WIG_COLOURFUL, RES_NAMCAM_FRAME_WIG_COLOURFUL},
+    {0x316, RES_CP_WIG_CLEOPATRA, RES_NAMCAM_FRAME_WIG_CLEOPATRA},
+    {0x406, RES_CP_WIG_PIRATE, RES_NAMCAM_FRAME_WIG_PIRATE},
+    {0x4F6, RES_CP_WIG_SAMURAI, RES_NAMCAM_FRAME_WIG_SAMURAI},
+    {0x5E6, RES_CP_WIG_BEAR, RES_NAMCAM_FRAME_WIG_BEAR},
+    {0x6D6, RES_CP_WIG_CAT, RES_NAMCAM_FRAME_WIG_CAT},
+    {0x7C6, RES_CP_WIG_HATTER, RES_NAMCAM_FRAME_WIG_HATTER},
+    {0x8B6, RES_CP_WIG_DINOSAUR, RES_NAMCAM_FRAME_WIG_DINOSAUR},
 };
 
 static RankKey sRankKeys[26] = {
@@ -277,7 +293,7 @@ int FaceEffect_GetEmblemRes(int slot) {
 
 unsigned char FaceEffect_IsEmblemId(int id) {
     unsigned char r;
-    if (id >= 0xC3F && id <= 0xC48) {
+    if (id >= RES_CP_WIG_COLOURFUL && id <= RES_CP_WIG_HATTER) {
         r = 1;
     } else {
         r = 0;
@@ -387,7 +403,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     PreloadResource(RES_CP_DROP);
     PreloadResource(RES_CUTIN_POP_BURST);
     model = new clNormal3D("it_v_02_pencil.dat", 0);
-    model->SetJObjFlagsAll(0x200);
+    model->SetJObjFlagsAll(JOBJ_BILLBOARD);
     model->SetJObjScaleXYZ(0.05f, 0.05f, 0.05f);
     sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);
@@ -550,7 +566,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         switch (penStep) {
         case PEN_SETUP:
             penX = 0.0f;
-            penY = 1.1333333f;
+            penY = 17.0f / 15.0f;
             penRot = -20.0f;
             penStep = PEN_SWING_IN;
             counter = 0;

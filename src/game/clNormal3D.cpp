@@ -6,6 +6,7 @@
 #include "game/types/AnimRow.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clRom.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_MObj.h"
 #include "game/types/Quat.h"
@@ -37,7 +38,8 @@ void EulerToQuat(Vec *, Quat *);
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"
 
-/* The quaternion calls are declared here: mtx_fns.h has none, and the SDK's take its Quaternion, not game/types/Quat.h's Quat. */
+/* The quaternion calls are declared here: mtx_fns.h has none, and the SDK's
+ * take its Quaternion, not game/types/Quat.h's Quat. */
 extern void PSQUATAdd(const Quat *p, const Quat *q, Quat *r);
 extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
 extern float PSQUATDotProduct(const Quat *p, const Quat *q);
@@ -78,8 +80,8 @@ int lGetJObjList(HSD_JObj* jobj, HSD_JObj** table, int index)
 }
 
 /* The flag is an unsigned char all the way down: callers pass their byte
- * unconverted (KPPlayerKart, clCSOrgKartModel, clNormal3DNodeManager::AcquireSlot)
- * and Load tests its low byte. */
+ * unconverted (KPPlayerKart, clCSOrgKartModel,
+ * clNormal3DNodeManager::AcquireSlot) and Load tests its low byte. */
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
 
     archive    = 0;
@@ -103,7 +105,7 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     colorG   = -1.0f;
     colorB   = -1.0f;
     colorA   = -1.0f;
-    this->Load(filename, 0, useSkinModel);
+    Load(filename, 0, useSkinModel);
 }
 
 clNormal3D::~clNormal3D() {
@@ -148,7 +150,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     row = rows[slot];
     if (construct == 1) {
         clModelM_Construct(row, &model, &root);
-        SetFlags(0x40000000, 0);
+        SetFlags(RENDER_XLU, 0);
     } else {
         root = HSD_JObjLoadJoint((HSD_Joint *)row->descriptor);
     }
@@ -526,8 +528,8 @@ int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
     return count;
 }
 
-/* Blend two JObj transforms into a third one.  Position and scale are
- * linearly interpolated; the rotation is lerped along the shorter arc (src's
+/* Blend two JObj transforms into a third one. Position and scale are linearly
+ * interpolated; the rotation is lerped along the shorter arc (src's
  * quaternion is compared against dst's and dst's is negated when the sum is
  * shorter than the difference). */
 void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,

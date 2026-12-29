@@ -12,6 +12,7 @@
  * specifications keep the member definitions on the same no-cleanup parser
  * path as the C entry points.
  */
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
 #include "game/types/PreviewLight.h"
 /* Declarations both parts use, in the one form that fits both. */
@@ -134,7 +135,7 @@ clCSModel::clCSModel(const char *file, unsigned char flag) {
     b = 1.0f;
     model = new clNormal3D(file, flag);
     if (flag) {
-        model->SetFlags(0x40000000, 0);
+        model->SetFlags(RENDER_XLU, 0);
     }
 }
 
@@ -363,8 +364,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         bonePose->SetAnimLoop(30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         if (flag) {
-            kart->SetFlags(0x40000000, 0);
-            driver->SetFlags(0x40000000, 0);
+            kart->SetFlags(RENDER_XLU, 0);
+            driver->SetFlags(RENDER_XLU, 0);
         }
     }
     return;

@@ -8,6 +8,7 @@
 
 #include "game/DemoKartScene.h"
 #include "game/InputButtons.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -96,7 +97,7 @@ int clCGameDemoDN::Update() {
         first = 0;
     } else {
         if ((time += 1.0f) >= 270.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(time);
@@ -139,7 +140,7 @@ int clCGameDemoDN::Update() {
     for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
         (*o)->Update();
     }
-    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? SCENE_CHALLENGE : FLOWJUMP_STAY;
 }
 
 void clCGameDemoDN::Draw() {
@@ -152,10 +153,10 @@ void clCGameDemoDN::Draw() {
         for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
             (*o)->Draw();
         }
-        driver->RenderTimed(0, 1);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, time, 270.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

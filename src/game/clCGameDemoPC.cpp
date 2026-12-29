@@ -5,6 +5,8 @@
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/DemoKartScene.h"
+#include "game/types/clJobRunner.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
@@ -48,7 +50,7 @@ clCGameDemoPC::clCGameDemoPC() {
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
     obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    obj->SetFlags(0x40000000, 0);
+    obj->SetFlags(RENDER_XLU, 0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
@@ -70,7 +72,7 @@ int clCGameDemoPC::Update() {
         first = 0;
     } else {
         if ((time += 1.0f) >= 300.0f) {
-            return 0xF;
+            return SCENE_CHALLENGE;
         }
     }
     normal->SetAnimFrame(time);
@@ -118,9 +120,9 @@ int clCGameDemoPC::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
-        return 0xF;
+        return SCENE_CHALLENGE;
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clCGameDemoPC::Draw() {
@@ -132,6 +134,6 @@ void clCGameDemoPC::Draw() {
         obj->RenderJObjTree(7);
         DemoScene_DrawFade(&scene, time, 300.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

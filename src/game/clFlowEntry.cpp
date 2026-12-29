@@ -54,7 +54,7 @@ clFlowEntry::clFlowEntry() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     takeCard = 1;
-    sprite->SetAnimParam(0x1B18, g_entryPeerAnimIds[peers]);
+    sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, g_entryPeerAnimIds[peers]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
@@ -70,7 +70,7 @@ clFlowEntry::clFlowEntry() {
     if (takeCard) {
         card_send_insert_cmd_init();
     } else {
-        sprite->SetAnimParam(0x1B21, 0x1B20);
+        sprite->SetAnimParam(RES_VS_WAIT_INSERT_CARD, RES_VS_WAIT_FOR_OTHERS);
     }
 }
 
@@ -79,7 +79,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     MenuInput_Disable();
-    if (sprite) sprite->SetAnimParam(g_entryPeerAnimIds[peers], 0x1B18);
+    if (sprite) sprite->SetAnimParam(g_entryPeerAnimIds[peers], RES_VS_WAIT_DIGIT_0);
     delete choice;
     delete sprite;
     delete fade;

@@ -205,5 +205,5 @@ void TireSprite_Draw(TireSprite *s) {
     color = (color & ~0xFF) | ((int)(255.0f * s->alpha) & 0xFF);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     s->DrawVertices(color, u, v);
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }

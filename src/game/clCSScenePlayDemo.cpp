@@ -1,4 +1,5 @@
 #include "game/Clamp.h"
+#include "game/InputButtons.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/clDrawManager.h"
@@ -333,7 +334,7 @@ unsigned char DemoRace::Tick() {
         inputs[inputIndex].steer = p->GetSteering();
         inputs[inputIndex].pedal = p->GetAccelerator();
         inputs[inputIndex].brake = p->GetBrake();
-        inputs[inputIndex].buttons = p->GetPressed(0xe3ff);
+        inputs[inputIndex].buttons = p->GetPressed(INPUT_ANY_BUT_CANCEL);
     }
     float steer = inputs[inputIndex].steer;
     pedal = inputs[inputIndex].pedal;
@@ -474,7 +475,7 @@ void DemoRace::Draw() {
         if (fade > 0.0f) {
             DebugDraw_ScreenFill(scene, 0, 0, 0, 255.0f * fade, 0, 1.0f);
         }
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 

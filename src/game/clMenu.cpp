@@ -16,20 +16,20 @@
 /* Counts the rows (up to the one without a create function) and puts the
  * cursor on the first visible row. */
 clMenu::clMenu(MenuEntry *menuEntries) {
-    this->entries = menuEntries;
-    this->blink = 0;
-    this->count = 0;
-    while (this->entries[this->count].create != 0) {
-        this->count++;
+    entries = menuEntries;
+    blink = 0;
+    count = 0;
+    while (entries[count].create != 0) {
+        count++;
     }
-    this->cursor = 0;
+    cursor = 0;
     for (;;) {
-        if (this->entries[this->cursor].hidden == 0) {
+        if (entries[cursor].hidden == 0) {
             break;
         }
-        this->cursor++;
-        this->cursor %= this->count;
-        this->blink = 0;
+        cursor++;
+        cursor %= count;
+        blink = 0;
     }
 }
 
@@ -45,11 +45,11 @@ int clMenu::Update() {
     blink++;
     blink &= 0x1F;
     clInputInterface *p = GetInputManager()->GetPlayer(0);
-    if (p->IsPressed(0x40) == 1) {
+    if (p->IsPressed(INPUT_UP) == 1) {
         dir = -1;
-    } else if (p->IsPressed(0x80) == 1 || p->IsPressed(INPUT_SERVICE) == 1) {
+    } else if (p->IsPressed(INPUT_DOWN) == 1 || p->IsPressed(INPUT_SERVICE) == 1) {
         dir = 1;
-    } else if (p->IsPressed(0x401) == 1) {
+    } else if (p->IsPressed(INPUT_DECIDE | INPUT_CANCEL) == 1) {
         decide = 1;
     }
 
@@ -68,7 +68,7 @@ int clMenu::Update() {
             blink = 0;
         } while (entries[cursor].hidden != 0);
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* "SeqMenu" and the visible rows, with a blinking "=>" at the cursor. */

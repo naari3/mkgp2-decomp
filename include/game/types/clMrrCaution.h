@@ -1,6 +1,7 @@
 #ifndef GAME_CLMRRCAUTION_H
 #define GAME_CLMRRCAUTION_H
 #include "game/FlowScene.h"
+#include "game/GameIds.h"
 struct clMrrCaution {
     virtual ~clMrrCaution();
     int kart, layer;

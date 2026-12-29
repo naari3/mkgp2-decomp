@@ -6,6 +6,10 @@
  * objects; then Update, Draw, the per-frame physics, the gameplay states
  * and the landing prediction.
  */
+#include "game/DegToRad.h"
+#include "game/InputButtons.h"
+#include "game/SoundIds.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
@@ -124,8 +128,8 @@ inline GoalLine::GoalLine(const GoalLinePair *pair) {
 }
 
 inline JumpGauge::~JumpGauge() {
-    if (SoundMgr_IsActive(0x42)) {
-        SoundMgr_Stop(0x42);
+    if (SoundMgr_IsActive(SE_AMBIENCE_DN)) {
+        SoundMgr_Stop(SE_AMBIENCE_DN);
     }
 }
 inline void JumpGauge::Set(int n) {
@@ -439,8 +443,8 @@ void JumpGauge::Update(clCarObject *car) {
             car->FrameUpdate(0);
             car->physicsOn = 0;
             if (!car->IsAirborne()) {
-                if (SoundMgr_IsActive(0x42) == 1) {
-                    SoundMgr_FadeOut(0x42, 1);
+                if (SoundMgr_IsActive(SE_AMBIENCE_DN) == 1) {
+                    SoundMgr_FadeOut(SE_AMBIENCE_DN, 1);
                 }
                 landed = 1;
             }
@@ -548,10 +552,10 @@ void LandingGrid::Update() {
             next++;
             pending--;
             delay = 10;
-            if (SoundMgr_IsActive(0xAB) == 1) {
-                SoundMgr_Stop(0xAB);
+            if (SoundMgr_IsActive(SE_COIN) == 1) {
+                SoundMgr_Stop(SE_COIN);
             }
-            SoundMgr_PlaySE(0xAB);
+            SoundMgr_PlaySE(SE_COIN);
         }
         if (delay > 0) {
             delay--;
@@ -568,7 +572,7 @@ extern "C" {
 #include "game/MathInline.h"
 class clScreenEffect;
 
-inline float JDCamera::Wave() const { return LUTTrig_CosRad(0.017453292f * t); }
+inline float JDCamera::Wave() const { return LUTTrig_CosRad(MTXDegToRad(t)); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
 static float Square(const float &a) { return a * a; }
@@ -588,8 +592,8 @@ inline void JDCamera::UpdateJumpCamera() {
         PSVECSubtract(&eye, &at, &d);
         float len = sqrtf(Square(d.x) + Square(d.z));
         float r = 1.4f * len;
-        pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
-        pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
+        pos.x = r * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
+        pos.z = r * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
         pos.y = eye.y;
         cobj->SetEyePosition(&pos);
         break;
@@ -683,9 +687,9 @@ int clCGameDN::Update() {
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
         if (gauge->running == 0) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
         } else {
-            g_raceTimeRemaining -= 0.016666668f * gauge->step;
+            g_raceTimeRemaining -= (1.0f / 60.0f) * gauge->step;
         }
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
@@ -739,7 +743,7 @@ int clCGameDN::Update() {
     if (g_raceSound) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 struct DrawMan;
@@ -758,7 +762,7 @@ class clDrawManager;
 inline void LandingGrid::DrawDigit(GridCell *g) {
     GridCell *h = g;
     markers[0]->SetScreenPos(h->x, g->y);
-    markers[0]->SetRotationY(0.017453292f * h->rot);
+    markers[0]->SetRotationY(MTXDegToRad(h->rot));
     markers[0]->SetAlpha(h->alpha);
     markers[0]->Draw();
     for (int i = 0; i < 5; i++) {
@@ -807,7 +811,7 @@ void clCGameDN::Draw() {
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 
@@ -897,8 +901,8 @@ void clCGameDN::HandlePhysics() {
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
         buttons = 0;
         if (IsRaceStarted() == 1) {
-            buttons = pad->GetPressed(0xE7FF);
-            if (Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) && car->GetDriver()->UseItem(0, 0)) {
+            buttons = pad->GetPressed(INPUT_ANY);
+            if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
                 car->ApplyBoost(5, 3.0f);
                 itemSlot->SetItem(-1, 0);
                 SetRumbleOutput(0, 0);
@@ -1007,15 +1011,15 @@ void clCGameDN::UpdateGameplay() {
                 if (pos.y - ground >= 6.0f) {
                     last = pos;
                     JumpGauge *landing = gauge;
-                    if (SoundMgr_IsActive(0x42) == 0) {
-                        SoundMgr_PlaySE(0x42);
-                        SoundMgr_SetVolumeScale(0x42, 0.8f);
+                    if (SoundMgr_IsActive(SE_AMBIENCE_DN) == 0) {
+                        SoundMgr_PlaySE(SE_AMBIENCE_DN);
+                        SoundMgr_SetVolumeScale(SE_AMBIENCE_DN, 0.8f);
                     }
                     landing->start = 1;
                     landing->count = landing->div;
                     jumpCam->state = JDCAM_HOP;
                     state = STATE_HOP;
-                    launchTimer = 0.016666668f;
+                    launchTimer = 1.0f / 60.0f;
                 }
             }
         } else {
@@ -1040,7 +1044,7 @@ void clCGameDN::UpdateGameplay() {
         break;
     case STATE_HOP:
         AddDistance();
-        launchTimer += 0.016666668f;
+        launchTimer += 1.0f / 60.0f;
         if (gauge->running == 0) {
             jumpCam->state = JDCAM_FOLLOW;
             launchTimer = 0.0f;
@@ -1119,7 +1123,7 @@ unsigned char clCGameDN::AddDistance() {
     TimerDisplay *display = timer;
     shown = (int)distance;
     if (display->value != shown) {
-        SoundMgr_PlaySE(0x1B);
+        SoundMgr_PlaySE(SE_NUMBER_CHANGE);
     }
     display->value = shown;
     CoinTable *tbl = MiniGame_GetCoinTable();
@@ -1152,7 +1156,7 @@ void clCGameDN::PredictLanding() {
     unsigned char grounded = 0;
     for (int i = 0; i < 0xFFFF; i++) {
         if (launchTimer < 1.0f) {
-            launchTimer += 0.016666668f;
+            launchTimer += 1.0f / 60.0f;
             if (launchTimer >= 1.0f) {
                 sim->maxFallSpeed = 80.0f;
             }

@@ -753,7 +753,7 @@ void DetermineTitle(unsigned char mode) {
     int count = 0;
     TitleCheckFn pre = 0;
 
-    if (g_backupData.options.region == 2 || (g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
+    if (g_backupData.options.region == REGION_ENG || (g_backupData.options.region == REGION_ENG_A && g_backupData.options.cardRw == 0)) {
         SetTitle(0, 0);
         g_nameId = 0;
         return;
@@ -1189,7 +1189,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 /* teSingleton<clRankLog>::~teSingleton, generated right after ~clRankLog;
  * in a file of its own so that under -sym on its .text follows the main
  * file's (docs/notes/rtti_classes.md). The template's own destructor has the
- * same code, but its extab entry comes last instead of third (12-28). */
+ * same code, but its extab entry comes last instead of third. */
 #include "src/game/RankLog_singleton.inc"
 #include "game/MtxTranslationInline.h"
 

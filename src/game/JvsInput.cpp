@@ -15,7 +15,7 @@
 extern "C" {
 /* triforce/amjvs.h returns unsigned char from AmJvs_GetBaseStatus and
  * AmJvs_GetNodeCount and takes unsigned long channels; with the header the
- * code changes (12-27), so this unit keeps its own view. */
+ * code changes, so this unit keeps its own view. */
 int AmJvs_GetBaseStatus();
 int AmJvs_GetNodeCount();
 int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width);
@@ -24,7 +24,10 @@ int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);
 int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
 int AmJvs_GetAnalog(int node, unsigned char channel);
 int AmJvs_GetCoin(int node, unsigned char counter);
+/* The operator word with its previous value and edges (0..3), then the
+ * analog channels (4..11) and the coin counters (12..15). */
 unsigned short g_jvsOperatorBits[16];
+/* Four words per player: the buttons, their previous value and edges. */
 volatile unsigned short g_jvsPlayerButtons[16];
 }
 
@@ -89,7 +92,7 @@ int JvsInput_Poll() {
         operatorBits |= AmJvs_GetSwitchByte(node, 0xFF, 0);
         for (i = 0; i < playerCount; ++i) {
             if (playerIndex < 4) {
-                volatile unsigned short *p = &g_jvsPlayerButtons[(unsigned char)playerIndex++ * 4];
+                volatile unsigned short *p = &g_jvsPlayerButtons[(unsigned char)playerIndex++ * PLAYER_STRIDE];
                 *p = AmJvs_GetSwitchByte(node, i, 0);
                 *p |= (unsigned int)AmJvs_GetSwitchByte(node, i, 1) << 8;
             }

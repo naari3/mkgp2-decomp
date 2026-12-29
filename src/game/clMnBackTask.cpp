@@ -179,7 +179,7 @@ void clMnBackTask::Update() {
 }
 
 void clMnBackTask::Draw() {
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
     if (scene->Ready()) {
         lobj->ApplyForCObj();
         scene->DebugFlush();

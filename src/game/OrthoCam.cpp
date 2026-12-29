@@ -1,4 +1,7 @@
-/* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
+/* Orthographic HSD camera wrapper and its ref-counted singleton
+ * (0x8013BA90..0x8013BE98). HSD_CObjSetFrustum takes (cobj, top, bottom,
+ * left, right) like HSD_CObjSetOrtho. */
+#include "game/DegToRad.h"
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/HSD_Obj.h"
@@ -8,6 +11,8 @@
 #include "sysdolphin/baselib/lobj.h"
 #include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
+
+/* The camera description (this unit's .data, 0x8048E4E8..0x8048E548). */
 extern "C" {
 HSD_WObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
 HSD_WObjDesc g_orthoCamInterestDesc = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
@@ -21,11 +26,6 @@ HSD_CObjDesc g_orthoCamDesc = {
     0.1f, 32768.0f,
     41.53944f, 1.18f
 };
-/*
- * Orthographic HSD camera wrapper and its ref-counted singleton
- * (0x8013BA90..0x8013BE98). HSD_CObjSetFrustum takes (cobj, top, bottom, left,
- * right) like HSD_CObjSetOrtho.
- */
 
 /* C++ lays .sbss out in reverse definition order. */
 unsigned int g_orthoCamRefCount;
@@ -42,7 +42,7 @@ inline CamView::CamView() {
     if (cobj) {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         float nearZ = HSD_CObjGetNear(cobj);
-        halfTan = tanf(0.5f * (0.017453292f * halfTan));
+        halfTan = tanf(0.5f * (MTXDegToRad(halfTan)));
         right = nearZ * (halfTan * aspect);
         top = nearZ * halfTan;
         left = -right;

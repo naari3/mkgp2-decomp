@@ -4,6 +4,7 @@
 
 #include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
+#include "game/DegToRad.h"
 #include "game/PreviewModel.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
@@ -137,7 +138,7 @@ ScrollEntry g_scrollListEntries[6] = {
     { 2623, 147.9f, 239.5f, 0.0f },
     { 2649, 304.25f, 236.85f, 0.0f },
     { 2650, 582.4f, 236.85f, 0.0f },
-    { 2650, 419.9f, 421.5f, -1.570796f }
+    { 2650, 419.9f, 421.5f, DEG_TO_RAD(-90.0f) }
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
@@ -436,7 +437,7 @@ public:
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * v->pos.x, 0.02f * v->pos.y, 0.02f * v->pos.z);
-            model->SetRotation(0.017453292f * v->rot.x, 0.017453292f * v->rot.y, 0.017453292f * v->rot.z);
+            model->SetRotation(MTXDegToRad(v->rot.x), MTXDegToRad(v->rot.y), MTXDegToRad(v->rot.z));
             {
                 float s = 0.02f * v->scale;
                 model->SetScale(s, s, s);
@@ -624,13 +625,13 @@ inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
     if (0.1f < yawP || 0.1f < yawN) {
-        yaw = Angle_Wrap(0.017453289f * yawP + yaw);
-        yaw = Angle_Wrap(yaw - 0.017453289f * yawN);
+        yaw = Angle_Wrap(DEG_TO_RAD(yawP) + yaw);
+        yaw = Angle_Wrap(yaw - DEG_TO_RAD(yawN));
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
-        pitch = Angle_Wrap(0.017453289f * pitchP + pitch);
-        pitch = Angle_Wrap(pitch - 0.017453289f * pitchN);
+        pitch = Angle_Wrap(DEG_TO_RAD(pitchP) + pitch);
+        pitch = Angle_Wrap(pitch - DEG_TO_RAD(pitchN));
         changed = 1;
     }
     return changed;
@@ -758,15 +759,15 @@ unsigned char clHidaka_test00::Update() {
         return 1;
     }
     int prev = g_dbgSprMng2TestResId;
-    if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(1))) {
+    if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(INPUT_DECIDE))) {
         if (++g_dbgSprMng2TestResId >= 0x2B00) {
             g_dbgSprMng2TestResId = 0;
         }
-    } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(1))) {
+    } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(INPUT_DECIDE))) {
         if (--g_dbgSprMng2TestResId <= -1) {
             g_dbgSprMng2TestResId = 0x2AFF;
         }
-    } else if (pad->IsPressed(4) || pad->IsPressed(2)) {
+    } else if (pad->IsPressed(INPUT_BUTTON3) || pad->IsPressed(INPUT_BUTTON2)) {
         int i;
 
         for (i = 0; i < g_sprMng2TestResStopCount; i++) {
@@ -779,7 +780,7 @@ unsigned char clHidaka_test00::Update() {
                 break;
             }
         }
-        if (pad->IsPressed(4)) {
+        if (pad->IsPressed(INPUT_BUTTON3)) {
             i++;
         } else {
             i--;
@@ -1068,7 +1069,7 @@ void clHidaka_test02::UpdateCamera() {
         scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
         GetStartPosition(0, &pos.x, &pos.y, &pos.z);
         pos.y += 20.0f;
-        yaw = 0.017453289f * GetCourseStartYaw();
+        yaw = DEG_TO_RAD(GetCourseStartYaw());
         pitch = 0.0f;
         dist = 100.0f;
         OrbitOffset(&target, this, dist);
@@ -1141,7 +1142,7 @@ void clHidaka_test02::UpdateCamera() {
     }
     case MODE_TEST: {
         Vec3_Lerp(&pos, b, a, t);
-        t += 0.008333334f;
+        t += 1.0f / 120.0f;
         if (1.0f < t) {
             mode = savedMode;
             Vec3_Copy(&pos, &saved);
@@ -1414,18 +1415,18 @@ unsigned char clHidaka_test08::Update() {
                            { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 },
                            { "how to play", 6, 0 } } };
 
-        if (pad->IsPressed(2)) {
+        if (pad->IsPressed(INPUT_BUTTON2)) {
             sel++;
         }
-        if (pad->IsPressed(4)) {
+        if (pad->IsPressed(INPUT_BUTTON3)) {
             sel--;
         }
-        if (pad->IsPressed(0x80)) {
+        if (pad->IsPressed(INPUT_DOWN)) {
             sel++;
         }
         sel = (sel + 0x22) % 0x22;
         OverlayText(2, 0, 0, "%s", t.e[sel].name);
-        if (pad->IsPressed(1)) {
+        if (pad->IsPressed(INPUT_DECIDE)) {
             view = new clCSSceneAttract(t.e[sel].a, (void *)t.e[sel].b);
         }
     } else if (view->UpdatePage()) {
@@ -1494,7 +1495,7 @@ unsigned char clHidaka_test11::Update() {
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
-    if (pad->IsHeld(1) == 1) {
+    if (pad->IsHeld(INPUT_DECIDE) == 1) {
         for (int i = 0; i < g_scrollListCount; i++) {
             ResCtrl r;
             r.Clear();
@@ -1519,7 +1520,7 @@ clHidaka_test11::~clHidaka_test11() {}
 /* "12:Prz Test": the prize wreath with the prize model (flags bit 0) or an
  * item icon (bit 1). */
 unsigned char clHidaka_test12::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE) == 1) {
         return 1;
     }
     if (flags & 1) {
@@ -1557,7 +1558,7 @@ clHidaka_test12::~clHidaka_test12() {
 }
 
 unsigned char clHidaka_test13::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE) == 1) {
         return 1;
     }
     /* tested as the int Update returns */
@@ -1665,22 +1666,22 @@ extern "C" clJobRunner *clHidaka_Create()
 }
 
 /* The debug menu: buttons 0x40 / 0x80 move the cursor back / forward over
- * g_dbgSceneEntries, button 1 starts that scene, INPUT_CANCEL leaves; while a scene
- * runs it is updated until it returns 1. */
+ * g_dbgSceneEntries, button 1 starts that scene, INPUT_CANCEL leaves; while a
+ * scene runs it is updated until it returns 1. */
 int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);
 
         if (pad->IsPressed(INPUT_CANCEL) == 1) {
-            return -4;
+            return FLOWJUMP_MENU;
         }
-        if (pad->IsPressed(0x40) == 1) {
+        if (pad->IsPressed(INPUT_UP) == 1) {
             sel = (sel + g_dbgSceneCount - 1) % g_dbgSceneCount;
         }
-        if (pad->IsPressed(0x80) == 1) {
+        if (pad->IsPressed(INPUT_DOWN) == 1) {
             sel = (sel + g_dbgSceneCount + 1) % g_dbgSceneCount;
         }
-        if (pad->IsPressed(1) == 1) {
+        if (pad->IsPressed(INPUT_DECIDE) == 1) {
             scene = g_dbgSceneEntries[sel].ctor();
         }
         OverlayText(2, 0, sel, "->");
@@ -1692,7 +1693,7 @@ int clHidaka::Update() {
         scene = 0;
         Frame_SetClearColor(0, 0, 0, 0);
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clHidaka::Draw() {

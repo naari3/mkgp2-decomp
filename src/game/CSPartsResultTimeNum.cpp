@@ -4,6 +4,7 @@
  * res held on screen, and a copy over it whose alpha pulses in a 40-frame
  * loop.
  */
+#include "game/DegToRad.h"
 #include "game/types/CSAnimKey.h"
 
 #include "game/CSParts.h"
@@ -14,7 +15,7 @@ static const CSAnimKey kTimeNumShowKeys[1] = {
 };
 
 static const CSAnimKey kTimeNumBlinkKeys[4] = {
-    { CSANIM_LABEL, 0, 0, 0, 0.0f, 0.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
+    { CSANIM_LABEL, 0, 0, 0, 0.0f, 0.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 0.5f },
     { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.8f },
     { CSANIM_GOTO, 0, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f }

@@ -5,14 +5,12 @@
 #include "game/SpriteHandle.h"
 #include "game/DisplayBuffer.h"
 extern "C" {
-/*
- * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
+/* Sprite handles, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
- * ResourceSlot::ResourceSlot), the handle pool's draw functions and the handle API.
- * One float pool (0x806D6D88..) proves the four former units are one file.
- * Most of the file is C; the parts that need classes are C++ regions.
- */
-/* --- owned .data 0x804221C8..0x80422208 (tools/own_data.py) --- */
+ * ResourceSlot::ResourceSlot), the handle pool's draw functions and the
+ * handle API. One float pool (0x806D6D88..) shows they are one file. Most of
+ * the file is C; the parts that need classes are C++ regions. */
+/* This unit's .data, 0x804221C8..0x80422208. */
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
 int g_tlutNameIds[16] = {
     0, 1, 2, 3, 4, 5, 6, 7,
@@ -76,7 +74,8 @@ extern signed char g_nextTlutName;
  * under the frame profiler.
  */
 
-/* .bss just ahead of this unit's section (docs/open_work.md, g_spriteProfileTimes) */
+/* .bss just ahead of this unit's section (docs/open_work.md,
+ * g_spriteProfileTimes) */
 extern float g_spriteProfileTimes[];
 }
 
@@ -796,7 +795,7 @@ static void SpriteHandle_End2D(void) {
     GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
     GXSetProjectionv(g_spriteSavedGXState.proj);
     GXSetCullMode(g_spriteSavedGXState.cullMode);
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 extern "C" void SpriteHandle_DrawSingleLayer(int type) {

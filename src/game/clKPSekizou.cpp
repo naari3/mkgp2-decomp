@@ -3,7 +3,9 @@
  * -45 degrees, or 90 in the reverse round. It does nothing each frame; deleting it
  * stops sound 0x34. */
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/RaceSound.h"
+#include "game/SoundIds.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
@@ -27,15 +29,15 @@ clKPSekizou::clKPSekizou(HSD_JObj *at) {
             model->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
         }
         if (g_reverseRoundFlag == 0) {
-            model->SetJObjRotationY(-0.785398f);
+            model->SetJObjRotationY(DEG_TO_RAD(-45.0f));
         } else {
-            model->SetJObjRotationY(1.570796f);
+            model->SetJObjRotationY(DEG_TO_RAD(90.0f));
         }
     }
 }
 
 clKPSekizou::~clKPSekizou() {
-    SoundMgr_Stop(0x34);
+    SoundMgr_Stop(SE_FIRE_BREATH);
     if (model) {
         delete model;
     }

@@ -98,12 +98,12 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
         PlaySE(SE_HANSYA_SHIELD);
         break;
     case ITEM_TOUMEI_KINOKO:
-        PlaySE(0xC7);
+        PlaySE(SE_VANISH);
         break;
     case ITEM_REIKONKA:
-        PlaySE(0xC7);
+        PlaySE(SE_VANISH);
         if (muted == 1) {
-            PlaySE(0xC5);
+            PlaySE(SE_REIKONKA);
         }
         break;
     case ITEM_KYODAIKA_KINOKO:
@@ -134,14 +134,14 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
         PlaySE(SE_SPIKE_HIT);
-        PlaySE(0x8A);
+        PlaySE(SE_SPIKE_HIT_VOICE);
         break;
     case ITEM_TARAI:
     case ITEM_GOLD_TARAI:
         PlaySE(SE_TARAI_HIT);
         break;
     case ITEM_PIE:
-        PlaySE(0x84);
+        PlaySE(SE_PIE_HIT);
         break;
     case ITEM_ONCHI_SPEAKER:
         if (muted == 1) {
@@ -154,28 +154,26 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     }
 }
 
-/*
- * KartItemAudio item-SE dispatchers.
+/* KartItemAudio item-SE dispatchers.
  *
  *   KartAudioChannel::StopSEByItemId     @ 0x8005A140 (size 0x1D4)
  *   KartAudioChannel::PlayHitConfirmSE   @ 0x8005A314 (size 0x324)
  *   KartAudioChannel::PlayItemConfirmSE @ 0x8005A638 (size 0x3CC)
  *
- * All three are members taking an itemId. itemIds < 0x115 are
- * canonicalized through ItemAlias_DestToSource first. The SE id is built as
+ * All three are members taking an itemId. itemIds < 0x115 are canonicalized
+ * through ItemAlias_DestToSource first. The SE id is built as
  * ((channel & 0xF) << 27) | <seBase> (clrlslwi + ori in the target).
  *
- * If muted == 0 and mtx != NULL, every played SE is
- * followed by a positional update (SoundMgr_SetPos) using the translation
- * column of the 3x4 matrix at mtx ([3], [7], [11]). The Vec is
- * KartAudioChannel::PlaySE's local, initialised with zeroes (one image in .rodata,
- * kKartAudioZeroPos in symbols.txt, shared by every expansion) and then
- * overwritten component-wise.
+ * If muted == 0 and mtx != NULL, every played SE is followed by a positional
+ * update (SoundMgr_SetPos) using the translation column of the 3x4 matrix at
+ * mtx ([3], [7], [11]). The Vec is KartAudioChannel::PlaySE's local,
+ * initialised with zeroes (one image in .rodata, kKartAudioZeroPos in
+ * symbols.txt, shared by every expansion) and then overwritten
+ * component-wise.
  *
  * StopSE / PlayHit are sparse switches that CW lowers to a comparison tree;
- * PlayItemConfirmSE is dense enough to get a jump table
- * (jumptable_803F9968 in .data).
- */
+ * PlayItemConfirmSE is dense enough to get a jump table (jumptable_803F9968
+ * in .data). */
 void KartAudioChannel::StopSEByItemId(int itemId) {
     int srcId = GetSourceItemId(itemId);
 
@@ -195,7 +193,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
         break;
     case ITEM_REIKONKA:
         if (muted == 1) {
-            SoundMgr_Stop(ChannelSe(0xC5));
+            SoundMgr_Stop(ChannelSe(SE_REIKONKA));
         }
         break;
     case ITEM_ONCHI_SPEAKER:
@@ -209,7 +207,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
-        SoundMgr_Stop(ChannelSe(0x8A));
+        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
         break;
     case ITEM_GUNYA_GUMMI:
         SoundMgr_Stop(ChannelSe(SE_GUNYA_GUMMI_HIT));
@@ -260,7 +258,7 @@ void KartAudioChannel::PlayTireSE(int kind)
 void KartAudioChannel::StopTireSE(unsigned char clear)
 {
     if (tireSE != -1) {
-        SoundMgr_Stop(ChannelSe(0x8a));
+        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
         if (clear == 1) {
             tireSE = -1;
         }
@@ -396,7 +394,7 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
         return;
     }
     if (surfaceSE >= 0) {
-        SoundMgr_Stop(surfaceSE | ((channel & 0xf) << 27));
+        SoundMgr_Stop(surfaceSE | SE_CHANNEL(channel));
     }
     surfaceSE = kSurfaceSeTable[idx].se;
     int se = surfaceSE;
@@ -440,7 +438,7 @@ void KartAudioChannel::SetEngineVolume(float volume) {
 /* Plays an SE on the kart's channel; every kart but the player's own also
  * gets the positional copy, at the translation column of its matrix. */
 void KartAudioChannel::PlaySE(unsigned int mask) {
-    SoundMgr_PlaySE(mask | ((channel & 0xF) << 27));
+    SoundMgr_PlaySE(mask | SE_CHANNEL(channel));
     if (muted == 0) {
         float *mtx = (float *)source;
         if (mtx != 0) {
@@ -448,7 +446,7 @@ void KartAudioChannel::PlaySE(unsigned int mask) {
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
-            SoundMgr_SetPos(mask | ((channel & 0xF) << 27), &pos);
+            SoundMgr_SetPos(mask | SE_CHANNEL(channel), &pos);
         }
     }
 }
@@ -469,12 +467,12 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
  * Fades the engine loop volume (0x10/0x14) and the second channel (0x1C/0x20)
  * toward their targets in steps of 0.1, starts/stops the loop SEs, pushes
  * volume and pitch, and keeps the tyre loop (0x8A, PlayTireSE kind 2) going
- * while the engine runs. SE ids are ((channel & 0xF) << 27) | base. / */
+ * while the engine runs. SE ids are SE_CHANNEL(channel) | base. */
 void KartAudioChannel::Update()
 {
     if (pendingStopSE >= 0) {
         if (--stopTimer <= 0) {
-            SoundMgr_Stop(pendingStopSE | ((channel & 0xF) << 27));
+            SoundMgr_Stop(pendingStopSE | SE_CHANNEL(channel));
             pendingStopSE = -1;
         }
     }
@@ -557,7 +555,7 @@ void KartAudioChannel::Update()
 
     if (tireSE == 2) {
         if (engineLevel > 0.01f) {
-            if (!SoundMgr_IsActive(ChannelSe(0x8A))) {
+            if (!SoundMgr_IsActive(ChannelSe(SE_SPIKE_HIT_VOICE))) {
                 PlayTireSE(2);
             }
             FollowSource(0x8A);
@@ -600,7 +598,7 @@ KartAudioChannel::~KartAudioChannel() {
     SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
     SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
     if (surfaceSE >= 0) {
-        SoundMgr_Stop(surfaceSE | ((channel & 0xF) << 27));
+        SoundMgr_Stop(surfaceSE | SE_CHANNEL(channel));
     }
     StopTireSE(1);
 }

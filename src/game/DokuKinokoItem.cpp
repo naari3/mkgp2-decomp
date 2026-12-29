@@ -8,6 +8,7 @@
  * (Item_DokuKinoko_ReboundOrCarry); an item, a wall, a fall or the end of
  * its time make it fall and fade; pushed, it circles the pusher. */
 
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -102,7 +103,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
 }
 
 /* Held, then thrown (launch 1) or dropped (launch 2); rolls at its target,
- * bouncing off walls (sound 0xCB), and turns into the reaction its
+ * bouncing off walls (SE_ITEM_HIT), and turns into the reaction its
  * collision gives. */
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
     float speedCap;
@@ -130,7 +131,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(sub->child, 1, 0.5f, 2.8797927f, 1.0f);
+            self->HoldOnItemSetHand(sub->child, 1, 0.5f, DEG_TO_RAD(165.0f), 1.0f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -166,7 +167,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
             Item_AccelForClass(self, 17.0f, 22.0f);
@@ -301,23 +302,23 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(-0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + self->rotation.x);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(-0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + self->rotation.x);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
         break;
     case ITEM_REACT_TIMEOUT:
-        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
         break;
     }
     self->EaseScale(2.0f);
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
- * it if it struck directly (sound 0xCB), pops up and fades. */
+ * it if it struck directly (SE_ITEM_HIT), pops up and fades. */
 void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
@@ -360,7 +361,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-    self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
     self->EaseScale(2.0f);
     Item_HideInFirstPerson(self, sub->target);
 }
@@ -368,10 +369,10 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.groundY, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &sub->u14.groundY, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

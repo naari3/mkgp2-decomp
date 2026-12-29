@@ -192,7 +192,7 @@ Sprite::Sprite(int anim, int loop, float x, float y) {
     name = 0;
     data = 0;
     if (Load(anim, 1, 0)) {
-        this->SetPos(x, y);
+        SetPos(x, y);
         SetScale(1.0f, 1.0f);
         rot = 0.0f;
         alpha = 1.0f;
@@ -206,8 +206,8 @@ Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY,
     name = 0;
     data = 0;
     if (Load(anim, 1, 0)) {
-        this->SetPos(x, y);
-        this->SetScale(scaleX, scaleY);
+        SetPos(x, y);
+        SetScale(scaleX, scaleY);
         this->rot = rot;
         this->alpha = alpha;
         this->loop = loop;

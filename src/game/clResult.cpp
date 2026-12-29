@@ -1,5 +1,6 @@
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/singleton/TimerDisp.h"
+#include "game/types/clJobRunner.h"
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
@@ -56,15 +57,15 @@ int clResult::Update() {
         CardName_ReleaseTexture();
         if (RoundResult_GetInstance()->challengeShown) {
             g_cupId += 8;
-            return 4;
+            return SCENE_GAME_MAIN;
         }
         RoundResult_Destroy();
-        return 3;
+        return SCENE_KART2;
     }
     scene->Update();
     CardSession_Step();
     display->Update();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 void clResult::Draw() {
     if (scene) {

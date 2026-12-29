@@ -12,6 +12,7 @@
  * out-of-line constructor at the end generates them where the target has
  * them (docs/notes/rtti_classes.md, "clScreenEffect"). */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/TransitionEffect.h"
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
@@ -66,8 +67,8 @@ static void FadeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = cosf(0.017453292519943295 * angle);
-    up.y = -sinf(0.017453292519943295 * angle);
+    up.x = cosf(DEG_TO_RAD_D(angle));
+    up.y = -sinf(DEG_TO_RAD_D(angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -76,8 +77,8 @@ static void ShakeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = cosf(0.017453292519943295 * angle);
-    up.y = -sinf(0.017453292519943295 * angle);
+    up.x = cosf(DEG_TO_RAD_D(angle));
+    up.y = -sinf(DEG_TO_RAD_D(angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -104,8 +105,8 @@ static void RouletteOverlayCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
-    up.x = cosf(0.017453292519943295 * angle);
-    up.y = -sinf(0.017453292519943295 * angle);
+    up.x = cosf(DEG_TO_RAD_D(angle));
+    up.y = -sinf(DEG_TO_RAD_D(angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
@@ -187,7 +188,7 @@ static void ScreenFlashSetup() {
     Mtx44 projection3;
     Mtx view3;
     ScreenProjection(projection3);
-    FlashCamera(view3, 1.5707963705062866);
+    FlashCamera(view3, MTXDegToRad(90.0f));
 }
 
 /* Start a timed effect (seconds): a fade after `duration`, an iris that
@@ -268,7 +269,8 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
     return 1;
 }
 
-/* No depth test, vertex colours: the state every full-screen effect starts with. */
+/* No depth test, vertex colours: the state every full-screen effect starts
+ * with. */
 static void ScreenDrawState() {
     GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
     GXSetZCompLoc(GX_FALSE);
@@ -297,7 +299,7 @@ void TransitionRoulette::DrawCarAndQuad(float fade, float angle) {
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
-    RouletteQuadCamera(view, 1.5707963705062866);
+    RouletteQuadCamera(view, MTXDegToRad(90.0f));
     ScreenFlatMaterial(GX_BL_ONE);
     unsigned int a, b, g;
     unsigned int r = (int)Saturate<float>(0.0f, 0.0f, 255.0f);
@@ -429,7 +431,7 @@ void clScreenEffect::RenderPass(int pass) {
         }
         ScreenDrawState();
         ScreenProjection(projection2);
-        IrisCamera(view2, 1.5707963705062866);
+        IrisCamera(view2, MTXDegToRad(90.0f));
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float x0 = -320.0f;
@@ -487,7 +489,7 @@ void clScreenEffect::RenderPass(int pass) {
         }
         ScreenDrawState();
         ScreenProjection(projection5);
-        FlashCamera(view5, 1.5707963705062866);
+        FlashCamera(view5, MTXDegToRad(90.0f));
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         quadR = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
         quadG = (int)Saturate<float>(255.0f * payload->g, 0.0f, 255.0f);
@@ -502,7 +504,7 @@ void clScreenEffect::RenderPass(int pass) {
         break;
     }
     if (mode != SCREENFX_FLASH) {
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
         renderState.Restore();
     }
@@ -518,10 +520,10 @@ inline unsigned char TransitionFade::Tick() {
     if (delay <= 0.0f && remaining <= 0.0f) {
         return 0;
     } else {
-        delay -= 0.016666668f;
+        delay -= 1.0f / 60.0f;
         if (delay <= 0.0f) {
             delay = 0.0f;
-            remaining -= 0.016666668f;
+            remaining -= 1.0f / 60.0f;
             if (remaining <= 0.0f) {
                 remaining = 0.0f;
             }
@@ -551,7 +553,7 @@ inline unsigned char TransitionIris::Tick() {
 }
 
 inline unsigned char TransitionFlash::Tick() {
-    remaining -= 0.016666668f;
+    remaining -= 1.0f / 60.0f;
     if (remaining <= 0.0f) {
         active = 0;
         remaining = 0.0f;
@@ -574,7 +576,7 @@ inline unsigned char TransitionShake::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
-        remaining -= 0.016666668f;
+        remaining -= 1.0f / 60.0f;
         return 1;
     }
 }
@@ -583,7 +585,7 @@ inline unsigned char TransitionRoulette::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
-        remaining -= 0.016666668f;
+        remaining -= 1.0f / 60.0f;
         if (remaining > 1.0f) {
             fade += 0.04f;
             if (fade > 1.0f) {
@@ -601,7 +603,7 @@ inline unsigned char TransitionRoulette::Tick() {
         if (speed > 0.04f) {
             speed = 0.04f;
         }
-        elapsed += 0.016666668f;
+        elapsed += 1.0f / 60.0f;
         switch (phase) {
         case 0:
             if (elapsed > 1.0f) {

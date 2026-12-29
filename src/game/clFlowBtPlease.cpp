@@ -12,6 +12,7 @@
  * keeps the earlier units' copies and zero-fills these
  * (docs/notes/rtti_classes.md, "clFlowBtPlease").
  */
+#include "game/DegToRad.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
@@ -117,7 +118,12 @@ static inline const short RankingScreenAnim(int screen, int index) {
     return rankingScreenParams[screen][index];
 }
 static const short rankingLabels[24] = { 3122, 3123, 3132, 3126, 3134, 3131, 3133, 3127, 3124, 3130, 3128, 3125, 3129, 0, 3135, 3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144 };
-static const short rankingResources[15] = { 0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0xC52, 0xC53, 0xC54, 0xC59, 0xC5A, 0xC5B, 0xC5C, 0xC5E, 0xC61, 0xC62 };
+static const short rankingResources[15] = {
+    RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
+    RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
+    RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI, RES_CP_FACE_MAMETCH, RES_CP_FACE_ROBO_BLACK,
+    RES_CP_FACE_ROBO_WHITE
+};
 
 /* By cup and round length: [(cup - 1) * 2 + long round]. Indexing it as
  * [8][2] instead changes the code. */
@@ -160,9 +166,9 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     PSMTXTrans(translate, self->value, self->placement->RankingPlacementY(), self->placement->RankingPlacementZ());
     PSMTXIdentity(self->matrix);
     PSMTXConcat(scale, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'x', 0.017453292f * self->placement->rx);
+    PSMTXRotRad(rotate, 'x', MTXDegToRad(self->placement->rx));
     PSMTXConcat(rotate, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'y', 0.017453292f * self->placement->ry);
+    PSMTXRotRad(rotate, 'y', MTXDegToRad(self->placement->ry));
     PSMTXConcat(rotate, self->matrix, self->matrix);
     PSMTXConcat(translate, self->matrix, self->matrix);
     self->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
@@ -179,10 +185,10 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     back->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    void *draw = TextRenderer_GetInstance();
-    TextRenderer_Draw(draw, &text0, 7);
-    TextRenderer_Draw(draw, &text2, 7);
-    TextRenderer_Draw(draw, &text1, 7);
+    TextRenderer *draw = TextRenderer::GetInstance();
+    draw->Draw(&text0, 7);
+    draw->Draw(&text2, 7);
+    draw->Draw(&text1, 7);
     SetCourseScene3D(scene);
     if (scene->Ready()) {
         lights->ApplyForCObj();
@@ -250,7 +256,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     noPhoto = 0;
     emblemLabel = 0;
-    tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
+    tracks[3].SetAll(fromX, toX, 1.0f / 15.0f, 0.0f, fromX);
     mark->SetLoop(1);
     mark->layer = 7;
     front->SetPos(0.0f, 0.0f);
@@ -459,7 +465,7 @@ int clFlowBtPlease::WaitSync() {
         phase = clFlowBtPlease::PHASE_FADE_OUT;
         timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
-        fade->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
+        fade->tracks[0].SetAll(0.0f, 1.0f, 1.0f / 30.0f, 0.0f, 0.0f);
         list.push_back(fade);
     }
     if (phase == clFlowBtPlease::PHASE_FADE_OUT) {

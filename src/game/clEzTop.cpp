@@ -155,7 +155,7 @@ clEzTop::~clEzTop() {
 
 int clEzTop::Update() {
     if (!scene) {
-        return 4;
+        return SCENE_GAME_MAIN;
     }
     if (!scene->done) {
         scene->Update();
@@ -186,7 +186,7 @@ int clEzTop::Update() {
         scene = 0;
     }
     display->Update();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 void clEzTop::Draw() {
@@ -333,8 +333,8 @@ bool EzBrakePressed(InputPlayer *player);
  * with the brake held; it repeats every 10 frames while held. */
 inline void clEzTopForText::StepItem(int &item) {
     InputPlayer *player = GetInputManager()->GetPlayer(0);
-    unsigned char down = player->IsPressed(1);
-    unsigned char held = player->IsHeld(1);
+    unsigned char down = player->IsPressed(INPUT_DECIDE);
+    unsigned char held = player->IsHeld(INPUT_DECIDE);
     bool backward = EzBrakePressed(player);
     if (down == 1) {
         repeatDelay = 0;
@@ -362,7 +362,7 @@ inline void clEzTopForText::StepItem(int &item) {
 }
 void clEzTopForText::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
-    unsigned char pressed = input->IsPressed(1);
+    unsigned char pressed = input->IsPressed(INPUT_DECIDE);
     switch (row) {
     case ROW_STAGE:
         if (pressed == 1) {
@@ -423,7 +423,7 @@ void clEzTopForText::Update() {
         break;
     case ROW_ROUND:
         if (pressed == 1) {
-            if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
+            if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE) == 1) {
                 roundIndex++;
                 roundIndex = WrapInRange(roundIndex, 0, 7);
             }
@@ -473,10 +473,10 @@ void clEzTopForText::Update() {
     widgets[0]->Update(1);
     widgets[1]->Update(1);
     widgets[2]->Update(1);
-    if (!input->IsHeld(1)) {
-        if (input->IsPressed(0x40) == 1) {
+    if (!input->IsHeld(INPUT_DECIDE)) {
+        if (input->IsPressed(INPUT_UP) == 1) {
             row--;
-        } else if (input->IsPressed(0x80) == 1) {
+        } else if (input->IsPressed(INPUT_DOWN) == 1) {
             row++;
         } else if (input->IsPressed(INPUT_SERVICE)) {
             row++;

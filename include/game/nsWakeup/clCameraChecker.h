@@ -1,5 +1,8 @@
 #ifndef GAME_NSWAKEUP_CLCAMERACHECKER_H
 #define GAME_NSWAKEUP_CLCAMERACHECKER_H
+
+#include "game/InputButtons.h"
+#include "game/types/nsWakeup.h"
 extern "C" {
 extern const CardTextLine g_cameraCheckerTexts[4][2] = {
     { { 212.0f, 256.0f, "係員を呼んでください", 1, 255, 255, 255, 255 },
@@ -47,13 +50,13 @@ struct clCameraChecker : clInterface {
         step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_OK;
     }
     int WaitButton1000() {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)==1) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)==1) {
             result=2; step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); CameraAvailable_Set(0);
         }
         return CHECK_ERROR;
     }
     int WaitButton2400() {
-        if (!GetInputManager()->GetPlayer(0)->IsPressed(0x2400)) return CHECK_ERROR;
+        if (!GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM | INPUT_CANCEL)) return CHECK_ERROR;
         DebugPrintf("wait\n");
         result=0; step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return CHECK_ERROR;
     }

@@ -9,6 +9,7 @@
  */
 
 #include "game/GameIds.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
@@ -150,8 +151,8 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         driverAnim->SetAnimLoop(30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         driver->BlendOrCopyTimed(driverAnim->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         if (flag) {
-            kart->SetFlags(0x40000000, 0);
-            driver->SetFlags(0x40000000, 0);
+            kart->SetFlags(RENDER_XLU, 0);
+            driver->SetFlags(RENDER_XLU, 0);
         }
     }
 }

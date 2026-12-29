@@ -6,6 +6,13 @@
 #include "game/types/OSCalendarTime.h"
 #include "game/types/PlayStats.h"
 
+/* BackupData::options.region, named as the test menu prints it. */
+enum Region {
+    REGION_JPN = 0,
+    REGION_ENG_A = 1, /* "ENG(A)": English with the card reader */
+    REGION_ENG = 2    /* English without the card */
+};
+
 /* Opening hours for one weekday (ServiceMode_UpdateScheduleGate). */
 typedef struct BackupScheduleSlot {
     signed char hour, minute;
@@ -32,7 +39,7 @@ typedef char CardBackup_size_check[sizeof(CardBackup) == 0x210 ? 1 : -1];
 /* The settings the test mode pages edit, one struct per group: the assignment
  * g_backupShadowCopy = g_backupData copies each group as one block. */
 typedef struct BackupGameOptions {
-    /* 0x020 */ signed char region; /* 0..2; 2 skips play time and card cups */
+    /* 0x020 */ signed char region; /* enum Region; REGION_ENG skips play time and card cups */
     /* 0x021 */ signed char cabinet; /* PCB ID 1..4 (GetDisplayBufferIndex is cabinet - 1) */
     /* 0x022 */ signed char steeringPower; /* STEERING POWER 0..2 (StrPcb::SetIntensityMode) */
     /* 0x023 */ unsigned char cardRwAvailable; /* PCB flag bit 4: the CARD R/W option can be set */

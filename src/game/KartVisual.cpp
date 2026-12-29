@@ -8,6 +8,7 @@
  * KartVisual::InitDetails) come out in .rodata in source order, in front of
  * "tornado.dat". */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
@@ -36,7 +37,8 @@ enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
 /* Callers stand in front of their callees in this file. */
 void KartVisual_RenderCallback(void *e);
 
-/* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
+/* counts the second visuals set (heavy mushroom, invisibility); nothing reads
+ * it */
 extern unsigned int g_kartVisualSecondaryCount;
 
 /* The pointers are const themselves, like C++ references: with plain float *
@@ -450,7 +452,7 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     ItemEffectBus *st = driver->GetItemBus();
     Matrix44 pose;
     pose.Identity();
-    float angle = 0.017453292519943295 * Saturate<float>(lean, -10.0f, 10.0f);
+    float angle = DEG_TO_RAD_D(Saturate<float>(lean, -10.0f, 10.0f));
     pose.RotateZ(angle);
     pose *= *out;
     out->Set(pose);
@@ -742,7 +744,7 @@ void KartVisual::Tick(int display) {
             }
         }
         lean += Saturate<float>(targetLean + add - lean, (-1.5f), 1.5f);
-        st->timer48 = 0.017453292519943295 * lean;
+        st->timer48 = DEG_TO_RAD_D(lean);
     }
     if (drawSpecialEffect == 1) {
         effect->SetDrawSpecialEffect(1);
@@ -755,7 +757,7 @@ void KartVisual::Tick(int display) {
     }
     switch (scaleMode) {
     case KARTSCALE_UNSQUASH:
-        scale.y += 0.016666668f;
+        scale.y += 1.0f / 60.0f;
         if (scale.y > 1.0f) {
             scale.y = 1.0f;
             scaleMode = KARTSCALE_NONE;
@@ -814,7 +816,8 @@ void KartVisual::Tick(int display) {
     }
 }
 
-/* Queues KartVisual_RenderCallback at the effect's joint position unless the race is seen from this kart's driver seat. */
+/* Queues KartVisual_RenderCallback at the effect's joint position unless the
+ * race is seen from this kart's driver seat. */
 void KartVisual::SubmitRender() {
     Vec pos;
 

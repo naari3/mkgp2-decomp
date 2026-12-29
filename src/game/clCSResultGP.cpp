@@ -4,6 +4,7 @@
  * vtable. Built with -inline deferred: the functions stand in the reverse of
  * their .text order.
  */
+#include "game/DegToRad.h"
 #include "game/types/RaceHud_support.h"
 #include "game/GameIds.h"
 #include "game/types/clResultTask.h"
@@ -133,7 +134,7 @@ void clCSResultGP::Update() {
                     x = -18.0f * e[i].t + 718.0f;
                     y = 350.0f + LUT_Sin12Bit(45.0f * e[i].t);
                     sy = 0.0f;
-                    sx = -1.570796f;
+                    sx = DEG_TO_RAD(-90.0f);
                     if (x < off + g_resultGPSlotX[i]) {
                         x = off + g_resultGPSlotX[i];
                         e[i].phase++;
@@ -145,14 +146,14 @@ void clCSResultGP::Update() {
                     e[i].t += 1.0f;
                     x = off + g_resultGPSlotX[i];
                     y = 350.0f;
-                    sy = 0.1f * (0.17453292f * e[i].t);
-                    sx = 1.4311696f * (e[i].t / 10.0f) + -1.570796f;
+                    sy = 0.1f * (MTXDegToRad(10.0f) * e[i].t);
+                    sx = DEG_TO_RAD(82.0f) * (e[i].t / 10.0f) + -DEG_TO_RAD(90.0f);
                     if (e[i].t <= 8.0f) {
                         s = 1.5f * LUT_Sin12Bit(11.25f * e[i].t);
                     } else {
                         s = 0.5f * LUT_CosineDeg(45.0f * (e[i].t - 8.0f)) + 1.0f;
                     }
-                    Draw2D_SpriteScaled(layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
+                    Draw2D_SpriteScaled(layer + 1, -20.0f + x, 380.0f, s, s, i + RES_RESULT_RANK_0, 0);
                     if (e[i].t >= 10.0f) {
                         e[i].phase++;
                         e[i].t = 0.0f;
@@ -168,8 +169,8 @@ void clCSResultGP::Update() {
                     e[i].t += 1.0f;
                     y = 350.0f;
                     x = off + g_resultGPSlotX[i];
-                    sy = 0.17453292f;
-                    sx = -0.13962634f;
+                    sy = MTXDegToRad(10.0f);
+                    sx = MTXDegToRad(-8.0f);
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
                         Draw2D_SpriteScaled(layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX,
@@ -179,10 +180,10 @@ void clCSResultGP::Update() {
                     }
                     Draw2D_WTextF0(layer + 1, -30.0f + x, 408.0f, slot->name);
                     float nx = -20.0f + x;
-                    Draw2D_Sprite(layer + 1, nx, 380.0f, i + 0x96B, 0);
+                    Draw2D_Sprite(layer + 1, nx, 380.0f, i + RES_RESULT_RANK_0, 0);
                     if (slot->localPlayer) {
                         Draw2D_SpriteRGBA(layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
-                                          0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, 2);
+                                          0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, DRAW2D_TINT);
                     }
                     if (e[i].t >= 90.0f) {
                         e[i].t = 0.0f;

@@ -23,13 +23,13 @@ inline CoinContinue::CoinContinue()
     prompt->Reset();
     prompt->FadeIn();
     FadeObj *o = new TextNode(320.0f, 92.0f, (const unsigned short *)GetLangText(LANG_SAVE_PASSWORD, -1), 20);
-    o->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    o->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     ((TextNode *)o)->layer = 5;
     ((TextNode *)o)->scale = 0.9f;
     ((TextNode *)o)->SetSpacing(-3.0f);
     objs.push_back(o);
     o = new TextNode(320.0f, 120.0f, (const char *)TaPassword_GetText(), 20);
-    o->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    o->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     ((TextNode *)o)->layer = 5;
     ((TextNode *)o)->scale = 0.9f;
     ((TextNode *)o)->SetSpacing(-3.0f);
@@ -45,7 +45,7 @@ inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
     clMenuInput *in = GetInput();
     detail.get()->Update(dir, in->held == 1);
-    timer -= 0.016666668f;
+    timer -= 1.0f / 60.0f;
     if (timer < 0.0f) {
         timer = 0.0f;
     }
@@ -80,9 +80,9 @@ inline void CoinContinue::Update() {
         if (detail->state == 6) {
             ItemDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
-            o->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
+            o->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
             o = objs.at(1);
-            o->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
+            o->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
             state = 3;
         }
         break;

@@ -9,6 +9,7 @@
  * tools/extab_user_renames.json.
  */
 #include "game/clFlow.h"
+#include "game/DegToRad.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
@@ -203,7 +204,7 @@ int clFlowKart::Update() {
     case STATE_OPEN:
         if (frame == 1) {
             sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, 3.1415927f, 1.0f);
+            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, MTXDegToRad(180.0f), 1.0f);
             sprites[2] = new Sprite(0x9C, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);
@@ -322,7 +323,7 @@ void clFlowKart::Draw() {
         SprSlot_Create(g_kartSelectCharaSprites[g_characterId], 4, 0, 0, 0);
         SprSlot_SetPos(186.0f, 192.0f);
         SprSlot_Commit();
-        TextRenderer_Draw(TextRenderer_GetInstance(), classText, 5);
+        TextRenderer::GetInstance()->Draw(classText, 5);
         if (selection == 1) {
             enhancedMark.DrawOnce(5);
         }
@@ -361,7 +362,7 @@ int clFlowKart::HandleConfirm() {
     if (result != -1) {
         return result;
     }
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *state = teSingleton<clMenuInput>::GetInstance();
     if (state->held == 1 || timeLeft < 0.0f) {
@@ -415,9 +416,9 @@ void clFlowKart::SetupDrivers(int character) {
     PSMTXTrans(translation, position.x, position.y, position.z);
     PSMTXIdentity(matrix);
     PSMTXConcat(scaling, matrix, matrix);
-    PSMTXRotRad(rotation, 'x', 0.17453292f);
+    PSMTXRotRad(rotation, 'x', MTXDegToRad(10.0f));
     PSMTXConcat(rotation, matrix, matrix);
-    PSMTXRotRad(rotation, 'y', 5.5850534f);
+    PSMTXRotRad(rotation, 'y', MTXDegToRad(320.0f));
     PSMTXConcat(rotation, matrix, matrix);
     PSMTXConcat(translation, matrix, matrix);
     this->drivers[0] = new KartDriver(6, character, matrix, 0, 0, KART_NORMAL);

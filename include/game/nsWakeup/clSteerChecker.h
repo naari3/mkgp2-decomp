@@ -1,5 +1,8 @@
 #ifndef GAME_NSWAKEUP_CLSTEERCHECKER_H
 #define GAME_NSWAKEUP_CLSTEERCHECKER_H
+
+#include "game/types/CardTextLine.h"
+#include "game/types/nsWakeup.h"
 extern "C" {
 CardTextLine g_steerCheckerLines[5][2] = {
     { { 232.0f, 300.0f, "予想しない例外", 1, 255, 255, 255, 255 },

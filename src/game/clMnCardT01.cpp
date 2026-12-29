@@ -318,9 +318,9 @@ void clMnCardT01::Update() {
         break;
     }
     if (state >= STATE_FADE_IN && state < STATE_SAVE) {
-        TextRenderer_Draw(TextRenderer_GetInstance(), texts, 4);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &texts[1], 4);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &texts[2], 4);
+        TextRenderer::GetInstance()->Draw(texts, 4);
+        TextRenderer::GetInstance()->Draw(&texts[1], 4);
+        TextRenderer::GetInstance()->Draw(&texts[2], 4);
     }
     if (detail) {
         if (state == 5) {

@@ -2,6 +2,7 @@
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
@@ -30,7 +31,7 @@
 /* Hand offset and rotation of the held horn, and the rest scale of both
  * bells. */
 static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
+static const Vec sHornRotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * three per horn kind (.data). */
@@ -57,7 +58,7 @@ inline void ScaleKey::Eval(float x, float *out) {
 
 /* The horn's tick: fades in in the hand, fades out when let go (launch 1)
  * or goes at once (2). Each blast hits every kart within 200 (a stand-in
- * item at the horn), sends out a sound wave with sound 0x8D, and plays the
+ * item at the horn), sends out a sound wave with SE_KLAXON, and plays the
  * horn's blow animation, its two bell joints scaled from the key table. */
 void Item_Tick_Klaxon(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;

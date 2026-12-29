@@ -35,13 +35,13 @@ static float interpolate(float start, float end, int frame, float duration) {
 clFlowClass::clFlowClass() {
     SetSyncTarget(FLOW_CLASS);
     SpriteSystem_EnsureInit();
-    PreloadResource(0x1B13);
+    PreloadResource(RES_VS_WAIT_TEXT);
     PreloadResource(RES_VS_WAIT_BAR);
-    PreloadResource(0x1666);
-    PreloadResource(0x1ADE);
-    PreloadResource(0x1ADF);
-    PreloadResource(0x1AE0);
-    PreloadResource(0x166F);
+    PreloadResource(RES_CCSEL_50CC);
+    PreloadResource(RES_TITLE_CLASS_VS);
+    PreloadResource(RES_TITLE_CLASS_GP);
+    PreloadResource(RES_TITLE_CLASS_TA);
+    PreloadResource(RES_CCSEL_TA_HINT);
     sprites[0] = new Sprite(0xE, 1, 0);
     if (g_gameMode == GAMEMODE_VS) {
         sprites[0]->SetPos(148.0f, 230.0f);
@@ -97,21 +97,21 @@ clFlowClass::~clFlowClass() {
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
-    ReleaseResource(0x166F);
-    ReleaseResource(0x1AE0);
-    ReleaseResource(0x1ADF);
-    ReleaseResource(0x1ADE);
-    ReleaseResource(0x1666);
+    ReleaseResource(RES_CCSEL_TA_HINT);
+    ReleaseResource(RES_TITLE_CLASS_TA);
+    ReleaseResource(RES_TITLE_CLASS_GP);
+    ReleaseResource(RES_TITLE_CLASS_VS);
+    ReleaseResource(RES_CCSEL_50CC);
     ReleaseResource(RES_VS_WAIT_BAR);
-    ReleaseResource(0x1B13);
+    ReleaseResource(RES_VS_WAIT_TEXT);
     /* Written out one by one: the three class sprites are deleted last
          * to first, one by one.
          * not matching: for (int i = 2; i >= 0; i--) delete this->sprites[i];
          * (12-27, lane 2: the destructor's code changes). */
-    delete this->sprites[2];
-    delete this->sprites[1];
-    delete this->sprites[0];
-    delete this->indicator;
+    delete sprites[2];
+    delete sprites[1];
+    delete sprites[0];
+    delete indicator;
     SpriteSystem_ReleaseResources();
     if (g_gameMode == GAMEMODE_VS) {
         g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.cc;
@@ -479,7 +479,7 @@ int clFlowClass::TickConfirm() {
     AnimIds selected = { { 13, 3, 8 } };
     AnimIds normal = { { 10, 0, 5 } };
     if (result != -1) return result;
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);

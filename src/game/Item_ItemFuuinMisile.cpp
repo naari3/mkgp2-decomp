@@ -1,5 +1,6 @@
 /* 0x8010DA90..0x8010EA84: the item seal missile (ITEM_ITEM_FUUIN_MISILE,
  * it_e_00_item_seal.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -121,7 +122,7 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
 }
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls (sound 0xCB), and turns into the reaction its collision gives. */
+ * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
@@ -135,7 +136,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, 2.356194f, 0.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(135.0f), 0.5f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -244,7 +245,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 self->DispatchHit(0, &self->position, sub->target);
             }
             Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(0x9A, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_SEAL_MISSILE_HIT, pos, 0);
             self->step = ITEM_REBOUND_FADE;
             self->subStep = 0;
         }
@@ -279,10 +280,10 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.6f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.6f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -72,25 +72,25 @@ struct MileageCharacterAnims {
     short icon;
 };
 static MileageCharacterAnims mileageCharacter[CHARA_COUNT] = {
-    {0x1cb7,0xc32}, /* CHARA_MARIO */
-    {0x1cb8,0xc33}, /* CHARA_LUIGI */
-    {0x1cc1,0xc3c}, /* CHARA_WARIO */
-    {0x1cbb,0xc36}, /* CHARA_PEACH */
-    {0x1cc3,0xc3e}, /* CHARA_BOWSER */
-    {0x1cc0,0xc3b}, /* CHARA_TOAD */
-    {0x1cc2,0xc3d}, /* CHARA_DK */
-    {0x1cbc,0xc37}, /* CHARA_YOSHI */
-    {0x1cb9,0xc34}, /* CHARA_PACMAN */
-    {0x1cbf,0xc3a}, /* CHARA_MSPACMAN */
-    {0x1cbd,0xc38}, /* CHARA_BLINKY */
-    {0x1cba,0xc35}, /* CHARA_WALUIGI */
-    {0x1cbe,0xc39} /* CHARA_MAMETCH */
+    {RES_NAMCAM_FRAME_MARIO,RES_CP_MARIO_CAP}, /* CHARA_MARIO */
+    {RES_NAMCAM_FRAME_LUIGI,RES_CP_CAP_LUIGI}, /* CHARA_LUIGI */
+    {RES_NAMCAM_FRAME_WARIO,RES_CP_CAP_WARIO}, /* CHARA_WARIO */
+    {RES_NAMCAM_FRAME_PEACH,RES_CP_CAP_PEACH}, /* CHARA_PEACH */
+    {RES_NAMCAM_FRAME_BOWSER,RES_CP_CAP_BOWSER}, /* CHARA_BOWSER */
+    {RES_NAMCAM_FRAME_TOAD,RES_CP_CAP_TOAD}, /* CHARA_TOAD */
+    {RES_NAMCAM_FRAME_DK,RES_CP_CAP_DK}, /* CHARA_DK */
+    {RES_NAMCAM_FRAME_YOSHI,RES_CP_CAP_YOSHI}, /* CHARA_YOSHI */
+    {RES_NAMCAM_FRAME_PACMAN,RES_CP_CAP_PACMAN}, /* CHARA_PACMAN */
+    {RES_NAMCAM_FRAME_MSPACMAN,RES_CP_CAP_MSPACMAN}, /* CHARA_MSPACMAN */
+    {RES_NAMCAM_FRAME_BLINKY,RES_CP_CAP_BLINKY}, /* CHARA_BLINKY */
+    {RES_NAMCAM_FRAME_WALUIGI,RES_CP_CAP_WALUIGI}, /* CHARA_WALUIGI */
+    {RES_NAMCAM_FRAME_MAMETCH,RES_CP_CAP_MAMETCH} /* CHARA_MAMETCH */
 };
 static MileageEntry mileageEntries[NAMCAM_FRAMES - 1] = {
-    {70,0xc44,0x1cc9},{310,0xc40,0x1cc5},{550,0xc3f,0x1cc4},
-    {790,0xc41,0x1cc6},{1030,0xc42,0x1cc7},{1270,0xc45,0x1cca},
-    {1510,0xc47,0x1ccc},{1750,0xc43,0x1cc8},{1990,0xc48,0x1ccd},
-    {2230,0xc46,0x1ccb}
+    {70,RES_CP_WIG_PROFESSOR,RES_NAMCAM_FRAME_WIG_PROFESSOR},{310,RES_CP_WIG_COWBOY,RES_NAMCAM_FRAME_WIG_COWBOY},{550,RES_CP_WIG_COLOURFUL,RES_NAMCAM_FRAME_WIG_COLOURFUL},
+    {790,RES_CP_WIG_CLEOPATRA,RES_NAMCAM_FRAME_WIG_CLEOPATRA},{1030,RES_CP_WIG_PIRATE,RES_NAMCAM_FRAME_WIG_PIRATE},{1270,RES_CP_WIG_SAMURAI,RES_NAMCAM_FRAME_WIG_SAMURAI},
+    {1510,RES_CP_WIG_BEAR,RES_NAMCAM_FRAME_WIG_BEAR},{1750,RES_CP_WIG_CAT,RES_NAMCAM_FRAME_WIG_CAT},{1990,RES_CP_WIG_HATTER,RES_NAMCAM_FRAME_WIG_HATTER},
+    {2230,RES_CP_WIG_DINOSAUR,RES_NAMCAM_FRAME_WIG_DINOSAUR}
 };
 
 /* Frame 0 (the character's) is always offered; frame i of 1 to 10 once the
@@ -101,7 +101,7 @@ static MileageEntry mileageEntries[NAMCAM_FRAMES - 1] = {
  * otherwise the prompt voice plays and lamp 0 lights. */
 clFlowNamcam::clFlowNamcam() {
     SetSyncTarget(FLOW_NAMCAM);
-    PreloadResource(0x18dd);
+    PreloadResource(RES_NAMCAM_ALIGN_FACE_CAPTION);
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         available[i] = 0;
     }
@@ -123,15 +123,15 @@ clFlowNamcam::clFlowNamcam() {
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
             icons[i] = new Sprite(0x1b2, 0, 0);
-            icons[i]->SetAnimParam(0xc32, mileageCharacter[g_characterId].icon);
+            icons[i]->SetAnimParam(RES_CP_MARIO_CAP, mileageCharacter[g_characterId].icon);
             icons[i]->Preload();
             labels[i] = new Sprite(0x1ae, 0, 0);
-            labels[i]->SetAnimParam(0x1cb7, mileageCharacter[g_characterId].title);
+            labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageCharacter[g_characterId].title);
             labels[i]->Preload();
         } else {
             if (available[i]) {
                 icons[i] = new Sprite(0x1b3, 0, 0);
-                icons[i]->SetAnimParam(0xc3f, mileageEntries[i - 1].label);
+                icons[i]->SetAnimParam(RES_CP_WIG_COLOURFUL, mileageEntries[i - 1].label);
                 icons[i]->Preload();
                 icons[i]->alpha = 0.7f;
                 icons[i]->SetScale(0.6f);
@@ -140,7 +140,7 @@ clFlowNamcam::clFlowNamcam() {
                 icons[i] = new Sprite(0x1b1, 1, 0);
             }
             labels[i] = new Sprite(0x1ae, 0, 0);
-            labels[i]->SetAnimParam(0x1cb7, mileageEntries[i - 1].title);
+            labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageEntries[i - 1].title);
             labels[i]->Preload();
         }
         icons[i]->SetPos(51.0f * (float)i + 65.0f, 308.0f);
@@ -216,7 +216,7 @@ clFlowNamcam::~clFlowNamcam() {
         delete icons[i];
         delete labels[i];
     }
-    ReleaseResource(0x18DD);
+    ReleaseResource(RES_NAMCAM_ALIGN_FACE_CAPTION);
     SpriteHandle_ResetAll();
     SetupBgSprites(1);
 }

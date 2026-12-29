@@ -34,7 +34,7 @@
 #include "game/BootDispatcher.h"
 #include "game/InputButtons.h"
 extern "C" {
-/* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
+/* This unit's .rodata, 0x80360498..0x803604F8. */
 extern const int g_resultCupModelRes[8][2] = {
     { 2720, 2721 }, /* CUP_MR */
     { 2692, 2693 }, /* CUP_DK */
@@ -200,10 +200,10 @@ void clCSPartsChallenge::Update() {
             done = 0;
             NextState();
             SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
-            SoundMgr_Play(0x1A);
+            SoundMgr_Play(SE_CHALLENGE_RESULT_BURST);
             int idx = cup - 1;
-            anims[1]->SetAnimParamCached(0xA9C, g_resultCupModelRes[idx][0]);
-            anims[1]->SetAnimParamCached(0xA9D, g_resultCupModelRes[idx][1]);
+            anims[1]->SetAnimParamCached(RES_BGIMG_MH_5A, g_resultCupModelRes[idx][0]);
+            anims[1]->SetAnimParamCached(RES_BGIMG_MH_5B, g_resultCupModelRes[idx][1]);
         }
         break;
     case CHALLENGE_FROM_BLACK:
@@ -264,8 +264,8 @@ void clCSPartsChallenge::DrawTitle(float fade) {
             letterGlow = 1.0f - (letterGlow - 1.0f);
         }
     }
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, letterGlow, RES_INVITE_LETTER, 2);
-    void *ctx = TextRenderer_GetInstance();
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, letterGlow, RES_INVITE_LETTER, DRAW2D_TINT);
+    TextRenderer *ctx = TextRenderer::GetInstance();
     TextManager tm;
     tm.SetAlign(1);
     tm.SetTexture(GetLangText(LANG_INVITE_CLEARED, -1), Cup_GetName(cup, -1));
@@ -275,7 +275,7 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     color = alpha | 0xFFFFFF00;
     tm.SetColor(color);
     tm.ApplyAlign();
-    TextRenderer_Draw(ctx, &tm, obj);
+    ctx->Draw(&tm, obj);
     tm.SetAlign(0);
     tm.ApplyAlign();
     tm.font = 1;
@@ -288,26 +288,26 @@ void clCSPartsChallenge::DrawTitle(float fade) {
         tm.SetPos(x, 377.0f);
         tm.SetTexture(GetLangText(LANG_INVITE_FROM, -1));
         tm.color = color;
-        TextRenderer_Draw(ctx, &tm, obj);
+        ctx->Draw(&tm, obj);
         len = strlen(GetLangText(LANG_INVITE_FROM, -1));
         x += 10.5f * len;
         tm.SetPos(x, 377.0f);
         tm.SetTexture(GetLangText(LANG_INVITE_LETTER, -1));
         tm.color = alpha | 0xE0E02000;
-        TextRenderer_Draw(ctx, &tm, obj);
+        ctx->Draw(&tm, obj);
         len = strlen(GetLangText(LANG_INVITE_LETTER, -1));
         x += 10.5f * len;
         tm.SetPos(x, 377.0f);
         tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED, -1));
         tm.color = color;
-        TextRenderer_Draw(ctx, &tm, obj);
+        ctx->Draw(&tm, obj);
     } else {
         tm.SetPos(320.0f, 370.0f);
         tm.SetTexture(GetLangText(LANG_INVITE2_FROM, -1));
         tm.color = color;
         tm.SetAlign(1);
         tm.ApplyAlign();
-        TextRenderer_Draw(ctx, &tm, obj);
+        ctx->Draw(&tm, obj);
         tm.SetAlign(0);
         sprintf(buf, "%s%s", GetLangText(LANG_INVITE2_LETTER, -1), GetLangText(LANG_INVITE2_ARRIVED, -1));
         len = strlen(buf);
@@ -316,13 +316,13 @@ void clCSPartsChallenge::DrawTitle(float fade) {
         tm.SetTexture(GetLangText(LANG_INVITE2_LETTER, -1));
         tm.color = color;
         tm.ApplyAlign();
-        TextRenderer_Draw(ctx, &tm, obj);
+        ctx->Draw(&tm, obj);
         len = strlen(GetLangText(LANG_INVITE2_LETTER, -1));
         x += 15.5f * len;
         tm.SetPos(x, 400.0f);
         tm.SetTexture(GetLangText(LANG_INVITE2_ARRIVED, -1));
         tm.color = alpha | 0xE0E02000;
-        TextRenderer_Draw(ctx, &tm, obj);
+        ctx->Draw(&tm, obj);
     }
 }
 
@@ -342,7 +342,7 @@ static inline void PlaceThreeLines(TextManager &line0, TextManager &line1, TextM
 /* The cup's challenge card and its rule lines (the time limit or the count
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
-    void *ctx;
+    TextRenderer *ctx;
     int count;
     float limit;
 
@@ -356,7 +356,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextManager line1;
     TextManager line2;
     float scale = 0.1f * (1.0f - fade) + 1.0f;
-    if (g_backupData.options.region == 0) {
+    if (g_backupData.options.region == REGION_JPN) {
         line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
         line2.SetTexture("");
@@ -425,23 +425,23 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         }
         PlaceThreeLines(line0, line1, line2, scale);
     }
-    ctx = TextRenderer_GetInstance();
+    ctx = TextRenderer::GetInstance();
     line0.SetAlign(1);
     line0.SetScale(scale, scale);
     line0.color = (alpha & 0xFF) | 0xFFFFFF00;
     line0.font = 1;
     line0.ApplyAlign();
-    TextRenderer_Draw(ctx, &line0, 5);
+    ctx->Draw(&line0, 5);
     line1.SetAlign(1);
     line1.SetScale(scale, scale);
     line1.SetColor((alpha & 0xFF) | 0xFFFFFF00);
     line1.ApplyAlign();
-    TextRenderer_Draw(ctx, &line1, 5);
+    ctx->Draw(&line1, 5);
     line2.SetAlign(1);
     line2.SetScale(scale, scale);
     line2.SetColor((alpha & 0xFF) | 0xFFFFFF00);
     line2.ApplyAlign();
-    TextRenderer_Draw(ctx, &line2, 5);
+    ctx->Draw(&line2, 5);
 }
 
 /* Draws the step's parts: banner and letter, the black fades, the card. */

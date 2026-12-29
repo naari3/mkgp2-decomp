@@ -15,6 +15,7 @@
  */
 #include "game/CardTrack.h"
 #include "game/bitread/TaPassword.h"
+#include "game/SoundIds.h"
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 #include "game/CardBackupCapture.h"
@@ -98,8 +99,9 @@ int g_cardFaceMode = CARDFACE_FULL;
  * card of a renewal. */
 const char *g_cardFaceUsedMark[2] = { "使用済", "[used]" };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
-/* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so they precede the switch tables, and after the
- * retry title, whose strings come first in .sdata2. */
+/* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so
+ * they precede the switch tables, and after the retry title, whose strings
+ * come first in .sdata2. */
 extern const char *g_cardFaceDigitGlyphs[10] = {
 "０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
 };
@@ -1492,7 +1494,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
         unsigned char goldKoura = OneIn(20);
         unsigned char goldBanana = OneIn(20);
         if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {
-            SoundMgr_PlaySE(0xab);
+            SoundMgr_PlaySE(SE_COIN);
         }
         g_playerData.GrantSpecialItems(goldTarai, goldKoura, goldBanana, 0);
         card_force_backup_now();

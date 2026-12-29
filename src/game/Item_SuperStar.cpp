@@ -1,5 +1,6 @@
 /* 0x80112BE4..0x80113114: the super star (ITEM_SUPER_STAR), a microphone
  * held in the hand (it_w_06_microphone.dat). */
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
@@ -19,9 +20,6 @@
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
 
-#ifdef __MWERKS__
-#else /* with its parameter, as the definition has it */
-#endif
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
 float g_superStarHandScale = 1.5f;
@@ -37,7 +35,7 @@ struct SparkOffsets {
 };
 
 SparkOffsets g_superStarHandOffsets = {
-    { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 0.5f, 0.0f }, { 0.0f, DEG_TO_RAD(150.0f), 0.0f }, { 0.0f, 3.0f, 0.0f },
 };
 
 /* Defined below. */
@@ -133,8 +131,8 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 0;
         self->step++;
     case SUPERSTAR_SPIN:
-        sub->u18.f += 0.69813156f;
-        if (12.740901f < sub->u18.f) {
+        sub->u18.f += DEG_TO_RAD(40.0f);
+        if (DEG_TO_RAD(730.0f) < sub->u18.f) {
             sub->u18.f = 0.0f;
             sub->u1C.speed = 0.0f;
             self->step++;
@@ -165,6 +163,6 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         v.y += sub->u14.height;
         Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, v);
-        self->rotation.y = Angle_Wrap(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));
+        self->rotation.y = Angle_Wrap(sub->u18.f + (DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m)));
     }
 }

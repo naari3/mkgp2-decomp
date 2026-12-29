@@ -7,6 +7,8 @@
  * mangled names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
@@ -109,7 +111,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
             bursts[i].pos.y = y;
             bursts[i].pos.z = z;
             for (int j = 0; j < 10; j++) {
-                float angle = 6.2831855f * g_randTable64[randIdx];
+                float angle = MTXDegToRad(360.0f) * g_randTable64[randIdx];
                 randIdx++;
                 if (randIdx >= 64) {
                     randIdx = 0;
@@ -141,9 +143,9 @@ void clLavaSplash::Update() {
                 bursts[i].active = 0;
             } else {
                 if (bursts[i].t <= 7.0f) {
-                    bursts[i].scale = 1.5707964f * bursts[i].t / 7.0f;
+                    bursts[i].scale = MTXDegToRad(90.0f) * bursts[i].t / 7.0f;
                 } else if (bursts[i].t <= 15.0f) {
-                    bursts[i].scale = 1.5707964f * (15.0f - bursts[i].t) / 8.0f;
+                    bursts[i].scale = MTXDegToRad(90.0f) * (15.0f - bursts[i].t) / 8.0f;
                 } else {
                     bursts[i].scale = 0.0f;
                 }
@@ -171,7 +173,7 @@ void clLavaSplash::Draw() {
         }
     }
     {
-        GXChannel ch(fluidIn->GetRootJObj(), HSD_JObjGetDObj(fluidIn->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(fluidIn->GetRootJObj(), HSD_JObjGetDObj(fluidIn->GetRootJObj()), RENDER_XLU, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible && b->scale > 0.0f) {
@@ -195,7 +197,7 @@ void clLavaSplash::Draw() {
         }
     }
     {
-        GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible) {

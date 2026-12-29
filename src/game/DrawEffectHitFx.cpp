@@ -1,6 +1,7 @@
 /* DrawEffect callbacks, 0x800C4C30..0x800C64A8: sparks, star bursts, glow
  * trails, spark sprays, the sparks circling a kart, smoke pieces and hit
  * splashes. */
+#include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"
@@ -85,7 +86,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 }
                 group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                 if (self->variant == 2 || self->variant == 3) {
-                    group->children[i]->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    group->children[i]->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 }
                 float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
                 if (1.0f < scale) {
@@ -277,15 +278,15 @@ void Effect_StarBurst_Update(DrawEffect *self) {
             self->work.offset.z *= -1.0f;
         }
         self->work.pulse.yOffset = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         ++self->state;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
-        self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
+        self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
         self->scale =
             self->work.pulse.size *
-            (1.0f - Math_FAbs(sinf(0.017453289f * (180.0f * self->work.pulse.t + 90.0f))));
-        self->work.pulse.t += 0.033333335f;
+            (1.0f - Math_FAbs(sinf(DEG_TO_RAD(180.0f * self->work.pulse.t + 90.0f))));
+        self->work.pulse.t += 1.0f / 30.0f;
         if (1.0f < self->work.pulse.t) {
             self->slot.visible = 0;
             self->finished = 1;
@@ -322,7 +323,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
         self->work.twinkle.yOffset -= 0.1f;
-        self->work.twinkle.phase = Angle_Wrap(0.5235987f + self->work.twinkle.phase);
+        self->work.twinkle.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + self->work.twinkle.phase);
         {
             float oscillation = sinf(self->work.twinkle.phase);
             self->scale = self->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
@@ -360,7 +361,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN: {
         self->work.offset.y -= 0.1f;
-        self->work.twinkle.phase = Angle_Wrap(0.5235987f + self->work.twinkle.phase);
+        self->work.twinkle.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + self->work.twinkle.phase);
         float wave = sinf(self->work.twinkle.phase);
         float pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
         self->scale = self->work.twinkle.size * pulse;
@@ -428,8 +429,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         } else {
             self->work.piece.alpha = 1.0f;
         }
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.piece.spin = DEG_TO_RAD(Rand_RangeFloat(-2.0f, 2.0f));
         if (self->work.driver) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }
@@ -466,7 +467,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        self->work.piece.pull -= 0.033333335f;
+        self->work.piece.pull -= 1.0f / 30.0f;
         if (self->work.piece.pull < 0.0f) {
             self->work.piece.pull = 0.0f;
         }
@@ -556,8 +557,8 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         }
         self->work.hitBurst.life = 1.0f;
         self->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.hitBurst.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.hitBurst.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->work.timers[0] = 30;
         if (self->work.driver) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());

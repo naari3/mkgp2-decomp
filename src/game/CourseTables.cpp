@@ -541,8 +541,7 @@ const int g_charaIconIds[CHARA_COUNT] = {
 const char *g_langTextFallback = g_emptyString;
 
 /* g_langTexts by (id, lang); an id past the table gives the fallback, a
- * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4; was
- * GetTextureByIdAndLang.c.) */
+ * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4.) */
 extern "C" const char *GetLangText(unsigned int id, int lang) {
     if (id >= 0xA0) {
         return g_langTextFallback;

@@ -1,5 +1,6 @@
 /* 0x80107B00..0x80108484: the items that are only an effect and a hit area:
  * explosions, smoke clouds (the _HIT forms) and the surprise ball's burst. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/voice/RaceVoice.h"
@@ -34,7 +35,7 @@
  * (ITEM_BIKUURI_BALL_HIT, 10 frames). */
 #define EFFECT (w->fx)
 
-/* An explosion (sound 0x60 and its effect): the bomb's (ITEM_BOMB_EXPLOSION,
+/* An explosion (SE_EXPLOSION and its effect): the bomb's (ITEM_BOMB_EXPLOSION,
  * radius 65) hits every kart in reach for one frame; the smaller one (19.5)
  * only shows the effect. */
 void Item_Tick_Explosion(ItemObject *self) {
@@ -92,8 +93,8 @@ void Item_Tick_Explosion(ItemObject *self) {
  * ITEM_ENRAKU, ITEM_KINOKO_NO_KONA and ITEM_ONARA turn into
  * (g_itemAliasTable): the smoke cloud; it spawns the item smoke effect
  * (Effect_ItemSmokeSwarm_Update), hovers about 10 units over the ground
- * for 900 frames and registers as a hit area; ITEM_ONARA_HIT also drifts
- * with the driver's kart. */
+ * until the item-hit registry drops it, and is a hit area; ITEM_ONARA_HIT
+ * also drifts with the driver's kart. */
 void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
@@ -137,7 +138,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             if (w->u14.t < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(1.0f - sinf(1.570796f * w->u14.t), &d, &d);
+                Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->u14.t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
                 Vec3_Copy(&w->anchor, &t);
             }
@@ -241,8 +242,8 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* The surprise ball's burst (radius 40, sound 0xC4): for 10 frames it hits
- * the karts it touches. */
+/* The surprise ball's burst (radius 40, SE_BIKKURI_BALL_BURST): for 10 frames
+ * it hits the karts it touches. */
 void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     int hit;

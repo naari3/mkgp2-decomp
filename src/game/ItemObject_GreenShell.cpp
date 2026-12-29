@@ -1,5 +1,6 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -137,8 +138,8 @@ inline void GreenShellWork::StopRollSE() {
 
 static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
-    w->phase = Angle_Wrap(0.5235987f + w->phase);
-    self->rotation.x = 0.785398f * sinf(w->phase);
+    w->phase = Angle_Wrap(DEG_TO_RAD(30.0f) + w->phase);
+    self->rotation.x = DEG_TO_RAD(45.0f) * sinf(w->phase);
     self->EaseScale(1.75f);
 }
 
@@ -171,7 +172,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
+            self->HoldOnItemSetHand(w->setEffect, 1, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -206,7 +207,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             } else {
                 w->bounces = 1;
             }
-            w->spin = 0.087266445f;
+            w->spin = DEG_TO_RAD(5.0f);
             w->phase = 0.0f;
             w->timers[0] = 300;
             w->timers[1] = 0;
@@ -243,9 +244,9 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        w->spin += 0.034906577f;
-        if (1.0471973f < w->spin) {
-            w->spin = 1.0471973f;
+        w->spin += DEG_TO_RAD(2.0f);
+        if (DEG_TO_RAD(60.0f) < w->spin) {
+            w->spin = DEG_TO_RAD(60.0f);
         }
         GreenShell_Spin(self, w);
         int hit = self->CheckCollision();
@@ -384,8 +385,8 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
-                Vec2_RotateX(&v, &v, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                Vec2_RotateY(&v, &v, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateX(&v, &v, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
+                Vec2_RotateY(&v, &v, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 Vec3_Scale(0.2f, &s, &self->velocity);
                 Vec3_Lerp(&e->vel, v, s, 0.5f);
                 e->scale = 0.4f * self->scale;
@@ -437,12 +438,12 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
-    Item_ReturnToOwner(self, &w->groundY, &w->spin, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->groundY, &w->spin, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
-    Item_OrbitHitter(self, &w->launchPos, &w->timers[0], 1.75f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &w->launchPos, &w->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w) {

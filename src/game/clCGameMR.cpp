@@ -4,6 +4,7 @@
  * ball (MRO_suikaball.dat) through four checkpoints and over the goal
  * line, for coins. */
 
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/SceneFog.h"
 #include "game/MtxTranslationInline.h"
@@ -208,7 +209,7 @@ static inline void DrawCheckpointBands() {
         GXColor1u32(0xE0202080);
     }
     GXSetCullMode(GX_CULL_BACK);
-    HSD_StateInvalidate(0x7e);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
 /* A goal or checkpoint line: two end points, the direction between them
@@ -307,10 +308,10 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        if (SoundMgr_IsActive(0xab) == 1) {
-            SoundMgr_Stop(0xab);
+        if (SoundMgr_IsActive(SE_COIN) == 1) {
+            SoundMgr_Stop(SE_COIN);
         }
-        SoundMgr_PlaySE(0xab);
+        SoundMgr_PlaySE(SE_COIN);
         int i = 0;
         for (int k = 0; k < 6; k++) {
             if (shots[k].active == 0) {
@@ -416,47 +417,47 @@ clCGameMR::clCGameMR() {
 
 /* Frees all of it again and purges the ROM cache. */
 clCGameMR::~clCGameMR() {
-    delete this->coinBurst;
+    delete coinBurst;
     FreeBufs();
     SoundMgr_Stop(SE_AMBIENCE_MR);
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    delete this->scene;
-    delete this->lakitu;
-    delete this->goalCamera;
+    delete scene;
+    delete lakitu;
+    delete goalCamera;
     SetPlayerCarObject(0);
-    delete this->car;
+    delete car;
     g_raceCamera = 0;
-    if (this->shadow != 0) {
-        delete this->shadow;
+    if (shadow != 0) {
+        delete shadow;
     }
-    if (this->lights != 0) {
-        HsdRef_Unref(this->lights);
+    if (lights != 0) {
+        HsdRef_Unref(lights);
     }
-    delete this->environment;
-    delete this->hud;
-    delete this->suikaBall;
-    if (this->goalLine != 0) {
-        delete this->goalLine;
+    delete environment;
+    delete hud;
+    delete suikaBall;
+    if (goalLine != 0) {
+        delete goalLine;
     }
-    delete this->sea;
-    delete this->ripple;
-    if (this->slots != 0) {
+    delete sea;
+    delete ripple;
+    if (slots != 0) {
         for (unsigned int i = 0; i < 3; i++) {
-            if (this->slots[i].bufA != 0) {
-                delete[] this->slots[i].bufA;
+            if (slots[i].bufA != 0) {
+                delete[] slots[i].bufA;
             }
-            if (this->slots[i].bufB != 0) {
-                delete[] this->slots[i].bufB;
+            if (slots[i].bufB != 0) {
+                delete[] slots[i].bufB;
             }
-            if (this->slots[i].objA != 0) {
-                delete this->slots[i].objA;
+            if (slots[i].objA != 0) {
+                delete slots[i].objA;
             }
-            if (this->slots[i].objB != 0) {
-                delete this->slots[i].objB;
+            if (slots[i].objB != 0) {
+                delete slots[i].objB;
             }
         }
-        delete[] this->slots;
+        delete[] slots;
     }
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
@@ -465,9 +466,9 @@ clCGameMR::~clCGameMR() {
 }
 
 /* One frame: course music before the start, drives the kart and pushes the
- * ball with it (a bump slows the kart to 0.3, sound 0x5D), pays 2 coins for
- * each of the first three checkpoints and 4 for the fourth, 5 for the goal,
- * counts the time down and shows the result. */
+ * ball with it (a bump slows the kart to 0.3, SE_MR_WATERMELON_HIT), pays 2
+ * coins for each of the first three checkpoints and 4 for the fourth, 5 for
+ * the goal, counts the time down and shows the result. */
 int clCGameMR::Update() {
     float(*mtx)[4];
     Vec delta;
@@ -479,12 +480,12 @@ int clCGameMR::Update() {
     if (!IsRaceStarted()) {
         if (bgmOn == 0) {
             SoundMgr_Play(SE_AMBIENCE_MR);
-            SoundMgr_Play(0xd5);
+            SoundMgr_Play(SE_MR_CHALLENGE_LOOP);
             bgmOn = 1;
         }
     } else if (bgmOn == 1) {
         ClSound_FadeOut(SE_AMBIENCE_MR, 1);
-        ClSound_FadeOut(0xd5, 1);
+        ClSound_FadeOut(SE_MR_CHALLENGE_LOOP, 1);
         bgmOn = 0;
     }
     GetRaceContextPtr()->PerFrameUpdate();
@@ -555,21 +556,21 @@ int clCGameMR::Update() {
             state = -50;
             coins += 5;
             coinBurst->Launch(&pos, kx, kz, 0.0f);
-            coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-            coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-            coinBurst->Launch(&pos, kx, kz, 1.570796f);
-            coinBurst->Launch(&pos, kx, kz, -1.570796f);
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
         }
         if (checkpoints->UpdateGates(&pos) == true) {
             if (checkpoints->next <= 3) {
-                coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-                coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
                 coins += 2;
             } else {
-                coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-                coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-                coinBurst->Launch(&pos, kx, kz, 1.570796f);
-                coinBurst->Launch(&pos, kx, kz, -1.570796f);
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
                 coins += 4;
             }
         }
@@ -586,7 +587,7 @@ int clCGameMR::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        g_raceTimeRemaining -= 0.016666668f;
+        g_raceTimeRemaining -= 1.0f / 60.0f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             finished = 1;
@@ -601,12 +602,12 @@ int clCGameMR::Update() {
     if (finished != 0) {
         if (state == 0) {
             SetChallengeCoins(coins);
-            ClSound_FadeOut(0xd5, 2);
+            ClSound_FadeOut(SE_MR_CHALLENGE_LOOP, 2);
             if (goalReached != 0) {
                 car->GetDriver()->ResetOnGoal();
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);
-                SoundMgr_Play(0xd6);
+                SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
             } else {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);
@@ -622,7 +623,7 @@ int clCGameMR::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws the course, kart, Lakitu, items, ball, sea, the figures (posed from
@@ -674,5 +675,5 @@ void clCGameMR::Draw() {
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(0x7f);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }

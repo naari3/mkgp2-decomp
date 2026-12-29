@@ -11,6 +11,7 @@
  * right after it, which gives the original's name/vtable/code interleaving
  * one page at a time (docs/notes/rtti_classes.md, "the test-mode scene").
  */
+#include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clRankLog.h"
@@ -133,10 +134,10 @@ public:
         TickPedalRepeat(&repeat);
         unsigned char changed = 0;
         int step = 0;
-        if (GetInputManager()->GetPlayer(0)->IsPressed(1)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE)) {
             ++cursor;
             if (cursor > 2) cursor = 0;
-        } else if (GetInputManager()->GetPlayer(0)->IsPressed(2)) {
+        } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_BUTTON2)) {
             --cursor;
             if (cursor < 0) cursor = 2;
         } else if (repeat == 1) step = 1;
@@ -297,7 +298,7 @@ public:
         if (model) {
             model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * p->pos.x, 0.02f * p->pos.y, 0.02f * p->pos.z);
-            model->SetRotation(0.017453292f * p->rot.x, 0.017453292f * p->rot.y, 0.017453292f * p->rot.z);
+            model->SetRotation(MTXDegToRad(p->rot.x), MTXDegToRad(p->rot.y), MTXDegToRad(p->rot.z));
             float scale = 0.02f * p->scale;
             model->SetScale(scale, scale, scale);
             Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
@@ -315,7 +316,7 @@ public:
             else tierSprite = tier + 0x503;
             overlaySprite = overlay < 0 ? -1 : overlay + 0x4f3;
             params = ItemClass_GetColor(tier);
-            Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
+            Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, RES_CEREMONY_BAND, 0);
             Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
             int icon = Cup_GetModelResource(g_cupId, 0);
             Draw2D_SpriteRGBA(layer + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
@@ -609,5 +610,5 @@ void clCSSceneTest::Draw() {
         break;
     }
     SpriteHandle_DrawAllLayersThunk2();
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }

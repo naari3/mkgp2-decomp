@@ -5,6 +5,7 @@ struct HSD_JObj;
 struct HSD_MObj;
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_JObj.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
@@ -42,7 +43,7 @@ RainScreen::RainScreen() {
         HSD_JObjSetFlags(jobj, JOBJ_BILLBOARD);
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             if (i < 1) {
-                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x20000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), RENDER_NO_ZUPDATE);
                 HSD_TObj *tobj = HSD_MObjGetTObj(HSD_DObjGetMObj(dobj));
                 if (tobj != 0) {
                     tobj->wrap_s = 1;
@@ -53,7 +54,7 @@ RainScreen::RainScreen() {
                 dobjs[i] = dobj;
                 i++;
             } else {
-                HSD_DObjSetFlags(dobj, 1);
+                HSD_DObjSetFlags(dobj, DOBJ_HIDDEN);
             }
         }
     }
@@ -83,7 +84,7 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     pos.z = layer->depth;
     PSMTXMultVec(inv, &pos, &pos);
     scale = frustum->left.z * -layer->depth / frustum->left.x / 5.0f;
-    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)HSD_DObjGetMObj(dobjs[0])), layer->u, layer->v);
+    TObjTranslate(HSD_MObjGetTObj(HSD_DObjGetMObj(dobjs[0])), layer->u, layer->v);
 }
 
 /* Draws the rain overlay at its place and size, one pass per drop layer with
@@ -96,9 +97,9 @@ void RainScreen::Draw() {
             if (dobjs[i] != 0) {
                 for (int j = 0; j < 1; j++) {
                     if (j == i) {
-                        HSD_DObjClearFlags(dobjs[j], 1);
+                        HSD_DObjClearFlags(dobjs[j], DOBJ_HIDDEN);
                     } else {
-                        HSD_DObjSetFlags(dobjs[j], 1);
+                        HSD_DObjSetFlags(dobjs[j], DOBJ_HIDDEN);
                     }
                 }
                 model->SetJObjPositionXYZ(pos.x, pos.y, pos.z);

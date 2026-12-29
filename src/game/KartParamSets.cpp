@@ -9,70 +9,29 @@
  * 0..2 = normal or gold / original / original enhanced, as in the debug
  * menu), the curve names from the first set that uses them. */
 #include "game/KartParamSets.h"
+#include "game/Kmh.h"
 
-const SpeedPt kKartParams_CcVariant1_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.9444447f,
-    1000.0f, 13.888889f,
-    2000.0f, 20.833334f,
-    3000.0f, 27.777779f,
-    4000.0f, 34.72222f,
-    5000.0f, 41.666668f
-};
+/* A speed curve: the speed in km/h at 500, 1000, 2000, 3000, 4000 and 5000. */
+#define SPEED_CURVE(at500, at1000, at2000, at3000, at4000, at5000) \
+    { \
+        0.0f, 0.0f, \
+        500.0f, KMH(at500), \
+        1000.0f, KMH(at1000), \
+        2000.0f, KMH(at2000), \
+        3000.0f, KMH(at3000), \
+        4000.0f, KMH(at4000), \
+        5000.0f, KMH(at5000) \
+    }
+/* The same speed from 500 on. */
+#define FLAT_SPEED_CURVE(speed) SPEED_CURVE(speed, speed, speed, speed, speed, speed)
+
+const SpeedPt kKartParams_CcVariant1_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_100cc_Curve0[7] = SPEED_CURVE(25.0f, 50.0f, 75.0f, 100.0f, 125.0f, 150.0f);
 const SpeedTable kKartParams_CcVariant1_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant1_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.2f },
     { kKartParams_CcVariant1_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.2f },
@@ -86,74 +45,18 @@ const KartParamSet kKartParams_CcVariant1_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant1_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant1_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant1_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant1_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant1_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant1_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant1_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant1_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.8148155f,
-    1000.0f, 17.629631f,
-    2000.0f, 26.444447f,
-    3000.0f, 35.259262f,
-    4000.0f, 44.074078f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_CcVariant1_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant1_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant1_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant1_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant1_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant1_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant1_150cc_Curve0[7] = SPEED_CURVE(31.733335f, 63.46667f, 95.200005f, 126.93334f, 158.66667f, 190.40001f);
 const SpeedTable kKartParams_CcVariant1_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant1_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.2f },
     { kKartParams_CcVariant1_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.2f },
@@ -167,74 +70,18 @@ const KartParamSet kKartParams_CcVariant1_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant1_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant1_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant1_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 5.555556f,
-    1000.0f, 11.111112f,
-    2000.0f, 16.666668f,
-    3000.0f, 22.222223f,
-    4000.0f, 27.777779f,
-    5000.0f, 33.333336f
-};
+const SpeedPt kKartParams_CcVariant1_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant1_50cc_Curve0[7] = SPEED_CURVE(20.0f, 40.0f, 60.0f, 80.0f, 100.0f, 120.0f);
 const SpeedTable kKartParams_CcVariant1_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant1_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.2f },
     { kKartParams_CcVariant1_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.2f },
@@ -248,74 +95,18 @@ const KartParamSet kKartParams_CcVariant1_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant1_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant7_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.888889f,
-    1000.0f, 17.777779f,
-    2000.0f, 26.666668f,
-    3000.0f, 35.555557f,
-    4000.0f, 44.444447f,
-    5000.0f, 53.333336f
-};
+const SpeedPt kKartParams_CcVariant7_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_100cc_Curve0[7] = SPEED_CURVE(32.0f, 64.0f, 96.0f, 128.0f, 160.0f, 192.0f);
 const SpeedTable kKartParams_CcVariant7_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant7_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant7_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -329,74 +120,18 @@ const KartParamSet kKartParams_CcVariant7_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 250.0f, 190.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant7_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant7_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant7_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant7_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant7_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant7_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant7_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant7_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.37037f,
-    1000.0f, 20.74074f,
-    2000.0f, 31.111113f,
-    3000.0f, 41.48148f,
-    4000.0f, 51.85185f,
-    5000.0f, 62.222225f
-};
+const SpeedPt kKartParams_CcVariant7_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant7_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant7_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant7_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant7_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant7_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant7_150cc_Curve0[7] = SPEED_CURVE(37.333332f, 74.666664f, 112.0f, 149.33333f, 186.66666f, 224.0f);
 const SpeedTable kKartParams_CcVariant7_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant7_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant7_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -410,74 +145,18 @@ const KartParamSet kKartParams_CcVariant7_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant7_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant7_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant7_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.888889f,
-    1000.0f, 17.777779f,
-    2000.0f, 26.666668f,
-    3000.0f, 35.555557f,
-    4000.0f, 44.444447f,
-    5000.0f, 53.333336f
-};
+const SpeedPt kKartParams_CcVariant7_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant7_50cc_Curve0[7] = SPEED_CURVE(32.0f, 64.0f, 96.0f, 128.0f, 160.0f, 192.0f);
 const SpeedTable kKartParams_CcVariant7_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant7_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant7_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -491,74 +170,18 @@ const KartParamSet kKartParams_CcVariant7_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 250.0f, 190.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant7_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant4_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant4_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_100cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant4_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant4_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant4_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -572,74 +195,18 @@ const KartParamSet kKartParams_CcVariant4_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant4_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant4_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant4_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant4_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant4_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant4_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant4_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant4_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant4_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant4_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant4_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant4_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant4_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant4_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant4_150cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant4_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant4_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant4_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -653,74 +220,18 @@ const KartParamSet kKartParams_CcVariant4_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant4_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant4_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant4_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant4_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant4_50cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant4_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant4_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant4_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -734,74 +245,18 @@ const KartParamSet kKartParams_CcVariant4_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant4_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant0_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant0_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_100cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant0_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant0_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant0_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -815,74 +270,18 @@ const KartParamSet kKartParams_CcVariant0_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant0_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant0_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant0_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant0_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant0_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant0_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant0_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant0_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant0_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant0_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant0_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant0_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant0_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant0_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant0_150cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant0_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant0_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant0_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -896,74 +295,18 @@ const KartParamSet kKartParams_CcVariant0_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant0_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant0_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant0_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant0_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant0_50cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant0_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant0_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant0_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -977,74 +320,18 @@ const KartParamSet kKartParams_CcVariant0_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant0_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant3_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.8148155f,
-    1000.0f, 17.629631f,
-    2000.0f, 26.444447f,
-    3000.0f, 35.259262f,
-    4000.0f, 44.074078f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_CcVariant3_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_100cc_Curve0[7] = SPEED_CURVE(31.733335f, 63.46667f, 95.200005f, 126.93334f, 158.66667f, 190.40001f);
 const SpeedTable kKartParams_CcVariant3_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant3_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant3_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1058,74 +345,18 @@ const KartParamSet kKartParams_CcVariant3_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant3_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant3_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant3_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant3_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant3_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant3_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant3_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant3_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.8148155f,
-    1000.0f, 17.629631f,
-    2000.0f, 26.444447f,
-    3000.0f, 35.259262f,
-    4000.0f, 44.074078f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_CcVariant3_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant3_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant3_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant3_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant3_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant3_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant3_150cc_Curve0[7] = SPEED_CURVE(31.733335f, 63.46667f, 95.200005f, 126.93334f, 158.66667f, 190.40001f);
 const SpeedTable kKartParams_CcVariant3_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant3_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant3_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1139,74 +370,18 @@ const KartParamSet kKartParams_CcVariant3_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant3_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant3_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant3_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.8148155f,
-    1000.0f, 17.629631f,
-    2000.0f, 26.444447f,
-    3000.0f, 35.259262f,
-    4000.0f, 44.074078f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_CcVariant3_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant3_50cc_Curve0[7] = SPEED_CURVE(31.733335f, 63.46667f, 95.200005f, 126.93334f, 158.66667f, 190.40001f);
 const SpeedTable kKartParams_CcVariant3_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant3_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant3_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1220,74 +395,18 @@ const KartParamSet kKartParams_CcVariant3_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant3_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant5_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.37037f,
-    1000.0f, 20.74074f,
-    2000.0f, 31.111113f,
-    3000.0f, 41.48148f,
-    4000.0f, 51.85185f,
-    5000.0f, 62.222225f
-};
+const SpeedPt kKartParams_CcVariant5_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_100cc_Curve0[7] = SPEED_CURVE(37.333332f, 74.666664f, 112.0f, 149.33333f, 186.66666f, 224.0f);
 const SpeedTable kKartParams_CcVariant5_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant5_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant5_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1301,74 +420,18 @@ const KartParamSet kKartParams_CcVariant5_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant5_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant5_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant5_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant5_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant5_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant5_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant5_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant5_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 18.055555f,
-    1000.0f, 30.092592f,
-    2000.0f, 42.129627f,
-    3000.0f, 48.148148f,
-    4000.0f, 60.185184f,
-    5000.0f, 72.22222f
-};
+const SpeedPt kKartParams_CcVariant5_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant5_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant5_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant5_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant5_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant5_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant5_150cc_Curve0[7] = SPEED_CURVE(65.0f, 108.33333f, 151.66666f, 173.33333f, 216.66666f, 260.0f);
 const SpeedTable kKartParams_CcVariant5_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant5_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_CcVariant5_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -1382,74 +445,18 @@ const KartParamSet kKartParams_CcVariant5_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.35f, 0.2f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0125f, 15.0f, 0.5f, 20.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.0125f, 15.0f, 0.5f, 20.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant5_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant5_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant5_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.37037f,
-    1000.0f, 20.74074f,
-    2000.0f, 31.111113f,
-    3000.0f, 41.48148f,
-    4000.0f, 51.85185f,
-    5000.0f, 62.222225f
-};
+const SpeedPt kKartParams_CcVariant5_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant5_50cc_Curve0[7] = SPEED_CURVE(37.333332f, 74.666664f, 112.0f, 149.33333f, 186.66666f, 224.0f);
 const SpeedTable kKartParams_CcVariant5_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant5_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant5_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1463,74 +470,18 @@ const KartParamSet kKartParams_CcVariant5_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant5_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant2_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant2_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_100cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant2_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant2_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant2_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1544,74 +495,18 @@ const KartParamSet kKartParams_CcVariant2_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant2_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant2_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant2_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant2_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant2_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant2_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant2_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant2_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant2_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant2_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant2_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant2_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant2_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant2_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant2_150cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant2_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant2_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant2_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1625,74 +520,18 @@ const KartParamSet kKartParams_CcVariant2_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant2_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant2_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant2_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.333334f,
-    1000.0f, 11.111112f,
-    2000.0f, 13.888889f,
-    3000.0f, 19.444445f,
-    4000.0f, 22.222223f,
-    5000.0f, 25.0f
-};
+const SpeedPt kKartParams_CcVariant2_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant2_50cc_Curve0[7] = SPEED_CURVE(30.0f, 40.0f, 50.0f, 70.0f, 80.0f, 90.0f);
 const SpeedTable kKartParams_CcVariant2_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant2_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant2_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1706,74 +545,18 @@ const KartParamSet kKartParams_CcVariant2_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant2_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant6_100cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_100cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_100cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_100cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_100cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_100cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_100cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.8148155f,
-    1000.0f, 17.629631f,
-    2000.0f, 26.444447f,
-    3000.0f, 35.259262f,
-    4000.0f, 44.074078f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_CcVariant6_100cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_100cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_100cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_100cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_100cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_100cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_100cc_Curve0[7] = SPEED_CURVE(31.733335f, 63.46667f, 95.200005f, 126.93334f, 158.66667f, 190.40001f);
 const SpeedTable kKartParams_CcVariant6_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant6_100cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant6_100cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1787,74 +570,18 @@ const KartParamSet kKartParams_CcVariant6_100cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant6_100cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant6_150cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant6_150cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant6_150cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant6_150cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant6_150cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant6_150cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_CcVariant6_150cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.37037f,
-    1000.0f, 20.74074f,
-    2000.0f, 31.111113f,
-    3000.0f, 41.48148f,
-    4000.0f, 51.85185f,
-    5000.0f, 62.222225f
-};
+const SpeedPt kKartParams_CcVariant6_150cc_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant6_150cc_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant6_150cc_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant6_150cc_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant6_150cc_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant6_150cc_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_CcVariant6_150cc_Curve0[7] = SPEED_CURVE(37.333332f, 74.666664f, 112.0f, 149.33333f, 186.66666f, 224.0f);
 const SpeedTable kKartParams_CcVariant6_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant6_150cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant6_150cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1868,74 +595,18 @@ const KartParamSet kKartParams_CcVariant6_150cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant6_150cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_CcVariant6_50cc_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_50cc_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_50cc_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_50cc_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_50cc_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_50cc_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_CcVariant6_50cc_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.8148155f,
-    1000.0f, 17.629631f,
-    2000.0f, 26.444447f,
-    3000.0f, 35.259262f,
-    4000.0f, 44.074078f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_CcVariant6_50cc_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_50cc_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_50cc_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_50cc_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_50cc_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_50cc_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_CcVariant6_50cc_Curve0[7] = SPEED_CURVE(31.733335f, 63.46667f, 95.200005f, 126.93334f, 158.66667f, 190.40001f);
 const SpeedTable kKartParams_CcVariant6_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant6_50cc_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
     { kKartParams_CcVariant6_50cc_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.98f },
@@ -1949,74 +620,18 @@ const KartParamSet kKartParams_CcVariant6_50cc = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 900.0f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant6_50cc_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.189845f,
-    1000.0f, 16.918495f,
-    2000.0f, 23.22252f,
-    3000.0f, 31.412365f,
-    4000.0f, 38.255196f,
-    5000.0f, 53.880558f
-};
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_100cc_Normal_Curve0[7] = SPEED_CURVE(29.48344f, 60.90658f, 83.601074f, 113.08451f, 137.7187f, 193.97f);
 const SpeedTable kKartParams_Donkey_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Donkey_100cc_Normal_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2030,20 +645,12 @@ const KartParamSet kKartParams_Donkey_100cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.190178f,
-    1000.0f, 14.038439f,
-    2000.0f, 21.05766f,
-    3000.0f, 27.800531f,
-    4000.0f, 39.24131f,
-    5000.0f, 55.269447f
-};
+const SpeedPt kKartParams_Donkey_100cc_Original_Curve0[7] = SPEED_CURVE(22.28464f, 50.53838f, 75.80757f, 100.08191f, 141.2687f, 198.97f);
 const SpeedTable kKartParams_Donkey_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Donkey_100cc_Original_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2057,20 +664,12 @@ const KartParamSet kKartParams_Donkey_100cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.527622f,
-    1000.0f, 17.616272f,
-    2000.0f, 24.180298f,
-    3000.0f, 32.70792f,
-    4000.0f, 39.832973f,
-    5000.0f, 56.10278f
-};
+const SpeedPt kKartParams_Donkey_100cc_Enhanced_Curve0[7] = SPEED_CURVE(30.69944f, 63.41858f, 87.04907f, 117.74851f, 143.3987f, 201.97f);
 const SpeedTable kKartParams_Donkey_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Donkey_100cc_Enhanced_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2084,74 +683,18 @@ const KartParamSet kKartParams_Donkey_100cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Donkey_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.365557f,
-    1000.0f, 32.810555f,
-    2000.0f, 47.905f,
-    3000.0f, 57.517776f,
-    4000.0f, 67.05112f,
-    5000.0f, 79.44444f
-};
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Donkey_150cc_Normal_Curve0[7] = SPEED_CURVE(58.916f, 118.118f, 172.458f, 207.064f, 241.384f, 286.0f);
 const SpeedTable kKartParams_Donkey_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Donkey_150cc_Normal_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2165,20 +708,12 @@ const KartParamSet kKartParams_Donkey_150cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 13.418334f,
-    1000.0f, 26.917501f,
-    2000.0f, 40.65917f,
-    3000.0f, 55.290005f,
-    4000.0f, 68.223335f,
-    5000.0f, 80.833336f
-};
+const SpeedPt kKartParams_Donkey_150cc_Original_Curve0[7] = SPEED_CURVE(48.306f, 96.903f, 146.373f, 199.044f, 245.604f, 291.0f);
 const SpeedTable kKartParams_Donkey_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Donkey_150cc_Original_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2192,20 +727,12 @@ const KartParamSet kKartParams_Donkey_150cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
+    1.0f / 750.0f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.823334f,
-    1000.0f, 33.728333f,
-    2000.0f, 49.245f,
-    3000.0f, 59.12667f,
-    4000.0f, 68.92667f,
-    5000.0f, 81.66667f
-};
+const SpeedPt kKartParams_Donkey_150cc_Enhanced_Curve0[7] = SPEED_CURVE(60.564f, 121.422f, 177.282f, 212.856f, 248.136f, 294.0f);
 const SpeedTable kKartParams_Donkey_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Donkey_150cc_Enhanced_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2219,74 +746,18 @@ const KartParamSet kKartParams_Donkey_150cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
+    1.0f / 750.0f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Donkey_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8392735f,
-    1000.0f, 14.128499f,
-    2000.0f, 19.39294f,
-    3000.0f, 26.232214f,
-    4000.0f, 31.946608f,
-    5000.0f, 44.99522f
-};
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Donkey_50cc_Normal_Curve0[7] = SPEED_CURVE(24.621384f, 50.862595f, 69.81458f, 94.43597f, 115.00778f, 161.98279f);
 const SpeedTable kKartParams_Donkey_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Donkey_50cc_Normal_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2300,20 +771,12 @@ const KartParamSet kKartParams_Donkey_50cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 5.19502f,
-    1000.0f, 11.781564f,
-    2000.0f, 17.672346f,
-    3000.0f, 23.331205f,
-    4000.0f, 32.932716f,
-    5000.0f, 46.38411f
-};
+const SpeedPt kKartParams_Donkey_50cc_Original_Curve0[7] = SPEED_CURVE(18.702072f, 42.413628f, 63.62044f, 83.99234f, 118.55778f, 166.98279f);
 const SpeedTable kKartParams_Donkey_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Donkey_50cc_Original_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2327,20 +790,12 @@ const KartParamSet kKartParams_Donkey_50cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Donkey_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.177051f,
-    1000.0f, 14.826277f,
-    2000.0f, 20.350718f,
-    3000.0f, 27.52777f,
-    4000.0f, 33.524384f,
-    5000.0f, 47.21744f
-};
+const SpeedPt kKartParams_Donkey_50cc_Enhanced_Curve0[7] = SPEED_CURVE(25.837383f, 53.374596f, 73.26258f, 99.09997f, 120.68778f, 169.98279f);
 const SpeedTable kKartParams_Donkey_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Donkey_50cc_Enhanced_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Donkey_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2354,74 +809,18 @@ const KartParamSet kKartParams_Donkey_50cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.1066675f,
-    1000.0f, 20.838223f,
-    2000.0f, 30.56978f,
-    3000.0f, 38.873333f,
-    4000.0f, 45.85467f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_100cc_Normal_Curve0[7] = SPEED_CURVE(39.984f, 75.0176f, 110.05121f, 139.944f, 165.07681f, 190.40001f);
 const SpeedTable kKartParams_Kinopio_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Kinopio_100cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2435,20 +834,12 @@ const KartParamSet kKartParams_Kinopio_100cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 9.77f,
-    1000.0f, 16.500446f,
-    2000.0f, 24.859224f,
-    3000.0f, 38.265835f,
-    4000.0f, 44.344944f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_Kinopio_100cc_Original_Curve0[7] = SPEED_CURVE(35.172f, 59.401608f, 89.4932f, 137.757f, 159.6418f, 195.40001f);
 const SpeedTable kKartParams_Kinopio_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Kinopio_100cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2462,20 +853,12 @@ const KartParamSet kKartParams_Kinopio_100cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.573334f,
-    1000.0f, 21.71378f,
-    2000.0f, 31.854225f,
-    3000.0f, 40.506668f,
-    4000.0f, 47.781334f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_Kinopio_100cc_Enhanced_Curve0[7] = SPEED_CURVE(41.664f, 78.1696f, 114.67521f, 145.824f, 172.0128f, 198.40001f);
 const SpeedTable kKartParams_Kinopio_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Kinopio_100cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2489,74 +872,18 @@ const KartParamSet kKartParams_Kinopio_100cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.477777f,
-    1000.0f, 33.36667f,
-    2000.0f, 50.011112f,
-    3000.0f, 63.85556f,
-    4000.0f, 72.333336f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Kinopio_150cc_Normal_Curve0[7] = SPEED_CURVE(80.92f, 120.12f, 180.04f, 229.88f, 260.4f, 280.0f);
 const SpeedTable kKartParams_Kinopio_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Kinopio_150cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2570,20 +897,12 @@ const KartParamSet kKartParams_Kinopio_150cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 18.129168f,
-    1000.0f, 33.170834f,
-    2000.0f, 50.1125f,
-    3000.0f, 59.45417f,
-    4000.0f, 70.458336f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_Kinopio_150cc_Original_Curve0[7] = SPEED_CURVE(65.265f, 119.415f, 180.405f, 214.035f, 253.65f, 285.0f);
 const SpeedTable kKartParams_Kinopio_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Kinopio_150cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2597,20 +916,12 @@ const KartParamSet kKartParams_Kinopio_150cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 23.12f,
-    1000.0f, 34.32f,
-    2000.0f, 51.440002f,
-    3000.0f, 65.68f,
-    4000.0f, 74.4f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_Kinopio_150cc_Enhanced_Curve0[7] = SPEED_CURVE(83.232f, 123.552f, 185.184f, 236.448f, 267.84f, 288.0f);
 const SpeedTable kKartParams_Kinopio_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Kinopio_150cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2624,74 +935,18 @@ const KartParamSet kKartParams_Kinopio_150cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 9.107467f,
-    1000.0f, 17.087343f,
-    2000.0f, 25.06722f,
-    3000.0f, 31.876135f,
-    4000.0f, 37.600826f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Kinopio_50cc_Normal_Curve0[7] = SPEED_CURVE(32.78688f, 61.51443f, 90.24199f, 114.75408f, 135.36298f, 156.128f);
 const SpeedTable kKartParams_Kinopio_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Kinopio_50cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2705,20 +960,12 @@ const KartParamSet kKartParams_Kinopio_50cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.45963f,
-    1000.0f, 13.427334f,
-    2000.0f, 20.141003f,
-    3000.0f, 27.600632f,
-    4000.0f, 35.06026f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_Kinopio_50cc_Original_Curve0[7] = SPEED_CURVE(26.854668f, 48.3384f, 72.50761f, 99.362274f, 126.21694f, 161.128f);
 const SpeedTable kKartParams_Kinopio_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Kinopio_50cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2732,20 +979,12 @@ const KartParamSet kKartParams_Kinopio_50cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Kinopio_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_Kinopio_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_Kinopio_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Kinopio_50cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Kinopio_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2759,74 +998,18 @@ const KartParamSet kKartParams_Kinopio_50cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.189845f,
-    1000.0f, 16.918495f,
-    2000.0f, 23.22252f,
-    3000.0f, 31.412365f,
-    4000.0f, 38.255196f,
-    5000.0f, 53.880558f
-};
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_100cc_Normal_Curve0[7] = SPEED_CURVE(29.48344f, 60.90658f, 83.601074f, 113.08451f, 137.7187f, 193.97f);
 const SpeedTable kKartParams_Koopa_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Koopa_100cc_Normal_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2840,20 +1023,12 @@ const KartParamSet kKartParams_Koopa_100cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.190178f,
-    1000.0f, 14.038439f,
-    2000.0f, 21.05766f,
-    3000.0f, 27.800531f,
-    4000.0f, 39.24131f,
-    5000.0f, 55.269447f
-};
+const SpeedPt kKartParams_Koopa_100cc_Original_Curve0[7] = SPEED_CURVE(22.28464f, 50.53838f, 75.80757f, 100.08191f, 141.2687f, 198.97f);
 const SpeedTable kKartParams_Koopa_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Koopa_100cc_Original_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2867,20 +1042,12 @@ const KartParamSet kKartParams_Koopa_100cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.527622f,
-    1000.0f, 17.616272f,
-    2000.0f, 24.180298f,
-    3000.0f, 32.70792f,
-    4000.0f, 39.832973f,
-    5000.0f, 56.10278f
-};
+const SpeedPt kKartParams_Koopa_100cc_Enhanced_Curve0[7] = SPEED_CURVE(30.69944f, 63.41858f, 87.04907f, 117.74851f, 143.3987f, 201.97f);
 const SpeedTable kKartParams_Koopa_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Koopa_100cc_Enhanced_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2894,74 +1061,18 @@ const KartParamSet kKartParams_Koopa_100cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Koopa_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.365557f,
-    1000.0f, 32.810555f,
-    2000.0f, 47.905f,
-    3000.0f, 57.517776f,
-    4000.0f, 67.05112f,
-    5000.0f, 79.44444f
-};
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Koopa_150cc_Normal_Curve0[7] = SPEED_CURVE(58.916f, 118.118f, 172.458f, 207.064f, 241.384f, 286.0f);
 const SpeedTable kKartParams_Koopa_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Koopa_150cc_Normal_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -2975,20 +1086,12 @@ const KartParamSet kKartParams_Koopa_150cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 13.418334f,
-    1000.0f, 26.917501f,
-    2000.0f, 40.65917f,
-    3000.0f, 55.290005f,
-    4000.0f, 68.223335f,
-    5000.0f, 80.833336f
-};
+const SpeedPt kKartParams_Koopa_150cc_Original_Curve0[7] = SPEED_CURVE(48.306f, 96.903f, 146.373f, 199.044f, 245.604f, 291.0f);
 const SpeedTable kKartParams_Koopa_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Koopa_150cc_Original_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3002,20 +1105,12 @@ const KartParamSet kKartParams_Koopa_150cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
+    1.0f / 750.0f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.823334f,
-    1000.0f, 33.728333f,
-    2000.0f, 49.245f,
-    3000.0f, 59.12667f,
-    4000.0f, 68.92667f,
-    5000.0f, 81.66667f
-};
+const SpeedPt kKartParams_Koopa_150cc_Enhanced_Curve0[7] = SPEED_CURVE(60.564f, 121.422f, 177.282f, 212.856f, 248.136f, 294.0f);
 const SpeedTable kKartParams_Koopa_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Koopa_150cc_Enhanced_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3029,74 +1124,18 @@ const KartParamSet kKartParams_Koopa_150cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
+    1.0f / 750.0f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Koopa_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8392735f,
-    1000.0f, 14.128499f,
-    2000.0f, 19.39294f,
-    3000.0f, 26.232214f,
-    4000.0f, 31.946608f,
-    5000.0f, 44.99522f
-};
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Koopa_50cc_Normal_Curve0[7] = SPEED_CURVE(24.621384f, 50.862595f, 69.81458f, 94.43597f, 115.00778f, 161.98279f);
 const SpeedTable kKartParams_Koopa_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Koopa_50cc_Normal_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3110,20 +1149,12 @@ const KartParamSet kKartParams_Koopa_50cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 5.19502f,
-    1000.0f, 11.781564f,
-    2000.0f, 17.672346f,
-    3000.0f, 23.331205f,
-    4000.0f, 32.932716f,
-    5000.0f, 46.38411f
-};
+const SpeedPt kKartParams_Koopa_50cc_Original_Curve0[7] = SPEED_CURVE(18.702072f, 42.413628f, 63.62044f, 83.99234f, 118.55778f, 166.98279f);
 const SpeedTable kKartParams_Koopa_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Koopa_50cc_Original_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3137,20 +1168,12 @@ const KartParamSet kKartParams_Koopa_50cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Koopa_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.177051f,
-    1000.0f, 14.826277f,
-    2000.0f, 20.350718f,
-    3000.0f, 27.52777f,
-    4000.0f, 33.524384f,
-    5000.0f, 47.21744f
-};
+const SpeedPt kKartParams_Koopa_50cc_Enhanced_Curve0[7] = SPEED_CURVE(25.837383f, 53.374596f, 73.26258f, 99.09997f, 120.68778f, 169.98279f);
 const SpeedTable kKartParams_Koopa_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Koopa_50cc_Enhanced_Curve0, 7, 5000.0f, 12.6f, 0.1f, 0.3f },
     { kKartParams_Koopa_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3164,74 +1187,18 @@ const KartParamSet kKartParams_Koopa_50cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.62089f,
-    1000.0f, 17.18889f,
-    2000.0f, 25.80978f,
-    3000.0f, 34.43067f,
-    4000.0f, 43.05156f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_100cc_Normal_Curve0[7] = SPEED_CURVE(31.035202f, 61.88f, 92.91521f, 123.95042f, 154.98561f, 190.40001f);
 const SpeedTable kKartParams_Luigi_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Luigi_100cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3250,15 +1217,7 @@ const KartParamSet kKartParams_Luigi_100cc_Normal = {
     kKartParams_Luigi_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.250223f,
-    1000.0f, 17.043222f,
-    2000.0f, 23.393724f,
-    3000.0f, 31.643948f,
-    4000.0f, 38.537224f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_Luigi_100cc_Original_Curve0[7] = SPEED_CURVE(29.700804f, 61.3556f, 84.21741f, 113.918205f, 138.73401f, 195.40001f);
 const SpeedTable kKartParams_Luigi_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Luigi_100cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3277,15 +1236,7 @@ const KartParamSet kKartParams_Luigi_100cc_Original = {
     kKartParams_Luigi_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.983112f,
-    1000.0f, 17.911112f,
-    2000.0f, 26.894224f,
-    3000.0f, 35.877335f,
-    4000.0f, 44.860447f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_Luigi_100cc_Enhanced_Curve0[7] = SPEED_CURVE(32.339203f, 64.48f, 96.81921f, 129.1584f, 161.4976f, 198.40001f);
 const SpeedTable kKartParams_Luigi_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Luigi_100cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3304,69 +1255,13 @@ const KartParamSet kKartParams_Luigi_100cc_Enhanced = {
     kKartParams_Luigi_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Luigi_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.677776f,
-    1000.0f, 36.633335f,
-    2000.0f, 50.78889f,
-    3000.0f, 62.222225f,
-    4000.0f, 70.77778f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Luigi_150cc_Normal_Curve0[7] = SPEED_CURVE(70.84f, 131.88f, 182.84f, 224.0f, 254.8f, 280.0f);
 const SpeedTable kKartParams_Luigi_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Luigi_150cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3385,15 +1280,7 @@ const KartParamSet kKartParams_Luigi_150cc_Normal = {
     kKartParams_Luigi_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.308334f,
-    1000.0f, 32.695835f,
-    2000.0f, 47.7375f,
-    3000.0f, 57.316666f,
-    4000.0f, 66.816666f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_Luigi_150cc_Original_Curve0[7] = SPEED_CURVE(58.71f, 117.705f, 171.855f, 206.34f, 240.54f, 285.0f);
 const SpeedTable kKartParams_Luigi_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Luigi_150cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3412,15 +1299,7 @@ const KartParamSet kKartParams_Luigi_150cc_Original = {
     kKartParams_Luigi_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 20.24f,
-    1000.0f, 37.68f,
-    2000.0f, 52.24f,
-    3000.0f, 64.0f,
-    4000.0f, 72.799995f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_Luigi_150cc_Enhanced_Curve0[7] = SPEED_CURVE(72.864f, 135.648f, 188.064f, 230.4f, 262.08f, 288.0f);
 const SpeedTable kKartParams_Luigi_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Luigi_150cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3439,69 +1318,13 @@ const KartParamSet kKartParams_Luigi_150cc_Enhanced = {
     kKartParams_Luigi_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Luigi_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.2281485f,
-    1000.0f, 14.456297f,
-    2000.0f, 21.684446f,
-    3000.0f, 28.912594f,
-    4000.0f, 36.140743f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Luigi_50cc_Normal_Curve0[7] = SPEED_CURVE(26.021334f, 52.042667f, 78.064f, 104.085335f, 130.10667f, 156.128f);
 const SpeedTable kKartParams_Luigi_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Luigi_50cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3520,15 +1343,7 @@ const KartParamSet kKartParams_Luigi_50cc_Normal = {
     kKartParams_Luigi_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8031826f,
-    1000.0f, 14.053943f,
-    2000.0f, 19.290602f,
-    3000.0f, 26.093786f,
-    4000.0f, 31.778025f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_Luigi_50cc_Original_Curve0[7] = SPEED_CURVE(24.491457f, 50.594193f, 69.44617f, 93.93763f, 114.40089f, 161.128f);
 const SpeedTable kKartParams_Luigi_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Luigi_50cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3547,15 +1362,7 @@ const KartParamSet kKartParams_Luigi_50cc_Original = {
     kKartParams_Luigi_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Luigi_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_Luigi_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_Luigi_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Luigi_50cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Luigi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3574,69 +1381,13 @@ const KartParamSet kKartParams_Luigi_50cc_Enhanced = {
     kKartParams_Luigi_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.1066675f,
-    1000.0f, 20.838223f,
-    2000.0f, 30.56978f,
-    3000.0f, 38.873333f,
-    4000.0f, 45.85467f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_100cc_Normal_Curve0[7] = SPEED_CURVE(39.984f, 75.0176f, 110.05121f, 139.944f, 165.07681f, 190.40001f);
 const SpeedTable kKartParams_Mametch_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mametch_100cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3650,20 +1401,12 @@ const KartParamSet kKartParams_Mametch_100cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 9.77f,
-    1000.0f, 16.500446f,
-    2000.0f, 24.859224f,
-    3000.0f, 38.265835f,
-    4000.0f, 44.344944f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_Mametch_100cc_Original_Curve0[7] = SPEED_CURVE(35.172f, 59.401608f, 89.4932f, 137.757f, 159.6418f, 195.40001f);
 const SpeedTable kKartParams_Mametch_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Mametch_100cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3677,20 +1420,12 @@ const KartParamSet kKartParams_Mametch_100cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.573334f,
-    1000.0f, 21.71378f,
-    2000.0f, 31.854225f,
-    3000.0f, 40.506668f,
-    4000.0f, 47.781334f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_Mametch_100cc_Enhanced_Curve0[7] = SPEED_CURVE(41.664f, 78.1696f, 114.67521f, 145.824f, 172.0128f, 198.40001f);
 const SpeedTable kKartParams_Mametch_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mametch_100cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3704,74 +1439,18 @@ const KartParamSet kKartParams_Mametch_100cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mametch_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.477777f,
-    1000.0f, 33.36667f,
-    2000.0f, 50.011112f,
-    3000.0f, 63.85556f,
-    4000.0f, 72.333336f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mametch_150cc_Normal_Curve0[7] = SPEED_CURVE(80.92f, 120.12f, 180.04f, 229.88f, 260.4f, 280.0f);
 const SpeedTable kKartParams_Mametch_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mametch_150cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3785,20 +1464,12 @@ const KartParamSet kKartParams_Mametch_150cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 18.129168f,
-    1000.0f, 33.170834f,
-    2000.0f, 50.1125f,
-    3000.0f, 59.45417f,
-    4000.0f, 70.458336f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_Mametch_150cc_Original_Curve0[7] = SPEED_CURVE(65.265f, 119.415f, 180.405f, 214.035f, 253.65f, 285.0f);
 const SpeedTable kKartParams_Mametch_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Mametch_150cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3812,20 +1483,12 @@ const KartParamSet kKartParams_Mametch_150cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 23.12f,
-    1000.0f, 34.32f,
-    2000.0f, 51.440002f,
-    3000.0f, 65.68f,
-    4000.0f, 74.4f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_Mametch_150cc_Enhanced_Curve0[7] = SPEED_CURVE(83.232f, 123.552f, 185.184f, 236.448f, 267.84f, 288.0f);
 const SpeedTable kKartParams_Mametch_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mametch_150cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3839,74 +1502,18 @@ const KartParamSet kKartParams_Mametch_150cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mametch_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.2281485f,
-    1000.0f, 14.456297f,
-    2000.0f, 21.684446f,
-    3000.0f, 28.912594f,
-    4000.0f, 36.140743f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mametch_50cc_Normal_Curve0[7] = SPEED_CURVE(26.021334f, 52.042667f, 78.064f, 104.085335f, 130.10667f, 156.128f);
 const SpeedTable kKartParams_Mametch_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mametch_50cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3920,20 +1527,12 @@ const KartParamSet kKartParams_Mametch_50cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.45963f,
-    1000.0f, 13.427334f,
-    2000.0f, 20.141003f,
-    3000.0f, 27.600632f,
-    4000.0f, 35.06026f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_Mametch_50cc_Original_Curve0[7] = SPEED_CURVE(26.854668f, 48.3384f, 72.50761f, 99.362274f, 126.21694f, 161.128f);
 const SpeedTable kKartParams_Mametch_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Mametch_50cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3947,20 +1546,12 @@ const KartParamSet kKartParams_Mametch_50cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mametch_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_Mametch_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_Mametch_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mametch_50cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mametch_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -3974,74 +1565,18 @@ const KartParamSet kKartParams_Mametch_50cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.62089f,
-    1000.0f, 17.18889f,
-    2000.0f, 25.80978f,
-    3000.0f, 34.43067f,
-    4000.0f, 43.05156f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_100cc_Normal_Curve0[7] = SPEED_CURVE(31.035202f, 61.88f, 92.91521f, 123.95042f, 154.98561f, 190.40001f);
 const SpeedTable kKartParams_Mario_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mario_100cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4060,15 +1595,7 @@ const KartParamSet kKartParams_Mario_100cc_Normal = {
     kKartParams_Mario_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.250223f,
-    1000.0f, 17.043222f,
-    2000.0f, 23.393724f,
-    3000.0f, 31.643948f,
-    4000.0f, 38.537224f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_Mario_100cc_Original_Curve0[7] = SPEED_CURVE(29.700804f, 61.3556f, 84.21741f, 113.918205f, 138.73401f, 195.40001f);
 const SpeedTable kKartParams_Mario_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Mario_100cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4087,15 +1614,7 @@ const KartParamSet kKartParams_Mario_100cc_Original = {
     kKartParams_Mario_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.983112f,
-    1000.0f, 17.911112f,
-    2000.0f, 26.894224f,
-    3000.0f, 35.877335f,
-    4000.0f, 44.860447f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_Mario_100cc_Enhanced_Curve0[7] = SPEED_CURVE(32.339203f, 64.48f, 96.81921f, 129.1584f, 161.4976f, 198.40001f);
 const SpeedTable kKartParams_Mario_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mario_100cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4114,69 +1633,13 @@ const KartParamSet kKartParams_Mario_100cc_Enhanced = {
     kKartParams_Mario_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Mario_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.677776f,
-    1000.0f, 36.633335f,
-    2000.0f, 50.78889f,
-    3000.0f, 62.222225f,
-    4000.0f, 70.77778f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Mario_150cc_Normal_Curve0[7] = SPEED_CURVE(70.84f, 131.88f, 182.84f, 224.0f, 254.8f, 280.0f);
 const SpeedTable kKartParams_Mario_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mario_150cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4195,15 +1658,7 @@ const KartParamSet kKartParams_Mario_150cc_Normal = {
     kKartParams_Mario_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.308334f,
-    1000.0f, 32.695835f,
-    2000.0f, 47.7375f,
-    3000.0f, 57.316666f,
-    4000.0f, 66.816666f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_Mario_150cc_Original_Curve0[7] = SPEED_CURVE(58.71f, 117.705f, 171.855f, 206.34f, 240.54f, 285.0f);
 const SpeedTable kKartParams_Mario_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Mario_150cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4222,15 +1677,7 @@ const KartParamSet kKartParams_Mario_150cc_Original = {
     kKartParams_Mario_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 20.24f,
-    1000.0f, 37.68f,
-    2000.0f, 52.24f,
-    3000.0f, 64.0f,
-    4000.0f, 72.799995f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_Mario_150cc_Enhanced_Curve0[7] = SPEED_CURVE(72.864f, 135.648f, 188.064f, 230.4f, 262.08f, 288.0f);
 const SpeedTable kKartParams_Mario_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mario_150cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4249,69 +1696,13 @@ const KartParamSet kKartParams_Mario_150cc_Enhanced = {
     kKartParams_Mario_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Mario_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.2281485f,
-    1000.0f, 14.456297f,
-    2000.0f, 21.684446f,
-    3000.0f, 28.912594f,
-    4000.0f, 36.140743f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Mario_50cc_Normal_Curve0[7] = SPEED_CURVE(26.021334f, 52.042667f, 78.064f, 104.085335f, 130.10667f, 156.128f);
 const SpeedTable kKartParams_Mario_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mario_50cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4330,15 +1721,7 @@ const KartParamSet kKartParams_Mario_50cc_Normal = {
     kKartParams_Mario_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8031826f,
-    1000.0f, 14.053943f,
-    2000.0f, 19.290602f,
-    3000.0f, 26.093786f,
-    4000.0f, 31.778025f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_Mario_50cc_Original_Curve0[7] = SPEED_CURVE(24.491457f, 50.594193f, 69.44617f, 93.93763f, 114.40089f, 161.128f);
 const SpeedTable kKartParams_Mario_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Mario_50cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4357,15 +1740,7 @@ const KartParamSet kKartParams_Mario_50cc_Original = {
     kKartParams_Mario_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Mario_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_Mario_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_Mario_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mario_50cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Mario_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4384,69 +1759,13 @@ const KartParamSet kKartParams_Mario_50cc_Enhanced = {
     kKartParams_Mario_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 13.891111f,
-    1000.0f, 27.834446f,
-    2000.0f, 39.010002f,
-    3000.0f, 46.79111f,
-    4000.0f, 49.55889f,
-    5000.0f, 52.222225f
-};
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_100cc_Normal_Curve0[7] = SPEED_CURVE(50.008f, 100.204f, 140.436f, 168.448f, 178.412f, 188.0f);
 const SpeedTable kKartParams_Monster_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Monster_100cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4465,15 +1784,7 @@ const KartParamSet kKartParams_Monster_100cc_Normal = {
     kKartParams_Monster_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 12.652223f,
-    1000.0f, 26.430279f,
-    2000.0f, 37.366943f,
-    3000.0f, 43.210556f,
-    4000.0f, 49.80472f,
-    5000.0f, 53.61111f
-};
+const SpeedPt kKartParams_Monster_100cc_Original_Curve0[7] = SPEED_CURVE(45.548f, 95.149f, 134.521f, 155.558f, 179.297f, 193.0f);
 const SpeedTable kKartParams_Monster_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Monster_100cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4492,15 +1803,7 @@ const KartParamSet kKartParams_Monster_100cc_Original = {
     kKartParams_Monster_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 14.4822235f,
-    1000.0f, 29.01889f,
-    2000.0f, 40.670002f,
-    3000.0f, 48.782223f,
-    4000.0f, 51.667778f,
-    5000.0f, 54.444447f
-};
+const SpeedPt kKartParams_Monster_100cc_Enhanced_Curve0[7] = SPEED_CURVE(52.136f, 104.468f, 146.412f, 175.616f, 186.004f, 196.0f);
 const SpeedTable kKartParams_Monster_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Monster_100cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4519,69 +1822,13 @@ const KartParamSet kKartParams_Monster_100cc_Enhanced = {
     kKartParams_Monster_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Monster_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.233334f,
-    1000.0f, 41.70667f,
-    2000.0f, 55.660004f,
-    3000.0f, 66.240005f,
-    4000.0f, 73.753334f,
-    5000.0f, 76.66667f
-};
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Monster_150cc_Normal_Curve0[7] = SPEED_CURVE(80.04f, 150.144f, 200.376f, 238.464f, 265.512f, 276.0f);
 const SpeedTable kKartParams_Monster_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Monster_150cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4600,15 +1847,7 @@ const KartParamSet kKartParams_Monster_150cc_Normal = {
     kKartParams_Monster_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.51389f,
-    1000.0f, 39.34f,
-    2000.0f, 51.204445f,
-    3000.0f, 58.85389f,
-    4000.0f, 68.845f,
-    5000.0f, 78.05556f
-};
+const SpeedPt kKartParams_Monster_150cc_Original_Curve0[7] = SPEED_CURVE(70.25f, 141.624f, 184.336f, 211.874f, 247.842f, 281.0f);
 const SpeedTable kKartParams_Monster_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Monster_150cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4627,15 +1866,7 @@ const KartParamSet kKartParams_Monster_150cc_Original = {
     kKartParams_Monster_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.877779f,
-    1000.0f, 42.915558f,
-    2000.0f, 57.27334f,
-    3000.0f, 68.16f,
-    4000.0f, 75.89111f,
-    5000.0f, 78.88889f
-};
+const SpeedPt kKartParams_Monster_150cc_Enhanced_Curve0[7] = SPEED_CURVE(82.36f, 154.496f, 206.184f, 245.376f, 273.208f, 284.0f);
 const SpeedTable kKartParams_Monster_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Monster_150cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4654,69 +1885,13 @@ const KartParamSet kKartParams_Monster_150cc_Enhanced = {
     kKartParams_Monster_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Monster_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.390712f,
-    1000.0f, 22.824245f,
-    2000.0f, 31.988201f,
-    3000.0f, 38.368713f,
-    4000.0f, 40.63829f,
-    5000.0f, 42.822224f
-};
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Monster_50cc_Normal_Curve0[7] = SPEED_CURVE(41.00656f, 82.16728f, 115.157524f, 138.12737f, 146.29784f, 154.16f);
 const SpeedTable kKartParams_Monster_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Monster_50cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4735,15 +1910,7 @@ const KartParamSet kKartParams_Monster_50cc_Normal = {
     kKartParams_Monster_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.433823f,
-    1000.0f, 21.79608f,
-    2000.0f, 30.815147f,
-    3000.0f, 35.634155f,
-    4000.0f, 41.072124f,
-    5000.0f, 44.211113f
-};
+const SpeedPt kKartParams_Monster_50cc_Original_Curve0[7] = SPEED_CURVE(37.56176f, 78.46588f, 110.934525f, 128.28296f, 147.85965f, 159.16f);
 const SpeedTable kKartParams_Monster_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Monster_50cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4762,15 +1929,7 @@ const KartParamSet kKartParams_Monster_50cc_Original = {
     kKartParams_Monster_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Monster_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.981822f,
-    1000.0f, 24.00869f,
-    2000.0f, 33.6482f,
-    3000.0f, 40.359825f,
-    4000.0f, 42.74718f,
-    5000.0f, 45.044445f
-};
+const SpeedPt kKartParams_Monster_50cc_Enhanced_Curve0[7] = SPEED_CURVE(43.13456f, 86.43128f, 121.13352f, 145.29536f, 153.88985f, 162.16f);
 const SpeedTable kKartParams_Monster_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Monster_50cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Monster_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4789,69 +1948,13 @@ const KartParamSet kKartParams_Monster_50cc_Enhanced = {
     kKartParams_Monster_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.1066675f,
-    1000.0f, 20.838223f,
-    2000.0f, 30.56978f,
-    3000.0f, 38.873333f,
-    4000.0f, 45.85467f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_100cc_Normal_Curve0[7] = SPEED_CURVE(39.984f, 75.0176f, 110.05121f, 139.944f, 165.07681f, 190.40001f);
 const SpeedTable kKartParams_MsPacman_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_MsPacman_100cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4865,20 +1968,12 @@ const KartParamSet kKartParams_MsPacman_100cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 9.77f,
-    1000.0f, 16.500446f,
-    2000.0f, 24.859224f,
-    3000.0f, 38.265835f,
-    4000.0f, 44.344944f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_MsPacman_100cc_Original_Curve0[7] = SPEED_CURVE(35.172f, 59.401608f, 89.4932f, 137.757f, 159.6418f, 195.40001f);
 const SpeedTable kKartParams_MsPacman_100cc_Original_SpeedCurves[7] = {
     { kKartParams_MsPacman_100cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4892,20 +1987,12 @@ const KartParamSet kKartParams_MsPacman_100cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.573334f,
-    1000.0f, 21.71378f,
-    2000.0f, 31.854225f,
-    3000.0f, 40.506668f,
-    4000.0f, 47.781334f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_MsPacman_100cc_Enhanced_Curve0[7] = SPEED_CURVE(41.664f, 78.1696f, 114.67521f, 145.824f, 172.0128f, 198.40001f);
 const SpeedTable kKartParams_MsPacman_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_MsPacman_100cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -4919,74 +2006,18 @@ const KartParamSet kKartParams_MsPacman_100cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.477777f,
-    1000.0f, 33.36667f,
-    2000.0f, 50.011112f,
-    3000.0f, 63.85556f,
-    4000.0f, 72.333336f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_MsPacman_150cc_Normal_Curve0[7] = SPEED_CURVE(80.92f, 120.12f, 180.04f, 229.88f, 260.4f, 280.0f);
 const SpeedTable kKartParams_MsPacman_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_MsPacman_150cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5000,20 +2031,12 @@ const KartParamSet kKartParams_MsPacman_150cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 18.129168f,
-    1000.0f, 33.170834f,
-    2000.0f, 50.1125f,
-    3000.0f, 59.45417f,
-    4000.0f, 70.458336f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_MsPacman_150cc_Original_Curve0[7] = SPEED_CURVE(65.265f, 119.415f, 180.405f, 214.035f, 253.65f, 285.0f);
 const SpeedTable kKartParams_MsPacman_150cc_Original_SpeedCurves[7] = {
     { kKartParams_MsPacman_150cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5027,20 +2050,12 @@ const KartParamSet kKartParams_MsPacman_150cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 23.12f,
-    1000.0f, 34.32f,
-    2000.0f, 51.440002f,
-    3000.0f, 65.68f,
-    4000.0f, 74.4f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_MsPacman_150cc_Enhanced_Curve0[7] = SPEED_CURVE(83.232f, 123.552f, 185.184f, 236.448f, 267.84f, 288.0f);
 const SpeedTable kKartParams_MsPacman_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_MsPacman_150cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5054,74 +2069,18 @@ const KartParamSet kKartParams_MsPacman_150cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.2281485f,
-    1000.0f, 14.456297f,
-    2000.0f, 21.684446f,
-    3000.0f, 28.912594f,
-    4000.0f, 36.140743f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_MsPacman_50cc_Normal_Curve0[7] = SPEED_CURVE(26.021334f, 52.042667f, 78.064f, 104.085335f, 130.10667f, 156.128f);
 const SpeedTable kKartParams_MsPacman_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_MsPacman_50cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5135,20 +2094,12 @@ const KartParamSet kKartParams_MsPacman_50cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.45963f,
-    1000.0f, 13.427334f,
-    2000.0f, 20.141003f,
-    3000.0f, 27.600632f,
-    4000.0f, 35.06026f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_MsPacman_50cc_Original_Curve0[7] = SPEED_CURVE(26.854668f, 48.3384f, 72.50761f, 99.362274f, 126.21694f, 161.128f);
 const SpeedTable kKartParams_MsPacman_50cc_Original_SpeedCurves[7] = {
     { kKartParams_MsPacman_50cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5162,20 +2113,12 @@ const KartParamSet kKartParams_MsPacman_50cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_MsPacman_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_MsPacman_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_MsPacman_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_MsPacman_50cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_MsPacman_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5189,74 +2132,18 @@ const KartParamSet kKartParams_MsPacman_50cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, KMH(5.0f), 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.62089f,
-    1000.0f, 17.18889f,
-    2000.0f, 25.80978f,
-    3000.0f, 34.43067f,
-    4000.0f, 43.05156f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_100cc_Normal_Curve0[7] = SPEED_CURVE(31.035202f, 61.88f, 92.91521f, 123.95042f, 154.98561f, 190.40001f);
 const SpeedTable kKartParams_PacMan_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_PacMan_100cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5275,15 +2162,7 @@ const KartParamSet kKartParams_PacMan_100cc_Normal = {
     kKartParams_PacMan_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.250223f,
-    1000.0f, 17.043222f,
-    2000.0f, 23.393724f,
-    3000.0f, 31.643948f,
-    4000.0f, 38.537224f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_PacMan_100cc_Original_Curve0[7] = SPEED_CURVE(29.700804f, 61.3556f, 84.21741f, 113.918205f, 138.73401f, 195.40001f);
 const SpeedTable kKartParams_PacMan_100cc_Original_SpeedCurves[7] = {
     { kKartParams_PacMan_100cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5302,15 +2181,7 @@ const KartParamSet kKartParams_PacMan_100cc_Original = {
     kKartParams_PacMan_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.983112f,
-    1000.0f, 17.911112f,
-    2000.0f, 26.894224f,
-    3000.0f, 35.877335f,
-    4000.0f, 44.860447f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_PacMan_100cc_Enhanced_Curve0[7] = SPEED_CURVE(32.339203f, 64.48f, 96.81921f, 129.1584f, 161.4976f, 198.40001f);
 const SpeedTable kKartParams_PacMan_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_PacMan_100cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5329,69 +2200,13 @@ const KartParamSet kKartParams_PacMan_100cc_Enhanced = {
     kKartParams_PacMan_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_PacMan_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.677776f,
-    1000.0f, 36.633335f,
-    2000.0f, 50.78889f,
-    3000.0f, 62.222225f,
-    4000.0f, 70.77778f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_PacMan_150cc_Normal_Curve0[7] = SPEED_CURVE(70.84f, 131.88f, 182.84f, 224.0f, 254.8f, 280.0f);
 const SpeedTable kKartParams_PacMan_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_PacMan_150cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5410,15 +2225,7 @@ const KartParamSet kKartParams_PacMan_150cc_Normal = {
     kKartParams_PacMan_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.308334f,
-    1000.0f, 32.695835f,
-    2000.0f, 47.7375f,
-    3000.0f, 57.316666f,
-    4000.0f, 66.816666f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_PacMan_150cc_Original_Curve0[7] = SPEED_CURVE(58.71f, 117.705f, 171.855f, 206.34f, 240.54f, 285.0f);
 const SpeedTable kKartParams_PacMan_150cc_Original_SpeedCurves[7] = {
     { kKartParams_PacMan_150cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5437,15 +2244,7 @@ const KartParamSet kKartParams_PacMan_150cc_Original = {
     kKartParams_PacMan_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 20.24f,
-    1000.0f, 37.68f,
-    2000.0f, 52.24f,
-    3000.0f, 64.0f,
-    4000.0f, 72.799995f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_PacMan_150cc_Enhanced_Curve0[7] = SPEED_CURVE(72.864f, 135.648f, 188.064f, 230.4f, 262.08f, 288.0f);
 const SpeedTable kKartParams_PacMan_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_PacMan_150cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5464,69 +2263,13 @@ const KartParamSet kKartParams_PacMan_150cc_Enhanced = {
     kKartParams_PacMan_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_PacMan_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.2281485f,
-    1000.0f, 14.456297f,
-    2000.0f, 21.684446f,
-    3000.0f, 28.912594f,
-    4000.0f, 36.140743f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_PacMan_50cc_Normal_Curve0[7] = SPEED_CURVE(26.021334f, 52.042667f, 78.064f, 104.085335f, 130.10667f, 156.128f);
 const SpeedTable kKartParams_PacMan_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_PacMan_50cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5545,15 +2288,7 @@ const KartParamSet kKartParams_PacMan_50cc_Normal = {
     kKartParams_PacMan_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8031826f,
-    1000.0f, 14.053943f,
-    2000.0f, 19.290602f,
-    3000.0f, 26.093786f,
-    4000.0f, 31.778025f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_PacMan_50cc_Original_Curve0[7] = SPEED_CURVE(24.491457f, 50.594193f, 69.44617f, 93.93763f, 114.40089f, 161.128f);
 const SpeedTable kKartParams_PacMan_50cc_Original_SpeedCurves[7] = {
     { kKartParams_PacMan_50cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5572,15 +2307,7 @@ const KartParamSet kKartParams_PacMan_50cc_Original = {
     kKartParams_PacMan_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_PacMan_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_PacMan_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_PacMan_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_PacMan_50cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_PacMan_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5599,69 +2326,13 @@ const KartParamSet kKartParams_PacMan_50cc_Enhanced = {
     kKartParams_PacMan_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 13.891111f,
-    1000.0f, 27.834446f,
-    2000.0f, 39.010002f,
-    3000.0f, 46.79111f,
-    4000.0f, 49.55889f,
-    5000.0f, 52.222225f
-};
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_100cc_Normal_Curve0[7] = SPEED_CURVE(50.008f, 100.204f, 140.436f, 168.448f, 178.412f, 188.0f);
 const SpeedTable kKartParams_Peach_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Peach_100cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5680,15 +2351,7 @@ const KartParamSet kKartParams_Peach_100cc_Normal = {
     kKartParams_Peach_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 12.652223f,
-    1000.0f, 26.430279f,
-    2000.0f, 37.366943f,
-    3000.0f, 43.210556f,
-    4000.0f, 49.80472f,
-    5000.0f, 53.61111f
-};
+const SpeedPt kKartParams_Peach_100cc_Original_Curve0[7] = SPEED_CURVE(45.548f, 95.149f, 134.521f, 155.558f, 179.297f, 193.0f);
 const SpeedTable kKartParams_Peach_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Peach_100cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5707,15 +2370,7 @@ const KartParamSet kKartParams_Peach_100cc_Original = {
     kKartParams_Peach_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 14.4822235f,
-    1000.0f, 29.01889f,
-    2000.0f, 40.670002f,
-    3000.0f, 48.782223f,
-    4000.0f, 51.667778f,
-    5000.0f, 54.444447f
-};
+const SpeedPt kKartParams_Peach_100cc_Enhanced_Curve0[7] = SPEED_CURVE(52.136f, 104.468f, 146.412f, 175.616f, 186.004f, 196.0f);
 const SpeedTable kKartParams_Peach_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Peach_100cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5734,69 +2389,13 @@ const KartParamSet kKartParams_Peach_100cc_Enhanced = {
     kKartParams_Peach_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Peach_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.233334f,
-    1000.0f, 41.70667f,
-    2000.0f, 55.660004f,
-    3000.0f, 66.240005f,
-    4000.0f, 73.753334f,
-    5000.0f, 76.66667f
-};
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Peach_150cc_Normal_Curve0[7] = SPEED_CURVE(80.04f, 150.144f, 200.376f, 238.464f, 265.512f, 276.0f);
 const SpeedTable kKartParams_Peach_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Peach_150cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5815,15 +2414,7 @@ const KartParamSet kKartParams_Peach_150cc_Normal = {
     kKartParams_Peach_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.51389f,
-    1000.0f, 39.34f,
-    2000.0f, 51.204445f,
-    3000.0f, 58.85389f,
-    4000.0f, 68.845f,
-    5000.0f, 78.05556f
-};
+const SpeedPt kKartParams_Peach_150cc_Original_Curve0[7] = SPEED_CURVE(70.25f, 141.624f, 184.336f, 211.874f, 247.842f, 281.0f);
 const SpeedTable kKartParams_Peach_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Peach_150cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5842,15 +2433,7 @@ const KartParamSet kKartParams_Peach_150cc_Original = {
     kKartParams_Peach_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.877779f,
-    1000.0f, 42.915558f,
-    2000.0f, 57.27334f,
-    3000.0f, 68.16f,
-    4000.0f, 75.89111f,
-    5000.0f, 78.88889f
-};
+const SpeedPt kKartParams_Peach_150cc_Enhanced_Curve0[7] = SPEED_CURVE(82.36f, 154.496f, 206.184f, 245.376f, 273.208f, 284.0f);
 const SpeedTable kKartParams_Peach_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Peach_150cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5869,69 +2452,13 @@ const KartParamSet kKartParams_Peach_150cc_Enhanced = {
     kKartParams_Peach_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Peach_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.390712f,
-    1000.0f, 22.824245f,
-    2000.0f, 31.988201f,
-    3000.0f, 38.368713f,
-    4000.0f, 40.63829f,
-    5000.0f, 42.822224f
-};
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Peach_50cc_Normal_Curve0[7] = SPEED_CURVE(41.00656f, 82.16728f, 115.157524f, 138.12737f, 146.29784f, 154.16f);
 const SpeedTable kKartParams_Peach_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Peach_50cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5950,15 +2477,7 @@ const KartParamSet kKartParams_Peach_50cc_Normal = {
     kKartParams_Peach_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.433823f,
-    1000.0f, 21.79608f,
-    2000.0f, 30.815147f,
-    3000.0f, 35.634155f,
-    4000.0f, 41.072124f,
-    5000.0f, 44.211113f
-};
+const SpeedPt kKartParams_Peach_50cc_Original_Curve0[7] = SPEED_CURVE(37.56176f, 78.46588f, 110.934525f, 128.28296f, 147.85965f, 159.16f);
 const SpeedTable kKartParams_Peach_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Peach_50cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -5977,15 +2496,7 @@ const KartParamSet kKartParams_Peach_50cc_Original = {
     kKartParams_Peach_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Peach_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.981822f,
-    1000.0f, 24.00869f,
-    2000.0f, 33.6482f,
-    3000.0f, 40.359825f,
-    4000.0f, 42.74718f,
-    5000.0f, 45.044445f
-};
+const SpeedPt kKartParams_Peach_50cc_Enhanced_Curve0[7] = SPEED_CURVE(43.13456f, 86.43128f, 121.13352f, 145.29536f, 153.88985f, 162.16f);
 const SpeedTable kKartParams_Peach_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Peach_50cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Peach_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6004,69 +2515,13 @@ const KartParamSet kKartParams_Peach_50cc_Enhanced = {
     kKartParams_Peach_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.62089f,
-    1000.0f, 17.18889f,
-    2000.0f, 25.80978f,
-    3000.0f, 34.43067f,
-    4000.0f, 43.05156f,
-    5000.0f, 52.888893f
-};
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_100cc_Normal_Curve0[7] = SPEED_CURVE(31.035202f, 61.88f, 92.91521f, 123.95042f, 154.98561f, 190.40001f);
 const SpeedTable kKartParams_Waluigi_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Waluigi_100cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6085,15 +2540,7 @@ const KartParamSet kKartParams_Waluigi_100cc_Normal = {
     kKartParams_Waluigi_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.250223f,
-    1000.0f, 17.043222f,
-    2000.0f, 23.393724f,
-    3000.0f, 31.643948f,
-    4000.0f, 38.537224f,
-    5000.0f, 54.277782f
-};
+const SpeedPt kKartParams_Waluigi_100cc_Original_Curve0[7] = SPEED_CURVE(29.700804f, 61.3556f, 84.21741f, 113.918205f, 138.73401f, 195.40001f);
 const SpeedTable kKartParams_Waluigi_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Waluigi_100cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6112,15 +2559,7 @@ const KartParamSet kKartParams_Waluigi_100cc_Original = {
     kKartParams_Waluigi_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.983112f,
-    1000.0f, 17.911112f,
-    2000.0f, 26.894224f,
-    3000.0f, 35.877335f,
-    4000.0f, 44.860447f,
-    5000.0f, 55.111115f
-};
+const SpeedPt kKartParams_Waluigi_100cc_Enhanced_Curve0[7] = SPEED_CURVE(32.339203f, 64.48f, 96.81921f, 129.1584f, 161.4976f, 198.40001f);
 const SpeedTable kKartParams_Waluigi_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Waluigi_100cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6139,69 +2578,13 @@ const KartParamSet kKartParams_Waluigi_100cc_Enhanced = {
     kKartParams_Waluigi_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.677776f,
-    1000.0f, 36.633335f,
-    2000.0f, 50.78889f,
-    3000.0f, 62.222225f,
-    4000.0f, 70.77778f,
-    5000.0f, 77.77778f
-};
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Waluigi_150cc_Normal_Curve0[7] = SPEED_CURVE(70.84f, 131.88f, 182.84f, 224.0f, 254.8f, 280.0f);
 const SpeedTable kKartParams_Waluigi_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Waluigi_150cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6220,15 +2603,7 @@ const KartParamSet kKartParams_Waluigi_150cc_Normal = {
     kKartParams_Waluigi_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.308334f,
-    1000.0f, 32.695835f,
-    2000.0f, 47.7375f,
-    3000.0f, 57.316666f,
-    4000.0f, 66.816666f,
-    5000.0f, 79.16667f
-};
+const SpeedPt kKartParams_Waluigi_150cc_Original_Curve0[7] = SPEED_CURVE(58.71f, 117.705f, 171.855f, 206.34f, 240.54f, 285.0f);
 const SpeedTable kKartParams_Waluigi_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Waluigi_150cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6247,15 +2622,7 @@ const KartParamSet kKartParams_Waluigi_150cc_Original = {
     kKartParams_Waluigi_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 20.24f,
-    1000.0f, 37.68f,
-    2000.0f, 52.24f,
-    3000.0f, 64.0f,
-    4000.0f, 72.799995f,
-    5000.0f, 80.0f
-};
+const SpeedPt kKartParams_Waluigi_150cc_Enhanced_Curve0[7] = SPEED_CURVE(72.864f, 135.648f, 188.064f, 230.4f, 262.08f, 288.0f);
 const SpeedTable kKartParams_Waluigi_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Waluigi_150cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6274,69 +2641,13 @@ const KartParamSet kKartParams_Waluigi_150cc_Enhanced = {
     kKartParams_Waluigi_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.2281485f,
-    1000.0f, 14.456297f,
-    2000.0f, 21.684446f,
-    3000.0f, 28.912594f,
-    4000.0f, 36.140743f,
-    5000.0f, 43.368893f
-};
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Waluigi_50cc_Normal_Curve0[7] = SPEED_CURVE(26.021334f, 52.042667f, 78.064f, 104.085335f, 130.10667f, 156.128f);
 const SpeedTable kKartParams_Waluigi_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Waluigi_50cc_Normal_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6355,15 +2666,7 @@ const KartParamSet kKartParams_Waluigi_50cc_Normal = {
     kKartParams_Waluigi_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8031826f,
-    1000.0f, 14.053943f,
-    2000.0f, 19.290602f,
-    3000.0f, 26.093786f,
-    4000.0f, 31.778025f,
-    5000.0f, 44.757782f
-};
+const SpeedPt kKartParams_Waluigi_50cc_Original_Curve0[7] = SPEED_CURVE(24.491457f, 50.594193f, 69.44617f, 93.93763f, 114.40089f, 161.128f);
 const SpeedTable kKartParams_Waluigi_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Waluigi_50cc_Original_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6382,15 +2685,7 @@ const KartParamSet kKartParams_Waluigi_50cc_Original = {
     kKartParams_Waluigi_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Waluigi_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.598519f,
-    1000.0f, 15.197038f,
-    2000.0f, 22.795557f,
-    3000.0f, 30.394075f,
-    4000.0f, 37.992596f,
-    5000.0f, 45.591114f
-};
+const SpeedPt kKartParams_Waluigi_50cc_Enhanced_Curve0[7] = SPEED_CURVE(27.354668f, 54.709335f, 82.064f, 109.41867f, 136.77335f, 164.128f);
 const SpeedTable kKartParams_Waluigi_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Waluigi_50cc_Enhanced_Curve0, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
     { kKartParams_Waluigi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6409,69 +2704,13 @@ const KartParamSet kKartParams_Waluigi_50cc_Enhanced = {
     kKartParams_Waluigi_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.189845f,
-    1000.0f, 16.918495f,
-    2000.0f, 23.22252f,
-    3000.0f, 31.412365f,
-    4000.0f, 38.255196f,
-    5000.0f, 53.880558f
-};
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_100cc_Normal_Curve0[7] = SPEED_CURVE(29.48344f, 60.90658f, 83.601074f, 113.08451f, 137.7187f, 193.97f);
 const SpeedTable kKartParams_Wario_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Wario_100cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6485,20 +2724,12 @@ const KartParamSet kKartParams_Wario_100cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.190178f,
-    1000.0f, 14.038439f,
-    2000.0f, 21.05766f,
-    3000.0f, 27.800531f,
-    4000.0f, 39.24131f,
-    5000.0f, 55.269447f
-};
+const SpeedPt kKartParams_Wario_100cc_Original_Curve0[7] = SPEED_CURVE(22.28464f, 50.53838f, 75.80757f, 100.08191f, 141.2687f, 198.97f);
 const SpeedTable kKartParams_Wario_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Wario_100cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6512,20 +2743,12 @@ const KartParamSet kKartParams_Wario_100cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 8.527622f,
-    1000.0f, 17.616272f,
-    2000.0f, 24.180298f,
-    3000.0f, 32.70792f,
-    4000.0f, 39.832973f,
-    5000.0f, 56.10278f
-};
+const SpeedPt kKartParams_Wario_100cc_Enhanced_Curve0[7] = SPEED_CURVE(30.69944f, 63.41858f, 87.04907f, 117.74851f, 143.3987f, 201.97f);
 const SpeedTable kKartParams_Wario_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Wario_100cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6539,74 +2762,18 @@ const KartParamSet kKartParams_Wario_100cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Wario_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.365557f,
-    1000.0f, 32.810555f,
-    2000.0f, 47.905f,
-    3000.0f, 57.517776f,
-    4000.0f, 67.05112f,
-    5000.0f, 79.44444f
-};
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Wario_150cc_Normal_Curve0[7] = SPEED_CURVE(58.916f, 118.118f, 172.458f, 207.064f, 241.384f, 286.0f);
 const SpeedTable kKartParams_Wario_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Wario_150cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6620,20 +2787,12 @@ const KartParamSet kKartParams_Wario_150cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 13.418334f,
-    1000.0f, 26.917501f,
-    2000.0f, 40.65917f,
-    3000.0f, 55.290005f,
-    4000.0f, 68.223335f,
-    5000.0f, 80.833336f
-};
+const SpeedPt kKartParams_Wario_150cc_Original_Curve0[7] = SPEED_CURVE(48.306f, 96.903f, 146.373f, 199.044f, 245.604f, 291.0f);
 const SpeedTable kKartParams_Wario_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Wario_150cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6647,20 +2806,12 @@ const KartParamSet kKartParams_Wario_150cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 16.823334f,
-    1000.0f, 33.728333f,
-    2000.0f, 49.245f,
-    3000.0f, 59.12667f,
-    4000.0f, 68.92667f,
-    5000.0f, 81.66667f
-};
+const SpeedPt kKartParams_Wario_150cc_Enhanced_Curve0[7] = SPEED_CURVE(60.564f, 121.422f, 177.282f, 212.856f, 248.136f, 294.0f);
 const SpeedTable kKartParams_Wario_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Wario_150cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6674,74 +2825,18 @@ const KartParamSet kKartParams_Wario_150cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Wario_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 6.8392735f,
-    1000.0f, 14.128499f,
-    2000.0f, 19.39294f,
-    3000.0f, 26.232214f,
-    4000.0f, 31.946608f,
-    5000.0f, 44.99522f
-};
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Wario_50cc_Normal_Curve0[7] = SPEED_CURVE(24.621384f, 50.862595f, 69.81458f, 94.43597f, 115.00778f, 161.98279f);
 const SpeedTable kKartParams_Wario_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Wario_50cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6755,20 +2850,12 @@ const KartParamSet kKartParams_Wario_50cc_Normal = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 5.19502f,
-    1000.0f, 11.781564f,
-    2000.0f, 17.672346f,
-    3000.0f, 23.331205f,
-    4000.0f, 32.932716f,
-    5000.0f, 46.38411f
-};
+const SpeedPt kKartParams_Wario_50cc_Original_Curve0[7] = SPEED_CURVE(18.702072f, 42.413628f, 63.62044f, 83.99234f, 118.55778f, 166.98279f);
 const SpeedTable kKartParams_Wario_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Wario_50cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6782,20 +2869,12 @@ const KartParamSet kKartParams_Wario_50cc_Original = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Wario_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 7.177051f,
-    1000.0f, 14.826277f,
-    2000.0f, 20.350718f,
-    3000.0f, 27.52777f,
-    4000.0f, 33.524384f,
-    5000.0f, 47.21744f
-};
+const SpeedPt kKartParams_Wario_50cc_Enhanced_Curve0[7] = SPEED_CURVE(25.837383f, 53.374596f, 73.26258f, 99.09997f, 120.68778f, 169.98279f);
 const SpeedTable kKartParams_Wario_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Wario_50cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Wario_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6809,74 +2888,18 @@ const KartParamSet kKartParams_Wario_50cc_Enhanced = {
     1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
     0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
+    1.0f / 750.0f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_50cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 13.891111f,
-    1000.0f, 27.834446f,
-    2000.0f, 39.010002f,
-    3000.0f, 46.79111f,
-    4000.0f, 49.55889f,
-    5000.0f, 52.222225f
-};
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_100cc_Normal_Curve0[7] = SPEED_CURVE(50.008f, 100.204f, 140.436f, 168.448f, 178.412f, 188.0f);
 const SpeedTable kKartParams_Yoshi_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Yoshi_100cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6895,15 +2918,7 @@ const KartParamSet kKartParams_Yoshi_100cc_Normal = {
     kKartParams_Yoshi_100cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_100cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 12.652223f,
-    1000.0f, 26.430279f,
-    2000.0f, 37.366943f,
-    3000.0f, 43.210556f,
-    4000.0f, 49.80472f,
-    5000.0f, 53.61111f
-};
+const SpeedPt kKartParams_Yoshi_100cc_Original_Curve0[7] = SPEED_CURVE(45.548f, 95.149f, 134.521f, 155.558f, 179.297f, 193.0f);
 const SpeedTable kKartParams_Yoshi_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Yoshi_100cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6922,15 +2937,7 @@ const KartParamSet kKartParams_Yoshi_100cc_Original = {
     kKartParams_Yoshi_100cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_100cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 14.4822235f,
-    1000.0f, 29.01889f,
-    2000.0f, 40.670002f,
-    3000.0f, 48.782223f,
-    4000.0f, 51.667778f,
-    5000.0f, 54.444447f
-};
+const SpeedPt kKartParams_Yoshi_100cc_Enhanced_Curve0[7] = SPEED_CURVE(52.136f, 104.468f, 146.412f, 175.616f, 186.004f, 196.0f);
 const SpeedTable kKartParams_Yoshi_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Yoshi_100cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_100cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -6949,69 +2956,13 @@ const KartParamSet kKartParams_Yoshi_100cc_Enhanced = {
     kKartParams_Yoshi_100cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 83.333336f,
-    1000.0f, 83.333336f,
-    2000.0f, 83.333336f,
-    3000.0f, 83.333336f,
-    4000.0f, 83.333336f,
-    5000.0f, 83.333336f
-};
-const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.233334f,
-    1000.0f, 41.70667f,
-    2000.0f, 55.660004f,
-    3000.0f, 66.240005f,
-    4000.0f, 73.753334f,
-    5000.0f, 76.66667f
-};
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(300.0f);
+const SpeedPt kKartParams_Yoshi_150cc_Normal_Curve0[7] = SPEED_CURVE(80.04f, 150.144f, 200.376f, 238.464f, 265.512f, 276.0f);
 const SpeedTable kKartParams_Yoshi_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Yoshi_150cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -7030,15 +2981,7 @@ const KartParamSet kKartParams_Yoshi_150cc_Normal = {
     kKartParams_Yoshi_150cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_150cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 19.51389f,
-    1000.0f, 39.34f,
-    2000.0f, 51.204445f,
-    3000.0f, 58.85389f,
-    4000.0f, 68.845f,
-    5000.0f, 78.05556f
-};
+const SpeedPt kKartParams_Yoshi_150cc_Original_Curve0[7] = SPEED_CURVE(70.25f, 141.624f, 184.336f, 211.874f, 247.842f, 281.0f);
 const SpeedTable kKartParams_Yoshi_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Yoshi_150cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -7057,15 +3000,7 @@ const KartParamSet kKartParams_Yoshi_150cc_Original = {
     kKartParams_Yoshi_150cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_150cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 22.877779f,
-    1000.0f, 42.915558f,
-    2000.0f, 57.27334f,
-    3000.0f, 68.16f,
-    4000.0f, 75.89111f,
-    5000.0f, 78.88889f
-};
+const SpeedPt kKartParams_Yoshi_150cc_Enhanced_Curve0[7] = SPEED_CURVE(82.36f, 154.496f, 206.184f, 245.376f, 273.208f, 284.0f);
 const SpeedTable kKartParams_Yoshi_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Yoshi_150cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_150cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -7084,69 +3019,13 @@ const KartParamSet kKartParams_Yoshi_150cc_Enhanced = {
     kKartParams_Yoshi_150cc_Enhanced_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve1[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve2[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve3[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve4[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve5[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve6[7] = {
-    0.0f, 0.0f,
-    500.0f, 66.66667f,
-    1000.0f, 66.66667f,
-    2000.0f, 66.66667f,
-    3000.0f, 66.66667f,
-    4000.0f, 66.66667f,
-    5000.0f, 66.66667f
-};
-const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.390712f,
-    1000.0f, 22.824245f,
-    2000.0f, 31.988201f,
-    3000.0f, 38.368713f,
-    4000.0f, 40.63829f,
-    5000.0f, 42.822224f
-};
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve1[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve2[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve3[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve4[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve5[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve6[7] = FLAT_SPEED_CURVE(240.0f);
+const SpeedPt kKartParams_Yoshi_50cc_Normal_Curve0[7] = SPEED_CURVE(41.00656f, 82.16728f, 115.157524f, 138.12737f, 146.29784f, 154.16f);
 const SpeedTable kKartParams_Yoshi_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Yoshi_50cc_Normal_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -7165,15 +3044,7 @@ const KartParamSet kKartParams_Yoshi_50cc_Normal = {
     kKartParams_Yoshi_50cc_Normal_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_50cc_Original_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 10.433823f,
-    1000.0f, 21.79608f,
-    2000.0f, 30.815147f,
-    3000.0f, 35.634155f,
-    4000.0f, 41.072124f,
-    5000.0f, 44.211113f
-};
+const SpeedPt kKartParams_Yoshi_50cc_Original_Curve0[7] = SPEED_CURVE(37.56176f, 78.46588f, 110.934525f, 128.28296f, 147.85965f, 159.16f);
 const SpeedTable kKartParams_Yoshi_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Yoshi_50cc_Original_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },
@@ -7192,15 +3063,7 @@ const KartParamSet kKartParams_Yoshi_50cc_Original = {
     kKartParams_Yoshi_50cc_Original_SpeedCurves,
     7
 };
-const SpeedPt kKartParams_Yoshi_50cc_Enhanced_Curve0[7] = {
-    0.0f, 0.0f,
-    500.0f, 11.981822f,
-    1000.0f, 24.00869f,
-    2000.0f, 33.6482f,
-    3000.0f, 40.359825f,
-    4000.0f, 42.74718f,
-    5000.0f, 45.044445f
-};
+const SpeedPt kKartParams_Yoshi_50cc_Enhanced_Curve0[7] = SPEED_CURVE(43.13456f, 86.43128f, 121.13352f, 145.29536f, 153.88985f, 162.16f);
 const SpeedTable kKartParams_Yoshi_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Yoshi_50cc_Enhanced_Curve0, 7, 5000.0f, 31.5f, 0.1f, 0.3f },
     { kKartParams_Yoshi_50cc_Normal_Curve1, 7, 5000.0f, 21.0f, 0.1f, 0.3f },

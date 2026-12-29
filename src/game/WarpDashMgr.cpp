@@ -15,6 +15,7 @@
  */
 
 #include "game/Debug.h"
+#include "game/DegToRad.h"
 #include "game/types/Vec3c.h"
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
@@ -236,8 +237,8 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         return 0;
     }
     if (WarpDashMgr_GetInstance(mgrId) != 0) {
-        vel.x += sinf(0.017453292519943295 * yawTarget);
-        vel.z += cosf(0.017453292519943295 * yawTarget);
+        vel.x += sinf(DEG_TO_RAD_D(yawTarget));
+        vel.z += cosf(DEG_TO_RAD_D(yawTarget));
     } else {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
@@ -268,7 +269,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         }
         return state;
     }
-    timer -= 0.016666668f;
+    timer -= 1.0f / 60.0f;
     mgr->GetDashYaw(zone, &this->yaw);
     yawTarget = this->yaw;
     float angle = yaw;
@@ -334,7 +335,7 @@ extern "C" void WarpDashMgr_Cleanup() {
 
 /* Whether p is inside the zone's quad seen from above (inside all four
  * edges). */
-inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
+inline bool WarpZone::Contains(const Vec3c &p) const {
     float dx = p.x - node->corner[1].x;
     float dz = p.z - node->corner[1].z;
     if (-dz * edge[0].x + dx * edge[0].z > 0.0f) {
@@ -370,7 +371,7 @@ int WarpDashMgr::FindWarpZone(float x, float y, float z) {
     }
     Vec3c p(x, y, z);
     for (int i = 0; i < (int)zones.size(); i++) {
-        if (zones[i].WarpZone_Contains(p) == true) {
+        if (zones[i].Contains(p) == true) {
             return i;
         }
     }
@@ -407,7 +408,7 @@ int WarpDashMgr::FindDashZone(float x, float y, float z) {
     }
     Vec3c p(x, y, z);
     for (int i = 0; i < (int)dashZones.size(); i++) {
-        if (dashZones[i].WarpZone_Contains(p) == true) {
+        if (dashZones[i].Contains(p) == true) {
             return i;
         }
     }

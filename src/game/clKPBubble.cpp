@@ -5,7 +5,9 @@
  * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
  * order. */
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
@@ -56,7 +58,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     HSD_JObjSetFlags(drop->GetRootJObj(), JOBJ_BILLBOARD);
     nodes = HSD_JObjGetDObj(fireBubble->GetRootJObj());
     for (HSD_DObj *d = nodes; d; d = d->next) {
-        HSD_DObjSetFlags(d, 1);
+        HSD_DObjSetFlags(d, DOBJ_HIDDEN);
     }
     for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) {
         ++count;
@@ -154,10 +156,10 @@ void clKPBubble::Update() {
             PSVECSubtract(&it->points[2], &it->points[1], &d);
             PSVECScale(&d, &it->pos, it->t);
             PSVECAdd(&it->points[1], &it->pos, &it->pos);
-            it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(3.1415927f * it->t);
-            it->ry = 1.5707964f - atan2f(d.z, d.x);
-            it->rx = 3.1415927f * LookupSin(1.5707964f * it->t) + 1.5707964f;
-            it->t += 0.008333334f;
+            it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(MTXDegToRad(180.0f) * it->t);
+            it->ry = MTXDegToRad(90.0f) - atan2f(d.z, d.x);
+            it->rx = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * it->t) + MTXDegToRad(90.0f);
+            it->t += 1.0f / 120.0f;
         }
 
         if (it->cooldown > 0) {
@@ -211,9 +213,9 @@ void clKPBubble::Draw() {
 
     for (node = nodes, n = 0; node != 0; node = node->next, n++) {
         if (n == selected) {
-            HSD_DObjClearFlags(node, 1);
+            HSD_DObjClearFlags(node, DOBJ_HIDDEN);
         } else {
-            HSD_DObjSetFlags(node, 1);
+            HSD_DObjSetFlags(node, DOBJ_HIDDEN);
         }
     }
 
@@ -244,7 +246,7 @@ void clKPBubble::Draw() {
         }
     }
 
-    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (int i = 0; i < 10; i++) {

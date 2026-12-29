@@ -4,6 +4,7 @@
  * *_Auto.bin path file. (The file name is the old one; the mkgp2-pc port
  * patches it under that name.) */
 #include "game/CalcSoundDirection.h"
+#include "game/DegToRad.h"
 #include "game/types/PathEntry.h"
 
 #include "game/types/PathCursor.h"
@@ -79,7 +80,7 @@ float AutoDrive_CalcInput(KartDriver *kart, PathManager *path, float *outAccel, 
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
     PSMTXMultVec(mtx, &vec, &out);
-    float steer = 57.29577951308232 * atan2f(out.x, out.z);
+    float steer = RAD_TO_DEG_D(atan2f(out.x, out.z));
     if (steer > 13.0f) {
         steer = 1.0f;
     } else if (steer < -13.0f) {

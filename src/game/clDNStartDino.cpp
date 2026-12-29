@@ -17,6 +17,8 @@
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
+#include "game/SoundIds.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/TrackKey.h"
 #include "game/types/TrackGroup.h"
 
@@ -1237,7 +1239,7 @@ inline void Hinoko::DrawHinoko() {
     if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
         for (int c = 0; c < 3; c++) {
             Mtx em;
-            GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), 0x40000000, 1);
+            GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), RENDER_XLU, 1);
             for (int i = 0; i < 20; i++) {
                 if (embers[i].active && embers[i].color == c) {
                     PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
@@ -1289,7 +1291,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     fire = new clNormal3D("koopa_fire.dat", 1);
     if (fire) {
         JObjTree_SetMObjBufferPreset(fire->GetRootJObj(), 1);
-        HSD_JObjSetFlags(fire->GetRootJObj(), 0x200);
+        HSD_JObjSetFlags(fire->GetRootJObj(), JOBJ_BILLBOARD);
     }
     for (int i = 0; i < 20; i++) {
         puffs[i].active = 0;
@@ -1303,7 +1305,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
 }
 
 clDNStartDino::~clDNStartDino() {
-    SoundMgr_Stop(0x34);
+    SoundMgr_Stop(SE_FIRE_BREATH);
     if (anim) {
         delete anim;
         anim = 0;
@@ -1353,12 +1355,12 @@ void clDNStartDino::Update() {
                 hinoko->active = 1;
             }
         } else if (fireOn != 0) {
-            SoundMgr_Stop(0x34);
+            SoundMgr_Stop(SE_FIRE_BREATH);
             fireOn = 0;
             hinoko->active = 0;
         }
         if (timer < 0) {
-            SoundMgr_Stop(0x34);
+            SoundMgr_Stop(SE_FIRE_BREATH);
             fireOn = 0;
             hinoko->active = 0;
         }
@@ -1372,7 +1374,7 @@ void clDNStartDino::Update() {
             mm = HSD_JObjGetMtxPtr(fireR);
             PSMTXMultVecSR(mm, &local, &fireDir[1]);
             Mtx_GetTranslation(&firePos[1], mm);
-            SoundMgr_SetPos(0x34, firePos);
+            SoundMgr_SetPos(SE_FIRE_BREATH, firePos);
             hinoko->SetPos(firePos);
             hinoko->SetDir(fireDir);
         }
@@ -1522,7 +1524,7 @@ void clDNStartDino::Draw() {
         return;
     }
     if (fire) {
-        GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), RENDER_XLU, 1);
         for (int i = 0; i < 20; i++) {
             if (puffs[i].active) {
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
@@ -1594,9 +1596,9 @@ Hinoko::Hinoko() {
         joints[1] = model->ResolveJointByName("_hinoko_r_joint");
         joints[2] = model->ResolveJointByName("_hinoko_y_joint");
         JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
-        HSD_JObjSetFlags(joints[0], 0x200);
-        HSD_JObjSetFlags(joints[1], 0x200);
-        HSD_JObjSetFlags(joints[2], 0x200);
+        HSD_JObjSetFlags(joints[0], JOBJ_BILLBOARD);
+        HSD_JObjSetFlags(joints[1], JOBJ_BILLBOARD);
+        HSD_JObjSetFlags(joints[2], JOBJ_BILLBOARD);
         for (int i = 0; i < 2; i++) {
             pos[i].x = pos[i].y = pos[i].z = lbl_806DB524;
             dir[i].x = dir[i].y = dir[i].z = lbl_806DB524;

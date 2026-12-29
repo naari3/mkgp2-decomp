@@ -10,6 +10,7 @@
  * in .text order those calls stayed calls and each user carried a hand copy
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
+#include "game/DegToRad.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
@@ -540,11 +541,11 @@ float Math_FAbs(float x) {
 
 /* angle wrapped to (-pi, pi] (by whole turns). */
 float Angle_Wrap(float angle) {
-    while (angle > 3.141592f) {
-        angle -= 6.283184f;
+    while (angle > DEG_TO_RAD(180.0f)) {
+        angle -= DEG_TO_RAD(360.0f);
     }
-    while (angle <= -3.141592f) {
-        angle += 6.283184f;
+    while (angle <= DEG_TO_RAD(-180.0f)) {
+        angle += DEG_TO_RAD(360.0f);
     }
     return angle;
 }
@@ -630,8 +631,7 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     *out = r;
 }
 
-/* The two 3x4 / 4x4 transposes, the first functions in .text (were units of
- * their own, Mtx_TransposeToMtx44.c and DbgScene_CopyMatrix3x4Transpose.c). */
+/* The two 3x4 / 4x4 transposes, the first functions in .text. */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     PSMTX44Identity(dst);

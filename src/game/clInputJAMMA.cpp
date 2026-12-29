@@ -28,11 +28,11 @@ int g_brakeRange;
 }
 
 RawButtonMap kRawGameMap_Raw0[5] = {
-    { 0x200, 0x8400 },
-    { 0x8000, 0x40 },
-    { 0x4000, 0x80 },
-    { 0x2000, 0x6001 },
-    { 0x1000, 0x6002 }
+    { 0x200, INPUT_ITEM_RED | INPUT_CANCEL },
+    { 0x8000, INPUT_UP },
+    { 0x4000, INPUT_DOWN },
+    { 0x2000, INPUT_ITEM_BLUE | INPUT_ITEM | INPUT_DECIDE },
+    { 0x1000, INPUT_ITEM_BLUE | INPUT_ITEM | INPUT_BUTTON2 }
 };
 
 /* Default analog calibration values. */
@@ -69,6 +69,10 @@ clInputJAMMA::clInputJAMMA(int port) {
 
 clInputJAMMA::~clInputJAMMA() {}
 
+/* The calibration (from the backup at boot, the volume calibration job and
+ * the test mode): the wheel's centre (the range turns negative if centre +
+ * range would overflow), and each pedal's rest value plus a dead zone of
+ * 0x800 with a range of 0x4000. */
 void clInputJAMMA::SetSteeringCalibration(int raw) {
     int range = 0x5000;
     g_steeringCenterRaw = raw;
@@ -96,7 +100,8 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
  * player's switches mapped to game bits, the item buttons (masked when off
  * in the settings; a press in the 18 frames after one is let go is
  * ignored), the operator switches, and the pedal / wheel bits; then the
- * pressed edges. */
+ * pressed edges. g_jvsOperatorBits holds the operator word at 0 and the
+ * analog channels from 4 (wheel, accelerator, brake). */
 void clInputJAMMA::Read() {
     float v = 0.0f;
     int d = g_jvsOperatorBits[4] - g_steeringCenterRaw;
@@ -168,9 +173,9 @@ void clInputJAMMA::Read() {
         bits &= ~INPUT_ITEM_RED;
     }
 
-    if (mBrake > 0.7f && (bits & 1)) {
-        bits |= 0x80;
-        bits &= ~1;
+    if (mBrake > 0.7f && (bits & INPUT_DECIDE)) {
+        bits |= INPUT_DOWN;
+        bits &= ~INPUT_DECIDE;
     }
     unsigned short op = g_jvsOperatorBits[0];
     if (op & 0x4080) {

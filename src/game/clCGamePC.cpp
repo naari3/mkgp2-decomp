@@ -1,6 +1,8 @@
 /* 0x801341E4..0x8013558C: clCGamePC, the challenge game of the PAC-MAN STAGE
  * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
  * obstacle gates, some with electric (biribiri) poles. */
+#include "game/DegToRad.h"
+#include "game/SoundIds.h"
 #include "game/types/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
@@ -103,7 +105,7 @@ struct BiribiriObstacleDesc {
     unsigned char glow;
 };
 
-/* --- .rodata of this scene (0x80357B00..0x803580F8) --- */
+/* This unit's .rodata, 0x80357B00..0x803580F8. */
 
 /* The obstacles' model archives (the table is .data). */
 extern const char *g_biribiriObjFiles[7] = {
@@ -116,11 +118,11 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{113.0f, 0.0f, -3900.0f}, {-113.0f, 0.0f, -3900.0f}, 0.0f, 1, 0},
     {{113.0f, 0.0f, -5800.0f}, {-113.0f, 0.0f, -5800.0f}, 0.0f, 2, 0},
     {{113.0f, 0.0f, -7400.0f}, {-113.0f, 0.0f, -7400.0f}, 0.0f, 3, 0},
-    {{1450.0f, 0.0f, -8724.0f}, {1450.0f, 0.0f, -8950.0f}, -1.5707964f, 2, 0},
-    {{2735.0f, 0.0f, -8724.0f}, {2735.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
-    {{4035.0f, 0.0f, -8724.0f}, {4035.0f, 0.0f, -8950.0f}, -1.5707964f, 1, 0},
-    {{5100.0f, 0.0f, -8724.0f}, {5100.0f, 0.0f, -8950.0f}, -1.5707964f, 3, 1},
-    {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
+    {{1450.0f, 0.0f, -8724.0f}, {1450.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 2, 0},
+    {{2735.0f, 0.0f, -8724.0f}, {2735.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 0, 1},
+    {{4035.0f, 0.0f, -8724.0f}, {4035.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 1, 0},
+    {{5100.0f, 0.0f, -8724.0f}, {5100.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 3, 1},
+    {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 0, 1},
 };
 
 /* The obstacles' own update, an inline function like their Draw, hit test and
@@ -170,12 +172,12 @@ inline void BiribiriObstacles::Update() {
     }
     model[6]->Exec();
     if (dist >= 0.0f) {
-        if (!SoundMgr_IsActive(0x91)) {
-            SoundMgr_PlaySE(0x91);
+        if (!SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
+            SoundMgr_PlaySE(SE_ELECTRIC_LOOP);
         }
-        SoundMgr_SetPos(0x91, &nearest);
-    } else if (SoundMgr_IsActive(0x91)) {
-        SoundMgr_Stop(0x91);
+        SoundMgr_SetPos(SE_ELECTRIC_LOOP, &nearest);
+    } else if (SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
+        SoundMgr_Stop(SE_ELECTRIC_LOOP);
     }
 }
 
@@ -328,23 +330,23 @@ clCGamePC::~clCGamePC() {
             g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
-        delete this->scene;
-        delete this->lakitu;
-        delete this->goalCamera;
+        delete scene;
+        delete lakitu;
+        delete goalCamera;
         SetPlayerCarObject(0);
-        delete this->car;
+        delete car;
         g_raceCamera = 0;
-        if (this->shadow) {
-            delete this->shadow;
+        if (shadow) {
+            delete shadow;
         }
-        if (this->lights) {
-            HsdRef_Unref(this->lights);
+        if (lights) {
+            HsdRef_Unref(lights);
         }
-        delete this->environment;
-        delete this->hud;
-        delete this->obstacles;
-        if (this->goal) {
-            delete this->goal;
+        delete environment;
+        delete hud;
+        delete obstacles;
+        if (goal) {
+            delete goal;
         }
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
@@ -354,7 +356,7 @@ clCGamePC::~clCGamePC() {
 }
 
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of
- * its line; marks that gate touched and plays sound 0x90. */
+ * its line; marks that gate touched and plays its sound. */
 inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     Vec d;
 
@@ -364,7 +366,7 @@ inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
             float dot = PSVECDotProduct(&d, &obstacles[i].direction);
             if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {
                 obstacles[i].hit = 1;
-                SoundMgr_PlaySE(0x90);
+                SoundMgr_PlaySE(SE_ELECTRIC_GATE_HIT);
                 return 1;
             }
         }
@@ -438,7 +440,7 @@ int clCGamePC::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        g_raceTimeRemaining -= 0.016666668f;
+        g_raceTimeRemaining -= 1.0f / 60.0f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             finished = 1;
@@ -484,7 +486,7 @@ int clCGamePC::Update() {
     if (g_raceSound) {
         g_raceSound->Update();
     }
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws each gate's two poles (with their glow on the gates that have one)
@@ -494,7 +496,7 @@ inline void BiribiriObstacles::DrawObstacles() {
         int model = g_biribiriObstacles[i].model;
         float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {
-            yaw += 3.141592f;
+            yaw += DEG_TO_RAD(180.0f);
         }
         this->model[model]->SetJObjPositionVec(&obstacles[i].a);
         this->model[model]->SetJObjRotationY(yaw);
@@ -546,5 +548,5 @@ void clCGamePC::Draw() {
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(0x7f);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }

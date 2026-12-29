@@ -8,6 +8,7 @@
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/KartItem.h"
 #include "game/types/RaceContextArray.h"
@@ -114,8 +115,9 @@ static const char *sSpShadowFiles[CHARA_COUNT] = {
     "waluigi_sp_shadow.dat",
     "mametch_sp_shadow.dat"
 };
-/* Each character's handlebar and its three tambourine parts, which take
- * the place of parts 0, 5, 10 and 15 in the WC challenge (KartDriver::InitFull). */
+/* Each character's handlebar and its three tambourine parts, which take the
+ * place of parts 0, 5, 10 and 15 in the WC challenge
+ * (KartDriver::InitFull). */
 static const char *sHandleFiles[CHARA_COUNT][4] = {
     "mario_b_handle.dat",
     "mario_b_tamb_cen.dat",
@@ -252,9 +254,9 @@ extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_j
 /* Defined below. */
 extern "C" void SetAnimState(void *obj, int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
 
-/* The item-use counters (was ItemUseStats.c after this file: its .data, the
- * two switch tables of the inline category steps, starts four-byte aligned
- * right behind this file's .data). */
+/* The item-use counters. Their .data (the two switch tables of the inline
+ * category steps) starts four-byte aligned right behind the rest of this
+ * file's .data. */
 void ItemUseStats::RegisterUse()
 {
     used = 1;
@@ -793,7 +795,8 @@ void KartDriver::FindModelJoints(int characterId) {
     teresa = model->ResolveJointByName(mario_cart_teresa_null_joint[characterId]);
 }
 
-/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
+/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak
+ * destructor per unit) */
 int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     ScopedTimer timer(METRIC_KART_EXEC);
     return ItemStateMachine(input, steering, spin);
@@ -1093,7 +1096,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         bouncePhase += 10.0f;
         double bounce = __fabs(4.5f * LUT_Sin12Bit(bouncePhase));
         steering = (float)bounce;
-        HSD_JObjSetRotationX(barJoint, (float)(0.017453292519943295 * steering));
+        HSD_JObjSetRotationX(barJoint, (float)(DEG_TO_RAD_D(steering)));
     }
     if (propellerJoint) baseRotZ += 0.1f;
     if (ponytailJoint && ponytail) {
@@ -2223,7 +2226,7 @@ int KartDriver::TickHonooNoMoto() {
         seSlots[slot]->RequestRelease(5);
         effectPhase = 1;
     }
-    int se = ((raceSlot & 0xF) << 27) | 0xB3;
+    int se = SE_CHANNEL(raceSlot) | SE_HONOO_NO_MOTO;
     if (effectPhase == 1) {
         Vec pos;
 
@@ -2246,8 +2249,8 @@ int KartDriver::TickHonooNoMoto() {
     return 1;
 }
 
-/* The conga drum (ITEM_CONGA): steps the beat
- * of the held item effect and clears the item once the stun has run its course. */
+/* The conga drum (ITEM_CONGA): steps the beat of the held item effect and
+ * clears the item once the stun has run its course. */
 int KartDriver::TickConga() {
     int slot = currentISESlot;
 
@@ -2475,14 +2478,14 @@ int KartDriver::UpdateEquipped() {
 
         PSMTXCopy(matrixSource, m);
         m[0][3] = m[1][3] = m[2][3] = 0.0f;
-        PSMTXRotRad(rot, 'Y', 0.017453292f * -spinAngle);
+        PSMTXRotRad(rot, 'Y', MTXDegToRad(-spinAngle));
         PSMTXConcat(rot, m, m);
         if (spinFrame > 1 && spinFrame < 11) {
             if ((spinAngle += 20.0f) >= 200.0f) {
                 spinAngle = 200.0f;
             }
         } else if (spinFrame > 26 && spinFrame < 40) {
-            if ((spinAngle -= 14.285714f) <= 0.0f) {
+            if ((spinAngle -= 100.0f / 7.0f) <= 0.0f) {
                 spinAngle = 0.0f;
             }
         }

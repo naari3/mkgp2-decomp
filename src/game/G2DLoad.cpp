@@ -21,6 +21,7 @@
  * G2DSprite::SetCenter, G2DSprite::SetPos) take a NON-const pointer: under 2.5+ a
  * pointer-to-const parameter gets its own alias set and its loads would be
  * hoisted above the stack stores before them. */
+#include "game/DegToRad.h"
 #include "game/G2DLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
@@ -420,7 +421,7 @@ void G2D_End(void) {
     GXSetZCompLoc(1);
     GXSetZMode(1, GX_LEQUAL, 1);
     g_g2dSavedGXState.Restore();
-    HSD_StateInvalidate(0xFFFFFFFF);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 /* 0x801F7B74 */
@@ -571,11 +572,11 @@ void G2DSprite::SetCenter(Vec2f *base, float z) {
 
 void G2DSprite::SetAngle(float angle) {
     this->angle = angle;
-    while (this->angle > 6.283184f) {
-        this->angle -= 6.283184f;
+    while (this->angle > DEG_TO_RAD(360.0f)) {
+        this->angle -= DEG_TO_RAD(360.0f);
     }
     while (this->angle < 0.0f) {
-        this->angle += 6.283184f;
+        this->angle += DEG_TO_RAD(360.0f);
     }
     rotSin = sinf(this->angle);
     rotCos = -cosf(this->angle);

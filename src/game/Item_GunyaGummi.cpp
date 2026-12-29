@@ -1,5 +1,6 @@
 /* 0x80116120..0x801172D8: the gummy (ITEM_GUNYA_GUMMI,
  * it_w_05_gunya_gumi.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -44,7 +45,7 @@
  * end of its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
  * circles the pusher. */
 
-/* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
+/* This unit's .data, 0x80421FE0..0x8042209C. */
 int g_gunyaGummiHeldAnimCh8Keys[6] = { 0, 1, 12, 42, 60, -2 };
 float g_gunyaGummiHeldAnimCh8Values[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
 int g_gunyaGummiHeldAnimCh9Keys[6] = { 0, 1, 15, 40, 60, -2 };
@@ -134,7 +135,8 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
 }
 
 /* Item held in the driver's hand: spawn its scaling anim state, follow the
- * hand joint while held, and either launch it (phase 1) or drop it (phase 2). */
+ * hand joint while held, and either launch it (phase 1) or drop it (phase
+ * 2). */
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44 scale;
     Mtx44 m;
@@ -148,7 +150,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
         Item_BeginFadeIn(self);
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(160.0f), 1.5f, self, 1);
         if (w->anim) {
             float y;
             AnimState *const anim = w->anim;
@@ -187,7 +189,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
 }
 
-/* Flies at its target, bouncing off walls (sound 0xCB), and turns into the
+/* Flies at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
  * reaction its collision gives. */
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
@@ -291,7 +293,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     {
         self->scale /= (0.2f * sinf(w->u14.groundY) + 1.0f);
     }
-    w->u14.groundY = Angle_Wrap(0.34906578f + w->u14.groundY);
+    w->u14.groundY = Angle_Wrap(DEG_TO_RAD(20.0f) + w->u14.groundY);
     {
         self->scale *= (0.1f * sinf(w->u14.groundY) + 1.0f);
     }
@@ -340,7 +342,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     }
 }
 
-/* After a kart hit: hits that kart (sound 0x87, a puff of smoke), bounces
+/* After a kart hit: hits that kart (SE_ITEM_BURST, a puff of smoke), bounces
  * off it and fades. */
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
@@ -362,8 +364,8 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-                    Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
+                    Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                     e->work.flags[0] = 1;
                     e->work.flags[1] = 3;
                     e->work.driver = sub->target;
@@ -409,13 +411,13 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
-        self->rotation.x += 0.034906577f;
-        if (1.570796f < self->rotation.x) {
-            self->rotation.x = 1.570796f;
+        self->rotation.x += DEG_TO_RAD(2.0f);
+        if (DEG_TO_RAD(90.0f) < self->rotation.x) {
+            self->rotation.x = DEG_TO_RAD(90.0f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y < groundY) {
-                self->rotation.x = 1.570796f;
+                self->rotation.x = DEG_TO_RAD(90.0f);
                 self->position.y = 1.0f + groundY;
                 Item_Stop(self);
                 self->step++;
@@ -436,9 +438,9 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         break;
     case GUNYA_FALL_AWAY:
         self->velocity.y += -0.1f;
-        self->rotation.x += 0.034906577f;
-        if (1.570796f < self->rotation.x) {
-            self->rotation.x = 1.570796f;
+        self->rotation.x += DEG_TO_RAD(2.0f);
+        if (DEG_TO_RAD(90.0f) < self->rotation.x) {
+            self->rotation.x = DEG_TO_RAD(90.0f);
         }
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
@@ -458,5 +460,5 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
