@@ -83,60 +83,58 @@ void clResultType00::Enter(unsigned int state) {
  * branch fades the backdrop out but the Hide after it clears it at once
  * (original_bugs.md). */
 void clResultType00::Leave(unsigned int state) {
-    /* The alias carries the match: without it the function grows by 0x20. */
-    clResultType00 *self = this;
-    if (self->child) {
+    if (child) {
         switch (state) {
         case RESULT_ACCOLADE:
             if (RoundResult_GetInstance()->challengeShown) {
-                self->state = RESULT_NONE;
+                this->state = RESULT_NONE;
             } else {
-                self->state = RESULT_COIN_MILAGE;
+                this->state = RESULT_COIN_MILAGE;
             }
             break;
         case RESULT_GET_TITLE:
-            self->state = RESULT_COIN_MILAGE;
+            this->state = RESULT_COIN_MILAGE;
             break;
         case RESULT_COIN_MILAGE:
-            self->state = RESULT_CONTINUE;
+            this->state = RESULT_CONTINUE;
             if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != ROUND_INDEX_LAST_NORMAL && g_roundIndex != ROUND_INDEX_LAST &&
                 g_cupId < CUP_MR_CHALLENGE) {
                 g_flashFx->FadeOut();
-                self->state = RESULT_GET_RACE;
+                this->state = RESULT_GET_RACE;
             }
             if (RoundResult_GetInstance()->HasEnding() == 1) {
                 clSound::stopStreamIfPlaying(BGM_SYS_SLT);
-                self->state = RESULT_ENDING;
+                this->state = RESULT_ENDING;
             }
             g_flashFx->Hide();
             break;
         case RESULT_GET_RACE:
-            self->state = RESULT_CONTINUE;
+            this->state = RESULT_CONTINUE;
             g_flashFx->Show();
             break;
         case RESULT_CONTINUE:
             g_flashFx->FadeOut();
             ItemDisplay_GetOrCreate()->Stop();
             if (!g_continueChosen) {
-                self->state = RESULT_GAME_OVER;
+                this->state = RESULT_GAME_OVER;
             } else {
-                self->state = RESULT_NONE;
+                this->state = RESULT_NONE;
             }
             break;
         case RESULT_ENDING:
             clSound::playBgm(BGM_SYS_SLT);
-            self->state = RESULT_CONTINUE;
+            this->state = RESULT_CONTINUE;
             break;
         case RESULT_GAME_OVER:
-            self->state = RESULT_NONE;
+            this->state = RESULT_NONE;
             break;
         }
-        if (self->state == RESULT_NONE && clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        if (this->state == RESULT_NONE && clSound::isStreamPlaying(BGM_SYS_SLT)) {
             clSound::stopStream(BGM_SYS_SLT);
         }
-        if (self->child) {
-            self->child->Destroy();
-            self->child = 0;
+        if (child) {
+            child->Destroy();
+            child = 0;
         }
     }
 }
