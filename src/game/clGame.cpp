@@ -4402,7 +4402,7 @@ inline void RankEntry::Clear(int position) {
     time = 1000.0f;
 }
 
-static void SetDefaultCourseParams(void);
+static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
 extern "C" {
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
@@ -4452,7 +4452,7 @@ clGame::clGame() {
     }
 
     g_timerModeEnabled = 1;
-    SetDefaultCourseParams();
+    ApplyCourse(CUP_MR, 0, 0, 0);
 
     g_ccClass = CCCLASS_50;
     RaceSlot_InitSlot(0, RACESLOT_CPU_KART, CHARA_LUIGI, 1, 0);
@@ -4577,7 +4577,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
     g_playConfirmed = 0;
-    SetDefaultCourseParams();
+    ApplyCourse(CUP_MR, 0, 0, 0);
 
     g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
@@ -4615,71 +4615,15 @@ void PlayerData_ApplyItemUnlockById(int id)
  */
 
 extern "C" {
-/* SetCourseParams and the default reset below are two copies of one
- * routine in the image; they differ in how the compiler numbered their
- * locals, which the declaration order here reproduces.
+/* The one routine behind SetCourseParams and the default course: the target
+ * holds it expanded in SetCourseParams, in the power-on reset and in
+ * clGame's constructor.
  *
- * Measured 12-24 (trials outside the tree, no pragma anywhere): with
- * SetCourseParams itself declared `inline` and both callers written
- * `SetCourseParams(CUP_MR, 0, 0, 0);` there is no second routine, and the
- * two expanded copies come out byte for byte when
- *  - the rank block declares `RankEntry *p; RankSlot *rank;` and then an
- *    enum-typed local for the long round (`enum RoundLength { ROUND_SHORT,
- *    ROUND_LONG }; RoundLength length;`, `length = ROUND_LONG;` before the
- *    second loop, `p->position = length;` in it, both loops `i = 0; i < 5`). An
- *    int local or the literal 1 is propagated and leaves p and the 1 in
- *    each other's registers (53 lines); the enum local stays a variable,
- *    which is all `opt_dead_assignments off` was doing here;
- *  - the constructor reads the cabinet into a plain `char` and fills with
- *    a second one: the target sign-extends twice, and the pragma was
- *    keeping the first extension as well.
- * The enum local and the cabinet read are now in the source below, and the
- * two pragmas are gone. Two things keep the second routine in place. (1) An `inline`
- * SetCourseParams is not generated out of line, and the image has it at
- * 0x8009CBFC in the middle of this file; a plain function is not expanded
- * by automatic inlining (also with always_inline) when it is defined
- * after its callers. (2) With the enum local the out-of-line copy loads
- * the 1 twice (249 instructions for 248); only the literal form above
- * matches it. */
-/* The long-round value of the second rank row. As an enum-typed local it
- * stays a variable in the expanded copies (an int local or the literal is
- * propagated, and the cursor and the 1 then trade registers). */
+ * The long-round value of the second rank row is an enum-typed local. That
+ * keeps it a variable in the expanded copies; an int local or the literal 1
+ * is propagated, and the cursor and the 1 then trade registers. */
 enum RoundLength { ROUND_SHORT, ROUND_LONG };
-static void SetDefaultCourseParams(void)
-{
-    int i;
-
-    g_cupId = CUP_MR;
-    g_longRoundFlag = 0;
-    g_courseVariantIdx = 0;
-    g_reverseRoundFlag = 0;
-    RaceSlot_ResetAll();
-    if (g_cupId >= 0 && g_longRoundFlag >= 0) {
-        g_raceStarted = 0;
-    }
-    SetCourseParams_data_806CF10C = 0;
-    if (!g_courseRanksInitialized) {
-        RankEntry *p = g_raceResultRankEntries[0];
-        RankSlot *rank = g_rankSlots;
-
-        for (i = 0; i < 5; ++i, ++p) {
-            p->Clear(0);
-        }
-        RoundLength longRound = ROUND_LONG;
-        for (i = 0; i < 5; ++i, ++p) {
-            p->Clear(longRound);
-        }
-        g_latestRaceResult.entry.Clear(0);
-        g_raceResultLatest = (void *)4;
-        g_courseRanksInitialized = 1;
-        ResetCourseRanks(rank, 0.0f, 1);
-    }
-}
-
-/* Sets the course of the next race (cup, short or long round, variant,
- * reverse) and clears the race slots; the first time also the rank tables.
- * 0 for a cup or round length out of range. */
-int SetCourseParams(int cup, int longRound, int variant, int reverse)
+static inline int ApplyCourse(int cup, int longRound, int variant, int reverse)
 {
     int i;
 
@@ -4699,14 +4643,15 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     }
     SetCourseParams_data_806CF10C = 0;
     if (!g_courseRanksInitialized) {
-        RankSlot *rank = g_rankSlots;
         RankEntry *p = g_raceResultRankEntries[0];
+        RankSlot *rank = g_rankSlots;
 
         for (i = 0; i < 5; ++i, ++p) {
             p->Clear(0);
         }
-        for (i = 1; i <= 5; ++i, ++p) {
-            p->Clear(1);
+        RoundLength longRow = ROUND_LONG;
+        for (i = 0; i < 5; ++i, ++p) {
+            p->Clear(longRow);
         }
         g_latestRaceResult.entry.Clear(0);
         g_raceResultLatest = (void *)4;
@@ -4714,6 +4659,14 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         ResetCourseRanks(rank, 0.0f, 1);
     }
     return 1;
+}
+
+/* Sets the course of the next race (cup, short or long round, variant,
+ * reverse) and clears the race slots; the first time also the rank tables.
+ * 0 for a cup or round length out of range. */
+int SetCourseParams(int cup, int longRound, int variant, int reverse)
+{
+    return ApplyCourse(cup, longRound, variant, reverse);
 }
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
