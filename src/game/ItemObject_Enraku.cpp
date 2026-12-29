@@ -166,13 +166,13 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
-            Item_HitKartHere(self, w->driver, hit);
+            self->HitOrBlockedHere(w->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

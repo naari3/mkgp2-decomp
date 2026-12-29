@@ -323,19 +323,19 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
-            Item_SayHit(item, context->driver);
+            item->SayHit(context->driver);
         }
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) Item_SayBlocked(item, context->driver);
+            if (collision == ITEMCOLL_BLOCKED) item->SayBlocked(context->driver);
         case ITEMCOLL_HELD:
-            if (collision == ITEMCOLL_HELD) Item_SayHeld(item, context->driver);
+            if (collision == ITEMCOLL_HELD) item->SayHeld(context->driver);
             item->HitOffKeepTarget(&context->target);
             if (collision == ITEMCOLL_HIT) { item->SetStep(JIGEN_ON_KART); return; }
             if (collision == ITEMCOLL_BLOCKED) { Recover(item, ITEM_REACT_BLOCKED); return; }
             Recover(item, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED: {
-            Item_SayDeflected(item, context->driver);
+            item->SayDeflected(context->driver);
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->FlyFreeFor(&context->timers[2], 5);

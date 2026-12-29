@@ -305,18 +305,18 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         int result = self->CheckCollision();
         switch (result) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
+            self->SayHit(w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (result == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
+                self->SayBlocked(w->driver);
             }
             /* fallthrough */
         case ITEMCOLL_DEFLECTED:
             if (result == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, w->driver);
+                self->SayDeflected(w->driver);
             }
-            Item_SayHeld(self, w->driver);
+            self->SayHeld(w->driver);
             if (self->subStep != BANANA_ON_GROUND && result == ITEMCOLL_DEFLECTED) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),

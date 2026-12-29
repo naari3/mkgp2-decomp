@@ -333,14 +333,14 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         int res = self->CheckCollision();
         switch (res) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
             if (res == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
+                self->SayBlocked(sub->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (res == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, sub->driver);
+                self->SayDeflected(sub->driver);
             }
             if ((sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) && res == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;

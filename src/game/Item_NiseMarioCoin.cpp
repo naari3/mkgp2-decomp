@@ -178,13 +178,13 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->SayHit(w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
-        Item_HitKartHere(self, w->driver, hit);
+        self->HitOrBlockedHere(w->driver, hit);
         self->StopAndReact(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, w->driver);
+        self->SayDeflected(w->driver);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;

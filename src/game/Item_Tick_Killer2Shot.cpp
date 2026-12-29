@@ -150,12 +150,12 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
-        Item_SayIfBlocked(self, sub, collision);
+        self->SayIfBlocked(sub, collision);
     case ITEMCOLL_HELD:
         if (collision == ITEMCOLL_HELD) {
-            Item_SayHeld(self, sub->driver);
+            self->SayHeld(sub->driver);
         }
         self->EndHit(&sub->target, &sub->directHit, collision);
         if (collision != ITEMCOLL_HELD) {
@@ -165,7 +165,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->React(ITEM_REACT_TETHER);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&sub->timers[0], 5);

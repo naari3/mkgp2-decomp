@@ -159,7 +159,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         self->EaseScale(3.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
             self->DispatchHit(0, 0, 0);
             self->HitOffKeepTarget(&sub->target);
             self->React(ITEM_REACT_HIT_KART);
@@ -171,7 +171,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->FlyFreeFor(&sub->timers[1], 5);

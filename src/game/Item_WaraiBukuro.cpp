@@ -211,7 +211,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         self->EaseScale(1.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
             self->DispatchHit(0, &self->position, 0);
             self->HitOffKeepTarget(&w->target);
             self->React(ITEM_REACT_HIT_KART);
@@ -222,7 +222,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

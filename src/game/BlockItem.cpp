@@ -164,13 +164,13 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         int collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
-            Item_SayHit(item, context->driver);
+            item->SayHit(context->driver);
         }
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(item, context, collision);
+            item->SayIfBlocked(context, collision);
         case ITEMCOLL_DEFLECTED:
             if (collision == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(item, context->driver);
+                item->SayDeflected(context->driver);
             }
             if (item->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
                 context->counter = 0;

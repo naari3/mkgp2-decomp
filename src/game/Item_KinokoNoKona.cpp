@@ -147,13 +147,13 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            Item_HitKartHere(self, sub->driver, hit);
+            self->HitOrBlockedHere(sub->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

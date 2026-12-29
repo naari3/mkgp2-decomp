@@ -230,12 +230,12 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(self, sub, hit);
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, sub->driver);
+                self->SayDeflected(sub->driver);
             }
             if (self->subStep == ITEM_TOSS_FLY && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;

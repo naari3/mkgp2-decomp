@@ -143,13 +143,13 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
-            Item_HitKart(self, w->driver, hit, 0);
+            self->HitOrBlocked(w->driver, hit, 0);
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);

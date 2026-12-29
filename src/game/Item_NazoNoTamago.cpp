@@ -193,16 +193,16 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver, self->subStep == ITEM_TOSS_LANDED ? 1 : 0);
+            self->SayHit(sub->driver, self->subStep == ITEM_TOSS_LANDED ? 1 : 0);
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(self, sub, hit);
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, sub->driver);
+                self->SayDeflected(sub->driver);
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 sub->homing = 0;

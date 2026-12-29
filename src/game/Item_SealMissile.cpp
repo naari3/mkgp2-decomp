@@ -255,7 +255,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         EaseToFlightScale(self);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
             w->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             self->HitOff();
@@ -269,7 +269,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

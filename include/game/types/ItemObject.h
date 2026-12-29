@@ -146,6 +146,13 @@ struct ItemObject {
     void StopAndReact(int reaction);
     void TimeOutChase(unsigned int &timer);
     void TimeOut(unsigned int &timer);
+    void SayHit(struct KartDriver *&driver, bool lying = false);
+    void SayBlocked(struct KartDriver *&driver);
+    template <class Work> void SayIfBlocked(Work *&work, int hit);
+    void SayDeflected(struct KartDriver *&driver);
+    void SayHeld(struct KartDriver *&driver);
+    void HitOrBlocked(struct KartDriver *&driver, int hit, Vec *at);
+    void HitOrBlockedHere(struct KartDriver *&driver, int hit);
     template <class Work> void HitKart(Work *&work);
     template <class Work> void EndKartHit(Work *&work, int hit);
     template <class Work> void SayBlockedHitOff(Work *&work);

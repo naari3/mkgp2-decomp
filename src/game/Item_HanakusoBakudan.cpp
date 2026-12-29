@@ -127,12 +127,12 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(self, sub, collision);
+            self->SayIfBlocked(sub, collision);
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->StrikeAndEnd(collision, &sub->target);
             if (collision != ITEMCOLL_HELD) {
@@ -142,7 +142,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);

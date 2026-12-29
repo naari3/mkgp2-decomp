@@ -286,7 +286,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
 
     if (self->CheckCollision() == ITEMCOLL_HIT) {
-        Item_SayHit(self, w->driver);
+        self->SayHit(w->driver);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             self->DispatchHit(0, 0, 0);
             SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position);

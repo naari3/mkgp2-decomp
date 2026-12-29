@@ -152,9 +152,9 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
-        Item_SayIfBlocked(self, sub, collision);
+        self->SayIfBlocked(sub, collision);
         if (collision == ITEMCOLL_HIT) {
             ItemTracker_GetTargetKart(self)->CancelItem();
             self->DispatchHit(0, 0, 0);
@@ -164,7 +164,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         Angle_TurnBy(sub->angle, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

@@ -224,12 +224,12 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(self, sub, hit);
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->StrikeAndEnd(hit, &sub->target);
             if (hit == ITEMCOLL_HIT) {
@@ -241,7 +241,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             }
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

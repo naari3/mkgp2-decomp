@@ -291,10 +291,10 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, work->driver);
+            self->SayHit(work->driver);
             /* fall through */
         case ITEMCOLL_BLOCKED:
-            Item_HitKart(self, work->driver, hit, 0);
+            self->HitOrBlocked(work->driver, hit, 0);
             ItemTracker_SetTrackPhase(self, 1);
             if (work->homing == ItemTracker_GetTargetKart(self)) {
                 work->homing = 0;
@@ -302,7 +302,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             break;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, work->driver);
+            self->SayDeflected(work->driver);
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -313,7 +313,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            Item_SayHeld(self, work->driver);
+            self->SayHeld(work->driver);
             work->target = ItemTracker_GetTargetKart(self);
             self->HitOffAndReact(ITEM_REACT_TETHER);
             return;

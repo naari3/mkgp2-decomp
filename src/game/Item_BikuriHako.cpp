@@ -181,17 +181,17 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(1.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->SayHit(sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
         self->HitOffKeepTarget(&sub->target);
         self->Stop();
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        Item_SayBlocked(self, sub->driver);
+        self->SayBlocked(sub->driver);
         self->StopAndReact(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;

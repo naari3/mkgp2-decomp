@@ -212,9 +212,9 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         int hit = sub->items[i]->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(self, sub, hit);
+            self->SayIfBlocked(sub, hit);
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             sub->items[i]->DispatchHit(0, 0, 0);
             for (int j = 0; j < TRIPLE_ITEMS; j++) {
@@ -231,7 +231,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             ItemTracker_SetTrackPhase(sub->items[i], 0);
             sub->items[i]->common.timers[0] = 5;
             break;

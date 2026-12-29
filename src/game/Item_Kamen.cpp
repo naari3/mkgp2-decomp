@@ -170,19 +170,19 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
         self->HitOffKeepTarget(&sub->target);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        Item_SayBlocked(self, sub->driver);
+        self->SayBlocked(sub->driver);
         self->HitOff();
         self->SlowAndThrowUp(0.2f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         self->React(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);

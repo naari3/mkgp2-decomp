@@ -179,17 +179,17 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
-            Item_SayIfBlocked(self, sub, collision);
+            self->SayIfBlocked(sub, collision);
             self->HitOffKeepTarget(&sub->target);
             sub->StopBarrelRollSE();
             Item_NoteDirectHit(&sub->reboundHit, collision);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->FlyFreeFor(&sub->timers[2], 5);

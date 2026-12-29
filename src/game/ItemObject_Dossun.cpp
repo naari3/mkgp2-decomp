@@ -303,7 +303,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         }
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
             if (w->landed == 0) {
                 self->DispatchHit(0, &self->position, 0);
                 self->HitOff();
@@ -314,10 +314,10 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             break;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, w->driver);
+            self->SayBlocked(w->driver);
         case ITEMCOLL_DEFLECTED:
             if (self->CheckCollision() == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, w->driver);
+                self->SayDeflected(w->driver);
             }
             ItemTracker_SetTrackPhase(self, 1);
             if (w->landed == 0) {

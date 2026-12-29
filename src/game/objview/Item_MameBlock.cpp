@@ -253,7 +253,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->ApplyEffectToTarget(state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:
-                Item_SayHit(self, state->driver);
+                self->SayHit(state->driver);
                 self->DispatchHit(0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
@@ -264,10 +264,10 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 }
                 break;
             case ITEMCOLL_BLOCKED:
-                Item_SayBlocked(self, state->driver);
+                self->SayBlocked(state->driver);
             case ITEMCOLL_DEFLECTED:
                 if (result == ITEMCOLL_DEFLECTED) {
-                    Item_SayDeflected(self, state->driver);
+                    self->SayDeflected(state->driver);
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 break;
