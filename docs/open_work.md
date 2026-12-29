@@ -111,7 +111,7 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | hand-written function prototypes in a source file | 357 | 350 | 7 | 107 | 76 | 60 | 18 | 0 | 203 | runtime.c 72, __start.c 12, OS.c 11, bytecode.c 11, amsys.c 11 |
 | hand-written extern data declarations in a source file | 42 | 40 | 2 | 26 | 10 | 5 | 11 | 0 | 16 | card2.cpp 8, OS.c 3, OSThread.c 2, CourseEnvironment.cpp 2, MnPromptPair.cpp 2 |
 | type defined again in another file | 31 | 31 | 0 | 13 | 0 | 0 | 0 | 0 | 31 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
-| code-generation and inlining pragmas | 17 | 17 | 0 | 13 | 0 | 1 | 0 | 1 | 15 | THPDec.c 3, DebuggerDriver.c 2, acsocket.c 2, clFlowCourseBanner.h 1, mbstring.c 1 |
+| code-generation and inlining pragmas | 17 | 17 | 0 | 13 | 0 | 1 | 0 | 1 | 15 | THPDec.c 3, DebuggerDriver.c 2, acsocket.c 2, mbstring.c 1 (clFlowCourseBanner.h's went 12-29) |
 | order tables (text / data / extab entries) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | fakematch marks (comments) | 14 | 14 | 0 | 12 | 3 | 3 | 6 | 0 | 2 | Terrain.cpp 2, clRsCard.cpp 2, acsocket_staging.h 1, DrawEffectKartFx.cpp 1, EnmyFaceEffect.cpp 1 |
 

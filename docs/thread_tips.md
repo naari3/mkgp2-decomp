@@ -14908,7 +14908,9 @@ clNormal3D turned with its joint walkers as members (BlendOrCopy,
 CopyTransform) and BlendQuatLerp reading the two sides of each axis into
 locals before it blends them: that passes the 30 statements.
 Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
-(`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
+(`dont_inline`; solved 12-29: its two labels are set in a loop,
+`for (i < 2) labels[i].SetColor(color)`. A loop the compiler unrolls counts for
+more than the same calls written one by one, with identical code),
 DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
 DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain),
 ItemEffectBus::Commit (4), KartDriver::TickKlaxon (5), BBox::Hide and
