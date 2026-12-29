@@ -210,7 +210,7 @@ static inline void EndLinkedFrame() {
  * skipped when the JVS base status says so), waits for the network, finds
  * the other cabinets (BootPCBCheck) and shows the boot notice unless the
  * debug display is on. */
-extern "C" void BootDispatcher(unsigned char *serviceMode)
+void BootDispatcher(unsigned char *serviceMode)
 {
     g_dvdLoadCallback = BootStateStruct_RefreshIfDue;
     unsigned int hid = PPCMfhid0();
@@ -380,7 +380,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
 /* Shuts every system down and reboots with 1 in the boot region (the last
  * 256 bytes of the arena), which BootDispatcher reads back as a wake into
  * test mode. */
-extern "C" void Game_Shutdown(void)
+void Game_Shutdown(void)
 {
     GXDrawDone();
     PCBComm_Shutdown();
@@ -414,7 +414,7 @@ void Frame_Begin(void)
 
 /* Ends the frame's 3D drawing, runs the end-of-frame hook and, when
  * enabled, copies the 640 x 480 frame into g_backupBufferTexture (RGB565). */
-extern "C" void Frame_PostDraw_BackupBuffer(void)
+void Frame_PostDraw_BackupBuffer(void)
 {
     HSD_EndRender();
     SpriteHandlePool_GC();
@@ -437,7 +437,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
 
 /* Ends a frame: the board serials when the boot stats overlay is on, then
  * the draw wait, the Z probes, the copy to the XFB and the retrace. */
-extern "C" void Frame_PostDrawOverlay(void)
+void Frame_PostDrawOverlay(void)
 {
     if (g_bootStatsOverlay == 1) {
         OverlayText(1,12,28,"MAIN  BD ID %s",g_bootState.serial);
@@ -479,7 +479,7 @@ void Frame_UpdatePerFrameState(void)
 }
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
-extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
+GXTexObj *BackupBuffer_InitAsTexture(void) {
     GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, 0);
     GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     return &g_backupBufferTexObj;
@@ -506,7 +506,7 @@ clCallback *Frame_SetHook(int idx, clCallback *hook) {
  * reboots; alone it lets six frames pass and reports 1. Defined in front of
  * the frame functions, so what it shares with them are the inline bodies
  * above. */
-extern "C" unsigned char ServiceButton_Handler() {
+unsigned char ServiceButton_Handler() {
     if (g_currentSceneState == SYNC_SERVICE_MENU) return 0;
     if (g_serviceMenuOpen == 1) return 0;
     Sci2Card *card = Sci2Card_Singleton_Get();

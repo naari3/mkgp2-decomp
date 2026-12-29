@@ -65,8 +65,8 @@ struct FlowDispatcher {
     void MainLoop();
 };
 
-extern "C" {
 FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start);
+extern "C" {
 }
 
 #endif /* GAME_TYPES_FLOWDISPATCHER_H */

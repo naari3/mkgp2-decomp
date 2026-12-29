@@ -10,13 +10,14 @@ struct clCallback *Frame_SetHook(int idx, struct clCallback *hook);
 unsigned char BootDeviceCheck_Get(void);
 void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 void ServiceMenuOpen_Set(unsigned char value);
-extern "C" {
-
 void BootDispatcher(unsigned char *serviceMode);
 void Frame_PostDrawOverlay(void);
 void Frame_PostDraw_BackupBuffer(void);
-void Frame_SetClearColor(int r, int g, int b, int a);
 void Game_Shutdown(void);
+unsigned char ServiceButton_Handler(void);
+extern "C" {
+
+void Frame_SetClearColor(int r, int g, int b, int a);
 unsigned char CameraAvailable_Get(void);
 unsigned char CardRwAvailable_Get(void);
 void CardRwAvailable_Set(unsigned char enable);
@@ -26,7 +27,6 @@ void CardRwOff_Set(int);
 unsigned char CameraOff_Get(void);
 void CameraOff_Set(int);
 int isEnglishVersion(void);
-unsigned char ServiceButton_Handler(void);
 
 extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);

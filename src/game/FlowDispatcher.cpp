@@ -87,7 +87,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
 /* ~ScopedTimer stays inline (inlined in FlowDispatcher::MainLoop); MainLoop's
  * cleanup actions reference it, so its one out-of-line copy (0x8002CCD8) is
  * emitted after this function. */
-extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
+FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);
     }

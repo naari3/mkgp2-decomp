@@ -219,7 +219,7 @@ static void ResetSlots(ItemObject *slot) {
     } while (i < 256);
 }
 
-extern "C" void ItemObjectManager_Init() {
+void ItemObjectManager_Init() {
     ResetSlots(g_itemObjectManager.slots);
     g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[FXMODEL_TIP_AURA_W].archive, 1);
     AnimStatePool_ZeroInit();

@@ -18,10 +18,10 @@ struct clJobRunner *OpenFullServiceMenu(void);
 struct clJobRunner *VolumeCalibration_Ctor(void);
 struct clJobRunner *VSModeIntro_Ctor(void);
 struct clJobRunner *YamanaScene_Create(void);
+struct clJobRunner *GameMode_DispatchSceneInit(void);
 extern "C" {
 
 struct clJobRunner *GameMode_Ending_Ctor(void);
-struct clJobRunner *GameMode_DispatchSceneInit(void);
 struct clJobRunner *GameMode_StageSelect_Ctor(void);
 struct clJobRunner *GameMode_Title_Ctor(void);
 

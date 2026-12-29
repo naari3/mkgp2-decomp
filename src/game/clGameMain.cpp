@@ -160,7 +160,7 @@ KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
  * (9..16) starts its demo (ChallengeDemo_Create); otherwise it starts the
  * title tracker's race counters and creates clGameMain, whose constructor
  * picks clGameBattle, clGameTimeAttack or clGameSingle for the game mode. */
-extern "C" clJobRunner *GameMode_DispatchSceneInit() {
+clJobRunner *GameMode_DispatchSceneInit() {
     RoundResult_Destroy();
     RoundResult_GetInstance();
     switch (g_cupId) {

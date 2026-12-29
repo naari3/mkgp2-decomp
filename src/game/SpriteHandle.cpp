@@ -412,7 +412,7 @@ void SpriteHandle::UpdateCorners() {
     }
 }
 
-extern "C" void SpriteHandle_InitSystem(void) {
+void SpriteHandle_InitSystem(void) {
     g_spriteList = new SpriteList(500);
     SpriteHandle_ResetAll();
     g_nextTlutName = 0;
@@ -427,7 +427,7 @@ extern "C" void SpriteHandle_ResetAll(void) {
 
 /* After a frame: frees the handles that are not kept and marks the kept
  * ones drawable again. */
-extern "C" void SpriteHandlePool_GC(void) {
+void SpriteHandlePool_GC(void) {
     SpriteNode *n = g_spriteList->live.head;
     while (n != 0) {
         SpriteNode *next = n->next;

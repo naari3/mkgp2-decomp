@@ -935,7 +935,7 @@ int Glyph_GetNormalResource(unsigned short c) {
 }
 
 /* Releases the normal-font picture of every glyph the text holds and empties it. */
-extern "C" void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
+void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
     TextManager *const self = text;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];
@@ -948,7 +948,7 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
 }
 
 /* The same for the large font. */
-extern "C" void TextDraw_ReleaseLargeGlyphs(TextManager *text) {
+void TextDraw_ReleaseLargeGlyphs(TextManager *text) {
     TextManager *const self = text;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];

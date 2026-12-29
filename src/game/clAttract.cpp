@@ -15,7 +15,7 @@ struct clAttract : clJobRunner {
     virtual ~clAttract();
 };
 
-extern "C" clJobRunner *clAttract_Create() {
+clJobRunner *clAttract_Create() {
     return new clAttract;
 }
 

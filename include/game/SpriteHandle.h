@@ -14,16 +14,16 @@ void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
 void SpriteHandle_SetRot(int h, float r);
 void SpriteHandle_SetUV(int h, float *uv);
+void SpriteHandlePool_GC(void);
+void SpriteHandle_InitSystem(void);
 extern "C" {
 
 unsigned char PreloadResource(int id);
 int ReleaseResource(int id);
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
-void SpriteHandlePool_GC(void);
 void SpriteHandle_Destroy(int h);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawSingleLayer(int);
-void SpriteHandle_InitSystem(void);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_ResetAll(void);
 void SpriteHandle_SetActiveFlag(int h, unsigned char on);

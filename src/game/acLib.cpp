@@ -119,7 +119,7 @@ int AcLib_Init(int a, int b, AmOptions *opts) {
     return 0;
 }
 
-extern "C" void AcLib_Shutdown(void) { AmSys_Shutdown(); }
+void AcLib_Shutdown(void) { AmSys_Shutdown(); }
 
 inline void MediaRequest::CopyFrom(const MediaRequest *src) {
     state = src->state;

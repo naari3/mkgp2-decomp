@@ -26,7 +26,7 @@ unsigned char g_resourceLoadingFlag;
 
 /* Hands every course collision triangle with attribute bit 31 to the
  * plane hit manager as a face; returns how many (-1 without the manager). */
-extern "C" int Collision_RegisterSpecialFaces()
+int Collision_RegisterSpecialFaces()
 {
     if (teSingleton<clPlaneHitManager>::GetInstance() == 0) {
         return -1;
@@ -139,7 +139,7 @@ void clRom_DumpListOverlay()
 }
 
 /* Reads a whole disc file into a new buffer (size rounded up to 32). */
-extern "C" void *DVDFile_LoadSync(const char *path) {
+void *DVDFile_LoadSync(const char *path) {
     int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
     void *buf = new char[size];
 

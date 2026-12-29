@@ -79,7 +79,7 @@ int InitRumbleController(int useJvs) {
     return 0;
 }
 
-extern "C" void DestroyRumbleController(void) {
+void DestroyRumbleController(void) {
     SAFE_DELETE(g_rumble);
 }
 
