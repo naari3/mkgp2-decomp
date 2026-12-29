@@ -249,7 +249,7 @@ void clEnemyRunInterface::GroundedMovement() {
     }
     if (avoidanceTimer>0) --avoidanceTimer;
     switch (avoidanceMode) {
-    case 0: case 1: case 2: case 3:
+    case RIVAL_SHIFT_TOWARD: case RIVAL_SHIFT_AWAY: case RIVAL_PATH_TOWARD: case RIVAL_PATH_AWAY:
         if (avoidanceTimer<=0) {
             if (selectedPath!=-1) this->path->RequestPath(previousSelectedPath);
             avoidanceOffset=0.0f;
@@ -258,7 +258,7 @@ void clEnemyRunInterface::GroundedMovement() {
             avoidanceMode=RIVAL_NONE;
         }
         break;
-    case -1: default:
+    case RIVAL_NONE: default:
         if (avoidanceTimer<=0) {
             int rank;
             AIPairRecord *pair=&g_aiPairRecords[kartId];

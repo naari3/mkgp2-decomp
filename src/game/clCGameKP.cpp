@@ -420,8 +420,7 @@ inline void BlackShell::AttachToJoint() {
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
 
-/* Throws a coin of kind (0, 1 or 2: slower, flatter or higher with a
- * trail) from pos in direction angle, when card play is on. */
+/* Throws a coin of kind (enum CoinShotKind) from pos in direction angle, when card play is on. */
 inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
     if (!IsCardPlayAvailable()) {
         return;
@@ -449,16 +448,16 @@ inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
     shots[idx].vel.y = 3.0f;
     shots[idx].vel.z = 3.0f * LUTTrig_CosDeg(angle);
     switch (kind) {
-    case 0:
+    case COINSHOT_SLOW:
         shots[idx].vel.x *= 0.9f;
         shots[idx].vel.z *= 0.9f;
         break;
-    case 1:
+    case COINSHOT_FLAT:
         shots[idx].vel.x *= 1.45f;
         shots[idx].vel.z *= 1.45f;
         shots[idx].vel.y *= 0.73f;
         break;
-    case 2:
+    case COINSHOT_HIGH:
         shots[idx].vel.x *= 0.9f;
         shots[idx].vel.z *= 0.9f;
         shots[idx].vel.y *= 1.4f;
@@ -1562,12 +1561,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
             defeatDemo->scene->GetInterest(&coinPos);
-            particles->Spawn(2, coinPos, 10.0f);
-            particles->Spawn(2, coinPos, 25.0f);
-            particles->Spawn(2, coinPos, 50.0f);
-            particles->Spawn(2, coinPos, -10.0f);
-            particles->Spawn(2, coinPos, -25.0f);
-            particles->Spawn(2, coinPos, -50.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, 10.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, 25.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, 50.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, -10.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, -25.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, -50.0f);
         }
         if (hud->ResultOverlayDone()) {
             return TransitionToResult();

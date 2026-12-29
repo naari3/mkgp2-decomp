@@ -21,6 +21,9 @@ struct CoinShot {
 };
 
 struct Vec;
+/* clCGameCoinBase::Spawn: slower, flatter, or higher with a trail. */
+enum CoinShotKind { COINSHOT_SLOW, COINSHOT_FLAT, COINSHOT_HIGH };
+
 struct clCGameCoinBase {
     virtual ~clCGameCoinBase();
     virtual void Update()=0;
