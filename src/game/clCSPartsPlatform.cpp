@@ -11,6 +11,7 @@
  * file names the constructor and Spawn pool when they are generated.
  */
 #include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/str_fns.h"
 #include "game/DemoKartScene.h"
 #include "game/LObjList.h"
@@ -342,7 +343,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     }
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(JOBJ_HIDDEN);
-    stage->SetFlags(0x40000000, 0);
+    stage->SetFlags(RENDER_XLU, 0);
     stage->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new clCamera("ceremony.dat");
     lights = new LObjList("ceremony.dat", 1);

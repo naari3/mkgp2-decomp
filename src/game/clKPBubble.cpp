@@ -7,6 +7,7 @@
 #include "sysdolphin/baselib/debug.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
@@ -245,7 +246,7 @@ void clKPBubble::Draw() {
         }
     }
 
-    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (int i = 0; i < 10; i++) {

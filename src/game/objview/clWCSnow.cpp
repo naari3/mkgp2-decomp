@@ -7,6 +7,7 @@
 #include "game/Scene3D.h"
 #include "game/objview/part_render_private.h"
 #include "game/types/clMapEffectParts.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/ZoneVolume.h"
@@ -36,7 +37,7 @@ clWCSnow::clWCSnow() {
     randomParam = 0;
     randomDelay = 0;
     model = new clNormal3D("ef_snow.dat", 1);
-    model->SetFlags(0x40000000, 0);
+    model->SetFlags(RENDER_XLU, 0);
     table = new ZoneVolume(sSnowZones, 2);
     particles = new SnowParticle[SNOW_PARTICLES];
     for (int i = 0; i < SNOW_PARTICLES; i++) {
@@ -232,7 +233,7 @@ void clWCSnow::Draw() {
         scene->GetPerspective(&angle, &aspect);
         float height = tan(0.5f * (MTXDegToRad(angle)));
         width = height * aspect;
-        GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
         Mtx m;
         for (i = 0; i < SNOW_PARTICLES; i++) {
             p = &particles[i];

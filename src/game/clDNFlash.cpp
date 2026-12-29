@@ -1,4 +1,5 @@
 #include "game/DNFlash_private.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
 #include "game/speed_curves.h"
@@ -294,7 +295,7 @@ void clDNFlash::Draw() {
     if (fx == 0) {
         return;
     }
-    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 20; i++) {
         if (parts[i].active && parts[i].owner) {
             PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);

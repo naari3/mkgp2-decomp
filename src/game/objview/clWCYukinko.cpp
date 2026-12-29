@@ -11,6 +11,7 @@
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
@@ -223,7 +224,7 @@ void clWCYukinko::Update() {
 /* Draws the live particles in view as camera-facing models of their size and
  * alpha. */
 static void DrawParticles(Owner *o, float (*view)[4], int &i) {
-    GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), RENDER_XLU, 1);
     Mtx m;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
         YukinkoParticle *p = &o->particles[i];

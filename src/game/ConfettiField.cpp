@@ -6,6 +6,7 @@
 #include <dolphin/gx.h>
 
 #include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
@@ -170,7 +171,7 @@ void ConfettiField::Draw() {
     PreviewLight_Get()->Apply();
     OrthoCam_GetView()->SetupLights();
     HSD_StateSetCullMode(GX_CULL_NONE);
-    HSD_StateInitDirect(0, 0x40000002);
+    HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
     GXSetCurrentMtx(GX_PNMTX0);
     for (int i = 0; i < CONFETTI_PIECES; i++) {

@@ -8,6 +8,7 @@
  * one TU into a single constant, so this was an original TU boundary.
  */
 #include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/CoinSystem.h"
 #include "game/RaceSound.h"
@@ -83,8 +84,8 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
     g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
     g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
-    g_itemCoinModel->SetFlags(0x40000000, 0);
-    g_marioCoinModel->SetFlags(0x40000000, 0);
+    g_itemCoinModel->SetFlags(RENDER_XLU, 0);
+    g_marioCoinModel->SetFlags(RENDER_XLU, 0);
     HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
@@ -539,7 +540,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
-            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
+            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_ITEM) {
                 g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
@@ -549,7 +550,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
-            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
+            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
@@ -559,7 +560,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
+        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
@@ -568,7 +569,7 @@ extern "C" void CoinRows_Draw()
         }
     }
     {
-        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
                 for (int i = 0; i < COIN_SPARKS; i++) {

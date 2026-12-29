@@ -23,6 +23,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/pmf.h"
 
 #include "game/types/size_t.h"
@@ -609,7 +610,7 @@ void clDNBress::Draw() {
     if (fx == 0) {
         return;
     }
-    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 20; i++) {
         if (breath[i].active) {
             PSMTXScale(m, breath[i].scale, breath[i].scale, breath[i].scale);

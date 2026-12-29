@@ -1,4 +1,5 @@
 #include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
@@ -145,7 +146,7 @@ void clDNStartCamera::Draw() {
         return;
     }
     cam->RenderJObjTree(7);
-    GXChannel ch(flash->GetRootJObj(), HSD_JObjGetDObj(flash->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(flash->GetRootJObj(), HSD_JObjGetDObj(flash->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 6; i++) {
         if (flashes[i].fp.active) {
             PSMTXScale(m, flashes[i].fp.scale, flashes[i].fp.scale, flashes[i].fp.scale);

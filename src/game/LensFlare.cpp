@@ -14,6 +14,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/types/math_fns.h"
 
@@ -58,7 +59,7 @@ inline void clLensFlare::LoadModel(const char *res) {
         model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
         for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
-                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), RENDER_NO_ZUPDATE | RENDER_ZMODE_ALWAYS);
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {

@@ -12,6 +12,7 @@
 #include "game/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clRBShootingStar.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/operator_new.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
@@ -204,7 +205,7 @@ void clRBShootingStar::Draw() {
             }
         }
     }
-    GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), RENDER_XLU, 1);
     Mtx m;
     for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         StarSparkle *q = Particle(i);

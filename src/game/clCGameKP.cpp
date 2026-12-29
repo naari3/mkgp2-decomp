@@ -3,6 +3,7 @@
  * shells and the coin particles. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/Clamp.h"
 #include "game/MenuInputReset.h"
@@ -295,7 +296,7 @@ inline void KoopaFireball::Draw() {
         return;
     }
     proj = GetCourseScene3D()->GetInvViewMatrix();
-    GXChannel channel(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
+    GXChannel channel(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 64; i++) {
         if (flames[i].life < 0.0f) {
             continue;
@@ -647,7 +648,7 @@ inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
     aim.z = 0.0f;
     effect = new EffectHandle;
     model = new clNormal3D("it_a_03_black_shell.dat", 1);
-    model->SetFlags(0x40000000, 0);
+    model->SetFlags(RENDER_XLU, 0);
     joint = hand;
     speed = spd;
     ground = new ZoneVolume(&s_shellPathData, 1);

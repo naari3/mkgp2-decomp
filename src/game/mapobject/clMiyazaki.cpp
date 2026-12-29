@@ -5,6 +5,7 @@
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
 #include "game/StrPcbDevice.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
@@ -801,7 +802,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     }
     g_miyazakiViewerCamera = new clCamera(name);
     g_miyazakiViewerModel = new clNormal3D(name, 0);
-    g_miyazakiViewerModel->SetFlags(0x40000000, 0);
+    g_miyazakiViewerModel->SetFlags(RENDER_XLU, 0);
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) {
         return;
     }

@@ -6,6 +6,7 @@
 #include "game/types/AnimRow.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clRom.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_MObj.h"
 #include "game/types/Quat.h"
@@ -149,7 +150,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     row = rows[slot];
     if (construct == 1) {
         clModelM_Construct(row, &model, &root);
-        SetFlags(0x40000000, 0);
+        SetFlags(RENDER_XLU, 0);
     } else {
         root = HSD_JObjLoadJoint((HSD_Joint *)row->descriptor);
     }

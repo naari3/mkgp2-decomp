@@ -17,6 +17,7 @@
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/TrackKey.h"
 #include "game/types/TrackGroup.h"
 
@@ -1237,7 +1238,7 @@ inline void Hinoko::DrawHinoko() {
     if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
         for (int c = 0; c < 3; c++) {
             Mtx em;
-            GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), 0x40000000, 1);
+            GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), RENDER_XLU, 1);
             for (int i = 0; i < 20; i++) {
                 if (embers[i].active && embers[i].color == c) {
                     PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
@@ -1522,7 +1523,7 @@ void clDNStartDino::Draw() {
         return;
     }
     if (fire) {
-        GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), 0x40000000, 1);
+        GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), RENDER_XLU, 1);
         for (int i = 0; i < 20; i++) {
             if (puffs[i].active) {
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);

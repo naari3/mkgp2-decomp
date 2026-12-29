@@ -6,6 +6,7 @@
  */
 
 #include "game/DegToRad.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/math_fns.h"
 
@@ -118,7 +119,7 @@ void DemoVfx::Draw() {
     float tanHalf = tanf(0.5f * (MTXDegToRad(fov)));
     float tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
-        GXChannel ch(roots[layer], HSD_JObjGetDObj(roots[layer]), 0x40000000, 1);
+        GXChannel ch(roots[layer], HSD_JObjGetDObj(roots[layer]), RENDER_XLU, 1);
 
         for (i = 0; i < 60; i++) {
             if (parts[i].active && parts[i].layer == layer) {

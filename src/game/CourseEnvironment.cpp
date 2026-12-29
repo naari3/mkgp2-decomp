@@ -12,6 +12,7 @@ struct clNormal3D;
 #include "game/types/clModelMgr.h"
 #include "game/types/clRom.h"
 #include "game/types/CollisionFile.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/ShadowCaster.h"
 #include "game/types/ZoneVisibility.h"
 #include "game/types/SwitchList.h"
@@ -792,11 +793,11 @@ int CourseEnvironment::Load(int course) {
     ProcessSystemTick(0);
     if (models[0]) {
         if (shareRoadJoint) {
-            models[0]->SetFlags(0x4000000, shareRoadJoint);
+            models[0]->SetFlags(RENDER_SHADOW, shareRoadJoint);
         }
         if (!g_longRoundFlag) {
             if (shortRoadJoint) {
-                models[0]->SetFlags(0x4000000, shortRoadJoint);
+                models[0]->SetFlags(RENDER_SHADOW, shortRoadJoint);
             }
             ShowJoint(shortBranchJoint);
             ShowJoint(shortRoadJoint);
@@ -823,7 +824,7 @@ int CourseEnvironment::Load(int course) {
             }
         } else {
             if (longRoadJoint) {
-                models[0]->SetFlags(0x4000000, longRoadJoint);
+                models[0]->SetFlags(RENDER_SHADOW, longRoadJoint);
             }
             ShowJoint(longBranchJoint);
             ShowJoint(longRoadJoint);

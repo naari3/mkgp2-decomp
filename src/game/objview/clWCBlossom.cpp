@@ -11,6 +11,7 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
 #include "game/clNormal3D.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
@@ -58,7 +59,7 @@ clWCBlossom::clWCBlossom() {
         model = new clNormal3D("ef_cherryblossom.dat", 1);
         break;
     }
-    model->SetFlags(0x40000000, 0);
+    model->SetFlags(RENDER_XLU, 0);
     directions = new BlossomWind[BLOSSOM_EMITTERS];
     particles = new BlossomPetal[BLOSSOM_PETALS];
     for (i = 0; i < BLOSSOM_EMITTERS; i++) {
@@ -193,7 +194,7 @@ struct clNormal3D;
 }
 
 void clWCBlossom::Draw() {
-    GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
+    GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     Mtx rot;
     Mtx m;
 

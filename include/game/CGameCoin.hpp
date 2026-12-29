@@ -12,6 +12,7 @@
  * first. */
 #include "game/DegToRad.h"
 #include "game/types/clCGameCoinBase.h"
+#include "game/types/HSD_RenderMode.h"
 
 /* A unit whose float pool needs its own zero object defines this first. */
 #ifndef CGAMECOIN_ZERO
@@ -23,7 +24,7 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     x10 = 0;
     trailCount = 5;
     model = new clNormal3D(modelFile, 1);
-    model->SetFlags(0x40000000, 0);
+    model->SetFlags(RENDER_XLU, 0);
     trailModel = new clNormal3D(trailFile, 1);
     HSD_JObjSetFlags(trailModel->GetRootJObj(), 0x200);
     for (int i = 0; i < 6; i++) {
@@ -238,7 +239,7 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     x10 = 0;
     trailCount = trails;
     model = new clNormal3D(modelFile, 1);
-    model->SetFlags(0x40000000, 0);
+    model->SetFlags(RENDER_XLU, 0);
     trailModel = new clNormal3D(trailFile, 1);
     HSD_JObjSetFlags(trailModel->GetRootJObj(), 0x200);
     for (int i = 0; i < 6; i++) {

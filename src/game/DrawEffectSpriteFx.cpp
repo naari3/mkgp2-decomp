@@ -6,6 +6,7 @@
 #include "game/SoundIds.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
+#include "game/types/HSD_RenderMode.h"
 #include "game/types/Matrix44.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/math_fns.h"
@@ -499,7 +500,7 @@ void Effect_ParticleBurst_Draw(DrawEffect *self) {
     int g;
 
     HSD_StateSetCullMode(GX_CULL_NONE);
-    HSD_StateInitDirect(0, 0x40000002);
+    HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
     GXSetZMode(1, GX_LEQUAL, 1);
     float lo = 0.02f;
     lo = -lo;
