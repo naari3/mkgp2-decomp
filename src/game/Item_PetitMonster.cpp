@@ -33,6 +33,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a small
  * ghost that blinks (two eye joints, every 30 frames). Held until used, then
@@ -169,7 +170,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                 break;
             }
             break;

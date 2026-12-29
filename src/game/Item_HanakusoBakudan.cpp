@@ -21,6 +21,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
 
 /* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
  * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown
@@ -98,7 +99,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
-                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&self->position, sub->driver, KARTJOINT_HAND);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 Item_NextStep(self);
                 break;
@@ -106,7 +107,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                 break;
             }
             break;

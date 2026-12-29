@@ -36,6 +36,8 @@
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
 
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
@@ -179,7 +181,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 w->launch = 0;
                 self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&w->setEffect);
-                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 Item_NextStep(self);
                 break;
@@ -189,7 +191,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 Item_Finish(self);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;
@@ -366,8 +368,8 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
-                Vec2_RotateX(&v, &v, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-                Vec2_RotateY(&v, &v, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                Vec2_RotateX(&v, &v, Rand_Angle(-90.0f, -30.0f));
+                Vec2_RotateY(&v, &v, Rand_Angle(-180.0f, 180.0f));
                 Vec3_Scale(0.2f, &s, &self->velocity);
                 Vec3_Lerp(&e->vel, v, s, 0.5f);
                 e->scale = 0.4f * self->scale;

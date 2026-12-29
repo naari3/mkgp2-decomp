@@ -36,6 +36,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
@@ -245,7 +246,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->u34.anchor, sub->driver, KARTJOINT_HAND);
             }
         }
         break;

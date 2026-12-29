@@ -37,6 +37,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemSmokeInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
 
 /* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
  * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
@@ -191,7 +192,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         Item_SetState(self, ITEM_STATE_DONE);
         break;
     default:
-        Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+        KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
         break;
     }
 }

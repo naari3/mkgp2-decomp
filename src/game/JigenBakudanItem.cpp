@@ -40,6 +40,7 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -299,7 +300,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 item->state = ITEM_STATE_DONE;
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&context->anchor, KartDriver_GetJointByIdx(context->driver, KARTJOINT_HAND));
+            KartDriver_GetJointPosition(&context->anchor, context->driver, KARTJOINT_HAND);
             break;
         }
         break;
@@ -390,7 +391,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             context->u14.t = 0.0f;
             context->u00.attached = 0;
             Vec initialPosition;
-            Mtx44_GetTranslation_RowMajor(&initialPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
+            KartDriver_GetJointPosition(&initialPosition, context->target, KARTJOINT_HEAD);
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
             initialPosition.y += ownerScale * radius;
@@ -419,7 +420,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             else context->u14.t += 1.0f / 30.0f;
             if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
-            Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
+            KartDriver_GetJointPosition(&targetPosition, context->target, KARTJOINT_HEAD);
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
             targetPosition.y += ownerScale * radius;
@@ -495,7 +496,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     context->u14.t = 0.0f;
                     context->u00.attached = 0;
                     Vec newPosition;
-                    Mtx44_GetTranslation_RowMajor(&newPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
+                    KartDriver_GetJointPosition(&newPosition, context->target, KARTJOINT_HEAD);
                     targetValue = radii[context->target->GetCharaIndex()].y;
                     float nextScale = context->driver->GetItemSizeFactor();
                     newPosition.y += nextScale * targetValue;

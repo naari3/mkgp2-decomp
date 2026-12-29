@@ -40,6 +40,7 @@
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub);
@@ -86,7 +87,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                     Item_Discard(self, &sub->launch);
                     break;
                 default:
-                    Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                     break;
                 }
                 break;

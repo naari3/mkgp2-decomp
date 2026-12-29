@@ -38,6 +38,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
@@ -178,7 +179,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->offset, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->offset, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;

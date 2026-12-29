@@ -34,6 +34,8 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
  * shrinking potion. Held in the hand until used, then thrown (speed 5) and
@@ -99,7 +101,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                     Item_Discard(self, &sub->launch);
                     break;
                 default:
-                    Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                     break;
                 }
                 break;
@@ -228,8 +230,8 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Copy(&e->pos, &self->position);
                 float r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, r);
-                Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                Vec2_RotateX(&e->vel, &e->vel, Rand_Angle(-60.0f, 0.0f));
+                Vec2_RotateY(&e->vel, &e->vel, Rand_Angle(-180.0f, 180.0f));
                 e->work.smoke.grows = 1;
                 e->work.smoke.size = SMOKE_LARGE;
                 e->work.driver = sub->target;

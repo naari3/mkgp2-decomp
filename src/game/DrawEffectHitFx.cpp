@@ -14,6 +14,7 @@
 #include "game/types/VfxSlot.h"
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
+#include "game/RandAngleInline.h"
 
 struct StarJoints { const char *joints[3]; };
 
@@ -84,7 +85,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 }
                 group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                 if (self->variant == GLOWTRAIL_MARIO_SPARK || self->variant == GLOWTRAIL_LUIGI_SPARK) {
-                    group->children[i]->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    group->children[i]->slot.SetRotationZ(Rand_Angle(-180.0f, 180.0f));
                 }
                 float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
                 if (1.0f < scale) {
@@ -271,7 +272,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
             self->work.offset.z *= -1.0f;
         }
         self->work.pulse.yOffset = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
         ++self->state;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
@@ -419,8 +420,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         } else {
             self->work.piece.alpha = 1.0f;
         }
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.piece.spin = DEG_TO_RAD(Rand_RangeFloat(-2.0f, 2.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
         if (self->work.driver) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }
@@ -543,8 +544,8 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         }
         self->work.hitBurst.life = 1.0f;
         self->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.hitBurst.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 30;
         if (self->work.driver) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());

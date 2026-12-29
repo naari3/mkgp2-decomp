@@ -24,6 +24,7 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
+#include "game/RandAngleInline.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
  * first four at random (.sdata 0x806CF310..0x806CF320). */
@@ -682,8 +683,8 @@ void Effect_ShellShard_Update(DrawEffect *self) {
             self->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)]);
             break;
         }
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat(-20.0f, 20.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->work.roll.step = Rand_Angle(-20.0f, 20.0f);
         self->work.timers[0] = Rand_RangeInt(0, 15);
         if (self->work.driver) {
             Vec root;
@@ -731,7 +732,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         }
         float speed = Rand_RangeFloat(0.7f, 1.3f);
         Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
-        Vec2_RotateZ(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(30.0f, 60.0f)));
+        Vec2_RotateZ(&self->vel, &self->vel, Rand_Angle(30.0f, 60.0f));
         if (self->work.flags[0]) {
             self->vel.x *= -1.0f;
         }

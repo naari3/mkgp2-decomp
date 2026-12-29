@@ -33,6 +33,7 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
 
 /* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
  * (speed 5); once its opening animation is done it rolls along for 300
@@ -190,7 +191,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                 break;
             }
             break;

@@ -33,6 +33,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
@@ -157,7 +158,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Discard(self, &sub->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+            KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
             break;
         }
         break;

@@ -43,6 +43,7 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -141,7 +142,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
                 Item_Discard(item, &state->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
                 break;
             }
             break;

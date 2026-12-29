@@ -35,6 +35,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used, then
  * thrown with a glow trail; for 300 frames the ball hops along the ground
@@ -231,7 +232,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;

@@ -33,6 +33,7 @@
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
@@ -117,7 +118,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;

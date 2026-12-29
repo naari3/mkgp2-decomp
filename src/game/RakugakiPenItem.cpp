@@ -39,6 +39,7 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -140,7 +141,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
                 Item_Discard(item, &work->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, KARTJOINT_HAND));
+            KartDriver_GetJointPosition(&work->anchor, work->driver, KARTJOINT_HAND);
             break;
         }
         }

@@ -36,6 +36,7 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
@@ -142,7 +143,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
             }
         }
         break;

@@ -23,6 +23,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/ShellPile.h"
 #include "game/DrawEffectScatter.h"
+#include "game/RandAngleInline.h"
 
 /* How each shell-type item breaks into pieces (.data
  * 0x8041EEC0..0x80420808). */
@@ -252,7 +253,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         }
         self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
         self->sprite.SetMatrixSourceEnabled(1);
-        Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)));
+        Vec2_RotateY(&self->velocity, &self->velocity, Rand_Angle(-15.0f, 15.0f));
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
         Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);

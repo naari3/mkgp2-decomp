@@ -39,6 +39,7 @@ extern void Effect_TipFire_Update(DrawEffect *self);
 
 #include "game/BazookaBlastCurves.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -157,7 +158,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
         Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
+        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
         Mtx_TransposeToMtx44(inv2, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
@@ -1266,7 +1267,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         self->rot.x = DEG_TO_RAD(180.0f);
         self->scale *= 0.12f;
         self->work.ramp.t = 0.0f;
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
+        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
         self->pos.y = 4.0f * self->work.driver->GetItemSizeFactor() + joint.y;
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
         self->work.timers[0] = 5;

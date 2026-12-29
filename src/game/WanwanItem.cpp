@@ -30,6 +30,7 @@
 #include "game/ItemMotionInline.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
@@ -187,7 +188,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 Item_Finish(self);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&work->anchor, work->driver, KARTJOINT_HAND);
                 break;
             }
             break;

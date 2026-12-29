@@ -36,6 +36,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table: where the
  * jump seal missile and the cans sit in the hand and on the kart they clamp. */
@@ -143,7 +144,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;

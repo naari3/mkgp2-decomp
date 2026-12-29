@@ -41,6 +41,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
@@ -192,7 +193,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+    KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
 }
 
 /* Flies at its target, bouncing off walls (SE_ITEM_HIT), and turns into the

@@ -26,6 +26,7 @@
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 #include "game/FloatStep.h"
+#include "game/RandAngleInline.h"
 
 #define CH (d->children[i])
 
@@ -410,7 +411,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
                     Vec3_Copy(&puff->pos, &self->pos);
-                    puff->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+                    puff->rot.z = Rand_Angle(-180.0f, 180.0f);
                     puff->slot.SetRotationZ(puff->rot.z);
                     puff->scale = Rand_RangeFloat(0.6f, 0.8f);
                     Vec3_Scale(0.15f, &puff->vel, &self->vel);
@@ -524,7 +525,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
-            self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+            self->rot.z = Rand_Angle(-180.0f, 180.0f);
             if (Rand_RangeIntMax(15) % 2) {
                 self->work.pulseFan.spinDir = 1.0f;
             } else {
@@ -788,7 +789,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                         phase += 1.0f / 120.0f;
                         if (1.0f < phase) {
                             phase = 0.0f;
-                            CH->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+                            CH->rot.z = Rand_Angle(-180.0f, 180.0f);
                         }
                         CH->work.ramp.t = phase;
                         CH->pos.y += riseHeight * phase + -1.0f;
@@ -823,12 +824,12 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         } else {
             self->work.timers[0] = 10;
         }
-        self->rot.x = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->rot.y = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.tumble.spinX = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
-        self->work.tumble.spinY = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->rot.x = Rand_Angle(-180.0f, 180.0f);
+        self->rot.y = Rand_Angle(-180.0f, 180.0f);
+        self->work.tumble.spinX = Rand_Angle(-10.0f, 10.0f);
+        self->work.tumble.spinY = Rand_Angle(-10.0f, 10.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
-        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+        Vec2_RotateY(&self->vel, &self->vel, Rand_Angle(-180.0f, 180.0f));
         if (self->work.driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }

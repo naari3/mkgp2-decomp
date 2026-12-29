@@ -54,6 +54,7 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -694,7 +695,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
 /* ==== KartDriver_GetJoint13_WorldPos (0x800dc690) ==== */
 void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 {
-    Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, KARTJOINT_TERESA));
+    KartDriver_GetJointPosition(out, driver, KARTJOINT_TERESA);
 }
 
 /* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
@@ -781,7 +782,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     float b;
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, KARTJOINT_HAND));
+        KartDriver_GetJointPosition(&pos, kart, KARTJOINT_HAND);
         pos.y += Item_HeldHeightForChara(kart->chara);
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
@@ -808,7 +809,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
-    Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, KARTJOINT_HAND));
+    KartDriver_GetJointPosition(&handPos, kart, KARTJOINT_HAND);
     Matrix4_Copy(mtx, root);
     Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, mtx, mtx);
     Mtx44_Translate(mtx, mtx, handPos);
@@ -1214,7 +1215,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
-        Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, KARTJOINT_HAND));
+        KartDriver_GetJointPosition(&handPos, item->common.driver, KARTJOINT_HAND);
         Matrix4_Copy(local, root);
         Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
         Mtx44_Translate(local, local, handPos);
