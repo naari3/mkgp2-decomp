@@ -1597,9 +1597,9 @@ void Effect_FireMovie_Update(DrawEffect *self)
             movie.resId = g_fireMovieFrames[0];
             movie.Show(320.0f, 240.0f);
             movie.SetScale(2.0f);
-            movie.blendMode = 1;
-            movie.blendSrc = 4;
-            movie.blendDst = 1;
+            movie.blendMode = GX_BM_BLEND;
+            movie.blendSrc = GX_BL_SRCALPHA;
+            movie.blendDst = GX_BL_ONE;
             self->work.handle[0] = movie.CreateHandle(6);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }

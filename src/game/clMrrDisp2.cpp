@@ -107,20 +107,20 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
 }
 
 clMrrItem::clMrrItem(KartDriver *o, int id, int l)
- : owner(o), layer(l), state(STATE_APPEAR), item(Item_GetResourceId(id)),
- lastThrown(owner->itemStats->GetCountThrown()),
- lastDropped(owner->itemStats->GetCountDropped()),
- lastHammer(owner->itemStats->GetCountHammer()),
- lastSelfUse(owner->itemStats->GetCountSelfUse()), category(USE_NONE),
- x(0.0f), y(0.0f), scale(1.0f), zoom(new clFloatCounter),
- alpha(new clIntCounter), size(new clFloatCounter), color(new clIntCounter),
- flash(new clIntCounter), offset(new clFloatCounter), burst(0) {
- zoom->Set(0.0f, 1.5f,8);
- alpha->Set(255,255,8);
- size->Set(0.0f,1.5f,8);
- color->Set(255,255,8);
- flash->Set(0,0,1);
- offset->Set(0.0f,0.0f,1);
+    : owner(o), layer(l), state(STATE_APPEAR), item(Item_GetResourceId(id)),
+      lastThrown(owner->itemStats->GetCountThrown()),
+      lastDropped(owner->itemStats->GetCountDropped()),
+      lastHammer(owner->itemStats->GetCountHammer()),
+      lastSelfUse(owner->itemStats->GetCountSelfUse()), category(USE_NONE),
+      x(0.0f), y(0.0f), scale(1.0f), zoom(new clFloatCounter),
+      alpha(new clIntCounter), size(new clFloatCounter), color(new clIntCounter),
+      flash(new clIntCounter), offset(new clFloatCounter), burst(0) {
+    zoom->Set(0.0f, 1.5f, 8);
+    alpha->Set(255, 255, 8);
+    size->Set(0.0f, 1.5f, 8);
+    color->Set(255, 255, 8);
+    flash->Set(0, 0, 1);
+    offset->Set(0.0f, 0.0f, 1);
 }
 
 clMrrItem::~clMrrItem() {
