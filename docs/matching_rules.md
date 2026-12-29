@@ -35,11 +35,11 @@ below say the same thing.
   SDK's factor), both from game/DegToRad.h, and `1.0f / 60.0f`, not
   `0.17453289f` and `0.016666668f`. `tools/helpers/degrees.py` finds them
   (`docs/thread_tips.md`, "Angles were written in degrees").
-- 2026-12-28 15:01Z (naari3): calls or statements written out one after another
-  are not a fakematch when the loop form was tried and does not match. A loop
-  that calls something is never unrolled by the compiler, so the original wrote
-  them out too. Keep a comment that names the loop that was tried. The 11
-  places still marked `fakematch (unrolled)` lost the mark.
+- 2026-12-29 13:04Z (naari3): a fakematch mark goes only when a natural form
+  matches. "The natural form was tried and does not match" is never a reason
+  to drop it, and neither is "the original probably wrote it this way".
+  This corrects the rule of 2026-12-28 15:01Z (calls written out one after
+  another were not to be marked); the marks taken off for it are back.
 - 2026-12-28 03:45Z: before writing a function that nothing calls (or keeping
   a one-function file), check the unit's neighbours for a member of its class:
   `tools/helpers/boundary_owners.py` lists them. One invented function and

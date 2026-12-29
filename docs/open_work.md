@@ -127,9 +127,14 @@ their own line or above their block); every mark is its own reason.
    or a declaration no header has yet. A line goes when the owner header
    takes the name in the definition's form (`tools/owner_header.py use`,
    `tools/data_header.py use`, each includer built against main.dol).
-2. **Fakematch marks, 11** (Pages' count, 12-29 10:50Z; clCSSceneNextRace's
-   goto went: the same menu code confirms with a goto in
-   clRsContinueTaskBT::Select): src/game/clRsCard.cpp (2),
+2. **Fakematch marks, 20** (Pages' count, 12-29 13:20Z; nine came back: a
+   mark stays until a natural form matches, docs/matching_rules.md 2026-12-29
+   13:04Z). Calls written out where the loop does not match:
+   src/game/FlowCardCheck.cpp (2), src/game/PreloadItemResources.cpp (2),
+   src/game/clFlowChara.cpp, src/game/clFlowClass.cpp,
+   src/game/miyazakishare/miyazakishare.cpp, src/game/objview/clMRAirShip.cpp.
+   A goto: src/game/clCSSceneNextRace.cpp. The others:
+   src/game/clRsCard.cpp (2),
    src/game/clDNStartDino.cpp, src/game/clEzNamCam2.cpp, src/game/dnBress.cpp,
    src/game/DrawEffectKartFx.cpp, src/game/EnmyFaceEffect.cpp,
    src/game/LavaSplash.cpp (stand-ins; see above),

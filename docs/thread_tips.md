@@ -14854,7 +14854,9 @@ still unknown.
 `ppc_unroll_factor_limit 16`, `ppc_unroll_speculative on`, `opt_unroll_count 8`
 or `opt_unroll_instr_count 200`. So a run of the same call with rising indices
 in the target was written out in the source (or came from a macro); it is not
-an unrolled loop. This holds for the places marked "fakematch (unrolled)".
+an unrolled loop. This holds for the places marked "fakematch (unrolled)",
+which keep the mark all the same until a natural form matches (naari3,
+2026-12-29, docs/matching_rules.md).
 
 ## A small function that is called where it should be expanded (2026-12-28)
 

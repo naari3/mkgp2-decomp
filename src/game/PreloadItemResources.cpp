@@ -11,7 +11,11 @@ struct clRom;
 #include "game/PreloadItemResources.h"
 
 /* Opens the archives of effect model set `set` (and the sets it uses)
- * ahead of time, so that they are in memory when first drawn. */
+ * ahead of time, so that they are in memory when first drawn.
+ * fakematch (unrolled): several cases open runs of consecutive table
+ * entries one call at a time.
+ * natural: a loop over each run (12-27, lane 2: the loops change the
+ * function). */
 extern "C" void PreloadEffectResources(int set) {
     switch (set) {
     case FXSET_CUP_MR:
@@ -169,10 +173,10 @@ extern "C" void PreloadEffectResources(int set) {
     }
 }
 
-/* Written out one by one: several cases open runs of consecutive table
+/* fakematch (unrolled): several cases open runs of consecutive table
  * entries one call at a time.
- * not matching: a loop over each run (12-27, lane 2: the loops change the
- * function). PreloadEffectResources above is the same. */
+ * natural: a loop over each run (12-27, lane 2: the loops change the
+ * function). */
 void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
     case ITEM_HAMMER_L:

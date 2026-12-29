@@ -211,8 +211,10 @@ inline void TextManager::PositionOffsetText(const Vec2 &position, float offset, 
     SetPos(x + slide, position.y);
 }
 
-/* The empty lines below the item name. One call after another: a loop over
- * texts 4..7 changes the code of all three users. */
+/* The empty lines below the item name.
+ * fakematch (unrolled): a loop over texts 4..7 changes the code of all three
+ * users (four places until the calls were gathered here).
+ * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(string);` */
 static inline void SetItemTexts(TextManager *(&text)[8], const char *string) {
     text[4]->SetTexture(string);
     text[5]->SetTexture(string);
@@ -229,7 +231,10 @@ static inline void SpaceItemTexts(TextManager *(&text)[8]) {
     text[4]->advance = -1.0f;
 }
 
-/* Positions of the eight texts (written out: a loop changes the code). */
+/* Positions of the eight texts.
+ * fakematch (unrolled): a loop over the eight texts changes the code of both
+ * users.
+ * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(pos[i].x, pos[i].y);` */
 static inline void PlaceItemTexts(TextManager *(&text)[8], const Vec2 (&pos)[8]) {
     text[0]->SetPos(pos[0].x, pos[0].y);
     text[1]->SetPos(pos[1].x, pos[1].y);

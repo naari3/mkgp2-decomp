@@ -66,13 +66,13 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }
     virtual ~clCSPartsYNWindowNR();
-    /* Both presses jump to the closing code after the timer branch with a
-     * goto. Not a fakematch (lane 1, 12-29): the same menu code by the same
-     * hands writes its confirm the same way (clRsContinueTaskBT::Select,
-     * `goto confirmed_`). Other forms tried 12-27: the closing code in an
-     * inline bool Finish() changes the code; a done flag, or the timer
-     * branch in a helper that returns whether to close, keeps the flag in a
-     * register (1 to 7 instructions more). */
+    /* fakematch (goto): both presses jump to the closing code after the
+     * timer branch. Moving it into an inline member changes the code.
+     * natural: `return Finish();` with the closing code in bool Finish().
+     * 12-27: a done flag, or the timer branch in a helper that returns whether
+     * to close, keeps the flag in a register (1 to 7 instructions more);
+     * `do { ... break; } while (0)` gives the same code as the goto.
+     * clRsContinueTaskBT::Select has the same goto. */
     /* Returns 1 once the choice is made. A press on yes with coins still
      * missing only restarts the 1200-frame timer; with the coins in, it
      * confirms the play (g_continueChosen) and tells the rank log

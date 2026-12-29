@@ -94,8 +94,8 @@ clMRAirShip::clMRAirShip() {
     paths = new AirShipPathState[AIRSHIPS];
     for (int i = 0; i < AIRSHIPS; i++) {
         const AirShipPathDef *def = &sShipDefs[i];
-        /* Written out one by one: a loop over the four joints changes the code.
-         * not matching: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
+        /* fakematch (unrolled): a loop over the four joints changes the code.
+         * natural: `for (k = 0; k < 4; k++) paths[i].joint[k] = object->ResolveJointByName(def->joint[k]);` */
         paths[i].joint[0] = object->ResolveJointByName(def->joint[0]);
         paths[i].joint[1] = object->ResolveJointByName(def->joint[1]);
         paths[i].joint[2] = object->ResolveJointByName(def->joint[2]);
