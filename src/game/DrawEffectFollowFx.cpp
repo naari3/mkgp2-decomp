@@ -25,7 +25,6 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
-#include "game/KartPosition.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
  * first four at random (.sdata 0x806CF310..0x806CF320). */
@@ -191,7 +190,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     float root[4][4];
     float inverse[4][4];
     float matrix[4][4];
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResource(FXMODEL_KLAXON_WAVE);

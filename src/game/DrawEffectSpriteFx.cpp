@@ -1120,7 +1120,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     }
 
     if (self->sprite.animated) {
-        Mtx_TransposeToMtx44(joint, self->common.target->GetJointByIdx(KARTJOINT_HEAD));
+        self->common.target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
         Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);

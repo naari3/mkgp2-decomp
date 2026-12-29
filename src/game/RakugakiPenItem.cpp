@@ -39,7 +39,6 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 #include "game/Lerp.h"
 
@@ -158,7 +157,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
                 item->Discard(&work->launch);
                 return;
             }
-            KartDriver_GetJointPosition(&work->anchor, work->driver, KARTJOINT_HAND);
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
             break;
         }
         }
@@ -341,7 +340,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         item->sprite.castShadow = 0;
         item->NextStep();
     case ITEM_STEP_RUN: {
-        Mtx_TransposeToMtx44(joint, work->target->GetJointByIdx(KARTJOINT_HEAD));
+        work->target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
@@ -394,7 +393,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             break;
         }
         Mtx44_TransformVec3(&item->position, joint, work->anchor);
-        Mtx_TransposeToMtx44(orientation, work->target->GetJointByIdx(KARTJOINT_HEAD));
+        work->target->GetJointMatrix44(KARTJOINT_HEAD, orientation);
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));

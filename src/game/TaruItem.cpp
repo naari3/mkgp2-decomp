@@ -33,7 +33,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
@@ -156,7 +155,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 return;
             }
-            KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             break;
         }
         break;

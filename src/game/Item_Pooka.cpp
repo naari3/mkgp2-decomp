@@ -33,7 +33,6 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the Pooka's model. */
 enum PookaAnim {
@@ -196,7 +195,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                 break;
             }
             break;

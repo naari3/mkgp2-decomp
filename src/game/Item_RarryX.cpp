@@ -30,7 +30,6 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart
@@ -86,8 +85,8 @@ void Item_Tick_RarryX(ItemObject *self) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
                         o->common.SetAliasFrom(*w);
-                        KartDriver_GetJointPosition(&j10, w->driver, KARTJOINT_MUFFLER_L);
-                        KartDriver_GetJointPosition(&j11, w->driver, KARTJOINT_MUFFLER_R);
+                        w->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &j10);
+                        w->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &j11);
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
                         o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());

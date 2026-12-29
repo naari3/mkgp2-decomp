@@ -32,7 +32,6 @@
 #include "game/ItemFinish.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -130,7 +129,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         self->SetState(ITEM_STATE_DONE);
         break;
     default:
-        KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
+        state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
         break;
     }
 }
@@ -245,7 +244,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         if (state->lift <= 0.0f) {
             state->lift = 0.0f;
         }
-        KartDriver_GetJointPosition(&joint, state->target, KARTJOINT_HEAD);
+        state->target->GetJointTranslation(KARTJOINT_HEAD, &joint);
         joint.y +=
             self->scale + (state->lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
         Vec3_Lerp(&self->position, joint, self->position, state->t);

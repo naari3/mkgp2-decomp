@@ -32,7 +32,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemReactInline.h"
-#include "game/KartPosition.h"
 
 /* The animations of the flower's model. */
 enum PakkunAnim {
@@ -466,7 +465,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
 
-                    KartDriver_ReadMatrix(m, kart);
+                    kart->GetRootMatrix44(m);
                     Mtx44_GetTranslation_ColMajor(&pos, m);
                     Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - Mtx44_GetYawOfPosZ(m));
                     float dist = Vec3_HorizontalDistance(&hand->position, &pos);

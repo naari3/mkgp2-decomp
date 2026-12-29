@@ -28,9 +28,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/BazookaBlastCurves.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 #include "game/DrawEffectFreeInline.h"
 
@@ -150,11 +148,11 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
             break;
         }
-        KartDriver_ReadMatrix(inv, self->work.driver);
+        self->work.driver->GetRootMatrix44(inv);
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
-        KartDriver_ReadMatrix(inv2, self->work.driver);
+        self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
+        self->work.driver->GetRootMatrix44(inv2);
         Mtx44_Inverse_GaussJordan(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
@@ -176,7 +174,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
         return;
     }
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
     self->PlaceSlotUnturned();
@@ -847,7 +845,7 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    KartDriver_ReadMatrix(matrix, group->driver);
+    group->driver->GetRootMatrix44(matrix);
     Mtx44_TransformVec3(&self->pos, matrix, group->offset);
     for (int i = 0; i < 3; ++i) {
         updateChild(&kBazookaBlastCurves[i], group, self, i);
@@ -1242,7 +1240,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         self->rot.x = DEG_TO_RAD(180.0f);
         self->scale *= 0.12f;
         self->work.ramp.t = 0.0f;
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
+        self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
         self->pos.y = 4.0f * self->work.driver->GetItemSizeFactor() + joint.y;
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
         self->work.timers[0] = 5;

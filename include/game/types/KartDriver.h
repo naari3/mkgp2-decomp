@@ -267,6 +267,11 @@ struct KartDriver {
     float (*GetKartRootMtx())[4];
     /* Where the kart is: the translation of its root matrix. */
     void GetRootPosition(struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetKartRootMtx()); }
+    /* The root matrix in the row order of the item and effect code. */
+    void GetRootMatrix44(float (*out)[4]) { Mtx_TransposeToMtx44(out, GetKartRootMtx()); }
+    /* The same two for a joint of the kart or its driver (KARTJOINT_*). */
+    void GetJointTranslation(int joint, struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetJointByIdx(joint)); }
+    void GetJointMatrix44(int joint, float (*out)[4]) { Mtx_TransposeToMtx44(out, GetJointByIdx(joint)); }
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
     int SetLeftTireStage(int value);

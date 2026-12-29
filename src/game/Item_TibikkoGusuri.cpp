@@ -34,7 +34,6 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
@@ -100,7 +99,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                     self->Discard(&sub->launch);
                     break;
                 default:
-                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                     break;
                 }
                 break;

@@ -30,7 +30,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the Chain Chomp's model. */
 enum WanwanAnim {
@@ -192,7 +191,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 self->Finish();
                 break;
             default:
-                KartDriver_GetJointPosition(&work->anchor, work->driver, KARTJOINT_HAND);
+                work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
                 break;
             }
             break;

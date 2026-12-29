@@ -28,7 +28,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
-#include "game/KartPosition.h"
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
@@ -135,7 +134,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                KartDriver_ReadMatrix(m, sub->driver);
+                sub->driver->GetRootMatrix44(m);
                 Mtx44_Inverse_GaussJordan(m, m);
                 Mtx44_TransformVec3(&sub->anchor, m, self->position);
             }
@@ -221,7 +220,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->EaseScale(0.8f);
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(m, sub->driver);
+        sub->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
         self->position.y += sub->height;
         self->rotation.y = Angle_Wrap(sub->phase + Mtx44_GetYawOfPosZ(m));

@@ -20,8 +20,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 
 /* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
  * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown
@@ -99,7 +97,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
-                KartDriver_GetJointPosition(&self->position, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 self->NextStep();
                 break;
@@ -107,7 +105,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                 break;
             }
             break;
@@ -189,7 +187,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-            KartDriver_ReadMatrix(kartMtx, sub->target);
+            sub->target->GetRootMatrix44(kartMtx);
             Mtx44_Inverse_GaussJordan(inv, kartMtx);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
             Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
@@ -218,7 +216,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         } else {
             self->sprite.animated = 1;
         }
-        KartDriver_ReadMatrix(m, sub->target);
+        sub->target->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
     }
     self->EaseScale(1.0f);

@@ -40,7 +40,6 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 #include "game/Lerp.h"
 
 /* The animations of the clouds' models. */
@@ -197,7 +196,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->offset, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->offset);
                 break;
             }
             break;

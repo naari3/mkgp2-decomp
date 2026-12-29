@@ -38,7 +38,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
@@ -129,7 +128,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 return;
             }
-            KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             break;
         }
         break;

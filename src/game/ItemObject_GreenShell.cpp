@@ -37,7 +37,6 @@
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 
 /* Defined below. */
@@ -180,7 +179,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             case ITEM_LAUNCH_RELEASE:
                 self->LetGo(&w->launch);
                 Item_FreeAndClear(&w->setEffect);
-                KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 self->NextStep();
                 break;
@@ -190,7 +189,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 self->Finish();
                 break;
             default:
-                KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
                 break;
             }
             break;

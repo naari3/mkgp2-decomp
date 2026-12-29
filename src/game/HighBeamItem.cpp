@@ -37,7 +37,6 @@
 #include "game/DrawEffectPool.h"
 #include <dolphin/mtx.h>
 #include "game/DrawEffectSlotInline.h"
-#include "game/KartPosition.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 /* Defined below. */
@@ -132,7 +131,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 break;
             }
             self->HideInFirstPerson(self->common.driver);
-            KartDriver_ReadMatrix(root, self->common.driver);
+            self->common.driver->GetRootMatrix44(root);
             Matrix4_Identity(local);
             Matrix4_PreMultiplyRotX(DEG_TO_RAD(5.0f), local, local);
             Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
@@ -424,7 +423,7 @@ void Item_Tick_Onara(ItemObject *self) {
             ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT);
             if (cloud != 0) {
                 cloud->common.SetAliasFrom(self->common);
-                KartDriver_ReadMatrix(m, self->common.driver);
+                self->common.driver->GetRootMatrix44(m);
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
                 cloud->common.SetUserFrom(self->common);
             }

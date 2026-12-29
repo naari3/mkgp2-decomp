@@ -40,8 +40,6 @@
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
@@ -106,7 +104,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                     self->Discard(&sub->launch);
                     break;
                 default:
-                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                     break;
                 }
                 break;
@@ -234,7 +232,7 @@ static void PlaySE(ItemObject *self) {
 
 static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     float kartMtx[4][4];
-    KartDriver_ReadMatrix(kartMtx, sub->target);
+    sub->target->GetRootMatrix44(kartMtx);
     Mtx44_TransformVec3(&self->position, kartMtx, sub->anchor);
 }
 
@@ -261,7 +259,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->Stop();
         sub->t = 0.0f;
-        KartDriver_ReadMatrix(kartMtx, sub->target);
+        sub->target->GetRootMatrix44(kartMtx);
         Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
         Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;

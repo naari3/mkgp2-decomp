@@ -31,7 +31,6 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
@@ -168,7 +167,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
                 item->Discard(&state->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
+                state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
                 break;
             }
             break;
@@ -297,7 +296,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
-            KartDriver_GetJointPosition(&joint, state->target, KARTJOINT_HEAD);
+            state->target->GetJointTranslation(KARTJOINT_HEAD, &joint);
             joint.y += state->lift + heights[state->target->GetCharaIndex()];
         }
         Float_StepUp(&state->t, 0.2f, 1.0f);

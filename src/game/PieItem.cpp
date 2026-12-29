@@ -192,7 +192,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                     InitializeParticle(effect, item, context, PIESPLASH_UP, 0.0f);
                 }
             }
-            Mtx44_GetTranslation_RowMajor(&hand, context->target->GetJointByIdx(KARTJOINT_HEAD));
+            context->target->GetJointTranslation(KARTJOINT_HEAD, &hand);
             if (Vec3_Distance(&item->position, &hand) < 20.0f) {
                 PieItem_React(item, ITEM_REACT_HIT_KART);
                 return;
@@ -399,7 +399,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     Matrix44 world;
     Matrix44 inverse;
     Vec hand;
-    Mtx_TransposeToMtx44(world.m, context->target->GetJointByIdx(KARTJOINT_HEAD));
+    context->target->GetJointMatrix44(KARTJOINT_HEAD, world.m);
     Mtx44_GetTranslation_ColMajor(&hand, world.m);
     switch (item->step) {
     case ITEM_STEP_SETUP: {

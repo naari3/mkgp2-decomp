@@ -35,7 +35,6 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
 /* The animations of the kart parts' models. */
@@ -234,7 +233,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 self->SetState(ITEM_STATE_DONE);
                 break;
             default:
-                KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
                 break;
             }
             break;

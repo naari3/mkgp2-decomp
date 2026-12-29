@@ -5564,3 +5564,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 `DrawEffect_TickTimer(s)` had the same body and are `Timer_Tick` and `Timers_Tick` (game/ItemTimer.h);
 `DrawEffect_TickTimers(self->work.timers)` is `self->TickTimers()`. New `KartDriver::GetRootPosition`
 (the translation of the root matrix).
+`KartDriver_ReadMatrix(out, kart)` is `kart->GetRootMatrix44(out)`, `KartDriver_GetJointPosition(out, kart, joint)`
+is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart->GetJointMatrix44(joint, out)` is new.

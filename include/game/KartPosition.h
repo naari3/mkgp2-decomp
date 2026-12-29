@@ -12,9 +12,4 @@ static inline void KartDriver_ReadPosition(KartDriver *&kart, Vec *out) {
     out->z = kart->GetKartRootMtx()[2][3];
 }
 
-/* The kart's matrix, turned into the row order of the item and effect code. */
-static inline void KartDriver_ReadMatrix(float (*out)[4], KartDriver *&driver) {
-    Mtx_TransposeToMtx44(out, driver->GetKartRootMtx());
-}
-
 #endif /* GAME_KARTPOSITION_H */

@@ -36,7 +36,6 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the Boo's model. */
 enum TeresaAnim {
@@ -152,7 +151,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             }
         }
         break;
@@ -299,7 +298,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         }
     }
     if (sub->target != 0) {
-        Mtx_TransposeToMtx44(root, sub->target->GetJointByIdx(KARTJOINT_TERESA));
+        sub->target->GetJointMatrix44(KARTJOINT_TERESA, root);
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);

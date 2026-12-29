@@ -50,8 +50,6 @@
 #include "game/types/ItemLaunch.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 #include "game/DrawEffectFreeInline.h"
 
@@ -497,7 +495,7 @@ void Item_Tick_Food(ItemObject *self) {
     self->scale =
         g_handheldItemPoses[self->variant].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
-        KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
+        w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
         rot.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
@@ -603,7 +601,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         self->ShowTransparent();
         w->fade = 0.0f;
         w->phase = 0.0f;
-        KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
+        w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
             w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
@@ -984,7 +982,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                KartDriver_ReadMatrix(inv, sub->driver);
+                sub->driver->GetRootMatrix44(inv);
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
@@ -1113,7 +1111,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     Angle_TurnBy(self->rotation.y, 20.0f);
 
     if (work->driver != 0) {
-        KartDriver_ReadMatrix(m, work->driver);
+        work->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
@@ -1156,7 +1154,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     sub->offset.y += sub->angle;
     Angle_TurnBy(self->rotation.y, 20.0f);
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     self->HideInFirstPerson(sub->driver);
@@ -1220,11 +1218,11 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         } else {
             v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
         }
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, v);
     }
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
             Angle_Wrap(sub->angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
@@ -1302,7 +1300,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     w->offset.y = radius * t + w->offset.y * u;
     if (w->driver != 0) {
         float m[4][4];
-        KartDriver_ReadMatrix(m, w->driver);
+        w->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
@@ -1357,7 +1355,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         self->scale = 2.0f * w->driver->GetItemSizeFactor();
         Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(5.0f));
         if (w->driver != 0) {
-            KartDriver_ReadMatrix(root, w->driver);
+            w->driver->GetRootMatrix44(root);
             Vec3_Scale(w->driver->GetItemSizeFactor(), &scaled, &w->offset);
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
@@ -1445,7 +1443,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float t = sub->angle;
     self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
@@ -1573,7 +1571,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 break;
             }
             self->scale = 1.5f * w->driver->GetHeldItemScale();
-            KartDriver_ReadMatrix(root, w->driver);
+            w->driver->GetRootMatrix44(root);
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);

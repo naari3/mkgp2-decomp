@@ -42,7 +42,6 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
 /* The animations of the models of the time bombs and the viruses. */
@@ -299,7 +298,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 item->state = ITEM_STATE_DONE;
                 return;
             }
-            KartDriver_GetJointPosition(&context->anchor, context->driver, KARTJOINT_HAND);
+            context->driver->GetJointTranslation(KARTJOINT_HAND, &context->anchor);
             break;
         }
         break;
@@ -388,7 +387,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             context->t = 0.0f;
             context->attached = 0;
             Vec initialPosition;
-            KartDriver_GetJointPosition(&initialPosition, context->target, KARTJOINT_HEAD);
+            context->target->GetJointTranslation(KARTJOINT_HEAD, &initialPosition);
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
             initialPosition.y += ownerScale * radius;
@@ -417,7 +416,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             else context->t += 1.0f / 30.0f;
             if (1.0f < context->t) context->t = 1.0f;
             Vec targetPosition;
-            KartDriver_GetJointPosition(&targetPosition, context->target, KARTJOINT_HEAD);
+            context->target->GetJointTranslation(KARTJOINT_HEAD, &targetPosition);
             float radius = radii[context->target->GetCharaIndex()].y;
             float ownerScale = context->driver->GetItemSizeFactor();
             targetPosition.y += ownerScale * radius;
@@ -486,7 +485,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     context->t = 0.0f;
                     context->attached = 0;
                     Vec newPosition;
-                    KartDriver_GetJointPosition(&newPosition, context->target, KARTJOINT_HEAD);
+                    context->target->GetJointTranslation(KARTJOINT_HEAD, &newPosition);
                     targetValue = radii[context->target->GetCharaIndex()].y;
                     float nextScale = context->driver->GetItemSizeFactor();
                     newPosition.y += nextScale * targetValue;

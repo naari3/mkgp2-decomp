@@ -39,8 +39,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The animations of the laughing bag's model. */
@@ -189,7 +187,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
                 self->Discard(&w->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&w->offset, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->offset);
                 break;
             }
             break;
@@ -354,7 +352,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     float startMag;
     float mag;
 
-    KartDriver_ReadMatrix(m, w->target);
+    w->target->GetRootMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&root, m);
     int boost = 0;
     ItemEffectBus *bus = w->target->itemBus;

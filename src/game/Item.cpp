@@ -54,8 +54,6 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 struct ItemHitEntry {
@@ -617,7 +615,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     float inv[4][4];
     Vec v;
     Vec3_Copy(&v, &world);
-    KartDriver_ReadMatrix(m, kart);
+    kart->GetRootMatrix44(m);
     Mtx44_Inverse_GaussJordan(inv, m);
     Mtx44_TransformVec3(&v, inv, v);
     v.x = 0.0f;
@@ -626,7 +624,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
 
 void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 {
-    KartDriver_GetJointPosition(out, driver, KARTJOINT_TERESA);
+    driver->GetJointTranslation(KARTJOINT_TERESA, out);
 }
 
 bool KartDriver::IsFirstPersonViewer()
@@ -721,7 +719,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     float b;
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
-        KartDriver_GetJointPosition(&pos, kart, KARTJOINT_HAND);
+        kart->GetJointTranslation(KARTJOINT_HAND, &pos);
         pos.y += kart->GetVfxBindHeightOffset();
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
@@ -744,11 +742,11 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     pos.y += -1.5f * item->scale;
     Vec3_Copy(&item->position, &pos);
     Vec3_Copy(&item->rotation, &rot);
-    KartDriver_ReadMatrix(root, kart);
+    kart->GetRootMatrix44(root);
     Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
-    KartDriver_GetJointPosition(&handPos, kart, KARTJOINT_HAND);
+    kart->GetJointTranslation(KARTJOINT_HAND, &handPos);
     MoveRootTo(mtx, root, rootPos, handPos);
     Matrix4_Identity(sm);
     Mtx44_Scale_Uniform(item->scale, sm, sm);
@@ -998,7 +996,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
         }
         effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
-            KartDriver_ReadMatrix(inverseMatrix, common.driver);
+            common.driver->GetRootMatrix44(inverseMatrix);
             Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
@@ -1066,7 +1064,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
             if (excluded != 0 && excluded == driver) {
                 continue;
             }
-            KartDriver_ReadMatrix(matrix.m, driver);
+            driver->GetRootMatrix44(matrix.m);
             Vec position = { 0.0f, 5.0f, 0.0f };
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_Distance(&this->position, &position) < radius) {
@@ -1141,11 +1139,11 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         }
         factor = item->common.driver->GetHeldItemScale();
         item->scale = scale * factor;
-        KartDriver_ReadMatrix(root, item->common.driver);
+        item->common.driver->GetRootMatrix44(root);
         Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
-        KartDriver_GetJointPosition(&handPos, item->common.driver, KARTJOINT_HAND);
+        item->common.driver->GetJointTranslation(KARTJOINT_HAND, &handPos);
         MoveRootTo(local, root, rootPos, handPos);
         Matrix4_Identity(adjust);
         offset = item->common.driver->GetVfxBindHeightOffset();
@@ -1276,7 +1274,7 @@ inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
     float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
-    KartDriver_ReadMatrix(matrix, kart);
+    kart->GetRootMatrix44(matrix);
     Mtx44_Inverse_GaussJordan(inverse, matrix);
     Mtx44_TransformVec3(&localPosition, inverse, localPosition);
     localPosition.x = 0.0f;

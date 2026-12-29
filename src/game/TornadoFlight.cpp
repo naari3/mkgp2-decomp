@@ -31,7 +31,6 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* Held and thrown tornadoes keep TORNADO_CHILDREN child sprites in the
  * common child slot and the two slots that follow it. */
@@ -144,7 +143,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         return;
     }
 
-    KartDriver_GetJointPosition(&sub->common.anchor, sub->common.driver, KARTJOINT_HAND);
+    sub->common.driver->GetJointTranslation(KARTJOINT_HAND, &sub->common.anchor);
     Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;

@@ -25,7 +25,6 @@
 #include "game/FloatStep.h"
 #include "game/RandAngleInline.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The offset and child-size products are separate: each rounds to float. */
@@ -200,7 +199,7 @@ void Effect_WarioGas_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    KartDriver_ReadMatrix(matrix, self->work.driver);
+    self->work.driver->GetRootMatrix44(matrix);
     Vec offset = { 0.0f, 10.0f, -10.0f };
     Mtx44_TransformVec3(&self->pos, matrix, offset);
     self->slot.SetPositionFromVec(self->pos);
@@ -363,7 +362,7 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
 
     if (self->work.driver != 0) {
-        KartDriver_ReadMatrix(m, self->work.driver);
+        self->work.driver->GetRootMatrix44(m);
         Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);

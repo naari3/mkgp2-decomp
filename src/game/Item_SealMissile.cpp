@@ -37,8 +37,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 
 /* The animations of the seal's model. */
 enum SealMissileAnim {
@@ -229,7 +227,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
                 self->Discard(&w->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
                 break;
             }
             break;
@@ -393,7 +391,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float gy;
     float dist;
 
-    KartDriver_ReadMatrix(m, w->target);
+    w->target->GetRootMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Vec clampOffset = { 0.0f, 1.0f, -6.0f };
     Mtx44_TransformVec3(&target, m, clampOffset);
@@ -523,7 +521,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float gy2;
     float dist;
 
-    KartDriver_ReadMatrix(m, w->target);
+    w->target->GetRootMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Vec clampOffset = { 0.0f, 3.0f, -9.0f };
     Mtx44_TransformVec3(&target, m, clampOffset);

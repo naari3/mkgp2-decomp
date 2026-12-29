@@ -43,8 +43,6 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The animations of the speaker's model. */
@@ -150,7 +148,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
                 item->Discard(&state->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
+                state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
                 break;
             }
             break;
@@ -327,7 +325,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         Float_StepUp(&state->t, 0.05f, 1.0f);
         Angle_TurnBy(state->phase, 2.0f);
-        KartDriver_ReadMatrix(m, state->target);
+        state->target->GetRootMatrix44(m);
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };
         Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->phase));
