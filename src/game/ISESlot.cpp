@@ -32,25 +32,10 @@ ISESlot::~ISESlot() {
     }
 }
 
-/*
- * ISESlot lifecycle trio @ 0x80049D78..0x80049EDC.
- *
- *   ISESlot::Init      @ 0x80049D78 (size 0xC8) -- arm a slot. Refuses if
- *       already armed. For mode 6 the slot resolves a secondary race
- *       context slot via the +0x90 link index of the slot indexed by
- *       the owner; a negative link index aborts the init. On success fills
- *       the parameter fields, resets releaseMode to 5 and raises the armed
- *       flag.
- *   ISESlot::~ISESlot @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
- *       teardown: same disarm sequence as ISESlot::Deactivate (notify
- *       the bound ItemObject with byte 2 unless type 0x51), then
- *       optionally operator delete(this) when the short flag
- *       is > 0. Returns this in r3.
- *   ISESlot::ISESlot @ 0x80049EC4 (size 0x18) -- zero the pointer/flag
- *       fields.
- */
-
-/* Literal zero is externalized to 0.0f by postprocess_sdata2. */
+/* Arms the slot for an item of `type` for the kart in ownerSlot; refused
+ * while armed. A CPU kart's slot (RACESLOT_CPU_KART) also takes that kart's
+ * target from the race context, and fails without one. The 0.0f is a
+ * named .sdata2 constant (tools/postprocess_sdata2.py). */
 int ISESlot::Init(KartDriver *owner, int kartSlot, int ownerSlot, int type) {
     if (active == 1) {
         return 0;
