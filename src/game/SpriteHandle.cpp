@@ -470,6 +470,35 @@ static ResourceSlot *FindSlot(int group)
     return 0;
 }
 
+/* The texture object of entry `index`, and its palette's when it has one. */
+static inline void GetTexture(ResourceSlot *slot, TEXDescriptor *texture, int index, GXTexObj *&texObj, GXTlutObj *&tlut) {
+    texObj = &slot->texObjs[index];
+    if (texture->clut != 0) {
+        tlut = &slot->tlutObjs[index];
+    } else {
+        tlut = 0;
+    }
+}
+
+/* A texture rectangle (u0, v0, u1, v1) from its corner in texels, already in
+ * uv, and its size: perU and perV are 1 / the texture's width and height. */
+static inline void ScaleTexUV(float *uv, const float &perU, const float &perV, const float &width, const float &height) {
+    uv[0] = perU * uv[0];
+    uv[1] = perV * uv[1];
+    uv[2] = perU * (width - 1.0f) + uv[0];
+    uv[3] = perV * (height - 1.0f) + uv[1];
+}
+
+/* Mirrors a texture rectangle by the flip bits. */
+static inline void FlipTexUV(float *uv, const unsigned char &flip) {
+    if (flip & 1) {
+        Swap(uv[0], uv[2]);
+    }
+    if (flip & 2) {
+        Swap(uv[1], uv[3]);
+    }
+}
+
 /* Moves a node from the free list to the end of the live list, or 0 when
  * all are in use. */
 inline SpriteNode *SpriteList::Alloc() {
@@ -529,12 +558,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     h->resId = resId;
     int slot = ResourceTable_GetSlotIndex(baseId);
     TEXDescriptor *d = TEXGetPaletteEntry(e->palette, slot);
-    h->texObj = &e->texObjs[slot];
-    if (d->clut != 0) {
-        h->tlut = &e->tlutObjs[slot];
-    } else {
-        h->tlut = 0;
-    }
+    GetTexture(e, d, slot, h->texObj, h->tlut);
     h->texFmt = e->tlutNames[slot];
     h->tevMode = mode;
     h->posMode = textMode != 0;
@@ -587,16 +611,8 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->texUV[0][1] += 0.5f;
         float iw = 1.0f / tw;
         float ih = 1.0f / th;
-        h->texUV[0][0] = iw * h->texUV[0][0];
-        h->texUV[0][1] = ih * h->texUV[0][1];
-        h->texUV[1][0] = iw * (h->texW - 1.0f) + h->texUV[0][0];
-        h->texUV[1][1] = ih * (h->texH - 1.0f) + h->texUV[0][1];
-        if (h->flip & 1) {
-            Swap(h->texUV[0][0], h->texUV[1][0]);
-        }
-        if (h->flip & 2) {
-            Swap(h->texUV[0][1], h->texUV[1][1]);
-        }
+        ScaleTexUV(h->texUV[0], iw, ih, h->texW, h->texH);
+        FlipTexUV(h->texUV[0], h->flip);
     }
     if (chainId == -1) {
         chainId = ResourceTable_GetChainNextId(baseId);
@@ -618,12 +634,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 h->resId2 = resId;
                 int slot2 = ResourceTable_GetSlotIndex(resId);
                 TEXDescriptor *d2 = TEXGetPaletteEntry(e2->palette, slot2);
-                h->texObj2 = &e2->texObjs[slot2];
-                if (d2->clut != 0) {
-                    h->tlut2 = &e2->tlutObjs[slot2];
-                } else {
-                    h->tlut2 = 0;
-                }
+                GetTexture(e2, d2, slot2, h->texObj2, h->tlut2);
                 ResourceTable_GetSizeXY(resId, &w2, &h2);
                 float tw2 = d2->tex->width;
                 float th2 = d2->tex->height;
@@ -632,10 +643,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 uv[0][1] += 0.5f;
                 float iw2 = 1.0f / tw2;
                 float ih2 = 1.0f / th2;
-                uv[0][0] = iw2 * uv[0][0];
-                uv[0][1] = ih2 * uv[0][1];
-                uv[1][0] = iw2 * (w2 - 1.0f) + uv[0][0];
-                uv[1][1] = ih2 * (h2 - 1.0f) + uv[0][1];
+                ScaleTexUV(uv[0], iw2, ih2, w2, h2);
                 if (flipX) {
                     Swap(uv[0][0], uv[1][0]);
                 }
@@ -801,12 +809,7 @@ void SpriteLayer_SetResource(int h, int id) {
             s->resId = id;
             unsigned int slot = ResourceTable_GetSlotIndex(id);
             TEXDescriptor *d = TEXGetPaletteEntry(e->palette, slot);
-            s->texObj = &e->texObjs[slot];
-            if (d->clut != 0) {
-                s->tlut = &e->tlutObjs[slot];
-            } else {
-                s->tlut = 0;
-            }
+            GetTexture(e, d, slot, s->texObj, s->tlut);
             s->texFmt = e->tlutNames[slot];
             ResourceTable_GetSizeXY(id, &s->texW, &s->texH);
             unsigned int texSlot = ResourceTable_GetSlotIndex(id);
@@ -818,16 +821,8 @@ void SpriteLayer_SetResource(int h, int id) {
             float ih = 1.0f / texH;
             s->texUV[0][0] += 0.5f;
             s->texUV[0][1] += 0.5f;
-            s->texUV[0][0] = iw * s->texUV[0][0];
-            s->texUV[0][1] = ih * s->texUV[0][1];
-            s->texUV[1][0] = iw * (s->texW - 1.0f) + s->texUV[0][0];
-            s->texUV[1][1] = ih * (s->texH - 1.0f) + s->texUV[0][1];
-            if (s->flip & 1) {
-                Swap(s->texUV[0][0], s->texUV[1][0]);
-            }
-            if (s->flip & 2) {
-                Swap(s->texUV[0][1], s->texUV[1][1]);
-            }
+            ScaleTexUV(s->texUV[0], iw, ih, s->texW, s->texH);
+            FlipTexUV(s->texUV[0], s->flip);
             s->hasTex2 = 0;
             id = ResourceTable_GetChainNextId(id);
             if (id != -1) {
@@ -843,12 +838,7 @@ void SpriteLayer_SetResource(int h, int id) {
                     s->resId2 = id;
                     unsigned int slot2 = ResourceTable_GetSlotIndex(id);
                     d = TEXGetPaletteEntry(e2->palette, slot2);
-                    s->texObj2 = &e2->texObjs[slot2];
-                    if (d->clut != 0) {
-                        s->tlut2 = &e2->tlutObjs[slot2];
-                    } else {
-                        s->tlut2 = 0;
-                    }
+                    GetTexture(e2, d, slot2, s->texObj2, s->tlut2);
                     ResourceTable_GetSizeXY(id, &w2, &h2);
                     float tw = d->tex->width;
                     float th = d->tex->height;
@@ -857,16 +847,8 @@ void SpriteLayer_SetResource(int h, int id) {
                     uv[1] += 0.5f;
                     float iw2 = 1.0f / tw;
                     float ih2 = 1.0f / th;
-                    uv[0] = iw2 * uv[0];
-                    uv[1] = ih2 * uv[1];
-                    uv[2] = iw2 * (w2 - 1.0f) + uv[0];
-                    uv[3] = ih2 * (h2 - 1.0f) + uv[1];
-                    if (s->flip & 1) {
-                        Swap(uv[0], uv[2]);
-                    }
-                    if (s->flip & 2) {
-                        Swap(uv[1], uv[3]);
-                    }
+                    ScaleTexUV(uv, iw2, ih2, w2, h2);
+                    FlipTexUV(uv, s->flip);
                     s->uv2[0][0] = uv[0];
                     s->uv2[0][1] = uv[1];
                     s->uv2[1][0] = uv[2];
@@ -1346,10 +1328,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
     uv[0] += 0.5f;
     float fx = 1.0f / w;
     float fy = 1.0f / h;
-    uv[0] = fx * uv[0];
-    uv[1] = fy * uv[1];
-    uv[2] = fx * (sx - 1.0f) + uv[0];
-    uv[3] = fy * (sy - 1.0f) + uv[1];
+    ScaleTexUV(uv, fx, fy, sx, sy);
 
     int next = ResourceTable_GetChainNextId(id);
     if (next != -1) {
@@ -1375,10 +1354,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
             uv2[0] += 0.5f;
             fx = 1.0f / w;
             fy = 1.0f / h;
-            uv2[0] = fx * uv2[0];
-            uv2[1] = fy * uv2[1];
-            uv2[2] = fx * (sx - 1.0f) + uv2[0];
-            uv2[3] = fy * (sy - 1.0f) + uv2[1];
+            ScaleTexUV(uv2, fx, fy, sx, sy);
         }
     }
     return 1;
