@@ -552,7 +552,7 @@ int clCGameYI::Update() {
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         float remaining = g_raceTimeRemaining;
         if (remaining >= 0.0f) {
-            g_raceTimeRemaining = remaining - 0.016666668f;
+            g_raceTimeRemaining = remaining - (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 g_raceEnded = 1;

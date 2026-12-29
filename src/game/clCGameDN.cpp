@@ -684,9 +684,9 @@ int clCGameDN::Update() {
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
         if (gauge->running == 0) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
         } else {
-            g_raceTimeRemaining -= 0.016666668f * gauge->step;
+            g_raceTimeRemaining -= (1.0f / 60.0f) * gauge->step;
         }
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
@@ -1016,7 +1016,7 @@ void clCGameDN::UpdateGameplay() {
                     landing->count = landing->div;
                     jumpCam->state = JDCAM_HOP;
                     state = STATE_HOP;
-                    launchTimer = 0.016666668f;
+                    launchTimer = 1.0f / 60.0f;
                 }
             }
         } else {
@@ -1041,7 +1041,7 @@ void clCGameDN::UpdateGameplay() {
         break;
     case STATE_HOP:
         AddDistance();
-        launchTimer += 0.016666668f;
+        launchTimer += 1.0f / 60.0f;
         if (gauge->running == 0) {
             jumpCam->state = JDCAM_FOLLOW;
             launchTimer = 0.0f;
@@ -1153,7 +1153,7 @@ void clCGameDN::PredictLanding() {
     unsigned char grounded = 0;
     for (int i = 0; i < 0xFFFF; i++) {
         if (launchTimer < 1.0f) {
-            launchTimer += 0.016666668f;
+            launchTimer += 1.0f / 60.0f;
             if (launchTimer >= 1.0f) {
                 sim->maxFallSpeed = 80.0f;
             }

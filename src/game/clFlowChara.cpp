@@ -689,7 +689,7 @@ int clFlowChara::HandleConfirm() {
     if (result != -1) {
         return result;
     }
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == 1 || timeLeft < 0.0f) {

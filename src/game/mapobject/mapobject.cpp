@@ -308,7 +308,7 @@ static const Vec sPathPoints_MRA_fruitsship_A[16] = {
     { 1810.0f, -330.0f, -2370.0f },
     { 2160.0f, -330.0f, -2130.0f },
 };
-static const ModelPath sPath_MRA_fruitsship_A = { sPathPoints_MRA_fruitsship_A, 16, 0.004166667f };
+static const ModelPath sPath_MRA_fruitsship_A = { sPathPoints_MRA_fruitsship_A, 16, 1.0f / 240.0f };
 static const ModelDef sDefs_MRA_fruitsship_A[2] = {
     { 0, MODEL_PATH, 150.0f, 0.0f, 0x14, &sPath_MRA_fruitsship_A, -1 },
     { 0, MODEL_END },
@@ -359,10 +359,10 @@ static const Vec sPathPoints_MRA_poihana_4[4] = {
     { 327.1905f, -245.579f, 1255.43f },
     { 435.8806f, -245.579f, 1060.282f },
 };
-static const ModelPath sPath_MRA_poihana = { sPathPoints_MRA_poihana, 4, 0.008333334f };
-static const ModelPath sPath_MRA_poihana_2 = { sPathPoints_MRA_poihana_2, 4, 0.008333334f };
-static const ModelPath sPath_MRA_poihana_3 = { sPathPoints_MRA_poihana_3, 4, 0.008333334f };
-static const ModelPath sPath_MRA_poihana_4 = { sPathPoints_MRA_poihana_4, 4, 0.008333334f };
+static const ModelPath sPath_MRA_poihana = { sPathPoints_MRA_poihana, 4, 1.0f / 120.0f };
+static const ModelPath sPath_MRA_poihana_2 = { sPathPoints_MRA_poihana_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_MRA_poihana_3 = { sPathPoints_MRA_poihana_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_MRA_poihana_4 = { sPathPoints_MRA_poihana_4, 4, 1.0f / 120.0f };
 static const Vec sPos_MRA_poihana = { 3011.354f, -223.413f, -386.501f };
 static const Vec sPos_MRA_poihana_2 = { 2790.392f, -223.413f, 126.5819f };
 static const Vec sPos_MRA_poihana_3 = { 3337.182f, -223.413f, -1015.68f };
@@ -1044,8 +1044,8 @@ static const Vec sPathPoints_obj_dolfin_2[8] = {
     { -3947.91f, 188.7574f, 3531.817f },
     { -2199.61f, -73.4874f, 3504.422f },
 };
-static const ModelPath sPath_obj_dolfin = { sPathPoints_obj_dolfin, 8, 0.008333334f };
-static const ModelPath sPath_obj_dolfin_2 = { sPathPoints_obj_dolfin_2, 8, 0.008333334f };
+static const ModelPath sPath_obj_dolfin = { sPathPoints_obj_dolfin, 8, 1.0f / 120.0f };
+static const ModelPath sPath_obj_dolfin_2 = { sPathPoints_obj_dolfin_2, 8, 1.0f / 120.0f };
 static const ModelDef sDefs_obj_dolfin[3] = {
     { "obj_dolfin_joint", MODEL_PATH, 200.0f, 60.0f, 0x1, &sPath_obj_dolfin, 0xE },
     { "obj_dolfin_joint", MODEL_PATH, 200.0f, 60.0f, 0x1, &sPath_obj_dolfin_2, 0xE },
@@ -1141,21 +1141,21 @@ static const Vec sPathPoints_obj_shark_3_4[4] = {
     { -2821.75f, -1458.0f, 1114.677f },
     { -2034.99f, -1462.77f, 1216.295f },
 };
-static const ModelPath sPath_obj_shark = { sPathPoints_obj_shark, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_2 = { sPathPoints_obj_shark_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_3 = { sPathPoints_obj_shark_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_2_2 = { sPathPoints_obj_shark_2_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_2_3 = { sPathPoints_obj_shark_2_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_2_4 = { sPathPoints_obj_shark_2_4, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_unused = { sPathPoints_obj_shark_unused, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_unused_2 = { sPathPoints_obj_shark_unused_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_unused_3 = { sPathPoints_obj_shark_unused_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_unused2 = { sPathPoints_obj_shark_unused2, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_unused2_2 = { sPathPoints_obj_shark_unused2_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_unused2_3 = { sPathPoints_obj_shark_unused2_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_3_2 = { sPathPoints_obj_shark_3_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_3_3 = { sPathPoints_obj_shark_3_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_shark_3_4 = { sPathPoints_obj_shark_3_4, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark = { sPathPoints_obj_shark, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_2 = { sPathPoints_obj_shark_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_3 = { sPathPoints_obj_shark_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_2_2 = { sPathPoints_obj_shark_2_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_2_3 = { sPathPoints_obj_shark_2_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_2_4 = { sPathPoints_obj_shark_2_4, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_unused = { sPathPoints_obj_shark_unused, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_unused_2 = { sPathPoints_obj_shark_unused_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_unused_3 = { sPathPoints_obj_shark_unused_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_unused2 = { sPathPoints_obj_shark_unused2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_unused2_2 = { sPathPoints_obj_shark_unused2_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_unused2_3 = { sPathPoints_obj_shark_unused2_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_3_2 = { sPathPoints_obj_shark_3_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_3_3 = { sPathPoints_obj_shark_3_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_shark_3_4 = { sPathPoints_obj_shark_3_4, 4, 1.0f / 120.0f };
 static const ModelDef sDefs_obj_shark[4] = {
     { "obj_shark_joint", MODEL_PATH, 260.0f, 60.0f, 0x1, &sPath_obj_shark, 0x3FE },
     { "obj_shark_joint", MODEL_PATH, 260.0f, 60.0f, 0x1, &sPath_obj_shark_2, 0x3FE },
@@ -1240,15 +1240,15 @@ static const Vec sPathPoints_obj_gyogun_3_4[4] = {
     { -2713.88f, -2727.83f, -4207.46f },
     { -3594.7f, -2771.72f, -4217.31f },
 };
-static const ModelPath sPath_obj_gyogun = { sPathPoints_obj_gyogun, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_2 = { sPathPoints_obj_gyogun_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_3 = { sPathPoints_obj_gyogun_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_2_2 = { sPathPoints_obj_gyogun_2_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_2_3 = { sPathPoints_obj_gyogun_2_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_2_4 = { sPathPoints_obj_gyogun_2_4, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_3_2 = { sPathPoints_obj_gyogun_3_2, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_3_3 = { sPathPoints_obj_gyogun_3_3, 4, 0.008333334f };
-static const ModelPath sPath_obj_gyogun_3_4 = { sPathPoints_obj_gyogun_3_4, 4, 0.008333334f };
+static const ModelPath sPath_obj_gyogun = { sPathPoints_obj_gyogun, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_2 = { sPathPoints_obj_gyogun_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_3 = { sPathPoints_obj_gyogun_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_2_2 = { sPathPoints_obj_gyogun_2_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_2_3 = { sPathPoints_obj_gyogun_2_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_2_4 = { sPathPoints_obj_gyogun_2_4, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_3_2 = { sPathPoints_obj_gyogun_3_2, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_3_3 = { sPathPoints_obj_gyogun_3_3, 4, 1.0f / 120.0f };
+static const ModelPath sPath_obj_gyogun_3_4 = { sPathPoints_obj_gyogun_3_4, 4, 1.0f / 120.0f };
 static const ModelDef sDefs_obj_gyogun[4] = {
     { 0, MODEL_PATH, 150.0f, 60.0f, 0x15, &sPath_obj_gyogun, 0xE },
     { 0, MODEL_PATH, 150.0f, 60.0f, 0x15, &sPath_obj_gyogun_2, 0xE },

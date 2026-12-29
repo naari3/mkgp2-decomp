@@ -1018,7 +1018,7 @@ void clCSSceneAccolade::Draw()
                 }
                 float yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;
-                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, portraitAlpha, nameplate, 0);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 5.0f / 7.0f, 5.0f / 7.0f, portraitAlpha, nameplate, 0);
                 if (i < 3) {
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + 0x14DB, 0);
                 } else {

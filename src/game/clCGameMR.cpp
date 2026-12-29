@@ -587,7 +587,7 @@ int clCGameMR::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        g_raceTimeRemaining -= 0.016666668f;
+        g_raceTimeRemaining -= 1.0f / 60.0f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             finished = 1;

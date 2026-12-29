@@ -288,7 +288,7 @@ void clCSPartsGetTitle::Update() {
             detail = new ChoicePanel(0, 1, 0);
             detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
         }
-        scale -= 0.016666668f;
+        scale -= 1.0f / 60.0f;
         if (scale <= 0.0f) {
             scale = -1.0f;
             detail->Choose(1, 0);

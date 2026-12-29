@@ -1246,7 +1246,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->work.ramp.t += 0.14285715f;
+    self->work.ramp.t += 1.0f / 7.0f;
     if (1.0f < self->work.ramp.t) {
         self->Free();
         return;

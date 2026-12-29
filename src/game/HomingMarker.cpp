@@ -260,7 +260,7 @@ void HomingMarker::Update() {
         break;
     case HomingReticle::PHASE_SEARCH:
         if (kart) {
-            blend += 0.033333335f;
+            blend += 1.0f / 30.0f;
             if (blend > 1.0f) {
                 blend = 1.0f;
                 reticle->SetActive(1);
@@ -270,7 +270,7 @@ void HomingMarker::Update() {
             cur.z += blend * (target.z - cur.z);
         } else {
             if (blend < 1.0f) {
-                blend += 0.016666668f;
+                blend += 1.0f / 60.0f;
                 if (blend > 1.0f) {
                     blend = 1.0f;
                 }
@@ -603,7 +603,7 @@ void EffectHandle::Update() {
     if (scene) {
         scene->ProjectPoint(&screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y, anchor.z);
     }
-    blend += 0.033333335f;
+    blend += 1.0f / 30.0f;
     if (blend > 1.0f) {
         blend = 1.0f;
     }

@@ -479,7 +479,7 @@ int clFlowClass::TickConfirm() {
     AnimIds selected = { { 13, 3, 8 } };
     AnimIds normal = { { 10, 0, 5 } };
     if (result != -1) return result;
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);

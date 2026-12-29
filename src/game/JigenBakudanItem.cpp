@@ -418,8 +418,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             case ITEM_HANDLE_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             case ITEM_MEMAI_KIN: item->EaseScale(0.5f * context->target->GetItemSizeFactor()); break;
             }
-            if (item->sprite.anim == 1) context->u14.t += 0.016666668f;
-            else context->u14.t += 0.033333335f;
+            if (item->sprite.anim == 1) context->u14.t += 1.0f / 60.0f;
+            else context->u14.t += 1.0f / 30.0f;
             if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
             Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));

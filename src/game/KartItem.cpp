@@ -2483,7 +2483,7 @@ int KartDriver::UpdateEquipped() {
                 spinAngle = 200.0f;
             }
         } else if (spinFrame > 26 && spinFrame < 40) {
-            if ((spinAngle -= 14.285714f) <= 0.0f) {
+            if ((spinAngle -= 100.0f / 7.0f) <= 0.0f) {
                 spinAngle = 0.0f;
             }
         }

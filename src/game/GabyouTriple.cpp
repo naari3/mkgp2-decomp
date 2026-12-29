@@ -329,7 +329,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
                     sub->timers[1] = 3;
                 }
-                slope = 1.6666666f;
+                slope = 5.0f / 3.0f;
                 slope = sinf(atanf(slope));
                 peak = 3.0f * slope;
                 angle = Math_FAbs(Angle_Wrap(self->rotation.x));

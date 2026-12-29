@@ -153,7 +153,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 2);
         }
-        sub->blend += 0.06666667f;
+        sub->blend += 1.0f / 15.0f;
         if (1.0f < sub->blend) {
             sub->blend = 1.0f;
         }

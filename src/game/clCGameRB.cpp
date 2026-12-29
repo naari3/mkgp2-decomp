@@ -1234,7 +1234,7 @@ int clCGameRB::Update() {
             finished = 1;
             car->GetDriver()->ResetOnTimeout();
         } else {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 finished = 1;

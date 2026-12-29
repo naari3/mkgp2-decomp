@@ -1142,7 +1142,7 @@ void clHidaka_test02::UpdateCamera() {
     }
     case MODE_TEST: {
         Vec3_Lerp(&pos, b, a, t);
-        t += 0.008333334f;
+        t += 1.0f / 120.0f;
         if (1.0f < t) {
             mode = savedMode;
             Vec3_Copy(&pos, &saved);

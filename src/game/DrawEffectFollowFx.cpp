@@ -74,7 +74,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
             group->children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[4]) {
                 group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND, 0);
-                group->children[4]->slot.SetUVScroll(0.0f, -0.033333335f);
+                group->children[4]->slot.SetUVScroll(0.0f, -(1.0f / 30.0f));
                 group->children[4]->slot.visible = 0;
                 group->kyuusyuu.spin = 0.0f;
             }
@@ -121,10 +121,10 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                             group->kyuusyuu.childPhase[index] -= 90.0f;
                         }
                         child->rot.z = Angle_Wrap(DEG_TO_RAD(-6.0f * group->kyuusyuu.childPhase[index]));
-                        child->scale *= -0.006666667f * group->kyuusyuu.childPhase[index] + 1.0f;
+                        child->scale *= -(1.0f / 150.0f) * group->kyuusyuu.childPhase[index] + 1.0f;
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
+                            child->slot.alpha *= (1.0f / 15.0f) * group->kyuusyuu.childPhase[index];
                         } else if (15.0f <= group->kyuusyuu.childPhase[index] &&
                                    group->kyuusyuu.childPhase[index] <= 70.0f) {
                         } else if (70.0f <= group->kyuusyuu.childPhase[index] &&
@@ -150,7 +150,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                         }
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
+                            child->slot.alpha *= (1.0f / 15.0f) * group->kyuusyuu.childPhase[index];
                         }
                     }
                     DrawEffect_PlaceSlot(child);
@@ -570,7 +570,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                 group->guruSwirl.fade = 0.0f;
             }
         }
-        group->guruSwirl.turn += 0.0033333334f;
+        group->guruSwirl.turn += 1.0f / 300.0f;
         if (1.0f < group->guruSwirl.turn) {
             group->guruSwirl.turn -= 1.0f;
         }
@@ -624,8 +624,8 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
     }
     if (variant) {
         float uv = Vec3_Distance(&work.offset, &position) / 100.0f;
-        if (0.033333335f < uv) {
-            uv = 0.033333335f;
+        if ((1.0f / 30.0f) < uv) {
+            uv = 1.0f / 30.0f;
         }
         if (uv < 0.001f) {
             uv = 0.001f;

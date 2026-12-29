@@ -1466,7 +1466,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             SetRumbleOutput(0, 0);
             SetRumbleOutput(1, 0);
         } else if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 0.016666668f;
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 demoMode = 1;

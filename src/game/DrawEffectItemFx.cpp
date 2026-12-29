@@ -95,7 +95,7 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_IT_J_02_ONCHI_SOUND, 0);
-        self->slot.SetUVScroll(0.0f, 0.033333335f);
+        self->slot.SetUVScroll(0.0f, 1.0f / 30.0f);
         self->slot.visible = 0;
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 0;
@@ -1094,7 +1094,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->work.ramp.t += 0.033333335f;
+    self->work.ramp.t += 1.0f / 30.0f;
     if (1.0f <= self->work.ramp.t) {
         self->work.ramp.t = 1.0f;
         self->slot.alpha -= 0.1f;

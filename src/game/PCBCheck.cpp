@@ -953,7 +953,7 @@ int PCBComm_UpdateSyncPhase1(void)
     }
     unsigned char idle = 1;
     if (roleCount > 0) {
-        g_pcbSyncPhaseTimers[0] -= 0.016666668f;
+        g_pcbSyncPhaseTimers[0] -= 1.0f / 60.0f;
         if (truncate) g_pcbSyncPhaseTimers[0] = (int)g_pcbSyncPhaseTimers[0];
         if (reset) g_pcbSyncPhaseTimers[0] = 15.0f;
         for (int i = 0; i < 4; ++i) {
@@ -1010,7 +1010,7 @@ int PCBComm_UpdateSyncPhase5(void)
     }
     unsigned char idle = 1;
     if (roleCount > 0) {
-        g_pcbSyncPhaseTimers[1] -= 0.016666668f;
+        g_pcbSyncPhaseTimers[1] -= 1.0f / 60.0f;
         if (truncate) g_pcbSyncPhaseTimers[1] = (int)g_pcbSyncPhaseTimers[1];
         if (reset) g_pcbSyncPhaseTimers[1] = 20.0f;
         for (int i = 0; i < LINK_PCBS; ++i) {

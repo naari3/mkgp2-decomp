@@ -802,7 +802,7 @@ void DriveBehavior::ApplyDriveType(int item) {
         mtx.m[2][2] = 0.75f;
         break;
     case DRIVE_SQUASH: {
-        phase += 0.008333334f;
+        phase += 1.0f / 120.0f;
         if (phase > 1.0f) {
             phase -= 1.0f;
         }

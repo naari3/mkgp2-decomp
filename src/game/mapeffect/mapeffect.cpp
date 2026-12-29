@@ -963,9 +963,9 @@ inline void clMapEffectKP::Update() {
 
         GetCourseScene3D()->GetEyePosition(&pos);
         if (zone->Contains(&pos)) {
-            zoneFog += 0.016666668f;
+            zoneFog += 1.0f / 60.0f;
         } else {
-            zoneFog -= 0.016666668f;
+            zoneFog -= 1.0f / 60.0f;
         }
         zoneFog = zoneFog < 0.0f ? 0.0f : (zoneFog > 1.0f ? 1.0f : zoneFog);
         if (zoneFog > 0.0f) {

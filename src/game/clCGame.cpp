@@ -666,7 +666,7 @@ unsigned char clCGame::HandleBrakeInput(bool brake) {
         brakeHoldTime = 0.0f;
         return 0;
     }
-    brakeHoldTime += 0.016666668f;
+    brakeHoldTime += 1.0f / 60.0f;
     if (brakeHoldTime >= 4.0f) {
         brakeHoldTime = 4.0f;
         return 1;

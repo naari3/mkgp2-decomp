@@ -190,7 +190,7 @@ void clPlayCamera::BeginBoostScale() {
         return;
     }
     fade = 1.0f;
-    fadeStep = 0.033333335f;
+    fadeStep = 1.0f / 30.0f;
     fadeMode = 2;
 }
 
@@ -199,7 +199,7 @@ void clPlayCamera::BeginFadeCleanup() {
         return;
     }
     fade = 1.0f;
-    fadeStep = 0.016666668f;
+    fadeStep = 1.0f / 60.0f;
     fadeMode = 1;
 }
 
@@ -240,10 +240,10 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (lineCam != 0) {
-        y = 0.8333333f * g_playCamCharaTable[character][typeRow][0] + heightOffset;
-        x = 0.8333333f * g_playCamCharaTable[character][typeRow][1];
-        lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2];
-        float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
+        y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
+        x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
+        lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
+        float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
         src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec sh = shake.GetOffset();
@@ -348,7 +348,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 
     if (lineCam != 0) {
         if (introFade > 0.0f) {
-            introFade -= 0.0027777778f;
+            introFade -= 1.0f / 360.0f;
             if (introFade < 0.0f) {
                 introFade = 0.0f;
             }
@@ -397,10 +397,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             if (groundBump > 0.0f) {
                 groundBump *= 0.8f;
             }
-            float x = 0.8333333f * g_playCamCharaTable[character][typeRow][0];
-            float y = 0.8333333f * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2] + 0.8333333f * (15.0f * saturation);
-            float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
+            float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+            float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
             hi = FadedDistance(lo, hi);
             {
                 Matrix44 m;
@@ -473,10 +473,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                     out[1][0] += sh.y;
                     out[2][0] += sh.z;
                 }
-                x = 0.8333333f * g_playCamCharaTable[character][typeRow][0];
-                y = 0.8333333f * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-                lo = 0.8333333f * g_playCamCharaTable[character][typeRow][2] + 0.8333333f * (15.0f * saturation);
-                float hi = 0.8333333f * g_playCamCharaTable[character][typeRow][3] + lo;
+                x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+                y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+                lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+                float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
                 hi = FadedDistance(lo, hi);
                 lineCam->LinePath_Step(out[0], x, y, hi);
                 PSMTXInverse(out, out);

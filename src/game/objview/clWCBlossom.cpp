@@ -177,7 +177,7 @@ void clWCBlossom::Update() {
             if (p->age < 30.0f) {
                 p->alpha = Saturate<float>(0.03f * p->age, 0.0f, 1.0f);
             } else {
-                p->alpha = Saturate<float>(1.0f - 0.016666668f * (p->age - 300.0f), 0.0f, 1.0f);
+                p->alpha = Saturate<float>(1.0f - (1.0f / 60.0f) * (p->age - 300.0f), 0.0f, 1.0f);
             }
             if (p->alpha <= 0.0f) {
                 p->age = -1.0f;

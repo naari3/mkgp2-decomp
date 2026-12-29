@@ -275,7 +275,7 @@ inline void StrPcb::ForceRun() {
         linkState = 3;
     }
     status |= 0x80;
-    gainStep = 0.016666668f;
+    gainStep = 1.0f / 60.0f;
     g_strPcbLastResponseTick.m_start = OSGetTick();
     SetNeutralCommands();
 }
@@ -285,7 +285,7 @@ void StrPcb::ForceRunNeutral() {
 }
 
 inline void StrPcb::ResetNeutralDefault() {
-    gainStep = (-0.016666668f);
+    gainStep = (-(1.0f / 60.0f));
     SetNeutralCommands();
 }
 
@@ -343,7 +343,7 @@ void StrPcb::ResetCommandsNeutral(u8 resetValues) {
     SetNeutralCommands();
     if (resetValues == 1) {
         gain = 0.0f;
-        gainStep = 0.016666668f;
+        gainStep = 1.0f / 60.0f;
     }
     ClearTransient();
 }
@@ -358,7 +358,7 @@ void StrPcb::ResetCommandsZero(u8 resetValues) {
     ClearTransient();
     if (resetValues == 1) {
         gain = 1.0f;
-        gainStep = -0.016666668f;
+        gainStep = -(1.0f / 60.0f);
     }
     ClearTransient();
 }
@@ -684,14 +684,14 @@ void StrPcb::StateTick() {
         cabinetIdTimer = 20.0f;
         cabinetIdState = 2;
     } else if (cabinetIdState == 2) {
-        cabinetIdTimer -= 0.016666668f;
+        cabinetIdTimer -= 1.0f / 60.0f;
         if (cabinetIdTimer <= 0.0f) {
             cabinetIdState = 3;
             cabinetIdTimer = 20.0f;
             status |= cabinetIdBits;
         }
     } else if (cabinetIdState == 3) {
-        cabinetIdTimer -= 0.016666668f;
+        cabinetIdTimer -= 1.0f / 60.0f;
         if (cabinetIdTimer <= 0.0f) {
             cabinetIdState = 4;
         }

@@ -2216,7 +2216,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         }
         if(self->work.children[1]) self->work.children[1]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
         if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
-        self->work.charge.t+=0.033333335f;
+        self->work.charge.t+=1.0f / 30.0f;
         if(1.0f<self->work.charge.t) { self->state=2; self->step=0; }
         else if(self->work.flags[0] && ending) { self->state=3; self->step=0; }
         break;
@@ -2329,7 +2329,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     self->scale=scale;
     if(self->variant!=0) {
         float f=Vec3_Magnitude(&owner->travel)/100.0f;
-        if(0.033333335f<f) f=0.033333335f;
+        if((1.0f / 30.0f)<f) f=1.0f / 30.0f;
         if(f<0.001f) f=0.001f;
         self->slot.SetUVScroll(f, 0.0f);
     }
@@ -2843,7 +2843,7 @@ void KartFx_Fire_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    self->work.offset.y += 0.16666667f;
+    self->work.offset.y += 1.0f / 6.0f;
     if (self->work.ramp.t < 0.75f)
         self->slot.alpha = self->work.ramp.t / 0.75;
     else
@@ -3902,8 +3902,8 @@ void Effect_FreezeKart_Update(DrawEffect *self)
             self->work.ramp.t = 0.0f;
             self->work.timers[0] = Rand_RangeInt(1, 5) * 60;
         } else {
-            self->work.ramp.t += 0.06666667f;
-            self->slot.SetUVScroll(-0.06666667f, -0.06666667f);
+            self->work.ramp.t += 1.0f / 15.0f;
+            self->slot.SetUVScroll(-(1.0f / 15.0f), -(1.0f / 15.0f));
         }
         {
             float k = 0.6f * sinf(DEG_TO_RAD(180.0f * self->work.ramp.t)) + 1.0f;
@@ -3985,7 +3985,7 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_IT_J_02_ONCHI_SOUND, 0);
-        self->slot.SetUVScroll(0.0f, -0.033333335f);
+        self->slot.SetUVScroll(0.0f, -(1.0f / 30.0f));
         self->scale = 1.0f;
         self->slot.alpha = 0.0f;
         self->state++;
@@ -4350,7 +4350,7 @@ void Effect_Refresh_Update(DrawEffect *self)
     }
 
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->work.ramp.t += 0.04761905f;
+    self->work.ramp.t += 1.0f / 21.0f;
     if (1.0f < self->work.ramp.t) {
         self->Free();
         return;
@@ -4400,7 +4400,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
 
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 
-    self->work.ramp.t += 0.022222223f;
+    self->work.ramp.t += 1.0f / 45.0f;
     if (1.0f < self->work.ramp.t) {
         self->Free();
         return;

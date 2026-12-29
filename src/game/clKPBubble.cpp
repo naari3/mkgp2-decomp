@@ -158,7 +158,7 @@ void clKPBubble::Update() {
             it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(3.1415927f * it->t);
             it->ry = MTXDegToRad(90.0f) - atan2f(d.z, d.x);
             it->rx = 3.1415927f * LookupSin(MTXDegToRad(90.0f) * it->t) + MTXDegToRad(90.0f);
-            it->t += 0.008333334f;
+            it->t += 1.0f / 120.0f;
         }
 
         if (it->cooldown > 0) {

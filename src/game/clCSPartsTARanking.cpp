@@ -248,7 +248,7 @@ void clCSPartsTARanking::Show() {
     }
 
     item = new PanelIcon(254.0f, 32.0f, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
-    item->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    item->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     vec.push_back(item);
 
     item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
@@ -307,7 +307,7 @@ void clCSPartsTARanking::Update() {
                         (vec.at(off + k))
                             ->tracks[3]
                             .Set(xs[k] + kTaRankingSlideX[row][0],
-                                 xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
+                                 xs[k] + kTaRankingSlideX[row][1], 1.0f / 15.0f);
                     }
                     break;
                 }
@@ -329,7 +329,7 @@ void clCSPartsTARanking::Update() {
                         (vec.at(off + k))
                             ->tracks[3]
                             .Set(xs[k] + kTaRankingSlideX[row][1],
-                                 xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
+                                 xs[k] + kTaRankingSlideX[row][2], 1.0f / 15.0f);
                     }
                     break;
                 }

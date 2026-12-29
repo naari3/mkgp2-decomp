@@ -66,8 +66,8 @@ void DemoVfx::Update() {
         ScreenParticle *p = &parts[i];
 
         if (p->active) {
-            p->u += 0.0055555557f * LookupSin(p->phase) + 0.0055555557f;
-            p->v -= 0.008333334f * LookupCos(p->phase) + 0.008333334f;
+            p->u += (1.0f / 180.0f) * LookupSin(p->phase) + (1.0f / 180.0f);
+            p->v -= (1.0f / 120.0f) * LookupCos(p->phase) + (1.0f / 120.0f);
             p->alpha = 0.6f - 0.4f * LookupCos(2.0f * p->phase);
             if (p->u > 1.0f) {
                 p->u -= 1.0f;

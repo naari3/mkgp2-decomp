@@ -387,7 +387,7 @@ void clEnemyRunInterface::GroundedMovement() {
         pathBlend=zero;
     }
     float fullBlend=1.0f;
-    pathBlend+=0.008333334f;
+    pathBlend+=1.0f / 120.0f;
     if (fullBlend<pathBlend) pathBlend=fullBlend;
 
     Vec current = {0.0f, 0.0f, 0.0f};

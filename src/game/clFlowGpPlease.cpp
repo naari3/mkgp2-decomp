@@ -134,7 +134,7 @@ int clFlowGpPlease::Poll() {
         active = 1;
         timer = 0;
         nsMenuUtil::clMenuNode *p = new nsMenuUtil::clFilterNode(0, 0, 0, 0, 7);
-        p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
+        p->tracks[0].SetAll(0.0f, 1.0f, 1.0f / 30.0f, 0.0f, 0.0f);
         list.push_back(p);
     }
     if (active == 1 && timer > 31) {

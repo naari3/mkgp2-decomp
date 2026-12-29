@@ -654,7 +654,7 @@ int clGameSingle::Update() {
 
     if (g_currentSceneState != SYNC_RACE_EXIT && g_raceTimerOn == 1 && IsRaceStarted() == 1 &&
         g_raceTimeRemaining > 0.0f) {
-        g_raceTimeRemaining -= 0.016666668f;
+        g_raceTimeRemaining -= 1.0f / 60.0f;
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             if (!g_raceEnded) {

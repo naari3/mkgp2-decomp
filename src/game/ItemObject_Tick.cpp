@@ -289,7 +289,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             w->grow += 0.05f;
         }
     } else {
-        w->grow += 0.045454547f;
+        w->grow += 1.0f / 22.0f;
     }
     if (1.0f < w->grow) {
         w->grow = 1.0f;
@@ -595,7 +595,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             w->child = ItemObject_AllocFromPool(Item_Tick_Null);
             if (w->child != 0) {
                 w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
-                w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
+                w->child->sprite.SetTranslateDxDy(0.0f, -(1.0f / 120.0f));
                 w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
                 w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
                 w->child->sprite.SetMatrixSourceEnabled(1);

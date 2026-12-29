@@ -333,7 +333,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case GARAGA_BEAM:
-            sub->u18.animSpeed += 0.016666668f;
+            sub->u18.animSpeed += 1.0f / 60.0f;
             if (1.0f < sub->u18.animSpeed) {
                 sub->u18.animSpeed = 1.0f;
             }
@@ -347,7 +347,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
             }
-            sub->u18.animSpeed -= 0.016666668f;
+            sub->u18.animSpeed -= 1.0f / 60.0f;
             if (sub->u18.animSpeed < 0.0f) {
                 sub->u18.animSpeed = 0.0f;
                 if (Item_FadeStep(self, 0.05f)) {

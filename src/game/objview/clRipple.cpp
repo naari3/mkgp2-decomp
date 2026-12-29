@@ -188,7 +188,7 @@ inline void MorphNode::Sides(float angles[2]) {
             alpha = 2.0f * blend;
         } else {
             float t = (angles[side] - 90.0f) / 180.0f;
-            blend = 1.0f - 0.20000000298023224f * (1.0f - blend);
+            blend = 1.0f - 0.2f * (1.0f - blend);
             alpha = 1.0f - 1.5f * t;
         }
         blend = Clamp(blend);
@@ -286,7 +286,7 @@ clRipple::~clRipple() {
  * stays near the second copy and fades out while it falls (Sides). */
 void clRipple::Update() {
     if (model) {
-        phase += 0.6666666865348816f;
+        phase += 2.0f / 3.0f;
         if (phase >= 360.0f) {
             phase -= 360.0f;
         }

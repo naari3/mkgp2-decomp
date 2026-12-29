@@ -68,7 +68,7 @@ void clMRPukupuku::Update() {
             s->pos = g_pukupukuArcs[i].p0;
         }
         if (s->timer == 0) {
-            s->t += 0.011111111f;
+            s->t += 1.0f / 90.0f;
             float ox = s->pos.x;
             float oz = s->pos.z;
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,

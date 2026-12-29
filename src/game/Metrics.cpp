@@ -44,7 +44,7 @@ float Profiler_DrawBar(int x, int y, int index) {
     float ratio = 0.0f;
     value = g_metricsTable[index].value;
     if (value > ratio) {
-        ratio = value / 0.016666668f;
+        ratio = value / (1.0f / 60.0f);
     }
     OverlayText(1, x, y + 3, "%16s -> %2.5f", s_metricNames[index], ratio);
     return ratio;
@@ -57,7 +57,7 @@ float MetricsTable_Get(int index) {
     float value = g_metricsTable[index].value;
     float result = 0.0f;
     if (value > result) {
-        result = value / 0.016666668f;
+        result = value / (1.0f / 60.0f);
     }
     return result;
 }

@@ -129,7 +129,7 @@ void clMRAirShip::Update() {
     }
     for (int i = 0; i < AIRSHIPS; i++) {
         AirShipPathState *p = &paths[i];
-        p->time += 0.0033333334140479565f;
+        p->time += 1.0f / 300.0f;
         if (p->time > 1.0f) {
             p->time -= 1.0f;
             p->index++;

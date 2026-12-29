@@ -755,7 +755,7 @@ void KartVisual::Tick(int display) {
     }
     switch (scaleMode) {
     case KARTSCALE_UNSQUASH:
-        scale.y += 0.016666668f;
+        scale.y += 1.0f / 60.0f;
         if (scale.y > 1.0f) {
             scale.y = 1.0f;
             scaleMode = KARTSCALE_NONE;

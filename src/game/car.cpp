@@ -329,7 +329,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
  * ItemStateBlock::TryStartByCategory does. */
 static const float sBoostVisualBlend[8] = {
-    0.625f, 0.5555556f, 0.1f, 0.0325f, 1.25f, 0.5555556f, 0.2f, 0.065f
+    0.625f, 5.0f / 9.0f, 0.1f, 0.0325f, 1.25f, 5.0f / 9.0f, 0.2f, 0.065f
 };
 /* Initial values of the half-extent / centre vectors in
  * RunCollisionSweep__12clCollPlayerFv (kart A, then kart B). They are four
@@ -351,8 +351,8 @@ static const ItemEffectDesc sItemEffectDescs[58] = {
     {0, ITEM_TERESA, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 0.8f, 0.8f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_HANDLE_KIN, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_MEMAI_KIN, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, ITEM_GABYOU, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, ITEM_HARISENBON, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_GABYOU, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 1.0f / 3.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_HARISENBON, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 1.0f / 3.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_TARAI, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_GOLD_TARAI, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_GENKAKU_KINOKO, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 7, 5.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 1, 5.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
@@ -385,7 +385,7 @@ static const ItemEffectDesc sItemEffectDescs[58] = {
     {0, ITEM_GUNYA_GUMMI, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_MAME_BLOCK, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_BIKURI_HAKO, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, ITEM_UNIBO_HIT, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_UNIBO_HIT, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 1.0f / 3.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_HIGE_MISSILE, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_DODEKA_ENPITU, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, ITEM_KAMEN, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
@@ -642,7 +642,7 @@ inline float clCarObject::GetEngineVolume() {
     float drift = engineVolume;
     KartMovement *mv = movement.get();
     if (gate == 1) {
-        if (mv->airborne == 1 && airTime > 0.06666667f) {
+        if (mv->airborne == 1 && airTime > (1.0f / 15.0f)) {
             drift *= 1.1f;
             vol = Saturate<float>(drift * (mv->speedCurve.ProgressRatio()),
                                   0.0f, drift);
@@ -688,7 +688,7 @@ inline void KartMovement::SetWarpVelocity(const Vec3c &v) {
 inline void ItemSecondaryLane::TickTimeout() {
     if (itemId >= 0) {
         unsigned char expired = 0;
-        blend -= 0.016666668f;
+        blend -= 1.0f / 60.0f;
         int id = itemId;
         switch (id) {
         case ITEM_BANANA_TRAIN: {
@@ -1372,9 +1372,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     Vec v_scaled = { 0.0f, 0.0f, 0.0f };
     clRankLog *t;
 
-    v_scaled.x = 0.016666668f * movement->velocity.x;
-    v_scaled.y = 0.016666668f * movement->velocity.y;
-    v_scaled.z = 0.016666668f * movement->velocity.z;
+    v_scaled.x = (1.0f / 60.0f) * movement->velocity.x;
+    v_scaled.y = (1.0f / 60.0f) * movement->velocity.y;
+    v_scaled.z = (1.0f / 60.0f) * movement->velocity.z;
     driver->SetVelocity(&v_scaled);
 
     previous.Set(movement->orientation);
@@ -1446,7 +1446,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     if (drifting == 1) {
         Vec3c forward; /* sp+0x3c */
         unsigned char flag = 0;
-        driftTime += 0.016666668f;
+        driftTime += 1.0f / 60.0f;
         {
             KartMovement *mv2 = movement.get();
             forward.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
@@ -1580,7 +1580,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         }
     }
     if (movement->airborne == 1) {
-        airTime += 0.016666668f;
+        airTime += 1.0f / 60.0f;
         if (airTimeLimit > 0.0f && airTime > airTimeLimit) {
             movement->maxFallSpeed = 80.0f;
         }
@@ -1827,9 +1827,9 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     }
     KartMovement *mv = movement.get();
     if (mv->velocity.Length() > 0.0f) {
-        *ox = 10.0f * (0.016666668f * mv->velocity.x);
-        *oy = 10.0f * (0.016666668f * mv->velocity.y);
-        *oz = 10.0f * (0.016666668f * mv->velocity.z);
+        *ox = 10.0f * ((1.0f / 60.0f) * mv->velocity.x);
+        *oy = 10.0f * ((1.0f / 60.0f) * mv->velocity.y);
+        *oz = 10.0f * ((1.0f / 60.0f) * mv->velocity.z);
     } else {
         KartMovement *rest = movement.get();
         *ox = rest->previous.m[2][0];

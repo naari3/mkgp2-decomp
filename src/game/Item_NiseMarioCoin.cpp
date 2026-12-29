@@ -108,7 +108,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         self->subStep++;
     case ITEM_STEP_RUN:
         Item_BuildLocalTransformFromHandJoint(7.0f, DEG_TO_RAD(150.0f), 0.3f, self, 1);
-        sub->phase += 0.004166667f;
+        sub->phase += 1.0f / 240.0f;
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
         }
@@ -224,7 +224,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
     }
-    w->phase += 0.004166667f;
+    w->phase += 1.0f / 240.0f;
     if (1.0f <= w->phase) {
         w->phase = 0.0f;
     }
@@ -252,7 +252,7 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(0.8f);
     float s = sinf(DEG_TO_RAD(720.0f * sub->phase));
     self->position.y -= (5.0f * s + 5.0f);
-    sub->phase += 0.004166667f;
+    sub->phase += 1.0f / 240.0f;
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }

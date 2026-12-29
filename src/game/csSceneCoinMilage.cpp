@@ -762,7 +762,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     model->SetAlpha(1.0f);
     model->SetScreenScale(0.0f, 1.0f);
     FadeObj *fill = new FilterNode;
-    fill->tracks[0].Set(1.0f, 0.0f, 0.033333335f);
+    fill->tracks[0].Set(1.0f, 0.0f, 1.0f / 30.0f);
     nodes.push_back(fill);
     itemIndex = CoinMilestone_FindIndex(startMilage);
     wnd = new ItemWnd;
@@ -1983,5 +1983,5 @@ void clCSSceneCoinMilage::StateNext() {
  * its 0.0, 1.0 and 1/30. Update expands it, the linker drops this copy. */
 void CoinMilage_FadeIn(FadeTrack *track)
 {
-    track->Set(0.0f, 1.0f, 0.033333335f);
+    track->Set(0.0f, 1.0f, 1.0f / 30.0f);
 }

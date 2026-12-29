@@ -178,7 +178,7 @@ void Effect_Fog_Update(DrawEffect *self) {
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        self->slot.alpha += 0.06666667f;
+        self->slot.alpha += 1.0f / 15.0f;
         if (1.0f <= self->slot.alpha) {
             self->work.timers[0] = 0;
             self->state++;
@@ -187,7 +187,7 @@ void Effect_Fog_Update(DrawEffect *self) {
     case 2:
         self->work.scaled.grow += 0.01f;
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.06666667f;
+            self->slot.alpha -= 1.0f / 15.0f;
             if (self->slot.alpha <= 0.0f) {
                 self->Free();
                 return;

@@ -319,7 +319,7 @@ void FlowDispatcher::DrawDebugOverlay() {
         accumulated += Profiler_DrawBar(2, 14, METRIC_ITEM_EXEC);
         accumulated += Profiler_DrawBar(2, 15, METRIC_ITEM_DRAW);
         accumulated += Profiler_DrawBar(2, 16, METRIC_PLAYER);
-        accumulated += Profiler_DrawBar(2, 17, METRIC_ENEMY) - 5.0f * (0.16666667f * drawTime);
+        accumulated += Profiler_DrawBar(2, 17, METRIC_ENEMY) - 5.0f * ((1.0f / 6.0f) * drawTime);
         OverlayText(1, 2, 20, "all %2.5f", accumulated);
         break;
     }

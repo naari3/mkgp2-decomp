@@ -3591,7 +3591,7 @@ void clCSPartsRogo2::Update() {
     timer++;
     switch (state) {
     case 0:
-        alpha += 0.016666668f;
+        alpha += 1.0f / 60.0f;
         if (1.0f < alpha) {
             alpha = 1.0f;
         }
@@ -3600,7 +3600,7 @@ void clCSPartsRogo2::Update() {
         break;
     case 2:
         if (timer > 180) {
-            alpha -= 0.016666668f;
+            alpha -= 1.0f / 60.0f;
             if (alpha < 0.0f) {
                 alpha = 0.0f;
             }

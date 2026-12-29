@@ -518,10 +518,10 @@ inline unsigned char TransitionFade::Tick() {
     if (delay <= 0.0f && remaining <= 0.0f) {
         return 0;
     } else {
-        delay -= 0.016666668f;
+        delay -= 1.0f / 60.0f;
         if (delay <= 0.0f) {
             delay = 0.0f;
-            remaining -= 0.016666668f;
+            remaining -= 1.0f / 60.0f;
             if (remaining <= 0.0f) {
                 remaining = 0.0f;
             }
@@ -551,7 +551,7 @@ inline unsigned char TransitionIris::Tick() {
 }
 
 inline unsigned char TransitionFlash::Tick() {
-    remaining -= 0.016666668f;
+    remaining -= 1.0f / 60.0f;
     if (remaining <= 0.0f) {
         active = 0;
         remaining = 0.0f;
@@ -574,7 +574,7 @@ inline unsigned char TransitionShake::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
-        remaining -= 0.016666668f;
+        remaining -= 1.0f / 60.0f;
         return 1;
     }
 }
@@ -583,7 +583,7 @@ inline unsigned char TransitionRoulette::Tick() {
     if (remaining <= 0.0f) {
         return 0;
     } else {
-        remaining -= 0.016666668f;
+        remaining -= 1.0f / 60.0f;
         if (remaining > 1.0f) {
             fade += 0.04f;
             if (fade > 1.0f) {
@@ -601,7 +601,7 @@ inline unsigned char TransitionRoulette::Tick() {
         if (speed > 0.04f) {
             speed = 0.04f;
         }
-        elapsed += 0.016666668f;
+        elapsed += 1.0f / 60.0f;
         switch (phase) {
         case 0:
             if (elapsed > 1.0f) {

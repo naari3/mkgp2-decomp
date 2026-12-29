@@ -302,7 +302,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             break;
         case TARAI_DROP:
             item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 0.0f, DEG_TO_RAD(5.0f));
-            state->u1C.gravity += -0.10000000149011612f;
+            state->u1C.gravity += -0.1f;
             break;
         }
         {
@@ -317,7 +317,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, KARTJOINT_HEAD));
             joint.y += state->u18.lift + heights[state->target->GetCharaIndex()];
         }
-        state->u14.groundY += 0.20000000298023224f;
+        state->u14.groundY += 0.2f;
         if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
         {
             Vec b = item->position;
@@ -383,12 +383,12 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         if (state->timers[0] == 0) {
-            if (Item_FadeStep(item, 0.05000000074505806f)) {
+            if (Item_FadeStep(item, 0.05f)) {
                 Item_Finish(item);
                 return;
             }
         }
-        state->u14.groundY += -0.10000000149011612f;
+        state->u14.groundY += -0.1f;
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);

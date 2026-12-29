@@ -286,7 +286,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         self->scale =
             self->work.pulse.size *
             (1.0f - Math_FAbs(sinf(DEG_TO_RAD(180.0f * self->work.pulse.t + 90.0f))));
-        self->work.pulse.t += 0.033333335f;
+        self->work.pulse.t += 1.0f / 30.0f;
         if (1.0f < self->work.pulse.t) {
             self->slot.visible = 0;
             self->finished = 1;
@@ -467,7 +467,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        self->work.piece.pull -= 0.033333335f;
+        self->work.piece.pull -= 1.0f / 30.0f;
         if (self->work.piece.pull < 0.0f) {
             self->work.piece.pull = 0.0f;
         }

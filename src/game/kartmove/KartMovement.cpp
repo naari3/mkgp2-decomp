@@ -228,7 +228,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     else {
         float v = absolute - 0.1f;
         if (quantized < 0.0f) v = -v;
-        turn = 1.1111112f * v;
+        turn = (10.0f / 9.0f) * v;
     }
     yawTurn = -turn;
     steerTurn = yawTurn;
@@ -450,11 +450,11 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float sign = this->velocity.Dot(forward) > 0.0f ? 1.0f : -1.0f;
         float invX = 1.0f/config->wheelRadius;
         float invY = 1.0f/config->driveWheelRadius;
-        wheelSpin += sign*(0.016666668f*(invX*this->velocity.Length()));
+        wheelSpin += sign*((1.0f / 60.0f)*(invX*this->velocity.Length()));
         float rotation = speedScale*(invY*(speedCurve.reverse == 0 ? speedCurve.driveSpeed : -speedCurve.driveSpeed));
         float minimum = invY*this->velocity.Length();
         if (fabsf(rotation) < fabsf(minimum)) rotation = minimum;
-        if (active == 1) driveWheelSpin += 0.016666668f*rotation;
+        if (active == 1) driveWheelSpin += (1.0f / 60.0f)*rotation;
     }
     ApplyYaw();
     hit = 0; frontHit = 0; rearHit = 0;

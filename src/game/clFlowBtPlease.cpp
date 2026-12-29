@@ -251,7 +251,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     noPhoto = 0;
     emblemLabel = 0;
-    tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
+    tracks[3].SetAll(fromX, toX, 1.0f / 15.0f, 0.0f, fromX);
     mark->SetLoop(1);
     mark->layer = 7;
     front->SetPos(0.0f, 0.0f);
@@ -460,7 +460,7 @@ int clFlowBtPlease::WaitSync() {
         phase = clFlowBtPlease::PHASE_FADE_OUT;
         timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
-        fade->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
+        fade->tracks[0].SetAll(0.0f, 1.0f, 1.0f / 30.0f, 0.0f, 0.0f);
         list.push_back(fade);
     }
     if (phase == clFlowBtPlease::PHASE_FADE_OUT) {

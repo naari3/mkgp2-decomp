@@ -362,7 +362,7 @@ int clFlowKart::HandleConfirm() {
     if (result != -1) {
         return result;
     }
-    timeLeft -= 0.016666668f;
+    timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *state = teSingleton<clMenuInput>::GetInstance();
     if (state->held == 1 || timeLeft < 0.0f) {

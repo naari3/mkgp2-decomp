@@ -102,7 +102,7 @@ void clDKBirdB::Update() {
                 }
                 if (markers[i].state == DKBIRD_FLY) {
                     markers[i].frame += 1.0f;
-                    markers[i].t += 0.0055555557f;
+                    markers[i].t += 1.0f / 180.0f;
                     if (markers[i].t < 1.0f) {
                         d.x = markers[i].pos.x;
                         d.y = markers[i].pos.y;

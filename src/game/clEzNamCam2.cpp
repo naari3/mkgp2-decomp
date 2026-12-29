@@ -100,8 +100,8 @@ void NamCamImage::Draw() {
     int y1 = (int)(140.0f + (float)(120 - bottom));
     int u0 = (int)(0.8f * (float)left);
     int u1 = (int)(0.8f * (320.0f - (float)right));
-    int v0 = (int)(1.0666667f * (float)top);
-    int v1 = (int)(1.0666667f * (240.0f - (float)bottom));
+    int v0 = (int)((16.0f / 15.0f) * (float)top);
+    int v1 = (int)((16.0f / 15.0f) * (240.0f - (float)bottom));
     g_namCamQuadPos[0] = x0; g_namCamQuadPos[1] = y0;
     g_namCamQuadPos[2] = x1; g_namCamQuadPos[3] = y0;
     g_namCamQuadPos[4] = x1; g_namCamQuadPos[5] = y1;

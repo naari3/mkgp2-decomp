@@ -268,7 +268,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         }
         return state;
     }
-    timer -= 0.016666668f;
+    timer -= 1.0f / 60.0f;
     mgr->GetDashYaw(zone, &this->yaw);
     yawTarget = this->yaw;
     float angle = yaw;

@@ -362,7 +362,7 @@ int clFlowRoulette::Update() {
     SpriteHandle_RecomputeCull(sprite[0]);
     child->Tick();
     if (stage <= STAGE_PRESSED) {
-        timeLeft -= 0.016666668f;
+        timeLeft -= 1.0f / 60.0f;
         if (timeLeft < 0.0f) {
             timeLeft = -1.0f;
         }

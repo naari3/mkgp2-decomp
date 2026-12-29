@@ -550,7 +550,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         switch (penStep) {
         case PEN_SETUP:
             penX = 0.0f;
-            penY = 1.1333333f;
+            penY = 17.0f / 15.0f;
             penRot = -20.0f;
             penStep = PEN_SWING_IN;
             counter = 0;

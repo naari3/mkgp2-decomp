@@ -544,7 +544,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
             pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
         }
         self->slot.SetScaleUniform(pulse * (self->scale * self->work.pulseFan.size));
-        self->work.pulseFan.t += 0.027777778f;
+        self->work.pulseFan.t += 1.0f / 36.0f;
         if (1.0f < self->work.pulseFan.t) {
             self->state = DRAWEFFECT_STATE_RUN;
             self->step = 0;
@@ -782,7 +782,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                     Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
                     if (i != 0) {
                         float phase = CH->work.ramp.t;
-                        phase += 0.008333334f;
+                        phase += 1.0f / 120.0f;
                         if (1.0f < phase) {
                             phase = 0.0f;
                             CH->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));

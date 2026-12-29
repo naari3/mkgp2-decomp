@@ -275,7 +275,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                         }
                     }
                 }
-                work->u18.f += 0.033333335f;
+                work->u18.f += 1.0f / 30.0f;
                 if (1.0f < work->u18.f) {
                     work->u18.f = 1.0f;
                 }
