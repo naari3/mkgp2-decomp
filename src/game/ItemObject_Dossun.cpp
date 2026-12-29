@@ -1,6 +1,7 @@
 /* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
  * it_n_05_dosn.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -85,11 +86,7 @@ void Item_Tick_Dossun(ItemObject *self) {
     self->Move();
     if (w->buildMtx) {
         float m[4][4];
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_RotateZXY(m, self->rotation);
-        Mtx44_Translate(m, m, self->position);
-        self->sprite.SetMatrix(m);
+        self->Place(m);
     }
     DrawEffect_TickTimers(w->timers);
 }

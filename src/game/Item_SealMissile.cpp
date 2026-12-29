@@ -2,6 +2,7 @@
  * it_e_05_jump_seal.dat) and the cans (it_c_12_cans.dat), which clamp on a
  * kart, and the bounce of a dropped item. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
@@ -350,10 +351,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     if (w->target == 0) {
         float groundY;
         self->FallUnlessTimeout(-0.2f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-            self->position.y += groundY - w->groundY;
-            w->groundY = groundY;
-        }
+        self->FollowGround(groundY, w->groundY);
     } else {
         Vec kartPos;
         w->motion.y += -0.2f;
@@ -647,11 +645,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             }
             break;
         }
-        Matrix4_Identity(m2);
-        Mtx44_Scale_Uniform(self->scale, m2, m2);
-        Matrix4_RotateZXY(m2, self->rotation);
-        Mtx44_Translate(m2, m2, self->position);
-        self->sprite.SetMatrix(m2);
+        self->Place(m2);
         self->sprite.TickAnim();
         if (w->timers[2] == 0) {
             if (w->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {

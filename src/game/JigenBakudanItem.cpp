@@ -2,6 +2,7 @@
  * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
  * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/types/SpriteSlot.h"
@@ -572,10 +573,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
     }
     if (!context->target) {
         if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
-        if (ItemObject_GetGroundTypeAt(item->position, &groundY)) {
-            item->position.y += groundY - context->groundY;
-            context->groundY = groundY;
-        }
+        item->FollowGround(groundY, context->groundY);
     } else {
         context->vel.y += -0.1f;
         item->MoveWithKart(context, &currentTranslation);

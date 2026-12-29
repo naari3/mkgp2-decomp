@@ -16132,3 +16132,11 @@ runs written out more than once. What decided whether a helper fits:
   ticks: its copy lands elsewhere in the frame. That rules out wrappers for
   `Item_ComputeYawRelativeApproach` (33 files tried) and for the height above
   the ground after `ItemObject_GetGroundTypeAt` (25 files tried).
+- `repeated_shapes.py --across` compares files with each other. Items are
+  copies of one another, so what repeats there is usually a lost member of
+  ItemObject (`PlaceScaled`, `PlaceTurned`, `RollOn`, `BeginSlide`). When
+  such a run misses by a few lines, pass the values the caller works out
+  first (pitch, yaw) as parameters.
+- `python3 -I tools/helpers/member_copies.py` lists locals that only copy a
+  member pointer (`CourseBanner *banner = this->banner;`). They are mostly the
+  `this` of a member function that was written out; put the function back.

@@ -2,6 +2,7 @@
  * it_c_07_neba_oil.dat). */
 
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/ItemTimer.h"
 #include "game/SoundIds.h"
@@ -91,11 +92,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     }
     self->Move();
     if (sub->matrixEnabled != 0) {
-        Matrix4_Identity(mtx);
-        Mtx44_Scale_Uniform(self->scale, mtx, mtx);
-        Matrix4_RotateZXY(mtx, self->rotation);
-        Mtx44_Translate(mtx, mtx, self->position);
-        self->sprite.SetMatrix(mtx);
+        self->Place(mtx);
     }
     ItemObject_TickTimers(sub->timers);
 }

@@ -5,6 +5,7 @@
  * users carry the inlines. */
 
 #include "game/MathLib.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 
 /* Draws the item by mtx at the item's scale, and keeps where that is. */
@@ -27,6 +28,25 @@ inline void ItemObject::PlaceTurned(float (*work)[4], float pitch, float yaw)
     Matrix4_PreMultiplyRotY(yaw, work, work);
     Mtx44_Translate(work, work, position);
     sprite.SetMatrix(work);
+}
+
+/* Draws the item at its own place, turn and scale. */
+inline void ItemObject::Place(float (*work)[4])
+{
+    Matrix4_Identity(work);
+    Mtx44_Scale_Uniform(scale, work, work);
+    Matrix4_RotateZXY(work, rotation);
+    Mtx44_Translate(work, work, position);
+    sprite.SetMatrix(work);
+}
+
+/* Moves the item up and down with the ground, whose height was `last`. */
+inline void ItemObject::FollowGround(float &ground, float &last)
+{
+    if (ItemObject_GetGroundTypeAt(position, &ground)) {
+        position.y += ground - last;
+        last = ground;
+    }
 }
 
 #endif /* GAME_ITEMPLACEINLINE_H */

@@ -1,6 +1,7 @@
 /* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
  * it_j_01_waraibukuro.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -296,10 +297,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     if (w->target == 0) {
         float groundY;
         self->FallUnlessTimeout(-0.1f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-            self->position.y += groundY - w->groundY;
-            w->groundY = groundY;
-        }
+        self->FollowGround(groundY, w->groundY);
     } else {
         Vec kartPos;
         w->vel.y += -0.1f;

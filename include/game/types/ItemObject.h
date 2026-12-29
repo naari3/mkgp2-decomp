@@ -164,7 +164,9 @@ struct ItemObject {
     void KnockUp(float keep);
     void AccelForClass(float cap50, float cap);
     void RollOn();
+    void FollowGround(float &ground, float &last);
     /* game/ItemPlaceInline.h */
+    void Place(float (*work)[4]);
     void PlaceScaled(float (*mtx)[4], float (*work)[4]);
     void PlaceTurned(float (*work)[4], float pitch, float yaw);
     /* game/ItemOrbitInline.h */
