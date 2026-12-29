@@ -55,7 +55,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     for (HSD_DObj *d = nodes; d; d = d->next) {
         HSD_DObjSetFlags(d, DOBJ_HIDDEN);
     }
-    for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) {
+    for (HSD_JObj *j = root == 0 ? 0 : root->child; j; j = j->next) {
         ++count;
     }
     if (count == 0) {
@@ -67,7 +67,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
         return;
     }
     int i = 0;
-    j = (root == 0 ? 0 : root->child);
+    j = root == 0 ? 0 : root->child;
     for (; j; j = j->next, ++i) {
         if (i > count) {
             break;

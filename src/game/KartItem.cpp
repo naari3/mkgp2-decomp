@@ -837,8 +837,8 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     ItemUseStats *stats = itemStats;
     stats->used = 0;
     stats->equipped = 0;
-    C_MTXTrans(this->matrix, 0.0f, 0.0f, 0.0f);
-    C_MTXConcat(matrixSource, this->matrix, this->matrix);
+    C_MTXTrans(matrix, 0.0f, 0.0f, 0.0f);
+    C_MTXConcat(matrixSource, matrix, matrix);
     model->DriveAnimMatrix();
     if (this->steering > steering) {
         if ((this->steering -= g_kartSteerStep) < steering) this->steering = steering;
@@ -884,7 +884,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             } else {
                 BlendRoots(driver->GetRootJObj());
             }
-            if ((returnBlend += this->speed) >= 1.0f) {
+            if ((returnBlend += speed) >= 1.0f) {
                 currentState = KARTANIM_HANDLE;
                 animLoop = 1;
             }
@@ -907,7 +907,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 ScopedTimer timer(METRIC_KART_MOTION);
                 animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[turnBank + holdPose]);
                 BlendFromPart(currentState, returnBlend);
-                returnBlend += this->speed;
+                returnBlend += speed;
                 if (returnBlend >= 1.0f) {
                     currentState = KARTANIM_HANDLE;
                     animLoop = 1;

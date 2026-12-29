@@ -277,10 +277,10 @@ void MapEffectFA::Draw() {
     if (state == STATE_IDLE) {
         return;
     }
-    g_mapEffectFASharedModel->SetJObjPositionVec(&this->position);
+    g_mapEffectFASharedModel->SetJObjPositionVec(&position);
     g_mapEffectFASharedModel->SetJObjRotationY(yaw);
     g_mapEffectFASharedModel->SetJObjScaleXYZ(radius, radius, radius);
-    g_mapEffectFASharedModel->SetColorAlphaOnly(this->alpha);
+    g_mapEffectFASharedModel->SetColorAlphaOnly(alpha);
     g_mapEffectFASharedModel->SetAnimFrame(phase);
     g_mapEffectFASharedModel->Exec();
     g_mapEffectFASharedModel->RenderJObjTree(7);
@@ -290,7 +290,7 @@ void MapEffectFA::Draw() {
     for (int i = 0; i < 6; i++) {
         MapEffectPart *p = &parts[i];
         if (p->joint && !(p->opacity <= 0.0f)) {
-            float alphaFactor = this->alpha;
+            float alphaFactor = alpha;
             float partAlpha = 255.0f * p->opacity;
             unsigned char alpha = partAlpha * alphaFactor;
             float scale = radius * p->scale;

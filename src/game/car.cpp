@@ -771,7 +771,7 @@ inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
 inline float clCarObject::CalcMaxSpeedWithBonus() {
     KartMovement *mv = movement.get();
     float max = 3.6f * mv->speedCurve.ClampedTopSpeed();
-    max *= (1.0f + mv->coinBonus);
+    max *= 1.0f + mv->coinBonus;
     return max;
 }
 
@@ -1985,8 +1985,6 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         mv = movement.get();
         Car_ScaleSpeed(mv, 0.0f);
         return 1;
-    default:
-        break;
     }
     switch (effectTable->Apply(id, itemObj, -1)) {
     case ITEMAPPLY_NO_HIT:

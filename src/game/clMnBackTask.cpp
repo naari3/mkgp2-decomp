@@ -781,10 +781,10 @@ void clMnTimeSprTask::Update() {
     if (timer > 0) {
         ctrl.resId = RES_SEL_TIMER_RING;
         ctrl.Show(x, y);
-        ctrl.DrawOnce(this->layer);
+        ctrl.DrawOnce(layer);
         int frac = timer % 60;
         if (frac % 4 == 0) {
-            clMnTaskInterface *t = this->list->Find(frac / 4);
+            clMnTaskInterface *t = list->Find(frac / 4);
             if (t) {
                 clMnTimeLightsSpr *dot = dynamic_cast<clMnTimeLightsSpr *>(t);
                 dot->active = TIMELIGHT_POP;
@@ -808,9 +808,9 @@ void clMnTimeSprTask::Update() {
         }
     }
     if (finishState >= 2) {
-        this->list->KillAll();
+        list->KillAll();
     }
-    this->list->Update();
+    list->Update();
 }
 
 void clMnTimeSprTask::Draw() { list->Draw(); }

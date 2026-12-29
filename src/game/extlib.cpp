@@ -390,7 +390,7 @@ int GXChannel::PushTransform(Mtx mtx) {
         }
     }
 
-    GXChannel_PushChannelColors((HSD_TECnst *)this->dobj->mobj->texp);
+    GXChannel_PushChannelColors((HSD_TECnst *)dobj->mobj->texp);
 
     for (HSD_DObj *dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         for (HSD_PObj *pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {

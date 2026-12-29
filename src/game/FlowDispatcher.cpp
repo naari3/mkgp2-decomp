@@ -363,8 +363,8 @@ void FlowDispatcher::TransitionTo(int index) {
         }
         DebugPrintf("--- construct before ---\n");
         int size = HeapStats_DumpForTag(g_emptyLabel, 0);
-        DebugPrintf(this->entries[currentIndex].name);
-        current = this->entries[currentIndex].create();
+        DebugPrintf(entries[currentIndex].name);
+        current = entries[currentIndex].create();
         DebugPrintf("--- construct after ---\n");
         HeapStats_DumpForTag(g_emptyLabel, size);
     }

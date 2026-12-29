@@ -545,7 +545,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
+    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL;
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {

@@ -558,7 +558,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     if (!keep && !IsOnScreen()) {
         return 0;
     }
-    int id = this->resId;
+    int id = resId;
     int resId = id;
     int baseId = id;
     if (mode == RESCTRL_TEV_COLOR) {

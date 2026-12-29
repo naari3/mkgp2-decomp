@@ -235,7 +235,7 @@ void clEnemyRunInterface::GroundedMovement() {
     switch (avoidanceMode) {
     case RIVAL_SHIFT_TOWARD: case RIVAL_SHIFT_AWAY: case RIVAL_PATH_TOWARD: case RIVAL_PATH_AWAY:
         if (avoidanceTimer <= 0) {
-            if (selectedPath != -1) this->path->RequestPath(previousSelectedPath);
+            if (selectedPath != -1) path->RequestPath(previousSelectedPath);
             avoidanceOffset = 0.0f;
             selectedPath = -1;
             previousSelectedPath = -1;
@@ -285,7 +285,7 @@ void clEnemyRunInterface::GroundedMovement() {
                 float leftDistance = 0.0f;
                 int left = -1, right = -1;
                 float rightDistance = leftDistance;
-                PathFollower *follower = this->path.get();
+                PathFollower *follower = path.get();
                 clLineManager *course = teSingleton<clLineManager>::GetInstance();
                 Waypoint *path = course->GetPath(follower->GetPath());
                 int count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
@@ -364,30 +364,30 @@ void clEnemyRunInterface::GroundedMovement() {
     PathCursor *path = this->path->GetCursor();
     Waypoint *ahead = path->GetWaypointPtr(path->AdvanceIndex(2));
     float yaw = this->yaw;
-    float bend = atan2f(ahead->x - this->position.x, ahead->z - this->position.z) - yaw;
+    float bend = atan2f(ahead->x - position.x, ahead->z - position.z) - yaw;
     groundedAngle(bend);
     float angle = fabsf(MTXRadToDeg(bend));
     if (45.0f <= angle) angle = 45.0f;
     float target = groundedTargetSpeed(angle, maximumSpeed, minimumSpeed);
-    float delta = target - this->speed;
+    float delta = target - speed;
     float limit = g_enemySpeedDeltaLimit;
     if (limit <= delta)
         delta = limit;
     else if (delta <= -limit)
         delta = -limit;
     delta /= 38.0f;
-    this->speed += delta;
-    if (maximumSpeed <= this->speed)
-        this->speed = maximumSpeed;
-    else if (this->speed <= minimumSpeed)
-        this->speed = minimumSpeed;
+    speed += delta;
+    if (maximumSpeed <= speed)
+        speed = maximumSpeed;
+    else if (speed <= minimumSpeed)
+        speed = minimumSpeed;
 
     int selected = this->path->GetPath();
     if (selectedPath != -1) selected = selectedPath;
-    if (this->currentPath != selected) {
+    if (currentPath != selected) {
         float zero = 0.0f;
-        this->previousPath = this->currentPath;
-        this->currentPath = selected;
+        previousPath = currentPath;
+        currentPath = selected;
         pathBlend = zero;
     }
     float fullBlend = 1.0f;
@@ -406,7 +406,7 @@ void clEnemyRunInterface::GroundedMovement() {
         int index = this->path->GetWaypointIndex() % count;
         Vec3_Set(&current,p[index].x,p[index].y,p[index].z);
         int previousPath = this->previousPath;
-        if (previousPath != -1 && 1.0f != pathBlend) {
+        if (previousPath != -1 && pathBlend != 1.0f) {
             p = teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
             count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
             index = this->path->GetWaypointIndex() % count;
@@ -429,7 +429,7 @@ void clEnemyRunInterface::GroundedMovement() {
         int index = (this->path->GetWaypointIndex() + 1) % count;
         Vec3_Set(&next,p[index].x,p[index].y,p[index].z);
         int previousPath = this->previousPath;
-        if (previousPath != -1 && 1.0f != pathBlend) {
+        if (previousPath != -1 && pathBlend != 1.0f) {
             p = teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
             count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
             index = this->path->GetWaypointIndex() % count;
@@ -442,11 +442,11 @@ void clEnemyRunInterface::GroundedMovement() {
     }
     float pathYaw = Vec3_HorizontalYawTo(&current, &next);
     Vec localPosition;
-    Vec3_Set(&localPosition,this->position.x,this->position.y,this->position.z);
+    Vec3_Set(&localPosition,position.x,position.y,position.z);
     Vec3_Subtract_DestFirst(&localPosition,&localPosition,&current);
     Vec2_RotateY(&localPosition,&localPosition,-pathYaw);
     Vec offset;
-    if (0.0f == avoidanceOffset) {
+    if (avoidanceOffset == 0.0f) {
         if (0.0f < localPosition.x)
             Vec3_Set(&offset, lateralWander, 0.0f, 0.0f);
         else Vec3_Set(&offset,-lateralWander,0.0f,0.0f);
@@ -467,7 +467,7 @@ void clEnemyRunInterface::GroundedMovement() {
     Vec2_RotateY(&offset,&offset,pathYaw);
     Vec3_Add_DestFirst(&current,&current,&offset);
     Vec toward = {0.0f, 0.0f, 0.0f};
-    set_vector(toward, current.x-this->position.x, current.y-this->position.y, current.z-this->position.z);
+    set_vector(toward, current.x-position.x, current.y-position.y, current.z-position.z);
     float forward = toward.z;
     float heading = groundedAngleOf(atan2f(toward.x, forward) - this->yaw);
     float squared = toward.x * toward.x;
@@ -494,9 +494,9 @@ void clEnemyRunInterface::GroundedMovement() {
         point.z = p->z;
         float angle = -Vec3_HorizontalYawTo(&previous, &point);
         Vec passed;
-        passed.x = this->position.x - current.x;
-        passed.y = this->position.y - current.y;
-        passed.z = this->position.z - current.z;
+        passed.x = position.x - current.x;
+        passed.y = position.y - current.y;
+        passed.z = position.z - current.z;
         Vec2_RotateY(&passed,&passed,angle);
         if (0.0f < passed.z) {
             this->path->AdvanceWaypoint();
@@ -512,7 +512,7 @@ void clEnemyRunInterface::GroundedMovement() {
     steering += yawBias;
     float normalized = steering;
     groundedAngle(normalized);
-    float converted = this->speed / 60.0f / 60.0f / 60.0f;
+    float converted = speed / 60.0f / 60.0f / 60.0f;
     float speedFactor = 0.07f * converted;
     if (1.0f < speedFactor) speedFactor = 1.0f;
     float distanceFactor = 100.0f / distance;
@@ -555,7 +555,7 @@ void clEnemyRunInterface::GroundedMovement() {
     if (angularVelocity < 0.0f) slip = -slip;
     float step = 0.8f;
     if (avoiding) step = 1.4f;
-    if (0.0f != yawBias) step = 1.4f;
+    if (yawBias != 0.0f) step = 1.4f;
     if (collisionTimer > 0) step = 1.4f;
     if (slip < roll) roll -= step;
     if (roll < slip) roll += step;
@@ -1099,14 +1099,14 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     if (ItemEffectFlags(collidedKart->itemBus).Has(ITEMFX_REIKONKA)
         || ItemEffectFlags(effects).Has(ITEMFX_REIKONKA)) return 0;
     Vec3c movement;
-    reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
+    reaction->SpawnHitEffect(previous.x, previous.y, previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
         direction.Scale(-1.6f);
         this->collision.Add(direction);
     }
-    ApplyHitMovement(movement, this->position, this->previous, 1.0f);
+    ApplyHitMovement(movement, position, previous, 1.0f);
     if (penetration >= 3.0f) {
-        float yaw = RelativeHitYaw(atan2f(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
+        float yaw = RelativeHitYaw(atan2f(previous.x - centerX, previous.z - centerZ), matrixYaw);
         if (yaw > 180.0f && yaw < 360.0f) render->ReactHitR();
         else if (yaw > 0.0f && yaw < 180.0f) render->ReactHitL();
         else render->ReactRear();

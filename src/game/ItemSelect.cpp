@@ -304,11 +304,11 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             spinning = 0;
         }
         if (--timer == 0) {
-            this->slot = lastSlot;
+            slot = lastSlot;
             if (usesLeft == ITEMSELECT_USES_PENDING) {
-                usesLeft = UsesOf(slots[this->slot].itemId);
+                usesLeft = UsesOf(slots[slot].itemId);
             }
-            if (kart->EquipItem(slots[this->slot].itemId) == 1) {
+            if (kart->EquipItem(slots[slot].itemId) == 1) {
                 cooldown = 0;
                 if (isPlayer == 1) {
                     ClearLights();
@@ -323,7 +323,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             if (hud) {
                 hud->OnItemDecided();
-                hud->SetItem(MultiItemIcon(slots[this->slot].itemId, usesLeft), 0);
+                hud->SetItem(MultiItemIcon(slots[slot].itemId, usesLeft), 0);
             }
             if (isPlayer && this->active) {
                 SoundMgr_Stop(SE_ROULETTE_SPIN);
@@ -339,11 +339,11 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
         }
     } else {
         result = -1;
-        if (car->IsJumping() != 1 && this->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
-            if (UseItem(car, this->slot, value) == 1) {
+        if (car->IsJumping() != 1 && slot >= 0 && Input_IsItemButtonPressed(buttons)) {
+            if (UseItem(car, slot, value) == 1) {
                 usesLeft--;
                 if (usesLeft <= 0) {
-                    this->slot = -1;
+                    slot = -1;
                     if (hud) {
                         hud->SetItem(-1, 0);
                     }

@@ -206,7 +206,7 @@ void clCSPartsGetTitle::Update() {
         {
             float a = timer / 15.0f;
             anims[1]->sprite->alpha = a;
-            texts[0]->color = (0xFFFFFF00 | (unsigned char)((int)(255.0f * a)));
+            texts[0]->color = 0xFFFFFF00 | (unsigned char)((int)(255.0f * a));
         }
         if (timer >= 15.0f) {
             anims[2]->Reload(0x1dd);

@@ -1353,9 +1353,9 @@ int clCGameKP::Update() {
             visual->SetSecondaryItemVisual(ITEM_FIRE_BALL_M, 1);
             audio->PlayVoice(CHARAVOICE_TROUBLE);
             playerKart->AnimFireballHit();
-            this->hitT = 0.0f;
+            hitT = 0.0f;
         }
-        if (this->hitT >= 0.0f) {
+        if (hitT >= 0.0f) {
             float hitT = this->hitT;
             hitT += 1.0f;
             this->hitT = hitT;

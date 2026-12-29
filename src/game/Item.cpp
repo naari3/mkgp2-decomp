@@ -1131,8 +1131,6 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
                     break;
                 case ITEMCOLL_DEFLECTED:
                     break;
-                default:
-                    break;
                 }
             }
         }
@@ -1162,8 +1160,6 @@ void ItemObject::PropagateHitToAllDrivers(KartDriver *excluded)
                 }
                 break;
             case ITEMCOLL_DEFLECTED:
-                break;
-            default:
                 break;
             }
         }

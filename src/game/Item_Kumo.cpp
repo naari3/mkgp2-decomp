@@ -299,7 +299,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += (gy - sub->u14.grow);
+        self->position.y += gy - sub->u14.grow;
         sub->u14.grow = gy;
     }
     self->EaseScale(3.0f);

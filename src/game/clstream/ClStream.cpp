@@ -28,8 +28,8 @@ typedef struct ClStream ClStream;
 struct ClStream {
     /* 0x000 */ unsigned char state; /* ClStreamState */
     /* 0x001 */ unsigned char pad_001[0x3];
-    /* 0x004 */ struct ClStream *pair;  /* on a stereo left slot: the right slot */
-    /* 0x008 */ struct ClStream *pair2; /* on a stereo right slot: the left slot */
+    /* 0x004 */ ClStream *pair;  /* on a stereo left slot: the right slot */
+    /* 0x008 */ ClStream *pair2; /* on a stereo right slot: the left slot */
     /* 0x00C */ unsigned int handle;
     /* 0x010 */ unsigned int flags; /* 0x1 resend the rate, 0x2 resend the volume, 0x4 resend
                                      * the pan (0x1 and 0x4 are never set); 0x38 fade-out step
@@ -41,7 +41,7 @@ struct ClStream {
     /* 0x016 */ unsigned char pan;
     /* 0x017 */ unsigned char bus;
     /* 0x018 */ DVDFileInfo file;
-    /* 0x054 */ struct StreamInfo *info;
+    /* 0x054 */ StreamInfo *info;
     /* 0x058 */ unsigned int size;
     /* 0x05C */ unsigned char *base;
     /* 0x060 */ unsigned char head;

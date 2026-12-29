@@ -908,8 +908,6 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
             break;
         case ITEMCAT_CANNON:
             break;
-        default:
-            break;
         }
         ctrl->SetItemTarget(target);
     }
@@ -1168,7 +1166,6 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
                 case ITEMCAT_PIE:
                 case ITEMCAT_DROP: break;
                 case ITEMCAT_CANNON: break;
-                default: break;
                 }
                 ctrl->SetItemTarget(target);
                 AIItemSlot_SetItemTarget(kart, target->raceSlot);

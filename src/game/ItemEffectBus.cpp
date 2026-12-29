@@ -32,7 +32,7 @@ void ItemEffectBus::SnapshotAndClearSpawnFlags() {
  * once struckFrames has run out. */
 void ItemEffectBus::TickStruckFrames() {
     const ItemEffectMask kStruck = ITEMFX_ITEM_STRUCK;
-    ItemEffectMask clear = (ITEMFX_THUNDER_SHOCK | ITEMFX_HIT_BLOCKED);
+    ItemEffectMask clear = ITEMFX_THUNDER_SHOCK | ITEMFX_HIT_BLOCKED;
 
     if (struckFrames > 0) {
         struckFrames--;
@@ -114,7 +114,7 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
         mask |= ITEMFX_SHIELD | ITEMFX_INVINCIBLE | 0x0000010000000000ULL;
         break;
     case ITEM_REIKONKA:
-        mask = (ITEMFX_REIKONKA | ITEMFX_INVISIBLE);
+        mask = ITEMFX_REIKONKA | ITEMFX_INVISIBLE;
         break;
     case ITEM_TOUMEI_KINOKO:
         mask = ITEMFX_INVISIBLE;
@@ -131,7 +131,7 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
     case ITEM_FAIRY:
     case ITEM_EIYO_DRINK:
     case ITEM_MAME_DRINK:
-        mask |= (ITEMFX_SHIELD | ITEMFX_REFRESH);
+        mask |= ITEMFX_SHIELD | ITEMFX_REFRESH;
         break;
     case ITEM_SUPER_STAR:
         mask |= kSuperStar;
@@ -285,7 +285,7 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
      * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x11C:
-        add = (ITEMFX_DENGEKI_STICK | ITEMFX_ITEM_HIT);
+        add = ITEMFX_DENGEKI_STICK | ITEMFX_ITEM_HIT;
         break;
     case ITEM_HAMMER_L:
     case ITEM_HAMMER_M:
@@ -530,16 +530,16 @@ void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
  * boss garaga, item hit). Flags 0x2, 0x4, 0x8 and 0x40 have empty masks;
  * car.cpp passes 0x40. */
 void ItemEffectBus::ClearByTable8(unsigned int flags) {
-    const ItemEffectMask kHandling = (ITEMFX_TERESA | ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE
-                                       | ITEMFX_DENGEKI_STICK | ITEMFX_OIL);
+    const ItemEffectMask kHandling = ITEMFX_TERESA | ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE
+                                       | ITEMFX_DENGEKI_STICK | ITEMFX_OIL;
     const ItemEffectMask kFlag02 = 0x0ULL;
     const ItemEffectMask kFlag04 = 0x0ULL;
     const ItemEffectMask kFlag08 = 0x0ULL;
-    const ItemEffectMask kBomb = (ITEMFX_DENGEKI_STICK | ITEMFX_FIRE | ITEMFX_BOSS_GARAGA | ITEMFX_ITEM_HIT);
-    const ItemEffectMask kBuff = (ITEMFX_SHIELD | ITEMFX_REIKONKA | ITEMFX_HANSYA_SHIELD | ITEMFX_HEAVY_KINOKO
-                                   | ITEMFX_INVINCIBLE | ITEMFX_INVISIBLE | 0x0000010000000000ULL);
+    const ItemEffectMask kBomb = ITEMFX_DENGEKI_STICK | ITEMFX_FIRE | ITEMFX_BOSS_GARAGA | ITEMFX_ITEM_HIT;
+    const ItemEffectMask kBuff = ITEMFX_SHIELD | ITEMFX_REIKONKA | ITEMFX_HANSYA_SHIELD | ITEMFX_HEAVY_KINOKO
+                                   | ITEMFX_INVINCIBLE | ITEMFX_INVISIBLE | 0x0000010000000000ULL;
     const ItemEffectMask kFlag40 = 0x0ULL;
-    const ItemEffectMask kWeather = (ITEMFX_AMA_GUMO | ITEMFX_RAI_UN | ITEMFX_YUKI_GUMO | ITEMFX_ONCHI_HIT);
+    const ItemEffectMask kWeather = ITEMFX_AMA_GUMO | ITEMFX_RAI_UN | ITEMFX_YUKI_GUMO | ITEMFX_ONCHI_HIT;
     ItemEffectMask clear = 0;
 
     if (flags & 0x1) {

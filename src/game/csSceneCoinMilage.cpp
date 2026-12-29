@@ -1271,7 +1271,7 @@ void ItemWnd::Update() {
         case CLOSE_SHRINK: {
             float f = 1.0f - timer / 20.0f;
             float a = 144.0f * (f * f);
-            fade.SetColor((unsigned char)(int)a);
+            fade.SetColor((unsigned char)a);
             spr[0]->alpha = f;
             float c = 1.0f - cosf(MTXDegToRad((90.0f * f)));
             c *= c;

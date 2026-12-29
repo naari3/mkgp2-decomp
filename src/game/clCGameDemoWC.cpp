@@ -86,7 +86,7 @@ int clCGameDemoWC::Update() {
         }
         event++;
     }
-    this->driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
+    driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
     visual->Tick(GetDisplayBufferIndex());
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);

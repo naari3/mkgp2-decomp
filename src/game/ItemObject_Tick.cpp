@@ -348,7 +348,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     self->scale =
         g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
-        self->scale *= (1.0f + sinf(DEG_TO_RAD(180.0f) * w->grow));
+        self->scale *= 1.0f + sinf(DEG_TO_RAD(180.0f) * w->grow);
     }
     Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
               sinf(DEG_TO_RAD(180.0f) * w->grow));
@@ -1462,9 +1462,9 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
                 const ScaleCurve *key = c;
                 float f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
-                sp->x *= (f * (key->x[i + 1] - key->x[i]) + key->x[i]);
-                sp->y *= (f * (key->y[i + 1] - key->y[i]) + key->y[i]);
-                sp->z *= (f * (key->z[i + 1] - key->z[i]) + key->z[i]);
+                sp->x *= f * (key->x[i + 1] - key->x[i]) + key->x[i];
+                sp->y *= f * (key->y[i + 1] - key->y[i]) + key->y[i];
+                sp->z *= f * (key->z[i + 1] - key->z[i]) + key->z[i];
             }
         }
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);

@@ -160,7 +160,7 @@ void clMessageTask::Draw() {
 
 inline void clMessageTask::SetAlpha(float t) {
     sprite->alpha = t;
-    unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
+    unsigned int c = 0xFFFFFF00 | (unsigned char)((int)(255.0f * t));
     message.SetColor(c);
 }
 

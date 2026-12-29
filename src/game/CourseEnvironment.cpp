@@ -690,21 +690,21 @@ int CourseEnvironment::Load(int course) {
     archive = new clRom(GetCollisionBinFilename());
     lightsOwner = SceneLights_RegisterArchive(archive, SCENELIGHT_LOCAL);
     if (g_cupId == CUP_PC) {
-        this->objects = GetCourseObjectTable();
+        objects = GetCourseObjectTable();
     } else if (g_cupId == CUP_RB) {
-        this->objects = GetCourseObjectTable();
+        objects = GetCourseObjectTable();
     } else if (g_gameMode != GAMEMODE_VS) {
-        this->objects = GetCourseObjectTable();
+        objects = GetCourseObjectTable();
     } else {
-        this->objects = g_courseObjects_vs;
+        objects = g_courseObjects_vs;
     }
-    if (this->objects) {
-        for (int i = 0; this->objects[i].filename; ++i) {
+    if (objects) {
+        for (int i = 0; objects[i].filename; ++i) {
             ProcessSystemTick(0);
-            this->objects[i].model = new clNormal3D(this->objects[i].filename, 0);
-            this->objects[i].joint = models[0]->ResolveJointByName(this->objects[i].jointName);
-            if (this->objects[i].model && g_gameMode != GAMEMODE_VS) {
-                this->objects[i].model->SetAnimLoop();
+            objects[i].model = new clNormal3D(objects[i].filename, 0);
+            objects[i].joint = models[0]->ResolveJointByName(objects[i].jointName);
+            if (objects[i].model && g_gameMode != GAMEMODE_VS) {
+                objects[i].model->SetAnimLoop();
             }
         }
     }
@@ -935,10 +935,10 @@ void CourseEnvironment::UpdateAndCullZones() {
     GetCourseScene3D()->GetEyePosition(&eye);
     for (int i = 0; i < COURSE_MODELS; ++i) if (models[i]) models[i]->DriveAnimMatrix();
     if (secondaryModel) secondaryModel->DriveAnimMatrix();
-    if (g_gameMode != GAMEMODE_VS && this->objects) {
-        for (int j = 0; this->objects[j].filename; ++j) {
-            if (this->objects[j].model) {
-                this->objects[j].model->Exec();
+    if (g_gameMode != GAMEMODE_VS && objects) {
+        for (int j = 0; objects[j].filename; ++j) {
+            if (objects[j].model) {
+                objects[j].model->Exec();
             }
         }
     }

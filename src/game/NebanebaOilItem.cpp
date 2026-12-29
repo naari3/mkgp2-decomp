@@ -417,7 +417,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-            self->position.y += (groundY - sub->u14.groundY);
+            self->position.y += groundY - sub->u14.groundY;
             sub->u14.groundY = groundY;
         }
     } else {

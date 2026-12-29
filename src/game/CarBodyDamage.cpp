@@ -396,7 +396,7 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     if (active != 0) {
         return 0;
     }
-    active = this->slip.get();
+    active = slip.get();
     nsCarBodyDamage::clSlipDamage *slip = this->slip.get();
     slip->Init();
     slip->vel = *velocity;

@@ -76,7 +76,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += (gy - sub->u14.groundY);
+        self->position.y += gy - sub->u14.groundY;
         sub->u14.groundY = gy;
     }
     Angle_TurnBy(self->rotation.y, 20.0f);

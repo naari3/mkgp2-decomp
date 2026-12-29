@@ -81,7 +81,6 @@ extern "C" void Item_Tick_Pie(ItemObject *item) {
             break;
         case ITEM_REACT_LANDED: Item_Pie_FallRecovery(item, context); break;
         case ITEM_REACT_FELL: Item_Pie_FallRecovery(item, context); break;
-        default: break;
         }
         break;
     case ITEM_STATE_DONE:

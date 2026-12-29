@@ -768,7 +768,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
                     effect->work.driftRing.yaw = angles[i];
                     effect->work.driftRing.strength = strength;
                     effect->work.driftRing.size = color.value[order.value[i]];
-                    effect->work.flags[0] = i >= 2 ? 1 : 0;
+                    effect->work.flags[0] = i >= 2;
                 }
             } }
             }
@@ -2349,7 +2349,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
     scale = 1.3f * self->work.driver->GetFxSizeFactor();
     scale = self->work.charge.scale * scale;
-    scale = scale * factor;
+    scale *= factor;
     self->scale = scale;
     if (self->variant != 0) {
         float f = Vec3_Magnitude(&owner->travel) / 100.0f;
@@ -4241,7 +4241,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     self->work.offset.y += 1.0f;
     KartDriver_ReadMatrix(root, self->work.driver);
     Mtx44_GetTranslation_ColMajor(&trans, root);
-    if (0.0f == self->work.starTrail.reach) {
+    if (self->work.starTrail.reach == 0.0f) {
         Vec3_Copy(&follow, &trans);
     } else {
         Vec3_Subtract_DestFirst(&diff, &self->work.origin, &trans);

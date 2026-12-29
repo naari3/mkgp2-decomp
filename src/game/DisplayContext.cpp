@@ -100,7 +100,7 @@ void DisplayContext::Flush()
     Mtx44 projection;
     OSFontHeader *font;
 
-    if (this->count > 0) {
+    if (count > 0) {
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
          * GX enum header there would bring the SDK's libc into every unit
          * that includes it, and some of them build with MSL's. */

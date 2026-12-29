@@ -279,8 +279,7 @@ inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
             int j;
             const int *p = g_itemGridFallbackIds;
             for (j = 0; j < 3; ++p, ++j) {
-                int candidate;
-                candidate = *p;
+                int candidate = *p;
                 found = 0;
                 for (int k = 0; k < 3; ++k) {
                     if (candidate == ids[k]) {

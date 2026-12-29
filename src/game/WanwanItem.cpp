@@ -63,7 +63,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     Fall(self);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-        self->position.y += (groundY - work->u14.groundY);
+        self->position.y += groundY - work->u14.groundY;
         work->u14.groundY = groundY;
     }
     switch (self->mode) {

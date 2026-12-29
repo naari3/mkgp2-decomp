@@ -340,8 +340,7 @@ inline void DigitPanel::BeginHide() {
 inline void clRecDisp::ShowHudSprites(int variant) {
     for (int renderIndex = 0; renderIndex < 4; renderIndex++) {
         float x;
-        float y;
-        y = g_raceDigitPositions[variant][renderIndex].y;
+        float y = g_raceDigitPositions[variant][renderIndex].y;
         x = g_raceDigitPositions[variant][renderIndex].x - offset;
         SpriteHandle_SetScale(sprites[renderIndex], scale, scale);
         SpriteHandle_SetActiveFlag(sprites[renderIndex], 1);

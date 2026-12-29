@@ -302,7 +302,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         scale.y = sub->tornado.children[j]->scale;
         scale.x = scale.z = scale.y * sub->tornado.widthScale;
         if (j != 0) {
-            scale.y *= (0.8f * phase + 0.2f);
+            scale.y *= 0.8f * phase + 0.2f;
         }
         sub->tornado.children[j]->sprite.SetScaleXYZ(scale.x, scale.y, scale.z);
         sub->tornado.children[j]->sprite.alpha = self->sprite.alpha;
@@ -339,7 +339,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             self->subStep++;
             /* fall through */
         case TORNADO_DROP:
-            self->velocity.y += (-0.6f);
+            self->velocity.y += -0.6f;
             break;
         case TORNADO_ON_GROUND:
             self->EaseScale(1.0f);

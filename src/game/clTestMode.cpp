@@ -1175,7 +1175,7 @@ struct RenewCount {
 static int CardRW_CheckError()
 {
     int error = CARDRW_OK;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (card->IsRetryExhausted() == 1)
         error = CARDRW_ERR_LINK;
     else if (card->IsWriteError() == 1)
@@ -1223,7 +1223,7 @@ inline int clTestMode::BeginCardDataTransfer(int st) {
     tick = g_cardTransferSteps[step].tick;
     error = st;
     failed = 0;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (card->IsRetryExhausted() == 1) {
         st = CARDRW_ERR_LINK;
     } else if (card->IsWriteError() == 1) {
@@ -1349,7 +1349,7 @@ extern "C" void Sci2Card_StartFullCardFace(void)
     Sci2Card_PrintCardFace_StartFlow(3, 1, 0);
 }
 
-extern "C" struct clJobRunner *OpenFullServiceMenu(void)
+extern "C" clJobRunner *OpenFullServiceMenu(void)
 {
     ServiceMenuOpen_Set(1);
     SetSyncTarget(SYNC_SERVICE_MENU);
@@ -1869,7 +1869,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
         }
         this->steer = g_jvsOperatorBits[4];
         this->accel = g_jvsOperatorBits[5];
-        this->brake = g_jvsOperatorBits[6];
+        brake = g_jvsOperatorBits[6];
     }
     if (phase == TESTPHASE_INPUT) {
         if (ready == 0) {
@@ -1910,7 +1910,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
         if (text != 0) {
             int ds = g_jvsOperatorBits[4] - this->steer;
             int da = g_jvsOperatorBits[5] - this->accel;
-            int db = g_jvsOperatorBits[6] - this->brake;
+            int db = g_jvsOperatorBits[6] - brake;
             if (da < 0) {
                 da = 0;
             }
@@ -2556,7 +2556,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             this->blink = blink;
             DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
         } else if (g_printFontSent == 0) {
-            if (this->blink <= BLINK_SHOWN)
+            if (blink <= BLINK_SHOWN)
                 DrawText(text, 154, 216, 7, 1.0f, "CARD INITIALIZE WAIT");
         } else {
             TestPage_DrawItems(this, g_cardRwTopItems, cursor + 1);
@@ -2892,7 +2892,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
                     error = CARDRW_OK;
                     g_playerData.Reset(1);
                     int st = CARDRW_OK;
-                    struct Sci2Card *card = Sci2Card_Singleton_Get();
+                    Sci2Card *card = Sci2Card_Singleton_Get();
                     if (card->IsRetryExhausted() == 1) {
                         st = CARDRW_ERR_LINK;
                     } else if (card->IsWriteError() == 1) {
@@ -3356,7 +3356,7 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
             Sci2Card_Singleton_Get()->SendCmdInit(1);
             ++step;
         } else if (step == HWINIT_WAIT) {
-            struct Sci2Card *card = Sci2Card_Singleton_Get();
+            Sci2Card *card = Sci2Card_Singleton_Get();
             if (card->IsIdleOrExhausted() == 1) {
                 if (card->IsReplyOk())
                     ++step;

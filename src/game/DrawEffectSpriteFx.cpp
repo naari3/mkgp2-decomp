@@ -1209,7 +1209,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         return;
     }
     if (self->work.timers[1] == 0) {
-        self->vel.y += (-0.1f);
+        self->vel.y += -0.1f;
     }
     self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
@@ -1352,7 +1352,7 @@ void PompInkDrip_Render(void *arg) {
     float yaw;
 
     if (self->work.children[1] != 0 && self->work.animations[1] != 0) {
-        offsets = (*(TwinOffsets *)g_twinSpriteOffsets);
+        offsets = *(TwinOffsets *)g_twinSpriteOffsets;
         TwinYaws yaws = twinYaws;
         cLNormal3DWrap_Slot *wrap = self->work.children[1]->slot.slot;
         float sx = self->work.animations[1]->GetTotalScaleX();
@@ -1408,7 +1408,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         }
     }
     self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
-    self->velocity.y += (-0.1f);
+    self->velocity.y += -0.1f;
     if (w->target != 0) {
         Vec kartPos;
         Vec delta;
@@ -1504,7 +1504,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    self->velocity.y += (-0.1f);
+    self->velocity.y += -0.1f;
     Item_Move(self);
     self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
     self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));

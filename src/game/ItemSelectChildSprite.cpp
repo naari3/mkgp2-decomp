@@ -295,8 +295,7 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
 /* Places the overlay's two sprites, grown by the fade; the second pulses
  * between 0 and 255 every 5 frames and shows only once the fade is full. */
 inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
-    ItemSelectChildOverlay *overlay;
-    overlay = this->overlay;
+    ItemSelectChildOverlay *overlay = this->overlay;
     float scale = overlay->scale * overlay->fade->Value();
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[0], scale, scale);
@@ -348,8 +347,7 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     ResCtrl rc;
     float scale;
     float x;
-    float y;
-    y = baseY - this->y;
+    float y = baseY - this->y;
     scale = this->scale;
     x = this->x;
     scale += fade->Value();

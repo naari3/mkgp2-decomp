@@ -156,8 +156,6 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             break;
         case ITEM_TOSS_LANDED:
             break;
-        default:
-            break;
         }
         if (item->kind == ITEM_BLOCK_L) {
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item2_l_center_joint");

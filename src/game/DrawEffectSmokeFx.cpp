@@ -787,7 +787,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                     CH->pos.y += riseHeight * phase + -1.0f;
                     CH->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + CH->rot.z);
                     float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
-                    CH->slot.alpha *= ((1.0f + wave) / 2.0f);
+                    CH->slot.alpha *= (1.0f + wave) / 2.0f;
                 }
                 if (i != 0) {
                     CH->slot.alpha = 0.0f;

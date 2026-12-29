@@ -339,7 +339,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += (gy - w->u18.groundY);
+        self->position.y += gy - w->u18.groundY;
         w->u18.groundY = gy;
     }
     self->EaseScale(2.0f);

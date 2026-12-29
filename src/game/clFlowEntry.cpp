@@ -88,8 +88,8 @@ int clFlowEntry::Update() {
         if (sprite) sprite->SetAnimParam(kPeerDigitAnims[this->peers], kPeerDigitAnims[peers]);
         this->peers = peers;
     }
-    this->timeLeft = PcbSyncTable_GetMyValue();
-    FlowTimer_Set(this->timeLeft);
+    timeLeft = PcbSyncTable_GetMyValue();
+    FlowTimer_Set(timeLeft);
     float timeLeft = this->timeLeft;
     if (timeLeft < 6.0f && fade) fade->SetAnimTime(6.0f - timeLeft);
     if (sprite) sprite->AdvanceAnim(0.0165f);

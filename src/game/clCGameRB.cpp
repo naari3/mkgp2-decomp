@@ -1131,8 +1131,8 @@ void RIRival::Update() {
         }
         follower->seg = 0;
     } else {
-        this->follower->endDist = speed;
-        this->follower->Update(&pos);
+        follower->endDist = speed;
+        follower->Update(&pos);
     }
 }
 

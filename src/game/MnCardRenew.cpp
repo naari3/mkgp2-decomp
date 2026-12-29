@@ -97,8 +97,8 @@ clMnCardRenew::~clMnCardRenew() {
  * mode 1, and otherwise the screen finishes. */
 void clMnCardRenew::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    int oldCursor = this->cursor;
-    this->cursor += in->dir;
+    int oldCursor = cursor;
+    cursor += in->dir;
     int cursor = this->cursor;
     if (cursor < 0) {
         this->cursor = 0;

@@ -304,7 +304,7 @@ int clItemBox::Debris() {
  * it is set to 1 the first frame, so the box pops out again on the next
  * frame (step 0, timer and scale from 0). */
 int clItemBox::Idle() {
-    timer += (1.0f / 180.0f);
+    timer += 1.0f / 180.0f;
     if (timer < 1.0f) {
         timer = 1.0f;
         return ITEMBOX_GONE;

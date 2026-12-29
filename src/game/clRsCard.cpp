@@ -369,7 +369,7 @@ void clRsCard::Initial() {
             message->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
-            this->list->Add(clMnCardT01_Create(TASK_SELECT), 40);
+            list->Add(clMnCardT01_Create(TASK_SELECT), 40);
             ItemDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
             state = STATE_SELECT;
         }

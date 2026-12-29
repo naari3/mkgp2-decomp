@@ -491,7 +491,7 @@ int clNormal3D::Exec()
     if (changed) {
         changed = 0;
     } else {
-        frame = frame + speed;
+        frame += speed;
         if (0.0f < endFrame && endFrame < frame) frame = loopFrame;
     }
     AnimRow *row = this->row;
@@ -675,13 +675,13 @@ int clNormal3D::SetAnimSpeed(float speed) {
 }
 
 float (*clNormal3D::GetJObjLocalMatrix())[4] {
-    HSD_JObj *jobj = this->root;
+    HSD_JObj *jobj = root;
 
     if (jobj == 0) {
         return 0;
     }
-    if (this->mtx != 0) {
-        return this->mtx;
+    if (mtx != 0) {
+        return mtx;
     }
     return HSD_JObjGetMtxPtr(jobj);
 }

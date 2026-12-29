@@ -167,10 +167,10 @@ void clMRAirShip::Update() {
 }
 
 inline void AirShipPathState::Swing(float swing, float turn) {
-    HSD_JObj *joint = this->nightLight;
+    HSD_JObj *joint = nightLight;
     if (joint) {
         HSD_JObjSetRotationX(joint, swing);
-        HSD_JObjSetRotationY(this->nightLight, turn);
+        HSD_JObjSetRotationY(nightLight, turn);
     }
 }
 

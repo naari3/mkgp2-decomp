@@ -290,7 +290,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_FallUnlessTimeout(self, -0.1f);
     if (sub->u00.directHit != 0) {
         if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-            self->position.y += (gy - sub->u18.groundY);
+            self->position.y += gy - sub->u18.groundY;
             sub->u18.groundY = gy;
         }
     }

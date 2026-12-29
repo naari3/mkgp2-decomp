@@ -713,7 +713,7 @@ void KartVisual::Tick(int display) {
     st = driver->itemBus;
     if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
         if (st->actionMode == 1) {
-            add = (-10.0f);
+            add = -10.0f;
         } else {
             add = 10.0f;
         }

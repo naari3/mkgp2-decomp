@@ -280,7 +280,7 @@ void StrPcb::ForceRunNeutral() {
 }
 
 inline void StrPcb::ResetNeutralDefault() {
-    gainStep = (-(1.0f / 60.0f));
+    gainStep = -(1.0f / 60.0f);
     SetNeutralCommands();
 }
 

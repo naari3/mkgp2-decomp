@@ -421,7 +421,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->target == 0) {
         Item_FallUnlessTimeout(self, -0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-            self->position.y += (groundY - sub->u14.groundY);
+            self->position.y += groundY - sub->u14.groundY;
             sub->u14.groundY = groundY;
         }
     } else {

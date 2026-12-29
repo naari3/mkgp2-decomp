@@ -184,18 +184,18 @@ void clEnemyThink::Update() {
         return;
     }
     previous = position;
-    if (this->posture->IsBlocking()) {
+    if (posture->IsBlocking()) {
         run->SetAccel(0);
     } else {
         run->SetAccel(1);
     }
-    if (this->posture->IsDone()) {
+    if (posture->IsDone()) {
         run->SetBrake(0);
     } else {
         run->SetBrake(1);
     }
     DriveBehavior *drive = this->drive.get();
-    float postureScale = this->posture->GetScale();
+    float postureScale = posture->GetScale();
     float driveScale = drive->GetSpeedFactor();
     float scale = driveScale * postureScale;
     if (scale < 1.0f) {
@@ -208,7 +208,7 @@ void clEnemyThink::Update() {
     physics = run.get();
     physics->SetTurnStep(this->drive->GetTurnStep());
     unsigned char grounded = 0;
-    if (this->posture->GetState() == 0 && !this->drive->IsNoSpin()) {
+    if (posture->GetState() == 0 && !this->drive->IsNoSpin()) {
         grounded = 1;
     }
     run->SetGrounded(grounded);
@@ -228,7 +228,7 @@ void clEnemyThink::Update() {
     }
     run->UpdateSmoothing();
     physics = run.get();
-    physics->AddPush(this->posture->GetPush());
+    physics->AddPush(posture->GetPush());
     HitPostureMgr *posture = this->posture.get();
     posture->SetHold(run->IsColliding());
     this->posture->Update();

@@ -92,7 +92,6 @@ unsigned char TCPConn::Poll(unsigned char tick)
     case PCBCONN_CONNECT:
         if (PollConnect() == 1) return 1;
         break;
-    default: break;
     }
     return 0;
 }

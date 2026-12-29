@@ -88,8 +88,8 @@ void clFaceRank::Draw() {
         return;
     }
     float sy;
-    float sx = this->scale * (1.4f * g_faceIconScaleX);
-    sy = this->scale * (1.4f * g_faceIconScaleY);
+    float sx = scale * (1.4f * g_faceIconScaleX);
+    sy = scale * (1.4f * g_faceIconScaleY);
     unsigned char active = 0;
     if (photo != -1) {
         SpriteHandle_SetPos(sprites[0], x, y);
@@ -99,7 +99,7 @@ void clFaceRank::Draw() {
     }
     SpriteHandle_SetActiveFlag(sprites[0], active);
     SpriteHandle_RecomputeCull(sprites[0]);
-    float width = 310.0f / (450.0f / 1.4f) * this->scale;
+    float width = 310.0f / (450.0f / 1.4f) * scale;
     float scale = this->scale;
     SpriteHandle_SetPos(sprites[2], x, y);
     SpriteHandle_SetScale(sprites[2], width, 1.4f * 380.0f / 545.0f * scale);
@@ -188,10 +188,10 @@ void clFRnkDisp::Update() {
     case PHASE_SHOWN:
         break;
     case PHASE_SLIDE_OUT: {
-        this->faceRank->HideFaceRank();
+        faceRank->HideFaceRank();
         phase = PHASE_HIDDEN;
-        this->x = g_faceRankHudPos[hudRow].x;
-        this->y = g_faceRankHudPos[hudRow].y;
+        x = g_faceRankHudPos[hudRow].x;
+        y = g_faceRankHudPos[hudRow].y;
         selected = 0;
         state = STATE_IDLE;
         break;
@@ -219,14 +219,14 @@ void clFRnkDisp::Update() {
         y = this->y;
         x = this->x - value;
     }
-    if (this->faceRank) {
+    if (faceRank) {
         clFaceRank *faceRank = this->faceRank;
         faceRank->x = x;
         faceRank->y = y;
         this->faceRank->scale = scale->Value();
         this->faceRank->Draw();
     }
-    if (this->faceEffect) {
+    if (faceEffect) {
         clFaceEffect *faceEffect = this->faceEffect;
         faceEffect->x = x;
         faceEffect->y = y;

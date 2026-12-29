@@ -443,7 +443,7 @@ void HomingReticle::Update() {
     }
     switch (id) {
     case PHASE_APPEAR: {
-        if (this->t < 10.0f) {
+        if (t < 10.0f) {
             float t = Clamp(this->t / 10.0f);
             subs[0].Set(32.0f * t, 0.0f, kColorCyan, t);
             subs[1].Set(-74.0f * t + 116.0f, 0.0f, kColorCyan, 1.0f);
@@ -456,28 +456,28 @@ void HomingReticle::Update() {
         }
         subs[3].on = 0;
         subs[4].on = 0;
-        if (++this->t >= 15.0f) {
-            this->t = 0.0f;
+        if (++t >= 15.0f) {
+            t = 0.0f;
             id = PHASE_SEARCH;
         }
         break;
     }
     case PHASE_SEARCH: {
-        subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(this->t));
+        subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(t));
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
         for (int i = 2; i < 5; i++) {
             subs[i].on = 0;
         }
-        if (++this->t >= 30.0f) {
+        if (++t >= 30.0f) {
             if (active) {
                 id = PHASE_LOCKING;
             }
-            this->t = 0.0f;
+            t = 0.0f;
         }
         break;
     }
     case PHASE_LOCKING: {
-        if (this->t < 15.0f) {
+        if (t < 15.0f) {
             float t = WrapRange<float>(this->t, 0.0f, 10.0f);
             if (t >= 5.0f) {
                 t = 1.0f - (t - 5.0f) / 5.0f;
@@ -494,12 +494,12 @@ void HomingReticle::Update() {
             subs[1].SetInterpolated(78.0f * t + 42.0f, 0.0f, kColorCyan, kColorRed, t, alpha);
             subs[2].on = 0;
         }
-        if (this->t >= 13.0f) {
+        if (t >= 13.0f) {
             float t = Clamp((this->t - 13.0f) / 17.0f);
             subs[3].SetRGBA(-244.0f * t + 300.0f, MTXDegToRad(45.0f) * (1.0f - t), kColorRed);
             subs[3].color[3] = Clamp((this->t - 13.0f) / 7.0f);
         }
-        if (this->t >= 2.0f) {
+        if (t >= 2.0f) {
             float t = 1.0f - Clamp((this->t - 2.0f) / 20.0f);
             if (t > 0.0f) {
                 subs[4].Set(800.0f * t, MTXDegToRad(45.0f) * t, kColorRed, t);
@@ -507,9 +507,9 @@ void HomingReticle::Update() {
                 subs[4].on = 0;
             }
         }
-        if (++this->t >= 30.0f) {
+        if (++t >= 30.0f) {
             id = PHASE_LOCKED;
-            this->t = 0.0f;
+            t = 0.0f;
         }
         break;
     }

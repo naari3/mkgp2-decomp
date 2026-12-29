@@ -377,7 +377,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     unsigned int best;
     float bestDist;
 
-    this->next = 0;
+    next = 0;
     this->pos = *pos;
     model2 = NOKO_MODEL_NONE;
     blend = 0.0f;

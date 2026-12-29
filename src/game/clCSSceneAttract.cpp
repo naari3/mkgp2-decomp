@@ -1536,7 +1536,7 @@ static void RaceDrawLogo(float alpha) {
     h = kLogoSize[1];
     c.mode = RESCTRL_TEV_COLOR;
     c.SetSize(w, h);
-    c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
+    c.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
     c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f);
     c.DrawOnce(6);
 }
@@ -4207,7 +4207,7 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamcam;
             break;
         case ATTRACT_PLAYDEMO:
-            scene = (clTaskInterface *)clCSPartsPlayDemo_Create(demoIndex);
+            scene = clCSPartsPlayDemo_Create(demoIndex);
             if (++demoIndex >= 4) {
                 demoIndex = 0;
             }
@@ -4582,7 +4582,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
         scene = new clCSPartsNamcam2;
         break;
     case ATTRACTPAGE_PLAYDEMO:
-        scene = (clTaskInterface *)clCSPartsPlayDemo_Create((int)variant);
+        scene = clCSPartsPlayDemo_Create((int)variant);
         break;
     case ATTRACTPAGE_EXPLAIN:
         scene = clCSPartsExplain_Create();

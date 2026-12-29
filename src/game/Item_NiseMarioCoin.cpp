@@ -237,13 +237,13 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(0.8f);
     float s = sinf(DEG_TO_RAD(720.0f * sub->phase));
-    self->position.y -= (5.0f * s + 5.0f);
+    self->position.y -= 5.0f * s + 5.0f;
     sub->phase += 1.0f / 240.0f;
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
     s = sinf(DEG_TO_RAD(720.0f * sub->phase));
-    self->position.y += (5.0f * s + 5.0f);
+    self->position.y += 5.0f * s + 5.0f;
     s = sinf(DEG_TO_RAD(360.0f * sub->phase));
     self->rotation.y += 0.2f * s;
     if (self->rotation.y < DEG_TO_RAD(360.0f)) {
