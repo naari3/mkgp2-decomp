@@ -42,8 +42,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
     if (o) {
-        *(unsigned char *)&o->common.aliased =
-            sub->aliased; /* stored as a plain byte: the target reloads after it */
+        o->common.SetAliased(sub->aliased);
         o->common.aliasKind = sub->aliasKind;
         Vec3_Copy(&o->position, &self->position);
         o->common.owner = sub->owner;

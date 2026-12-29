@@ -113,8 +113,7 @@ void Item_Tick_Shell(ItemObject *self) {
         Vec3_Copy(&w->eff->pos, &self->position);
         w->eff->scale = 0.7f * self->scale;
         w->eff->slot.alpha = self->sprite.alpha;
-        *(unsigned char *)&w->eff->slot.visible =
-            self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+        w->eff->slot.SetVisible(self->sprite.animated);
     }
     if (w->spark != 0) {
         if (self->sprite.animated) {
@@ -397,7 +396,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
     case ITEM_BLACK_KOURA:
         o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
         if (o != 0) {
-            o->common.aliased = w->aliased;
+            o->common.SetAliased(w->aliased);
             if (copyTimer) {
                 o->common.aliasKind = w->aliasKind;
             }

@@ -169,8 +169,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         Vec3_Copy(&w->fx->pos, &self->position);
         w->fx->scale = self->scale;
         w->fx->slot.alpha = self->sprite.alpha;
-        *(unsigned char *)&w->fx->slot.visible =
-            self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+        w->fx->slot.SetVisible(self->sprite.animated);
         w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
     for (int i = 0; i < 4; i++) {

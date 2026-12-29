@@ -42,7 +42,7 @@ static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
 {
     ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
     if (spawn) {
-        spawn->common.aliased = work->aliased;
+        spawn->common.SetAliased(work->aliased);
         spawn->common.aliasKind = work->aliasKind;
         Vec3_Copy(&spawn->position, &item->position);
         spawn->common.owner = work->owner;

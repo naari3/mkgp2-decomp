@@ -106,7 +106,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                     self->common.u14.tether = 1.0f;
                     self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
                     if (self->common.child != 0) {
-                        self->common.child->common.aliased = self->common.aliased;
+                        self->common.child->common.SetAliased(self->common.aliased);
                         self->common.child->common.driver = self->common.driver;
                         self->common.child->common.owner = self->common.owner;
                     }
@@ -431,7 +431,7 @@ void Item_Tick_Onara(ItemObject *self) {
         if (self->common.timers[0] == 0) {
             ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
             if (cloud != 0) {
-                cloud->common.aliased = self->common.aliased;
+                cloud->common.SetAliased(self->common.aliased);
                 cloud->common.aliasKind = self->common.aliasKind;
                 Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);

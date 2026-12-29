@@ -123,7 +123,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
             ItemObject *shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
             if (shot != 0) {
-                shot->common.aliased = sub->common.aliased;
+                shot->common.SetAliased(sub->common.aliased);
                 shot->common.aliasKind = sub->common.aliasKind;
                 Mtx44_GetTranslation_RowMajor(&shot->position,
                                               KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));

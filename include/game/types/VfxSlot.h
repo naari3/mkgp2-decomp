@@ -30,6 +30,7 @@ struct VfxSlot {
     /* 0x068 */ void *drawArg;  /* passed to draw instead of the slot */
     /* 0x06C */ Vec fixedPos;
 
+    void SetVisible(unsigned char on) { visible = on; }
     void ResolveJoint(const char *joint);
     void SetUVScroll(float dx, float dy);
     void SetMatrixSourceEnabled(signed char enable);

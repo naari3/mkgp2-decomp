@@ -84,8 +84,7 @@ void Item_Tick_RarryX(ItemObject *self) {
                 if (w->timers[0] == 0) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
-                        *(unsigned char *)&o->common.aliased =
-                            w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.SetAliased(w->aliased);
                         o->common.aliasKind = w->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_L));
                         Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_R));

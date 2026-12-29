@@ -237,8 +237,7 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) 
     case ITEM_STEP_SETUP:
         p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
         if (p != 0) {
-            *(unsigned char *)&p->common.aliased =
-                w->aliased; /* stored as a plain byte: the target reloads after it */
+            p->common.SetAliased(w->aliased);
             p->common.aliasKind = w->aliasKind;
             Vec3_Copy(&p->position, &self->position);
             Vec3_Copy(&p->velocity, &self->velocity);

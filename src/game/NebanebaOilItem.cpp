@@ -297,7 +297,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                         Vec3_Copy(&sub->effect->pos, &self->position);
                     }
                     if (sub->child != 0) {
-                        sub->child->common.aliased = sub->aliased;
+                        sub->child->common.SetAliased(sub->aliased);
                         sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
                         sub->child->sprite.modelIndex = 0x9b; /* no_model */
                         sub->child->common.active = 1;

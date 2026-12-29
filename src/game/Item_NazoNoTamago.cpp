@@ -70,8 +70,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
         case 2:
             e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (e != 0) {
-                *(unsigned char *)&e->common.aliased =
-                    sub->aliased; /* stored as a plain byte: the target reloads after it */
+                e->common.SetAliased(sub->aliased);
                 e->common.aliasKind = sub->aliasKind;
                 Vec3_Copy(&e->position, &self->position);
                 e->common.owner = sub->owner;

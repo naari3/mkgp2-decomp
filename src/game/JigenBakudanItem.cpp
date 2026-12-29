@@ -616,7 +616,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
     case ITEM_JIGEN_BAKUDAN_BIG: {
         ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
         if (spawn) {
-            spawn->common.aliased = context->aliased;
+            spawn->common.SetAliased(context->aliased);
             spawn->common.aliasKind = context->aliasKind;
             Vec3_Copy(&spawn->position, &item->position);
             spawn->common.owner = context->owner;

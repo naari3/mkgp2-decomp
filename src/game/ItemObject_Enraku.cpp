@@ -251,7 +251,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_SETUP:
         o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT, 0xFF);
         if (o != 0) {
-            o->common.aliased = w->aliased;
+            o->common.SetAliased(w->aliased);
             o->common.aliasKind = w->aliasKind;
             Vec3_Copy(&o->position, &self->position);
             Vec3_Copy(&o->velocity, &self->velocity);

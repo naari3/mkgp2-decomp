@@ -100,8 +100,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
-                        *(unsigned char *)&o->common.aliased =
-                            w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.SetAliased(w->aliased);
                         o->common.aliasKind = w->aliasKind;
                         o->common.owner = w->owner;
                         o->common.driver = w->driver;
