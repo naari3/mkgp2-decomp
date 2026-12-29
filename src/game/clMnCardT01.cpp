@@ -178,7 +178,8 @@ void clMnCardT01::Select() {
 /* Paid: write the card.
  * fakematch (goto): the choice jumps behind the return. natural and tried
  * forms: see clRsContinueTask::Select (RsContinue00.cpp); none matches here
- * either (12-29). */
+ * either (12-29). Lane 1, later 12-29: the block in place with a return is
+ * 129 off. */
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
