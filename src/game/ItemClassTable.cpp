@@ -172,7 +172,7 @@ ItemClassRow g_itemClassTable[278] = {
     { Item_Tick_PumpShot, 0, ITEMCAT_NONE, 0, 0, 0, "***", DRAWFX_HIT_FLASH_GREEN },
     { 0, 0, -1, 0, -1, ITEMTARGET_NONE, "no equip", DRAWFX_NONE }
 };
-ItemAliasEntry g_itemAliasTable[156] = {
+ItemAliasEntry g_itemAliasTable[ITEM_ALIAS_ROWS + 1] = {
     { 0, 0, 0 },
     { ITEM_MIDORI_KOURA, ITEM_MIDORI_KOURA, ITEM_MIDORI_KOURA_ALIAS },
     { ITEM_BANANA, ITEM_BANANA, ITEM_BANANA_ALIAS },

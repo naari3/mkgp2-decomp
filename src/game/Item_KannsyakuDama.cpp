@@ -55,13 +55,13 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
 };
 
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
-unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant: it_c_11_kansyaku_*.dat */
-    0x63, /* aka, red */
-    0x64, /* ki, yellow */
-    0x65, /* ao, blue */
-    0x66, /* orenge */
-    0x67, /* midori, green */
-    0x68, /* murasaki, purple */
+unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant */
+    ITEMMODEL_IT_C_11_KANSYAKU_AKA,      /* red */
+    ITEMMODEL_IT_C_11_KANSYAKU_KI,       /* yellow */
+    ITEMMODEL_IT_C_11_KANSYAKU_AO,       /* blue */
+    ITEMMODEL_IT_C_11_KANSYAKU_ORENGE,
+    ITEMMODEL_IT_C_11_KANSYAKU_MIDORI,   /* green */
+    ITEMMODEL_IT_C_11_KANSYAKU_MURASAKI, /* purple */
     0
 };
 

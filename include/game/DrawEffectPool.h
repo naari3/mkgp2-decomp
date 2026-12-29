@@ -5,9 +5,10 @@
 #include "game/types/mem_fns.h"
 #include "game/types/Vec.h"
 
-/* The DrawEffect pool: 0x200 entries of 0x1CC bytes at g_drawEffectSlots. */
+/* The DrawEffect pool: DRAWEFFECT_SLOTS entries of 0x1CC bytes at g_drawEffectSlots. */
 
-extern "C" DrawEffect g_drawEffectSlots[0x200];
+enum { DRAWEFFECT_SLOTS = 512 };
+extern "C" DrawEffect g_drawEffectSlots[DRAWEFFECT_SLOTS];
 extern "C" DrawEffectCallback g_drawEffectTypeCallbacks[18];
 /* DrawEffect::type: the row of g_drawEffectTypeCallbacks that
  * DrawEffect_SpawnByType / SpawnWithDescriptor / SpawnWithMatrix start. */
@@ -39,7 +40,7 @@ extern "C" CameraView g_drawEffectCamera;
 static inline int DrawEffect_AllocSlot()
 {
     DrawEffect *e;
-    for (int i = 0; i < 0x200; i++) {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active == 0) {
             e = &g_drawEffectSlots[i];
             memset(e, 0, sizeof(DrawEffect));

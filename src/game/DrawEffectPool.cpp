@@ -42,12 +42,12 @@ extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
 
 /* The pool. */
 extern "C" {
-DrawEffect g_drawEffectSlots[0x200];
+DrawEffect g_drawEffectSlots[DRAWEFFECT_SLOTS];
 }
 
 /* Pool start-up: every slot free, a new model manager. */
 void VfxSlotMgr_Init() {
-    for (int i = 0; i < 0x200; i++) {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         g_drawEffectSlots[i].active = 0;
     }
     g_normal3DWrapMgr = new clNormal3DNodeManager;
@@ -84,7 +84,7 @@ static void UpdateSlots(DrawEffect *slot) {
         }
         ++i;
         ++slot;
-    } while (i < 512);
+    } while (i < DRAWEFFECT_SLOTS);
 }
 
 /* The effect camera and the per-frame slot update. */
@@ -98,7 +98,7 @@ void VfxSlotMgr_Update(Vec position, Vec target) {
 
 /* Pool shutdown: release every slot, then the model manager. */
 void VfxSlotMgr_Shutdown() {
-    for (int i = 0; i < 512; ++i) {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; ++i) {
         DrawEffect *slot = &g_drawEffectSlots[i];
         slot->slot.Release();
         slot->active = 0;
@@ -113,7 +113,7 @@ void VfxSlotMgr_Shutdown() {
 static void TickDrawEffectPool() {
     Vec view;
 
-    for (int i = 0; i < 0x200; i++) {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active) {
             if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {
                 g_drawEffectSlots[i].inView = 1;

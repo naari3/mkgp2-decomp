@@ -7,7 +7,8 @@
 ItemClassRow *GetItemDataEntry_Bounded(int id);
 extern "C" {
 extern ItemClassRow g_itemClassTable[278];
-extern ItemAliasEntry g_itemAliasTable[156];
+enum { ITEM_ALIAS_ROWS = 155 }; /* the last row after them is empty */
+extern ItemAliasEntry g_itemAliasTable[ITEM_ALIAS_ROWS + 1];
 ItemClassRow *GetItemDataEntry(int id);
 }
 

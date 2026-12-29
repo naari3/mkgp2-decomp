@@ -185,7 +185,7 @@ KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     kart->SetAnimBinding(follow);
     body->SetAnimBinding(follow);
     body->DriveAnimAndSkin(0.0f, 1.0f, 0);
-    for (int i = 0; i < 0x31; i++) {
+    for (int i = 0; i < KARTANIM_COUNT; i++) {
         if (chara->anims[i] != 0) {
             parts[i] = new clNormal3D(chara->anims[i], 0);
         } else {

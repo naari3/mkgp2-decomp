@@ -57,7 +57,7 @@ signed char ItemClass_GetCategory(int id) {
 
 /* The row whose hit id (dest) is id, or row 0. */
 int ItemAliasTable_LookupSlotIndex(int id) {
-    for (int i = 0; i < 0x9b; i++) {
+    for (int i = 0; i < ITEM_ALIAS_ROWS; i++) {
         if (id == g_itemAliasTable[i].dest) {
             return i;
         }
@@ -66,7 +66,7 @@ int ItemAliasTable_LookupSlotIndex(int id) {
 }
 
 static int ItemAlias_SourceAtIndex(int i) {
-    if (i >= 0x9b) {
+    if (i >= ITEM_ALIAS_ROWS) {
         return 0;
     }
     return g_itemAliasTable[i].source;
@@ -79,7 +79,7 @@ int ItemAlias_HitRemapLookup(int hitId) {
 
 /* ItemAlias_FindSource out of line: the item whose alias id is destId. */
 int ItemAlias_DestToSource(int destId, signed char *foundOut) {
-    for (int i = 0; i < 0x9b; i++) {
+    for (int i = 0; i < ITEM_ALIAS_ROWS; i++) {
         if (destId == g_itemAliasTable[i].alias) {
             if (foundOut != 0) {
                 *foundOut = 1;
@@ -95,7 +95,7 @@ int ItemAlias_DestToSource(int destId, signed char *foundOut) {
 
 /* The alias id of item srcId, or 0. */
 int ItemAlias_SourceToDest(int srcId) {
-    for (int i = 0; i < 0x9b; i++) {
+    for (int i = 0; i < ITEM_ALIAS_ROWS; i++) {
         if (srcId == g_itemAliasTable[i].source) {
             return g_itemAliasTable[i].alias;
         }

@@ -135,7 +135,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             }
             sub->angle = DEG_TO_RAD(-90.0f);
             sub->blend = 0.0f;
-            for (int i = 0; i < 0x100; i++) {
+            for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
                 ItemObject *it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;

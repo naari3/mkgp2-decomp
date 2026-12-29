@@ -419,7 +419,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     } else {
         unsigned char alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(this->kind));
         if (this->kind == ITEM_BOMB_EXPLOSION) {
-            alias = 0x14;
+            alias = (unsigned char)ITEM_BOMB_EXPLOSION_ALIAS;
         }
         memcpy(&copy, this, sizeof(copy));
         copy.kind = alias;
@@ -1058,7 +1058,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
 
 /* Another jigen bakudan or kin already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
-    for (int i = 0; i < 0x100; i++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
         if (item->inUse && item->released == 0 && item != this) {
             unsigned char kind = item->kind;

@@ -415,7 +415,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
 unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
     if (IsBusy(kart) == 1) {
         if (queue == 1 && queuedItem == -1) {
-            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == 0xef) {
+            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == ITEM_BERO_ALIAS) {
                 queuedItem = item;
             }
         }
@@ -439,7 +439,7 @@ unsigned char ItemSelect::CancelItem(KartDriver *kart) {
         hud->SetItem(-1, 0);
     }
     kart->ResetHoldPose();
-    cooldown = 0x1e;
+    cooldown = 30;
     visible = 1;
     return 1;
 }
