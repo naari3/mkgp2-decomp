@@ -17,6 +17,7 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/GameIds.h"
 #include "game/clGame.h"
+#include "game/MenuFade.h"
 extern "C" {
 struct clSceneInterface;
 clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
@@ -89,12 +90,7 @@ void clRsContinue::Update() {
             Finish(route);
         }
     }
-    ResCtrl ctrl;
-    unsigned char color = fader->Value();
-    ctrl.FillScreen();
-    ctrl.SetColor(color);
-    ctrl.DrawOnce(7);
-    fader->Step();
+    DrawFade(fader);
 }
 
 void clRsContinue::Draw() {

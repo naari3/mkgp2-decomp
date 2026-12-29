@@ -21,6 +21,7 @@
 #include "game/types/clMnSystem01Battle.h"
 #include "game/clGame.h"
 #include "game/clsound/ClSound.h"
+#include "game/MenuFade.h"
 
 int g_cardMode;
 
@@ -399,16 +400,6 @@ void clMnSystem01Single::OnTaskDone(int st) {
             task = 0;
         }
     }
-}
-
-/* The black fade over the screen, one step a frame. */
-static inline void DrawFade(std::auto_ptr<clIntCounter> &fade) {
-    ResCtrl ctrl;
-    unsigned char a = fade->Value();
-    ctrl.FillScreen();
-    ctrl.SetColor(a);
-    ctrl.DrawOnce(7);
-    fade->Step();
 }
 
 void clMnSystem01Single::Update() {

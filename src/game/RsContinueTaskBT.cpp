@@ -41,6 +41,7 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/CreditReady.h"
 #include "game/RankLogInline.h"
+#include "game/types/clMenuInput.h"
 #include <dolphin/os.h>
 typedef clInputInterface InputPlayer;
 
@@ -170,12 +171,7 @@ void clRsContinueTaskBT::Select() {
     in = teSingleton<clMenuInput>::GetInstance();
     mode = detail->Choice();
     active = mode != 0;
-    cursor += in->dir;
-    if (cursor < 0) {
-        cursor = 0;
-    } else if (cursor > 1) {
-        cursor = 1;
-    }
+    Menu_MoveYesNo(cursor, in->dir);
     if (timeLeft > 0.5f) {
         c = CreditMgr_GetCoinCount(0);
         if (coins != c) {

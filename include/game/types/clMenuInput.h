@@ -54,4 +54,14 @@ public:
     void ProcessInput();
 };
 
+/* Moves a yes/no cursor by the menu input, stopping at both ends. */
+static inline void Menu_MoveYesNo(int &cursor, int dir) {
+    cursor += dir;
+    if (cursor < 0) {
+        cursor = 0;
+    } else if (cursor > 1) {
+        cursor = 1;
+    }
+}
+
 #endif /* GAME_TYPES_CLMENUINPUT_H */

@@ -134,12 +134,7 @@ void clRsContinueTask::Select() {
     int mode = detail->Choice();
     bool active = mode != 0;
 
-    cursor += in->dir;
-    if (cursor < 0) {
-        cursor = 0;
-    } else if (cursor > 1) {
-        cursor = 1;
-    }
+    Menu_MoveYesNo(cursor, in->dir);
     int c = CreditMgr_GetCoinCount(0);
     if (coins != c) {
         timer = g_continueTimerStart + 1;
