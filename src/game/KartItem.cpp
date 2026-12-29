@@ -1653,36 +1653,36 @@ int KartDriver::Cheer(int) {
 
 /* Lets go of the kart's current item: its item slot stops, no item or
  * target, and the accessory, homing marker and item displays are hidden. */
-static void ClearCurrentItem(KartDriver *kart)
+void KartDriver::ClearCurrentItem()
 {
-    if (kart->iseActive == 1) {
-        kart->seSlots[kart->currentISESlot]->Deactivate();
+    if (iseActive == 1) {
+        seSlots[currentISESlot]->Deactivate();
     }
-    kart->refusesItems = 0;
-    kart->iseActive = 0;
-    kart->effectPhase = 0;
-    kart->currentISESlot = -1;
-    kart->currentItemId = -1;
-    kart->throwBack = 0;
-    if (kart->targetPicker != 0) {
-        kart->targetPicker->Init(-1);
+    refusesItems = 0;
+    iseActive = 0;
+    effectPhase = 0;
+    currentISESlot = -1;
+    currentItemId = -1;
+    throwBack = 0;
+    if (targetPicker != 0) {
+        targetPicker->Init(-1);
     }
-    kart->showAccessory = 0;
-    kart->homingMarker->SetTarget(0);
-    kart->homingMarker->Stop();
-    if (kart->fAllDisp != 0) {
-        kart->fAllDisp->visible = 0;
+    showAccessory = 0;
+    homingMarker->SetTarget(0);
+    homingMarker->Stop();
+    if (fAllDisp != 0) {
+        fAllDisp->visible = 0;
     }
-    if (kart->mslDisp != 0) {
-        kart->mslDisp->flag = 0;
+    if (mslDisp != 0) {
+        mslDisp->flag = 0;
     }
-    kart->homingMarker->Stop();
+    homingMarker->Stop();
 }
 
 /* Drop the held item and end the race pose: WIN with the happy head at the
  * goal, LOSES with the sad head when time runs out. */
 void KartDriver::ResetOnGoal() {
-    ClearCurrentItem(this);
+    ClearCurrentItem();
     this->currentState = KARTANIM_WIN;
     this->animLoop = 0;
     this->animFrame = 0.0f;
@@ -1703,7 +1703,7 @@ void KartDriver::ResetOnGoal() {
 /* Time ran out: drops the held item and shows the LOSES pose with the sad
  * head. */
 void KartDriver::ResetOnTimeout() {
-    ClearCurrentItem(this);
+    ClearCurrentItem();
     this->currentState = KARTANIM_LOSES;
     this->animFrame = 0.0f;
     this->dt = 1.0f;
@@ -1727,12 +1727,12 @@ int KartDriver::GetCurrentItemId() {
 /*
  * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
  */
-static void CancelCurrentItem(KartDriver *kart) {
-    if (kart->currentISESlot != -1) {
-        ClearCurrentItem(kart);
+void KartDriver::CancelCurrentItem() {
+    if (currentISESlot != -1) {
+        ClearCurrentItem();
     }
-    SetAnimState(kart, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
-    kart->holdPose = HOLDPOSE_EMPTY;
+    SetAnimState(this, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
+    holdPose = HOLDPOSE_EMPTY;
 }
 
 /* Returns the held item's id (-1: none, or still being equipped) and, when
@@ -1746,7 +1746,7 @@ int KartDriver::CancelHeldItem() {
     }
     int item = this->currentItemId;
     if (this->holdPose != HOLDPOSE_EMPTY) {
-        CancelCurrentItem(this);
+        CancelCurrentItem();
     }
     return item;
 }
@@ -1775,7 +1775,7 @@ unsigned char KartDriver::EquipItem(int item) {
     state->itemId = item;
     int slot = this->currentISESlot;
     if (slot != -1) {
-        ClearCurrentItem(this);
+        ClearCurrentItem();
     }
     for (slot = 0; slot < 10; slot++) {
         if (!this->seSlots[slot]->IsActive()) {
@@ -2053,7 +2053,7 @@ int KartDriver::ResetHoldPose() {
     if (this->holdPose == HOLDPOSE_EMPTY) {
         return 0;
     }
-    CancelCurrentItem(this);
+    CancelCurrentItem();
     return 1;
 }
 
@@ -2210,7 +2210,7 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
             this->seSlots[this->currentISESlot]->RequestRelease(releaseMode);
         }
         this->iseActive = 0;
-        ClearCurrentItem(this);
+        ClearCurrentItem();
     }
     return 1;
 }
@@ -2245,7 +2245,7 @@ int KartDriver::TickHonooNoMoto() {
     if (this->effectPhase == 1 && this->animFrame >= 85.0f) {
         this->seSlots[this->currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
         this->effectPhase = 2;
-        ClearCurrentItem(this);
+        ClearCurrentItem();
         SoundMgr_Stop(se);
     }
     return 1;
@@ -2270,7 +2270,7 @@ int KartDriver::TickConga() {
     if (this->effectPhase == 1 && this->animFrame >= 200.0f) {
         this->seSlots[this->currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
         this->effectPhase = 2;
-        ClearCurrentItem(this);
+        ClearCurrentItem();
     }
     return 1;
 }
@@ -2303,7 +2303,7 @@ int KartDriver::TickHammerAttack() {
             SoundMgr_SetPos(0xC0, &pos);
         }
         if (this->itemResult > 0 && --this->itemResult == 0) {
-            ClearCurrentItem(this);
+            ClearCurrentItem();
             this->frameEnd = 2.0f + this->animFrame;
         }
     }
@@ -2321,7 +2321,7 @@ inline void KartDriver::TickStage(float hit, float rearm) {
     if (this->stageTimer >= hit && this->stageArmed == 1) {
         this->stageArmed = 0;
         if (this->itemResult > 0 && --this->itemResult == 0) {
-            ClearCurrentItem(this);
+            ClearCurrentItem();
             this->frameEnd = 2.0f + this->animFrame;
         }
     }
@@ -2408,7 +2408,7 @@ int KartDriver::TickKlaxon(int buttons) {
         }
     }
     if ((this->klaxonTime -= 1.0f) < 0.0f) {
-        ClearCurrentItem(this);
+        ClearCurrentItem();
         this->holdPose = HOLDPOSE_EMPTY;
     }
     return 1;
@@ -2503,7 +2503,7 @@ int KartDriver::UpdateEquipped() {
     if (this->equipTimer != 0) {
         this->equipTimer--;
         if (this->equipTimer == 0) {
-            ClearCurrentItem(this);
+            ClearCurrentItem();
             this->currentState = KARTANIM_HANDLE;
             this->animLoop = 1;
             this->returnBlend = 1.2f;
