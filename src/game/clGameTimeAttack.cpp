@@ -3,7 +3,6 @@
  * order (constructor, destructor, Update, Draw). Deferred codegen runs the class action
  * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
  * the vtable through the .data section anchor (target: anchor+0x658). */
-/* These class names appear in the original RTTI string pool. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
@@ -89,8 +88,6 @@ struct TaGhostFrame {
     float steer, accel, brake;
     signed char started, item, coins, pad;
 };
-/* Time-attack update, 0x800A2B90..0x800A38F8. */
-
 /* Shared BATTLE prefix, followed by the time-attack record tables. */
 struct TaBattlePrefix {
     RaceParams params[8][3][2];
@@ -189,6 +186,9 @@ static TaRecord taReverseRecords[8][2] = {
     { { 11, "ta_dn_shortR.bin", 7708, 126.4000015258789f }, { 0, "ta_dn_longR.bin", 7687, 126.0999984741211f } },
 };
 
+/* A pointer to a member function as MWCC lays it out (this adjustment,
+ * vtable offset 16, function): Update tests it with __ptmf_test, which is
+ * never 0 for it. */
 static unsigned int taMemberFunction[3] = { 0, 16, 0 };
 
 static TaRecord *SelectTaRecord(int reversed, int cup)
