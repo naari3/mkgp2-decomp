@@ -1754,6 +1754,12 @@ static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
 }
 
+/* World coordinates seen through the camera cobj. */
+static inline void DebugDraw_LoadView(HSD_CObj *cobj) {
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+}
+
 void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
     if (p0 == 0) {
@@ -1766,8 +1772,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        DebugDraw_LoadView(cobj);
         GXBegin(GX_POINTS, GX_VTXFMT0, 1);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         HSD_StateInvalidate(0x7e);
@@ -1786,8 +1791,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        DebugDraw_LoadView(cobj);
         GXBegin(GX_LINES, GX_VTXFMT0, 2);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
@@ -1807,8 +1811,7 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(GX_PNMTX0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        DebugDraw_LoadView(cobj);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
