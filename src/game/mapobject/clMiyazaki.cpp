@@ -57,6 +57,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/InputMgr.h"
 #include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 /* Virtual input view: axis slots 0x10/0x14 return floats here. */
 
@@ -70,9 +71,7 @@ struct clPathNode {
     clPathNode() {
         next = 0;
         for (int i = 0; i < 4; i++) {
-            points[i].x = 0.0f;
-            points[i].y = 0.0f;
-            points[i].z = 0.0f;
+            SetVec(&points[i], 0.0f, 0.0f, 0.0f);
         }
         index = 0;
     }
@@ -871,12 +870,8 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerDir.z = 0.0f;
         g_miyazakiViewerRoll = DEG_TO_RAD(90.0f);
     } else {
-        g_miyazakiViewerEye.x = 0.0f;
-        g_miyazakiViewerEye.y = 0.0f;
-        g_miyazakiViewerEye.z = 200.0f;
-        g_miyazakiViewerDir.x = 0.0f;
-        g_miyazakiViewerDir.y = 0.0f;
-        g_miyazakiViewerDir.z = -1.0f;
+        SetVec(&g_miyazakiViewerEye, 0.0f, 0.0f, 200.0f);
+        SetVec(&g_miyazakiViewerDir, 0.0f, 0.0f, -1.0f);
         g_miyazakiViewerRoll = 0.0f;
     }
     HSD_CObj *cobj = g_miyazakiViewerCamera->cobj;

@@ -9,6 +9,7 @@
 #include "sysdolphin/baselib/initialize.h"
 #include "game/types/ScopedTimer.h"
 #include "sysdolphin/baselib/mtx.h"
+#include "game/types/Vec3c.h"
 /* clShadow methods and constructor, 0x8003A764..0x8003AC84.
  * Deferred generation emits the definitions below in reverse source order.
  * clCallback keeps its out-of-line destructor in callback.cpp; each TU
@@ -158,10 +159,6 @@ void clShadow::Render() {
 }
 
 void clShadow::SetViewport(float x, float y, float z, float dx, float dy, float dz) {
-    interest.x = x;
-    interest.y = y;
-    interest.z = z;
-    direction.x = dx;
-    direction.y = dy;
-    direction.z = dz;
+    SetVec(&interest, x, y, z);
+    SetVec(&direction, dx, dy, dz);
 }

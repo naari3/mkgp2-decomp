@@ -24,6 +24,7 @@
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "game/types/HSD_JObj.h"
+#include "game/types/Vec3c.h"
 extern "C" {
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
@@ -110,9 +111,7 @@ void cLNormal3DWrap_Slot::GetPosition(float *out) {
 }
 
 void cLNormal3DWrap_Slot::SetPosition(float x, float y, float z) {
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
+    SetVec(&pos, x, y, z);
 }
 
 void cLNormal3DWrap_Slot::SetScale(float x, float y, float z) {

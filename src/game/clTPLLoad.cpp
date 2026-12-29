@@ -13,6 +13,7 @@
 #include "game/types/operator_new.h"
 #include "game/texPalette.h"
 #include "game/types/GXStateSaver.h"
+#include "game/types/Vec3c.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 
@@ -151,17 +152,11 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     Vec up;
     Vec eye;
     g_overlayRotation = rotation;
-    up.x = 0.0f;
-    up.y = -1.0f;
-    up.z = 0.0f;
+    SetVec(&up, 0.0f, -1.0f, 0.0f);
     float sine = g_overlayRotation.values[2];
     cosine = g_overlayRotation.values[3];
-    eye.x = 320.0f - sine * dy - cosine * dx;
-    eye.y = 240.0f + sine * dx - cosine * dy;
-    eye.z = -300.0f;
-    target.x = eye.x;
-    target.y = eye.y;
-    target.z = 0.0f;
+    SetVec(&eye, 320.0f - sine * dy - cosine * dx, 240.0f + sine * dx - cosine * dy, -300.0f);
+    SetVec(&target, eye.x, eye.y, 0.0f);
     C_MTXLookAt(g_overlayViewMtx, &eye, &up, &target);
     GXLoadPosMtxImm(g_overlayViewMtx, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);

@@ -21,6 +21,7 @@
 #include "game/types/MapEffectFA.h"
 #include "game/types/MapEffectDef.h"
 #include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 /* MapEffectFA.cpp's data (the Kamek model shared by all of them, the spell
  * models and their files) and what the unit includes. */
@@ -119,9 +120,7 @@ MapEffectFA::MapEffectFA() {
         MObjDefaultClass_Restore();
     }
     g_mapEffectFARefCount++;
-    position.x = 0.0f;
-    position.y = 0.0f;
-    position.z = 0.0f;
+    SetVec(&position, 0.0f, 0.0f, 0.0f);
     radius = 1.5f;
     active = 0;
     released = 0;

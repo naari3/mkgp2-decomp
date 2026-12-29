@@ -9,6 +9,7 @@
 #include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
 #include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 extern "C" {
 /* The eight corner directions of a box (.data). */
@@ -49,12 +50,8 @@ inline int BBox::FindOctant(Vec *pos, float radius) {
 
 BBox::BBox() {
     g_bboxNodeCount++;
-    min.x = 0.0f;
-    min.y = 0.0f;
-    min.z = 0.0f;
-    max.x = 0.0f;
-    max.y = 0.0f;
-    max.z = 0.0f;
+    SetVec(&min, 0.0f, 0.0f, 0.0f);
+    SetVec(&max, 0.0f, 0.0f, 0.0f);
     oct = 0;
     parent = 0;
     next = 0;
@@ -64,12 +61,8 @@ BBox::BBox() {
 
 BBox::BBox(Vec *min_, Vec *max_, BBox *parent_, int oct_) {
     g_bboxNodeCount++;
-    min.x = 0.0f;
-    min.y = 0.0f;
-    min.z = 0.0f;
-    max.x = 0.0f;
-    max.y = 0.0f;
-    max.z = 0.0f;
+    SetVec(&min, 0.0f, 0.0f, 0.0f);
+    SetVec(&max, 0.0f, 0.0f, 0.0f);
     oct = oct_;
     parent = parent_;
     next = 0;
@@ -186,12 +179,8 @@ void BBox::EnsureChild(int oct) {
     float cx = hx * g_bboxOctantDirs[oct].x + center.x;
     float cy = hy * g_bboxOctantDirs[oct].y + center.y;
     float cz = hz * g_bboxOctantDirs[oct].z + center.z;
-    lo.x = cx - hx;
-    lo.y = cy - hy;
-    lo.z = cz - hz;
-    hi.x = cx + hx;
-    hi.y = cy + hy;
-    hi.z = cz + hz;
+    SetVec(&lo, cx - hx, cy - hy, cz - hz);
+    SetVec(&hi, cx + hx, cy + hy, cz + hz);
     BBox *nb = new BBox(&lo, &hi, this, oct);
     if (child == 0) {
         child = nb;

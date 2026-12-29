@@ -18,6 +18,7 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/KartAnimId.h"
 #include "game/types/operator_new.h"
+#include "game/types/Vec3c.h"
 
 /* Clears the player kart before its models are loaded. */
 void KPPlayerKart::Clear() {
@@ -27,9 +28,7 @@ void KPPlayerKart::Clear() {
     hand = 0;
     effect = 0;
     unkD8 = 0;
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    SetVec(&vel, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < 49; i++) {
         parts[i] = 0;
     }

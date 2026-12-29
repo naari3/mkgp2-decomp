@@ -26,6 +26,7 @@
 
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
+#include "game/types/Vec3c.h"
 extern "C" {
 /* Wheel scale per CharacterId on the shared cart_tire.dat (Mametchi's are
  * smaller); a character's own tire set is not scaled. */
@@ -59,13 +60,9 @@ KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj 
     src[3] = srcRR;
     /* Never true; the target keeps both compares. */
     if (characterId < 0 && characterId >= CHARA_COUNT) {
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        SetVec(&scale, 1.0f, 1.0f, 1.0f);
     } else if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        SetVec(&scale, 1.0f, 1.0f, 1.0f);
     } else {
         scale.x = g_kartTireScaleByCharacter[characterId];
         scale.y = g_kartTireScaleByCharacter[characterId];

@@ -23,6 +23,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
 #include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -122,9 +123,7 @@ extern const Vec2f kWobbleAmplitude[];
 }
 
 inline void HomingReticle::SetPos(float x, float y, float z) {
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
+    SetVec(&pos, x, y, z);
 }
 
 /* Off, with no rings on; the first reticle makes the shared effect, which
@@ -158,12 +157,8 @@ HomingMarker::HomingMarker(KartDriver *driver) {
     reticle = new HomingReticle();
     this->driver = driver;
     kart = 0;
-    target.x = 0.0f;
-    target.y = 0.0f;
-    target.z = 0.0f;
-    cur.x = 0.0f;
-    cur.y = 0.0f;
-    cur.z = 0.0f;
+    SetVec(&target, 0.0f, 0.0f, 0.0f);
+    SetVec(&cur, 0.0f, 0.0f, 0.0f);
     wobble = 0;
     phase = 0.0f;
     blend = 0.0f;
@@ -256,9 +251,7 @@ void HomingMarker::Update() {
     int state = reticle->id;
     switch (state) {
     case HomingReticle::PHASE_APPEAR:
-        cur.x = 320.0f;
-        cur.y = 220.0f;
-        cur.z = 0.0f;
+        SetVec(&cur, 320.0f, 220.0f, 0.0f);
         break;
     case HomingReticle::PHASE_SEARCH:
         if (kart) {
@@ -280,9 +273,7 @@ void HomingMarker::Update() {
                 cur.y += (220.0f - cur.y) * blend;
                 cur.z += -cur.z * blend;
             } else {
-                cur.x = 320.0f;
-                cur.y = 220.0f;
-                cur.z = 0.0f;
+                SetVec(&cur, 320.0f, 220.0f, 0.0f);
             }
             if ((phase += 1.0f) >= 60.0f) {
                 phase = 0.0f;
@@ -316,12 +307,8 @@ void HomingMarker::Draw() {
 
 EffectHandle::EffectHandle() {
     reticle = new HomingReticle();
-    anchor.x = 0.0f;
-    anchor.y = 0.0f;
-    anchor.z = 0.0f;
-    cur.x = 0.0f;
-    cur.y = 0.0f;
-    cur.z = 0.0f;
+    SetVec(&anchor, 0.0f, 0.0f, 0.0f);
+    SetVec(&cur, 0.0f, 0.0f, 0.0f);
     blend = 0.0f;
 }
 

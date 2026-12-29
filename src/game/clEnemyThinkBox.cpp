@@ -390,9 +390,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
                     float (*m)[4] = other->driver->GetKartRootMtx();
                     Vec v;
                     float y = m[1][3], z = m[2][3], x = m[0][3];
-                    v.x = x;
-                    v.y = y;
-                    v.z = z;
+                    SetVec(&v, x, y, z);
                     float d = PSVECSquareDistance(&v, &pos);
                     if (d < p->distanceSquared) {
                         p->distanceSquared = d;
@@ -936,9 +934,7 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
                 Vec to;
                 float ny = n[1][3];
                 float nz = n[2][3];
-                to.x = n[0][3];
-                to.y = ny;
-                to.z = nz;
+                SetVec(&to, n[0][3], ny, nz);
                 float distance = PSVECSquareDistance(&to, &from);
                 if (distance < record->distanceSquared) {
                     record->distanceSquared = distance;

@@ -30,6 +30,7 @@ extern "C" {
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"
+#include "game/types/Vec3c.h"
 
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
@@ -1361,16 +1362,12 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
             }
         }
     }
-    center.x = 0.5f * (hi.x + lo.x);
-    center.y = 0.5f * (hi.y + lo.y);
-    center.z = 0.5f * (hi.z + lo.z);
+    SetVec(&center, 0.5f * (hi.x + lo.x), 0.5f * (hi.y + lo.y), 0.5f * (hi.z + lo.z));
     if (j) {
         if (j->flags & JOBJ_BILLBOARD_MASK) {
             switch (j->flags & JOBJ_BILLBOARD_MASK) {
             case JOBJ_BILLBOARD:
-                center.x = 0.0f;
-                center.y = 0.0f;
-                center.z = 0.0f;
+                SetVec(&center, 0.0f, 0.0f, 0.0f);
                 break;
             case JOBJ_VBILLBOARD:
                 center.x = 0.0f;

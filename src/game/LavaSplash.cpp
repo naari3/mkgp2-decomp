@@ -32,6 +32,7 @@ static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MtxTranslationInline.h"
+#include "game/types/Vec3c.h"
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
@@ -108,9 +109,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
         if (!bursts[i].active) {
             bursts[i].t = 0.0f;
             bursts[i].size = size;
-            bursts[i].pos.x = x;
-            bursts[i].pos.y = y;
-            bursts[i].pos.z = z;
+            SetVec(&bursts[i].pos, x, y, z);
             for (int j = 0; j < 10; j++) {
                 float angle = MTXDegToRad(360.0f) * g_randTable64[randIdx];
                 randIdx++;
@@ -120,9 +119,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
                 bursts[i].sparks[j].vel.x = size * sinf(angle);
                 bursts[i].sparks[j].vel.z = size * cosf(angle);
                 bursts[i].sparks[j].vel.y = size * (1.5f + g_randTable64[randIdx]);
-                bursts[i].sparks[j].pos.x = x;
-                bursts[i].sparks[j].pos.y = y;
-                bursts[i].sparks[j].pos.z = z;
+                SetVec(&bursts[i].sparks[j].pos, x, y, z);
                 bursts[i].sparks[j].scale = 0.1f * size;
                 bursts[i].sparks[j].gravity = 0.2f * size;
             }

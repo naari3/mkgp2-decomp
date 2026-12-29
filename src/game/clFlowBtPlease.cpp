@@ -21,6 +21,7 @@
 #include "game/PlayerData.h"
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
+#include "game/types/Vec3c.h"
 
 extern "C++" {
 #include <memory>
@@ -353,13 +354,9 @@ clFlowBtPlease::clFlowBtPlease() {
     timer = 0;
     phase = PHASE_WAIT_SYNC;
     Vec pos;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 50.0f;
+    SetVec(&pos, 0.0f, 0.0f, 50.0f);
     world->SetEyePosition(&pos);
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
     world->SetInterest(&pos);
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);

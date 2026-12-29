@@ -35,6 +35,7 @@
 #include "game/JObjInline.h"
 #include "game/CSParts.h"
 #include "game/types/clCSPartsPlatform.h"
+#include "game/types/Vec3c.h"
 
 extern "C" {
 const char *g_ceremonyJointNames[6] = {
@@ -394,9 +395,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     HSD_JObj *joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
     HSD_JObjGetTranslation(joint, &pos);
     joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
-    rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
+    SetVec(&rot, 0.0f, 0.0f, 0.0f);
     if (place == 0) {
         pos.z += 2.0f;
     }

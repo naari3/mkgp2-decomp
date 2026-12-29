@@ -31,6 +31,7 @@
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
 #include "sysdolphin/baselib/dobj.h"
 #include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 #include <dolphin/mtx.h>
 extern "C" {
@@ -78,19 +79,11 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     }
     dobjCount = 0;
     alpha = 0xFF;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    edge.x = 0.0f;
-    edge.y = 0.0f;
-    edge.z = 0.0f;
-    edgeNeg.x = 0.0f;
-    edgeNeg.y = 0.0f;
-    edgeNeg.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
+    SetVec(&edge, 0.0f, 0.0f, 0.0f);
+    SetVec(&edgeNeg, 0.0f, 0.0f, 0.0f);
     probe.active = 0;
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
+    SetVec(&pos, x, y, z);
     this->scale = scale;
     this->spread = spread;
     SetScreenSize();
@@ -105,15 +98,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     }
     dobjCount = 0;
     alpha = 0xFF;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    edge.x = 0.0f;
-    edge.y = 0.0f;
-    edge.z = 0.0f;
-    edgeNeg.x = 0.0f;
-    edgeNeg.y = 0.0f;
-    edgeNeg.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
+    SetVec(&edge, 0.0f, 0.0f, 0.0f);
+    SetVec(&edgeNeg, 0.0f, 0.0f, 0.0f);
     probe.active = 0;
     this->scale = scale;
     this->spread = spread;

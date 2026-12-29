@@ -32,6 +32,7 @@ extern "C" {
 #include "game/speed_curves.h"
 #include "game/kart_class_tables.h"
 #include "game/unused_zero.h"
+#include "game/types/Vec3c.h"
 }
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 
@@ -129,13 +130,9 @@ clFlowKart::clFlowKart() {
     for (int i = 3; i < 6; i++) {
         sprites[i] = 0;
     }
-    vector.x = 0.0f;
-    vector.y = 0.0f;
-    vector.z = 50.0f;
+    SetVec(&vector, 0.0f, 0.0f, 50.0f);
     scene->SetEyePosition(&vector);
-    vector.x = 0.0f;
-    vector.y = 0.0f;
-    vector.z = 0.0f;
+    SetVec(&vector, 0.0f, 0.0f, 0.0f);
     scene->SetInterest(&vector);
     int character = g_characterId;
     SetupDrivers(character);
