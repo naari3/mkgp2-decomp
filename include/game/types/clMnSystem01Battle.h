@@ -3,20 +3,13 @@
 
 #include "game/clCSSceneCreators.h"
 #include "game/Debug.h"
-#include "game/Sci2CardRW.h"
-#include "game/clsound/ClSound.h"
 #include "game/FlowScene.h"
 #include "game/types/clMnSetting.h"
 #include "game/types/MenuFactoryId.h"
-#include "game/types/PlayerData.h"
 #include "game/types/PcbLinkSlot.h"
-#include "game/types/clMenuInput.h"
 #include "game/clMnLabel.h"
 #include "game/types/operator_new.h"
-#include "game/PCBCheck.h"
 #include "game/clMnSetting.h"
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
 
 extern "C++" {
 #include <memory>

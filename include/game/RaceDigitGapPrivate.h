@@ -1,9 +1,7 @@
 #ifndef GAME_RACE_DIGIT_GAP_PRIVATE_H
 #define GAME_RACE_DIGIT_GAP_PRIVATE_H
 
-#include "game/clGame.h"
 #include "game/Sci2CardRW.h"
-#include "game/BootDispatcher.h"
 #include "game/RaceDigitsPrivate.h"
 #include "game/RaceClock.h"
 

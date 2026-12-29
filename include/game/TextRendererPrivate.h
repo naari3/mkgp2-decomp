@@ -3,8 +3,6 @@
 #define GAME_TEXTRENDERERPRIVATE_H
 
 #include "game/FlowScene.h"
-#include "game/types/TextManager.h"
-#include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 
 extern "C" {

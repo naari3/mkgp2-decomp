@@ -1,15 +1,11 @@
 #ifndef GAME_CLMRRFACE_H
 #define GAME_CLMRRFACE_H
 
-#include "game/SpriteHandle.h"
-#include "game/ItemTables.h"
 #include "game/types/VObject.h"
-#include "game/FlowScene.h"
 #include "game/clEnemyParam.h"
 #include "game/GameIds.h"
 #include "game/types/clFaceEffect.h"
 #include "game/types/PathEntry.h"
-#include "game/types/PathCursor.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/FaceEffect.h"

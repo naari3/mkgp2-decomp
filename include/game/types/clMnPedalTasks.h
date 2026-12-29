@@ -8,7 +8,6 @@
 #include "game/GameIds.h"
 #include "game/SpriteHandle.h"
 #include "game/clFloatCntScheduler.h"
-#include "game/types/AnimResStep.h"
 
 /* Pedal banner and its font sprites; shared legacy countdown views remain available. */
 

@@ -9,10 +9,8 @@
  */
 
 #include "game/types/KartDriver.h"
-#include "game/types/Vec3c.h"
 #include "game/types/KartVisual.h"
 #include "game/types/KartAudioChannel.h"
-#include "game/types/CollisionObject.h"
 #include "game/types/HitPostureMgr.h"
 #include "game/types/clEnemyRunInterface.h"
 

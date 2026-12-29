@@ -3,10 +3,7 @@
 
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/math_fns.h"
-#include "game/types/Vec3c.h"
-#include "game/types/CollisionObject.h"
 #include "game/clObjCollChecker.h"
-#include "game/types/mtx_fns.h"
 #include "game/KartItem.h"
 #include "sysdolphin/baselib/mtx.h"
 

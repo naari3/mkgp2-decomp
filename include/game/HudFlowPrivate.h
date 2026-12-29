@@ -2,10 +2,8 @@
 #define GAME_HUDFLOWPRIVATE_H
 
 #include "game/clFlow.h"
-#include "game/ItemDisplay.h"
 #include "game/clsound/ClSound.h"
 #include "game/GameIds.h"
-#include "game/types/clSceneInterface.h"
 #include "game/types/RoundResult.h"
 #include "game/types/clGameOver.h"
 #include "game/types/FlashFx.h"

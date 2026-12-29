@@ -2,7 +2,6 @@
 #define GAME_RESULTSCENE_PRIVATE_H
 
 /* Private ABI views for resultscene.cpp constructor-owned objects. */
-#include "game/types/Sprite.h"
 /* The popup labels are TextManager lines. */
 #include "game/types/TextManager.h"
 

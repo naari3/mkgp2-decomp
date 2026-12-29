@@ -2,7 +2,6 @@
 #define _MUSYX_VSAMPLES
 
 #include "musyx/musyx.h"
-#include "musyx/synth.h"
 
 #ifdef __cplusplus
 extern "C" {

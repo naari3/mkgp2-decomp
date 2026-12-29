@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLMAPEFFECTWCC_H
 #define GAME_TYPES_CLMAPEFFECTWCC_H
 
-#include "game/types/HSD_JObj.h"
 struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"

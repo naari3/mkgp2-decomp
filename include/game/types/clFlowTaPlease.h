@@ -3,7 +3,6 @@
 #include "game/CreditHud.h"
 #include "game/FlowScene.h"
 #include "game/types/clFlowProcess.h"
-#include "game/singleton.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/Sprite.h"
 #include "game/types/ReverseMark.h"

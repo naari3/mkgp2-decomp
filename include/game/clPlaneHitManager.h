@@ -1,8 +1,6 @@
 #ifndef GAME_CLPLANEHITMANAGER_H
 #define GAME_CLPLANEHITMANAGER_H
 
-#include "game/types/Vec.h"
-#include "game/types/teSingleton.h"
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

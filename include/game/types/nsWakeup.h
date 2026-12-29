@@ -1,11 +1,9 @@
 #ifndef GAME_TYPES_NSWAKEUP_H
 #define GAME_TYPES_NSWAKEUP_H
 
-#include "game/Debug.h"
 #include "game/NamCam.h"
 #include "game/types/pmf.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/StrPcbDevice.h"
 #include "game/TextRendererPrivate.h"
 #include "game/ServiceButtonPrivate.h"
 #include "libc/stdarg.h"

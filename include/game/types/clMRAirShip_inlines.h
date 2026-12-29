@@ -2,14 +2,11 @@
 #define GAME_TYPES_CLMRAIRSHIP_INLINES_H
 
 #include "game/Debug.h"
-#include "game/types/math_fns.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 

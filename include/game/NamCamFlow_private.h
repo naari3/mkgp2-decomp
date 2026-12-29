@@ -1,13 +1,10 @@
 #ifndef GAME_NAMCAMFLOW_PRIVATE_H
 #define GAME_NAMCAMFLOW_PRIVATE_H
 
-#include "game/SpriteHandle.h"
 #include "game/NamCam.h"
 #include "game/PCBCheck.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
-#include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"

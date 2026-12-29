@@ -3,11 +3,9 @@
 
 #include "game/types/Vec2.h"
 #include "game/ResourceTable.h"
-#include "game/FlowScene.h"
 #include "game/types/clFaceEffect.h"
 #include "game/clGame.h"
 #include "game/FaceEffect.h"
-#include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
 #include "game/KartVariantBindings.h"
 

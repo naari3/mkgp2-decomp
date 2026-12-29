@@ -1,10 +1,8 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
-#include "game/Debug.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/DegToRad.h"
-#include "game/UISeHelpers.h"
 #include "game/SpriteGroupCreate.h"
 
 #include "game/types/ConfettiField.h"
@@ -13,7 +11,6 @@
 #include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
 
-#include "game/sprite/Sprite.h"
 
 #include "game/Rumble.h"
 
@@ -26,7 +23,6 @@
 #include "game/types/BackupData.h"
 #include "game/TextRenderer.h"
 #include "game/types/PlayerData.h"
-#include "game/singleton.h"
 
 #include "game/types/PopupInfo.h"
 
@@ -145,7 +141,6 @@ extern const PopupAnim g_titlePopupAnims[4];
 #include "game/types/ChoicePanel.h"
 
 extern "C" {
-#include "game/clFlowItem.h"
 #include "game/SpriteHandle.h"
 }
 

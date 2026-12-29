@@ -4,7 +4,6 @@
 #include "game/Debug.h"
 
 #include <vector>
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/size_t.h"
 
 extern "C" {

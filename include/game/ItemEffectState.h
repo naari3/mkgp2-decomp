@@ -4,7 +4,5 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/RearTarget.h"
-#include "game/types/RearTargetPicker.h"
 
 #endif /* GAME_ITEMEFFECTSTATE_H */

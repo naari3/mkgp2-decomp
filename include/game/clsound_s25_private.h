@@ -2,7 +2,6 @@
 #define GAME_CLSOUND_S25_PRIVATE_H
 /* Layouts follow dolphin/dvd.h and musyx/musyx.h. Their umbrella includes
  * require unavailable C library headers in the game compiler profile. */
-#include "dolphin/dvd.h"
 struct ClStream;
 extern "C" {
 typedef struct SND_AUX_REVERBHI {

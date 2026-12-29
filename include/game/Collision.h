@@ -1,7 +1,6 @@
 #ifndef GAME_COLLISION_H
 #define GAME_COLLISION_H
 
-#include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/CollisionObject.h"

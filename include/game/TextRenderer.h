@@ -5,6 +5,5 @@
 
 /* The text renderer as the units that draw TextManager lines call it
  * (game/TextRenderer_Draw.cpp). See game/TexMgr.h. */
-#include "game/types/TextManager.h"
 
 #endif /* GAME_TEXTRENDERER_H */

@@ -20,7 +20,6 @@ struct HSD_TObj *HSD_TObjGetNext(struct HSD_TObj *tobj);
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/TObjView.h"
 
 #ifdef __cplusplus
 extern "C" {

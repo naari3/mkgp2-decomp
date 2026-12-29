@@ -4,7 +4,6 @@
 #include "game/PCBCheck.h"
 
 #include "game/types/bitfields.h"
-#include "game/types/PcbConnState.h"
 #include "triforce/acsocket.h"
 
 /* A TCP connection of the cabinet link (PcbConn.cpp). 0x60 bytes:

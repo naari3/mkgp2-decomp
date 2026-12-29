@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLMAPEFFECTPC_H
 #define GAME_TYPES_CLMAPEFFECTPC_H
 
-#include "game/types/HSD_JObj.h"
 struct clNormal3D;
 struct ZoneVisibility;
 #include "game/types/PartsList.h"

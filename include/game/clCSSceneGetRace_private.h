@@ -1,4 +1,3 @@
-#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 /*
  * 0x80224ECC..0x802253EC: fade-in/out banner scene (vtable __vt__16clCSSceneGetRace,
@@ -21,7 +20,6 @@ extern "C++" {
 #include "game/types/RoundResult.h"
 
 extern "C" {
-#include "game/types/teSingleton.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"

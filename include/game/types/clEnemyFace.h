@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLENEMYFACE_H
 #define GAME_TYPES_CLENEMYFACE_H
 
-#include "game/Debug.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/clGame.h"
 #include "game/ResourceTable.h"
@@ -9,7 +8,6 @@
 #include <memory>
 #include <dolphin/gx.h>
 
-#include "game/types/teSingleton.h"
 class clDrawManager;
 
 // Shared class definitions for the converted EnemyFace methods and face destructor.
@@ -20,17 +18,13 @@ class clDrawManager;
 extern "C++" {
 }
 
-#include "game/types/MtxTypes.h"
 
 #include "game/texPalette.h"
 #include "game/types/WGPipe.h"
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-#include "game/types/Vec3c.h"
 
-#include "game/types/Vec.h"
 
-#include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 
 #include "game/types/TireSprite.h"
@@ -49,7 +43,6 @@ struct clCamera;
 #include "game/clNormal3D.h"
 #include "game/KartItem.h"
 #include "game/SpriteHandle.h"
-#include "game/FaceEffect.h"
 }
 
 #endif

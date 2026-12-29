@@ -7,7 +7,6 @@
 #include "game/types/Vec2.h"
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-#include "game/types/teSingleton.h"
 #include "game/types/clCDispInterface.h"
 
 /*

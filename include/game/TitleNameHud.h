@@ -9,17 +9,13 @@
  * The glyph codes come from laying the name out in a temporary TextManager.
  */
 
-#include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
 
 #include "game/types/Vec2.h"
 
 /* Stack TextManager built by TextManager::Init; glyph codes start at +0x24. */
-#include "game/types/TextManager.h"
 
 class clRankLog;
 
-#include "game/types/teSingleton.h"
 
 #include "game/types/clCDispInterface.h"
 

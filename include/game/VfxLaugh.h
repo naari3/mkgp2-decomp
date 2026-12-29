@@ -3,7 +3,6 @@
 
 /* The laughing-bag effect (VfxLaugh.cpp), driven by Item_WaraiBukuro.cpp. */
 
-#include "game/types/Vec.h"
 
 struct DrawEffect;
 
