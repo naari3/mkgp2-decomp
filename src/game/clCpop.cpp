@@ -125,10 +125,10 @@ clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer
     alpha = new clIntCounter[4];
     scale = new clFloatCounter[5];
     alpha[0].Set(0, 0, 6);
-    alpha[1].Set(0xFF, 0xFF, 6);
+    alpha[1].Set(255, 255, 6);
     scale[0].Set(0.3f, 0.3f, 6);
     scale[1].Set(0.3f, 0.3f, 6);
-    alpha[2].Set(0, 0xFF, 12);
+    alpha[2].Set(0, 255, 12);
     scale[2].Set(0.3f, 1.1f, 12);
     alpha[3].Set(0, 0, 1);
     scale[3].Set(1.0f, 1.0f, 1);
@@ -192,10 +192,10 @@ void clCpopSuccess::Intro() {
     if (scale[2].Done()) {
         float v = scale[2].Value();
         if (1.1f == v) {
-            alpha[2].Set(0xFF, 0x7F, 6);
+            alpha[2].Set(255, 127, 6);
             scale[2].Set(1.1f, 1.25f, 6);
         } else if (1.25f == v) {
-            alpha[2].Set(0x7F, 0, 5);
+            alpha[2].Set(127, 0, 5);
             scale[2].Set(1.25f, 1.5f, 5);
         }
     }
@@ -205,7 +205,7 @@ void clCpopSuccess::Intro() {
         if (0.3f == v) {
             scale[0].Set(0.3f, 0.99f, 9);
             scale[1].Set(0.3f, 0.99f, 9);
-            alpha[0].Set(0, 0xFF, 9);
+            alpha[0].Set(0, 255, 9);
         } else if (0.99f == v) {
             scale[0].Set(1.0f, 1.08f, 3);
             scale[1].Set(1.0f, 1.08f, 3);
@@ -213,13 +213,13 @@ void clCpopSuccess::Intro() {
             scale[0].Set(1.08f, 1.0f, 3);
             scale[1].Set(1.08f, 1.0f, 3);
         } else if (1.0f == v) {
-            scale[0].Set(1.0f, 1.01f, 0x4F);
-            scale[1].Set(1.0f, 1.01f, 0x4F);
-            alpha[1].Set(0xFF, 0, 14);
+            scale[0].Set(1.0f, 1.01f, 79);
+            scale[1].Set(1.0f, 1.01f, 79);
+            alpha[1].Set(255, 0, 14);
         } else {
             scale[0].Set(1.0f, 0.95f, 5);
             scale[1].Set(1.0f, 1.15f, 5);
-            alpha[1].Set(0, 0xFF, 5);
+            alpha[1].Set(0, 255, 5);
             alpha[2].Set(0, 0, 5);
             scale[2].Set(0.95f, 0.95f, 5);
             scale[3].Set(1.15f, 1.15f, 5);
@@ -262,7 +262,7 @@ void clCpopSuccess::Hold() {
         if (scale[2].Value() == 0.95f) {
             alpha[0].Set(0, 0, 1);
             alpha[1].Set(0, 0, 1);
-            alpha[2].Set(0, 0xFF, 10);
+            alpha[2].Set(0, 255, 10);
             scale[2].Set(0.95f, 1.8f, 10);
             scale[3].Set(1.15f, 0.4f, 10);
             scale[4].Set(0.0f, 106.0f, 10);

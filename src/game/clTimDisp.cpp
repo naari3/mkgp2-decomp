@@ -78,8 +78,8 @@ struct LastSecondsDigit {
     ~LastSecondsDigit() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
         active = 1;
-        scale->Set(2.5f, 1.0f, 0x1E);
-        fade->Set(-0x100, 0x100, 0x1E);
+        scale->Set(2.5f, 1.0f, 30);
+        fade->Set(-256, 256, 30);
         if (d >= 0 && d <= 5) {
             SpriteLayer_SetResource(sprite, d + RES_LAST_DIGIT_0);
         }
@@ -96,7 +96,7 @@ struct LastSecondsDigit {
                 scale->Set(1.0f, 1.0f, 1);
             }
             if (fade->Done()) {
-                fade->Set(0xFF, 0xFF, 1);
+                fade->Set(255, 255, 1);
             }
             SpriteHandle_SetCornerAlpha(sprite, fade->Value() < 0 ? 0 : (unsigned char)fade->Value());
             {
