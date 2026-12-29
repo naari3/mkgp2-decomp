@@ -8,7 +8,6 @@
 #include "game/types/DrawEffect.h"
 
 #include "game/DrawEffectPool.h"
-struct KartDriver;
 #include "game/KartItem.h"
 
 static inline void DrawEffect_TickTimer(unsigned int *t)

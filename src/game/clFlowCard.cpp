@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
  * (game/ChoicePanelInline.h). */
-#include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
@@ -66,7 +65,6 @@ extern "C" {
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
 
-#include "game/ContinueScene.h"
 
 #include "game/clGame.h"
 

@@ -6,8 +6,6 @@
 
 #include "game/types/BackupData.h"
 
-struct CardCreateState;
-
 /* One step of a card reader/writer sequence; returns 1 when done. */
 typedef unsigned char (*CardRWStepFn)(void);
 
@@ -68,7 +66,5 @@ enum TestPageId {
     TESTPAGE_BOOK_CHARACTER = 31,
     TESTPAGE_NONE = 32             /* handled, draws nothing */
 };
-
-
 
 #endif /* GAME_TYPES_TESTPAGE_H */

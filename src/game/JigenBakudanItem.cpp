@@ -22,7 +22,6 @@
 #include "game/types/Vec.h"
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
-#include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
 #include "game/ItemFinish.h"
 #include "game/ItemAlias.h"

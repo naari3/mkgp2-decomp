@@ -19,7 +19,6 @@
 
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
-#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 #include "game/ItemObjectManager.h"

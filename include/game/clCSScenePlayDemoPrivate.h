@@ -16,7 +16,6 @@
 #include "game/DemoKartScene.h"
 #include "game/RaceClock.h"
 #include "game/TransitionEffect.h"
-#include "game/ItemSelect.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/PathCursor.h"
 #include "game/clGame.h"
@@ -38,7 +37,6 @@
 extern "C" {
 extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
-class clScreenEffect;
 }
 
 class clItemBoxManager;
@@ -46,12 +44,10 @@ class clItemBoxManager;
 extern "C" {
 extern int g_battleRouletteCounter, g_raceResultCode;
 extern const float g_attractFadeFrames;
-extern const Vec demoZero1, demoZero2;
+extern const Vec demoZero1;
 extern Vec g_playDemoEye, g_playDemoInterest;
-struct KartDriver;
 
 }
-struct HSD_LObj;
 struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
 extern "C" {
 extern unsigned long *HSD_RandSeedPtr;
@@ -62,7 +58,6 @@ void srand(unsigned int seed);
 void *OSAllocFromHeap(int heap, unsigned long size);
 void OSFreeToHeap(int, void *);
 void RaceScene_ClearPlayerSlotPointers();
-struct SpawnRow;
 struct Waypoint *CourseData_GetDefaultPathKey_Safe();
 
 }

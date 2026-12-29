@@ -1,5 +1,0 @@
-#ifndef GAME_LAPBANNER_H
-#define GAME_LAPBANNER_H
-
-
-#endif /* GAME_LAPBANNER_H */

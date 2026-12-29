@@ -12,10 +12,6 @@
 
 typedef clInputInterface InputPlayer;
 
-extern "C" {
-struct InputManager;
-}
-
 /* Draws a menu table; entry `sel` blinks (hidden while self->blink is past
  * 30, BLINK_SHOWN in clTestMode.cpp). Callers pass their cursor plus the
  * number of title rows above the first choice. */

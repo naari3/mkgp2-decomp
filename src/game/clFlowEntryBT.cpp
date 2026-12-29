@@ -5,10 +5,8 @@
  * has the card reader take in a card when the service settings allow it.
  */
 
-#include "game/ChoicePanelClass.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
-#include "game/ChoicePanel.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include <dolphin/os/OSTime.h>

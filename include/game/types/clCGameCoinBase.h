@@ -5,7 +5,6 @@
 struct clNormal3D;
 
 /* The owning unit defines ShotVec::Zero. */
-struct clJobRunner;
 
 /* One coin shot and its 20-point trail. */
 struct CoinShotTrail { int age; ShotVec pos; };

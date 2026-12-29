@@ -13,7 +13,6 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/HSD_DObj.h"
 
 #include "game/types/Vec.h"
 #include "game/RaceSound.h"

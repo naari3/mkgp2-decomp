@@ -22,7 +22,6 @@ struct clShadow;
 struct HSD_LObj;
 struct HudManager;
 struct KartMovement;
-struct SpriteHandle;
 struct clCSModel;
 
 /* The camera of the jump-distance game (clCGameDN::Update sets the state): it

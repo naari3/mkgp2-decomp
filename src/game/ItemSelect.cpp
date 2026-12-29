@@ -4,7 +4,6 @@
 #include "game/SoundIds.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/StrPcb.h"
-#include "game/ItemSelect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"

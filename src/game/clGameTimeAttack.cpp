@@ -26,7 +26,6 @@
 #include "game/types/ISESlot.h"
 #include "game/car.h"
 #include "game/BootDispatcher.h"
-#include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/operator_new.h"

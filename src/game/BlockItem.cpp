@@ -22,7 +22,6 @@
 #include "game/types/Vec.h"
 
 #include "game/Item.h"
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

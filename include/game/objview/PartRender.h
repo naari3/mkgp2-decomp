@@ -6,6 +6,4 @@
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
 
-struct HSD_DObj;
-
 #endif

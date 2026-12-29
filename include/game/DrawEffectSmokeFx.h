@@ -7,7 +7,6 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct DrawEffect;
-struct Vec;
 
 extern "C" {
 
@@ -16,8 +15,6 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *);
 void Effect_RakugakiInk_Update(DrawEffect *);
 
 }
-
-struct Mtx34;
 
 extern "C" {
 

@@ -43,21 +43,16 @@ PMF_TYPE(CardStep, nsWakeup::clInterface, int, ());
  * PTMF), seen as this class's step pointer so that a step compares with it. */
 extern "C" CardStep __ptmf_null;
 namespace nsWakeup {
-struct clSteerChecker;
-struct clButtonChecker;
-struct clCardPrinterChecker;
-struct clCameraChecker;
 }
 using namespace nsWakeup;
 /* FlowScene.h sees the TextManager destructor out of line; this unit emits it. */
 #include <dolphin/os/OSTime.h>
 extern "C" {
-extern void *__vt__Q28nsWakeup11clInterface[], *__vt__Q28nsWakeup15clButtonChecker[];
+extern void *__vt__Q28nsWakeup11clInterface[];
 extern CardTextLine g_steerCheckerLines[][2];
 extern CardTextLine g_buttonCheckerLines[][2];
 extern const CardTextLine g_cameraCheckerTexts[4][2];
 extern const char *const g_printerCheckerTexts[26];
-struct Sci2Card;
 int Sci2Card_ClassifyStatusToCode();
 void CardRwCheckFailed_Set(unsigned char value);
 void CameraCheckFailed_Set(unsigned char value);

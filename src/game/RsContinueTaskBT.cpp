@@ -9,7 +9,6 @@
 #include "game/ItemDisplay.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
-#include "game/ChoicePanel.h"
 #include "game/types/clButtonLamp.h"
 
 #include "game/types/clMnCardClasses.h"
@@ -32,7 +31,6 @@
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
-#include "game/ContinueScene.h"
 #include "game/clFlowCourse.h"
 #include "game/PCBCheck.h"
 #include "game/InputMgr.h"

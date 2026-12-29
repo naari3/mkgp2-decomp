@@ -16,7 +16,6 @@
 #include "game/SpriteHandle.h"
 #include "game/PreviewModel.h"
 #include "game/clGame.h"
-#include "game/csAnim.h"
 #include "game/CourseTables.h"
 #include "game/ItemPoseInline.h"
 #include "game/FloatStep.h"

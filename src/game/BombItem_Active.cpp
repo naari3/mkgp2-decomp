@@ -16,7 +16,6 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/Item.h"
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemObjectManager.h"

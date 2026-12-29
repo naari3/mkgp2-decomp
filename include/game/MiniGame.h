@@ -5,7 +5,6 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/CoinTable.h"
-struct clCGame;
 
 /* What MiniGame_GetCourseData returns for the MR course (clCGameMR: the
  * watermelon ball's physics, SuikaBallObj::SetParams), for the DK course

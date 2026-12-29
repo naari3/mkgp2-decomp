@@ -42,7 +42,6 @@
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-#include "game/car.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 #include "game/SafeDelete.h"

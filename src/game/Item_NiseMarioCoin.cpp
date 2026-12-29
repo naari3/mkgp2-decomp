@@ -16,7 +16,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

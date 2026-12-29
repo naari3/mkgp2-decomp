@@ -10,12 +10,10 @@
 #include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/ResCtrl.h"
-#include "game/ChoicePanelClass.h"
 #include "game/ChoicePanelInline.h"
 #include "game/clMnSetting.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-#include "game/ChoicePanel.h"
 #include "game/types/clButtonLamp.h"
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"
@@ -45,7 +43,6 @@
  * for host" text, waits for the host PCB through a clCSPartsContPlayerBT and lets the
  * player open a coin popup (NetJoinPopup) while waiting.
  */
-
 
 struct SpriteBox;
 

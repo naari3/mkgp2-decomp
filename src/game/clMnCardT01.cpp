@@ -16,7 +16,6 @@
 #include "game/clCardErrCheck.h"
 #include "game/CreditMgr.h"
 #include "game/clMnPopup.h"
-#include "game/ContinueScene.h"
 #include "game/UISeHelpers.h"
 #include "game/types/FlowPanel.h"
 #include "game/CreditReady.h"

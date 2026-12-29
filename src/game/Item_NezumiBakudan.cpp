@@ -18,7 +18,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 
-#include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemAlias.h"

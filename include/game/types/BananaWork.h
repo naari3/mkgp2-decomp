@@ -4,8 +4,6 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-struct ItemObject;
-
 /* BananaWork::variant. */
 enum BananaVariant {
     BANANAKIND_BANANA,

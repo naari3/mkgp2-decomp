@@ -16,7 +16,6 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 
-#include "game/ItemHitRegistry.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"

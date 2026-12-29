@@ -37,7 +37,6 @@
 
 #include "game/types/ItemSelect.h"
 
-
 #include "game/HudManager.h"
 
 #include "game/types/ItemShowcase.h"
@@ -82,10 +81,8 @@ extern int g_vsPeerLap;
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/RaceContext.h"
 #include "game/car.h"
 #include "game/RaceFrame.h"
-#include "game/ItemSelect.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -106,7 +103,6 @@ Vec g_raceCamInterest;
 #include "game/InputMgr.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
-#include "game/clObjCollChecker.h"
 
 #include "game/CoinSystem.h"
 

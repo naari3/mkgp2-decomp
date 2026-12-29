@@ -81,10 +81,6 @@ static inline void Matrix4_RotateZXY(float matrix[4][4], const Vec &rotation) {
 }
 #endif
 
-struct EulerAngles;
-struct MgrVec;
-struct Mtx34;
-
 extern "C" {
 
 float Mtx44_GetPitchOfNegX(float m[4][4]);

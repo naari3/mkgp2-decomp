@@ -9,10 +9,6 @@
 
 /* Pedal banner and its font sprites; shared legacy countdown views remain available. */
 
-struct LObjList;
-
-struct clCamera;
-
 struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
 struct clMnHandleFont;

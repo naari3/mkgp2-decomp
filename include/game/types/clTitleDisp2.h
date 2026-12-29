@@ -17,8 +17,6 @@
  * The glyph codes come from laying the name out in a temporary TextManager.
  */
 
-class clRankLog;
-
 struct clTitleDisp2 : clCDispInterface {
     /* state: the race HUD panel's steps, as in clCrsDisp */
     enum State {

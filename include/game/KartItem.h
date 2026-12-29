@@ -9,9 +9,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct KartDriver;
-struct ISESlot;
 struct Vec;
-struct clNormal3D;
 
 extern "C" {
 

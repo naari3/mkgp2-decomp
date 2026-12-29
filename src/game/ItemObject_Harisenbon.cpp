@@ -23,7 +23,6 @@
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
 #include "game/types/SpriteSlot.h"
-#include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"

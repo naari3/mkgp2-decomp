@@ -13,7 +13,6 @@
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
 #include "game/types/math_fns.h"
-#include "game/clObjCollChecker.h"
 #include "game/KartItem.h"
 #include "sysdolphin/baselib/mtx.h"
 

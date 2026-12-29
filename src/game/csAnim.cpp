@@ -11,7 +11,6 @@
  */
 
 #include <dolphin/gx/GXEnum.h>
-#include "game/csAnim.h"
 #include "game/types/CSAnimKey.h"
 #include "game/Debug.h"
 #include "game/types/clCSAnim.h"

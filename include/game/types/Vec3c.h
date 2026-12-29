@@ -75,19 +75,6 @@ inline float Car_Vec3Length(const Vec *v) {
     return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
-inline float Car_Vec3Normalize(Vec *v) {
-    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (len <= 0.0f) {
-        v->x = v->y = v->z = 0.0f;
-        return 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-    return len;
-}
 }
 
 #endif /* GAME_TYPES_VEC3C_H */

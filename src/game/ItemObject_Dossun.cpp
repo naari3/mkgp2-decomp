@@ -18,7 +18,6 @@
 #include "game/ItemFinish.h"
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"
-#include "game/ItemHitRegistry.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemAlias.h"

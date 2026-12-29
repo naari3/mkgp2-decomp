@@ -11,7 +11,6 @@ clMnCardT01 *clMnCardT01_Create(int id);
 
 }
 
-#include "game/ChoicePanel.h"
 #include "game/types/clMnCardClasses.h"
 #include "game/types/TextManager.h"
 #include "game/types/clTimerDisp.h"

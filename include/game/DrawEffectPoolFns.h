@@ -5,7 +5,6 @@
  * defines them (game/DrawEffectPool.h holds the pool and its inline
  * allocator). */
 
-struct DrawEffect;
 #include "game/types/Vec.h"
 
 extern "C" {

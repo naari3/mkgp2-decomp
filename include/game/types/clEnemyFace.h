@@ -8,8 +8,6 @@
 #include <memory>
 #include <dolphin/gx.h>
 
-class clDrawManager;
-
 // Shared class definitions for the converted EnemyFace methods and face destructor.
 // The remaining renderer units retain their existing private views.
 
@@ -17,15 +15,11 @@ class clDrawManager;
 extern "C++" {
 }
 
-
 #include "game/texPalette.h"
 #include "game/types/WGPipe.h"
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-
-
 #include "game/ItemEffectBusPrivate.h"
-
 
 #include "game/EnemyFaceClasses.h"
 
@@ -37,7 +31,6 @@ extern TEXPalette *g_tireSpritePalettes[2];
 extern GXTlutObj *g_tireSpriteTluts[2];
 
 extern FaceRequest g_enemyFaceRequests[4];
-struct clCamera;
 }
 
 #endif

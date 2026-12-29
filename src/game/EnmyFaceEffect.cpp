@@ -18,7 +18,6 @@
 #include "game/types/clCamera.h"
 #include "game/types/operator_new.h"
 
-
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
@@ -29,7 +28,6 @@
 #include "game/types/Vec3c.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/KartVariantBindings.h"
 #include "game/FaceEffect.h"
 #include "game/clNormal3D.h"
 

@@ -26,7 +26,6 @@
 #include "game/types/BananaWork.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemAlias.h"
-#include "game/ItemHitRegistry.h"
 #include "game/clGame.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"

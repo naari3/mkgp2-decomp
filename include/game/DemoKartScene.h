@@ -61,7 +61,6 @@ struct DemoBase : DemoRoot {
 class clDrawManager;
 
 extern "C" {
-struct InputManager;
 struct KartVisual;
 }
 

@@ -10,7 +10,6 @@
 #include "game/LObjList.h"
 #include "game/misc3d/Backup_Region.h"
 
-
 #include "game/Rumble.h"
 
 #include "game/clsound/ClSound.h"
@@ -112,7 +111,6 @@ struct clCSPartsGetTitle : clCTaskInterface {
 typedef clInputInterface InputPlayer;
 
 extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
 
 }
@@ -127,13 +125,10 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
-
-
 extern PopupInfo *g_popupInfoByLang[2];
 #include "game/BootDispatcher.h"
 
 #include "game/PopupInline.h"
-
 
 }
 
@@ -207,7 +202,6 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
 
 #include "game/types/teSingleton.h"
 class clRankLog;
-
 
 #include "game/CreditMgr.h"
 #include "game/types/clMenuInput.h"

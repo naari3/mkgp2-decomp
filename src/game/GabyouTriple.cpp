@@ -33,7 +33,6 @@
 
 #include "game/MathLib.h"
 #include "game/Item.h"
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/types/math_fns.h"
 #include "game/DrawEffectCallbacks.h"

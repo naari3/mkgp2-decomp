@@ -6,7 +6,6 @@
 /* InputMgr.cpp: the input manager's per-player accessor. The manager holds
  * one clInputJAMMA; callers use it through its interface. */
 struct InputManager;
-class clInputInterface;
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

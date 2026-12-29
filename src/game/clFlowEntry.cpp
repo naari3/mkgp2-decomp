@@ -9,9 +9,7 @@
  * per-TU symbol bridges retain the names used by the other flow units.
  */
 #include "game/InputButtons.h"
-#include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
-#include "game/ChoicePanel.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clInputInterface.h"

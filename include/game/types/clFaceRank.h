@@ -7,10 +7,8 @@
 #include "game/clGame.h"
 #include "game/FaceEffect.h"
 #include "game/Sci2CardRW.h"
-#include "game/KartVariantBindings.h"
 
 /* clFaceRank and the helpers of the face-rank display (types/clFRnkDisp.h). */
-struct clFRnkDisp;
 /* clFaceRank has no base class; the first virtual declaration fixes its vptr. */
 class clFaceRank {
 public:

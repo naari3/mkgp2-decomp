@@ -5,7 +5,6 @@
 #include "game/PlayerDataCard.h"
 #include "game/types/clRankLog.h"
 #include "game/ItemDisplay.h"
-#include "game/ChoicePanel.h"
 #include "game/FlowScene.h"
 #include "game/PlayerData.h"
 #include "game/types/RoundResult.h"

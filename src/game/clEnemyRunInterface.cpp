@@ -27,7 +27,6 @@
 #include "game/types/KartDriver.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/math_fns.h"
-#include "game/clObjCollChecker.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "game/clGameMain.h"
 #include "game/types/AISystem.h"

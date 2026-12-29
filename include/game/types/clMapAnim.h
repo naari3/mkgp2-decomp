@@ -21,11 +21,6 @@ void HSD_JObjAnim(HSD_JObj *);
 extern "C++" {
 }
 
-// The canonical JObj header leaves the transform portion opaque.
-#include "game/types/JointTransform.h"
-static inline JointTransform *Transform(HSD_JObj *j) {
-    return (JointTransform *)&j->rotate;
-}
 #include "game/JObjInline.h"
 
 static inline void DirtyMatrix(HSD_JObj *j) {

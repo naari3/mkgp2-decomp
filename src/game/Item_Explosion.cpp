@@ -18,7 +18,6 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"

@@ -9,7 +9,6 @@
 #include "game/KartItem.h"
 #include "game/FaceEffect.h"
 
-struct PathManager;
 struct clMrrFace {
     virtual ~clMrrFace();
     KartDriver *render;

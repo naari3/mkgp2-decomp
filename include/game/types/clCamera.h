@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLCAMERA_H
 #define GAME_TYPES_CLCAMERA_H
 
-struct HSDObj;
 struct HSD_CObj;
 #include "game/types/CameraFrustum.h"
 #include "game/types/Scene3DDesc.h"

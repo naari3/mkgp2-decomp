@@ -98,7 +98,6 @@ struct AttractStep {
     unsigned char showCredits;
 };
 
-#include "game/types/LIter.h"
 #include "game/types/List.h"
 /* Iterator passed and returned by value (copy ctor: hidden pointer ABI). */
 struct ListPos {
@@ -107,7 +106,6 @@ struct ListPos {
     ListPos(const ListPos &p) : n(p.n) {}
 };
 
-#include "game/types/ListHead.h"
 
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"

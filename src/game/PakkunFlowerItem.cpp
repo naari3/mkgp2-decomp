@@ -23,7 +23,6 @@
 #include "game/speed_curves.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
-#include "game/ItemHitRegistry.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

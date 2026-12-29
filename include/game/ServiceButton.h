@@ -15,7 +15,6 @@ extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_ca
 extern struct BootCheckManager *g_bootCheckManager;
 extern struct BootTimer *g_bootTimer;
 extern BootColor g_frameClearColor;
-struct InputManager;
 void ClSound_Update(); void FrameUpdate();
 void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 

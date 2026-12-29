@@ -1,5 +1,0 @@
-#ifndef GAME_TYPES_CLRESULTTASK_H
-#define GAME_TYPES_CLRESULTTASK_H
-
-
-#endif

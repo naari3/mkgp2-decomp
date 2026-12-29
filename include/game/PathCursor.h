@@ -1,7 +1,6 @@
 #ifndef GAME_PATHCURSOR_H
 #define GAME_PATHCURSOR_H
 
-
 /* One course path waypoint; a list ends at the first negative flag. */
 struct Waypoint {
     int flag;
@@ -56,7 +55,6 @@ static inline int PathCursor_Wrap(PathCursor *path, int delta)
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-class clLineManager;
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

@@ -1,7 +1,6 @@
 /* clObjCollChecker and CollisionObject, 0x80207E3C..0x80209330: the
  * sphere/box overlap tests, the pair test and the per-frame update of the
  * collision lists, and the collision object setters. */
-#include "game/clObjCollChecker.h"
 #include "game/types/Vec3c.h"
 #include <dolphin/mtx.h>
 #include "game/types/CollisionObject.h"

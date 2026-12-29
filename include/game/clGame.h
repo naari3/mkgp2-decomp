@@ -13,7 +13,6 @@
 struct KartModelFiles;
 struct CharacterData;
 struct KartDriver;
-struct RaceContextSlot;
 struct RankSlot;
 
 struct clCamera;

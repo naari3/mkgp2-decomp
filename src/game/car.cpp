@@ -63,7 +63,6 @@ extern "C++" {
 #include "sysdolphin/baselib/tobj.h"
 #include "sysdolphin/baselib/fobj.h"
 #include "sysdolphin/baselib/random.h"
-#include "game/clObjCollChecker.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"

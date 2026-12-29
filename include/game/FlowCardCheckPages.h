@@ -29,22 +29,13 @@
  * still: written into FlowCardCheck.cpp, its inline destructors move under
  * -sym on (tried 12-29). */
 
-
 typedef clInputInterface InputPlayer;
-
-extern "C" {
-struct InputManager;
-}
 
 inline clFlowCCInterface::~clFlowCCInterface() {}
 
 struct SpritePairOwner;
 
 extern "C" const Vec2 g_cardCheckTitlePos;
-extern "C" {
-
-class clRankLog;
-}
 
 class clFlowCCBattle;
 class clFlowCCGP;

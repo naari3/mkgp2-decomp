@@ -2,7 +2,6 @@
  * (RaceContextSlot, types/RaceContextSlot.h): one slot per race kart, ghost or
  * CPU kart and per live item, which items use to find and lock onto a kart. */
 #include "game/types/RaceContextArray.h"
-#include "game/RaceContext.h"
 #include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/Vec.h"

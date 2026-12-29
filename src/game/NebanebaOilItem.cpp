@@ -23,7 +23,6 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
-#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectHitFx.h"
