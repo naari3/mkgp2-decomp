@@ -52,7 +52,7 @@ int SceneLights_RemoveByOwner(int owner) {
     for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         if (owner == g_sceneLightSlots[i].owner && g_sceneLightSlots[i].owner != -1) {
             g_sceneLightSlots[i].owner = -1;
-            g_sceneLightSlots[i].state = 5;
+            g_sceneLightSlots[i].state = SCENELIGHT_NONE;
         }
     }
     return 1;
@@ -76,7 +76,7 @@ int SceneLights_SelectNearest() {
 
     {
         for (int n = 0; n < SCENE_LIGHT_SLOTS; n++) {
-            if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == 0) {
+            if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == SCENELIGHT_AMBIENT) {
                 g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
                 chain = g_sceneLightsHead;
                 break;
@@ -115,7 +115,7 @@ int SceneLights_SelectNearest() {
         for (int k = 0; k < SCENE_LIGHT_SLOTS - 1; k++) {
             SceneLightSlot *a = &g_sceneLightSlots[k];
             if (a->rank != -1) {
-                if (a->state == 2 || a->state == 3 || a->state == 4) {
+                if (a->state == SCENELIGHT_LOCAL_2 || a->state == SCENELIGHT_LOCAL_3 || a->state == SCENELIGHT_LOCAL) {
                     for (int j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
                         if (g_sceneLightSlots[j].rank != -1) {
                             if (a->dist > g_sceneLightSlots[j].dist) {
@@ -133,7 +133,7 @@ int SceneLights_SelectNearest() {
     }
 
     for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
-        if (g_sceneLightSlots[i].owner != -1 && g_sceneLightSlots[i].state == 1) {
+        if (g_sceneLightSlots[i].owner != -1 && g_sceneLightSlots[i].state == SCENELIGHT_MAIN) {
             chain->next = g_sceneLightSlots[i].entry->handle;
             chain = g_sceneLightSlots[i].entry->handle;
             break;

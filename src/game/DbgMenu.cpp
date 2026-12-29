@@ -3,7 +3,6 @@
  * starts. The compiler emits every class's vtable and RTTI. */
 
 #include "game/clItemBoxManager.h"
-#include "game/AnimState.h"
 #include "game/DegToRad.h"
 #include "game/PreviewModel.h"
 #include "game/sprite/Sprite.h"
@@ -65,6 +64,7 @@
 #include "game/types/teSingleton.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/HSD_JObj.h"
+#include "game/DrawManagerFrame.h"
 #include <dolphin/gx/GXEnum.h>
 typedef clInputInterface InputPlayer;
 
@@ -157,7 +157,7 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 }
 
 /* The vertex writes below go to the FIFO by hand: GXPosition2f32 and the
- * other GXVert.h inlines in their place change the code (12-27, lane 1). */
+ * other GXVert.h inlines in their place change the code. */
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
@@ -293,6 +293,9 @@ inline void PaletteSet::NextColor() {
     }
 }
 
+/* Loads a palette file and makes a texture object for each entry: CI
+ * entries take the next of the 16 TLUT names in g_dbgPaletteColors, the
+ * rest are RGB. */
 static void LoadPaletteSet(PaletteSet &set, const char *name) {
     TEXLoadPalette_Retry(&set.pal, name);
     if (set.pal != 0) {
@@ -482,10 +485,10 @@ public:
 };
 
 /* ASSUMED: a scene the linker dropped whole. Its name is all that is left, in
- * .rodata between clHidaka_base's and clHidaka_test13's, which is where a class
- * defined behind clHidaka_test13 writes it (docs/matching_rules.md, 2026-12-27
- * 20:10Z: class names with no class in the binary). It has the virtuals every
- * scene has; their bodies are not known and left empty. */
+ * .rodata between clHidaka_base's and clHidaka_test13's, which is where a
+ * class defined behind clHidaka_test13 writes it (docs/matching_rules.md:
+ * class names with no class in the binary). It has the virtuals every scene
+ * has; their bodies are not known and left empty. */
 class clHidaka_test99 : public clHidaka_base {
 public:
     virtual unsigned char Update();
@@ -1215,8 +1218,7 @@ void clHidaka_test02::Draw() {
         obj->Exec();
         obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
         obj->RenderJObjTree(7);
-        clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-        teSingleton<clDrawManager>::GetInstance()->Dispatch();
+        DrawManager_FlushFrame();
         scene->Render();
     }
 }
@@ -1402,18 +1404,37 @@ unsigned char clHidaka_test08::Update() {
         return 1;
     }
     if (!view) {
-        JointTable t = { { { "movie old", 0, 0 },     { "movie all", 1, -1 },   { "movie cut0", 1, 0 },
-                           { "movie cut1", 1, 1 },    { "movie cut2", 1, 2 },   { "movie cut3", 1, 3 },
-                           { "movie cut4", 1, 4 },    { "movie cut5", 1, 5 },   { "movie cut6", 1, 6 },
-                           { "movie cut7", 1, 7 },    { "movie cut8", 1, 8 },   { "movie cut9", 1, 9 },
-                           { "movie cut10", 1, 10 },  { "movie cut11", 1, 11 }, { "movie cut12", 1, 12 },
-                           { "movie cut13", 1, 13 },  { "movie cut14", 1, 14 }, { "movie cut15", 1, 15 },
-                           { "movie cut16", 1, 16 },  { "movie cut17", 1, 17 }, { "movie cut18", 1, 18 },
-                           { "movie cut19", 1, 19 },  { "movie cut20", 1, 20 }, { "logo nintendo", 2, 0 },
-                           { "logo bng1", 2, 1 },     { "logo namco", 2, 2 },   { "logo bng2", 2, 3 },
-                           { "namcam old", 3, 0 },    { "namcam new", 4, 0 },   { "play 07 short", 5, 0 },
-                           { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 },
-                           { "how to play", 6, 0 } } };
+        JointTable t = { { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
+                           { "movie cut0", ATTRACTPAGE_SALES2, 0 },
+                           { "movie cut1", ATTRACTPAGE_SALES2, 1 },
+                           { "movie cut2", ATTRACTPAGE_SALES2, 2 },
+                           { "movie cut3", ATTRACTPAGE_SALES2, 3 },
+                           { "movie cut4", ATTRACTPAGE_SALES2, 4 },
+                           { "movie cut5", ATTRACTPAGE_SALES2, 5 },
+                           { "movie cut6", ATTRACTPAGE_SALES2, 6 },
+                           { "movie cut7", ATTRACTPAGE_SALES2, 7 },
+                           { "movie cut8", ATTRACTPAGE_SALES2, 8 },
+                           { "movie cut9", ATTRACTPAGE_SALES2, 9 },
+                           { "movie cut10", ATTRACTPAGE_SALES2, 10 },
+                           { "movie cut11", ATTRACTPAGE_SALES2, 11 },
+                           { "movie cut12", ATTRACTPAGE_SALES2, 12 },
+                           { "movie cut13", ATTRACTPAGE_SALES2, 13 },
+                           { "movie cut14", ATTRACTPAGE_SALES2, 14 },
+                           { "movie cut15", ATTRACTPAGE_SALES2, 15 },
+                           { "movie cut16", ATTRACTPAGE_SALES2, 16 },
+                           { "movie cut17", ATTRACTPAGE_SALES2, 17 },
+                           { "movie cut18", ATTRACTPAGE_SALES2, 18 },
+                           { "movie cut19", ATTRACTPAGE_SALES2, 19 },
+                           { "movie cut20", ATTRACTPAGE_SALES2, 20 },
+                           { "logo nintendo", ATTRACTPAGE_LOGO, 0 }, { "logo bng1", ATTRACTPAGE_LOGO, 1 },
+                           { "logo namco", ATTRACTPAGE_LOGO, 2 }, { "logo bng2", ATTRACTPAGE_LOGO, 3 },
+                           { "namcam old", ATTRACTPAGE_NAMCAM, 0 },
+                           { "namcam new", ATTRACTPAGE_NAMCAM2, 0 },
+                           { "play 07 short", ATTRACTPAGE_PLAYDEMO, 0 },
+                           { "play 08 short", ATTRACTPAGE_PLAYDEMO, 1 },
+                           { "play 07 long", ATTRACTPAGE_PLAYDEMO, 2 },
+                           { "play 08 long", ATTRACTPAGE_PLAYDEMO, 3 },
+                           { "how to play", ATTRACTPAGE_EXPLAIN, 0 } } };
 
         if (pad->IsPressed(INPUT_BUTTON2)) {
             sel++;
@@ -1665,9 +1686,10 @@ extern "C" clJobRunner *clHidaka_Create()
     return new clHidaka;
 }
 
-/* The debug menu: buttons 0x40 / 0x80 move the cursor back / forward over
- * g_dbgSceneEntries, button 1 starts that scene, INPUT_CANCEL leaves; while a
- * scene runs it is updated until it returns 1. */
+/* The debug menu: INPUT_UP and INPUT_DOWN move the cursor back and forward
+ * over g_dbgSceneEntries, INPUT_DECIDE starts that scene, INPUT_CANCEL
+ * leaves (FLOWJUMP_MENU); while a scene runs it is updated until it returns
+ * anything but 0. */
 int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);

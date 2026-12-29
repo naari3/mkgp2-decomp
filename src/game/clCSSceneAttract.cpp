@@ -1074,8 +1074,16 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
 
 #include "game/types/KartVisual.h"
 
+/* What a SceneCacheEntry holds. */
+enum CachedKind {
+    CACHED_MODEL,   /* clNormal3D */
+    CACHED_CAMERA,  /* clCamera */
+    CACHED_ACAMERA, /* clACamera */
+    CACHED_LIGHTS   /* LObjList */
+};
+
 struct SceneCacheEntry {
-    unsigned int key;  /* id | type << 29 */
+    unsigned int key;  /* id | CachedKind << 29 */
     int refCount;
     void *obj;
 };
@@ -1336,8 +1344,8 @@ public:
             TEXLoadPalette_Retry(&palette, "at_sp_nintendo_j.tpl");
         }
         TEXBindPaletteEntry_RGB(palette, &texObj, 0);
-        if (g_currentSceneState != 5) {
-            SetSyncTarget(4);
+        if (g_currentSceneState != SYNC_NAMCAM_END) {
+            SetSyncTarget(SYNC_ATTRACT);
         }
         Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
@@ -1441,6 +1449,13 @@ public:
     Sprite *sprite;
 };
 
+/* The steps of the two NamCam pages (state). */
+enum NamcamPageStep {
+    NAMCAM_SHOW,    /* fades in and stays 600 frames */
+    NAMCAM_SYNC,    /* until the linked cabinets are as far */
+    NAMCAM_FADE_OUT
+};
+
 /* The keyed NamCam page: the camera picture with a banner and a
  * scrolling ticker. */
 class clCSPartsNamcam2 : public clCSSceneAttract::clTaskInterface {
@@ -1461,6 +1476,20 @@ public:
     Sprite *banner;
     Sprite *ticker;     /* the scrolling text line (region-specific sprite) */
     float width;        /* the ticker's length in pixels */
+};
+
+/* The logos clCSPartsRogo2 shows (which). */
+enum RogoLogo {
+    LOGO_NINTENDO,
+    LOGO_BNG_NAME,
+    LOGO_NAMCO,
+    LOGO_BNG
+};
+/* What the board ids under the logo do (state). */
+enum RogoText {
+    ROGO_FADE_IN,
+    ROGO_HOLD,
+    ROGO_FADE_OUT /* after 180 frames */
 };
 
 class clCSPartsRogo2 : public clCSSceneAttract::clTaskInterface {
@@ -1678,7 +1707,7 @@ inline void clCSPartsNamcam::Update() {
     }
     float fade = g_attractFadeFrames;
     switch (state) {
-    case 0:
+    case NAMCAM_SHOW:
         t += 1.0f;
         if (t < fade) {
             alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
@@ -1686,19 +1715,19 @@ inline void clCSPartsNamcam::Update() {
             alpha = 0.0f;
         }
         if (t >= 600.0f) {
-            SetSyncTarget(5);
-            state = 1;
+            SetSyncTarget(SYNC_NAMCAM_END);
+            state = NAMCAM_SYNC;
             t = 0.0f;
         }
         break;
-    case 1:
+    case NAMCAM_SYNC:
         alpha = 0.0f;
         if (PcbSync_AllKartsInValidSelectState()) {
-            state = 2;
+            state = NAMCAM_FADE_OUT;
             t = 0.0f;
         }
         break;
-    case 2:
+    case NAMCAM_FADE_OUT:
         t += 1.0f;
         alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
@@ -2654,13 +2683,13 @@ inline void clCSPartsSales::Update() {
                 if (kDemoItemEvents[i].set) {
                     drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventSet(kDemoItemEvents[i].item, 1);
                     effects[kDemoItemEvents[i].kart]->SetSecondaryItemVisual(kDemoItemEvents[i].item, 1);
-                    if (kDemoItemEvents[i].item == 50) {
-                        drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
+                    if (kDemoItemEvents[i].item == ITEM_BANANA) {
+                        drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 2.0f * GAME_PI / 30.0f;
                     }
                 } else {
                     drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventClear(kDemoItemEvents[i].item);
                     effects[kDemoItemEvents[i].kart]->ClearItemVisual(kDemoItemEvents[i].item);
-                    if (kDemoItemEvents[i].item == 50) {
+                    if (kDemoItemEvents[i].item == ITEM_BANANA) {
                         drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                     }
                 }
@@ -2796,16 +2825,16 @@ inline void SprScene::FreeScenes() {
         void *obj = n.obj;
         if (obj != 0) {
             switch (n.key >> 29) {
-            case 0:
+            case CACHED_MODEL:
                 delete (clNormal3D *)obj;
                 break;
-            case 1:
+            case CACHED_CAMERA:
                 delete (clCamera *)obj;
                 break;
-            case 2:
+            case CACHED_ACAMERA:
                 delete (clACamera *)obj;
                 break;
-            case 3:
+            case CACHED_LIGHTS:
                 delete (LObjList *)obj;
                 break;
             default:
@@ -2858,7 +2887,33 @@ inline void clCSPartsSales::Release() {
 }
 /* two frame clear colours, RGB */
 static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};
-static const CourseModeInfo g_salesPages[21] = {
+/* clCSPartsSales2::mode: the rows of g_salesPages, under their own names. */
+enum SalesCut {
+    SALES_CUT0,
+    SALES_CUT1,
+    SALES_CUT2,
+    SALES_CUT3,
+    SALES_CUT4, /* ends with the logo in English */
+    SALES_CUT5,
+    SALES_CUT6,
+    SALES_CUT7,
+    SALES_CUT8,
+    SALES_CUT9,
+    SALES_CUT10,
+    SALES_CUT11,
+    SALES_CUT12,
+    SALES_CUT13,
+    SALES_CUT14,
+    SALES_CUT15,
+    SALES_CUT16, /* the coin drops in */
+    SALES_CUT17, /* and moves aside */
+    SALES_CUT18,
+    SALES_CUT19,
+    SALES_CUT20, /* the title */
+    SALES_CUTS
+};
+
+static const CourseModeInfo g_salesPages[SALES_CUTS] = {
     {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut0"},
     {0x78, ATTRACT_CUT1, 1, 0, {0, 0}, 0x0, 0x0, "cut1"},
     {0x78, ATTRACT_CUT2, 1, 0, {0, 0}, 0x0, 0x0, "cut2"},
@@ -2930,8 +2985,8 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     if (mode < -1) {
         mode = -1;
     }
-    if (mode > 20) {
-        mode = 20;
+    if (mode > SALES_CUT20) {
+        mode = SALES_CUT20;
     }
     timer = -1;
     done = 0;
@@ -3032,10 +3087,10 @@ void clCSPartsSales2::Update() {
     if (g_salesPages[mode].time <= timer) {
         if (started == 0) {
             int next = mode + 1;
-            if (next < 21) {
+            if (next < SALES_CUTS) {
                 mode = next;
-                if (mode == 1) {
-                    SetSyncTarget(3);
+                if (mode == SALES_CUT1) {
+                    SetSyncTarget(SYNC_MOVIE_START);
                 }
                 timer = 0;
                 if (coin != 0) {
@@ -3066,11 +3121,11 @@ void clCSPartsSales2::Update() {
     }
     {
         int st = PcbSyncTable_Ptr()->ready;
-        if (mode == 1 && g_currentSceneState == 3) {
+        if (mode == SALES_CUT1 && g_currentSceneState == SYNC_MOVIE_START) {
             if (g_pcbSyncReady && st == 2) {
-                SetSyncTarget(4);
+                SetSyncTarget(SYNC_ATTRACT);
             } else if (st == 1) {
-                SetSyncTarget(4);
+                SetSyncTarget(SYNC_ATTRACT);
             } else {
                 return;
             }
@@ -3082,7 +3137,7 @@ void clCSPartsSales2::Update() {
     }
     {
         int next = mode + 1;
-        if (next < 21 && g_salesPages[mode].time - 15 <= timer) {
+        if (next < SALES_CUTS && g_salesPages[mode].time - 15 <= timer) {
             LoadModeModel(next);
         }
     }
@@ -3256,7 +3311,7 @@ void clCSPartsSales2::Update() {
         SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
-        if (sprites[i] != 0 && spriteOn[i] == 2 && !sprites[i]->AdvanceAnim(0.0165f) && mode != 20) {
+        if (sprites[i] != 0 && spriteOn[i] == 2 && !sprites[i]->AdvanceAnim(0.0165f) && mode != SALES_CUT20) {
             delete sprites[i];
             sprites[i] = 0;
             spriteOn[i] = 3;
@@ -3267,10 +3322,10 @@ void clCSPartsSales2::Update() {
         float y = 240.0f;
         float s = 100.0f;
         float rot = 0.0f;
-        if (mode == 16) {
+        if (mode == SALES_CUT16) {
             int t = timer;
             if (t >= 0 && t <= 40) {
-                rot = 0.6283184f * (float)t;
+                rot = 2.0f * GAME_PI / 10.0f * (float)t;
             } else if (t >= 40 && t <= 58) {
                 rot = DEG_TO_RAD(20.0f) * ((float)t - 40.0f);
             }
@@ -3280,7 +3335,7 @@ void clCSPartsSales2::Update() {
             } else if (t >= 20) {
                 y = 188.0f;
             }
-        } else if (mode == 17) {
+        } else if (mode == SALES_CUT17) {
             int t = timer;
             if (t >= 0 && t <= 20) {
                 x += -13.3f * (float)t;
@@ -3321,10 +3376,10 @@ void clCSPartsSales2::Draw() {
                 env->RenderSubsystemPass2_Timed();
             }
             unsigned char wave = 0;
-            if (mode == 0x11) {
+            if (mode == SALES_CUT17) {
                 wave = 1;
             }
-            if (mode == 0x13) {
+            if (mode == SALES_CUT19) {
                 wave = 1;
             }
             for (i = 0; i < 11; i++) {
@@ -3357,7 +3412,7 @@ void clCSPartsSales2::Draw() {
                     effects[i]->SubmitRender();
                 }
             }
-            if (mode < 0x14 || timer < 0xB4) {
+            if (mode < SALES_CUT20 || timer < 0xB4) {
                 models[mode]->RenderJObjTree(7);
             }
             Scene_DrawItemsAndFlush();
@@ -3371,7 +3426,7 @@ void clCSPartsSales2::Draw() {
         }
     }
     if (isEnglishVersion() == 1) {
-        if (mode == 4) {
+        if (mode == SALES_CUT4) {
             if (timer >= 0xD2) {
                 float a;
                 float t = (float)timer - 210.0f;
@@ -3385,7 +3440,7 @@ void clCSPartsSales2::Draw() {
                 }
                 RaceDrawLogo(a);
             }
-        } else if (mode == 0x14) {
+        } else if (mode == SALES_CUT20) {
             if (timer >= 0x78) {
                 float a;
                 float t = (float)timer - 120.0f;
@@ -3401,7 +3456,7 @@ void clCSPartsSales2::Draw() {
             }
         }
     }
-    if (mode == 0x14 && timer >= 0xAA) {
+    if (mode == SALES_CUT20 && timer >= 0xAA) {
         float a;
         float t = (float)timer - 170.0f;
         if (t <= 3.0f) {
@@ -3600,13 +3655,13 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     state = st;
     timer = 0;
     switch (st) {
-    case 0:
+    case ROGO_FADE_IN:
         alpha = 0.0f;
         break;
-    case 1:
+    case ROGO_HOLD:
         alpha = 1.0f;
         break;
-    case 2:
+    case ROGO_FADE_OUT:
         alpha = 1.0f;
         break;
     }
@@ -3622,15 +3677,15 @@ void clCSPartsRogo2::Update() {
     }
     timer++;
     switch (state) {
-    case 0:
+    case ROGO_FADE_IN:
         alpha += 1.0f / 60.0f;
         if (1.0f < alpha) {
             alpha = 1.0f;
         }
         break;
-    case 1:
+    case ROGO_HOLD:
         break;
-    case 2:
+    case ROGO_FADE_OUT:
         if (timer > 180) {
             alpha -= 1.0f / 60.0f;
             if (alpha < 0.0f) {
@@ -3764,7 +3819,7 @@ void clCSPartsNamcam2::Update() {
     }
     float fade = g_attractFadeFrames;
     switch (state) {
-    case 0:
+    case NAMCAM_SHOW:
         t += 1.0f;
         if (t < fade) {
             alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
@@ -3772,19 +3827,19 @@ void clCSPartsNamcam2::Update() {
             alpha = 0.0f;
         }
         if (t >= 600.0f) {
-            SetSyncTarget(5);
-            state = 1;
+            SetSyncTarget(SYNC_NAMCAM_END);
+            state = NAMCAM_SYNC;
             t = 0.0f;
         }
         break;
-    case 1:
+    case NAMCAM_SYNC:
         alpha = 0.0f;
         if (PcbSync_AllKartsInValidSelectState()) {
-            state = 2;
+            state = NAMCAM_FADE_OUT;
             t = 0.0f;
         }
         break;
-    case 2:
+    case NAMCAM_FADE_OUT:
         t += 1.0f;
         alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
@@ -3900,10 +3955,10 @@ clCSSceneAttract::clCSSceneAttract() {
     }
     InitRumbleController(1);
     SetRumbleOutput(0, rumble);
-    if (g_currentSceneState != 5) {
-        SetSyncTarget(4);
+    if (g_currentSceneState != SYNC_NAMCAM_END) {
+        SetSyncTarget(SYNC_ATTRACT);
     }
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
@@ -4100,20 +4155,20 @@ void clCSSceneAttract::Update() {
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
             if (rogoShown) {
-                scene = new clCSPartsRogo2(0, 0);
+                scene = new clCSPartsRogo2(LOGO_NINTENDO, ROGO_FADE_IN);
             } else {
-                scene = new clCSPartsRogo2(0, 1);
+                scene = new clCSPartsRogo2(LOGO_NINTENDO, ROGO_HOLD);
             }
             rogoShown = 1;
             break;
         case ATTRACT_BNG_NAME:
-            scene = new clCSPartsRogo2(1, 0);
+            scene = new clCSPartsRogo2(LOGO_BNG_NAME, ROGO_FADE_IN);
             break;
         case ATTRACT_NAMCO_LOGO:
-            scene = new clCSPartsRogo2(2, 2);
+            scene = new clCSPartsRogo2(LOGO_NAMCO, ROGO_FADE_OUT);
             break;
         case ATTRACT_BNG_LOGO:
-            scene = new clCSPartsRogo2(3, 1);
+            scene = new clCSPartsRogo2(LOGO_BNG, ROGO_HOLD);
             break;
         case ATTRACT_NAMCAM2:
             Frame_PostDrawOverlay();
@@ -4252,15 +4307,14 @@ extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int n
     return new clCSPartsSales(noBgm);
 }
 inline clACamera *SprScene::AcquireACamera(int id) {
-    return (clACamera *)Acquire(id, 2);
+    return (clACamera *)Acquire(id, CACHED_ACAMERA);
 }
 inline LObjList *SprScene::AcquireLights(int id) {
-    return (LObjList *)Acquire(id, 3);
+    return (LObjList *)Acquire(id, CACHED_LIGHTS);
 }
 /* Returns the cached object for (id, type), bumping its reference count, or
- * builds it from g_attractModelFiles[id] and appends it to the cache: type 0
- * clNormal3D, 1 clCamera, 2 clACamera (started), 3 LObjList. Returns 0 if the
- * allocation fails. */
+ * builds it from g_attractModelFiles[id] and appends it to the cache (a
+ * clACamera is started). Returns 0 if the allocation fails. */
 inline void *SprScene::Acquire(unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
@@ -4283,19 +4337,19 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
     entry.key = key;
     entry.refCount = 1;
     switch (type) {
-    case 0:
+    case CACHED_MODEL:
         entry.obj = new clNormal3D(g_attractModelFiles[id], 0);
         if (entry.obj == 0) {
             return 0;
         }
         break;
-    case 1:
+    case CACHED_CAMERA:
         entry.obj = new clCamera(g_attractModelFiles[id]);
         if (entry.obj == 0) {
             return 0;
         }
         break;
-    case 2: {
+    case CACHED_ACAMERA: {
         clACamera *scene = new clACamera(g_attractModelFiles[id]);
         entry.obj = scene;
         if (scene == 0) {
@@ -4304,7 +4358,7 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
         scene->Start(0.0f, 1.0f);
         break;
     }
-    case 3:
+    case CACHED_LIGHTS:
         entry.obj = new LObjList(g_attractModelFiles[id], 1);
         if (entry.obj == 0) {
             return 0;
@@ -4318,7 +4372,7 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
     return entry.obj;
 }
 inline clNormal3D *SprScene::AcquireModel(int id) {
-    return (clNormal3D *)Acquire(id, 0);
+    return (clNormal3D *)Acquire(id, CACHED_MODEL);
 }
 inline clCSPartsExplain::clCSPartsExplain()
 {
@@ -4412,39 +4466,39 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::DeleteInstance();
     }
-    SetSyncTarget(4);
-    SetLocalPcbRole(0);
+    SetSyncTarget(SYNC_ATTRACT);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     ClSound_SetAttractMode(1);
     switch (mode) {
-    case 0:
+    case ATTRACTPAGE_SALES:
         scene = clCSPartsSales_Create(1);
         break;
-    case 1:
+    case ATTRACTPAGE_SALES2:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         scene = new clCSPartsSales2(1, (int)variant);
         break;
-    case 2:
-        scene = new clCSPartsRogo2((int)variant, 2);
+    case ATTRACTPAGE_LOGO:
+        scene = new clCSPartsRogo2((int)variant, ROGO_FADE_OUT);
         break;
-    case 3:
+    case ATTRACTPAGE_NAMCAM:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         scene = new clCSPartsNamcam;
         break;
-    case 4:
+    case ATTRACTPAGE_NAMCAM2:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         scene = new clCSPartsNamcam2;
         break;
-    case 5:
+    case ATTRACTPAGE_PLAYDEMO:
         scene = (clTaskInterface *)clCSPartsPlayDemo_Create((int)variant);
         break;
-    case 6:
+    case ATTRACTPAGE_EXPLAIN:
         scene = clCSPartsExplain_Create();
         break;
     }

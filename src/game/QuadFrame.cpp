@@ -91,7 +91,8 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
     const QuadVector &ac = midpoint(a, c, 0.5f);
     const QuadVector &bd = midpoint(b, d, 0.5f);
 
-    /* Bind the value temporaries to keep their storage alive through normalization. */
+    /* The temporaries are bound to references so that their storage lives
+     * on through Normalize. */
     const QuadVector &forwardDelta = ab - cd;
     QuadVector &forward = (const_cast<QuadVector &>(forwardDelta)).Normalize();
     out[6] = forward.x;
@@ -103,6 +104,8 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
     out[0] = side.x;
     out[1] = side.y;
     out[2] = side.z;
+    /* The up axis, side x forward, is made and normalised but never stored:
+     * out[3..5] is left as it was. */
     forward = QuadVector(side, forward, QuadVector::Cross);
     forward.Normalize();
     *height = (b->y + a->y + d->y + c->y) / 4.0f;

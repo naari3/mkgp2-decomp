@@ -1,7 +1,5 @@
 /* Item_Tick_HonooNoMotoFlame (0x800F38F8): the flame of the fire breath
- * (ITEM_HONOO_NO_MOTO_HIT, spawned by ISESlot::FrameUpdate) riding on the
- * kart's joint 16. It grows over 20 frames, drives a bound ring effect
- * and pushes hits to drivers within its radius until its timer expires. */
+ * (ITEM_HONOO_NO_MOTO_HIT, spawned by ISESlot::FrameUpdate). */
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectFreeInline.h"
@@ -16,14 +14,14 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
 
-/* The flame of the fire source: grows out from the kart's joint 16 to 75
- * ahead over 20 frames, burns every kart it reaches, and keeps its flame
- * effect on it, for up to 1800 frames or until let go. */
+/* The flame of the fire source: grows out from the kart's KARTJOINT_FIRE
+ * to 75 ahead over 20 frames, burns every kart it reaches, and keeps its
+ * flame tip effect on it, for up to 1800 frames or until let go. */
 void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.modelIndex = 0x9B; /* no_model */
+        self->sprite.modelIndex = ITEMMODEL_NONE_9B;
         w->u14.t = 0.0f;
         w->timers[0] = 1800;
         w->fx = DrawEffect_SpawnDirect(Effect_FlameTip_Init);

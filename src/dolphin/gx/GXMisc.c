@@ -4,7 +4,6 @@
 #include <dolphin/os.h>
 
 #include "__gx.h"
-#include "__gx_2003.h"
 
 static GXDrawSyncCallback TokenCB;
 static GXDrawDoneCallback DrawDoneCB;

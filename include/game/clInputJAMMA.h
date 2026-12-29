@@ -4,6 +4,5 @@
 #include "game/JvsInput.h"
 
 /* The calibration setters are clInputJAMMA's static members. */
-#include "game/types/clInputJAMMA.h"
 
 #endif /* GAME_CLINPUTJAMMA_H */

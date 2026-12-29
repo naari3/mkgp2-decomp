@@ -5,17 +5,14 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/Item.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/types/Vec.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -25,12 +22,13 @@
 #include "game/ItemTicks.h"
 
 /* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
- * mushroom powder. Held over the kart's item-set effect, then tossed (launch
- * 1; launch 2 drops it) and falling while it spins, steering by
- * ItemObject::HomingScanAndSteer (Item_KinokoNoKona_HeldThrown). Whatever it
- * meets (a kart, an item, a wall, the ground) or its time running out turns
- * it into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it
- * fades; pushed, it circles the pusher; off the course it falls and fades. */
+ * mushroom powder. Held over the kart's item-set effect, then tossed
+ * (ITEM_LAUNCH_RELEASE; ITEM_LAUNCH_DISCARD takes it away) and falling while
+ * it spins, steering by ItemObject::HomingScanAndSteer
+ * (Item_KinokoNoKona_HeldThrown). Whatever it meets (a kart, an item, a wall,
+ * the ground) or its time running out turns it into its powder cloud
+ * (ITEM_KINOKO_NO_KONA_HIT) where it is, and it fades; pushed, it circles the
+ * pusher; off the course it falls and fades. */
 
 /* Defined below. */
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w);
@@ -90,9 +88,9 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     }
 }
 
-/* Held, then tossed (launch 1) or dropped (launch 2); falls and spins at
- * its target, and turns into the reaction its collision or the ground
- * gives. */
+/* Held, then tossed (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD); falls and spins at its target, and turns into the
+ * reaction its collision or the ground gives. */
 void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int hit;

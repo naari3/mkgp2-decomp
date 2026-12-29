@@ -3,27 +3,14 @@
 
 #include "game/clGame.h"
 #include "game/types/clMnCardT01.h"
-#include "game/ItemDisplay.h"
 #include "game/CreditIds.h"
-#include "game/ChoicePanelClass.h"
 #include "game/types/clButtonLamp.h"
-#include "game/types/clMnCardClasses.h"
-#include "game/types/PlayerData.h"
-#include "game/types/ChoicePanel.h"
-#include "game/types/FlowPanel.h"
-#include "game/types/CoinCounter.h"
-#include "game/types/SpritePairOwner.h"
-#include "game/types/clTimerDisp.h"
 #include "game/types/clMnCardRenew.h"
-#include "game/clFlowItem.h"
-#include "game/UISeHelpers.h"
-#include "game/clMnSetting.h"
 #include "game/CreditMgr.h"
 #include "game/types/operator_new.h"
 #include "game/CardSave_Tick.h"
 #include "game/clCardErrCheck.h"
 #include "game/Sci2CardRW.h"
-#include "game/Debug.h"
 
 /* game/MnCardRenew.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
  * card-renew flow it drives. */

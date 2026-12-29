@@ -3,7 +3,6 @@
  * Built with -inline deferred: the definitions are in the reverse of their
  * .text order. */
 #include "game/clEnemyFace.h"
-#include "game/ItemEffectFlags.h"
 #include "game/types/clEnemyFace.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCamera.h"
@@ -13,7 +12,7 @@
 clEFace3D::~clEFace3D() { delete model; }
 
 FaceRequest g_enemyFaceRequests[4];
-static unsigned char FaceHidden(KartDriver *k) { return !k->itemBus->HasFlag(ITEMFX_INVISIBLE) ? 0 : 1; }
+static unsigned char FaceHidden(KartDriver *k) { return k->itemBus->HasFlag(ITEMFX_INVISIBLE); }
 
 inline void clEFacePoly::FaceScale(float scale) {
     this->scale = scale;

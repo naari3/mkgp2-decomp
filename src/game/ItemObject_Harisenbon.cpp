@@ -257,7 +257,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            sub->phase = 0;
+            sub->phase = HARISENBON_PHASE_THROWN;
             self->subStep++;
             self->mode = 0;
         case HARISENBON_HOMING:
@@ -270,12 +270,12 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             case 2:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(self, 3);
-                    sub->phase = 1;
+                    sub->phase = HARISENBON_PHASE_LUNGING;
                 }
                 break;
             }
             self->HomingScanAndSteer(&self->rotation.y, 0);
-            if (sub->phase == 1) {
+            if (sub->phase == HARISENBON_PHASE_LUNGING) {
                 self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
                                         (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
                 RaceVoice_OnItemMove(&self->position);
@@ -290,7 +290,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             case 0:
                 self->sprite.SetAnim(4, 0.0f);
                 self->sprite.SetSpeed(2.0f);
-                sub->phase = 2;
+                sub->phase = HARISENBON_PHASE_FALLING;
                 self->mode++;
             case 1:
                 self->velocity.y += -0.1f;
@@ -301,7 +301,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             switch (self->mode) {
             case 0:
                 sub->timers[0] = 900;
-                sub->phase = 3;
+                sub->phase = HARISENBON_PHASE_PLANTED;
                 self->AddHitEntry();
                 sub->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
                 if (sub->smoke != 0) {
@@ -331,7 +331,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if (res == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if ((sub->phase == 0 || sub->phase == 1) && res == ITEMCOLL_DEFLECTED) {
+            if ((sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) && res == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -344,7 +344,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 sub->smoke->finished = 1;
             }
             sub->smoke = 0;
-            if (sub->phase == 0 || sub->phase == 1) {
+            if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 sub->rebound = 1;
             } else {
                 sub->rebound = 0;
@@ -386,22 +386,22 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             return;
         }
-        if (sub->phase != 3 && self->CheckWallCollision(&normal, 0) != 0) {
-            Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
-            if (sub->phase == 0 || sub->phase == 1) {
+        if (sub->phase != HARISENBON_PHASE_PLANTED && self->CheckWallCollision(&normal, 0) != 0) {
+            Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
+            if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 self->subStep = HARISENBON_FALL;
                 self->mode = 0;
                 return;
             }
         }
-        if (sub->phase != 3) {
-            if (sub->phase == 0 || sub->phase == 1) {
+        if (sub->phase != HARISENBON_PHASE_PLANTED) {
+            if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u18.height);
             } else {
                 res = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
                     Vec vel = self->velocity;
-                    DrawEffect_ItemHitBurst_Spawn(self->position, vel, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, vel, HITFX_MEDIUM);
                     self->velocity.x *= 0.8f;
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;
@@ -413,12 +413,12 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     }
                 }
             }
-            if (res == ITEMCOLL_NONE && sub->phase != 0) {
+            if (res == ITEMCOLL_NONE && sub->phase != HARISENBON_PHASE_THROWN) {
                 Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }
         }
-        if (sub->phase == 3) {
+        if (sub->phase == HARISENBON_PHASE_PLANTED) {
             if (self->RemoveHitEntry(sub->timers[0], 0)) {
                 Item_HitOff(self);
                 if (sub->smoke != 0) {

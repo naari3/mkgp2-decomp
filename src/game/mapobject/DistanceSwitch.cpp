@@ -3,7 +3,6 @@
  * highway's jungle and sea house, and only on the long round; the short
  * round keeps their low-detail models. Both are hidden while out of view. A unit of its own: the clModel code after it
  * (mapobject.cpp) reaches its .rodata from its own section start. */
-#include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"

@@ -1,7 +1,6 @@
 #ifndef GAME_SPRITEANIMHANDLE_PRIVATE_H
 #define GAME_SPRITEANIMHANDLE_PRIVATE_H
 
-#include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
 #include "game/types/SpriteAnimData.h"
 #include "game/types/operator_new.h"

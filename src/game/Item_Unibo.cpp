@@ -9,10 +9,8 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
@@ -20,9 +18,9 @@
 #include "game/ItemTicks.h"
 
 /* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
- * (Item_Tick_Unibo); a use (launch 1) spawns three ITEM_UNIBO_HIT spiny
- * balls (Item_Tick_UniboAttached) that circle the kart at 0, 120 and 240
- * degrees, 10 units out. Each hits the karts it touches (5 frames apart)
+ * (Item_Tick_Unibo); a use (ITEM_LAUNCH_RELEASE) spawns three ITEM_UNIBO_HIT
+ * spiny balls (Item_Tick_UniboAttached) that circle the kart at 0, 120 and
+ * 240 degrees, 10 units out. Each hits the karts it touches (5 frames apart)
  * and fades out after 600 frames, or once the kart's ITEMFX_UNIBO flag is
  * gone (checked from frame 60); the first ball carries the looping SE. */
 void Item_Tick_Unibo(ItemObject *self) {
@@ -71,7 +69,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 1);
         w->u14.t = 0.0f;
         {
-            /* Starting yaw of each of the three spiny balls: 0, 120 and 240 degrees. */
+            /* The starting yaw of each of the three spiny balls. */
             float tbl[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
 
             w->u18.angle = tbl[self->variant];

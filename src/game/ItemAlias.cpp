@@ -1,12 +1,8 @@
-/* g_itemAliasTable: 0x9B entries, each 0xC bytes (3 ints).
- *   +0x0: src item id
- *   +0x4: remap (hit context) id
- *   +0x8: dest item id
- */
+/* Lookups in g_itemAliasTable (0x9B rows of ItemAliasEntry: an item, the
+ * id it hits a kart as, and its alias id) and in the item class table. */
 #include "game/GameIds.h"
 #include "game/ItemClassTable.h"
 
-#include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
 #include "game/types/size_t.h"
@@ -22,7 +18,7 @@
  * (ItemObject_CreateSpecial spawns 0x10E as an aliased
  * ITEM_HONOO_NO_MOTO_HIT). */
 void ItemTable_PopulateAliasedSlots() {
-    for (int id = 0x9F; id < 0x115; id++) {
+    for (int id = 0x9F; id < ITEM_COUNT; id++) {
         signed char found;
         int src = ItemAlias_DestToSource(id, &found);
         if (found) {
@@ -56,8 +52,9 @@ signed char ItemClass_GetCategory(int id) {
     return g_itemClassTable[id].category;
 }
 
+/* The row whose hit id (dest) is id, or row 0. */
 int ItemAliasTable_LookupSlotIndex(int id) {
-    for (int i = 0; i < 155; i++) {
+    for (int i = 0; i < 0x9b; i++) {
         if (id == g_itemAliasTable[i].dest) {
             return i;
         }
@@ -72,8 +69,9 @@ static int ItemAlias_SourceAtIndex(int i) {
     return g_itemAliasTable[i].source;
 }
 
-int ItemAlias_HitRemapLookup(int srcId) {
-    return ItemAlias_SourceAtIndex(ItemAliasTable_LookupSlotIndex(srcId));
+/* The item whose hit id is hitId: the item an item-hit came from. */
+int ItemAlias_HitRemapLookup(int hitId) {
+    return ItemAlias_SourceAtIndex(ItemAliasTable_LookupSlotIndex(hitId));
 }
 
 /* ItemAlias_FindSource out of line: the item whose alias id is destId. */

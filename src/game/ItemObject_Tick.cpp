@@ -16,14 +16,12 @@
 #include "game/ItemTimer.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
-#include "game/types/FloatTriple.h"
 #include "game/types/HandheldItemWork.h"
 #include "game/types/ScaleCurve.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/HandheldPose.h"
 #include "game/types/HeldPropWork.h"
-#include "game/types/CameraView.h"
 #include "game/types/EffectAnchor.h"
 #include "game/types/ShellHoldWork.h"
 #include "game/types/HammerPose.h"
@@ -68,6 +66,57 @@ static const PulseTable s_pulseTable = { {
 static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
 static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
 static const Vec s_congaHeldRotations = { 0.0f, DEG_TO_RAD(150.0f), 0.0f };
+
+/* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of g_hammerPoses. */
+enum HammerKind {
+    HAMMERKIND_HAMMER_L = 0,
+    HAMMERKIND_HAMMER_M = 1,
+    HAMMERKIND_KINOKO_HAMMER = 2,
+    HAMMERKIND_PIKOPIKO_HAMMER = 3,
+    HAMMERKIND_PIKOPIKO_HAMMER_W = 4,
+    HAMMERKIND_10T_HAMMER = 5,
+    HAMMERKIND_MONSTER_HAMMER = 6,
+    HAMMERKIND_HARISEN = 7,
+    HAMMERKIND_FRYING_PAN = 8,
+    HAMMERKIND_DENGEKI_STICK = 9,
+    HAMMERKIND_BIYOYON_PUNCH = 10,
+    HAMMERKIND_SPANNER = 11,
+    HAMMERKIND_DODEKA_ENPITU = 12
+};
+
+/* ItemObject::variant of the food items: the row of g_handheldItemPoses. */
+enum FoodKind {
+    FOODKIND_CAKE = 0,
+    FOODKIND_NINNIKU = 1,
+    FOODKIND_POWER_ESA = 2,
+    FOODKIND_MONSTER_ESA = 3,
+    FOODKIND_STAR_BANANA = 4,
+    FOODKIND_MELON = 5,
+    FOODKIND_HONOO_NO_MOTO = 6,
+    FOODKIND_OISII_BANANA = 7,
+    FOODKIND_NIKU = 8,
+    FOODKIND_PRINCESS_DRINK = 9
+};
+
+/* ItemObject::variant of the kart gear: the row of g_kartGearPoses. */
+enum KartGearKind {
+    GEARKIND_WARIO_CAR = 0,
+    GEARKIND_SHELL_BODY = 1,
+    GEARKIND_TAMAGO_BODY = 2,
+    GEARKIND_REIKONKA = 3,
+    GEARKIND_SHIELD = 4,
+    GEARKIND_HANSYA_SHIELD = 5
+};
+
+/* ItemObject::variant of the power-ups: the row of g_powerupPoses. */
+enum PowerupKind {
+    POWERUPKIND_STAR = 0,
+    POWERUPKIND_SPECIAL_COIN_L = 1,
+    POWERUPKIND_SPECIAL_COIN_M = 2,
+    POWERUPKIND_FAIRY = 3,
+    POWERUPKIND_MONSTER_SHIELD = 4,
+    POWERUPKIND_USO_ALARM = 5
+};
 
 /* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
 HammerPose g_hammerPoses[13][2] = {
@@ -171,43 +220,43 @@ void Item_Tick_Hammer(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_HAMMER_L:
-            self->variant = 0;
+            self->variant = HAMMERKIND_HAMMER_L;
             break;
         case ITEM_HAMMER_M:
-            self->variant = 1;
+            self->variant = HAMMERKIND_HAMMER_M;
             break;
         case ITEM_KINOKO_HAMMER:
-            self->variant = 2;
+            self->variant = HAMMERKIND_KINOKO_HAMMER;
             break;
         case ITEM_PIKOPIKO_HAMMER:
-            self->variant = 3;
+            self->variant = HAMMERKIND_PIKOPIKO_HAMMER;
             break;
         case ITEM_PIKOPIKO_HAMMER_W:
-            self->variant = 4;
+            self->variant = HAMMERKIND_PIKOPIKO_HAMMER_W;
             break;
         case ITEM_10T_HAMMER:
-            self->variant = 5;
+            self->variant = HAMMERKIND_10T_HAMMER;
             break;
         case ITEM_MONSTER_HAMMER:
-            self->variant = 6;
+            self->variant = HAMMERKIND_MONSTER_HAMMER;
             break;
         case ITEM_HARISEN:
-            self->variant = 7;
+            self->variant = HAMMERKIND_HARISEN;
             break;
         case ITEM_FRYING_PAN:
-            self->variant = 8;
+            self->variant = HAMMERKIND_FRYING_PAN;
             break;
         case ITEM_DENGEKI_STICK:
-            self->variant = 9;
+            self->variant = HAMMERKIND_DENGEKI_STICK;
             break;
         case ITEM_BIYOYON_PUNCH:
-            self->variant = 10;
+            self->variant = HAMMERKIND_BIYOYON_PUNCH;
             break;
         case ITEM_SPANNER:
-            self->variant = 11;
+            self->variant = HAMMERKIND_SPANNER;
             break;
         case ITEM_DODEKA_ENPITU:
-            self->variant = 12;
+            self->variant = HAMMERKIND_DODEKA_ENPITU;
             break;
         }
         self->sprite.Init(g_hammerPoses[self->variant][0].modelIndex);
@@ -354,34 +403,34 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_CAKE:
-            self->variant = 0;
+            self->variant = FOODKIND_CAKE;
             break;
         case ITEM_NINNIKU:
-            self->variant = 1;
+            self->variant = FOODKIND_NINNIKU;
             break;
         case ITEM_POWER_ESA:
-            self->variant = 2;
+            self->variant = FOODKIND_POWER_ESA;
             break;
         case ITEM_MONSTER_ESA:
-            self->variant = 3;
+            self->variant = FOODKIND_MONSTER_ESA;
             break;
         case ITEM_STAR_BANANA:
-            self->variant = 4;
+            self->variant = FOODKIND_STAR_BANANA;
             break;
         case ITEM_MELON:
-            self->variant = 5;
+            self->variant = FOODKIND_MELON;
             break;
         case ITEM_HONOO_NO_MOTO:
-            self->variant = 6;
+            self->variant = FOODKIND_HONOO_NO_MOTO;
             break;
         case ITEM_OISII_BANANA:
-            self->variant = 7;
+            self->variant = FOODKIND_OISII_BANANA;
             break;
         case ITEM_NIKU:
-            self->variant = 8;
+            self->variant = FOODKIND_NIKU;
             break;
         case ITEM_PRINCESS_DRINK:
-            self->variant = 9;
+            self->variant = FOODKIND_PRINCESS_DRINK;
             break;
         }
         switch (self->kind) {
@@ -734,22 +783,22 @@ void Item_Tick_KartGear(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_WARIO_CAR:
-            self->variant = 0;
+            self->variant = GEARKIND_WARIO_CAR;
             break;
         case ITEM_SHELL_BODY:
-            self->variant = 1;
+            self->variant = GEARKIND_SHELL_BODY;
             break;
         case ITEM_TAMAGO_BODY:
-            self->variant = 2;
+            self->variant = GEARKIND_TAMAGO_BODY;
             break;
         case ITEM_REIKONKA:
-            self->variant = 3;
+            self->variant = GEARKIND_REIKONKA;
             break;
         case ITEM_SHIELD:
-            self->variant = 4;
+            self->variant = GEARKIND_SHIELD;
             break;
         case ITEM_HANSYA_SHIELD:
-            self->variant = 5;
+            self->variant = GEARKIND_HANSYA_SHIELD;
             break;
         }
         switch (self->kind) {
@@ -879,22 +928,22 @@ void Item_Tick_Powerup(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_STAR:
-            self->variant = 0;
+            self->variant = POWERUPKIND_STAR;
             break;
         case ITEM_SPECIAL_COIN_L:
-            self->variant = 1;
+            self->variant = POWERUPKIND_SPECIAL_COIN_L;
             break;
         case ITEM_SPECIAL_COIN_M:
-            self->variant = 2;
+            self->variant = POWERUPKIND_SPECIAL_COIN_M;
             break;
         case ITEM_FAIRY:
-            self->variant = 3;
+            self->variant = POWERUPKIND_FAIRY;
             break;
         case ITEM_MONSTER_SHIELD:
-            self->variant = 4;
+            self->variant = POWERUPKIND_MONSTER_SHIELD;
             break;
         case ITEM_USO_ALARM:
-            self->variant = 5;
+            self->variant = POWERUPKIND_USO_ALARM;
             break;
         }
         switch (self->kind) {
@@ -1363,7 +1412,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
             Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
-        if (!(w->driver->itemBus->mask & ITEMFX_INVINCIBLE)) {
+        if (!w->driver->itemBus->HasFlag(ITEMFX_INVINCIBLE)) {
             w->timers[0] = 0;
         }
         if (w->timers[0] != 0) {
@@ -1386,7 +1435,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Keep both terms when this general interpolation is inlined at a zero
+/* Both terms stay even where this interpolation is inlined with a zero
  * target. */
 static float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);
@@ -1556,7 +1605,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 if (w->timers[0] == 0) {
                     memcpy(&hit, self, sizeof(ItemObject));
                     hit.kind = ITEM_CONGA;
-                    hit.sprite.modelIndex = 0x9B; /* no_model */
+                    hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
                     ((HornWork *)hit.work)->aliased = w->aliased;
                     Vec3_Copy(&hit.position, &self->position);
                     hit.scale = 200.0f;

@@ -4,7 +4,6 @@
  * splash at both ends), drawn as red_sphere.dat inside an animated
  * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
  * order. */
-#include "sysdolphin/baselib/debug.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_RenderMode.h"

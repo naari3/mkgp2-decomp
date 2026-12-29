@@ -132,6 +132,10 @@ static void* FirstAnimation(void** list)
     return list[0];
 }
 
+/* Loads model `slot` of the archive's scene_data: as a model with its
+ * render setup (construct 1, translucent pass off) or as a bare joint
+ * tree, then the flat joint table (hangs if the count disagrees) and
+ * whether the row has any animation. 0 when already loaded or missing. */
 int clNormal3D::Load(const char* path, int slot, unsigned char construct)
 {
     AnimRow** rows;
@@ -169,6 +173,8 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     return 1;
 }
 
+/* Hands the bound joint its matrix (the set one, else the animation's);
+ * with neither and no animation, refreshes the tree's matrices. */
 int clNormal3D::DriveAnimMatrix()
 {
     ScopedTimer timer(METRIC_YOKOME);
@@ -266,6 +272,8 @@ HSD_JObj *clNormal3D::GetRootJObj()
     return 0;
 }
 
+/* The joint whose descriptor the current archive exports as `name`; 0
+ * with no model, and 0 when the search lands on the root. */
 HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
 {
     void *archive;
@@ -341,6 +349,10 @@ inline void clNormal3D::AnimateJointTable() {
     }
 }
 
+/* Sets the playback speed and the loop and end frames, and when the
+ * model's (or `source`'s) animation row has any joint, material or shape
+ * animation, attaches that row at `frame` (kept as it is when negative)
+ * and animates the joint table once. 0 without a model. */
 int clNormal3D::SetAnimLoop(float frame,
     clNormal3D *source, float speed, float loopFrame, float endFrame)
 {
@@ -434,6 +446,10 @@ inline void clNormal3D::SaveRotations() {
     }
 }
 
+/* Plays the animation at `speed` for a model whose rotations are blended
+ * as quaternions: the rest rotations are saved the first time and restored
+ * before each step, the row (this model's or `source`'s) is attached at
+ * `frame` and animated, and the angles become quaternions after. */
 int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
 {
     if (!root) return 0;
@@ -905,6 +921,10 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
     }
 }
 
+/* Scrolls textures: every UV-mapped texture (coordinate mode 0) under `jobj`
+ * (its children and the joints after it too) gets an x, y translation put in
+ * front of its matrix; with no joint, the joints of the joint table. Nothing
+ * while the model is disabled. */
 void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
 {
     if (!enabled) {

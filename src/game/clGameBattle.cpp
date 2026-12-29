@@ -23,7 +23,6 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
-#include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 
 /* 0x80320960: per-cup / per-class race parameter rows and a few vectors */
@@ -112,7 +111,7 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
 #include "sysdolphin/baselib/random.h"
-#include "game/singleton.h"
+#include "game/DrawManagerFrame.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -555,8 +554,8 @@ clGameBattle::~clGameBattle() {
  * update: the net-play version of clGameSingle::Update (same file layout as
  * src/game/clGameSingle.cpp). The host simulates all karts from the
  * inputs in the ring buffer and publishes positions / ranks / time; clients
- * apply them. Returns the next scene id (0xD after the result sync, 4 on the
- * debug exit button) or -2 to stay.
+ * apply them. Returns the next scene id (SCENE_RESULT after the result sync,
+ * SCENE_GAME_MAIN on the debug exit button) or FLOWJUMP_STAY.
  */
 extern "C" {
 extern int g_vsNoInputFrames;
@@ -583,8 +582,9 @@ static void VsSeedRandom(void)
  * publishes the CPU karts and the clients take them. Once every peer's kart
  * has reached the goal (the first goal cuts the race timer to 15 s) it
  * moves on to SYNC_RACE_EXIT after 180 frames without a voice playing.
- * Returns -2 while the race goes on, 0xD once the peers reach the ranking,
- * and 4 when INPUT_CANCEL is pressed without the menu system. */
+ * Returns FLOWJUMP_STAY while the race goes on, SCENE_RESULT once the
+ * peers reach the ranking, and SCENE_GAME_MAIN when INPUT_CANCEL is pressed
+ * without the menu system. */
 int clGameBattle::Update()
 {
     unsigned int held[4];
@@ -1053,7 +1053,7 @@ int clGameBattle::Update()
             } else {
                 RaceSound_OnFinish(0);
             }
-            g_carObjects[g_vsMyPcb]->PlayCoinResultSE(g_finalRacePosition);
+            g_carObjects[g_vsMyPcb]->PlayGoalVoice(g_finalRacePosition);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;
@@ -1159,8 +1159,7 @@ void clGameBattle::Draw()
             g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);

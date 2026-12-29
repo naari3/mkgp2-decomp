@@ -34,8 +34,6 @@
 #include "game/types/clCGame.h"
 #include "game/types/clCGameRB.h"
 #include "game/HsdRefInline.h"
-#include "game/types/HSD_LObj.h"
-#include "game/singleton.h"
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPool.h"
 #include "game/car.h"
@@ -54,7 +52,6 @@
 #include "game/RaceClock.h"
 #include "game/types/clInputInterface.h"
 #include "game/ChallengeInput.h"
-#include "game/StrPcbDevice.h"
 #include "game/types/mtx_fns.h"
 #include "game/ServiceButtonPrivate.h"
 #include "game/Terrain.h"
@@ -81,6 +78,7 @@
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
 #include "game/MtxTranslationInline.h"
+#include "game/DrawManagerFrame.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -622,8 +620,8 @@ RRPathFollower::RRPathFollower(const Vec *pos) {
 }
 
 /* Puts the rival's kart (a CPU kart, Mario) on start slot startSlot,
- * unhittable, with kart parameter set kKartParams_CcVariant5 in 150cc, and
- * takes its timings from course (the challenge's RIRivalInfo). */
+ * unhittable, with kart parameter set kKartParams_CcVariant5_150cc, and takes
+ * its timings from course (the challenge's RIRivalInfo). */
 RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     info = course;
     car = 0;
@@ -898,7 +896,7 @@ void RIRival::Tactics() {
         return;
     }
     if (fast) {
-        if (car->ApplyBoost(4, info->driftBoost)) {
+        if (car->ApplyBoost(SPEEDCLASS_ROCKET_START, info->driftBoost)) {
             fast = 0;
         }
     }
@@ -1288,8 +1286,7 @@ void clCGameRB::Draw() {
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);

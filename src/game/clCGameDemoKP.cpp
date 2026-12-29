@@ -7,6 +7,7 @@
 /* The scene classes under their real names; the inline clACamera dtor makes
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
+#include "game/types/SceneLightSlot.h"
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -120,7 +121,7 @@ clCGameDemoKP::clCGameDemoKP() {
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    drawHandle = SceneLights_RegisterArchive(normal->archive, 4);
+    drawHandle = SceneLights_RegisterArchive(normal->archive, SCENELIGHT_LOCAL);
     vfx = new DemoVfx;
     SetResourceLoadingFlag(1);
 }
@@ -139,11 +140,11 @@ clCGameDemoKP::~clCGameDemoKP() {
 }
 
 /* One frame (380 in all): plays scene, camera, Bowser and the effects at
- * the frame (sound 0xB5 at 75), grows and fades the wind rings (85-100,
+ * the frame (SE_HEAVY_LAND at 75), grows and fades the wind rings (85-100,
  * 90-105) and the wind sphere under Bowser (to 80), fades the winds out at
  * 120-125 (its time test is always true), scrolls the lava and turns the
- * sky, and drives the kart along the scene's player joint; 0xF at the end
- * or on INPUT_CANCEL, else -2. */
+ * sky, and drives the kart along the scene's player joint; SCENE_CHALLENGE at
+ * the end or on INPUT_CANCEL, else FLOWJUMP_STAY. */
 int clCGameDemoKP::Update() {
     if (first) {
         first = 0;
@@ -216,11 +217,11 @@ int clCGameDemoKP::Update() {
     JObjTree_TranslateTObjs(sceneJoints[0], 0.0f, 0.002f);
     JObjTree_TranslateTObjs(sceneJoints[1], 0.0f, -0.002f);
     JObjTree_TranslateTObjs(sceneJoints[2], 0.0f, -0.002f);
-    skyDomeYaw += 0.00087266444f;
+    skyDomeYaw += DEG_TO_RAD(1.0f) / 20.0f;
     if (skyDomeYaw >= DEG_TO_RAD(360.0f)) {
         skyDomeYaw -= DEG_TO_RAD(360.0f);
     }
-    skyCloudYaw += 0.0005817763f;
+    skyCloudYaw += DEG_TO_RAD(1.0f) / 30.0f;
     if (skyCloudYaw >= DEG_TO_RAD(360.0f)) {
         skyCloudYaw -= DEG_TO_RAD(360.0f);
     }
@@ -245,7 +246,7 @@ int clCGameDemoKP::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
-    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
     visual->Tick(GetDisplayBufferIndex());
     Vec eye;
     Vec target;

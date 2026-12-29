@@ -16,7 +16,6 @@
 
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/DrawEffect.h"
 #include "game/SceneFog.h"
 #include "game/types/clCamera.h"
@@ -36,7 +35,6 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 /* the runtime's assert hook; no shared header declares it */
-#include "sysdolphin/baselib/jobj.h"
 /* DrawEffectPool.h is not included: its inline functions renumber this
  * unit's compiler labels. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
@@ -945,14 +943,14 @@ inline void clMapEffectKP::Update() {
         }
     }
     if (skydome) {
-        skydomeYaw += 0.00087266444f;
+        skydomeYaw += DEG_TO_RAD(1.0f) / 20.0f;
         if (skydomeYaw >= DEG_TO_RAD(360.0f)) {
             skydomeYaw -= DEG_TO_RAD(360.0f);
         }
         HSD_JObjSetRotationY(skydome, skydomeYaw);
     }
     if (skycloud) {
-        skycloudYaw += 0.0005817763f;
+        skycloudYaw += DEG_TO_RAD(1.0f) / 30.0f;
         if (skycloudYaw >= DEG_TO_RAD(360.0f)) {
             skycloudYaw -= DEG_TO_RAD(360.0f);
         }
@@ -1094,8 +1092,8 @@ inline clMapEffectDN::~clMapEffectDN() {
     if (done == 1) {
         done = SoundMgr_Stop(SE_AMBIENCE_DN);
     }
-    if (SoundMgr_IsActive(0x3C) == 1) {
-        SoundMgr_Stop(0x3C);
+    if (SoundMgr_IsActive(SE_DN_UNUSED) == 1) {
+        SoundMgr_Stop(SE_DN_UNUSED);
     }
 }
 

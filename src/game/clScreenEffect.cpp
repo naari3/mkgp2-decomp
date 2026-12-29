@@ -17,7 +17,6 @@
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
 #include "game/TransitionEffectPrivate.h"
-#include "game/singleton.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/clScreenEffect.h"
@@ -27,7 +26,6 @@
 #include "game/clTPLLoad.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
-#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/state.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
@@ -180,7 +178,7 @@ static void ScreenTableQuad(float ox, float oy) {
     for (int i = 0; i < 16; ++i) {
         GXPosition2f32((v[0].x - 320.0f) + ox, (v[0].y - 240.0f) + oy);
         GXColor1u32(v[0].color);
-        GXTexCoord2f32(0.0015625f * v[0].u, 0.0020833334f * v[0].v);
+        GXTexCoord2f32(1.0f / 640.0f * v[0].u, 1.0f / 480.0f * v[0].v);
         ++v;
     }
 }
@@ -353,7 +351,7 @@ void TransitionRoulette::Draw() {
         TransitionTextureVertex *v = &verts[i];
         GXPosition2f32((v->x - 320.0f) + ox, (v->y - 240.0f) + oy);
         GXColor1u32(v->color);
-        GXTexCoord2f32(0.0015625f * v->u, 0.0020833334f * v->v);
+        GXTexCoord2f32(1.0f / 640.0f * v->u, 1.0f / 480.0f * v->v);
     }
     RestoreScreenChannel();
 }
@@ -364,7 +362,7 @@ void clScreenEffect::RenderPass(int pass) {
     unsigned int fadeAlpha;
     unsigned int r, g, b, a;
     unsigned int quadR, quadG, quadB;
-    /* Keep each pass's escaped matrices in the target stack order. */
+    /* Each pass's matrices are declared in the target's stack order. */
     Mtx view1;
     Mtx44 projection1;
     Mtx view2;
@@ -532,6 +530,8 @@ inline unsigned char TransitionFade::Tick() {
     }
 }
 
+/* The iris shrinks from 480 to nothing as the screen darkens, then opens
+ * again as it clears; `step` is the share of each half per frame. */
 inline unsigned char TransitionIris::Tick() {
     if (remaining <= 0.0f) {
         return 0;
@@ -552,6 +552,7 @@ inline unsigned char TransitionIris::Tick() {
     }
 }
 
+/* The white flash: alpha 0.9 x the time left (at most 0.9), gone at 0. */
 inline unsigned char TransitionFlash::Tick() {
     remaining -= 1.0f / 60.0f;
     if (remaining <= 0.0f) {
@@ -581,6 +582,9 @@ inline unsigned char TransitionShake::Tick() {
     }
 }
 
+/* The roulette's second: it fades in while more than a second is left and
+ * out in the last one, speeds up once fully in (to 0.04), and drops its
+ * active flag after 1 s. 0 once the time is up. */
 inline unsigned char TransitionRoulette::Tick() {
     if (remaining <= 0.0f) {
         return 0;

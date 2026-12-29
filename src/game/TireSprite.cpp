@@ -9,7 +9,6 @@
 #include "game/TireSprite.h"
 #include "game/types/clEnemyFace.h"
 #include "game/types/clDrawManager.h"
-#include "game/types/clCamera.h"
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 /* The two tire sprite resource ids: the first object of the .sdata2 pool. */

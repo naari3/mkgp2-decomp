@@ -17,17 +17,13 @@
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/singleton.h"
 #include "game/types/Vec.h"
 
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
-#include "game/types/Trail.h"
 
-#include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 
-#include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameDK.h"
 #include "game/clGame.h"
@@ -68,7 +64,6 @@
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
 #include "game/RaceSoundInline.h"
 #include "game/CoinMilage.h"
@@ -378,7 +373,7 @@ int clCGameDK::Update() {
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && car->GetDriver()->CanReceiveItem(1)) {
         car->GetDriver()->UseItem(0, 0);
-        GetRender()->itemResult = -1;
+        GetRender()->usesLeft = -1;
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
@@ -412,7 +407,7 @@ int clCGameDK::Update() {
             NokoNoko_StopAllAlive();
             won = 1;
             endDelay = 30;
-            GetRender()->itemResult = 0;
+            GetRender()->usesLeft = 0;
             g_raceEnded = 1;
         } else {
             mtx = car->GetDriver()->GetKartRootMtx();
@@ -450,7 +445,7 @@ int clCGameDK::Update() {
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 NokoNoko_StopAllAlive();
-                GetRender()->itemResult = 0;
+                GetRender()->usesLeft = 0;
                 g_raceEnded = 1;
             }
         }

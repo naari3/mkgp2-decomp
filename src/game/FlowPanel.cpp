@@ -259,72 +259,72 @@ void FlowPanel::Draw() {
 /* The panel texts of each layout, Japanese and English
  * (FlowPanel::SetLayout picks one by isEnglishVersion()). */
 static const FlowPanelEntry sPanelTextsJP[32] = {
-    {{0x1AEB, 0x1D04}, {" ", "基本アイテム　ゲット！", " "}, 0, 0},
-    {{0x1AEB, 0x1D04}, {" ", "ゴールドアイテム　ゲット！", " "}, 0, 0},
-    {{-1, 0x1CFC}, {" ", "カードをおとりください。", ""}, 0, 0},
-    {{-1, 0x1CFC}, {" ", "使用済みカードを", "おとりください。"}, 0, 0},
-    {{-1, 0x1CFD}, {" ", "マリオカードを入れてください", " "}, 0, 0},
-    {{-1, -1}, {" ", "ゲームデータをセーブしています", " "}, 0, 3},
-    {{-1, 0x1D09}, {" ", "ただいまカードを使って", "遊ぶことができません"}, 0, 0},
-    {{-1, 0x1D09}, {" ", "ただいまカードの", "新規発行はできません"}, 0, 0},
-    {{-1, 0x1D03}, {"更新時期になりました。", "次回のプレイでカードを", "更新することができます。"}, 0, 0},
-    {{-1, 0x1D03}, {"このカードは更新時期のため", "データを記録することが", "できません。"}, 0, 0},
-    {{-1, 0x1D04}, {" ", "カード更新中。", " "}, 0, 0},
-    {{-1, 0x1D00}, {" ", "ロケテストカードです。", " "}, 0, 0},
-    {{-1, 0x1D00}, {" ", "このカードはロケテストカードのため", "データを記録することができません。"}, 0, 0},
-    {{-1, 0x18D1}, {" ", " ", " "}, 0, 2},
-    {{-1, 0x18CF}, {" ", " ", " "}, 0, 2},
-    {{-1, 0x1D00}, {"対戦者は現れませんでした。", "シングルモードに", "切りかわります"}, 0, 0},
-    {{-1, 0x1D06}, {" ", "別のマリオカードを", "入れてください。"}, 0, 0},
-    {{-1, 0x1D06}, {"使用済みカードです。", "別のマリオカードを", "入れてください。"}, 0, 0},
-    {{-1, 0x1D06}, {" ", "このカードは使用できません", " "}, 0, 0},
-    {{-1, 0x1D06}, {"データが破損している可能性が", "あります。別のマリオカードを", "入れてください"}, 0, 0},
-    {{-1, 0x1D06}, {" ", "データを読み取れません。", " "}, 0, 0},
-    {{-1, 0x1D06}, {" ", "カードの向きを確認して", "もう一度入れてください"}, 0, 0},
-    {{-1, 0x1D06}, {"本日はテスト設置中のため", "前作のカードは使えません。", "もうしわけありません。"}, 0, 0},
-    {{-1, 0x1D06}, {" ", "このカードでゲームを", "することはできません。"}, 0, 0},
-    {{-1, 0x1D04}, {" ", "データを引継ぎました。", " "}, 0, 0},
-    {{-1, 0x1D06}, {" ", "カードを使用せずに", "ゲームをスタートします"}, 0, 0},
-    {{-1, RES_CARD_IMG_01}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
-    {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく保存", "できませんでした。"}, 0, 0},
-    {{-1, 0x1D00}, {"係員を呼んでください。", "カードが詰まりました。", " "}, 0, 0},
-    {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく印字", "できませんでした。"}, 0, 0},
-    {{-1, 0x1D00}, {"係員を呼んでください。", "リーダライタに異常が", "発生しました。"}, 0, 0},
-    {{-1, 0x1D00}, {"係員を呼んでください。", "リーダライタの接続を", "確認してください。"}, 0, 0},
+    {{0x1AEB, 0x1D04}, {" ", "基本アイテム　ゲット！", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{0x1AEB, 0x1D04}, {" ", "ゴールドアイテム　ゲット！", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1CFC}, {" ", "カードをおとりください。", ""}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1CFC}, {" ", "使用済みカードを", "おとりください。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1CFD}, {" ", "マリオカードを入れてください", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, -1}, {" ", "ゲームデータをセーブしています", " "}, 0, FLOWPANEL_ICON_BUSY},
+    {{-1, 0x1D09}, {" ", "ただいまカードを使って", "遊ぶことができません"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D09}, {" ", "ただいまカードの", "新規発行はできません"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D03}, {"更新時期になりました。", "次回のプレイでカードを", "更新することができます。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D03}, {"このカードは更新時期のため", "データを記録することが", "できません。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D04}, {" ", "カード更新中。", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {" ", "ロケテストカードです。", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {" ", "このカードはロケテストカードのため", "データを記録することができません。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x18D1}, {" ", " ", " "}, 0, FLOWPANEL_ICON_CENTER},
+    {{-1, 0x18CF}, {" ", " ", " "}, 0, FLOWPANEL_ICON_CENTER},
+    {{-1, 0x1D00}, {"対戦者は現れませんでした。", "シングルモードに", "切りかわります"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "別のマリオカードを", "入れてください。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {"使用済みカードです。", "別のマリオカードを", "入れてください。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "このカードは使用できません", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {"データが破損している可能性が", "あります。別のマリオカードを", "入れてください"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "データを読み取れません。", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "カードの向きを確認して", "もう一度入れてください"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {"本日はテスト設置中のため", "前作のカードは使えません。", "もうしわけありません。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "このカードでゲームを", "することはできません。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D04}, {" ", "データを引継ぎました。", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "カードを使用せずに", "ゲームをスタートします"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, RES_CARD_IMG_01}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく保存", "できませんでした。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"係員を呼んでください。", "カードが詰まりました。", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく印字", "できませんでした。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"係員を呼んでください。", "リーダライタに異常が", "発生しました。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"係員を呼んでください。", "リーダライタの接続を", "確認してください。"}, 0, FLOWPANEL_ICON_SIDES},
 };
 static const FlowPanelEntry sPanelTextsEN[32] = {
-    {{0x1AEB, 0x1D04}, {" ", "Basic Item", "Received!"}, 0, 0},
-    {{0x1AEB, 0x1D04}, {" ", "Gold Item", "Received!"}, 0, 0},
-    {{-1, 0x1CFC}, {" ", "Take card.", " "}, 0, 0},
-    {{-1, 0x1CFC}, {" ", "Your old card will", "be ejected."}, 0, 0},
-    {{-1, 0x1CFD}, {" ", "Insert Mario card.", " "}, 0, 0},
-    {{-1, -1}, {" ", "Saving game data.", " "}, 0, 3},
-    {{-1, 0x1D09}, {"Card readers are", "not functional.", " "}, 0, 0},
-    {{-1, 0x1D09}, {" ", "New cards are", "not available"}, 0, 0},
-    {{-1, 0x1D03}, {"Your card must be renewed", "Card can be renewed", " during the next game."}, 0, 0},
-    {{-1, 0x1D03}, {"Your card cannot", "be saved since ", "it is not renewed."}, 0, 0},
-    {{-1, 0x1D04}, {" ", "Your card has", "been updated."}, 0, 0},
-    {{-1, 0x1D00}, {" ", "This is a test version card.", " "}, 0, 0},
-    {{-1, 0x1D00}, {"Data cannot be saved since", " this card is test version card.", " "}, 0, 0},
-    {{-1, 0x18D1}, {" ", " ", " "}, 0, 2},
-    {{-1, 0x18CF}, {" ", " ", " "}, 0, 2},
-    {{-1, 0x1D00}, {" ", "There was no", "challenging player."}, 0, 0},
-    {{-1, 0x1D06}, {" ", "Try again with a ", "different card."}, 0, 0},
-    {{-1, 0x1D06}, {"This card is no longer", "valid. Try again with a", "different card."}, 0, 0},
-    {{-1, 0x1D06}, {" ", "This card is not valid.", " "}, 0, 0},
-    {{-1, 0x1D06}, {"Data may be corrupt.", "Try again with a", "different card."}, 0, 0},
-    {{-1, 0x1D06}, {" ", "Card data load error.", " "}, 0, 0},
-    {{-1, 0x1D06}, {" ", "Check card position", "and try again."}, 0, 0},
-    {{-1, 0x1D06}, {" ", "This card is not valid.", " "}, 0, 0},
-    {{-1, 0x1D06}, {" ", "This card cannot be used.", " "}, 0, 0},
-    {{-1, 0x1D04}, {" ", "Data transferred.", " "}, 0, 0},
-    {{-1, 0x1D06}, {" ", "Start game with out", "using card."}, 0, 0},
-    {{-1, RES_CARD_IMG_01}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Data save failure.", " "}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Card jam.", " "}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Card printing has failed.", " "}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Card writer error.", " "}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Please confirm card", "R/W connections."}, 0, 0},
+    {{0x1AEB, 0x1D04}, {" ", "Basic Item", "Received!"}, 0, FLOWPANEL_ICON_SIDES},
+    {{0x1AEB, 0x1D04}, {" ", "Gold Item", "Received!"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1CFC}, {" ", "Take card.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1CFC}, {" ", "Your old card will", "be ejected."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1CFD}, {" ", "Insert Mario card.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, -1}, {" ", "Saving game data.", " "}, 0, FLOWPANEL_ICON_BUSY},
+    {{-1, 0x1D09}, {"Card readers are", "not functional.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D09}, {" ", "New cards are", "not available"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D03}, {"Your card must be renewed", "Card can be renewed", " during the next game."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D03}, {"Your card cannot", "be saved since ", "it is not renewed."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D04}, {" ", "Your card has", "been updated."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {" ", "This is a test version card.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"Data cannot be saved since", " this card is test version card.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x18D1}, {" ", " ", " "}, 0, FLOWPANEL_ICON_CENTER},
+    {{-1, 0x18CF}, {" ", " ", " "}, 0, FLOWPANEL_ICON_CENTER},
+    {{-1, 0x1D00}, {" ", "There was no", "challenging player."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "Try again with a ", "different card."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {"This card is no longer", "valid. Try again with a", "different card."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "This card is not valid.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {"Data may be corrupt.", "Try again with a", "different card."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "Card data load error.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "Check card position", "and try again."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "This card is not valid.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "This card cannot be used.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D04}, {" ", "Data transferred.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D06}, {" ", "Start game with out", "using card."}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, RES_CARD_IMG_01}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Data save failure.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Card jam.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Card printing has failed.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Card writer error.", " "}, 0, FLOWPANEL_ICON_SIDES},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Please confirm card", "R/W connections."}, 0, FLOWPANEL_ICON_SIDES},
 };
 /* The panel layout: the panel position, then the text and icon offsets. */
 extern "C" const FlowPanelOffset g_flowPanelOffsets[10] = {
@@ -432,10 +432,10 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[8];
     PanelShowIcon(icons[2], p);
     iconMode = entry->iconMode;
-    if (iconMode == 2) {
+    if (iconMode == FLOWPANEL_ICON_CENTER) {
         PanelShowIcon(icons[1], g_flowPanelOffsets[0] + g_flowPanelOffsets[9]);
     }
-    if (entry->iconMode == 3) {
+    if (entry->iconMode == FLOWPANEL_ICON_BUSY) {
         if (busyIcon) {
             busyIcon->SetupAnim(0x19, 1, 0);
         } else {
@@ -523,10 +523,10 @@ void FlowPanel::SetPos(float x, float y) {
     PanelShowIconAt(icons[0], p);
     p = PanelOffsetAt(x, y, g_flowPanelOffsets[8]);
     PanelShowIconAt(icons[2], p);
-    if (iconMode == 2) {
+    if (iconMode == FLOWPANEL_ICON_CENTER) {
         PanelShowIconAt(icons[1], PanelOffsetAt(x, y, g_flowPanelOffsets[9]));
     }
-    if (iconMode == 3) {
+    if (iconMode == FLOWPANEL_ICON_BUSY) {
         PanelSetSpritePos(busyIcon, PanelOffsetAt(x, y, g_flowPanelOffsets[7]));
     }
 }

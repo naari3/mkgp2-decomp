@@ -24,7 +24,6 @@
 #include "game/PCBCheck.h"
 #include "game/car.h"
 #include "game/types/operator_new.h"
-#include "game/types/clJobRunner.h"
 #include "game/types/FlowDispatcher.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
@@ -67,7 +66,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     }
     for (count = 0; entries[count].create != 0; count++) {
     }
-    overlay = 0;
+    overlay = OVERLAY_NONE;
     total[0] = 0.0f;
     total[1] = 0.0f;
     total[2] = 0.0f;
@@ -147,7 +146,7 @@ void FlowDispatcher::MainLoop() {
                 int change = 0;
                 if (input->IsPressed(INPUT_UP) == 1) change = -1;
                 else if (input->IsPressed(INPUT_DOWN) == 1) change = 1;
-                overlay = WrapInRange(overlay + change, 0, 13);
+                overlay = WrapInRange(overlay + change, OVERLAY_NONE, OVERLAY_BUILD);
             }
         }
         StrPcb *pcb = StrPcb_GetInstance();
@@ -207,7 +206,7 @@ void FlowDispatcher::DrawDebugOverlay() {
     float other;
     long total, used, count;
     switch (overlay) {
-    case 1:
+    case OVERLAY_TIMES:
         frame = MetricsTable_Get(METRIC_SYSTEM);
         update = MetricsTable_Get(METRIC_NOWJOB);
         draw = MetricsTable_Get(METRIC_DRAW);
@@ -231,7 +230,7 @@ void FlowDispatcher::DrawDebugOverlay() {
             this->total[2] = 0.0f;
         }
         break;
-    case 2:
+    case OVERLAY_SYSTEMS:
         Profiler_DrawBar(2, 0, METRIC_GRCHK);
         Profiler_DrawBar(2, 1, METRIC_BACKUPBUFFER);
         Profiler_DrawBar(2, 2, METRIC_DRAWMAN);
@@ -246,12 +245,12 @@ void FlowDispatcher::DrawDebugOverlay() {
         OverlayText(1, 2, 16, "clRom          %04d", clRom_GetPeakCount());
         OverlayText(1, 2, 17, "cLNormal3DWrap %04d", cLNormal3DWrap_Mgr_GetPeakActiveCount());
         break;
-    case 3:
+    case OVERLAY_KARTS:
         Profiler_DrawBar(2, 0, METRIC_KART_EXEC);
         Profiler_DrawBar(2, 1, METRIC_KART_DRAW);
         Profiler_DrawBar(2, 2, METRIC_KART_MOTION);
         break;
-    case 4:
+    case OVERLAY_EFFECTS:
         Profiler_DrawBar(2, 0, METRIC_EFFECT_EXEC);
         Profiler_DrawBar(2, 1, METRIC_EFFECT_DRAW);
         Profiler_DrawBar(2, 2, METRIC_EFFECT_MOTION);
@@ -262,19 +261,19 @@ void FlowDispatcher::DrawDebugOverlay() {
         Profiler_DrawBar(2, 9, METRIC_DRAWMAN_DRAW);
         Profiler_DrawBar(2, 11, METRIC_NODE_SHARE);
         break;
-    case 5:
+    case OVERLAY_ITEMS:
         Profiler_DrawBar(2, 0, METRIC_ITEM_EXEC);
         Profiler_DrawBar(2, 1, METRIC_ITEM_DRAW);
         Profiler_DrawBar(2, 2, METRIC_ITEM_MOTION);
         break;
-    case 6:
+    case OVERLAY_MAP:
         Profiler_DrawBar(2, 0, METRIC_MAP_EXEC);
         Profiler_DrawBar(2, 1, METRIC_MAP_DRAW);
         Profiler_DrawBar(2, 2, METRIC_MAP_EFFECT);
         Profiler_DrawBar(2, 3, METRIC_MAP_OBJ_EXEC);
         Profiler_DrawBar(2, 4, METRIC_MAP_OBJ_DRAW);
         break;
-    case 7:
+    case OVERLAY_HEAP:
         MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
         total /= 1024;
         used /= 1024;
@@ -282,14 +281,14 @@ void FlowDispatcher::DrawDebugOverlay() {
         OverlayText(1, 0, 3, "max alloc memory %d[kb]", used);
         OverlayText(1, 0, 4, "memory block     %d", count);
         break;
-    case 8:
+    case OVERLAY_PROGRAMMERS:
         Profiler_DrawBar(2, 0, METRIC_MIYOSHI);
         Profiler_DrawBar(2, 1, METRIC_YAMANA);
         Profiler_DrawBar(2, 2, METRIC_MIYAZAKI);
         Profiler_DrawBar(2, 3, METRIC_HIDAKA);
         Profiler_DrawBar(2, 4, METRIC_YOKOME);
         break;
-    case 9: {
+    case OVERLAY_ALL_BARS: {
         float accumulated = 0.0f;
         Profiler_DrawBar(2, 0, METRIC_GRCHK);
         accumulated += Profiler_DrawBar(2, 1, METRIC_BACKUPBUFFER);
@@ -313,10 +312,10 @@ void FlowDispatcher::DrawDebugOverlay() {
         OverlayText(1, 2, 20, "all %2.5f", accumulated);
         break;
     }
-    case 10: ClSound_DrawDebugEvents(); break;
-    case 11: DebugOverlay_DumpPcbState(); break;
-    case 12: DebugOverlay_KartPhysicsForLocalPlayer(); break;
-    case 13:
+    case OVERLAY_SOUND: ClSound_DrawDebugEvents(); break;
+    case OVERLAY_PCB: DebugOverlay_DumpPcbState(); break;
+    case OVERLAY_PHYSICS: DebugOverlay_KartPhysicsForLocalPlayer(); break;
+    case OVERLAY_BUILD:
         OverlayText(1, 2, 2, g_buildStampLabel);
         OverlayText(1, 2, 3, "CARD REMAIN %d\n", g_playerData.playsLeft);
         break;

@@ -26,6 +26,24 @@
 #include "game/types/clJobRunner.h"
 
 typedef struct FlowDispatcher FlowDispatcher;
+/* FlowDispatcher::overlay, the debug overlay page. */
+enum DebugOverlay {
+    OVERLAY_NONE,
+    OVERLAY_TIMES,
+    OVERLAY_SYSTEMS,
+    OVERLAY_KARTS,
+    OVERLAY_EFFECTS,
+    OVERLAY_ITEMS,
+    OVERLAY_MAP,
+    OVERLAY_HEAP,
+    OVERLAY_PROGRAMMERS,
+    OVERLAY_ALL_BARS,
+    OVERLAY_SOUND,
+    OVERLAY_PCB,
+    OVERLAY_PHYSICS,
+    OVERLAY_BUILD
+};
+
 struct FlowDispatcher {
     const FlowEntry *entries;     /* 0x00 */
     int currentIndex;       /* 0x04 -4: the sequence menu */

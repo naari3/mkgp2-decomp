@@ -107,9 +107,9 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
-/* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
- * its target for 300 frames, with dust and sound 0x84 when it is blocked or
- * hit by an item. */
+/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames, with dust
+ * and SE_PIE_HIT when it is blocked or hit by an item. */
 void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
@@ -339,9 +339,9 @@ enum RakugakiBoundSubStep {
     RAKUGAKI_FINISH = 4    /* animation 6, then fades after 20 frames */
 };
 
-/* On the kart it hit: rides at the kart's joint 15 playing its scribble
- * animations, with hit flashes, then fades; it is knocked off when the
- * kart is struck by another item. */
+/* On the kart it hit: rides at the kart's KARTJOINT_HEAD playing its scribble
+ * animations, with hit flashes, then fades; it is knocked off when the kart
+ * is struck by another item. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     switch (item->step) {
@@ -488,7 +488,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         }
         break;
     case RAKUGAKI_TIP_OVER:
-        work->u18.spin -= 0.0026179934f;
+        work->u18.spin -= DEG_TO_RAD(0.15f);
         if (work->timers[0] == 0) {
             if (Item_FadeStep(item, 0.1f)) {
                 Item_Finish(item);
@@ -523,7 +523,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         }
         if (effect != 0) {
-            effect->variant = 2;
+            effect->variant = HITSPLASH_INK;
             Vec3_Copy(&effect->pos, &item->position);
             Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             switch (signedKind) {

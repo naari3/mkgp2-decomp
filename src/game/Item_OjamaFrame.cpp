@@ -2,12 +2,12 @@
  * thrown, then homes on a kart and circles it. It carries a board
  * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
  * item always faces the camera and copies its matrix and alpha to the board. */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -18,7 +18,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
-#include "game/types/CameraView.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/KartItem.h"
@@ -223,7 +222,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
-        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, HITFX_NONE);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, 7);
         return;
@@ -236,8 +235,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOff(self);
-    Item_React(self, 5);
+    Item_HitOffAndReact(self, 5);
 }
 
 /* On the kart it hit: circles it for up to 600 frames, until
@@ -265,7 +263,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->timers[2] == 0) {
-        if (!(sub->target->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+        if (!sub->target->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
             sub->timers[0] = 0;
         }
     }

@@ -17,7 +17,6 @@
 #include "game/types/BBox.h"
 #include "game/types/ShadowCaster.h"
 #include "game/JObjNav.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/JObjInline.h"
 
 extern "C" {

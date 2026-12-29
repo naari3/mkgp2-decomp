@@ -1,7 +1,7 @@
 /* clGameRuleSelector (0x800A5578..0x800A58A0): the debug stage/type/player
  * selector job that runs before a VS race. Destroying it applies the chosen
  * course and seats the chosen player. Built with RTTI, so the class names
- * of the selector and its clJobRunner base lead this TU's .rodata; with
+ * of the selector and its clJobRunner base lead the file's .rodata; with
  * -inline deferred the functions are written in reverse .text order. */
 
 #include "game/clGame.h"
@@ -38,9 +38,10 @@ extern "C" clJobRunner *VSModeIntro_Ctor()
     return new clGameRuleSelector;
 }
 
-/* The debug rule page: button 1 steps the row under the cursor (stage 0..16,
- * short or long, player 0..14), 0x40 / 0x80 move the cursor; -1 when left
- * with 0x400, else -2. */
+/* The debug rule page: INPUT_DECIDE steps the row under the cursor (stage
+ * 0..16, short or long, player 0..14), INPUT_UP and INPUT_DOWN move the
+ * cursor. Returns FLOWJUMP_NEXT on INPUT_CANCEL, else FLOWJUMP_STAY; the
+ * page is printed here, not in Draw. */
 int clGameRuleSelector::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     unsigned char pressed = pad->IsPressed(INPUT_DECIDE);

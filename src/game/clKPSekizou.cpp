@@ -2,7 +2,6 @@
  * Castle course (KP_sekizou.dat), placed at a course joint and turned to
  * -45 degrees, or 90 in the reverse round. It does nothing each frame; deleting it
  * stops sound 0x34. */
-#include "sysdolphin/baselib/debug.h"
 #include "game/DegToRad.h"
 #include "game/RaceSound.h"
 #include "game/SoundIds.h"

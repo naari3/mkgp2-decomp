@@ -435,7 +435,7 @@ int clFlowRoulette::Decide() {
     if (timeLeft <= 0.0f && stage < STAGE_STOP1) {
         automatic = 1;
     }
-    if (input->held == 1 || automatic) {
+    if (input->held == MENUCMD_DECIDE || automatic) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         ++stage;
         if (stage == STAGE_PRESSED) {

@@ -14,7 +14,9 @@
 class clMenuInput;
 template <> clMenuInput *teSingleton<clMenuInput>::ms_instance;
 
-/* Debug scene list entry "Yamana" (main.cpp): starts the flow scene. */
+/* Debug scene list entry "Yamana" (main.cpp): starts the flow scene. There
+ * is no return statement; the target returns what clFlow_Create left in
+ * r3, the clFlow job. */
 extern "C" clJobRunner *YamanaScene_Create() {
     clFlow_Create();
 }

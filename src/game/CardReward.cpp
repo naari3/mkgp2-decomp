@@ -3,7 +3,6 @@
  * _RollRandomItem, CardSnapshot_ResolveCommonItems), and the last pick
  * (CardReward_GetPicked, _GetItem). */
 #include "game/PlayerDataCard.h"
-#include "game/CardTrack.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/SpriteGroupCreate.h"

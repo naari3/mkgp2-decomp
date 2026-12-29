@@ -1,8 +1,6 @@
-/*
- * ClRomTable_PurgeAll, 0x8003AC84..0x8003AD4C: force-destroys every rom in
- * the 40-entry ClRomTable (.bss 0x80598678) and returns how many slots were
- * in use.
- */
+/* ClRomTable_PurgeAll, 0x8003AC84..0x8003AD4C: destroys every rom left in
+ * the 40-entry g_clRomTable (.bss 0x80598678) and returns how many slots
+ * were in use. */
 
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/ClRomEntry.h"

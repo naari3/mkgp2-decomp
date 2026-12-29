@@ -139,6 +139,12 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
     }
 }
 
+/* One tack of the triple tacks after the throw: it flies (Active), circles
+ * back when a kart pushes it, and otherwise ends through HitResolve (a kart
+ * or item hit, a fall, its time running out; the tether case never comes).
+ * The first tack (variant 0) gives its category budget back when done.
+ * Each frame its matrix follows its scale, rotation and position, with the
+ * trail effect 4 above it. */
 void Item_GabyouTripleChild_Update(ItemObject *self) {
     Mtx44 m44;
     Mtx44 m44b;
@@ -306,7 +312,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep != GABYOU_STUCK) {
             if (self->CheckWallCollision(&wallNormal, 0) != 0) {
-                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
+                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
         }
@@ -324,7 +330,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             case GABYOU_SETTLE:
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_SMALL);
                     sub->timers[1] = 3;
                 }
                 slope = 5.0f / 3.0f;

@@ -167,9 +167,9 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
-/* In the hand until thrown (launch 1) or dropped (launch 2), then rolls
- * at its target for 300 frames, swelling, and turns into the reaction its
- * collision gives. */
+/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD), then rolls at its target for 300 frames, swelling,
+ * and turns into the reaction its collision gives. */
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

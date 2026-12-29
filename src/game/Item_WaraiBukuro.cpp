@@ -1,5 +1,6 @@
 /* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
  * it_j_01_waraibukuro.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -247,7 +248,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         }
         if (self->CheckWallCollision(&n, 0)) {
             Item_HitOff(self);
-            Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
+            Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
@@ -339,10 +340,10 @@ enum WaraiClingSubStep {
 };
 
 /* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
- * there laughing (sounds 0xA5 / 0xA6, faster swings while the kart loses a
- * place or bonks) for 480 frames (660 for the long one), and fades out. An
- * item that strikes the kart knocks it off; it then falls away and fades
- * after 10 frames. */
+ * there laughing (SE_WARAI_BUKURO_LAUGH or _2, faster swings while the kart
+ * loses a place or bonks) for 480 frames (660 for the long one), and fades
+ * out. An item that strikes the kart knocks it off; it then falls away and
+ * fades after 10 frames. */
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec home = { 0.0f, 12.0f, 15.0f };
     float m[4][4];

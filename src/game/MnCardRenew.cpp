@@ -93,7 +93,7 @@ void clMnCardRenew::Select() {
         state = STATE_CHOOSE_YES;
         resumeState = STATE_MAIN;
     }
-    if (in->held == 1) {
+    if (in->held == MENUCMD_DECIDE) {
         if (this->cursor == 0) {
             UiSE_Decide2();
             if (CreditMgr_GetCoinsNeeded(slot) <= 0) {
@@ -219,7 +219,7 @@ void clMnCardRenew::Eject() {
         break;
     case SUB_EJECT_FADE:
         fader->Step();
-        if (in->held == 1 || fader->Done()) {
+        if (in->held == MENUCMD_DECIDE || fader->Done()) {
             subState = SUB_EJECT_CLOSE;
         }
         break;
@@ -297,7 +297,7 @@ void clMnCardRenew::Create() {
         break;
     case SUB_SAVE_FADE:
         fader->Step();
-        if (in->held == 1 || fader->Done()) {
+        if (in->held == MENUCMD_DECIDE || fader->Done()) {
             text->Close();
             subState = SUB_FINISH;
         }
@@ -322,7 +322,7 @@ static void SetProceedLamp(int pressed) {
 
 void clMnCardRenew::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    bool pressed = in->held == 1;
+    bool pressed = in->held == MENUCMD_DECIDE;
     int oldState = state;
     if (oldState != STATE_INTRO_WAIT && oldState != STATE_EJECT) {
         if (pressed) {

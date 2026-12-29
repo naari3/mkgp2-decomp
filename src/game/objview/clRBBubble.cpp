@@ -10,12 +10,10 @@
  * emits the class names, RTTI, base list and vtable.
  */
 #include "game/SoundIds.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
 
 #include "game/types/MtxTypes.h"

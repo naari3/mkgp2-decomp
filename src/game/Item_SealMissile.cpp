@@ -226,9 +226,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         if (self->CheckWallCollision(&n, 0)) {
             Item_HitOff(self);
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_BounceOffWall(0.2f, 2.0f, self, n, 0xAA, 2);
+                Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_LAND, HITFX_MEDIUM);
             } else {
-                Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
+                Item_BounceOffWall(0.2f, 2.0f, self, n, SE_SEAL_MISSILE_WALL, HITFX_MEDIUM);
             }
             self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
             Item_React(self, ITEM_REACT_WALL);
@@ -414,7 +414,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     float groundPitch = Vec3_PitchTo(&self->position, &tmpv);
                     self->rotation.x += Vec3_PitchTo(&self->position, &probe) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
-                        DrawEffect_ItemHitOriented_Spawn(tmpv, self->velocity, 2);
+                        DrawEffect_ItemHitOriented_Spawn(tmpv, self->velocity, HITFX_MEDIUM);
                         w->timers[1] = 3;
                     }
                 }
@@ -447,7 +447,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                 bus->ClearMask(ITEMFX_JUMP_FUUIN);
                 w->timers[0] = 0;
             }
-            if (!(bus->mask & ITEMFX_JUMP_FUUIN)) {
+            if (!bus->HasFlag(ITEMFX_JUMP_FUUIN)) {
                 w->timers[0] = 0;
             }
         }
@@ -604,7 +604,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     self->rotation.x += Vec3_PitchTo(&self->position, &pts[1]) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
                         Vec3_Subtract_DestFirst(&diff, &w->anchor, &self->position);
-                        DrawEffect_ItemHitOriented_Spawn(pts[w->sparkPoint], diff, 1);
+                        DrawEffect_ItemHitOriented_Spawn(pts[w->sparkPoint], diff, HITFX_SMALL);
                         w->sparkPoint = (w->sparkPoint + 1) % 3;
                         w->timers[1] = 3;
                     }

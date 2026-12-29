@@ -18,7 +18,6 @@
 #include "game/types/pcb_link.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clFlowCourse.h"
-#include "game/singleton.h"
 #include "game/CreditHud.h"
 
 /* The cup id of course select slot i (each slot has a normal and a mirror row). */
@@ -183,7 +182,6 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 
 /* 801D0C30..801D1800 share an exception table in reverse function order. */
 
-#include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
 #include "game/PCBCheck.h"

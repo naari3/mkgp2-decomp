@@ -47,7 +47,22 @@ typedef struct DrawEffectWork {
     /* 0xA4 */ int handle[2];  /* sprite handles, or texture ids (-1 = none) */
     /* 0xAC */ unsigned char pad_AC[0x8];
     /* 0xB4 */ unsigned int timers[4];
-    /* 0xC4 */ signed char flags[4];  /* per effect: phase, character, mode */
+    /* 0xC4 */ union {
+        signed char flags[4];  /* per effect: phase, character, mode */
+        struct {               /* Effect_SmokePiece_Update */
+            signed char grows; /* 1: grows from nothing; 0: fades in at full size */
+            signed char size;  /* SmokeSize */
+            signed char kind;  /* SmokeKind */
+            signed char shade; /* SmokeShade */
+        } smoke;
+        struct {               /* the flashes, drops and rings of an item hit */
+            signed char strength; /* HitFxStrength */
+            signed char ground;   /* TerrainType */
+        } impact;
+        struct {
+            signed char big;   /* Effect_HitSplash_Update: three times the size */
+        } hitSplash;
+    };
     /* 0xC8 */ unsigned char pad_C8[0x38];
 } DrawEffectWork;
 
@@ -135,6 +150,41 @@ struct DrawEffect {
     void ShieldSphere_FollowItem(Vec position, float scale, float alpha);
     void UsoAlarmLights_FollowItem(float matrix[4][4], float alpha);
     void WaraiLine_FollowItem(Vec pos, unsigned char visible, float scale, float alpha);
+};
+
+/* A smoke puff's size, model and opacity (DrawEffectWork::smoke). */
+enum SmokeSize {
+    SMOKE_SMALL = 1, /* half size */
+    SMOKE_NORMAL,
+    SMOKE_LARGE, /* 1.5 times */
+    SMOKE_HUGE   /* 2.5 times */
+};
+enum SmokeKind {
+    SMOKE_WHITE,    /* FXMODEL_SMOKE_NORMAL_W */
+    SMOKE_SIRATAMA, /* FXMODEL_SMOKE_SIRATAMA_W */
+    SMOKE_CURSE     /* FXMODEL_SMOKE_CURSE_PURPLE */
+};
+enum SmokeShade {
+    SMOKE_HALF, /* half opaque */
+    SMOKE_FULL,
+    SMOKE_THIN /* a fifth */
+};
+
+/* DrawEffect::variant of Effect_HitSplash_Update. */
+enum HitSplashVariant {
+    HITSPLASH_OIL,
+    HITSPLASH_PIE,
+    HITSPLASH_INK,
+    HITSPLASH_MARIO_SPARK, /* the fire balls' sparks */
+    HITSPLASH_LUIGI_SPARK
+};
+
+/* DrawEffect::variant of Effect_GlowTrail_Update. */
+enum GlowTrailVariant {
+    GLOWTRAIL_BLUR, /* a blurred disc (FXMODEL_MARUBOKE_G) */
+    GLOWTRAIL_AURA,
+    GLOWTRAIL_MARIO_SPARK, /* the fire balls' sparks */
+    GLOWTRAIL_LUIGI_SPARK
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

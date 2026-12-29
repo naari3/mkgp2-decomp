@@ -31,7 +31,7 @@ inline void clIntCounter::TickFade() {
  * pressed; then the window closes. */
 inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
     fader->TickFade();
-    if (input->held == 1 || fader->Done()) {
+    if (input->held == MENUCMD_DECIDE || fader->Done()) {
         window->Close();
         subState = clMnCardT01::SAVE_WAIT_POPUP;
     }
@@ -142,7 +142,7 @@ void clMnCardT01::Select() {
         state = STATE_CHOOSE_YES;
         resumeState = STATE_MAIN;
     }
-    if (input->held == 1) {
+    if (input->held == MENUCMD_DECIDE) {
         if (cursor == 0) {
             if (creditReady) {
                 if (CreditMgr_GetCoinsNeeded(2) <= 0) {
@@ -227,7 +227,7 @@ void clMnCardT01::ChooseNo() {
 
 void clMnCardT01::Update() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    if (input->held == 1) {
+    if (input->held == MENUCMD_DECIDE) {
         lightTimer = 10;
     }
     if (lightTimer > 0) {

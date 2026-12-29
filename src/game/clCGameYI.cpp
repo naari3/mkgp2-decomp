@@ -20,7 +20,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
-#include "game/singleton.h"
 
 #include "game/types/operator_new.h"
 
@@ -269,7 +268,6 @@ extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
 
 #include "game/types/Vec.h"
 
-#include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 
 #include "game/types/clInputInterface.h"
@@ -348,7 +346,6 @@ struct CoinIcons {
     void UpdateIcons();
 };
 
-#include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameYI.h"
 
@@ -374,7 +371,6 @@ inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float sca
 }
 
 
-#include "game/FlowScene.h"
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
@@ -592,6 +588,7 @@ int clCGameYI::Update() {
 }
 
 #include "game/SceneDrawInline.h"
+#include "game/DrawManagerFrame.h"
 
 void clCGameYI::Draw() {
     if (active) {
@@ -607,8 +604,7 @@ void clCGameYI::Draw() {
             env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             env->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);

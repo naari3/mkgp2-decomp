@@ -17,7 +17,6 @@
 #include "game/types/clScreenEffect.h"
 #include "game/HudPartMask.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ItemObjectManager.h"
@@ -73,7 +72,6 @@
 #include "game/ChallengeSetup.h"
 #include "game/MathInline.h"
 #include "game/types/Vec.h"
-#include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 
 typedef struct BiribiriObstacle {

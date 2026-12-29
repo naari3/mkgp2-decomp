@@ -5,12 +5,9 @@
 
 /* Declarations for DrawEffect pool entries (see DrawEffectPool.h) and the
  * VfxSlot / Vec helpers their per-frame callbacks call. */
-#include "game/types/Vec.h"
 #include "game/types/DrawEffect.h"
 
-#include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectPool.h"
-#include "game/types/VfxSlot.h"
 #include "game/MathLib.h"
 struct KartDriver;
 #include "game/KartItem.h"

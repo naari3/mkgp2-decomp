@@ -86,19 +86,19 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         state->active = 1;
         switch (item->kind) {
         case ITEM_BANANA:
-            state->variant = 0;
+            state->variant = BANANAKIND_BANANA;
             break;
         case ITEM_GOLD_BANANA:
-            state->variant = 1;
+            state->variant = BANANAKIND_GOLD_BANANA;
             break;
         case ITEM_JUMBO_BANANA:
-            state->variant = 2;
+            state->variant = BANANAKIND_JUMBO_BANANA;
             break;
         case ITEM_BANANA_HOU_2_HIT:
-            state->variant = 3;
+            state->variant = BANANAKIND_BANANA_HOU_2_HIT;
             break;
         case ITEM_DOKU_BANANA_HOU_2_HIT:
-            state->variant = 4;
+            state->variant = BANANAKIND_DOKU_BANANA_HOU_2_HIT;
             break;
         }
         item->sprite.Init(g_bananaTripleModelIndex[state->variant]);
@@ -374,9 +374,9 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         }
         if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n, 0)) {
             if (self->kind != ITEM_JUMBO_BANANA) {
-                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 2);
+                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, HITFX_MEDIUM);
             } else {
-                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 3);
+                Item_BounceOffWall(0.1f, 0.0f, self, n, 0, HITFX_LARGE);
             }
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == BANANA_SHOT_FLY) {
@@ -399,9 +399,9 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             if (landed != 0) {
                 if (self->subStep == BANANA_FALL) {
                     if (self->kind != ITEM_JUMBO_BANANA) {
-                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
+                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     } else {
-                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                        DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                     }
                     w->timers[0] = 900;
                     self->subStep = BANANA_ON_GROUND;

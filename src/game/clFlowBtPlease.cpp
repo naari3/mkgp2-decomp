@@ -208,7 +208,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.Clear();
         ctrl.resId = labelB;
         ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
-        ctrl.SetScaleXY(0.6888889f, 0.6972477f);
+        ctrl.SetScaleXY(310.0f / 450.0f, 380.0f / 545.0f);
         ctrl.DrawOnce(6);
     }
     if (labelA >= 0) {
@@ -216,10 +216,10 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.resId = labelA;
         float offset = 0.0f;
         if (emblemLabel == 0) {
-            offset = 6.8888893f;
+            offset = 10.0f * (310.0f / 450.0f);
         }
         ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset, 1.0f);
-        ctrl.SetScale(0.6888889f);
+        ctrl.SetScale(310.0f / 450.0f);
         ctrl.DrawOnce(6);
     }
     front->Draw();

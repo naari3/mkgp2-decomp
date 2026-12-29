@@ -643,7 +643,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     h->y = y;
     h->z = z;
     h->rot = rotation;
-    if (h->tevMode == 2) {
+    if (h->tevMode == RESCTRL_TEV_COLOR) {
         h->texW = width;
         h->texH = height;
     } else {
@@ -677,7 +677,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->blendOp = blendOp;
     }
     h->UpdateCorners();
-    if (h->tevMode != 2) {
+    if (h->tevMode != RESCTRL_TEV_COLOR) {
         int slot0 = ResourceTable_GetSlotIndex(baseId);
         TEXDescriptor *d0 = TEXGetPaletteEntry(e->palette, slot0);
         float tw = d0->tex->width;
@@ -706,7 +706,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         chainId = ResourceTable_GetChainNextId(baseId);
     }
     h->hasTex2 = 0;
-    if (h->tevMode != 2) {
+    if (h->tevMode != RESCTRL_TEV_COLOR) {
         resId = chainId;
         if (resId != -1) {
             ResourceSlot *e2 = FindSlot(ResourceTable_GetGroupKey(resId));
@@ -897,7 +897,7 @@ extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
 extern "C" void SpriteLayer_SetResource(int h, int id) {
     if (h != 0) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
-        if (s->tevMode != 2 && s->resId != id && IsValidResourceId(id)) {
+        if (s->tevMode != RESCTRL_TEV_COLOR && s->resId != id && IsValidResourceId(id)) {
             ResourceSlot *e = FindSlot(ResourceTable_GetGroupKey(id));
             if (e == 0) {
                 if (!PreloadResource(id)) {
@@ -1139,7 +1139,7 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
     }
 }
 
-/* Draws handle h as a textured (or plain colour, tevMode 2) quad with its
+/* Draws handle h as a textured (or plain colour, RESCTRL_TEV_COLOR) quad with its
  * corner colours, flip and blend mode, setting only the GX state that
  * changed since the last one. */
 void SpriteHandle::DrawDefault() {
@@ -1164,10 +1164,10 @@ void SpriteHandle::DrawDefault() {
     if (posMode == 1) {
         is3D = 1;
     }
-    if (tevMode != 1) {
+    if (tevMode != RESCTRL_TEV_REPLACE) {
         useColor = 1;
     }
-    if (tevMode != 2) {
+    if (tevMode != RESCTRL_TEV_COLOR) {
         useTex = 1;
     }
     if (hasTex2 != 0) {
@@ -1222,17 +1222,17 @@ void SpriteHandle::DrawDefault() {
             GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
         }
         switch (tevMode) {
-        case 1:
+        case RESCTRL_TEV_REPLACE:
             GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
             break;
-        case 2:
+        case RESCTRL_TEV_COLOR:
             GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
             break;
-        case 3:
+        case RESCTRL_TEV_TINT:
             GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC);
             GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
             break;
-        case 4:
+        case RESCTRL_TEV_ADD:
             GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
             GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
             break;
@@ -1377,6 +1377,8 @@ unsigned char ResourceSlot::Load(int id) {
     return 1;
 }
 
+/* The SDK's texPalette helper: a CI texture object for entry `id` with its
+ * TLUT bound to `tlut`, mipmapped when the entry has a LOD range. */
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
                                         unsigned int id) {
     TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);

@@ -3,6 +3,7 @@
  * balloon, the star rings, the refresh standby glow, the boss garaga beam, the
  * guru swirl, the shield spheres, the uso alarm lights, the shell shards and
  * the ink splats. */
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/DrawEffectAccess.h"
@@ -10,7 +11,6 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 
@@ -143,10 +143,10 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 30.0f) {
-                            child->scale *= -0.003333334f * group->kyuusyuu.childPhase[index] + 1.0f;
+                            child->scale *= (0.9f - 1.0f) / 30.0f * group->kyuusyuu.childPhase[index] + 1.0f;
                         } else {
                             child->scale *=
-                                -0.026666665f * (group->kyuusyuu.childPhase[index] - 30.0f) + 0.9f;
+                                (0.1f - 0.9f) / 30.0f * (group->kyuusyuu.childPhase[index] - 30.0f) + 0.9f;
                         }
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 15.0f) {
@@ -292,7 +292,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
     for (i = 0; i < 4; ++i) {
         if (group->children[i]) {
             switch ((unsigned char)group->children[i]->slot.resource) {
-            case 0x68: {
+            case FXMODEL_IT_S_01_POOKA_BALLOON: {
                 float t = group->ramp.t / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -304,7 +304,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 }
                 break;
             }
-            case 0x65: {
+            case FXMODEL_IT_S_01_POOKA_BURST_SMALL: {
                 float t = (group->ramp.t - 6.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -321,7 +321,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 }
                 break;
             }
-            case 0x66: {
+            case FXMODEL_IT_S_01_POOKA_BURST_LARGE: {
                 float t = (group->ramp.t - 12.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -333,7 +333,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                 }
                 break;
             }
-            case 0x67: {
+            case FXMODEL_IT_S_01_POOKA_EXPLOSION: {
                 float t = (group->ramp.t - 12.0f) / 12.0f;
                 if (0.0f <= t && t <= 1.0f) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -495,7 +495,7 @@ void Effect_BossGaraga_Update(DrawEffect *self) {
 void DrawEffect::BossGaraga_FollowItem(float matrix[4][4], float phase) {
     if (this) {
         if (phase < 1.0f) {
-            if ((unsigned char)slot.resource != 0x5A) {
+            if ((unsigned char)slot.resource != FXMODEL_TRACTORBEAM_UPDOWN) {
                 slot.Release();
                 slot.BindResource(FXMODEL_TRACTORBEAM_UPDOWN);
                 slot.SetMatrixSourceEnabled(1);
@@ -503,7 +503,7 @@ void DrawEffect::BossGaraga_FollowItem(float matrix[4][4], float phase) {
             slot.SetAnimFrame(60.0f * phase);
             slot.SetAnimSpeed(0.0f);
         } else {
-            if ((unsigned char)slot.resource != 0x5B) {
+            if ((unsigned char)slot.resource != FXMODEL_TRACTORBEAM_LOOP) {
                 slot.Release();
                 slot.BindResource(FXMODEL_TRACTORBEAM_LOOP);
                 slot.SetMatrixSourceEnabled(1);
@@ -581,7 +581,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                     if (i == 0) {
                         group->children[i]->rot.z = DEG_TO_RAD(-1080.0f) * group->guruSwirl.turn;
                     } else {
-                        group->children[i]->rot.z = -31.41592f * group->guruSwirl.turn;
+                        group->children[i]->rot.z = -10.0f * GAME_PI * group->guruSwirl.turn;
                     }
                     group->children[i]->scale = scale;
                     group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;

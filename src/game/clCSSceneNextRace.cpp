@@ -21,7 +21,6 @@
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
 #include "game/DemoKartScene.h"
-#include "game/singleton.h"
 
 #include "game/speed_curves.h"
 #include "game/clFlow.h"
@@ -229,7 +228,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
         course = p->GetCourse(cup, round);
         variant = p->GetVariant(cup, round);
         item = CardReward_Pick(cup, round);
-        if (item <= 0 || item >= 0x115) {
+        if (item <= 0 || item >= ITEM_COUNT) {
             item = 0;
         } else if (cardRw == 0) {
             item = 0;
@@ -260,7 +259,7 @@ static void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
     Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1),
                        Course_GetName(s->cup, s->course, -1));
     if (s->cardRw && s->item != 0) {
-        int special = (s->item >= 159) ? 1 : 0;
+        int special = (s->item >= ITEM_NO_EQUIP) ? 1 : 0;
         int descriptor = Item_GetTier(s->item);
         Item_GetOverlayIcon(s->item);
         ItemClassColor *color = ItemClass_GetColor(descriptor);

@@ -1,7 +1,6 @@
 #ifndef _MUSYX_PROFILE
 #define _MUSYX_PROFILE
 
-#include "musyx/musyx.h"
 
 #ifdef __cplusplus
 extern "C" {

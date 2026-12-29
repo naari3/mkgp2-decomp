@@ -5,8 +5,6 @@
  * game/types/clTestMode.h): the page ids, the phases and the menu tables. */
 
 #include "game/types/BackupData.h"
-#include "game/types/OSCalendarTime.h"
-#include "game/types/PlayerData.h"
 
 struct CardCreateState;
 

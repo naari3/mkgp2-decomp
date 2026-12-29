@@ -457,7 +457,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     if (cooldown > 0) {
         return 0;
     }
-    if (item <= 0 || item >= 0x115) {
+    if (item <= 0 || item >= ITEM_COUNT) {
         return 0;
     }
     float y = itemObj->velocity.y;
@@ -493,7 +493,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     }
     posture->ApplyItemHit(item, itemObj);
     drive->QueueItemReaction(item);
-    audio->PlaySEByItemId(item);
+    audio->PlayItemHitVoice(item);
     return 1;
 }
 
@@ -504,7 +504,7 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
         return 0;
     }
     ItemEffectBus *status = other->itemBus;
-    if (driver->GetItemBus()->HasFlag(0x80) == 1) {
+    if (driver->GetItemBus()->HasFlag(ITEMFX_REIKONKA) == 1) {
         return 0;
     }
     if (status->HasFlag(ITEMFX_REIKONKA) == 1) {
@@ -581,7 +581,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
         return 0;
     }
     ItemDegu(this)->SetItem(itemId, 0);
-    audio->PlayVoice(9);
+    audio->PlayVoice(CHARAVOICE_ITEM);
     if (kyuusyuuTimer > 0) {
         driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
         visual->ClearItemVisual(ITEM_KYUUSYUU_KINOKO);

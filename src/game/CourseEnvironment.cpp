@@ -2,7 +2,7 @@
  * model, its collision archive and scene lights, and the zone objects (map
  * objects by zone), which it loads per course, culls and updates by zone
  * each frame and draws. */
-#include "sysdolphin/baselib/debug.h"
+#include "game/types/SceneLightSlot.h"
 #include "game/CourseEnvironment.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
@@ -20,7 +20,6 @@ struct clNormal3D;
 #include "game/types/CourseObject.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapAnimManager.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 extern "C" {
 
@@ -692,7 +691,7 @@ int CourseEnvironment::Load(int course) {
     }
     ProcessSystemTick(0);
     archive = new clRom(GetCollisionBinFilename());
-    lightsOwner = SceneLights_RegisterArchive(archive, 4);
+    lightsOwner = SceneLights_RegisterArchive(archive, SCENELIGHT_LOCAL);
     if (g_cupId == CUP_PC) {
         this->objects = GetCourseObjectTable();
     } else if (g_cupId == CUP_RB) {

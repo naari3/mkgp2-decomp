@@ -65,7 +65,7 @@ void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
 static int GetSourceItemId(int itemId) {
     signed char aliasScratch;
 
-    if (itemId < 0x115) {
+    if (itemId < ITEM_COUNT) {
         return ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     }
     return itemId;
@@ -128,13 +128,13 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
 void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     int srcId = GetSourceItemId(itemId);
 
-    PlaySEByItemId(srcId);
+    PlayItemHitVoice(srcId);
     switch (srcId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
         PlaySE(SE_SPIKE_HIT);
-        PlaySE(SE_SPIKE_HIT_VOICE);
+        PlaySE(SE_TIRE_BROKEN);
         break;
     case ITEM_TARAI:
     case ITEM_GOLD_TARAI:
@@ -154,26 +154,15 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     }
 }
 
-/* KartItemAudio item-SE dispatchers.
- *
- *   KartAudioChannel::StopSEByItemId     @ 0x8005A140 (size 0x1D4)
- *   KartAudioChannel::PlayHitConfirmSE   @ 0x8005A314 (size 0x324)
- *   KartAudioChannel::PlayItemConfirmSE @ 0x8005A638 (size 0x3CC)
- *
- * All three are members taking an itemId. itemIds < 0x115 are canonicalized
- * through ItemAlias_DestToSource first. The SE id is built as
- * ((channel & 0xF) << 27) | <seBase> (clrlslwi + ori in the target).
- *
- * If muted == 0 and mtx != NULL, every played SE is followed by a positional
- * update (SoundMgr_SetPos) using the translation column of the 3x4 matrix at
- * mtx ([3], [7], [11]). The Vec is KartAudioChannel::PlaySE's local,
- * initialised with zeroes (one image in .rodata, kKartAudioZeroPos in
- * symbols.txt, shared by every expansion) and then overwritten
- * component-wise.
- *
- * StopSE / PlayHit are sparse switches that CW lowers to a comparison tree;
- * PlayItemConfirmSE is dense enough to get a jump table (jumptable_803F9968
- * in .data). */
+/* The item sounds: StopSEByItemId, PlayHitConfirmSE and PlayItemConfirmSE
+ * each take an item id; ids below 0x115 go through ItemAlias_DestToSource
+ * first, so an alias id plays its item's sound. The channel goes into the
+ * sound id's top bits ((channel & 0xF) << 27). When the channel is not
+ * muted and has a matrix, each sound is then placed at the matrix's
+ * translation (SoundMgr_SetPos); the position starts as PlaySE's zeroed
+ * local, one .rodata image (kKartAudioZeroPos) that every expansion shares.
+ * StopSEByItemId and PlayHitConfirmSE compile to comparison trees,
+ * PlayItemConfirmSE to a jump table (jumptable_803F9968 in .data). */
 void KartAudioChannel::StopSEByItemId(int itemId) {
     int srcId = GetSourceItemId(itemId);
 
@@ -207,7 +196,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
-        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
+        SoundMgr_Stop(ChannelSe(SE_TIRE_BROKEN));
         break;
     case ITEM_GUNYA_GUMMI:
         SoundMgr_Stop(ChannelSe(SE_GUNYA_GUMMI_HIT));
@@ -227,8 +216,7 @@ unsigned char KartAudioChannel::IsVoicedItem(int id) {
     return 1;
 }
 
-/* Play the tyre SE for a kind (0 tyres growing, 1 shrinking, 2 the loop
- * for square tyres or a puncture; clCarObject picks it from the tornado
+/* Play the tyre SE for a kind (enum KartTireSe; clCarObject picks it from the tornado
  * effect's wheelScaleChange and the item flags), and its positional copy at
  * the kart when the channel has a source and is not muted. */
 void KartAudioChannel::PlayTireSE(int kind)
@@ -237,14 +225,14 @@ void KartAudioChannel::PlayTireSE(int kind)
     SoundSource *src;
 
     switch (kind) {
-    case 0:
-        id = 0x8b;
+    case TIRESE_GROW:
+        id = SE_TIRE_GROW;
         break;
-    case 1:
-        id = 0x8c;
+    case TIRESE_SHRINK:
+        id = SE_TIRE_SHRINK;
         break;
-    case 2:
-        id = 0x8a;
+    case TIRESE_BROKEN:
+        id = SE_TIRE_BROKEN;
         break;
     default:
         return;
@@ -253,25 +241,25 @@ void KartAudioChannel::PlayTireSE(int kind)
     PlaySE(id);
 }
 
-/* Stop the tyre loop (0x8A) on the kart's channel; optionally forget which
+/* Stop the tyre loop (SE_TIRE_BROKEN) on the kart's channel; optionally forget which
  * tyre SE is playing. */
 void KartAudioChannel::StopTireSE(unsigned char clear)
 {
-    if (tireSE != -1) {
-        SoundMgr_Stop(ChannelSe(SE_SPIKE_HIT_VOICE));
+    if (tireSE != TIRESE_NONE) {
+        SoundMgr_Stop(ChannelSe(SE_TIRE_BROKEN));
         if (clear == 1) {
-            tireSE = -1;
+            tireSE = TIRESE_NONE;
         }
     }
 }
 
-/* Plays a character voice line (voice base + offset) and its positional
+/* Plays a character voice line (enum CharaVoice) and its positional
  * update. */
-void KartAudioChannel::PlayVoice(int ofs)
+void KartAudioChannel::PlayVoice(int line)
 {
     if (voicesOn != 0) {
-        int se = ofs + kCharVoiceSeBase[charId];
-        if (isEnglishVersion() == 1 && charId == CHARA_BLINKY && ofs == 0) {
+        int se = line + kCharVoiceSeBase[charId];
+        if (isEnglishVersion() == 1 && charId == CHARA_BLINKY && line == 0) {
             se = 0x1BF;
         }
         PlaySE(se);
@@ -279,7 +267,7 @@ void KartAudioChannel::PlayVoice(int ofs)
     }
 }
 
-/* Plays the character voice line that goes with using an item. The voice SE
+/* Plays the character's voice line for being hit by an item. The voice SE
  * id is (per-character voice base + per-item offset); six item ids have no
  * voice. Every played voice is followed by the positional update and
  * pendingStopSE is reset to -1.
@@ -287,14 +275,14 @@ void KartAudioChannel::PlayVoice(int ofs)
  * The target addresses the voice table, the exclusion list and the zero
  * vector through one hoisted base (table, then +0x34 / +0xB4), which CW
  * emits only for objects defined in the same file: the tables at the top. */
-void KartAudioChannel::PlaySEByItemId(int itemId) {
+void KartAudioChannel::PlayItemHitVoice(int itemId) {
     signed char aliasScratch;
     int srcId;
 
     if (!IsVoicedItem(itemId)) {
         return;
     }
-    if (itemId < 0x115) {
+    if (itemId < ITEM_COUNT) {
         srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;
@@ -319,7 +307,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_ENRAKU_HIT:
     case ITEM_KANNSYAKU_DAMA:
     case 0x137:
-        PlayVoice(0xC);
+        PlayVoice(CHARAVOICE_TROUBLE);
         break;
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
@@ -327,23 +315,23 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
      * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x121:
-        PlayVoice(0x3);
+        PlayVoice(CHARAVOICE_SLIP);
         break;
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
-        PlayVoice(0xD);
+        PlayVoice(CHARAVOICE_SHELL_HIT);
         break;
     case 0x64:
-        PlayVoice(0xE);
+        PlayVoice(CHARAVOICE_ITEM_HIT);
         break;
     case ITEM_BLACK_KOURA:
     case ITEM_TATUMAKI_HIT:
     case ITEM_BOMB_EXPLOSION:
-        PlayVoice(0xF);
+        PlayVoice(CHARAVOICE_BLOWN_UP);
         break;
     case ITEM_TARAI:
     case ITEM_DOSSUN:
-        PlayVoice(0x10);
+        PlayVoice(CHARAVOICE_CRUSHED);
         break;
     case ITEM_HIGH_BEAM_HIT:
         break;
@@ -351,7 +339,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_KINOKO_HOU_2_HIT:
     case ITEM_BOM_HEI:
     default:
-        PlayVoice(0xE);
+        PlayVoice(CHARAVOICE_ITEM_HIT);
         break;
     }
 }
@@ -553,12 +541,12 @@ void KartAudioChannel::Update()
         SoundMgr_SetPitch(ChannelSe(SE_KART_ENGINE), pitch);
     }
 
-    if (tireSE == 2) {
+    if (tireSE == TIRESE_BROKEN) {
         if (engineLevel > 0.01f) {
-            if (!SoundMgr_IsActive(ChannelSe(SE_SPIKE_HIT_VOICE))) {
-                PlayTireSE(2);
+            if (!SoundMgr_IsActive(ChannelSe(SE_TIRE_BROKEN))) {
+                PlayTireSE(TIRESE_BROKEN);
             }
-            FollowSource(0x8A);
+            FollowSource(SE_TIRE_BROKEN);
         } else {
             StopTireSE(0);
         }
@@ -590,7 +578,7 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
     pendingStopSE = -1;
     stopTimer = 0;
     surfaceSE = -1;
-    tireSE = -1;
+    tireSE = TIRESE_NONE;
 }
 
 KartAudioChannel::~KartAudioChannel() {

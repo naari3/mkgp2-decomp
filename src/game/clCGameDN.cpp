@@ -23,7 +23,6 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
-#include "game/singleton.h"
 #include "game/HudPartMask.h"
 
 #include "game/types/size_t.h"
@@ -903,7 +902,7 @@ void clCGameDN::HandlePhysics() {
         if (IsRaceStarted() == 1) {
             buttons = pad->GetPressed(INPUT_ANY);
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
-                car->ApplyBoost(5, 3.0f);
+                car->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                 itemSlot->SetItem(-1, 0);
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);

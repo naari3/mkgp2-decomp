@@ -8,7 +8,6 @@
  * clCSPartsInerface's own table is clCSPartsPedal.cpp's.
  * -inline deferred: the functions are written in reverse address order.
  */
-#include "game/sprite/Sprite.h"
 #include "game/CSParts.h"
 #include "game/clGame.h"
 

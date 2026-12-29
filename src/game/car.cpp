@@ -41,7 +41,6 @@ extern "C++" {
 #include "game/types/ScopedTimer.h"
 #include "game/MathInline.h"
 #include "game/types/clShadow.h"
-#include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
 #include "game/types/teSingleton.h"
 #include "game/WrapInRange.h"
@@ -50,7 +49,6 @@ extern "C++" {
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
@@ -61,7 +59,6 @@ extern "C++" {
 #include "game/cmd.h"
 #include "game/InputMgr.h"
 #include "game/ItemTracker.h"
-#include "game/ItemSelect.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/clShadowManager.h"
@@ -82,16 +79,16 @@ float g_boostBlendScale;
 int g_carObjectCount;
 class clCollPlayer;
 extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
-int g_coinVoiceAlternate;
-signed char g_coinVoiceAlternateInit;
+int g_overtakeVoiceIndex;
+signed char g_overtakeVoiceIndexInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (its debug overlay is the one shown) */
 class clScreenEffect;
 /* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
  * order holds it, behind its own globals (see thread_tips, singleton
  * pointers) */
 class clRankLog;
-/* The two coin pickup sounds, played in turn. */
-int g_coinVoiceOffsets[2] = { 7, 8 };
+/* The two lines for overtaking a kart, played in turn. */
+int g_overtakeVoices[2] = { CHARAVOICE_OVERTAKE_1, CHARAVOICE_OVERTAKE_2 };
 
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
@@ -310,17 +307,6 @@ struct ProjFxEntry {
 };
 
 struct KartDriver;
-
-static unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
-    unsigned char result;
-
-    if ((flags & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
 
 struct clCarObject;
 /* defined further down in this unit */
@@ -813,6 +799,8 @@ void clCarObject::SetMaxFallSpeed(float v) { /* 0x8004F628 size:0xC */
     movement->maxFallSpeed = v;
 }
 
+/* A hop with SE_JUMP, counted in the title stats; with `spin` the driver
+ * plays the jump animation and the drift can start on landing. */
 unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 */
     if (!movement->TryJump(1.0f)) {
         return 0;
@@ -860,7 +848,7 @@ unsigned char clCarObject::ApplyBoost(int level,
     if (stateBlock->damage->IsActive() == 1) {
         return 0;
     }
-    audio->PlayVoice(0x5);
+    audio->PlayVoice(CHARAVOICE_BOOST);
     audio->PlaySE(SE_BOOST);
     boost->Apply(level, seconds);
     boosting = 1;
@@ -890,7 +878,7 @@ void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 */
 
 void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 */
     if (isPlayer) {
-        StrPcb_GetInstance()->SetVibrationLevel((unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetVibrationLevel((signed char)(127.0f * value));
     }
 }
 
@@ -975,11 +963,14 @@ int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
     return boost->GetLevel();
 }
 
+/* The chase camera: simple during body damage; otherwise its saturation
+ * target grows with the coins (full at 15), capped by the speed against
+ * the top speed, and 1.5 more on the banana train; then the race camera's
+ * viewport follows the kart. */
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
     float keySpeed;
     float ratio;
     float trainBonus;
-    unsigned char bananaTrain;
 
     if (stateBlock->damage->IsActive() == 1) {
         camera->StepSimple(lineCam, worldObj);
@@ -989,12 +980,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         ItemEffectBus *bus = driver->itemBus;
         trainBonus = 0.0f;
-        if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
-            bananaTrain = 0;
-        } else {
-            bananaTrain = 1;
-        }
-        if (bananaTrain == 1) {
+        if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
         clPlayCamera *cam = camera.get();
@@ -1037,7 +1023,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
     rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
-    autoDrive(autoRunMode(pathId)), resultSePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
+    autoDrive(autoRunMode(pathId)), goalVoicePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
             StrPcb_GetInstance()->ForceRunNeutral();
@@ -1103,6 +1089,10 @@ clCarObject::~clCarObject() {
     delete probe5c;
 }
 
+/* Takes the frame's steering and pedals. Before the start it watches for
+ * the rocket start: counting from Lakitu's drop, the accelerator must be
+ * rising within a 15-frame window between frames 240 and 330; at the start
+ * that gives SPEEDCLASS_ROCKET_START with its voice and sound. */
 void clCarObject::ApplyInput(
     float steer, float accel, float brake,
     unsigned char active) { /* 0x8004E154 size:0x15C */
@@ -1126,8 +1116,8 @@ void clCarObject::ApplyInput(
         if (raceStarted == 0 && active == 1) {
             if (rocketStart == 1) {
                 movement->SetTravelProgress(10000.0f);
-                boost->Apply(4, 1.0f);
-                audio->PlayVoice(6);
+                boost->Apply(SPEEDCLASS_ROCKET_START, 1.0f);
+                audio->PlayVoice(CHARAVOICE_ROCKET_START);
                 audio->PlaySE(SE_ROCKET_START);
             } else {
                 movement->SetTravelProgress(0.0f);
@@ -1144,6 +1134,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float steer, float shownSte
     shownSteering = shownSteer;
 }
 
+/* MainUpdate timed as METRIC_PLAYER, then the tachometer for the player. */
 void clCarObject::FrameUpdate(
     unsigned int buttons) { /* 0x8004DECC size:0x114 */
     ScopedTimer timer(METRIC_PLAYER);
@@ -1161,6 +1152,14 @@ void clCarObject::FrameUpdate(
     }
 }
 
+/* A kart's frame: warps, the dash pulse when coins came in, steering, the
+ * speed effect's timer and the hit cooldowns (ITEMFX_UNHITTABLE while hit or
+ * damaged, ITEMFX_KART_HIT_COOLDOWN after a kart hit). While a body-damage
+ * effect runs the inputs are held at zero; when it ends, the waiting item
+ * effect starts; with none, a kart tilted past 45 degrees is turned back
+ * upright 5 degrees a frame. Then the item lanes, the coin bonus, the hop
+ * (only SE_JUMP_SEALED under ITEMFX_JUMP_FUUIN), PerFrameStep, Tick and the
+ * collision sweep. */
 void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
 
     ItemEffectBus *bus = driver->GetItemBus();
@@ -1241,7 +1240,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         /* The hop button: TryHop(1) written out, with the voice first. */
         if (input->GetDetectedFlag() == 1) {
             if (!driver->itemBus->HasFlag(ITEMFX_JUMP_FUUIN)) {
-                audio->PlayVoice(1);
+                audio->PlayVoice(CHARAVOICE_HOP);
                 if (movement->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
                     if (t != 0) {
@@ -1264,6 +1263,11 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     bus->TickStruckFrames();
 }
 
+/* Warps. Entering an auto-run zone starts the roulette screen effect and,
+ * for the player, the warp voice and sounds; while the auto run drives, the
+ * kart takes its velocity and heading at full throttle with the dash
+ * effect on. A warp zone (WarpDashMgr) puts the kart at its exit, turns the
+ * kart and the camera, and flips the lap segment. */
 void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     KartMovement *mv = movement.get();
 
@@ -1276,7 +1280,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
             teSingleton<clScreenEffect>::GetInstance()->Start(1.2f, SCREENFX_ROULETTE);
         }
         if (inWarpZone == 0 && isPlayer == 1) {
-            audio->PlayVoice(0x12);
+            audio->PlayVoice(CHARAVOICE_WARP);
             audio->PlaySE(SE_BOOST);
             audio->PlaySE(SE_WARP);
         }
@@ -1316,10 +1320,14 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     }
 }
 
+/* Falling off sets ITEMFX_REIKONKA. The coin bonus to the top speed grows
+ * 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in VS) and
+ * eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST for
+ * the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
+ * event 0x40 is cleared when the boost ends. */
 void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     float outA;
     float outB;
-    unsigned char b;
 
     ItemEffectBus *bus = driver->itemBus;
     if (fellOff == 1) {
@@ -1327,7 +1335,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
         ResetWheel();
     }
     movement->wallDamping = 0.7f;
-    float bonus = Saturate<float>(0.026666667f * (float)coinCount, 0.0f, 0.4f);
+    float bonus = Saturate<float>(0.4f / 15.0f * (float)coinCount, 0.0f, 0.4f);
     if (g_gameMode == GAMEMODE_VS) {
         KartMovement_UpdateBoostVisualBlend(driver.get(), movement.get(), &outA, &outB,
                                             &boostBlend);
@@ -1357,13 +1365,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     } else {
         bus->ClearMask(ITEMFX_RANK_LOST);
     }
-    /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
-    if ((bus->mask & ITEMFX_JUMP_FUUIN) == 0) {
-        b = 0;
-    } else {
-        b = 1;
-    }
-    if (b == 1) {
+    if (bus->HasFlag(ITEMFX_JUMP_FUUIN) == 1) {
         input->SetCooldown(2);
     }
     if (boost->IsActive() == 0) {
@@ -1374,6 +1376,15 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     }
 }
 
+/* The physics step and what follows from it: the steering board shakes
+ * while the kart turns hard or drives on terrain 4; the landing sound, and a
+ * landed hop starts a drift; a wall bump costs a coin and ends the drift,
+ * with the voice and SE_WALL_HIT, unless ITEMFX_HEAVY_KINOKO or
+ * ITEMFX_INVINCIBLE is set (30 frames before the next one counts). A drift
+ * ends once the kart points along its travel again (within 10 degrees, or
+ * a quick response), with a shake after a long one; until then it holds
+ * ITEMFX_SHIELD. Then the position, render matrix and wheels go to the
+ * driver model and its item state machine runs. */
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     Matrix44 previous;
     Matrix44 mtxC;
@@ -1424,9 +1435,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     if (movement->hit == 1) {
         if (wallHitCooldown <= 0) {
-            if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+            if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
                 Vec3c v_pos = CarObject_GetWallPoint(movement.get());
-                audio->PlayVoice(0x11);
+                audio->PlayVoice(CHARAVOICE_BUMP);
                 audio->PlaySE(SE_WALL_HIT);
                 EndDrift();
                 LoseHitCoin();
@@ -1437,16 +1448,8 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 }
                 driver->itemBus->RegisterBonkPosition(v_pos.x, v_pos.y, v_pos.z);
             }
-            {
-                unsigned char b;
-                if ((driver->itemBus->mask & ITEMFX_HEAVY_KINOKO) == 0) {
-                    b = 0;
-                } else {
-                    b = 1;
-                }
-                if (b == 1) {
-                    audio->PlaySE(SE_HEAVY_KINOKO);
-                }
+            if (driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
+                audio->PlaySE(SE_HEAVY_KINOKO);
             }
         }
         wallHitCooldown = 0x1e;
@@ -1485,7 +1488,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         } else {
             if ((driver->itemBus->mask & ITEMFX_SHIELD) == 0) {
                 driver->itemBus->OrMask(ITEMFX_SHIELD);
-                audio->PlayVoice(2);
+                audio->PlayVoice(CHARAVOICE_DRIFT_SHIELD);
             }
         }
     }
@@ -1513,6 +1516,13 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     boost->Tick();
 }
 
+/* The kart's look and sound for the frame: the post-effect texture scroll
+ * from the speed seen in view space, the shadow areas, the model matrix and
+ * steering, the surface sounds and tyre marks on the ground (none in the
+ * air), the drift squeal while the yaw rate is high, the fall speed limit
+ * (35, or 80 once the air time passes its limit), the engine volume easing
+ * back to 0.78 after a boost, and the tyre sound for growing, shrinking or
+ * broken tyres. */
 void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     unsigned char cond;
 
@@ -1607,24 +1617,18 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     float volume = GetEngineVolume();
     audio->SetEngineVolume(volume);
     int st = visual->wheelScaleChange;
-    int mode = -1;
+    int mode = TIRESE_NONE;
     if (st != 0) {
         if (st == 1) {
-            mode = 0;
+            mode = TIRESE_GROW;
         } else {
-            mode = 1;
+            mode = TIRESE_SHRINK;
         }
     }
-    unsigned char b = 0;
-    if ((driver->itemBus->mask & (ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE)) == 0) {
-        b = 0;
-    } else {
-        b = 1;
+    if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE) == 1) {
+        mode = TIRESE_BROKEN;
     }
-    if (b == 1) {
-        mode = 2;
-    }
-    if (mode == -1) {
+    if (mode == TIRESE_NONE) {
         audio->StopTireSE(1);
     } else {
         audio->PlayTireSE(mode);
@@ -1633,6 +1637,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     audio->Update();
 }
 
+/* Draws driver, kart (with the reflection scroll on the better karts) and
+ * tyres, unless the player's first-person view is not ready; the TA ghost
+ * is made invisible first. */
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     if (firstPersonView == 0 || isPlayer == 0 || camera->IsRenderReady() == 1) {
         if (kartSlot == RACESLOT_TA_GHOST) {
@@ -1759,7 +1766,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
         }
     }
     d.Scale(-(1.0f / len));
-    if (!(driver->GetItemBus()->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
+    if (!driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
         d.Scale(0.2f * len);
         movement->AddImpactClamped(d);
         len = 16.0f - len;
@@ -1805,6 +1812,8 @@ void clCarObject::LoseHitCoin() {
     }
 }
 
+/* Gives the kart an item roll of `count` (or queues it), with the item
+ * voice; refused while it holds an item, unless forced. */
 unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
@@ -1819,10 +1828,16 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
             return 0;
         }
     }
-    audio->PlayVoice(0x9);
+    audio->PlayVoice(CHARAVOICE_ITEM);
     return 1;
 }
 
+/* An item box broken by this kart (clItemBoxResponder): nothing after the
+ * goal or while the secondary lane holds the banana train, unibo, pump or
+ * magnet (IsReflectLane). The player hears SE_REFLECT_LANE, the debris
+ * flies along the kart's travel (10 frames of its velocity, or its heading
+ * when standing), the box is counted, and a kart without an item starts
+ * the roulette. */
 int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
     if (driver->goalReached == 1) {
         return 0;
@@ -1861,12 +1876,17 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     return 1;
 }
 
-/* The character's voice line 9, when the roulette decides its item
+/* The character's CHARAVOICE_ITEM line, when the roulette decides its item
  * (ItemSelect). */
 void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
-    audio->PlayVoice(0x9);
+    audio->PlayVoice(CHARAVOICE_ITEM);
 }
 
+/* A course object reaching the kart: only a banana or the electric stick
+ * (passed on as id 0x11C) counts, and not during an auto run, body damage
+ * or a guarded hit. When it lands it starts the body-damage effect: the
+ * hop and item lanes cleared, the hit's item event, visual and sound, and a
+ * coin lost. Returns 0 when the hit is not taken. */
 int clCarObject::HandleObstacleHit(
     ItemObject *evt) { /* 0x8004AE28 size:0x2F0 */
     int eventMode;
@@ -1911,6 +1931,14 @@ int clCarObject::HandleObstacleHit(
     }
 }
 
+/* An item reaching the kart (itemIdArg, or the item's own kind when that is
+ * negative). Nothing happens during an auto run, body damage, a guarded hit
+ * or the 45 frames after the last item hit; a blocked Boss Galaga still
+ * clears its bits. A shield stops it in MarkItemStruck (counted as a shield
+ * block while drifting). Otherwise it starts the body-damage effect (the
+ * kart stopped, a coin lost, 45 frames of cooldown) or, when that does not
+ * start, the item's effect from the effect table. Returns whether it took
+ * effect. */
 unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 */
     int id2;
     clRankLog *stats;
@@ -1941,7 +1969,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         if (drifting == 1) {
             if (bus->HasFlag(ITEMFX_SHIELD) == 1) {
                 stats = teSingleton<clRankLog>::GetInstance();
-                if (stats != 0 && id < 0x115) {
+                if (stats != 0 && id < ITEM_COUNT) {
                     stats->OnShieldBlock(kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
@@ -1990,17 +2018,25 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
 
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 */
     if (audio->IsVoicedItem(channel) && victim != driver.get()) {
-        audio->PlayVoice(0xb);
+        audio->PlayVoice(CHARAVOICE_HIT_RIVAL);
     }
 }
 
+/* This kart touching `victim` once the race has started (not while either
+ * has fallen off, until the goal voice has played): the driver flinches
+ * away from the other kart, the bump sound and voice and a lost coin come
+ * at most once in 60 frames (none under ITEMFX_HEAVY_KINOKO or
+ * ITEMFX_INVINCIBLE), and the karts push apart. Before the goal an
+ * invincible or heavy kart hits a plain one as an item: a hammer hit (ids
+ * 0x122 and 0x123) on a kart, a green shell on anything else. Returns
+ * whether the race has started. */
 unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
     KartDriver *drv2;
 
     ItemEffectBus *bus = driver->itemBus;
     unsigned char ok = IsRaceStarted();
     if (ok != 0) {
-        if (resultSePlayed == 0) {
+        if (goalVoicePlayed == 0) {
             if (bus->HasFlag(ITEMFX_REIKONKA) == 1) {
                 return 0;
             }
@@ -2009,7 +2045,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             }
         }
         float (*rm)[4] = victim->GetKartRootMtx();
-        if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+        if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
             Matrix44 mtx;
             mtx.Set(movement->orientation);
             {
@@ -2027,9 +2063,9 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         unsigned char fresh = 0;
         if (bus->nextTarget == 0) {
-            if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+            if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
                 audio->PlaySE(SE_KART_BUMP);
-                audio->PlayVoice(0x11);
+                audio->PlayVoice(CHARAVOICE_BUMP);
                 RaceVoice_SetRivalPair(driver.get(), victim);
                 if (kartHitCooldown <= 0) {
                     fresh = 1;
@@ -2049,11 +2085,11 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             LoseHitCoin();
         }
         ApplyImpact(1, rm[0][3], rm[1][3], rm[2][3]);
-        if (resultSePlayed == 1) {
+        if (goalVoicePlayed == 1) {
             return 1;
         }
         drv2 = driver.get();
-        unsigned char invincible = Flags_Test(drv2->itemBus->mask, ITEMFX_INVINCIBLE);
+        unsigned char invincible = drv2->itemBus->HasFlag(ITEMFX_INVINCIBLE);
         unsigned char victimInvincible = victim->itemBus->HasFlag(ITEMFX_INVINCIBLE);
         unsigned char heavy = driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);
         unsigned char victimHeavy = victim->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);
@@ -2093,6 +2129,11 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     return ok;
 }
 
+/* Uses the item in hand (a triple mushroom as a dash mushroom), but not in
+ * an auto run, under ITEMFX_ITEM_FUUIN or during body damage. The secondary
+ * handler can swallow the use (1) or make it the strong one (2); a distance
+ * under 0.1 makes it the close one. The use is counted in the title stats.
+ * Returns whether the item was used. */
 unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clCarObjectFif */
 
     if (autoRun->HasZone() == 1) {
@@ -2126,7 +2167,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
         return 0;
     }
     clRankLog *log = teSingleton<clRankLog>::GetInstance();
-    if (log != 0 && item < 0x115) {
+    if (log != 0 && item < ITEM_COUNT) {
         log->OnItemUsed(kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
@@ -2138,36 +2179,38 @@ extern "C" void DebugOverlay_KartPhysicsForLocalPlayer() {
     }
 }
 
-void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
-    audio->PlayVoice(0x13);
+void clCarObject::PlayBestLapVoice() { /* PlayBestLapVoice__11clCarObjectFv */
+    audio->PlayVoice(CHARAVOICE_WIN);
 }
 
-void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
-    if (g_coinVoiceAlternateInit == 0) {
-        g_coinVoiceAlternate = 0;
-        g_coinVoiceAlternateInit = 1;
+void clCarObject::PlayOvertakeVoice() { /* PlayOvertakeVoice__11clCarObjectFv */
+    if (g_overtakeVoiceIndexInit == 0) {
+        g_overtakeVoiceIndex = 0;
+        g_overtakeVoiceIndexInit = 1;
     }
-    g_coinVoiceAlternate = WrapInRange(g_coinVoiceAlternate + 1, 0, 1);
-    audio->PlayVoice(g_coinVoiceOffsets[g_coinVoiceAlternate]);
+    g_overtakeVoiceIndex = WrapInRange(g_overtakeVoiceIndex + 1, 0, 1);
+    audio->PlayVoice(g_overtakeVoices[g_overtakeVoiceIndex]);
 }
 
-void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObjectFi */
-    int se;
+/* The goal voice: the win line for first place, else Mametch's own goal
+ * line or everyone else's CHARAVOICE_BLOWN_UP. Coins stop being lost. */
+void clCarObject::PlayGoalVoice(int rank) { /* PlayGoalVoice__11clCarObjectFi */
+    int line;
     if (driver->chara == CHARA_MAMETCH) {
-        if (result == 0) {
-            se = 0x13;
+        if (rank == 0) {
+            line = CHARAVOICE_WIN;
         } else {
-            se = 4;
+            line = CHARAVOICE_GOAL_MAMETCH;
         }
     } else {
-        if (result == 0) {
-            se = 0x13;
+        if (rank == 0) {
+            line = CHARAVOICE_WIN;
         } else {
-            se = 0xf;
+            line = CHARAVOICE_BLOWN_UP;
         }
     }
-    audio->PlayVoice(se);
-    resultSePlayed = 1;
+    audio->PlayVoice(line);
+    goalVoicePlayed = 1;
     losesCoins = 0;
 }
 

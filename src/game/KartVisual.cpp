@@ -20,7 +20,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemGroundProbe.h"
-#include "game/DrawEffectKartFx.h"
 #include "game/DrawEffectPool.h"
 #include "game/clNormal3D.h"
 #include "game/types/KartVisual.h"
@@ -60,16 +59,6 @@ inline void KartVisual::SetVisualState(int r, int restart) {
     if (visualState == KARTVIS_HIT) {
         drawSpecialEffect = 1;
     }
-}
-
-inline void KartVisual::SetVisualState2(int r, int restart) {
-    if (r == 0) {
-        return;
-    }
-    if ((unsigned char)restart == 1) {
-        secondaryVisualStateFrames = 0;
-    }
-    secondaryVisualState = r;
 }
 
 /* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
@@ -131,7 +120,7 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
         SetVisualState(r, restart);
     }
     if (r2 != 0) {
-        SetVisualState2(r2, restart);
+        SetSecondaryVisualState(r2, restart);
     }
 }
 
@@ -201,7 +190,7 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
         SetVisualState(r, restart);
     }
     if (r2 != 0) {
-        SetVisualState2(r2, restart);
+        SetSecondaryVisualState(r2, restart);
     }
 }
 
@@ -457,9 +446,9 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     pose *= *out;
     out->Set(pose);
 
-    if (st->HasFlag(0x10) == 1 || st->HasFlag(0x8) == 1) {
+    if (st->HasFlag(ITEMFX_KAKUKAKU_TIYA) == 1 || st->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {
         float k = wheelScale;
-        if (driver->itemBus->HasFlag(0x10) == 1) {
+        if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA) == 1) {
             k *= 1.0f + (1.0f - fabsf(sinf(spinAngle)));
         }
         out->m[3][1] += wheelHeight * (k - 1.0f);
@@ -583,7 +572,7 @@ void KartVisual::PulseDashFx() {
  * (the tornado spins and fades the model), reports a stuck item, eases the
  * wheel scale to 1, to its target or by its step, sets the tire effects and
  * the dash effect (with its frame count), leans the kart (by 10 more while
- * ITEMFX bit 0x20 is set, the side from actionMode), and eases the kart's
+ * ITEMFX_PUNCTURE is set, the side from actionMode), and eases the kart's
  * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
     float l;
@@ -736,7 +725,7 @@ void KartVisual::Tick(int display) {
     {
         float add = 0.0f;
         st = driver->itemBus;
-        if (st->HasFlag(0x20) == 1) {
+        if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
             if (st->actionMode == 1) {
                 add = (-10.0f);
             } else {

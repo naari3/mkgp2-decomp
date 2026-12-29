@@ -23,12 +23,9 @@
 #include "game/types/clCarObject.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clLineManager.h"
-#include "game/types/HSD_Obj.h"
-#include "game/clGameBattle.h"
 #include "game/clGameMain.h"
 #include "game/ItemShowcase.h"
 #include "game/Tachometer.h"
-#include "game/HitMessageOverlay.h"
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -67,6 +64,7 @@
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/speed_curves.h"
 #include "game/Scene3D.h"
+#include "game/DrawManagerFrame.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -471,9 +469,9 @@ static void SetLamps(int on) {
  * are left (the lamps blink while they recharge), replays the record
  * ghost's recorded input (or drives it automatically past the recording's
  * end), then runs the camera, path, Lakitu, flags, course, items, timer and
- * HUD. At the goal it records the result; 13 leaves for the result screen
- * once the closing timer runs out, 2 on CANCEL (outside the menu system),
- * else -2. */
+ * HUD. At the goal it records the result; SCENE_RESULT leaves for the
+ * result screen once the closing timer runs out, SCENE_GAME on CANCEL
+ * (outside the menu system), else FLOWJUMP_STAY. */
 int clGameTimeAttack::Update()
 {
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
@@ -518,7 +516,7 @@ int clGameTimeAttack::Update()
                     if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && render->UseItem(0, 0)) {
                         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
                         if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
-                        (g_carObjects[0])->ApplyBoost(5, 3.0f);
+                        (g_carObjects[0])->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taItemIcon) {
                             if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_2, 0);
@@ -555,7 +553,7 @@ int clGameTimeAttack::Update()
                 if (render->GetCurrentItemId() != -1) {
                     if (item == 1) {
                         render->UseItem(0, 0);
-                        (g_taGhostCar)->ApplyBoost(5, 3.0f);
+                        (g_taGhostCar)->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taGhostItemUses;
                     }
                 } else render->EquipItem(ITEM_DASH_KINOKO);
@@ -745,8 +743,7 @@ void clGameTimeAttack::Draw()
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
-            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);

@@ -71,7 +71,7 @@ inline StrPcb::~StrPcb() {
 extern "C" void StrPcb_EnsureInstance()
 {
     if (g_strPcbInstance == 0) {
-        g_strPcbInstance = new StrPcb(0x1FF);
+        g_strPcbInstance = new StrPcb(STRPCB_POS_CENTER);
     }
 }
 
@@ -94,16 +94,16 @@ inline void StrPcb::ClearTransient() {
     pulseFrames = 0;
 }
 
-/* Sets up the steering board's state and packets (wheel centred at 0x1FF,
+/* Sets up the steering board's state and packets (wheel centred at STRPCB_POS_CENTER,
  * no force, damper or vibration), opens its UART, waits one second and
  * drains what the board sent. */
 StrPcb::StrPcb(int target) : buffer(new int) {
     SetIntensityMode(1);
     positionTarget = target;
-    position = 0x1FF;
-    committedPosition = 0x1FF;
+    position = STRPCB_POS_CENTER;
+    committedPosition = STRPCB_POS_CENTER;
     positionOffset = 0;
-    receivedPosData = 0x1FF;
+    receivedPosData = STRPCB_POS_CENTER;
     memset(&g_strPcbOutputPacket[0], 0, 4);
     memset(&g_strPcbRxLog[0], 0, 4);
     memset(g_strPcbUartRxBuf, 0, 4);
@@ -138,7 +138,7 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     gain = 0.0f;
     gainStep = 0.0f;
     ClearTransient();
-    cabinetIdState = 0;
+    cabinetIdState = CABINETID_IDLE;
     cabinetIdTimer = 0.0f;
     cabinetIdBits = 0;
     errorCode[0] = 0;
@@ -179,7 +179,7 @@ static void DrainUart() {
  * (0 to 3) to the JVS outputs; 20 seconds later IsCabinetIdOutputDone. */
 void StrPcb::BeginCabinetIdOutput(int cabinet) {
     cabinetIdBits = g_strPcbCabinetIdBits[cabinet];
-    cabinetIdState = 1;
+    cabinetIdState = CABINETID_START;
 }
 
 void StrPcb::SetIntensityMode(int mode) {
@@ -196,12 +196,12 @@ float StrPcb::GetIntensityScale() {
  * camera test waits for it ("CAMERA IP INITIALIZE WAIT"), and so does the
  * boot camera check before NamCam_Init. */
 u8 StrPcb::IsCabinetIdOutputDone() {
-    return cabinetIdState == 4;
+    return cabinetIdState == CABINETID_DONE;
 }
 
 void StrPcb::SetPositionTarget(short target) {
     dirty = 1;
-    positionTarget = target & 0x3FF;
+    positionTarget = target & STRPCB_POS_MAX;
 }
 
 int StrPcb::GetReceivedPosData() {
@@ -223,7 +223,7 @@ void StrPcb::SetDamperLevel(u8 value) {
     damperLevel = value;
 }
 
-void StrPcb::SetVibrationLevel(u8 value) {
+void StrPcb::SetVibrationLevel(signed char value) {
     dirty = 1;
     vibrationLevel = value;
 }
@@ -458,7 +458,7 @@ void StrPcb::OutputTick() {
     }
     positionAck = 0;
     g_strPcbLastOutputTick.m_start = OSGetTick();
-    int delta = Saturate<int>(positionTarget + positionOffset, 0, 0x3FF);
+    int delta = Saturate<int>(positionTarget + positionOffset, 0, STRPCB_POS_MAX);
     delta = Saturate<int>(delta - position, -96.0f * gain, 96.0f * gain);
     if (linkState == STRPCB_RUNNING) {
         delta = 0;
@@ -500,7 +500,7 @@ void StrPcb::OutputTick() {
     } else {
         g_strPcbOutputPacket[6] = damperLevel * gain;
     }
-    g_strPcbOutputPacket[8] = intensityScale * ((signed char)vibrationLevel * gain);
+    g_strPcbOutputPacket[8] = intensityScale * (vibrationLevel * gain);
     StateTick();
     if (linkState != STRPCB_ERROR && dirty != 0) {
         SendPacket(g_strPcbOutputPacket, 10);
@@ -575,20 +575,20 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
     char unknownMsg[0x100];
 
     if (intensityMode == 0) {
-        receivedPosData = 0x1FF;
+        receivedPosData = STRPCB_POS_CENTER;
         return 1;
     }
     if (resp[0] == 'C') {
         if (resp[1] == '0' && resp[2] == '1') {
             linkState = STRPCB_READY;
-            position = 0x1FF;
-            committedPosition = 0x1FF;
+            position = STRPCB_POS_CENTER;
+            committedPosition = STRPCB_POS_CENTER;
             return 1;
         }
         if (resp[1] == '0' && resp[2] == '6') {
             linkState = STRPCB_RUNNING;
-            position = 0x1FF;
-            committedPosition = 0x1FF;
+            position = STRPCB_POS_CENTER;
+            committedPosition = STRPCB_POS_CENTER;
             return 1;
         }
         sprintf(badCMsg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
@@ -605,8 +605,8 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
             switch (resp[2]) {
             case '0':
                 linkState = STRPCB_READY;
-                position = 0x1FF;
-                committedPosition = 0x1FF;
+                position = STRPCB_POS_CENTER;
+                committedPosition = STRPCB_POS_CENTER;
                 break;
             case '2':
             case '3':
@@ -675,20 +675,20 @@ void StrPcb::StateTick() {
     if (linkState == STRPCB_ERROR) {
         status &= 0x7F;
     }
-    if (cabinetIdState == 1) {
+    if (cabinetIdState == CABINETID_START) {
         cabinetIdTimer = 20.0f;
-        cabinetIdState = 2;
-    } else if (cabinetIdState == 2) {
+        cabinetIdState = CABINETID_WAIT;
+    } else if (cabinetIdState == CABINETID_WAIT) {
         cabinetIdTimer -= 1.0f / 60.0f;
         if (cabinetIdTimer <= 0.0f) {
-            cabinetIdState = 3;
+            cabinetIdState = CABINETID_ON;
             cabinetIdTimer = 20.0f;
             status |= cabinetIdBits;
         }
-    } else if (cabinetIdState == 3) {
+    } else if (cabinetIdState == CABINETID_ON) {
         cabinetIdTimer -= 1.0f / 60.0f;
         if (cabinetIdTimer <= 0.0f) {
-            cabinetIdState = 4;
+            cabinetIdState = CABINETID_DONE;
         }
     }
     if (intensityMode == 0) {

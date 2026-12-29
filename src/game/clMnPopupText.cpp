@@ -7,9 +7,7 @@
  */
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
-#include "game/clMnPopup.h"
 #include "game/clMnPopupText.h"
-#include "game/types/BackupData.h"
 
 extern "C" {
 extern const int g_noButtonRes[YESNO_KIND_COUNT];

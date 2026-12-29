@@ -10,7 +10,6 @@
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clCGameDemo.h"
-#include "game/singleton.h"
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
 #include "game/JObjInline.h"
@@ -55,8 +54,8 @@ inline void clACamera::SetSceneFrame(float frame) {
 }
 
 /* One frame: the map, camera and blossoms at frame `frame`, the kart on the
- * joint with the hand pose due at this frame. Returns 15 after 270 frames
- * or when INPUT_CANCEL skips the demo, -2 otherwise. */
+ * joint with the hand pose due at this frame. Returns SCENE_CHALLENGE after
+ * 270 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
 int clCGameDemoWC::Update() {
     Vec previous, current, delta, eye, target;
     HSD_JObj *joint;
@@ -95,7 +94,7 @@ int clCGameDemoWC::Update() {
         }
         event++;
     }
-    this->driver->ItemStateMachine_Timed(0, 0.0f, 0.06981111f * distance);
+    this->driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
     visual->Tick(GetDisplayBufferIndex());
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);

@@ -11,9 +11,24 @@ struct Sprite;
 
 class clTimerDisp {
 public:
+    /* digitSet */
+    enum DigitSet {
+        DIGITS_NORMAL, /* 10 seconds and more */
+        DIGITS_HURRY,  /* 6 to 9 seconds */
+        DIGITS_LAST    /* 5 seconds and less */
+    };
+    /* ring: each mode starts with one ring and goes on to the next after
+     * the first second */
+    enum Ring {
+        RING_START,
+        RING_LOOP,
+        RING_LAST_START, /* the last five seconds */
+        RING_LAST_LOOP
+    };
+
     int prio;           /* sprite layer */
-    int digitSet;       /* 0: 10 s and more, 1: 6..9 s, 2: 5 s and less */
-    int ring;           /* rings[] shown; 2..3 in the last five seconds */
+    int digitSet;       /* enum DigitSet */
+    int ring;           /* enum Ring: which of rings is shown */
     int markSec;        /* the second the current ring started at */
     int sec;            /* whole seconds left, -1 hidden */
     int prevSec;

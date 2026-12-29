@@ -25,7 +25,6 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
 #include "game/types/CupSide.h"
 #include "game/types/PlayerData.h"
 
-#include "game/types/clFlowProcess.h"
 
 #include "game/types/clFlowCup.h"
 #include "game/types/SpriteAnimSample.h"

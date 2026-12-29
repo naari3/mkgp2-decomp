@@ -75,7 +75,7 @@ clCSPartsConquer::clCSPartsConquer() {
     int cc = g_ccClass;
     int cup = g_cupId;
     int special = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? 1 : 0;
-    if (g_roundIndex <= 3) {
+    if (g_roundIndex <= ROUND_INDEX_LAST_NORMAL) {
         special = 0;
     }
     if (special == 1) {

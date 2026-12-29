@@ -3,8 +3,6 @@
 
 #include "game/types/size_t.h"
 #include "game/types/clMapEffectParts.h"
-#include "game/types/HSD_JObj.h"
-#include "game/types/Vec.h"
 #include "game/types/GrowEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/types/DListQuadInfo.h"
@@ -12,7 +10,6 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
-#include "game/types/SpecialFaceSource.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/MapEffectFA.h"
 

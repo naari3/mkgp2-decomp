@@ -246,6 +246,10 @@ inline int LegacyCardData::OwnedAlias(const AliasRow* row, int item) {
     return -1;
 }
 
+/* Whether one of the 60 owned items is `wanted`: the same id, or with
+ * aliasMode the same item behind the aliases (an aliased copy counts for
+ * the plain item, not the other way round); a golden shell, washtub or
+ * banana counts as owned when the plain one is. */
 unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) {
     signed char wantedFlag = 0;
     int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, &wantedFlag);
@@ -276,8 +280,8 @@ unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) 
 int LegacyCardData::ResolveOwnedAlias(int slot) {
     if (slot < 0 || (unsigned int)slot >= 60) return 0;
     int item = g_cardSlotItems[slot];
-    if (item >= 277 && item <= 282) {
-        item -= 277;
+    if (item >= ITEM_COUNT && item <= ITEM_COUNT + 5) {
+        item -= ITEM_COUNT;
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     for (int i = 0; i < 104; ++i) {
@@ -308,6 +312,10 @@ int LegacyCardData::Pack(u8 *out) {
     return 1;
 }
 
+/* Reads a card image: the checksum gives the format version, and the
+ * fields are read with that version's table (a version 0 card, from the
+ * location test, sets locTestCard when published). With publish == 1 and a good read the card becomes the one
+ * in use. 0 on a bad checksum, an unknown version or too much data. */
 u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
     Bitpack *pack;
     u8 copy[CARD_TRACK_BYTES];

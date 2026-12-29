@@ -12,6 +12,8 @@
  * says where the game plays the sound, and only ids whose callers all agree
  * on that are named here. The comment gives the callers. */
 enum SoundId {
+    SE_SPEAKER_CHECK = 0x00,      /* test mode: left, right, both */
+    SE_COIN_INSERTED = 0x01,      /* CreditMgr: a coin short of a credit */
     SE_CREDIT_ADDED = 0x02,       /* CreditMgr: a coin that completes a credit */
     SE_TIME_WARNING = 0x03,       /* the last seconds of a race or menu timer */
     SE_MENU_SELECT_CHANGE = 0x05, /* UiSE_SelectChange, PlaySelectChangeSE */
@@ -56,6 +58,7 @@ enum SoundId {
     SE_RB_BUBBLE = 0x38,          /* clRBBubble */
     SE_AMBIENCE_RB = 0x39,        /* until the start: clMapEffectRB */
     SE_DK_RAIN = 0x3A,            /* clDKRain */
+    SE_DN_UNUSED = 0x3C,          /* only stopped, by ~clMapEffectDN */
     SE_DINO_WINDUP = 0x3D,        /* clDNBress, STATE_WINDUP */
     SE_AMBIENCE_YI = 0x3E,        /* until the start: YIState */
     SE_AMBIENCE_DN = 0x42,        /* until the start: clMapEffectDN; and the DN jump in the air */
@@ -97,7 +100,9 @@ enum SoundId {
     SE_TARAI_KNOCKED = 0x86,      /* Tarai hit by another item */
     SE_ITEM_BURST = 0x87,         /* an item vanishing in a puff (Teresa, Kumo, Kamen, ...) */
     SE_TERESA_LAUGH = 0x88,
-    SE_SPIKE_HIT_VOICE = 0x8A,    /* with SE_SPIKE_HIT */
+    SE_TIRE_BROKEN = 0x8A,        /* loop: square tyres or a puncture */
+    SE_TIRE_GROW = 0x8B,
+    SE_TIRE_SHRINK = 0x8C,
     SE_KLAXON = 0x8D,
     SE_OIL_HIT = 0x8E,            /* Nebaneba oil hitting */
     SE_OIL_SPREAD = 0x8F,         /* the oil puddle's base appearing */
@@ -106,6 +111,7 @@ enum SoundId {
     SE_RAIUN_LOOP = 0x92,         /* Rai-un (thunder cloud) over a kart */
     SE_THUNDER_SHOCK = 0x93,      /* Kumo giving ITEMFX_THUNDER_SHOCK */
     SE_KANSYAKUDAMA_POP = 0x94,
+    SE_SEAL_MISSILE_WALL = 0x95,  /* Item Fuuin missile hitting a wall */
     SE_SEAL_MISSILE_CLAMP = 0x96,
     SE_TIME_BOMB_COUNT = 0x97,    /* Jigen Bakudan's counter digit changing */
     SE_TIME_BOMB_SET = 0x98,      /* Jigen Bakudan stuck on a kart, and passed on */
@@ -166,7 +172,8 @@ enum SoundId {
     SE_FACE_PEN = 0xD3,           /* the pen scribbling on a face (FACEMARK_PEN) */
     SE_SHIELD_BLOCK = 0xD4,        /* an item blocked by ITEMFX_SHIELD */
     SE_MR_CHALLENGE_LOOP = 0xD5,  /* the MR challenge until its end */
-    SE_MR_CHALLENGE_CLEAR = 0xD6 /* the MR challenge cleared */
+    SE_MR_CHALLENGE_CLEAR = 0xD6, /* the MR challenge cleared */
+    SE_KP_DEFEAT = 0x13B          /* the KP challenge's defeat scene, unless Bowser drives */
 };
 
 #endif /* GAME_SOUNDIDS_H */

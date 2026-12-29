@@ -600,11 +600,11 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
     ITEMEFFECTBUS_ASSERT(mask != 0);
     ITEMEFFECTBUS_ASSERT(actionMode >= 0);
     if (mask & ITEMFX_OIL) {
-        if (!(this->mask & ITEMFX_OIL)) {
+        if (!HasFlag(ITEMFX_OIL)) {
             driver->SetTireStage(TIRE_STAGE_OIL);
         }
     } else if (mask & ITEMFX_PUNCTURE) {
-        if (!(this->mask & ITEMFX_PUNCTURE)) {
+        if (!HasFlag(ITEMFX_PUNCTURE)) {
             if (actionMode == 1) {
                 driver->SetLeftTireStage(TIRE_STAGE_PUNK);
             } else {
@@ -612,18 +612,18 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
             }
         }
     } else if (mask & ITEMFX_DEKATIBI_TIYA) {
-        if (!(this->mask & ITEMFX_DEKATIBI_TIYA)) {
+        if (!HasFlag(ITEMFX_DEKATIBI_TIYA)) {
             driver->SetTireStage(TIRE_STAGE_NORMAL);
         }
     } else if (mask & ITEMFX_KAKUKAKU_TIYA) {
-        if (!(this->mask & ITEMFX_KAKUKAKU_TIYA)) {
+        if (!HasFlag(ITEMFX_KAKUKAKU_TIYA)) {
             driver->SetTireStage(TIRE_STAGE_KAKU);
         }
     } else if (mask & ITEMFX_YUKI_GUMO) {
-        if (!(this->mask & ITEMFX_YUKI_GUMO)) {
+        if (!HasFlag(ITEMFX_YUKI_GUMO)) {
             driver->SetTireStage(TIRE_STAGE_SNOW);
         }
-    } else if (this->mask & (ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE | ITEMFX_OIL | ITEMFX_YUKI_GUMO)) {
+    } else if (HasFlag(ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE | ITEMFX_OIL | ITEMFX_YUKI_GUMO)) {
         /* a tire effect has just ended */
         driver->SetTireStage(TIRE_STAGE_NORMAL);
     }

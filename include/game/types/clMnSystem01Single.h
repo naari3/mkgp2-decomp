@@ -11,7 +11,6 @@
 #include "game/types/clMnSetting.h"
 #include "game/types/MenuFactoryId.h"
 #include "game/types/PlayerData.h"
-#include "game/types/clMenuInput.h"
 #include "game/clMnLabel.h"
 #include "game/clGame.h"
 #include "game/clMnSetting.h"

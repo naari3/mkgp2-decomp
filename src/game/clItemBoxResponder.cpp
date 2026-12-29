@@ -2,7 +2,6 @@
  * break item boxes (clCarObject, clEnemyThink): it registers its position with
  * clItemBoxManager and keeps a 60-frame cooldown between pickups. */
 #include "game/clItemBoxManager.h"
-#include "game/singleton.h"
 
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/teSingleton.h"

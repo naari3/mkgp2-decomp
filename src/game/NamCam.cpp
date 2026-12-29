@@ -19,22 +19,14 @@
 #include "game/Backup.h"
 #include "game/NamCam.h"
 
-/* Decode a NamCam still as RGBA8 (type 3, alpha 0xFF) into the buffer
- * `imageId` names. */
-int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
-                                  signed char type, unsigned long width, unsigned long height,
-                                  unsigned char alpha);
-
-/* Decodes a THP still image into one of four output layouts. */
-
 NamCam *g_namCam;
 int g_namCamUnreadImage; /* cleared on the first poll, never read */
 char g_namCamInitialized;
 
-extern "C" long THPVideoDecode(THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, THPDecDesc *desc); /* THPDec.c's file info (struct _THPFileInfo) is defined only there; thp/THPDec.h leaves this out */
-
-/* NamCam image fetch: HTTP GET over the AC socket layer into the capture
- * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
+/* THPDec.c's file info (struct _THPFileInfo) is defined only there, and
+ * thp/THPDec.h leaves this out. */
+extern "C" long THPVideoDecode(THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work,
+                               void *data, THPDecDesc *desc);
 
 struct NamCamTimeout {
     int sec;
@@ -56,20 +48,12 @@ struct NamCamFdSet {
 /* Defined below. */
 extern void AcError_LogIfError(int sock, int result);
 
-/* Per-frame NAM camera shutdown: drain frames until the socket goes idle
- * (or the countdown runs out), then free the receiver. Returns 1 when it
- * is gone. */
-
-int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
-                                  signed char type, unsigned long width, unsigned long height,
-                                  unsigned char alpha);
-
 /* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
  * the socket state, set up for port 80 on PCB 0's address. */
 int NamCam_Init() {
     g_namCam = new NamCam;
-    g_namCam->sock.family = 2;
-    g_namCam->sock.port = 0x50;
+    g_namCam->sock.family = AC_AF_INET;
+    g_namCam->sock.port = 80;
     g_namCam->sock.addr = acInetAddr(PcbIdToIpString(0));
     g_namCam->sock.state = NAMCAM_SOCK_CLOSE;
     g_namCam->sock.step = 0;
@@ -394,6 +378,10 @@ int NamCam_GetImageBlocking(char *buffer, int size) {
     return n;
 }
 
+/* Decodes a camera still (a JPEG decoded as a THP frame) into dst in one
+ * of four layouts: 0 the Y, U and V tiles, 1 YUYV, 2 planar, 3 RGBA8 with
+ * `alpha`. Fails (0) before the camera is ready, on an HTML reply (an
+ * error page) or anything but a JPEG, and when the decoder cannot start. */
 int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst,
                                   unsigned char *tileU, unsigned char *tileV, signed char type,
                                   unsigned long width, unsigned long height, unsigned char alpha) {
@@ -448,6 +436,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigne
     return 1;
 }
 
+/* Decodes a camera still into dst as RGBA8, alpha 0xFF. */
 int NamCam_LoadImage(void *imageData, void *dst, void *info) {
     return Asset_LoadAndDecompressByType((unsigned char *)imageData, (THPDecDesc *)info,
                                          (unsigned char *)dst, 0, 0, 3, 0, 0, 0xFF);

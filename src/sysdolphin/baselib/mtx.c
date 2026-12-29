@@ -1,4 +1,3 @@
-#include "mkgp2_names.h"
 
 /* the shared melee header declares the older void version */
 #define HSD_MtxInverseConcat HSD_MtxInverseConcat_melee

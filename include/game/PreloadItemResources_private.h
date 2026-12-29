@@ -6,7 +6,6 @@
 #include "game/ItemAlias.h"
 #include "game/clRom.h"
 
-#include "game/ItemModelTables.h"
 
 struct clRom;
 

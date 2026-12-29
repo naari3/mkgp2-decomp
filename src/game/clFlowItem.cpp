@@ -465,7 +465,7 @@ void RefillChoice::Update() {
     } else {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         horizontal = input->dir;
-        if (input->held == 3) {
+        if (input->held == MENUCMD_CANCEL) {
             vertical = AdvanceRow();
         }
         if (horizontal + vertical) UiSE_CursorMove();
@@ -648,7 +648,7 @@ void ItemGridState::Update() {
             groups[5]->sprite->alpha = alpha;
             SetTextAlpha(textAlpha);
         }
-        if (input->held == 1 || automatic == 1) {
+        if (input->held == MENUCMD_DECIDE || automatic == 1) {
             UiSE_Decide2();
             groups[selected + 1]->Reload(0x59);
             if (selected == 1) PresentationParams();
@@ -862,7 +862,7 @@ void ItemSelectState::Update() {
         SpriteHandle_SetCornerAlpha(sprites[4], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
-        if (input->held == 1) {
+        if (input->held == MENUCMD_DECIDE) {
             RefillChoice *choice = refill;
             if (choice->selected == 0 && choice->done == 1) {
                 i = choice->GetColumn();
@@ -1084,10 +1084,10 @@ int clFlowItem::Update() {
     int i;
     int id;
 
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == 3 && subState == ITEMFLOW_SELECT) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_CANCEL && subState == ITEMFLOW_SELECT) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();

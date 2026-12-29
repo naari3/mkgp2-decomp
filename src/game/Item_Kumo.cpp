@@ -18,7 +18,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/CameraView.h"
 #include "game/speed_curves.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
@@ -169,9 +168,9 @@ void Item_Tick_Kumo(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
- * its target for 300 frames and turns into the reaction its collision
- * gives. */
+/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames and turns
+ * into the reaction its collision gives. */
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     int hit;
 
@@ -354,8 +353,8 @@ static inline void ScaleCloud(ItemObject *self, const char *body, float scaleA, 
 }
 
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
- * (ITEMFX_THUNDER_SHOCK, sound 0x93), the snow and rain clouds start their
- * weather effect, with their looping sounds; it leaves when the kart's
+ * (ITEMFX_THUNDER_SHOCK, SE_THUNDER_SHOCK), the snow and rain clouds start
+ * their weather effect, with their looping sounds; it leaves when the kart's
  * item effect bit ends or the kart is struck. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     float scaleC;
@@ -628,12 +627,12 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            e->work.flags[0] = 1;
-            e->work.flags[1] = 2;
-            e->work.flags[2] = 0;
+            e->work.smoke.grows = 1;
+            e->work.smoke.size = SMOKE_NORMAL;
+            e->work.smoke.kind = SMOKE_WHITE;
             e->work.driver = sub->target;
             Vec3_Copy(&e->work.offset, &vel);
-            e->work.flags[3] = 1;
+            e->work.smoke.shade = SMOKE_FULL;
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);

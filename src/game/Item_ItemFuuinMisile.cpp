@@ -1,11 +1,11 @@
 /* 0x8010DA90..0x8010EA84: the item seal missile (ITEM_ITEM_FUUIN_MISILE,
  * it_e_00_item_seal.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -213,7 +213,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->CheckWallCollision(&n, 0)) {
-            Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
+            Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
@@ -229,7 +229,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* After a kart hit: hits that kart (sound 0x9A), bounces off it and
+/* After a kart hit: hits that kart (SE_SEAL_MISSILE_HIT), bounces off it and
  * fades. */
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;

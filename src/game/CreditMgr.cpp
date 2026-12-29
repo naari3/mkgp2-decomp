@@ -82,7 +82,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
     if (sound && event > INSERT_NONE) {
         if (event == INSERT_COIN) {
-            SoundMgr_Play(1);
+            SoundMgr_Play(SE_COIN_INSERTED);
         } else if (event == INSERT_CREDIT) {
             SoundMgr_Play(SE_CREDIT_ADDED);
         }
@@ -254,18 +254,18 @@ int CreditMgr_GetCoinCount(bool noClamp, int player) {
 /* Pays for slot (a free card service pays nothing) and counts it in the
  * play statistics; 0 when AmCoin_StartGame refuses. */
 bool CreditMgr_TryConfirmPlay(int slot) {
-    int kind; /* AmCoin_StartGame's kind: the slot, 4 for any other */
+    int kind; /* AmCoin_StartGame's game: the slot, CREDIT_SLOT_CARD_REWRITE for any other */
 
     if (slot == CREDIT_SLOT_GAME) {
-        kind = 0;
+        kind = CREDIT_SLOT_GAME;
     } else if (slot == CREDIT_SLOT_NEXT_RACE) {
-        kind = 1;
+        kind = CREDIT_SLOT_NEXT_RACE;
     } else if (slot == CREDIT_SLOT_CARD_BUY) {
-        kind = 2;
+        kind = CREDIT_SLOT_CARD_BUY;
     } else if (slot == CREDIT_SLOT_CARD_RENEW) {
-        kind = 3;
+        kind = CREDIT_SLOT_CARD_RENEW;
     } else {
-        kind = 4;
+        kind = CREDIT_SLOT_CARD_REWRITE;
     }
 
     if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {

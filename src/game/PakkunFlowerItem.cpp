@@ -251,12 +251,12 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 break;
             }
             if (self->CheckWallCollision(&n, 0)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAA, 1);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_SMALL);
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
                 if (landed != 0) {
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position, 0);
-                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_SMALL);
                     Item_Stop(self);
                     Item_NextStep(self);
                 }

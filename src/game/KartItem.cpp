@@ -41,7 +41,6 @@
 #include "game/types/MtxTypes.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
-#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ItemEffectState.h"
 #include "game/types/mtx_fns.h"
@@ -53,7 +52,6 @@
 #include "game/types/CharacterData.h"
 #include "game/ItemClassTable.h"
 #include "game/KartJointData.h"
-#include "game/types/Quat.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/types/ScopedTimer.h"
 #include "game/types/KartModelFiles.h"
@@ -74,6 +72,9 @@ extern "C" {
  * node less). The original probably had a few real statements or calls
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
+
+/* KartDriver::usesLeft while the klaxon is held and silent. */
+enum { KLAXON_SE_STOPPED = 10000 };
 
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
@@ -558,7 +559,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     int special = -1;
     if (g_cupId == CUP_RB_CHALLENGE && id == RACESLOT_CPU_KART) {
         characterId = CHARA_MARIO;
-        special = (g_roundIndex >= 4) ? 1 : 0;
+        special = (g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;
     }
     int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model;
@@ -1081,7 +1082,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         if (seSlots[i]->IsActive() == 1) seSlots[i]->FrameUpdate();
     }
     if (shadow) {
-        if (!(itemBus->mask & ITEMFX_INVISIBLE) &&
+        if (!itemBus->HasFlag(ITEMFX_INVISIBLE) &&
             (!localPlayer || !g_firstPersonView)) {
             shadow->BindMatrixSource(matrixSource, 0);
         } else {
@@ -1972,42 +1973,42 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
             starLocked = 0;
             klaxonTime = 60.0f;
         }
-        itemResult = 0x2716;
+        usesLeft = KLAXON_SE_STOPPED + 6;
     } else {
         holdPose = HOLDPOSE_EMPTY;
     }
     if (currentItemId == ITEM_HAMMER_L) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_HAMMER_M) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_KINOKO_HAMMER) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_PIKOPIKO_HAMMER) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_10T_HAMMER) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_MONSTER_HAMMER) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_HARISEN) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_BIYOYON_PUNCH) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_BERO) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_DENGEKI_STICK) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_FRYING_PAN) {
-        itemResult = 20;
+        usesLeft = 20;
     } else if (currentItemId == ITEM_CONGA) {
-        itemResult = 2;
+        usesLeft = 2;
     } else if (currentItemId == ITEM_HONOO_NO_MOTO) {
-        itemResult = 3;
+        usesLeft = 3;
     } else if (currentItemId == ITEM_DODEKA_ENPITU) {
-        itemResult = 10;
+        usesLeft = 10;
     } else if (currentItemId == ITEM_SPANNER) {
-        itemResult = 10;
+        usesLeft = 10;
     }
     spinAngle = 0.0f;
     if (currentItemId == ITEM_KILLER_2) {
@@ -2236,9 +2237,9 @@ int KartDriver::TickHonooNoMoto() {
         GetJointPosition(-1, &pos);
         SoundMgr_SetPos(se, &pos);
     }
-    if (itemResult != 0 && animFrame >= 85.0f) {
+    if (usesLeft != 0 && animFrame >= 85.0f) {
         animFrame = 15.0f;
-        itemResult--;
+        usesLeft--;
     }
     if (effectPhase == 1 && animFrame >= 85.0f) {
         seSlots[currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
@@ -2261,9 +2262,9 @@ int KartDriver::TickConga() {
         seSlots[slot]->StopEffect(0, 1);
         effectPhase = 1;
     }
-    if (itemResult != 0 && animFrame >= 190.0f) {
+    if (usesLeft != 0 && animFrame >= 190.0f) {
         animFrame = 10.0f;
-        itemResult--;
+        usesLeft--;
     }
     if (effectPhase == 1 && animFrame >= 200.0f) {
         seSlots[currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
@@ -2300,12 +2301,12 @@ int KartDriver::TickHammerAttack() {
             GetJointPosition(-1, &pos);
             SoundMgr_SetPos(SE_PIKOPIKO_HAMMER, &pos);
         }
-        if (itemResult > 0 && --itemResult == 0) {
+        if (usesLeft > 0 && --usesLeft == 0) {
             ClearCurrentItem();
             frameEnd = 2.0f + animFrame;
         }
     }
-    if (stageTimer >= 19.0f && itemResult != 0) {
+    if (stageTimer >= 19.0f && usesLeft != 0) {
         stageArmed = 1;
         stageTimer = 0.0f;
     }
@@ -2318,12 +2319,12 @@ inline void KartDriver::TickStage(float hit, float rearm) {
     stageTimer += dt;
     if (stageTimer >= hit && stageArmed == 1) {
         stageArmed = 0;
-        if (itemResult > 0 && --itemResult == 0) {
+        if (usesLeft > 0 && --usesLeft == 0) {
             ClearCurrentItem();
             frameEnd = 2.0f + animFrame;
         }
     }
-    if (stageTimer >= rearm && itemResult != 0) {
+    if (stageTimer >= rearm && usesLeft != 0) {
         stageArmed = 1;
         stageTimer = 0.0f;
     }
@@ -2386,22 +2387,23 @@ int KartDriver::TickBeroAttack() {
 }
 
 /* Per-frame handler while the kart holds the klaxon: each item-button press
- * sounds it again, the sound stops when itemResult counts down to 10000, and
+ * sounds it again, the sound stops when usesLeft counts down to
+ * KLAXON_SE_STOPPED, and
  * the item is dropped once klaxonTime runs out. */
 int KartDriver::TickKlaxon(int buttons) {
     KARTITEM_ASSERT(this != 0);
     KARTITEM_ASSERT(buttons != 0);
     KARTITEM_ASSERT(klaxonTime >= 0.0f);
-    KARTITEM_ASSERT(itemResult >= 0);
+    KARTITEM_ASSERT(usesLeft >= 0);
     KARTITEM_ASSERT(starLocked <= 1);
     if (starLocked == 1) {
-        return; /* no value, as in the target: `return 0;` does not match (12-27) */
+        return; /* no value, as in the target: `return 0;` does not match */
     }
     if (Input_IsItemButtonPressed(buttons)) {
         UseItem(0, 0);
     }
-    if (itemResult > 10000) {
-        if (--itemResult == 10000) {
+    if (usesLeft > KLAXON_SE_STOPPED) {
+        if (--usesLeft == KLAXON_SE_STOPPED) {
             seSlots[currentISESlot]->StopEffect(0, 1);
         }
     }
@@ -2441,7 +2443,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     self->animFrame = 0.0f;
     self->animParam = param;
     self->stageTimer = 0.0f;
-    self->itemResult = 10;
+    self->usesLeft = 10;
     self->stageLength = -1.0f;
     self->stageArmed = 1;
     float *m = *self->model->GetJObjLocalMatrix();

@@ -5,13 +5,20 @@ struct ResCtrl;
 struct Sprite;
 struct TextManager;
 
+/* FlowPanelEntry::iconMode. */
+enum FlowPanelIconMode {
+    FLOWPANEL_ICON_SIDES = 0,
+    FLOWPANEL_ICON_CENTER = 2, /* the left icon sits in the middle */
+    FLOWPANEL_ICON_BUSY = 3    /* the animated busy icon (saving) is shown */
+};
+
 /* The text an open request shows (FlowPanel::Open); a request that comes in
  * while the panel is busy waits in FlowPanel::pending. */
 typedef struct FlowPanelEntry {
     int resource[2];
     const char *text[3];
     int align;    /* text alignment (TextManager::SetAlign); 1 centres the rows */
-    int iconMode; /* 2: the left icon sits in the middle; 3: the busy icon (saving) is shown */
+    int iconMode; /* enum FlowPanelIconMode */
 } FlowPanelEntry;
 
 /* The 0x68-byte message panel of the flow screens (also the coin window,

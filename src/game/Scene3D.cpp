@@ -287,6 +287,8 @@ void clCamera::UnprojectPoint(float x, float y, float z, float *outX, float *out
     }
 }
 
+/* A world point on screen: GXProject's x, y and depth with the current
+ * projection and viewport, and its z in view space. */
 void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y,
                             float z) {
     float projection[7];

@@ -1,7 +1,6 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 #include "game/SoundIds.h"
 #include "game/types/Vec2.h"
-#include "game/ItemEffectFlags.h"
 #include "game/RaceSound.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -221,7 +220,7 @@ void ItemSelectChildSprite::Draw() {
 /* Shows an item (ids 1-0x114 and 0x116-0x12F); others make the frame's
  * light bars fade back in. changed starts the blink. */
 void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
-    if (!((item > 0 && item < 0x115) || (item > 0x115 && item < 0x130))) {
+    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x130))) {
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active) {
             float value = effect->fade->Value();

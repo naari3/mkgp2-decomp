@@ -81,7 +81,7 @@ void KartBoost::Tick() {
                 if (owner->speedCurve.progress < 0.0f) {
                     owner->speedCurve.progress = 0.0f;
                 }
-                owner->speedCurve.speedClass = 0;
+                owner->speedCurve.speedClass = SPEEDCLASS_NORMAL;
             }
             body->SetDashFx(0);
             camera->BeginFadeCleanup();

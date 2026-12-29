@@ -37,6 +37,18 @@ struct StrPcbFlags {
     BITFIELDS2(u8 pad2:7, u8 bit01:1)
 };
 
+/* The wheel positions the board reports (10 bits). */
+enum { STRPCB_POS_CENTER = 0x1FF, STRPCB_POS_MAX = 0x3FF };
+
+/* StrPcb::cabinetIdState, stepped by StateTick. */
+enum StrPcbCabinetIdState {
+    CABINETID_IDLE = 0,
+    CABINETID_START = 1,
+    CABINETID_WAIT = 2, /* 20 seconds before the bits go on */
+    CABINETID_ON = 3,   /* 20 seconds with the bits on */
+    CABINETID_DONE = 4
+};
+
 /* StrPcb::linkState. */
 enum StrPcbLinkState {
     STRPCB_READY = 0,   /* the board answered C01 / E00: the gain ramps */
@@ -65,15 +77,15 @@ public:
     u8 pad_2C;
     u8 forceLevel;
     u8 damperLevel;
-    u8 vibrationLevel;
-    u8 shakeLevel;
+    signed char vibrationLevel;       /* signed: the side the wheel is pushed to */
+    signed char shakeLevel;       /* signed, negated every shakePeriod frames */
     u8 pad_31[3];
     int shakeFrames;
     int shakePeriod;
-    u8 pulseLevel;
+    signed char pulseLevel;       /* signed (ApplyImpact passes -0.6 or 0.6) */
     u8 pad_3D[3];
     int pulseFrames;
-    int receivedPosData;       /* the last H response's value (0x1FF without a board) */
+    int receivedPosData;       /* the last H response's value (STRPCB_POS_CENTER without a board) */
     float gain;                /* 0..1, steps by gainStep a frame while linkState is 0 */
     float gainStep;
     int neutralDone;           /* TimerTick: the board answered after BeginTimedNeutral */
@@ -82,7 +94,7 @@ public:
     u8 pad_5B;
     u8 stickyError;            /* an error was seen; GetErrorCodeString gives errorCode or "E20" */
     u8 pad_5D[3];
-    int cabinetIdState;        /* BeginCabinetIdOutput: 1 start, 2 wait 20 s, 3 bits on, wait 20 s, 4 done */
+    int cabinetIdState;        /* enum StrPcbCabinetIdState */
     float cabinetIdTimer;
     StrPcbBuffer buffer;
     u8 cabinetIdBits;
@@ -109,7 +121,7 @@ public:
     void SetStatusBits(u8 bits, u8 force);
     void StartPulse(float level, int frames);
     void StartShake(int frames, int period, float level);
-    void SetVibrationLevel(u8 value);
+    void SetVibrationLevel(signed char value);
     void SetDamperLevel(u8 value);
     void SetForceLevel(u8 value);
     void SetPositionOffset(int value);

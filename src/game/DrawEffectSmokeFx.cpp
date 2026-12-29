@@ -1,13 +1,13 @@
 /* DrawEffect callbacks, 0x800C27D4..0x800C4C30: hearts, the surprise ball,
  * star rings, Wario's gas, smoke clouds, sparkles (eff_kira2.dat), the oil
  * pool, the rakugaki pen's ink, the kakukaku smoke and Peach's feathers. */
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/SoundIds.h"
-#include "game/types/CameraView.h"
 #include "game/types/SmokeVec.h"
 #include "game/types/RingVec.h"
 #include "game/types/ChildOffsets.h"
@@ -28,7 +28,7 @@
 
 #define CH (d->children[i])
 
-/* Keep the offset and child-size products separate: each rounds to float. */
+/* The offset and child-size products are separate: each rounds to float. */
 static float ChildLineScale(float inverseLength, float offset, float childScale, float factor) {
     offset *= inverseLength;
     offset = childScale * offset;
@@ -54,6 +54,9 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     }
 }
 
+/* Child i of a dust group: inside its curve's time range its size and
+ * alpha follow the curve's two segments, outside it is hidden; child 3
+ * also sits 1 unit from the parent towards globalPosition. */
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                                const DustCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {
@@ -287,6 +290,11 @@ void Effect_HeartChild_Update(DrawEffect *self) {
     }
 }
 
+/* The heart item's six small hearts, two trails of three (each smaller and
+ * further behind than the last) on either side, 4 x scale out from the
+ * effect at the source matrix's position. Mode 0 turns them round it 5
+ * degrees a frame; mode 1 holds them at the sides. Each bobs by 10 degrees
+ * as it goes and remembers where it was. */
 void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
     Vec childPos;
@@ -508,11 +516,11 @@ void Effect_Kira2_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->slot.visible = 0;
             self->work.timers[0] = Rand_RangeIntMax(120);
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         if (self->work.timers[0] == 0) {
@@ -522,7 +530,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
             self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
@@ -533,7 +541,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
             }
             self->work.pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         { self->slot.SetPositionFromVec(self->pos); }
@@ -609,11 +617,11 @@ void Effect_OilPool_Update(DrawEffect *self) {
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->work.splash.t = 0.0f;
             self->work.splash.startScale = self->scale;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         self->work.splash.t += 0.06f;
@@ -724,8 +732,8 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
 
 /* Drives one kakukaku tyre effect (kakukaku_glow/_smoke.dat) and its three
  * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
- * on the parent-to-camera line, scaled per resource type (self->variant =
- * 0x5B..0x5D). Children 1 and 2 also cycle a flicker phase. */
+ * on the parent-to-camera line, scaled per item (variant, an ItemId:
+ * the old handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
@@ -754,24 +762,24 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 case 0:
                     CH->scale = scale;
                     break;
-                case 0x5B:
+                case ITEM_ONBORO_HANDLE:
                     CH->scale = childScaleA;
                     break;
-                case 0x5C:
+                case ITEM_DEKATIBI_TIYA:
                     CH->scale = childScaleB;
                     break;
-                case 0x5D:
+                case ITEM_KAKUKAKU_TIYA:
                     CH->scale = childScaleB;
                     break;
                 }
                 switch (variant) {
-                case 0x5B:
+                case ITEM_ONBORO_HANDLE:
                     lineFactor = 3.0f;
                     break;
-                case 0x5C:
+                case ITEM_DEKATIBI_TIYA:
                     lineFactor = 10.0f;
                     break;
-                case 0x5D:
+                case ITEM_KAKUKAKU_TIYA:
                     lineFactor = 10.0f;
                     break;
                 }
@@ -791,7 +799,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                         }
                         CH->work.ramp.t = phase;
                         CH->pos.y += riseHeight * phase + -1.0f;
-                        CH->rot.z = Angle_Wrap(0.006544983f + CH->rot.z);
+                        CH->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + CH->rot.z);
                         float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
                         CH->slot.alpha *= ((1.0f + wave) / 2.0f);
                     }

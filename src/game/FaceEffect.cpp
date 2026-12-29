@@ -11,9 +11,7 @@
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
 #include "game/types/pcb_link.h"
-#include "game/types/bitfields.h"
 #include "game/types/PcbLinkSlot.h"
 
 #include "game/types/size_t.h"
@@ -604,7 +602,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         case PEN_LEAVE:
             penAlpha -= 0.05f;
             penRot += -2.0f;
-            penX += 0.01875f;
+            penX += 3.0f / 160.0f;
             if (penAlpha <= 0.0f) {
                 penAlpha = 0.0f;
                 state = STATE_SHOW;

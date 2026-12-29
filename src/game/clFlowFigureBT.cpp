@@ -15,7 +15,6 @@
 #include "game/os_time.h"
 #include "game/types/Sprite.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/clFlowProcess.h"
 #include "game/types/clFlowFigureBT.h"
 #include "game/PCBCheck.h"
 #include "game/SpriteHandle.h"
@@ -167,7 +166,7 @@ int clFlowFigureBT::Step() {
     unsigned char go = 0;
     if (wait != 0) {
         wait--;
-    } else if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
+    } else if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         go = 1;
     }
     if (!g_creditReadyAtTitle) {
@@ -178,7 +177,7 @@ int clFlowFigureBT::Step() {
     if (sync <= 0.0f || PcbSync_CountConfirmedAtEntryOrBattle() == 0) {
         state = FLOW_TITLE;
         SetSyncTarget(state);
-        SetLocalPcbRole(0);
+        SetLocalPcbRole(PCBROLE_NONE);
     } else if (go) {
         unsigned char ok = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
@@ -191,7 +190,7 @@ int clFlowFigureBT::Step() {
         if (ok) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             if (sync <= 0.5f || in->GetHeld(INPUT_CANCEL)) {
-                SetLocalPcbRole(0);
+                SetLocalPcbRole(PCBROLE_NONE);
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 state = FLOW_CARD;

@@ -76,9 +76,9 @@ clCGameDemoRB::~clCGameDemoRB() {
     DemoScene_ReleaseManagers();
 }
 
-/* One frame: the map, camera and Robo Mario at frame `time`, the kart on
- * the joint, steered by its own turn. Returns 15 after 490 frames or when
- * INPUT_CANCEL skips the demo, -2 otherwise. */
+/* One frame: the map, camera and Robo Mario at frame `time`, the kart on the
+ * joint, steered by its own turn. Returns SCENE_CHALLENGE after 490 frames or
+ * when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
 int clCGameDemoRB::Update() {
     if (first) {
         first = 0;
@@ -115,7 +115,7 @@ int clCGameDemoRB::Update() {
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->itemBus->SnapshotAndFullReset();
-    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
     visual->Tick(GetDisplayBufferIndex());
     driver->itemBus->TickStruckFrames();
     Vec eye;

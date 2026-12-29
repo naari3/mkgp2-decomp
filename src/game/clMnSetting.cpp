@@ -1,6 +1,5 @@
 /* clMnSetting and clMnCardInfo: original deferred card-settings unit. */
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/operator_new.h"
 #include "game/clYokome.h"

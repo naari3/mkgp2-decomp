@@ -2,20 +2,13 @@
 #define GAME_TYPES_CLMNSYSTEM_H
 
 #include "game/clCSSceneCreators.h"
-#include "game/clsound/ClSound.h"
 #include "game/StrPcbDevice.h"
-#include "game/FlowScene.h"
-#include "game/types/clMnSetting.h"
 #include "game/types/RoundResult.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clMnSystem01.h"
 #include "game/types/clCardErrCheck.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/operator_new.h"
-#include "game/clMnSetting.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-#include "game/BootDispatcher.h"
 #include "game/main.h"
 #include "game/Backup.h"
 

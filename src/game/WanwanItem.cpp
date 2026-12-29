@@ -27,6 +27,7 @@
 #include "game/JointByName.h"
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
+#include "game/ItemMotionInline.h"
 
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
@@ -134,14 +135,15 @@ enum WanwanRunSubStep {
 };
 
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the
- * kart's hand until the item is launched (work->launch 1) or dropped (2).
- * Step 2 runs on the ground. It homes on work->homing when it has one;
- * otherwise, for the first 600 frames and once work->timers[1] has run out,
- * it steers each frame towards the middle of two wall probes 45 degrees
- * either side and turns away from walls straight ahead. The next 180 frames
- * it keeps its heading, and after that its next landing ends the run. Hitting
- * a kart, being hit, a wall, the last landing or falling off ends the run:
- * the item moves to ITEM_STATE_REACT with a mode saying which. */
+ * kart's hand until the item is launched (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD). Step 2 runs on the ground. It homes on work->homing
+ * when it has one; otherwise, for the first 600 frames and once
+ * work->timers[1] has run out, it steers each frame towards the middle of two
+ * wall probes 45 degrees either side and turns away from walls straight
+ * ahead. The next 180 frames it keeps its heading, and after that its next
+ * landing ends the run. Hitting a kart, being hit, a wall, the last landing
+ * or falling off ends the run: the item moves to ITEM_STATE_REACT with a mode
+ * saying which. */
 void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec probes[2];
     Vec hitPos;
@@ -225,7 +227,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         self->EaseScale(1.5f);
-        if (self->sprite.anim == 1 && self->sprite.state == 1) {
+        if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 2);
         }
         if (work->timers[3] == 0) {
@@ -332,7 +334,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
@@ -341,7 +343,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             return;
         }
         if (self->CheckWallCollision(&wallNormal, 0) != 0) {
-            Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, 3);
+            Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 work->u14.angle = self->rotation.y;
@@ -350,15 +352,14 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             self->velocity.y = 2.0f;
             self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_WALL);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop((-3.0f), &landed, 0) != 0) {
             if (landed != 0) {
                 SoundMgr_PlaySE_Positional(SE_WANWAN_LAND, self->position, 0);
                 SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
-                DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                 if (self->subStep != WANWAN_RUN_LAST_HOP) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
                                                    Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-15.0f)));
@@ -366,13 +367,11 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 }
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
                                                Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-30.0f)));
-                Item_HitOff(self);
-                Item_React(self, ITEM_REACT_TIMEOUT);
+                Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
                 return;
             }
         } else {
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_FELL);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
         }
         break;
     }

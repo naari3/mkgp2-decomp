@@ -4181,7 +4181,7 @@ extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
 extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
     float diff;
 
-    if (item < 0 || item > 0x115) {
+    if (item < 0 || item > ITEM_COUNT) {
         return 0;
     }
     switch (g_itemTargetingTable[item].mode) {

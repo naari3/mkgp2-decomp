@@ -108,7 +108,7 @@ struct KartDriver {
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (CUP_YI) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
-    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::TickKlaxon also count it down */
+    /* 0x290 */ int usesLeft;  /* how often the held item can still be used, set by UseItem and counted down by the item's stages; -1 no limit; 1 once the bero (ITEM_BERO) caught a kart. For the klaxon KLAXON_SE_STOPPED plus the frames its sound goes on */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickHammerAttack) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */

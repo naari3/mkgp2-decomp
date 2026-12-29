@@ -10,8 +10,6 @@
 #include "game/types/clRom.h"
 #include "game/Terrain.h"
 
-#include "game/types/HSD_JObj.h"
-#include "game/types/HSD_DObj.h"
 
 #include "game/types/SpecialFaceSource.h"
 #include "game/clPlaneHitManager.h"

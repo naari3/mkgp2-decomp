@@ -1,4 +1,5 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -14,7 +15,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
-#include "game/types/CameraView.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/KartItem.h"
@@ -222,7 +222,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
-        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, HITFX_NONE);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;
@@ -317,12 +317,12 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                     Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                    e->work.flags[0] = 1;
-                    e->work.flags[1] = 2;
-                    e->work.flags[2] = 1;
+                    e->work.smoke.grows = 1;
+                    e->work.smoke.size = SMOKE_NORMAL;
+                    e->work.smoke.kind = SMOKE_SIRATAMA;
                     e->work.driver = sub->target;
                     Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
-                    e->work.flags[3] = 1;
+                    e->work.smoke.shade = SMOKE_FULL;
                 }
             }
             PlaySE(self);

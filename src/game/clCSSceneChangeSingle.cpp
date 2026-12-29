@@ -6,7 +6,6 @@
 #include "game/clCSSceneChangeSingle.h"
 #include "game/FlowPanelMsg.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
@@ -70,7 +69,7 @@ void clCSSceneChangeSingle::Update() {
         done = 1;
         return;
     }
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (state) {
     case STATE_INTRO:
         panel->SetLayout(FLOWMSG_NO_CHALLENGER);
@@ -85,7 +84,7 @@ void clCSSceneChangeSingle::Update() {
     case STATE_OUTRO:
         state = STATE_DONE;
         g_continueAsBattleGuest = 0;
-        SetLocalPcbRole(0);
+        SetLocalPcbRole(PCBROLE_NONE);
         break;
     }
     if (panel) {

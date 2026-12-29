@@ -51,7 +51,7 @@ inline float SpeedCurve::LookupFromProgress(float t) {
 inline float SpeedCurve::LookupFromSpeed(float t) {
     float out;
     CurveEval((CurveKey *)speedTable[speedClass].pts, speedTable[speedClass].count, t, &out);
-    if (clamp == 1 && out >= 55.555557f) out = 55.555557f;
+    if (clamp == 1 && out >= 200.0f / 3.6f) out = 200.0f / 3.6f;
     return out;
 }
 }

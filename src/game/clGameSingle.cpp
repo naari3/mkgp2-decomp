@@ -47,7 +47,6 @@
 #include "game/types/ItemShowcase.h"
 
 #include "game/types/Vec.h"
-#include "game/singleton.h"
 #include "game/types/clLineManager.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
@@ -517,11 +516,11 @@ clGameSingle::~clGameSingle() {
 
 /* One frame of the race: the player's input (below 150 cc, 4 s with both
  * pedals off makes the kart go on at full throttle; after the goal it drives
- * itself), the first-person view on INPUT_CANCEL from 4000 coin
- * mileage, the AI, the wrong-way check, camera, path, Lakitu and signs, the
- * race timer, the final lap and the goal with its result; 0xD when the
- * scene exits, 2 on INPUT_CANCEL without the menu system, else
- * -2. */
+ * itself), the first-person view on INPUT_CANCEL from 4000 coin mileage,
+ * the AI, the wrong-way check, camera, path, Lakitu and signs, the race
+ * timer, the final lap and the goal with its result. Returns SCENE_RESULT
+ * when the scene exits, SCENE_GAME on INPUT_CANCEL without the menu system,
+ * else FLOWJUMP_STAY. */
 int clGameSingle::Update() {
     float accel;
     float steer;
@@ -717,7 +716,7 @@ int clGameSingle::Update() {
                 RaceSound_OnFinish(0);
                 g_nonFirstFinishFlag = 1;
             }
-            g_carObjects[0]->PlayCoinResultSE(g_finalRacePosition);
+            g_carObjects[0]->PlayGoalVoice(g_finalRacePosition);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_raceEndExitTimer++;

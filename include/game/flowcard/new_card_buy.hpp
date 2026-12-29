@@ -92,7 +92,7 @@ inline void NewCardBuy::TickChoice() {
             return;
         }
     }
-    this->timeLeft -= 0.016666668f;
+    this->timeLeft -= 1.0f / 60.0f;
     if (this->timeLeft < 0.0f) {
         this->timeLeft = -0.1f;
     }

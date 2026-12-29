@@ -16,7 +16,6 @@
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
-#include "game/FlowScene.h"
 #include "game/types/size_t.h"
 #include "game/types/clCSResultChallenge.h"
 #include "game/types/clCSResultTA.h"
@@ -217,7 +216,7 @@ void HudManager::ShowFinalLap() { list->Contains(0xF); }
  */
 
 void HudManager::ShowFinish() {
-    if (!list->Contains(0x10)) {
+    if (ResultOverlayDone()) {
         if (g_gameMode != GAMEMODE_VS) {
             clStartNum_Unload();
             clStartGo_Unload();
@@ -238,7 +237,7 @@ void HudManager::ShowFinish() {
 }
 
 void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode) {
-    if (!list->Contains(0x10)) {
+    if (ResultOverlayDone()) {
         clCTaskManager *tasks = list.get();
         tasks->Add(new clCSResultChallenge(5, active, mode, 0x10), 0);
         style = 2;

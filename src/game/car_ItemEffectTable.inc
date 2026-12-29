@@ -51,7 +51,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     this->blend = 0.0f;
     switch (itemId) {
     case ITEM_DASH_KINOKO:
-        ok = this->owner->ApplyBoost(5, 3.0f);
+        ok = this->owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
         break;
     case ITEM_STAR: case ITEM_PRINCESS_DRINK: case ITEM_SHELL_BODY: case ITEM_WARIO_CAR: case ITEM_TAMAGO_BODY: case ITEM_MIRACLE_KINOKO: case ITEM_STAR_BANANA: case ITEM_POWER_ESA: case ITEM_MONSTER_SHIELD:
         this->blend = 6.0f;
@@ -67,7 +67,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         break;
     case 0x141:
         this->owner->CancelEffects();
-        ok = this->owner->ApplyBoost(6, 3.0f);
+        ok = this->owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_NURUNURU_KINOKO:
         this->blend = 8.0f;
@@ -76,7 +76,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         this->blend = 8.0f;
         break;
     case 0x142:
-        ok = this->owner->ApplyBoost(6, 3.0f);
+        ok = this->owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_REIKONKA:
         this->blend = 5.0f;
@@ -118,9 +118,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     this->itemId = itemId;
-    this->owner->visual->SetPrimaryItemVisual(this->itemId, 1);
-    this->owner->audio->PlayItemConfirmSE(this->itemId);
-    this->owner->driver->itemBus->ApplyItemConfirm(this->itemId);
+    Confirm();
     return 2;
 }
 
@@ -192,7 +190,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
 
     if (owner->stateBlock->damage->IsActive() == 0 &&
         hitGuardFrames <= 0 && itemId == ITEM_DASH_KINOKO) {
-        owner->ApplyBoost(5, 3.0f);
+        owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
         return 2;
     }
     desc = (ItemEffectDesc *)sItemEffectDescs;
@@ -452,12 +450,9 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
 
     bus = this->owner->driver->GetItemBus();
     fx = this->owner->visual.get();
-    {
-        unsigned long long fl = bus->mask;
-        if (Flags_Test(fl, ITEMFX_RAI_UN) == 1 && Flags_Test(fl, ITEMFX_THUNDER_SHOCK) == 1) {
-            if (this->Apply(0x118, 0, -1) == 0) {
-                fx->SetSecondaryItemVisual(0x118, 1);
-            }
+    if (bus->HasFlag(ITEMFX_RAI_UN) == 1 && bus->HasFlag(ITEMFX_THUNDER_SHOCK) == 1) {
+        if (this->Apply(0x118, 0, -1) == 0) {
+            fx->SetSecondaryItemVisual(0x118, 1);
         }
     }
     if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {
@@ -478,7 +473,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         }
     }
     if (bus->HasFlag(ITEMFX_GUNYA_GUMMI) == 1) {
-        this->squashPhase += 0.008333334f;
+        this->squashPhase += 1.0f / 120.0f;
         if (this->squashPhase > 1.0f) {
             this->squashPhase -= 1.0f;
         }
@@ -490,7 +485,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         fx->SetScale(1, s, c, 1.0f);
     }
     if (bus->HasFlag(ITEMFX_USA_MIMI) == 1) {
-        this->landingSeTimer += 0.016666668f;
+        this->landingSeTimer += 1.0f / 60.0f;
         if (this->landingSeTimer > 0.5f) {
             if (KartItem_PlayLandingBoostSE(this->owner) == 1) {
                 this->landingSeTimer = 0.0f;
@@ -515,9 +510,9 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
         return desc->itemId;
     }
     if (owner->stateBlock->damage->IsActive() != 1) {
-        owner->audio->PlayVoice(5);
+        owner->audio->PlayVoice(CHARAVOICE_BOOST);
         owner->audio->PlaySE(SE_BOOST);
-        owner->boost->Apply(5, 3.0f);
+        owner->boost->Apply(SPEEDCLASS_DASH, 3.0f);
         owner->boosting = 1;
         owner->engineVolume = 0.858f;
     }

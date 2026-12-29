@@ -13,7 +13,6 @@
 #include <dolphin/gx/GXEnum.h>
 #include "game/csAnim.h"
 #include "game/types/CSAnimKey.h"
-#include "game/SpriteHandle.h"
 #include "game/Debug.h"
 #include "game/types/clCSAnim.h"
 #include "game/types/operator_new.h"

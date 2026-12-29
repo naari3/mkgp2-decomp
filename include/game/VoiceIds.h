@@ -1,11 +1,38 @@
 #ifndef GAME_VOICEIDS_H
 #define GAME_VOICEIDS_H
 
-/* Priorities of VoiceQueue_Push that are no rank among the lines (1 and up, a
- * smaller number wins). */
+/* Priorities of VoiceQueue_Push: from 1 up a smaller number wins
+ * (VoiceQueue_CanPush); 0 and below always pass. The CPU ones name what the
+ * kart used. */
 enum VoicePriority {
-    VOICE_PRIORITY_GOAL = -2,    /* passes even a queue muted for the goal */
-    VOICE_PRIORITY_ANY_TIME = -1 /* always passes VoiceQueue_CanPush */
+    VOICE_PRIORITY_GOAL = -2, /* passes even a queue muted for the goal */
+    VOICE_PRIORITY_ANY_TIME = -1, /* always passes VoiceQueue_CanPush */
+    VOICE_PRIORITY_INTRO = 0, /* the course introduction and the opening call; passes too */
+    VOICE_PRIORITY_FIRST_LAP = 1,
+    VOICE_PRIORITY_RANKS = 4, /* the order and the gaps */
+    VOICE_PRIORITY_ITEM_ATTACK = 7, /* VOICECALL_ITEM_ATTACK */
+    VOICE_PRIORITY_COUNTDOWN = 8, /* the time bomb */
+    VOICE_PRIORITY_RARE_HIT = 9, /* a cabinet player hit by a time bomb, ITEM_HANDLE_KIN or ITEM_MEMAI_KIN */
+    VOICE_PRIORITY_ITEM_USE = 11, /* VOICECALL_ITEM_USE */
+    VOICE_PRIORITY_HIT_RESPONSE = 13, /* a cabinet player hit: the item's response clip */
+    VOICE_PRIORITY_HIT = 14, /* VOICECALL_HIT */
+    VOICE_PRIORITY_CHILD_HIT = 15, /* VOICECALL_CHILD_HIT */
+    VOICE_PRIORITY_BLOCKED = 16,
+    VOICE_PRIORITY_RIVALS = 17, /* the karts running close to the player */
+    VOICE_PRIORITY_COURSE_POINT = 18, /* the leader near the goal, the points of a cup's long round */
+    VOICE_PRIORITY_COURSE_POINT_NAME = 19, /* the name before the latter */
+    VOICE_PRIORITY_OVERTAKEN = 20,
+    VOICE_PRIORITY_CPU_STAR = 21, /* to 28: karts using certain items */
+    VOICE_PRIORITY_CPU_SWING = 22,
+    VOICE_PRIORITY_BERO = 23,
+    VOICE_PRIORITY_CPU_FIRE = 24,
+    VOICE_PRIORITY_CPU_PUNCH = 25,
+    VOICE_PRIORITY_CPU_HEAVY = 26,
+    VOICE_PRIORITY_GIANT = 27,
+    VOICE_PRIORITY_INVISIBLE = 28,
+    VOICE_PRIORITY_MANY_HITS = 29,
+    VOICE_PRIORITY_DRIFT_COINS = 30, /* a long drift, five coins in a row */
+    VOICE_PRIORITY_FILLER = 31 /* after 12 s without a line */
 };
 
 /* Race announcer voice ids: the index into g_voiceClipTable

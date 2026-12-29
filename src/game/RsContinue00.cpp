@@ -21,7 +21,6 @@ extern "C" {
 #include "game/SpritePairOwner.h"
 }
 #include "game/FlowScene.h"
-#include "game/singleton.h"
 #include "game/types/clSceneInterface.h"
 #include "game/RankLog.h"
 #include "game/clGame.h"
@@ -64,14 +63,14 @@ void CoinCounter::Show() {
     param.text[1] = "コインを入れてください";
     param.text[2] = "";
     param.align = 0;
-    param.iconMode = 0;
+    param.iconMode = FLOWPANEL_ICON_SIDES;
     window->Open(&param);
 }
 
 void CoinCounter::Update() {
     char buf[0x80];
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
-    window->Update(teSingleton<clMenuInput>::GetInstance()->held == 1);
+    window->Update(teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE);
     if (done != 1) {
         int idx = g_backupData.options.coin ? 1 : 0;
         if (isEnglishVersion() == 0) {
@@ -161,7 +160,7 @@ void clRsContinueTask::Select() {
         started = 1;
         state = STATE_CANCEL;
     }
-    if (in->held == 1) {
+    if (in->held == MENUCMD_DECIDE) {
         if (cursor == 0) {
             if (ready) {
                 if (CreditMgr_TryConfirmPlay(1)) {
@@ -272,7 +271,7 @@ void clRsContinueTask::Confirm() {
 /* The continue screen's states; the start button lamp flickers while held. */
 void clRsContinueTask::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    if (in->held == 1) {
+    if (in->held == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
         ButtonLamp_SetMode(LAMP_ON);

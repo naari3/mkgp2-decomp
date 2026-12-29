@@ -1,7 +1,6 @@
 /* clCoinDisp: the coin count HUD (two digits, sliding in from the right
  * during the start countdown). */
 #include "game/FlowScene.h"
-#include "game/types/clYTaskInterface.h"
 #include "game/GameIds.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/CountPos.h"

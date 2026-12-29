@@ -11,7 +11,6 @@
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/StrPcb.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
@@ -60,7 +59,6 @@
 #include "game/KartItem.h"
 #include "game/types/KPPlayerKart.h"
 #include "game/CoinMilage.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/types/clMenuInput.h"
 #include "game/RaceClock.h"
 #include "game/ZoneList.h"
@@ -71,10 +69,7 @@
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-#include "game/StrPcbDevice.h"
-#include "game/clTestMode.h"
 #include "game/ServiceButtonPrivate.h"
-#include "game/CoinInputConst.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
@@ -86,7 +81,6 @@
 #include "game/types/CoinInput.h"
 #include "game/HomingMarker.h"
 #include "game/MtxTranslationInline.h"
-#include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 #include "game/types/CourseEnvironment.h"
 #include "game/InputCmd.h"
@@ -196,6 +190,14 @@ struct KoopaFireball {
     void Update();
 };
 
+/* How Bowser breathes fire (BossKoopa::attack). */
+enum KoopaAttack {
+    KOOPA_ATTACK_NORMAL,
+    KOOPA_ATTACK_QUICK,  /* 1.2 times as fast */
+    KOOPA_ATTACK_SLOW,   /* the breath itself at 3/4 speed */
+    KOOPA_ATTACK_REVENGE /* after being hit: back and forth once more */
+};
+
 struct BossKoopa {
     /* state / reqState: the animation playing, an index into anims (the
      * _tamb, _frame, _damage_l and _damage_r models); STOPPED once the
@@ -225,9 +227,9 @@ struct BossKoopa {
  * effect, model, flight state and the zone it must stay in. */
 struct BlackShell {
     /* state: what the shell is doing. It drops in from above, lands by the
-     * kart, is picked up (fading in while the player's kart holds it), rolls when
-     * thrown, and fades out after a hit or off the ground; a fireball hit
-     * while held drops it. */
+     * kart, is picked up (fading in while the player's kart holds it), rolls
+     * when thrown, and fades out after a hit or off the ground; a fireball
+     * hit while held drops it. */
     enum State {
         SHELL_NONE, SHELL_DROPPING, SHELL_LANDED, SHELL_HELD,
         SHELL_ROLLING, SHELL_FADING, SHELL_DROPPED
@@ -342,7 +344,6 @@ inline void ShotVec::Zero() {
 
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
-#include "game/types/clJobRunner.h"
 struct InputCmd; struct KartVisual;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
@@ -724,6 +725,10 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     skycloudAngle = 0.0f;
 }
 
+/* Bowser's four animations (idle, fire, recoil left and right; the
+ * mechanical Bowser when the player is Bowser), the fire breath on the
+ * fire animation's flame joint, and random table positions from the clock
+ * for the wait and the attack choice. */
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
 
     for (int k = 0; k < 4; k++) {
@@ -735,7 +740,7 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
     justChanged = 1;
     timer = 0.0f;
     wait = 60;
-    attack = 0;
+    attack = KOOPA_ATTACK_NORMAL;
     fireball = 0;
     waitRndIdx = OSTicksToSeconds(OSGetTick()) % 64;
     attackRndIdx = OSTicksToSeconds(OSGetTick()) % 48;
@@ -763,6 +768,9 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
     StartAnim(anims[3]);
 }
 
+/* Loads the ending scene, Bowser (the mecha one when the player is
+ * Bowser), the koopadead effect and the camera, and finds the lava, sky dome,
+ * cloud and lava-flow joints it animates. */
 inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
 
     body = 0;
@@ -897,6 +905,9 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
+/* The black shell: held in the hand it fades in over 60 frames, dropping
+ * it sinks 0.2 a frame, rolling it runs UpdateRolling, and after a hit or
+ * when knocked out of the hand it fades over 30 frames and is gone. */
 inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
     if (state == BlackShell::SHELL_NONE) {
         return;
@@ -940,6 +951,11 @@ inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
     effect->Update();
 }
 
+/* The fire breath: while live, one of the 64 flames starts each frame at
+ * the mouth joint, aimed by `angle`, at a random size, growth and alpha
+ * (half alpha during the cooldown, which starts once the breath's
+ * direction holds still). Every flame drifts along its velocity, rising
+ * a little more each frame, grows, and dies after 64 frames. */
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     float(*mtx)[4];
     float m[3][4];
@@ -1010,6 +1026,12 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     }
 }
 
+/* Bowser's animation and attacks. Idle, he waits a random time once the
+ * race is on, then breathes fire: the normal attack (half the time), a
+ * quicker one or a slower one. Hit on either side, he recoils for 69 frames
+ * and answers with the revenge attack, whose animation runs back and
+ * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
+ * to 150 of an attack. KOOPA_STOPPED freezes him. */
 inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     float r;
     float t;
@@ -1044,30 +1066,30 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 reqState = BossKoopa::KOOPA_FLAME;
                 r = NextRand48(attackRndIdx);
                 if (r < 0.5f) {
-                    attack = 0;
+                    attack = KOOPA_ATTACK_NORMAL;
                 } else if (r < 0.75f) {
-                    attack = 1;
+                    attack = KOOPA_ATTACK_QUICK;
                 } else {
-                    attack = 2;
+                    attack = KOOPA_ATTACK_SLOW;
                 }
             }
         }
         break;
     case BossKoopa::KOOPA_FLAME:
         switch (attack) {
-        case 0:
+        case KOOPA_ATTACK_NORMAL:
             frame = timer;
             if (timer > 198.0f) {
                 reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
-        case 1:
+        case KOOPA_ATTACK_QUICK:
             frame = 1.2f * timer;
             if (timer > 165.0f) {
                 reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
-        case 2:
+        case KOOPA_ATTACK_SLOW:
             t = timer;
             if (t < 60.0f) {
                 frame = t;
@@ -1078,7 +1100,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
-        case 3:
+        case KOOPA_ATTACK_REVENGE:
             t = timer;
             if (t <= 150.0f) {
                 frame = t;
@@ -1098,7 +1120,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         frame = timer;
         if (timer >= 69.0f) {
             reqState = BossKoopa::KOOPA_FLAME;
-            attack = 3;
+            attack = KOOPA_ATTACK_REVENGE;
         }
         break;
     }
@@ -1118,6 +1140,10 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     fireball->Update();
 }
 
+/* The defeat demo after a win, 270 frames: Bowser's defeat sound at 180
+ * (not when the player is Bowser), the scene, body, hand and effect
+ * animations at the frame, the lava scrolling and the sky turning as in
+ * the race, and the flash from frame 192 to 230. */
 inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     float s;
 
@@ -1130,7 +1156,7 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
         }
     }
     if (frame == 180.0f && g_characterId != CHARA_BOWSER) {
-        SoundMgr_Play(0x13B);
+        SoundMgr_Play(SE_KP_DEFEAT);
     }
     scene->CoinScene3D_SetAnimFrame(frame);
     scene->CoinScene3D_UpdateAnim();
@@ -1143,11 +1169,11 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     JObjTree_TranslateTObjs(spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(spinB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(spinC, 0.0f, -0.002f);
-    wheelAngleA += 0.00087266444f;
+    wheelAngleA += DEG_TO_RAD(1.0f) / 20.0f;
     if (wheelAngleA >= DEG_TO_RAD(360.0f)) {
         wheelAngleA -= DEG_TO_RAD(360.0f);
     }
-    wheelAngleB += 0.0005817763f;
+    wheelAngleB += DEG_TO_RAD(1.0f) / 30.0f;
     if (wheelAngleB >= DEG_TO_RAD(360.0f)) {
         wheelAngleB -= DEG_TO_RAD(360.0f);
     }
@@ -1170,6 +1196,19 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     }
 }
 
+/* One frame of the Bowser challenge. Before the start the fog sound plays.
+ * The kart stays in front of Bowser in one of five lanes: left and right on
+ * the menu input hop it to the next lane, and an input pattern the command
+ * detector (cmd) picks up makes it jump. A black shell drops in by the kart,
+ * is picked up, and the item button throws it at the lane's target; a shell
+ * that reaches one of the four castle pieces knocks it off, with Bowser
+ * recoiling to that side and a burst of particles. Bowser's fireball takes
+ * a held shell away (when the course says so) and puts the kart under the
+ * fireball hit (ITEM_FIRE_BALL_M) for 60 frames. The lava scrolls and the
+ * sky turns. Knocking off all four pieces or running out of time ends it:
+ * coins by the pieces knocked off, the result overlay, and the defeat demo
+ * after a win. Returns TransitionToResult() once the overlay is done, else
+ * FLOWJUMP_STAY. */
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     ItemEffectBus *bus;
     BlackShell *ss;
@@ -1295,7 +1334,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (hit == 1 || hit == 2) {
                         koopa->reqState = BossKoopa::KOOPA_DAMAGE_R;
                     }
-                    audio->PlayVoice(0xB);
+                    audio->PlayVoice(CHARAVOICE_HIT_RIVAL);
                     playerKart->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
@@ -1394,9 +1433,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (ss->IsFlying()) {
                 ss->EndFlight();
             }
-            driver->itemBus->ApplyItemEventSet(0x5F, 1);
-            visual->SetSecondaryItemVisual(0x5F, 1);
-            audio->PlayVoice(0xC);
+            driver->itemBus->ApplyItemEventSet(ITEM_FIRE_BALL_M, 1);
+            visual->SetSecondaryItemVisual(ITEM_FIRE_BALL_M, 1);
+            audio->PlayVoice(CHARAVOICE_TROUBLE);
             playerKart->AnimFireballHit();
             this->hitT = 0.0f;
         }
@@ -1405,8 +1444,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             hitT += 1.0f;
             this->hitT = hitT;
             if (hitT > 60.0f) {
-                driver->itemBus->ApplyItemEventClear(0x5F);
-                visual->ClearItemVisual(0x5F);
+                driver->itemBus->ApplyItemEventClear(ITEM_FIRE_BALL_M);
+                visual->ClearItemVisual(ITEM_FIRE_BALL_M);
                 this->hitT = -1.0f;
             }
         }
@@ -1451,11 +1490,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     JObjTree_TranslateTObjs(lavaJointA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
-    skydomeAngle += 0.00087266444f;
+    skydomeAngle += DEG_TO_RAD(1.0f) / 20.0f;
     if (skydomeAngle >= DEG_TO_RAD(360.0f)) {
         skydomeAngle -= DEG_TO_RAD(360.0f);
     }
-    skycloudAngle += 0.0005817763f;
+    skycloudAngle += DEG_TO_RAD(1.0f) / 30.0f;
     if (skycloudAngle >= DEG_TO_RAD(360.0f)) {
         skycloudAngle -= DEG_TO_RAD(360.0f);
     }
@@ -1551,6 +1590,8 @@ static inline void FlushWithEffects() {
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
 }
 
+/* The race, the defeat demo after a win, or the course with the kart
+ * after a loss, then the HUD and the fade. */
 void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     DefeatDemo *demo;
 
@@ -1593,6 +1634,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
 
+/* The race scene: course, kart, Lakitu, castle pieces, particles, the
+ * black shell, items, Bowser and the effects, then the iris and shake. */
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();

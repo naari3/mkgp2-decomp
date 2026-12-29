@@ -36,6 +36,7 @@ extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [c
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 
+/* printf-style text at (x, y) in font `mode`, white. */
 extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...)
 {
     va_list args;
@@ -62,6 +63,8 @@ extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, uns
     TexMgr_DrawText_Format_Variant4(0, 452.0f, 76.0f, "%02x", s3);
 }
 
+/* The printer's state as a PRINTERSTAT code, first match wins: OK, link
+ * (retries used up), write error, card jam, printer error, else system. */
 extern "C" int Sci2Card_ClassifyStatusToCode(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
@@ -92,6 +95,7 @@ extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
     }
 }
 
+/* The same as TexMgr_DrawText_Format_Variant4, a second copy. */
 extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...)
 {
     va_list args;

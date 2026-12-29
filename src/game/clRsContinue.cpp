@@ -15,7 +15,6 @@
 #include "game/clCSSceneChangeSingle.h"
 #include "game/clCSSceneNextRaceGP.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/clMnPopup.h"
 #include "game/GameIds.h"
 extern "C" {
 struct clSceneInterface;
@@ -242,7 +241,7 @@ void clRsContinueBT::Start(int route) {
             child = clCSSceneChangeSingle_Create();
             break;
         case ROUTE_CARD:
-            SetLocalPcbRole(0);
+            SetLocalPcbRole(PCBROLE_NONE);
             SetSyncTarget(SYNC_TO_CARD);
             child = clRsCard_Create();
             break;

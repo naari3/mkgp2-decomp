@@ -1,9 +1,7 @@
 #ifndef CONTINUE_SCENE_PRIVATE_H
 #define CONTINUE_SCENE_PRIVATE_H
 
-#include "game/Debug.h"
 #include "game/clFlow.h"
-#include "game/UISeHelpers.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/PlayerDataCard.h"
 #include "game/types/clRankLog.h"
@@ -16,13 +14,7 @@
 #include "game/types/SpritePairOwner.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clTimerDisp.h"
-#include "game/clFlowItem.h"
-#include "game/clGame.h"
-#include "game/types/teSingleton.h"
-#include "game/types/BackupData.h"
-#include "game/CreditMgr.h"
 #include "game/singleton/TimerDisp.h"
-#include "game/CreditIds.h"
 #include "game/CreditReady.h"
 #include "game/types/CoinCounter.h"
 

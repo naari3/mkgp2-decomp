@@ -36,7 +36,6 @@
 #include "game/LUT_Trig.h"
 #include "game/types/mtx_fns.h"
 #include "game/JObjInline.h"
-#include "game/types/FxData.h"
 #include "game/CSParts.h"
 #include "game/types/clCSPartsPlatform.h"
 

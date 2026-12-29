@@ -227,7 +227,7 @@ inline bool nsCarBodyDamage::clDamage::Tick() {
     if (timer <= 0) {
         return false;
     }
-    angle += 0.2513274f;
+    angle += MTXDegToRad(14.4f);
     count++;
     if (count > 25) {
         count = 0;
@@ -353,7 +353,7 @@ static void Project(Vec3c &n, const Vec3c &v) {
 
 /* One frame's turn of the wobble: 0.2513 rad (14.4 degrees) about axis. */
 static void SetWobbleTurn(Quatc &q, const Vec &axis) {
-    q.SetAxisAngle(axis, 0.2513274f);
+    q.SetAxisAngle(axis, MTXDegToRad(14.4f));
 }
 
 /* Starts a hit's body wobble from pose: the velocity flattened onto the
@@ -498,7 +498,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
         spin.Set(start.m[0][0], start.m[0][1], start.m[0][2]);
     }
     Quatc q;
-    q.SetAxisAngle(spin, 0.17951958f);
+    q.SetAxisAngle(spin, MTXDegToRad(360.0f) / 35.0f);
     rot.SetRotation(q);
 }
 

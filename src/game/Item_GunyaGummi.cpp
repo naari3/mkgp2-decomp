@@ -1,5 +1,6 @@
 /* 0x80116120..0x801172D8: the gummy (ITEM_GUNYA_GUMMI,
  * it_w_05_gunya_gumi.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -254,7 +255,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
-        Item_BounceOffWall(0.05f, 2.0f, self, wallResult, 0xcb, 2);
+        Item_BounceOffWall(0.05f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_SetStep(self, GUNYA_BOUNCE);
@@ -326,7 +327,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (self->CheckWallCollision(&n, 0)) {
-        Item_BounceOffWall(0.05f, 2.0f, self, n, 0xCB, 2);
+        Item_BounceOffWall(0.05f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
     }
     if (ItemObject_GetGroundTypeAt(self->position, &y, 0)) {
@@ -366,12 +367,12 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
                     Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                    e->work.flags[0] = 1;
-                    e->work.flags[1] = 3;
+                    e->work.smoke.grows = 1;
+                    e->work.smoke.size = SMOKE_LARGE;
                     e->work.driver = sub->target;
-                    e->work.flags[2] = 0;
+                    e->work.smoke.kind = SMOKE_WHITE;
                     Vec3_Set(&e->work.offset, 1.0f, 0.0f, 0.5f);
-                    e->work.flags[3] = 1;
+                    e->work.smoke.shade = SMOKE_FULL;
                 }
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);

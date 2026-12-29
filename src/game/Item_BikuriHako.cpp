@@ -6,7 +6,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -129,7 +128,7 @@ static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
 }
 
 /* Hits the kart, bursts (text and burst, or just debris for a kart with
- * effects off) with sound 0xCE, and ends. */
+ * effects off) with SE_BIKURI_HAKO_OPEN, and ends. */
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;

@@ -113,7 +113,7 @@ void clMnCardT0::Start() {
     }
     {
         clMnTaskManager *const tasks = seq.get();
-        tasks->Add(clMnPedalSprTask_Create(0, 0, TASK_PEDAL), 0x32);
+        tasks->Add(clMnPedalSprTask_Create(PEDALS_OK, 0, TASK_PEDAL), 0x32);
     }
     {
         clMnTaskManager *const tasks = seq.get();

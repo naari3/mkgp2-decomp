@@ -1,7 +1,6 @@
 /* clFlowTitle (0x801B76C8..0x801B7B04): the title step of the flow, which
  * runs the attract loop (clAttract) until a player joins. */
 #include "game/InputButtons.h"
-#include "game/types/clFlowProcess.h"
 #include "game/MenuInputReset.h"
 #include "game/types/clInputInterface.h"
 struct InputManager;
@@ -9,7 +8,6 @@ struct InputManager;
 #include "game/PCBCheck.h"
 #include "game/GameIds.h"
 #include "game/StrPcbDevice.h"
-#include "game/singleton.h"
 
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
@@ -35,7 +33,7 @@ clFlowTitle::clFlowTitle() {
     child = clAttract_Create();
     next = -1;
     timer = 0xF;
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     PlayerData_ResetForFlow();
     SetCardUse(0);
@@ -104,7 +102,7 @@ int clFlowTitle::PollEntry() {
             next = FLOW_CARD;
         } else {
             SetSyncTarget(FLOW_ENTRY);
-            SetLocalPcbRole(1);
+            SetLocalPcbRole(PCBROLE_ENTRY);
             next = FLOW_ENTRY;
         }
     } else if (timer == 0) {

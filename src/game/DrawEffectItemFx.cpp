@@ -10,7 +10,6 @@
 #include "game/DrawEffectSlotInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/types/PeriodTable.h"
 
 #include "game/DrawEffectPool.h"
@@ -497,7 +496,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                      Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->work.origin, &self->work.origin);
@@ -517,7 +516,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.timers[0] = 90;
             self->work.flags[2] = 1;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         switch (self->finished) {
@@ -551,9 +550,9 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         self->work.orb.alpha -= 0.05f;
@@ -568,7 +567,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     case 3:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             self->work.orbAbsorb.t = 0.0f;
             self->work.orbAbsorb.startScale = self->scale;
@@ -577,7 +576,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                 self->work.flags[1] = 0;
             }
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         self->work.orbAbsorb.t += 0.04f;
@@ -601,11 +600,11 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     case 4:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
             self->work.timers[0] = 30;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
@@ -656,7 +655,7 @@ void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
  * kart's motion, and shrinks away once its 10-frame hold runs out. */
 void Effect_RallyXSmoke_Update(DrawEffect *self) {
     float inv[4][4];
-    /* Local aggregate initializers supply the copied direction and joint tables. */
+    /* The direction and joint tables are initialised local arrays. */
     Vec dirs[4] = {
         { 0.126f, 0.20099998f, 0.0f },
         { -0.182f, 0.20099998f, 0.0f },
@@ -950,11 +949,11 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
                     Vec3_Add_DestFirst(&piece->pos, &self->pos, &offset);
                     Vec3_Scale(self->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
                     if (!self->work.flags[0]) {
-                        piece->work.flags[1] = 4;
+                        piece->work.smoke.size = SMOKE_HUGE;
                     } else {
-                        piece->work.flags[1] = 2;
+                        piece->work.smoke.size = SMOKE_NORMAL;
                     }
-                    piece->work.flags[3] = 1;
+                    piece->work.smoke.shade = SMOKE_FULL;
                     Vec3_Set(&piece->work.offset, 0.1f, 0.1f, 0.1f);
                 }
                 angle = Angle_Wrap(DEG_TO_RAD(60.0f) + angle);
@@ -1298,7 +1297,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
 }
 
 /* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of
- * joint 15; it stretches upwards and fades. */
+ * KARTJOINT_HEAD; it stretches upwards and fades. */
 void Effect_BombRing_Update(DrawEffect *self) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());

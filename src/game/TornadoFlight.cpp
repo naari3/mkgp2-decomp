@@ -93,7 +93,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
                                                                               1);
                     break;
                 case 1:
-                    /* the target really addresses slot 0 here and slot 1 in case 2 */
+                    /* slot 0 here and slot 1 in case 2, as in the target */
                     sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
                                                                               1);
                     sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
@@ -203,7 +203,7 @@ void Item_Tornado_Flight(ItemObject *self) {
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO);
                 if (i == 0) {
-                    sub->tornado.children[i]->sprite.SetTranslateDxDy(0.08888889f, 0.0f);
+                    sub->tornado.children[i]->sprite.SetTranslateDxDy(8.0f / 90.0f, 0.0f);
                 }
                 if (i == 0) {
                     sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_tornado_joint", JOBJ_HIDDEN,
@@ -256,7 +256,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (sub->common.rollSeCh < 0) {
         sub->common.rollSeCh = SoundMgr_FindFreeSEChannel(SE_TORNADO);
         if (sub->common.rollSeCh >= 0) {
@@ -377,8 +377,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_TETHER);
+            Item_HitOffAndReact(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
@@ -391,13 +390,12 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            Item_HitOffAndReact(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision(0, 0) != 0) {
             Item_HitOff(self);
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
@@ -406,7 +404,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
                 self->position.y = groundY;
                 self->velocity.y = 0.0f;
                 if (work->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     DrawEffect_ItemHitFx_Spawn(self->position, self);
                     work->timers[1] = 3;
                 }
@@ -416,13 +414,12 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             }
         } else {
             Item_HitOff(self);
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (work->timers[0] == 0) {
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_TIMEOUT);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }

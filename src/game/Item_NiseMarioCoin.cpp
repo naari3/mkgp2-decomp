@@ -4,7 +4,6 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/ItemTimer.h"

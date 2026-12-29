@@ -2,13 +2,9 @@
 #define GAME_DLISTUTIL_EXTRACT_PRIVATE_H
 
 #include "game/types/gx_data.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/VtxAttrEntry.h"
-#include "game/types/DListPObj.h"
 #include "game/types/DListQuad.h"
 #include "game/types/DListQuadInfo.h"
 #include "game/DListBoundsPrivate.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 
 #include <sysdolphin/baselib/jobj.h>

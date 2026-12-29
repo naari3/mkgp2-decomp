@@ -9,7 +9,6 @@
 
 #include "game/CourseTables.h"
 #include "game/GameIds.h"
-#include "game/autodata.h"
 
 #include "game/types/stCSItemData.h"
 #include "game/types/ItemClassColor.h"
@@ -687,7 +686,7 @@ ItemClassColor *ItemClass_GetColor(int id) {
 }
 
 stCSItemData *Item_GetDisplayXform(int item) {
-    if (item > 0 && item < 0x115) {
+    if (item > 0 && item < ITEM_COUNT) {
         return (stCSItemData *)&CSData_ItemData[item];
     }
     return (stCSItemData *)g_itemDisplayXformDefault;

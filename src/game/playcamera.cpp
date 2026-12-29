@@ -19,7 +19,6 @@
 #include "game/MathInline.h"
 #include "game/clGame.h"
 #include "game/StrPcbDevice.h"
-#include "game/singleton.h"
 #include "game/TransitionEffect.h"
 #include "game/types/operator_new.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"

@@ -2,7 +2,6 @@
 
 #include "musyx/assert.h"
 #include "musyx/hardware.h"
-#include "musyx/snd.h"
 #include "musyx/stream.h"
 #include "musyx/synth.h"
 #include "musyx/synthdata.h"

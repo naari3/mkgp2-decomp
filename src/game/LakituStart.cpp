@@ -8,7 +8,6 @@
 #include "game/types/clCamera.h"
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
-#include "game/types/bitfields.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 #include "game/types/LakituStart.h"

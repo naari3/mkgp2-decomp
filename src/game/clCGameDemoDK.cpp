@@ -66,8 +66,8 @@ clCGameDemoDK::~clCGameDemoDK() {
 
 /* One frame: plays scene, camera and shells at the frame, drives the kart
  * along the scene's player joint (steering from its turn), uses the hammer
- * at frame 100, flashes the shell hits; 0xF at the end or on
- * INPUT_CANCEL, else -2. */
+ * at frame 100, flashes the shell hits; SCENE_CHALLENGE at the
+ * end or on INPUT_CANCEL, else FLOWJUMP_STAY. */
 int clCGameDemoDK::Update() {
     if (first) {
         first = 0;
@@ -103,7 +103,7 @@ int clCGameDemoDK::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
-    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
     visual->Tick(GetDisplayBufferIndex());
     Vec t;
     Vec eye;
@@ -123,7 +123,7 @@ int clCGameDemoDK::Update() {
     }
     if (100.0f == time) {
         driver->UseItem(0, 0);
-        driver->itemResult = -1;
+        driver->usesLeft = -1;
     }
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);

@@ -2,7 +2,6 @@
 #define GAME_TYPES_CLITEMBOX_H
 
 #include "game/types/DebrisBurst.h"
-#include "game/types/Vec.h"
 #include "game/types/pmf.h"
 #include "game/types/Vec3c.h"
 

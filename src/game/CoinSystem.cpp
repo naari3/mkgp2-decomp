@@ -26,13 +26,11 @@
 #include "game/types/GXChannel.h"
 #include "game/JObjNav.h"
 #include "game/types/Matrix44.h"
-#include "game/types/math_fns.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/RoundResult.h"
 #include "game/clGame.h"
 #include "game/types/operator_new.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 

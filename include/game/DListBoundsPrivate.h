@@ -2,17 +2,11 @@
 #define GAME_DLIST_BOUNDS_PRIVATE_H
 
 #include "game/Debug.h"
-#include "sysdolphin/baselib/debug.h"
-#include "game/types/gx_data.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "sysdolphin/baselib/dobj.h"
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"
-#include "game/types/mtx_fns.h"
-#include "game/JObjInline.h"
 
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The

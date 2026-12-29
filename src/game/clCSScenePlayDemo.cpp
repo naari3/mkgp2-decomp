@@ -19,7 +19,6 @@
 #include "game/types/clScreenEffect.h"
 
 #include "game/speed_curves.h"
-#include "game/types/shared_data.h"
 #include "game/types/clCSPartsPlayDemo.h"
 #include "game/types/DemoRaceLimits.h"
 #include "game/SceneDrawInline.h"
@@ -147,7 +146,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_longRoundFlag = demoEntries[index].round;
     SetReverseRoundFlag(demoEntries[index].reverse);
     g_courseVariantIdx = demoEntries[index].variant;
-    g_roundIndex = 0;
+    g_roundIndex = ROUND_INDEX_FIRST;
     g_roundItemChoices[0] = 0x3d;
     g_roundItemChoices[1] = 0x2b;
     g_roundItemChoices[2] = 0x32;
@@ -187,7 +186,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_characterId = (CharacterId)demoEntries[index].character;
     HSD_FObjForceLinearInterp(1);
     g_itemChoiceMode = 1;
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
     RankSlot_ResetAll();
@@ -212,7 +211,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_raceCamera = shadow;
     GetRaceContextPtr()->ClearSlots();
     ProcessSystemTick(0);
-    if (g_cupId == CUP_RB && g_roundIndex == 0) clItemBoxManager_GetOrCreate(0);
+    if (g_cupId == CUP_RB && g_roundIndex == ROUND_INDEX_FIRST) clItemBoxManager_GetOrCreate(0);
     else clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     ProcessSystemTick(0);
     CoinSystem_Init(0, 2);

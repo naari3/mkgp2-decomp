@@ -5,7 +5,6 @@
  */
 
 #include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
 #include "game/ItemDisplay.h"
 #include "game/types/Sprite.h"
 #include "game/types/operator_new.h"

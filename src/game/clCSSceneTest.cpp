@@ -209,9 +209,9 @@ public:
     clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
         quit = 0; layer = 0; item = 1; model = 0;
-        table = new stCSItemData[277];
+        table = new stCSItemData[ITEM_COUNT];
         cursor = 0; editRepeat = 0;
-        for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
+        for (int i = 0; i < ITEM_COUNT; i++) table[i] = *Item_GetDisplayXform(i);
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsGetItemTest() {
@@ -220,7 +220,7 @@ public:
             delete model;
         }
         DebugPrintf("static const stCSItemData CSData_ItemData[ SI_END ] = {\n");
-        for (int i = 0; i < 0x115; i++) {
+        for (int i = 0; i < ITEM_COUNT; i++) {
             stCSItemData *e = &table[i];
             DebugPrintf("  ITEM_DATA( %ff,%ff,%ff, %ff,%ff,%ff, %ff ),\n", e->pos.x, e->pos.y, e->pos.z, e->rot.x, e->rot.y, e->rot.z, e->scale);
         }
@@ -256,8 +256,8 @@ public:
             GXDrawDone();
             PreviewModel_ClearLists();
             if (model) { delete model; model = 0; }
-            if (next >= 0x115) item = 1;
-            else if (next <= 0) item = 0x114;
+            if (next >= ITEM_COUNT) item = 1;
+            else if (next <= 0) item = ITEM_COUNT - 1;
             else item = next;
         }
         stCSItemData *p = &table[item];

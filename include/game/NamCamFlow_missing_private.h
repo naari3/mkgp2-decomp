@@ -2,9 +2,6 @@
 #define GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 
 #include "game/types/Vec2.h"
-#include "game/PCBCheck.h"
-#include "game/clGame.h"
-#include "game/NamCam.h"
 #include "game/clTPLLoad.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/BackupData.h"

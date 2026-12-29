@@ -16,7 +16,6 @@
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
 #include "game/StrPcbDevice.h"
-#include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 #include "game/Sci2CardRW.h"
 #include "game/clGame.h"
@@ -1578,7 +1577,7 @@ void ClSound_UpdateVoices(void) {
             if (voice->handle == -1) {
                 if (voice->id != 1 && voice->id != 2) {
                     if (voice->category == 0 || voice->category == 1) {
-                        float gain = 0.0078125f;
+                        float gain = 1.0f / 128.0f;
                         voice->handle = sndFXStartEx(
                             g_soundDefs[id].effect,
                             (int)((float)g_soundDefs[id].volume * ((float)g_backupData.sound.seGain * gain)), 255,
@@ -1627,7 +1626,7 @@ void ClSound_UpdateVoices(void) {
                     volume = (unsigned char)Clamp<int>(scaled, 0, 127);
                 }
                 if (voice->id != 1 && voice->id != 2 && (voice->category == 0 || voice->category == 1)) {
-                    float gain = 0.0078125f;
+                    float gain = 1.0f / 128.0f;
                     float level = (float)(unsigned char)volume;
                     float setting = (float)g_backupData.sound.seGain;
                     float product = level * setting;

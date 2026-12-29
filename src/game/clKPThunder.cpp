@@ -4,7 +4,6 @@
  * frames, with a random pause between new ones; Draw shows two of the four
  * bolt joints at a visible strike. Deferred emission puts Draw, Update,
  * destructor and constructor in target order. */
-#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPThunder.h"
 #include "game/Debug.h"

@@ -223,7 +223,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             sub->StopBarrelRollSE();
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -233,10 +233,10 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->bounces--;
             }
             if (sub->bounces != 0) {
-                Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);
+                Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, HITFX_LARGE);
             } else {
                 Item_HitOff(self);
-                Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 sub->StopBarrelRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;
@@ -245,7 +245,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     sub->timers[1] = 3;
                 }
                 if (sub->directHit != 0) {
@@ -331,7 +331,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
     if (self->CheckWallCollision(&normal, 0)) {
-        Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
+        Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) && landed != 0) {
         self->velocity.y *= -0.2f;

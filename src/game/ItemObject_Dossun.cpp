@@ -5,7 +5,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/DossunWork.h"
@@ -180,7 +179,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         if (self->CheckWallCollision(&n, 0)) {
-            Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAA, 3);
+            Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_LARGE);
         }
         Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(p, &gy, 0)) {
@@ -229,7 +228,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
                     SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
-                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
                         DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);

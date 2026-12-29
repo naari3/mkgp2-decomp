@@ -3,7 +3,6 @@
  * these objects declare them `extern`. Edit freely: give `unk` objects their real
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
-#include "game/autodata.h"
 #include "game/DegToRad.h"
 
 

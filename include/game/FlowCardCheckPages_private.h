@@ -3,7 +3,6 @@
 
 #include "game/clGame.h"
 #include "game/clFlow.h"
-#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
@@ -27,10 +26,7 @@
 #include "game/SpriteGroupCreate.h"
 #include "game/BootDispatcher.h"
 #include "game/FlowCardCheckInterface.h"
-#include "game/types/clFlowProcess.h"
 #include "game/types/clFlowCardCheck.h"
-#include "game/types/teSingleton.h"
-#include "game/singleton.h"
 
 /* FlowCardCheck.cpp's declarations: the card check pages and what they call
  * (once shared by the scene-update and page units, now one file). */

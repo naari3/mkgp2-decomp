@@ -103,11 +103,10 @@ enum PieThrownSubStep {
     PIE_SLIDE = 4 /* slides on until it stops (ITEM_REACT_LANDED) */
 };
 
-/* Held at the hand until used (with variant set it starts thrown); thrown,
- * it homes in on karts for 30 frames and falls. On the ground it turns face
- * down and slides to a stop. It splashes (sound 0x84) on a kart, a block,
- * an item hit or a wall, and reacts to each; a reflector shield turns it
- * aside. */
+/* Held at the hand until used (with variant set it starts thrown); thrown, it
+ * homes in on karts for 30 frames and falls. On the ground it turns face down
+ * and slides to a stop. It splashes (SE_PIE_HIT) on a kart, a block, an item
+ * hit or a wall, and reacts to each; a reflector shield turns it aside. */
 extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
@@ -236,7 +235,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                         InitializeParticle(effect, item, context, 0, 0.0f);
                     }
                 }
-                Vec3_Add_DestFirst(&item->velocity,&item->velocity,&item->hitImpulse);
+                Item_ApplyHitImpulse(item);
                 Item_PopUp(item, 0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
@@ -246,7 +245,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             return;
         }
         if(item->CheckWallCollision(&wall,0)) {
-            Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
+            Item_Stop(item);
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
                 context->u14.groundY=Vec3_ToYaw(&wall);
@@ -315,7 +314,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude(&item->velocity)<0.3f) {
                     Item_HitOff(item);
-                    Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
+                    Item_Stop(item);
                     PieItem_React(item, ITEM_REACT_LANDED);
                     return;
                 }
@@ -397,9 +396,9 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
 }
 
 /* ITEM_REACT_HIT_KART: the pie sits in the face of the kart it hit (its
- * joint 15), backed up along its path to where it met the kart, turned to
- * face the head, and fades after 30 frames. Keep the selected radius in the
- * scale expression so it remains a temporary across the magnitude call. */
+ * KARTJOINT_HEAD), backed up along its path to where it met the kart, turned
+ * to face the head, and fades after 30 frames. The chosen radius stays in
+ * the scale expression, so it is a temporary across the magnitude call. */
 void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
 {
     Matrix44 world;
@@ -489,7 +488,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
 {
     Vec velocity;
-    effect->variant=1;
+    effect->variant=HITSPLASH_PIE;
     Vec3_Copy(&effect->pos,&item->position);
     Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {

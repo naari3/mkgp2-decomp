@@ -42,7 +42,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/types/size_t.h"
-#include "game/types/CameraView.h"
 #include "game/types/ItemClassRow.h"
 #include "game/Item.h"
 #include "game/ItemClassTable.h"
@@ -136,7 +135,8 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Vec avoidProbe;
             Vec avoidHit;
             Vec avoidNormal;
-            /* How far ahead each probe reaches, and to which side (in units of 45 degrees). */
+            /* How far ahead each probe reaches, and to which side (in units
+             * of 45 degrees). */
             Float3 probeDistances = { { 15.0f, 15.0f, 50.0f } };
             Float3 turnFactors = { { 0.0f, 1.0f, -1.0f } };
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,
@@ -519,7 +519,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         scale = 10.0f * charaScale;
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, KARTJOINT_TERESA));
+        KartDriver_GetJoint13_WorldPos(&kartCenter, target);
         Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
         dist = Vec3_Magnitude(&fromKart);
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
@@ -694,22 +694,12 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 }
 
 /* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
-/* KartDriver::InFirstPersonView written out (a call to it builds other
- * code). */
 unsigned char KartDriver::IsFirstPersonViewer()
 {
-    int active;
     if (this == 0) {
         return 0;
     }
-    if (this == 0) {
-        active = 0;
-    } else if (effectsEnabled != 0) {
-        active = 1;
-    } else {
-        active = 0;
-    }
-    if (active) {
+    if (EffectsEnabled()) {
         return g_firstPersonView != 0;
     }
     return 0;
@@ -887,6 +877,9 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     BendInYawFrame(vel, pitch, &groundY);
 }
 
+/* The ground's pitch along yaw: from origin to the ground `distance` ahead
+ * (raised by heightAdjustment), or from the ground as far behind when there
+ * is none ahead; 0 with neither. */
 float Item_ProbeForwardGroundPitch(Vec origin, float yaw,
 float distance, float heightAdjustment)
 {
@@ -937,6 +930,10 @@ float distance, float heightAdjustment)
 /* ==== ItemObject::AdvanceTrackedHomingState (0x800db864) ==== */
 inline float ItemObject::GetGain() { return common.gain; }
 
+/* One step of a circling flight: the climb speed moves by `step` towards
+ * 50 x scale, the ground speed by step / 2 towards a speed that grows with
+ * the climb (10 to 40 x scale, times the gain), and the heading turns
+ * 18 x step degrees. 1 once the item is reacting (or without one). */
 int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
 {
     Vec position;
@@ -1055,7 +1052,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
                     DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 Vec2_RotateY(&effect->vel, &effect->vel,
                     DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                effect->work.flags[1] = 1;
+                effect->work.smoke.size = SMOKE_SMALL;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
             }
@@ -1469,6 +1466,10 @@ void ItemObject::EaseScale(float scalar)
     }
 }
 
+/* Whether this frame's move runs into a wall. With wallResponse set the
+ * item slides along it instead (0). A hit writes the normal and point and
+ * lets the driver's voice react, except for the black shells and the big
+ * Jigen Bakudan. */
 int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
 {
     Vec nextPosition;
@@ -1711,8 +1712,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
         item->common.target->GrantItemIfBounded(ItemAlias_HitRemapLookup(item->kind), 0);
         return 1;
     }
-    Mtx44_GetTranslation_RowMajor(
-        &jointPosition, KartDriver_GetJointByIdx(item->common.target, KARTJOINT_TERESA));
+    KartDriver_GetJoint13_WorldPos(&jointPosition, item->common.target);
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);
@@ -1725,8 +1725,6 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
 void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state)
 {
     Vec kartPosition;
-    int allowed;
-    int firstPerson;
     if (this == 0) {
         return;
     }
@@ -1739,45 +1737,12 @@ void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int 
         0.0f);
     Vec3_Subtract_DestFirst(rebound, &position, &kartPosition);
     Vec3_SetLength(rebound, rebound, 13.0f);
-    if (common.target == 0) {
-        allowed = 0;
-    } else {
-        switch (common.target->slot) {
-        case 0: allowed = 1; break;
-        case 1: allowed = 1; break;
-        case 2: allowed = 1; break;
-        case 3: allowed = 1; break;
-        default:
-            allowed = 0;
-            break;
-        }
-    }
-    if (allowed != 0) {
+    if (common.target->IsRacer()) {
         *state = 6;
     } else {
         *state = 0;
     }
-    if (common.target == 0) {
-        firstPerson = 0;
-    } else {
-        if (common.target == 0) {
-            firstPerson = 0;
-        } else if (common.target->effectsEnabled != 0) {
-            firstPerson = 1;
-        } else {
-            firstPerson = 0;
-        }
-        if (firstPerson != 0) {
-            if (g_firstPersonView != 0) {
-                firstPerson = 1;
-            } else {
-                firstPerson = 0;
-            }
-        } else {
-            firstPerson = 0;
-        }
-    }
-    if ((unsigned char)firstPerson != 0) {
+    if (common.target->InFirstPersonView()) {
         *state = 0;
     }
 }

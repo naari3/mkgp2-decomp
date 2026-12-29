@@ -2,6 +2,7 @@
  * Deferred generation uses reverse source order.
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
+#include "game/types/SceneLightSlot.h"
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
@@ -53,7 +54,6 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Profiler.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/mapobject/mapobject.h"
 #include "game/types/clInputInterface.h"
 #include "game/InputMgr.h"
 
@@ -851,7 +851,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     }
     g_miyazakiViewerModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     SetCourseScene3D(g_miyazakiViewerCamera);
-    g_miyazakiViewerDrawId = SceneLights_RegisterArchive(g_miyazakiViewerModel->archive, 4);
+    g_miyazakiViewerDrawId = SceneLights_RegisterArchive(g_miyazakiViewerModel->archive, SCENELIGHT_LOCAL);
     if (g_miyazakiViewerMode == 1) {
         g_miyazakiViewerEye.x = 0.0f;
         g_miyazakiViewerDir.x = 0.0f;

@@ -6,6 +6,15 @@
 
 struct ItemObject;
 
+/* BananaWork::variant. */
+enum BananaVariant {
+    BANANAKIND_BANANA,
+    BANANAKIND_GOLD_BANANA,
+    BANANAKIND_JUMBO_BANANA,
+    BANANAKIND_BANANA_HOU_2_HIT,
+    BANANAKIND_DOKU_BANANA_HOU_2_HIT
+};
+
 /* Work area (ItemObject::work) of the banana kinds 0x32..0x36
  * (Item_Tick_BananaTriple and its state ticks). */
 typedef struct BananaWork BananaWork;
@@ -16,7 +25,7 @@ struct BananaWork {
         unsigned char rebound;  /* stuck on a kart: bounce off it first */
     };
     /* 0x002 */ unsigned char directHit;
-    /* 0x003 */ unsigned char variant;         /* kind - 0x32 */
+    /* 0x003 */ unsigned char variant;         /* enum BananaVariant */
     /* 0x004 */ unsigned int timers[4];        /* [0] life / hit registry id, [1] settle, [2] tracking */
     /* 0x014 */ float height;
     /* 0x018 */ union {

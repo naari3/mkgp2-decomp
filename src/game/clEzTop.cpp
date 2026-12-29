@@ -348,11 +348,11 @@ inline void clEzTopForText::StepItem(int &item) {
                 if (backward) {
                     item--;
                     if (item <= 1) {
-                        item = 276;
+                        item = ITEM_COUNT - 1;
                     }
                 } else {
                     item++;
-                    if (item >= 277) {
+                    if (item >= ITEM_COUNT) {
                         item = 1;
                     }
                 }

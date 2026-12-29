@@ -81,7 +81,7 @@ clCSPartsResultStage::clCSPartsResultStage() {
     Add(new clCSAnim(kStageCupSprites[cup][mode], 0, 0, kStageCupAnimKeys, 0));
     PreloadResource(kStageCourseSprites[cup][longRound]);
     Add(new clCSAnim(kStageCourseSprites[cup][longRound], 0, 0, kStageCourseAnimKeys, 0));
-    if (g_roundIndex >= 4 && g_gameMode == GAMEMODE_GP) {
+    if (g_roundIndex >= ROUND_INDEX_URA_FIRST && g_gameMode == GAMEMODE_GP) {
         PreloadResource(RES_CARDINFO_URA_STAR);
         Add(new clCSAnim(RES_CARDINFO_URA_STAR, 0, 0, kStageUraStarAnimKeys, 0));
     }

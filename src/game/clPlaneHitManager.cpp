@@ -19,7 +19,6 @@
  * under -sym on it and the vector's destructor follow the unit's own
  * functions, ahead of <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
-#include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/types/clPlaneHitManager.h"
 #include <vector>
@@ -81,6 +80,11 @@ static void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, fl
     cross.z = z;
 }
 
+/* The segment against this face: out when the bounds miss the face's x/z
+ * box, when the segment runs along the normal (only the front side counts)
+ * or does not cross the plane, or when it passes outside one of the edges.
+ * A hit writes the crossing point, moved back 2 units along the segment, and
+ * the reversed face normal, and returns 1. */
 unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, const FaceRaySegment *ray,
                                                 Vec *out, Vec *normal) {
     if (bounds->minZ > maxZ) {

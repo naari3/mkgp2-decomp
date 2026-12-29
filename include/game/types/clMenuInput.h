@@ -8,6 +8,14 @@ typedef enum InputStep {
     INPUT_STEP_NEXT = 1
 } InputStep;
 
+/* The button command of a frame. */
+enum MenuCommand {
+    MENUCMD_NONE = 0,
+    MENUCMD_DECIDE = 1, /* the item button or the accelerator, just pressed */
+    MENUCMD_BRAKE = 2,  /* only the name entry asks for it */
+    MENUCMD_CANCEL = 3
+};
+
 /* The menu input singleton (RTTI name), 0x28 bytes. The flow
  * steps read the stick direction and the button edges through it and set
  * `enabled` (with held/edge cleared) while they take input. */
@@ -27,19 +35,20 @@ public:
     int idleTimer;         /* 0x0C: frames until the PCB commands are reset */
     int cooldown;          /* 0x10: frames before the next step counts */
     InputStep dir;         /* 0x14: the step taken this frame */
-    int held;              /* 0x18: button command this frame, 1 = decide (FlowCardCheck also tests 3) */
-    int edge;              /* 0x1C: the previous frame's command; a repeated command other than 1 reads as 0 */
+    int held;              /* 0x18: enum MenuCommand, the button command this frame */
+    int edge;              /* 0x1C: the previous frame's command; a repeated command other than
+                            * MENUCMD_DECIDE reads as MENUCMD_NONE */
     unsigned int buttons;  /* 0x20: button bits this frame */
     unsigned int prevButtons; /* 0x24 */
     /* The decide button is down. ASSUMED name; the byte result is seen: the
      * flow screens truncate the comparison before they keep it in a bool
      * (clFlowEntry, clFlowEntryBT, clFlowCard's card and coin states). */
-    unsigned char Decided() { return held == 1; }
+    unsigned char Decided() { return held == MENUCMD_DECIDE; }
     /* Switches the input on or off; either way the command bits are dropped. */
     void SetEnabled(unsigned char on) {
         enabled = on;
-        held = 0;
-        edge = 0;
+        held = MENUCMD_NONE;
+        edge = MENUCMD_NONE;
     }
 
     void ProcessInput();

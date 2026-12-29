@@ -6,7 +6,6 @@
  * the constructor is expanded in AnimStatePool_Alloc. */
 #include "game/types/operator_new.h"
 #include "game/AnimState.h"
-#include "game/types/Vec.h"
 #include "game/types/AnimState.h"
 #include "game/types/AnimEntry.h"
 #include "game/MathLib.h"
@@ -153,6 +152,9 @@ void AnimState::Init(AnimEntry *newEntries) {
     }
 }
 
+/* Sets the next track of one kind (position, rotation or scale axis, or a
+ * plain value) to key `key`, or between it and the next key at t; the
+ * counters say which track of that kind comes next, and angles wrap. */
 inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
                                    signed char *posCount, signed char *rotCount, signed char *scaleCount,
                                    signed char *valueCount) {
@@ -308,7 +310,7 @@ int AnimState::Step() {
                 }
             }
             k++;
-            /* Keep address arithmetic in the stream's 32-bit address domain. */
+            /* The address is computed as a 32-bit integer, as in the target. */
             e = (AnimEntry *)((unsigned int)entries + k * sizeof(AnimEntry));
         }
     }

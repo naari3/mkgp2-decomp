@@ -8,7 +8,6 @@
 #include "game/types/clPlaneHitManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
-#include "game/singleton.h"
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
@@ -74,15 +73,15 @@ clKPTrap::clKPTrap() {
     }
     if (g_longRoundFlag == 0) {
         if (g_reverseRoundFlag == 0) {
-            mask = 0x16;
+            mask = 1 << 1 | 1 << 2 | 1 << 4;
         } else {
-            mask = 0x114;
+            mask = 1 << 2 | 1 << 4 | 1 << 8;
         }
     } else {
         if (g_reverseRoundFlag == 0) {
-            mask = 0xEA;
+            mask = 1 << 1 | 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7;
         } else {
-            mask = 0x1E8;
+            mask = 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7 | 1 << 8;
         }
     }
     count = HSD_GetNbBits(mask);

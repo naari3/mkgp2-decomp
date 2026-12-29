@@ -20,7 +20,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
-#include "game/types/CameraView.h"
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
@@ -625,12 +624,12 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                         DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
                     Vec2_RotateY(&effect->vel, &effect->vel,
                         DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                    effect->work.flags[0] = 1;
-                    effect->work.flags[1] = 1;
-                    effect->work.flags[2] = 1;
+                    effect->work.smoke.grows = 1;
+                    effect->work.smoke.size = SMOKE_SMALL;
+                    effect->work.smoke.kind = SMOKE_SIRATAMA;
                     effect->work.driver = context->target;
                     Vec3_Set(&effect->work.offset, 0.5f, 0.5f, 1.0f);
-                    effect->work.flags[3] = 1;
+                    effect->work.smoke.shade = SMOKE_FULL;
                 }
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, item->position, 0);

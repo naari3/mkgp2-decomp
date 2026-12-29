@@ -139,7 +139,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     timeout = 0x708;
     timeSpr = clMnTimeSprTask_Create(0, 0);
     timeSpr->SetPos(586.0f, 55.0f);
-    pedalSpr = clMnPedalSprTask_Create(2, 0, 0);
+    pedalSpr = clMnPedalSprTask_Create(PEDALS_DONE, 0, 0);
     pedalSpr->SetPos(315.0f, 453.0f);
     badge = new clCSPartsPageChange;
     badge->obj = 0;
@@ -876,7 +876,7 @@ void clCSSceneCardBrowse::Update() {
         if (timeout == 0 || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
-            SetSyncTarget(14);
+            SetSyncTarget(FLOW_CHARA + 1);
             state = STATE_LEAVE;
         } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
             UiSE_SelectChange();

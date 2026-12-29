@@ -19,7 +19,6 @@
 #include "game/types/operator_new.h"
 
 extern "C" {
-#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"

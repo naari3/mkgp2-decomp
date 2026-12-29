@@ -20,7 +20,6 @@
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 
-#include "game/types/MtxTypes.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
 #include "game/Debug.h"

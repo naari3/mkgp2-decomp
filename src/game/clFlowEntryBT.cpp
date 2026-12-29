@@ -9,14 +9,12 @@
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/ChoicePanel.h"
-#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 #include "game/types/Sprite.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/clFlowProcess.h"
 #include "game/types/clFlowEntryBT.h"
 #include "game/BootDispatcher.h"
 #include "game/clFlow.h"
@@ -43,7 +41,7 @@ struct InputManager;
  * left, and takes a card if the card reader is fitted and turned on. */
 clFlowEntryBT::clFlowEntryBT() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
-    SetLocalPcbRole(5);
+    SetLocalPcbRole(PCBROLE_ENTRY_BT);
     waiting = 1;
     startTime = OSGetTime();
     active = 0;
@@ -163,7 +161,7 @@ int clFlowEntryBT::Update() {
                             finished = 1;
                             g_gameMode = GAMEMODE_GP;
                             SetTimerModeEnabled(0);
-                            SetLocalPcbRole(0);
+                            SetLocalPcbRole(PCBROLE_NONE);
                             state = FLOW_CARD;
                         }
                     }
@@ -219,7 +217,7 @@ int clFlowEntryBT::Step() {
     } else {
         OSTime now = OSGetTime();
         if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
-            if (g_localPcbRole != 0) {
+            if (g_localPcbRole != PCBROLE_NONE) {
                 g_gameMode = GAMEMODE_VS;
                 SetTimerModeEnabled(1);
             } else {

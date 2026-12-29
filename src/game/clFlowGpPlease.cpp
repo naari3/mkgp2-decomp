@@ -15,7 +15,6 @@
 #include "game/types/PlayerData.h"
 #include "game/clFlowCourse.h"
 #include "game/FlowCardCheckScene.h"
-#include "game/singleton.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -26,7 +25,6 @@ extern "C" {
 #include "game/FlowGpPleaseNodes.h"
 #include "game/FlowGpPleasePayload.h"
 #include "game/FlowGpPleaseItemInfo.h"
-#include "game/SpriteHandle.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
@@ -82,7 +80,7 @@ clFlowGpPlease::clFlowGpPlease() {
     panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetNameSprite(g_cupId), 7, 20);
     FadeNodeIn(panel);
     list.push_back(panel);
-    if (g_roundIndex >= 4) {
+    if (g_roundIndex >= ROUND_INDEX_URA_FIRST) {
         panel->tracks[3].SetAll(350.0f, 350.0f, 1.0e39f, 0.0f, 350.0f);
         panel = new nsMenuUtil::clSpriteNode(220.0f, 90.0f, RES_CARDINFO_URA_STAR, 7, 20);
         FadeNodeIn(panel);
@@ -128,7 +126,7 @@ int clFlowGpPlease::Poll() {
         return next;
     }
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    unsigned char pressed = input->held == 1;
+    unsigned char pressed = input->held == MENUCMD_DECIDE;
     ++timer;
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
         active = 1;

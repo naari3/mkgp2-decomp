@@ -512,6 +512,10 @@ const ItemResKey g_itemResKeys[0xF5] = {
     { ITEM_PUMP_HIT, 0 }, /* it_w_09_pump_ball.dat */
 };
 
+/* Splits the card's packed title: bits 0-5 of `code` are the index, bits
+ * 6-9 the high nibble of the title and the low nibble of `lo` the low
+ * one. A high nibble of 0xF means title 0x42 with that nibble as `sub`.
+ * calc_title_params below packs it back. */
 void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx,
                  unsigned int code, int lo) {
     unsigned int hi = (code >> 6) & 0xF;

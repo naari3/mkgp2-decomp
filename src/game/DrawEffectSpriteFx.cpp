@@ -33,11 +33,9 @@
 #include "game/types/AnimState.h"
 #include "game/types/KartDriver.h"
 #include "game/types/TwinYaws.h"
-#include "game/types/CameraView.h"
 #include "game/types/PlayerData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/Vec2.h"
-#include "game/types/Int4.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/MathLib.h"
 #include "game/SpriteHandle.h"
@@ -63,7 +61,6 @@
 #include "game/ResourceTable.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
-#include "game/clItemBox.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -350,9 +347,9 @@ void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     self->Free();
 }
 
-/* Screen-space text sprite (model 0x91, it_w_04_effect.dat) that rises from
- * the screen centre while growing, then is freed once it leaves the top of
- * the 640x480 view. Speed and growth come from the tunable globals in .sdata.
+/* Screen-space text sprite (ITEMMODEL_IT_W_04_EFFECT) that rises from the
+ * screen centre while growing, then is freed once it leaves the top of the
+ * 640x480 view. Speed and growth come from the tunable globals in .sdata.
  * Screen coords are unprojected through the course scene's cached projection
  * matrix. */
 void Item_RisingTextSprite_Update(ItemObject *self) {
@@ -771,7 +768,8 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
         Vec p;
         float uv1[2][2];
 
-        /* 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or) instead of oris/ori. */
+        /* A 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or)
+         * instead of oris/ori. */
         int color = (int)(__cvt_fp2unsigned(255.0f * self->slot.alpha) | 0xFFFFFFFFFFFFFF00LL);
         Mtx_TransposeToMtx44(m, self->slot.mtx);
         *(RibbonPts *)pts = sRibbonPts;
@@ -867,10 +865,10 @@ void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDrive
 }
 
 /* What ITEM_OJAMA_FRAME puts on the screen of the kart it hits
- * (Item_OjamaFrame spawns it; model 0x8D, it_w_01_ojama.dat). Three carrots
- * wander around the screen, bouncing off its edges, while the horn SE loops;
- * once the timer runs out they leave the screen and the effect frees itself.
- * Picks the character voice lines on its first frame. */
+ * (Item_OjamaFrame spawns it; ITEMMODEL_IT_W_01_OJAMA). Three carrots wander
+ * around the screen, bouncing off its edges, while the horn SE loops; once
+ * the timer runs out they leave the screen and the effect frees itself. Picks
+ * the character voice lines on its first frame. */
 void Item_OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
 
@@ -985,10 +983,10 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->victim->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
+    if (c->skipDelay == 0 && c->victim->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         c->timer = 0;
     }
-    if (c->holdDelay == 0 && !(c->victim->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+    if (c->holdDelay == 0 && !c->victim->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
         c->timer = 0;
     }
 
@@ -1108,8 +1106,8 @@ void Item_OjamaScreen_Render(ItemObject *self) {
  * (it_w_02_rabbit_jump.dat with the carrot hidden), for 600 frames. They go
  * early once the kart loses ITEMFX_USA_MIMI, or when an item strikes it
  * (ITEMFX_ITEM_STRUCK, from the third frame on), which also clears
- * ITEMFX_USA_MIMI. While visible they follow joint 15 of the kart, scaled by
- * 2 and offset per character (g_usaMimiEarsOffsets). */
+ * ITEMFX_USA_MIMI. While visible they follow the kart's KARTJOINT_HEAD,
+ * scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
 void Item_UsaMimiEars_Update(ItemObject *self) {
     float joint[4][4];
     float m[4][4];
@@ -1391,9 +1389,9 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* A car of the banana train (model 0x96, it_k_03_triple_banana_model.dat)
- * thrown off when the train hits a kart (Item_Tick_BananaTrain), launched in
- * a random direction from the kart. It follows the kart's movement, spins,
+/* A car of the banana train (ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96) thrown
+ * off when the train hits a kart (Item_Tick_BananaTrain), launched in a
+ * random direction from the kart. It follows the kart's movement, spins,
  * sinks slowly and fades out after 10 frames. */
 void Item_BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
@@ -1452,7 +1450,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

@@ -1,5 +1,6 @@
 /* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
  * it_c_11_kansyakudama.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -35,12 +36,13 @@
 
 /* The kannsyaku dama (ITEM_KANNSYAKU_DAMA, it_c_11_kansyakudama.dat):
  * firecracker balls. The held item (Item_Tick_KannsyakuDama) shows over the
- * kart's item-set effect; used (launch 1), it splits into five pieces
- * (Item_KannsyakuDama_PieceTick, variant 0..4), each thrown from the kart's
- * hand joint (KARTJOINT_HAND) with its own bend (g_kannsyakuDamaPieceBends),
- * falling and steering by ItemObject::HomingScanAndSteer. A piece that hits a
- * kart or an item bursts (Effect_Kansyakudama_Update); pushed, it circles the
- * pusher; a fall or the hit registry dropping it make it fall and fade. */
+ * kart's item-set effect; used (ITEM_LAUNCH_RELEASE), it splits into five
+ * pieces (Item_KannsyakuDama_PieceTick, variant 0..4), each thrown from the
+ * kart's hand joint (KARTJOINT_HAND) with its own bend
+ * (g_kannsyakuDamaPieceBends), falling and steering by
+ * ItemObject::HomingScanAndSteer. A piece that hits a kart or an item bursts
+ * (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall or the
+ * hit registry dropping it make it fall and fade. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { DEG_TO_RAD(-7.0f), DEG_TO_RAD(12.0f), 0.0f },
     { DEG_TO_RAD(-8.5f), DEG_TO_RAD(8.0f), 0.0f },
@@ -278,7 +280,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n, 0)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, 0, 0);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
             if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {

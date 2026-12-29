@@ -1,7 +1,6 @@
 #ifndef GAME_PATHCURSOR_H
 #define GAME_PATHCURSOR_H
 
-#include "game/types/Vec.h"
 
 #include "game/types/PathCursor.h"
 
@@ -27,7 +26,6 @@ static inline int PathCursor_Wrap(PathCursor *path, int delta)
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#include "game/types/teSingleton.h"
 class clLineManager;
 
 /* Declarations of this unit's functions that other units call (written

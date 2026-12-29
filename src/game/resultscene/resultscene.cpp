@@ -11,7 +11,6 @@
 #include "game/SoundIds.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
-#include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/resultscene_shared.h"
 #include "game/speed_curves.h"
@@ -231,7 +230,7 @@ void clAccoladeTask::Update() {
             soundStarted = 1;
         }
     }
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (stage) {
     case STAGE_FADE_IN: {
         unsigned char c = (int)(255.0f * (1.0f - timer / 30.0f));

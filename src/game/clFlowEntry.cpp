@@ -12,13 +12,10 @@
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
 #include "game/ChoicePanel.h"
-#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/ChoicePanel.h"
-#include "game/types/clFlowProcess.h"
-#include "game/singleton.h"
 #include "game/types/Sprite.h"
 #include "game/types/clFlowEntry.h"
 #include "game/ChoicePanelInline.h"
@@ -43,7 +40,7 @@ unsigned char PCBComm_ConfirmHostLobby();
 
 clFlowEntry::clFlowEntry() {
     SetSyncTarget(FLOW_ENTRY);
-    SetLocalPcbRole(1);
+    SetLocalPcbRole(PCBROLE_ENTRY);
     done = 0;
     cardMode = 0;
     cardDone = 0;
@@ -186,7 +183,7 @@ int clFlowEntry::Poll() {
             cardDone = 1;
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
-            SetLocalPcbRole(0);
+            SetLocalPcbRole(PCBROLE_NONE);
             next = FLOW_CARD;
         }
     } else if (pad->GetPressed(INPUT_ITEM) != 0) {

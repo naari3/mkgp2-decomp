@@ -19,9 +19,7 @@
 #include "game/types/size_t.h"
 
 extern "C" {
-#include "game/singleton.h"
 #ifdef __MWERKS__
-#include "libc/stdint.h"
 #else
 #include <stdint.h>
 #endif
@@ -86,7 +84,6 @@ extern int g_longestLeadStandstill;
 
 #include "game/types/PlayerData.h"
 
-#include "game/types/RankEntry.h"
 
 PlayerData g_playerDataAtRaceStart;
 
@@ -105,7 +102,6 @@ typedef struct TitleEntry {
     const char *en;
 } TitleEntry;
 
-#include "game/types/Int4.h"
 #include "game/types/Vec.h"
 
 #include "game/speed_curves.h"
@@ -872,6 +868,8 @@ const char *clRankLog::GetTitleName(int title, unsigned char count, int unused, 
     return g_titleTextBuf;
 }
 
+/* Clears the race's title counters and keeps a copy of the card data as
+ * it was at the start (g_playerDataAtRaceStart). */
 void clRankLog::initStartRace()
 {
     DebugPrintf("clRanklog::initStartRace\n");

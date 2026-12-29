@@ -133,17 +133,11 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 #include "game/types/MenuMode.h"
 #include "game/ItemSelectChildSprite.h"
 extern "C"{
-#include "game/clMnSystem.h"
-#include "game/clYokome.h"
 #include "game/CupRoundTable.h"
-#include "game/DisplayBuffer.h"
-#include "game/AIItemSlot.h"
 /* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
 #include "game/SpriteHandle.h"
 #include "game/clRom.h"
-#include "game/clJobRunner.h"
 }
-#include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
 #include "game/types/clFlowTitle.h"
@@ -166,7 +160,6 @@ extern "C"{
 #include "game/types/clFlowBtPlease.h"
 
 extern "C"{
-#include "game/StrPcbDevice.h"
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
 /* The flow's zero data (.sbss 0x806D17F0..0x806D1860), in address order;
  * the continue flags are read by the continue scenes and the HUD. */
@@ -371,7 +364,6 @@ clFlow::~clFlow() {
 }
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
-#include "game/SpritePairOwner.h"
 extern "C"{
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 #include "game/SpriteBrowser_private.h"

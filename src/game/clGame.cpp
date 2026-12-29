@@ -4404,7 +4404,6 @@ inline void RankEntry::Clear(int position) {
 
 static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
 extern "C" {
-#include "game/singleton.h"
 /* Lazily created race context singleton. */
 }
 
@@ -4476,7 +4475,7 @@ clGame::clGame() {
     g_isCommHost = 0;
     g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
-    g_localPcbRole = 0;
+    g_localPcbRole = PCBROLE_NONE;
     g_playConfirmed = 0;
     g_kartVariant = -1;
     g_raceRewardItem = -1;
@@ -4574,7 +4573,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_isCommHost = 0;
     g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
-    g_localPcbRole = 0;
+    g_localPcbRole = PCBROLE_NONE;
     g_consecutiveWinsTier = 0;
     g_playConfirmed = 0;
     ApplyCourse(CUP_MR, 0, 0, 0);
@@ -6510,7 +6509,7 @@ int PcbRole_PromoteToClientConfirmed(void)
     if (g_localPcbRole < 2 || g_localPcbRole > 4) {
         return 0;
     }
-    g_localPcbRole = 5;
+    g_localPcbRole = PCBROLE_ENTRY_BT;
 }
 
 void SetKartVariant(int v)
@@ -6536,7 +6535,7 @@ int BattleRoulette_TickAndGetCounter(void)
  * also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
-    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & INPUT_ITEM)) {
+    if ((g_currentSceneState == SYNC_ATTRACT || g_currentSceneState == SYNC_NAMCAM_END) && (buttons & INPUT_ITEM)) {
         return 1;
     }
     if (buttons & (INPUT_ITEM_BLUE | INPUT_ITEM_RED)) {

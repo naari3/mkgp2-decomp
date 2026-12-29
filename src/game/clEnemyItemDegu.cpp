@@ -88,7 +88,7 @@ void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     }
     if (state == STATE_EMPTY) {
         pendingItem = item;
-        if (kart->CanReceiveItem(arg) && item > 0 && item < 0x115) {
+        if (kart->CanReceiveItem(arg) && item > 0 && item < ITEM_COUNT) {
             Equip(GetRaceContextPtr()->GetIfAlive(selfId), item);
         }
     }

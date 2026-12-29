@@ -75,13 +75,7 @@ void clENo3D::SetPos(const float *p) {
  * under 0.5). */
 void clENo3D::Draw() {
     if (enabled) {
-        unsigned char hidden;
-        if ((kart->itemBus->mask & ITEMFX_INVISIBLE) == 0) {
-            hidden = 0;
-        } else {
-            hidden = 1;
-        }
-        if (hidden != 1) {
+        if (kart->itemBus->HasFlag(ITEMFX_INVISIBLE) != 1) {
             float sc = scale;
             if (!(sc < 0.5f)) {
                 float s = 1.5300002f * sc;
@@ -153,14 +147,8 @@ void clEName3D::SetPos(const float *v) {
 }
 
 void clEName3D::Draw() {
-    unsigned char hidden;
     float s = 1.5300002f * scale;
-    if ((kart->itemBus->mask & ITEMFX_INVISIBLE) == 0) {
-        hidden = 0;
-    } else {
-        hidden = 1;
-    }
-    if (hidden != 1 && !(scale < 0.5f)) {
+    if (kart->itemBus->HasFlag(ITEMFX_INVISIBLE) != 1 && !(scale < 0.5f)) {
         float px = s * kOffset[big].x + pos.x;
         s *= 0.875f;
         tex->SetPosZ(px, pos.y, pos.z);

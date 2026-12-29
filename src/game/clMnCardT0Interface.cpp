@@ -5,7 +5,6 @@
 
 /* Its table leaves Finish/Update/Draw pure (null slots). */
 #include "game/types/clMnCardClasses.h"
-#include "game/types/PlayerData.h"
 
 clMnCardT0Interface::clMnCardT0Interface(int id) :
     clMnTaskInterface(id), list(new clMnTaskManager), fader(new clIntCounter), state(0), subState(0),

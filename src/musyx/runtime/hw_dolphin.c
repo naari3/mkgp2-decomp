@@ -9,7 +9,6 @@
 #include "musyx/assert.h"
 #include "musyx/dsp_import.h"
 #include "musyx/hardware.h"
-#include "musyx/aramdma.h"
 #include "musyx/sal.h"
 /* this TU owns .data 0x804F9160..0x804FB020: the DSP slave image */
 char dspSlave[0x1EC0] __attribute__((aligned(32))) = {

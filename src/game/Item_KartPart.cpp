@@ -187,7 +187,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         if (self->kind == ITEM_DEKATIBI_TIYA) {
             w->fx->work.ramp.t = w->frame / 140.0f;
         } else {
-            w->fx->work.ramp.t += 0.007142857f;
+            w->fx->work.ramp.t += 1.0f / 140.0f;
             if (1.0f < w->fx->work.ramp.t) {
                 w->fx->work.ramp.t -= 1.0f;
             }
@@ -254,7 +254,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[1] = 0;
             self->sprite.SetAnim(1, 0.0f);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
-            w->fx2->GlowTrail_SetVariantAndColor(0, 0.5f, 0.0f, 0.8f);
+            w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -382,8 +382,8 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            e->work.flags[0] = 1;
-            e->work.flags[1] = 2;
+            e->work.smoke.grows = 1;
+            e->work.smoke.size = SMOKE_NORMAL;
             e->work.driver = w->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
@@ -397,12 +397,12 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
                 break;
             }
             if (k == 0) {
-                e->work.flags[2] = 2;
+                e->work.smoke.kind = SMOKE_CURSE;
             } else {
-                e->work.flags[2] = 0;
+                e->work.smoke.kind = SMOKE_WHITE;
             }
             Vec3_Copy(&e->work.offset, &pos.v[k]);
-            e->work.flags[3] = 1;
+            e->work.smoke.shade = SMOKE_FULL;
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);

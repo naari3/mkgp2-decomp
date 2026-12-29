@@ -18,13 +18,14 @@
 
 int g_autoDriveLookahead = 6;
 int g_autoDriveLastSegment = -1;
-int g_autoDrivePathEmptyEntries;  /* .sbss: leading empty entries */
-Waypoint *g_autoDriveTarget;    /* .sbss 0x806D10E4 */
-int *g_autoDrivePath;              /* .sbss 0x806D10E8 */
-int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again */
+int g_autoDrivePathEmptyEntries; /* .sbss: leading empty entries */
+Waypoint *g_autoDriveTarget;     /* .sbss 0x806D10E4 */
+int *g_autoDrivePath;            /* .sbss 0x806D10E8 */
+int *g_autoDrivePathCopy;        /* .sbss 0x806D10EC: the same pointer again */
 
-/* Load the course auto drive path and count its leading empty 16-byte entries;
- * without a file the pointers are cleared. Resets the lookahead state. */
+/* Load the course auto drive path and count its leading empty 16-byte
+ * entries; without a file the pointers are cleared. Resets the lookahead
+ * state. */
 void AutoDrivePath_Load(void) {
     const char *path = GetCourseAutoDrivePath();
     if (path != 0) {

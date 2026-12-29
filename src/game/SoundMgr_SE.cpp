@@ -5,7 +5,6 @@
 #include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
-#include "game/types/CameraView.h"
 #include "game/DrawEffectPool.h"
 
 /* Index of the first of the 8 channels on which the SE id is not playing,
@@ -25,9 +24,9 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
 /* Start a sound effect and set its volume and pan from a world position.
  *
  * The position is moved into camera space with the active camera's 4x4
- * matrix; the distance gives the volume (full up to 400 units, silent at
- * 800) and the camera-space x/z give the pan and the surround (64 = centre),
- * each clamped to 0..127. SE 0xBF is special-cased; ch > 0 tags the id with
+ * matrix; the distance gives the volume (full up to 400 units, silent at 800)
+ * and the camera-space x/z give the pan and the surround (64 = centre), each
+ * clamped to 0..127. SE_CONGA_LOOP is special-cased; ch > 0 tags the id with
  * a channel. */
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;

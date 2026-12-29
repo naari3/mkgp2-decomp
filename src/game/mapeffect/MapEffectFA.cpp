@@ -214,7 +214,7 @@ void MapEffectFA::Update() {
         break;
     case STATE_FADE_OUT:
         phase += 1.0f;
-        alpha = 1.0f - LUT_Sin12Bit(1.8367347f * (phase - 241.0f));
+        alpha = 1.0f - LUT_Sin12Bit(90.0f / 49.0f * (phase - 241.0f));
         if (phase > 290.0f) {
             state = STATE_IDLE;
             alpha = 0.0f;

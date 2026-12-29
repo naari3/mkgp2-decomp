@@ -9,7 +9,6 @@
 
 #include "game/DegToRad.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 

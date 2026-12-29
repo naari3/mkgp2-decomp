@@ -6,14 +6,12 @@
 /* This unit's .data, 0x803F7798..0x803F984C. */
 #include "game/types/DrawEffect.h"
 #include "game/types/hsd_desc.h"
-#include "game/clNormal3D.h"
 #include "game/types/GXColor.h"
 #include "game/types/operator_new.h"
 #include "game/types/KartVisual.h"
 #include "game/types/clNormal3D.h"
 #include "game/DVDLoad.h"
 #include "sysdolphin/baselib/mobj.h"
-#include "game/DrawEffectKartFx.h"
 #include <dolphin/gx/GXEnum.h>
 
 #include <dolphin/gx/GXTev.h>

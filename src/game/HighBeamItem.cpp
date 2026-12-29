@@ -167,7 +167,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->released = 0;
         self->kind = ITEM_HIGH_BEAM_HIT;
-        self->sprite.modelIndex = 0x9B; /* no_model */
+        self->sprite.modelIndex = ITEMMODEL_NONE_9B;
         work->fx[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         if (work->fx[0] != 0) {
             work->fx[0]->slot.BindResource(FXMODEL_IT_B_01_HIGH_BEAM);

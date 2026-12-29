@@ -105,10 +105,10 @@ inline bool MiyoshiState::IsDone() const {
     return true;
 }
 
-/* Button 0x80 moves to the next row and button 1 steps the row's value,
+/* INPUT_DOWN moves to the next row and INPUT_DECIDE steps the row's value,
  * wrapping. EXIT builds g_playerData from the rows (a mileage step n is
- * n * 100 - 1 coins) and writes it to the card. Returns -2 while running
- * and -4 once the card is written. */
+ * n * 100 - 1 coins) and writes it to the card. Returns FLOWJUMP_STAY while
+ * running and FLOWJUMP_MENU once the card is written. */
 int clMiyoshi::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     unsigned char decide = input->IsPressed(INPUT_DECIDE);

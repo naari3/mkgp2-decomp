@@ -8,7 +8,6 @@
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
-#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -213,12 +212,12 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             return;
         }
         if (item->CheckWallCollision(&wallNormal, 0)) {
-            Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
+            Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, SE_ITEM_LAND, HITFX_LARGE);
         }
         if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
-                    DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
+                    DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, HITFX_LARGE);
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position, 0);
                     item->subStep = ITEM_TOSS_LANDED;
                 }

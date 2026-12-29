@@ -1,5 +1,6 @@
 /* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
  * it_j_02_onchi_speaker.dat). */
+#include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -108,7 +109,7 @@ static void PlayImpactSound(ItemObject *item) {
 }
 
 static void BounceSpeaker(ItemObject *item, Vec *wall) {
-    Item_BounceOffWall(0.2f, 2.0f, item, *wall, 203, 2);
+    Item_BounceOffWall(0.2f, 2.0f, item, *wall, SE_ITEM_HIT, HITFX_MEDIUM);
 }
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing

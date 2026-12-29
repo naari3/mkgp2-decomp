@@ -5,7 +5,6 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/clMnPopupText.h"
-#include "game/types/clMnTaskManager.h"
 
 /* The messages MsgPopup_Open shows: indexes into g_popupTextJp /
  * g_popupTextEn (clMnPopupText.cpp), four lines each, named after the text.

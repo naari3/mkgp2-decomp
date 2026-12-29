@@ -65,8 +65,9 @@ clCGameDemoPC::~clCGameDemoPC() {
 }
 
 /* One frame: the map, camera and object at frame `time`, the kart on the
- * joint, hopping at frame 150 and landing at 190. Returns 15 after 300
- * frames or when INPUT_CANCEL skips the demo, -2 otherwise. */
+ * joint, hopping at frame 150 and landing at 190. Returns SCENE_CHALLENGE
+ * after 300 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY
+ * otherwise. */
 int clCGameDemoPC::Update() {
     if (first) {
         first = 0;
@@ -103,7 +104,7 @@ int clCGameDemoPC::Update() {
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->itemBus->SnapshotAndFullReset();
-    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
     visual->Tick(GetDisplayBufferIndex());
     if (150.0f == time) {
         driver->SetAnimJump();

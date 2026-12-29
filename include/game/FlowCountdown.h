@@ -4,7 +4,6 @@
 #include "game/types/Vec2.h"
 #include "game/SpriteHandle.h"
 #include "game/FlowScene.h"
-#include "game/clFloatCntScheduler.h"
 #include "game/types/AnimResStep.h"
 
 /* Declarations shared by the countdown timer tasks (0x801FEBD8..0x80200044);
