@@ -93,6 +93,12 @@ static RoundResPair s_roundRes[8][4] = {
       { RES_ROUND_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2 } }
 };
 static int s_roundB0[4] = { 0, 0, 0, 0 };
+/* A tile's variant. */
+enum {
+    ROUNDLOOK_OPEN,
+    ROUNDLOOK_NEXT, /* the first round not yet reached */
+    ROUNDLOOK_LOCKED
+};
 /* The first animation of each look of a tile; a look has one per variant. */
 enum {
     ROUND_ANIM_IDLE = 0,
@@ -273,14 +279,14 @@ clFlowRound::clFlowRound() {
         slots[i].frame = 0;
         slots[i].spr = 0;
         if (g_playerData.RoundIsUnlocked(i + base)) {
-            slots[i].variant = 0;
+            slots[i].variant = ROUNDLOOK_OPEN;
             unlocked++;
         } else if (first) {
-            slots[i].variant = 1;
+            slots[i].variant = ROUNDLOOK_NEXT;
             first = false;
             unlocked++;
         } else {
-            slots[i].variant = 2;
+            slots[i].variant = ROUNDLOOK_LOCKED;
         }
         SetTileState(i, TILE_APPEAR);
     }
@@ -736,15 +742,15 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
         slot->spr->SetupAnim(anim, 0, 0);
     }
     switch (slot->variant) {
-    case 0:
+    case ROUNDLOOK_OPEN:
         slot->spr->SetAnimParam(RES_ROUND_1_SELECTED, pos->id0);
         slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
         break;
-    case 1:
+    case ROUNDLOOK_NEXT:
         slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
         slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
         break;
-    case 2:
+    case ROUNDLOOK_LOCKED:
         slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
         slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
         break;

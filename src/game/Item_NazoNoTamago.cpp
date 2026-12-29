@@ -34,6 +34,14 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 
+/* What the egg holds (contents). */
+enum {
+    EGG_EMPTY,  /* nothing but the hit */
+    EGG_TERESA, /* a Boo that goes for the struck kart */
+    EGG_BOMB,
+    EGG_CONTENTS
+};
+
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
  * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
  * steering by ItemObject::HomingScanAndSteer (Item_NazoNoTamago_HeldThrown).
@@ -56,10 +64,10 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     if (self->mode == ITEM_REACT_HIT_KART && sub->reboundHit != 0) {
         self->DispatchHit(0, &self->position, sub->target);
         switch (sub->contents) {
-        case 0:
+        case EGG_EMPTY:
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             break;
-        case 1:
+        case EGG_TERESA:
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             e = ItemObject_SpawnWithAlias(ITEM_TERESA);
             if (e != 0) {
@@ -69,7 +77,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
                 e->common.target = sub->target;
             }
             break;
-        case 2:
+        case EGG_BOMB:
             self->LeaveHit(ITEM_BOMB_EXPLOSION, *sub);
             break;
         }
@@ -93,15 +101,14 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         {
-            /* What the egg holds (contents, Item_ResolveHit): 0 only
-             * the hit, 1 a teresa, 2 an explosion. In versus mode the fixed
-             * sequence, in turn, else at random. */
-            unsigned char tbl[9] = { 0, 2, 1, 2, 0, 1, 2, 0, 1 };
+            /* In versus mode the fixed sequence, in turn, else at random. */
+            unsigned char tbl[9] = { EGG_EMPTY, EGG_BOMB, EGG_TERESA, EGG_BOMB, EGG_EMPTY, EGG_TERESA,
+                                     EGG_BOMB, EGG_EMPTY, EGG_TERESA };
 
             if (g_gameMode == GAMEMODE_VS) {
                 sub->contents = tbl[g_tamagoPickCursor++ % 9];
             } else {
-                sub->contents = Rand_RangeIntMax(15) % 3;
+                sub->contents = Rand_RangeIntMax(15) % EGG_CONTENTS;
             }
         }
         self->SetState(ITEM_STATE_ACTIVE);

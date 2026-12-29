@@ -1,9 +1,8 @@
 /* clCGameDemoWC: the intro demo of the reverse-run challenge (clCGameWC).
  * The kart rides the demo map's player joint for 270 frames among the
  * cherry blossoms (clWCBlossom), playing the hand poses of
- * g_demoWCEventActions at g_demoWCEventFrames (0: hands down, 1 and 2: the
- * two wall-hit animations); INPUT_CANCEL skips it. This unit also
- * emits the weak copy of clACamera's destructor. */
+ * g_demoWCEventActions at g_demoWCEventFrames (DemoWCAction); INPUT_CANCEL
+ * skips it. This unit also emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
 #include "game/clJobRunner.h"
 #include "game/types/InputManager.h"
@@ -19,8 +18,16 @@ extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
 }
-float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
-int g_demoWCEventActions[6] = {0,2,0,1,2,0};
+/* What the driver does at each frame of g_demoWCEventFrames; a negative frame
+ * ends the list. */
+enum DemoWCAction {
+    DEMOWC_HANDS_DOWN,
+    DEMOWC_SURPRISE_B,
+    DEMOWC_SURPRISE_A
+};
+float g_demoWCEventFrames[6] = { 0.0f, 30.0f, 120.0f, 130.0f, 220.0f, -1.0f };
+int g_demoWCEventActions[6] = { DEMOWC_HANDS_DOWN, DEMOWC_SURPRISE_A, DEMOWC_HANDS_DOWN,
+                                DEMOWC_SURPRISE_B, DEMOWC_SURPRISE_A, DEMOWC_HANDS_DOWN };
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
 /* Loads the challenge map with its camera, the blossoms and the player's
@@ -74,13 +81,13 @@ int clCGameDemoWC::Update() {
     if (0.0f <= g_demoWCEventFrames[event] && g_demoWCEventFrames[event] <= frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[event]) {
-        case 0:
+        case DEMOWC_HANDS_DOWN:
             driver->ResetHoldPose();
             break;
-        case 1:
+        case DEMOWC_SURPRISE_B:
             driver->SurpriseB();
             break;
-        case 2:
+        case DEMOWC_SURPRISE_A:
             driver->SurpriseA();
             break;
         }

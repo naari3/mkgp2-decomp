@@ -24,6 +24,14 @@ enum KartRenderPass {
     KART_RENDER_KART = 4
 };
 
+/* What the bazooka (KartDriver::ShowCannonAmmo) is loaded with. */
+enum CannonAmmo {
+    CANNONAMMO_BANANA,
+    CANNONAMMO_POISON_BANANA,
+    CANNONAMMO_DASH_MUSHROOM,
+    CANNONAMMO_KILLER
+};
+
 /* A kart and its driver: the models, the item and hit state, the effects
  * and sounds attached to it (KartDriver::InitFull, KartItem.cpp). Members
  * are named as far as some unit reads them; the rest is padding. */

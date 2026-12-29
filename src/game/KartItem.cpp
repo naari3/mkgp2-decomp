@@ -1776,13 +1776,13 @@ unsigned char KartDriver::EquipItem(int item) {
     }
     if (GetItemCategory(currentItemId) == ITEMCAT_CANNON) {
         if (currentItemId == ITEM_BANANA_HOU_2) {
-            ShowCannonAmmo(0);
+            ShowCannonAmmo(CANNONAMMO_BANANA);
         } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-            ShowCannonAmmo(1);
+            ShowCannonAmmo(CANNONAMMO_POISON_BANANA);
         } else if (currentItemId == ITEM_KINOKO_HOU_2) {
-            ShowCannonAmmo(2);
+            ShowCannonAmmo(CANNONAMMO_DASH_MUSHROOM);
         } else if (currentItemId == ITEM_KILLER_2) {
-            ShowCannonAmmo(3);
+            ShowCannonAmmo(CANNONAMMO_KILLER);
         }
         showAccessory = 1;
     }
@@ -2496,19 +2496,19 @@ int KartDriver::ShowCannonAmmo(int index) {
         return 0;
     }
     switch (index) {
-    case 0:
+    case CANNONAMMO_BANANA:
         if (bazookaBananaJoint) accessory->ShowJObj(bazookaBananaJoint, JOBJ_HIDDEN);
         if (bazookaPoisonBananaJoint) accessory->HideJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
         if (bazookaDashMushroomJoint) accessory->HideJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
         if (bazookaKillerJoint) accessory->HideJObj(bazookaKillerJoint, JOBJ_HIDDEN);
         break;
-    case 1:
+    case CANNONAMMO_POISON_BANANA:
         if (bazookaBananaJoint) accessory->HideJObj(bazookaBananaJoint, JOBJ_HIDDEN);
         if (bazookaPoisonBananaJoint) accessory->ShowJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
         if (bazookaDashMushroomJoint) accessory->HideJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
         if (bazookaKillerJoint) accessory->HideJObj(bazookaKillerJoint, JOBJ_HIDDEN);
         break;
-    case 2:
+    case CANNONAMMO_DASH_MUSHROOM:
         if (bazookaBananaJoint) accessory->HideJObj(bazookaBananaJoint, JOBJ_HIDDEN);
         if (bazookaPoisonBananaJoint) accessory->HideJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
         if (bazookaDashMushroomJoint) accessory->ShowJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
