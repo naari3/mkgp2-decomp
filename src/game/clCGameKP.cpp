@@ -677,27 +677,27 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) {
     this->waitMax = waitMax;
     fireball = new KoopaFireball("koopa_fire.dat");
     if (g_characterId == CHARA_BOWSER) {
-        anims[0] = new clNormal3D("boss_meka_koopa_tamb.dat", 0);
-        anims[1] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
-        anims[2] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
-        anims[3] = new clNormal3D("boss_meka_koopa_damage_r.dat", 0);
-        fireball->jobj = anims[1]->ResolveJointByName("_2challenge_meka_koopa_flame_null_joint");
+        anims[KOOPA_IDLE] = new clNormal3D("boss_meka_koopa_tamb.dat", 0);
+        anims[KOOPA_FLAME] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
+        anims[KOOPA_DAMAGE_L] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
+        anims[KOOPA_DAMAGE_R] = new clNormal3D("boss_meka_koopa_damage_r.dat", 0);
+        fireball->jobj = anims[KOOPA_FLAME]->ResolveJointByName("_2challenge_meka_koopa_flame_null_joint");
         fireball->angle = g_koopaFireballAngleKoopa;
     } else {
-        anims[0] = new clNormal3D("boss_koopa_tamb.dat", 0);
-        anims[1] = new clNormal3D("boss_koopa_frame.dat", 0);
-        anims[2] = new clNormal3D("boss_koopa_damage_l.dat", 0);
-        anims[3] = new clNormal3D("boss_koopa_damage_r.dat", 0);
-        fireball->jobj = anims[1]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
+        anims[KOOPA_IDLE] = new clNormal3D("boss_koopa_tamb.dat", 0);
+        anims[KOOPA_FLAME] = new clNormal3D("boss_koopa_frame.dat", 0);
+        anims[KOOPA_DAMAGE_L] = new clNormal3D("boss_koopa_damage_l.dat", 0);
+        anims[KOOPA_DAMAGE_R] = new clNormal3D("boss_koopa_damage_r.dat", 0);
+        fireball->jobj = anims[KOOPA_FLAME]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
     /* fakematch (unrolled): one call per model.
      * natural: `for (i = 0; i < 4; i++) StartAnim(anims[i]);`, which stays a
      * loop (12-29). */
-    StartAnim(anims[0]);
-    StartAnim(anims[1]);
-    StartAnim(anims[2]);
-    StartAnim(anims[3]);
+    StartAnim(anims[KOOPA_IDLE]);
+    StartAnim(anims[KOOPA_FLAME]);
+    StartAnim(anims[KOOPA_DAMAGE_L]);
+    StartAnim(anims[KOOPA_DAMAGE_R]);
 }
 
 /* Loads the ending scene, Bowser (the mecha one when the player is

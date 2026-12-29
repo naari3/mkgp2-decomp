@@ -293,25 +293,26 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
     }
 }
 
+/* Places one of the overlay's sprites. */
+static inline void PlaceOverlay(ItemSelectChildOverlay *overlay, int &handle, float scale, std::auto_ptr<clIntCounter> &alpha, unsigned char active) {
+    SpriteHandle_SetPos(handle, overlay->x, overlay->y);
+    SpriteHandle_SetScale(handle, scale, scale);
+    SpriteHandle_SetCornerAlpha(handle, (unsigned char)alpha->Value());
+    SpriteHandle_SetActiveFlag(handle, active);
+    SpriteHandle_RecomputeCull(handle);
+}
+
 /* Places the overlay's two sprites, grown by the fade; the second pulses
  * between 0 and 255 every 5 frames and shows only once the fade is full. */
 inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     ItemSelectChildOverlay *overlay = this->overlay;
     float scale = overlay->scale * overlay->fade->Value();
-    SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
-    SpriteHandle_SetScale(overlay->handles[0], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)overlay->alpha->Value());
-    SpriteHandle_SetActiveFlag(overlay->handles[0], active);
-    SpriteHandle_RecomputeCull(overlay->handles[0]);
+    PlaceOverlay(overlay, overlay->handles[0], scale, overlay->alpha, active);
     unsigned char pulse = 0;
     if (overlay->fade->Value() == 1.0f) {
         pulse = active;
     }
-    SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);
-    SpriteHandle_SetScale(overlay->handles[1], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)overlay->pulse->Value());
-    SpriteHandle_SetActiveFlag(overlay->handles[1], pulse);
-    SpriteHandle_RecomputeCull(overlay->handles[1]);
+    PlaceOverlay(overlay, overlay->handles[1], scale, overlay->pulse, pulse);
     overlay->fade->Step();
     overlay->alpha->Step();
     overlay->pulse->Step();

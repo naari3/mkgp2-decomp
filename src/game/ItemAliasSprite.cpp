@@ -259,13 +259,18 @@ void ItemAliasSprite::SetItem(int item) {
     }
 }
 
+/* Gives one of the two sprites its picture, place, scale and colour (RGBA). */
+static inline void PlaceIcon(int &handle, int resource, float &x, float &y, float &scaleX, float &scaleY, unsigned int &rgba) {
+    SpriteLayer_SetResource(handle, resource);
+    SpriteHandle_SetPos(handle, x, y);
+    SpriteHandle_SetScale(handle, scaleX, scaleY);
+    unsigned int color = rgba;
+    SpriteHandle_SetRGB(handle, color >> 24, (color >> 16) & 255, (color >> 8) & 255);
+    SpriteHandle_SetCornerAlpha(handle, color & 255);
+}
+
 inline void ItemAliasSprite::DrawPrimary() {
-    SpriteLayer_SetResource(handles[0], resource);
-    SpriteHandle_SetPos(handles[0], x, y);
-    SpriteHandle_SetScale(handles[0], scaleX, scaleY);
-    unsigned int color = this->color;
-    SpriteHandle_SetRGB(handles[0], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-    SpriteHandle_SetCornerAlpha(handles[0], color & 255);
+    PlaceIcon(handles[0], resource, x, y, scaleX, scaleY, color);
     SpriteHandle_SetActiveFlag(handles[0], active);
     SpriteHandle_RecomputeCull(handles[0]);
 }
@@ -274,7 +279,6 @@ inline void ItemAliasSprite::DrawPrimary() {
  * of the yellow coin digits) in style 1. */
 void ItemAliasSprite::Draw() {
     DrawPrimary();
-    unsigned int color;
     unsigned char show = 0;
     if (alias) {
         int resource;
@@ -289,12 +293,7 @@ void ItemAliasSprite::Draw() {
             x = 19.0f * scaleX + this->x;
             y = -13.0f * scaleY + this->y;
         }
-        SpriteLayer_SetResource(handles[1], resource);
-        SpriteHandle_SetPos(handles[1], x, y);
-        SpriteHandle_SetScale(handles[1], scaleX, scaleY);
-        color = this->color;
-        SpriteHandle_SetRGB(handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-        SpriteHandle_SetCornerAlpha(handles[1], color & 255);
+        PlaceIcon(handles[1], resource, x, y, scaleX, scaleY, this->color);
     }
     unsigned char on = 0;
     if (active && show) {
