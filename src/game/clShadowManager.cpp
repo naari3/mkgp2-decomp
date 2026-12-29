@@ -31,12 +31,12 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
     for (int i = 0; i < 6; i++) {
         const DListQuad *s = &src->quads[i];
         ShadowAreaEdge *edge = &edges[i];
-        edge->point.Set(s->vertex[0].x, s->vertex[0].y, s->vertex[0].z);
-        Vec3c a(s->vertex[1].x - s->vertex[0].x, s->vertex[1].y - s->vertex[0].y,
-                s->vertex[1].z - s->vertex[0].z);
+        edge->point.Set(s->corner0.x, s->corner0.y, s->corner0.z);
+        Vec3c a(s->corner1.x - s->corner0.x, s->corner1.y - s->corner0.y,
+                s->corner1.z - s->corner0.z);
         a.Normalize();
-        Vec3c b(s->vertex[2].x - s->vertex[0].x, s->vertex[2].y - s->vertex[0].y,
-                s->vertex[2].z - s->vertex[0].z);
+        Vec3c b(s->corner2.x - s->corner0.x, s->corner2.y - s->corner0.y,
+                s->corner2.z - s->corner0.z);
         b.Normalize();
         CrossVec(&b, &a, &b);
         edge->normal = b;

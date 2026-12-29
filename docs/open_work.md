@@ -127,12 +127,14 @@ their own line or above their block); every mark is its own reason.
    or a declaration no header has yet. A line goes when the owner header
    takes the name in the definition's form (`tools/owner_header.py use`,
    `tools/data_header.py use`, each includer built against main.dol).
-2. **Fakematch marks, 36** (Pages' count, 12-29 13:50Z; a mark stays until a
-   natural form matches, docs/matching_rules.md 2026-12-29 13:04Z). `python3 -I
+2. **Fakematch marks, 35** (Pages' count 36 at 12-29 13:50Z; 14:10Z lane 1:
+   DListQuad's corners are four members, so DList_GetPObjWorldQuads writes
+   them out naturally. A mark stays until a natural form matches,
+   docs/matching_rules.md 2026-12-29 13:04Z). `python3 -I
    tools/restoration.py left` lists the files; each comment names the natural
    form that was tried. By kind:
    - calls written out where the loop does not match: FlowCardCheck.cpp (2),
-     PreloadItemResources.cpp (2), clFlowClass.cpp, miyazakishare.cpp (2),
+     PreloadItemResources.cpp (2), clFlowClass.cpp, miyazakishare.cpp,
      MapAnim.cpp, clCGameKP.cpp
    - a goto behind the return: clCSSceneNextRace.cpp, RsContinue00.cpp,
      RsContinueTaskBT.cpp, clMnCardT01.cpp

@@ -1116,7 +1116,10 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
                     quad = &out[count];
                     /* fakematch (unrolled): the four corners one by one.
                      * natural: a loop over the corners, which changes the
-                     * function (12-29). */
+                     * function (12-29). The corners stay an array: the
+                     * record has ZoneSrc's layout (clKPTrap passes it as
+                     * one) and clAreaData reads ZoneSrc::p by a counted
+                     * index. */
                     PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
                     ToWorld(jobj, &pos[1], &quad->vertex[1]);
                     ToWorld(jobj, &pos[2], &quad->vertex[2]);
@@ -1182,12 +1185,12 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuad 
                 }
                 if (i >= 2) {
                     if (!half) {
-                        PSMTXMultVec(matrix, &pos[0], &out[count].vertex[0]);
-                        PSMTXMultVec(matrix, &pos[1], &out[count].vertex[1]);
-                        PSMTXMultVec(matrix, &pos[2], &out[count].vertex[3]);
+                        PSMTXMultVec(matrix, &pos[0], &out[count].corner0);
+                        PSMTXMultVec(matrix, &pos[1], &out[count].corner1);
+                        PSMTXMultVec(matrix, &pos[2], &out[count].corner3);
                         half = 1;
                     } else {
-                        PSMTXMultVec(matrix, &pos[2], &out[count].vertex[2]);
+                        PSMTXMultVec(matrix, &pos[2], &out[count].corner2);
                         ++count;
                         half = 0;
                         if (count >= 6) {
@@ -1202,13 +1205,10 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuad 
                 half = j & 3;
                 DListGetPosition(p, &pos[half]);
                 if (half == 3) {
-                    /* fakematch (unrolled): the four corners one by one.
-                     * natural: a loop over the corners (12-27, lane 2:
-                     * the function changes). */
-                    PSMTXMultVec(matrix, &pos[0], &out[count].vertex[0]);
-                    PSMTXMultVec(matrix, &pos[1], &out[count].vertex[1]);
-                    PSMTXMultVec(matrix, &pos[2], &out[count].vertex[2]);
-                    PSMTXMultVec(matrix, &pos[3], &out[count].vertex[3]);
+                    PSMTXMultVec(matrix, &pos[0], &out[count].corner0);
+                    PSMTXMultVec(matrix, &pos[1], &out[count].corner1);
+                    PSMTXMultVec(matrix, &pos[2], &out[count].corner2);
+                    PSMTXMultVec(matrix, &pos[3], &out[count].corner3);
                     ++count;
                     if (count >= 6) {
                         return 1;
