@@ -97,6 +97,8 @@ static void Swap(float &a, float &b) {
     b = t;
 }
 
+/* Note the order: t = 1 gives a and t = 0 gives b. The Vec3, Mtx44 and Mtx
+ * lerps below weigh their arguments the same way. */
 static float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
@@ -243,6 +245,7 @@ void Vec3_NormalizeOrForward(Vec *dst, Vec *src) {
     }
 }
 
+/* first x t + second x (1 - t), per component (Lerp1). */
 void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
     float x = Lerp1(first.x, second.x, t);
     float y = Lerp1(first.y, second.y, t);
@@ -418,6 +421,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     }
 }
 
+/* a x t + b x (1 - t), element by element. */
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t) {
     float s = 1.0f - t;
 
@@ -496,6 +500,7 @@ void Mtx_Copy(Mtx dst, const Mtx src) {
     PSMTXCopy(src, dst);
 }
 
+/* a x t + b x (1 - t), element by element. */
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t) {
     float s = 1.0f - t;
 
