@@ -80,6 +80,7 @@ last section.
 | MiyazakiConsole_FxPlayerMenu, MiyazakiConsole_VoicePlayerMenu | mapobject/clMiyazaki.cpp | the debug sound players start the pitch at 0x2000 but step it with `(pitch ± 0x40) & 0xff`: the first left or right press drops it to 0xC0 or 0x40 and it can never get back above 0xFF | asm (clrlwi 24) |
 | MapDebug_OnFileMenu | mapobject/clMiyazaki.cpp | the model viewer's "Symbol Select" list leaves out `scene_data`, but the choice is matched against the archive's symbol numbers with it counted: every symbol after `scene_data` shows the one before the chosen one | reading |
 | clCSPartsRanking::Update | clCSSceneAttract.cpp | the attract ranking page draws the short course's normal-direction record in both its normal and reverse rows (the time and entry are not fetched again for the reverse row); the long course's rows fetch reverse 0 and 1 | asm (three fetches) |
+| clCSPartsTitle::Update | clCSSceneAttract.cpp | computes the fade-in alpha for the first fade frames and then overwrites it at once with 0 (or the fade-out value): the attract title page never fades in, it starts fully shown | asm |
 
 ## Reads and writes outside an array
 
