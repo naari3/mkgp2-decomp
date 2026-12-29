@@ -267,12 +267,12 @@ extern const char *g_jointNameInfo, *g_jointNameHandNull, *g_jointNameHandGoo, *
 void ItemUseStats::RegisterUse()
 {
     used = 1;
-    IncrementCategory(GetItemDataEntry_Bounded(itemId)->category);
+    Increment(GetItemDataEntry_Bounded(itemId)->category);
 }
 
 void ItemUseStats::DecrementForItem(int itemId)
 {
-    DecrementCategory(GetItemDataEntry_Bounded(itemId)->category);
+    Decrement(GetItemDataEntry_Bounded(itemId)->category);
 }
 
 int ItemUseStats::GetCountThrown()
@@ -311,14 +311,68 @@ int ItemUseStats::GetEquippedItemId()
     return -1;
 }
 
+/* Counts one use of an item of the category. */
 void ItemUseStats::Increment(int category)
 {
-    IncrementCategory(category);
+    switch (category) {
+    case ITEMCAT_HAMMER:
+        hammer++;
+        break;
+    case ITEMCAT_POWERUP:
+    case ITEMCAT_FOOD:
+    case ITEMCAT_KART_GEAR:
+    case ITEMCAT_BURST:
+    case ITEMCAT_DASH:
+        selfUse++;
+        break;
+    case ITEMCAT_THROW:
+    case ITEMCAT_PIE:
+    case 8:
+        thrown++;
+        break;
+    case ITEMCAT_DROP:
+    case ITEMCAT_CANNON:
+        dropped++;
+        break;
+    }
 }
 
+/* Takes one use of an item of the category back. */
 void ItemUseStats::Decrement(int category)
 {
-    DecrementCategory(category);
+    switch (category) {
+    case ITEMCAT_HAMMER:
+        hammer--;
+        break;
+    case ITEMCAT_POWERUP:
+    case ITEMCAT_FOOD:
+    case ITEMCAT_KART_GEAR:
+    case ITEMCAT_BURST:
+    case ITEMCAT_DASH:
+        selfUse--;
+        break;
+    case ITEMCAT_THROW:
+    case ITEMCAT_PIE:
+    case 8:
+        thrown--;
+        break;
+    case ITEMCAT_DROP:
+    case ITEMCAT_CANNON:
+        dropped--;
+        break;
+    }
+    if (selfUse < 0) {
+        selfUse = 0;
+    }
+    if (hammer < 0) {
+        hammer = 0;
+    }
+    if (thrown < 0) {
+        thrown = 0;
+    }
+    if (dropped < 0) {
+        dropped = 0;
+    }
 }
 
 ItemClassRow *GetItemDataEntry_Bounded(int id)
@@ -1860,29 +1914,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         }
     }
     ItemClassRow *itemClass = GetItemDataEntry_Bounded(currentItemId);
-    ItemUseStats *stats = itemStats;
-    stats->used = 1;
-    switch (GetItemCategory(stats->itemId)) {
-    case ITEMCAT_HAMMER:
-        stats->hammer++;
-        break;
-    case ITEMCAT_POWERUP:
-    case ITEMCAT_FOOD:
-    case ITEMCAT_KART_GEAR:
-    case ITEMCAT_BURST:
-    case ITEMCAT_DASH:
-        stats->selfUse++;
-        break;
-    case ITEMCAT_THROW:
-    case ITEMCAT_PIE:
-    case 8:
-        stats->thrown++;
-        break;
-    case ITEMCAT_DROP:
-    case ITEMCAT_CANNON:
-        stats->dropped++;
-        break;
-    }
+    itemStats->RegisterUse();
     if (throwBack == 1 && itemClass->canThrowBackward == 0) {
         throwBack = 0;
     }

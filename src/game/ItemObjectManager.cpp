@@ -14,7 +14,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/ItemObject.h"
 #include "game/Terrain.h"
-#include "game/ItemGroundProbe.h"
+#include "game/Terrain_FlagsToTypeId.h"
 #include "game/ItemObjectPool.h"
 #include "game/types/ItemClassRow.h"
 #include "game/ItemClassTable.h"
@@ -311,8 +311,24 @@ ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
     return ItemObject_CreateAliased(id, aliasKind);
 }
 
+/* The type of the ground at position (0: none) and its height. */
 signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal) {
-    return ItemGround_QueryType(&position, height, normal);
+    unsigned int flags;
+#ifdef __MWERKS__
+    /* sic: the address of the parameter, so the three floats of the normal
+     * land on the stack and the caller's Vec is never filled. */
+    Vec *out = (Vec *)&normal;
+#else
+    Vec unused;
+    Vec *out = &unused;
+    (void)normal;
+#endif
+
+    if (!Terrain_GetGroundHeightWithPenetration(&position, height, out, &flags, 10.0f)) {
+        return 0;
+    }
+    flags = Terrain_ApplyCup2FlagPatch(flags);
+    return (signed char)Terrain_FlagsToTypeId(flags);
 }
 
 unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal) {

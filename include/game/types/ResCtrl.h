@@ -71,7 +71,6 @@ struct ResCtrl {
         z = pz;
     }
     unsigned char IsOnScreen();
-    void Reset();
     void Draw(int layer); /* inline in game/ChoicePanelInline.h: DrawOnce(layer) */
     int CreateHandle(int layer);
     unsigned char DrawOnce(int layer);

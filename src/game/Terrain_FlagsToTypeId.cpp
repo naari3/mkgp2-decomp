@@ -8,7 +8,7 @@
 #include "game/types/TerrainTypeEntry.h"
 #include "game/TerrainFlags.h"
 #include "game/clGame.h"
-#include "game/ItemGroundProbe.h"
+#include "game/Terrain.h"
 #include "game/types/mem_fns.h"
 #include "libc/string.h"
 

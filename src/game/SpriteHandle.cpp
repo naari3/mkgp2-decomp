@@ -235,33 +235,8 @@ void SpriteLists_Add(int k, int v) {
     g_spriteLists[k].push_back(v);
 }
 
-/* The defaults: no resource, at (0, 0) with scale 1, alpha blending and
- * white corners. */
-inline void ResCtrl::Reset() {
-    resId = -1;
-    chainId = -1;
-    mode = 0;
-    textMode = 0;
-    flag = 1;
-    z = 0.0f;
-    y = 0.0f;
-    x = 0.0f;
-    height = 1.0f;
-    width = 1.0f;
-    rotation = 0.0f;
-    scaleY = 1.0f;
-    scaleX = 1.0f;
-    flipY = 0;
-    flipX = 0;
-    blendMode = GX_BM_BLEND;
-    blendSrc = GX_BL_SRCALPHA;
-    blendDst = GX_BL_INVSRCALPHA;
-    blendOp = GX_LO_SET;
-    memset(colors, -1, sizeof(colors));
-}
-
 ResCtrl::ResCtrl() {
-    Reset();
+    Clear();
 }
 
 /* Unlinks node n from the live list and puts it on the free list. */
@@ -282,8 +257,29 @@ inline void SpriteList::Clear() {
     }
 }
 
+/* The defaults: no resource, at (0, 0) with scale 1, alpha blending and
+ * white corners. */
 void ResCtrl::Clear() {
-    Reset();
+    resId = -1;
+    chainId = -1;
+    mode = 0;
+    textMode = 0;
+    flag = 1;
+    z = 0.0f;
+    y = 0.0f;
+    x = 0.0f;
+    height = 1.0f;
+    width = 1.0f;
+    rotation = 0.0f;
+    scaleY = 1.0f;
+    scaleX = 1.0f;
+    flipY = 0;
+    flipX = 0;
+    blendMode = GX_BM_BLEND;
+    blendSrc = GX_BL_SRCALPHA;
+    blendDst = GX_BL_INVSRCALPHA;
+    blendOp = GX_LO_SET;
+    memset(colors, -1, sizeof(colors));
 }
 
 static void SortPair(float &a, float &b) {
