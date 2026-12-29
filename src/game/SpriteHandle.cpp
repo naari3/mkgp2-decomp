@@ -13,7 +13,7 @@ extern "C" {
  * Most of the file is C; the parts that need classes are C++ regions.
  */
 /* --- owned .data 0x804221C8..0x80422208 (tools/own_data.py) --- */
-/* element type read off the values (all small integers), not from code */
+/* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
 int g_tlutNameIds[16] = {
     0, 1, 2, 3, 4, 5, 6, 7,
     8, 9, 10, 11, 12, 13, 14, 15
