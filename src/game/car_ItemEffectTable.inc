@@ -228,12 +228,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
         steering->ReleaseAndClear();
         speedEffect->Stop();
         owner->camera->SetHeightOffset(0.0f);
-        lane->itemId = -1;
-        lane->timer = -1;
-        lane->desc = 0;
-        lane->itemObj = 0;
-        lane->mode = 0;
-        lane->blend = 1.0f;
+        lane->Reset();
     }
     this->intensity10 *= -1.0f;
     lane->Start(this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
@@ -253,6 +248,94 @@ static void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, Item
                 break;
             }
         }
+}
+
+/* What the lane's descriptor does to the kart: steering, speed, camera and
+ * its own function. isPrimary is 0 when the lane starts again because the
+ * lane above it ended. (steer and scale, and the camera kind below, are
+ * declared before the descriptor pointer they are read through; the other
+ * order swaps their registers in Start.) */
+inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
+                                         struct clEffectSpeed *speed, unsigned char kind, int isPrimary) {
+    if (timer >= 0 && itemId >= 0) {
+        int steer;
+        float scale;
+        const ItemEffectDesc *effect = desc;
+        float side = blend;
+        steer = effect->steerKind;
+        if (steer != 0 && kind != 0) {
+            scale = effect->steerScale;
+            float amount = scale * side;
+            switch (steer) {
+            case ITEMSTEER_LOCK:
+                steering->InitForLock(effect->steerDuration, amount);
+                break;
+            case ITEMSTEER_VIBRATE:
+                steering->InitForVibrate(effect->steerDuration, amount, effect->steerArg1);
+                break;
+            case ITEMSTEER_VIBRATE_UNTIMED:
+                steering->InitForVibrate_Untimed(effect->steerDuration, amount);
+                break;
+            case ITEMSTEER_VISCOSITY_UNIFORM:
+                steering->InitForViscosity_Uniform(effect->steerDuration, amount, effect->steerArg1);
+                break;
+            case ITEMSTEER_VISCOSITY:
+                steering->InitForViscosity(effect->steerDuration, amount, effect->steerArg1, effect->steerArg2, effect->steerArg3, effect->steerArg4);
+                break;
+            case ITEMSTEER_SPLIT:
+                steering->InitForSplit((int)scale, effect->steerDuration);
+                break;
+            case ITEMSTEER_SHAKE:
+                steering->InitForShake(effect->steerDuration, amount, effect->steerArg1, effect->steerArg2);
+                break;
+            case ITEMSTEER_SCALE:
+                steering->InitForScale(effect->steerDuration, scale);
+                break;
+            case ITEMSTEER_DELAY:
+                steering->InitForDelay((int)scale, effect->steerDuration);
+                break;
+            }
+        }
+        effect = desc;
+        if (effect->speedKind != 0) {
+            switch (effect->speedKind) {
+            case ITEMSPEED_SPEED:
+                speed->ApplySpeedScale(effect->speedSeconds, effect->speedValue);
+                break;
+            case ITEMSPEED_GRIP:
+                speed->ApplyGripScale(effect->speedSeconds, effect->speedValue);
+                break;
+            }
+        }
+        {
+            int camk;
+            const ItemEffectDesc *d4 = desc;
+            camk = d4->camKind;
+            if (camk != 0 && kind != 0) {
+                float fxTime = d4->camDuration;
+                switch (camk) {
+                case ITEMCAM_SPIN:
+                    owner->camera->TriggerSpinFlash();
+                    owner->visual->SetSquashY(0.5f);
+                    break;
+                case ITEMCAM_FADE:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
+                    break;
+                case ITEMCAM_FLASH:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
+                    break;
+                }
+            }
+        }
+        {
+            const ItemEffectDesc *d5 = desc;
+            ItemObject *io = itemObj;
+            ItemEffectApplyFn onApply = d5->onApply;
+            if (onApply != 0) {
+                onApply(d5, owner, steering, speed, io, kind, isPrimary);
+            }
+        }
+    }
 }
 
 inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
@@ -307,86 +390,7 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
         }
     }
 
-    if (timer >= 0 && this->itemId >= 0) {
-        const ItemEffectDesc *d2;
-        float blendv;
-        int steer;
-
-        d2 = this->desc;
-        blendv = blend;
-        steer = d2->steerKind;
-        if (steer != 0 && kind != 0) {
-            float scale = d2->steerScale;
-            float prod = scale * blendv;
-            switch (steer) {
-            case ITEMSTEER_LOCK:
-                steering->InitForLock(d2->steerDuration, prod);
-                break;
-            case ITEMSTEER_VIBRATE:
-                steering->InitForVibrate(d2->steerDuration, prod, d2->steerArg1);
-                break;
-            case ITEMSTEER_VIBRATE_UNTIMED:
-                steering->InitForVibrate_Untimed(d2->steerDuration, prod);
-                break;
-            case ITEMSTEER_VISCOSITY_UNIFORM:
-                steering->InitForViscosity_Uniform(d2->steerDuration, prod, d2->steerArg1);
-                break;
-            case ITEMSTEER_VISCOSITY:
-                steering->InitForViscosity(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2, d2->steerArg3, d2->steerArg4);
-                break;
-            case ITEMSTEER_SPLIT:
-                steering->InitForSplit((int)scale, d2->steerDuration);
-                break;
-            case ITEMSTEER_SHAKE:
-                steering->InitForShake(d2->steerDuration, prod, d2->steerArg1, d2->steerArg2);
-                break;
-            case ITEMSTEER_SCALE:
-                steering->InitForScale(d2->steerDuration, scale);
-                break;
-            case ITEMSTEER_DELAY:
-                steering->InitForDelay((int)scale, d2->steerDuration);
-                break;
-            }
-        }
-        d2 = this->desc;
-        if (d2->speedKind != 0) {
-            switch (d2->speedKind) {
-            case ITEMSPEED_SPEED:
-                speedEffect->ApplySpeedScale(d2->speedSeconds, d2->speedValue);
-                break;
-            case ITEMSPEED_GRIP:
-                speedEffect->ApplyGripScale(d2->speedSeconds, d2->speedValue);
-                break;
-            }
-        }
-        {
-            const ItemEffectDesc *d4 = this->desc;
-            int camk = d4->camKind;
-            if (camk != 0 && kind != 0) {
-                float fxTime = d4->camDuration;
-                switch (camk) {
-                case ITEMCAM_SPIN:
-                    owner->camera->TriggerSpinFlash();
-                    owner->visual->SetSquashY(0.5f);
-                    break;
-                case ITEMCAM_FADE:
-                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
-                    break;
-                case ITEMCAM_FLASH:
-                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
-                    break;
-                }
-            }
-        }
-        {
-            const ItemEffectDesc *d5 = this->desc;
-            ItemObject *io = this->itemObj;
-            ItemEffectApplyFn fnp = d5->onApply;
-            if (fnp != 0) {
-                fnp(d5, owner, steering, speedEffect, io, kind, 1);
-            }
-        }
-    }
+    ApplyEffects(owner, steering, speedEffect, kind, 1);
     ApplyDescImpact(owner, this->desc, this->itemObj);
 }
 
@@ -398,91 +402,6 @@ inline int ItemEffectLane::Tick() {
         if (timer <= 0) return LANE_ENDED;
     }
     return LANE_RUNNING;
-}
-
-/* Start what the lane's descriptor does to the kart: steering, speed, camera
- * and its own function. isPrimary is 0 when the lane starts again because the
- * lane above it ended. Start has the same statements written out:
- * with this call in it, two registers of the steering part swap (23 lines). */
-inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
-                                         struct clEffectSpeed *speed, unsigned char kind, int isPrimary) {
-    if (timer >= 0 && itemId >= 0) {
-        float scale;
-        const ItemEffectDesc *effect = desc;
-        float side = blend;
-        int steer = effect->steerKind;
-        if (steer != 0 && kind != 0) {
-            scale = effect->steerScale;
-            float amount = scale * side;
-            switch (steer) {
-            case ITEMSTEER_LOCK:
-                steering->InitForLock(effect->steerDuration, amount);
-                break;
-            case ITEMSTEER_VIBRATE:
-                steering->InitForVibrate(effect->steerDuration, amount, effect->steerArg1);
-                break;
-            case ITEMSTEER_VIBRATE_UNTIMED:
-                steering->InitForVibrate_Untimed(effect->steerDuration, amount);
-                break;
-            case ITEMSTEER_VISCOSITY_UNIFORM:
-                steering->InitForViscosity_Uniform(effect->steerDuration, amount, effect->steerArg1);
-                break;
-            case ITEMSTEER_VISCOSITY:
-                steering->InitForViscosity(effect->steerDuration, amount, effect->steerArg1, effect->steerArg2, effect->steerArg3, effect->steerArg4);
-                break;
-            case ITEMSTEER_SPLIT:
-                steering->InitForSplit((int)scale, effect->steerDuration);
-                break;
-            case ITEMSTEER_SHAKE:
-                steering->InitForShake(effect->steerDuration, amount, effect->steerArg1, effect->steerArg2);
-                break;
-            case ITEMSTEER_SCALE:
-                steering->InitForScale(effect->steerDuration, scale);
-                break;
-            case ITEMSTEER_DELAY:
-                steering->InitForDelay((int)scale, effect->steerDuration);
-                break;
-            }
-        }
-        effect = desc;
-        if (effect->speedKind != 0) {
-            switch (effect->speedKind) {
-            case ITEMSPEED_SPEED:
-                speed->ApplySpeedScale(effect->speedSeconds, effect->speedValue);
-                break;
-            case ITEMSPEED_GRIP:
-                speed->ApplyGripScale(effect->speedSeconds, effect->speedValue);
-                break;
-            }
-        }
-        {
-            const ItemEffectDesc *d4 = desc;
-            int camk = d4->camKind;
-            if (camk != 0 && kind != 0) {
-                float fxTime = d4->camDuration;
-                switch (camk) {
-                case ITEMCAM_SPIN:
-                    owner->camera->TriggerSpinFlash();
-                    owner->visual->SetSquashY(0.5f);
-                    break;
-                case ITEMCAM_FADE:
-                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
-                    break;
-                case ITEMCAM_FLASH:
-                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
-                    break;
-                }
-            }
-        }
-        {
-            const ItemEffectDesc *d5 = desc;
-            ItemObject *io = itemObj;
-            ItemEffectApplyFn onApply = d5->onApply;
-            if (onApply != 0) {
-                onApply(d5, owner, steering, speed, io, kind, isPrimary);
-            }
-        }
-    }
 }
 
 /* The lane above this one ended: show and apply this one's item again. */

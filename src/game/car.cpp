@@ -171,6 +171,7 @@ struct ItemEffectLane {
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     unsigned char HasItem() const { return itemId >= 0; }
+    inline void Reset();
     inline void Clear(clCarObject *owner, clEffectSteering *steering, clEffectSpeed *speed);
     inline void Start(clCarObject *owner, unsigned char kind, clEffectSteering *steering,
                       clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId,
@@ -512,6 +513,16 @@ inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == RACESLOT_TA_GHOST && g_gameMode == GAMEMODE_TA;
 }
 
+/* An empty lane. */
+inline void ItemEffectLane::Reset() {
+    itemId = -1;
+    timer = -1;
+    desc = 0;
+    itemObj = 0;
+    mode = 0;
+    blend = 1.0f;
+}
+
 /* The three values are read into locals first. The registers follow the order
  * of the declarations, last one first (st r5, sp r6, act r7), the loads that of
  * the assignments (regalloc_patterns 91): act and sp are declared ahead. The
@@ -531,18 +542,8 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     wheelWobbleFrames = 0;
     squashPhase = 0.0f;
     landingSeTimer = 0.0f;
-    lanes[0].itemId = -1;
-    lanes[0].timer = -1;
-    lanes[0].desc = 0;
-    lanes[0].itemObj = 0;
-    lanes[0].mode = 0;
-    lanes[0].blend = 1.0f;
-    lanes[1].itemId = -1;
-    lanes[1].timer = -1;
-    lanes[1].desc = 0;
-    lanes[1].itemObj = 0;
-    lanes[1].mode = 0;
-    lanes[1].blend = 1.0f;
+    lanes[0].Reset();
+    lanes[1].Reset();
 }
 
 /* Taking a running item effect off the kart. */
@@ -556,12 +557,7 @@ inline void ItemEffectLane::Clear(clCarObject *owner, clEffectSteering *steering
         steering->ReleaseAndClear();
         speed->Stop();
         owner->camera->SetHeightOffset(0.0f);
-        itemId = -1;
-        timer = -1;
-        desc = 0;
-        itemObj = 0;
-        mode = 0;
-        blend = 1.0f;
+        Reset();
     }
 }
 
