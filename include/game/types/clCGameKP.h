@@ -54,5 +54,6 @@ struct clCGameKP : clCGame {
     clCGameKP();
 
     void DrawDefeat();
+    void MoveKart(float (*step)[4], const struct Vec &at);
 };
 #endif /* GAME_TYPES_CLCGAMEKP_H */

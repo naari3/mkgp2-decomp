@@ -89,6 +89,12 @@
 #include "game/types/clInputInterface.h"
 #include "game/RaceBeginInline.h"
 #include "game/unused_zero.h"
+
+static inline void StopFlameSe() {
+    if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
+        SoundMgr_Stop(SE_KOOPA_FLAME);
+    }
+}
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -543,9 +549,7 @@ inline BossKoopa::~BossKoopa() {
     for (int i = 0; i < 4; i++) {
         delete anims[i];
     }
-    if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
-        SoundMgr_Stop(SE_KOOPA_FLAME);
-    }
+    StopFlameSe();
 }
 
 inline DefeatDemo::~DefeatDemo() {
@@ -1044,9 +1048,7 @@ inline void BossKoopa::UpdateAnim() {
         SoundMgr_PlayIfStopped(SE_KOOPA_FLAME);
     } else {
         fireball->SetActive(0);
-        if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
-            SoundMgr_Stop(SE_KOOPA_FLAME);
-        }
+        StopFlameSe();
     }
     fireball->Update();
 }
@@ -1119,9 +1121,7 @@ inline void DefeatDemo::Update() {
 /* Stops the boss and its flame sound. */
 static inline void StopKoopa(BossKoopa *koopa) {
     koopa->reqState = BossKoopa::KOOPA_STOPPED;
-    if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
-        SoundMgr_Stop(SE_KOOPA_FLAME);
-    }
+    StopFlameSe();
 }
 
 /* Knocked out of the kart's hands. */
@@ -1131,6 +1131,13 @@ inline void BlackShell::Drop() {
         t = 0.0f;
         effect->Reset();
     }
+}
+
+/* Moves the kart's matrix, turned by step, to at. */
+inline void clCGameKP::MoveKart(Mtx step, const Vec &at) {
+    PSMTXConcat(step, kartMtx, kartMtx);
+    PSMTXTrans(step, at.x, at.y, at.z);
+    PSMTXConcat(step, kartMtx, kartMtx);
 }
 
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
@@ -1168,9 +1175,6 @@ int clCGameKP::Update() {
     int coins;
     CoinTable *divisor;
     int dir;
-    clCGameKP *me = this; /* the kart matrix is reached through a copy of
-                           * this, which keeps its address from being
-                           * computed once for the whole function */
 
     if (!active) {
         active = 1;
@@ -1341,11 +1345,9 @@ int clCGameKP::Update() {
             }
         }
 
-        PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
+        PSMTXScale(kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(stepMtx, 'Y', MTXDegToRad((180.0f + yaw)));
-        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
-        PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
-        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
+        MoveKart(stepMtx, pos);
 
         koopa->UpdateAnim();
         hitFlame = koopa->fireball->HitsPlayer(pos);
@@ -1392,11 +1394,9 @@ int clCGameKP::Update() {
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);
     } else if (!defeated) {
-        PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
+        PSMTXScale(kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(stepMtx, 'Y', MTXDegToRad(180.0f));
-        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
-        PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
-        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
+        MoveKart(stepMtx, pos);
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
         playerKart->Update(0.0f);
