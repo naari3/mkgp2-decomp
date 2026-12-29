@@ -65,6 +65,7 @@ class clACamera;
 #include "game/clCSSceneAttract.h"
 #include "game/clCSSceneCreators.h"
 #include "game/RaceShadow.h"
+#include "game/HideJointInline.h"
 
 /* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
  * joins PLAYDEMO and SALES2, so that every name after them is one off). */
@@ -3655,18 +3656,18 @@ void clCSPartsSales2::LoadModeModel(int mode) {
             models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), JOBJ_HIDDEN);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), JOBJ_HIDDEN);
+            Model_HideJoint(models[mode], "chara_pop_01_joint");
+            Model_HideJoint(models[mode], "chara_pop_02_joint");
+            Model_HideJoint(models[mode], "chara_pop_03_joint");
+            Model_HideJoint(models[mode], "chara_pop_04_joint");
+            Model_HideJoint(models[mode], "chara_pop_05_joint");
+            Model_HideJoint(models[mode], "chara_pop_06_joint");
+            Model_HideJoint(models[mode], "chara_pop_07_joint");
+            Model_HideJoint(models[mode], "chara_pop_08_joint");
+            Model_HideJoint(models[mode], "chara_pop_09_joint");
+            Model_HideJoint(models[mode], "chara_pop_10_joint");
+            Model_HideJoint(models[mode], "chara_pop_11_joint");
+            Model_HideJoint(models[mode], "chara_pop_12_joint");
         }
     }
 }

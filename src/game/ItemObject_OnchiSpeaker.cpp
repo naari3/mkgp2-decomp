@@ -253,13 +253,13 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     item->EaseScale(3.0f);
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_WALL:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(item->rotation.x, 3.0f);
@@ -371,7 +371,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             Item_Finish(item);
             break;
         }
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);

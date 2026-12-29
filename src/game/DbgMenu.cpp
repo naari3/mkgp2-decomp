@@ -619,12 +619,12 @@ inline int clHidaka_test02::TurnYawPitch() {
 
     if (0.1f < yawP || 0.1f < yawN) {
         Angle_TurnBy(yaw, yawP);
-        yaw = Angle_Wrap(yaw - DEG_TO_RAD(yawN));
+        Angle_TurnBackBy(yaw, yawN);
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
         Angle_TurnBy(pitch, pitchP);
-        pitch = Angle_Wrap(pitch - DEG_TO_RAD(pitchN));
+        Angle_TurnBackBy(pitch, pitchN);
         changed = 1;
     }
     return changed;

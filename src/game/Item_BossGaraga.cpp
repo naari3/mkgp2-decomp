@@ -254,13 +254,13 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(self->rotation.x, 10.0f);
@@ -390,7 +390,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->vel.y += -0.1f;
         Item_MoveWithKart(self, sub, &carriedKartPos);
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     }
 }

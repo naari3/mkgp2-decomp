@@ -776,7 +776,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     if (self->work.flags[0]) {
         Angle_TurnBy(self->rot.z, 90.0f);
     } else {
-        self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(90.0f));
+        Angle_TurnBackBy(self->rot.z, 90.0f);
     }
     Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &self->vel);
     if (self->work.driver) {

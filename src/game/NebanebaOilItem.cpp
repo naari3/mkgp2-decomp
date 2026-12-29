@@ -404,13 +404,13 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REACT_TIMEOUT:
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
+        Angle_TurnBackBy(self->rotation.x, 5.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(self->rotation.x, 5.0f);
         break;
     case ITEM_REACT_HIT_KART:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
+        Angle_TurnBackBy(self->rotation.x, 5.0f);
         break;
     }
     if (sub->target == 0) {

@@ -287,13 +287,13 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
+        Angle_TurnBackBy(self->rotation.x, 3.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
+        Angle_TurnBackBy(self->rotation.x, 3.0f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
+        Angle_TurnBackBy(self->rotation.x, 3.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(self->rotation.x, 3.0f);

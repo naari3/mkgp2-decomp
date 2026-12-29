@@ -303,13 +303,13 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(self->rotation.x, 10.0f);
@@ -440,12 +440,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         switch (self->sprite.anim) {
         case 4:
             if (DEG_TO_RAD(45.0f) < w->u18.amplitude) {
-                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - DEG_TO_RAD(1.0f));
+                Angle_TurnBackBy(w->u18.amplitude, 1.0f);
             }
             break;
         case 2:
             if (DEG_TO_RAD(45.0f) < w->u18.amplitude) {
-                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - DEG_TO_RAD(1.0f));
+                Angle_TurnBackBy(w->u18.amplitude, 1.0f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4);
@@ -506,7 +506,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
         Vec3_Add_DestFirst(&self->position, &root, &w->offset);
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     }
     self->EaseScale(0.8f * w->target->GetItemSizeFactor());

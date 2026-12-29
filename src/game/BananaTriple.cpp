@@ -479,7 +479,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
         }
         item->velocity.y += -0.1f;
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
+            Angle_TurnBackBy(item->rotation.x, 5.0f);
         } else {
             Angle_TurnBy(item->rotation.x, 5.0f);
         }
@@ -538,7 +538,7 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
         }
         state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
+        Angle_TurnBackBy(item->rotation.x, 5.0f);
         break;
     }
     Vec3_Add_DestFirst(&item->position, &root, &state->offset);

@@ -296,10 +296,10 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(item->rotation.x, 10.0f);
@@ -438,7 +438,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         Vec fallingRoot;
         Mtx44_GetTranslation_RowMajor(&fallingRoot, work->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     }
     }

@@ -405,10 +405,10 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(1.5f);
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
+        Angle_TurnBackBy(self->rotation.x, 5.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
+        Angle_TurnBackBy(self->rotation.x, 5.0f);
         break;
     case ITEM_REACT_TIMEOUT:
         break;

@@ -933,7 +933,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
                 }
                 Angle_TurnBy(c->yaw[i], 90.0f);
                 c->yaw[i] *= -1.0f;
-                c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(90.0f));
+                Angle_TurnBackBy(c->yaw[i], 90.0f);
                 hit = 1;
             }
             if (hit) {

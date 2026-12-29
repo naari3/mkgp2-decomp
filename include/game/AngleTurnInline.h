@@ -11,4 +11,9 @@ static inline void Angle_TurnBy(float &angle, float degrees) {
     angle = Angle_Wrap(DEG_TO_RAD(degrees) + angle);
 }
 
+/* The other way round. */
+static inline void Angle_TurnBackBy(float &angle, float degrees) {
+    angle = Angle_Wrap(angle - DEG_TO_RAD(degrees));
+}
+
 #endif /* GAME_ANGLETURNINLINE_H */

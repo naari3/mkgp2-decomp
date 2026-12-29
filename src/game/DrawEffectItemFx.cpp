@@ -241,7 +241,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
         self->slot.BindResource(FXMODEL_PRESS2);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.5f);
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
-        self->rot.y = Angle_Wrap(self->rot.y - DEG_TO_RAD(90.0f));
+        Angle_TurnBackBy(self->rot.y, 90.0f);
         self->slot.SetRotationXYZFromVec(self->rot);
         self->scale = 2.0f;
         self->slot.SetScaleUniform(self->scale);

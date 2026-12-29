@@ -20,6 +20,7 @@
 #include "game/mapobject/mapobject.h"
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
+#include "game/HideJointInline.h"
 
 extern "C" {
 
@@ -89,7 +90,7 @@ inline void LakituStart::ShowCountdownJoint(int i) {
 
 inline void LakituStart::HideCountdown() {
     for (unsigned i = 0; i < 6; ++i) {
-        model->HideJObj(model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
+        Model_HideJoint(model, g_lakituCountdownJointNames[i]);
     }
 }
 

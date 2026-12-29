@@ -373,10 +373,10 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(item->rotation.x, 10.0f);

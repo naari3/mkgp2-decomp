@@ -580,7 +580,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
     Angle_TurnBy(item->rotation.x, -3.0f);
     switch (item->mode) {
     case ITEM_REACT_FELL: Angle_TurnBy(item->rotation.x, 3.0f); break;
-    case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(3.0f)); break;
+    case ITEM_REACT_HIT_KART: Angle_TurnBackBy(item->rotation.x, 3.0f); break;
     case ITEM_REACT_TIMEOUT: default: break;
     }
     EaseToKindScale(item);

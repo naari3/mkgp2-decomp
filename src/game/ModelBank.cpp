@@ -12,6 +12,7 @@
 #include "game/Debug.h"
 #include "game/BootDispatcher.h"
 #include "game/ItemUnlockGrid.h"
+#include "game/HideJointInline.h"
 
 static const char *const characterNames[CHARA_COUNT] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
 static const char *const demoModels[CHARA_COUNT] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
@@ -133,7 +134,7 @@ inline ItemModelSet::ItemModelSet() {
             }
         }
         extra[i] = new clNormal3D("./item_box.dat", 1);
-        extra[i]->HideJObj(extra[i]->ResolveJointByName("item_box_hahen_null1_joint"), JOBJ_HIDDEN);
+        Model_HideJoint(extra[i], "item_box_hahen_null1_joint");
     }
     DebugPrintf("Create item model...\n");
 }

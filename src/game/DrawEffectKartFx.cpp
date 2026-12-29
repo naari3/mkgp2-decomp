@@ -50,6 +50,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
+#include "game/AngleTurnInline.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -840,7 +841,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         Vec3_Subtract_DestFirst(&d, &b, &a);
         self->rot.z = Angle_Wrap(atan2(d.x, d.y));
         if (0.0f < self->rot.z) {
-            self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(90.0f));
+            Angle_TurnBackBy(self->rot.z, 90.0f);
         } else {
             self->rot.z = Angle_Wrap(DEG_TO_RAD(90.0f) + self->rot.z);
         }
@@ -3486,7 +3487,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         else self->slot.alpha += 0.05f;
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
     }
-    self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(5.0f));
+    Angle_TurnBackBy(self->rot.z, 5.0f);
     Float_StepUp(&self->work.scaled.grow, 0.05f, 1.0f);
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;

@@ -80,7 +80,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     self->velocity.y += -0.1f;
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
+        Angle_TurnBackBy(self->rotation.x, 3.0f);
         break;
     case ITEM_REACT_FELL:
         Angle_TurnBy(self->rotation.x, 3.0f);

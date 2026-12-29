@@ -1507,7 +1507,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
     if (DEG_TO_RAD(60.0f) < Math_FAbs(yawDifference)) {
         if (0.0f < yawDifference) {
-            yawDifference = Angle_Wrap(yawDifference - DEG_TO_RAD(60.0f));
+            Angle_TurnBackBy(yawDifference, 60.0f);
         } else {
             Angle_TurnBy(yawDifference, 60.0f);
         }
