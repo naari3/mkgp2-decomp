@@ -69,6 +69,8 @@ static void DrawItem(PanelItem *p) {
     }
 }
 
+/* After its delay, steps the item's five tracks (alpha, x and y scale,
+ * x, y) and puts the running ones on its sprite. */
 static void PanelItem_Tick(PanelItem *p) {
     if (p->delay > 0) {
         p->delay--;
@@ -111,7 +113,8 @@ using namespace std;
 enum {
     TACOL_TITLE = 7,
     TACOL_TITLE_GLYPHS = 22,
-    TACOL_TIME = TACOL_TITLE + TACOL_TITLE_GLYPHS
+    TACOL_TIME = TACOL_TITLE + TACOL_TITLE_GLYPHS,
+    TACOL_COUNT = TACOL_TIME + 9  /* 38 sprites a row */
 };
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
@@ -282,6 +285,9 @@ void clCSPartsTARanking::Close() {
     reverseMark->FadeOut();
 }
 
+/* Slides the ten rows in (STATE_OPEN) or out (STATE_CLOSE), one row every
+ * second frame from the top, from the slide positions for card play or
+ * not; then the reverse mark fades in. Steps every sprite of the board. */
 void clCSPartsTARanking::Update() {
     if (state != STATE_HIDDEN && visible) {
         int row = IsCardPlayAvailable() == 1 ? 0 : 1;
@@ -289,8 +295,8 @@ void clCSPartsTARanking::Update() {
         case STATE_OPEN:
             for (int i = 0; i < 10; i++) {
                 if ((int)timer == i * 2) {
-                    int off = i * 0x26;
-                    for (int k = 0; k < 0x26; k++) {
+                    int off = i * TACOL_COUNT;
+                    for (int k = 0; k < TACOL_COUNT; k++) {
                         (vec.at(off + k))
                             ->tracks[3]
                             .Set(xs[k] + kTaRankingSlideX[row][0],
@@ -311,8 +317,8 @@ void clCSPartsTARanking::Update() {
             SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
                 if ((int)timer == i * 2) {
-                    int off = i * 0x26;
-                    for (int k = 0; k < 0x26; k++) {
+                    int off = i * TACOL_COUNT;
+                    for (int k = 0; k < TACOL_COUNT; k++) {
                         (vec.at(off + k))
                             ->tracks[3]
                             .Set(xs[k] + kTaRankingSlideX[row][1],

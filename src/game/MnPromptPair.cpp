@@ -35,6 +35,7 @@ MnPromptPair::~MnPromptPair() {
     }
 }
 
+/* Updates the pedal and wheel prompts and drops each once it has finished. */
 void MnPromptPair::Update() {
     if (pedal) {
         if (pedal->CanUpdate()) {
