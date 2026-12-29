@@ -13,8 +13,11 @@
 #include "game/SpriteShowInline.h"
 #include "game/CounterPop.h"
 
+/* Where the item stands: by g_gameMode, then the DN challenge. */
+enum { CHILD_PLACE_DN_CHALLENGE = 3, CHILD_PLACES };
+
 /* The child layout tables, behind the shared curves in .rodata. */
-extern const Vec2 childOrigins[4] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
+extern const Vec2 childOrigins[CHILD_PLACES] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
 extern const Vec2 childEffectPositions[2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
 extern const Vec2 childOffsets[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
 
@@ -86,9 +89,9 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     handle = rc.CreateHandle(3);
     SpriteHandle_Hide(handle);
     overlay = new ItemSelectChildOverlay;
-    variant = g_gameMode;
+    place = g_gameMode;
     if (g_cupId == CUP_DN_CHALLENGE) {
-        variant = 3;
+        place = CHILD_PLACE_DN_CHALLENGE;
     }
 }
 
@@ -336,14 +339,14 @@ inline void ItemAliasSprite::SetItemScale(float scale) {
 }
 
 /* The screen position of one part of the child (childOffsets) for this
- * variant's origin, moved by (x, y). */
+ * place's origin, moved by (x, y). */
 inline void ItemSelectChildSprite::GetPosition(int part, float x, float y, float &outX, float &outY) const {
-    outX = childOffsets[part].x + childOrigins[variant].x + x;
-    outY = childOffsets[part].y + childOrigins[variant].y + y;
+    outX = childOffsets[part].x + childOrigins[place].x + x;
+    outY = childOffsets[part].y + childOrigins[place].y + y;
 }
 
 /* Places the item picture, the effect, the frame and the overlay at the
- * child's position (the variant's origin plus its offsets), all at the same
+ * child's position (the place's origin plus its offsets), all at the same
  * scale, and shows them when active. */
 void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     ResCtrl rc;

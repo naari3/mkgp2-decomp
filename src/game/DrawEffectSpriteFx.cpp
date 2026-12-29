@@ -214,6 +214,8 @@ struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 };
+/* What a ribbon's front sprite shows. */
+enum { RIBBON_FACE = 0, RIBBON_CAP = 1, RIBBON_OTHER = 2 };
 static int Ribbon_GetKind(int id) {
     switch (id) {
     case RES_CP_FACE_MARIO:
@@ -231,7 +233,7 @@ static int Ribbon_GetKind(int id) {
     case RES_CP_FACE_MAMETCH:
     case RES_CP_FACE_ROBO_BLACK:
     case RES_CP_FACE_ROBO_WHITE:
-        return 0;
+        return RIBBON_FACE;
     case RES_CP_MARIO_CAP:
     case RES_CP_CAP_LUIGI:
     case RES_CP_CAP_PACMAN:
@@ -245,9 +247,9 @@ static int Ribbon_GetKind(int id) {
     case RES_CP_CAP_WARIO:
     case RES_CP_CAP_DK:
     case RES_CP_CAP_BOWSER:
-        return 1;
+        return RIBBON_CAP;
     default:
-        return 2;
+        return RIBBON_OTHER;
     }
 }
 
@@ -770,7 +772,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
             int id = self->work.handle[0];
             int kind = Ribbon_GetKind(id);
 
-            if (kind == 0) {
+            if (kind == RIBBON_FACE) {
                 for (int i = 0; i < 4; i++) {
                     Mtx44_TransformVec3(&out[i], m, pts[i]);
                 }
@@ -783,7 +785,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 float scale = 1.0f / (1.4f * g_faceIconScaleX);
                 float off = 0.0f;
 
-                if (kind == 1) {
+                if (kind == RIBBON_CAP) {
                     off = 10.0f;
                 }
                 ResourceTable_GetSizeXY(id, &sx, &sy);

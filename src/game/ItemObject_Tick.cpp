@@ -192,6 +192,8 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 /* Defined below. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub);
 void ItemObject_Tick_MonsterShieldGhost(ItemObject *self);
+/* The three ghosts, by variant. */
+enum MonsterShieldGhost { MSHIELD_GHOST_PINK, MSHIELD_GHOST_ORANGE, MSHIELD_GHOST_LIGHT_BLUE, MSHIELD_GHOSTS };
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w);
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub);
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub);
@@ -1270,7 +1272,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         self->step++;
     case MSHIELD_HALF_TURN:
         if (w->angle < DEG_TO_RAD(180.0f)) {
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < MSHIELD_GHOSTS; i++) {
                 ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
@@ -1332,17 +1334,17 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
         switch (self->variant) {
-        case 0:
+        case MSHIELD_GHOST_PINK:
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
             break;
-        case 1:
+        case MSHIELD_GHOST_ORANGE:
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
             break;
-        case 2:
+        case MSHIELD_GHOST_LIGHT_BLUE:
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 0);
@@ -1350,10 +1352,10 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         }
         self->sprite.alpha = 0.0f;
         Vec3_Set(&w->offset, 0.0f, 3.0f, 5.0f);
-        if (self->variant == 1) {
+        if (self->variant == MSHIELD_GHOST_ORANGE) {
             Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(120.0f));
         }
-        if (self->variant == 2) {
+        if (self->variant == MSHIELD_GHOST_LIGHT_BLUE) {
             Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(240.0f));
         }
         w->timers[0] = 600;

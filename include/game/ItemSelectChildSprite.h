@@ -57,7 +57,7 @@ struct ItemSelectChildSprite {
     float y, scale;
     int color;
     unsigned char mode;
-    int handle, variant;
+    int handle, place; /* place: g_gameMode or CHILD_PLACE_DN_CHALLENGE */
     clFloatCounter *fade;
     int countdown;
     float x, baseY;
