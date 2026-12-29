@@ -8149,7 +8149,7 @@ o->fx = 0;` (13, 5 files).
 - An inline that contains calls is as safe to try as one with only
   stores: the calls stay calls, nothing else moves.
 - `Item_Dispose(item)` (game/ItemDispose.h) is
-  `ItemObject_DecrementCategoryBudget(item);
+  `item->DecrementCategoryBudget();
   SpriteSlot_Container_Free(item);`, what each item tick does in
   ITEM_STATE_DONE: 66 of 67 places take it (one in BananaTriple.c
   differs). The header declares the two functions itself, with the owner
@@ -12044,6 +12044,26 @@ constructor, `new Sprite(anim, loop, x, y)`, when the unit defines that
 inline as clFlow.cpp does (scale 1, rotation and alpha 0). On 12-28 this
 replaced clFlowTaPlease's C8ParamSprite (kept on 12-03 for its two-argument
 constructor) and resultscene's ResultParamsSprite with the dol unchanged.
+
+## Free functions to members with to_member.py (lane 1, 12-29)
+
+- `python3 -I tools/helpers/to_member.py [--write] OLD=Class::New ...` (or
+  `--file pairs.tsv`) rewrites the definition (the first parameter becomes
+  `this`, `this->x` loses `this->` unless a parameter or local is called
+  `x`), drops the free prototypes and every `OLD(a, ...)` call becomes
+  `a->New(...)`. It adds the declaration to the class under a "Members
+  from free functions" line. Then do a clean build, take the mangled names
+  from nm for symbols.txt, and check the patch dry-runs.
+- 12-29: 46 functions in Item, KartItem, DrawEffect*, ItemObjectManager
+  (docs/notes/item_member_renames.tsv, effect_member_renames.tsv) moved
+  with main.dol unchanged, static helpers and `static inline` ones
+  included. A header whose inline now calls `kart->X()` needs the class
+  header instead of a forward declaration (DrawEffectSlotInline.h,
+  ItemSpriteInline.h).
+- Left free from lane 2's census: functions that walk a whole array
+  (DrawEffectPool UpdateSlots, PCBCheck's four-slot loops, RaceContext's
+  Slot_InitItem), clDrawMan_EndFrame_NoOp, CardRw_IsOn, and the asm-held
+  clNormal3D RequestJoints/AnimateJoints and Car_ScaleSpeed.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
