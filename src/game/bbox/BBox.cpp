@@ -212,13 +212,9 @@ void BBox::EnsureChild(int oct) {
  * recurses into the children; a box outside the frustum is hidden whole
  * with Hide, which sets the hidden bit on every shadow of the box and its
  * children (HideList).
- *
- * ASSUMED: HideList and Hide carry one compiled-out assertion each. Nothing
- * of an assertion is left in a release build, but the inliner counts the
- * empty statement, and that weight gives the expansion depth of both
- * recursive functions (docs/thread_tips.md, "Draw utility TU, solved"). */
-
-#define BBOX_ASSERT(cond) ((void)0)
+ * The draw object is a local in HideList: the inliner counts that statement,
+ * and it gives the expansion depth of both recursive functions
+ * (docs/thread_tips.md, "Draw utility TU, solved"). */
 
 /* With the box in the view frustum, shows or hides each shadow object by
  * its own sphere (skipping hidden joints) and checks the child boxes;
@@ -243,14 +239,13 @@ void BBox::Visible() {
 }
 
 void BBox::HideList() {
-    BBOX_ASSERT(this);
     for (ShadowEntry *l = head; l; l = l->next) {
-        l->dobj->flags |= 1;
+        FlagObject *dobj = l->dobj;
+        dobj->flags |= 1; /* DOBJ_HIDDEN */
     }
 }
 
 void BBox::Hide() {
-    BBOX_ASSERT(this);
     HideList();
     for (BBox *c = child; c; c = c->next) {
         c->Hide();
