@@ -100,7 +100,8 @@ extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
-struct RaceSound; extern RaceSound *g_raceSound;
+struct RaceSound;
+extern RaceSound *g_raceSound;
 
 extern float g_koopaFlameScaleMin;
 extern float g_koopaFlameScaleRange;
@@ -324,9 +325,16 @@ inline void BossKoopa::Draw() {
 
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
-struct InputCmd; struct KartVisual;
-struct LakituStart; struct clMap; struct ChallengeGoalCamera;
-struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
+struct InputCmd;
+struct KartVisual;
+struct LakituStart;
+struct clMap;
+struct ChallengeGoalCamera;
+struct HudManager;
+struct CastleDebris;
+struct DemoVfx;
+struct KPCourseData;
+struct clCGameKPCoin;
 /* Koopa coin challenge (MiniGame). The destructor is declared first, so it
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */

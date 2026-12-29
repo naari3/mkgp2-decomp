@@ -591,7 +591,8 @@ ItemGridState::ItemGridState() {
     groups[GRID_CARD + 1] = 0;
     groups[GRID_CARD + 2] = 0;
     groups[GRID_CURSOR] = 0;
-    PreloadResource(RES_PLATE_GREEN); PreloadResource(RES_ITEMSEL_USE_LAST);
+    PreloadResource(RES_PLATE_GREEN);
+    PreloadResource(RES_ITEMSEL_USE_LAST);
     ResCtrl resource;
     resource.resId = RES_PLATE_GREEN;
     resource.flag = 1;
@@ -599,7 +600,7 @@ ItemGridState::ItemGridState() {
     resource.y = 150.0f;
     resource.z = 1.0f;
     handle = resource.CreateHandle(6);
-    SpriteHandle_SetActiveFlag(handle,0);
+    SpriteHandle_SetActiveFlag(handle, 0);
     SpriteHandle_RecomputeCull(handle);
 
     for (row = 0; row < 3; ++row) {
@@ -617,7 +618,7 @@ ItemGridState::ItemGridState() {
     ids[1] = player->selected[1];
     ids[2] = player->selected[2];
     for (i = 0; i < 3; ++i) {
-        InitializeItem(player,ids,i);
+        InitializeItem(player, ids, i);
     }
 }
 
@@ -892,7 +893,10 @@ ItemSelectState::~ItemSelectState() {
         ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, i % 11, i / 11))));
     }
     for (int i = 0; i < SPRITE_COUNT; i++) SpriteHandle_Destroy(sprites[i]);
-    ReleaseResource(RES_ITEMSEL_PANEL);ReleaseResource(RES_HEAD_MARIO);ReleaseResource(RES_ITEMSEL_OWN_ITEMS);ReleaseResource(RES_ITEMSEL_BAR);
+    ReleaseResource(RES_ITEMSEL_PANEL);
+    ReleaseResource(RES_HEAD_MARIO);
+    ReleaseResource(RES_ITEMSEL_OWN_ITEMS);
+    ReleaseResource(RES_ITEMSEL_BAR);
 }
 
 /* One frame: the phases, the chooser, then every sprite. */

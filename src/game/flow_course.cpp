@@ -45,7 +45,8 @@ struct RowAnimation {
     float scale;
 };
 inline void SetRowScale(Sprite *p, float scale) {
-    p->scaleX = scale; p->scaleY = scale;
+    p->scaleX = scale;
+    p->scaleY = scale;
 }
 /* === .data 0x8049B1E0 === */
 extern "C" {

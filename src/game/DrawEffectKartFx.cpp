@@ -2247,7 +2247,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if (self->variant == 0) {
             if (0.5f <= owner->tireStrength) {
                 float f;
-                Vec2_RotateY(&rotated,&owner->travel,-Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
+                Vec2_RotateY(&rotated, &owner->travel, -Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
                 f = rotated.x / 10.0f;
                 if (f < -1.0f) f = -1.0f;
                 if (1.0f < f) f = 1.0f;
@@ -2321,26 +2321,30 @@ void KartFx_Shield_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        self->work.children[SHIELD_ARROW]->Free(); self->work.children[SHIELD_GLOW]->Free(); self->work.children[SHIELD_REFLECT_ARROW]->Free(); self->work.children[SHIELD_WAVE]->Free();
+        self->work.children[SHIELD_ARROW]->Free();
+        self->work.children[SHIELD_GLOW]->Free();
+        self->work.children[SHIELD_REFLECT_ARROW]->Free();
+        self->work.children[SHIELD_WAVE]->Free();
         self->work.children[SHIELD_ARROW] = 0;
         self->work.children[SHIELD_GLOW] = 0;
         self->work.children[SHIELD_REFLECT_ARROW] = 0;
         self->work.children[SHIELD_WAVE] = 0;
         if (self->work.shield.seChannel >= 0) self->work.shield.seChannel = -1;
-        self->Free(); return;
+        self->Free();
+        return;
     }
-    Mtx_TransposeToMtx44(root,self->work.driver->GetKartRootMtx());
-    Vec3_Set(&offset,0.0f,7.0f,0.0f);
+    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    Vec3_Set(&offset, 0.0f, 7.0f, 0.0f);
     Vec3_Scale(self->work.driver->GetFxSizeFactor(), &offset, &offset);
-    Mtx44_TransformVec3(&world,root,offset);
+    Mtx44_TransformVec3(&world, root, offset);
     camera = &g_drawEffectCamera.eye;
-    Vec3_Subtract_DestFirst(&offset,&world,camera);
+    Vec3_Subtract_DestFirst(&offset, &world, camera);
     distance = Vec3_Magnitude(&offset);
     distance = 1.0f / distance;
     distance = -8.0f * distance;
     distance = self->scale * distance;
     Vec3_Scale(distance, &offset, &offset);
-    Vec3_Add_DestFirst(&self->pos,&world,&offset);
+    Vec3_Add_DestFirst(&self->pos, &world, &offset);
     character = KartFx_GetCharacter(self->work.driver);
     factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
     scale = 1.3f * self->work.driver->GetFxSizeFactor();
@@ -2379,7 +2383,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     for (i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
         if (cursor->child) {
             Shield_HideInFirstPerson(cursor->child, self->work.driver);
-            Vec3_Copy(&cursor->child->pos,&self->pos);
+            Vec3_Copy(&cursor->child->pos, &self->pos);
             cursor->child->scale = self->scale;
             if (i == SHIELD_WAVE) cursor->child->scale *= 0.9f;
             if (i != SHIELD_WAVE) {
@@ -2396,7 +2400,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 Matrix4_PreMultiplyRotX(pitch, matrix, matrix);
                 Matrix4_PreMultiplyRotZ(roll, matrix, matrix);
                 Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
-                Mtx44_Translate(matrix,matrix,self->work.children[SHIELD_WAVE]->pos);
+                Mtx44_Translate(matrix, matrix, self->work.children[SHIELD_WAVE]->pos);
                 self->work.children[SHIELD_WAVE]->slot.SetMatrix(matrix);
             }
         }
@@ -3124,7 +3128,8 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_OUT:
         if (self->FadeStep(0.2f)) {
-            self->slot.visible = 0; self->GoTo(DRAWEFFECT_STATE_END);
+            self->slot.visible = 0;
+            self->GoTo(DRAWEFFECT_STATE_END);
         }
         break;
     case DRAWEFFECT_STATE_END:
@@ -3385,7 +3390,9 @@ static inline void PickColor(DrawEffect *self, int red, int green, int blue) {
 }
 
 static inline void SetTint(DrawEffect *self, int red, int green, int blue) {
-    self->work.tint.red = 0.0f; self->work.tint.green = 0.0f; self->work.tint.blue = 0.0f;
+    self->work.tint.red = 0.0f;
+    self->work.tint.green = 0.0f;
+    self->work.tint.blue = 0.0f;
     if (red) self->work.tint.red = 1.0f;
     if (green) self->work.tint.green = 1.0f;
     if (blue) self->work.tint.blue = 1.0f;
@@ -3414,24 +3421,32 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         self->work.tint.alpha = 0.0f;
         SetTint(self, red, green, blue);
         PickColor(self, red, green, blue);
-        self->work.kartTint.covering = 0; ++self->state; self->step = 0;
+        self->work.kartTint.covering = 0;
+        ++self->state;
+        self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         if (red || green || blue) {
             SetTint(self, red, green, blue);
             PickColor(self, red, green, blue);
-            self->work.timers[3] = 0; ++self->state; self->step = 0;
+            self->work.timers[3] = 0;
+            ++self->state;
+            self->step = 0;
         }
         break;
     case KARTTINT_SHOWN:
         if (self->work.timers[3] == 0 && (red || green || blue)) {
             PickColor(self, red, green, blue);
-            self->step = 0; self->work.timers[3] = 60;
+            self->step = 0;
+            self->work.timers[3] = 60;
         }
         switch (self->step) {
         case KARTTINT_START:
             if (self->work.kartTint.color == KARTTINT_NONE) self->work.timers[0] = 120;
             else self->work.timers[0] = 60;
-            self->work.timers[1] = 10; self->work.timers[2] = 3; self->work.kartTint.covering = 1; ++self->step;
+            self->work.timers[1] = 10;
+            self->work.timers[2] = 3;
+            self->work.kartTint.covering = 1;
+            ++self->step;
         case KARTTINT_HOLD:
             if (self->work.timers[1] != 0) {
                 Float_StepUp(&self->work.tint.alpha, 0.2f, 1.0f);
@@ -3443,8 +3458,10 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             break;
         case KARTTINT_FADE:
             if (Decay(&self->work.tint.alpha, 0.01f)) {
-                self->work.tint.alpha = 0.0f; self->ResetShadow();
-                self->GoTo(DRAWEFFECT_STATE_RUN); return;
+                self->work.tint.alpha = 0.0f;
+                self->ResetShadow();
+                self->GoTo(DRAWEFFECT_STATE_RUN);
+                return;
             }
             break;
         }

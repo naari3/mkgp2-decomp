@@ -65,7 +65,8 @@
 #include "game/SafeDelete.h"
 #include "game/RaceBeginInline.h"
 
-struct RaceSound; extern RaceSound *g_raceSound;
+struct RaceSound;
+extern RaceSound *g_raceSound;
 
 extern "C" {
 

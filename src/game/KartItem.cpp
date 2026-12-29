@@ -236,7 +236,7 @@ typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
 
-extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
+extern const char *g_jointNameInfo, *g_jointNameHandNull, *g_jointNameHandGoo, *g_jointNameHandPa, *g_jointNameHead;
 }
 
 /* The item-use counters. Their .data (the two switch tables of the inline

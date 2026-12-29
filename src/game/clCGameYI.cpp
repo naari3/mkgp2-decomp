@@ -383,16 +383,19 @@ CoinIcons::CoinIcons(int n) {
 
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
-    RaceGame_InitManagers(); SetReverseRoundFlag(0);
+    RaceGame_InitManagers();
+    SetReverseRoundFlag(0);
     ChallengeGame_CreateCourse(env, lights, shadow);
-    float x,z; GetStartPosition(0,&x,0,&z);
+    float x, z;
+    GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 6, 0, 0);
     car->losesCoins = 0;
     car->coinBonusEnabled = 0;
     car->GetDriver()->EnableEffects();
     car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
-    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ChallengeGame_FinishView(&scene, &hud);
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
+    ChallengeGame_FinishView(&scene, &hud);
     RaceGame_BeginWithCamera(scene);
     g_courseObjectLap = 1;
     active = 0;

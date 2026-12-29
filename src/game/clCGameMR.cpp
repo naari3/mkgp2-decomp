@@ -100,7 +100,8 @@ struct SuikaSlot {
 
 extern "C" {
 extern const Vec g_suikaBallCheckpoints[4][2];
-struct RaceSound; extern RaceSound *g_raceSound;
+struct RaceSound;
+extern RaceSound *g_raceSound;
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
 
@@ -216,8 +217,12 @@ struct GoalSegment {
     GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
         Vec a;
         Vec b;
-        a.x = ax; a.y = ay; a.z = az;
-        b.x = bx; b.y = by; b.z = bz;
+        a.x = ax;
+        a.y = ay;
+        a.z = az;
+        b.x = bx;
+        b.y = by;
+        b.z = bz;
         Set(a, b);
     }
     void Set(Vec a, Vec b) {

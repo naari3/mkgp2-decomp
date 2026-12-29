@@ -77,9 +77,18 @@
 #include "game/ChallengeFrame.h"
 #include "game/CGameCoin.hpp"
 #include "game/RaceBeginInline.h"
-struct LakituStart; struct clMap; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
+struct LakituStart;
+struct clMap;
+struct clCamera;
+struct ChallengeGoalCamera;
+struct clShadow;
+struct HudManager;
+struct IconSet;
+struct clWater;
+struct clCGameDKCoin;
 
-struct RaceSound; extern RaceSound *g_raceSound;
+struct RaceSound;
+extern RaceSound *g_raceSound;
 
 #pragma section R ".extab_user"
 
