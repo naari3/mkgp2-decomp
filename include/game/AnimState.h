@@ -43,7 +43,7 @@ struct AnimState {
     AnimState(struct AnimEntry *entries);
     void Reset(struct AnimEntry *entries);
     void Init(AnimEntry *newEntries);
-    int Step();
+    bool Step();
     void SetEnabledTimers(float t);
     void SetSpeed(float speed);
     float GetTotalScaleX();

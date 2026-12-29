@@ -193,7 +193,7 @@ inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
 /* Advances every key timer by speed and sets each track that follows it
  * from its keys at the new time (looping timers start again); 1 once the
  * first timer is no longer running, 0 while it runs. */
-int AnimState::Step() {
+bool AnimState::Step() {
     signed char i;
     signed char valueCount;
     signed char key;
@@ -201,7 +201,7 @@ int AnimState::Step() {
     float t;
 
     if (entries == 0) {
-        return 0;
+        return false;
     }
     signed char posCount[3] = { 0 };
     signed char rotCount[3] = { 0 };

@@ -1265,9 +1265,9 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
 
     AnimState *anim = self->work.animations[0];
     if (anim != 0 && self->work.animations[1] != 0) {
-        int doneA = anim->Step();
-        int doneB = self->work.animations[1]->Step();
-        if ((unsigned char)doneA || (unsigned char)doneB) {
+        bool doneA = anim->Step();
+        bool doneB = self->work.animations[1]->Step();
+        if (doneA || doneB) {
             self->finished = 1;
         }
     } else {
