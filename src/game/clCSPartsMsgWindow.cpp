@@ -4,6 +4,7 @@
  * (clCSPartsAppearGhost). The unit emits the class's RTTI and vtable.
  * Deferred definitions are in reverse address order. px2/py2/sx2/sy2 are
  * animated but nothing draws with them. */
+#include "game/GameIds.h"
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/Rumble.h"
@@ -44,7 +45,7 @@ clCSPartsMsgWindow::clCSPartsMsgWindow() {
 }
 
 clCSPartsMsgWindow::~clCSPartsMsgWindow() {
-    ReleaseResource(0x57F);
+    ReleaseResource(RES_MSG_WINDOW);
     delete prompts;
 }
 
@@ -150,7 +151,7 @@ void clCSPartsMsgWindow::Update() {
 
 void clCSPartsMsgWindow::Draw() {
     if (state != STATE_DONE) {
-        Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, 0x57F, 0);
+        Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, RES_MSG_WINDOW, 0);
         DrawMessage();
         prompts->Update();
     }

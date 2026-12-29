@@ -2350,13 +2350,13 @@ inline void clCSPartsRanking::Update() {
     } else {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
     }
-    Draw2D_Sprite(0, 320.0f + slideL, 137.0f, 0x76A, 0);
+    Draw2D_Sprite(0, 320.0f + slideL, 137.0f, RES_TITLE_LINE, 0);
     Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + RES_SEL4_COURSE_NAME_0, 0);
     Draw2D_Sprite(0, slideL + sx, 127.0f, RES_SEL4_RANK_1ST, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 157.0f, RES_SEL4_NORMAL, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 214.0f, RES_SEL4_REVERSE, 0);
-    Draw2D_Sprite(0, 320.0f + slideL, 317.0f, 0x76A, 0);
-    Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + 0x751, 0);
+    Draw2D_Sprite(0, 320.0f + slideL, 317.0f, RES_TITLE_LINE, 0);
+    Draw2D_Sprite(0, 144.0f + slideL, 307.0f, course * 2 + RES_COURSE_LOGO_0, 0);
     Draw2D_Sprite(0, slideL + sx, 307.0f, RES_SEL4_RANK_1ST, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 337.0f, RES_SEL4_NORMAL, 0);
     Draw2D_Sprite(0, 101.0f + slideR, 394.0f, RES_SEL4_REVERSE, 0);

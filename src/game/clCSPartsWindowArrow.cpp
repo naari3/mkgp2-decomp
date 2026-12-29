@@ -8,6 +8,7 @@
  * close the file. Weak base destructors are discarded by the linker. */
 
 #include "game/DegToRad.h"
+#include "game/GameIds.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/CSAnimKey.h"
 #include "game/types/SelSlot.h"
@@ -48,11 +49,11 @@ static const CSAnimKey kArrowLeftLateKeys[5] = {
 };
 
 clCSPartsWindowArrow::clCSPartsWindowArrow() {
-    PreloadResource(0x8CD);
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowRightKeys, 1));
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowRightLateKeys, 1));
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowLeftKeys, 0));
-    Add(new clCSAnim(0x8CD, 0, 0, kArrowLeftLateKeys, 0));
+    PreloadResource(RES_CEREMONY_ARROW);
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowRightKeys, 1));
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowRightLateKeys, 1));
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowLeftKeys, 0));
+    Add(new clCSAnim(RES_CEREMONY_ARROW, 0, 0, kArrowLeftLateKeys, 0));
 }
 
 clCSPartsWindowArrow::~clCSPartsWindowArrow() {

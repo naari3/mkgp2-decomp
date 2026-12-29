@@ -62,11 +62,11 @@ static const int taRounds[8][2] = {
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
     sprite->SetAnimParam(RES_BGIMG_MH_5A, taLabels[cup][round][0]);
     sprite->SetAnimParam(RES_BGIMG_MH_5B, taLabels[cup][round][1]);
-    sprite->SetAnimParam(0x1E5B, taRounds[cup][round]);
-    sprite->SetAnimParam(0x1AB4, taSymbols[cup][round]);
+    sprite->SetAnimParam(RES_COURSE_MAP_MR_1, taRounds[cup][round]);
+    sprite->SetAnimParam(RES_TAINFO_COURSE_YI_1, taSymbols[cup][round]);
 }
 inline void C8SetDigit(Sprite *s, int value, short *digit) {
-    s->SetAnimParam(*digit, (short)(value + 0x1A9A));
+    s->SetAnimParam(*digit, (short)(value + RES_TAINFO_DIGIT_0));
 }
 clFlowTaPlease::clFlowTaPlease() :
     prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
@@ -87,18 +87,18 @@ clFlowTaPlease::clFlowTaPlease() :
     }
     params[0] = sprite->FindParam(RES_BLANK);
     params[1] = sprite->FindParam(RES_SYSFONT_DIGIT_0);
-    params[2] = sprite->FindParam(0x1ED1);
-    params[3] = sprite->FindParam(0x1ED3);
+    params[2] = sprite->FindParam(RES_SYSFONT_DIGIT_0 + 2);
+    params[3] = sprite->FindParam(RES_SYSFONT_DIGIT_0 + 4);
     *params[1] = 0x2901;
     *params[3] = 0x23E5;
     SetTrackLabels(g_longRoundFlag, g_cupId - 1);
     float time = TaRecord_GetTime_Current(0);
-    short *digit0 = sprite->FindParam(0x1A9A);
-    short *digit1 = sprite->FindParam(0x1A9B);
-    short *digit2 = sprite->FindParam(0x1A9C);
-    short *digit3 = sprite->FindParam(0x1A9D);
-    short *digit4 = sprite->FindParam(0x1A9E);
-    short *digit5 = sprite->FindParam(0x1A9F);
+    short *digit0 = sprite->FindParam(RES_TAINFO_DIGIT_0);
+    short *digit1 = sprite->FindParam(RES_TAINFO_DIGIT_0 + 1);
+    short *digit2 = sprite->FindParam(RES_TAINFO_DIGIT_0 + 2);
+    short *digit3 = sprite->FindParam(RES_TAINFO_DIGIT_0 + 3);
+    short *digit4 = sprite->FindParam(RES_TAINFO_DIGIT_0 + 4);
+    short *digit5 = sprite->FindParam(RES_TAINFO_DIGIT_0 + 5);
     C8SetDigit(sprite, Time_GetClockDigit(0, time), digit0);
     C8SetDigit(sprite, Time_GetClockDigit(1, time), digit1);
     C8SetDigit(sprite, Time_GetClockDigit(2, time), digit2);
@@ -106,8 +106,8 @@ clFlowTaPlease::clFlowTaPlease() :
     C8SetDigit(sprite, Time_GetClockDigit(5, time), digit4);
     C8SetDigit(sprite, Time_GetClockDigit(7, time), digit5);
     sprite->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_TRIPLE_KINOKO);
-    sprite->SetAnimParam(0x1E1D, 0x1E20);
-    sprite->SetAnimParam(0x17A4, 0x17A6);
+    sprite->SetAnimParam(RES_ITEM_OVERLAY_0, RES_ITEM_OVERLAY_0 + 3);
+    sprite->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, RES_ITEMINFO_PANEL_BLUE);
     sprite->Preload();
     prompt->SetFrontPos(256.0f, 454.0f);
     prompt->SetFrontHandlePos(345.0f, 450.0f);

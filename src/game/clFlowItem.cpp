@@ -248,7 +248,7 @@ inline void ItemGridState::PresentationParams() {
         groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_N, resources[0]);
         groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_E, resources[1]);
         groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_W, resources[2]);
-        groups[2]->SetAnimParamCached(0x192b, RES_ITEMSEL_USE_LAST);
+        groups[2]->SetAnimParamCached(RES_ITEMSEL_CHOOSE_NEW, RES_ITEMSEL_USE_LAST);
     }
 }
 inline void ItemGridState::SetTextAlpha(int alpha) {
@@ -457,7 +457,7 @@ void RefillChoice::Update() {
             horizontal = 1;
             groups[1]->Reload(0x51);
             groups[1]->sprite->SetLoop(1);
-            groups[1]->SetAnimParamCached(0x17e4, count + 0x17e4);
+            groups[1]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, count + RES_ITEMSEL_SLOT_1);
             resource = RES_ITEM_TILE_MIDORI_KOURA;
             selected = 0;
         }
@@ -478,8 +478,8 @@ void RefillChoice::Update() {
                 SpriteAnimSample pos;
                 PlaceText(groups[0], RES_BLANK, text[0], pos);
                 PlaceText(groups[0], RES_SYSFONT_DIGIT_0, text[1], pos);
-                PlaceText(groups[0], 0x1ed1, text[2], pos);
-                PlaceText(groups[0], 0x1ed3, text[3], pos);
+                PlaceText(groups[0], RES_SYSFONT_DIGIT_0 + 2, text[2], pos);
+                PlaceText(groups[0], RES_SYSFONT_DIGIT_0 + 4, text[3], pos);
                 int row = this->row;
                 int column = this->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row));
@@ -488,8 +488,8 @@ void RefillChoice::Update() {
                 text[2]->SetTexture(Item_GetShortDescription(descriptor, 1));
                 text[3]->SetTexture(Item_GetShortDescription(descriptor, 2));
                 groups[0]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
-                groups[0]->SetAnimParamCached(0x1ed1, RES_BLANK);
-                groups[0]->SetAnimParamCached(0x1ed3, RES_BLANK);
+                groups[0]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
+                groups[0]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
             }
             if (phase >= 45) phase = 45;
             float fade = (phase - 40.0f) / 5.0f;
@@ -707,20 +707,20 @@ void ItemGridState::InitSprites() {
         groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[i]);
         int item = PlayerData_ResolveUnlockedIdByIndex(player, itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
-        groups[group]->SetAnimParamCached(0x1e1d, field < 0 ? -1 : field + 0x1e1d);
+        groups[group]->SetAnimParamCached(RES_ITEM_OVERLAY_0, field < 0 ? -1 : field + RES_ITEM_OVERLAY_0);
         field = Item_GetTier(item);
-        groups[group]->SetAnimParamCached(0x17a4, field < 0 ? -1 : field + 0x17a3);
+        groups[group]->SetAnimParamCached(RES_ITEMINFO_PANEL_GREEN, field < 0 ? -1 : field + RES_ITEMINFO_PANEL_RED);
         PlaceText(groups[group], RES_BLANK, texts[i][0], pos);
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0, texts[i][1], pos);
-        PlaceText(groups[group], 0x1ed1, texts[i][2], pos);
-        PlaceText(groups[group], 0x1ed3, texts[i][3], pos);
+        PlaceText(groups[group], RES_SYSFONT_DIGIT_0 + 2, texts[i][2], pos);
+        PlaceText(groups[group], RES_SYSFONT_DIGIT_0 + 4, texts[i][3], pos);
         texts[i][0]->SetTexture(Item_GetLocalizedName(item));
         texts[i][1]->SetTexture(Item_GetShortDescription(item, 0));
         texts[i][2]->SetTexture(Item_GetShortDescription(item, 1));
         texts[i][3]->SetTexture(Item_GetShortDescription(item, 2));
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
-        groups[group]->SetAnimParamCached(0x1ed1, RES_BLANK);
-        groups[group]->SetAnimParamCached(0x1ed3, RES_BLANK);
+        groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
+        groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
         for (int k = 0; k < 4; k++) texts[i][k]->color = 0xffffff00;
     }
     PresentationParams();
@@ -954,11 +954,11 @@ void ItemSelectState::InitSprites() {
     SpriteGroup_CreateOrInit(&groups[4], &sItemSelectGroup4Id, 0, -640.0f, -480.0f);
     SpriteGroup_CreateOrInit(&groups[5], &sItemSelectGroup5Id, 0, -640.0f, -480.0f);
     int character = CharacterOrder(g_characterId) * 3;
-    groups[2]->SetAnimParamCached(0x17bc, character + 0x17bc);
-    groups[2]->SetAnimParamCached(0x17bd, character + 0x17bd);
-    groups[2]->SetAnimParamCached(0x17be, character + 0x17be);
-    groups[4]->SetAnimParamCached(0x17e4, 0x17e5);
-    groups[5]->SetAnimParamCached(0x17e4, 0x17e6);
+    groups[2]->SetAnimParamCached(RES_ITEMSEL_FRAME_TOP, character + RES_ITEMSEL_FRAME_TOP);
+    groups[2]->SetAnimParamCached(RES_ITEMSEL_FRAME_MIDDLE, character + RES_ITEMSEL_FRAME_MIDDLE);
+    groups[2]->SetAnimParamCached(RES_ITEMSEL_FRAME_BOTTOM, character + RES_ITEMSEL_FRAME_BOTTOM);
+    groups[4]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, RES_ITEMSEL_SLOT_2);
+    groups[5]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, RES_ITEMSEL_SLOT_3);
     for (int k = 1; k < 6; k++) groups[k]->sprite->layer = 5;
     Sprite *sprite = groups[3]->sprite;
     sprite->SetScale(0.6f);

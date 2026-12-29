@@ -37,11 +37,11 @@ clFlowClass::clFlowClass() {
     SpriteSystem_EnsureInit();
     PreloadResource(RES_VS_WAIT_TEXT);
     PreloadResource(RES_VS_WAIT_BAR);
-    PreloadResource(0x1666);
-    PreloadResource(0x1ADE);
-    PreloadResource(0x1ADF);
-    PreloadResource(0x1AE0);
-    PreloadResource(0x166F);
+    PreloadResource(RES_CCSEL_50CC);
+    PreloadResource(RES_TITLE_CLASS_VS);
+    PreloadResource(RES_TITLE_CLASS_GP);
+    PreloadResource(RES_TITLE_CLASS_TA);
+    PreloadResource(RES_CCSEL_TA_HINT);
     sprites[0] = new Sprite(0xE, 1, 0);
     if (g_gameMode == GAMEMODE_VS) {
         sprites[0]->SetPos(148.0f, 230.0f);
@@ -97,11 +97,11 @@ clFlowClass::~clFlowClass() {
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
-    ReleaseResource(0x166F);
-    ReleaseResource(0x1AE0);
-    ReleaseResource(0x1ADF);
-    ReleaseResource(0x1ADE);
-    ReleaseResource(0x1666);
+    ReleaseResource(RES_CCSEL_TA_HINT);
+    ReleaseResource(RES_TITLE_CLASS_TA);
+    ReleaseResource(RES_TITLE_CLASS_GP);
+    ReleaseResource(RES_TITLE_CLASS_VS);
+    ReleaseResource(RES_CCSEL_50CC);
     ReleaseResource(RES_VS_WAIT_BAR);
     ReleaseResource(RES_VS_WAIT_TEXT);
     /* Written out one by one: the three class sprites are deleted last

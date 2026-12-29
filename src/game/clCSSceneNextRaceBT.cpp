@@ -299,7 +299,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
         ->SetTexture(GetLangText(
             LANG_WAIT_OTHERS, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);
-    prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
+    prompt = new SpritePairOwner(0x73, 0x14, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
     prompt->SetFrontHandlePos(254.0f, 452.0f);
     prompt->SetBackPos(347.0f, 450.0f);

@@ -70,7 +70,7 @@ clFlowEntry::clFlowEntry() {
     if (takeCard) {
         card_send_insert_cmd_init();
     } else {
-        sprite->SetAnimParam(0x1B21, 0x1B20);
+        sprite->SetAnimParam(RES_VS_WAIT_INSERT_CARD, RES_VS_WAIT_FOR_OTHERS);
     }
 }
 

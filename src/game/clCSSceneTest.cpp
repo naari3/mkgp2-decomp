@@ -316,7 +316,7 @@ public:
             else tierSprite = tier + 0x503;
             overlaySprite = overlay < 0 ? -1 : overlay + 0x4f3;
             params = ItemClass_GetColor(tier);
-            Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
+            Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, RES_CEREMONY_BAND, 0);
             Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
             int icon = Cup_GetModelResource(g_cupId, 0);
             Draw2D_SpriteRGBA(layer + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);

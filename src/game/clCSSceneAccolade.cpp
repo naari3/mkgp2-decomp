@@ -585,15 +585,15 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     PreloadResource(RES_AWARD_BANNER);
     if (item != 0) {
         if (winnerIsLocal) {
-            PreloadResource(0x14E7);
-            PreloadResource(0x14E8);
+            PreloadResource(RES_AWARD_WINDOW_LEFT);
+            PreloadResource(RES_AWARD_WINDOW_MIDDLE);
             PreloadResource(RES_AWARD_PRIZE_WREATH);
-            PreloadResource(0x14EA);
-            PreloadResource(0x14E6);
+            PreloadResource(RES_AWARD_PLATE_SILVER);
+            PreloadResource(RES_AWARD_BAR_GOLD);
         } else {
             PreloadResource(RES_AWARD_PRIZE_ITEM_BAR);
             PreloadResource(RES_AWARD_WREATH_SMALL);
-            PreloadResource(0x14E9);
+            PreloadResource(RES_AWARD_LINE);
         }
     }
 }
@@ -642,17 +642,17 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     } else {
         tierSprite = -1;
     }
-    int overlaySprite = overlay >= 0 ? overlay + 0x1E1D : -1;
+    int overlaySprite = overlay >= 0 ? overlay + RES_ITEM_OVERLAY_0 : -1;
     ItemClassColor *col = ItemClass_GetColor(tier);
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER, 0);
-    Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
-    Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, 0x14E8, 0);
+    Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, RES_AWARD_WINDOW_LEFT, 0);
+    Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, RES_AWARD_WINDOW_MIDDLE, 0);
     Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, RES_AWARD_PRIZE_WREATH, 0);
-    Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, 0x14EA, 0);
+    Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, RES_AWARD_PLATE_SILVER, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, tierSprite, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, overlaySprite, 0);
     Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
-    Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
+    Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, RES_AWARD_BAR_GOLD, 0);
     Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(LANG_GOT_NEW_ITEM, -1));
     if (col != 0) {
         Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
@@ -710,7 +710,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.advance = -2.0f;
         ctx->Draw(&tm, 0);
     }
-    Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, 0x14E9, 0);
+    Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, RES_AWARD_LINE, 0);
     RankSlot *slot = RankSlot_GetByIndex(0);
     name = slot->name;
     if (name[0] != 0) {
@@ -1020,9 +1020,9 @@ void clCSSceneAccolade::Draw()
                 yy = dy + yy;
                 Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 5.0f / 7.0f, 5.0f / 7.0f, portraitAlpha, nameplate, 0);
                 if (i < 3) {
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + 0x14DB, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + RES_AWARD_RANK_RING_0, 0);
                 } else {
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, 0x14DE, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, RES_AWARD_RANK_RING_GLOW, 0);
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + 0x14DC, 0);
                 }
                 const RankVec2 *q = &sRankNamePos[kart][i];

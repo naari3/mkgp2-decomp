@@ -178,7 +178,7 @@ struct clCoinPerfect : FadeObj {
         r[0].resId = (short)(n % 10 + RES_COIN_DIGIT_0);
         r[0].Show(584.5f, 138.0f, 1.0f);
         r[0].SetScale(0.6f);
-        r[2].resId = 0x14C9;
+        r[2].resId = RES_DK_COIN_PLUS;
         r[2].Show(560.5f, 138.0f, 1.0f);
         r[2].SetScale(0.4f);
         text.SetTexture("%s ", GetLangText(LANG_PERFECT, -1));
@@ -935,8 +935,8 @@ void ItemWnd::ShowItem() {
         }
         spr[1] = new Sprite(0x19F, 1, 0);
         spr[1]->SetPos(386.0f, 256.0f);
-        spr[1]->SetAnimParam(0x1E1D, rb);
-        spr[1]->SetAnimParam(0x17A4, ra);
+        spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
+        spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
         spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId, 0));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
@@ -945,9 +945,9 @@ void ItemWnd::ShowItem() {
         texts[3].SetPos(pos.x, pos.y);
         spr[1]->Sample(RES_SYSFONT_DIGIT_0, &pos);
         texts[4].SetPos(pos.x, pos.y);
-        spr[1]->Sample(0x1ED1, &pos);
+        spr[1]->Sample(RES_SYSFONT_DIGIT_0 + 2, &pos);
         texts[5].SetPos(pos.x, pos.y);
-        spr[1]->Sample(0x1ED3, &pos);
+        spr[1]->Sample(RES_SYSFONT_DIGIT_0 + 4, &pos);
         texts[6].SetPos(pos.x, pos.y);
         texts[3].SetTexture(Item_GetLocalizedName(itemId));
         texts[4].SetTexture(Item_GetDescription(itemId, 0));
@@ -956,8 +956,8 @@ void ItemWnd::ShowItem() {
         SetGotItemText();
         texts[1].ApplyAlign();
         spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0, RES_BLANK);
-        spr[1]->SetAnimParam(0x1ED1, RES_BLANK);
-        spr[1]->SetAnimParam(0x1ED3, RES_BLANK);
+        spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
+        spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
         texts[3].color = 0xE0202000;
         texts[4].color = 0xFFFFFF00;
         texts[5].color = 0xFFFFFF00;
@@ -1049,7 +1049,7 @@ void ItemWnd::ShowTicket() {
         }
         spr[1] = new Sprite(0x1B3, 1, 0);
         spr[1]->SetPos(320.0f, 258.0f);
-        spr[1]->SetAnimParam(0xC3F, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
+        spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
         SetTicketText(CoinTicket_GetText(entry->param));
@@ -1620,7 +1620,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
     bar->SetPos(640.0f, 269.5f);
     bar->layer = 1;
     label.Clear();
-    label.resId = 0x16D7;
+    label.resId = RES_MILEAGE_TOTAL;
     if (isEnglishVersion() == 0) {
         label.Show(393.0f, 298.0f, 1.0f);
     } else {
@@ -1756,11 +1756,11 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     spr->layer = 1;
     tracks[4].Set(379.5f, 379.5f, 1.0e39f);
     tracks[3].Set(960.0f, 320.0f, 0.05f);
-    r[0].resId = 0x16D6;
+    r[0].resId = RES_MILEAGE_TOTAL_SO_FAR;
     if (isEnglishVersion() == 0) {
-        r[1].resId = 0x16D8;
+        r[1].resId = RES_MILEAGE_COIN;
     } else {
-        r[1].resId = 0x1924;
+        r[1].resId = RES_NEXT_GOODS;
         r[1].SetScale(0.8f);
     }
     text.SetTexture("Total MARIO  COIN");

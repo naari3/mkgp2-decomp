@@ -153,7 +153,7 @@ void clCSResultGP::Update() {
                     } else {
                         s = 0.5f * LUT_CosineDeg(45.0f * (e[i].t - 8.0f)) + 1.0f;
                     }
-                    Draw2D_SpriteScaled(layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
+                    Draw2D_SpriteScaled(layer + 1, -20.0f + x, 380.0f, s, s, i + RES_RESULT_RANK_0, 0);
                     if (e[i].t >= 10.0f) {
                         e[i].phase++;
                         e[i].t = 0.0f;
@@ -180,7 +180,7 @@ void clCSResultGP::Update() {
                     }
                     Draw2D_WTextF0(layer + 1, -30.0f + x, 408.0f, slot->name);
                     float nx = -20.0f + x;
-                    Draw2D_Sprite(layer + 1, nx, 380.0f, i + 0x96B, 0);
+                    Draw2D_Sprite(layer + 1, nx, 380.0f, i + RES_RESULT_RANK_0, 0);
                     if (slot->localPlayer) {
                         Draw2D_SpriteRGBA(layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
                                           0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, 2);

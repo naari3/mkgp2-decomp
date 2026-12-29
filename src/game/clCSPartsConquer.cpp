@@ -114,7 +114,7 @@ clCSPartsConquer::clCSPartsConquer() {
     SpriteGroup_CreateOrInit(&anims[1], &sResultSceneBottomId, 0, 320.0f, 384.0f);
     SpriteGroup_CreateOrInit(&anims[3], &sResultSceneTopFxId, 1, 320.0f, 85.0f);
     SpriteGroup_CreateOrInit(&anims[4], &sResultSceneBottomFxId, 1, 320.0f, 384.0f);
-    anims[0]->SetAnimParamCached(0x1529, s_cupAnim[slot]);
+    anims[0]->SetAnimParamCached(RES_CONQUER_YI, s_cupAnim[slot]);
     anims[3]->sprite->alpha = 0.0f;
     anims[4]->sprite->alpha = 0.0f;
     {

@@ -156,22 +156,22 @@ clFlowChara::clFlowChara() {
     SetSyncTarget(FLOW_CHARA);
     SetCourseParams(CUP_YI, 0, 0, 0);
     PreloadResource(RES_CHARA_NAME);
-    PreloadResource(0x169b);
-    PreloadResource(0x16ac);
-    PreloadResource(0x16ae);
+    PreloadResource(RES_CHARASEL_MARIO);
+    PreloadResource(RES_CHARASEL_EXPERT);
+    PreloadResource(RES_CHARASEL_STAT_NAMES);
     PreloadResource(RES_CHARASEL_BAR);
-    PreloadResource(0x16af);
+    PreloadResource(RES_CHARASEL_STARS_EMPTY);
     for (int i = 0; i < 0xd; i++) {
         PreloadResource((int)g_charaFrameParams[i].animA);
         PreloadResource((int)g_charaFrameParams[i].animB);
     }
-    PreloadResource(0x16af);
-    PreloadResource(0x16a8);
-    PreloadResource(0x1d55);
+    PreloadResource(RES_CHARASEL_STARS_EMPTY);
+    PreloadResource(RES_CHARASEL_FRAME);
+    PreloadResource(RES_CHARASEL_FRAME_GLOW);
     PreloadResource(RES_CHARA_PORTRAIT_MARIO);
-    PreloadResource(0x186c);
-    PreloadResource(0x16b0);
-    PreloadResource(0x16cc);
+    PreloadResource(RES_JOU_POINTER);
+    PreloadResource(RES_CHARASEL_STAR);
+    PreloadResource(RES_CHARASEL_STAR_ALPHA);
     PreloadResource(RES_COIN_PRIZE_TUNE);
     for (int i = 0; i < 0xd; i++) {
         sprites[i] = 0;
@@ -282,12 +282,12 @@ clFlowChara::~clFlowChara() {
     lightList = 0;
     display = 0;
     ReleaseResource(RES_CHARA_NAME);
-    ReleaseResource(0x169B);
-    ReleaseResource(0x16AC);
-    ReleaseResource(0x16AE);
+    ReleaseResource(RES_CHARASEL_MARIO);
+    ReleaseResource(RES_CHARASEL_EXPERT);
+    ReleaseResource(RES_CHARASEL_STAT_NAMES);
     ReleaseResource(RES_CHARASEL_BAR);
-    ReleaseResource(0x16AF);
-    ReleaseResource(0x16A8);
+    ReleaseResource(RES_CHARASEL_STARS_EMPTY);
+    ReleaseResource(RES_CHARASEL_FRAME);
     {
         for (int i = 0; i < CHARA_COUNT; i++) {
             delete sprites[i];
@@ -739,8 +739,8 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     } else {
         sprites[slot]->SetupAnim(anim, 0, 0);
     }
-    sprites[slot]->SetAnimParam(0x169B, g_charaFrameParams[slot].animA);
-    sprites[slot]->SetAnimParam(0x16A8, g_charaFrameParams[slot].animB);
+    sprites[slot]->SetAnimParam(RES_CHARASEL_MARIO, g_charaFrameParams[slot].animA);
+    sprites[slot]->SetAnimParam(RES_CHARASEL_FRAME, g_charaFrameParams[slot].animB);
     sprites[slot]->Preload();
     sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index +
                                     g_charaFrameParams[slot].baseX,

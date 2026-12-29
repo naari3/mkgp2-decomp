@@ -45,7 +45,7 @@ struct clRubBack {
         fade->Set(0, 0xFF, 0xD);
         {
             ResCtrl rc;
-            rc.resId = isEnglishVersion() == 0 ? 0x155C : 0xD7C;
+            rc.resId = isEnglishVersion() == 0 ? RES_POP_BURST : RES_POP_BURST_E;
             rc.SetColor(0xFFFFFF00);
             sprite = rc.CreateHandle(3);
         }

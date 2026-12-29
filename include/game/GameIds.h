@@ -172,6 +172,126 @@ enum CommonResource {
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
+/* Sprites named after their picture (tools/res_rects.py --crop shows it),
+ * one group per part of the game. */
+enum SceneSprite {
+    /* Card browser (sprite_card_1.tpl, sprite_sel_5_2 / 7 / 8.tpl,
+     * item_setsu_1.tpl) */
+    RES_CARD_ITEM_OVERLAY_0 = 0x4F3,     /* the streak behind an item picture; overlay n is + n */
+    RES_CARD_PAGE = 0x63F,               /* the folder page */
+    RES_CARD_PAGE_TABS = 0x640,
+    RES_CARD_STAR_BLUE_0 = 0x644,
+    RES_CARD_STAR_BLUE_1 = 0x645,
+    RES_CARD_BAR_PINK = 0x665,           /* left part */
+    RES_CARD_BAR_PINK_END = 0x666,
+    RES_CARD_BAR_BLUE = 0x667,
+    RES_CARD_BAR_BLUE_END = 0x668,
+    RES_CARD_150CC_TAG = 0x7B0,
+    RES_CARD_SHADOW = 0x7CF,             /* a black rounded box */
+    RES_CARD_STAGE_PANEL = 0x7DB,
+    /* Menus and scenes (sprite_sel_4.tpl, sprile_sel_3_4.tpl,
+     * sprite_sel_title.tpl, sp_ceremony.tpl, sp_res_no_s.tpl,
+     * sp_res_time.tpl) */
+    RES_MSG_WINDOW = 0x57F,
+    RES_COURSE_LOGO_0 = 0x751,           /* "ããªãªãã¼ã"; course n is + 2 * n */
+    RES_TITLE_LINE = 0x76A,              /* the fading gold line */
+    RES_TITLE_ENTER_NAME = 0x8AE,        /* "ååãå¥åãã¦ãã ãã" */
+    RES_CEREMONY_BAND = 0x8C7,
+    RES_CEREMONY_ARROW = 0x8CD,
+    RES_RESULT_RANK_0 = 0x96B,           /* the small "1st"; place n is + n */
+    RES_RESULT_TIME = 0x9A4,             /* "TIME" */
+    /* Races (tpl2_cp_namCAM*.tpl, tpl2_Nam_target_a.tpl, tpl2_goal.tpl,
+     * tpl2_*_itD_pop.tpl) */
+    RES_CP_ROUND_FRAME = 0xC2D,          /* a ring round a face */
+    RES_CP_WIG_COLOURFUL = 0xC3F,
+    RES_POP_BURST_E = 0xD7C,
+    RES_POP_BURST = 0x155C,              /* the burst behind RES_POP_HIT_THE_RIVAL */
+    RES_GOAL = 0x139F,                   /* "GOAL" */
+    RES_NAM_TARGET_FRAME_WHITE = 0x1CD6,
+    /* Accolade (tpl2_JP_res_award01.tpl, tpl2_JP_res_SG_plate.tpl,
+     * tpl2_JP_res_clear_YP.tpl) */
+    RES_AWARD_RANK_RING_0 = 0x14DB,      /* the winner's laurels; place n is + n */
+    RES_AWARD_RANK_RING_GLOW = 0x14DE,
+    RES_AWARD_BAR_GOLD = 0x14E6,
+    RES_AWARD_WINDOW_LEFT = 0x14E7,
+    RES_AWARD_WINDOW_MIDDLE = 0x14E8,
+    RES_AWARD_LINE = 0x14E9,
+    RES_AWARD_PLATE_SILVER = 0x14EA,
+    RES_CONQUER_YI = 0x1529,             /* "ã¨ãã·ã¼ã«ããå¶è¦" */
+    RES_TITLE_PLATE = 0x152C,            /* "ç¾å¨ã®ç§°å·" */
+    /* Class and character select (tpl2_JP_sp_CCsel.tpl,
+     * tpl2_JP_sp_CHARAsel02*.tpl, tpl2_JP_sp_joutyuu.tpl) */
+    RES_CCSEL_50CC = 0x1666,
+    RES_CCSEL_TA_HINT = 0x166F,          /* "å¯¾æ¦ã­ã£ã³ã»ã«ãã¿ã³ãæ¼ããªãã..." */
+    RES_CHARASEL_MARIO = 0x169B,         /* the face */
+    RES_CHARASEL_FRAME = 0x16A8,
+    RES_CHARASEL_EXPERT = 0x16AC,        /* "ä¸ç´èåã" */
+    RES_CHARASEL_STAT_NAMES = 0x16AE,    /* "ããã / ããã / ãããããã" */
+    RES_CHARASEL_STARS_EMPTY = 0x16AF,
+    RES_CHARASEL_STAR = 0x16B0,
+    RES_CHARASEL_STAR_ALPHA = 0x16CC,
+    RES_JOU_POINTER = 0x186C,
+    RES_CHARASEL_FRAME_GLOW = 0x1D55,
+    /* Coin mileage and prizes (tpl2_*_coin_mileage.tpl,
+     * tpl2_JP_sp_next_goods.tpl) */
+    RES_DK_COIN_PLUS = 0x14C9,           /* "+" of the RES_DK_COIN_DIGIT_0 font */
+    RES_MILEAGE_PLATE = 0x16D1,
+    RES_MILEAGE_PLATE_END = 0x16D2,
+    RES_MILEAGE_TOTAL_SO_FAR = 0x16D6,   /* "ãã¾ã¾ã§ã®åè¨" */
+    RES_MILEAGE_TOTAL = 0x16D7,          /* "åè¨" */
+    RES_MILEAGE_COIN = 0x16D8,           /* "ã³ã¤ã³" */
+    RES_NEXT_GOODS = 0x1924,             /* "æ¬¡ã®è³åã¾ã§" */
+    RES_MILEAGE_PLATE_LARGE = 0x1D56,
+    RES_MILEAGE_PLATE_LARGE_MIDDLE = 0x1D57,
+    RES_MILEAGE_PLATE_LARGE_END = 0x1D58,
+    /* Ending (tpl2_JP_sp_ed_allclear*.tpl, tpl2_sp_ed_font.tpl: A..Z, then
+     * the signs) */
+    RES_ENDING_URA_CUP = 0x179F,         /* "ããã«ãããé¸ã¹ãããã«ãªãã¾ãã!" */
+    RES_ENDING_4000_COINS = 0x17A0,      /* "ããªãªã³ã¤ã³ã4,000æéããã¨..." */
+    RES_ENDING_FONT_A = 0x1DA1,
+    RES_ENDING_FONT_DOT = 0x1DBB,
+    RES_ENDING_FONT_LEFT_QUOTE = 0x1DBC, /* written < */
+    RES_ENDING_FONT_RIGHT_QUOTE = 0x1DBD, /* written > */
+    RES_ENDING_FONT_LEFT_PAREN = 0x1DBE,
+    RES_ENDING_FONT_RIGHT_PAREN = 0x1DBF,
+    RES_ENDING_FONT_2 = 0x1DC0,
+    RES_ENDING_FONT_COPYRIGHT = 0x1DC1,
+    RES_ENDING_FONT_PLUS = 0x1DC2,
+    RES_ENDING_FONT_MINUS = 0x1DC3,
+    RES_ENDING_FONT_AMPERSAND = 0x1DC4,
+    RES_ENDING_FONT_SMALL_I = 0x1DC5,
+    /* Item, round and time attack panels (tpl2_JP_sp_ITEMinfo / ITEMsel /
+     * plate02 / CUPname / TAinfo.tpl, tpl2_sp_ITEMimg.tpl) */
+    RES_ROUND_DIGIT_1 = 0x1732,          /* round n is + n */
+    RES_ITEMINFO_PANEL_RED = 0x17A3,
+    RES_ITEMINFO_PANEL_GREEN = 0x17A4,
+    RES_ITEMINFO_PANEL_BLUE = 0x17A6,
+    RES_ITEMINFO_HOW_TO_GET = 0x17AB,    /* "æ±ºå®ããã¢ã¤ãã ã¯ã¬ã¼ã¹ä¸­ã«..." */
+    RES_ITEMSEL_FRAME_TOP = 0x17BC,      /* Mario's red; character n is + n */
+    RES_ITEMSEL_FRAME_MIDDLE = 0x17BD,
+    RES_ITEMSEL_FRAME_BOTTOM = 0x17BE,
+    RES_ITEMSEL_SLOT_1 = 0x17E4,
+    RES_ITEMSEL_SLOT_2 = 0x17E5,
+    RES_ITEMSEL_SLOT_3 = 0x17E6,
+    RES_ITEMSEL_CHOOSE_NEW = 0x192B,     /* "æ°ããã¢ã¤ãã ãããã¶" */
+    RES_TAINFO_DIGIT_0 = 0x1A9A,         /* digit n is + n */
+    RES_TAINFO_COURSE_YI_1 = 0x1AB4,     /* "ã¨ãã·ã¼ãã¼ã¯1" */
+    RES_ITEM_OVERLAY_0 = 0x1E1D,         /* the streak behind an item picture; overlay n is + n */
+    RES_COURSE_MAP_MR_1 = 0x1E5B,
+    /* Title lines and waiting for the others (tpl2_JP_sp_titleFONT_*.tpl,
+     * tpl2_JP_sp_VSwait*.tpl, tpl2_JP_sp_namCAMshot.tpl) */
+    RES_NAMCAM_ALIGN_FACE_CAPTION = 0x18DD, /* "é¡ããã¬ã¼ã ã«ãããã¦ãã ãã" */
+    RES_TITLE_NEW_TITLE_WON = 0x1AD9,    /* "æ°ããç§°å·ãæã«å¥ãã¾ãã" */
+    RES_TITLE_REPLACE_TITLE = 0x1ADA,    /* "æ°ããç§°å·ã«æ¸ãããã¾ãã?" */
+    RES_TITLE_CLASS_VS = 0x1ADE,         /* "å¯¾æ¦ã¢ã¼ã ã¯ã©ã¹ã»ã¬ã¯ã" */
+    RES_TITLE_CLASS_GP = 0x1ADF,
+    RES_TITLE_CLASS_TA = 0x1AE0,
+    RES_VS_WAIT_CANCEL = 0x1B1E,         /* "å¯¾æ¦ã­ã£ã³ã»ã«" */
+    RES_VS_WAIT_TIME_SKIP = 0x1B1F,      /* "ã¿ã¤ã ã¹ã­ãã" */
+    RES_VS_WAIT_FOR_OTHERS = 0x1B20,     /* "ä»ã®åå èãå¾ã£ã¦ãã¾ã" */
+    RES_VS_WAIT_INSERT_CARD = 0x1B21    /* "ããªãªã«ã¼ããå¥ãããã¾ã" */
+};
+
 /* The burst behind the "hit" messages and face cut-ins (tpl2_cutin_pop*.tpl;
  * HitMessageOverlay.cpp, FaceEffect.cpp). */
 enum CutinPopSprite {

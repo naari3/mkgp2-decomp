@@ -362,31 +362,31 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc5, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_SMALL_I, 0);
         } else if (*text >= 'A' && *text <= 'Z') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d60, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + (RES_ENDING_FONT_A - 'A'), 0);
         } else if (*text >= 'a' && *text <= 'z') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d40, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + (RES_ENDING_FONT_A - 'a'), 0);
         } else if (*text == '.') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbb, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_DOT, 0);
         } else if (*text == '<') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbc, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_LEFT_QUOTE, 0);
         } else if (*text == '>') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbd, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_RIGHT_QUOTE, 0);
         } else if (*text == '(') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbe, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_LEFT_PAREN, 0);
         } else if (*text == ')') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbf, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_RIGHT_PAREN, 0);
         } else if (*text == '2') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc0, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_2, 0);
         } else if (*text == '?') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc1, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_COPYRIGHT, 0);
         } else if (*text == '+') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc2, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_PLUS, 0);
         } else if (*text == '-') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc3, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_MINUS, 0);
         } else if (*text == '&') {
-            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc4, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_AMPERSAND, 0);
         }
     }
 }
@@ -562,10 +562,10 @@ inline clMessageTask::clMessageTask(int i) :
     idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
     message.Show(320.0f, 240.0f, 1.0f);
     if (idx % 2 == 0) {
-        message.resId = 0x179f;
+        message.resId = RES_ENDING_URA_CUP;
         SoundMgr_Play(SE_RESULT_MESSAGE_1);
     } else {
-        message.resId = 0x17a0;
+        message.resId = RES_ENDING_4000_COINS;
         SoundMgr_Play(SE_RESULT_MESSAGE_2);
     }
     message.SetColor(0xffffff00);

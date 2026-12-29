@@ -67,7 +67,7 @@ clFlowGpPlease::clFlowGpPlease() {
     }
     sprite = new Sprite(0x195, 1, 0);
     sprite->SetPos(320.0f, 150.0f);
-    sprite->SetAnimParam(0x1732, Round_GetLabelAnimId(g_roundIndex));
+    sprite->SetAnimParam(RES_ROUND_DIGIT_1, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     sprite = new Sprite(0x194, 1, 0);

@@ -101,7 +101,7 @@ static MileageEntry mileageEntries[NAMCAM_FRAMES - 1] = {
  * otherwise the prompt voice plays and lamp 0 lights. */
 clFlowNamcam::clFlowNamcam() {
     SetSyncTarget(FLOW_NAMCAM);
-    PreloadResource(0x18dd);
+    PreloadResource(RES_NAMCAM_ALIGN_FACE_CAPTION);
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         available[i] = 0;
     }
@@ -131,7 +131,7 @@ clFlowNamcam::clFlowNamcam() {
         } else {
             if (available[i]) {
                 icons[i] = new Sprite(0x1b3, 0, 0);
-                icons[i]->SetAnimParam(0xc3f, mileageEntries[i - 1].label);
+                icons[i]->SetAnimParam(RES_CP_WIG_COLOURFUL, mileageEntries[i - 1].label);
                 icons[i]->Preload();
                 icons[i]->alpha = 0.7f;
                 icons[i]->SetScale(0.6f);
@@ -216,7 +216,7 @@ clFlowNamcam::~clFlowNamcam() {
         delete icons[i];
         delete labels[i];
     }
-    ReleaseResource(0x18DD);
+    ReleaseResource(RES_NAMCAM_ALIGN_FACE_CAPTION);
     SpriteHandle_ResetAll();
     SetupBgSprites(1);
 }
