@@ -1111,8 +1111,6 @@ enum RenewStep {
 
 typedef clInputInterface InputPlayer;
 
-extern "C"{
-
 inline void clTestMode::DrawMenu(TestMenuLine *items) {
     int selected = cursor + 11;
     for (int i = 0; items[i].text != 0; i++) {
@@ -1124,14 +1122,10 @@ inline void clTestMode::DrawMenu(TestMenuLine *items) {
         }
     }
 }
-}
-
-extern "C"{
 
 inline unsigned int clTestMode::VersusPlayCount() {
     PlayStats *stats = &data->stats;
     return stats->vsByCc[0] + stats->vsByCc[1] + stats->vsByCc[2];
-}
 }
 
 inline void clTestMode::DrawHMS(int y, unsigned int secs) {
@@ -1303,8 +1297,6 @@ static unsigned char CameraCheck_IsReady(void)
     return 0;
 }
 
-extern "C"{
-
 /* Draws a page's menu rows with the cursor row blinking; row 6 is greyed
  * (colour 8) while the card reader is off or not fitted. */
 inline void clTestMode::DrawStandardItems(TestMenuLine *items) {
@@ -1323,7 +1315,6 @@ inline void clTestMode::DrawStandardItems(TestMenuLine *items) {
                 (unsigned char)color, 1.0f, items[i].text);
         }
     }
-}
 }
 
 extern "C"{
