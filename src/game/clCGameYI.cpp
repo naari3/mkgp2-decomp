@@ -344,6 +344,7 @@ struct CoinIcons {
     }
     void SetIcons(int shown);
     void CreateIcon(ResCtrl &rc, int i, int resId);
+    void CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale);
     void UpdateIcons();
 };
 
@@ -362,6 +363,13 @@ extern "C" const Vec2 g_coinChallengeHudPos[9] = {
 inline void CoinIcons::CreateIcon(ResCtrl &rc, int i, int resId) {
     rc.resId = resId;
     rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    icons[i] = rc.CreateHandle(0);
+}
+
+inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale) {
+    rc.resId = resId;
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    rc.SetScale(scale);
     icons[i] = rc.CreateHandle(0);
 }
 
@@ -390,20 +398,11 @@ CoinIcons::CoinIcons(int n) {
     rc.Clear();
     CreateIcon(rc, 5, RES_COIN_DIGIT_0);
     rc.Clear();
-    rc.resId = RES_CH_COUNTER_SLASH;
-    rc.Show(g_coinChallengeHudPos[6].x, g_coinChallengeHudPos[6].y, 1.0f);
-    rc.SetScale(0.8f);
-    icons[6] = rc.CreateHandle(0);
+    CreateScaledIcon(rc, 6, RES_CH_COUNTER_SLASH, 0.8f);
     rc.Clear();
-    rc.resId = n / 10 + RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[7].x, g_coinChallengeHudPos[7].y, 1.0f);
-    rc.SetScale(0.6f);
-    icons[7] = rc.CreateHandle(0);
+    CreateScaledIcon(rc, 7, n / 10 + RES_COIN_DIGIT_0, 0.6f);
     rc.Clear();
-    rc.resId = n % 10 + RES_COIN_DIGIT_0;
-    rc.Show(g_coinChallengeHudPos[8].x, g_coinChallengeHudPos[8].y, 1.0f);
-    rc.SetScale(0.6f);
-    icons[8] = rc.CreateHandle(0);
+    CreateScaledIcon(rc, 8, n % 10 + RES_COIN_DIGIT_0, 0.6f);
     exiting = 0;
     slide = 0.0f;
 }
