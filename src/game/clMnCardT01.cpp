@@ -30,7 +30,7 @@ inline void clIntCounter::TickFade() {
 /* The item the new card earned stays up until the fader ends or a button is
  * pressed; then the window closes. */
 inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
-    this->fader.get()->TickFade();
+    this->fader->TickFade();
     if (input->held == 1 || this->fader->Done()) {
         this->window->Close();
         this->subState = clMnCardT01::SAVE_WAIT_POPUP;
@@ -246,7 +246,7 @@ void clMnCardT01::Update() {
         state = STATE_FADE_IN;
         break;
     case STATE_FADE_IN: {
-        fader.get()->TickFade();
+        fader->TickFade();
         if (fader->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) {

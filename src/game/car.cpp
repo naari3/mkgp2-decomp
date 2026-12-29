@@ -1330,7 +1330,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
                                                    mv->orientation.m[3][2], this->movement->yaw);
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
-        this->movement.get()->ClearVelocity();
+        this->movement->ClearVelocity();
         this->autoRun->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         this->movement->SetWarpVelocity(vel);
