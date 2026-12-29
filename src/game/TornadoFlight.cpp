@@ -426,7 +426,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
     case TORNADO_SHRINK:
         if (self->FadeStep(0.05f)) {
             self->sprite.alpha = 0.0f;
-            sub->common.timers[0] = 0x78;
+            sub->common.timers[0] = 120;
             self->step += 1;
             break;
         }
@@ -461,7 +461,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.tether) !=
             0) {
             self->sprite.alpha = 0.0f;
-            sub->common.timers[0] = 0x78;
+            sub->common.timers[0] = 120;
             self->step += 1;
         }
         break;

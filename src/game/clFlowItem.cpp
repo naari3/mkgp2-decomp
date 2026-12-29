@@ -1220,7 +1220,7 @@ int clFlowItem::Update() {
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(hudSpr[3],
                                     255.0f * ((float)frameCounter / 40.0f));
-        if (frameCounter >= 0x28) {
+        if (frameCounter >= 40) {
             if (g_gameMode == GAMEMODE_VS) {
                 nextSceneId = FLOW_BT_PLEASE;
             } else {

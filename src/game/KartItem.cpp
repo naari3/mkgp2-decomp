@@ -1567,7 +1567,7 @@ int KartDriver::SurpriseB() {
         SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     }
     animFrame = 0.0f;
-    wallHitTimer = 0x3C;
+    wallHitTimer = 60;
     return 1;
 }
 
@@ -1592,7 +1592,7 @@ int KartDriver::SurpriseA() {
         SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
     }
     animFrame = 30.0f;
-    wallHitTimer = 0x3C;
+    wallHitTimer = 60;
     return 1;
 }
 
@@ -1967,7 +1967,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         seSlots[currentISESlot]->StopEffect(1, 1);
     }
     if (itemClass->category == ITEMCAT_CANNON) {
-        equipTimer = 0x2C;
+        equipTimer = 44;
     }
     if (itemClass->category == ITEMCAT_THROW) {
         chargeIconPending = 1;

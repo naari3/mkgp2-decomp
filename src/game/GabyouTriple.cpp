@@ -245,7 +245,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
             self->StartSpriteAnim(0);
-            sub->timers[0] = 0x384;
+            sub->timers[0] = 900;
             sub->timers[1] = 0;
             sub->timers[2] = 0;
             self->subStep++;
@@ -440,7 +440,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->BeginOrbitHitter(&sub->anchor);
-        sub->timers[0] = 0x1E;
+        sub->timers[0] = 30;
         self->step++;
         break;
     case ITEM_STEP_RUN:

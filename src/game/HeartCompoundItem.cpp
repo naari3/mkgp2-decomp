@@ -180,7 +180,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
                     for (int j = 0; j < 6; j++) {
                         DrawEffect *eff = DrawEffect_SpawnDirect(Effect_Heart_Update);
                         eff->work.turn.yaw = DEG_TO_RAD(60.0f) * j;
-                        eff->work.timers[0] = 0x28;
+                        eff->work.timers[0] = 40;
                         eff->work.driver = kart;
                     }
                 }

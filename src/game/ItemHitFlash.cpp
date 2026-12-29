@@ -22,6 +22,12 @@
 #include "game/ItemHitFlash.h"
 #include "game/Lerp.h"
 
+/* The first index of the tables below: the flash's colour. */
+enum HitFlashBank { HITFLASH_GREEN, HITFLASH_RED, HITFLASH_BIO, HITFLASH_BANKS };
+
+/* The second: what the parts are. */
+enum HitFlashRole { HITFLASH_BURST, HITFLASH_RING, HITFLASH_SPARK, HITFLASH_ROLES };
+
 /* The three keys of a flash part: when each is reached (after keyOffset),
  * and the scale and alpha there. */
 struct HitFlashKeys {
@@ -36,19 +42,20 @@ static const HitFlashKeys hitFlashKeys[5] = {
     {1.0f, 6.0f, 10.0f, 0.1f, 0.6f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 8.0f, 11.0f, 0.1f, 0.87f, 1.2f, 1.0f, 1.0f, 0.0f}
 };
-const unsigned char g_itemHitFlashResources[3][3][3] = {
+const unsigned char g_itemHitFlashResources[HITFLASH_BANKS][HITFLASH_ROLES][3] = {
     { { FXMODEL_GREEN_HIT, FXMODEL_GRAY_HIT, 0 }, { FXMODEL_BELT_HIT, 0, 0 }, { 0, 0, 0 } },
     { { FXMODEL_RED_HIT, FXMODEL_GRAY_HIT, 0 }, { FXMODEL_BELT_HIT, FXMODEL_BELT_HIT, 0 }, { FXMODEL_SPARK_WHITE, 0, 0 } },
     { { FXMODEL_BIO_HIT, FXMODEL_GRAY_HIT, 0 },
       { FXMODEL_BELT_HIT, FXMODEL_BELT_HIT, FXMODEL_BELT_HIT },
       { FXMODEL_SPARK_WHITE, FXMODEL_SPARK_WHITE, 0 } }
 };
-static const unsigned char hitFlashKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
+static const unsigned char hitFlashKeyIdx[HITFLASH_BANKS][HITFLASH_ROLES][3] = {
+    {{0, 0, 0}, {2, 0, 0}, {0, 0, 0}},
+    {{1, 1, 0}, {2, 2, 0}, {3, 0, 0}},
+    {{1, 1, 0}, {2, 2, 2}, {4, 4, 0}},
+};
 static const float hitFlashRingRoll[3] = {0.0f, 20.0f, 100.0f};
-static const float hitFlashDelay[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
-#define BANK (self->work.flags[0])  /* 0 green, 1 red, 2 bio */
-#define ROLE (self->work.flags[1])
-#define SLOT (self->work.flags[2])
+static const float hitFlashDelay[HITFLASH_BANKS][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 
 /* Defined below. */
 void Effect_ItemHitFlashPart_Update(DrawEffect *self);
@@ -59,24 +66,24 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
     int bank;
     switch (self->type) {
     case DRAWFX_HIT_FLASH_GREEN:
-        bank = 0;
+        bank = HITFLASH_GREEN;
         break;
     case DRAWFX_HIT_FLASH_RED:
-        bank = 1;
+        bank = HITFLASH_RED;
         break;
     case DRAWFX_HIT_FLASH_BIO:
-        bank = 2;
+        bank = HITFLASH_BIO;
         break;
     }
-    for (int role = 0; role < 3; role++) {
+    for (int role = 0; role < HITFLASH_ROLES; role++) {
         for (int slot = 0; slot < 3; slot++) {
             if (g_itemHitFlashResources[bank][role][slot]) {
                 DrawEffect *child = DrawEffect_SpawnDirect(Effect_ItemHitFlashPart_Update);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);
-                    child->work.flags[0] = bank;
-                    child->work.flags[1] = role;
-                    child->work.flags[2] = slot;
+                    child->work.flashPart.bank = bank;
+                    child->work.flashPart.role = role;
+                    child->work.flashPart.slot = slot;
                     child->work.driver = self->work.driver;
                 }
             }
@@ -95,13 +102,13 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.resource = g_itemHitFlashResources[BANK][ROLE][SLOT];
+        self->slot.resource = g_itemHitFlashResources[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
         self->slot.BindResourceEx((unsigned char)self->slot.resource);
-        if (ROLE == 1) {
-            self->rot.z = DEG_TO_RAD(hitFlashRingRoll[SLOT]);
+        if (self->work.flashPart.role == HITFLASH_RING) {
+            self->rot.z = DEG_TO_RAD(hitFlashRingRoll[self->work.flashPart.slot]);
         }
         self->work.hitFlash.time = 0.0f;
-        self->work.hitFlash.keyOffset = hitFlashDelay[BANK][SLOT];
+        self->work.hitFlash.keyOffset = hitFlashDelay[self->work.flashPart.bank][self->work.flashPart.slot];
         if (self->work.driver) {
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &parent);
         }
@@ -116,7 +123,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    int k = hitFlashKeyIdx[BANK][ROLE][SLOT];
+    int k = hitFlashKeyIdx[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
     t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
     t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
     float t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
@@ -141,14 +148,14 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->scale = s2;
         self->slot.alpha = a2;
     }
-    switch (ROLE) {
-    case 0:
+    switch (self->work.flashPart.role) {
+    case HITFLASH_BURST:
         self->scale *= 1.2f;
         break;
-    case 1:
+    case HITFLASH_RING:
         self->scale *= 0.6f;
         break;
-    case 2:
+    case HITFLASH_SPARK:
         self->scale *= 0.3f;
         self->slot.alpha *= 0.5f;
         break;
@@ -165,7 +172,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     Vec pos = self->pos;
     self->slot.SetPositionFromVec(pos);
     self->UpdateSlotRotScale();
-    if ((unsigned char)self->slot.resource == 0x22) {
+    if ((unsigned char)self->slot.resource == FXMODEL_GRAY_HIT) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
         float inv = 1.0f / Vec3_Magnitude(&delta);
         Vec3_Scale(0.1f * inv, &delta, &delta);

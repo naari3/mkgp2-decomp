@@ -55,7 +55,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
         self->slot.alpha = 1.0f;
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
-        self->work.timers[0] = 0xA;
+        self->work.timers[0] = 10;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->vel.y -= 0.09f;
@@ -80,7 +80,7 @@ void Effect_WaterRing_Update(DrawEffect *self) {
         self->slot.BindResource(FXMODEL_PLATE_WATERRING);
         self->slot.alpha = 1.0f;
         self->scale = 0.2f;
-        self->work.timers[0] = 0xA;
+        self->work.timers[0] = 10;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->scale += 0.1f;
@@ -232,7 +232,7 @@ void Effect_Feather_Update(DrawEffect *self) {
             self->slot.BindResource(FXMODEL_PEACH_FEATHER);
         }
         self->scale = 0.2f;
-        self->work.timers[0] = 0x78;
+        self->work.timers[0] = 120;
         self->rot.x = Rand_Angle(-180.0f, 180.0f);
         self->rot.y = Rand_Angle(-180.0f, 180.0f);
         self->work.spin.x = Rand_Angle(-10.0f, 10.0f);

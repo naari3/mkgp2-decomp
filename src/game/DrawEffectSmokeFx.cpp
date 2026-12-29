@@ -656,7 +656,7 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
         self->scale += 0.2f;
         if (2.0f < self->scale) {
             self->scale = 2.0f;
-            self->work.timers[0] = 0x78;
+            self->work.timers[0] = 120;
             self->state++;
         }
         break;

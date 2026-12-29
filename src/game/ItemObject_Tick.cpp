@@ -1081,7 +1081,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         work->speed = 2.0f;
-        work->timers[0] = 0x14;
+        work->timers[0] = 20;
         work->timers[1] = 0;
         self->step++;
     case ITEM_STEP_RUN:

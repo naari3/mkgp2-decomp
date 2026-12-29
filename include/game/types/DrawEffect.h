@@ -55,6 +55,11 @@ struct DrawEffectWork {
             signed char kind;  /* SmokeKind */
             signed char shade; /* SmokeShade */
         } smoke;
+        struct {               /* Effect_ItemHitFlashPart_Update */
+            signed char bank;  /* HitFlashBank */
+            signed char role;  /* HitFlashRole */
+            signed char slot;  /* the part's place among its role's */
+        } flashPart;
         struct {               /* the flashes, drops and rings of an item hit */
             signed char strength; /* HitFxStrength */
             signed char ground;   /* TerrainType */

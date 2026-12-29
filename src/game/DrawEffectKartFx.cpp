@@ -4250,7 +4250,7 @@ void Effect_RefreshSpawner_Update(DrawEffect *self)
         if (child != 0) {
             child->work.driver = self->work.driver;
         }
-        self->work.timers[0] = 0xE;
+        self->work.timers[0] = 14;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {

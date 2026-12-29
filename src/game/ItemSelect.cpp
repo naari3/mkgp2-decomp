@@ -396,7 +396,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
     }
     lastSlot = slot;
     result = -1;
-    timer = 0x78;
+    timer = 120;
     if (hud != 0) {
         hud->OnRouletteStart();
     }
