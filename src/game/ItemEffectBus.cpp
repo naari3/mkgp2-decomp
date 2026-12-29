@@ -6,11 +6,6 @@
 #include "game/types/KartDriver.h"
 #include "game/types/KartTireFX.h"
 
-/* ASSUMED: compiled-out assertions (the conditions cannot be recovered).
- * With four, the callers no longer auto-inline Commit (three are not enough);
- * the unit used to get that from `#pragma auto_inline off`. */
-#define ITEMEFFECTBUS_ASSERT(cond) ((void)0)
-
 /* Start of the kart's frame (clCarObject::MainUpdate): keep the old flags in
  * snapshot and clear the listed ones. */
 void ItemEffectBus::SnapshotAndFullReset() {
@@ -593,18 +588,18 @@ ItemEffectBus::~ItemEffectBus() {}
 
 /* Every flag change goes through here: sets the kart's tyre stage when an
  * oil, puncture, odd tyre or snow flag starts, and back to normal when the
- * last of them ends, then stores mask. */
+ * last of them ends, then stores mask. The locals `before` count in the
+ * inliner's estimate: with fewer than four the callers inline Commit, which
+ * the target calls. */
 void ItemEffectBus::Commit(ItemEffectMask mask) {
-    ITEMEFFECTBUS_ASSERT(this != 0);
-    ITEMEFFECTBUS_ASSERT(driver != 0);
-    ITEMEFFECTBUS_ASSERT(mask != 0);
-    ITEMEFFECTBUS_ASSERT(actionMode >= 0);
     if (mask & ITEMFX_OIL) {
-        if (!HasFlag(ITEMFX_OIL)) {
+        int before = HasFlag(ITEMFX_OIL);
+        if (!before) {
             driver->SetTireStage(TIRE_STAGE_OIL);
         }
     } else if (mask & ITEMFX_PUNCTURE) {
-        if (!HasFlag(ITEMFX_PUNCTURE)) {
+        int before = HasFlag(ITEMFX_PUNCTURE);
+        if (!before) {
             if (actionMode == 1) {
                 driver->SetLeftTireStage(TIRE_STAGE_PUNK);
             } else {
@@ -612,15 +607,18 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
             }
         }
     } else if (mask & ITEMFX_DEKATIBI_TIYA) {
-        if (!HasFlag(ITEMFX_DEKATIBI_TIYA)) {
+        int before = HasFlag(ITEMFX_DEKATIBI_TIYA);
+        if (!before) {
             driver->SetTireStage(TIRE_STAGE_NORMAL);
         }
     } else if (mask & ITEMFX_KAKUKAKU_TIYA) {
-        if (!HasFlag(ITEMFX_KAKUKAKU_TIYA)) {
+        int before = HasFlag(ITEMFX_KAKUKAKU_TIYA);
+        if (!before) {
             driver->SetTireStage(TIRE_STAGE_KAKU);
         }
     } else if (mask & ITEMFX_YUKI_GUMO) {
-        if (!HasFlag(ITEMFX_YUKI_GUMO)) {
+        int before = HasFlag(ITEMFX_YUKI_GUMO);
+        if (!before) {
             driver->SetTireStage(TIRE_STAGE_SNOW);
         }
     } else if (HasFlag(ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE | ITEMFX_OIL | ITEMFX_YUKI_GUMO)) {
