@@ -253,7 +253,7 @@ clFlowCourse::clFlowCourse() {
     short(*mapIds)[2];
     SpriteSystem_EnsureInit();
     if (!PCBComm_PackAndTriggerCardSnapshot()) {
-        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 0xA1);
+        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 161);
     }
     for (i = 0; i < 9; i++) {
         PreloadResource(course_data::g_courseRowLayouts[i].thumb);

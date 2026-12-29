@@ -382,19 +382,19 @@ int clFlowNamcam::Confirm() {
         return next;
     }
     counter++;
-    if (counter == 0x168) {
+    if (counter == 360) {
         cursorL = new Sprite(0x5b);
         cursorR = new Sprite(0x5b);
         cursorL->SetPos(124.0f, 148.0f);
         cursorR->SetPos(514.0f, 148.0f);
     }
-    if (counter == 0x1e0) {
+    if (counter == 480) {
         PlaySoundDSP(0x276);
     }
-    if (counter == 0x21c) {
+    if (counter == 540) {
         PlaySoundDSP(0x277);
     }
-    if (counter == 0x258) {
+    if (counter == 600) {
         PlaySoundDSP(0x278);
     }
     unsigned char confirmed = 0;

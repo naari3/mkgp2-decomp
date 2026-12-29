@@ -3402,7 +3402,7 @@ void clCSPartsSales2::Draw() {
                     effects[i]->SubmitRender();
                 }
             }
-            if (mode < SALES_CUT20 || timer < 0xB4) {
+            if (mode < SALES_CUT20 || timer < 180) {
                 models[mode]->RenderJObjTree(7);
             }
             Scene_DrawItemsAndFlush();
@@ -3417,7 +3417,7 @@ void clCSPartsSales2::Draw() {
     }
     if (isEnglishVersion() == 1) {
         if (mode == SALES_CUT4) {
-            if (timer >= 0xD2) {
+            if (timer >= 210) {
                 float a;
                 float t = (float)timer - 210.0f;
                 if (t <= 7.0f) {
@@ -3431,7 +3431,7 @@ void clCSPartsSales2::Draw() {
                 RaceDrawLogo(a);
             }
         } else if (mode == SALES_CUT20) {
-            if (timer >= 0x78) {
+            if (timer >= 120) {
                 float a;
                 float t = (float)timer - 120.0f;
                 if (t <= 5.0f) {
@@ -3446,7 +3446,7 @@ void clCSPartsSales2::Draw() {
             }
         }
     }
-    if (mode == SALES_CUT20 && timer >= 0xAA) {
+    if (mode == SALES_CUT20 && timer >= 170) {
         float a;
         float t = (float)timer - 170.0f;
         if (t <= 3.0f) {

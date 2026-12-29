@@ -63,7 +63,7 @@ void clKPThunder::Update() {
     for (int i = 0; i < 5; i++) {
         s = &sparks[i];
         if (s->active) {
-            if (++s->timer > 0x50) {
+            if (++s->timer > 80) {
                 s->active = 0;
             }
         } else if (cooldown == 0) {

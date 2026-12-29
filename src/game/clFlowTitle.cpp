@@ -32,7 +32,7 @@ clFlowTitle::clFlowTitle() {
     SetSyncTarget(FLOW_TITLE);
     child = clAttract_Create();
     next = -1;
-    timer = 0xF;
+    timer = 15;
     SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     PlayerData_ResetForFlow();
