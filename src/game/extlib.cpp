@@ -182,8 +182,7 @@ int GXChannel::Unbind() {
  *
  * Matching notes: the one-component clamps are written
  * `val = (clamp) & 0xFF` with an int `val` (the target clamps into a temp,
- * then clrlwi into val), and the r/g/b broadcast stores `g = r = val` so .r
- * uses the early-loaded register index. The TU owns its .rodata (string
+ * then clrlwi into val). The TU owns its .rodata (string
  * pool at 0x80311C68, -rostr).
  */
 void GXChannel_PushChannelColors(HSD_TECnst *clist) {
@@ -285,7 +284,8 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
                 } else if (clist->idx == 3) {
                     reg[clist->reg].a = val;
                 } else {
-                    reg[clist->reg].g = reg[clist->reg].r = val;
+                    reg[clist->reg].r = val;
+                    reg[clist->reg].g = val;
                     reg[clist->reg].b = val;
                 }
             }

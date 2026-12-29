@@ -54,8 +54,6 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
 }
 
 #include "game/types/KartAudioChannel.h"
-/* Matches with common-subexpression elimination off: the driver pointer is
- * kept in a local while its status pointer is re-read for the store. */
 
 #include "game/types/Matrix44.h"
 #include "game/WarpDashMgr.h"

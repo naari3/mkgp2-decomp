@@ -41,8 +41,6 @@
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include <list>
-/* The target passes the value as a const short here (it changes register
- * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
 struct Sprite;
 
 extern "C" {

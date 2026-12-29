@@ -969,8 +969,7 @@ void ItemWnd::ShowItem() {
         break;
     }
     case SHOW_FADE_IN: {
-        /* const, so that both colours start as copies of one register */
-        const unsigned int white = 0xFFFFFF00;
+        unsigned int white = 0xFFFFFF00;
         unsigned int textColor = white;
         unsigned int labelColor = white;
         float alpha = timer / 15.0f;
@@ -1000,7 +999,7 @@ void ItemWnd::ShowItem() {
         }
         break;
     case SHOW_FADE_OUT: {
-        const unsigned int white = 0xFFFFFF00;
+        unsigned int white = 0xFFFFFF00;
         unsigned int textColor = white;
         unsigned int labelColor = white;
         float alpha = 1.0f - timer / 10.0f;
