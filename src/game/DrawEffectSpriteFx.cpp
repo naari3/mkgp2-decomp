@@ -850,10 +850,10 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         c->skipDelay = 3;
         c->holdDelay = 3;
         for (int i = 0; i < 3; i++) {
-            Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
+            float yaw[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
             c->pos[i].x = 320.0f;
             c->pos[i].y = 240.0f;
-            c->yaw[i] = (&yaw.x)[i];
+            c->yaw[i] = yaw[i];
             c->gone[i] = 0;
         }
         c->se = -1;

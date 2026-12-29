@@ -121,12 +121,12 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Vec scale = { 1.0f, 1.0f, 1.0f };
+    float scale[3] = { 1.0f, 1.0f, 1.0f };
     if (self->sprite.anim == 1) {
         x = 680.0f + self->sprite.frame;
         for (int i = 0; i < 2; i++) {
             WaraiBukuroScaleKeys *key = &g_waraiBukuroScaleKeys[i];
-            float *out = &(&scale.x)[i];
+            float *out = &scale[i];
             for (int j = 0; j < 8; j++) {
                 float t0 = key->t[j];
                 float v0 = key->v[j];
@@ -138,7 +138,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
             }
         }
     }
-    self->sprite.SetJointScaleByName("item_chn6_joint", scale.x, scale.y, scale.z);
+    self->sprite.SetJointScaleByName("item_chn6_joint", scale[0], scale[1], scale[2]);
     self->sprite.TickAnim();
     if (w->fx != 0) {
         Vec jp;

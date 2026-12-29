@@ -30,9 +30,6 @@
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectFreeInline.h"
 
-static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
-
 /* Defined below. */
 static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w);
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w);
@@ -132,8 +129,11 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             }
             Item_BeginFadeIn(self);
             self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.2f);
+        case ITEM_STEP_RUN: {
+            Vec offset = { 0.0f, 1.0f, 0.0f };
+            Vec rotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
+            self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 1.2f);
+        }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

@@ -53,9 +53,6 @@
  * striking the kart knocks it off. A blocking kart, an item, a wall, a fall
  * or the end of its time make it fade; pushed, it circles the pusher. */
 
-static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
-static const Vec sHeldRotation = { DEG_TO_RAD(45.0f), DEG_TO_RAD(135.0f), 0.0f };
-
 /* Defined below. */
 static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
@@ -127,8 +124,11 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.alpha = 1.0f;
             self->scale = 0.0f;
             self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_GROW, 1.6f);
+        case ITEM_STEP_RUN: {
+            Vec offset = { 0.0f, 2.0f, 0.0f };
+            Vec rotation = { DEG_TO_RAD(45.0f), DEG_TO_RAD(135.0f), 0.0f };
+            self->HoldInHand(offset, rotation, ITEMHOLD_GROW, 1.6f);
+        }
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

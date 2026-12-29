@@ -26,7 +26,7 @@ InputManager *GetInputManager() {
 
 void InputManager::TickAndDispatch() {
     clInputJAMMA::Tick();
-    input->Read();
+    inputs[0]->Read();
 }
 
 /* The manager holds one player input; any other index has none. */
@@ -34,5 +34,5 @@ clInputInterface *InputManager::GetPlayer(unsigned int playerIdx) {
     if (playerIdx >= 1) {
         return 0;
     }
-    return (&input)[playerIdx];
+    return inputs[playerIdx];
 }

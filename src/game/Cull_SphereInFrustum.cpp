@@ -50,33 +50,27 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
 
 /* Bounds vector of the occluder setup: an array-backed vec, so whole-vector
  * copies are word copies (lwz/stw) like the target. */
-struct OccVec {
-    float v[3];
-    void OccVecMax(Vec *p);
-    void OccVecMin(Vec *p);
-};
-
-inline void OccVec::OccVecMax(Vec *p) {
-    if (p->x > v[0]) {
-        v[0] = p->x;
+static inline void Vec_Max(Vec *v, const Vec *p) {
+    if (p->x > v->x) {
+        v->x = p->x;
     }
-    if (p->y > v[1]) {
-        v[1] = p->y;
+    if (p->y > v->y) {
+        v->y = p->y;
     }
-    if (p->z > v[2]) {
-        v[2] = p->z;
+    if (p->z > v->z) {
+        v->z = p->z;
     }
 }
 
-inline void OccVec::OccVecMin(Vec *p) {
-    if (p->x < v[0]) {
-        v[0] = p->x;
+static inline void Vec_Min(Vec *v, const Vec *p) {
+    if (p->x < v->x) {
+        v->x = p->x;
     }
-    if (p->y < v[1]) {
-        v[1] = p->y;
+    if (p->y < v->y) {
+        v->y = p->y;
     }
-    if (p->z < v[2]) {
-        v[2] = p->z;
+    if (p->z < v->z) {
+        v->z = p->z;
     }
 }
 
@@ -91,19 +85,19 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     shape.pts[1] = *b;
     shape.pts[2] = *c;
     shape.pts[3] = *d;
-    OccVec mx = *(const OccVec *)a;
-    OccVec mn = mx;
-    mx.OccVecMax(b);
-    mn.OccVecMin(b);
-    mx.OccVecMax(c);
-    mn.OccVecMin(c);
-    mx.OccVecMax(d);
-    mn.OccVecMin(d);
-    center.x = 0.5f * (mx.v[0] + mn.v[0]);
-    center.y = 0.5f * (mx.v[1] + mn.v[1]);
-    center.z = 0.5f * (mx.v[2] + mn.v[2]);
-    PSVECSubtract((Vec *)&mx, &center, (Vec *)&mx);
-    radius = PSVECMag((Vec *)&mx);
+    Vec mx = *a;
+    Vec mn = mx;
+    Vec_Max(&mx, b);
+    Vec_Min(&mn, b);
+    Vec_Max(&mx, c);
+    Vec_Min(&mn, c);
+    Vec_Max(&mx, d);
+    Vec_Min(&mn, d);
+    center.x = 0.5f * (mx.x + mn.x);
+    center.y = 0.5f * (mx.y + mn.y);
+    center.z = 0.5f * (mx.z + mn.z);
+    PSVECSubtract(&mx, &center, &mx);
+    radius = PSVECMag(&mx);
 }
 
 /* The plane through a, b, c: unit normal (b - a) x (c - a), and d so that

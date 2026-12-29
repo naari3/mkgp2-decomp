@@ -6,9 +6,9 @@
 #include "game/clInputJAMMA.h"
 
 struct InputManager {
-    clInputJAMMA *input;
-    InputManager() { clInputJAMMA::Initialize(); input = new clInputJAMMA(0); }
-    ~InputManager() { delete input; clInputJAMMA::Finalize(); }
+    clInputJAMMA *inputs[1]; /* one per player */
+    InputManager() { clInputJAMMA::Initialize(); inputs[0] = new clInputJAMMA(0); }
+    ~InputManager() { delete inputs[0]; clInputJAMMA::Finalize(); }
     void TickAndDispatch();
     clInputInterface *GetPlayer(unsigned int playerIdx);
 };

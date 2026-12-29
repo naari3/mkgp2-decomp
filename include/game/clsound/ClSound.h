@@ -58,6 +58,8 @@ unsigned char clStream_stop(unsigned int id);
 unsigned char clStream_StopAll(void);
 unsigned char clStream_fade(unsigned int id, unsigned char speed);
 unsigned char clStream_setVolume(unsigned int id, unsigned char vol);
+unsigned char clStream_setPan(unsigned int id, unsigned char pan);
+unsigned char clStream_setSpeed(unsigned int id, unsigned char speed);
 unsigned char clStream_IsPlaying(unsigned int id);
 
 /* Volume settings. */

@@ -97,14 +97,6 @@ extern "C" int OSRestoreInterrupts(int);
 
 /* .rodata 0x80379100..0x8037D178: the speed curve header, the sound groups, the sound table,
  * the BGM file pairs and the stream/sound debug messages. */
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct ClSoundRodataTail {
-    Vec origin;
-    char setSpeedFailed[44]; /* clStream messages nothing here prints */
-    char setPanFailed[40];
-} ClSoundRodataTail;
-
 /* Sound groups pushed at start-up, in load order (-1 = none). */
 static const int sSoundGroups[22] = { 19, 0, 1, 14, 13, 10, 9, 11, 18, 7, 12, 6, 8, 3, 2, 4, 5, 15, 16, 17, 20, 21 };
 const ClSoundDef g_soundDefs[490] = {
@@ -622,15 +614,6 @@ const char *const kBgmDspFilenameTable[42] = {
     "bgm23_stg8L.dsp", "bgm23_stg8R.dsp",
     "bgm23_stg8sL.dsp", "bgm23_stg8sR.dsp"
 };
-const ClSoundRodataTail ClSound_SetPosXYZ_rodata_8037CEC4 = {
-    { 0.0f, 0.0f, 0.0f },
-    "clStream::setSpeed( %d, %d ) is failed.\n",
-    "clStream::setPan( %d, %d ) is failed.\n"
-};
-
-/* The sound system's heap hooks (ASSUMED a file-scope constant: the target
- * places this initializer ahead of every float constant of the file). */
-static const SND_HOOKS s_soundHooks = { (void *)SoundHeap_Alloc, (void *)SoundHeap_Free };
 
 extern SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
 
@@ -760,7 +743,7 @@ void ClSound_InitSoundSystem(void) {
         DebugPrintf("******** Initialize SoundSystem ********\n");
         ResetEvents(g_soundQueue);
         void *samples = 0;
-        SND_HOOKS hooks = s_soundHooks;
+        SND_HOOKS hooks = { (void *)SoundHeap_Alloc, (void *)SoundHeap_Free };
         unsigned int aramBase = ARInit(g_aramBlockLengths, 2);
         DebugPrintf("Base ARAMAddress : 0x%X\n", aramBase);
         ARQInit();
@@ -1346,7 +1329,7 @@ unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     if (!ClSound_Initialized) {
         return 1;
     }
-    Vec v = ClSound_SetPosXYZ_rodata_8037CEC4.origin;
+    Vec v = { 0.0f, 0.0f, 0.0f };
     v.x = x;
     v.y = y;
     v.z = z;
@@ -1810,6 +1793,42 @@ unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
             if (!ClStream_SetVolume(ClSound_ActiveStreams[i].handle, vol)) {
                 DebugPrintf("clStream::setVolume( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle,
                             vol);
+                return 0;
+            }
+            return 1;
+        }
+    }
+    return 1;
+}
+
+/* ASSUMED: setPan and setSpeed of a playing stream, two functions nothing calls
+ * and the linker dropped. Their messages are left in .rodata between the
+ * initializer of ClSound_SetPosXYZ and setVolume's message; the bodies follow
+ * setVolume. */
+unsigned char clStream_setPan(unsigned int id, unsigned char pan) {
+    if (!ClSound_Initialized) {
+        return 0;
+    }
+    for (int i = 0; i < 4; i++) {
+        if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
+            if (!ClStream_SetPan(ClSound_ActiveStreams[i].handle, pan)) {
+                DebugPrintf("clStream::setPan( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle, pan);
+                return 0;
+            }
+            return 1;
+        }
+    }
+    return 1;
+}
+
+unsigned char clStream_setSpeed(unsigned int id, unsigned char speed) {
+    if (!ClSound_Initialized) {
+        return 0;
+    }
+    for (int i = 0; i < 4; i++) {
+        if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
+            if (!ClStream_SetSpeed(ClSound_ActiveStreams[i].handle, speed)) {
+                DebugPrintf("clStream::setSpeed( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle, speed);
                 return 0;
             }
             return 1;

@@ -59,21 +59,6 @@ struct PulseKey {
     float v[9];
 };
 
-struct PulseTable {
-    PulseKey axis[3];
-};
-
-static const PulseTable s_pulseTable = { {
-    { { 0.0f, 8.0f, 17.0f, 45.0f, 73.0f, 101.0f, 150.0f, 178.0f, 200.0f },
-      { 1.0f, 2.6036f, 1.5072f, 1.8807f, 1.6317f, 1.706f, 1.706f, 0.9572f, 1.0f } },
-    { { 0.0f, 11.0f, 20.0f, 48.0f, 76.0f, 101.0f, 150.0f, 182.0f, 200.0f },
-      { 1.0f, 2.4396f, 1.381f, 1.7734f, 1.6317f, 1.6995f, 1.6995f, 0.8798f, 1.0f } },
-    { { 0.0f, 10.0f, 19.0f, 47.0f, 75.0f, 101.0f, 150.0f, 185.0f, 200.0f },
-      { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.8881f, 1.0f } },
-} };
-static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
-static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
-static const Vec s_congaHeldRotations = { 0.0f, DEG_TO_RAD(150.0f), 0.0f };
 
 /* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of g_hammerPoses. */
 enum HammerKind {
@@ -566,13 +551,11 @@ void Item_Tick_Mushroom(ItemObject *self) {
     float m[4][4];
     float sm[4][4];
     float tm[4][4];
-    Vec s;
+    float s[3];
     Vec v;
     Vec itemCenter;
     Vec f01Center;
     Vec d;
-    PulseKey *k;
-    float *out;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -654,10 +637,17 @@ void Item_Tick_Mushroom(ItemObject *self) {
         Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
-        PulseTable tbl = s_pulseTable;
-        k = tbl.axis;
-        out = &s.x;
+        PulseKey keys[3] = {
+            { { 0.0f, 8.0f, 17.0f, 45.0f, 73.0f, 101.0f, 150.0f, 178.0f, 200.0f },
+              { 1.0f, 2.6036f, 1.5072f, 1.8807f, 1.6317f, 1.706f, 1.706f, 0.9572f, 1.0f } },
+            { { 0.0f, 11.0f, 20.0f, 48.0f, 76.0f, 101.0f, 150.0f, 182.0f, 200.0f },
+              { 1.0f, 2.4396f, 1.381f, 1.7734f, 1.6317f, 1.6995f, 1.6995f, 0.8798f, 1.0f } },
+            { { 0.0f, 10.0f, 19.0f, 47.0f, 75.0f, 101.0f, 150.0f, 185.0f, 200.0f },
+              { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.8881f, 1.0f } },
+        };
         for (int i = 0; i < 3; i++) {
+            PulseKey *k = &keys[i];
+            float *out = &s[i];
             if (w->phase <= k->t[0]) {
                 *out = k->v[1];
             } else if (k->t[8] <= w->phase) {
@@ -671,12 +661,10 @@ void Item_Tick_Mushroom(ItemObject *self) {
                 }
             }
             *out = 0.5f * *out + 0.5f;
-            k++;
-            out++;
         }
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Matrix4_Identity(sm);
-        Mtx44_Scale_PerAxis(sm, sm, s.x, s.y, s.z);
+        Mtx44_Scale_PerAxis(sm, sm, s[0], s[1], s[2]);
         Matrix4_Multiply(m, sm, m);
         self->sprite.SetMatrix(m);
         w->phase += 1.0f;
@@ -1444,7 +1432,8 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     if (1.0f < sub->u14.angle) {
         sub->u14.angle = 1.0f;
     }
-    Vec3_Lerp(&sub->offset, s_lightAttachmentRestOffset, sub->offset, sub->u14.angle);
+    Vec restOffset = { 0.0f, 15.0f, 10.0f };
+    Vec3_Lerp(&sub->offset, restOffset, sub->offset, sub->u14.angle);
     float t = sub->u14.angle;
     self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
@@ -1533,7 +1522,9 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, ITEMHOLD_AS_IS, 1.4f);
+            Vec offset = { 0.0f, 0.4f, 0.0f };
+            Vec rotations = { 0.0f, DEG_TO_RAD(150.0f), 0.0f };
+            self->HoldInHand(offset, rotations, ITEMHOLD_AS_IS, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {

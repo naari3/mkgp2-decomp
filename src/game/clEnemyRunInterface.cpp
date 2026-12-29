@@ -752,13 +752,14 @@ void clEnemyRunInterface::ApplyMovementForce() {
         }
     }
     if (boostTimer > 0) {
+        Vec3c &last = previous;
         float s = 0.0125f * (float)boostTimer + 1.0f;
         Vec3c delta(position.x, position.y, position.z);
         SubtractFrom(delta, previous);
         delta.Scale(s);
-        position.x = delta.x + ((float*)&previous)[0];
-        position.y = delta.y + previous.y;
-        position.z = delta.z + previous.z;
+        position.x = delta.x + last.x;
+        position.y = delta.y + last.y;
+        position.z = delta.z + last.z;
         --boostTimer;
         if (boostTimer <= 0) {
             itemBoost = 0;

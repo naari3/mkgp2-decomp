@@ -84,9 +84,7 @@ inline void clModel::UpdateFrame() {
 class clModelM : public clModel {
 public:
     const ModelPath *path;
-    Vec p0;
-    Vec p1;
-    Vec p2;
+    Vec ctrl[3]; /* the curve's control points */
     int index;
     float t;
     Vec pos;
@@ -106,7 +104,7 @@ public:
             LoadSegment();
         }
         prevPos = pos;
-        Curve_QuadBezier(&p0, &p1, &p2, &pos, t);
+        Curve_QuadBezier(&ctrl[0], &ctrl[1], &ctrl[2], &pos, t);
         PSVECSubtract(&pos, &prevPos, &d);
         if (d.x != 0.0f || d.y != 0.0f || d.z != 0.0f) {
             heading = atan2f(d.x, d.z);
@@ -149,18 +147,15 @@ public:
         return path->points[i];
     }
     void LoadSegment() {
-        /* p0..p2 are filled by a 3-trip loop that the compiler unrolls: the
-         * copies then share one pointer/float variable, so the registers
-         * agree in all three (regalloc_patterns 75). */
         for (int k = 0; k < 3; k++) {
-            (&p0)[k] = Point(index + k);
+            ctrl[k] = Point(index + k);
         }
-        p0.x = 0.5f * (p0.x + p1.x);
-        p0.y = 0.5f * (p0.y + p1.y);
-        p0.z = 0.5f * (p0.z + p1.z);
-        p2.x = 0.5f * (p1.x + p2.x);
-        p2.y = 0.5f * (p1.y + p2.y);
-        p2.z = 0.5f * (p1.z + p2.z);
+        ctrl[0].x = 0.5f * (ctrl[0].x + ctrl[1].x);
+        ctrl[0].y = 0.5f * (ctrl[0].y + ctrl[1].y);
+        ctrl[0].z = 0.5f * (ctrl[0].z + ctrl[1].z);
+        ctrl[2].x = 0.5f * (ctrl[1].x + ctrl[2].x);
+        ctrl[2].y = 0.5f * (ctrl[1].y + ctrl[2].y);
+        ctrl[2].z = 0.5f * (ctrl[1].z + ctrl[2].z);
     }
 };
 
@@ -1435,7 +1430,7 @@ clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
     index = 0;
     t = 0.0f;
     LoadSegment();
-    pos = p0;
+    pos = ctrl[0];
     prevPos = pos;
     heading = 0.0f;
 }

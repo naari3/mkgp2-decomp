@@ -31,9 +31,6 @@
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectFreeInline.h"
 
-static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
-static const Vec sHeldRotation = { DEG_TO_RAD(-30.0f), DEG_TO_RAD(165.0f), 0.0f };
-
 /* Defined below. */
 extern void Item_Bomb_Active(ItemObject *, BombWork *);
 
@@ -125,8 +122,11 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             self->sprite.SetAnim(0);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.0f);
+        case ITEM_STEP_RUN: {
+            Vec offset = { 0.0f, -1.0f, -2.5f };
+            Vec rotation = { DEG_TO_RAD(-30.0f), DEG_TO_RAD(165.0f), 0.0f };
+            self->HoldInHand(offset, rotation, ITEMHOLD_FADE_IN, 1.0f);
+        }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

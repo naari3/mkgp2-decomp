@@ -39,15 +39,6 @@
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
 
-/* .rodata 0x803307E8..0x80330D10, after the shared speed table: where the
- * jump seal missile and the cans sit in the hand and on the kart they clamp. */
-static const Vec sJumpSealHandOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sJumpSealHandRotation = { DEG_TO_RAD(-90.0f), DEG_TO_RAD(90.0f), 0.0f };
-static const Vec sCansHandOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sCansHandRotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(120.0f), DEG_TO_RAD(-30.0f) };
-static const Vec sJumpSealClampOffset = { 0.0f, 1.0f, -6.0f };
-static const Vec sCansClampOffset = { 0.0f, 3.0f, -9.0f };
-
 /* Defined below. */
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);
@@ -132,9 +123,13 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                self->HoldInHandEuler(sJumpSealHandOffset, sJumpSealHandRotation, ITEMHOLD_FADE_IN, 2.0f);
+                Vec offset = { 0.0f, 0.0f, 0.0f };
+                Vec rotation = { DEG_TO_RAD(-90.0f), DEG_TO_RAD(90.0f), 0.0f };
+                self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 2.0f);
             } else {
-                self->HoldInHandEuler(sCansHandOffset, sCansHandRotation, ITEMHOLD_FADE_IN, 1.4f);
+                Vec offset = { 0.0f, 0.0f, 0.0f };
+                Vec rotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(120.0f), DEG_TO_RAD(-30.0f) };
+                self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 1.4f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -329,7 +324,8 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
 
     KartDriver_ReadMatrix(m, w->target);
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
-    Mtx44_TransformVec3(&target, m, sJumpSealClampOffset);
+    Vec clampOffset = { 0.0f, 1.0f, -6.0f };
+    Mtx44_TransformVec3(&target, m, clampOffset);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
@@ -501,7 +497,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
 
     KartDriver_ReadMatrix(m, w->target);
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
-    Mtx44_TransformVec3(&target, m, sCansClampOffset);
+    Vec clampOffset = { 0.0f, 3.0f, -9.0f };
+    Mtx44_TransformVec3(&target, m, clampOffset);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);

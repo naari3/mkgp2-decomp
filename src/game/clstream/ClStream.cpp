@@ -32,7 +32,8 @@ struct ClStream {
     /* 0x008 */ ClStream *pair2; /* on a stereo right slot: the left slot */
     /* 0x00C */ unsigned int handle;
     /* 0x010 */ unsigned int flags; /* 0x1 resend the rate, 0x2 resend the volume, 0x4 resend
-                                     * the pan (0x1 and 0x4 are never set); 0x38 fade-out step
+                                     * the pan (0x1 and 0x4 only from
+                                     * the unused setters); 0x38 fade-out step
                                      * per frame (ClStream_FadeOut); 0x1C0 counts the silent
                                      * buffers after the end of a stream without a loop, and
                                      * at 0x100 the stream callback stops it */
@@ -375,6 +376,43 @@ extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
         s->volume = vol;
         if (s->state > CLSTREAM_START) {
             s->flags |= 2;
+        }
+    }
+    return 1;
+}
+
+/* ASSUMED: the setters behind clStream::setPan and setSpeed (ClSound.cpp),
+ * dropped by the linker with them. The update still handles their flags 0x4 and
+ * 0x1, which nothing else sets. */
+extern "C" unsigned char ClStream_SetPan(unsigned int i, unsigned char pan) {
+    if (!g_ClStream_Initialized) {
+        return 1;
+    }
+    if (i > 5) {
+        return 0;
+    }
+    ClStream *s = &g_ClStreams[i];
+    if (s->state != CLSTREAM_IDLE) {
+        s->pan = pan;
+        if (s->state > CLSTREAM_START) {
+            s->flags |= 4;
+        }
+    }
+    return 1;
+}
+
+extern "C" unsigned char ClStream_SetSpeed(unsigned int i, unsigned char speed) {
+    if (!g_ClStream_Initialized) {
+        return 1;
+    }
+    if (i > 5) {
+        return 0;
+    }
+    ClStream *s = &g_ClStreams[i];
+    if (s->state != CLSTREAM_IDLE) {
+        s->rate = speed;
+        if (s->state > CLSTREAM_START) {
+            s->flags |= 1;
         }
     }
     return 1;

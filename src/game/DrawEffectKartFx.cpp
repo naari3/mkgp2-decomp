@@ -3026,8 +3026,8 @@ void KartFx_Star_Update(DrawEffect *self) {
     self->rot.y = Mtx_GetYawOfPosZ(payload->driver->GetKartRootMtx());
     Angle_TurnBy(payload->turn.yaw, 8.0f);
     for (i = 0; i < 3; ++i) {
-        Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
-        Vec pitch = { DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(10.0f) };
+        float yaw[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
+        float pitch[3] = { DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(10.0f) };
         Vec offsets[11] = {
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 5.0f, 4.0f },
@@ -3048,8 +3048,8 @@ void KartFx_Star_Update(DrawEffect *self) {
         Vec3_Set(&position, 0.0f, 0.0f, offset.z);
         Vec3_Scale(self->scale, &position, &position);
         Vec2_RotateY(&position, &position,
-            Angle_Wrap(payload->turn.yaw + self->rot.y + (&yaw.x)[i]));
-        Vec2_RotateX(&position, &position, (&pitch.x)[i]);
+            Angle_Wrap(payload->turn.yaw + self->rot.y + yaw[i]));
+        Vec2_RotateX(&position, &position, pitch[i]);
         position.y += offset.y;
         Mtx_TransposeToMtx44(matrix, KartDriver_GetJointByIdx(payload->driver, KARTJOINT_HEAD));
         Mtx44_TransformVec3(&payload->children[i]->pos, matrix, position);

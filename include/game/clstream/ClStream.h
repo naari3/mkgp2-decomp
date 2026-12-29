@@ -12,6 +12,8 @@ extern "C" {
 void ClStream_UpdateAll(void);
 unsigned char ClStream_IsActive(unsigned int i);
 unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol);
+unsigned char ClStream_SetPan(unsigned int i, unsigned char pan);
+unsigned char ClStream_SetSpeed(unsigned int i, unsigned char speed);
 unsigned char ClStream_Stop(unsigned int i);
 unsigned char ClStream_FadeOut(unsigned int index, unsigned char speed);
 int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate);

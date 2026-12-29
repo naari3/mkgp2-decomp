@@ -42,8 +42,6 @@
  * the gold one), then slides off and fades; a kart that catches it pulls it
  * in. An item, a wall, a fall or the end of its time make it fall and fade;
  * pushed, it circles the pusher. */
-static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
-static const Vec sBindRotation = { DEG_TO_RAD(110.0f), 0.0f, 0.0f };
 
 /* Defined below. */
 static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -159,9 +157,10 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         case ITEM_STEP_RUN: {
             if (state->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
             else item->sprite.animated = 1;
-            Vec bind = sBindOffset;
+            Vec bind = { 0.0f, 0.0f, -0.8f };
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
-            item->HoldInHandEuler(bind, sBindRotation, ITEMHOLD_FADE_IN, 3.0f);
+            Vec rotation = { DEG_TO_RAD(110.0f), 0.0f, 0.0f };
+            item->HoldInHandEuler(bind, rotation, ITEMHOLD_FADE_IN, 3.0f);
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);

@@ -15,7 +15,6 @@
 #include "game/types/BootTimer.h"
 
 #include "game/types/clCallback.h"
-#include "game/types/BootHooks.h"
 #include "game/types/BootColor.h"
 struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/TestMenuPage.h"
@@ -90,7 +89,9 @@ BootTimer *g_bootTimer;
 /* 0 when the boot skips the device check ("no device check"). */
 unsigned char g_bootDeviceCheck;
 unsigned char g_memoryManagerReady;
-BootHooks g_frameHooks = { 0, 0 };
+/* Called at the start and at the end of every frame. */
+enum { FRAME_HOOK_BEGIN, FRAME_HOOK_END, FRAME_HOOK_COUNT };
+clCallback *g_frameHooks[FRAME_HOOK_COUNT] = { 0, 0 };
 unsigned char g_backupBufferCopyEnabled = 1;
 /* One frame, in seconds. */
 #define SAFE (1.0f / 60.0f)
@@ -243,8 +244,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     SceneFlow_InitCleanupList();
     SceneFlow_SetCleanupTag(0);
-    g_frameHooks.begin = 0;
-    g_frameHooks.end = 0;
+    g_frameHooks[FRAME_HOOK_BEGIN] = 0;
+    g_frameHooks[FRAME_HOOK_END] = 0;
     void *hi = OSGetArenaHi();
     OSSetArenaLo(OSInitAlloc(OSGetArenaLo(),hi,2));
     g_memoryManagerReady = 1;
@@ -407,7 +408,7 @@ extern "C" void Game_Shutdown(void)
 
 extern "C" void Frame_Begin(void)
 {
-    if (g_frameHooks.begin) g_frameHooks.begin->Exec();
+    if (g_frameHooks[FRAME_HOOK_BEGIN]) g_frameHooks[FRAME_HOOK_BEGIN]->Exec();
     HSD_StartRender(0);
 }
 
@@ -417,7 +418,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
 {
     HSD_EndRender();
     SpriteHandlePool_GC();
-    if (g_frameHooks.end) g_frameHooks.end->Exec();
+    if (g_frameHooks[FRAME_HOOK_END]) g_frameHooks[FRAME_HOOK_END]->Exec();
     if (g_backupBufferCopyEnabled == 1) {
         ScopedTimer timer(METRIC_BACKUPBUFFER);
         if ((unsigned int)g_backupBufferTexture & 31) {
@@ -494,10 +495,10 @@ extern "C" void BackupBuffer_Unused(void) {
     ScopedTimer timer(METRIC_BACKUPBUFFER);
 }
 
-/* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
+/* Sets frame hook `idx` (FRAME_HOOK_*) and returns the old one. */
 extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
-    clCallback *old = (&g_frameHooks.begin)[idx];
-    (&g_frameHooks.begin)[idx] = hook;
+    clCallback *old = g_frameHooks[idx];
+    g_frameHooks[idx] = hook;
     return old;
 }
 

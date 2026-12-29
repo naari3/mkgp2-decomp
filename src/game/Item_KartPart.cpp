@@ -143,10 +143,10 @@ void Item_Tick_KartPart(ItemObject *self) {
         } else {
             w->frame = 0.0f;
         }
-        Vec scale = { 1.0f, 1.0f, 1.0f };
+        float scale[3] = { 1.0f, 1.0f, 1.0f };
         for (int j = 0; j < 3; j++) {
             KartPartScaleKeys *key = &g_kartPartScaleKeys[j];
-            float *out = &(&scale.x)[j];
+            float *out = &scale[j];
             for (int k = 0; k < 11; k++) {
                 if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
                     *out =
@@ -158,7 +158,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
         Mtx_TransposeToMtx44(mA, self->sprite.matrix);
         Matrix4_Identity(mB);
-        Mtx44_Scale_PerAxis(mB, mB, scale.x, scale.y, scale.z);
+        Mtx44_Scale_PerAxis(mB, mB, scale[0], scale[1], scale[2]);
         Matrix4_Multiply(mA, mB, mA);
         self->sprite.SetMatrix(mA);
     }

@@ -35,9 +35,6 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 
-static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
-
 /* Defined below. */
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state);
@@ -142,8 +139,11 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_BeginFadeIn(self);
             self->subStep += 1;
             /* fallthrough */
-        case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 2.5f);
+        case ITEM_STEP_RUN: {
+            Vec offset = { 1.0f, 1.5f, 0.0f };
+            Vec rotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
+            self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 2.5f);
+        }
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

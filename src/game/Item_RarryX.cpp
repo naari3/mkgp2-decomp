@@ -35,8 +35,6 @@
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart
  * (ITEM_RARRY_X_HIT, Item_Tick_RarryXSmoke), and the item goes. */
-static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { DEG_TO_RAD(15.0f), DEG_TO_RAD(145.0f), 0.0f };
 
 /* Defined below. */
 void Item_Tick_RarryXSmoke(ItemObject *self);
@@ -60,7 +58,9 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_GROW, 0.8f);
+            Vec offset = { 0.0f, 1.0f, 0.0f };
+            Vec rotation = { DEG_TO_RAD(15.0f), DEG_TO_RAD(145.0f), 0.0f };
+            self->HoldInHand(offset, rotation, ITEMHOLD_GROW, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

@@ -62,7 +62,7 @@ static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
  * faces it adds when it rises from its "atari" joint, and a Kamek
  * (MapEffectFA) at the wall. A wall missing a joint is skipped. */
 clKPTrap::clKPTrap() {
-    int bit;
+    int i;
     unsigned int mask;
     DebugPrintf(" CreateMapEffect : clKPTrap\n");
     model = 0;
@@ -89,28 +89,25 @@ clKPTrap::clKPTrap() {
     }
     int used = 0;
     entries = new GrowEntry[count];
-    /* The clear loop shares `bit` with the bit loop below: only a multi-def
-     * counter keeps `li r29,0; mr r30,r29` for the entry offset
-     * (regalloc_patterns 73). */
-    for (bit = 0; bit < count; bit++) {
-        entries[bit].jobj = 0;
-        entries[bit].faces = 0;
-        entries[bit].faceCount = 0;
-        entries[bit].trigger = 0;
-        entries[bit].state = GROW_WAIT;
-        entries[bit].t = 0.0f;
-        entries[bit].scale = 0.0f;
-        entries[bit].sub = 0;
+    for (i = 0; i < count; i++) {
+        entries[i].jobj = 0;
+        entries[i].faces = 0;
+        entries[i].faceCount = 0;
+        entries[i].trigger = 0;
+        entries[i].state = GROW_WAIT;
+        entries[i].t = 0.0f;
+        entries[i].scale = 0.0f;
+        entries[i].sub = 0;
     }
-    for (bit = 0; bit < 32; bit++) {
-        if (mask & (1 << bit)) {
+    for (i = 0; i < 32; i++) {
+        if (mask & (1 << i)) {
             GrowEntry *e = &entries[used];
             char name[32];
-            sprintf(name, "KP_castle_jkabe_%02d_atari_joint", bit);
+            sprintf(name, "KP_castle_jkabe_%02d_atari_joint", i);
             HSD_JObj *a = model->ResolveJointByName(name);
-            sprintf(name, "KP_castle_jkabe_%02d_hani_joint", bit);
+            sprintf(name, "KP_castle_jkabe_%02d_hani_joint", i);
             HSD_JObj *b = model->ResolveJointByName(name);
-            sprintf(name, "KP_castle_jkabe_%02d_joint", bit);
+            sprintf(name, "KP_castle_jkabe_%02d_joint", i);
             e->jobj = model->ResolveJointByName(name);
             if (!e->jobj || !a || !b) {
                 continue;

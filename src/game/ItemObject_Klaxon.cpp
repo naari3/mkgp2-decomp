@@ -28,11 +28,6 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 
-/* Hand offset and rotation of the held horn, and the rest scale of both
- * bells. */
-static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sHornRotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
-
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * one per axis x, y, z of each bell (.data). */
 ScaleKey g_hornScaleKeys[2][3] = {
@@ -92,7 +87,9 @@ void Item_Tick_Klaxon(ItemObject *self) {
         return;
     }
 
-    self->HoldInHandEuler(sHornOffset, sHornRotation, ITEMHOLD_AS_IS, 1.3f);
+    Vec offset = { 0.0f, 0.0f, 0.0f };
+    Vec rotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
+    self->HoldInHandEuler(offset, rotation, ITEMHOLD_AS_IS, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
         Item_StartSpriteAnim(self, 1);
