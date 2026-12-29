@@ -30,7 +30,7 @@
 
 /* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat), the
  * item-seal missile. Held until used, then thrown (speed 5) and flying for
- * 300 frames, steering by Item_HomingScanAndSteer
+ * 300 frames, steering by ItemObject::HomingScanAndSteer
  * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
  * the hit (the seal) when the rebound ends if it struck directly
  * (u00.directHit), then pops up and fades (Item_ItemFuuinMisile_HitRebound);
@@ -275,7 +275,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Item_HideInFirstPerson(self, sub->target);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);

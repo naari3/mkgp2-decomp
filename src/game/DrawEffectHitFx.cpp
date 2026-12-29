@@ -163,7 +163,7 @@ void DrawEffect::GlowTrail_FollowItem(Vec position, float scale, float intensity
 }
 
 /* A spray of sparks that the owner places with
- * Effect_SparkSpray_PlaceChildren: keeps spawning plain sparks or star
+ * DrawEffect::SparkSpray_PlaceChildren: keeps spawning plain sparks or star
  * bursts (by variant) into free child slots until finished. */
 void Effect_SparkSprayCompound_Update(DrawEffect *self) {
     int freeIndex;

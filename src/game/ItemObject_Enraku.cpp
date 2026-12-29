@@ -271,7 +271,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
     Item_FadeOut(self, 0.1f);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {

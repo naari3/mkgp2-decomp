@@ -127,9 +127,9 @@ enum ItemState {
     ITEM_STATE_DONE = 3
 };
 
-/* ItemCollision_Check's result (Item.cpp): how the item met a kart this
+/* ItemObject::CheckCollision's result (Item.cpp): how the item met a kart this
  * frame. 4 is handled by many items (they tether to the kart) but
- * ItemCollision_Check never returns it. */
+ * ItemObject::CheckCollision never returns it. */
 enum ItemCollisionResult {
     ITEMCOLL_NONE = 0,
     ITEMCOLL_HIT = 1,       /* hit the kart; the hit is reported */
@@ -178,7 +178,7 @@ enum ItemHandStep {
     ITEM_STEP_LET_GO = 1
 };
 
-/* The steps of an item bouncing off the kart it hit (Item_PrepareHitRebound
+/* The steps of an item bouncing off the kart it hit (ItemObject::PrepareHitRebound
  * at step 0): it slides off along the hit, then fades out. */
 enum ItemReboundStep {
     ITEM_REBOUND_SLIDE = 1,

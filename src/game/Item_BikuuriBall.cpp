@@ -28,7 +28,7 @@
 
 /* The bikuuri ball (ITEM_BIKUURI_BALL, it_t_03_surprise_ball.dat), the
  * surprise ball. Held until used, then tossed and falling for up to 60
- * frames, steering by Item_HomingScanAndSteer (Item_BikuuriBall_HeldThrown).
+ * frames, steering by ItemObject::HomingScanAndSteer (Item_BikuuriBall_HeldThrown).
  * Whatever it meets (a kart, an item, a wall, the ground) or the end of its
  * time make it burst into its cloud (ITEM_BIKUURI_BALL_HIT,
  * Item_Tick_BikuuriBallBurst in Item_Explosion.cpp); pushed, it circles
@@ -208,7 +208,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);

@@ -326,7 +326,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     self->EaseScale(0.6f * sub->target->GetItemSizeFactor());
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
     Item_ReturnToOwnerStopAnim(self, &sub->u14.groundY, &sub->tetherScale, 1, 0.087266445f, 0.087266445f);

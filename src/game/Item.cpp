@@ -1,6 +1,6 @@
 /* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
- * collision with karts and the hit dispatch (ItemCollision_Check,
- * ItemHit_Dispatch), the held item's size and attach transform per character,
+ * collision with karts and the hit dispatch (ItemObject::CheckCollision,
+ * ItemObject::DispatchHit), the held item's size and attach transform per character,
  * ground probes, launch and flight steps, wall bounces, hits spread to the
  * karts around, and the hit registry (ItemHitRegistry_*). */
 #include "game/types/Matrix44.h"
@@ -173,7 +173,7 @@ KartDriver *ItemObject::GetContactKart()
     return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
-/* ---- ItemCollision_Check ---- */
+/* ---- ItemObject::CheckCollision ---- */
 int ItemObject::IsContactActive()
 {
     if (this == 0) {
@@ -214,7 +214,7 @@ inline void ItemObject::LogHit(int ownerSlot) {
 }
 
 /* Kart slot 0 to 3: a kart there that has reached the goal is no longer
- * hit (ItemCollision_Check). */
+ * hit (ItemObject::CheckCollision). */
 int KartDriver::IsRacer()
 {
     if (this == 0) {
@@ -233,7 +233,7 @@ int KartDriver::IsRacer()
     return 0;
 }
 
-/* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
+/* ItemObject::CheckCollision (0x800DD1EC): resolve the item's hit-registry slot to
  * the kart it touched and classify the contact from the kart's status flags.
  * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
 int ItemObject::CheckCollision()
@@ -380,7 +380,7 @@ unsigned char KartDriver::InFirstPersonView()
     return 0;
 }
 
-/* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
+/* ItemObject::DispatchHit (0x800DCA70): deliver an item hit to the kart it touched
  * (explicit kart, or the one in the item's hit-registry slot), show the hit
  * message, work out the impact point and spawn the hit effect there. */
 void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
@@ -685,8 +685,8 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
     Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, KARTJOINT_TERESA));
 }
 
-/* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
-/* Kart_InFirstPersonView written out (a call to it builds other code). */
+/* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
+/* KartDriver::InFirstPersonView written out (a call to it builds other code). */
 unsigned char KartDriver::IsFirstPersonViewer()
 {
     int active;
@@ -929,7 +929,7 @@ float distance, float heightAdjustment)
     return pitch;
 }
 
-/* ==== Item_AdvanceTrackedHomingState (0x800db864) ==== */
+/* ==== ItemObject::AdvanceTrackedHomingState (0x800db864) ==== */
 inline float ItemObject::GetGain() { return common.gain; }
 
 int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
@@ -1066,7 +1066,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
     }
 }
 
-/* ==== ItemObject_KnockOffStuckOnTarget (0x800db2b0) ==== */
+/* ==== ItemObject::KnockOffStuckOnTarget (0x800db2b0) ==== */
 /* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
  * ITEM_MEMAI_KIN) already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
@@ -1086,7 +1086,7 @@ inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
     return 0;
 }
 
-/* When `self` sticks to `target`, the one stuck there before it is sent
+/* When this item sticks to `target`, the one stuck there before it is sent
  * off (JigenBakudanItem). */
 void ItemObject::KnockOffStuckOnTarget(KartDriver *target) {
     ItemObject *item = FindStuckOnTarget(target);
@@ -1149,7 +1149,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
     }
 }
 
-/* Item_PropagateHitToDriversInRadius without the distance check. */
+/* ItemObject::PropagateHitToDriversInRadius without the distance check. */
 void ItemObject::PropagateHitToAllDrivers(KartDriver *excluded)
 {
     for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
@@ -1233,7 +1233,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     }
 }
 
-/* ==== Item_HoldInHand (0x800da890) ==== */
+/* ==== ItemObject::HoldInHand (0x800da890) ==== */
 /* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset and turned by
  * rotation, scaled by baseScale and the character's hand scale. Mode 1
  * fades it in, mode 2 grows it to full size over ten frames. */
@@ -1283,7 +1283,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
-/* Item_HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
+/* ItemObject::HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
  * fades the item in. */
 void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
 {
@@ -1407,7 +1407,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     }
 }
 
-/* ==== Item_AccelClampVelocity (0x800da118) ==== */
+/* ==== ItemObject::AccelClampVelocity (0x800da118) ==== */
 void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
 {
     if (this == 0) {
@@ -1455,7 +1455,7 @@ void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
     }
 }
 
-/* ==== Item_EaseScale (0x800d9d50) ==== */
+/* ==== ItemObject::EaseScale (0x800d9d50) ==== */
 void ItemObject::EaseScale(float scalar)
 {
     if (this != 0) {
@@ -1658,9 +1658,9 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
     return (int)this;
 }
 
-/* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
+/* ==== ItemObject::OrbitAnchorKart (0x800d9340) ==== */
 /* Rides along with the item that hit this one (hitBy) at *off, which
- * Item_AdvanceTrackedHomingState swings round it, spinning by spinX and
+ * ItemObject::AdvanceTrackedHomingState swings round it, spinning by spinX and
  * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
 int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY)
 {

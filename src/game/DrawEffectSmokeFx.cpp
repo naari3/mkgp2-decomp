@@ -729,7 +729,7 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
     }
 }
 
-/* Effect_Kakukaku_FollowItem (0x800C2AAC): drives one kakukaku tyre
+/* DrawEffect::Kakukaku_FollowItem (0x800C2AAC): drives one kakukaku tyre
  * effect (kakukaku_glow/_smoke.dat) and its three sub-children. The parent
  * trails `pos` on a 0.1 leash, and each child sits on the parent-to-camera line, scaled per
  * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a

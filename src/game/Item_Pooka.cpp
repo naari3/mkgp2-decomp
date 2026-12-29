@@ -317,7 +317,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_GrowScale(self, sub, &sub->u1C.scaleRatio);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {

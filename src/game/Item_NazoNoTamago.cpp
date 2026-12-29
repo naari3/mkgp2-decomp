@@ -33,7 +33,7 @@
 
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
  * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
- * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
+ * steering by ItemObject::HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
  * kart or an item it opens (Item_ResolveHit): a kart it struck directly
  * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
  * an explosion (ITEM_BOMB_EXPLOSION). Pushed, it circles the pusher; a fall
@@ -298,7 +298,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(3.0f);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);

@@ -379,7 +379,7 @@ inline void DrawEffect::ChainLink(DrawEffect *prev)
     }
 }
 
-/* KartFx_DispatchByTerrain: the kart effect controller (KartFxState)
+/* DrawEffect::DispatchTerrainFx: the kart effect controller (KartFxState)
  * spawns the smoke, tyre marks, boost spark, star and drift effects for
  * the terrain under the wheels (KartFxState::terrain). Aggregate resources remain external and are copied
  * once per loop iteration.
@@ -443,7 +443,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-/* KartFx_DispatchDash: the flame tip, grain and bazooka blast
+/* DrawEffect::DispatchDashFx: the flame tip, grain and bazooka blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
 void KartFx_TipFire_Update(DrawEffect *);
@@ -859,7 +859,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
     }
 }
 
-/* KartFx_DispatchLanding: the kart effect controller (KartFxState) on a
+/* DrawEffect::DispatchLandingFx: the kart effect controller (KartFxState) on a
  * landing. pendingTireStrength comes from KartVisual::ResumeTireEffect (car.cpp
  * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
  * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
@@ -2671,7 +2671,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* KartFx_DispatchByBusFlags: the kart effect controller (KartFxState) spawns
+/* DrawEffect::DispatchBusFlagFx: the kart effect controller (KartFxState) spawns
  * the effects for the kart's item effect bus flags. The flags and latches are independent: callbacks
  * can mutate kart state, so later dispatches deliberately reload their flags.
  */
@@ -4242,7 +4242,7 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* KartFx_DispatchByStateBits (0x800B6700): spawns the per-kart state
+/* DrawEffect::DispatchStateBitFx (0x800B6700): spawns the per-kart state
  * effects (damage, star, burst, kyuusyuu, the two shields) for the state
  * bits set in the kart's 64-bit flag word. */
 

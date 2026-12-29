@@ -34,7 +34,7 @@
 
 /* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
  * Held in the hand until used, then thrown (speed 10) and flying for 300
- * frames, steering by Item_HomingScanAndSteer (Item_UsaMimi_Homing). On a
+ * frames, steering by ItemObject::HomingScanAndSteer (Item_UsaMimi_Homing). On a
  * kart it rides along it; when the rebound ends it gives the hit and puts
  * the rabbit ears on the driver's head (Item_UsaMimiEars_Update) if it struck
  * directly, puffs smoke at the head and fades (Item_UsaMimi_HitRebound). A

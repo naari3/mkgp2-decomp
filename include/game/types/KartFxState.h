@@ -7,7 +7,7 @@
 
 /* The kart effect controller: a DrawEffect (KartFx_Master_Update) whose bytes
  * from 0xCC on hold this state. KartFx_Master_Update passes it to the
- * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
+ * dispatch groups (KartFxDispatchA/B, DrawEffect::DispatchStateBitFx, D, E),
  * which spawn the kart's effects into these slots;
  * DrawEffect::ReleaseCallbackResources ends them all. KartVisual fills
  * terrain, drawSpecial, tireStrength, dashFx and pendingTireStrength
@@ -26,7 +26,7 @@ struct KartFxState {
     /* 0x038 */ signed char drawSpecial;  /* SetDrawSpecialEffect */
     /* 0x039 */ unsigned char pad_039[0x3];
     /* 0x03C */ float tireStrength;  /* average of both wheels (SetAverageTireStrength) */
-    /* 0x040 */ signed char dashFx;  /* SetDashFx: flames, dash lines (KartFx_DispatchDash) */
+    /* 0x040 */ signed char dashFx;  /* SetDashFx: flames, dash lines (DrawEffect::DispatchDashFx) */
     /* 0x041 */ unsigned char pad_041[0x3];
     /* 0x044 */ float pendingTireStrength;  /* SetPendingTireStrength; the ring burst reads and clears it */
     /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */

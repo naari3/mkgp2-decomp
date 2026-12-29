@@ -33,7 +33,7 @@
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
  * shrinking potion. Held in the hand until used, then thrown (speed 5) and
- * flying for 300 frames, steering by Item_HomingScanAndSteer
+ * flying for 300 frames, steering by ItemObject::HomingScanAndSteer
  * (Item_TibikkoGusuri_Homing). On a kart it rides along it and, when the
  * rebound ends, bursts in smoke and delivers the hit if it struck directly
  * (Item_TibikkoGusuri_HitRebound); an item or a wall make it burst; pushed,

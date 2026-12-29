@@ -451,7 +451,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
     self->EaseScale(2.0f);
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, 0.087266445f, 0.087266445f);

@@ -392,14 +392,14 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+/* ITEMCOLL_HELD (never returned by ItemObject::CheckCollision): shrinks into the
  * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     Item_ReturnToOwnerStopAnim(item, &state->u14.height, &state->u18.lift, 0, 0.087266445f, 0.087266445f);
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives
- * Effect_OnchiSoundWave_FollowItem the pointer form, against this
+ * DrawEffect::OnchiSoundWave_FollowItem the pointer form, against this
  * unit's by-value view further down. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {

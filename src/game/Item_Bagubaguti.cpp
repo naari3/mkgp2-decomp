@@ -30,7 +30,7 @@
  * wanders in a slow circle around the spot it landed on, never more than
  * 100 units from it, turning off walls and karts that deflect it. A kart
  * it bites loses its item (KartDriver::CancelItem) as a hit. It goes when
- * the hit registry drops it (ItemHitRegistry_RemoveEntry; the 900-frame
+ * the hit registry drops it (ItemObject::RemoveHitEntry; the 900-frame
  * timer passed there is not used). */
 static void Item_Bagubaguti_Fade(ItemObject *self);
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
