@@ -870,6 +870,11 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
     return 0;
 }
 
+/* A point of the joint in the world. */
+static inline void ToWorld(HSD_JObj *jobj, Vec *point, Vec *out) {
+    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), point, out);
+}
+
 /* Extract world-space faces, reversing winding and alternating strip parity. */
 int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces, int capacity) {
     Vec v[4];
@@ -928,23 +933,23 @@ int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces
                 SpecialFaceSource *face = &faces[count];
                 switch (primitive) {
                 case GX_TRIANGLES:
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[2]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[1]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
+                    ToWorld(jobj, &v[0], &face->vertices[2]);
+                    ToWorld(jobj, &v[1], &face->vertices[1]);
+                    ToWorld(jobj, &v[2], &face->vertices[0]);
                     collected = 0;
                     face->count = 3;
                     break;
                 case GX_TRIANGLESTRIP:
                     if (parity == 0) {
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[2]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
+                        ToWorld(jobj, &v[0], &face->vertices[2]);
+                        ToWorld(jobj, &v[1], &face->vertices[1]);
+                        ToWorld(jobj, &v[2], &face->vertices[0]);
                         face->count = 3;
                         parity = 1;
                     } else {
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[2]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[0]);
+                        ToWorld(jobj, &v[0], &face->vertices[1]);
+                        ToWorld(jobj, &v[1], &face->vertices[2]);
+                        ToWorld(jobj, &v[2], &face->vertices[0]);
                         face->count = 3;
                         parity = 0;
                     }
@@ -953,10 +958,10 @@ int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces
                     v[1] = v[2];
                     break;
                 case GX_QUADS:
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[3]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], &face->vertices[2]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], &face->vertices[1]);
-                    PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], &face->vertices[0]);
+                    ToWorld(jobj, &v[0], &face->vertices[3]);
+                    ToWorld(jobj, &v[1], &face->vertices[2]);
+                    ToWorld(jobj, &v[2], &face->vertices[1]);
+                    ToWorld(jobj, &v[3], &face->vertices[0]);
                     collected = 0;
                     face->count = 4;
                     break;
@@ -1019,9 +1024,9 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
                         MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                         quad = &out[count];
                         PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[1], &quad->vertex[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[2], &quad->vertex[3]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[3], &quad->vertex[2]);
+                        ToWorld(jobj, &pos[1], &quad->vertex[1]);
+                        ToWorld(jobj, &pos[2], &quad->vertex[3]);
+                        ToWorld(jobj, &pos[3], &quad->vertex[2]);
                         quad->flags = 0;
                         quad->top = 0.0f;
                         quad->bottom = 0.0f;
@@ -1034,9 +1039,9 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
                         MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                         quad = &out[count];
                         PSMTXMultVec(matrix, &pos[0], &quad->vertex[0]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[1], &quad->vertex[1]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[2], &quad->vertex[2]);
-                        PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[3], &quad->vertex[3]);
+                        ToWorld(jobj, &pos[1], &quad->vertex[1]);
+                        ToWorld(jobj, &pos[2], &quad->vertex[2]);
+                        ToWorld(jobj, &pos[3], &quad->vertex[3]);
                         quad->flags = 0;
                         quad->top = 0.0f;
                         quad->bottom = 0.0f;
