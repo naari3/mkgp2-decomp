@@ -641,7 +641,7 @@ void Vec3_ReflectKeepLength(Vec *out, Vec dir, Vec normal) {
     *out = r;
 }
 
-/* The two 3x4 / 4x4 transposes, the first functions in .text. */
+/* The two 3x4 / 4x4 transposes, the first functions of this unit's .text. */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     PSMTX44Identity(dst);
