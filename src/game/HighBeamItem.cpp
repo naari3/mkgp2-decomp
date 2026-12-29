@@ -1,5 +1,5 @@
 /* The onara and the high beam: Item_Tick_Onara, then the HighBeamItem
- * functions (this unit was BombItem.c).
+ * functions.
  *
  * Item_Tick_Onara (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
  * use flag, then lights the kart wave glow, plays its sound at the kart and
@@ -201,12 +201,11 @@ static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
-/* Item_HighBeam_UpdateBeam: places the high beam's light
- * (ITEM_HIGH_BEAM_HIT). It hits drivers in two growing radii around the beam
- * matrix, then four effects are laid out along the beam's reach: the flash
- * at the centre, a wall splash where a wall cuts the reach short, and two
- * ground shockwave rings, each tilted to the ground and faded with the
- * distance. */
+/* Places the high beam's light (ITEM_HIGH_BEAM_HIT). It hits drivers in two
+ * growing radii around the beam matrix, then four effects are laid out along
+ * the beam's reach: the flash at the centre, a wall splash where a wall cuts
+ * the reach short, and two ground shockwave rings, each tilted to the ground
+ * and faded with the distance. */
 void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];

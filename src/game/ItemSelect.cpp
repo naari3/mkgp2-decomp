@@ -124,9 +124,8 @@ inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
     return 0;
 }
 
-/* Queued pickups, selection, HUD feedback and item use.
- * The two switches intentionally retain the per-item presentation mapping. */
-
+/* Turns off the lamps of the item buttons the cabinet uses (the ITEM BUTTON
+ * setting: blue, red or both). */
 static void SetLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {
         StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
