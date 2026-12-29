@@ -135,7 +135,7 @@ their own line or above their block); every mark is its own reason.
    form that was tried. By kind:
    - calls written out where the loop does not match: FlowCardCheck.cpp (2),
      PreloadItemResources.cpp (2), clFlowClass.cpp, miyazakishare.cpp,
-     MapAnim.cpp, clCGameKP.cpp
+     clCGameKP.cpp
    - a goto behind the return: clCSSceneNextRace.cpp, RsContinue00.cpp,
      RsContinueTaskBT.cpp, clMnCardT01.cpp
    - other forms:

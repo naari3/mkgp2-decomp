@@ -62,19 +62,22 @@ struct clMapAnim : clMapAnimBase {
     virtual void Draw();
     void Seek(int frame);
     const TrackSet *tracks;
-    TrackState state[9];
+    /* where each track stands */
+    TrackState translateX, translateY, translateZ;
+    TrackState rotateX, rotateY, rotateZ;
+    TrackState scaleX, scaleY, scaleZ;
     std::vector<MatrixChild *> children;
     void AddChild(HSD_JObj *child) { children.push_back(new MatrixChild(joint, child)); }
     clMapAnim(HSD_JObj *j, const TrackSet *t) : clMapAnimBase(j), tracks(t) {
-        state[0].frame = 0; state[0].key = 0;
-        state[1].frame = 0; state[1].key = 0;
-        state[2].frame = 0; state[2].key = 0;
-        state[3].frame = 0; state[3].key = 0;
-        state[4].frame = 0; state[4].key = 0;
-        state[5].frame = 0; state[5].key = 0;
-        state[6].frame = 0; state[6].key = 0;
-        state[7].frame = 0; state[7].key = 0;
-        state[8].frame = 0; state[8].key = 0;
+        translateX.frame = 0; translateX.key = 0;
+        translateY.frame = 0; translateY.key = 0;
+        translateZ.frame = 0; translateZ.key = 0;
+        rotateX.frame = 0; rotateX.key = 0;
+        rotateY.frame = 0; rotateY.key = 0;
+        rotateZ.frame = 0; rotateZ.key = 0;
+        scaleX.frame = 0; scaleX.key = 0;
+        scaleY.frame = 0; scaleY.key = 0;
+        scaleZ.frame = 0; scaleZ.key = 0;
     }
 };
 // Header-only: its lazy class action follows the ordinary deferred code.

@@ -15976,6 +15976,9 @@ references or a Send(i) method all differ. ItemSelectChildSprite's
 "(y, x) and copies" was one `GetPosition(part, x, y, float &outX, float &outY)`
 that all four users call. So when registers or the order of loads will not
 come right, try the read through a by-value getter before anything else.
+MapAnim's nine written-out SeekTrack calls became nine named tracks with a
+getter each (`tracks->GetTranslateX()`); reading the member there swapped two
+registers, which had spoken for an array.
 Tables with a short and a long entry per course are flat: CollisionFile's
 names are `const char *names[]` read by `Name(count * 2)`, not a struct of two
 names or `[14][2]`, and clFlowBtPlease's `rankingMirrorX[16]` is the same.
