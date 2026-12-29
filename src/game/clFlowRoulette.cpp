@@ -408,6 +408,15 @@ inline void clFlowRoulette::FadeOutRow(int row, int start) {
     this->textures[row][3]->color = 0xFFFFFF00 | alpha;
 }
 
+/* A row's texts at full colour. */
+inline void clFlowRoulette::ShowRow(int row) {
+    textures[row][0]->color = 0xE02020FF;
+    textures[row][1]->color = 0xFFFFFFFF;
+    textures[row][2]->color = 0xFFFFFFFF;
+    textures[row][3]->color = 0xFFFFFFFF;
+}
+
+
 
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or
    timeout), fade the labels in, and return the next scene id (-1 = stay). */
@@ -451,17 +460,11 @@ int clFlowRoulette::Decide() {
         if (150.0f == (float)--this->countdown) {
             this->random[1]->StopRoll();
             this->CommitSlotAnim(1, this->selected[1]);
-            this->textures[0][0]->color = 0xE02020FF;
-            this->textures[0][1]->color = 0xFFFFFFFF;
-            this->textures[0][2]->color = 0xFFFFFFFF;
-            this->textures[0][3]->color = 0xFFFFFFFF;
+            ShowRow(0);
         } else if (120.0f == (float)this->countdown) {
             this->random[2]->StopRoll();
             this->CommitSlotAnim(2, this->selected[2]);
-            this->textures[1][0]->color = 0xE02020FF;
-            this->textures[1][1]->color = 0xFFFFFFFF;
-            this->textures[1][2]->color = 0xFFFFFFFF;
-            this->textures[1][3]->color = 0xFFFFFFFF;
+            ShowRow(1);
             this->groups[3]->Reload(0x45);
             SpriteHandle_SetCornerAlpha(this->sprite[0], 0);
         } else if (this->countdown == 0) {
