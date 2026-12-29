@@ -1258,14 +1258,14 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
 }
 
 /* The next of the item button colours: both, blue alone, red alone. */
-static void NextItemButtonColor(clTestMode *self) {
-    BackupData *cs = self->data;
+void clTestMode::NextItemButtonColor() {
+    BackupData *cs = data;
     if (cs->panel.itemButtonBlue != 0) {
         if (cs->panel.itemButtonRed != 0)
             cs->panel.itemButtonRed = 0;
         else {
             cs->panel.itemButtonBlue = 0;
-            self->data->panel.itemButtonRed = 1;
+            data->panel.itemButtonRed = 1;
         }
     } else
         cs->panel.itemButtonBlue = 1;
@@ -1328,7 +1328,7 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
                     cs->options.vsBonus = 1;
             }
             if (cursor == 6) {
-                NextItemButtonColor(this);
+                NextItemButtonColor();
             }
             if (cursor == 7) {
                 CardRwAvailable_Set(data->options.cardRwAvailable);
@@ -1484,7 +1484,7 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
                     cs->options.vsBonus = 1;
             }
             if (cursor == 7) {
-                NextItemButtonColor(this);
+                NextItemButtonColor();
             }
             if (cursor == 8) {
                 CardRwAvailable_Set(data->options.cardRwAvailable);
@@ -1638,7 +1638,7 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
                     cs->options.vsBonus = 1;
             }
             if (cursor == 5) {
-                NextItemButtonColor(this);
+                NextItemButtonColor();
             }
             if (cursor == 6) {
                 CameraOff_Set(data->options.camera == 0 ? 1 : 0);
@@ -2382,10 +2382,10 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
 }
 
 /* The service button moves the cursor down, from `last` back to the top. */
-static void StepCursor(clTestMode *self, InputPlayer *input, int last) {
+void clTestMode::StepCursor(InputPlayer *input, int last) {
     if (input->IsPressed(INPUT_SERVICE)) {
-        self->blink = 31;
-        if (++self->cursor > last) self->cursor = 0;
+        blink = 31;
+        if (++cursor > last) cursor = 0;
     }
 }
 extern "C" {
@@ -2455,7 +2455,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             }
             return 1;
         }
-        StepCursor(this, input, 9);
+        StepCursor(input, 9);
         if (input->IsPressed(INPUT_TEST)) {
             if (cursor == 9)
                 next = TESTPAGE_TOP;
@@ -2488,57 +2488,57 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
 
 /* Entering a card test page: the cursor on the second line, no test running. */
 /* The service button moves the cursor between the two menu lines. */
-static void StepCardTestMenu(clTestMode *self, InputPlayer *input) {
-    if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-        self->blink = 31;
-        if (++self->sub > 1) self->sub = 0;
+void clTestMode::StepCardTestMenu(InputPlayer *input) {
+    if (error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
+        blink = 31;
+        if (++sub > 1) sub = 0;
     }
 }
 
-static void ShowCardRwStatus(clTestMode *self) {
-    if (self->text != 0) {
+void clTestMode::ShowCardRwStatus() {
+    if (text != 0) {
         unsigned char status1, status2, status3;
         Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-        self->CardRwStatus_Draw(status1, status2, status3);
+        CardRwStatus_Draw(status1, status2, status3);
     }
 }
 
 /* Shows the error of the card reader and goes back to the menu. */
-static void FailCardTest(clTestMode *self) {
-    self->failed = 1;
-    self->blink = 31;
-    self->step = 0;
+void clTestMode::FailCardTest() {
+    failed = 1;
+    blink = 31;
+    step = 0;
 }
 
 /* The cursor goes off the menu and the test takes its first step. */
-static void StartCardTest(clTestMode *self, CardFlowStep *steps) {
-    self->sub = 100;
-    self->step = 1;
-    self->blink = 0;
-    self->tick = steps[self->step].tick;
-    self->error = CARDRW_OK;
+void clTestMode::StartCardTest(CardFlowStep *steps) {
+    sub = 100;
+    step = 1;
+    blink = 0;
+    tick = steps[step].tick;
+    error = CARDRW_OK;
 }
 
-static void ResetCardTest(clTestMode *self) {
-    self->sub = 1;
-    self->step = 0;
-    self->tick = 0;
-    self->error = CARDRW_OK;
+void clTestMode::ResetCardTest() {
+    sub = 1;
+    step = 0;
+    tick = 0;
+    error = CARDRW_OK;
 }
 
 /* Card test: runs the reader's cleaning with a cleaning card (g_cleaningTestSteps). */
 int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
     }
     if (phase == TESTPHASE_INPUT) {
         if (step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    StartCardTest(this, g_cleaningTestSteps);
+                    StartCardTest(g_cleaningTestSteps);
                 } else {
                     next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(0, 0);
@@ -2569,7 +2569,7 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_cleaningTestItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
             case 1:
@@ -2601,20 +2601,20 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
 int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
         BackupData *backup = data;
         keptCard = backup->card;
     }
     if (phase == TESTPHASE_INPUT) {
         if (step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    StartCardTest(this, g_readWriteTestSteps);
+                    StartCardTest(g_readWriteTestSteps);
                     error = CardRW_CheckError();
                     if (error != CARDRW_OK) {
-                        FailCardTest(this);
+                        FailCardTest();
                     }
                 } else {
                     next = TESTPAGE_CARD_TEST;
@@ -2643,7 +2643,7 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_readWriteTestItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
             case 1:
@@ -2676,18 +2676,18 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
 int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
     }
     if (phase == TESTPHASE_INPUT) {
         if (step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    StartCardTest(this, g_dispenseTestSteps);
+                    StartCardTest(g_dispenseTestSteps);
                     error = CardRW_CheckError();
                     if (error != CARDRW_OK) {
-                        FailCardTest(this);
+                        FailCardTest();
                     }
                 } else {
                     next = TESTPAGE_CARD_TEST;
@@ -2713,7 +2713,7 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_dispenseTestItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
             case 1:
@@ -2738,18 +2738,18 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
 int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
     }
     if (phase == TESTPHASE_INPUT) {
         if (step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    StartCardTest(this, g_printTestSteps);
+                    StartCardTest(g_printTestSteps);
                     error = CardRW_CheckError();
                     if (error != CARDRW_OK) {
-                        FailCardTest(this);
+                        FailCardTest();
                     }
                 } else {
                     next = TESTPAGE_CARD_TEST;
@@ -2775,7 +2775,7 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_printTestItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
             case 1:
@@ -2808,7 +2808,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
         BackupData *backup = data;
         keptCard = backup->card;
     }
@@ -2930,7 +2930,7 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
         failed = 0;
         PlayerData_ResetForFlow();
     }
@@ -3070,17 +3070,17 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
 int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
         failed = 0;
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
         if (step == 0) {
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
                     if (GetBackup()->card.captured == 1) {
-                        StartCardTest(this, g_dataRepairSteps);
+                        StartCardTest(g_dataRepairSteps);
                         failed = 0;
                         g_playerData = GetBackup()->card.player;
                         error = CardRW_CheckError();
@@ -3133,7 +3133,7 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_dataRepairItems, sub + 4);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (text != 0) {
             BackupData *backup = GetBackup();
             if (backup->card.captured == 1) {
@@ -3183,20 +3183,20 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
 int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
         failed = 0;
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
         if (step == 0) {
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    StartCardTest(this, g_reprintSteps);
+                    StartCardTest(g_reprintSteps);
                     failed = 0;
                     error = CardRW_CheckError();
                     if (error != CARDRW_OK) {
-                        FailCardTest(this);
+                        FailCardTest();
                     }
                 } else {
                     next = TESTPAGE_CARD_TEST;
@@ -3233,7 +3233,7 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_reprintItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
             case 1:
@@ -3333,7 +3333,7 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_cardRwInitItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             if (step == 1 || step == 2 || step == 3 || step == 4) {
                 DrawText(text, 84, 192, 7, 1.0f, "NOW INITIALIZING");
@@ -3369,20 +3369,20 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
 int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
-        ResetCardTest(this);
+        ResetCardTest();
         failed = 0;
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
         if (step == 0) {
-            StepCardTestMenu(this, input);
+            StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    StartCardTest(this, g_renewSteps);
+                    StartCardTest(g_renewSteps);
                     failed = 0;
                     error = CardRW_CheckError();
                     if (error != CARDRW_OK) {
-                        FailCardTest(this);
+                        FailCardTest();
                     }
                 } else {
                     next = TESTPAGE_CARD_TEST;
@@ -3424,7 +3424,7 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(this, g_renewItems, sub + 3);
-        ShowCardRwStatus(this);
+        ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
             case 1:
@@ -3842,7 +3842,7 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        StepCursor(this, input, 1);
+        StepCursor(input, 1);
         if (input->IsPressed(INPUT_TEST)) {
             if (cursor == 0) {
                 next = TESTPAGE_BOOK_GRANDPRIX;
@@ -3955,7 +3955,7 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        StepCursor(this, input, 1);
+        StepCursor(input, 1);
         if (input->IsPressed(INPUT_TEST)) {
             if (cursor == 0) {
                 next = TESTPAGE_BOOK_TIMEATTACK;
@@ -4040,7 +4040,7 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
     if (phase == TESTPHASE_ENTER) cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        StepCursor(this, input, 1);
+        StepCursor(input, 1);
         if (input->IsPressed(INPUT_TEST)) {
             if (cursor == 0) {
                 next = TESTPAGE_BOOK_STAFF_GHOST;
@@ -4178,7 +4178,7 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        StepCursor(this, input, 1);
+        StepCursor(input, 1);
         if (input->IsPressed(INPUT_TEST)) {
             if (cursor == 0) {
                 next = TESTPAGE_BOOKKEEPING;

@@ -6,6 +6,8 @@
 
 struct BackupData;
 struct DisplayContext;
+struct CardFlowStep;
+class clInputInterface;
 
 /* clTestMode: the service menu (TEST button), 0x28C bytes. Page -1 opens
  * the full menu (OpenFullServiceMenu). UI_PageDispatcher runs page `next`
@@ -102,6 +104,15 @@ public:
     void CardRwStatus_Draw(int status1, int status2, int status3);
     /* The card error screen of the card pages; 1 while an error shows. */
     unsigned char CardRW_ErrorDisplay(unsigned char draw, unsigned char retry, unsigned char recover);
+
+    /* Helpers of the pages. */
+    void NextItemButtonColor();
+    void StepCursor(clInputInterface *input, int last);
+    void StepCardTestMenu(clInputInterface *input);
+    void ShowCardRwStatus();
+    void FailCardTest();
+    void StartCardTest(CardFlowStep *steps);
+    void ResetCardTest();
 
     clTestMode(int pageId);
     virtual int Update();
