@@ -80,6 +80,9 @@ struct RaceContextSlot {
     int TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target);
 
     int GetScaledForward(RaceContextSlot *target, Vec *out, float scale);
+
+    /* One of the four race karts. */
+    bool IsRaceKart() const { return (unsigned int)type <= RACESLOT_KART_LAST; }
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */

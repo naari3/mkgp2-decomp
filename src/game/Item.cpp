@@ -94,7 +94,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
     int index = 0;
     for (; index < RACE_CONTEXT_SLOTS; index++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(index);
-        if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
+        if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
             KartDriver *driver = slot->ownerKart;
             if (owner == 0 || owner != driver) {
                 Mtx44_GetTranslation_RowMajor(&candidatePosition,
@@ -651,7 +651,7 @@ KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, i
     Vec p;
     for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
-        if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
+        if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
             KartDriver *driver = slot->ownerKart;
             if (exclude != 0 && exclude == driver) {
                 continue;
@@ -1052,7 +1052,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
         if (slot == 0) {
             continue;
         }
-        if ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART) {
+        if (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART) {
             KartDriver *driver = slot->ownerKart;
             if (excluded != 0 && excluded == driver) {
                 continue;
@@ -1086,7 +1086,7 @@ void ItemObject::PropagateHitToAllDrivers(KartDriver *excluded)
         if (slot == 0) {
             continue;
         }
-        if ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART) {
+        if (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART) {
             KartDriver *driver = slot->ownerKart;
             if (excluded != 0 && excluded == driver) {
                 continue;
