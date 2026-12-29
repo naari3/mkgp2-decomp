@@ -193,6 +193,8 @@ extern "C" {
 struct clNormal3D;
 }
 
+/* Draws each live petal in view at 0.6 size, turned by its Z, X and Y
+ * angles, with its own alpha. */
 void clWCBlossom::Draw() {
     GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     Mtx rot;

@@ -243,6 +243,8 @@ void clRBBubble::Update() {
     UpdateParticles();
 }
 
+/* Draws the bubbles by size: each one in view faces the camera, at its
+ * scale and alpha, pushed sideways along the camera's x by its offset. */
 void clRBBubble::Draw() {
     Mtx inv;
     Mtx m;

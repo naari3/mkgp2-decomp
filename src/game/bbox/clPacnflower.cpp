@@ -159,6 +159,8 @@ extern "C" {
 struct clNormal3D;
 
 }
+/* Draws each flower in view (its sphere raised by yoff) on its own
+ * animation frame, at its place and turn. */
 void clPacnflower::Draw() {
     Vec p;
     if (count == 0) {

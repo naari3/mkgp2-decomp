@@ -1761,6 +1761,8 @@ unsigned char clStream_IsPlaying(unsigned int id) {
     return 0;
 }
 
+/* Sets the volume of the playing stream with sound id; 1 also when no
+ * such stream plays. */
 unsigned char clStream_setVolume(unsigned int id, unsigned char vol) {
     if (!ClSound_Initialized) {
         return 0;

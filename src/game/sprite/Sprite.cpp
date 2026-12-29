@@ -380,6 +380,8 @@ static void SpriteAnim_Scale(float *matrix, float sx, float sy) {
     SpriteAnim_Concat(matrix, matrix, scale);
 }
 
+/* Draws the animation's frames with the sprite moved to (x, y), turned by
+ * rot and scaled; nothing without data. */
 int Sprite::Draw() {
     float matrix[6];
     float transform[6];

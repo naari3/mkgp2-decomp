@@ -100,6 +100,9 @@ clPCGrass::~clPCGrass() {
     }
 }
 
+/* Sways the grass: angle counts 0..59, and the model's children stretch
+ * in height between 1 and 1.3, the odd ones by |sin|, the even ones by
+ * |cos| of three times the angle. */
 void clPCGrass::Update() {
     if (models == 0 || count == 0) {
         return;

@@ -184,6 +184,8 @@ void clRBShootingStar::Update() {
     }
 }
 
+/* Draws the shooting stars in view, each on its own animation frame and
+ * matrix, then their sparkles as camera-facing billboards. */
 void clRBShootingStar::Draw() {
     int i;
     float(*view)[4];

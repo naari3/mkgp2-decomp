@@ -49,6 +49,9 @@ clLiveTest::~clLiveTest() {
     VoiceSystem_Shutdown();
 }
 
+/* The wheel scrolls the clip list (the service button steps one down),
+ * the pedals lengthen or shorten the selected clip's length, the item
+ * button plays it and the cancel button runs the race voice test. */
 int clLiveTest::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     VoiceClip *clip = VoiceClip_Get(selection);
@@ -86,6 +89,9 @@ int clLiveTest::Update() {
     return FLOWJUMP_STAY;
 }
 
+/* Lists five clips around the selection with their lengths, marks the
+ * wheel's direction above or below, and shows how long the stream has
+ * played. */
 void clLiveTest::Draw() {
     if (context) {
         float axis = GetInputManager()->GetPlayer(0)->GetSteering();

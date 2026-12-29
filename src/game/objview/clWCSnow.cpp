@@ -218,6 +218,10 @@ void clWCSnow::Update() {
         }
     }
 }
+/* Draws each live snowflake: its x and y (0..1 across the screen) and
+ * depth give a point in the view frustum, which the inverse view matrix
+ * puts in the world; the flake is drawn there at a tenth of the model's
+ * size, facing the camera, with its own alpha. */
 void clWCSnow::Draw() {
     SnowParticle *p;
     clCamera *scene;

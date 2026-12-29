@@ -238,6 +238,8 @@ extern "C" int ClStream_PlayStereo(const char *left, const char *right, unsigned
     return i;
 }
 
+/* Fades stream index (and its stereo partner) out by speed (1..7) steps
+ * a frame. Returns 0 for a bad index, 1 otherwise. */
 extern "C" unsigned char ClStream_FadeOut(unsigned int index, unsigned char speed) {
     if (!g_ClStream_Initialized) {
         return 1;
@@ -263,7 +265,7 @@ extern "C" unsigned char ClStream_FadeOut(unsigned int index, unsigned char spee
 
 inline void ClStream::Stop() {
     if (state != CLSTREAM_IDLE) {
-        if (state > 3) {
+        if (state > CLSTREAM_START) {
             sndStreamMixParameter(handle, 0, pan, 0x40, 0);
             sndStreamDeactivate(handle);
         }
@@ -272,6 +274,8 @@ inline void ClStream::Stop() {
     }
 }
 
+/* Stops stream i and its stereo partner at once: silences and deactivates
+ * the voice once it plays, and closes the file. */
 extern "C" unsigned char ClStream_Stop(unsigned int i) {
     if (!g_ClStream_Initialized) {
         return 1;
@@ -292,6 +296,8 @@ extern "C" unsigned char ClStream_Stop(unsigned int i) {
     return 1;
 }
 
+/* Sets the volume of stream i (and its partner); a playing stream sends
+ * it on the next update. */
 extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
     if (!g_ClStream_Initialized) {
         return 1;
@@ -305,7 +311,7 @@ extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
         if (s->state != CLSTREAM_IDLE) {
             s->volume = vol;
             p->volume = vol;
-            if (s->state > 3) {
+            if (s->state > CLSTREAM_START) {
                 s->flags |= 2;
                 p->flags |= 2;
             }
@@ -313,7 +319,7 @@ extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
     } else {
         if (s->state != CLSTREAM_IDLE) {
             s->volume = vol;
-            if (s->state > 3) {
+            if (s->state > CLSTREAM_START) {
                 s->flags |= 2;
             }
         }
