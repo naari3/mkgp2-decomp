@@ -10,12 +10,13 @@
 
 #include "triforce/net_packet.h"
 
+/* amcoin's CoinSlot (coin_config.h). */
 typedef struct AmCoinSlot {
     /* 0x0 */ u32 credits;
-    /* 0x4 */ u32 bonus;
-    /* 0x8 */ u32 pad8;
-    /* 0xC */ u16 total;
-    /* 0xE */ u16 service;
+    /* 0x4 */ u32 coins;     /* coins toward the next credit */
+    /* 0x8 */ u32 perCredit;
+    /* 0xC */ u16 bonus;     /* coins toward the next bonus coin */
+    /* 0xE */ u16 service;   /* service credits given */
 } AmCoinSlot;
 
 typedef struct AmOutputCfg {
@@ -494,7 +495,7 @@ static inline void GetDate(u8* out) {
  * caller's coin options, starts the coin counter, the network and its
  * threads and the JVS chain, then fills the board info. Of opt.keep, bit 0
  * set clears each slot's credits, while bits 1-3 clear (when not set) the
- * bonus, total and service counts; this game never gets there, as its boot
+ * coins toward the next credit, the bonus count and the service count; this game never gets there, as its boot
  * code sets clearCoin. 2 backup, 3 network, 4 JVS failed. */
 s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     AmBackup* bk = &g_amBackup;
@@ -559,11 +560,11 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
                 g_amSys.dirty = 1;
             }
             if (~opt.keep & 2) {
-                bk->slot[i].bonus = 0;
+                bk->slot[i].coins = 0;
                 g_amSys.dirty = 1;
             }
             if (~opt.keep & 4) {
-                bk->slot[i].total = 0;
+                bk->slot[i].bonus = 0;
                 g_amSys.dirty = 1;
             }
             if (~opt.keep & 8) {
