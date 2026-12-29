@@ -1247,9 +1247,7 @@ void clCGameRB::Draw() {
         if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            environment->RenderObjects_Timed();
+            Challenge_DrawKartAndCourse(car, lakitu, environment);
             environment->RenderSubsystemPass2_Timed();
             rival->car->Render(0);
             ItemObjectManager_Render();

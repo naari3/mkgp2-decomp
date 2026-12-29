@@ -734,9 +734,7 @@ void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
             Challenge_BeginScene(scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            env->RenderObjects_Timed();
+            Challenge_DrawKartAndCourse(car, lakitu, env);
             itemSlot->Draw();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();

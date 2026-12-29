@@ -5,6 +5,9 @@
  * own header so that only their users carry the inlines. */
 
 #include "game/HudManager.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/LakituStart.h"
 #include "game/HudPartMask.h"
 #include "game/TransitionEffect.h"
 #include "game/RaceClock.h"
@@ -57,6 +60,23 @@ static inline void Challenge_CoastKart(clCarObject *&car, float scale)
     car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
     car->SetSpeedScale(scale);
     car->FrameUpdate(0);
+}
+
+/* What runs each frame around the kart: the sound listener, Lakitu's
+ * countdown and the course. */
+static inline void Challenge_UpdateSurroundings(LakituStart *&lakitu, CourseEnvironment *&course)
+{
+    ClSound_UpdateListenerFromCourseCamera();
+    lakitu->UpdateCountdown();
+    course->UpdateAndCullZones_Timed();
+}
+
+/* The kart, Lakitu over it and the course's objects. */
+static inline void Challenge_DrawKartAndCourse(clCarObject *&car, LakituStart *&lakitu, CourseEnvironment *&course)
+{
+    car->Render(0);
+    lakitu->RenderJObjIfWithinRange();
+    course->RenderObjects_Timed();
 }
 
 #endif /* GAME_CHALLENGEFRAME_H */

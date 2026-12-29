@@ -1476,9 +1476,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         goalCam->Update(scene, kartMtx);
     }
 
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    env->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, env);
     particles->Update();
     debris->Update();
     demoVfx->Update();

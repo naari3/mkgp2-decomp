@@ -361,9 +361,7 @@ int clCGameDK::Update() {
         car->GetDriver()->UseItem(0, 0);
         GetRender()->usesLeft = -1;
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();
@@ -488,9 +486,7 @@ void clCGameDK::Draw() {
     }
     if (scene->Ready() == 1) {
         Challenge_BeginScene(scene);
-        car->Render(0);
-        lakitu->RenderJObjIfWithinRange();
-        environment->RenderObjects_Timed();
+        Challenge_DrawKartAndCourse(car, lakitu, environment);
         NokoNoko_Render();
         shots->Draw();
         teSingleton<clItemBoxManager>::GetInstance()->Draw();

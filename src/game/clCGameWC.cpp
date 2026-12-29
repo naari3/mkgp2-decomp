@@ -267,9 +267,7 @@ int clCGameWC::Update() {
         Challenge_CoastKart(car, 0.5f);
         goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
     float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&cur, m);
     PSVECSubtract(&cur, &prevPos, &delta);
@@ -349,9 +347,7 @@ void clCGameWC::Draw() {
         if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            environment->RenderObjects_Timed();
+            Challenge_DrawKartAndCourse(car, lakitu, environment);
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             banana->Render();

@@ -501,9 +501,7 @@ int clCGameMR::Update() {
         Challenge_CoastKart(car, 0.5f);
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
 
     mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
@@ -614,9 +612,7 @@ void clCGameMR::Draw() {
     if (scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&scene);
-        car->Render(0);
-        lakitu->RenderJObjIfWithinRange();
-        environment->RenderObjects_Timed();
+        Challenge_DrawKartAndCourse(car, lakitu, environment);
         environment->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         suikaBall->Render();

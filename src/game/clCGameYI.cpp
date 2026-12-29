@@ -510,9 +510,7 @@ int clCGameYI::Update() {
         if (endDelay > 0) car->UpdateCamera(scene, 0);
         else goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    env->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, env);
     before = car->GetDriver()->coins;
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
@@ -576,9 +574,7 @@ void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
             Challenge_BeginScene(scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            env->RenderObjects_Timed();
+            Challenge_DrawKartAndCourse(car, lakitu, env);
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();
