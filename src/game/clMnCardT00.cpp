@@ -16,9 +16,6 @@
 #include "game/Sci2CardRW.h"
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
-extern "C" {
-struct InputManager;
-}
 
 clMnCardT00::~clMnCardT00() {}
 

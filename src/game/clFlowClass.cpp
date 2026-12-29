@@ -21,9 +21,6 @@
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 
-extern "C" {
-struct InputManager;
-}
 static float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
     return step * frame + start;

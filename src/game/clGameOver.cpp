@@ -26,7 +26,6 @@
 #include "game/SpriteShowInline.h"
 extern "C" {
 class clRankLog;
-struct InputManager;
 }
 
 clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {

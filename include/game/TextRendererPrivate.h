@@ -6,6 +6,4 @@
 #include "game/SpriteHandle.h"
 #include "game/types/math_fns.h"
 
-extern "C" {
-}
 #endif

@@ -3,7 +3,6 @@
 #include "game/InputButtons.h"
 #include "game/MenuInputReset.h"
 #include "game/types/clInputInterface.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PCBCheck.h"
 #include "game/GameIds.h"

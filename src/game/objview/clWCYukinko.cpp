@@ -16,7 +16,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/operator_new.h"
-struct HSD_DObj;
 #include "game/types/GXChannel.h"
 #include "game/types/clWCYukinko.h"
 #include "game/clGame.h"

@@ -113,7 +113,6 @@ extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
 typedef clInputInterface InputPlayer;
 
 extern "C" {
-struct InputManager;
 /* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
 class clRankLog;
 

@@ -23,7 +23,6 @@
 
 #include "game/types/operator_new.h"
 
-
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/GXChannel.h"
@@ -41,8 +40,6 @@
 #include "game/unused_zero.h"
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
-
-struct KartDriver;
 
 #include "game/ModelJointInline.h"
 extern "C" {

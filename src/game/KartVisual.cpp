@@ -16,14 +16,6 @@
 #include "game/clObjCollChecker.h"
 #include "game/KartItem.h"
 #include "sysdolphin/baselib/mtx.h"
-/* Owned by clGameMain.h and types/AISystem.h, which need the MSL headers
- * (<memory>); this unit builds without them. */
-extern "C" {
-extern struct clEnemyThink *g_enemyThinks[];
-extern struct clObjCollChecker *g_objCollChecker;
-struct clCarObject *GetPlayerCarBySlot(int slot);
-}
-#include "game/types/math_fns.h"
 
 #include "game/types/Vec.h"
 #include "game/clNormal3D.h"
@@ -35,7 +27,6 @@ struct clCarObject *GetPlayerCarBySlot(int slot);
 #include "game/Item.h"
 #include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
-#include "game/KartItem.h"
 
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */

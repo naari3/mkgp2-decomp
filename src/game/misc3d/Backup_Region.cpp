@@ -4,9 +4,6 @@
 #include "game/types/BackupData.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/Sci2CardRW.h"
-extern "C" {
-
-} /* extern "C" */
 
 int Backup_GetRegion(void) {
     return g_backupData.options.region;

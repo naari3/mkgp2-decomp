@@ -29,9 +29,6 @@ typedef clInputInterface InputPlayer;
 /* Flow base (clFlowProcess constructor and destructor). */
 
 #include "game/PeerDigitAnims.h"
-extern "C" {
-struct InputManager;
-}
 
 clFlowFigureBT::clFlowFigureBT() {
     SetSyncTarget(FLOW_FIGURE_BT);

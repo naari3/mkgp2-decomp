@@ -13,8 +13,6 @@
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 
-
-
 #include "game/types/clYTaskInterface.h"
 
 #include "game/GetLangText.h"
@@ -38,7 +36,6 @@
 struct HudResSet;
 
 extern "C" {
-struct InputManager;
 #include <stdlib.h>
 #include <string.h>
 

@@ -266,7 +266,6 @@ extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
 
 #include "game/types/Vec.h"
 
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 #include "game/types/KartDriver.h"
@@ -300,15 +299,8 @@ typedef clInputInterface InputPlayer;
 #include "game/RaceSoundInline.h"
 extern "C" {
 
-/* Draw */
 #include "sysdolphin/baselib/state.h"
 
-/* Update */
-struct InputManager;
-
-/* destructor */
-
-/* constructor */
 #include "sound/SoundChannels.h"
 #include "sysdolphin/baselib/lobj.h"
 
@@ -359,7 +351,6 @@ inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float sca
     rc.SetScale(scale);
     icons[i] = rc.CreateHandle(0);
 }
-
 
 #include "game/KartItem.h"
 #include "game/types/teSingleton.h"

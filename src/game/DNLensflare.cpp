@@ -13,8 +13,6 @@
 #include "game/clGame.h"
 #include "game/SafeDelete.h"
 
-struct KartDriver;
-
 /* The area where the four flares are not drawn: the x and z maxima, then
  * the minima. */
 struct LensflareHideArea {

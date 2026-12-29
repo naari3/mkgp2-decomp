@@ -15,12 +15,10 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_DObj.h"
 
-
 #include "game/types/Vec.h"
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 struct HSD_JObj;
-struct HSD_MObj;
 struct HSD_CObj;
 
 #include "game/types/HSD_JObj.h"

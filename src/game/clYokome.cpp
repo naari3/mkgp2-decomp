@@ -25,10 +25,6 @@
 #include "game/types/JobEntry.h"
 #include "game/clJobRunner.h"
 
-extern "C" {
-struct InputManager;
-}
-
 /* ---- job runner singleton ---- */
 
 extern "C" {

@@ -65,7 +65,6 @@ struct clCSSceneGetRace : clSceneInterface {
     void Update();
     void Draw();
 };
-#include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };

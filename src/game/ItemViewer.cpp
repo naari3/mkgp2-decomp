@@ -37,7 +37,6 @@ extern "C" {
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-struct InputManager;
 }
 #pragma pop
 

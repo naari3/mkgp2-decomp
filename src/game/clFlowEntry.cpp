@@ -32,8 +32,6 @@
 #include "game/PeerDigitAnims.h"
 extern "C" {
 
-struct InputManager;
-
 unsigned char PCBComm_ConfirmHostLobby();
 }
 

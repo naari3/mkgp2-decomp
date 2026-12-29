@@ -18,13 +18,9 @@
 #include "game/types/RoundResult.h"
 #include "game/ColorPack.h"
 
-
 #include "game/types/clCSModel.h"
 
-
-
 #include "game/types/clYTaskInterface.h"
-
 
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
@@ -47,12 +43,10 @@
 #include "game/clFlow.h"
 #include "game/ItemPoseInline.h"
 extern "C" {
-struct InputManager;
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 #include "sysdolphin/baselib/state.h"
 #include "game/SafeDelete.h"
 extern const char *g_accoladeWinnerText[4];
-
 
 }
 

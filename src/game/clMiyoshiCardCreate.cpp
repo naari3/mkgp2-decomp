@@ -79,10 +79,6 @@ public:
 #include "game/CardSave_Tick.h"
 #include "game/InputMgr.h"
 #include "game/WrapInRange.h"
-extern "C" {
-struct InputManager;
-
-}
 extern "C" clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     delete g_miyoshiState;

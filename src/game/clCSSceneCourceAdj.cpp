@@ -36,7 +36,6 @@ struct CourseAdjModelEntry {
 extern "C" {
 #include <dolphin/gx/GXManage.h>
 
-struct InputManager;
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;
 float g_courseAdjFov;

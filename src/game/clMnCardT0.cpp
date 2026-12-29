@@ -70,10 +70,6 @@ struct clMnCardT0 : clMnTaskInterface {
     }
 };
 
-extern "C" {
-struct InputManager;
-}
-
 void clMnCardT0::Finish() {
     delete this;
 }

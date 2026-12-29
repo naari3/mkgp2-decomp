@@ -41,7 +41,6 @@ const float kMameBlockCharacterLift[12] = {
 };
 Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {DEG_TO_RAD(20.0f), DEG_TO_RAD(150.0f), 0.0f};
-struct KartDriver;
 
 float g_mameBlockHeldScale = 2.0f;
 struct SpriteSlot;

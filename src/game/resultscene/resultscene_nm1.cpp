@@ -4,7 +4,6 @@
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
-struct Sprite;
 struct TextManager;
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"

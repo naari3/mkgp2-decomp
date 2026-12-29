@@ -23,10 +23,7 @@ extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/Debug.h"
-#include "game/types/Vec.h"
 #include <dolphin/mtx.h>
-#include "game/types/VtxDesc.h"
-#include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"
 #include "game/types/Vec3c.h"
 
@@ -51,15 +48,11 @@ static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
         if (v->z>hi->z) hi->z=v->z;
     }
 }
-#include "game/types/gx_data.h"
 #include "game/types/DListQuad.h"
 #include "game/types/DListQuadInfo.h"
 #include "game/JObjInline.h"
 
-#include <sysdolphin/baselib/jobj.h>
-
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
-#include "game/types/Vec.h"
 typedef Vec Vec;
 
 /* Private views of the display-list descriptors used by these extractors. */
@@ -116,7 +109,6 @@ static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
 static inline MtxPtr DListGetMatrix(HSD_JObj *jobj) {
     return HSD_JObjGetMtxPtr(jobj);
 }
-
 
 /* .rodata 0x80376F60..0x80377030, in the compiler's order: the zero vectors
  * of DObj_ExtendBounds and DObj_GetBoundingSphere (made while the functions
@@ -669,7 +661,6 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
-#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
 static void GXPosition3f32__DebugDraw(float x, float y, float z) {
@@ -758,10 +749,8 @@ static void ShiftWindow__DList_WorldQuads(Vec *pos) {
         pos[i] = pos[i + 1];
     }
 }
-#include "game/JObjInline.h"
 #include "game/JObjNav.h"
 
-#include "game/Debug.h"
 #include "game/types/clCamera.h"
 
 struct HSD_JObj;

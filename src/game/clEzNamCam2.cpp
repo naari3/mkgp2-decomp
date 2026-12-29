@@ -108,7 +108,6 @@ public:
 #include "game/clMnSetting.h"
 #include "game/UISeHelpers.h"
 extern "C" {
-struct PcbSyncSnapshot;
 struct InputManager;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
 }
@@ -460,7 +459,6 @@ static const Vec2 kNamCamJapanese[2] = {
     {200.0f, 400.0f},
     {207.5f, 420.0f}
 };
-#include "game/types/Vec2.h"
 #include "game/clTPLLoad.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/BackupData.h"

@@ -35,11 +35,9 @@
 #include "game/SafeDelete.h"
 
 extern "C++" {
-#include <memory>
 }
 
 #include "game/types/TextManager.h"
-
 
 #include "game/types/clCSModel.h"
 #include "game/types/SpriteAnimSample.h"

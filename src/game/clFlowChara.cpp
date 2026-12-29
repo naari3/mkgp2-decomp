@@ -136,8 +136,6 @@ Vec2 g_charaArrowPos[13] = {
     { 442.0f, 203.0f },
 };
 
-struct InputManager;
-
 }
 
 /* -inline deferred: the definitions below come in reverse address order. */

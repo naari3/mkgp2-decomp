@@ -670,9 +670,7 @@ int clCGameDN::Update() {
     return FLOWJUMP_STAY;
 }
 
-struct DrawMan;
 struct TransitionEffect;
-struct ItemBoxManager;
 
 #include "game/types/teSingleton.h"
 extern "C" {
@@ -733,9 +731,6 @@ void clCGameDN::Draw() {
  * landing prediction (0x80210A50). */
 #include "game/InputMgr.h"
 #include "game/MtxTranslationInline.h"
-extern "C" {
-struct InputManager;
-}
 
 static float WrapAngle(float a) {
     while (a >= 360.0f) {

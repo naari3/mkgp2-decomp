@@ -25,8 +25,6 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
     {GX_VA_NULL, GX_POS_XYZ, GX_S16, 0}
 };
 
-#include <dolphin/mtx.h>
-
 #include <dolphin/os.h>
 
 #include "game/OSAlloc_Game.h"

@@ -17,7 +17,6 @@
 #include <stdarg.h>
 
 extern "C" {
-struct InputManager;
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's

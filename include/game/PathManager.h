@@ -40,7 +40,6 @@ struct PathManager {
     Waypoint *LookupCheckpointOffset(int kartIndex, int offsetDelta);
     int UpdateAll();
 };
-#include "game/PathCursor.h"
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

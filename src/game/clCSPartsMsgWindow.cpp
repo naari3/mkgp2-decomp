@@ -15,11 +15,6 @@
 
 typedef struct { char c[256]; } TextBuf;
 
-extern "C" {
-
-struct InputManager;
-}
-
 struct clCSPartsMsgWindow;
 
 static float Lerp(float a, float b, float t) {

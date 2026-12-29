@@ -22,7 +22,6 @@
 #include "game/CoinSystem.h"
 #include "game/DrawEffectPool.h"
 #include "game/clLineManager.h"
-#include "game/voice/RaceVoice.h"
 #include "game/clGameMain.h"
 #include "game/types/ISESlot.h"
 #include "game/car.h"
@@ -60,10 +59,8 @@ extern "C" {
 
 extern int g_vsPeerLap;
 
-struct SpawnRow;
 struct KartDriver;
 
-#include <dolphin/os/OSTime.h>
 }
 
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
@@ -82,7 +79,6 @@ extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go 
 }
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
-#include "game/HudManager.h"
 #include "game/RaceSelection.h"
 #include "game/RaceSoundInline.h"
 #include "game/clEzTop.h"
@@ -95,8 +91,6 @@ extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go 
 #include "game/types/Vec.h"
 #include "game/RaceClock.h"
 #include "game/InputMgr.h"
-#include "game/CalcSoundDirection.h"
-#include "game/TransitionEffect.h"
 #include "game/QuantizeInput.h"
 #include "game/TaDemoCamera.h"
 #include <dolphin/mtx.h>
@@ -130,29 +124,18 @@ int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned ch
 }
 #include "game/types/clCarObject.h"
 #include "game/types/clScreenEffect.h"
-#include "game/clGameMain.h"
 #include "game/Tachometer.h"
-#include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
-#include "game/CalcSoundDirection.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-#include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/types/clYTaskManager.h"
 #include "game/HudPartMask.h"
 #include "game/types/clCamera.h"
-#include "game/types/clGameTimeAttack.h"
-#include "game/ItemSelectChildSprite.h"
 #include "game/KartItem.h"
-#include "game/types/ISESlot.h"
 #include "game/types/ItemObject.h"
 #include "game/clDrawManager.h"
-#include "game/clGame.h"
-#include "game/car.h"
-#include "game/CoinSystem.h"
-#include "game/TransitionEffect.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
 #include "game/speed_curves.h"

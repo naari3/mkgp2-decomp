@@ -98,7 +98,6 @@ struct AttractStep {
     unsigned char showCredits;
 };
 
-struct LNode;
 #include "game/types/LIter.h"
 #include "game/types/List.h"
 /* Iterator passed and returned by value (copy ctor: hidden pointer ABI). */
@@ -1221,7 +1220,6 @@ static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) 
     return v.res;
 }
 
-
 #include "game/types/clItemBoxResponder.h"
 
 /* One demo kart of the explain page: a KartDriver with its tornado effect,
@@ -1284,7 +1282,6 @@ public:
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"
 
-
 #include "game/types/clLensFlare.h"
 
 #include "game/types/ConfettiField.h"
@@ -1333,7 +1330,6 @@ public:
     clCSPartsSales(int playBgm); /* 0 on the attract loop's first pass: no demo music then */
     void UpdateJoints();
 };
-
 
 #include "game/types/GXStateSaver.h"
 

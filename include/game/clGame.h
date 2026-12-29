@@ -184,7 +184,6 @@ const char **GetJointNameTable(void);
 
 /* clGame: the race context singleton (teSingleton<clGame>, clGame.cpp). Its
  * instance is teSingleton<clGame>::ms_instance. */
-#include "game/types/teSingleton.h"
 
 extern "C++" {
 class clGame : public teSingleton<clGame> {

@@ -69,7 +69,6 @@ struct SpriteBox;
 struct NameEntry;
 
 /* The time attack record, laid out like PlayerData raceTime..kart. */
-#include <memory>
 struct TaRun {
     int time;
     unsigned char cup;

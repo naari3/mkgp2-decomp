@@ -32,9 +32,6 @@ clCrsDisp *clCrsDisp_Create(int unused, int layer);
  * own-kart marker and [3..10] the other karts in path order.
  */
 
-extern "C" {
-}
-
 struct PathManager;
 
 extern "C" {

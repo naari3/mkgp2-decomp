@@ -31,9 +31,6 @@ typedef clInputInterface InputPlayer;
 /* Flow base (clFlowProcess constructor and destructor). */
 
 #include "game/PeerDigitAnims.h"
-extern "C" {
-struct InputManager;
-}
 
 /* The versus entry wait: shows how many cabinets have joined and the time
  * left, and takes a card if the card reader is fitted and turned on. */

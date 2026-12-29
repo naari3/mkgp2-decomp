@@ -42,7 +42,6 @@ extern "C" {
 #include "game/KartItem.h"
 #include "game/GetLangText.h"
 #include "game/BootDispatcher.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"

@@ -2,7 +2,6 @@
  * the camera (rain_l.dat, a billboard), used by clDKRain inside its rain
  * zones. */
 struct HSD_JObj;
-struct HSD_MObj;
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"

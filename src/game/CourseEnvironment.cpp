@@ -22,7 +22,6 @@ struct clNormal3D;
 #include "game/JObjInline.h"
 extern "C" {
 
-
 #include "game/JObjEvalInline.h"
 }
 
@@ -451,7 +450,6 @@ static CourseObject g_courseObjects_vs[] = {
 #include "game/KartItem.h"
 #include "game/types/ISESlot.h"
 #include <dolphin/mtx.h>
-#include "game/clGame.h"
 #include "game/TransparentDraw.h"
 #include "game/SceneDrawList.h"
 #include "game/Terrain.h"
@@ -487,7 +485,6 @@ enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
  * unit's. */
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
-
 
 CourseEnvironment::CourseEnvironment() {
     ZeroInit();

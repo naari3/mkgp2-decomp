@@ -55,10 +55,6 @@ extern const int g_battleContinueCountdownFrames = g_countdownFrames;
 struct ItemDisplay;
 class clRankLog;
 
-extern "C" {
-struct InputManager;
-}
-
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.FillScreen();
     labels[0].resId = RES_VS_WAIT_BAR;

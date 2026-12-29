@@ -30,9 +30,7 @@
 
 #include "game/types/operator_new.h"
 
-
 #include "game/types/ResCtrl.h"
-
 
 #if defined(__MWERKS__) || __cplusplus < 201103L
 typedef std::auto_ptr<Sprite> OwnedSprite;
@@ -52,7 +50,6 @@ struct FlowPanel;
 struct ChoicePanel;
 
 struct TextManager;
-#include <memory>
 #include "game/types/ChoicePanel.h"
 
 #include "game/types/FlowPanel.h"
@@ -243,7 +240,6 @@ struct NewCardBuy {
 };
 
 extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
 }
 
@@ -362,8 +358,6 @@ struct SpritePair {
     }
 };
 
-class clFlowCCInterface;
-struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"
 #include "game/BootDispatcher.h"
 

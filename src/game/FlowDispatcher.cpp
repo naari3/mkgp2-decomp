@@ -44,7 +44,6 @@ extern const char g_emptyLabel[4];
 #include "game/types/ScopedTimer.h"
 #include "game/types/FlowEntry.h"
 #include "game/types/clMenu.h"
-#include "game/SpriteHandle.h"
 extern "C" {
 extern const char *const g_buildStampLabel;
 const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";

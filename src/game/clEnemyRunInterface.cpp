@@ -28,7 +28,6 @@
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/math_fns.h"
 #include "game/clObjCollChecker.h"
-#include "game/KartItem.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "game/clGameMain.h"
 #include "game/types/AISystem.h"
@@ -38,7 +37,6 @@
 #include "game/types/PathEntry.h"
 #include "game/PathCursor.h"
 #include <stddef.h>
-#include "game/types/math_fns.h"
 
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
@@ -56,7 +54,6 @@
 #include "game/FlowScene.h"
 #include "game/types/Mtx34Orthonormalize.h"
 #include "game/QuadFrame.h"
-
 
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through

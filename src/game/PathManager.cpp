@@ -11,13 +11,10 @@ extern "C" {
 #include "game/PCBCheck.h"
 #include "game/RaceClock.h"
 #include "game/clGame.h"
-#include "game/KartItem.h"
 #include "game/types/ISESlot.h"
 
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
-
-
 
 static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
     return cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance);

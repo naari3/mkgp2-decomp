@@ -105,7 +105,6 @@ clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
 extern clNormal3D *g_nokonokoModels[];
-struct HSD_JObj;
 } /* extern "C" */
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */

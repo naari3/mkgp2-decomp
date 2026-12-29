@@ -16,7 +16,6 @@
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
 extern "C" {
-struct InputManager;
 
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;

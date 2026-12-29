@@ -4,7 +4,6 @@
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/clFlow.h"
-#include "game/clJobRunner.h"
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
 #include "game/clYokome.h"

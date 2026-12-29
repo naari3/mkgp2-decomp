@@ -42,14 +42,12 @@
 #include "libc/stdlib.h"
 
 extern "C" {
-struct InputManager;
 #include <dolphin/gx/GXManage.h>
 #include "game/DrawNamCamImage.h"
 
 extern unsigned char g_confirmFlag;
 
 }
-
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */

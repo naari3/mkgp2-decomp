@@ -19,7 +19,6 @@ void clCSResultChallenge_Load(void);
 extern "C++" {
 #include <memory>
 }
-#include <memory>
 
 struct ConfettiField;
 struct HudResSet;

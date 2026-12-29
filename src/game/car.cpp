@@ -131,7 +131,6 @@ struct ItemStateBlock {
     inline ItemStateBlock(clCarObject *o);
 };
 
-struct InputManager;
 #include "sysdolphin/baselib/mtx.h"
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
@@ -1659,7 +1658,6 @@ inline void ItemSecondaryLane::Confirm() {
     owner->audio->PlayItemConfirmSE(itemId);
     owner->driver->itemBus->ApplyItemConfirm(itemId);
 }
-
 
 /* A drift ends: the title statistics count it, then the tires, the engine sound
  * and the second lane's item go back to normal. */

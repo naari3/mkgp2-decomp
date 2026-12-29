@@ -10,8 +10,6 @@
 #include "game/JObjInline.h"
 
 /* This file's inline joint setters pool their assertion strings locally. */
-extern "C" {
-}
 
 /* One airship of clMRAirShip flying its closed Bezier path: its joints, the
  * path points and the current segment, and where it is and faces now. */

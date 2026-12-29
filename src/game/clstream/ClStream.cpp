@@ -86,7 +86,6 @@ unsigned char g_clStreamBus0Volume = 0x80;
 unsigned char g_clStreamBus1Volume = 0x80;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
 
-#include "dolphin/dvd.h"
 } /* extern "C" */
 
 extern "C" u32 ClStream_FillCallback(void *buffer1, u32 avail, void *buffer2, u32 extra, u32 user);

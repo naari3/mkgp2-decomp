@@ -48,7 +48,6 @@ union ConfettiColor {
 };
 
 #include <dolphin/gx/GXVert.h>
-#include <dolphin/gx/GXEnum.h>
 
 /* Pieces in the pieces array. */
 enum { CONFETTI_PIECES = 72 };
