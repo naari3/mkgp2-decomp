@@ -214,7 +214,11 @@ inline void TextManager::PositionOffsetText(const Vec2 &position, float offset, 
 /* The empty lines below the item name.
  * fakematch (unrolled): a loop over texts 4..7 changes the code of all three
  * users (four places until the calls were gathered here).
- * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(string);` */
+ * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(string);`
+ * Lane 1, 12-29: that loop is 21 / 22 / 44 off in the three users; a
+ * pointer walk, `p < &text[8]`, `i + 4` from 0, a do loop or an unsigned i
+ * are 21 to 44 too. No loop with a call in it is unrolled (thread_tips,
+ * "The compiler never unrolls a loop with a call in it"). */
 static inline void SetItemTexts(TextManager *(&text)[8], const char *string) {
     text[4]->SetTexture(string);
     text[5]->SetTexture(string);
@@ -234,7 +238,9 @@ static inline void SpaceItemTexts(TextManager *(&text)[8]) {
 /* Positions of the eight texts.
  * fakematch (unrolled): a loop over the eight texts changes the code of both
  * users.
- * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(pos[i].x, pos[i].y);` */
+ * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(pos[i].x, pos[i].y);`
+ * Lane 1, 12-29: that loop, a pointer over `pos` or a while loop is 171 off
+ * in clFlowCCItem's constructor and 58 in clFlowCCCharaItem's. */
 static inline void PlaceItemTexts(TextManager *(&text)[8], const Vec2 (&pos)[8]) {
     text[0]->SetPos(pos[0].x, pos[0].y);
     text[1]->SetPos(pos[1].x, pos[1].y);

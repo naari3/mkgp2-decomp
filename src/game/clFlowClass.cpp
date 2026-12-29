@@ -99,7 +99,9 @@ clFlowClass::~clFlowClass() {
     /* fakematch (unrolled): the three class sprites are deleted last to first,
      * one by one.
      * natural: for (int i = 2; i >= 0; i--) delete sprites[i];
-     * (12-27, lane 2: the destructor's code changes). */
+     * (12-27, lane 2: the destructor's code changes). Lane 1, 12-29: that
+     * loop and `sprites[2 - i]` from 0 are 31 off, a pointer from &sprites[2]
+     * down 32, a do loop 34; no loop with a call in it is unrolled. */
     delete sprites[2];
     delete sprites[1];
     delete sprites[0];
