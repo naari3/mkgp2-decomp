@@ -1845,6 +1845,9 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     }
 }
 
+/* Grass thrown up behind a kart driving on grass (FXMODEL_GRASS_BEHIND),
+ * 12 behind the kart at a random sideways offset, following it until the
+ * animation is done. */
 void KartFx_GrassBehind_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -3851,7 +3854,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
 
 /* The frozen-kart overlay (FXMODEL_FREEZE_KART) on the kart's root matrix. It
  * scrolls its UVs in bursts with random pauses and fades in while the
- * driver's 0x400000 status flag is set. */
+ * driver has ITEMFX_YUKI_GUMO (the snow cloud). */
 
 Vec g_itemStatusScales[11] = {
     { 1.0f, 1.0f, 1.0f },
@@ -3939,6 +3942,9 @@ void Effect_FreezeKart_Update(DrawEffect *self)
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
+/* The item seal (FXMODEL_IT_E_00_ITEM_SEAL) on the kart's root matrix,
+ * fading in while the driver has ITEMFX_ITEM_FUUIN and out otherwise; the
+ * kart's effect state frees it with `finished`. */
 void Effect_ItemSeal_Update(DrawEffect *self)
 {
     float root[4][4];
