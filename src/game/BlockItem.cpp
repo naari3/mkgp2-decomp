@@ -188,8 +188,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 return;
             }
         case ITEMCOLL_HELD:
-            item->ReportHitKeepTarget(&context->driver, &context->target);
-            item->React(ITEM_REACT_TETHER);
+            item->TetherToKart(context);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(item, 1);

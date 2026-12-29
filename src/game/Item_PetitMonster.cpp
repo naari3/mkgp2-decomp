@@ -209,8 +209,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            self->ReportHitKeepTarget(&sub->driver, &sub->target);
-            self->React(ITEM_REACT_TETHER);
+            self->TetherToKart(sub);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

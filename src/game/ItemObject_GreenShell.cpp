@@ -302,15 +302,11 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             }
         }
         if (!self->AdvanceProjectileGravity(&w->groundY, 7.0f, 1.0f, -0.2f)) {
-            self->HitOff();
-            w->StopRollSE();
-            self->React(ITEM_REACT_FELL);
+            self->StopRolling(w, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            self->HitOff();
-            w->StopRollSE();
-            self->React(ITEM_REACT_TIMEOUT);
+            self->StopRolling(w, ITEM_REACT_TIMEOUT);
             return;
         }
         SoundMgr_LoopSE(SE_GREEN_SHELL_ROLL, self->position, w->seCh);

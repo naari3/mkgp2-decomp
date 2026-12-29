@@ -275,8 +275,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->FlyFreeFor(&w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            self->ReportHitKeepTarget(&w->driver, &w->target);
-            self->React(ITEM_REACT_TETHER);
+            self->TetherToKart(w);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

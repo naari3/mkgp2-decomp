@@ -202,15 +202,11 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 Item_TurnWithLean(self);
             }
         } else {
-            self->HitOff();
-            w->StopRollSE();
-            self->React(ITEM_REACT_FELL);
+            self->StopRolling(w, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            self->HitOff();
-            w->StopRollSE();
-            self->React(ITEM_REACT_TIMEOUT);
+            self->StopRolling(w, ITEM_REACT_TIMEOUT);
             return;
         }
         SoundMgr_LoopSE(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);

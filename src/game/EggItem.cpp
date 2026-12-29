@@ -228,17 +228,13 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->StopRollSE();
             }
         } else {
-            self->HitOff();
-            sub->StopRollSE();
-            self->React(ITEM_REACT_FELL);
+            self->StopRolling(sub, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] != 0) {
             return;
         }
-        self->HitOff();
-        sub->StopRollSE();
-        self->React(ITEM_REACT_TIMEOUT);
+        self->StopRolling(sub, ITEM_REACT_TIMEOUT);
         return;
     }
 }

@@ -191,8 +191,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->FlyFreeFor(&state->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            item->ReportHitKeepTarget(&state->driver, &state->target);
-            item->React(ITEM_REACT_TETHER);
+            item->TetherToKart(state);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(item, 1);

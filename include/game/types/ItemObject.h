@@ -137,6 +137,8 @@ struct ItemObject {
     void TimeOut(unsigned int &timer);
     template <class Work> void HitKart(Work *&work);
     template <class Work> void EndKartHit(Work *&work, int hit);
+    template <class Work> void TetherToKart(Work *&work);
+    template <class Work> void StopRolling(Work *&work, int reaction);
     void ReactToHit();
     void ReactToHitStopping();
     void HitOffKeepTarget(struct KartDriver **target);

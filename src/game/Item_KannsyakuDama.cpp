@@ -250,8 +250,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
-            self->ReportHitKeepTarget(&sub->driver, &sub->target);
-            self->React(ITEM_REACT_TETHER);
+            self->TetherToKart(sub);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

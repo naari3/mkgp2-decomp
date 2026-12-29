@@ -140,4 +140,22 @@ inline void ItemObject::StrikeAndEnd(int hit, struct KartDriver **target, signed
     HitOffKeepTarget(target);
 }
 
+/* The kart it struck keeps the item, which goes to the kart. */
+template <class Work>
+inline void ItemObject::TetherToKart(Work *&work)
+{
+    ReportHitKeepTarget(&work->driver, &work->target);
+    React(ITEM_REACT_TETHER);
+}
+
+/* A rolling item stops hitting and rolling, sound included, and goes to its
+ * reaction. */
+template <class Work>
+inline void ItemObject::StopRolling(Work *&work, int reaction)
+{
+    HitOff();
+    work->StopRollSE();
+    React(reaction);
+}
+
 #endif /* GAME_ITEMHITINLINE_H */
