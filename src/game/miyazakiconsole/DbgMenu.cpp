@@ -130,10 +130,10 @@ void Menu::CursorDown() {
 
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 
-/* One key a frame, in this order: steering left / right, then buttons 0x40
- * / 0x80 as up / down, which also move the cursor (wrapping); these four
- * repeat while held (every 5th frame from the 20th). Buttons 1, 2, 4 and
- * 8, the pedals and 0x400 (cancel) count only when pressed. A key restarts
+/* One key a frame, in this order: steering left / right, then INPUT_UP /
+ * INPUT_DOWN, which also move the cursor (wrapping); these four repeat
+ * while held (every 5th frame from the 20th). INPUT_DECIDE, INPUT_BUTTON2
+ * to 4, the pedals and the cancel button count only when pressed. A key restarts
  * the blink; no key resets the repeat count. */
 unsigned int Menu::ReadInput() {
     clInputInterface *in = GetInputManager()->GetPlayer(0);

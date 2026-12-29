@@ -133,7 +133,7 @@ clCSPartsAppearGhost::~clCSPartsAppearGhost() {
 }
 
 /* Shows the rank board until 450 frames pass or, after 145, the accel or
- * button 0x2000 is pressed; then waits up to 600 frames more (or for those
+ * the item button is pressed; then waits up to 600 frames more (or for those
  * buttons) and is done. The states between (see State) are never entered. */
 void clCSResultTA::Update() {
     float a;

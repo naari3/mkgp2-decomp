@@ -2,7 +2,7 @@
  * scene that shows each course model (g_adjCourseModels) from above with its
  * course map sprite laid over it at 40 % alpha, for lining the two up: the
  * model's X and Z and the camera height (X, Y, H on screen) move with the
- * wheel, button 0x400 picks which one, and 0x2000 held makes steps ten
+ * wheel, the cancel button picks which one, and the item button held makes steps ten
  * times larger. Deferred generation emits
  * the definitions below in reverse source order. */
 
@@ -138,7 +138,7 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
 }
 
 /* The pedal and brake step to the next or previous of the 14 courses, one
- * per press, and load its model at offset 0. Otherwise button 0x400 picks
+ * per press, and load its model at offset 0. Otherwise the cancel button picks
  * the value and the wheel steps it once, then every third frame after 20
  * frames held. Then prints the values. */
 void clCSSceneCourceAdj::Update() {
