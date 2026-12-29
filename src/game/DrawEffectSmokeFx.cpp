@@ -27,6 +27,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/FloatStep.h"
 #include "game/RandAngleInline.h"
+#include "game/AngleTurnInline.h"
 
 #define CH (d->children[i])
 
@@ -162,7 +163,7 @@ void Effect_StarRing_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    group->turn.yaw = Angle_Wrap(DEG_TO_RAD(8.0f) + group->turn.yaw);
+    Angle_TurnBy(group->turn.yaw, 8.0f);
     for (i = 0; i < 3; ++i) {
         DrawEffect *child = group->children[i];
         if (child) {
@@ -308,7 +309,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
         rot.y = angle;
         this->scale = scale;
         slot.alpha = opacity;
-        ring->turn.yaw = Angle_Wrap(DEG_TO_RAD(5.0f) + ring->turn.yaw);
+        Angle_TurnBy(ring->turn.yaw, 5.0f);
         for (int i = 0; i < 6; ++i) {
             if (ring->children[i]) {
                 switch (ring->flags[0]) {
@@ -360,7 +361,7 @@ void Effect_Heart_Update(DrawEffect *self) {
         break;
     }
 
-    self->work.turn.yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + self->work.turn.yaw);
+    Angle_TurnBy(self->work.turn.yaw, 6.0f);
     if (self->work.timers[0] != 0) {
         DrawEffect_FadeIn(self, 0.2f);
     } else {

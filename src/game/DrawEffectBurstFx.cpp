@@ -12,6 +12,7 @@
 
 #include "game/types/math_fns.h"
 #include "game/DrawEffectBurstFx.h"
+#include "game/RandAngleInline.h"
 
 /* Defined below. */
 void Effect_Smoke_Update(DrawEffect *self);
@@ -33,7 +34,7 @@ void Effect_WaterSplash_Update(DrawEffect *self) {
             Vec2_RotateY(&e->pos, &e->pos, yaw);
             Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, -30.0f)));
+            Vec2_RotateX(&e->vel, &e->vel, Rand_Angle(-60.0f, -30.0f));
             Vec2_RotateY(&e->vel, &e->vel, yaw);
         }
         base += DEG_TO_RAD(45.0f);
@@ -171,7 +172,7 @@ void Effect_Fog_Update(DrawEffect *self) {
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->slot.alpha += 1.0f / 15.0f;
@@ -238,10 +239,10 @@ void Effect_Feather_Update(DrawEffect *self) {
         }
         self->scale = 0.2f;
         self->work.timers[0] = 0x78;
-        self->rot.x = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->rot.y = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.spin.x = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
-        self->work.spin.y = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->rot.x = Rand_Angle(-180.0f, 180.0f);
+        self->rot.y = Rand_Angle(-180.0f, 180.0f);
+        self->work.spin.x = Rand_Angle(-10.0f, 10.0f);
+        self->work.spin.y = Rand_Angle(-10.0f, 10.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
@@ -305,7 +306,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         self->work.sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
         if (self->variant == 0) {
             Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->work.sparkle.base = Rand_RangeFloat(1.5f, 2.5f);

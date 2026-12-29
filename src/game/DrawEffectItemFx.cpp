@@ -40,6 +40,7 @@ extern void Effect_TipFire_Update(DrawEffect *self);
 #include "game/BazookaBlastCurves.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -326,8 +327,8 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
         self->work.impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
         self->work.impactRing.fade = 1.0f;
         self->work.impactRing.peakAlpha = 0.6f * Rand_RangeFloat(0.6f, 1.0f);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.impactRing.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->work.impactRing.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 20;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -504,7 +505,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                     self->work.orb.rate = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
                 }
             }
-            self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+            self->rot.z = Rand_Angle(-180.0f, 180.0f);
             self->work.timers[0] = 90;
             self->work.flags[2] = 1;
             self->step++;
@@ -560,7 +561,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             self->work.orbAbsorb.t = 0.0f;
             self->work.orbAbsorb.startScale = self->scale;
-            self->work.orbAbsorb.spin = DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f));
+            self->work.orbAbsorb.spin = Rand_Angle(-5.0f, 5.0f);
             if (self->work.flags[0] == 0) {
                 self->work.flags[1] = 0;
             }

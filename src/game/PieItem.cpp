@@ -34,6 +34,7 @@
 #include "game/JointByName.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/AngleTurnInline.h"
+#include "game/RandAngleInline.h"
 struct PieReturnTable { float value[11]; };
 extern "C" {
 extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
@@ -489,15 +490,15 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     Vec3_Copy(&effect->pos,&item->position);
     Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {
-        Vec2_RotateX(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-90.0f,-30.0f)));
-        Vec2_RotateY(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-180.0f,180.0f)));
+        Vec2_RotateX(&velocity,&velocity,Rand_Angle(-90.0f,-30.0f));
+        Vec2_RotateY(&velocity,&velocity,Rand_Angle(-180.0f,180.0f));
     } else if(kind==1) {
         Vec3_Set(&velocity,0.0f,0.0f,0.0f);
     } else if(kind==2) {
-        Vec2_RotateX(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-90.0f,-30.0f)));
+        Vec2_RotateX(&velocity,&velocity,Rand_Angle(-90.0f,-30.0f));
         Vec2_RotateY(&velocity,&velocity,Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f,270.0f))+angle));
     } else {
-        Vec2_RotateY(&velocity,&velocity,DEG_TO_RAD(Rand_RangeFloat(-180.0f,180.0f)));
+        Vec2_RotateY(&velocity,&velocity,Rand_Angle(-180.0f,180.0f));
         Vec2_RotateX(&velocity,&velocity,Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(30.0f,90.0f))+item->rotation.x));
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }

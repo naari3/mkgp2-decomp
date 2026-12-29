@@ -782,7 +782,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
                     effect->work.driver = fx->kart;
                     effect->work.turn.yaw = angle;
                 }
-                angle = Angle_Wrap(DEG_TO_RAD(15.0f) + angle);
+                Angle_TurnBy(angle, 15.0f);
             } }
         }
         if (g_cupId != CUP_DN && active) {
@@ -844,7 +844,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         if (0.0f < self->rot.z) {
             Angle_TurnBackBy(self->rot.z, 90.0f);
         } else {
-            self->rot.z = Angle_Wrap(DEG_TO_RAD(90.0f) + self->rot.z);
+            Angle_TurnBy(self->rot.z, 90.0f);
         }
         self->scale = (float)(unsigned char)!self->work.flags[0] * (self->work.driftRing.size * Rand_RangeFloat(0.7f, 0.9f))
                       ? 0.4f
@@ -1721,7 +1721,7 @@ void KartFx_Mud_Update(DrawEffect *self)
         Float_StepUp(&self->slot.alpha, 0.1f, 0.6f);
     }
 
-    self->work.orbit.angle = Angle_Wrap(DEG_TO_RAD(8.0f) + self->work.orbit.angle);
+    Angle_TurnBy(self->work.orbit.angle, 8.0f);
     Vec3_Set(&self->pos, 0.0f, -2.5f, 0.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     Vec3_Scale(self->work.driver->GetBoostFxSizeFactor(), &self->pos, &self->pos);
@@ -2962,7 +2962,7 @@ void KartFx_Star_Update(DrawEffect *self) {
     } else self->slot.visible = 0;
     self->scale = payload->driver->GetBoostFxSizeFactor();
     self->rot.y = Mtx_GetYawOfPosZ(payload->driver->GetKartRootMtx());
-    payload->turn.yaw = Angle_Wrap(DEG_TO_RAD(8.0f) + payload->turn.yaw);
+    Angle_TurnBy(payload->turn.yaw, 8.0f);
     for (i = 0; i < 3; ++i) {
         Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
         Vec pitch = { DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(10.0f) };
@@ -3023,7 +3023,7 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
                     spark->work.driver = self->work.driver;
                     spark->rot.y = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw);
                 }
-                yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw);
+                Angle_TurnBy(yaw, 90.0f);
             } }
         }
         DrawEffect *ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSpark_Update);
@@ -4143,7 +4143,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     Vec3_ScaleXZ(&r, &r, 0.5f * s + 0.5f);
     r.y += 10.0f * self->work.flash.t;
     Mtx44_TransformVec3(&self->pos, root, r);
-    self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
+    Angle_TurnBy(self->rot.z, 2.0f);
     t = self->work.flash.t;
     if (t < 0.2f) {
         s = t / 0.2f;
@@ -4210,7 +4210,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     Vec3_Copy(&self->work.origin, &follow);
     self->work.starTrail.reach += 2.0f;
     Vec3_Add_DestFirst(&self->pos, &follow, &self->work.offset);
-    self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
+    Angle_TurnBy(self->rot.z, 2.0f);
     t = self->work.starTrail.t;
     if (t < 0.2f) {
         s = 0.8f * (t / 0.2f);

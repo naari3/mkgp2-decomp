@@ -40,6 +40,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -519,11 +520,11 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             switch (signedKind) {
             case 0:
             case 3:
-                Vec2_RotateX(&velocity, &velocity, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-                Vec2_RotateY(&velocity, &velocity, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                Vec2_RotateX(&velocity, &velocity, Rand_Angle(-90.0f, -30.0f));
+                Vec2_RotateY(&velocity, &velocity, Rand_Angle(-180.0f, 180.0f));
                 break;
             case 1:
-                Vec2_RotateX(&velocity, &velocity, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
+                Vec2_RotateX(&velocity, &velocity, Rand_Angle(-90.0f, -30.0f));
                 Vec2_RotateY(&velocity, &velocity,
                              Angle_Wrap(yaw + DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f))));
                 break;

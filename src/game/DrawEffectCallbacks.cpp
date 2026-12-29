@@ -16,6 +16,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/AngleTurnInline.h"
+#include "game/RandAngleInline.h"
 
 /* The dust colours of road, sand and mud ground (TerrainType 1..3); they
  * share the TU's data-section base register. */
@@ -282,7 +283,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, &vel);
             Vec3_Scale(0.9f, &e->vel, &e->vel);
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, Rand_Angle(-10.0f, 10.0f));
             e->vel.y += 1.5f;
             e->work.impact.strength = kind;
             e->work.impact.ground = ground;

@@ -36,6 +36,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
 
 /* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used, then
  * thrown with a glow trail; for 300 frames the ball hops along the ground
@@ -454,12 +455,12 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
             case SPLASH_GROUND_BOUNCE:
             case SPLASH_BLOCKED:
             case SPLASH_ITEM_HIT:
-                Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-                Vec2_RotateY(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                Vec2_RotateX(&dir, &dir, Rand_Angle(-90.0f, -30.0f));
+                Vec2_RotateY(&dir, &dir, Rand_Angle(-180.0f, 180.0f));
                 break;
             case SPLASH_WALL_BOUNCE:
             case SPLASH_WALL_END:
-                Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
+                Vec2_RotateX(&dir, &dir, Rand_Angle(-90.0f, -30.0f));
                 Vec2_RotateY(&dir, &dir,
                              Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + yaw));
                 break;
