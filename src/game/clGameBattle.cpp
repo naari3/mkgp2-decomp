@@ -489,13 +489,13 @@ clGameBattle::~clGameBattle() {
             g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
-        if (this->finalObject) {
-            delete this->finalObject;
-            this->finalObject = 0;
+        if (finalObject) {
+            delete finalObject;
+            finalObject = 0;
         }
         ProcessSystemTick("OK Prize free!");
-        delete this->ai;
-        delete this->collision;
+        delete ai;
+        delete collision;
         ProcessSystemTick("coll free!");
         for (int i=0; i<4; ++i) {
             if (g_itemSelects[i]) delete g_itemSelects[i];
@@ -504,20 +504,20 @@ clGameBattle::~clGameBattle() {
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
-        delete this->hud;
-        delete this->scene;
-        delete this->lakitu;
-        delete this->flag;
-        delete this->reverseFlag;
-        delete this->lapBanner;
+        delete hud;
+        delete scene;
+        delete lakitu;
+        delete flag;
+        delete reverseFlag;
+        delete lapBanner;
         delete g_vsPathManager;
         ProcessSystemTick("cdisp camera jugemu center free!");
         for (int i=0; i<CAR_SLOTS; ++i) {
             if (g_carObjects[i]) delete g_carObjects[i];
             g_carObjects[i] = 0;
         }
-        if (this->camera) delete this->camera;
-        delete this->environment;
+        if (camera) delete camera;
+        delete environment;
         ProcessSystemTick("car shadow free!");
         if (g_vsShadowLight) {
             HsdRef_Unref(g_vsShadowLight);
@@ -527,13 +527,13 @@ clGameBattle::~clGameBattle() {
         VfxSlotMgr_Shutdown();
         GetRaceContextPtr()->ClearSlots();
         ClRomTable_PurgeAll();
-        this->lakitu = 0;
-        this->flag = 0;
-        this->reverseFlag = 0;
-        this->lapBanner = 0;
+        lakitu = 0;
+        flag = 0;
+        reverseFlag = 0;
+        lapBanner = 0;
         g_vsPathManager = 0;
-        this->scene = 0;
-        this->environment = 0;
+        scene = 0;
+        environment = 0;
         SetPlayerCarObject(0);
         teSingleton<clItemBoxManager>::DeleteInstance();
         CoinSystem_Shutdown();

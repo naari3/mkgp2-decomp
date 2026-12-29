@@ -17,7 +17,7 @@ ChallengeGoalCamera::ChallengeGoalCamera() {
     if (s != 0) {
         s->Start(0.0f, 1.0f);
     }
-    this->t = 0.0f;
+    t = 0.0f;
 }
 
 /* Deletes the goal camera's clACamera. */

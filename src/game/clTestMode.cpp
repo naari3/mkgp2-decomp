@@ -1137,30 +1137,30 @@ clTestMode::clTestMode(int pageId_)
     ClSound_StopAll();
     clStream_StopAll();
     Frame_SetClearColor(0, 0, 0, 0);
-    this->english = isEnglishVersion();
+    english = isEnglishVersion();
     DisplayContext_Ensure();
-    this->text = g_displayContext;
-    this->blink = 0;
-    this->ticks = 0;
-    this->cursor = 0;
-    this->sub = 0;
-    this->data = &g_backupData;
-    this->region = g_backupData.options.region;
-    this->state = -2;
-    this->ready = 0;
-    this->status = 1;
+    text = g_displayContext;
+    blink = 0;
+    ticks = 0;
+    cursor = 0;
+    sub = 0;
+    data = &g_backupData;
+    region = g_backupData.options.region;
+    state = -2;
+    ready = 0;
+    status = 1;
     if ((~AmJvs_GetBaseStatus() & 1) != 0) {
-        this->ready = 1;
+        ready = 1;
     }
     if (pageId_ == -1) {
-        this->pageCursor = 10;
-        this->next = 0;
-        this->openedByExtra = 0;
+        pageCursor = 10;
+        next = 0;
+        openedByExtra = 0;
         PreloadResource(RES_NAMCAM_GUIDE_MARIO);
     } else {
-        this->pageCursor = 1;
-        this->next = pageId_;
-        this->openedByExtra = 1;
+        pageCursor = 1;
+        next = pageId_;
+        openedByExtra = 1;
         UI_PageDispatcher(TESTPHASE_ENTER);
         Backup_PublishShadowCopy_Inline();
         teSingleton<clMenuInput>::DeleteInstance();
@@ -1178,7 +1178,7 @@ clTestMode::~clTestMode()
     SpriteSystem_End(0);
     SpriteSystem_EnsureInit();
     OperationClock_Commit();
-    if (this->openedByExtra == 0) {
+    if (openedByExtra == 0) {
         ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
     DisplayContext *ctx = g_displayContext;

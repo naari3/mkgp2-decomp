@@ -330,23 +330,23 @@ clCGamePC::~clCGamePC() {
             g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
-        delete this->scene;
-        delete this->lakitu;
-        delete this->goalCamera;
+        delete scene;
+        delete lakitu;
+        delete goalCamera;
         SetPlayerCarObject(0);
-        delete this->car;
+        delete car;
         g_raceCamera = 0;
-        if (this->shadow) {
-            delete this->shadow;
+        if (shadow) {
+            delete shadow;
         }
-        if (this->lights) {
-            HsdRef_Unref(this->lights);
+        if (lights) {
+            HsdRef_Unref(lights);
         }
-        delete this->environment;
-        delete this->hud;
-        delete this->obstacles;
-        if (this->goal) {
-            delete this->goal;
+        delete environment;
+        delete hud;
+        delete obstacles;
+        if (goal) {
+            delete goal;
         }
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);

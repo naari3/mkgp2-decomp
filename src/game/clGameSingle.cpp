@@ -458,31 +458,31 @@ clGameSingle::~clGameSingle() {
     VoiceSystem_Shutdown();
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    if (this->overlay != 0) {
-        delete this->overlay;
-        this->overlay = 0;
+    if (overlay != 0) {
+        delete overlay;
+        overlay = 0;
     }
     ProcessSystemTick("OK Prize free!");
-    delete this->ai;
-    delete this->coll;
+    delete ai;
+    delete coll;
     ProcessSystemTick("coll free!");
     delete g_itemSelects[0];
     Tachometer_Destroy();
     HitMessageOverlay_Destroy();
     ProcessSystemTick("citemsel tachometer hitface free!");
-    delete this->hud;
-    delete this->scene;
-    delete this->lakitu;
-    delete this->jyugemuFlag;
-    delete this->jyugemuReverse;
-    delete this->lapBanner;
+    delete hud;
+    delete scene;
+    delete lakitu;
+    delete jyugemuFlag;
+    delete jyugemuReverse;
+    delete lapBanner;
     delete g_pathManager;
     ProcessSystemTick("car shadow free!");
     delete g_carObjects[0];
-    if (this->camera != 0) {
-        delete this->camera;
+    if (camera != 0) {
+        delete camera;
     }
-    delete this->environment;
+    delete environment;
     ProcessSystemTick("car shadow map free!");
     if (g_raceLight != 0) {
         HsdRef_Unref(g_raceLight);
@@ -492,14 +492,14 @@ clGameSingle::~clGameSingle() {
     VfxSlotMgr_Shutdown();
     GetRaceContextPtr()->ClearSlots();
     ClRomTable_PurgeAll();
-    this->lakitu = 0;
-    this->jyugemuFlag = 0;
-    this->jyugemuReverse = 0;
-    this->lapBanner = 0;
+    lakitu = 0;
+    jyugemuFlag = 0;
+    jyugemuReverse = 0;
+    lapBanner = 0;
     g_carObjects[0] = 0;
     g_pathManager = 0;
-    this->scene = 0;
-    this->environment = 0;
+    scene = 0;
+    environment = 0;
     SetPlayerCarObject(0);
     teSingleton<clItemBoxManager>::DeleteInstance();
     CoinSystem_Shutdown();

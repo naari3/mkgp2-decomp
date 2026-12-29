@@ -1057,7 +1057,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     }
     {
         ScopedTimer timer(METRIC_PLAYER);
-        this->MainUpdate(0);
+        MainUpdate(0);
         clRankLog *tracker =
             teSingleton<clRankLog>::GetInstance();
         if (tracker) {

@@ -16,20 +16,20 @@
 /* Counts the rows (up to the one without a create function) and puts the
  * cursor on the first visible row. */
 clMenu::clMenu(MenuEntry *menuEntries) {
-    this->entries = menuEntries;
-    this->blink = 0;
-    this->count = 0;
-    while (this->entries[this->count].create != 0) {
-        this->count++;
+    entries = menuEntries;
+    blink = 0;
+    count = 0;
+    while (entries[count].create != 0) {
+        count++;
     }
-    this->cursor = 0;
+    cursor = 0;
     for (;;) {
-        if (this->entries[this->cursor].hidden == 0) {
+        if (entries[cursor].hidden == 0) {
             break;
         }
-        this->cursor++;
-        this->cursor %= this->count;
-        this->blink = 0;
+        cursor++;
+        cursor %= count;
+        blink = 0;
     }
 }
 

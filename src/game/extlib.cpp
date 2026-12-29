@@ -71,8 +71,8 @@ GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, un
     this->jobj = jobj;
     this->dobj = dobj;
     this->renderMode = renderMode;
-    this->bound = 0;
-    this->viewMtx = 0;
+    bound = 0;
+    viewMtx = 0;
     if (bind == 1) {
         Bind();
     }

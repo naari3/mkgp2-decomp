@@ -417,47 +417,47 @@ clCGameMR::clCGameMR() {
 
 /* Frees all of it again and purges the ROM cache. */
 clCGameMR::~clCGameMR() {
-    delete this->coinBurst;
+    delete coinBurst;
     FreeBufs();
     SoundMgr_Stop(SE_AMBIENCE_MR);
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    delete this->scene;
-    delete this->lakitu;
-    delete this->goalCamera;
+    delete scene;
+    delete lakitu;
+    delete goalCamera;
     SetPlayerCarObject(0);
-    delete this->car;
+    delete car;
     g_raceCamera = 0;
-    if (this->shadow != 0) {
-        delete this->shadow;
+    if (shadow != 0) {
+        delete shadow;
     }
-    if (this->lights != 0) {
-        HsdRef_Unref(this->lights);
+    if (lights != 0) {
+        HsdRef_Unref(lights);
     }
-    delete this->environment;
-    delete this->hud;
-    delete this->suikaBall;
-    if (this->goalLine != 0) {
-        delete this->goalLine;
+    delete environment;
+    delete hud;
+    delete suikaBall;
+    if (goalLine != 0) {
+        delete goalLine;
     }
-    delete this->sea;
-    delete this->ripple;
-    if (this->slots != 0) {
+    delete sea;
+    delete ripple;
+    if (slots != 0) {
         for (unsigned int i = 0; i < 3; i++) {
-            if (this->slots[i].bufA != 0) {
-                delete[] this->slots[i].bufA;
+            if (slots[i].bufA != 0) {
+                delete[] slots[i].bufA;
             }
-            if (this->slots[i].bufB != 0) {
-                delete[] this->slots[i].bufB;
+            if (slots[i].bufB != 0) {
+                delete[] slots[i].bufB;
             }
-            if (this->slots[i].objA != 0) {
-                delete this->slots[i].objA;
+            if (slots[i].objA != 0) {
+                delete slots[i].objA;
             }
-            if (this->slots[i].objB != 0) {
-                delete this->slots[i].objB;
+            if (slots[i].objB != 0) {
+                delete slots[i].objB;
             }
         }
-        delete[] this->slots;
+        delete[] slots;
     }
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);

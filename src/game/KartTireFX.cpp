@@ -52,37 +52,37 @@ float g_kartTireScaleByCharacter[CHARA_COUNT] = {
 
 KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {
-    this->loaded = this->ResolveJoints(characterId, kartType);
-    this->leftStage = 0;
-    this->rightStage = 0;
-    this->SetFrontSpin(0.0f);
-    this->SetRearSpin(0.0f);
-    this->src[0] = srcFL;
-    this->src[1] = srcFR;
-    this->src[2] = srcRL;
-    this->src[3] = srcRR;
+    loaded = ResolveJoints(characterId, kartType);
+    leftStage = 0;
+    rightStage = 0;
+    SetFrontSpin(0.0f);
+    SetRearSpin(0.0f);
+    src[0] = srcFL;
+    src[1] = srcFR;
+    src[2] = srcRL;
+    src[3] = srcRR;
     /* Never true; the target keeps both compares. */
     if (characterId < 0 && characterId >= CHARA_COUNT) {
-        this->scale.x = 1.0f;
-        this->scale.y = 1.0f;
-        this->scale.z = 1.0f;
+        scale.x = 1.0f;
+        scale.y = 1.0f;
+        scale.z = 1.0f;
     } else if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
-        this->scale.x = 1.0f;
-        this->scale.y = 1.0f;
-        this->scale.z = 1.0f;
+        scale.x = 1.0f;
+        scale.y = 1.0f;
+        scale.z = 1.0f;
     } else {
-        this->scale.x = g_kartTireScaleByCharacter[characterId];
-        this->scale.y = g_kartTireScaleByCharacter[characterId];
-        this->scale.z = g_kartTireScaleByCharacter[characterId];
+        scale.x = g_kartTireScaleByCharacter[characterId];
+        scale.y = g_kartTireScaleByCharacter[characterId];
+        scale.z = g_kartTireScaleByCharacter[characterId];
     }
 }
 
 KartTireFX::~KartTireFX() {
-    if (this->loaded == 1) {
-        if (this->model) {
-            delete this->model;
+    if (loaded == 1) {
+        if (model) {
+            delete model;
         }
-        this->model = 0;
+        model = 0;
     }
 }
 

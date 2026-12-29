@@ -31,9 +31,9 @@ void DrawTitle(void);
 
 PrintState::PrintState()
 {
-    PMF_CLEAR(this->state);
-    this->stage = CLEANSTAGE_NONE;
-    this->errorCode = 0;
+    PMF_CLEAR(state);
+    stage = CLEANSTAGE_NONE;
+    errorCode = 0;
 }
 
 void PrintState::StartCleaning()

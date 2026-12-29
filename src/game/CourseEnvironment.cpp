@@ -502,71 +502,71 @@ CourseEnvironment::CourseEnvironment() {
 CourseEnvironment::~CourseEnvironment() {
     Occluder_FreeAll();
     for (int i = 0; i < COURSE_MODELS; ++i) {
-        if (this->renderers[i]) {
-            delete this->renderers[i];
+        if (renderers[i]) {
+            delete renderers[i];
         }
-        this->renderers[i] = 0;
+        renderers[i] = 0;
     }
-    if (this->secondaryRenderer) {
-        delete this->secondaryRenderer;
+    if (secondaryRenderer) {
+        delete secondaryRenderer;
     }
-    this->secondaryRenderer = 0;
-    if (this->zoneVisibility) {
-        delete this->zoneVisibility;
+    secondaryRenderer = 0;
+    if (zoneVisibility) {
+        delete zoneVisibility;
     }
-    this->zoneVisibility = 0;
-    if (this->effects) {
-        delete this->effects;
+    zoneVisibility = 0;
+    if (effects) {
+        delete effects;
     }
-    this->effects = 0;
+    effects = 0;
     ProcessSystemTick(0);
-    if (this->subsystem) {
-        delete this->subsystem;
+    if (subsystem) {
+        delete subsystem;
     }
-    this->subsystem = 0;
-    if (this->objectManager) {
-        delete this->objectManager;
+    subsystem = 0;
+    if (objectManager) {
+        delete objectManager;
     }
-    this->objectManager = 0;
+    objectManager = 0;
     ProcessSystemTick(0);
-    if (this->zoneManager) {
-        delete this->zoneManager;
+    if (zoneManager) {
+        delete zoneManager;
     }
-    this->zoneManager = 0;
+    zoneManager = 0;
     for (int j = 0; j < COURSE_MODELS; ++j) {
-        if (this->models[j]) {
-            delete this->models[j];
+        if (models[j]) {
+            delete models[j];
         }
-        this->models[j] = 0;
+        models[j] = 0;
     }
-    if (this->secondaryModel) {
-        delete this->secondaryModel;
+    if (secondaryModel) {
+        delete secondaryModel;
     }
-    this->secondaryModel = 0;
-    delete this->collision;
-    this->collision = 0;
+    secondaryModel = 0;
+    delete collision;
+    collision = 0;
     ProcessSystemTick(0);
-    if (this->objects) {
-        for (int k = 0; this->objects[k].filename; ++k) {
-            if (this->objects[k].model) {
-                delete this->objects[k].model;
+    if (objects) {
+        for (int k = 0; objects[k].filename; ++k) {
+            if (objects[k].model) {
+                delete objects[k].model;
             }
-            this->objects[k].model = 0;
+            objects[k].model = 0;
         }
     }
     ProcessSystemTick(0);
-    SceneLights_RemoveByOwner(this->lightsOwner);
-    delete this->archive;
-    this->archive = 0;
+    SceneLights_RemoveByOwner(lightsOwner);
+    delete archive;
+    archive = 0;
     teSingleton<clPlaneHitManager>::DeleteInstance();
     WarpDashMgr_Cleanup();
     ShadowAreaMgr_Destroy();
     ProcessSystemTick(0);
     for (int l = 0; l < COURSE_ZONE_SLOTS; ++l) {
-        if (this->slots[l].model) {
-            delete this->slots[l].model;
+        if (slots[l].model) {
+            delete slots[l].model;
         }
-        this->slots[l].model = 0;
+        slots[l].model = 0;
     }
     ProcessSystemTick(0);
 }

@@ -105,7 +105,7 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     colorG   = -1.0f;
     colorB   = -1.0f;
     colorA   = -1.0f;
-    this->Load(filename, 0, useSkinModel);
+    Load(filename, 0, useSkinModel);
 }
 
 clNormal3D::~clNormal3D() {
