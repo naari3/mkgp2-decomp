@@ -618,6 +618,8 @@ float AngleStepForward_OrSnap(float cur, float target, float step) {
     return Angle_Wrap(cur);
 }
 
+/* dir reflected off the plane with unit normal `normal` (dir - 2 n (n.dir)),
+ * at dir's length: a bounce, not a projection as the name says. */
 void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     float len = Vec3_Magnitude(&dir);
     Vec r;

@@ -1457,7 +1457,7 @@ void ItemObject::EaseScale(float scalar)
 }
 
 /* Whether this frame's move runs into a wall. With wallResponse set the
- * item slides along it instead (0). A hit writes the normal and point and
+ * item bounces off it instead (0). A hit writes the normal and point and
  * lets the driver's voice react, except for the black shells and the big
  * Jigen Bakudan. */
 int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
@@ -1489,8 +1489,8 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
     return 0;
 }
 
-/* An item hitting a wall: plays its sound and the hit flash, puts its
- * velocity in the wall's plane at the same length
+/* An item hitting a wall: plays its sound and the hit flash, reflects its
+ * velocity off the wall at the same length
  * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
  * horizontalScale, sets the vertical one to verticalVelocity, and turns it
  * back by what its heading is more than 60 degrees off the normal's
