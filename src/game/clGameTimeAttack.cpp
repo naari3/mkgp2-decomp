@@ -731,7 +731,7 @@ void clGameTimeAttack::Draw()
                 }
                 g_taGhostCar->Render(0);
             }
-            clCamera_DebugDraw(scene);
+            scene->DebugDraw();
             lakitu->RenderJObjIfWithinRange();
             jyugemuFlag->Render();
             jyugemuReverse->Render();

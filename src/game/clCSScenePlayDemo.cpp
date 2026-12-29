@@ -437,7 +437,7 @@ void DemoRace::Draw() {
         if (this->scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&this->scene);
-            clCamera_DebugDraw(this->scene);
+            this->scene->DebugDraw();
             this->lakitu->RenderJObjIfWithinRange();
             this->flag->Render();
             this->reverseFlag->Render();

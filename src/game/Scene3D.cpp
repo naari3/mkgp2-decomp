@@ -70,7 +70,8 @@ clCamera::~clCamera() {
     }
 }
 
-extern "C" void clCamera_DebugDraw(clCamera *) {}
+/* Empty in this build (the debug camera drawing was left out). */
+void clCamera::DebugDraw() {}
 
 unsigned char clCamera::Ready() {
     if (archive == 0) {

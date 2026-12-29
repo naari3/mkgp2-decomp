@@ -776,7 +776,7 @@ void clGameSingle::Draw() {
         if (g_cupId == CUP_TEST) {
             IsTimerModeEnabled();
         }
-        clCamera_DebugDraw(this->scene);
+        this->scene->DebugDraw();
         if (this->lakitu != 0) {
             this->lakitu->RenderJObjIfWithinRange();
         }
