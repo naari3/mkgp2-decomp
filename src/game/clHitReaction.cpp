@@ -1,7 +1,7 @@
-/* clHitReaction: abstract hit-response interface, target
- * 0x800AA888..0x800AA8FC. Deferred generation preserves the original reverse
- * method-definition order. Vtable, RTTI record and class name are emitted by
- * the compiler. */
+/* clHitReaction (0x800AA888..0x800AA8FC): the hit-response interface, with
+ * empty defaults. Built with -inline deferred, so the methods are defined in
+ * reverse address order; the vtable, RTTI record and class name come with
+ * them. */
 #include "game/types/clHitReaction.h"
 
 unsigned char clHitReaction::ApplyIncomingItem(ItemObject *item, int id) {
