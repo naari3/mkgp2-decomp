@@ -129,6 +129,14 @@ static void DestroyNormals() {
     }
 }
 
+static inline void ResetHit() {
+    g_nokonokoEnable = 0;
+    g_nokonokoHitPos.x = 0.0f;
+    g_nokonokoHitPos.y = 0.0f;
+    g_nokonokoHitPos.z = 0.0f;
+    g_nokonokoHitRadius = 0.0f;
+}
+
 static inline void LoadModel(int i, int clone) {
     g_nokonokoModels[i] = new clNormal3D(g_nokoNokoAnimFiles[i], clone);
     g_nokonokoModels[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -149,11 +157,7 @@ extern "C" void NokoNoko_Init(float value) {
         g_nokonokoModels[i] = 0;
     }
     int seconds = OSTicksToSeconds(OSGetTick());
-    g_nokonokoEnable = 0;
-    g_nokonokoHitPos.x = 0.0f;
-    g_nokonokoHitPos.y = 0.0f;
-    g_nokonokoHitPos.z = 0.0f;
-    g_nokonokoHitRadius = 0.0f;
+    ResetHit();
     g_nokonokoRandIndex = seconds % 64;
     LoadModel(0, 0);
     LoadModel(1, 0);
@@ -204,11 +208,7 @@ extern "C" void NokoNoko_Shutdown(void) {
     g_nokonokoModels[2] = 0;
     g_nokonokoModels[3] = 0;
     unsigned int t = OSTicksToSeconds(OSGetTick());
-    g_nokonokoEnable = 0;
-    g_nokonokoHitPos.x = 0.0f;
-    g_nokonokoHitPos.y = 0.0f;
-    g_nokonokoHitPos.z = 0.0f;
-    g_nokonokoHitRadius = 0.0f;
+    ResetHit();
     g_nokonokoRandIndex = (int)t % 64;
 }
 
