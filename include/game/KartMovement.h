@@ -84,8 +84,8 @@ struct KartMovement {
     /* +0x2BD */ unsigned char airborne;
     /* +0x2BE */ unsigned char landed;
     /* +0x2C0 */ int unused2C0;    /* set to 1 in Init, never read */
-    /* +0x2C4 */ int terrainL;       /* terrain kind under the kart (KartMovement::UpdateGroundContact) */
-    /* +0x2C8 */ int terrainR;
+    /* +0x2C4 */ unsigned int terrainL;     /* terrain kind under the kart (KartMovement::UpdateGroundContact) */
+    /* +0x2C8 */ unsigned int terrainR;
     /* +0x2CC */ float unused2CC;  /* never used */
     /* +0x2D0 */ unsigned char unused2D0; /* cleared by clCarObject; nothing reads it */
     /* +0x2D4 */ float maxFallSpeed; /* caps fallVelocity; 35 at rest, 80 for a jump (clCGameDN, car.cpp) */
@@ -116,6 +116,8 @@ struct KartMovement {
     float CalcMaxSpeed(int);  /* the callers pass 1 */
     float CalcCurrentSpeed(int) const;
     float CalcSpeedWithCoinBonus(unsigned char bonus) const;
+    unsigned int GetTerrainL() const { return terrainL; }  /* TerrainFlag words */
+    unsigned int GetTerrainR() const { return terrainR; }
     void SetPosition(Vec *pos, unsigned char flag);
     float GetWheelDrop(int i);
     void SetTravelProgress(float p);

@@ -15966,4 +15966,8 @@ EnmyFaceEffect. Two more things that looked like "the inline changes the code":
   (EnmyFaceEffect DrawPoly);
 - the callers' locals: clEzNamCam2 matched with `GXPosition2s16` once `y` was
   an `int` like its neighbours, not a `short`.
+A by-value getter shows the same way: car.cpp keeps the two terrain words in
+stack slots of their own because the source is
+`const unsigned int &terrainL = movement->GetTerrainL();`, a reference to the
+function's result. Reading the member there never matched.
 `tools/helpers/form_variants.py` compiles 50 forms in 2 s to try such things.

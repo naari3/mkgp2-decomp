@@ -1406,12 +1406,8 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     if (rumbleCooldown > 0) {
         rumbleCooldown--;
     }
-    /* fakematch (type): bound as unsigned to int members, so each is a
-     * temporary with its own stack slot, kept across the call; Tick below does
-     * the same. natural: a plain local, or a reference of the member's type
-     * (12-29: int, unsigned int, int & and const int & all differ). */
-    const unsigned int &terrainL = movement->terrainL;
-    const unsigned int &terrainR = movement->terrainR;
+    const unsigned int &terrainL = movement->GetTerrainL();
+    const unsigned int &terrainR = movement->GetTerrainR();
     if (movement->CalcSpeedWithCoinBonus(0) > 0.0f) {
         if (fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) {
             if (rumbleCooldown <= 0) {
@@ -1559,8 +1555,8 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     visual->SetModelMatrix(matrix.v);
     visual->SetSteer(steerInput);
     KartMovement *mv3 = movement.get();
-    const unsigned int &terrainL = mv3->terrainL;
-    const unsigned int &terrainR = mv3->terrainR;
+    const unsigned int &terrainL = mv3->GetTerrainL();
+    const unsigned int &terrainR = mv3->GetTerrainR();
     if (mv3->jumping == 0 && mv3->airborne == 0) {
         if (stateBlock->damage->IsActive() == 0) {
             visual->SetTerrainTypes(terrainL, terrainR);
