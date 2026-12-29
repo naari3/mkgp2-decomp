@@ -184,10 +184,7 @@ DemoRace::DemoRace(int demo, int record) {
     environment = new CourseEnvironment;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 512, 512, lights);
-    Frame_SetHook(0, shadow);
-    g_raceCamera = shadow;
+    Race_CreateShadow(lights, shadow, 512);
     GetRaceContextPtr()->ClearSlots();
     ProcessSystemTick(0);
     if (g_cupId == CUP_RB && g_roundIndex == ROUND_INDEX_FIRST) clItemBoxManager_GetOrCreate(0);

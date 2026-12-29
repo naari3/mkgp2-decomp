@@ -335,10 +335,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    g_taShadowLight = HSD_LObjLoadDesc(GetCourseLightDesc());
-    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_taShadowLight);
-    Frame_SetHook(0, camera);
-    g_raceCamera = camera;
+    Race_CreateShadow(g_taShadowLight, camera, 0x200);
     ProcessSystemTick("OK shadow!");
     GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(0);

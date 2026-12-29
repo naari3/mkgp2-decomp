@@ -228,4 +228,14 @@ static inline void Race_FreeShadowLight(HSD_LObj *&light) {
     }
 }
 
+/* The course's light and the shadow it throws under the karts, drawn at the
+ * start of each frame; `size` is the shadow picture's width and height. */
+static inline void Race_CreateShadow(HSD_LObj *&light, clShadow *&shadow, int size)
+{
+    light = HSD_LObjLoadDesc(GetCourseLightDesc());
+    shadow = new clShadow(1000.0f, 0.1f, size, size, light);
+    Frame_SetHook(0, shadow);
+    g_raceCamera = shadow;
+}
+
 #endif /* GAME_RACEFRAME_H */
