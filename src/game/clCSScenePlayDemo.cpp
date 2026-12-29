@@ -186,7 +186,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_characterId = (CharacterId)demoEntries[index].character;
     HSD_FObjForceLinearInterp(1);
     g_itemChoiceMode = 1;
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
     RankSlot_ResetAll();

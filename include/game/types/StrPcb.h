@@ -37,6 +37,15 @@ struct StrPcbFlags {
     BITFIELDS2(u8 pad2:7, u8 bit01:1)
 };
 
+/* StrPcb::cabinetIdState, stepped by StateTick. */
+enum StrPcbCabinetIdState {
+    CABINETID_IDLE = 0,
+    CABINETID_START = 1,
+    CABINETID_WAIT = 2, /* 20 seconds before the bits go on */
+    CABINETID_ON = 3,   /* 20 seconds with the bits on */
+    CABINETID_DONE = 4
+};
+
 /* StrPcb::linkState. */
 enum StrPcbLinkState {
     STRPCB_READY = 0,   /* the board answered C01 / E00: the gain ramps */
@@ -82,7 +91,7 @@ public:
     u8 pad_5B;
     u8 stickyError;            /* an error was seen; GetErrorCodeString gives errorCode or "E20" */
     u8 pad_5D[3];
-    int cabinetIdState;        /* BeginCabinetIdOutput: 1 start, 2 wait 20 s, 3 bits on, wait 20 s, 4 done */
+    int cabinetIdState;        /* enum StrPcbCabinetIdState */
     float cabinetIdTimer;
     StrPcbBuffer buffer;
     u8 cabinetIdBits;

@@ -84,7 +84,7 @@ void clCSSceneChangeSingle::Update() {
     case STATE_OUTRO:
         state = STATE_DONE;
         g_continueAsBattleGuest = 0;
-        SetLocalPcbRole(0);
+        SetLocalPcbRole(PCBROLE_NONE);
         break;
     }
     if (panel) {

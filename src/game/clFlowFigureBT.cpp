@@ -177,7 +177,7 @@ int clFlowFigureBT::Step() {
     if (sync <= 0.0f || PcbSync_CountConfirmedAtEntryOrBattle() == 0) {
         state = FLOW_TITLE;
         SetSyncTarget(state);
-        SetLocalPcbRole(0);
+        SetLocalPcbRole(PCBROLE_NONE);
     } else if (go) {
         unsigned char ok = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
@@ -190,7 +190,7 @@ int clFlowFigureBT::Step() {
         if (ok) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             if (sync <= 0.5f || in->GetHeld(INPUT_CANCEL)) {
-                SetLocalPcbRole(0);
+                SetLocalPcbRole(PCBROLE_NONE);
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 state = FLOW_CARD;

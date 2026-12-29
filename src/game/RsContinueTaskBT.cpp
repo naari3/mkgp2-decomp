@@ -117,7 +117,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), creditReady(0), started(0), unused38(0),
       waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
       prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)), panel(new CourseBanner) {
-    SetLocalPcbRole(5);
+    SetLocalPcbRole(PCBROLE_ENTRY_BT);
     cursor = 0;
     state = STATE_INIT;
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
@@ -222,7 +222,7 @@ void clRsContinueTaskBT::Select() {
             }
         } else {
             g_continueChosen = 0;
-            SetLocalPcbRole(0);
+            SetLocalPcbRole(PCBROLE_NONE);
             SetSyncTarget(SYNC_PLAY_END);
             state = STATE_CLOSE;
             cursor = 1;
@@ -237,7 +237,7 @@ void clRsContinueTaskBT::Select() {
     if (autoQuit && timeLeft <= 0.0f) {
         cursor = 1;
         g_continueChosen = 0;
-        SetLocalPcbRole(0);
+        SetLocalPcbRole(PCBROLE_NONE);
         SetSyncTarget(SYNC_PLAY_END);
         detail->Choose(1, 0);
         detail->Update(0, 0);
@@ -284,7 +284,7 @@ void clRsContinueTaskBT::Cancel() {
 void clRsContinueTaskBT::Confirm() {
     detail->Choose(1, 0);
     detail->Close();
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     fader->Step();
     if (fader->Done()) {
         cursor = 1;
@@ -340,7 +340,7 @@ void clRsContinueTaskBT::Update() {
                     }
                     g_continueChosen = 1;
                     UiSE_Decide2();
-                    g_continueAsBattleGuest = g_localPcbRole != 0;
+                    g_continueAsBattleGuest = g_localPcbRole != PCBROLE_NONE;
                     state = STATE_DECIDED;
                     waitStart = OSGetTime();
                     {

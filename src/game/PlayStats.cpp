@@ -282,7 +282,7 @@ void PlayStats_IncVsPeerCount() {
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_localPcbRole <= 1) {
+    if (g_localPcbRole <= PCBROLE_ENTRY) {
         return;
     }
     int peers = CountPeersWithRole(-1);

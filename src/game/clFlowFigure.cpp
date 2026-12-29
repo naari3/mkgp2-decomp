@@ -26,7 +26,7 @@ int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     PreloadResource(RES_VS_ENTRY_OPEN);
     PreloadResource(RES_PLATE_BLUE);
     sprites[0] = new Sprite(0x1E2, 1, 0);
@@ -173,7 +173,7 @@ int clFlowFigure::PollJoin() {
                 next = FLOW_CARD;
             } else {
                 g_pcbCreditChanged = 1;
-                SetLocalPcbRole(1);
+                SetLocalPcbRole(PCBROLE_ENTRY);
                 next = FLOW_ENTRY;
             }
             SetSyncTarget(next);

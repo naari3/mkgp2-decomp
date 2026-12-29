@@ -95,7 +95,18 @@ extern int g_itemChoiceMode;
 extern int g_kartStartSlot;
 extern int g_kartVariant; /* enum KartType of the player's kart */
 extern unsigned char g_lakituStartAnimDone;
-extern int g_localPcbRole;
+/* g_localPcbRole and the roles of the sync table: which linked group a
+ * cabinet belongs to. A cabinet waiting in the entry of a linked race has
+ * one of the ENTRY roles until the host forms the group; then every member
+ * gets PCBROLE_GROUP plus the index of the group's first cabinet, which
+ * becomes its host. */
+enum PcbRole {
+    PCBROLE_NONE = 0,
+    PCBROLE_ENTRY = 1,    /* waiting in FLOW_ENTRY */
+    PCBROLE_GROUP = 2,
+    PCBROLE_ENTRY_BT = 5  /* waiting in FLOW_ENTRY_BT, or for a rematch */
+};
+extern int g_localPcbRole; /* enum PcbRole */
 extern int g_longRoundFlag;
 extern unsigned char g_namCamPhotoTaken; /* set when the name camera has taken this player's photo */
 extern unsigned char g_nonFirstFinishFlag;

@@ -3932,7 +3932,7 @@ clCSSceneAttract::clCSSceneAttract() {
     if (g_currentSceneState != SYNC_NAMCAM_END) {
         SetSyncTarget(SYNC_ATTRACT);
     }
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
@@ -4441,7 +4441,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
         teSingleton<clMenuInput>::DeleteInstance();
     }
     SetSyncTarget(SYNC_ATTRACT);
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;

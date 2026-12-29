@@ -2817,20 +2817,20 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
                     tick = g_cardCheckSteps[step].tick;
                     error = CARDRW_OK;
                     g_playerData.Reset(1);
-                    int st = 1;
+                    int st = CARDRW_OK;
                     struct Sci2Card *card = Sci2Card_Singleton_Get();
                     if (card->IsRetryExhausted() == 1) {
-                        st = 0x65;
+                        st = CARDRW_ERR_LINK;
                     } else if (card->IsWriteError() == 1) {
-                        st = 0x66;
+                        st = CARDRW_ERR_WRITE;
                     } else if (card->IsCardJam() == 1) {
-                        st = 0x68;
+                        st = CARDRW_ERR_JAM;
                     } else if (card->IsPrinterError() == 1) {
-                        st = 0x69;
+                        st = CARDRW_ERR_PRINTER;
                     } else if (card->IsSystemError() == 1) {
-                        st = 0x6A;
+                        st = CARDRW_ERR_SYSTEM;
                     } else if (card->IsCardEmpty() == 1) {
-                        st = 2;
+                        st = CARDRW_CARD_EMPTY;
                     }
                     error = st;
                     if (error != CARDRW_OK) {
@@ -3232,13 +3232,24 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
     return 1;
 }
 
+/* clTestMode::initError: the last digit of the E5x code. */
+enum CardInitError {
+    CARDINIT_NONE,
+    CARDINIT_LINK,
+    CARDINIT_WRITE,
+    CARDINIT_JAM,
+    CARDINIT_PRINTER,
+    CARDINIT_SYSTEM,
+    CARDINIT_EMPTY
+};
+
 /* Card test: initializes the reader and shows its error, if any. */
 int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
         sub = 1;
         step = 0;
-        initError = 0;
+        initError = CARDINIT_NONE;
         tick = 0;
     }
     if (phase == TESTPHASE_INPUT) {
@@ -3257,7 +3268,7 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
                     LeaveCardTest(CARDLINE_HARDWARE_INIT);
                 }
             }
-        } else if (initError != 0) {
+        } else if (initError != CARDINIT_NONE) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             if (input->IsPressed(INPUT_TEST)) {
                 LeaveCardTest(CARDLINE_HARDWARE_INIT);
@@ -3272,17 +3283,17 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
                     ++step;
                 else {
                     if (card->IsRetryExhausted() == 1)
-                        initError = 1;
+                        initError = CARDINIT_LINK;
                     else if (card->IsWriteError() == 1)
-                        initError = 2;
+                        initError = CARDINIT_WRITE;
                     else if (card->IsCardJam() == 1)
-                        initError = 3;
+                        initError = CARDINIT_JAM;
                     else if (card->IsPrinterError() == 1)
-                        initError = 4;
+                        initError = CARDINIT_PRINTER;
                     else if (card->IsSystemError() == 1)
-                        initError = 5;
+                        initError = CARDINIT_SYSTEM;
                     else if (card->IsCardEmpty() == 1)
-                        initError = 6;
+                        initError = CARDINIT_EMPTY;
                     step = 5;
                     sub = 1;
                 }
@@ -3305,21 +3316,21 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
                 DrawText(text, 84, 192, 7, 1.0f, "NOW INITIALIZING");
                 DrawBlinking(240, "PLEASE WAIT A MOMENT");
             } else if (step >= 5) {
-                if (initError == 0) {
+                if (initError == CARDINIT_NONE) {
                     DrawText(text, 84, 192, 7, 1.0f, "INITIALIZATION COMPLETED");
                 } else {
                     DrawText(text, 84, 168, 7, 1.0f, "E5%d", initError);
-                    if (initError == 1)
+                    if (initError == CARDINIT_LINK)
                         DrawText(text, 84, 192, 7, 1.0f, "CARD R/W LINK ERROR");
-                    if (initError == 2)
+                    if (initError == CARDINIT_WRITE)
                         DrawText(text, 84, 192, 7, 1.0f, "CARD R/W DATA WRITE ERROR");
-                    if (initError == 3)
+                    if (initError == CARDINIT_JAM)
                         DrawText(text, 84, 192, 7, 1.0f, "CARD R/W CARD JAM ERROR");
-                    if (initError == 4)
+                    if (initError == CARDINIT_PRINTER)
                         DrawText(text, 84, 192, 7, 1.0f, "CARD R/W PRINTER ERROR");
-                    if (initError == 5)
+                    if (initError == CARDINIT_SYSTEM)
                         DrawText(text, 84, 192, 7, 1.0f, "CARD R/W SYSTEM ERROR");
-                    if (initError == 6)
+                    if (initError == CARDINIT_EMPTY)
                         DrawText(text, 84, 192, 7, 1.0f, "CARD R/W CARD EMPTY");
                     DrawBlinking(240, "PLEASE PRESS TEST BUTTON");
                 }

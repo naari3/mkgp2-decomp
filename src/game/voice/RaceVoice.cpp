@@ -925,13 +925,22 @@ enum RaceVoiceEvent {
     RACEVOICE_HELD = 7       /* ITEMCOLL_HELD */
 };
 
+/* RaceEntry::itemClass: the kind of item, which selects the line said at
+ * the goal (VOICE_LIVE_Z183 to Z185) for the first three. */
+enum VoiceItemClass {
+    VOICEITEM_NONE = 0,
+    VOICEITEM_THROWN = 1,
+    VOICEITEM_DROPPED = 2, /* pies and dropped items */
+    VOICEITEM_SWUNG = 3,   /* hammers, the pan, the stick, the punch ... */
+    VOICEITEM_OTHER = 5
+};
+
 typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
     unsigned char unused02[0x2]; /* cleared with the entry, never read */
     int lastItem; /* 0x04: the item the kart used last (RaceVoice_OnItemUse), -1 none */
-    int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie or dropped, 3 a swung
-                    * item (hammers, the pan, the stick, the punch ...), 5 anything else */
+    int itemClass; /* 0x08: enum VoiceItemClass of the item last used */
     int state; /* 0x0C: enum RaceVoiceEvent, the kart's last item event */
     KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
@@ -1489,7 +1498,7 @@ int VoiceSystem_Init(void) {
         RaceEntry *entry = g_raceEntryArray + i;
         entry->id = -1;
         entry->character = -1;
-        entry->itemClass = 0;
+        entry->itemClass = VOICEITEM_NONE;
         entry->state = RACEVOICE_NONE;
         entry->lapsLeft = 0;
         entry->car = 0;
@@ -1722,7 +1731,7 @@ int RaceVoice_Update(void) {
                 entry->lastZ = matrix[2][3];
                 entry->present = 0;
                 entry->lastItem = -1;
-                entry->itemClass = 0;
+                entry->itemClass = VOICEITEM_NONE;
                 entry->state = RACEVOICE_NONE;
                 entry->homingTarget = 0;
                 entry->driver = 0;
@@ -1870,39 +1879,39 @@ int RaceVoice_OnItemUse(int kart, int item) {
     RaceEntry *active = MarkItemEntry(kart, item);
     category = GetItemDataEntry_Bounded(item)->category;
     if (category == ITEMCAT_THROW) {
-        g_raceEntryArray[kart].itemClass = 1;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_THROWN;
     } else if (category == ITEMCAT_PIE) {
-        g_raceEntryArray[kart].itemClass = 2;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_DROPPED;
     } else if (category == ITEMCAT_DROP) {
-        g_raceEntryArray[kart].itemClass = 2;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_DROPPED;
     } else if (item == ITEM_DENGEKI_STICK) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_HAMMER_L) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_HAMMER_M) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_KINOKO_HAMMER) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_PIKOPIKO_HAMMER) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_PIKOPIKO_HAMMER_W) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_10T_HAMMER) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_FRYING_PAN) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_HARISEN) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_BIYOYON_PUNCH) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_MONSTER_HAMMER) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_DODEKA_ENPITU) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else if (item == ITEM_SPANNER) {
-        g_raceEntryArray[kart].itemClass = 3;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_SWUNG;
     } else {
-        g_raceEntryArray[kart].itemClass = 5;
+        g_raceEntryArray[kart].itemClass = VOICEITEM_OTHER;
     }
     if (item == ITEM_SUPER_STAR) {
         RaceVoice_OnSuperStarUse(kart);
@@ -2010,7 +2019,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
                 }
                 g_voiceCallState = VOICECALL_ITEM_USE;
             }
-        } else if (g_raceEntryArray[kart].itemClass == 3) {
+        } else if (g_raceEntryArray[kart].itemClass == VOICEITEM_SWUNG) {
             if (VoiceQueue_Push(
                     Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1),
                     11, 1, 1)) {
@@ -2080,7 +2089,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         }
         return 1;
     }
-    if (!RaceVoice_Queued(22) && g_raceEntryArray[kart].id == RACESLOT_CPU_KART && g_raceEntryArray[kart].itemClass == 3) {
+    if (!RaceVoice_Queued(22) && g_raceEntryArray[kart].id == RACESLOT_CPU_KART && g_raceEntryArray[kart].itemClass == VOICEITEM_SWUNG) {
         VoiceQueue_Push(
             Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), 22, 0,
             1);
@@ -4799,13 +4808,13 @@ void RaceVoice_TickFinalStretchCall(void) {
                 if (g_raceEntryArray[g_goalFanfarePlayerIndex].lastItem == ITEM_STAR) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z186, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 }
-                if (g_raceEntryArray[g_goalFanfarePlayerIndex].itemClass == 1) {
+                if (g_raceEntryArray[g_goalFanfarePlayerIndex].itemClass == VOICEITEM_THROWN) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z183, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 }
-                if (g_raceEntryArray[g_goalFanfarePlayerIndex].itemClass == 2) {
+                if (g_raceEntryArray[g_goalFanfarePlayerIndex].itemClass == VOICEITEM_DROPPED) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z184, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 }
-                if (g_raceEntryArray[g_goalFanfarePlayerIndex].itemClass == 3) {
+                if (g_raceEntryArray[g_goalFanfarePlayerIndex].itemClass == VOICEITEM_SWUNG) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z185, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 }
                 break;

@@ -138,7 +138,7 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     gain = 0.0f;
     gainStep = 0.0f;
     ClearTransient();
-    cabinetIdState = 0;
+    cabinetIdState = CABINETID_IDLE;
     cabinetIdTimer = 0.0f;
     cabinetIdBits = 0;
     errorCode[0] = 0;
@@ -179,7 +179,7 @@ static void DrainUart() {
  * (0 to 3) to the JVS outputs; 20 seconds later IsCabinetIdOutputDone. */
 void StrPcb::BeginCabinetIdOutput(int cabinet) {
     cabinetIdBits = g_strPcbCabinetIdBits[cabinet];
-    cabinetIdState = 1;
+    cabinetIdState = CABINETID_START;
 }
 
 void StrPcb::SetIntensityMode(int mode) {
@@ -196,7 +196,7 @@ float StrPcb::GetIntensityScale() {
  * camera test waits for it ("CAMERA IP INITIALIZE WAIT"), and so does the
  * boot camera check before NamCam_Init. */
 u8 StrPcb::IsCabinetIdOutputDone() {
-    return cabinetIdState == 4;
+    return cabinetIdState == CABINETID_DONE;
 }
 
 void StrPcb::SetPositionTarget(short target) {
@@ -675,20 +675,20 @@ void StrPcb::StateTick() {
     if (linkState == STRPCB_ERROR) {
         status &= 0x7F;
     }
-    if (cabinetIdState == 1) {
+    if (cabinetIdState == CABINETID_START) {
         cabinetIdTimer = 20.0f;
-        cabinetIdState = 2;
-    } else if (cabinetIdState == 2) {
+        cabinetIdState = CABINETID_WAIT;
+    } else if (cabinetIdState == CABINETID_WAIT) {
         cabinetIdTimer -= 1.0f / 60.0f;
         if (cabinetIdTimer <= 0.0f) {
-            cabinetIdState = 3;
+            cabinetIdState = CABINETID_ON;
             cabinetIdTimer = 20.0f;
             status |= cabinetIdBits;
         }
-    } else if (cabinetIdState == 3) {
+    } else if (cabinetIdState == CABINETID_ON) {
         cabinetIdTimer -= 1.0f / 60.0f;
         if (cabinetIdTimer <= 0.0f) {
-            cabinetIdState = 4;
+            cabinetIdState = CABINETID_DONE;
         }
     }
     if (intensityMode == 0) {

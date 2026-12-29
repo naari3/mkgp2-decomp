@@ -33,7 +33,7 @@ clFlowTitle::clFlowTitle() {
     child = clAttract_Create();
     next = -1;
     timer = 0xF;
-    SetLocalPcbRole(0);
+    SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     PlayerData_ResetForFlow();
     SetCardUse(0);
@@ -102,7 +102,7 @@ int clFlowTitle::PollEntry() {
             next = FLOW_CARD;
         } else {
             SetSyncTarget(FLOW_ENTRY);
-            SetLocalPcbRole(1);
+            SetLocalPcbRole(PCBROLE_ENTRY);
             next = FLOW_ENTRY;
         }
     } else if (timer == 0) {

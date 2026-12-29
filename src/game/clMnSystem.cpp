@@ -132,9 +132,9 @@ void clMnSystem::StartTask(int st) {
         switch (st) {
         case MNSYSTEM_ATTRACT:
             DemoFlow_ResetTwoFlags();
-            if (g_localPcbRole != 0) {
+            if (g_localPcbRole != PCBROLE_NONE) {
                 role = 0;
-                SetLocalPcbRole(0);
+                SetLocalPcbRole(PCBROLE_NONE);
             }
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
@@ -185,7 +185,7 @@ void clMnSystem::OnTaskDone(int st) {
             }
             if (clMnSetting_GetInstance()->standalone) {
                 role = 0;
-                SetLocalPcbRole(0);
+                SetLocalPcbRole(PCBROLE_NONE);
                 {
                     clMnSetting *setting = clMnSetting_GetInstance(); /* the scope matters */
                     setting->role = 0;

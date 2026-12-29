@@ -252,7 +252,7 @@ void clEzNamCam2::DrawLabels() {
     ResCtrl rc;
     int player = GetDisplayBufferIndex();
     int role = player;
-    if (g_localPcbRole >= 2)
+    if (g_localPcbRole >= PCBROLE_GROUP)
         role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
     rc.Clear();
     rc.resId = kNamCamIcons[this->player][role];

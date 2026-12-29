@@ -241,7 +241,7 @@ void clRsContinueBT::Start(int route) {
             child = clCSSceneChangeSingle_Create();
             break;
         case ROUTE_CARD:
-            SetLocalPcbRole(0);
+            SetLocalPcbRole(PCBROLE_NONE);
             SetSyncTarget(SYNC_TO_CARD);
             child = clRsCard_Create();
             break;

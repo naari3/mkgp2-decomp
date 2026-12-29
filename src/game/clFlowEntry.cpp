@@ -40,7 +40,7 @@ unsigned char PCBComm_ConfirmHostLobby();
 
 clFlowEntry::clFlowEntry() {
     SetSyncTarget(FLOW_ENTRY);
-    SetLocalPcbRole(1);
+    SetLocalPcbRole(PCBROLE_ENTRY);
     done = 0;
     cardMode = 0;
     cardDone = 0;
@@ -183,7 +183,7 @@ int clFlowEntry::Poll() {
             cardDone = 1;
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
-            SetLocalPcbRole(0);
+            SetLocalPcbRole(PCBROLE_NONE);
             next = FLOW_CARD;
         }
     } else if (pad->GetPressed(INPUT_ITEM) != 0) {
