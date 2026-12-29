@@ -34,6 +34,7 @@ struct clCSOrgKartModel : clCSModelInterface {
     float viewY;
     clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag);
     virtual ~clCSOrgKartModel();
+    void PlaceTire(HSD_JObj *&tire, const char *name);
     void HideTire(const char *joint);
     virtual void Draw();
     void Update();

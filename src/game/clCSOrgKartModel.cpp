@@ -36,6 +36,12 @@ static const int animIds[4] = {0, 5, 42, 43};
 static const char *drivers[CHARA_COUNT] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
 static const char *tireFiles[CHARA_COUNT] = {"sp_tire_set_mario.dat", "sp_tire_set_luigi.dat", "sp_tire_set_wario.dat", "sp_tire_set_peach.dat", "sp_tire_set_koopa.dat", "sp_tire_set_kinopio.dat", "sp_tire_set_donkey.dat", "sp_tire_set_yoshi.dat", "sp_tire_set_pacman.dat", "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat", "sp_tire_set_mametch.dat"};
 
+inline void clCSOrgKartModel::PlaceTire(HSD_JObj *&tire, const char *name) {
+    Vec t;
+    HSD_JObjGetTranslation(kart->ResolveJointByName(name), &t);
+    HSD_JObjSetTranslate(tire, &t);
+}
+
 inline void clCSOrgKartModel::HideTire(const char *joint) {
     HSD_JObjSetFlagsAll(tires->ResolveJointByName(joint), JOBJ_HIDDEN);
 }
@@ -102,17 +108,13 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     tireJoints[3] = tires->ResolveJointByName("cart_tireset_rr_joint");
     Vec t;
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
-    HSD_JObjGetTranslation(kart->ResolveJointByName(buf), &t);
-    HSD_JObjSetTranslate(tireJoints[0], &t);
+    PlaceTire(tireJoints[0], buf);
     sprintf(buf, "%s_cart_tire_fr_joint", drivers[character]);
-    HSD_JObjGetTranslation(kart->ResolveJointByName(buf), &t);
-    HSD_JObjSetTranslate(tireJoints[1], &t);
+    PlaceTire(tireJoints[1], buf);
     sprintf(buf, "%s_cart_tire_rl_joint", drivers[character]);
-    HSD_JObjGetTranslation(kart->ResolveJointByName(buf), &t);
-    HSD_JObjSetTranslate(tireJoints[2], &t);
+    PlaceTire(tireJoints[2], buf);
     sprintf(buf, "%s_cart_tire_rr_joint", drivers[character]);
-    HSD_JObjGetTranslation(kart->ResolveJointByName(buf), &t);
-    HSD_JObjSetTranslate(tireJoints[3], &t);
+    PlaceTire(tireJoints[3], buf);
     HideTire("cart_big_tire_fl_joint");
     HideTire("cart_big_tire_fr_joint");
     HideTire("cart_big_tire_rl_joint");
