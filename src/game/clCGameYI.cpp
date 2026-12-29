@@ -538,9 +538,7 @@ void clCGameYI::Draw() {
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();
-            ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
-            DrawManager_FlushFrame();
+            Scene_DrawItemsAndFlush();
             Challenge_DrawOverCourse(env);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);

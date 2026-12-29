@@ -270,9 +270,7 @@ clFlowCup::clFlowCup() {
         pageCaption = new Sprite(SPR_ANI_TITLE_FONT_START, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
     }
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     FlowTimer_Set(-1.0f);
     SetupBgSprites(1);

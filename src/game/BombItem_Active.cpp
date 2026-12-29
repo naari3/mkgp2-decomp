@@ -178,8 +178,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
-            self->ReportHitKeepTarget(&w->driver, &w->target);
-            self->React(ITEM_REACT_TETHER);
+            self->TetherToKart(w);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

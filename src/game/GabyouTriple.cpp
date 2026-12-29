@@ -237,8 +237,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
-        self->step++;
-        self->subStep = 0;
+        self->NextStep();
         /* fall through */
     case ITEM_STEP_RUN:
         switch (self->subStep) {

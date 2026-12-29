@@ -16114,6 +16114,9 @@ runs written out more than once. What decided whether a helper fits:
   with the two statements after it does.
 - `this->state = x; step = 0;` in the draw effects is `GoTo(x)`; every place
   with this order fits.
+- Before writing a new helper, `python3 -I tools/helpers/inline_calls.py
+  <file regex>` tries the bodies of the inline functions that exist already
+  and prints where the call matches (`--apply` writes those).
 - A call that takes a Vec by value never moves into a helper in the item
   ticks: its copy lands elsewhere in the frame. That rules out wrappers for
   `Item_ComputeYawRelativeApproach` (33 files tried) and for the height above

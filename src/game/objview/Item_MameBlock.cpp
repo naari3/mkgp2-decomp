@@ -193,9 +193,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         self->SetState(ITEM_STATE_DONE);
         return;
     }
-    if (state->timers[0] == 0) {
-        self->HitOffAndReact(ITEM_REACT_TIMEOUT);
-    }
+    self->TimeOut(state->timers[0]);
 }
 
 /* The block's step after ITEM_STEP_RUN, and the sub steps of that one (0 is

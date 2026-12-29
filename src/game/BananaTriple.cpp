@@ -483,21 +483,18 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
     case ITEM_STEP_SETUP:
         if (state->rebound) {
             item->PrepareHitRebound(&state->offset, &state->delta, &state->timers[0]);
-            item->step = ITEM_STEP_RUN;
-            item->subStep = 0;
+            item->SetStep(ITEM_STEP_RUN);
         } else {
             Vec3_Copy(&state->delta, &item->velocity);
             item->Stop();
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &root);
-            item->step = ITEM_REBOUND_FADE;
-            item->subStep = 0;
+            item->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(item, &state->offset, state->delta);
         if (state->timers[0] == 0) {
-            item->step = ITEM_REBOUND_FADE;
-            item->subStep = 0;
+            item->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_FADE:

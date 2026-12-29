@@ -668,8 +668,7 @@ int clFlowCourse::Update() {
             HidePulse(this->pulse);
         }
         if (timer >= 30) {
-            SetRumbleOutput(0, 0);
-            SetRumbleOutput(1, 0);
+            StopRumble();
             return nextFlow;
         }
         break;

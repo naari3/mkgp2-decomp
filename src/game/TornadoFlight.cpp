@@ -324,8 +324,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step = (unsigned char)self->step + 1;
-        self->subStep = 0;
+        self->NextStep();
         /* fall through */
     case ITEM_STEP_RUN:
         switch (self->subStep) {
@@ -384,8 +383,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             return;
         }
         if (self->CheckWallCollision() != 0) {
-            self->HitOff();
-            self->Stop();
+            self->HitOffAndStop();
             self->React(ITEM_REACT_WALL);
             return;
         }
@@ -403,14 +401,11 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
                 }
             }
         } else {
-            self->HitOff();
-            self->Stop();
+            self->HitOffAndStop();
             self->React(ITEM_REACT_FELL);
             return;
         }
-        if (work->timers[0] == 0) {
-            self->HitOffAndReact(ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(work->timers[0]);
         break;
     }
 }
