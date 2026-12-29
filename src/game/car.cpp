@@ -3,6 +3,7 @@
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/DegToRad.h"
+#include "game/Kmh.h"
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/car.h"
@@ -649,8 +650,8 @@ inline float clCarObject::GetEngineVolume() {
         } else if (mv->speedCurve.capped == 1) {
             float best = movement->speedCurve.TopSpeed();
             if (mv->speedCurve.clamp == 1) {
-                if (best >= 55.555557f) {
-                    best = 55.555557f;
+                if (best >= KMH(200.0f)) {
+                    best = KMH(200.0f);
                 }
             }
             vol = Saturate<float>(drift * (movement->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
