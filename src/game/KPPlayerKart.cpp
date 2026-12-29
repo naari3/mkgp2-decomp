@@ -16,9 +16,7 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/KartAnimId.h"
 #include "game/types/operator_new.h"
-extern "C" {
-/* The model classes are C++; declare them before the C parts use them. */
-} /* extern "C" */
+
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
  * Steers the driver toward the target lean, blends the driver /

@@ -47,10 +47,6 @@ static inline int ItemAlias_FindSource(int id, signed char *found)
     return id;
 }
 
-extern "C" {
-/* Item pool rendering, frame updates and explicit resource cleanup. */
-} /* extern "C" */
-
 /* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
  * clNormal3D allocation cleanup is emitted by the C++ new expression.
  */

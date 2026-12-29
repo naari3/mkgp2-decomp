@@ -148,9 +148,6 @@ struct InputManager;
 }
 
 /* -inline deferred: the definitions below come in reverse address order. */
-extern "C" {
-}
-
 /* 0x801C4EA8 */
 clFlowChara::clFlowChara() {
     int j;

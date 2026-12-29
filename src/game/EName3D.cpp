@@ -27,10 +27,6 @@
 #include "game/clGame.h"
 #include "game/TextRenderer_Draw.h"
 
-extern "C" {
-/* MSL <wchar.h>, which game units do not see. */
-}
-
 static const char *kNamesJ[13] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ", "クッパ", "キノピオ", "ドンキー",
     "ヨッシー", "パックマン", "ミズパック", "アカベイ", "ワルイージ", "まめっち",

@@ -213,10 +213,6 @@ struct BLGoalLine {
 };
 
 extern "C" {
-/* --- Lakitu archive (tail of the scene's .rodata) --- */
-} /* extern "C" */
-
-extern "C" {
 extern const char *g_biribiriObjFiles[];
 }
 

@@ -25,11 +25,6 @@
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
-extern "C" {
-/* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
- * every other unit declares the function. */
-}
-
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
  * time instead of four; the other functions come out the same. Any value
@@ -92,10 +87,6 @@ extern SuspParam g_suspParams[2];
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
  * The exception tables are shared across this span. */
-
-extern "C" {
-/* g_suspParams, 0.0f/96D4 and 10.0f are declared above. */
-}
 
 unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, unsigned int *terrain);
 
