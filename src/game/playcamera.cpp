@@ -358,10 +358,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 Float_StepDown(&courseCamWeight, 0.05f, 0.0f);
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             } else if (100.0f < (float)rem) {
-                courseCamWeight += 0.05f;
-                if (1.0f < courseCamWeight) {
-                    courseCamWeight = 1.0f;
-                }
+                Float_StepUp(&courseCamWeight, 0.05f, 1.0f);
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
         } else if (firstPersonView == 0) {

@@ -1500,17 +1500,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
     }
     Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
     if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
-        if (*height < targetHeight) {
-            *height += heightStep;
-            if (targetHeight < *height) {
-                *height = targetHeight;
-            }
-        } else {
-            *height -= heightStep;
-            if (*height < targetHeight) {
-                *height = targetHeight;
-            }
-        }
+        Float_StepTo(height, targetHeight, heightStep);
         nextPosition.y = groundY + *height;
         Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &item->position);
         float speed = Vec3_Magnitude(&item->velocity);
@@ -1577,17 +1567,7 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
         }
         Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
         if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
-            if (*height < targetHeight) {
-                *height += heightStep;
-                if (targetHeight < *height) {
-                    *height = targetHeight;
-                }
-            } else {
-                *height -= heightStep;
-                if (*height < targetHeight) {
-                    *height = targetHeight;
-                }
-            }
+            Float_StepTo(height, targetHeight, heightStep);
             nextPosition.y = groundY + *height;
             Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &position);
             float pitch = Vec3_ToPitch(&nextPosition);

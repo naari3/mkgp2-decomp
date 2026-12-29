@@ -3693,10 +3693,7 @@ void clCSPartsRogo2::Update() {
     timer++;
     switch (state) {
     case ROGO_FADE_IN:
-        alpha += 1.0f / 60.0f;
-        if (1.0f < alpha) {
-            alpha = 1.0f;
-        }
+        Float_StepUp(&alpha, 1.0f / 60.0f, 1.0f);
         break;
     case ROGO_HOLD:
         break;

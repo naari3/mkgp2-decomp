@@ -28,6 +28,7 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
+#include "game/FloatStep.h"
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
    presentation. One original TU, 0x802379F8..0x8023B1A8: the clFlowItem
@@ -655,8 +656,7 @@ void ItemGridState::Update() {
             else groups[6]->sprite->rot = MTXDegToRad(sGridCursorFlipDeg);
         }
         if (selected == 0) {
-            alpha -= 0.1f;
-            if (alpha < 0.0f) alpha = 0.0f;
+            Float_StepDown(&alpha, 0.1f, 0.0f);
         } else {
             alpha += 0.1f;
             if (alpha > 1.0f) alpha = 1.0f;

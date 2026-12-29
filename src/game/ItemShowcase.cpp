@@ -131,14 +131,8 @@ bool ItemShowcase::Update() {
         Float_StepDown(&glow, 0.05f, 0.0f);
         Float_StepDown(&alpha, 0.05f, 0.0f);
     } else {
-        glow += 0.05f;
-        if (1.0f < glow) {
-            glow = 1.0f;
-        }
-        alpha += 0.05f;
-        if (1.0f < alpha) {
-            alpha = 1.0f;
-        }
+        Float_StepUp(&glow, 0.05f, 1.0f);
+        Float_StepUp(&alpha, 0.05f, 1.0f);
     }
     if (loaded) {
         Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, RES_CP_DEMO_PRIZE);
