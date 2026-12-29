@@ -898,6 +898,9 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
+/* The black shell: held in the hand it fades in over 60 frames, dropping
+ * it sinks 0.2 a frame, rolling it runs UpdateRolling, and after a hit or
+ * when knocked out of the hand it fades over 30 frames and is gone. */
 inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
     if (state == BlackShell::SHELL_NONE) {
         return;
@@ -941,6 +944,11 @@ inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
     effect->Update();
 }
 
+/* The fire breath: while live, one of the 64 flames starts each frame at
+ * the mouth joint, aimed by `angle`, at a random size, growth and alpha
+ * (half alpha during the cooldown, which starts once the breath's
+ * direction holds still). Every flame drifts along its velocity, rising
+ * a little more each frame, grows, and dies after 64 frames. */
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     float(*mtx)[4];
     float m[3][4];
@@ -1011,6 +1019,12 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     }
 }
 
+/* Bowser's animation and attacks. Idle, he waits a random time once the
+ * race is on, then breathes fire: the normal attack (half the time), a
+ * quicker one or a slower one. Hit on either side, he recoils for 69 frames
+ * and answers with the revenge attack, whose animation runs back and
+ * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
+ * to 150 of an attack. KOOPA_STOPPED freezes him. */
 inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     float r;
     float t;
@@ -1119,6 +1133,10 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     fireball->Update();
 }
 
+/* The defeat demo after a win, 270 frames: Bowser's defeat sound at 180
+ * (not when the player is Bowser), the scene, body, hand and effect
+ * animations at the frame, the lava scrolling and the sky turning as in
+ * the race, and the flash from frame 192 to 230. */
 inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     float s;
 
