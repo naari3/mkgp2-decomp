@@ -60,7 +60,6 @@ struct SpriteSlot {
     void TickAnim();
     void AdvanceFrame();
     void InitBillboard(unsigned char modelIndex);
-    void StartFirstAnim();
     void Init(unsigned char modelIndex);
 
     void BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale);
