@@ -51,4 +51,12 @@ static inline void Challenge_DrawHudAndFade(HudManager *&hud)
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
 
+/* The kart rolls on without the player, at `scale` of its speed. */
+static inline void Challenge_CoastKart(clCarObject *&car, float scale)
+{
+    car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+    car->SetSpeedScale(scale);
+    car->FrameUpdate(0);
+}
+
 #endif /* GAME_CHALLENGEFRAME_H */

@@ -506,9 +506,7 @@ int clCGameYI::Update() {
         input = GetInputManager()->GetPlayer(0);
         Challenge_DriveKart(this, input, car, scene);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.2f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.2f);
         if (endDelay > 0) car->UpdateCamera(scene, 0);
         else goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }

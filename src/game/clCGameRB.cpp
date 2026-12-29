@@ -1178,9 +1178,7 @@ int clCGameRB::Update() {
         if (g_raceEnded != 1) {
             Challenge_DriveKart(this, input, car, scene);
         } else {
-            car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-            car->SetSpeedScale(0.5f);
-            car->FrameUpdate(0);
+            Challenge_CoastKart(car, 0.5f);
             goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
         }
     }

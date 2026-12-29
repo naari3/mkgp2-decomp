@@ -495,14 +495,10 @@ int clCGameMR::Update() {
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else if (state < 0) {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.5f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.5f);
         car->UpdateCamera(scene, 0);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.5f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.5f);
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();

@@ -350,9 +350,7 @@ int clCGameDK::Update() {
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.2f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.2f);
         if (endDelay > 0) {
             car->UpdateCamera(scene, 0);
         } else {
