@@ -48,7 +48,7 @@ PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, f
     }
 }
 
-/* 0x8003D158: detaches all eight karts first. */
+/* Detaches all eight karts first. */
 PathManager::~PathManager()
 {
     DetachAll();

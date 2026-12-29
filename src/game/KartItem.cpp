@@ -438,8 +438,8 @@ inline void KartDriver::DetachModel()
     }
 }
 
-/* 0x80045950: releases the kart's scene objects, effect slots and helpers
- * (deleted through their virtual destructors) and unbinds the race slot. */
+/* Releases the kart's scene objects, effect slots and helpers (deleted
+ * through their virtual destructors) and unbinds the race slot. */
 KartDriver::~KartDriver()
 {
     DetachModel();
