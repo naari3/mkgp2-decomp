@@ -505,7 +505,7 @@ extern "C" int IsUraCourseFromSubMode() {
 }
 
 /* The mini-game of the current challenge cup (short course, variant 0). */
-struct clJobRunner *MiniGame_CreateByCupId() {
+clJobRunner *MiniGame_CreateByCupId() {
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
 
@@ -613,7 +613,7 @@ static void CheckCard(int round, int cc, int cup) {
     }
 }
 int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
-    struct clRankLog *hook = teSingleton<clRankLog>::GetInstance();
+    clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
     int afterFinal = g_roundIndex > 3 ? 1 : 0;
     if (goal) {

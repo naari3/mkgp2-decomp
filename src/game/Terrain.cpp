@@ -292,7 +292,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
 extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, Vec *outNormal)
 {
     ScopedTimer timer(METRIC_GRCHK);
-    struct clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
+    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
 
     if (mesh != 0) {
         Vec a = *from;

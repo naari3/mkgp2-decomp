@@ -82,7 +82,7 @@ struct clCSSceneCourceAdj : clSceneInterface {
         g_adjModelZ = g_adjModelX = 0.0f;
     }
 };
-extern "C" struct clSceneInterface *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
+extern "C" clSceneInterface *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
 void clCSSceneCourceAdj::Destroy() {
     delete this;
 }
@@ -109,7 +109,7 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         eye.y = scale;
         eye.z = 0.0f;
         g_adjEyePos = eye;
-        struct HSD_CObj *camera = g_adjViewerScene->cobj;
+        HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) {
             Vec interest;
             interest.x = 0.0f;
@@ -234,7 +234,7 @@ void clCSSceneCourceAdj::Update() {
                                     2.0f * g_adjCourseModels[g_adjCourse].iconScale,
                                     0.017453292f * -g_adjCourseModels[g_adjCourse].iconAngle, 0.4f,
                                     g_adjCourseModels[g_adjCourse].icon, 0);
-        struct HSD_CObj *camera = g_adjViewerScene->cobj;
+        HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) {
             HSD_CObjSetEyePosition(camera, &g_adjEyePos);
         }

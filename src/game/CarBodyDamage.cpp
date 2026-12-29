@@ -60,7 +60,7 @@ public:
     FxMatrix start; /* the grab pose; Work lifts its translation */
     FxMatrix mtx;
     int timer;
-    const struct ItemObject *item; /* the item that grabbed the kart */
+    const ItemObject *item; /* the item that grabbed the kart */
 };
 
 /* Damp (slip). */

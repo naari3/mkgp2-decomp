@@ -544,7 +544,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" struct clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
+extern "C" clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
     return new clCSScenePlayDemo(demo, record);
 }
 

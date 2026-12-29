@@ -26,7 +26,7 @@ extern unsigned char g_flowTitleActive;
 
 /* Returns the attract-mode clAttract (clAttract.cpp), a clJobRunner. */
 struct clJobRunner;
-struct clJobRunner *clAttract_Create(void);
+clJobRunner *clAttract_Create(void);
 }
 
 clFlowTitle::clFlowTitle() {

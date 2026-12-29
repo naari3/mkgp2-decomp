@@ -22,7 +22,7 @@
 
 /* NamCam_LoadImage, 0x80048BEC: decode a NamCam still as RGBA8 (type 3,
  * alpha 0xFF) into the buffer `imageId` names. */
-int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
+int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
@@ -35,7 +35,7 @@ NamCam *g_namCam;
 int g_namCamUnreadImage; /* cleared on the first poll, never read */
 char g_namCamInitialized;
 
-extern "C" long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, struct THPDecDesc *desc); /* THPDec.c's file info (struct _THPFileInfo) is defined only there; thp/THPDec.h leaves this out */
+extern "C" long THPVideoDecode(THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, THPDecDesc *desc); /* THPDec.c's file info (struct _THPFileInfo) is defined only there; thp/THPDec.h leaves this out */
 
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
  * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
@@ -64,7 +64,7 @@ extern void AcError_LogIfError(int sock, int result);
  * (or the countdown runs out), then free the receiver. Returns 1 when it
  * is gone. */
 
-int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
+int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
@@ -398,12 +398,12 @@ int NamCam_GetImageBlocking(char *buffer, int size) {
     return n;
 }
 
-int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst,
+int Asset_LoadAndDecompressByType(unsigned char *data, THPDecDesc *desc, unsigned char *dst,
                                   unsigned char *tileU, unsigned char *tileV, signed char type,
                                   unsigned long width, unsigned long height, unsigned char alpha) {
     THPDecHandle handle;
     unsigned char status;
-    struct THPFileInfo *decodeWork; /* THPDecGetWorkSize bytes */
+    THPFileInfo *decodeWork; /* THPDecGetWorkSize bytes */
 
     if ((signed char)g_namCam->sock.ready == 0) {
         return 0;
@@ -420,7 +420,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
         DebugPrintf("ファイル情報の取得に失敗しました。 \n");
         return 0;
     }
-    decodeWork = (struct THPFileInfo *)OSAllocFromHeap(__OSCurrHeap, THPDecGetWorkSize(desc));
+    decodeWork = (THPFileInfo *)OSAllocFromHeap(__OSCurrHeap, THPDecGetWorkSize(desc));
     if (decodeWork == 0) {
         DebugPrintf("作業メモリの取得に失敗しました。 \n");
         return 0;
@@ -453,7 +453,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
 }
 
 int NamCam_LoadImage(void *imageData, void *dst, void *info) {
-    return Asset_LoadAndDecompressByType((unsigned char *)imageData, (struct THPDecDesc *)info,
+    return Asset_LoadAndDecompressByType((unsigned char *)imageData, (THPDecDesc *)info,
                                          (unsigned char *)dst, 0, 0, 3, 0, 0, 0xFF);
 }
 

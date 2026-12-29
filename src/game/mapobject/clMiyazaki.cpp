@@ -820,7 +820,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerDir.z = -1.0f;
         g_miyazakiViewerRoll = 0.0f;
     }
-    struct HSD_CObj *cobj = g_miyazakiViewerCamera->cobj;
+    HSD_CObj *cobj = g_miyazakiViewerCamera->cobj;
     if (cobj != 0) {
         Vec at;
         at.x = 200.0f * g_miyazakiViewerDir.x + g_miyazakiViewerEye.x;
@@ -979,7 +979,7 @@ void MapDebug_UpdateEdit() {
             MapDebugEditOrPrint(input, left);
         }
     }
-    struct HSD_CObj *camera = g_miyazakiViewerCamera->cobj;
+    HSD_CObj *camera = g_miyazakiViewerCamera->cobj;
     if (camera) {
         Vec interest;
         interest.x = 200.0f * g_miyazakiViewerDir.x + g_miyazakiViewerEye.x;

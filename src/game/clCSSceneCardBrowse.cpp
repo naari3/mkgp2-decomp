@@ -28,7 +28,7 @@
 #include "game/InputButtons.h"
 #include "game/types/teSingleton.h"
 
-extern "C" struct clSceneInterface *clCSSceneCardBrowse_Create(void) {
+extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
 }
 

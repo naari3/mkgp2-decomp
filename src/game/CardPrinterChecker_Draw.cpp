@@ -69,7 +69,7 @@ extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, uns
 
 extern "C" int Sci2Card_ClassifyStatusToCode(void)
 {
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
 
     if (card->IsReplyOk() == 1) {
         return PRINTERSTAT_OK;

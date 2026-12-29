@@ -169,23 +169,23 @@ struct ItemEffectLane {
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     unsigned char HasItem() const { return itemId >= 0; }
-    inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
-    inline void Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
-                      struct clEffectSpeed *speedEffect, const struct ItemEffectDesc *desc, int itemId,
+    inline void Clear(clCarObject *owner, clEffectSteering *steering, clEffectSpeed *speed);
+    inline void Start(clCarObject *owner, unsigned char kind, clEffectSteering *steering,
+                      clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId,
                       ItemObject *itemObj, int duration, float intensity);
     inline int Tick(); /* returns an ItemLaneState */
-    inline void ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
-                             struct clEffectSpeed *speed, unsigned char kind, int isPrimary);
-    inline void Resume(clCarObject *owner, struct clEffectSteering *steering,
-                       struct clEffectSpeed *speed, unsigned char kind);
+    inline void ApplyEffects(clCarObject *owner, clEffectSteering *steering,
+                             clEffectSpeed *speed, unsigned char kind, int isPrimary);
+    inline void Resume(clCarObject *owner, clEffectSteering *steering,
+                       clEffectSpeed *speed, unsigned char kind);
 };
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
  * steering and speed effects they drive. */
 struct ItemEffectTable {
     clCarObject *owner;                /* 0x0 */
-    struct clEffectSteering *steering;   /* 0x4 */
-    struct clEffectSpeed *speed;      /* 0x8 */
+    clEffectSteering *steering;   /* 0x4 */
+    clEffectSpeed *speed;      /* 0x8 */
     unsigned char laneKindC;           /* 0xc: the kart is a human player's */
     float intensity10;                 /* 0x10 */
     int hitGuardFrames;                /* 0x14: counts down; no item hits the kart while it is above 0 */
@@ -196,7 +196,7 @@ struct ItemEffectTable {
     ItemEffectLane lanes[2];           /* 0x28 */
     int Apply(int itemId, ItemObject *itemObj, int duration);
     int SelectAndDispatch(int itemId, ItemObject *itemObj, int duration);
-    int OnHit(const struct ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration);
+    int OnHit(const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration);
     void TickLanes();
     void TickStatus();
     int ApplyTableEffect(int itemId, ItemObject *itemObj, int duration);
@@ -232,7 +232,7 @@ struct ItemEffectDesc;
 
 /* per-desc apply hook at +0x50, invoked by ItemEffectLane::Start
  * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
-typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
+typedef void (*ItemEffectApplyFn)(const ItemEffectDesc *desc, clCarObject *owner,
                                   void *steering, void *speedEffect, ItemObject *itemObj,
                                   unsigned char kind, int isPrimary);
 
@@ -544,8 +544,8 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
 }
 
 /* Taking a running item effect off the kart. */
-inline void ItemEffectLane::Clear(clCarObject *owner, struct clEffectSteering *steering,
-                                  struct clEffectSpeed *speed) {
+inline void ItemEffectLane::Clear(clCarObject *owner, clEffectSteering *steering,
+                                  clEffectSpeed *speed) {
     const int id = itemId;
     if (id >= 0) {
         owner->visual->ClearItemVisual(id);

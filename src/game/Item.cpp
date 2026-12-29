@@ -70,7 +70,7 @@ int g_registeredKannsyakuDamaCount;
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
 
-static float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
+static float ItemHoming_GetTargetYaw(const Vec *origin, KartDriver *driver)
 {
     Vec targetPosition;
     Mtx44_GetTranslation_RowMajor(&targetPosition,
@@ -84,7 +84,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
 {
     KartDriver *bestDriver;
     int index;
-    struct KartDriver *driver;
+    KartDriver *driver;
     float bestAngle;
     float angle;
     Vec candidatePosition;
@@ -207,7 +207,7 @@ static int ItemCollision_IsContactActive(ItemObject *self)
  * (slot 0 to 3) threw it. */
 inline void ItemObject::LogHit(int ownerSlot) {
     ItemWorkCommon *w = &common;
-    struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
+    clRankLog *log = teSingleton<clRankLog>::GetInstance();
 
     if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
         int t = w->driver->slot;
@@ -324,7 +324,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
             owner->Cheer(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
-        struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
+        clRankLog *log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
             logSlot = item->common.driver->slot;
             log->OnItemHitKart(logSlot, ItemClass_GetCategory(item->kind));
@@ -673,7 +673,7 @@ float KartDriver::GetBoostFxSizeFactor() const
 }
 
 /* ==== KartDriver_TransformWorldToLocalY0 (0x800dc6d0) ==== */
-void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart)
+void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
 {
     float m[4][4];
     float inv[4][4];
@@ -714,17 +714,17 @@ unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 }
 
 /* ==== FindNearestDriverWithinConeAndRadius (0x800dc4c8) ==== */
-struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, int byDistance,
+KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
-    struct KartDriver *best = 0;
+    KartDriver *best = 0;
     float bestAngle;
     float bestDist;
     Vec p;
     for (int i = 0; i < 0x80; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
-            struct KartDriver *driver = slot->ownerKart;
+            KartDriver *driver = slot->ownerKart;
             if (exclude != 0 && exclude == driver) {
                 continue;
             }
@@ -981,7 +981,7 @@ float step)
 }
 
 /* ==== Item_ComputeYawRelativeApproach (0x800db784) ==== */
-void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart,
+void Item_ComputeYawRelativeApproach(Vec *out, KartDriver *kart,
 Vec position, Vec direction)
 {
     Vec approach;
@@ -1384,7 +1384,7 @@ float yaw, float length, float bend)
     Vec2_RotateY(velocity, velocity, heightA);
 }
 
-inline void ItemObject::ClampLaunchPosition(struct KartDriver *kart, Vec position,
+inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
 float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
@@ -1421,7 +1421,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
                 distance, bend);
         }
         {
-            struct KartDriver *kart = self->common.driver;
+            KartDriver *kart = self->common.driver;
             self->ClampLaunchPosition(kart, self->position, matrix, inverse);
         }
     }
@@ -1559,7 +1559,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
     if (item == 0) {
         return 0;
     }
-    struct WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
+    WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
     if (manager->FindWarpZone(item->position.x, item->position.y,
         item->position.z) != -1) {
         return 0;
@@ -1598,7 +1598,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY)
 {
     float groundY;
-    struct WarpDashMgr *manager;
+    WarpDashMgr *manager;
     float minimumY;
     if (item != 0) {
         manager = WarpDashMgr_GetInstance(0);
@@ -1641,7 +1641,7 @@ float gravity)
 {
     Vec nextPosition;
     float groundY;
-    struct WarpDashMgr *manager;
+    WarpDashMgr *manager;
     float pitch;
     float speed;
     float inverseLength;

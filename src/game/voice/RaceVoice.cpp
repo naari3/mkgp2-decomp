@@ -934,7 +934,7 @@ typedef struct RaceEntry {
     int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie or dropped, 3 a swung
                     * item (hammers, the pan, the stick, the punch ...), 5 anything else */
     int state; /* 0x0C: enum RaceVoiceEvent, the kart's last item event */
-    struct KartDriver *driver; /* 0x10 */
+    KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
     int homingTarget; /* 0x28: race slot of the kart this entry's homing item locked on to */
     unsigned char pad2C[0x4];
@@ -948,14 +948,14 @@ typedef struct RaceEntry {
     int32_t id; /* 0x38: the RaceSlotType the kart was made for (0-3 the race karts, 6 a CPU
                  * kart); MWCC converts its long to int in voice lookups. */
     int character; /* 0x3C */
-    struct clCarObject *car; /* 0x40 */
+    clCarObject *car; /* 0x40 */
     KartDriver *kart; /* 0x44 */
     float lastX, lastZ; /* 0x48 */
     int distance; /* 0x50 */
     unsigned char overtaken; /* 0x54 */
     unsigned char pad55[0x3];
     long long lastTime; /* 0x58 */
-    struct KartDriver *rival; /* 0x60 */
+    KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
     unsigned char pad65[0x3];
 } RaceEntry;
@@ -1133,7 +1133,7 @@ float g_voiceSoundOptionLevel;
 OSTime g_coinStreakLastTime;
 OSTime g_voiceOpeningTime;
 OSTime g_goalFanfareStartTime;
-struct PathManager *g_raceRankingPathObject;
+PathManager *g_raceRankingPathObject;
 signed char g_goalFanfarePhase;
 int g_goalFanfarePlayerIndex;
 int g_goalTriggerPlayerIndex;
@@ -1823,7 +1823,7 @@ int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriv
     return 1;
 }
 
-int VoiceSystem_BindKartCarObject(int kart, struct clCarObject *carObject) {
+int VoiceSystem_BindKartCarObject(int kart, clCarObject *carObject) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -4634,7 +4634,7 @@ void RaceVoice_TickReactionCalls(void) {
         }
     }
     if (g_gameMode == GAMEMODE_GP) {
-        struct clCarObject *item = g_raceEntryArray[g_voiceTopParticipantEntry].car;
+        clCarObject *item = g_raceEntryArray[g_voiceTopParticipantEntry].car;
         if (item != 0 && CarObject_GetDrift(item, &timer)) {
             if (!g_voiceBoostCallPlayed && timer >= 3.0f &&
                 VoiceQueue_Push(

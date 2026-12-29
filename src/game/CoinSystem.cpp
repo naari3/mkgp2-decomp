@@ -73,7 +73,7 @@ void CoinSystem_UpdateAll();
  * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
  * delete cleanups. Every failure jumps to one shared Shutdown-and-return
  * tail (written out at each exit instead, main.dol no longer matches). */
-extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
+extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
 {
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
@@ -94,7 +94,7 @@ extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
     for (i = 0; !table[i].IsEnd(); i++) g_coinRowCount++;
     if (g_coinRowCount == 0) goto fail;
     {
-        struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
+        clRankLog *log = teSingleton<clRankLog>::GetInstance();
         if (log) log->SetCourseCoinCount(g_coinRowCount);
     }
     g_coinRows = new Coin[g_coinRowCount];

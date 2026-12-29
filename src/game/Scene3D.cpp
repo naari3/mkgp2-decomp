@@ -29,7 +29,7 @@
 #include "sysdolphin/baselib/lobj.h"
 #include <dolphin/mtx.h>
 
-static Mtx *Scene3D_GetView(struct clCamera *self) {
+static Mtx *Scene3D_GetView(clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
@@ -70,7 +70,7 @@ clCamera::~clCamera() {
     }
 }
 
-extern "C" void clCamera_DebugDraw(struct clCamera *) {}
+extern "C" void clCamera_DebugDraw(clCamera *) {}
 
 unsigned char clCamera::Ready() {
     if (archive == 0) {

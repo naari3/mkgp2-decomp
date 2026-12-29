@@ -4320,7 +4320,7 @@ typedef struct RaceKartSlot {
     int charId;                 /* 0x04 */
     int unused08;                 /* 0x08 */
     int unused0C;                 /* 0x0C */
-    struct KartDriver *driver;  /* 0x10: RaceSlot_SetDriverPtr */
+    KartDriver *driver;  /* 0x10: RaceSlot_SetDriverPtr */
     unsigned char items[3];     /* 0x14 */
     unsigned char pad17;
 } RaceKartSlot;
@@ -4342,14 +4342,14 @@ unsigned char g_roundItemChoices[3]; /* 806D1264 */
 int g_longRoundFlag; /* 806D1268 */
 int g_courseVariantIdx; /* 806D126C */
 int g_reverseRoundFlag; /* 806D1270 */
-struct clCamera *g_courseScene3D; /* 806D1274 */
-struct clCarObject *g_playerCarObj; /* 806D1278 */
+clCamera *g_courseScene3D; /* 806D1274 */
+clCarObject *g_playerCarObj; /* 806D1278 */
 int g_timerModeEnabled; /* 806D127C */
 void *g_raceResultLatest; /* 806D1280 */
 int g_countdownPhase; /* 806D1284 */
 unsigned char g_lakituStartAnimDone; /* 806D1288 */
 unsigned char g_raceEnded; /* 806D1289 */
-struct clShadow *g_raceCamera; /* 806D128C */
+clShadow *g_raceCamera; /* 806D128C */
 unsigned char g_autoAccelerate; /* 806D1290 */
 int g_gameMode; /* 806D1294 */
 int g_roundIndex; /* 806D1298 */
@@ -4362,7 +4362,7 @@ unsigned char g_cardUse; /* 806D12AD */
 unsigned char g_pcbSendStateFlag0; /* 806D12AE: the same; only the cold init clears it */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
-struct KartDriver *g_playerRenderObj; /* 806D12B4 */
+KartDriver *g_playerRenderObj; /* 806D12B4 */
 int g_battleRouletteCounter; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
@@ -5942,7 +5942,7 @@ int g_itemTripleTable[49][3] = {
  * slots, the random CPU fill and debug overlay labels. */
 
 extern int g_timerModeEnabled;
-extern struct clCarObject *g_playerCarObj;
+extern clCarObject *g_playerCarObj;
 
 extern const char *g_debugLongRoundLabels[2];
 extern const char *g_debugCupLabels[17];
@@ -6070,7 +6070,7 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
     return 1;
 }
 
-int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
+int RaceSlot_SetDriverPtr(int i, KartDriver *driver)
 {
     if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
@@ -6079,7 +6079,7 @@ int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
     return 1;
 }
 
-struct KartDriver *RaceSlot_GetDriverPtr(int i)
+KartDriver *RaceSlot_GetDriverPtr(int i)
 {
     if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
@@ -6278,7 +6278,7 @@ const char *CourseVariantTableLookup(void)
 
 /* The course's item box placement table, passed to
  * clItemBoxManager_GetOrCreate. */
-struct SpawnRow *GetCourseItemBoxes(void)
+SpawnRow *GetCourseItemBoxes(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6355,22 +6355,22 @@ void SetRaceStartFlag(unsigned char v)
     g_raceStarted = v;
 }
 
-struct clCamera *GetCourseScene3D(void)
+clCamera *GetCourseScene3D(void)
 {
     return g_courseScene3D;
 }
 
-void SetCourseScene3D(struct clCamera *p)
+void SetCourseScene3D(clCamera *p)
 {
     g_courseScene3D = p;
 }
 
-struct clCarObject *GetPlayerCarObject(void)
+clCarObject *GetPlayerCarObject(void)
 {
     return g_playerCarObj;
 }
 
-void SetPlayerCarObject(struct clCarObject *p)
+void SetPlayerCarObject(clCarObject *p)
 {
     g_playerCarObj = p;
 }
@@ -6622,7 +6622,7 @@ float GetCourseFarPlane(void)
 }
 /* The time attack demo camera's eye and target for the current course. */
 /* The time attack demo camera's bookend pair of the current course. */
-struct TaBookend *TaMode_GetDemoCameraBookend(void)
+TaBookend *TaMode_GetDemoCameraBookend(void)
 {
     if (g_cupId < 0) {
         return 0;

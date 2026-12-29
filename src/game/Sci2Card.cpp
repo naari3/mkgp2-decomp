@@ -445,7 +445,7 @@ extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
     return g_sci2CardInstance.p;
 }
 
-extern "C" struct Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
+extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
 {
     if (g_sci2CardInstance.p == 0) {
         g_sci2CardInstance.p = new Sci2Card();

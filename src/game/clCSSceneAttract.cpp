@@ -3786,7 +3786,7 @@ extern const AttractStep g_attractStatusEntries[12] = {
     {16, 0, 0},
 };
 
-extern "C" struct clSceneInterface *clCSSceneAttract_Create(void) {
+extern "C" clSceneInterface *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
 extern "C" void clCSSceneAttract_DebugPrint(void) {

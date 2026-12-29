@@ -635,7 +635,7 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
     float xf[3][4];
     MagnetRingWork *fx;
     int i;
-    struct cLNormal3DWrap_Slot *slot;
+    cLNormal3DWrap_Slot *slot;
     float scale;
 
     DrawEffect *actor = self->ring.slotB;
@@ -1372,7 +1372,7 @@ void PompInkDrip_Render(void *arg) {
     float m[4][4];
     float m34[3][4];
     Vec pos;
-    struct cLNormal3DWrap_Slot *wrap;
+    cLNormal3DWrap_Slot *wrap;
     float scaleX;
     float scaleY;
     float sx;

@@ -681,7 +681,7 @@ struct HSD_DObj;
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 
 struct HSD_PObj;
-unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 
 /* The sine and cosine of an angle in degrees, from the 4096-entry table
  * (0x80186998). */
@@ -803,7 +803,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
 }
 
 /* Return the first quad, accepting quads and four vertices of a strip. */
-unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1,
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1,
                                  Vec *corner2, Vec *corner3) {
     Vec v[4];
     unsigned int collected;
@@ -871,7 +871,7 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *cor
 }
 
 /* Extract world-space faces, reversing winding and alternating strip parity. */
-int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource *faces, int capacity) {
+int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces, int capacity) {
     unsigned int size;
     Vec v[4];
     SpecialFaceSource *face;
@@ -977,7 +977,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
 /* Reads the polygon object's quads, and its triangle strips four vertices at
  * a time as quads, into out in world space by jobj's matrix, up to capacity.
  * Returns how many it read. */
-int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *out, int capacity) {
+int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int capacity) {
     Vec pos[4];
     unsigned char *end;
     DListQuadInfo *quad;
@@ -1063,7 +1063,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
 
 /* The same for exactly six quads (a triangle strip gives one quad per two
  * triangles). Returns 1 once it has six, 0 when the object has fewer. */
-unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuad *out) {
+unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuad *out) {
     Vec pos[4];
     int n;
     unsigned int size;
@@ -1329,7 +1329,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
 
 /* How many quads and triangles the polygon object draws (lines, points and
  * fans not counted). */
-unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
+unsigned int DList_CountFaces(HSD_PObj *pobj) {
     unsigned int count;
     unsigned int size;
     unsigned int n;
@@ -1376,7 +1376,7 @@ unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
 }
 
 /* How many vertices the polygon object's display list sends. */
-int DList_CountVertices(struct HSD_PObj *pobj) {
+int DList_CountVertices(HSD_PObj *pobj) {
     unsigned int size;
     unsigned int n;
 
@@ -1405,7 +1405,7 @@ int DList_CountVertices(struct HSD_PObj *pobj) {
 
 /* Reads each vertex's index of attribute attr into indices, in display list
  * order. Returns 0 when the layout has no attr or count is too small. */
-unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
+unsigned char DList_GetIndices(HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned int size;
     unsigned int n;
@@ -1449,7 +1449,7 @@ unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *
 
 /* Writes indices back as each vertex's index of attribute attr, in display
  * list order. Returns 0 when the layout has no attr or count is too small. */
-int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
+int DList_SetIndices(HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned int size;
     unsigned int n;
@@ -1493,7 +1493,7 @@ int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, i
 
 /* Numbers the vertices' indices of attribute attr 0, 1, 2 ... in display list
  * order, so that each vertex has its own entry. */
-unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr) {
+unsigned char DList_SetSequentialIndices(HSD_PObj *pobj, int attr) {
     int idx;
     unsigned int size;
     unsigned int n;
@@ -1782,7 +1782,7 @@ static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
 
 void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
-    struct HSD_CObj *cobj;
+    HSD_CObj *cobj;
 
     if (p0 == 0) {
         return;
@@ -1804,7 +1804,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
 
 void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                     unsigned char zalways) {
-    struct HSD_CObj *cobj;
+    HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0) {
         return;
@@ -1827,7 +1827,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
 
 void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g, unsigned char b,
                     unsigned char a, unsigned char zalways) {
-    struct HSD_CObj *cobj;
+    HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
         return;
@@ -1850,7 +1850,7 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
 }
 
-void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b,
+void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, unsigned char b,
                           unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];
     float fov;

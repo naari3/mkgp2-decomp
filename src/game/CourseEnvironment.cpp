@@ -469,7 +469,7 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect
 struct WarpDashMgr;
 #include "game/WarpDashMgr.h"
 #include "game/ShadowAreaMgr.h"
-extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
+extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 
@@ -489,7 +489,7 @@ class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
 /* Defined below. */
-extern "C" void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi, float lo);
+extern "C" void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo);
 
 CourseEnvironment::CourseEnvironment() {
     ZeroInit();
@@ -1142,7 +1142,7 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
  * itself four levels deep; the accessor has to return the matrix as a
  * `float (*)[4]` (as jobj.h does) and hold no cast, or the register numbers
  * of the outermost level change. */
-void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi,
+void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, clNormal3D *obj, float hi,
                                 float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);

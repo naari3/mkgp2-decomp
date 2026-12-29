@@ -857,7 +857,7 @@ void KartVisual::SubmitRender() {
 
 /* 0x80056F1C size:0x24 */
 void KartVisual_RenderCallback(void *e) {
-    ((struct clNormal3D *)e)->RenderJObjTree(7);
+    ((clNormal3D *)e)->RenderJObjTree(7);
 }
 
 /* KartVisual::KartVisual @ 0x80056EC0 (size 0x5C). The three Vec3c members have

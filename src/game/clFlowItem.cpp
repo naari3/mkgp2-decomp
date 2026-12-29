@@ -511,7 +511,7 @@ void RefillChoice::Update() {
         groups[0]->sprite->alpha = 0.0f;
         for (int k = 0; k < 4; k++) text[k]->color = 0xffffff00;
     }
-    struct SpriteAnimHandle **group;
+    SpriteAnimHandle **group;
     const float *xs;
     const float *ys;
     group = groups;

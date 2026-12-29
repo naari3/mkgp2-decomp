@@ -355,7 +355,7 @@ float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int re
     return g_backupData.times[cc - 1][cup][longRound][reverse][index];
 }
 
-struct TaEntry *TaRecord_GetEntry_Current(int index) {
+TaEntry *TaRecord_GetEntry_Current(int index) {
     int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
@@ -363,14 +363,14 @@ struct TaEntry *TaRecord_GetEntry_Current(int index) {
     return TaRecord_GetEntry_Indexed(index, cc, cup, longRound, reverse);
 }
 
-struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
+TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
     if (cc == CCCLASS_50) return 0;
     if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0;
     if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0;
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return (struct TaEntry *)&g_backupData.names[cc - 1][cup][longRound][reverse][index];
+    return (TaEntry *)&g_backupData.names[cc - 1][cup][longRound][reverse][index];
 }
 
 /* Captures the calendar time into the record, then publishes it. */

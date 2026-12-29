@@ -69,7 +69,7 @@
 extern "C" {
 struct ItemSelectChildSprite;
 extern unsigned char g_taFirstFrameDone;
-extern struct ItemSelectChildSprite *g_taItemIcon;
+extern ItemSelectChildSprite *g_taItemIcon;
 extern class clCarObject *g_taGhostCar;
 }
 
@@ -212,7 +212,7 @@ clCarObject *g_taGhostCar;
 int g_taGhostHandle;
 unsigned char g_taGhostEnabled;
 unsigned char g_taFirstFrameDone;
-struct PathManager *g_taPathManager;
+PathManager *g_taPathManager;
 int g_taKartSlot;
 int g_taBoostItemsLeft;
 int g_taItemUseCooldown;
@@ -561,7 +561,7 @@ int clGameTimeAttack::Update()
         }
         if (g_taGhostCar) {
             if (IsRaceStarted() == 1) {
-                struct ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
+                ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
                 if (!(g_taGhostCar)->GetDriver()->goalReached)
                     bus->ClearMask(ITEMFX_INVISIBLE);
                 else bus->OrMask(ITEMFX_INVISIBLE);

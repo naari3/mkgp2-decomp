@@ -103,10 +103,10 @@ NokoNoko *g_nokonokoHead;
 int g_nokonokoRandIndex;
 unsigned char g_nokonokoEnable;
 float g_nokonokoHitRadius;
-struct clNormal3D *g_nokonokoModels[4];
+clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
-extern struct clNormal3D *g_nokonokoModels[];
+extern clNormal3D *g_nokonokoModels[];
 struct HSD_JObj;
 } /* extern "C" */
 /* Observed allocation sizes; external constructors own unobserved fields.

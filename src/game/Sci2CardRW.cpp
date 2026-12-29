@@ -1150,7 +1150,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
         memset(row, 0, sizeof(row));
         if (g_cardFaceHighlightLine == line) highlight = 1;
         {
-            struct clRankLog *title = teSingleton<clRankLog>::GetInstance();
+            clRankLog *title = teSingleton<clRankLog>::GetInstance();
             const char *text;
             if (title == 0)
                 text = "";

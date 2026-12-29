@@ -115,14 +115,14 @@ void SpriteSlot::TickAnim() {
 }
 
 void SpriteSlot_Render(void *object) {
-    ((struct clNormal3D *)object)->RenderJObjTree(7);
+    ((clNormal3D *)object)->RenderJObjTree(7);
 }
 
 /* Apply a visible sprite slot's colour and UV offset, then queue its
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 void SpriteSlot::RegisterDraw() {
     Vec pos;
-    struct clNormal3D *object;
+    clNormal3D *object;
 
     if (this->object == 0 || !this->animated || (this->flags & 2)) {
         return;
@@ -268,7 +268,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
     if (holder == 0) {
         return 0;
     }
-    struct clNormal3D *model = holder->object;
+    clNormal3D *model = holder->object;
     if (model == 0) {
         return 0;
     }

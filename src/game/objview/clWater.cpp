@@ -235,7 +235,7 @@ clWater::~clWater() {
  * player's kart is within sBounds on x and z; Draw then skips the water.
  * The loops over the items do nothing. */
 void clWater::Update() {
-    struct KartDriver *kart;
+    KartDriver *kart;
     float(*m)[4];
 
     if (type == CUP_DN) {

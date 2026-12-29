@@ -209,7 +209,7 @@ struct clCSSceneNextRace : clSceneInterface {
     clCSSceneNextRace();
 };
 
-extern "C" struct clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
+extern "C" clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {
     panel = 0;
     active = 0;

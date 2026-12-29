@@ -2115,7 +2115,7 @@ int KartDriver::RecordFinishRank(unsigned char finished) {
     if (rankFixed == 1) {
         return rank;
     }
-    rank = RankSlot_AppendOrUpdate(localPlayer, slot, chara, (struct RankSlotName *)playerName, 0, 0,
+    rank = RankSlot_AppendOrUpdate(localPlayer, slot, chara, (RankSlotName *)playerName, 0, 0,
                                              rankIcon, finished, 0.0f, 0.0f, -1);
     rankFixed = 1;
     return rank;
@@ -2128,7 +2128,7 @@ int KartDriver::RecordRank() {
     if (rankFixed == 1) {
         return rank;
     }
-    rank = RankSlot_AppendOrUpdate(localPlayer, slot, chara, (struct RankSlotName *)playerName, 0, 0,
+    rank = RankSlot_AppendOrUpdate(localPlayer, slot, chara, (RankSlotName *)playerName, 0, 0,
                                              rankIcon, 1, 0.0f, 0.0f, rank);
     rankFixed = 1;
     return rank;

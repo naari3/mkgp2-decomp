@@ -449,7 +449,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" struct clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
+extern "C" clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 

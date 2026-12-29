@@ -83,7 +83,7 @@ typedef struct BiribiriObstacle {
 /* The course's electric (biribiri) obstacles. */
 enum { BIRIBIRI_OBSTACLES = 9 };
 typedef struct BiribiriObstacles {
-    struct clNormal3D *model[7];
+    clNormal3D *model[7];
     BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     unsigned char CheckHit(Vec *pos);
     void DrawObstacles();

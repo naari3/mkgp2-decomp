@@ -44,7 +44,7 @@ struct clLiveTest : clJobRunner {
     float fraction;
 };
 
-extern "C" struct clJobRunner *clLiveTest_Create() { return new clLiveTest; }
+extern "C" clJobRunner *clLiveTest_Create() { return new clLiveTest; }
 
 clLiveTest::~clLiveTest() {
     if (g_displayContext == 0) {

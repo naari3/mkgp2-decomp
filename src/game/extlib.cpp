@@ -37,12 +37,12 @@ extern const int g_lightingSetupFlags;
 extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping); /* tobj.c; no header declares it */
 struct HSD_TECnst;
 /* Defined below. */
-void GXChannel_PushChannelColors(struct HSD_TECnst *clist);
+void GXChannel_PushChannelColors(HSD_TECnst *clist);
 
 /* A TEV constant, as sysdolphin texp.h has it */
 struct HSD_TECnst {
     int type;         /* 0x00 */
-    struct HSD_TECnst *next; /* 0x04 */
+    HSD_TECnst *next; /* 0x04 */
     void *val;        /* 0x08 */
     u8 comp;          /* 0x0C */
     u8 ctype;         /* 0x0D */
@@ -360,7 +360,7 @@ int GXChannel::PushTransform(Mtx mtx) {
         }
     }
 
-    GXChannel_PushChannelColors((struct HSD_TECnst *)this->dobj->mobj->texp);
+    GXChannel_PushChannelColors((HSD_TECnst *)this->dobj->mobj->texp);
 
     for (HSD_DObj *dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         for (pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {

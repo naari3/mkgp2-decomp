@@ -86,7 +86,7 @@ struct InputManager;
 
 #include "game/WrapInRange.h"
 }
-extern "C" struct clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
+extern "C" clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     delete g_miyoshiState;
     g_miyoshiState = 0;
