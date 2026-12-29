@@ -8,7 +8,7 @@
  * SetRumbleOutput takes a bool: C++ callers normalise the flag at the
  * call. */
 
-/* SetRumbleMode's modes, as Rumble_Tick plays them; a mode ends after
+/* SetRumbleMode's modes, as RumbleState::Tick plays them; a mode ends after
  * duration frames (a negative duration never ends it). */
 enum RumbleMode {
     RUMBLE_STEADY = 0,      /* the held on/off state (SetRumbleOutput) */
