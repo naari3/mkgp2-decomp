@@ -209,14 +209,11 @@ void ItemObjectManager::RenderImpl() {
     }
 }
 
-/* Each slot is reset independently before the shared model is created. */
+/* Each slot is reset on its own before the shared model is made. */
 static void ResetSlots(ItemObject *slot) {
-    int i = 0;
-    do {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++, slot++) {
         memset(slot, 0, sizeof(*slot));
-        ++i;
-        ++slot;
-    } while (i < 256);
+    }
 }
 
 void ItemObjectManager_Init() {
@@ -232,16 +229,15 @@ void ItemObjectManager_Update() {
     g_itemObjectManager.TickActiveItems();
 }
 
-inline void ItemObject::DestroySlots() {
-    ItemObject *slot = this;
-
-    for (int i = 0; i < ITEM_OBJECT_SLOTS; ++i, ++slot) {
-        ItemPool_Release(slot);
+/* Frees every item. */
+inline void ItemObjectManager::ReleaseAll() {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+        ItemPool_Release(&slots[i]);
     }
 }
 
 void ItemObjectManager_Reset() {
-    g_itemObjectManager.slots->DestroySlots();
+    g_itemObjectManager.ReleaseAll();
     if (g_itemObjectManager.shadowObj != 0) {
         delete g_itemObjectManager.shadowObj;
     }

@@ -87,7 +87,6 @@ struct ItemObject {
     void ClampLaunchPosition(struct KartDriver *kart, Vec position, float matrix[4][4], float inverse[4][4]);
     float ProbeForward();
     float ProbeLateral();
-    void DestroySlots();
     void EaseScale(float scalar);
     int CheckWallCollision(Vec *outNormal = 0, Vec *outHitPosition = 0);
     void HomingScanAndSteer(float *yaw, int scanEnabled);
