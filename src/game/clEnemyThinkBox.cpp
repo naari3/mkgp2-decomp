@@ -350,6 +350,15 @@ static float FrameVecSquare(const Vec *v) {
     float x = v->x * v->x, y = v->y * v->y, z = v->z * v->z;
     return (x + y) + z;
 }
+
+/* No nearest kart yet, and a distance beyond any course. */
+static inline void ResetNearest(AIPairRecord *record) {
+    record->nearestKart = -1;
+    record->nearestDriver = 0;
+    record->distanceSquared = 1000000.0f;
+    record->distanceSquared *= record->distanceSquared;
+    record->distanceSquared *= 3.0f;
+}
 /* Refreshes every pair record against the player kart: rank difference,
  * nearest waypoint, nearest other kart and the squared ground distance. */
 static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float py, float pz) {
@@ -914,11 +923,7 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
         y = m[1][3];
         z = m[2][3];
         record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
-        record->nearestKart = -1;
-        record->nearestDriver = 0;
-        record->distanceSquared = 1000000.0f;
-        record->distanceSquared *= record->distanceSquared;
-        record->distanceSquared *= 3.0f;
+        ResetNearest(record);
         SetVec(&from, x, y, z);
         for (int i = 0; i < 8; ++i) {
             other = &g_aiPairRecords[i];
@@ -1180,11 +1185,7 @@ typedef Vec AIVec;
 static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
     float (*m)[4];
-    record->nearestKart = -1;
-    record->nearestDriver = 0;
-    record->distanceSquared = 1000000.0f;
-    record->distanceSquared *= record->distanceSquared;
-    record->distanceSquared *= 3.0f;
+    ResetNearest(record);
     for (int j = 0; j < 8; ++j) {
         other = &g_aiPairRecords[j];
         if (record != other && other->driver) {
