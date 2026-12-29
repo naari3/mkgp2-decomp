@@ -216,6 +216,7 @@ struct DrawEffect {
     /* game/DrawEffectSlotInline.h */
     void UpdateSlotRotScale();
     void PlaceSlot();
+    void Move();
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
     void HideInFirstPerson(); /* of its own kart */

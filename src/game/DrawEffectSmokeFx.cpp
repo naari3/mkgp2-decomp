@@ -275,7 +275,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
             Vec delta;
             self->MoveWithKart(translation, delta);
         }
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->PlaceSlotUnturned();
         break;
     }
@@ -457,7 +457,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
         puff->vel.x *= 0.9f;
         puff->vel.z *= 0.9f;
         puff->vel.y += 0.01f;
-        Vec3_Add_DestFirst(&puff->pos, &puff->pos, &puff->vel);
+        puff->Move();
         puff->work.puff.reach += 0.5f;
         Vec3_Add_DestFirst(&anchor, &pos, &puff->work.offset);
         Vec3_Subtract_DestFirst(&offset, &puff->pos, &anchor);
@@ -824,7 +824,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
     Angle_Turn(self->rot.y, self->work.tumble.spinY);
     self->vel.y = self->work.tumble.fall * (-0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f));
     Vec3_ScaleXZ(&self->vel, &self->vel, 0.8f);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver != 0) {
         Vec kartPos;
         Vec delta;

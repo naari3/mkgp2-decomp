@@ -245,7 +245,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.timers[0] == 0) {
         if (self->FadeStep(0.05f)) {
             self->HideAndFree();
@@ -540,7 +540,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             return;
         }
         Vec3_Scale(0.9f, &self->vel, &self->vel);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->work.orb.grow += 3.0f * self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         break;
@@ -569,7 +569,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             Vec3_Subtract_DestFirst(&self->vel, &joint, &self->pos);
         }
         Vec3_Scale(self->work.orbAbsorb.t, &self->vel, &self->vel);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         Angle_Turn(self->rot.z, self->work.orbAbsorb.spin);
         self->scale = self->work.orbAbsorb.startScale * (1.0f - self->work.orbAbsorb.t);
         Float_StepUp(&self->work.orb.alpha, 0.03f, 1.0f);
@@ -1088,7 +1088,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
         }
     }
     self->vel.y -= 0.15f;
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->slot.SetPositionFromVec(self->pos);
     self->TickTimers();
 }
@@ -1173,7 +1173,7 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->rot.z = DEG_TO_RAD(Rand_RangeFloatMax(360.0f));
     self->scale = Rand_RangeFloat(0.2f, 0.5f);
     self->PlaceSlot();

@@ -451,7 +451,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     }
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.01f;
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver) {
         self->work.driver->GetRootPosition(&translation);
         Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
@@ -569,7 +569,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     } else {
         self->work.hitBurst.stretch -= 0.01f;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver) {
         self->MoveWithKart(translation, delta);
     }

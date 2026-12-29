@@ -1190,7 +1190,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         self->vel.y += -0.1f;
     }
     Angle_Turn(self->rot.z, self->work.roll.step);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver != 0) {
         Vec now;
         Vec delta;
@@ -1552,7 +1552,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
                 self->slot.alpha = 0.0f;
             }
         }
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetScaleUniform(0.3f * self->scale);
         if (self->work.timers[0]) {

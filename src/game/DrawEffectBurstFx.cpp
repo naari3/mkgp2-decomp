@@ -68,7 +68,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
         }
         break;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlotUnturned();
     self->TickTimers();
@@ -252,7 +252,7 @@ void Effect_Feather_Update(DrawEffect *self) {
     Angle_Turn(self->rot.x, self->work.spin.x);
     Angle_Turn(self->rot.y, self->work.spin.y);
     self->vel.y = -0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
@@ -337,7 +337,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         break;
     }
 
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
     self->PlaceSlot();
     self->TickTimers();

@@ -427,7 +427,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlotUnturned();
     for (int i = 0; i < 4; i++) {
@@ -488,7 +488,7 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         }
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->PlaceSlotUnturned();
         break;
     }

@@ -698,7 +698,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     Angle_Turn(self->rot.z, self->work.roll.step);
     self->vel.y -= 0.1f;
     if (!self->work.driver) {
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
     } else {
         Vec root;
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);

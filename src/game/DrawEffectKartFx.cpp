@@ -2529,7 +2529,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     screen.x = 13.58f * self->pos.x;
     screen.y = 10.955f * self->pos.y;
     screen.z = 20.0f;
@@ -3342,7 +3342,7 @@ void KartFx_Cream_Update(DrawEffect *self)
         }
         break;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     transformed.x = 13.58f * self->pos.x;
     transformed.y = 10.955f * self->pos.y;
     transformed.z = 20.0f + self->pos.z;

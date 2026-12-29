@@ -47,6 +47,12 @@ static inline void DrawEffect_PlaceChildUnturned(DrawEffect *&child)
     child->slot.SetScaleUniform(child->scale);
 }
 
+/* Moves the effect by its velocity. */
+inline void DrawEffect::Move()
+{
+    Vec3_Add_DestFirst(&pos, &pos, &vel);
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 inline void DrawEffect::HideInFirstPerson(struct KartDriver *kart)
