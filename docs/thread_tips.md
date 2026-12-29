@@ -15760,6 +15760,13 @@ at a time and then all together. What is left as a private helper:
 - The same script has more modes (12-29): `compound` (`a = b + a;` is
   `a += b;`, 59 of 109 places), `struct`, `get`, `once` (one-use temporaries)
   and `alias`. Its docstring says which results have to be read.
+- **An existing function written out in a caller** (12-29):
+  `tools/helpers/find_written_out.py` looks for code equal to the body of a
+  function defined anywhere, with its parameters and object bound. About 30
+  places went back to calls that day. The shape
+  `if ((bus->mask & X) == 0) f = 0; else f = 1; if (f == 1)` is
+  `ItemEffectBus::HasFlag(X) == 1`, and a plain `if (bus->mask & X)` is nearly
+  always `HasFlag(X)` too.
 - **A block written out in several places is usually one inline function**
   (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`
   lists leads). When the object is compared, the
