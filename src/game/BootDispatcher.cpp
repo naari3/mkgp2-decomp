@@ -113,10 +113,6 @@ static const unsigned char sUnreadBootBytes[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1
 static const char sBackupBufferAlignError[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
 static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error buffer size over\n";
 
-#ifdef __MWERKS__
-#else
-#endif
-
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
 /* The boot text screen's cell size: width and height are a character cell

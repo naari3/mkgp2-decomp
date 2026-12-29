@@ -20,9 +20,6 @@
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
 
-#ifdef __MWERKS__
-#else /* with its parameter, as the definition has it */
-#endif
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
 float g_superStarHandScale = 1.5f;
