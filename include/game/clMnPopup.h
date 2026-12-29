@@ -44,13 +44,18 @@ extern "C" {
 int MsgPopup_GetCurrent(void);
 int MsgPopup_Close(void);
 int MsgPopup_Finish(void);
-void clMnPopupManager_Free(void);
-void clMnPopupManager_Draw(void);
-void clMnPopupManager_Update(void);
 int MsgPopup_Open(int id);
 
-void clMnPopupManager_Load(int);
-
 }
+
+/* The popup service's task list (clMnPopup.cpp); the log names load and
+ * free ("clMnPopupManager::load()"). */
+class clMnPopupManager {
+public:
+    static void load(int layer);
+    static void free(void);
+    static void update(void);
+    static void draw(void);
+};
 
 #endif /* GAME_CLMNPOPUP_H */

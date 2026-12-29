@@ -122,7 +122,7 @@ inline void clMnPopup::LayoutTexts(float s, int &line) {
 
 /* ---- functions, highest address first (-inline deferred) ---- */
 /* clMnPopupManager::load() */
-extern "C" void clMnPopupManager_Load(int layer) {
+void clMnPopupManager::load(int layer) {
     DebugPrintf("clMnPopupManager::load()\n");
     if (g_popupTasks == 0) {
         g_popupTasks = new clMnTaskManager;
@@ -133,7 +133,7 @@ extern "C" void clMnPopupManager_Load(int layer) {
 }
 
 /* clMnPopupManager::free() */
-extern "C" void clMnPopupManager_Free(void) {
+void clMnPopupManager::free(void) {
     g_popupState.cur = -1;
     g_popupState.pending = -1;
     SAFE_DELETE(g_popupTasks);
@@ -221,7 +221,7 @@ extern "C" int MsgPopup_GetCurrent(void) {
 }
 
 /* Once a frame: a waiting message first closes the open popup, then opens. */
-extern "C" void clMnPopupManager_Update(void) {
+void clMnPopupManager::update(void) {
     clMnTaskInterface *t = g_popupTasks->FindTask(0);
     if (t == 0) {
         g_popupState.cur = -1;
@@ -240,7 +240,7 @@ extern "C" void clMnPopupManager_Update(void) {
     }
 }
 
-extern "C" void clMnPopupManager_Draw(void) {
+void clMnPopupManager::draw(void) {
     if (g_popupTasks) {
         g_popupTasks->Draw();
     }

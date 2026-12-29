@@ -295,8 +295,8 @@ struct clMnCard : clSceneInterface {
         SetSyncTarget(FLOW_CARD);
         g_cardMenuStep = 0;
         TextRenderer::GetInstance();
-        clMnYesNoManager_Load(6);
-        clMnPopupManager_Load(7);
+        clMnYesNoManager::load(6);
+        clMnPopupManager::load(7);
         clMnTaskManager *list = seq.get();
         list->Add(new clMnCardT0, 0);
         clMnTaskInterface *task = seq->Find(0);
@@ -308,8 +308,8 @@ struct clMnCard : clSceneInterface {
 
 clMnCard::~clMnCard() {
     seq->KillAll();
-    clMnPopupManager_Free();
-    clMnYesNoManager_Free();
+    clMnPopupManager::free();
+    clMnYesNoManager::free();
     CardName_ReleaseTexture();
 }
 extern "C" clSceneInterface *clMnCard_Create() { return new clMnCard; }
@@ -329,8 +329,8 @@ void clMnCard::Update() {
             done = 1;
         }
         seq->Update();
-        clMnYesNoManager_Update();
-        clMnPopupManager_Update();
+        clMnYesNoManager::update();
+        clMnPopupManager::update();
     }
 }
 
@@ -338,8 +338,8 @@ void clMnCard::Update() {
 void clMnCard::Draw() {
     if (done == 0) {
         seq->Draw();
-        clMnYesNoManager_Draw();
-        clMnPopupManager_Draw();
+        clMnYesNoManager::draw();
+        clMnPopupManager::draw();
         SpriteHandle_DrawAllLayersThunk2();
         HSD_StateInvalidate(HSD_STATE_ALL);
     }

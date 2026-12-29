@@ -69,8 +69,8 @@ clResult::~clResult() {
     PreviewModel_FreeLists();
     clMnSetting_Destroy();
     clMnLabelManager_Free();
-    clMnPopupManager_Free();
-    clMnYesNoManager_Free();
+    clMnPopupManager::free();
+    clMnYesNoManager::free();
     ItemDisplay_Destroy();
     TimerDisp_Destroy();
     FlashFx_Destroy();

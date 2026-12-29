@@ -171,7 +171,7 @@ int g_yesNoLayer;
 
 }
 
-void clMnYesNoManager_Load(int layer) {
+void clMnYesNoManager::load(int layer) {
     DebugPrintf("clMnYesNoManager::load()\n");
     if (g_yesNoTasks == 0) {
         g_yesNoTasks = new clMnTaskManager;
@@ -181,7 +181,7 @@ void clMnYesNoManager_Load(int layer) {
     PreloadResource(RES_SEL_HAVE_IT);
 }
 
-void clMnYesNoManager_Free(void) {
+void clMnYesNoManager::free(void) {
     SAFE_DELETE(g_yesNoTasks);
     g_yesNoLayer = 0;
     ReleaseResource(RES_SEL3_WINDOW);
@@ -275,13 +275,13 @@ int YesNo_Finish(void) {
 
 unsigned char YesNo_IsOpen(void) { return g_yesNoTasks->Find(0) != 0; }
 
-void clMnYesNoManager_Update(void) {
+void clMnYesNoManager::update(void) {
     if (g_yesNoTasks) {
         g_yesNoTasks->Update();
     }
 }
 
-void clMnYesNoManager_Draw(void) {
+void clMnYesNoManager::draw(void) {
     if (g_yesNoTasks) {
         g_yesNoTasks->Draw();
     }
