@@ -37,7 +37,7 @@ struct TriggerBox {
 extern "C" {
 extern const Vec g_dnFlashAreaMin[4];
 extern const Vec g_dnFlashAreaMax[4];
-int rand(void);
+int rand(void); /* MSL's <stdlib.h>, which game units are built without */
 }
 
 extern const float g_dnFlashScales[3];

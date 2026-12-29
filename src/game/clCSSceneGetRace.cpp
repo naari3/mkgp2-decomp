@@ -34,7 +34,7 @@ extern "C++" {
 #include "game/types/SpriteResourceId.h"
 #include "game/SpriteHandle.h"
 extern "C" {
-void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
+void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y); /* SpriteAnimHandle.cpp; no header declares it yet */
 }
 
 static inline void DeleteSprite(Sprite *&s) {
