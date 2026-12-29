@@ -20,11 +20,11 @@ typedef struct AmCoinSlot {
 
 typedef struct AmOutputCfg {
     /* 0x0 */ u8 type;
-    /* 0x1 */ u8 a;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 c;
-    /* 0x4 */ u8 d;
-    /* 0x5 */ u8 e;
+    /* 0x1 */ u8 reg1; /* AmJvs_Update writes these to baseboard output */
+    /* 0x2 */ u8 reg0; /* registers 1 (low 6 bits), 0, 7, 8 and 9 */
+    /* 0x3 */ u8 reg7;
+    /* 0x4 */ u8 reg8;
+    /* 0x5 */ u8 reg9;
     /* 0x6 */ u8 pad[10];
 } AmOutputCfg;
 
@@ -145,8 +145,8 @@ u32 AmSys_IsReady(void) {
 }
 
 /* Checks the saved baseboard output settings (they go to AmJvs_SetBaseOutput)
- * and clamps what is out of range: a and b 10-60, c-e 155-255, and b at most
- * 11220 divided by the largest of c-e. A setting of another type is replaced
+ * and clamps what is out of range: registers 1 and 0 to 10-60, 7-9 to
+ * 155-255, and register 0 to at most 11220 divided by the largest of 7-9. A setting of another type is replaced
  * by the default. FALSE if anything was changed. */
 BOOL AmSys_ValidateOutputCfg(AmOutputCfg* cfg) {
     BOOL ok = TRUE;
@@ -157,36 +157,36 @@ BOOL AmSys_ValidateOutputCfg(AmOutputCfg* cfg) {
     }
     switch (cfg->type) {
     case 0x20:
-        if (cfg->a < 10 || cfg->a > 60) {
-            cfg->a = CLAMP(cfg->a, 10, 60);
+        if (cfg->reg1 < 10 || cfg->reg1 > 60) {
+            cfg->reg1 = CLAMP(cfg->reg1, 10, 60);
             ok = FALSE;
         }
-        if (cfg->b < 10 || cfg->b > 60) {
-            cfg->b = CLAMP(cfg->b, 10, 60);
+        if (cfg->reg0 < 10 || cfg->reg0 > 60) {
+            cfg->reg0 = CLAMP(cfg->reg0, 10, 60);
             ok = FALSE;
         }
-        if (cfg->c < 155 || cfg->c > 255) {
-            cfg->c = CLAMP(cfg->c, 155, 255);
+        if (cfg->reg7 < 155 || cfg->reg7 > 255) {
+            cfg->reg7 = CLAMP(cfg->reg7, 155, 255);
             ok = FALSE;
         }
-        if (cfg->d < 155 || cfg->d > 255) {
-            cfg->d = CLAMP(cfg->d, 155, 255);
+        if (cfg->reg8 < 155 || cfg->reg8 > 255) {
+            cfg->reg8 = CLAMP(cfg->reg8, 155, 255);
             ok = FALSE;
         }
-        if (cfg->e < 155 || cfg->e > 255) {
-            cfg->e = CLAMP(cfg->e, 155, 255);
+        if (cfg->reg9 < 155 || cfg->reg9 > 255) {
+            cfg->reg9 = CLAMP(cfg->reg9, 155, 255);
             ok = FALSE;
         }
-        max = cfg->c;
-        if (max < cfg->d) {
-            max = cfg->d;
+        max = cfg->reg7;
+        if (max < cfg->reg8) {
+            max = cfg->reg8;
         }
-        if (max < cfg->e) {
-            max = cfg->e;
+        if (max < cfg->reg9) {
+            max = cfg->reg9;
         }
-        if (max * cfg->b > 0x2BD4) {
+        if (max * cfg->reg0 > 11220) {
             ok = FALSE;
-            cfg->b = 0x2BD4 / max;
+            cfg->reg0 = 11220 / max;
         }
         break;
     default:
@@ -300,6 +300,8 @@ s32 AmSys_Update(void) {
             if (++g_amSysNetWaitTicks < 60) {
                 break;
             }
+            /* Giving up clears netId before the reset below, so that resets
+             * device 0, which does not exist (original_bugs.md). */
             if (++g_amSysNetRetries >= 10) {
                 s->state = AMSYS_READY;
                 g_amSys.netId = 0;
