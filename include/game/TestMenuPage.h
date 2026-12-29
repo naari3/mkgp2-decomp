@@ -16,7 +16,9 @@ extern "C" {
 struct InputManager;
 }
 
-/* Draws a menu table; entry `sel` blinks. */
+/* Draws a menu table; entry `sel` blinks (hidden while self->blink is past
+ * 30, BLINK_SHOWN in clTestMode.cpp). Callers pass their cursor plus the
+ * number of title rows above the first choice. */
 static inline void TestPage_DrawItems(clTestMode *self, TestMenuLine *it, int sel)
 {
     int i;
