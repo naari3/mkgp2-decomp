@@ -82,20 +82,18 @@
 #include "game/ChallengeSetup.h"
 #include "game/MtxTranslationInline.h"
 extern "C" {
-struct PathManager;
-class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
 struct RIRival {
-    const RIRivalInfo *info;         /* 0x00 */
+    const RIRivalInfo *info;   /* 0x00 */
     clCarObject *car;          /* 0x04 */
-    Vec pos;                /* 0x08 */
+    Vec pos;                   /* 0x08 */
     PathManager *path;         /* 0x14 */
     int pathSlot;              /* 0x18 */
     int raceSlot;              /* 0x1C */
     RRPathFollower *follower;  /* 0x20 */
     int laneCooldown;          /* 0x24 */
-    Vec aim;                /* 0x28 */
+    Vec aim;                   /* 0x28 */
     int driftDir;              /* 0x34 */
     unsigned char fast;        /* 0x38 */
     int holdFrames;            /* 0x3C */
@@ -103,7 +101,7 @@ struct RIRival {
     int item;                  /* 0x44 */
     int aimFrames;             /* 0x48 */
     float accelScale;          /* 0x4C */
-    KartDriver *render;        /* 0x50: the player's kart */
+    KartDriver *player;        /* 0x50 */
     RIRival(PathManager *path, int startSlot, const RIRivalInfo *course);
     ~RIRival();
     void Update();
@@ -111,11 +109,6 @@ struct RIRival {
 };
 } /* extern "C" */
 
-/* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
-struct LakituStart; struct CourseEnvironment; 
-struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct HudManager;
-struct clObjCollChecker; struct RIRival;
-/* Race a rival kart (MiniGame mode 3). */
 
 /* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
 extern const Vec g_rivalRoute0a[207] = {
@@ -663,7 +656,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     itemCooldown = 180;
     item = 0;
     accelScale = 0.0f;
-    render = 0;
+    player = 0;
     for (int i = 0; i < 0x80; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && slot->ownerKart == car->GetDriver()) {
@@ -728,7 +721,7 @@ clCGameRB::clCGameRB() {
     collision = new clObjCollChecker;
     g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
-    rival->render = car->GetDriver();
+    rival->player = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
@@ -921,15 +914,15 @@ void RIRival::Tactics() {
     side.x = dir.z;
     side.y = dir.y;
     side.z = -dir.x;
-    if (render == 0) {
+    if (player == 0) {
         return;
     }
-    if (render->GetLapSegment() != car->GetDriver()->GetLapSegment()) {
+    if (player->GetLapSegment() != car->GetDriver()->GetLapSegment()) {
         return;
     }
     mtx = car->GetDriver()->GetKartRootMtx();
     {
-        float (*o)[4] = render->GetKartRootMtx();
+        float (*o)[4] = player->GetKartRootMtx();
         Mtx_GetTranslation(&me, mtx);
         Mtx_GetTranslation(&other, o);
     }
