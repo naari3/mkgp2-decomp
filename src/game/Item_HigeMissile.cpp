@@ -149,8 +149,8 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Waits for the driver: fired (launch 1, with a puff of smoke) it starts
- * homing, dropped (launch 2) it is gone. */
+/* Waits for the driver: fired (ITEM_LAUNCH_RELEASE, with a puff of smoke) it
+ * starts homing, taken away (ITEM_LAUNCH_DISCARD) it is gone. */
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:

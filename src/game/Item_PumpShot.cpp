@@ -163,7 +163,8 @@ void Item_Tick_Pump(ItemObject *self) {
 }
 
 /* The pump in the driver's hand: shows it when the driver uses it
- * (launch 1) and goes on to mounting, or drops it (launch 2). */
+ * (ITEM_LAUNCH_RELEASE) and goes on to mounting, or drops it when it is taken
+ * away (ITEM_LAUNCH_DISCARD). */
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     float rotMtx[4][4];
     float spriteMtx[4][4];

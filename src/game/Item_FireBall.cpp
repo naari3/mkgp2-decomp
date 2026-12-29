@@ -196,9 +196,10 @@ enum FireBallSubStep {
     FIREBALL_PAUSE = 2   /* stops for 3 frames at a bounce (with sparks) */
 };
 
-/* In the hand until thrown (launch 1) or dropped (launch 2); thrown, it
- * bounces on the ground and off walls up to 8 times within 300 frames,
- * with sparks at each bounce and SE_FIREBALL_THROW. */
+/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD); thrown, it bounces on the ground and off walls up to
+ * 8 times within 300 frames, with sparks at each bounce and
+ * SE_FIREBALL_THROW. */
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     Vec n;
     int landed;

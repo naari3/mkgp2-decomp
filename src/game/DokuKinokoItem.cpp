@@ -102,9 +102,9 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Held, then thrown (launch 1) or dropped (launch 2); rolls at its target,
- * bouncing off walls (SE_ITEM_HIT), and turns into the reaction its
- * collision gives. */
+/* Held, then thrown (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD); rolls at its target, bouncing off walls
+ * (SE_ITEM_HIT), and turns into the reaction its collision gives. */
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
     float speedCap;
     float scaleF;

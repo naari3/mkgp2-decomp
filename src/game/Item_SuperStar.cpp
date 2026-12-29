@@ -114,12 +114,12 @@ enum SuperStarStep {
 };
 
 /* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
- * spark spray around it (Item_Tick_SuperStar). Used (launch 1), it stays at
- * the spot by the kart where it was let go, spins two turns, then rises,
- * dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and easing
- * to g_superStarOrbitScale. The fade test of the rise compares
- * g_superStarFadeHeight with u18.f, which the spin left at 0. launch 2 drops
- * it at once. */
+ * spark spray around it (Item_Tick_SuperStar). Used (ITEM_LAUNCH_RELEASE), it
+ * stays at the spot by the kart where it was let go, spins two turns, then
+ * rises, dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and
+ * easing to g_superStarOrbitScale. The fade test of the rise compares
+ * g_superStarFadeHeight with u18.f, which the spin left at 0.
+ * ITEM_LAUNCH_DISCARD removes it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;

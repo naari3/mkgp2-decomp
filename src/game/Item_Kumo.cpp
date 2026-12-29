@@ -168,9 +168,9 @@ void Item_Tick_Kumo(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
- * its target for 300 frames and turns into the reaction its collision
- * gives. */
+/* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames and turns
+ * into the reaction its collision gives. */
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     int hit;
 
