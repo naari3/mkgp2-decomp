@@ -1110,11 +1110,6 @@ enum RenewStep {
 }
 
 typedef clInputInterface InputPlayer;
-extern "C"{
-}
-extern "C"{
-
-}
 
 extern "C"{
 
@@ -1175,17 +1170,11 @@ struct CardCreateState {
         timer = 0;
     }
 };
-extern "C"{
-
-}
 
 struct RenewCount {
     unsigned char remaining;
     unsigned char used;
 };
-extern "C"{
-
-}
 /* the error code of the card unit, for the card test and renew pages */
 static int CardRW_CheckError()
 {
@@ -1228,9 +1217,6 @@ inline BackupData *clTestMode::GetBackup() {
     return data;
 }
 
-extern "C"{
-
-}
 /* Starts the card data transfer at step st and returns st, or the card
  * reader's current error in its place. */
 inline int clTestMode::BeginCardDataTransfer(int st) {
@@ -1285,10 +1271,6 @@ extern int g_printFontSent;
 
 }
 
-extern "C"{
-
-}
-
 /* The camera test edits BackupData::panel.namCamOffsetY ("V POSITION", -12..12,
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
@@ -1319,10 +1301,6 @@ static unsigned char CameraCheck_IsReady(void)
         return 1;
     }
     return 0;
-}
-
-extern "C"{
-
 }
 
 extern "C"{
