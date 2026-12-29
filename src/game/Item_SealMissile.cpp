@@ -39,6 +39,46 @@
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
 
+/* Swings the can to and fro about its joint, between 60 and -150 degrees. */
+static inline void SealMissile_SwayPitch(ItemObject *self, SealMissileWork *w) {
+    if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
+        w->pitchVel -= DEG_TO_RAD(0.5f);
+    } else {
+        w->pitchVel += DEG_TO_RAD(0.5f);
+    }
+    if (w->pitchVel < -DEG_TO_RAD(5.0f)) {
+        w->pitchVel = DEG_TO_RAD(-5.0f);
+    }
+    if (DEG_TO_RAD(5.0f) < w->pitchVel) {
+        w->pitchVel = DEG_TO_RAD(5.0f);
+    }
+    self->rotation.x = Angle_Wrap(self->rotation.x + w->pitchVel);
+    if (DEG_TO_RAD(60.0f) < self->rotation.x) {
+        self->rotation.x = DEG_TO_RAD(60.0f);
+        w->pitchVel = 0.0f;
+    }
+    if (self->rotation.x < -DEG_TO_RAD(150.0f)) {
+        self->rotation.x = DEG_TO_RAD(-150.0f);
+        w->pitchVel = 0.0f;
+    }
+}
+
+/* Lets the can fall from the joint at rootPos, turning. */
+static inline void SealMissile_SwingOff(ItemObject *self, SealMissileWork *w, const Vec &rootPos) {
+    w->motion.y += -0.2f;
+    Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
+    Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
+    Angle_TurnBy(self->rotation.x, -5.0f);
+}
+
+/* Turns the can's yaw and pitch toward target, 3 degrees a frame. */
+static inline void SealMissile_TurnToward(ItemObject *self, const Vec &target) {
+    self->rotation.y = AngleStepTowards_Shortest(
+        self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), DEG_TO_RAD(3.0f));
+    self->rotation.x =
+        AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), DEG_TO_RAD(3.0f));
+}
+
 /* Defined below. */
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);
@@ -340,10 +380,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             break;
         }
         Vec3_Lerp(&self->position, target, self->position, w->pitchVel);
-        self->rotation.y = AngleStepTowards_Shortest(
-            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), DEG_TO_RAD(3.0f));
-        self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), DEG_TO_RAD(3.0f));
+        SealMissile_TurnToward(self, target);
         w->pitchVel += 0.3f;
         if (1.0f <= w->pitchVel) {
             self->NextStep();
@@ -408,26 +445,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
-                w->pitchVel -= DEG_TO_RAD(0.5f);
-            } else {
-                w->pitchVel += DEG_TO_RAD(0.5f);
-            }
-            if (w->pitchVel < -DEG_TO_RAD(5.0f)) {
-                w->pitchVel = DEG_TO_RAD(-5.0f);
-            }
-            if (DEG_TO_RAD(5.0f) < w->pitchVel) {
-                w->pitchVel = DEG_TO_RAD(5.0f);
-            }
-            self->rotation.x = Angle_Wrap(self->rotation.x + w->pitchVel);
-            if (DEG_TO_RAD(60.0f) < self->rotation.x) {
-                self->rotation.x = DEG_TO_RAD(60.0f);
-                w->pitchVel = 0.0f;
-            }
-            if (self->rotation.x < -DEG_TO_RAD(150.0f)) {
-                self->rotation.x = DEG_TO_RAD(-150.0f);
-                w->pitchVel = 0.0f;
-            }
+            SealMissile_SwayPitch(self, w);
             break;
         }
         if (w->timers[2] == 0) {
@@ -461,10 +479,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             self->Stop();
             self->subStep++;
         case ITEM_STEP_RUN:
-            w->motion.y += -0.2f;
-            Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
-            Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            Angle_TurnBy(self->rotation.x, -5.0f);
+            SealMissile_SwingOff(self, w, rootPos);
             if (w->timers[0] == 0) {
                 if (self->FadeStep(0.05f)) {
                     self->Finish();
@@ -513,10 +528,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             break;
         }
         Vec3_Lerp(&self->position, target, self->position, w->pitchVel);
-        self->rotation.y = AngleStepTowards_Shortest(
-            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), DEG_TO_RAD(3.0f));
-        self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), DEG_TO_RAD(3.0f));
+        SealMissile_TurnToward(self, target);
         w->pitchVel += 0.3f;
         if (1.0f <= w->pitchVel) {
             self->NextStep();
@@ -590,26 +602,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
-                w->pitchVel -= DEG_TO_RAD(0.5f);
-            } else {
-                w->pitchVel += DEG_TO_RAD(0.5f);
-            }
-            if (w->pitchVel < -DEG_TO_RAD(5.0f)) {
-                w->pitchVel = DEG_TO_RAD(-5.0f);
-            }
-            if (DEG_TO_RAD(5.0f) < w->pitchVel) {
-                w->pitchVel = DEG_TO_RAD(5.0f);
-            }
-            self->rotation.x = Angle_Wrap(self->rotation.x + w->pitchVel);
-            if (DEG_TO_RAD(60.0f) < self->rotation.x) {
-                self->rotation.x = DEG_TO_RAD(60.0f);
-                w->pitchVel = 0.0f;
-            }
-            if (self->rotation.x < -DEG_TO_RAD(150.0f)) {
-                self->rotation.x = DEG_TO_RAD(-150.0f);
-                w->pitchVel = 0.0f;
-            }
+            SealMissile_SwayPitch(self, w);
             if (ItemObject_GetGroundTypeAt(pts[0], &gy2)) {
                 if (pts[0].y < gy2) {
                     if (w->pitchVel < 0.0f) {
@@ -687,10 +680,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             self->Stop();
             self->subStep++;
         case ITEM_STEP_RUN:
-            w->motion.y += -0.2f;
-            Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
-            Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            Angle_TurnBy(self->rotation.x, -5.0f);
+            SealMissile_SwingOff(self, w, rootPos);
             if (w->timers[0] == 0) {
                 if (self->FadeStep(0.05f)) {
                     self->Finish();
