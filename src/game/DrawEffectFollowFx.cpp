@@ -232,6 +232,13 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+static inline void ShowChild(DrawEffect *&child, DrawEffect *&self) {
+    child->slot.SetPositionFromVec(child->pos);
+    child->slot.SetRotationZ(child->rot.z);
+    child->slot.SetScaleUniform(child->scale);
+    child->slot.visible = self->slot.visible;
+}
+
 /* The Pooka's balloon on a kart (Item_Pooka.cpp): the balloon, the small
  * and large bursts and the explosion (FXMODEL_IT_S_01_POOKA_*). */
 void Effect_PookaBalloon_Update(DrawEffect *self) {
@@ -294,10 +301,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
                     group->children[i]->rot.z = 3.141592f * t;
                     group->children[i]->scale = t * self->scale;
-                    group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                    group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                    group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = self->slot.visible;
+                    ShowChild(group->children[i], self);
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -314,10 +318,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                     } else {
                         group->children[i]->scale *= 1.0f - (t - 0.3f) / 0.7f;
                     }
-                    group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                    group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                    group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = self->slot.visible;
+                    ShowChild(group->children[i], self);
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -329,10 +330,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                     Vec3_Copy(&group->children[i]->pos, &self->pos);
                     group->children[i]->rot.z = 1.570796f * t;
                     group->children[i]->scale = 1.5f * self->scale;
-                    group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                    group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                    group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = self->slot.visible;
+                    ShowChild(group->children[i], self);
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
@@ -345,10 +343,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
                     group->children[i]->rot.z = 6.283184f * t;
                     group->children[i]->scale = (0.6f * (1.0f + 2.0f * t)) * self->scale;
                     group->children[i]->slot.alpha = 1.0f - 0.5f * t;
-                    group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                    group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                    group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = self->slot.visible;
+                    ShowChild(group->children[i], self);
                 } else {
                     group->children[i]->slot.visible = 0;
                 }
