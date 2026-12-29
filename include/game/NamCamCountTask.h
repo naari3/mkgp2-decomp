@@ -1,5 +1,9 @@
 #ifndef GAME_NAMCAMCOUNTTASK_H
 #define GAME_NAMCAMCOUNTTASK_H
+#include "game/types/clYTaskInterface.h"
+#include "game/types/clCounters.h"
+#include <memory>
+#include "game/SpriteHandle.h"
 /* Under -sym on the inline Finish is this header's .text, the last of the
  * unit (after clYTaskManager.h's). */
 /* The countdown digit images: digit n is RES_NAMCAM_DIGIT_0 + n (0..5). */

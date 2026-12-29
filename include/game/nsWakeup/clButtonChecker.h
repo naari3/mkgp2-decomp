@@ -1,5 +1,7 @@
 #ifndef GAME_NSWAKEUP_CLBUTTONCHECKER_H
 #define GAME_NSWAKEUP_CLBUTTONCHECKER_H
+#include "game/types/CardTextLine.h"
+#include "game/types/nsWakeup.h"
 extern "C" {
 CardTextLine g_buttonCheckerLines[3][2] = {
     { { 212.0f, 256.0f, "係員を呼んでください", 1, 255, 255, 255, 255 },

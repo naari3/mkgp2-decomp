@@ -1,5 +1,6 @@
 #ifndef GAME_NSWAKEUP_CLCARDPRINTERCHECKER_H
 #define GAME_NSWAKEUP_CLCARDPRINTERCHECKER_H
+#include "game/types/nsWakeup.h"
 extern "C" {
 extern const char *const g_printerCheckerTexts[26] = {
     "係員を呼んでください",
