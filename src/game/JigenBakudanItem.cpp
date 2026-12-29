@@ -235,6 +235,12 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
     ItemObject_TickTimers(context->timers);
 }
 
+static inline void ClearStuck(ItemObject *item, ItemEffectBus *bus) {
+    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
+    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
+    bus->ClearMask(ITEMFX_KIN_STUCK);
+}
+
 static void Recover(ItemObject *item, int reaction)
 {
     Item_React(item, reaction);
@@ -462,10 +468,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 }
                 if (context->launch != 0) {
                     context->launch = 0;
-                    ItemEffectBus *bus = context->target->itemBus;
-                    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
-                    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
-                    bus->ClearMask(ITEMFX_KIN_STUCK);
+                    ClearStuck(item, context->target->itemBus);
                     Recover(item, ITEM_REACT_HIT_KART);
                     context->u00.attached = 1;
                     return;
@@ -490,10 +493,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                         int state = context->target->GetItemCollision();
                         if (state == ITEMCOLL_HIT || state == ITEMCOLL_BLOCKED) item->DispatchHit(0, &item->position, context->target);
                     }
-                    bus = context->target->itemBus;
-                    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
-                    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
-                    bus->ClearMask(ITEMFX_KIN_STUCK);
+                    ClearStuck(item, context->target->itemBus);
                     Recover(item, ITEM_REACT_HIT_KART);
                     context->u00.attached = 0;
                     return;
@@ -501,9 +501,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 KartDriver *nextTarget;
                 nextTarget = context->target->itemBus->nextTarget;
                 if (nextTarget) {
-                    /* regalloc_patterns 76: the cast keeps this from being a plain copy of
-                     * the CSE temp, so the named local survives (`mr r27,r3` in this block). */
-                    ItemEffectBus *previousBus = (ItemEffectBus *)context->target->itemBus;
+                    ItemEffectBus *const previousBus = context->target->itemBus;
                     if (item->kind == ITEM_MEMAI_KIN) previousBus->ClearMask(ITEMFX_MEMAI_KIN);
                     if (item->kind == ITEM_HANDLE_KIN) previousBus->ClearMask(ITEMFX_HANDLE_KIN);
                     previousBus->ClearMask(ITEMFX_KIN_STUCK);

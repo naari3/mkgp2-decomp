@@ -1312,8 +1312,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 busy = 1;
             }
             if (!busy) {
-                clMenuInput *laneInput = (clMenuInput *)
-                    teSingleton<clMenuInput>::ms_instance; /* the no-op cast keeps the target load into r3 */
+                clMenuInput *const laneInput = teSingleton<clMenuInput>::ms_instance;
                 if (SINGLETON_INSTANCE(laneInput) != 0) {
                     dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {

@@ -240,7 +240,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     AmOptions opts;
     memset(&opts,0,24);
     int mode;
-    int serviceArg = (int)isService; /* the cast keeps this a copy of its own */
+    const int serviceArg = isService;
     int enabled = mode = 1;
     opts.coinA=99;
     opts.coinB=99;
