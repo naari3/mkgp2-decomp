@@ -719,10 +719,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 if (flipY) {
                     Swap(uv[0][1], uv[1][1]);
                 }
-                h->uv2[0][0] = uv[0][0];
-                h->uv2[0][1] = uv[0][1];
-                h->uv2[1][0] = uv[1][0];
-                h->uv2[1][1] = uv[1][1];
+                for (int i = 0; i < 2; i++) {
+                    h->uv2[i][0] = uv[i][0];
+                    h->uv2[i][1] = uv[i][1];
+                }
             }
         }
     }

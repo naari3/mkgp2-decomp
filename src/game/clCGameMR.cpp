@@ -193,10 +193,10 @@ static inline void DrawCheckpointBands() {
         GXColor1u32(0xE0202000);
         GXPosition3f32(g_suikaBallCheckpoints[i][0].x, top, g_suikaBallCheckpoints[i][0].z);
         GXColor1u32(0xE0202000);
-        GXPosition3f32(g_suikaBallCheckpoints[i][0].x, bottom, g_suikaBallCheckpoints[i][0].z);
-        GXColor1u32(0xE0202080);
-        GXPosition3f32(g_suikaBallCheckpoints[i][1].x, bottom, g_suikaBallCheckpoints[i][1].z);
-        GXColor1u32(0xE0202080);
+        for (int j = 0; j < 2; j++) {
+            GXPosition3f32(g_suikaBallCheckpoints[i][j].x, bottom, g_suikaBallCheckpoints[i][j].z);
+            GXColor1u32(0xE0202080);
+        }
     }
     GXSetCullMode(GX_CULL_BACK);
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);

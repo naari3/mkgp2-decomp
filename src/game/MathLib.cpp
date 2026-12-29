@@ -646,16 +646,9 @@ void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
 /* The 3x4 transpose of src's top three columns (the inverse of
  * Mtx_TransposeToMtx44). */
 void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {
-    for (int i = 0; i < 3; i++) {
-        dst[i][0] = src[0][i];
-    }
-    for (int i = 0; i < 3; i++) {
-        dst[i][1] = src[1][i];
-    }
-    for (int i = 0; i < 3; i++) {
-        dst[i][2] = src[2][i];
-    }
-    for (int i = 0; i < 3; i++) {
-        dst[i][3] = src[3][i];
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            dst[j][i] = src[i][j];
+        }
     }
 }

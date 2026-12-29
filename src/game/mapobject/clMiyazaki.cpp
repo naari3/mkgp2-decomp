@@ -68,18 +68,11 @@ struct clPathNode {
 
     clPathNode() {
         next = 0;
-        points[0].x = 0.0f;
-        points[0].y = 0.0f;
-        points[0].z = 0.0f;
-        points[1].x = 0.0f;
-        points[1].y = 0.0f;
-        points[1].z = 0.0f;
-        points[2].x = 0.0f;
-        points[2].y = 0.0f;
-        points[2].z = 0.0f;
-        points[3].x = 0.0f;
-        points[3].y = 0.0f;
-        points[3].z = 0.0f;
+        for (int i = 0; i < 4; i++) {
+            points[i].x = 0.0f;
+            points[i].y = 0.0f;
+            points[i].z = 0.0f;
+        }
         index = 0;
     }
     ~clPathNode() {}

@@ -43,15 +43,11 @@ clTimerDisp::clTimerDisp() {
     for (int i = 0; i < 4; i++) {
         rings[i]->SetPos(x, y);
     }
-    digitSpr[0]->SetPos(x, 8.0f + y);
-    digits[0][0] = 0;
-    digits[0][1] = 0;
-    digitSpr[1]->SetPos(x, 8.0f + y);
-    digits[1][0] = 0;
-    digits[1][1] = 0;
-    digitSpr[2]->SetPos(x, 8.0f + y);
-    digits[2][0] = 0;
-    digits[2][1] = 0;
+    for (int i = 0; i < 3; i++) {
+        digitSpr[i]->SetPos(x, 8.0f + y);
+        digits[i][0] = 0;
+        digits[i][1] = 0;
+    }
     digits[0][0] = digitSpr[0]->FindParam(TIMER_DIGIT_0);
     digits[0][1] = digitSpr[0]->FindParam(TIMER_DIGIT_0 + 1);
     digits[1][0] = digitSpr[1]->FindParam(TIMER_DIGIT_0);

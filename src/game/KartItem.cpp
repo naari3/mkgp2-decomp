@@ -1477,17 +1477,10 @@ float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
 void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx(this, idx);
     PSMTX44Identity(out);
-    for (int i = 0; i < 3; i++) {
-        out[0][i] = m[i][0];
-    }
-    for (int i = 0; i < 3; i++) {
-        out[1][i] = m[i][1];
-    }
-    for (int i = 0; i < 3; i++) {
-        out[2][i] = m[i][2];
-    }
-    for (int i = 0; i < 3; i++) {
-        out[3][i] = m[i][3];
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            out[i][j] = m[j][i];
+        }
     }
 }
 

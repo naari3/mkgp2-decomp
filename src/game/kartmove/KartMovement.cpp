@@ -695,15 +695,11 @@ void KartMovement::OrientFromCorners() {
     c[3] = elems[2];
     QuadFrame_FromPackedCorners(&c[0].x, &axes[0].x, &h);
     posXYZ.y = h;
-    orientation.m[0][0] = axes[0].x;
-    orientation.m[0][1] = axes[0].y;
-    orientation.m[0][2] = axes[0].z;
-    orientation.m[1][0] = axes[1].x;
-    orientation.m[1][1] = axes[1].y;
-    orientation.m[1][2] = axes[1].z;
-    orientation.m[2][0] = axes[2].x;
-    orientation.m[2][1] = axes[2].y;
-    orientation.m[2][2] = axes[2].z;
+    for (int i = 0; i < 3; i++) {
+        orientation.m[i][0] = axes[i].x;
+        orientation.m[i][1] = axes[i].y;
+        orientation.m[i][2] = axes[i].z;
+    }
     orientation.m[3][1] = h;
     Mtx34_Orthonormalize(orientation.m);
 }
@@ -890,17 +886,10 @@ unsigned char KartMovement::TryJump(float f) {
     float zero;
 
     int n = 0;
-    if (wheelGrounded[0] == 1) {
-        n++;
-    }
-    if (wheelGrounded[1] == 1) {
-        n++;
-    }
-    if (wheelGrounded[2] == 1) {
-        n++;
-    }
-    if (wheelGrounded[3] == 1) {
-        n++;
+    for (int i = 0; i < 4; i++) {
+        if (wheelGrounded[i] == 1) {
+            n++;
+        }
     }
     if (n <= 1 || liftVelocity.y > (zero = 0.0f)) {
         return 0;

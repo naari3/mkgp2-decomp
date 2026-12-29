@@ -410,12 +410,10 @@ RefillChoice::RefillChoice() {
     for (int i = 0; i < 4; i++) {
         groups[i] = 0;
     }
-    slots[0][0] = -1;
-    slots[0][1] = -1;
-    slots[1][0] = -1;
-    slots[1][1] = -1;
-    slots[2][0] = -1;
-    slots[2][1] = -1;
+    for (int i = 0; i < 3; i++) {
+        slots[i][0] = -1;
+        slots[i][1] = -1;
+    }
     for (int i = 0; i < 4; i++) {
         text[i] = 0;
     }
@@ -956,12 +954,9 @@ void ItemSelectState::InitSprites() {
     groups[4]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, RES_ITEMSEL_SLOT_2);
     groups[5]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, RES_ITEMSEL_SLOT_3);
     for (int k = 1; k < 6; k++) groups[k]->sprite->layer = 5;
-    Sprite *sprite = groups[3]->sprite;
-    sprite->SetScale(0.6f);
-    sprite = groups[4]->sprite;
-    sprite->SetScale(0.6f);
-    sprite = groups[5]->sprite;
-    sprite->SetScale(0.6f);
+    for (int k = 3; k < 6; k++) {
+        groups[k]->sprite->SetScale(0.6f);
+    }
 }
 
 void ItemSelectState::FillRemainingSlots() {
