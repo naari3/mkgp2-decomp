@@ -106,7 +106,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
 }
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls (sound 0xCB), and turns into the reaction its collision gives. */
+ * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallNormal;
 

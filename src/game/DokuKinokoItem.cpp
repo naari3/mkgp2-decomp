@@ -103,7 +103,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
 }
 
 /* Held, then thrown (launch 1) or dropped (launch 2); rolls at its target,
- * bouncing off walls (sound 0xCB), and turns into the reaction its
+ * bouncing off walls (SE_ITEM_HIT), and turns into the reaction its
  * collision gives. */
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
     float speedCap;
@@ -318,7 +318,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
- * it if it struck directly (sound 0xCB), pops up and fades. */
+ * it if it struck directly (SE_ITEM_HIT), pops up and fades. */
 void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 

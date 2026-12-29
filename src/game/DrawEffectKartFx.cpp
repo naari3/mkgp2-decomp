@@ -3776,7 +3776,7 @@ void Effect_OilSplash_Update(DrawEffect *self)
 
 /* The dizzy swirl of a stuck memai kin. It keeps a two-child swirl
  * (Effect_GuruSwirl_Init, ef_guru2 and ef_k_guru2.dat) on the kart's joint
- * 15, pulled toward the camera, and loops SE 0x99 while the kart has
+ * 15, pulled toward the camera, and loops SE_GURU_SWIRL while the kart has
  * ITEMFX_MEMAI_KIN. */
 void Effect_GuruSwirl_Update(DrawEffect *self)
 {

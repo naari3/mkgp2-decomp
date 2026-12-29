@@ -294,7 +294,7 @@ int ItemObject::CheckCollision()
 
 /* Apply a hit item's effect to its target kart by the collision result:
  * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
- * by ITEMFX_SHIELD also plays SE 0xD4); ITEMCOLL_HIT knocks the
+ * by ITEMFX_SHIELD also plays SE_SHIELD_BLOCK); ITEMCOLL_HIT knocks the
  * target down, plays the owner's hit SE and logs the hit (clRankLog). */
 void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
 {
@@ -1036,7 +1036,7 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
 /* The blast of an item fired from the kart: turns the item along its
  * direction on the ground, throws six smoke pieces in random directions,
  * starts the bazooka blast effect where it is (relative to its driver's
- * kart) and plays sound 0x62 there. */
+ * kart) and plays SE_GROUND_EXPLOSION there. */
 void ItemObject::SpawnGroundExplosionAndFX()
 {
     float inverseMatrix[4][4];

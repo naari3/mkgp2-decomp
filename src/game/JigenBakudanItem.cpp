@@ -594,7 +594,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
 }
 
 /* Goes off where it is and is gone: the small bomb explodes in place, the
- * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (sound 0x87), or
+ * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (SE_ITEM_BURST), or
  * when aliased explodes like the small bomb and hits its kart. */
 void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {

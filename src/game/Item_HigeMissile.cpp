@@ -296,7 +296,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(2.0f);
 }
 
-/* Bursts into smoke with sound 0x87 and is gone. */
+/* Bursts into smoke with SE_ITEM_BURST and is gone. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     for (int i = 0; i < 3; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);

@@ -99,7 +99,7 @@ inline void ItemWorkCommon::StopRollSE() {
 }
 
 /* In the hand until thrown or dropped, then rolls at its target, bouncing
- * off walls (sound 0xCB), and turns into the reaction its collision gives;
+ * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives;
  * the rolling sound stops when it does. */
 void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;

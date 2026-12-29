@@ -499,8 +499,8 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     self->EaseScale(2.0f * w->target->GetItemSizeFactor());
 }
 
-/* The cans on the kart they hit: drawn onto the clamp point, then held
- * there, sparking from the coloured joints and playing sound 0x96 while
+/* The cans on the kart they hit: drawn onto the clamp point, then held there,
+ * sparking from the coloured joints and playing SE_SEAL_MISSILE_CLAMP while
  * they last, then dropped and faded out. Sized by the kart's item size. */
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float m[4][4];

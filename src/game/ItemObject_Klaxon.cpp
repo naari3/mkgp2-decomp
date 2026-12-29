@@ -58,7 +58,7 @@ inline void ScaleKey::Eval(float x, float *out) {
 
 /* The horn's tick: fades in in the hand, fades out when let go (launch 1)
  * or goes at once (2). Each blast hits every kart within 200 (a stand-in
- * item at the horn), sends out a sound wave with sound 0x8D, and plays the
+ * item at the horn), sends out a sound wave with SE_KLAXON, and plays the
  * horn's blow animation, its two bell joints scaled from the key table. */
 void Item_Tick_Klaxon(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;

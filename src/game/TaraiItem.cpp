@@ -269,7 +269,7 @@ static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsi
 }
 
 /* On the kart it hit: wobbles over the driver's head for 20 frames and
- * drops on it; at the bottom the hit is applied (voice, sound 0x85, the
+ * drops on it; at the bottom the hit is applied (voice, SE_TARAI_HIT, the
  * ring effect on a hit). The tarai drops once, the gold tarai three times,
  * unless one misses (ITEMCOLL_NO_HIT); then it falls off the kart and
  * fades. ITEMCOLL_HELD shrinks it into the kart instead. */

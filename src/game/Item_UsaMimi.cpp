@@ -115,7 +115,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Hops at its target, bouncing off walls (sound 0xCB), and turns into the
+/* Hops at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
  * reaction its collision gives. */
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
@@ -205,7 +205,7 @@ static void SetForward(Vec *p, float z) {
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
- * it (sound 0x87, a puff of smoke) and fades. */
+ * it (SE_ITEM_BURST, a puff of smoke) and fades. */
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
     Vec head;

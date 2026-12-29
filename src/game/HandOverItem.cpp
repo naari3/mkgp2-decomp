@@ -74,7 +74,7 @@ enum HandOverStealSubStep {
 /* In the hand until used; then it floats by the kart (600 frames, 780 for
  * the long one; an older hand of the same kart gives up) looking for a kart
  * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
- * item (sound 0xB1, a hit), and brings it back to the user's hand. */
+ * item (SE_HAND_OVER, a hit), and brings it back to the user's hand. */
 void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];

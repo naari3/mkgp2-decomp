@@ -122,7 +122,7 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
 /* The barrel item while held on the kart (state 1) and while rolling/homing
  * after launch (state 2). Structural twin of Item_Egg_HeldAndHoming. sub =
  * self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
- * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd
+ * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE_TARU_ROLL
  * channel. */
 void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;

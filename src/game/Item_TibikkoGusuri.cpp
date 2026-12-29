@@ -45,7 +45,7 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 
-/* Bursts into three puffs of pale smoke with sound 0x87 and is gone. */
+/* Bursts into three puffs of pale smoke with SE_ITEM_BURST and is gone. */
 static void Item_Explode(ItemObject *self) {
     for (int i = 0; i < 3; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
@@ -213,7 +213,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* After a kart hit: bounces off that kart, hits it, and bursts in smoke
- * with sound 0x87. */
+ * with SE_ITEM_BURST. */
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     Vec pos;

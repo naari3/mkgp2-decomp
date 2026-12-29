@@ -594,7 +594,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
-/* Bursts into four puffs of smoke tinted for the kind, with sound 0x87. */
+/* Bursts into four puffs of smoke tinted for the kind, with SE_ITEM_BURST. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
     Vec pos;
     Vec vel;

@@ -189,7 +189,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
 }
 
-/* Flies at its target, bouncing off walls (sound 0xCB), and turns into the
+/* Flies at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
  * reaction its collision gives. */
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
@@ -342,7 +342,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     }
 }
 
-/* After a kart hit: hits that kart (sound 0x87, a puff of smoke), bounces
+/* After a kart hit: hits that kart (SE_ITEM_BURST, a puff of smoke), bounces
  * off it and fades. */
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;

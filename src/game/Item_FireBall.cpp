@@ -197,7 +197,7 @@ enum FireBallSubStep {
 
 /* In the hand until thrown (launch 1) or dropped (launch 2); thrown, it
  * bounces on the ground and off walls up to 8 times within 300 frames,
- * with sparks at each bounce and sound 0xA9. */
+ * with sparks at each bounce and SE_FIREBALL_THROW. */
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     Vec n;
     int landed;

@@ -173,8 +173,8 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with sound 0x94
- * and is gone. */
+/* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with
+ * SE_KANSYAKUDAMA_POP and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
     SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position, 0);
     DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);

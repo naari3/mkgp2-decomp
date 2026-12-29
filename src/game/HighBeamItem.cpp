@@ -404,7 +404,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     }
 }
 
-/* Wario's gas: on use the gas effect and sound 0xB7, then 10 frames later
+/* Wario's gas: on use the gas effect and SE_ONARA, then 10 frames later
  * the gas cloud (ITEM_ONARA_HIT) behind the kart; then the item goes. */
 void Item_Tick_Onara(ItemObject *self) {
     Vec pos;

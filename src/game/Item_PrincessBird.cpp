@@ -218,8 +218,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* Bounces off the kart it struck (the hit lands when the rebound ends) or
- * starts away at once, then sheds six feathers with sound 0xAE, rises, and
- * fades out after 60 frames. */
+ * starts away at once, then sheds six feathers with SE_PRINCESS_BIRD, rises,
+ * and fades out after 60 frames. */
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 

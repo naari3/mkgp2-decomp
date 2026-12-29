@@ -248,7 +248,7 @@ enum PumpMountSubStep {
 
 /* The pump mounted on the kart for 600 frames (or until ITEMFX_PUMP
  * ends): swings left and right, and every cycle fires a shot (ITEM_PUMP_HIT)
- * at the nearest kart in the cone, with the nozzle splash and sound 0xD0;
+ * at the nearest kart in the cone, with the nozzle splash and SE_PUMP_FIRE;
  * then fades out. */
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float joint[4][4];

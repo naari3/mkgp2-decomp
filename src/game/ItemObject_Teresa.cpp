@@ -349,7 +349,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     }
 }
 
-/* Bursts into six smoke puffs from the centre joint with sound 0x87 and
+/* Bursts into six smoke puffs from the centre joint with SE_ITEM_BURST and
  * ends. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
     Vec jpos;

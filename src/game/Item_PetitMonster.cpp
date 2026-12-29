@@ -143,7 +143,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
 }
 
 /* In the hand until thrown or dropped, then spins along at its target,
- * bouncing off walls (sound 0xCB), and turns into the reaction its
+ * bouncing off walls (SE_ITEM_HIT), and turns into the reaction its
  * collision gives. */
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
@@ -252,7 +252,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* After a kart hit: rides along with that kart for the rebound, hits it if
- * it struck directly (sound 0xCB), then pops up and fades. */
+ * it struck directly (SE_ITEM_HIT), then pops up and fades. */
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 

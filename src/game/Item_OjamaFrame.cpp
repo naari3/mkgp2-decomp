@@ -148,7 +148,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
 }
 
 /* Flies at its target, bouncing off walls, and turns into the reaction its
- * collision gives (sound 0xCB on a hit). */
+ * collision gives (SE_ITEM_HIT on a hit). */
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
 
