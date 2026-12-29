@@ -515,7 +515,7 @@ static KartDriver *FindLeaderKart() {
     return kart;
 }
 
-/* WAIT_KART until the leader (or the player) is within the trigger distance,
+/* STATE_WAIT_KART until the leader (or the player) is within the trigger distance,
  * then WINDUP (roar at its sound frame), BREATHE, RECOVER, REST, and again
  * from WINDUP. */
 void clDNBress::Update() {

@@ -24,6 +24,7 @@ inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
     ReleaseResource(RES_ITEM_LOCK_X);
 }
 
+/* The two shine sprites around a child, hidden, the fade already full. */
 inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter) {
     fade->Set(1.0f, 1.0f, 1);

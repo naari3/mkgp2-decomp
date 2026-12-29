@@ -561,17 +561,17 @@ inline void clEzNamCam2::CopyCapture() {
     }
 }
 
-/* Draws the live camera picture at g_namCamPhotoPos, cropped by the
+/* Draws the live camera picture at g_namCamPhotoPosX/Y, cropped by the
  * operator's name camera offsets (g_backupData.panel.namCamOffsetX/Y) and
  * scaled by g_namCamFrameScale. */
 void NamCamImage::Draw() {
     if (!ready) return;
-    float width = g_backupData.panel.namCamOffsetX;
-    float height = g_backupData.panel.namCamOffsetY;
-    int left = (int)(16.0f - width);
-    int right = (int)(16.0f + width);
-    int top = (int)(12.0f - height);
-    int bottom = (int)(12.0f + height);
+    float offsetX = g_backupData.panel.namCamOffsetX;
+    float offsetY = g_backupData.panel.namCamOffsetY;
+    int left = (int)(16.0f - offsetX);
+    int right = (int)(16.0f + offsetX);
+    int top = (int)(12.0f - offsetY);
+    int bottom = (int)(12.0f + offsetY);
     short y;
     int halfHeight;
     int xLeft;

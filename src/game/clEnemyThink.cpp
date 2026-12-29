@@ -560,7 +560,7 @@ int clEnemyThink::CancelItem() {
 }
 
 /* Gives the kart an item, unless it already holds one (force overrides);
- * ends a running KYUUSYUU_KINOKO effect. */
+ * ends a running ITEM_KYUUSYUU_KINOKO effect. */
 unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
