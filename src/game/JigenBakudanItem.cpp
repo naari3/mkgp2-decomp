@@ -24,6 +24,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectPool.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectItemFx.h"
@@ -50,11 +51,7 @@ extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *c
 extern "C" void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context);
 static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
 {
-    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
-    if (spawn) {
-        Vec3_Copy(&spawn->position, &item->position);
-        spawn->common.SetUserFrom(*context);
-    }
+    item->LeaveItem(ITEM_SMALL_EXPLOSION, *context);
 }
 
 static void EaseToKindScale(ItemObject *item)
@@ -595,12 +592,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     case ITEM_JIGEN_BAKUDAN_BIG: {
-        ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-        if (spawn) {
-            spawn->common.SetAliasFrom(*context);
-            Vec3_Copy(&spawn->position, &item->position);
-            spawn->common.SetUserFrom(*context);
-        }
+        item->LeaveHit(ITEM_BOMB_EXPLOSION, *context);
         break;
     }
     case ITEM_HANDLE_KIN: case ITEM_MEMAI_KIN:

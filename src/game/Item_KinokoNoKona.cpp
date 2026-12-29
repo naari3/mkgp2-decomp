@@ -15,6 +15,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -221,17 +222,10 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
 /* Lets out its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and
  * fades. */
 static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) {
-    ItemObject *p;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT);
-        if (p != 0) {
-            p->common.SetAliasFrom(*w);
-            Vec3_Copy(&p->position, &self->position);
-            Vec3_Copy(&p->velocity, &self->velocity);
-            p->common.SetUserFrom(*w);
-        }
+        self->LeaveMovingHit(ITEM_KINOKO_NO_KONA_HIT, *w);
         self->step++;
     case ITEM_STEP_RUN:
         break;

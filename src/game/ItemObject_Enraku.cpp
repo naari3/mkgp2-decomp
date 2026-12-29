@@ -20,6 +20,7 @@
 #include "game/Item.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -238,17 +239,10 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
 /* Leaves the swarm cloud (ITEM_ENRAKU_HIT) in its place, drops its smoke,
  * slows and fades out. */
 static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
-    ItemObject *o;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT);
-        if (o != 0) {
-            o->common.SetAliasFrom(*w);
-            Vec3_Copy(&o->position, &self->position);
-            Vec3_Copy(&o->velocity, &self->velocity);
-            o->common.SetUserFrom(*w);
-        }
+        self->LeaveMovingHit(ITEM_ENRAKU_HIT, *w);
         w->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:

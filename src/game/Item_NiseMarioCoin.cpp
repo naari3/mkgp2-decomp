@@ -18,6 +18,7 @@
 
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -37,7 +38,6 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
  * dropper); pushed it circles back, at its time-out it fades. */
 void Item_Tick_NiseMarioCoin(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
-    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -57,19 +57,11 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.SetUserFrom(*sub);
-            }
+            self->LeaveItem(ITEM_BOMB_EXPLOSION, *sub);
             self->Finish();
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.SetUserFrom(*sub);
-            }
+            self->LeaveItem(ITEM_BOMB_EXPLOSION, *sub);
             self->Finish();
             break;
         case ITEM_REACT_PUSHED:

@@ -23,6 +23,7 @@
 
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -69,12 +70,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case 2:
-            e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-            if (e != 0) {
-                e->common.SetAliasFrom(*sub);
-                Vec3_Copy(&e->position, &self->position);
-                e->common.SetUserFrom(*sub);
-            }
+            self->LeaveHit(ITEM_BOMB_EXPLOSION, *sub);
             break;
         }
     } else {

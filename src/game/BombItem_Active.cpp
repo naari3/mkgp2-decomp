@@ -20,6 +20,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -40,12 +41,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work);
 
 static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
 {
-    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-    if (spawn) {
-        spawn->common.SetAliasFrom(*work);
-        Vec3_Copy(&spawn->position, &item->position);
-        spawn->common.SetUserFrom(*work);
-    }
+    item->LeaveHit(ITEM_BOMB_EXPLOSION, *work);
     item->Finish();
 }
 

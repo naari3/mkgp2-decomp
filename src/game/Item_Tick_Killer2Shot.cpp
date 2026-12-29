@@ -24,6 +24,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/DrawEffectItemFx.h"
@@ -113,11 +114,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
-    if (o) {
-        Vec3_Copy(&o->position, &self->position);
-        o->common.SetUserFrom(*sub);
-    }
+    self->LeaveItem(ITEM_SMALL_EXPLOSION, *sub);
     self->Finish();
 }
 

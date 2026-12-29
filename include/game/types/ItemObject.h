@@ -122,6 +122,10 @@ struct ItemObject {
     bool FadeStep(float step);
     void FadeOut(float step);
     void Discard(signed char *launch);
+    /* game/ItemLeaveInline.h */
+    template <class Work> void LeaveItem(int id, const Work &work);
+    template <class Work> void LeaveHit(int id, const Work &work);
+    template <class Work> void LeaveMovingHit(int id, const Work &work);
     /* game/ItemHitInline.h */
     void HitOn();
     void HitOff();

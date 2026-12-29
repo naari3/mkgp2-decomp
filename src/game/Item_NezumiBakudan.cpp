@@ -22,6 +22,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -38,18 +39,13 @@ static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
 
 /* Leaves a small explosion where the item is. */
 static void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
-    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
-    if (o) {
-        Vec3_Copy(&o->position, &self->position);
-        o->common.SetUserFrom(*sub);
-    }
+    self->LeaveItem(ITEM_SMALL_EXPLOSION, *sub);
 }
 
 /* The mouse bomb's tick: in the hand, then dropped and circling on the
  * ground; a kart that runs into it sets off a small explosion there. */
 void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
-    ItemObject *o;
     Vec wp;
 
     switch (self->state) {

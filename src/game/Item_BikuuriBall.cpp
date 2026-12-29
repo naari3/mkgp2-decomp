@@ -17,6 +17,7 @@
 
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -38,12 +39,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 /* The ball bursts: its cloud takes over the alias, place and owner, and
  * the ball is done. */
 static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT);
-    if (o) {
-        o->common.SetAliasFrom(*sub);
-        Vec3_Copy(&o->position, &self->position);
-        o->common.SetUserFrom(*sub);
-    }
+    self->LeaveHit(ITEM_BIKUURI_BALL_HIT, *sub);
     self->Finish();
 }
 
