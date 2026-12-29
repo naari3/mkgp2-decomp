@@ -109,4 +109,15 @@ static inline void Race_UpdateLakitu(LakituStart *&lakitu)
     }
 }
 
+/* The start of a race: no times yet, lap 1. */
+static inline void Race_ResetProgress() {
+    g_bestLapTime = 0.0f;
+    g_currentLapTime = 0.0f;
+    g_totalRaceTime = 0.0f;
+    g_currentLap = 1;
+    g_raceResultCode = -2;
+    g_finalLapBannerShown = 0;
+    g_lapChangePending = 0;
+}
+
 #endif /* GAME_RACEFRAME_H */

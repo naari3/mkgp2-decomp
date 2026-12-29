@@ -284,13 +284,7 @@ clGameSingle::clGameSingle() {
     g_raceEndExitTimer = 0;
     g_rendererActivated = 0;
     g_finalRacePosition = 6;
-    g_bestLapTime = 0.0f;
-    g_currentLapTime = 0.0f;
-    g_totalRaceTime = 0.0f;
-    g_currentLap = 1;
-    g_raceResultCode = -2;
-    g_finalLapBannerShown = 0;
-    g_lapChangePending = 0;
+    Race_ResetProgress();
     g_totalLaps = kRaceParamsGp[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
     g_raceTimeRemaining = kRaceParamsGp[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
     g_lapBonusTimeDelta = kRaceParamsGp[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;

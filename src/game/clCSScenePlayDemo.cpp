@@ -248,13 +248,7 @@ DemoRace::DemoRace(int demo, int record) {
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;
-    g_bestLapTime = 0.0f;
-    g_currentLapTime = 0.0f;
-    g_totalRaceTime = 0.0f;
-    g_currentLap = 1;
-    g_raceResultCode = -2;
-    g_finalLapBannerShown = 0;
-    g_lapChangePending = 0;
+    Race_ResetProgress();
     g_totalLaps = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].laps;
     g_raceTimeRemaining = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].timeLimit;
     g_lapBonusTimeDelta = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].lapBonus;

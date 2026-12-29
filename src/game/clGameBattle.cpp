@@ -352,13 +352,7 @@ void VSMode_Init(void* self_)
     SetCourseScene3D(self->scene);
     g_raceEnded = 0;
     g_finalRacePosition = 0;
-    g_bestLapTime = 0.0f;
-    g_currentLapTime = 0.0f;
-    g_totalRaceTime = 0.0f;
-    g_currentLap = 1;
-    g_raceResultCode = -2;
-    g_finalLapBannerShown = 0;
-    g_lapChangePending = 0;
+    Race_ResetProgress();
     g_vsUnreadA = 0;
     g_vsUnreadB = 0;
     g_vsFirstFinishPending = 1;
