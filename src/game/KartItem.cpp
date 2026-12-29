@@ -1480,14 +1480,14 @@ void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     for (int i = 0; i < 3; i++) {
         out[0][i] = m[i][0];
     }
-    for (int j = 0; j < 3; j++) {
-        out[1][j] = m[j][1];
+    for (int i = 0; i < 3; i++) {
+        out[1][i] = m[i][1];
     }
-    for (int k = 0; k < 3; k++) {
-        out[2][k] = m[k][2];
+    for (int i = 0; i < 3; i++) {
+        out[2][i] = m[i][2];
     }
-    for (int n = 0; n < 3; n++) {
-        out[3][n] = m[n][3];
+    for (int i = 0; i < 3; i++) {
+        out[3][i] = m[i][3];
     }
 }
 

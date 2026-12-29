@@ -639,8 +639,8 @@ void ItemGridState::Update() {
             if (alpha > 1.0f) alpha = 1.0f;
         }
         if (!automatic) {
-            for (int j = 3; j < 6; j++) {
-                groups[j]->sprite->alpha = alpha;
+            for (int i = 3; i < 6; i++) {
+                groups[i]->sprite->alpha = alpha;
             }
             SetTextAlpha(textAlpha);
         }

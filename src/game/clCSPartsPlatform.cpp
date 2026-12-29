@@ -312,8 +312,8 @@ void PoseChar::DrawScaled() {
     }
     if ((place == 0 || place == 2) && leftHand) {
         InvWorldScale(leftHand, b);
-        for (int j = 0; j < 3; j++) {
-            b[j][j] *= 0.7f;
+        for (int i = 0; i < 3; i++) {
+            b[i][i] *= 0.7f;
         }
         PSMTXConcat(HSD_JObjGetMtxPtr(leftHand), b, b);
     }
@@ -338,8 +338,8 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = 0;
     cam = 0;
     lights = 0;
-    for (int k = 0; k < 6; k++) {
-        chars[k] = 0;
+    for (int i = 0; i < 6; i++) {
+        chars[i] = 0;
     }
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(JOBJ_HIDDEN);

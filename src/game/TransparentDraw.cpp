@@ -195,8 +195,8 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     this->desc.next = 0;
     this->desc.flags = desc->flags;
     this->desc.attnflags = desc->attnflags;
-    for (int k = 0; k < 4; k++) {
-        this->desc.color[k] = desc->color[k];
+    for (int i = 0; i < 4; i++) {
+        this->desc.color[i] = desc->color[i];
     }
 
     if (desc->position != 0) {
@@ -213,8 +213,8 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     if (desc->interest != 0) {
         this->desc.interest = &interest;
         interest.class_name = 0;
-        for (int j = 0; j < 3; j++) {
-            interest.pos[j] = desc->interest->pos[j];
+        for (int i = 0; i < 3; i++) {
+            interest.pos[i] = desc->interest->pos[i];
         }
         interest.robjdesc = 0;
     } else {

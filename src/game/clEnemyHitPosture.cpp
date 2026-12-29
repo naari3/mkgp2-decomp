@@ -465,8 +465,8 @@ HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     actions[8] = slip.get();
     actions[9] = tornado.get();
     actions[10] = jump.get();
-    for (int j = 0; j < 3; j++) {
-        push[j] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        push[i] = 0.0f;
     }
 }
 

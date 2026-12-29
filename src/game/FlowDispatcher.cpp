@@ -76,8 +76,8 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     for (int i = 0; i < 3; i++) {
         total[i] = 0.0f;
     }
-    for (int j = 0; j < 3; j++) {
-        average[j] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        average[i] = 0.0f;
     }
     frames = 0;
     cleanupTag = 0;
@@ -231,8 +231,8 @@ void FlowDispatcher::DrawDebugOverlay() {
                 average[i] = this->total[i] / frames;
             }
             frames = 0;
-            for (int j = 0; j < 3; j++) {
-                this->total[j] = 0.0f;
+            for (int i = 0; i < 3; i++) {
+                this->total[i] = 0.0f;
             }
         }
         break;

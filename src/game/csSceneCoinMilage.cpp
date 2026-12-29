@@ -989,8 +989,8 @@ void ItemWnd::ShowItem() {
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
         labelColor = (labelColor & 0xFFFFFF00u) | (unsigned char)a;
         textColor = WithAlpha(textColor, a);
-        for (int j = 4; j < 7; j++) {
-            texts[j].color = textColor;
+        for (int i = 4; i < 7; i++) {
+            texts[i].color = textColor;
         }
         SetItemLabels(labelColor);
         if (timer >= 15) {

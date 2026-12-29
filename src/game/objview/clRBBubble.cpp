@@ -254,8 +254,8 @@ void clRBBubble::Draw() {
         return;
     }
     PSMTXCopy(HSD_CObjGetInvViewingMtxPtr(cobj), inv);
-    for (int k = 0; k < 3; k++) {
-        inv[k][3] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        inv[i][3] = 0.0f;
     }
     for (int i = 0; i < BUBBLE_SIZES; i++) {
         GXChannel ch(models[i]->GetRootJObj(), HSD_JObjGetDObj(models[i]->GetRootJObj()), RENDER_XLU, 1);

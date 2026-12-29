@@ -477,8 +477,8 @@ clFlowCCItem::clFlowCCItem() :
     cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
     indicator(0) {
     PlayerData *pd = &g_playerData;
-    for (int k = 0; k < 7; k++) {
-        grp[k] = 0;
+    for (int i = 0; i < 7; i++) {
+        grp[i] = 0;
     }
     indicator = new SpritePairOwner(-1, 0x4A, -1, RES_JOU_CAPTION_SELECT, 4);
     indicator->SetBackPos(597.0f + slide, 344.0f);
@@ -592,8 +592,8 @@ int clFlowCCItem::Update() {
     if (IsIdle() == 1) {
         if (first == 0) {
             first = 1;
-            for (int j = 4; j < 7; j++) {
-                grp[j]->sprite->layer = 6;
+            for (int i = 4; i < 7; i++) {
+                grp[i]->sprite->layer = 6;
             }
             ResCtrl rc;
             for (int row = 0; row < 5; row++) {
@@ -1009,8 +1009,8 @@ void clFlowCCCharaItem::Unused14() {}
  * Rainbow Road stays blank until every other cup is complete. */
 clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     PlayerData *pd = &g_playerData;
-    for (int k = 0; k < 9; k++) {
-        grp[k] = 0;
+    for (int i = 0; i < 9; i++) {
+        grp[i] = 0;
     }
     SpriteGroup_CreateOrInit(&grp[0], kGPGrp0, 0, kGPGrpPos[0].x, kGPGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kGPGrp1, 0, kGPGrpPos[1].x, kGPGrpPos[1].y);
@@ -1204,8 +1204,8 @@ void clFlowCCGP::Unused14() {}
  * losses counter is blanked. */
 clFlowCCBattle::clFlowCCBattle() : blink(0) {
     PlayerData *pd = &g_playerData;
-    for (int j = 0; j < 3; j++) {
-        grp[j] = 0;
+    for (int i = 0; i < 3; i++) {
+        grp[i] = 0;
     }
     for (int i = 0; i < 101; i++) {
         grid[i] = 0.0f;
@@ -1231,8 +1231,8 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     for (int i = 0; i < 7; i++) {
         text[i] = new TextManager();
     }
-    for (int k = 0; k < 6; k++) {
-        text[k]->font = 1;
+    for (int i = 0; i < 6; i++) {
+        text[i]->font = 1;
     }
     text[6]->font = 0;
     text[0]->SetTexture("8/8");
@@ -1245,8 +1245,8 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[1]->advance = -2.0f;
-    for (int k = 2; k < 6; k++) {
-        text[k]->advance = -1.0f;
+    for (int i = 2; i < 6; i++) {
+        text[i]->advance = -1.0f;
     }
     int i;
     for (i = 0; i < 7; i++) {
@@ -1379,8 +1379,8 @@ clFlowCardCheck::clFlowCardCheck() :
     stickLatch(0), page(PAGE_DATE), prevPage(-1), timer(0), state(STATE_START), timeLeft(30.0f), result(-1),
     indicator(0) {
     PlayerData *pd = &g_playerData;
-    for (int k = 0; k < 8; k++) {
-        pages[k] = 0;
+    for (int i = 0; i < 8; i++) {
+        pages[i] = 0;
     }
     SetSyncTarget(FLOW_CARD);
     MenuInput_Enable();
@@ -1389,8 +1389,8 @@ clFlowCardCheck::clFlowCardCheck() :
     FlowGuide_Open(RES_TITLE_CHECK_CARD);
     FlowGuide_SetText(RES_TITLE_CHECK_CARD);
     FlowTimer_Set(timeLeft);
-    for (int k = 0; k < 8; k++) {
-        pages[k] = 0;
+    for (int i = 0; i < 8; i++) {
+        pages[i] = 0;
     }
     for (int i = 0; i < 60; i++) {
         PreloadResource(pd->CardRes(i));

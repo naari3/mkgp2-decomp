@@ -80,11 +80,11 @@ static void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     for (int i = 0; i < 4; i++) {
         out[1][i] = in[1][i];
     }
-    for (int j = 0; j < 4; j++) {
-        out[2][j] = in[2][j];
+    for (int i = 0; i < 4; i++) {
+        out[2][i] = in[2][i];
     }
-    for (int k = 0; k < 4; k++) {
-        out[3][k] = in[3][k];
+    for (int i = 0; i < 4; i++) {
+        out[3][i] = in[3][i];
     }
 }
 
@@ -266,8 +266,8 @@ void Matrix4_Identity(Mtx44 matrix) {
     matrix[2][1] = 0.0f;
     matrix[2][2] = 1.0f;
     matrix[2][3] = 0.0f;
-    for (int j = 0; j < 3; j++) {
-        matrix[3][j] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        matrix[3][i] = 0.0f;
     }
     matrix[3][3] = 1.0f;
 }
@@ -291,11 +291,11 @@ void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right) {
     for (int i = 0; i < 4; i++) {
         out[1][i] = result[1][i];
     }
-    for (int j = 0; j < 4; j++) {
-        out[2][j] = result[2][j];
+    for (int i = 0; i < 4; i++) {
+        out[2][i] = result[2][i];
     }
-    for (int k = 0; k < 4; k++) {
-        out[3][k] = result[3][k];
+    for (int i = 0; i < 4; i++) {
+        out[3][i] = result[3][i];
     }
 }
 
@@ -345,14 +345,14 @@ void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, f
     for (int i = 0; i < 4; i++) {
         dst[i][0] = sx * src[i][0];
     }
-    for (int j = 0; j < 4; j++) {
-        dst[j][1] = sy * src[j][1];
+    for (int i = 0; i < 4; i++) {
+        dst[i][1] = sy * src[i][1];
     }
-    for (int k = 0; k < 4; k++) {
-        dst[k][2] = sz * src[k][2];
+    for (int i = 0; i < 4; i++) {
+        dst[i][2] = sz * src[i][2];
     }
-    for (int n = 0; n < 4; n++) {
-        dst[n][3] = src[n][3];
+    for (int i = 0; i < 4; i++) {
+        dst[i][3] = src[i][3];
     }
 }
 
@@ -632,14 +632,14 @@ void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     for (int i = 0; i < 3; i++) {
         dst[0][i] = src[i][0];
     }
-    for (int j = 0; j < 3; j++) {
-        dst[1][j] = src[j][1];
+    for (int i = 0; i < 3; i++) {
+        dst[1][i] = src[i][1];
     }
-    for (int k = 0; k < 3; k++) {
-        dst[2][k] = src[k][2];
+    for (int i = 0; i < 3; i++) {
+        dst[2][i] = src[i][2];
     }
-    for (int n = 0; n < 3; n++) {
-        dst[3][n] = src[n][3];
+    for (int i = 0; i < 3; i++) {
+        dst[3][i] = src[i][3];
     }
 }
 
@@ -649,13 +649,13 @@ void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {
     for (int i = 0; i < 3; i++) {
         dst[i][0] = src[0][i];
     }
-    for (int j = 0; j < 3; j++) {
-        dst[j][1] = src[1][j];
+    for (int i = 0; i < 3; i++) {
+        dst[i][1] = src[1][i];
     }
-    for (int k = 0; k < 3; k++) {
-        dst[k][2] = src[2][k];
+    for (int i = 0; i < 3; i++) {
+        dst[i][2] = src[2][i];
     }
-    for (int n = 0; n < 3; n++) {
-        dst[n][3] = src[3][n];
+    for (int i = 0; i < 3; i++) {
+        dst[i][3] = src[3][i];
     }
 }

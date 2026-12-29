@@ -333,12 +333,12 @@ int clFlowRoulette::Update() {
              * srawi 3), so the reels sit at 160 and jump to 205 on frame 8
              * instead of sliding down with the fade */
             float y = 160.0f + 45.0f * (float)(intro / 8);
-            for (int j = 0; j < 3; j++) {
-                groups[j]->sprite->y = y;
+            for (int i = 0; i < 3; i++) {
+                groups[i]->sprite->y = y;
             }
             float alpha = (float)intro / 8.0f;
-            for (int k = 0; k < 3; k++) {
-                groups[k]->sprite->alpha = alpha;
+            for (int i = 0; i < 3; i++) {
+                groups[i]->sprite->alpha = alpha;
             }
         }
         if (intro == 16) {

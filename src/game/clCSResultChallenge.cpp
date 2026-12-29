@@ -53,8 +53,8 @@ struct InputManager;
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
 inline void ResCtrl::FillColors(unsigned int c) {
-    for (int j = 0; j < 4; j++) {
-        colors[j] = c;
+    for (int i = 0; i < 4; i++) {
+        colors[i] = c;
     }
 }
 

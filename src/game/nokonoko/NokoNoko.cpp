@@ -205,8 +205,8 @@ extern "C" void NokoNoko_Shutdown(void) {
     }
     g_nokonokoModels[0] = 0;
     g_nokonokoHead = 0;
-    for (int j = 1; j < 4; j++) {
-        g_nokonokoModels[j] = 0;
+    for (int i = 1; i < 4; i++) {
+        g_nokonokoModels[i] = 0;
     }
     unsigned int t = OSTicksToSeconds(OSGetTick());
     ResetHit();

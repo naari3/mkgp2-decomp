@@ -126,8 +126,8 @@ clFlowKart::clFlowKart() {
     }
     timeLeft = 20.0f;
     frame = 0;
-    for (int j = 3; j < 6; j++) {
-        sprites[j] = 0;
+    for (int i = 3; i < 6; i++) {
+        sprites[i] = 0;
     }
     vector.x = 0.0f;
     vector.y = 0.0f;
@@ -255,8 +255,8 @@ int clFlowKart::Update() {
                 sprites[i] = 0;
             }
             frame = 0;
-            for (int j = 3; j < 6; j++) {
-                sprites[j] = 0;
+            for (int i = 3; i < 6; i++) {
+                sprites[i] = 0;
             }
             pending = 1;
             SetRumbleOutput(0, 0);

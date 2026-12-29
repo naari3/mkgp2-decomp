@@ -595,8 +595,8 @@ inline void TimerDisplay::UpdateDigits() {
         SpriteLayer_SetResource(digits[2], tensRes);
         SpriteLayer_SetResource(digits[3], ones + RES_DN_DISTANCE_DIGIT_0);
     }
-    for (int j = 0; j < 7; j++) {
-        SpriteHandle_RecomputeCull(digits[j]);
+    for (int i = 0; i < 7; i++) {
+        SpriteHandle_RecomputeCull(digits[i]);
     }
 }
 

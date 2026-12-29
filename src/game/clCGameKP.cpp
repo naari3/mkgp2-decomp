@@ -718,8 +718,8 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
  * for the wait and the attack choice. */
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
 
-    for (int k = 0; k < 4; k++) {
-        anims[k] = 0;
+    for (int i = 0; i < 4; i++) {
+        anims[i] = 0;
     }
     state = KOOPA_IDLE;
     reqState = KOOPA_IDLE;

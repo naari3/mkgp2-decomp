@@ -71,8 +71,8 @@ clMnCardT01::clMnCardT01(int id) :
     texts[1].SetTexture(g_noCardWarningText[jp][1]);
     texts[2].SetTexture(g_noCardWarningText[jp][2]);
     if (jp == 1) {
-        for (int j = 0; j < 3; j++) {
-            texts[j].advance = -2.0f;
+        for (int i = 0; i < 3; i++) {
+            texts[i].advance = -2.0f;
         }
     }
     CreditMgr_SetActiveSlot(2);
