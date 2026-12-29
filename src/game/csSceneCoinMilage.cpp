@@ -106,8 +106,8 @@ static const KartPose kKartPoses[13] = {
  * animations also key their digit slots by these ids. */
 enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
 
-static unsigned int PackColor(int r, int g, int b, unsigned char a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
+static unsigned int PackColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+    return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
 typedef nsMenuUtil::clMenuNode FadeObj;

@@ -988,7 +988,7 @@ unsigned char clSound::getBgmVolume(void) {
  * when no card is in the reader. */
 unsigned char clSound::cardVolumeLevel(int forcedId) {
     if (forcedId < 0) {
-        if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {
+        if (Sci2Card_IsCardInReader() == 0) {
             return 0x5F;
         }
         forcedId = g_playerData.volume;
