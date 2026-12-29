@@ -276,6 +276,10 @@ inline void clCSKartModel::PlaceTire(HSD_JObj *&tire, const char *name) {
     HSD_JObjSetTranslate(tire, &v);
 }
 
+inline void clCSKartModel::HideTire(const char *joint) {
+    HSD_JObjSetFlagsAll(tires->ResolveJointByName(joint), JOBJ_HIDDEN);
+}
+
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
     CharacterData *cd;
@@ -339,26 +343,26 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         sprintf(buf, "%s_cart_tire_rr_joint", g_kartPreviewCharaNames[chara]);
         PlaceTire(tireSetRR, buf);
 
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_fl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_fr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_rl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_rr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_fl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_fr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_rl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_rr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_fl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_fr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_rl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_rr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_fl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_fr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_rl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_rr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_fl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_fr_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_rl_joint"), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_rr_joint"), JOBJ_HIDDEN);
+        HideTire("cart_big_tire_fl_joint");
+        HideTire("cart_big_tire_fr_joint");
+        HideTire("cart_big_tire_rl_joint");
+        HideTire("cart_big_tire_rr_joint");
+        HideTire("cart_kaku_tire_fl_joint");
+        HideTire("cart_kaku_tire_fr_joint");
+        HideTire("cart_kaku_tire_rl_joint");
+        HideTire("cart_kaku_tire_rr_joint");
+        HideTire("cart_oil_tire_fl_joint");
+        HideTire("cart_oil_tire_fr_joint");
+        HideTire("cart_oil_tire_rl_joint");
+        HideTire("cart_oil_tire_rr_joint");
+        HideTire("cart_punk_grid_fl_joint");
+        HideTire("cart_punk_grid_fr_joint");
+        HideTire("cart_punk_grid_rl_joint");
+        HideTire("cart_punk_grid_rr_joint");
+        HideTire("cart_punk_tire_fl_joint");
+        HideTire("cart_punk_tire_fr_joint");
+        HideTire("cart_punk_tire_rl_joint");
+        HideTire("cart_punk_tire_rr_joint");
 
         for (i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
