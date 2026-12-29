@@ -57,6 +57,7 @@ InputCmd::~InputCmd() {
     delete[] samples;
 }
 
+/* Adds a sample to the ring; when it is full the oldest one goes. */
 void InputCmd::PushSample(int code, float steer, float accel, float brake) {
     InputCmdSample *sample = &samples[writeIndex];
     sample->steer = steer;

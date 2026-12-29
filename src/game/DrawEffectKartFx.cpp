@@ -3591,6 +3591,8 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
     DrawEffect_TickTimers(d->timers);
 }
 
+/* Spawns four curse puffs (Effect_CurseSmoke_Update) at each rear wheel
+ * and ends. */
 void Effect_CurseSmokeSpawner_Update(DrawEffect *self)
 {
     for (int side = 0; side < 2; side++) {
