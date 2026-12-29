@@ -129,6 +129,12 @@ static void DestroyNormals() {
     }
 }
 
+static inline void LoadModel(int i, int clone) {
+    g_nokonokoModels[i] = new clNormal3D(g_nokoNokoAnimFiles[i], clone);
+    g_nokonokoModels[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[i]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
+}
+
 extern "C" void NokoNoko_Init(float value) {
     if (g_nokonokoEnable) {
         while (g_nokonokoHead) {
@@ -149,18 +155,10 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoHitPos.z = 0.0f;
     g_nokonokoHitRadius = 0.0f;
     g_nokonokoRandIndex = seconds % 64;
-    g_nokonokoModels[0] = new clNormal3D(g_nokoNokoAnimFiles[0], 0);
-    g_nokonokoModels[0]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[0]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    g_nokonokoModels[1] = new clNormal3D(g_nokoNokoAnimFiles[1], 0);
-    g_nokonokoModels[1]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[1]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    g_nokonokoModels[2] = new clNormal3D(g_nokoNokoAnimFiles[2], 0);
-    g_nokonokoModels[2]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[2]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
-    g_nokonokoModels[3] = new clNormal3D(g_nokoNokoAnimFiles[3], 1);
-    g_nokonokoModels[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_nokonokoModels[3]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
+    LoadModel(0, 0);
+    LoadModel(1, 0);
+    LoadModel(2, 0);
+    LoadModel(3, 1);
     NokoNoko *tail = 0;
     for (SpawnRow *row = g_nokoNokoSpawnTable; !row->IsEnd(); ++row) {
         Vec pos;
