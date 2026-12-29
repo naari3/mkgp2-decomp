@@ -1,4 +1,5 @@
 /* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
+#include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemTimer.h"
@@ -113,7 +114,7 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
 
 inline void ItemWorkCommon::StopBarrelRollSE() {
     if (rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0xbd, rollSeCh);
+        SoundMgr_StopSE_OrSpecial(SE_TARU_ROLL, rollSeCh);
         rollSeCh = -1;
     }
 }
@@ -265,12 +266,12 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     }
                 }
                 if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(0xbd);
+                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(SE_TARU_ROLL);
                     if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional(0xbd, self->position, sub->rollSeCh);
+                        SoundMgr_PlaySE_Positional(SE_TARU_ROLL, self->position, sub->rollSeCh);
                     }
                 } else {
-                    SoundMgr_PlaySE_WithChannel(0xbd, self->position, sub->rollSeCh);
+                    SoundMgr_PlaySE_WithChannel(SE_TARU_ROLL, self->position, sub->rollSeCh);
                 }
             } else {
                 sub->StopBarrelRollSE();
@@ -380,6 +381,6 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     Item_ShellPile_Spawn(item, state);
-    SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position, 0);
     Item_Finish(item);
 }

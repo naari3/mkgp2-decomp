@@ -3,6 +3,7 @@
  * ahead, they home on a kart and bounce off walls; a kart or item hit breaks
  * them into pieces (Item_ShellPile_Spawn); at the end of their time they fade out,
  * and one that drops off the course falls on while it fades. */
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -221,7 +222,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
-                    SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position, 0);
                     item->subStep = ITEM_TOSS_LANDED;
                 }
                 Item_Stop(item);

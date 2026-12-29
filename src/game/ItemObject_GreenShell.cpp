@@ -1,5 +1,6 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -135,7 +136,7 @@ void Item_Tick_Shell(ItemObject *self) {
 
 inline void GreenShellWork::StopRollSE() {
     if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0x80, seCh);
+        SoundMgr_StopSE_OrSpecial(SE_GREEN_SHELL_ROLL, seCh);
         seCh = -1;
     }
 }
@@ -329,12 +330,12 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(0x80);
+            w->seCh = SoundMgr_FindFreeSEChannel(SE_GREEN_SHELL_ROLL);
             if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(0x80, self->position, w->seCh);
+                SoundMgr_PlaySE_Positional(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x80, self->position, w->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
         }
         break;
     }

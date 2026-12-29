@@ -12,6 +12,7 @@
  * clRecDisp, clRnkDisp, clCoinDisp, ...: the setters from the last one back).
  */
 
+#include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
@@ -358,10 +359,10 @@ void HudManager::FrameUpdate() {
                 list->Add(clRaceCountNum_Create(warnSecond, 4, warnSecond + 60), 0);
                 warnSecond--;
             }
-            if (SoundMgr_IsActive(3) == 1) {
-                SoundMgr_Stop(3);
+            if (SoundMgr_IsActive(SE_TIME_WARNING) == 1) {
+                SoundMgr_Stop(SE_TIME_WARNING);
             }
-            SoundMgr_PlaySE(3);
+            SoundMgr_PlaySE(SE_TIME_WARNING);
         }
     }
 

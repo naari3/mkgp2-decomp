@@ -5,6 +5,7 @@
  * pieces (Item_ShellPile_Spawn); an item or a wall break it at once; a fall or
  * the end of its time make it tumble on and fade. */
 
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -92,7 +93,7 @@ void Item_Tick_Egg(ItemObject *self) {
 
 inline void ItemWorkCommon::StopRollSE() {
     if (rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(200, rollSeCh);
+        SoundMgr_StopSE_OrSpecial(SE_EGG_ROLL, rollSeCh);
         rollSeCh = -1;
     }
 }
@@ -228,12 +229,12 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     }
                 }
                 if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(200);
+                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(SE_EGG_ROLL);
                     if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional(200, self->position, sub->rollSeCh);
+                        SoundMgr_PlaySE_Positional(SE_EGG_ROLL, self->position, sub->rollSeCh);
                     }
                 } else {
-                    SoundMgr_PlaySE_WithChannel(200, self->position, sub->rollSeCh);
+                    SoundMgr_PlaySE_WithChannel(SE_EGG_ROLL, self->position, sub->rollSeCh);
                 }
             } else {
                 sub->StopRollSE();

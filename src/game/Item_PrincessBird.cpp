@@ -1,5 +1,6 @@
 /* 0x80111124..0x80111D8C: the princess bird (ITEM_PRINCESS_BIRD,
  * it_m_01_princess_bird.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
@@ -138,7 +139,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -191,7 +192,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -256,7 +257,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                     e->work.driver = sub->target;
                 }
             }
-            SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
             sub->timers[0] = 60;
             self->subStep++;
         case ITEM_STEP_RUN:

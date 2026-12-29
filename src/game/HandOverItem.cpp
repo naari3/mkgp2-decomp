@@ -1,5 +1,6 @@
 /* 0x800FCCAC..0x800FD784: the magic hand item (ITEM_MAGIC_HAND,
  * it_e_01_magic_hand.dat). */
+#include "game/SoundIds.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
@@ -197,7 +198,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                     sub->u14.angle = 1.0f;
                     sub->takerState = sub->target->CancelItem();
                     self->DispatchHit(0, &self->position, sub->target);
-                    SoundMgr_PlaySE_Positional(0xB1, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position, 0);
                     self->subStep++;
                     self->mode = 0;
                 }

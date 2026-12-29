@@ -1,5 +1,6 @@
 /* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
  * it_n_05_dosn.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -174,7 +175,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         self->EaseScale(5.0f);
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
             self->velocity.y = 3.0f;
             self->velocity.x *= 0.1f;
@@ -339,7 +340,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
             self->velocity.y = 3.0f;
             self->velocity.x *= 0.1f;

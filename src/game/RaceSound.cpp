@@ -14,6 +14,7 @@
  * Commands 6 to 8 start and stop the looping SEs 0xA8 (the speaker item),
  * 0xCA (the power-up items) and 0xBF, which SoundMgr_PlaySE_Positional and
  * SoundMgr_StopSE_OrSpecial route here as a count. */
+#include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/types/RaceSound.h"
 #include "dolphin/mtx.h"
@@ -359,10 +360,10 @@ void RaceSound::Command(unsigned int cmd, int on) {
         break;
     case RSCMD_REVERSE_WARNING:
         if (on != 0) {
-            SoundMgr_PlaySE(0x47);
+            SoundMgr_PlaySE(SE_REVERSE_WARNING);
         } else {
             if (g_raceSound != 0) {
-                ClSound_Stop(0x47);
+                ClSound_Stop(SE_REVERSE_WARNING);
             }
         }
         break;
@@ -512,19 +513,19 @@ void RaceSound::Update() {
                 if (this->speakerLoopFade > 1.0f) {
                     this->speakerLoopFade = 1.0f;
                 }
-                if (!SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_PlaySE(0xa8);
+                if (!SoundMgr_IsActive(SE_SPEAKER_LOOP)) {
+                    SoundMgr_PlaySE(SE_SPEAKER_LOOP);
                 }
-                SoundMgr_SetVolume(0xa8, 127.0f * this->speakerLoopFade);
+                SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * this->speakerLoopFade);
             } else {
                 this->speakerLoopFade -= 0.02f;
                 if (this->speakerLoopFade < 0.0f) {
                     this->speakerLoopFade = 0.0f;
                 }
-                if (SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_SetVolume(0xa8, 127.0f * this->speakerLoopFade);
+                if (SoundMgr_IsActive(SE_SPEAKER_LOOP)) {
+                    SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * this->speakerLoopFade);
                     if (0.0f == this->speakerLoopFade) {
-                        SoundMgr_Stop(0xa8);
+                        SoundMgr_Stop(SE_SPEAKER_LOOP);
                     }
                 }
             }
@@ -533,16 +534,16 @@ void RaceSound::Update() {
                 if (this->powerUpLoopFade > 1.0f) {
                     this->powerUpLoopFade = 1.0f;
                 }
-                if (!SoundMgr_IsActive(0xca)) {
-                    SoundMgr_PlaySE(0xca);
+                if (!SoundMgr_IsActive(SE_POWERUP_LOOP)) {
+                    SoundMgr_PlaySE(SE_POWERUP_LOOP);
                 }
             } else {
                 this->powerUpLoopFade -= 0.02f;
                 if (this->powerUpLoopFade < 0.0f) {
                     this->powerUpLoopFade = 0.0f;
                 }
-                if (SoundMgr_IsActive(0xca)) {
-                    SoundMgr_Stop(0xca);
+                if (SoundMgr_IsActive(SE_POWERUP_LOOP)) {
+                    SoundMgr_Stop(SE_POWERUP_LOOP);
                 }
             }
             if (this->level > 0) {
@@ -592,7 +593,7 @@ void RaceSound::Update() {
             }
             break;
         case RSBGM_LAP:
-            if ((unsigned char)SoundMgr_Play(0x49)) {
+            if ((unsigned char)SoundMgr_Play(SE_LAP)) {
                 EndMode();
             }
             break;
@@ -619,11 +620,11 @@ void RaceSound::Update() {
             switch (this->phase) {
             case 0:
                 if (this->mode == RSBGM_FINISH_ON) {
-                    if ((unsigned char)SoundMgr_Play(0x1c)) {
+                    if ((unsigned char)SoundMgr_Play(SE_GOAL_WIN)) {
                         this->phase++;
                     }
                 } else {
-                    if ((unsigned char)SoundMgr_Play(0x1e)) {
+                    if ((unsigned char)SoundMgr_Play(SE_GOAL_LOSE)) {
                         this->phase++;
                     }
                 }

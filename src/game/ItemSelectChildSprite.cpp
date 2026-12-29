@@ -1,4 +1,5 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
+#include "game/SoundIds.h"
 #include "game/types/Vec2.h"
 #include "game/ItemEffectFlags.h"
 #include "game/RaceSound.h"
@@ -168,7 +169,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
             color = 0x7f7f7fff;
         } else {
             if (value == 6 && mode) {
-                SoundMgr_PlaySE(0x4e);
+                SoundMgr_PlaySE(SE_ROULETTE_STOP);
             }
             color = -1;
         }

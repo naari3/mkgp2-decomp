@@ -1,5 +1,6 @@
 /* 0x8010A384..0x8010B664: the Boss Galaga item (ITEM_BOSS_GARAGA,
  * it_s_05_boss_gyaraga.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteInline.h"
@@ -188,7 +189,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }

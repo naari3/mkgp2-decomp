@@ -1,5 +1,6 @@
 /* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
  * ITEM_FIRE_BALL_L). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -249,7 +250,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 }
                 Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
             }
-            SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_FIREBALL_THROW, self->position, 0);
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;

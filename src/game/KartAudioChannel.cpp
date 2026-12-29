@@ -1,6 +1,7 @@
 /* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item
  * and voice sounds of one kart (eight split units joined). The file's tables stand at its top, in
  * .rodata order. */
+#include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/types/SoundSource.h"
 #include "game/GameIds.h"
@@ -91,10 +92,10 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
         }
         break;
     case ITEM_HEAVY_KINOKO:
-        PlaySE(0xC6);
+        PlaySE(SE_HEAVY_KINOKO);
         break;
     case ITEM_HANSYA_SHIELD:
-        PlaySE(0xA4);
+        PlaySE(SE_HANSYA_SHIELD);
         break;
     case ITEM_TOUMEI_KINOKO:
         PlaySE(0xC7);
@@ -106,7 +107,7 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
         }
         break;
     case ITEM_KYODAIKA_KINOKO:
-        PlaySE(0xA1);
+        PlaySE(SE_KYODAIKA_KINOKO);
         break;
     case ITEM_CAKE:
     case ITEM_NINNIKU:
@@ -118,7 +119,7 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
     case ITEM_SPECIAL_COIN_L:
     case ITEM_SPECIAL_COIN_M:
     case ITEM_FAIRY:
-        PlaySE(0x64);
+        PlaySE(SE_RECOVER);
         break;
     }
 }
@@ -132,12 +133,12 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_KAKUKAKU_TIYA:
-        PlaySE(0x63);
+        PlaySE(SE_SPIKE_HIT);
         PlaySE(0x8A);
         break;
     case ITEM_TARAI:
     case ITEM_GOLD_TARAI:
-        PlaySE(0x85);
+        PlaySE(SE_TARAI_HIT);
         break;
     case ITEM_PIE:
         PlaySE(0x84);
@@ -148,7 +149,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
         }
         break;
     case ITEM_GUNYA_GUMMI:
-        PlaySE(0xCF);
+        PlaySE(SE_GUNYA_GUMMI_HIT);
         break;
     }
 }
@@ -203,7 +204,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
         }
         break;
     case ITEM_KYODAIKA_KINOKO:
-        PlaySE(0xA2);
+        PlaySE(SE_KYODAIKA_KINOKO_END);
         break;
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
@@ -211,7 +212,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
         SoundMgr_Stop(ChannelSe(0x8A));
         break;
     case ITEM_GUNYA_GUMMI:
-        SoundMgr_Stop(ChannelSe(0xCF));
+        SoundMgr_Stop(ChannelSe(SE_GUNYA_GUMMI_HIT));
         break;
     }
 }
@@ -423,10 +424,10 @@ void KartAudioChannel::SetMode(int state)
     if (mode != state) {
         switch (mode) {
         case KARTAUDIO_GRIP:
-            SoundMgr_Stop(ChannelSe(0x51));
+            SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
             break;
         case KARTAUDIO_DRIFT:
-            SoundMgr_Stop(ChannelSe(0x52));
+            SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
             break;
         default:
             return;
@@ -506,10 +507,10 @@ void KartAudioChannel::Update()
         if (loopPlaying == 1) {
             switch (mode) {
             case KARTAUDIO_GRIP:
-                SoundMgr_Stop(ChannelSe(0x51));
+                SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
                 break;
             case KARTAUDIO_DRIFT:
-                SoundMgr_Stop(ChannelSe(0x52));
+                SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
                 break;
             }
             loopPlaying = 0;
@@ -519,10 +520,10 @@ void KartAudioChannel::Update()
         if (enabled == 1) {
             switch (mode) {
             case KARTAUDIO_GRIP:
-                PlaySE(0x51);
+                PlaySE(SE_KART_GRIP);
                 break;
             case KARTAUDIO_DRIFT:
-                PlaySE(0x52);
+                PlaySE(SE_KART_DRIFT);
                 break;
             }
         }
@@ -530,10 +531,10 @@ void KartAudioChannel::Update()
     if (loopPlaying == 1) {
         switch (mode) {
         case KARTAUDIO_GRIP:
-            SoundMgr_SetPitch(ChannelSe(0x51), 16380.0f * loopLevel);
+            SoundMgr_SetPitch(ChannelSe(SE_KART_GRIP), 16380.0f * loopLevel);
             break;
         case KARTAUDIO_DRIFT:
-            SoundMgr_SetPitch(ChannelSe(0x52), 16380.0f * loopLevel);
+            SoundMgr_SetPitch(ChannelSe(SE_KART_DRIFT), 16380.0f * loopLevel);
             break;
         }
     }
@@ -555,12 +556,12 @@ void KartAudioChannel::Update()
         engineTarget = 0.0f;
         engineLevel = 0.0f;
     }
-    if (!SoundMgr_IsActive(ChannelSe(0x50)) && enabled == 1) {
-        PlaySE(0x50);
+    if (!SoundMgr_IsActive(ChannelSe(SE_KART_ENGINE)) && enabled == 1) {
+        PlaySE(SE_KART_ENGINE);
     }
     int pitch = Clamp<int>((int)(8192.0f * engineLevel) + 0x2000, 0x2000, 0x3F80);
-    if (SoundMgr_IsActive(ChannelSe(0x50)) == 1 && enabled == 1) {
-        SoundMgr_SetPitch(ChannelSe(0x50), pitch);
+    if (SoundMgr_IsActive(ChannelSe(SE_KART_ENGINE)) == 1 && enabled == 1) {
+        SoundMgr_SetPitch(ChannelSe(SE_KART_ENGINE), pitch);
     }
 
     if (tireSE == 2) {
@@ -577,9 +578,9 @@ void KartAudioChannel::Update()
 
 void KartAudioChannel::StopEngineSE(unsigned char flag)
 {
-    SoundMgr_Stop(ChannelSe(0x52));
-    SoundMgr_Stop(ChannelSe(0x51));
-    SoundMgr_Stop(ChannelSe(0x50));
+    SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
+    SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
+    SoundMgr_Stop(ChannelSe(SE_KART_ENGINE));
     muted = flag;
 }
 
@@ -604,9 +605,9 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
 }
 
 KartAudioChannel::~KartAudioChannel() {
-    SoundMgr_Stop(ChannelSe(0x50));
-    SoundMgr_Stop(ChannelSe(0x51));
-    SoundMgr_Stop(ChannelSe(0x52));
+    SoundMgr_Stop(ChannelSe(SE_KART_ENGINE));
+    SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
+    SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
     if (surfaceSE >= 0) {
         SoundMgr_Stop(surfaceSE | ((channel & 0xF) << 27));
     }

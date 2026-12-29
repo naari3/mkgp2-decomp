@@ -4,6 +4,7 @@
  * ball (MRO_suikaball.dat) through four checkpoints and over the goal
  * line, for coins. */
 
+#include "game/SoundIds.h"
 #include "game/SceneFog.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -432,7 +433,7 @@ clCGameMR::clCGameMR() {
 clCGameMR::~clCGameMR() {
     delete this->coinBurst;
     FreeBufs();
-    SoundMgr_Stop(0x24);
+    SoundMgr_Stop(SE_AMBIENCE_MR);
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete this->scene;
@@ -492,12 +493,12 @@ int clCGameMR::Update() {
     }
     if (!IsRaceStarted()) {
         if (bgmOn == 0) {
-            SoundMgr_Play(0x24);
+            SoundMgr_Play(SE_AMBIENCE_MR);
             SoundMgr_Play(0xd5);
             bgmOn = 1;
         }
     } else if (bgmOn == 1) {
-        ClSound_FadeOut(0x24, 1);
+        ClSound_FadeOut(SE_AMBIENCE_MR, 1);
         ClSound_FadeOut(0xd5, 1);
         bgmOn = 0;
     }
@@ -543,7 +544,7 @@ int clCGameMR::Update() {
     suikaBall->UpdatePhysics(mtx, &delta, 12.0f);
     if (suikaBall->hit) {
         car->GetDriver()->ReactRear();
-        SoundMgr_PlaySE(0x5d);
+        SoundMgr_PlaySE(SE_MR_WATERMELON_HIT);
         speedScale = 0.3f;
     } else {
         speedScale += 0.01f;

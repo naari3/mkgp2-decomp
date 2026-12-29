@@ -3,6 +3,7 @@
  * 0x80081184..0x8008299C. -inline deferred: the functions are written in
  * reverse address order.
  */
+#include "game/SoundIds.h"
 #include "game/CreditMgr.h"
 
 #include "triforce/amcoin.h"
@@ -84,7 +85,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         if (event == INSERT_COIN) {
             SoundMgr_Play(1);
         } else if (event == INSERT_CREDIT) {
-            SoundMgr_Play(2);
+            SoundMgr_Play(SE_CREDIT_ADDED);
         }
     }
     if (event != INSERT_NONE) {

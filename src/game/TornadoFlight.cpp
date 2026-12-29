@@ -1,4 +1,5 @@
 /* Homing child, flight and held tornado states. */
+#include "game/SoundIds.h"
 #include "game/ItemDispose.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
@@ -246,7 +247,7 @@ void Item_Tornado_Flight(ItemObject *self) {
             sub->tornado.children[i] = 0;
         }
         if (sub->common.rollSeCh >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x82, sub->common.rollSeCh);
+            SoundMgr_StopSE_OrSpecial(SE_TORNADO, sub->common.rollSeCh);
             sub->common.rollSeCh = -1;
         }
         self->FreeToPool();
@@ -255,12 +256,12 @@ void Item_Tornado_Flight(ItemObject *self) {
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (sub->common.rollSeCh < 0) {
-        sub->common.rollSeCh = SoundMgr_FindFreeSEChannel(0x82);
+        sub->common.rollSeCh = SoundMgr_FindFreeSEChannel(SE_TORNADO);
         if (sub->common.rollSeCh >= 0) {
-            SoundMgr_PlaySE_Positional(0x82, self->position, sub->common.rollSeCh);
+            SoundMgr_PlaySE_Positional(SE_TORNADO, self->position, sub->common.rollSeCh);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(0x82, self->position, sub->common.rollSeCh);
+        SoundMgr_PlaySE_WithChannel(SE_TORNADO, self->position, sub->common.rollSeCh);
     }
 
     sub->tornado.phase += 0.0055555557f;

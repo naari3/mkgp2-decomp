@@ -1,5 +1,6 @@
 /* 0x80115474..0x80116120: the rabbit ears (ITEM_USA_MIMI,
  * it_w_02_rabbit_jump.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemReactInline.h"
@@ -150,7 +151,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.x *= 0.6f;
         self->velocity.z *= 0.6f;
         self->velocity.y = 2.0f;
-        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -171,7 +172,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_KnockUp(self, 0.1f);
-            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -236,7 +237,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                     e->work.flags[3] = 1;
                 }
             }
-            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
             self->step++;
         }
         break;

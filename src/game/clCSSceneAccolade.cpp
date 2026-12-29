@@ -5,6 +5,7 @@
  * coins), with the pump models it stands on (ObjTrio / ObjPair and their
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
+#include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
@@ -245,7 +246,7 @@ inline ObjTrio::ObjTrio() {
         const float &scale = sPumpTrioScale[i];
         const Vec &pos = sPumpTrioPos[i];
         const Vec &rot = sPumpTrioRot[i];
-        objs[i] = new clCSModel(ItemRes_GetModelPathByKey(0x32), 1);
+        objs[i] = new clCSModel(ItemRes_GetModelPathByKey(ITEM_BANANA), 1);
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], pos, 0.02f);
@@ -366,7 +367,7 @@ TripleHolder::TripleHolder(int layer, float x, float y, float s) {
         const float &scale = sPumpTrioScale[i];
         const Vec &pos = sPumpTrioPos[i];
         const Vec &rot = sPumpTrioRot[i];
-        parts[i] = new clCSModel(ItemRes_GetModelPathByKey(0x32), 1);
+        parts[i] = new clCSModel(ItemRes_GetModelPathByKey(ITEM_BANANA), 1);
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);
         GtSetPos(parts[i], pos, s);
@@ -743,7 +744,7 @@ void clCSSceneAccolade::Update() {
     switch (this->state) {
     case STATE_FADE_IN:
         if (this->fanfareOn == 0) {
-            SoundMgr_Play(0x1F);
+            SoundMgr_Play(SE_FANFARE);
             this->fanfareOn = 1;
         }
         DrawScreenFill(6, 0.0f, 0.0f, 0.0f, 1.0f - this->t / 30.0f);
@@ -938,7 +939,7 @@ void clCSSceneAccolade::Update() {
         break;
     case STATE_FADE_OUT:
         if (this->fanfareOn != 0) {
-            ClSound_FadeOut(0x1F, 5);
+            ClSound_FadeOut(SE_FANFARE, 5);
             this->fanfareOn = 0;
         }
         this->resultStage->Update();
@@ -962,7 +963,7 @@ void clCSSceneAccolade::Update() {
         this->itemFader->AdvanceAnim(0.0165f);
     }
     if (this->state <= STATE_TITLE_SCENE_HOLD && this->state >= STATE_PRIZE_IN && this->titleChanged == 1 && this->titleEarned == 0 && this->cupCleared == 0 &&
-        !ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_SYS_SLT)) {
+        !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
         ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
         clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     }

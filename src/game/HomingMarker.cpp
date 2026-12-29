@@ -2,6 +2,7 @@
  * shows over its target. EffectHandle and HomingReticle draw its layers,
  * HomingMarker follows and locks the target. The effect resource is shared:
  * the first HomingReticle creates it, the last one frees it. */
+#include "game/SoundIds.h"
 #include "game/HomingMarker.h"
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
@@ -168,7 +169,7 @@ HomingMarker::HomingMarker(KartDriver *driver) {
 HomingMarker::~HomingMarker() {
     delete reticle;
     reticle = 0;
-    SoundMgr_Stop(0x6B);
+    SoundMgr_Stop(SE_HOMING_LOCKED);
 }
 
 /* Real C++ for the inlined deletes; mangled names are bridged in
@@ -210,7 +211,7 @@ void HomingMarker::Stop() {
         this->reticle->id = HomingReticle::PHASE_OFF;
     }
     if (this->driver->localPlayer) {
-        SoundMgr_Stop(0x6B);
+        SoundMgr_Stop(SE_HOMING_LOCKED);
     }
 }
 
@@ -299,11 +300,11 @@ void HomingMarker::Update() {
     this->reticle->Update();
     if (this->driver->localPlayer) {
         if (state == HomingReticle::PHASE_LOCKED) {
-            if (!SoundMgr_IsActive(0x6B)) {
-                SoundMgr_PlaySE(0x6B);
+            if (!SoundMgr_IsActive(SE_HOMING_LOCKED)) {
+                SoundMgr_PlaySE(SE_HOMING_LOCKED);
             }
         } else {
-            SoundMgr_Stop(0x6B);
+            SoundMgr_Stop(SE_HOMING_LOCKED);
         }
     }
 }

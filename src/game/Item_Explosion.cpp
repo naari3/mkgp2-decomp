@@ -1,5 +1,6 @@
 /* 0x80107B00..0x80108484: the items that are only an effect and a hit area:
  * explosions, smoke clouds (the _HIT forms) and the surprise ball's burst. */
+#include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -67,7 +68,7 @@ void Item_Tick_Explosion(ItemObject *self) {
             }
         }
         Vec pos = self->position;
-        SoundMgr_PlaySE_Positional(0x60, pos, 0);
+        SoundMgr_PlaySE_Positional(SE_EXPLOSION, pos, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
@@ -124,7 +125,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             w->u14.t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
-        SoundMgr_PlaySE_Positional(0xBC, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ONARA_HIT, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
@@ -256,7 +257,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
         }
-        SoundMgr_PlaySE_Positional(0xC4, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_BIKKURI_BALL_BURST, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:

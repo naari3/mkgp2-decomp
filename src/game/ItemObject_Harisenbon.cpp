@@ -1,5 +1,6 @@
 /* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
  * it_c_04_harisenbon_A..C.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
@@ -339,7 +340,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             if (sub->smoke != 0) {
                 sub->smoke->finished = 1;
             }
@@ -378,7 +379,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             sub->smoke = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_KnockUp(self, 0.2f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {

@@ -2,6 +2,7 @@
  * course. The constructor takes the world position of every child joint of
  * the given joint; Update keeps sound 0x2A playing and places it at the
  * position nearest the listener (SoundMgr_SetPosNearest). */
+#include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
@@ -43,7 +44,7 @@ clDKFallSound::~clDKFallSound() {
         delete[] positions;
     }
     if (playing) {
-        SoundMgr_Stop(0x2A);
+        SoundMgr_Stop(SE_DK_FALL);
         playing = 0;
     }
     DebugPrintf(" DeleteMapEffect : clDKFallSound\n");
@@ -54,7 +55,7 @@ void clDKFallSound::Update() {
         return;
     }
     if (!playing) {
-        playing = SoundMgr_PlaySE(0x2A);
+        playing = SoundMgr_PlaySE(SE_DK_FALL);
     }
-    SoundMgr_SetPosNearest(0x2A, positions, count);
+    SoundMgr_SetPosNearest(SE_DK_FALL, positions, count);
 }

@@ -2,6 +2,7 @@
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
+#include "game/SoundIds.h"
 #include "game/nokonoko/NokoNoko.h"
 #include "game/types/SpawnRow.h"
 #include "game/mapobject/mapobject.h"
@@ -279,7 +280,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         this->pos.y = pos->y - d.y * r;
         this->pos.z = pos->z - d.z * r;
         this->yaw = atan2f(d.x, d.z);
-        SoundMgr_PlaySE(0xCB);
+        SoundMgr_PlaySE(SE_ITEM_HIT);
         d = this->pos;
         d.y += 10.0f;
         DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);

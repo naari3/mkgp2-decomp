@@ -1,6 +1,7 @@
 /* clCGameKP, 0x8012BF5C..0x801313D0: the Koopa coin challenge
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
+#include "game/SoundIds.h"
 #include "game/types/Vec.h"
 #include "game/Clamp.h"
 #include "game/MenuInputReset.h"
@@ -619,8 +620,8 @@ inline BossKoopa::~BossKoopa() {
     for (int i = 0; i < 4; i++) {
         delete anims[i];
     }
-    if (SoundMgr_IsActive(0x37) == 1) {
-        SoundMgr_Stop(0x37);
+    if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
+        SoundMgr_Stop(SE_KOOPA_FLAME);
     }
 }
 
@@ -1109,13 +1110,13 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     anims[state]->Exec();
     if (state == BossKoopa::KOOPA_FLAME && frame >= 60.0f && frame <= 150.0f) {
         fireball->SetActive(1);
-        if (!SoundMgr_IsActive(0x37)) {
-            SoundMgr_PlaySE(0x37);
+        if (!SoundMgr_IsActive(SE_KOOPA_FLAME)) {
+            SoundMgr_PlaySE(SE_KOOPA_FLAME);
         }
     } else {
         fireball->SetActive(0);
-        if (SoundMgr_IsActive(0x37) == 1) {
-            SoundMgr_Stop(0x37);
+        if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
+            SoundMgr_Stop(SE_KOOPA_FLAME);
         }
     }
     fireball->Update();
@@ -1281,7 +1282,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
-                        SoundMgr_PlaySE(0x68);
+                        SoundMgr_PlaySE(SE_ITEM_ATTACK);
                         blackShell->Launch();
                         busy = 1;
                     }
@@ -1314,7 +1315,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
                 visual->SuppressTireEffect();
-                audio->PlaySE(0x56);
+                audio->PlaySE(SE_JUMP);
                 playerKart->AnimJump();
                 busy = 1;
             }
@@ -1337,7 +1338,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (lane != laneTarget) {
                         blackShell->UpdateAim(s_laneTargets + laneTarget * 3);
                         visual->SuppressTireEffect();
-                        audio->PlaySE(0x56);
+                        audio->PlaySE(SE_JUMP);
                         playerKart->AnimJump();
                     }
                 }
@@ -1351,7 +1352,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (30.0f == jumpT) {
                 visual->ResumeTireEffect(0.5f);
-                audio->PlaySE(0x57);
+                audio->PlaySE(SE_LAND);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
             }
@@ -1366,7 +1367,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (15.0f == laneT) {
                 visual->ResumeTireEffect(0.2f);
-                audio->PlaySE(0x57);
+                audio->PlaySE(SE_LAND);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;
             }
@@ -1501,8 +1502,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (defeated) {
                 koopa->reqState = BossKoopa::KOOPA_STOPPED;
-                if (SoundMgr_IsActive(0x37) == 1) {
-                    SoundMgr_Stop(0x37);
+                if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
+                    SoundMgr_Stop(SE_KOOPA_FLAME);
                 }
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
                 SetCourseScene3D(defeatDemo->scene);
@@ -1510,8 +1511,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 g_lakituStartAnimDone = 0;
             } else {
                 koopa->reqState = BossKoopa::KOOPA_STOPPED;
-                if (SoundMgr_IsActive(0x37) == 1) {
-                    SoundMgr_Stop(0x37);
+                if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
+                    SoundMgr_Stop(SE_KOOPA_FLAME);
                 }
                 playerKart->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());

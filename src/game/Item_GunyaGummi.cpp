@@ -1,5 +1,6 @@
 /* 0x80116120..0x801172D8: the gummy (ITEM_GUNYA_GUMMI,
  * it_w_05_gunya_gumi.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemReactInline.h"
@@ -243,7 +244,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_KnockUp(self, 0.05f);
-            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -254,7 +255,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         Item_HitOff(self);
         Item_BounceOffWall(0.05f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_SetStep(self, GUNYA_BOUNCE);
         return;
     }
@@ -372,7 +373,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                     e->work.flags[3] = 1;
                 }
             }
-            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
             self->step++;
         }
         break;

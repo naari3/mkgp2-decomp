@@ -293,6 +293,39 @@ struct RaceKartDescR {
 extern "C" {
 #include "game/unused_zero.h"
 /* The attract demo's model, camera and light files, by cut. */
+/* The rows of g_attractModelFiles: the attract demo's scenes, named after
+ * their files (s01.dat .. AT_demo_cut17.dat). */
+enum AttractScene {
+    ATTRACT_S01 = 0,
+    ATTRACT_S02 = 1,
+    ATTRACT_S03 = 2,
+    ATTRACT_S04 = 3,
+    ATTRACT_S05 = 4,
+    ATTRACT_S06 = 5,
+    ATTRACT_S07 = 6,
+    ATTRACT_S08 = 7,
+    ATTRACT_S09 = 8,
+    ATTRACT_S10 = 9,
+    ATTRACT_DK_01 = 10,
+    ATTRACT_DK_02 = 11,
+    ATTRACT_DK_03 = 12,
+    ATTRACT_CUT1 = 13,
+    ATTRACT_CUT2 = 14,
+    ATTRACT_CUT3 = 15,
+    ATTRACT_CUT4 = 16,
+    ATTRACT_CUT5 = 17,
+    ATTRACT_CUT6 = 18,
+    ATTRACT_CUT7 = 19,
+    ATTRACT_CUT8 = 20,
+    ATTRACT_CUT10 = 21,
+    ATTRACT_CUT11 = 22,
+    ATTRACT_CUT13 = 23,
+    ATTRACT_CUT14 = 24,
+    ATTRACT_CUT15_1 = 25,
+    ATTRACT_CUT15_2 = 26,
+    ATTRACT_CUT16 = 27,
+    ATTRACT_CUT17 = 28
+};
 extern const char *const g_attractModelFiles[29] = {
     "s01.dat",
     "s02.dat",
@@ -2432,16 +2465,16 @@ inline void clCSPartsTitle::Release() {
     delete this;
 }
 static const DemoPhase g_salesCameraKeys[10] = {
-    {200.0f, 0},
-    {100.0f, 1},
-    {120.0f, 2},
-    {60.0f, 3},
-    {60.0f, 4},
-    {60.0f, 5},
-    {240.0f, 6},
-    {300.0f, 7},
-    {180.0f, 8},
-    {240.0f, 9},
+    {200.0f, ATTRACT_S01},
+    {100.0f, ATTRACT_S02},
+    {120.0f, ATTRACT_S03},
+    {60.0f, ATTRACT_S04},
+    {60.0f, ATTRACT_S05},
+    {60.0f, ATTRACT_S06},
+    {240.0f, ATTRACT_S07},
+    {300.0f, ATTRACT_S08},
+    {180.0f, ATTRACT_S09},
+    {240.0f, ATTRACT_S10},
 };
 /* Nothing reads it. */
 static const char *sDemoArchive = "DN_stadium_short_a.dat";
@@ -2793,26 +2826,26 @@ inline void clCSPartsSales::Release() {
 static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};
 static const CourseModeInfo g_salesPages[21] = {
     {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut0"},
-    {0x78, 0xD, 1, 0, {0, 0}, 0x0, 0x0, "cut1"},
-    {0x78, 0xE, 1, 0, {0, 0}, 0x0, 0x0, "cut2"},
-    {0x78, 0xF, 1, 0, {0, 0}, 0x0, 0x0, "cut3"},
-    {0xF0, 0x10, 1, 1, {0, 0}, 0xF0, 0x0, "cut4"},
-    {0x78, 0x11, 1, 1, {0, 0}, 0x0, 0x0, "cut5"},
-    {0xB4, 0x12, 1, 1, {0, 0}, 0xB4, 0x0, "cut6"},
-    {0xF0, 0x13, 1, 1, {0, 0}, 0xAF, 0x0, "cut7"},
-    {0xD2, 0x14, 1, 1, {0, 0}, 0xB4, 0x0, "cut8"},
+    {0x78, ATTRACT_CUT1, 1, 0, {0, 0}, 0x0, 0x0, "cut1"},
+    {0x78, ATTRACT_CUT2, 1, 0, {0, 0}, 0x0, 0x0, "cut2"},
+    {0x78, ATTRACT_CUT3, 1, 0, {0, 0}, 0x0, 0x0, "cut3"},
+    {0xF0, ATTRACT_CUT4, 1, 1, {0, 0}, 0xF0, 0x0, "cut4"},
+    {0x78, ATTRACT_CUT5, 1, 1, {0, 0}, 0x0, 0x0, "cut5"},
+    {0xB4, ATTRACT_CUT6, 1, 1, {0, 0}, 0xB4, 0x0, "cut6"},
+    {0xF0, ATTRACT_CUT7, 1, 1, {0, 0}, 0xAF, 0x0, "cut7"},
+    {0xD2, ATTRACT_CUT8, 1, 1, {0, 0}, 0xB4, 0x0, "cut8"},
     {0x59, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut9"},
-    {0x3C, 0x15, 0, 0, {0, 0}, 0x0, 0x1, "cut10"},
+    {0x3C, ATTRACT_CUT10, 0, 0, {0, 0}, 0x0, 0x1, "cut10"},
     {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut11"},
-    {0xB4, 0x16, 0, 0, {0, 0}, 0x0, 0x1, "cut12"},
+    {0xB4, ATTRACT_CUT11, 0, 0, {0, 0}, 0x0, 0x1, "cut12"},
     {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut13"},
-    {0x78, 0x17, 1, 1, {0, 0}, 0x0, 0x0, "cut14"},
-    {0xB4, 0x18, 1, 1, {0, 0}, 0x0, 0x0, "cut15"},
-    {0x5A, 0x19, 1, 1, {0, 0}, 0x0, 0x0, "cut16"},
-    {0x96, 0x1A, 1, 1, {0, 0}, 0x0, 0x0, "cut17"},
+    {0x78, ATTRACT_CUT13, 1, 1, {0, 0}, 0x0, 0x0, "cut14"},
+    {0xB4, ATTRACT_CUT14, 1, 1, {0, 0}, 0x0, 0x0, "cut15"},
+    {0x5A, ATTRACT_CUT15_1, 1, 1, {0, 0}, 0x0, 0x0, "cut16"},
+    {0x96, ATTRACT_CUT15_2, 1, 1, {0, 0}, 0x0, 0x0, "cut17"},
     {0xF0, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut18"},
-    {0xF0, 0x1B, 1, 1, {0, 0}, 0xF0, 0x0, "cut19"},
-    {0xBE, 0x1C, 0, 0, {0, 0}, 0x0, 0x0, "cut20"},
+    {0xF0, ATTRACT_CUT16, 1, 1, {0, 0}, 0xF0, 0x0, "cut19"},
+    {0xBE, ATTRACT_CUT17, 0, 0, {0, 0}, 0x0, 0x0, "cut20"},
 };
 static const RaceKartDescR g_salesKarts[11] = {
     {0x00000000, "chara_mario_null_joint", 1, 1},
@@ -4290,21 +4323,21 @@ inline clCSPartsExplain::clCSPartsExplain()
     marker = new HomingMarker(objs[0]->robj);
     cache = new SprScene;
     SetResourceLoadingFlag(1);
-    cache->AcquireACamera(10);
-    cache->AcquireACamera(11);
-    cache->AcquireACamera(12);
-    cache->AcquireLights(10);
-    cache->AcquireLights(11);
-    cache->AcquireLights(12);
+    cache->AcquireACamera(ATTRACT_DK_01);
+    cache->AcquireACamera(ATTRACT_DK_02);
+    cache->AcquireACamera(ATTRACT_DK_03);
+    cache->AcquireLights(ATTRACT_DK_01);
+    cache->AcquireLights(ATTRACT_DK_02);
+    cache->AcquireLights(ATTRACT_DK_03);
     {
         clNormal3D *o;
-        if ((o = cache->AcquireModel(10)) != 0) {
+        if ((o = cache->AcquireModel(ATTRACT_DK_01)) != 0) {
             o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if ((o = cache->AcquireModel(11)) != 0) {
+        if ((o = cache->AcquireModel(ATTRACT_DK_02)) != 0) {
             o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if ((o = cache->AcquireModel(12)) != 0) {
+        if ((o = cache->AcquireModel(ATTRACT_DK_03)) != 0) {
             o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }

@@ -1,5 +1,6 @@
 /* 0x8011D118..0x8011D890: the bagubaguti item (ITEM_BAGUBAGUTI,
  * it_v_03_bag.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -147,12 +148,12 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.y += -0.1f;
     self->EaseScale(2.4f);
     if (sub->seCh < 0) {
-        sub->seCh = SoundMgr_FindFreeSEChannel(0xD2);
+        sub->seCh = SoundMgr_FindFreeSEChannel(SE_BAGUBAGUTI);
         if (sub->seCh >= 0) {
-            SoundMgr_PlaySE_Positional(0xD2, self->position, sub->seCh);
+            SoundMgr_PlaySE_Positional(SE_BAGUBAGUTI, self->position, sub->seCh);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(0xD2, self->position, sub->seCh);
+        SoundMgr_PlaySE_WithChannel(SE_BAGUBAGUTI, self->position, sub->seCh);
     }
     int collision = self->CheckCollision();
     switch (collision) {
@@ -194,7 +195,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (self->RemoveHitEntry(sub->timers[0], 0)) {
         if (sub->seCh >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xD2, sub->seCh);
+            SoundMgr_StopSE_OrSpecial(SE_BAGUBAGUTI, sub->seCh);
             sub->seCh = -1;
         }
         Item_HitOff(self);

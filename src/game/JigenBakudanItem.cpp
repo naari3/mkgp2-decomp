@@ -1,6 +1,7 @@
 /* 0x800E69E8..0x800E8818: the two time bombs and the two viruses (steering
  * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
  * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
+#include "game/SoundIds.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -191,7 +192,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 if (i != 0) digit = tens;
                 if (context->children[i]->sprite.anim != digit) {
                     context->children[i]->sprite.SetAnim(digit, 0.0f);
-                    if (i == 0) SoundMgr_PlaySE_Positional(0x97, item->position, 0);
+                    if (i == 0) SoundMgr_PlaySE_Positional(SE_TIME_BOMB_COUNT, item->position, 0);
                 }
                 Vec3_Copy(&context->children[i]->position, &item->position);
                 context->children[i]->scale = item->scale;
@@ -569,7 +570,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
             Mtx44_GetTranslation_RowMajor(&initialTranslation, context->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
             Vec3_Set(&context->vel, 0.0f, 2.0f, 0.0f);
-            SoundMgr_PlaySE_Positional(0xcb, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position, 0);
         }
         InitializeImpactScale(item, context, 1.0f);
         ++item->step;
@@ -646,7 +647,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                     effect->work.flags[3] = 1;
                 }
             }
-            SoundMgr_PlaySE_Positional(0x87, item->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, item->position, 0);
         } else {
             SpawnSmallExplosion(item, context);
             if (context->target && context->target->GetItemCollision() == ITEMCOLL_HIT) {

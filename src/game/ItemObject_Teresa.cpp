@@ -1,5 +1,6 @@
 /* 0x800E3C30..0x800E4F18: the Teresa (Boo) item (ITEM_TERESA,
  * it_c_00_teresa.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
@@ -371,6 +372,6 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
             e->work.flags[3] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
     Item_Finish(self);
 }

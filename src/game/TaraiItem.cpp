@@ -1,3 +1,4 @@
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -330,7 +331,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
                 item->DispatchHit(0, &item->position, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(0x85, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
                 }
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
@@ -346,7 +347,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             case ITEMCOLL_DEFLECTED:
                 if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(0x85, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
                 }
                 break;
             case ITEMCOLL_HELD:

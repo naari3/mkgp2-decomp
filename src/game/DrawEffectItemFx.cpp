@@ -2,6 +2,7 @@
  * smoke, Koopa fire, the dossun press, the onchi speaker's sound wave, klaxon
  * notes, flame tips, the dengeki stick glow, the Rally-X smoke, bomb rings,
  * explosions, bazooka blasts, rain and snow and the thunder. */
+#include "game/SoundIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/GameIds.h"
 #include "game/ItemTimer.h"
@@ -1177,7 +1178,7 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
         group->children[0] = 0;
         group->children[1] = 0;
         if (group->flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xBA, group->flags[0]);
+            SoundMgr_StopSE_OrSpecial(SE_TIP_SPARK, group->flags[0]);
             group->flags[0] = -1;
         }
         self->Free();
@@ -1221,12 +1222,12 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
             }
         }
         if (group->flags[0] < 0) {
-            group->flags[0] = SoundMgr_FindFreeSEChannel(0xBA);
+            group->flags[0] = SoundMgr_FindFreeSEChannel(SE_TIP_SPARK);
             if (group->flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(0xBA, pos, group->flags[0]);
+                SoundMgr_PlaySE_Positional(SE_TIP_SPARK, pos, group->flags[0]);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0xBA, pos, group->flags[0]);
+            SoundMgr_PlaySE_WithChannel(SE_TIP_SPARK, pos, group->flags[0]);
         }
     }
 }

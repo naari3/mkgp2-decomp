@@ -1,5 +1,6 @@
 /* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
  * it_c_11_kansyakudama.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -176,7 +177,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with sound 0x94
  * and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    SoundMgr_PlaySE_Positional(0x94, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position, 0);
     DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);

@@ -4,6 +4,7 @@
  * functions that pick a player's emblem / name plate resources.
  * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
+#include "game/SoundIds.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
 #include "game/RaceSound.h"
@@ -522,10 +523,10 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             glowSpeed = 0.1f;
         }
         if (mode == FACEMARK_PEN || mode == FACEMARK_PEN_ALT) {
-            if (SoundMgr_IsActive(0xD3) == 1) {
-                SoundMgr_Stop(0xD3);
+            if (SoundMgr_IsActive(SE_FACE_PEN) == 1) {
+                SoundMgr_Stop(SE_FACE_PEN);
             }
-            SoundMgr_PlaySE(0xD3);
+            SoundMgr_PlaySE(SE_FACE_PEN);
         }
         break;
     case STATE_GLOW_IN:
@@ -562,10 +563,10 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
                 penRot = 200.0f;
                 penStep = PEN_SCRIBBLE;
                 counter = 0;
-                if (SoundMgr_IsActive(0xD3) == 1) {
-                    SoundMgr_Stop(0xD3);
+                if (SoundMgr_IsActive(SE_FACE_PEN) == 1) {
+                    SoundMgr_Stop(SE_FACE_PEN);
                 }
-                SoundMgr_PlaySE(0xD3);
+                SoundMgr_PlaySE(SE_FACE_PEN);
             }
             break;
         case PEN_SCRIBBLE:

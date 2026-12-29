@@ -5,6 +5,7 @@
  * (Course_GetChallengeText), each waiting for the pedal. Built with -RTTI on
  * -inline deferred: the unit emits the base list, vtable, names and records
  * of the class. */
+#include "game/SoundIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
@@ -164,7 +165,7 @@ void clCSPartsChallenge::Update() {
             pressed = 1;
         }
     }
-    if (!ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
+    if (!ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
         ClSound_PlayBgmStream(BGM_CHA_SYS, 0);
         clStream_setVolume(BGM_CHA_SYS, ClSound_GetBgmVolume());
     }

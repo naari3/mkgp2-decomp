@@ -6,6 +6,7 @@
  * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
  * Item_Tick_SmokeCloud) by the kart once it runs out and frees the item. All
  * four item timers tick down every frame. */
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
@@ -97,7 +98,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 } else {
                     self->common.timers[0] = 600;
                 }
-                SoundMgr_PlaySE_Positional(0x83, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position, 0);
                 self->subStep++;
             case HIGHBEAM_MOUNT:
                 self->common.u14.tether += 0.1f;
@@ -421,7 +422,7 @@ void Item_Tick_Onara(ItemObject *self) {
                 glow->work.driver = self->common.driver;
             }
             Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
-            SoundMgr_PlaySE_Positional(0xB7, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ONARA, pos, 0);
             self->common.timers[0] = 10;
             self->state++;
         }

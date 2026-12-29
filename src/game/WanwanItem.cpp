@@ -1,4 +1,5 @@
 /* 0x800F7AFC..0x800F8FD8: the chomp item (ITEM_WANWAN, it_l_05_wanwan.dat). */
+#include "game/SoundIds.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemOrbitInline.h"
@@ -335,7 +336,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;

@@ -1,5 +1,6 @@
 /* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
  * ITEM_AMA_GUMO). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemLaunchInline.h"
@@ -413,14 +414,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             }
             if (self->kind == ITEM_RAI_UN) {
                 if (sub->seCh >= 0) {
-                    SoundMgr_StopSE_OrSpecial(0x92, sub->seCh);
+                    SoundMgr_StopSE_OrSpecial(SE_RAIUN_LOOP, sub->seCh);
                     sub->seCh = -1;
                 }
                 sub->seLoop = 0;
             }
             if (self->kind == ITEM_AMA_GUMO) {
                 if (sub->seCh >= 0) {
-                    SoundMgr_StopSE_OrSpecial(0x9B, sub->seCh);
+                    SoundMgr_StopSE_OrSpecial(SE_AMAGUMO_LOOP, sub->seCh);
                     sub->seCh = -1;
                 }
                 sub->seLoop = 0;
@@ -445,13 +446,13 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
                 if (sub->seLoop != 0) {
-                    SoundMgr_StopSE_OrSpecial(0x92, 0);
+                    SoundMgr_StopSE_OrSpecial(SE_RAIUN_LOOP, 0);
                 }
                 sub->seLoop = 0;
             }
             if (self->kind == ITEM_AMA_GUMO) {
                 if (sub->seLoop != 0) {
-                    SoundMgr_StopSE_OrSpecial(0x9B, 0);
+                    SoundMgr_StopSE_OrSpecial(SE_AMAGUMO_LOOP, 0);
                 }
                 sub->seLoop = 0;
             }
@@ -551,25 +552,25 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     if (self->kind == ITEM_RAI_UN) {
         if (sub->seCh < 0) {
             if (sub->seLoop != 0) {
-                sub->seCh = SoundMgr_FindFreeSEChannel(0x92);
+                sub->seCh = SoundMgr_FindFreeSEChannel(SE_RAIUN_LOOP);
                 if (sub->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional(0x92, self->position, sub->seCh);
+                    SoundMgr_PlaySE_Positional(SE_RAIUN_LOOP, self->position, sub->seCh);
                 }
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x92, self->position, sub->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_RAIUN_LOOP, self->position, sub->seCh);
         }
     }
     if (self->kind == ITEM_AMA_GUMO) {
         if (sub->seCh < 0) {
             if (sub->seLoop != 0) {
-                sub->seCh = SoundMgr_FindFreeSEChannel(0x9B);
+                sub->seCh = SoundMgr_FindFreeSEChannel(SE_AMAGUMO_LOOP);
                 if (sub->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional(0x9B, self->position, sub->seCh);
+                    SoundMgr_PlaySE_Positional(SE_AMAGUMO_LOOP, self->position, sub->seCh);
                 }
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x9B, self->position, sub->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_AMAGUMO_LOOP, self->position, sub->seCh);
         }
     }
 }
@@ -639,5 +640,5 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
             e->work.flags[3] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
 }

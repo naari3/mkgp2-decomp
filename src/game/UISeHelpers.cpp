@@ -2,6 +2,7 @@
  * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
  * wrappers used by the menu and result scenes, one unit.
  */
+#include "game/SoundIds.h"
 #include "game/UISeHelpers.h"
 #include "game/clsound/ClSound.h"
 #include "game/BootDispatcher.h"
@@ -17,25 +18,25 @@ const int g_cardMenuRetryTimeouts[5] = {
     1200, 1200, 1200, 600, 1200
 };
 
-void UiSE_SelectChange(void) { SoundMgr_Play(5); }
+void UiSE_SelectChange(void) { SoundMgr_Play(SE_MENU_SELECT_CHANGE); }
 
-void UiSE_CursorMove(void) { SoundMgr_Play(6); }
+void UiSE_CursorMove(void) { SoundMgr_Play(SE_MENU_CURSOR); }
 
-void UiSE_Decide2(void) { SoundMgr_Play(8); }
+void UiSE_Decide2(void) { SoundMgr_Play(SE_MENU_DECIDE); }
 
-void UiSE_KeyPress(void) { SoundMgr_Play(9); }
+void UiSE_KeyPress(void) { SoundMgr_Play(SE_MENU_KEY); }
 
-void UiSE_Decide(void) { SoundMgr_Play(8); }
+void UiSE_Decide(void) { SoundMgr_Play(SE_MENU_DECIDE); }
 
 /* One character erased in the name entry. */
-void UiSE_Backspace(void) { SoundMgr_Play(0xB); }
+void UiSE_Backspace(void) { SoundMgr_Play(SE_NAME_BACKSPACE); }
 
 /* The entered card name is not allowed. */
-void UiSE_NameRejected(void) { SoundMgr_Play(0xC); }
+void UiSE_NameRejected(void) { SoundMgr_Play(SE_NAME_REJECTED); }
 
 void UiSE_CountdownTick(int time) {
     if (time == 180 || time == 120 || time == 60) {
-        SoundMgr_Play(3);
+        SoundMgr_Play(SE_TIME_WARNING);
     }
 }
 
@@ -44,37 +45,37 @@ void UiSE_CountdownTick(int time) {
 extern "C" void UiSE_TimeVoice(int time) {
     if (time == 300) {
         if (isEnglishVersion() == 0) {
-            SoundMgr_Play(0x12);
+            SoundMgr_Play(SE_TIME_VOICE_300);
         } else {
-            SoundMgr_Play(0x11);
+            SoundMgr_Play(SE_TIME_VOICE_300_E);
         }
     } else if (time == 180) {
-        SoundMgr_Play(0x13);
+        SoundMgr_Play(SE_TIME_VOICE_180);
     } else if (time == 120) {
-        SoundMgr_Play(0x14);
+        SoundMgr_Play(SE_TIME_VOICE_120);
     } else if (time == 60) {
-        SoundMgr_Play(0x15);
+        SoundMgr_Play(SE_TIME_VOICE_60);
     }
 }
 
-extern "C" void UiSE_NamCamDone(void) { SoundMgr_Play(0x16); }
+extern "C" void UiSE_NamCamDone(void) { SoundMgr_Play(SE_NAMCAM_CONFIRM); }
 
 extern "C" void UiSE_PanelOpen(void) {}
 
 /* Hooks with no sound left in them. */
 void UiSE_PanelClose(void) {}
 
-void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(0x4D); }
+void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(SE_ROULETTE_SPIN); }
 
-void UI_StopRouletteSpinSE(void) { ClSound_Stop(0x4D); }
+void UI_StopRouletteSpinSE(void) { ClSound_Stop(SE_ROULETTE_SPIN); }
 
 /* The item roulette (clFlowRoulette): the reels' spin loop, started while
  * the reels drop in and stopped with the first reel, and the click of a reel
  * stopping (clFlowRoulette passes 0; 1 plays the other click). */
 void UI_PlayRouletteStopSE(int other) {
     if (other == 0) {
-        SoundMgr_Play(0x4E);
+        SoundMgr_Play(SE_ROULETTE_STOP);
     } else {
-        SoundMgr_Play(0x4F);
+        SoundMgr_Play(SE_ROULETTE_STOP_ALT);
     }
 }

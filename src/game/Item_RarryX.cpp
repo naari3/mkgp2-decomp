@@ -1,5 +1,6 @@
 /* 0x80107040..0x80107B00: the Rally-X item (ITEM_RARRY_X,
  * it_s_03_rarry_x.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/ItemMotionInline.h"
@@ -132,7 +133,7 @@ static void Item_RarryX_Smoke(ItemObject *self) {
             e->scale = self->scale;
             e->work.driver = w->target;
         }
-        SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
         self->step++;
     case ITEM_STEP_RUN:
         self->scale -= 0.4f;
@@ -206,7 +207,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             }
         } else if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
             self->FreeToPool();
         }
         break;

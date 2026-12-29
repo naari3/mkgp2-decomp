@@ -1,5 +1,6 @@
 /* 0x8011C008..0x8011CC34: the shrinking medicine (ITEM_TIBIKKO_GUSURI,
  * it_v_05_chibi.dat). */
+#include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -59,7 +60,7 @@ static void Item_Explode(ItemObject *self) {
             e->work.flags[3] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
     Item_Finish(self);
 }
 
@@ -246,7 +247,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Set(&e->work.offset, 0.5f, 1.0f, 1.0f);
                 e->work.flags[3] = 1;
             }
-            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
         }
         Item_Finish(self);
     }

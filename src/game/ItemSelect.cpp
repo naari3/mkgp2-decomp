@@ -1,6 +1,7 @@
 /* ItemSelect, 0x8006012C..0x80061054: a kart's item roulette. */
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
+#include "game/SoundIds.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/StrPcb.h"
 #include "game/ItemSelect.h"
@@ -319,8 +320,8 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 hud->SetItem(MultiItemIcon(slots[this->slot].itemId, usesLeft), 0);
             }
             if (isPlayer && this->active) {
-                SoundMgr_Stop(0x4d);
-                SoundMgr_PlaySE(0x4e);
+                SoundMgr_Stop(SE_ROULETTE_SPIN);
+                SoundMgr_PlaySE(SE_ROULETTE_STOP);
                 this->active = 0;
             }
             spinning = 0;
@@ -395,7 +396,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
         hud->OnRouletteStart();
     }
     if (isPlayer != 0) {
-        SoundMgr_PlaySE(0x4d);
+        SoundMgr_PlaySE(SE_ROULETTE_SPIN);
     }
     usesLeft = ITEMSELECT_USES_PENDING;
     active = 1;

@@ -1,6 +1,7 @@
 /* clDKRain (0x8016ACD4..0x8016B0A0): the rain on the DK course. Inside its
  * zones the camera gets the RainScreen streaks and the rain sound; on the
  * long round DK_jungle_rain.dat scrolls down and fades with them. */
+#include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
@@ -53,7 +54,7 @@ clDKRain::clDKRain() {
 }
 
 clDKRain::~clDKRain() {
-    SoundMgr_Stop(0x3A);
+    SoundMgr_Stop(SE_DK_RAIN);
     delete screen;
     delete zone;
     if (jungleRain) {
@@ -74,15 +75,15 @@ void clDKRain::Update() {
         p.z += 30.0f * view[10];
         inZone = zone->Contains(&p);
         if (inZone) {
-            if (!SoundMgr_IsActive(0x3A)) {
-                SoundMgr_PlaySE(0x3A);
+            if (!SoundMgr_IsActive(SE_DK_RAIN)) {
+                SoundMgr_PlaySE(SE_DK_RAIN);
             }
-            SoundMgr_SetVolume(0x3A, 0x46);
+            SoundMgr_SetVolume(SE_DK_RAIN, 0x46);
         } else {
-            if (!SoundMgr_IsActive(0x3A)) {
-                SoundMgr_PlaySE(0x3A);
+            if (!SoundMgr_IsActive(SE_DK_RAIN)) {
+                SoundMgr_PlaySE(SE_DK_RAIN);
             }
-            SoundMgr_SetVolume(0x3A, 0x64);
+            SoundMgr_SetVolume(SE_DK_RAIN, 0x64);
             screen->Update(cam->GetFrustum(), (float(*)[4])view);
         }
     }

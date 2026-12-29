@@ -3,6 +3,7 @@
  * balloon, the star rings, the refresh standby glow, the boss garaga beam, the
  * guru swirl, the shield spheres, the uso alarm lights, the shell shards and
  * the ink splats. */
+#include "game/SoundIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"
@@ -482,19 +483,19 @@ void Effect_BossGaraga_Update(DrawEffect *self) {
     }
     if (self->finished) {
         if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xC2, self->work.flags[0]);
+            SoundMgr_StopSE_OrSpecial(SE_BOSS_GARAGA, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
         self->Free();
         return;
     }
     if (self->work.flags[0] < 0) {
-        self->work.flags[0] = SoundMgr_FindFreeSEChannel(0xC2);
+        self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_BOSS_GARAGA);
         if (self->work.flags[0] >= 0) {
-            SoundMgr_PlaySE_Positional(0xC2, self->pos, self->work.flags[0]);
+            SoundMgr_PlaySE_Positional(SE_BOSS_GARAGA, self->pos, self->work.flags[0]);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(0xC2, self->pos, self->work.flags[0]);
+        SoundMgr_PlaySE_WithChannel(SE_BOSS_GARAGA, self->pos, self->work.flags[0]);
     }
 }
 

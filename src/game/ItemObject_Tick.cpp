@@ -1,6 +1,7 @@
 /* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
  * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
  * and others. */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"
@@ -278,10 +279,10 @@ void Item_Tick_Hammer(ItemObject *self) {
     if (w->fired != 0) {
         w->grow = 0.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
-            SoundMgr_PlaySE_Positional(0xB6, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_BIYOYON_PUNCH, self->position, 0);
             w->timers[0] = 0;
         } else if (self->kind != ITEM_PIKOPIKO_HAMMER && self->kind != ITEM_PIKOPIKO_HAMMER_W) {
-            SoundMgr_PlaySE_Positional(0x67, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_HAMMER_HIT, self->position, 0);
         }
         w->fired = 0;
     }
@@ -445,10 +446,10 @@ void Item_Tick_Food(ItemObject *self) {
         case ITEM_OISII_BANANA:
             break;
         case ITEM_NIKU:
-            SoundMgr_PlaySE_Positional(0xB4, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_NIKU, self->position, 0);
             break;
         case ITEM_PRINCESS_DRINK:
-            SoundMgr_PlaySE_Positional(0xB0, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_DRINK, self->position, 0);
             break;
         }
         if (w->fx != 0) {
@@ -1258,7 +1259,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     case ITEM_STEP_SETUP:
         w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
-        SoundMgr_PlaySE_Positional(0xC3, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position, 0);
         self->step++;
     case MSHIELD_HALF_TURN:
         if (w->u14.angle < 3.141592f) {

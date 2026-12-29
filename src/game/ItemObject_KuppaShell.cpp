@@ -1,5 +1,6 @@
 /* 0x800F17F4..0x800F2620: the Kuppa (Bowser) shell item
  * (ITEM_KUPPA_NO_KOURA, it_n_01_koopa_shell.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -87,7 +88,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
 
 inline void KuppaShellWork::StopRollSE() {
     if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0xB2, seCh);
+        SoundMgr_StopSE_OrSpecial(SE_KUPPA_SHELL_ROLL, seCh);
         seCh = -1;
     }
 }
@@ -231,12 +232,12 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(0xB2);
+            w->seCh = SoundMgr_FindFreeSEChannel(SE_KUPPA_SHELL_ROLL);
             if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(0xB2, self->position, w->seCh);
+                SoundMgr_PlaySE_Positional(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0xB2, self->position, w->seCh);
+            SoundMgr_PlaySE_WithChannel(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
         }
         break;
     }

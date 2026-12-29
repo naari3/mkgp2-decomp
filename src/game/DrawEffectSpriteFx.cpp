@@ -2,6 +2,7 @@
  * particle bursts, debris, the pump's ink, the ojama screen and frame, rising
  * text, the magnet ring and item models drawn on a kart (banana train, rabbit
  * ears). */
+#include "game/SoundIds.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
 #include "game/types/Matrix44.h"
@@ -897,12 +898,12 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     }
 
     if (c->se < 0) {
-        c->se = SoundMgr_FindFreeSEChannel(0xCD);
+        c->se = SoundMgr_FindFreeSEChannel(SE_OJAMA_SCREEN);
         if (c->se >= 0) {
-            SoundMgr_PlaySE_Positional(0xCD, g_drawEffectCamera.eye, c->se);
+            SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(0xCD, g_drawEffectCamera.eye, c->se);
+        SoundMgr_PlaySE_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
     }
 
     for (int i = 0; i < 3; i++) {
@@ -992,7 +993,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
 
     if (c->gone[0] && c->gone[1] && c->gone[2]) {
         if (c->se >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xCD, c->se);
+            SoundMgr_StopSE_OrSpecial(SE_OJAMA_SCREEN, c->se);
             c->se = -1;
         }
         if (c->names[0] != -1) {

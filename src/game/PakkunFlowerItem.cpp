@@ -1,5 +1,6 @@
 /* 0x800FEE8C..0x80100284: the Piranha Plant item (ITEM_PAKKUN_FLOWER,
  * it_m_03_peach_pakun.dat). */
+#include "game/SoundIds.h"
 #include "game/types/PakkunFlowerWork.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -246,7 +247,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 if (w->hand != 0) {
                     w->hand->hitState = ITEMHIT_OFF;
                 }
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_ApplyHitImpulse(self);
                 self->velocity.y = 1.0f;
                 self->velocity.x *= 0.1f;
@@ -259,7 +260,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
                 if (landed != 0) {
-                    SoundMgr_PlaySE_Positional(0xAA, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position, 0);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
                     Item_Stop(self);
                     Item_NextStep(self);
@@ -384,7 +385,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (w->hand != 0) {
                 w->hand->hitState = ITEMHIT_OFF;
             }
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
             self->velocity.y = 1.0f;
             self->velocity.x *= 0.1f;

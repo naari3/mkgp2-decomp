@@ -1,5 +1,6 @@
 /* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
  * it_j_01_waraibukuro.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -238,7 +239,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_StartSpriteAnim(self, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;

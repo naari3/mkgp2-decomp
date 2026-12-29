@@ -14,6 +14,7 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
+#include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/MtxTranslationInline.h"
 #include "game/KartItem.h"
@@ -242,7 +243,7 @@ clDNBress::clDNBress(HSD_JObj *) {
 }
 
 clDNBress::~clDNBress() {
-    SoundMgr_Stop(0x44);
+    SoundMgr_Stop(SE_DINO_BREATH);
     if (anim) {
         delete anim;
         anim = 0;
@@ -276,17 +277,17 @@ void clDNBress::Breathe() {
             hidden = 0;
             if (!sePlaying) {
                 if (g_gameMode != GAMEMODE_VS) {
-                    SoundMgr_PlaySE(0x44);
+                    SoundMgr_PlaySE(SE_DINO_BREATH);
                 }
                 sePlaying = 1;
             }
         } else if (sePlaying) {
-            SoundMgr_Stop(0x44);
+            SoundMgr_Stop(SE_DINO_BREATH);
             sePlaying = 0;
         }
     }
     if (breathFrame < 0) {
-        SoundMgr_Stop(0x44);
+        SoundMgr_Stop(SE_DINO_BREATH);
         sePlaying = 0;
     }
     if (sePlaying == 1) {
@@ -298,7 +299,7 @@ void clDNBress::Breathe() {
         float(*m)[4] = jobj->mtx;
         PSMTXMultVecSR(m, &dir, &dir);
         Mtx_GetTranslation(&pos, m);
-        SoundMgr_SetPos(0x44, &pos);
+        SoundMgr_SetPos(SE_DINO_BREATH, &pos);
     }
     Tick();
     if (cooldown == 0 && sePlaying == 1) {
@@ -318,7 +319,7 @@ void clDNBress::Breathe() {
         sePlaying = 0;
         state = STATE_RECOVER;
         anim->SeekMapAnims(0, g_dnBressPhaseFrames[1][type] + g_dnBressPhaseFrames[0][type]);
-        SoundMgr_Stop(0x44);
+        SoundMgr_Stop(SE_DINO_BREATH);
     }
 }
 

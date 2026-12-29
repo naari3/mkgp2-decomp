@@ -1,4 +1,5 @@
 /* 0x80112738..0x8011297C: Yoshi's tongue (ITEM_BERO). */
+#include "game/SoundIds.h"
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"
 #include "game/ItemSpriteAnim.h"
@@ -41,7 +42,7 @@ void Item_Tick_Bero(ItemObject *self) {
         }
         if (self->sprite.animated) {
             if (10.0f == self->sprite.frame) {
-                SoundMgr_PlaySE_Positional(0xB8, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_BERO, self->position, 0);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.animated = 0;

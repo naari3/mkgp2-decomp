@@ -1,3 +1,4 @@
+#include "game/SoundIds.h"
 /* ItemSecondaryLane::Handle and ItemEffectTable: what an item does to the kart
  * that uses it or is hit by it. Included by car.cpp. */
 static unsigned char HIE_IsTibikkoOrGunyaRunning(ItemEffectTable *tbl) {
@@ -519,7 +520,7 @@ static unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     if (stats) {
         stats->IncJumpCount(owner->kartSlot);
     }
-    owner->audio->PlaySE(0x56);
+    owner->audio->PlaySE(SE_JUMP);
     return 1;
 }
 
@@ -596,7 +597,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     }
     if (owner->stateBlock->damage->IsActive() != 1) {
         owner->audio->PlayVoice(5);
-        owner->audio->PlaySE(0x55);
+        owner->audio->PlaySE(SE_BOOST);
         owner->boost->Apply(5, 3.0f);
         owner->boosting = 1;
         owner->engineVolume = 0.858f;
@@ -642,7 +643,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
             if (stats != 0) {
                 stats->IncJumpCount(owner->kartSlot);
             }
-            owner->audio->PlaySE(0x56);
+            owner->audio->PlaySE(SE_JUMP);
         }
     }
     return desc->itemId;

@@ -1,5 +1,6 @@
 /* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
  * it_u_01_hige.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
@@ -312,6 +313,6 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
             e->work.flags[3] = 1;
         }
     }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
     Item_Finish(self);
 }

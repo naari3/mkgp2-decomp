@@ -2,6 +2,7 @@
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
+#include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
@@ -109,7 +110,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
             e->work.driver = w->driver;
             Effect_KlaxonWave_Update(e);
         }
-        SoundMgr_PlaySE_Positional(0x8D, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_KLAXON, self->position, 0);
         w->blast = 0;
     }
     if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {

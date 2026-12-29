@@ -1,5 +1,6 @@
 /* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
  * it_t_01_petit_monster.dat). */
+#include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemReactInline.h"
@@ -226,7 +227,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -265,7 +266,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 self->DispatchHit(0, 0, sub->target);
             }
             Vec pos = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, pos, 0);
             Item_NextStep(self);
         }
         break;

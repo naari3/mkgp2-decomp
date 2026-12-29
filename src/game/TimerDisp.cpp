@@ -4,6 +4,7 @@
  * card / continue screens.
  */
 
+#include "game/SoundIds.h"
 #include "game/TimerDisp.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
@@ -112,7 +113,7 @@ void clTimerDisp::SetTime(float t) {
         ring++;
     }
     if (sec <= 5 && prevSec > sec) {
-        SoundMgr_Play(3);
+        SoundMgr_Play(SE_TIME_WARNING);
     }
     short *p = digits[digitSet][0];
     if (p) {

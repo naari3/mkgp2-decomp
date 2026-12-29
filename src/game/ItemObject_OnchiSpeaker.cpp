@@ -1,5 +1,6 @@
 /* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
  * it_j_02_onchi_speaker.dat). */
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/ItemReactInline.h"
 #include "game/MathLib.h"
@@ -105,7 +106,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 static void PlayImpactSound(ItemObject *item) {
-    SoundMgr_PlaySE_Positional(203, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position, 0);
 }
 
 static void BounceSpeaker(ItemObject *item, Vec *wall) {

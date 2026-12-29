@@ -2,6 +2,7 @@
  * The functions stand in reverse: the unit is built with -inline deferred,
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
+#include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/car.h"
 #include "game/types/Matrix44.h"
@@ -815,7 +816,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     if (tracker) {
         tracker->IncJumpCount(kartSlot);
     }
-    audio->PlaySE(0x56);
+    audio->PlaySE(SE_JUMP);
     if (spin == 1) {
         driver->SetAnimJump();
         visual->SuppressTireEffect();
@@ -855,7 +856,7 @@ unsigned char clCarObject::ApplyBoost(int level,
         return 0;
     }
     audio->PlayVoice(0x5);
-    audio->PlaySE(0x55);
+    audio->PlaySE(SE_BOOST);
     boost->Apply(level, seconds);
     boosting = 1;
     engineVolume = 0.858f;
@@ -866,7 +867,7 @@ int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110 */
     stateBlock->ClearActive();
     effectTable->Clear();
     driver->itemBus->ClearMask(0xFFFFFFFFFFFFFFFFULL);
-    audio->PlaySE(0x64);
+    audio->PlaySE(SE_RECOVER);
     return 1;
 }
 
@@ -1122,7 +1123,7 @@ void clCarObject::ApplyInput(
                 movement->SetTravelProgress(10000.0f);
                 boost->Apply(4, 1.0f);
                 audio->PlayVoice(6);
-                audio->PlaySE(0x54);
+                audio->PlaySE(SE_ROCKET_START);
             } else {
                 movement->SetTravelProgress(0.0f);
             }
@@ -1241,7 +1242,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                     if (t != 0) {
                         t->IncJumpCount(kartSlot);
                     }
-                    audio->PlaySE(0x56);
+                    audio->PlaySE(SE_JUMP);
                     driver->SetAnimJump();
                     visual->SuppressTireEffect();
                     hopping = 1;
@@ -1271,7 +1272,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         }
         if (inWarpZone == 0 && isPlayer == 1) {
             audio->PlayVoice(0x12);
-            audio->PlaySE(0x55);
+            audio->PlaySE(SE_BOOST);
             audio->PlaySE(0x30);
         }
         audio->SetEngineVolume(1.0f);
@@ -1409,10 +1410,10 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     if (movement->landed == 1) {
         if (hopping == 1) {
-            audio->PlaySE(0x57);
+            audio->PlaySE(SE_LAND);
             StartDrift();
         } else if (IsRaceStarted() == 1) {
-            audio->PlaySE(0x57);
+            audio->PlaySE(SE_LAND);
         }
         hopping = 0;
     }
@@ -1421,7 +1422,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
                 Vec3c v_pos = CarObject_GetWallPoint(movement.get());
                 audio->PlayVoice(0x11);
-                audio->PlaySE(0x59);
+                audio->PlaySE(SE_WALL_HIT);
                 EndDrift();
                 LoseHitCoin();
                 RaceVoice_MarkAnnounced(driver.get());
@@ -1439,7 +1440,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                     b = 1;
                 }
                 if (b == 1) {
-                    audio->PlaySE(0xc6);
+                    audio->PlaySE(SE_HEAVY_KINOKO);
                 }
             }
         }
@@ -2033,7 +2034,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 }
             }
             if (driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
-                audio->PlaySE(0xc6);
+                audio->PlaySE(SE_HEAVY_KINOKO);
             }
             kartHitCooldown = 0x3c;
         }

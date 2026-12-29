@@ -1,5 +1,6 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
+#include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -392,7 +393,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             ((DrawEffect *)it)->work.driver = sub->driver;
             Effect_PompSplat_Spawn((DrawEffect *)it);
         }
-        SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position, 0);
         sub->fire = 0;
     }
 }
@@ -483,7 +484,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         Item_HitOff(self);
-        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -504,7 +505,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
-            SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -517,7 +518,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->position.z = wallPos.z;
         Item_Stop(self);
         self->rotation.y = Vec3_ToYaw(&wallN);
-        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }

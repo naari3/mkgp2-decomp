@@ -3,6 +3,7 @@
  * from frame 120 (g_countdownPhase 3, 2, 1) and all blue at frame 300
  * (phase 0), lets go at g_lakituStartReleaseFrame and is drawn until the
  * animation ends. */
+#include "game/SoundIds.h"
 #include "game/types/clCamera.h"
 #include "game/RaceSound.h"
 #include "game/Scene3D.h"
@@ -159,7 +160,7 @@ unsigned char LakituStart::UpdateCountdown() {
             HideCountdown();
             g_countdownPhase = 3;
             ShowCountdownJoint(0);
-            SoundMgr_PlaySE(69);
+            SoundMgr_PlaySE(SE_COUNTDOWN);
         }
     } else if (frame < 240.0f) {
         if (phase < LAKITU_PHASE_COUNT_2) {
@@ -168,7 +169,7 @@ unsigned char LakituStart::UpdateCountdown() {
             g_countdownPhase = 2;
             ShowCountdownJoint(0);
             ShowCountdownJoint(1);
-            SoundMgr_PlaySE(69);
+            SoundMgr_PlaySE(SE_COUNTDOWN);
         }
     } else if (frame < 300.0f) {
         if (phase < LAKITU_PHASE_COUNT_1) {
@@ -178,7 +179,7 @@ unsigned char LakituStart::UpdateCountdown() {
             ShowCountdownJoint(0);
             ShowCountdownJoint(1);
             ShowCountdownJoint(2);
-            SoundMgr_PlaySE(69);
+            SoundMgr_PlaySE(SE_COUNTDOWN);
         }
     } else if (true) {
         if (phase < LAKITU_PHASE_GO) {
@@ -188,7 +189,7 @@ unsigned char LakituStart::UpdateCountdown() {
             ShowCountdownJoint(3);
             ShowCountdownJoint(4);
             ShowCountdownJoint(5);
-            SoundMgr_PlaySE(70);
+            SoundMgr_PlaySE(SE_COUNTDOWN_GO);
         }
     }
     model->Exec();
