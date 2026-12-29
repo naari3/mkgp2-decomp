@@ -244,9 +244,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 Item_ApplyHitImpulse(self);
-                self->velocity.y = 1.0f;
-                self->velocity.x *= 0.1f;
-                self->velocity.z *= 0.1f;
+                Item_Bounce(self, 1.0f, 0.1f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 break;
             }
@@ -382,9 +380,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
-            self->velocity.y = 1.0f;
-            self->velocity.x *= 0.1f;
-            self->velocity.z *= 0.1f;
+            Item_Bounce(self, 1.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }

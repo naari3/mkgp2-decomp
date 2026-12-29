@@ -172,9 +172,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
-            self->velocity.y = 3.0f;
-            self->velocity.x *= 0.1f;
-            self->velocity.z *= 0.1f;
+            Item_Bounce(self, 3.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             break;
         }
@@ -337,9 +335,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
-            self->velocity.y = 3.0f;
-            self->velocity.x *= 0.1f;
-            self->velocity.z *= 0.1f;
+            Item_Bounce(self, 3.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
         }
         break;

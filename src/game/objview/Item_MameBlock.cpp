@@ -173,9 +173,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
-            self->velocity.y = 2.0f;
+            Item_SlowAndThrowUp(self, 0.2f, 2.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;

@@ -33,6 +33,23 @@ static inline void Item_ApplyHitImpulse(ItemObject *item)
     Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
 }
 
+/* Slow the item down to `keep` of its speed over the ground and throw it
+ * up at `up`. */
+static inline void Item_Bounce(ItemObject *item, float up, float keep)
+{
+    item->velocity.y = up;
+    item->velocity.x *= keep;
+    item->velocity.z *= keep;
+}
+
+/* The same, slowed down first. */
+static inline void Item_SlowAndThrowUp(ItemObject *item, float keep, float up)
+{
+    item->velocity.x *= keep;
+    item->velocity.z *= keep;
+    item->velocity.y = up;
+}
+
 /* Throw the item up (it was hit): a fixed upward speed, and the ground
  * speed cut to `keep` of what it was. */
 static inline void Item_PopUp(ItemObject *item, float keep)

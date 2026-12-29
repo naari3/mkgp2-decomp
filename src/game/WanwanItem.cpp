@@ -331,9 +331,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_ApplyHitImpulse(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_Bounce(self, 2.0f, 0.2f);
             self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
