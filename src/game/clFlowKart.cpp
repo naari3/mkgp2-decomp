@@ -94,8 +94,9 @@ signed char g_kartSelectStatTable[3][CHARA_COUNT][3] = {
     }
 };
 short g_kartSelectCharaSprites[14] = {
-    5759, 5760, 5769, 5763, 5771, 5768, 5770, 5764, 5761, 5766, 5765, 5762,
-    5767, 0
+    RES_CHARA_NAME_MARIO, RES_CHARA_NAME_LUIGI, RES_CHARA_NAME_WARIO, RES_CHARA_NAME_PEACH,
+    RES_CHARA_NAME_BOWSER, RES_CHARA_NAME_TOAD, RES_CHARA_NAME_DK, RES_CHARA_NAME_YOSHI, RES_CHARA_NAME_PACMAN,
+    RES_CHARA_NAME_MSPACMAN, RES_CHARA_NAME_BLINKY, RES_CHARA_NAME_WALUIGI, RES_CHARA_NAME_MAMETCH, 0
 };
 
 /* The kart choice (normal or original kart) for the chosen character, with
@@ -104,7 +105,7 @@ short g_kartSelectCharaSprites[14] = {
 clFlowKart::clFlowKart() {
     Vec vector;
     SetSyncTarget(FLOW_KART);
-    PreloadResource(RES_CHARA_NAME);
+    PreloadResource(RES_CHARA_NAME_MARIO);
     selection = 1;
     result = -1;
     state = STATE_OPEN;
@@ -159,7 +160,7 @@ clFlowKart::~clFlowKart() {
     delete weightBar;
     delete topSpeedBar;
     delete classText;
-    ReleaseResource(RES_CHARA_NAME);
+    ReleaseResource(RES_CHARA_NAME_MARIO);
 }
 
 static void AnimateDrivers(KartDriver **drivers) {

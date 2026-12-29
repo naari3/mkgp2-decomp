@@ -239,8 +239,25 @@ enum SceneSprite {
      * tpl2_JP_sp_CHARAsel02*.tpl, tpl2_JP_sp_joutyuu.tpl) */
     RES_CCSEL_50CC = 0x1666,
     RES_CCSEL_TA_HINT = 0x166F,          /* "対戦キャンセルボタンを押しながら..." */
-    RES_CHARASEL_MARIO = 0x169B,         /* the face */
-    RES_CHARASEL_FRAME = 0x16A8,
+    /* the faces, in the order of the select */
+    RES_CHARASEL_MARIO = 0x169B,
+    RES_CHARASEL_LUIGI = 0x169C,
+    RES_CHARASEL_PACMAN = 0x169D,
+    RES_CHARASEL_WALUIGI = 0x169E,
+    RES_CHARASEL_PEACH = 0x169F,
+    RES_CHARASEL_YOSHI = 0x16A0,
+    RES_CHARASEL_BLINKY = 0x16A1,
+    RES_CHARASEL_MAMETCH = 0x16A2,
+    RES_CHARASEL_MSPACMAN = 0x16A3,
+    RES_CHARASEL_TOAD = 0x16A4,
+    RES_CHARASEL_WARIO = 0x16A5,
+    RES_CHARASEL_DK = 0x16A6,
+    RES_CHARASEL_BOWSER = 0x16A7,
+    /* the frames behind them */
+    RES_CHARASEL_FRAME_RED = 0x16A8,
+    RES_CHARASEL_FRAME_ORANGE = 0x16A9,
+    RES_CHARASEL_FRAME_GREEN = 0x16AA,
+    RES_CHARASEL_FRAME_BLUE = 0x16AB,
     RES_CHARASEL_EXPERT = 0x16AC,        /* "上級者向き" */
     RES_CHARASEL_STAT_NAMES = 0x16AE,    /* "かそく / おもさ / さいこうそく" */
     RES_CHARASEL_STARS_EMPTY = 0x16AF,
@@ -609,9 +626,20 @@ enum GameSprite {
     RES_VS_STATE_OUT = 0x157B, /* "不参加" */
     RES_VS_SPINNER = 0x156C,
     /* Kart and item selection. */
-    /* The character name plate; the first frame of an animation with one
-     * frame per character (Mario). */
-    RES_CHARA_NAME = 0x167F,
+    /* tpl2_JP_sp_CHARAname.tpl: the character name plates. */
+    RES_CHARA_NAME_MARIO = 0x167F,
+    RES_CHARA_NAME_LUIGI = 0x1680,
+    RES_CHARA_NAME_PACMAN = 0x1681,
+    RES_CHARA_NAME_WALUIGI = 0x1682,
+    RES_CHARA_NAME_PEACH = 0x1683,
+    RES_CHARA_NAME_YOSHI = 0x1684,
+    RES_CHARA_NAME_BLINKY = 0x1685,
+    RES_CHARA_NAME_MSPACMAN = 0x1686,
+    RES_CHARA_NAME_MAMETCH = 0x1687,
+    RES_CHARA_NAME_TOAD = 0x1688,
+    RES_CHARA_NAME_WARIO = 0x1689,
+    RES_CHARA_NAME_DK = 0x168A,
+    RES_CHARA_NAME_BOWSER = 0x168B,
     RES_ITEMSEL_PANEL = 0x17BB,
     RES_ITEMSEL_OWN_ITEMS = 0x17ED, /* "専用アイテム" */
     RES_ITEMSEL_USE_LAST = 0x192C, /* "前回のアイテムをつかう" */
@@ -749,6 +777,22 @@ enum FlowSprite {
     RES_POPUP_FRAME_BLUE = 0x1CF6,
     RES_MARIO_CARD_MADE = 0x1AEB,      /* "マリオカードを作りました" */
     RES_SYSFONT_24_DIGIT_0 = 0x23E7,   /* the 24-pixel system font's "0"; digit n is at + 2 * n */
+    RES_SYSFONT_24_SPACE = 0x2467,
+    RES_SYSFONT_24_HIRAGANA_A = 0x2469,
+    RES_SYSFONT_24_HIRAGANA_I = 0x246B,
+    RES_SYSFONT_24_HIRAGANA_U = 0x246D,
+    RES_SYSFONT_24_HIRAGANA_E = 0x246F,
+    RES_SYSFONT_SMALL_Z = 0x1F4D,      /* the 16-pixel system font */
+    RES_SYSFONT_SPACE = 0x1F4F,
+    RES_SYSFONT_HIRAGANA_A = 0x1F51,
+    RES_SYSFONT_HIRAGANA_I = 0x1F53,
+    RES_SYSFONT_HIRAGANA_U = 0x1F55,
+    RES_SYSFONT_HIRAGANA_E = 0x1F57,
+    RES_SYSFONT_HIRAGANA_O = 0x1F59,
+    RES_SYSFONT_HIRAGANA_KA = 0x1F5B,
+    RES_SYSFONT_HIRAGANA_KI = 0x1F5D,
+    RES_SYSFONT_HIRAGANA_KU = 0x1F5F,
+    RES_SYSFONT_HIRAGANA_KE = 0x1F61,
     /* The cups' logos (tpl2_JP_sp_COURSEname01.tpl) */
     RES_CUP_LOGO_YI = 0x16ED,
     RES_CUP_LOGO_MR = 0x16EE,
@@ -928,7 +972,21 @@ enum FlowSprite {
     RES_VS_WAIT_BAR_GLOW = 0x1B14,
     RES_RING_GLOW = 0x1DEC, /* tpl2_sp_ef_ring_add.tpl */
     RES_CREDITS = 0x1D62, /* "CREDIT(S)  /" */
-    RES_CHARA_PORTRAIT_MARIO = 0x1D3E /* tpl2_sp_CHARAsel01.tpl */
+    /* The big portraits: tpl2_sp_CHARAsel01.tpl, the last two in
+     * tpl2_JP_sp_CHARAsel02.tpl. */
+    RES_CHARA_PORTRAIT_MARIO = 0x1D3E,
+    RES_CHARA_PORTRAIT_LUIGI = 0x1D3F,
+    RES_CHARA_PORTRAIT_PACMAN = 0x1D40,
+    RES_CHARA_PORTRAIT_WALUIGI = 0x1D41,
+    RES_CHARA_PORTRAIT_PEACH = 0x1D42,
+    RES_CHARA_PORTRAIT_YOSHI = 0x1D43,
+    RES_CHARA_PORTRAIT_BLINKY = 0x1D44,
+    RES_CHARA_PORTRAIT_MAMETCH = 0x1D45,
+    RES_CHARA_PORTRAIT_MSPACMAN = 0x1D46,
+    RES_CHARA_PORTRAIT_TOAD = 0x1D47,
+    RES_CHARA_PORTRAIT_WARIO = 0x1D48,
+    RES_CHARA_PORTRAIT_DK = 0x1699,
+    RES_CHARA_PORTRAIT_BOWSER = 0x169A,
 };
 
 /* Sprites of the card browser (sprite_card_1.tpl, sprite_sel_4/8.tpl,
@@ -998,6 +1056,8 @@ enum AttractSprite {
     /* tpl2_res_TArank.tpl: the time attack ranking after a run. */
     RES_TARANK_PLACE_1ST = 0x1CDE, /* + row, "1st" to "10th" */
     RES_TARANK_DIGIT_0 = 0x1CE8, /* + Time_GetClockDigit */
+    RES_TARANK_MINUTE_MARK = 0x1CF2,
+    RES_TARANK_SECOND_MARK = 0x1CF3,
     RES_TARANK_HIGHLIGHT = 0x1CF4, /* the gold bar on the new record's row */
     /* tpl2_JP_sprite_card_error.tpl */
     RES_CARD_ERROR_NO_PLAY = 0x1553, /* "ただいまカードを使って遊ぶことはできません" */
@@ -1654,6 +1714,120 @@ enum ItemModelId {
     ITEMMODEL_IT_K_02_RANDOM_HOMING = 0xC8, /* it_k_02_random_homing.dat */
     ITEMMODEL_IT_K_00_RANDOM_FALL = 0xC9, /* it_k_00_random_fall.dat */
     ITEMMODEL_NONE_CA = 0xCA /* no_model */
+};
+
+/* The course pictures behind the course and time attack pages
+ * (tpl2_BGimg_*.tpl): the left 512 pixels (A) and the right 128 (B) of each
+ * picture, by cup; the last pair of a cup is its challenge's. */
+enum CourseBackground {
+    RES_BG_WC_1A = 0xA6A,
+    RES_BG_WC_1B = 0xA6B,
+    RES_BG_WC_2A = 0xA6C,
+    RES_BG_WC_2B = 0xA6D,
+    RES_BG_WC_3A = 0xA6E,
+    RES_BG_WC_3B = 0xA6F,
+    RES_BG_WC_4A = 0xA70,
+    RES_BG_WC_4B = 0xA71,
+    RES_BG_WC_5A = 0xA72,
+    RES_BG_WC_5B = 0xA73,
+    RES_BG_WC_6A = 0xA74,
+    RES_BG_WC_6B = 0xA75,
+    RES_BG_WC_CHALLENGE_A = 0xA76,
+    RES_BG_WC_CHALLENGE_B = 0xA77,
+    RES_BG_DK_1A = 0xA78,
+    RES_BG_DK_1B = 0xA79,
+    RES_BG_DK_2A = 0xA7A,
+    RES_BG_DK_2B = 0xA7B,
+    RES_BG_DK_3A = 0xA7C,
+    RES_BG_DK_3B = 0xA7D,
+    RES_BG_DK_4A = 0xA7E,
+    RES_BG_DK_4B = 0xA7F,
+    RES_BG_DK_5A = 0xA80,
+    RES_BG_DK_5B = 0xA81,
+    RES_BG_DK_6A = 0xA82,
+    RES_BG_DK_6B = 0xA83,
+    RES_BG_DK_CHALLENGE_A = 0xA84,
+    RES_BG_DK_CHALLENGE_B = 0xA85,
+    RES_BG_KP_1A = 0xA86,
+    RES_BG_KP_1B = 0xA87,
+    RES_BG_KP_2A = 0xA88,
+    RES_BG_KP_2B = 0xA89,
+    RES_BG_KP_3A = 0xA8A,
+    RES_BG_KP_3B = 0xA8B,
+    RES_BG_KP_4A = 0xA8C,
+    RES_BG_KP_4B = 0xA8D,
+    RES_BG_KP_5A = 0xA8E,
+    RES_BG_KP_5B = 0xA8F,
+    RES_BG_KP_6A = 0xA90,
+    RES_BG_KP_6B = 0xA91,
+    RES_BG_KP_CHALLENGE_A = 0xA92,
+    RES_BG_KP_CHALLENGE_B = 0xA93,
+    RES_BG_MR_1A = 0xA94,
+    RES_BG_MR_1B = 0xA95,
+    RES_BG_MR_2A = 0xA96,
+    RES_BG_MR_2B = 0xA97,
+    RES_BG_MR_3A = 0xA98,
+    RES_BG_MR_3B = 0xA99,
+    RES_BG_MR_4A = 0xA9A,
+    RES_BG_MR_4B = 0xA9B,
+    RES_BG_MR_5A = 0xA9C,
+    RES_BG_MR_5B = 0xA9D,
+    RES_BG_MR_6A = 0xA9E,
+    RES_BG_MR_6B = 0xA9F,
+    RES_BG_MR_CHALLENGE_A = 0xAA0,
+    RES_BG_MR_CHALLENGE_B = 0xAA1,
+    RES_BG_PC_1A = 0xAA2,
+    RES_BG_PC_1B = 0xAA3,
+    RES_BG_PC_2A = 0xAA4,
+    RES_BG_PC_2B = 0xAA5,
+    RES_BG_PC_3A = 0xAA6,
+    RES_BG_PC_3B = 0xAA7,
+    RES_BG_PC_4A = 0xAA8,
+    RES_BG_PC_4B = 0xAA9,
+    RES_BG_PC_5A = 0xAAA,
+    RES_BG_PC_5B = 0xAAB,
+    RES_BG_PC_6A = 0xAAC,
+    RES_BG_PC_6B = 0xAAD,
+    RES_BG_PC_CHALLENGE_A = 0xAAE,
+    RES_BG_PC_CHALLENGE_B = 0xAAF,
+    RES_BG_RB_1A = 0xAB0,
+    RES_BG_RB_1B = 0xAB1,
+    RES_BG_RB_2A = 0xAB2,
+    RES_BG_RB_2B = 0xAB3,
+    RES_BG_RB_3A = 0xAB4,
+    RES_BG_RB_3B = 0xAB5,
+    RES_BG_RB_4A = 0xAB6,
+    RES_BG_RB_4B = 0xAB7,
+    RES_BG_RB_5A = 0xAB8,
+    RES_BG_RB_5B = 0xAB9,
+    RES_BG_RB_6A = 0xABA,
+    RES_BG_RB_6B = 0xABB,
+    RES_BG_RB_7A = 0xABC,
+    RES_BG_RB_7B = 0xABD,
+    RES_BG_RB_8A = 0xABE,
+    RES_BG_RB_8B = 0xABF,
+    RES_BG_RB_CHALLENGE_A = 0xAC0,
+    RES_BG_RB_CHALLENGE_B = 0xAC1,
+    RES_BG_DN_1A = 0xAC2,
+    RES_BG_DN_1B = 0xAC3,
+    RES_BG_DN_2A = 0xAC4,
+    RES_BG_DN_2B = 0xAC5,
+    RES_BG_DN_3A = 0xAC6,
+    RES_BG_DN_3B = 0xAC7,
+    RES_BG_DN_4A = 0xAC8,
+    RES_BG_DN_4B = 0xAC9,
+    RES_BG_DN_CHALLENGE_A = 0xACA,
+    RES_BG_DN_CHALLENGE_B = 0xACB,
+    RES_BG_YI_1A = 0xACC,
+    RES_BG_YI_1B = 0xACD,
+    RES_BG_YI_2A = 0xACE,
+    RES_BG_YI_2B = 0xACF,
+    RES_BG_YI_3A = 0xAD0,
+    RES_BG_YI_3B = 0xAD1,
+    RES_BG_YI_4A = 0xAD2,
+    RES_BG_YI_4B = 0xAD3,
+    RES_BG_YI_CHALLENGE_A = 0xAD4,
+    RES_BG_YI_CHALLENGE_B = 0xAD5
 };
 
 #endif

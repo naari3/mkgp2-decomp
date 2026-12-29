@@ -115,19 +115,19 @@ signed char g_charaStatTable[3][13][3] = {
 };
 
 FrameParam g_charaFrameParams[13] = {
-    { 0x169B, 0x16A9, 0x167F, 0, 0, -40.0f, 132.0f, 134.0f },
-    { 0x169C, 0x16A9, 0x1680, 0, 0, -40.0f, 196.0f, 134.0f },
-    { 0x169D, 0x16A9, 0x1681, 0, 0, -40.0f, 260.0f, 134.0f },
-    { 0x169E, 0x16A9, 0x1682, 0, 0, -40.0f, 324.0f, 134.0f },
-    { 0x169F, 0x16AA, 0x1683, 0, 0, -40.0f, 388.0f, 134.0f },
-    { 0x16A0, 0x16AA, 0x1684, 0, 0, -40.0f, 452.0f, 134.0f },
-    { 0x16A1, 0x16AA, 0x1685, 0, 0, -40.0f, 516.0f, 134.0f },
-    { 0x16A2, 0x16AB, 0x1687, 0, 0, 40.0f, 165.0f, 202.0f },
-    { 0x16A3, 0x16AB, 0x1686, 0, 0, 40.0f, 229.0f, 202.0f },
-    { 0x16A4, 0x16AB, 0x1688, 0, 0, 40.0f, 293.0f, 202.0f },
-    { 0x16A5, 0x16A8, 0x1689, 0, 0, 40.0f, 364.0f, 204.0f },
-    { 0x16A6, 0x16A8, 0x168A, 0, 0, 40.0f, 428.0f, 204.0f },
-    { 0x16A7, 0x16A8, 0x168B, 0, 0, 40.0f, 492.0f, 204.0f },
+    { RES_CHARASEL_MARIO, RES_CHARASEL_FRAME_ORANGE, RES_CHARA_NAME_MARIO, 0, 0, -40.0f, 132.0f, 134.0f },
+    { RES_CHARASEL_LUIGI, RES_CHARASEL_FRAME_ORANGE, RES_CHARA_NAME_LUIGI, 0, 0, -40.0f, 196.0f, 134.0f },
+    { RES_CHARASEL_PACMAN, RES_CHARASEL_FRAME_ORANGE, RES_CHARA_NAME_PACMAN, 0, 0, -40.0f, 260.0f, 134.0f },
+    { RES_CHARASEL_WALUIGI, RES_CHARASEL_FRAME_ORANGE, RES_CHARA_NAME_WALUIGI, 0, 0, -40.0f, 324.0f, 134.0f },
+    { RES_CHARASEL_PEACH, RES_CHARASEL_FRAME_GREEN, RES_CHARA_NAME_PEACH, 0, 0, -40.0f, 388.0f, 134.0f },
+    { RES_CHARASEL_YOSHI, RES_CHARASEL_FRAME_GREEN, RES_CHARA_NAME_YOSHI, 0, 0, -40.0f, 452.0f, 134.0f },
+    { RES_CHARASEL_BLINKY, RES_CHARASEL_FRAME_GREEN, RES_CHARA_NAME_BLINKY, 0, 0, -40.0f, 516.0f, 134.0f },
+    { RES_CHARASEL_MAMETCH, RES_CHARASEL_FRAME_BLUE, RES_CHARA_NAME_MAMETCH, 0, 0, 40.0f, 165.0f, 202.0f },
+    { RES_CHARASEL_MSPACMAN, RES_CHARASEL_FRAME_BLUE, RES_CHARA_NAME_MSPACMAN, 0, 0, 40.0f, 229.0f, 202.0f },
+    { RES_CHARASEL_TOAD, RES_CHARASEL_FRAME_BLUE, RES_CHARA_NAME_TOAD, 0, 0, 40.0f, 293.0f, 202.0f },
+    { RES_CHARASEL_WARIO, RES_CHARASEL_FRAME_RED, RES_CHARA_NAME_WARIO, 0, 0, 40.0f, 364.0f, 204.0f },
+    { RES_CHARASEL_DK, RES_CHARASEL_FRAME_RED, RES_CHARA_NAME_DK, 0, 0, 40.0f, 428.0f, 204.0f },
+    { RES_CHARASEL_BOWSER, RES_CHARASEL_FRAME_RED, RES_CHARA_NAME_BOWSER, 0, 0, 40.0f, 492.0f, 204.0f },
 };
 
 Vec2 g_charaArrowPos[13] = {
@@ -144,7 +144,7 @@ clFlowChara::clFlowChara() {
     SpriteSystem_EnsureInit();
     SetSyncTarget(FLOW_CHARA);
     SetCourseParams(CUP_YI, 0, 0, 0);
-    PreloadResource(RES_CHARA_NAME);
+    PreloadResource(RES_CHARA_NAME_MARIO);
     PreloadResource(RES_CHARASEL_MARIO);
     PreloadResource(RES_CHARASEL_EXPERT);
     PreloadResource(RES_CHARASEL_STAT_NAMES);
@@ -155,7 +155,7 @@ clFlowChara::clFlowChara() {
         PreloadResource((int)g_charaFrameParams[i].animB);
     }
     PreloadResource(RES_CHARASEL_STARS_EMPTY);
-    PreloadResource(RES_CHARASEL_FRAME);
+    PreloadResource(RES_CHARASEL_FRAME_RED);
     PreloadResource(RES_CHARASEL_FRAME_GLOW);
     PreloadResource(RES_CHARA_PORTRAIT_MARIO);
     PreloadResource(RES_JOU_POINTER);
@@ -257,13 +257,13 @@ clFlowChara::~clFlowChara() {
     owner = 0;
     lightList = 0;
     display = 0;
-    ReleaseResource(RES_CHARA_NAME);
+    ReleaseResource(RES_CHARA_NAME_MARIO);
     ReleaseResource(RES_CHARASEL_MARIO);
     ReleaseResource(RES_CHARASEL_EXPERT);
     ReleaseResource(RES_CHARASEL_STAT_NAMES);
     ReleaseResource(RES_CHARASEL_BAR);
     ReleaseResource(RES_CHARASEL_STARS_EMPTY);
-    ReleaseResource(RES_CHARASEL_FRAME);
+    ReleaseResource(RES_CHARASEL_FRAME_RED);
     for (int i = 0; i < CHARA_COUNT; i++) {
         delete sprites[i];
     }
@@ -277,7 +277,12 @@ clFlowChara::~clFlowChara() {
  * slide out a pair at a time. Returns the next flow (result) once done,
  * else -1. */
 int clFlowChara::Update() {
-    short captions[CHARA_COUNT] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786 };
+    short captions[CHARA_COUNT] = {
+        RES_CHARA_PORTRAIT_MARIO, RES_CHARA_PORTRAIT_LUIGI, RES_CHARA_PORTRAIT_PACMAN,
+        RES_CHARA_PORTRAIT_WALUIGI, RES_CHARA_PORTRAIT_PEACH, RES_CHARA_PORTRAIT_YOSHI,
+        RES_CHARA_PORTRAIT_BLINKY, RES_CHARA_PORTRAIT_MAMETCH, RES_CHARA_PORTRAIT_MSPACMAN,
+        RES_CHARA_PORTRAIT_TOAD, RES_CHARA_PORTRAIT_WARIO, RES_CHARA_PORTRAIT_DK, RES_CHARA_PORTRAIT_BOWSER
+    };
     RumbleUpdate();
     if (pending) {
         ++state;
@@ -711,7 +716,7 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
         sprites[slot]->SetupAnim(anim, 0);
     }
     sprites[slot]->SetAnimParam(RES_CHARASEL_MARIO, g_charaFrameParams[slot].animA);
-    sprites[slot]->SetAnimParam(RES_CHARASEL_FRAME, g_charaFrameParams[slot].animB);
+    sprites[slot]->SetAnimParam(RES_CHARASEL_FRAME_RED, g_charaFrameParams[slot].animB);
     sprites[slot]->Preload();
     sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index +
                                     g_charaFrameParams[slot].baseX,

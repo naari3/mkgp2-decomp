@@ -22,14 +22,14 @@
 #include "game/speed_curves.h"
 
 static const int taLabels[8][2][2] = {
-    { {0xa94, 0xa95}, {0xa96, 0xa97} }, /* CUP_MR */
-    { {0xa78, 0xa79}, {0xa7a, 0xa7b} }, /* CUP_DK */
-    { {0xa6a, 0xa6b}, {0xa6c, 0xa6d} }, /* CUP_WC */
-    { {0xaa2, 0xaa3}, {0xaa4, 0xaa5} }, /* CUP_PC */
-    { {0xa86, 0xa87}, {0xa88, 0xa89} }, /* CUP_KP */
-    { {0xab0, 0xab1}, {0xab2, 0xab3} }, /* CUP_RB */
-    { {0xacc, 0xacd}, {0xace, 0xacf} }, /* CUP_YI */
-    { {0xac2, 0xac3}, {0xac4, 0xac5} } /* CUP_DN */
+    { {RES_BG_MR_1A, RES_BG_MR_1B}, {RES_BG_MR_2A, RES_BG_MR_2B} }, /* CUP_MR */
+    { {RES_BG_DK_1A, RES_BG_DK_1B}, {RES_BG_DK_2A, RES_BG_DK_2B} }, /* CUP_DK */
+    { {RES_BG_WC_1A, RES_BG_WC_1B}, {RES_BG_WC_2A, RES_BG_WC_2B} }, /* CUP_WC */
+    { {RES_BG_PC_1A, RES_BG_PC_1B}, {RES_BG_PC_2A, RES_BG_PC_2B} }, /* CUP_PC */
+    { {RES_BG_KP_1A, RES_BG_KP_1B}, {RES_BG_KP_2A, RES_BG_KP_2B} }, /* CUP_KP */
+    { {RES_BG_RB_1A, RES_BG_RB_1B}, {RES_BG_RB_2A, RES_BG_RB_2B} }, /* CUP_RB */
+    { {RES_BG_YI_1A, RES_BG_YI_1B}, {RES_BG_YI_2A, RES_BG_YI_2B} }, /* CUP_YI */
+    { {RES_BG_DN_1A, RES_BG_DN_1B}, {RES_BG_DN_2A, RES_BG_DN_2B} } /* CUP_DN */
 };
 static const int taSymbols[8][2] = {
     {RES_TAINFO_COURSE_MR_1, RES_TAINFO_COURSE_MR_2}, /* CUP_MR */

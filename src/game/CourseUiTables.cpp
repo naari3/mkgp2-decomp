@@ -3,15 +3,51 @@
 #include "game/GameIds.h"
 #include "game/CourseUiTables.h"
 const short g_courseBgImages[17][8][2] = {
-    { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } },
-    { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } }, /* CUP_MR */
-    { { 2680, 2681 }, { 2682, 2683 }, { 2684, 2685 }, { 2686, 2687 }, { 2684, 2685 }, { 2686, 2687 }, { 2688, 2689 }, { 2690, 2691 } }, /* CUP_DK */
-    { { 2666, 2667 }, { 2668, 2669 }, { 2670, 2671 }, { 2672, 2673 }, { 2670, 2671 }, { 2672, 2673 }, { 2674, 2675 }, { 2676, 2677 } }, /* CUP_WC */
-    { { 2722, 2723 }, { 2724, 2725 }, { 2726, 2727 }, { 2728, 2729 }, { 2730, 2731 }, { 2732, 2733 }, { 2722, 2723 }, { 2724, 2725 } }, /* CUP_PC */
-    { { 2694, 2695 }, { 2696, 2697 }, { 2698, 2699 }, { 2700, 2701 }, { 2698, 2699 }, { 2700, 2701 }, { 2702, 2703 }, { 2704, 2705 } }, /* CUP_KP */
-    { { 2736, 2737 }, { 2738, 2739 }, { 2740, 2741 }, { 2746, 2747 }, { 2744, 2745 }, { 2742, 2743 }, { 2748, 2749 }, { 2750, 2751 } }, /* CUP_RB */
-    { { 2764, 2765 }, { 2766, 2767 }, { 2768, 2769 }, { 2766, 2767 }, { 2764, 2765 }, { 2766, 2767 }, { 2768, 2769 }, { 2766, 2767 } }, /* CUP_YI */
-    { { 2754, 2755 }, { 2756, 2757 }, { 2758, 2759 }, { 2760, 2761 }, { 2754, 2755 }, { 2756, 2757 }, { 2758, 2759 }, { 2760, 2761 } }, /* CUP_DN */
+    {
+        { RES_BG_MR_1A, RES_BG_MR_1B }, { RES_BG_MR_2A, RES_BG_MR_2B }, { RES_BG_MR_3A, RES_BG_MR_3B },
+        { RES_BG_MR_4A, RES_BG_MR_4B }, { RES_BG_MR_1A, RES_BG_MR_1B }, { RES_BG_MR_5A, RES_BG_MR_5B },
+        { RES_BG_MR_6A, RES_BG_MR_6B }, { RES_BG_MR_4A, RES_BG_MR_4B }
+    },
+    { /* CUP_MR */
+        { RES_BG_MR_1A, RES_BG_MR_1B }, { RES_BG_MR_2A, RES_BG_MR_2B }, { RES_BG_MR_3A, RES_BG_MR_3B },
+        { RES_BG_MR_4A, RES_BG_MR_4B }, { RES_BG_MR_1A, RES_BG_MR_1B }, { RES_BG_MR_5A, RES_BG_MR_5B },
+        { RES_BG_MR_6A, RES_BG_MR_6B }, { RES_BG_MR_4A, RES_BG_MR_4B }
+    },
+    { /* CUP_DK */
+        { RES_BG_DK_1A, RES_BG_DK_1B }, { RES_BG_DK_2A, RES_BG_DK_2B }, { RES_BG_DK_3A, RES_BG_DK_3B },
+        { RES_BG_DK_4A, RES_BG_DK_4B }, { RES_BG_DK_3A, RES_BG_DK_3B }, { RES_BG_DK_4A, RES_BG_DK_4B },
+        { RES_BG_DK_5A, RES_BG_DK_5B }, { RES_BG_DK_6A, RES_BG_DK_6B }
+    },
+    { /* CUP_WC */
+        { RES_BG_WC_1A, RES_BG_WC_1B }, { RES_BG_WC_2A, RES_BG_WC_2B }, { RES_BG_WC_3A, RES_BG_WC_3B },
+        { RES_BG_WC_4A, RES_BG_WC_4B }, { RES_BG_WC_3A, RES_BG_WC_3B }, { RES_BG_WC_4A, RES_BG_WC_4B },
+        { RES_BG_WC_5A, RES_BG_WC_5B }, { RES_BG_WC_6A, RES_BG_WC_6B }
+    },
+    { /* CUP_PC */
+        { RES_BG_PC_1A, RES_BG_PC_1B }, { RES_BG_PC_2A, RES_BG_PC_2B }, { RES_BG_PC_3A, RES_BG_PC_3B },
+        { RES_BG_PC_4A, RES_BG_PC_4B }, { RES_BG_PC_5A, RES_BG_PC_5B }, { RES_BG_PC_6A, RES_BG_PC_6B },
+        { RES_BG_PC_1A, RES_BG_PC_1B }, { RES_BG_PC_2A, RES_BG_PC_2B }
+    },
+    { /* CUP_KP */
+        { RES_BG_KP_1A, RES_BG_KP_1B }, { RES_BG_KP_2A, RES_BG_KP_2B }, { RES_BG_KP_3A, RES_BG_KP_3B },
+        { RES_BG_KP_4A, RES_BG_KP_4B }, { RES_BG_KP_3A, RES_BG_KP_3B }, { RES_BG_KP_4A, RES_BG_KP_4B },
+        { RES_BG_KP_5A, RES_BG_KP_5B }, { RES_BG_KP_6A, RES_BG_KP_6B }
+    },
+    { /* CUP_RB */
+        { RES_BG_RB_1A, RES_BG_RB_1B }, { RES_BG_RB_2A, RES_BG_RB_2B }, { RES_BG_RB_3A, RES_BG_RB_3B },
+        { RES_BG_RB_6A, RES_BG_RB_6B }, { RES_BG_RB_5A, RES_BG_RB_5B }, { RES_BG_RB_4A, RES_BG_RB_4B },
+        { RES_BG_RB_7A, RES_BG_RB_7B }, { RES_BG_RB_8A, RES_BG_RB_8B }
+    },
+    { /* CUP_YI */
+        { RES_BG_YI_1A, RES_BG_YI_1B }, { RES_BG_YI_2A, RES_BG_YI_2B }, { RES_BG_YI_3A, RES_BG_YI_3B },
+        { RES_BG_YI_2A, RES_BG_YI_2B }, { RES_BG_YI_1A, RES_BG_YI_1B }, { RES_BG_YI_2A, RES_BG_YI_2B },
+        { RES_BG_YI_3A, RES_BG_YI_3B }, { RES_BG_YI_2A, RES_BG_YI_2B }
+    },
+    { /* CUP_DN */
+        { RES_BG_DN_1A, RES_BG_DN_1B }, { RES_BG_DN_2A, RES_BG_DN_2B }, { RES_BG_DN_3A, RES_BG_DN_3B },
+        { RES_BG_DN_4A, RES_BG_DN_4B }, { RES_BG_DN_1A, RES_BG_DN_1B }, { RES_BG_DN_2A, RES_BG_DN_2B },
+        { RES_BG_DN_3A, RES_BG_DN_3B }, { RES_BG_DN_4A, RES_BG_DN_4B }
+    },
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, /* CUP_MR_CHALLENGE */
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, /* CUP_DK_CHALLENGE */
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, /* CUP_WC_CHALLENGE */

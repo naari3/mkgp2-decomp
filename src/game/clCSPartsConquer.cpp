@@ -50,8 +50,14 @@ static const int s_cupAnim[8] = {
     RES_CONQUER_KP, RES_CONQUER_RB
 };
 static const int s_cupParam[8][3] = {
-    {0x1EA2, 0x1EAA, 0x1EB2}, {0x1EA3, 0x1EAB, 0x1EB3}, {0x1EA4, 0x1EAC, 0x1EB4}, {0x1EA5, 0x1EAD, 0x1EB5},
-    {0x1EA6, 0x1EAE, 0x1EB6}, {0x1EA7, 0x1EAF, 0x1EB7}, {0x1EA8, 0x1EB0, 0x1EB8}, {0x1EA9, 0x1EB1, 0x1EB9},
+    { RES_TROPHY_1, RES_TROPHY_2, RES_TROPHY_3 },
+    { RES_TROPHY_1 + 1, RES_TROPHY_2 + 1, RES_TROPHY_3 + 1 },
+    { RES_TROPHY_1 + 2, RES_TROPHY_2 + 2, RES_TROPHY_3 + 2 },
+    { RES_TROPHY_1 + 3, RES_TROPHY_2 + 3, RES_TROPHY_3 + 3 },
+    { RES_TROPHY_1 + 4, RES_TROPHY_2 + 4, RES_TROPHY_3 + 4 },
+    { RES_TROPHY_1 + 5, RES_TROPHY_2 + 5, RES_TROPHY_3 + 5 },
+    { RES_TROPHY_1 + 6, RES_TROPHY_2 + 6, RES_TROPHY_3 + 6 },
+    { RES_TROPHY_1 + 7, RES_TROPHY_2 + 7, RES_TROPHY_3 + 7 },
 };
 
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
