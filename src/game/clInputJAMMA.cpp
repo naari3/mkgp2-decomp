@@ -98,11 +98,10 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
  * player's switches mapped to game bits, the item buttons (masked when off
  * in the settings; a press in the 18 frames after one is let go is
  * ignored), the operator switches, and the pedal / wheel bits; then the
- * pressed edges. g_jvsOperatorBits holds the operator word at 0 and the
- * analog channels from 4 (wheel, accelerator, brake). */
+ * pressed edges. */
 void clInputJAMMA::Read() {
     float v = 0.0f;
-    int d = g_jvsOperatorBits[4] - g_steeringCenterRaw;
+    int d = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - g_steeringCenterRaw;
     if (d != 0) {
         v = (float)d / (float)g_steeringMaxRange;
     }
@@ -114,7 +113,7 @@ void clInputJAMMA::Read() {
     mSteering = v;
 
     v = 0.0f;
-    d = g_jvsOperatorBits[5] - g_accelCenterRaw;
+    d = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - g_accelCenterRaw;
     if (d != 0) {
         v = (float)d / (float)g_accelRange;
     }
@@ -126,7 +125,7 @@ void clInputJAMMA::Read() {
     mAccelerator = v;
 
     v = 0.0f;
-    d = g_jvsOperatorBits[6] - g_brakeCenterRaw;
+    d = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - g_brakeCenterRaw;
     if (d != 0) {
         v = (float)d / (float)g_brakeRange;
     }
@@ -138,7 +137,7 @@ void clInputJAMMA::Read() {
     mBrake = v;
 
     unsigned int bits = 0;
-    unsigned int prev = g_jvsPlayerButtons[mPort * 4];
+    unsigned int prev = g_jvsPlayerButtons[mPort].current;
     for (int i = 0; i < 5; i++) {
         if (prev & kRawGameMap_Raw0[i].mask) {
             bits |= kRawGameMap_Raw0[i].bit;
@@ -175,11 +174,11 @@ void clInputJAMMA::Read() {
         bits |= INPUT_DOWN;
         bits &= ~INPUT_DECIDE;
     }
-    unsigned short op = g_jvsOperatorBits[0];
+    unsigned short op = g_jvsOperatorInput.buttons.current;
     if (op & 0x4080) {
         bits |= INPUT_TEST;
     }
-    if ((op & 0x8000) || (g_jvsPlayerButtons[mPort * 4] & 0x40)) {
+    if ((op & 0x8000) || (g_jvsPlayerButtons[mPort].current & 0x40)) {
         bits |= INPUT_SERVICE;
     }
     if (mAccelerator > 0.7f) {

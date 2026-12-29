@@ -125,10 +125,10 @@ void Backup_Shutdown(void)
 void FrameUpdate(void)
 {
     if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
-        const unsigned short *const bits = g_jvsOperatorBits;
+        const JvsOperatorInput *const input = &g_jvsOperatorInput;
         BackupData *const data = &g_backupData;
-        data->accelCalib = bits[5];
-        data->brakeCalib = bits[6];
+        data->accelCalib = input->analog[JVS_ANALOG_ACCEL];
+        data->brakeCalib = input->analog[JVS_ANALOG_BRAKE];
         Backup_PublishShadowCopy_Inline();
     }
     if (g_bootCountdownFrames > 0) --g_bootCountdownFrames;

@@ -1865,9 +1865,9 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
         if (ready == 0) {
             StrPcb_GetInstance()->BeginTimedNeutral();
         }
-        this->steer = g_jvsOperatorBits[4];
-        this->accel = g_jvsOperatorBits[5];
-        brake = g_jvsOperatorBits[6];
+        this->steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING];
+        this->accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL];
+        brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE];
     }
     if (phase == TESTPHASE_INPUT) {
         if (ready == 0) {
@@ -1877,9 +1877,9 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
             }
             return 1;
         }
-        steer = g_jvsOperatorBits[4];
-        accel = g_jvsOperatorBits[5];
-        int brake = g_jvsOperatorBits[6];
+        steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING];
+        accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL];
+        int brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE];
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_SERVICE)) {
             data->steerCalib = steer;
             this->steer = steer;
@@ -1906,9 +1906,9 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
         }
         TestPage_DrawItems(this, g_handleInitItems, -1);
         if (text != 0) {
-            int ds = g_jvsOperatorBits[4] - this->steer;
-            int da = g_jvsOperatorBits[5] - this->accel;
-            int db = g_jvsOperatorBits[6] - brake;
+            int ds = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
+            int da = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
+            int db = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - brake;
             if (da < 0) {
                 da = 0;
             }
@@ -1933,7 +1933,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
 int clTestMode::SwitchTest_Page(int phase, int startCursor)
 {
     InputPlayer *pl;
-    unsigned short coin = g_jvsOperatorBits[12];
+    unsigned short coin = g_jvsOperatorInput.coins[0];
     s32 steer;
     s32 accel;
     s32 brake;
@@ -1962,9 +1962,9 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         pl = GetInputManager()->GetPlayer(0);
-        steer = g_jvsOperatorBits[4] - this->steer;
-        accel = g_jvsOperatorBits[5] - this->accel;
-        brake = g_jvsOperatorBits[6] - this->brake;
+        steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
+        accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
+        brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - this->brake;
         if (accel < 0) {
             accel = 0;
         }
