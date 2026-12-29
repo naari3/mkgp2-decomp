@@ -28,6 +28,7 @@
 #include "game/types/HSD_CObj.h"
 #include "game/types/PCCourseCamEntry.h"
 #include "game/types/Mtx34Orthonormalize.h"
+#include "game/Lerp.h"
 
 /* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
  * type row: two offsets, the near distance and how much farther the far
@@ -497,7 +498,7 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
         } else {
             v = sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
         }
-        hi = lo * v + hi * (1.0f - v);
+        hi = BlendTo(lo, hi, v);
     }
     return hi;
 }

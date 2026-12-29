@@ -14,6 +14,7 @@
 #include "game/types/clWCSnow.h"
 #include <dolphin/mtx.h>
 #include "game/clNormal3D.h"
+#include "game/Lerp.h"
 
 /* Flakes in the particles array. */
 enum { SNOW_PARTICLES = 50 };
@@ -244,8 +245,8 @@ void clWCSnow::Draw() {
             if (p->active != 0 && p->alpha != 0.0f) {
                 float y = -p->depth * height;
                 float x = p->depth * width;
-                pos.x = p->x * (-x - x) + x;
-                pos.y = p->y * (-y - y) + y;
+                pos.x = Lerp(x, -x, p->x);
+                pos.y = Lerp(y, -y, p->y);
                 pos.z = p->depth;
                 PSMTXMultVec(view, &pos, &pos);
                 PSMTXScale(m, 0.1f, 0.1f, 0.1f);

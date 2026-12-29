@@ -22,6 +22,7 @@
 #include "game/types/MapEffectDef.h"
 #include "game/SafeDelete.h"
 #include "game/types/Vec3c.h"
+#include "game/Lerp.h"
 
 /* MapEffectFA.cpp's data (the Kamek model shared by all of them, the spell
  * models and their files) and what the unit includes. */
@@ -249,9 +250,9 @@ void MapEffectFA::Update() {
                 if (k->type == EFFKEY_LERP) {
                     float t = p->time / k->duration;
                     EffectKey *next = (EffectKey *)g_magicEffectDefs[i].animation + (p->frame + 1);
-                    p->opacity = t * (next->opacity - k->opacity) + k->opacity;
-                    p->scale = t * (next->scale - k->scale) + k->scale;
-                    p->spin = t * (next->spin - k->spin) + k->spin;
+                    p->opacity = Lerp(k->opacity, next->opacity, t);
+                    p->scale = Lerp(k->scale, next->scale, t);
+                    p->spin = Lerp(k->spin, next->spin, t);
                 } else {
                     p->opacity = 0.0f;
                 }

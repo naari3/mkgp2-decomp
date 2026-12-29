@@ -42,13 +42,14 @@ extern void Effect_TipFire_Update(DrawEffect *self);
 #include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
 }
 
 static float stageValue(float start, float end, float fraction) {
-    return start + fraction * (end - start);
+    return Lerp(start, end, fraction);
 }
 
 static void interpolate(DrawEffect **child, BazookaBlastCurve *curve, int stage, float age) {

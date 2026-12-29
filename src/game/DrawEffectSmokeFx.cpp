@@ -29,6 +29,7 @@
 #include "game/RandAngleInline.h"
 #include "game/AngleTurnInline.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 #define CH (d->children[i])
 
@@ -52,8 +53,8 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
         float ratio = phase - row[0];
         ratio *= 1.0f / (row[1] - row[0]);
-        (*slot)->scale = ratio * (row[4] - row[3]) + row[3];
-        (*slot)->slot.alpha = ratio * (row[7] - row[6]) + row[6];
+        (*slot)->scale = Lerp(row[3], row[4], ratio);
+        (*slot)->slot.alpha = Lerp(row[6], row[7], ratio);
         (*slot)->scale *= 12.0f;
     }
 }

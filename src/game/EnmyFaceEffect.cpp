@@ -41,6 +41,7 @@
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
 #include "game/SafeDelete.h"
+#include "game/Lerp.h"
 
 /* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
 static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -995,7 +996,7 @@ static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, Face
  * quad from the middle line up to the top, the lower from the bottom up to
  * the middle. */
 static void FillFaceUV(float *uv, const float *rect) {
-    float mid = 0.5f * (rect[3] - rect[1]) + rect[1];
+    float mid = Lerp(rect[1], rect[3], 0.5f);
     uv[0] = rect[0];
     uv[1] = mid;
     uv[2] = rect[2];
@@ -1021,7 +1022,7 @@ static void FillFaceUVExpanded(float *uv, const float *rect) {
     float top = rect[1];
     bottom = rect[3];
     left = rect[0];
-    mid = 0.5f * (bottom - top) + top;
+    mid = Lerp(top, bottom, 0.5f);
     right = rect[2];
     uv[0] = left;
     uv[1] = mid;

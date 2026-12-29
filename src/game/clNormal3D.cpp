@@ -46,6 +46,7 @@ typedef void (*AnimCallback)(void);
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
 #include "game/Debug.h"
+#include "game/Lerp.h"
 extern "C" {
 /* model.cpp, which has no header. */
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
@@ -555,22 +556,22 @@ void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,
 
     float srcPosX = src->translate.x;
     float dstPosX = dst->translate.x;
-    blend->translate.x = srcPosX * (1.0f - weight) + dstPosX * weight;
+    blend->translate.x = Blend(srcPosX, dstPosX, weight);
     float srcPosY = src->translate.y;
     float dstPosY = dst->translate.y;
-    blend->translate.y = srcPosY * (1.0f - weight) + dstPosY * weight;
+    blend->translate.y = Blend(srcPosY, dstPosY, weight);
     float srcPosZ = src->translate.z;
     float dstPosZ = dst->translate.z;
-    blend->translate.z = srcPosZ * (1.0f - weight) + dstPosZ * weight;
+    blend->translate.z = Blend(srcPosZ, dstPosZ, weight);
     float srcScaleX = src->scale.x;
     float dstScaleX = dst->scale.x;
-    blend->scale.x = srcScaleX * (1.0f - weight) + dstScaleX * weight;
+    blend->scale.x = Blend(srcScaleX, dstScaleX, weight);
     float srcScaleY = src->scale.y;
     float dstScaleY = dst->scale.y;
-    blend->scale.y = srcScaleY * (1.0f - weight) + dstScaleY * weight;
+    blend->scale.y = Blend(srcScaleY, dstScaleY, weight);
     float srcScaleZ = src->scale.z;
     float dstScaleZ = dst->scale.z;
-    blend->scale.z = srcScaleZ * (1.0f - weight) + dstScaleZ * weight;
+    blend->scale.z = Blend(srcScaleZ, dstScaleZ, weight);
 
     HSD_JObjGetRotation(src, &srcRotation);
     HSD_JObjGetRotation(dst, &dstRotation);

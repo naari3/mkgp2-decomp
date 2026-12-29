@@ -14922,6 +14922,13 @@ A constant that is a digit off is usually a product: 0.017453289 is
 `DEG_TO_RAD(15.0)`, 0.006283186 `0.001f * MTXDegToRad(360.0f)`, 1.8199999
 `0.7f * 2.6f`. Still open, because several products fit: 1.3000001, 1.8000001,
 0.060000002, 0.015000001, 0.42000002, 0.59999996, 0.78999996.
+`t * (b - a) + a` is `Lerp(a, b, t)` of game/Lerp.h, whose ends are references;
+`a * (1.0f - t) + b * t` is `Blend`, whose ends are values. Two constants
+subtracted in a formula, `-hw - hw`, were the sign of such a call. A list of
+arguments may match only when all of them are calls (clCSSceneAttract, nine).
+Refused: EggItem's 3.0 to 3.2, Item_Kumo's 1.0 to 1.4, clEnemyRunInterface's
+0.1 to 0.7, csAnim's position, and the local lerps of clCSPartsConquer,
+clCSPartsMsgWindow, clEnemyHitPosture and Item_WaraiBukuro.
 Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
 target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
 short of staying a call), Select (23, estimate 210), the clRsCard constructor

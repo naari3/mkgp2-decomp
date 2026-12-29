@@ -31,6 +31,7 @@
 #include "game/speed_curves.h"
 #include "game/JObjInline.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 /* jobj.h inlines */
 
@@ -121,9 +122,9 @@ void clDKOstrich::Update() {
             m->frame += 1.0f;
             if (m->frame > 25.0f) {
                 float t = 1.0f - LUT_CosineDeg(90.0f * ((m->frame - 25.0f) / 155.0f));
-                m->pos.x = t * (d->end.x - d->start.x) + d->start.x;
-                m->pos.y = t * (d->end.y - d->start.y) + d->start.y;
-                m->pos.z = t * (d->end.z - d->start.z) + d->start.z;
+                m->pos.x = Lerp(d->start.x, d->end.x, t);
+                m->pos.y = Lerp(d->start.y, d->end.y, t);
+                m->pos.z = Lerp(d->start.z, d->end.z, t);
             }
             if (m->frame > 180.0f) {
                 birds[i].state = Ostrich::STATE_GONE;

@@ -26,6 +26,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 /* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
  * until it is used; then it sways ahead of the kart for 600 frames (780 with
@@ -164,7 +165,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
         y = Angle_Wrap(DEG_TO_RAD(45.0f) * sinf(sub->u14.angle) + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
-        self->rotation.y = Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
+        self->rotation.y = Angle_Wrap(Blend(self->rotation.y, y, sub->blend));
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         Item_HideInFirstPerson(self, sub->driver);
         break;
@@ -248,7 +249,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             Float_StepUp(&sub->blend, 0.1f, 1.0f);
             y = Vec3_HorizontalYawTo(&pa, &pb);
             self->rotation.y =
-                Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
+                Angle_Wrap(Blend(self->rotation.y, y, sub->blend));
         }
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         break;

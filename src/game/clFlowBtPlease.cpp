@@ -58,6 +58,7 @@ class clRankLog;
 
 /* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
 #include "game/KartItem.h"
+#include "game/Lerp.h"
 }
 
 namespace nsFlowBtPlease {
@@ -165,7 +166,7 @@ inline float RankingPlacement::RankingPlacementZ() const { return z; }
  * matrix: scale 0.45, the placement's x and y rotations, then the position. */
 static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     Mtx scale, rotate, translate;
-    self->value = self->from * (1.0f - self->time) + self->to * self->time;
+    self->value = Blend(self->from, self->to, self->time);
     self->time += self->speed;
     if (self->time > 1.0f) {
         self->time = 1.0f;

@@ -43,6 +43,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -276,13 +277,13 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.t += 0.1f;
         startDist = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
         targetDist = sqrtf(target.x * target.x + target.z * target.z);
-        dist = targetDist * sub->u14.t + startDist * (1.0f - sub->u14.t);
+        dist = BlendTo(targetDist, startDist, sub->u14.t);
         sub->anchor.x = dist * (sub->anchor.x / startDist);
         sub->anchor.z = dist * (sub->anchor.z / startDist);
         startYaw = Vec3_ToYaw(&sub->anchor);
         targetYaw = Vec3_ToYaw(&target);
-        Vec2_RotateY(&sub->anchor, &sub->anchor, (targetYaw * sub->u14.t + startYaw * (1.0f - sub->u14.t)) - startYaw);
-        sub->anchor.y = target.y * sub->u14.t + sub->anchor.y * (1.0f - sub->u14.t);
+        Vec2_RotateY(&sub->anchor, &sub->anchor, BlendTo(targetYaw, startYaw, sub->u14.t) - startYaw);
+        sub->anchor.y = BlendTo(target.y, sub->anchor.y, sub->u14.t);
         if (1.0f < sub->u14.t) {
             sub->u14.t = 1.0f;
             Vec3_Copy(&sub->anchor, &target);

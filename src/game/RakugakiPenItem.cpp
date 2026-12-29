@@ -41,6 +41,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
+#include "game/Lerp.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -309,10 +310,6 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     Item_HideInFirstPerson(item, work->target);
 }
 
-static float RakugakiPenItem_Blend(float a, float b, float t) {
-    return a * (1.0f - t) + b * t;
-}
-
 static float RakugakiPenItem_Add(float a, float b) {
     return a + b;
 }
@@ -360,7 +357,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Vec rotatedPosition = work->anchor;
             Vec rotatedEndpoint = endpoint;
             Vec3_Lerp(&work->anchor, rotatedEndpoint, rotatedPosition, work->u14.t);
-            Vec2_RotateY(&work->anchor, &work->anchor, RakugakiPenItem_Blend(yaw, 0.0f, work->u14.t));
+            Vec2_RotateY(&work->anchor, &work->anchor, Blend(yaw, 0.0f, work->u14.t));
             work->u14.t += work->u18.step;
             if (1.0f < work->u14.t) {
                 Vec3_Copy(&work->anchor, &endpoint);

@@ -20,6 +20,7 @@
 #include "game/types/VfxSlot.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemHitFlash.h"
+#include "game/Lerp.h"
 
 /* The three keys of a flash part: when each is reached (after keyOffset),
  * and the scale and alpha there. */
@@ -130,12 +131,12 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->slot.alpha = 0.0f;
     } else if (phase < t1) {
         blend = (1.0f / (t1 - t0)) * (phase - t0);
-        self->scale = blend * (s1 - s0) + s0;
-        self->slot.alpha = blend * (a1 - a0) + a0;
+        self->scale = Lerp(s0, s1, blend);
+        self->slot.alpha = Lerp(a0, a1, blend);
     } else if (phase < t2) {
         blend = (1.0f / (t2 - t1)) * (phase - t1);
-        self->scale = blend * (s2 - s1) + s1;
-        self->slot.alpha = blend * (a2 - a1) + a1;
+        self->scale = Lerp(s1, s2, blend);
+        self->slot.alpha = Lerp(a1, a2, blend);
     } else {
         self->scale = s2;
         self->slot.alpha = a2;

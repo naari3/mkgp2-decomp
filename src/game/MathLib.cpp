@@ -21,6 +21,7 @@
 #include "game/Rand.h"
 
 #include <dolphin/mtx.h>
+#include "game/Lerp.h"
 
 static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
@@ -86,12 +87,6 @@ static void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     for (int i = 0; i < 4; i++) {
         out[3][i] = in[3][i];
     }
-}
-
-/* Note the order: t = 1 gives a and t = 0 gives b. The Vec3, Mtx44 and Mtx
- * lerps below weigh their arguments the same way. */
-static float Lerp1(float a, float b, float t) {
-    return a * t + b * (1.0f - t);
 }
 
 /* Uniform random float in [0, max]: Rand15 / 32767 can reach 1. */
@@ -240,9 +235,9 @@ void Vec3_NormalizeOrForward(Vec *dst, Vec *src) {
 
 /* first x t + second x (1 - t), per component (Lerp1). */
 void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
-    float x = Lerp1(first.x, second.x, t);
-    float y = Lerp1(first.y, second.y, t);
-    float z = Lerp1(first.z, second.z, t);
+    float x = BlendTo(first.x, second.x, t);
+    float y = BlendTo(first.y, second.y, t);
+    float z = BlendTo(first.z, second.z, t);
     Vec3_Set(out, x, y, z);
 }
 

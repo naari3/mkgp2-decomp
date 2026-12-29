@@ -41,6 +41,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
 #include "game/KartJointPosition.h"
+#include "game/Lerp.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -469,7 +470,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     self->rotation.x =
         Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -DEG_TO_RAD(15.0f) * sub->u14.grow);
     self->rotation.y =
-        Angle_Wrap(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
+        Angle_Wrap(BlendTo(yaw, self->rotation.y, sub->u14.grow));
     self->EaseScale(1.2f * sub->target->GetItemSizeFactor());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);

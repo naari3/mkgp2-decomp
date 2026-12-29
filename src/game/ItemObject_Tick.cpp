@@ -51,6 +51,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 struct PulseKey {
     float t[9];
@@ -1402,12 +1403,6 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Both terms stay even where this interpolation is inlined with a zero
- * target. */
-static float LerpScalar(float a, float b, float t) {
-    return a * t + b * (1.0f - t);
-}
-
 static void Vec_SetUniform(Vec *out, float value) {
     out->x = value;
     out->y = value;
@@ -1470,7 +1465,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     }
     Vec3_Lerp(&sub->offset, s_lightAttachmentRestOffset, sub->offset, sub->u14.angle);
     float t = sub->u14.angle;
-    self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
+    self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
         KartDriver_ReadMatrix(root, sub->driver);
         Mtx44_TransformVec3(&self->position, root, sub->offset);

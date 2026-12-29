@@ -45,6 +45,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -279,10 +280,6 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-static float OnchiSpeaker_Blend(float a, float b, float t) {
-    return a * t + b * (1.0f - t);
-}
-
 /* On the kart it hit: moves to (0, 20, 15) in kart space, swaying 60
  * degrees each way, with its sound waves (Effect_OnchiSoundWave_Update)
  * and a note every 10 frames, for up to 1800 frames or until
@@ -341,9 +338,9 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Mtx44_TransformVec3(&local, m, local);
         float yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
-        item->rotation.x = Angle_Wrap(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
+        item->rotation.x = Angle_Wrap(BlendTo(0.0f, item->rotation.x, state->u14.t));
         item->rotation.y =
-            Angle_Wrap(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
+            Angle_Wrap(BlendTo(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
             ItemEffectBus *input = state->target->itemBus;
             if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {

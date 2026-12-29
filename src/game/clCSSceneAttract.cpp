@@ -66,6 +66,7 @@ class clACamera;
 #include "game/clCSSceneCreators.h"
 #include "game/RaceShadow.h"
 #include "game/HideJointInline.h"
+#include "game/Lerp.h"
 
 /* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
  * joins PLAYDEMO and SALES2, so that every name after them is one off). */
@@ -2765,11 +2766,11 @@ inline void clCSPartsSales::Update() {
                     const CourseSprKey *a = b - 1;
                     float f = (t - a->time) / (b->time - a->time);
                     list->Draw(0, id, flags,
-                                f * (b->x - a->x) + a->x, f * (b->y - a->y) + a->y,
-                                f * (b->sx - a->sx) + a->sx, f * (b->sy - a->sy) + a->sy,
-                                f * (b->rot - a->rot) + a->rot, f * (b->r - a->r) + a->r,
-                                f * (b->g - a->g) + a->g, f * (b->b - a->b) + a->b,
-                                f * (b->a - a->a) + a->a);
+                                Lerp(a->x, b->x, f), Lerp(a->y, b->y, f),
+                                Lerp(a->sx, b->sx, f), Lerp(a->sy, b->sy, f),
+                                Lerp(a->rot, b->rot, f), Lerp(a->r, b->r, f),
+                                Lerp(a->g, b->g, f), Lerp(a->b, b->b, f),
+                                Lerp(a->a, b->a, f));
                     break;
                 }
             }

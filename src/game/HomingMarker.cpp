@@ -24,6 +24,7 @@
 #include "game/SoundOnceInline.h"
 #include "game/SafeDelete.h"
 #include "game/types/Vec3c.h"
+#include "game/Lerp.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -344,11 +345,6 @@ void EffectHandle::SetPosition(Vec *pos) {
     }
 }
 
-/* Homing-target marker animation. */
-static float Interpolate(const float &from, const float &to, float t) {
-    return t * (to - from) + from;
-}
-
 static float Approach(float from, float to, float t) {
     float delta = to - from;
     return delta * t + from;
@@ -396,7 +392,7 @@ inline void HomingReticleLayer::Fade(float scale, float rotation, const float *r
     ApproachSize(scale, t);
     rot = rotation;
     for (int i = 0; i < 3; i++) {
-        color[i] = Interpolate(color[i], rgb[i], t);
+        color[i] = Lerp(color[i], rgb[i], t);
     }
     color[3] += -color[3] * t;
 }
@@ -404,12 +400,12 @@ inline void HomingReticleLayer::Fade(float scale, float rotation, const float *r
 /* Turns the layer on with the colour t of the way from a to b. */
 inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
                                     float alpha) {
-    float blue = Interpolate(a[2], b[2], t);
-    float green = Interpolate(a[1], b[1], t);
+    float blue = Lerp(a[2], b[2], t);
+    float green = Lerp(a[1], b[1], t);
     on = 1;
     sx = sy = scale;
     rot = rotation;
-    color[0] = Interpolate(a[0], b[0], t);
+    color[0] = Lerp(a[0], b[0], t);
     color[1] = green;
     color[2] = blue;
     color[3] = alpha;
@@ -420,7 +416,7 @@ inline void HomingReticleLayer::Blend(float scale, float rotation, const float *
     ApproachSize(scale, t);
     rot = rotation;
     for (int i = 0; i < 3; i++) {
-        color[i] = Interpolate(color[i], rgb[i], t);
+        color[i] = Lerp(color[i], rgb[i], t);
     }
     color[3] = Approach(color[3], alpha, t);
 }

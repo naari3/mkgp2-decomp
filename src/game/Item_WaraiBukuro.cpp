@@ -40,6 +40,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
@@ -398,7 +399,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             self->subStep++;
         case WARAI_SLIDE_HOME:
             t = w->t;
-            w->offset.y = w->offset.y * (1.0f - t) + home.y * t;
+            w->offset.y = Blend(w->offset.y, home.y, t);
             startMag = Vec3_HorizontalMagnitude(&w->offset);
             t = w->t;
             mag = startMag * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
