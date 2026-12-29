@@ -193,9 +193,9 @@ inline void MorphNode::Sides(float angles[2]) {
         }
         blend = Clamp(blend);
         alpha = Clamp(alpha);
-        void *material = obj[side] ? obj[side]->mobj : 0;
+        HSD_MObj *material = obj[side] ? obj[side]->mobj : 0;
         if (material) {
-            MObj_SetAdjustColorAlpha((HSD_MObj *)material, 255.0f * alpha);
+            MObj_SetAdjustColorAlpha(material, 255.0f * alpha);
         }
         Blend(side, blend);
     }
