@@ -635,7 +635,7 @@ float g_sinLut[4096] = {
     -0.024541f, -0.023008f, -0.021474f, -0.01994f, -0.018407f, -0.016873f, -0.015339f, -0.013805f,
     -0.012271f, -0.010738f, -0.009204f, -0.00767f, -0.006136f, -0.004602f, -0.003068f, -0.001534f
 };
-unsigned char g_mobjBufferMode1[12] = { 0x19, 0x00, 0x00, 0x00, 0x01, 0x04, 0x01, 0x01, 0x03, 0x07, 0x00, 0x07 };
+HSD_PEDesc g_mobjBufferMode1 = { 0x19, 0x00, 0x00, 0x00, 0x01, 0x04, 0x01, 0x01, 0x03, 0x07, 0x00, 0x07 };
 float g_randTable64[64] = {
     0.671875f, 0.921875f, 0.171875f, 0.421875f, 0.65625f, 0.90625f, 0.15625f, 0.40625f,
     0.640625f, 0.890625f, 0.140625f, 0.390625f, 0.625f, 0.875f, 0.125f, 0.375f,
@@ -1626,17 +1626,17 @@ void TObjTranslate(HSD_TObj *tobj, float x, float y) {
 extern "C" {
 void *hsdAllocMemPiece(unsigned int size);
 }
-extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src);
-extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src);
-static void *GetSrc(int mode) {
+void MObj_SetBuffer(HSD_MObj *mobj, HSD_PEDesc *src);
+void JObj_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src);
+static HSD_PEDesc *GetSrc(int mode) {
     switch (mode) {
     case 1:
-        return g_mobjBufferMode1;
+        return &g_mobjBufferMode1;
     default:
         return 0;
     }
 }
-extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
+void JObj_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src) {
     if (jobj == 0) {
         return;
     }
@@ -1652,7 +1652,7 @@ void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
 }
 /* Gives every material of a joint tree a copy of the 12-byte pixel engine
  * settings src (not into instances). */
-extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
+void JObjTree_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src) {
     if (jobj == 0) {
         return;
     }
@@ -1668,7 +1668,7 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
 }
 /* Copies the 12-byte pixel engine settings src into the material, giving
  * it a block first if it has none. */
-extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
+void MObj_SetBuffer(HSD_MObj *mobj, HSD_PEDesc *src) {
     if (mobj == 0) {
         return;
     }
@@ -1676,12 +1676,12 @@ extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
         return;
     }
     if (mobj->pe == 0) {
-        mobj->pe = hsdAllocMemPiece(0xc);
+        mobj->pe = (HSD_PEDesc *)hsdAllocMemPiece(sizeof(HSD_PEDesc));
         if (mobj->pe == 0) {
             return;
         }
     }
-    memcpy(mobj->pe, src, 0xc);
+    memcpy(mobj->pe, src, sizeof(HSD_PEDesc));
 }
 extern "C" {
 #pragma pop

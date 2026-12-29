@@ -5,7 +5,7 @@ description: Which functions defined in C++ files keep C linkage, and why (2026-
 # Functions defined `extern "C"` in C++ files
 
 On 2026-12-29 the 483 functions that a C++ file defined with an
-`extern "C"` prefix were sorted by who uses them (lane 3). 472 are
+`extern "C"` prefix were sorted by who uses them (lane 3). 475 are
 ordinary C++ functions now: the prefix went, their declarations left the
 `extern "C" { }` blocks they stood in, and symbols.txt names them by their
 mangled names (the parameter types are in the name: a change of a parameter
@@ -16,12 +16,9 @@ type renames the symbol). The rest keep C linkage:
 - Named by mkgp2-pc by C name (port code, patches, stub list): back to C++
   as well (mkgp2-pc follows symbols.txt with upstream_names.py at its next
   sync), except `__dynamic_cast` (the runtime's).
-- A `void *` parameter whose real type nothing shows (6): `AdjustColorMObj_Load`
+- A `void *` parameter whose real type nothing shows (3): `AdjustColorMObj_Load`
   and `AdjustColorMObj_SetupTev` (the HSD class slots they fill are typed
-  that way), `Collision_SetGlobalData` (CollisionFile's field is untyped),
-  `MObj_SetBuffer`, `JObj_SetMObjBuffers`, `JObjTree_SetMObjBuffers` (a
-  12-byte pixel engine block: HSD_PEDesc, which include/ does not define;
-  callers pass an unsigned char[12]).
+  that way), `Collision_SetGlobalData` (CollisionFile's field is untyped).
 
 Typed on the way (from what the callers pass): `PlayerData_ReadCardVersion`
 takes `PlayerData *` (card2.cpp passes its self), `card_unpack` a `Bitpack *`
@@ -32,7 +29,9 @@ bytes of PlayerData and 0/1), `TaRecord_InsertResult` takes
 of its own in C++) and is declared in Backup.h. `DVDLoad_ReadChunkHandle`,
 `ZlibInflate_BufferToBuffer`, `PlayerData_LoadFromCard` and
 `DrawNamCamImage` keep `void *`: raw memory (file data, a texture, a card
-track).
+track). `MObj_SetBuffer`, `JObj_SetMObjBuffers` and
+`JObjTree_SetMObjBuffers` take `HSD_PEDesc *` (game/types/HSD_MObj.h, melee's
+layout; g_mobjBufferMode1 is one).
 
 Headers included inside an `extern "C" {` block give their functions C
 linkage: the sweep closed such blocks around SpriteHandle.h,

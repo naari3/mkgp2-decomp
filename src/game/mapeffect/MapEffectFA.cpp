@@ -105,7 +105,7 @@ static void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
         HSD_JObjSetFlagsAll(g_mapEffectFAModels[i]->GetRootJObj(), JOBJ_BILLBOARD);
-        JObjTree_SetMObjBuffers(g_mapEffectFAModels[i]->GetRootJObj(), g_mobjBufferMode1);
+        JObjTree_SetMObjBuffers(g_mapEffectFAModels[i]->GetRootJObj(), &g_mobjBufferMode1);
     }
 }
 
