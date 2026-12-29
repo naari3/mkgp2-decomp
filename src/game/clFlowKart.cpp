@@ -390,7 +390,7 @@ void clFlowKart::SetupDrivers(int character) {
     float scaling[3][4], rotation[3][4], translation[3][4];
 
     PSMTXScale(scaling, 0.85f, 0.85f, 0.85f);
-    *&position = *&s_position;
+    position = s_position;
     PSMTXTrans(translation, position.x, position.y, position.z);
     PSMTXIdentity(matrix);
     PSMTXConcat(scaling, matrix, matrix);
