@@ -1324,7 +1324,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
         ResetWheel();
     }
     movement->wallDamping = 0.7f;
-    float bonus = Saturate<float>(0.026666667f * (float)coinCount, 0.0f, 0.4f);
+    float bonus = Saturate<float>(0.4f / 15.0f * (float)coinCount, 0.0f, 0.4f);
     if (g_gameMode == GAMEMODE_VS) {
         KartMovement_UpdateBoostVisualBlend(driver.get(), movement.get(), &outA, &outB,
                                             &boostBlend);

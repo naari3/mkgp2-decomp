@@ -687,7 +687,7 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
 /* The sine and cosine of an angle in degrees, from the 4096-entry table
  * (0x80186998). */
 float LUT_Sin12Bit(float angle) {
-    return g_sinLut[(int)(11.377778f * angle) & 0xFFF];
+    return g_sinLut[(int)(4096.0f / 360.0f * angle) & 0xFFF];
 }
 
 float LUT_CosineDeg(float x) {

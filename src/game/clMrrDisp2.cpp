@@ -440,7 +440,7 @@ void clMrrFace::DrawItemPanel() {
         ResCtrl extra;
         extra.resId = texture;
         extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y, 1.0f);
-        extra.SetScaleXY(0.7111111f * scale, 0.7155963f * scale);
+        extra.SetScaleXY(320.0f / 450.0f * scale, 390.0f / 545.0f * scale);
         if (visible) {
             extra.DrawOnce(this->layer);
         }
@@ -450,10 +450,10 @@ void clMrrFace::DrawItemPanel() {
     if (photo < 0) {
         size = this->scale;
     } else if (flip == 0) {
-        size = 0.7111111f * this->scale;
+        size = 320.0f / 450.0f * this->scale;
         py -= 10.0f * this->scale;
     } else {
-        size = 0.7111111f * this->scale;
+        size = 320.0f / 450.0f * this->scale;
     }
     rc.Clear();
     rc.resId = resource;

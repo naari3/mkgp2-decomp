@@ -93,10 +93,10 @@ void clFaceRank::Draw() {
     }
     SpriteHandle_SetActiveFlag(sprites[0], active);
     SpriteHandle_RecomputeCull(sprites[0]);
-    float width = 0.9644444f * this->scale;
+    float width = 310.0f / (450.0f / 1.4f) * this->scale;
     float scale = this->scale;
     SpriteHandle_SetPos(sprites[2], x, y);
-    SpriteHandle_SetScale(sprites[2], width, 532.0f / 545.0f * scale);
+    SpriteHandle_SetScale(sprites[2], width, 1.4f * 380.0f / 545.0f * scale);
     SpriteHandle_SetActiveFlag(sprites[2], 1);
     SpriteHandle_RecomputeCull(sprites[2]);
     int offset = 0;

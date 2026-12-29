@@ -94,7 +94,7 @@ int clCGameDemoMR::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
-    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
     visual->Tick(GetDisplayBufferIndex());
     Vec eye;
     Vec target;

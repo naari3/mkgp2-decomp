@@ -4811,8 +4811,8 @@ const char *const kResourcePathTable[4804] = {
     "tpl2_TIME_UP_a.tpl"
 };
 const char *const g_resTableExtName = "master";
-const float g_faceIconScaleX = 465.0f / 1024.0f;
-const float g_faceIconScaleY = 0.4947917f;
+const float g_faceIconScaleX = 465.0f * (1.0f / 1024.0f);
+const float g_faceIconScaleY = 380.0f * (1.0f / 768.0f);
 const char *const g_namcamPhotoPaths[4] = {
     "namcam1",
     "namcam2",

@@ -178,7 +178,7 @@ static void ScreenTableQuad(float ox, float oy) {
     for (int i = 0; i < 16; ++i) {
         GXPosition2f32((v[0].x - 320.0f) + ox, (v[0].y - 240.0f) + oy);
         GXColor1u32(v[0].color);
-        GXTexCoord2f32(0.0015625f * v[0].u, 0.0020833334f * v[0].v);
+        GXTexCoord2f32(1.0f / 640.0f * v[0].u, 1.0f / 480.0f * v[0].v);
         ++v;
     }
 }
@@ -351,7 +351,7 @@ void TransitionRoulette::Draw() {
         TransitionTextureVertex *v = &verts[i];
         GXPosition2f32((v->x - 320.0f) + ox, (v->y - 240.0f) + oy);
         GXColor1u32(v->color);
-        GXTexCoord2f32(0.0015625f * v->u, 0.0020833334f * v->v);
+        GXTexCoord2f32(1.0f / 640.0f * v->u, 1.0f / 480.0f * v->v);
     }
     RestoreScreenChannel();
 }

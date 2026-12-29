@@ -1014,7 +1014,7 @@ void clCSSceneAccolade::Draw()
                 Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, portraitAlpha, photo, 0);
                 float dy = 0.0f;
                 if (!FaceEffect_IsEmblemId(nameplate)) {
-                    dy = -7.1428576f;
+                    dy = -10.0f * (5.0f / 7.0f);
                 }
                 float yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;

@@ -854,7 +854,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
     unsigned char wasAirborne = spinning;
     float airborneHeight = position->y;
     if (wasAirborne) {
-        vectorB4.y -= 0.40833333f;
+        vectorB4.y -= 24.5f / 60.0f;
         airborneHeight += vectorA8.y + vectorB4.y;
     }
     if (collisionTimer > 0) --collisionTimer;

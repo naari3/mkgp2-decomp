@@ -44,8 +44,8 @@ struct SpeedCurve {
     {
         float speed = TopSpeed();
         if (clamp == 1) {
-            if (speed >= 55.555557f) {
-                speed = 55.555557f;
+            if (speed >= 200.0f / 3.6f) {
+                speed = 200.0f / 3.6f;
             }
         }
         return speed;

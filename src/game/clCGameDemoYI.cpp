@@ -128,7 +128,7 @@ int clCGameDemoYI::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         asin(c.x + c.y + c.z);
     }
-    float speed = 0.06981111f * dist;
+    float speed = 4.0f * 3.1415f / 180.0f * dist;
     driver->ItemStateMachine_Timed(0, 0.0f, speed);
     visual->Tick(GetDisplayBufferIndex());
     CoinSystem_TimedUpdate();

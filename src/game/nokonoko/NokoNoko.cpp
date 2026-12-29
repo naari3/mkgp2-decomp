@@ -56,13 +56,13 @@ const NokoKind kNokoKindsCircle[3] = {
 };
 const NokoKind kNokoKindsWalkTurn[3] = {
     { NOKO_WALK, NOKO_MODEL_WALK, 300, 0.2f, 0.0f },
-    { NOKO_TURN, NOKO_MODEL_WALK, 120, 0.0f, 0.026179934f },
+    { NOKO_TURN, NOKO_MODEL_WALK, 120, 0.0f, DEG_TO_RAD(90.0f) / 60.0f },
     { NOKO_STATE_END, NOKO_MODEL_STAND, 0, 0.0f, 0.0f }
 };
 const NokoKind kNokoKindsRunPauseTurn[4] = {
     { NOKO_RUN, NOKO_MODEL_RUN, 300, 0.4f, 0.0f },
     { NOKO_STAND, NOKO_MODEL_STAND, 120, 0.0f, 0.0f },
-    { NOKO_TURN, NOKO_MODEL_WALK, 120, 0.0f, 0.026179934f },
+    { NOKO_TURN, NOKO_MODEL_WALK, 120, 0.0f, DEG_TO_RAD(90.0f) / 60.0f },
     { NOKO_STATE_END, NOKO_MODEL_STAND, 0, 0.0f, 0.0f }
 };
 
@@ -446,7 +446,7 @@ inline void NokoNoko::TurnBack() {
     model = NOKO_MODEL_WALK;
     timer = 0x78;
     speed = 0.0f;
-    turnRate = 0.026179934f;
+    turnRate = DEG_TO_RAD(90.0f) / 60.0f;
 }
 
 /* Turns back when what lies in the direction d is ahead. */
