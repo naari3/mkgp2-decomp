@@ -365,9 +365,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     for (i = 0; i < 6; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            DrawEffect_Scatter(e, -180.0f, 180.0f);
+            DrawEffect_ThrowFrom(e, &self->position, 0.6f, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.driver = w->target;

@@ -609,9 +609,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
             for (int i = 0; i < 3; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (effect) {
-                    Vec3_Copy(&effect->pos, &item->position);
-                    Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    DrawEffect_Scatter(effect, -60.0f, 0.0f);
+                    DrawEffect_ThrowFrom(effect, &item->position, 0.6f, -60.0f, 0.0f);
                     effect->work.smoke.grows = 1;
                     effect->work.smoke.size = SMOKE_SMALL;
                     effect->work.smoke.kind = SMOKE_SIRATAMA;

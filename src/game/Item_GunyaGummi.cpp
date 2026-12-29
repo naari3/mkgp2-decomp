@@ -357,9 +357,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             for (int i = 0; i < 3; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
-                    Vec3_Copy(&e->pos, &kpos);
-                    Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    DrawEffect_Scatter(e, -60.0f, 0.0f);
+                    DrawEffect_ThrowFrom(e, &kpos, 0.6f, -60.0f, 0.0f);
                     e->work.smoke.grows = 1;
                     e->work.smoke.size = SMOKE_LARGE;
                     e->work.driver = sub->target;

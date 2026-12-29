@@ -13,4 +13,13 @@ static inline void DrawEffect_Scatter(DrawEffect *piece, float low, float high)
     Vec2_RotateY(&piece->vel, &piece->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
 }
 
+/* Throws the piece out from `from` at `speed` or a little more or less,
+ * tilted by `low`..`high` degrees and turned any way round. */
+static inline void DrawEffect_ThrowFrom(DrawEffect *&piece, Vec *const &from, float speed, float low, float high)
+{
+    Vec3_Copy(&piece->pos, from);
+    Vec3_Set(&piece->vel, 0.0f, 0.0f, speed * Rand_RangeFloat(0.7f, 1.3f));
+    DrawEffect_Scatter(piece, low, high);
+}
+
 #endif
