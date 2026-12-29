@@ -355,6 +355,15 @@ extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     return 0;
 }
 
+/* Takes state, model, time and speeds from the current step of the behaviour table. */
+inline void NokoNoko::StartStep() {
+    state = g_nokoNokoKindTables[kindTable][kindIndex].state;
+    model = g_nokoNokoKindTables[kindTable][kindIndex].model;
+    timer = g_nokoNokoKindTables[kindTable][kindIndex].timer;
+    speed = g_nokoNokoKindTables[kindTable][kindIndex].speed;
+    turnRate = g_nokoNokoKindTables[kindTable][kindIndex].turnRate;
+}
+
 /* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
  * kind from the shared random table and faces it along the nearest path
  * segment. */
@@ -380,11 +389,7 @@ NokoNoko::NokoNoko(Vec *pos) {
         this->kindTable = 3.0f * r;
     }
     this->kindIndex = 0;
-    this->state = g_nokoNokoKindTables[this->kindTable][this->kindIndex].state;
-    this->model = g_nokoNokoKindTables[this->kindTable][this->kindIndex].model;
-    this->timer = g_nokoNokoKindTables[this->kindTable][this->kindIndex].timer;
-    this->speed = g_nokoNokoKindTables[this->kindTable][this->kindIndex].speed;
-    this->turnRate = g_nokoNokoKindTables[this->kindTable][this->kindIndex].turnRate;
+    StartStep();
     this->frame = 0.0f;
     for (i = 0; i < 21; i++) {
         PSVECSubtract(kNokoNokoPath, &this->pos, &d);
@@ -489,11 +494,7 @@ void NokoNoko::Update() {
                 this->kindIndex = 0;
             }
             SetModel(g_nokoNokoKindTables[this->kindTable][this->kindIndex].model);
-            this->state = g_nokoNokoKindTables[this->kindTable][this->kindIndex].state;
-            this->model = g_nokoNokoKindTables[this->kindTable][this->kindIndex].model;
-            this->timer = g_nokoNokoKindTables[this->kindTable][this->kindIndex].timer;
-            this->speed = g_nokoNokoKindTables[this->kindTable][this->kindIndex].speed;
-            this->turnRate = g_nokoNokoKindTables[this->kindTable][this->kindIndex].turnRate;
+            StartStep();
         }
         if (this->speed > 0.0f) {
             for (NokoNoko *n = g_nokonokoHead; n != 0; n = n->next) {

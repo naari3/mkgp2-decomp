@@ -25,6 +25,7 @@ struct NokoNoko {
     NokoNoko(Vec *pos);
     void Update();
     ~NokoNoko() {}
+    void StartStep();
     void SetModel(int model);
     void TurnBack();
     void Draw();
