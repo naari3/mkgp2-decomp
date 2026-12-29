@@ -104,4 +104,11 @@ static inline void DrawEffect_FreeTwoChildren(G *&group)
     group->children[1] = 0;
 }
 
+/* Puts the piece at `work.offset` from its kart; `kart` receives where that is. */
+static inline void DrawEffect_StandByKart(DrawEffect *&self, Vec &kart)
+{
+    Mtx44_GetTranslation_RowMajor(&kart, self->work.driver->GetKartRootMtx());
+    Vec3_Add_DestFirst(&self->pos, &kart, &self->work.offset);
+}
+
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */

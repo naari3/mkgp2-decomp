@@ -2885,8 +2885,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
         }
     }
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+    DrawEffect_StandByKart(self, root);
     if (self->work.timers[0]) self->work.piece.grow += 0.05f;
     else self->work.piece.grow -= 0.02f;
     self->scale = self->work.piece.grow * self->work.piece.size;
@@ -3502,8 +3501,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx44_GetTranslation_RowMajor(&currentRoot, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &currentRoot, &self->work.offset);
+    DrawEffect_StandByKart(self, currentRoot);
     self->scale = 1.5f * (self->work.scaled.base * self->work.scaled.grow);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_PlaceSlot(self);

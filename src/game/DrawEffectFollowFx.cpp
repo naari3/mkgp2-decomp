@@ -89,13 +89,11 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
         for (i = 0; i < 2; ++i) {
             for (j = 0; j < 2; ++j) {
                 int index = i * 2 + j;
-                group->children[index]->Free();
-                group->children[index] = 0;
+                DrawEffect_FreeAndClear(&group->children[index]);
             }
         }
         if (self->variant) {
-            group->children[4]->Free();
-            group->children[4] = 0;
+            DrawEffect_FreeAndClear(&group->children[4]);
         }
         self->Free();
     }
@@ -279,8 +277,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
     group->ramp.t += 1.0f;
     if (24.0f < group->ramp.t) {
         for (i = 0; i < 4; ++i) {
-            group->children[i]->Free();
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         self->Free();
         return;
@@ -721,8 +718,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     } else {
         Vec root;
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-        Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+        DrawEffect_StandByKart(self, root);
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_PlaceSlot(self);

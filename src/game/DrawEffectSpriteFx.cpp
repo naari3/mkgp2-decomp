@@ -1251,8 +1251,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     }
     self->scale = 3.0f * self->work.ramp.t;
     self->slot.alpha = 1.0f - self->work.ramp.t;
-    Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+    DrawEffect_StandByKart(self, root);
     DrawEffect_PlaceSlotUnturned(self);
 }
 

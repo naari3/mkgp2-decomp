@@ -123,8 +123,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
     if (11.0f <= group->clock.time) {
         i = 0;
         for (; i < 4; ++i) {
-            group->children[i]->Free();
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         self->Free();
         return;

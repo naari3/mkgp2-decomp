@@ -126,8 +126,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         }
         if (self->finished) {
             for (i = 0; i < 16; ++i) {
-                group->children[i]->Free();
-                group->children[i] = 0;
+                DrawEffect_FreeAndClear(&group->children[i]);
             }
             self->Free();
         }
@@ -360,8 +359,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         self->scale = self->work.twinkle.size * pulse;
         if (self->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
-            Vec3_Add_DestFirst(&self->pos, &translation, &self->work.offset);
+            DrawEffect_StandByKart(self, translation);
         } else {
             Vec3_Copy(&self->pos, &self->work.offset);
         }
