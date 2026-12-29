@@ -151,6 +151,7 @@ struct clCGameDN : clCGame {
     void UpdateGameplay();
     void PredictLanding();
     unsigned char IsLeaving();
+    void StartFlight();
 
     unsigned char AddDistance();
 };

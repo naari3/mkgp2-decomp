@@ -749,6 +749,11 @@ inline unsigned char GoalLine::IsInFront(float (*mtx)[4]) {
     return PSVECDotProduct(&d, &normal) > 0.0f ? 1 : 0;
 }
 
+/* Whether the kart is past the line. */
+static inline unsigned char HasPassed(GoalLine *goal, KartDriver *ro) {
+    return goal->IsInFront(ro->GetKartRootMtx());
+}
+
 inline unsigned char Rect::InRect(const XZ &p) const {
     if (p.x < minX) {
         return 0;
@@ -779,7 +784,6 @@ static unsigned char InStartZone(float (*mtx)[4]) {
  * gives a boost. Note: every goalSteer branch gives 0. */
 void clCGameDN::HandlePhysics() {
     int buttons;
-    GoalLine *goal;
     float steer;
     float brake;
     float accel;
@@ -844,9 +848,7 @@ void clCGameDN::HandlePhysics() {
         }
     } else if (state == STATE_STOPPING) {
         goalSteer = 0.0f;
-        KartDriver *ro = car->GetDriver();
-        goal = lines[2];
-        if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
+        if (HasPassed(lines[2], car->GetDriver()) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
                 if (car->GetDriver()->GetVelocityPtr()->z > 0.0f) {
@@ -901,6 +903,14 @@ inline void JumpGauge::Start() {
     count = div;
 }
 
+/* The kart leaves the ramp: keeps its speed and works out the landing. */
+inline void clCGameDN::StartFlight() {
+    speed = car->GetDriver()->GetVelocityMagnitude();
+    PredictLanding();
+    jumpCam->state = JDCAM_FLIGHT_START;
+    state = STATE_FLIGHT;
+}
+
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.
  * FLIGHT: the distance counts until it lands; LANDED -> STOPPING at the
@@ -926,18 +936,10 @@ void clCGameDN::UpdateGameplay() {
                 }
             }
         } else {
-            KartDriver *ro;
-            GoalLine *goal;
-
             if (pastGoal == 0) {
-                ro = car->GetDriver();
-                goal = lines[0];
-                if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
+                if (HasPassed(lines[0], car->GetDriver()) == 1) {
                     if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                        speed = car->GetDriver()->GetVelocityMagnitude();
-                        PredictLanding();
-                        jumpCam->state = JDCAM_FLIGHT_START;
-                        state = STATE_FLIGHT;
+                        StartFlight();
                     }
                 }
             }
@@ -951,18 +953,10 @@ void clCGameDN::UpdateGameplay() {
             launchTimer = 0.0f;
             state = STATE_DRIVE;
         }
-        KartDriver *ro;
-        GoalLine *goal;
-
         if (pastGoal == 0) {
-            ro = car->GetDriver();
-            goal = lines[0];
-            if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
+            if (HasPassed(lines[0], car->GetDriver()) == 1) {
                 if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                    speed = car->GetDriver()->GetVelocityMagnitude();
-                    PredictLanding();
-                    jumpCam->state = JDCAM_FLIGHT_START;
-                    state = STATE_FLIGHT;
+                    StartFlight();
                 }
             }
         }
@@ -975,15 +969,11 @@ void clCGameDN::UpdateGameplay() {
         }
         AddDistance();
         break;
-    case STATE_LANDED: {
-        KartDriver *ro = car->GetDriver();
-        GoalLine *goal = lines[1];
-
-        if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
+    case STATE_LANDED:
+        if (HasPassed(lines[1], car->GetDriver()) == 1) {
             state = STATE_STOPPING;
         }
         break;
-    }
     case STATE_STOPPING:
         if (0.0f == car->GetDriver()->GetVelocityMagnitude()) {
             jumpCam->state = JDCAM_FOLLOW;
