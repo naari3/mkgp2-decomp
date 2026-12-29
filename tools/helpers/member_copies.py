@@ -4,7 +4,7 @@
     python3 -I tools/helpers/member_copies.py [file regex]
 
 Such a local ("CourseBanner *banner = this->banner; if (banner->state ...)")
-is often the `this` of an inline member function that was written out: put the
+or an element ("Slot *slot = &slots[i];") is often the `this` of an inline member function that was written out: put the
 method back and drop the local. Prints file:line, the local, how many of its
 uses follow, and the first use. Locals passed on or assigned again are left
 out."""
@@ -12,7 +12,7 @@ import glob
 import re
 import sys
 
-COPY = re.compile(r'^(\s+)(?:const )?([A-Za-z_]\w*) \*(?:const )?(\w+) = ((?:\w+->)*\w+(?:\[[^\]\n]*\])?);', re.M)
+COPY = re.compile(r'^(\s+)(?:const )?([A-Za-z_]\w*) \*(?:const )?(\w+) = (&?(?:\w+->)*\w+(?:\[[^\]\n]*\])?);', re.M)
 SPLIT = re.compile(r'^(\s+)(\w+) = ((?:\w+->)*\w+(?:\[[^\]\n]*\])?);', re.M)
 
 
@@ -40,7 +40,7 @@ def main():
             if re.search(r'\n\s+\w+ \*(?:const )?%s;' % re.escape(m[2]), text[:m.start()][-3000:]):
                 found.append((m.start(), m.end(), m[2], m[3]))
         for start, end, name, value in sorted(found):
-            if value in ('this', 'NULL', '0') or value.isdigit() or value.startswith('g_'):
+            if value in ('this', 'NULL', '0') or value.isdigit() or value.startswith(('g_', '&g_')):
                 continue
             rest = text[end:body_end(text, end)]
             uses = re.findall(r'(?<![\w.>])%s\b(->)?' % re.escape(name), rest)

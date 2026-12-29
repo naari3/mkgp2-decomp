@@ -281,10 +281,6 @@ inline bool GoalLineSet::UpdateGates(Vec *pos) {
 }
 
 
-inline void clCGameMR::FreeBufs() {
-    delete checkpoints;
-}
-
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
         cam->AddObject(suikaBall->obj->GetRootJObj());
@@ -360,7 +356,7 @@ clCGameMR::clCGameMR() {
 /* Frees all of it again and purges the ROM cache. */
 clCGameMR::~clCGameMR() {
     delete coinBurst;
-    FreeBufs();
+    delete checkpoints;
     SoundMgr_Stop(SE_AMBIENCE_MR);
     RaceSound_Destroy();
     Frame_SetHook(0, 0);

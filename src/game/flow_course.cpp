@@ -45,10 +45,6 @@ struct RowAnimation {
     int resource;
     float scale;
 };
-inline void SetRowScale(Sprite *p, float scale) {
-    p->scaleX = scale;
-    p->scaleY = scale;
-}
 /* === .data 0x8049B1E0 === */
 extern "C" {
 RowLayout g_courseRowLayouts[18] = {
@@ -888,7 +884,7 @@ static inline void StartRow(CourseSlot *row, RowLayout *layout, const RowAnimati
         row->sprite->SetupAnim(anim.resource, 0, 0);
     }
     SetRowPictures(row, layout);
-    SetRowScale(row->sprite, anim.scale);
+    row->sprite->SetScale(anim.scale);
 }
 
 /* Starts a row's animation for state (see RowState) from g_courseRowAnims,
@@ -988,7 +984,7 @@ int clFlowCourse::AdvanceRow(int index) {
             row->sprite->SetupAnim(animations[ROW_IDLE].resource, 0, 0);
         }
         SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[ROW_IDLE].scale);
+        row->sprite->SetScale(animations[ROW_IDLE].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
         break;

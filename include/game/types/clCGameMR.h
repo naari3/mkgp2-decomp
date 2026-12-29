@@ -34,6 +34,5 @@ struct clCGameMR : clCGame {
     int coins;
     clCGameMR();
     void AddBallToCamera(class clShadow *cam);
-    void FreeBufs();
 };
 #endif /* GAME_TYPES_CLCGAMEMR_H */
