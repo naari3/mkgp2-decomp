@@ -194,6 +194,7 @@ inline void ShotVec::Zero() {
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
+#include "game/ChallengeFrame.h"
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;
@@ -450,10 +451,7 @@ int clCGameDK::Update() {
             }
         }
     }
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     icons->UpdateIcons();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
@@ -519,14 +517,10 @@ void clCGameDK::Draw() {
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
         environment->RenderSubsystemPass4_Timed();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+        Challenge_DrawScreenEffects();
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
-    hud->DrawMasked(g_hudPartMask16);
-    hud->DrawAll();
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+    Challenge_DrawHudAndFade(hud);
 }

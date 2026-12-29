@@ -79,6 +79,7 @@
 #include "game/ChallengeSetup.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
+#include "game/ChallengeFrame.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -1288,16 +1289,12 @@ void clCGameRB::Draw() {
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            Challenge_DrawScreenEffects();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        hud->DrawMasked(g_hudPartMask16);
-        hud->DrawAll();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        Challenge_DrawHudAndFade(hud);
     }
 }
 

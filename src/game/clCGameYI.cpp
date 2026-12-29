@@ -24,6 +24,7 @@
 #include "game/types/operator_new.h"
 
 #include "game/types/SpawnRow.h"
+#include "game/ChallengeFrame.h"
 /* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */
 extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
@@ -555,10 +556,7 @@ int clCGameYI::Update() {
             }
         }
     }
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     icons->UpdateIcons();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
@@ -606,16 +604,12 @@ void clCGameYI::Draw() {
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
             env->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            Challenge_DrawScreenEffects();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
-        hud->DrawMasked(g_hudPartMask16);
-        hud->DrawAll();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        Challenge_DrawHudAndFade(hud);
     }
 }

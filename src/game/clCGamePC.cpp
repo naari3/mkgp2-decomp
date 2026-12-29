@@ -73,6 +73,7 @@
 #include "game/MathInline.h"
 #include "game/types/Vec.h"
 #include "game/HsdRefInline.h"
+#include "game/ChallengeFrame.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;
@@ -446,10 +447,7 @@ int clCGamePC::Update() {
             car->GetDriver()->ResetOnTimeout();
         }
     }
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
-    hud->SetKartSpeed(car->GetCurrentSpeed());
-    hud->FrameUpdate();
+    Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultTimer == 0) {
@@ -539,12 +537,8 @@ void clCGamePC::Draw() {
         obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();
         environment->RenderSubsystemPass4_Timed();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+        Challenge_DrawScreenEffects();
         scene->Render();
     }
-    hud->DrawMasked(g_hudPartMask16);
-    hud->DrawAll();
-    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+    Challenge_DrawHudAndFade(hud);
 }
