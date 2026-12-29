@@ -80,6 +80,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ChallengeFrame.h"
+#include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -1175,23 +1176,7 @@ int clCGameRB::Update() {
         bool flag;
         clInputInterface *input = GetInputManager()->GetPlayer(0);
         if (g_raceEnded != 1) {
-            float accelerator;
-            if (g_autoAccelerate == 0) {
-                accelerator = input->GetAccelerator();
-            } else {
-                accelerator = 0.8f;
-            }
-            float brake = input->GetBrake();
-            flag = false;
-            if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) {
-                flag = true;
-            }
-            if (HandleBrakeInput(flag) == 1) {
-                accelerator = 1.0f;
-            }
-            car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-            car->FrameUpdate(0);
-            car->UpdateCamera(scene, 0);
+            Challenge_DriveKart(this, input, car, scene);
         } else {
             car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
             car->SetSpeedScale(0.5f);

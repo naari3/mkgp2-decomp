@@ -488,6 +488,7 @@ inline void CoinIcons::UpdateIcons() {
 }
 
 #include "game/ChallengeInput.h"
+#include "game/ChallengeDrive.h"
 
 /* The Yoshi Island coin challenge: drive and pick up targetCoins coins before
  * the time runs out. With a card, every divisor coins earns an award (the
@@ -498,21 +499,12 @@ int clCGameYI::Update() {
     int before;
     int after;
     InputPlayer *input;
-    float accelerator, brake;
     Vec eye, interest;
     if (active == 0) active = 1;
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
         input = GetInputManager()->GetPlayer(0);
-        if (g_autoAccelerate == 0) accelerator = input->GetAccelerator();
-        else accelerator = 0.8f;
-        brake = input->GetBrake();
-        bool holding = false;
-        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) holding = true;
-        if (HandleBrakeInput(holding) == 1) accelerator = 1.0f;
-        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        car->FrameUpdate(0);
-        car->UpdateCamera(scene, 0);
+        Challenge_DriveKart(this, input, car, scene);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.2f);

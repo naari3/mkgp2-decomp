@@ -74,6 +74,7 @@
 #include "game/types/Vec.h"
 #include "game/HsdRefInline.h"
 #include "game/ChallengeFrame.h"
+#include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
 
 typedef struct BiribiriObstacle {
@@ -380,19 +381,7 @@ int clCGamePC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        float accelerator;
-        if (g_autoAccelerate == 0) {
-            accelerator = input->GetAccelerator();
-        } else {
-            accelerator = 0.8f;
-        }
-        float brake = input->GetBrake();
-        if (HandleBrakeInput(accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
-            accelerator = 1.0f;
-        }
-        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        car->FrameUpdate(0);
-        car->UpdateCamera(scene, 0);
+        Challenge_DriveKart(this, input, car, scene);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);
