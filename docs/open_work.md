@@ -127,9 +127,10 @@ their own line or above their block); every mark is its own reason.
    or a declaration no header has yet. A line goes when the owner header
    takes the name in the definition's form (`tools/owner_header.py use`,
    `tools/data_header.py use`, each includer built against main.dol).
-2. **Fakematch marks, 12** (Pages' count): src/game/clRsCard.cpp (2),
-   src/game/clDNStartDino.cpp, src/game/clEzNamCam2.cpp,
-   src/game/clCSSceneNextRace.cpp, src/game/dnBress.cpp,
+2. **Fakematch marks, 11** (Pages' count, 12-29 10:50Z; clCSSceneNextRace's
+   goto went: the same menu code confirms with a goto in
+   clRsContinueTaskBT::Select): src/game/clRsCard.cpp (2),
+   src/game/clDNStartDino.cpp, src/game/clEzNamCam2.cpp, src/game/dnBress.cpp,
    src/game/DrawEffectKartFx.cpp, src/game/EnmyFaceEffect.cpp,
    src/game/LavaSplash.cpp (stand-ins; see above),
    src/game/kartmove/KartMovement.cpp, include/triforce/acsocket_staging.h,
