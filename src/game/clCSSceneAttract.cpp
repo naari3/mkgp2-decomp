@@ -3171,6 +3171,29 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     PreviewModel_InitLists();
 }
 
+/* Frees one cut. */
+static inline void DeleteCut(clACamera *&camera, LObjList *&lights, clNormal3D *&model) {
+    if (camera != 0) {
+        delete camera;
+    }
+    if (lights != 0) {
+        delete lights;
+    }
+    if (model != 0) {
+        delete model;
+    }
+}
+
+/* Makes the sprite for a cut's text, where it has one. */
+static inline void LoadSprite(Sprite **sprites, int *spriteOn, int idx) {
+    if (sprites[idx] == 0) {
+        if (g_salesSpriteIds[idx] != -1) {
+            sprites[idx] = new Sprite(g_salesSpriteIds[idx]);
+            spriteOn[idx] = 1;
+        }
+    }
+}
+
 /* The promotion movie: steps through its cuts when each one's time is up
  * (loading the next cut 15 frames early and freeing the last one), waits
  * at the first cut for the other cabinets, then runs the cut's camera and
@@ -3198,15 +3221,7 @@ void clCSPartsSales2::Update() {
                 }
                 coin = 0;
                 int k = mode - 1;
-                if (objs[k] != 0) {
-                    delete objs[k];
-                }
-                if (lists[k] != 0) {
-                    delete lists[k];
-                }
-                if (models[k] != 0) {
-                    delete models[k];
-                }
+                DeleteCut(objs[k], lists[k], models[k]);
                 objs[k] = 0;
                 lists[k] = 0;
                 models[k] = 0;
@@ -3274,12 +3289,7 @@ void clCSPartsSales2::Update() {
                     spriteOn[j] = 3;
                 }
             }
-            if (sprites[idx] == 0) {
-                if (g_salesSpriteIds[idx] != -1) {
-                    sprites[idx] = new Sprite(g_salesSpriteIds[idx]);
-                    spriteOn[idx] = 1;
-                }
-            }
+            LoadSprite(sprites, spriteOn, idx);
             if (spriteOn[idx] == 1) {
                 spriteOn[idx] = 2;
             }
@@ -3546,6 +3556,16 @@ void clCSPartsSales2::Draw() {
 void clCSPartsSales2::Release() {
     delete this;
 }
+
+/* Frees one kart. */
+static inline void DeleteKart(KartDriver *&driver, KartVisual *&visual) {
+    if (driver != 0) {
+        delete driver;
+    }
+    if (visual != 0) {
+        delete visual;
+    }
+}
 clCSPartsSales2::~clCSPartsSales2() {
     if (coin != 0) {
         delete coin;
@@ -3566,23 +3586,10 @@ clCSPartsSales2::~clCSPartsSales2() {
         HsdRef_Unref(lights);
     }
     for (int i = 0; i < 21; i++) {
-        if (objs[i] != 0) {
-            delete objs[i];
-        }
-        if (lists[i] != 0) {
-            delete lists[i];
-        }
-        if (models[i] != 0) {
-            delete models[i];
-        }
+        DeleteCut(objs[i], lists[i], models[i]);
     }
     for (int i = 0; i < 11; i++) {
-        if (drivers[i] != 0) {
-            delete drivers[i];
-        }
-        if (effects[i] != 0) {
-            delete effects[i];
-        }
+        DeleteKart(drivers[i], effects[i]);
     }
     for (int i = 0; i < 48; i++) {
         if (sprites[i] != 0) {
@@ -3609,12 +3616,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     switch (part) {
     case SCRIPT_FREE_KARTS:
         for (int i = 0; i < 11; i++) {
-            if (drivers[i] != 0) {
-                delete drivers[i];
-            }
-            if (effects[i] != 0) {
-                delete effects[i];
-            }
+            DeleteKart(drivers[i], effects[i]);
             drivers[i] = 0;
             effects[i] = 0;
             active[i] = 0;
@@ -3652,12 +3654,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         coin->SetAlpha(0.0f);
         break;
     case SCRIPT_LOAD_SPRITE:
-        if (sprites[arg] == 0) {
-            if (g_salesSpriteIds[arg] != -1) {
-                sprites[arg] = new Sprite(g_salesSpriteIds[arg]);
-                spriteOn[arg] = 1;
-            }
-        }
+        LoadSprite(sprites, spriteOn, arg);
         break;
     }
 }
@@ -4007,14 +4004,19 @@ clCSSceneAttract::clCSSceneAttract() {
     PreloadResource(RES_CARD_ERROR_NO_PLAY);
     PreloadResource(RES_CARD_ERROR_NO_NEW_CARD);
 }
-clCSSceneAttract::~clCSSceneAttract() {
-    ReleaseResource(RES_CARD_ERROR_NO_PLAY);
-    ReleaseResource(RES_CARD_ERROR_NO_NEW_CARD);
+
+/* Ends the running part, once the graphics chip is done with it. */
+static inline void ReleasePart(clCSSceneAttract::clTaskInterface *&scene) {
     if (scene != 0) {
         GXDrawDone();
         scene->Release();
         scene = 0;
     }
+}
+clCSSceneAttract::~clCSSceneAttract() {
+    ReleaseResource(RES_CARD_ERROR_NO_PLAY);
+    ReleaseResource(RES_CARD_ERROR_NO_NEW_CARD);
+    ReleasePart(scene);
     FlowCoinDisplay_Show(0);
     CreditMgr_SetActiveSlot(0);
     g_attractScene = 0;
@@ -4059,6 +4061,14 @@ void clCSPartsTitle::Update() {
     }
 }
 
+/* The start of another round of the attract loop. */
+static inline void StartRound(int &loopCount) {
+    loopCount++;
+    ServiceMode_UpdateScheduleGate();
+    OperationClock_Commit();
+    RaceFlow_ResetState_FullColdInit();
+}
+
 /* The attract loop: a coin jumps to the title page; when a page ends the
  * next step of g_attractStatusEntries starts (the BNG logo only once, the
  * coin title page skipped, back to step 1 at the end), with the logos, the
@@ -4077,11 +4087,7 @@ void clCSSceneAttract::Update() {
                     break;
                 }
                 if (e->kind == ATTRACT_TITLE_C) {
-                    if (scene != 0) {
-                        GXDrawDone();
-                        scene->Release();
-                        scene = 0;
-                    }
+                    ReleasePart(scene);
                     index = i;
                     break;
                 }
@@ -4120,10 +4126,7 @@ void clCSSceneAttract::Update() {
         kind = g_attractStatusEntries[index].kind;
         switch (kind) {
         case ATTRACT_NINTENDO:
-            loopCount++;
-            ServiceMode_UpdateScheduleGate();
-            OperationClock_Commit();
-            RaceFlow_ResetState_FullColdInit();
+            StartRound(loopCount);
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNintendo;
@@ -4195,10 +4198,7 @@ void clCSSceneAttract::Update() {
             }
             break;
         case ATTRACT_NINTENDO_LOGO:
-            loopCount++;
-            ServiceMode_UpdateScheduleGate();
-            OperationClock_Commit();
-            RaceFlow_ResetState_FullColdInit();
+            StartRound(loopCount);
             if (rogoShown) {
                 scene = new clCSPartsRogo2(LOGO_NINTENDO, ROGO_FADE_IN);
             } else {
