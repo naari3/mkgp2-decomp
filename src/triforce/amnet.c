@@ -218,14 +218,14 @@ s32 Net_HandleIrqImpl(u8 kind) {
     if (pkt->flags == 0) {
         ret = 3;
     } else {
-        if (!(dev->flags & 2)) {
+        if (!(dev->flags & NET_DEV_GREETED)) {
             if (pkt->flags != 0x180) {
                 ret = 4;
             } else {
-                dev->flags |= 2;
+                dev->flags |= NET_DEV_GREETED;
             }
         }
-        if (dev->flags & 2) {
+        if (dev->flags & NET_DEV_GREETED) {
             LOG((pkt->id << 16) | 0x31000000 | BSWAP16(pkt->flags));
             if (pkt->flags & 0x80) {
                 rx = FindRx(pkt->id);
@@ -704,7 +704,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         dev->kind = 1;
         if (base != 0) {
             off = base - 0x01000000;
-            dev->flags |= 0xD;
+            dev->flags |= NET_DEV_READY | 4 | NET_DEV_SOCKETS;
             dev->cmdAddr = off + 0x900000;
             dev->statAddr = off + 0x900020;
             InitializeDevCommand(dev);
@@ -736,7 +736,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         g_amNet.prio = 1;
         g_amNet.hwFlags = ReadDeviceWord(0x80000120);
         dev->kind = 2;
-        dev->flags |= 1;
+        dev->flags |= NET_DEV_READY;
         dev->cmdAddr = 0x84000000;
         dev->statAddr = 0x84000020;
         InitializeDevClear(dev->cmdAddr, dev);
@@ -750,7 +750,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         }
         g_amNet.base[1] = 0x89000000;
         dev->kind = 3;
-        dev->flags |= 9;
+        dev->flags |= NET_DEV_READY | NET_DEV_SOCKETS;
         dev->cmdAddr = 0x89000000;
         dev->statAddr = 0x89000200;
         InitializeDevClear(dev->cmdAddr, dev);
