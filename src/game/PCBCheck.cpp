@@ -340,7 +340,7 @@ int DrawLinkErrorOverlay(void)
         tex.SetTexture("Please call an attendant.");
         tex.SetPos(102.0f, 210.0f);
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
+    TextRenderer::GetInstance()->Draw(&tex, 0);
     tex.SetPos(178.0f, 242.0f);
     if (isEnglishVersion() == 0) {
         tex.SetTexture("通信エラーが発生しました");
@@ -348,7 +348,7 @@ int DrawLinkErrorOverlay(void)
         tex.SetTexture("   Link error occurred.");
         tex.SetPos(128.0f, 242.0f);
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
+    TextRenderer::GetInstance()->Draw(&tex, 0);
     SpriteHandle_DrawSingleLayer(0);
     return 1;
 }

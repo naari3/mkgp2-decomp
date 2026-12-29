@@ -322,7 +322,7 @@ void clFlowKart::Draw() {
         SprSlot_Create(g_kartSelectCharaSprites[g_characterId], 4, 0, 0, 0);
         SprSlot_SetPos(186.0f, 192.0f);
         SprSlot_Commit();
-        TextRenderer_Draw(TextRenderer_GetInstance(), classText, 5);
+        TextRenderer::GetInstance()->Draw(classText, 5);
         if (selection == 1) {
             enhancedMark.DrawOnce(5);
         }

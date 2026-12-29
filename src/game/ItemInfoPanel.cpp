@@ -139,7 +139,7 @@ inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsig
     unsigned char a = (int)(255.0f * alpha);
     t.advance = -1.0f;
     t.color = Color_PackRGBA(r, g, b, a);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &t, layer);
+    TextRenderer::GetInstance()->Draw(&t, layer);
 }
 
 void ItemInfoPanel::Draw() {

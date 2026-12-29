@@ -174,7 +174,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     else if (CameraOff_Get() == 1) camera = 0;
     else camera = 1;
     SetSyncTarget(FLOW_NAMCAM);
-    TextRenderer_GetInstance();
+    TextRenderer::GetInstance();
     PreloadResource(RES_NAMCAM_BG_TALL);
     PreloadResource(RES_NAMCAM_BG_SQUARE);
     PreloadResource(RES_NAMCAM_DIGIT_0);
@@ -277,7 +277,7 @@ void clEzNamCam2::DrawLabels() {
     else rc.resId = kNamCamModes[this->player].en;
     rc.Show(kNamCamModePos[0], kNamCamModePos[1], 1.0f);
     rc.DrawOnce(1);
-    TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
+    TextRenderer::GetInstance()->Draw(text, 1);
 }
 
 /* The photo countdown: the "3", "2", "1" pairs appear at 180, 120 and 60
@@ -414,8 +414,8 @@ void clEzNamCam2::DrawPrompt() {
         rc.z = 1.0f;
         rc.DrawOnce(1);
     } else if (timer <= g_namCamSkipTime) {
-        TextRenderer_Draw(TextRenderer_GetInstance(), text + 1, 1);
-        TextRenderer_Draw(TextRenderer_GetInstance(), text + 2, 1);
+        TextRenderer::GetInstance()->Draw(text + 1, 1);
+        TextRenderer::GetInstance()->Draw(text + 2, 1);
     }
 }
 

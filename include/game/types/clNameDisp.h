@@ -27,7 +27,7 @@ public:
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> pop; /* the text scale */
     TextManager *text;
-    void *context;
+    class TextRenderer *context;
     clNameDisp(int layer_);
     virtual ~clNameDisp();
     virtual void Update();

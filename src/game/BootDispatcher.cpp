@@ -312,7 +312,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_bootTextChars=new char[g_bootTextCells];
         memset(g_bootTextChars,0,g_bootTextCells);
     }
-    TextRenderer_GetInstance();
+    TextRenderer::GetInstance();
     int effect=g_backupData.options.cabinet-1;
     StrPcb_GetInstance()->BeginCabinetIdOutput(effect);
     StrPcb_GetInstance()->DrainInputBuffer();

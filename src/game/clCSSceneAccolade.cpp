@@ -679,7 +679,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     TextManager tm;
     unsigned short *name;
 
-    void *ctx = TextRenderer_GetInstance();
+    TextRenderer *ctx = TextRenderer::GetInstance();
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL, 0);
@@ -707,7 +707,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.SetPos(287.0f, 395.0f);
         tm.SetScale(0.8f, 0.8f);
         tm.advance = -2.0f;
-        TextRenderer_Draw(ctx, &tm, 0);
+        ctx->Draw(&tm, 0);
     }
     Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, 0x14E9, 0);
     RankSlot *slot = RankSlot_GetByIndex(0);
@@ -722,7 +722,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.font = 1;
         tm.SetPos(44.0f, 325.0f);
         tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
-        TextRenderer_Draw(ctx, &tm, 0);
+        ctx->Draw(&tm, 0);
     } else {
         Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE, -1), Chara_GetName(slot->character, -1));
     }

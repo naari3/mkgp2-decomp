@@ -164,7 +164,7 @@ static void DrawPlaced(TextManager &tex, int font, int layer, float x, float y, 
     tex.font = font;
     tex.SetPos(x, y);
     tex.SetScale(sx, sy);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    TextRenderer::GetInstance()->Draw(&tex, layer);
 }
 
 /* Every text function ends so: the text with its place, size and colour. */
@@ -173,7 +173,7 @@ static void DrawPlaced(TextManager &tex, int font, int layer, float x, float y, 
     tex.SetPos(x, y);
     tex.SetScale(sx, sy);
     tex.color = color;
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    TextRenderer::GetInstance()->Draw(&tex, layer);
 }
 
 /* ASSUMED: the text helpers come in four families (narrow and wide, fonts 0

@@ -249,9 +249,9 @@ void FlowPanel::Draw() {
         }
     }
     {
-        void *mgr = TextRenderer_GetInstance();
+        TextRenderer *mgr = TextRenderer::GetInstance();
         for (i = 0; i < 3; i++) {
-            TextRenderer_Draw(mgr, texts[i], layer);
+            mgr->Draw(texts[i], layer);
         }
     }
 }

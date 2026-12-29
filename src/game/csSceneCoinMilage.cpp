@@ -296,9 +296,9 @@ struct ItemWnd {
                 spr[i]->Draw();
             }
         }
-        void *mgr = TextRenderer_GetInstance();
+        TextRenderer *mgr = TextRenderer::GetInstance();
         for (i = 0; i < 7; i++) {
-            TextRenderer_Draw(mgr, &texts[i], 5);
+            mgr->Draw(&texts[i], 5);
         }
         for (i = 0; i < 4; i++) {
             digits[i].DrawOnce(5);
@@ -485,7 +485,7 @@ void clGetCoinSum::Draw() {
         if (isEnglishVersion() == 0) {
             r[0].DrawOnce(1);
         } else {
-            TextRenderer_Draw(TextRenderer_GetInstance(), &text, 1);
+            TextRenderer::GetInstance()->Draw(&text, 1);
         }
         r[1].DrawOnce(1);
         for (int i = 0; i < 5; i++) {
@@ -563,7 +563,7 @@ void clGetCoinSum::Update() {
     }
 clGetCoinSum::~clGetCoinSum() {}
 void clCoinPerfect::Draw() {
-        TextRenderer_Draw(TextRenderer_GetInstance(), &text, 1);
+        TextRenderer::GetInstance()->Draw(&text, 1);
         for (int i = 0; i < 3; i++) {
             r[i].DrawOnce(1);
         }
@@ -617,9 +617,9 @@ void clGetCoinLine::Draw() {
                 glow[i].DrawOnce(1);
             }
         }
-        void *mgr = TextRenderer_GetInstance();
+        TextRenderer *mgr = TextRenderer::GetInstance();
         text.SetPos(x - 230.0f, y - 2.0f);
-        TextRenderer_Draw(mgr, &text, 1);
+        mgr->Draw(&text, 1);
     }
 void clGetCoinLine::Update() {
         rot += 3.0f;

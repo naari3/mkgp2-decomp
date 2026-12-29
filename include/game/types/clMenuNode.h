@@ -191,7 +191,7 @@ public:
             sy = tracks[2].value;
         }
         text.SetScale(sx * scale, sy * scale);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
+        TextRenderer::GetInstance()->Draw(&text, layer);
     }
     TextManager text;
     int layer;

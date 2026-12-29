@@ -263,7 +263,7 @@ void clCSPartsConquer::Draw() {
             anims[i]->sprite->Draw();
         }
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
+    TextRenderer::GetInstance()->Draw(&tm, 4);
 }
 
 void clCSPartsConquer::Stop() {

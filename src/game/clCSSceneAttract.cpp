@@ -2727,10 +2727,10 @@ inline void clCSPartsSales::Update() {
         }
         arr->SetPos(280.0f, 16.0f);
         arr->SetScale(1.0f, 1.0f);
-        TextRenderer_Draw(TextRenderer_GetInstance(), arr, 0);
+        TextRenderer::GetInstance()->Draw(arr, 0);
         arr[1].SetPos(280.0f, 32.0f);
         arr[1].SetScale(1.0f, 1.0f);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &arr[1], 0);
+        TextRenderer::GetInstance()->Draw(&arr[1], 0);
     }
     {
         Vec eye;
@@ -3619,13 +3619,13 @@ void clCSPartsRogo2::Draw() {
         text[0].SetScale(1.0f, 1.0f);
         unsigned int col = 0xFFFFFF00 | ((int)(255.0f * a) & 0xFF);
         text[0].color = col;
-        void *r = TextRenderer_GetInstance();
-        TextRenderer_Draw(r, &text[0], 0);
+        TextRenderer *r = TextRenderer::GetInstance();
+        r->Draw(&text[0], 0);
         text[1].SetPos(153.0f, 442.0f);
         text[1].SetScale(1.0f, 1.0f);
         text[1].color = col;
-        r = TextRenderer_GetInstance();
-        TextRenderer_Draw(r, &text[1], 0);
+        r = TextRenderer::GetInstance();
+        r->Draw(&text[1], 0);
     }
     SpriteHandle_DrawSingleLayer(0);
 }

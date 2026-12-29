@@ -19,7 +19,7 @@ public:
     int prio;
     int big;
     TextManager *tex;
-    void *list;
+    class TextRenderer *list;
 
     clEName3D(KartDriver *k, int p);
     void Update();

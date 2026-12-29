@@ -333,10 +333,10 @@ inline void RefillChoice::Draw() {
                 groups[i]->sprite->Draw();
             }
         }
-        void *ctx = TextRenderer_GetInstance();
+        TextRenderer *ctx = TextRenderer::GetInstance();
         for (int k = 0; k < 4; k++) {
             if (text[k]) {
-                TextRenderer_Draw(ctx, text[k], 6);
+                ctx->Draw(text[k], 6);
             }
         }
     }
@@ -352,11 +352,11 @@ inline void ItemGridState::DrawGrid() {
             }
         }
     }
-    void *ctx = TextRenderer_GetInstance();
+    TextRenderer *ctx = TextRenderer::GetInstance();
     for (j = 0; j < 3; j++) {
         for (int k = 0; k < 4; k++) {
             if (texts[j][k]) {
-                TextRenderer_Draw(ctx, texts[j][k], 6);
+                ctx->Draw(texts[j][k], 6);
             }
         }
     }
@@ -368,7 +368,7 @@ inline void ItemSelectState::DrawItems() {
             groups[i]->sprite->Draw();
         }
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), prompt, 5);
+    TextRenderer::GetInstance()->Draw(prompt, 5);
     refill->Draw();
 }
 

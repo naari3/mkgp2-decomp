@@ -452,9 +452,9 @@ void clFlowCCDate::Draw() {
     }
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    void *list = TextRenderer_GetInstance();
+    TextRenderer *list = TextRenderer::GetInstance();
     for (int i = 0; i < 12; i++) {
-        TextRenderer_Draw(list, text[i], 4);
+        list->Draw(text[i], 4);
     }
     if (indicator != 0) {
         indicator->Draw();
@@ -658,9 +658,9 @@ void clFlowCCItem::Draw() {
             grp[i]->sprite->Draw();
         }
     }
-    void *list = TextRenderer_GetInstance();
+    TextRenderer *list = TextRenderer::GetInstance();
     for (int i = 0; i < 8; i++) {
-        TextRenderer_Draw(list, text[i], 4);
+        list->Draw(text[i], 4);
     }
 }
 
@@ -900,9 +900,9 @@ void clFlowCCCharaItem::Draw() {
             grp[i]->sprite->Draw();
         }
     }
-    void *list = TextRenderer_GetInstance();
+    TextRenderer *list = TextRenderer::GetInstance();
     for (int i = 0; i < 8; i++) {
-        TextRenderer_Draw(list, text[i], 4);
+        list->Draw(text[i], 4);
     }
 }
 
@@ -1187,9 +1187,9 @@ void clFlowCCGP::Draw() {
             grp[i]->sprite->Draw();
         }
     }
-    void *list = TextRenderer_GetInstance();
+    TextRenderer *list = TextRenderer::GetInstance();
     for (int i = 0; i < 4; i++) {
-        TextRenderer_Draw(list, text[i], 4);
+        list->Draw(text[i], 4);
     }
     ResCtrl rc;
     rc.resId = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? RES_CARDINFO_URA_STAR : RES_BLANK;
@@ -1348,9 +1348,9 @@ void clFlowCCBattle::Draw() {
             grp[i]->sprite->Draw();
         }
     }
-    void *list = TextRenderer_GetInstance();
+    TextRenderer *list = TextRenderer::GetInstance();
     for (int i = 0; i < 7; i++) {
-        TextRenderer_Draw(list, text[i], 4);
+        list->Draw(text[i], 4);
     }
     float x;
     float y = 219.0f;

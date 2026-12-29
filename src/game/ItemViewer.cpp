@@ -201,45 +201,45 @@ void clItemViewer::Draw() {
         model->Draw();
     }
     if (showInfo == 1) {
-        void *ctx = TextRenderer_GetInstance();
+        TextRenderer *ctx = TextRenderer::GetInstance();
         TextManager text;
         text.color = 0xFFFFFFFF;
         text.SetPos(20.0f, 20.0f * field + 50.0f);
         text.SetTexture("ここ"); /* "here": marks the selected field */
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 50.0f);
         text.SetTexture("Pos   x=%3.1f", pos[0]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 70.0f);
         text.SetTexture("Pos   y=%3.1f", pos[1]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 90.0f);
         text.SetTexture("Pos   z=%3.1f", pos[2]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 110.0f);
         text.SetTexture("Rot   x=%3.1f", rot[0]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 130.0f);
         text.SetTexture("Rot   y=%3.1f", rot[1]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 150.0f);
         text.SetTexture("Rot   z=%3.1f", rot[2]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 170.0f);
         text.SetTexture("Scale  =%2.2f", scale);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 190.0f);
         text.SetTexture("Color r=%1.2f", color[0]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 210.0f);
         text.SetTexture("Color g=%1.2f", color[1]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 230.0f);
         text.SetTexture("Color b=%1.2f", color[2]);
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
         text.SetPos(50.0f, 250.0f);
         text.SetTexture("Next Item");
-        TextRenderer_Draw(ctx, &text, 7);
+        ctx->Draw(&text, 7);
     }
     SpriteHandle_DrawAllLayersThunk2();
 }

@@ -54,7 +54,7 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, cons
     va_end(args);
     OSRestoreInterrupts(enabled);
     tm.SetTexture(buf);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
+    TextRenderer::GetInstance()->Draw(&tm, 0);
 }
 
 extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)
@@ -110,5 +110,5 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, cons
     va_end(args);
     OSRestoreInterrupts(enabled);
     tm.SetTexture(buf);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
+    TextRenderer::GetInstance()->Draw(&tm, 0);
 }

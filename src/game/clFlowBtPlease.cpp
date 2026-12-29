@@ -179,10 +179,10 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     back->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    void *draw = TextRenderer_GetInstance();
-    TextRenderer_Draw(draw, &text0, 7);
-    TextRenderer_Draw(draw, &text2, 7);
-    TextRenderer_Draw(draw, &text1, 7);
+    TextRenderer *draw = TextRenderer::GetInstance();
+    draw->Draw(&text0, 7);
+    draw->Draw(&text2, 7);
+    draw->Draw(&text1, 7);
     SetCourseScene3D(scene);
     if (scene->Ready()) {
         lights->ApplyForCObj();

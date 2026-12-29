@@ -674,7 +674,7 @@ void clFlowChara::Draw() {
         SprSlot_Create(RES_CHARASEL_BAR, 5, 0, 0, 0);
         SprSlot_SetPos(260.0f, 388.0f);
         SprSlot_Commit();
-        TextRenderer_Draw(TextRenderer_GetInstance(), texMgr, 6);
+        TextRenderer::GetInstance()->Draw(texMgr, 6);
         if (variants[cursor] == 2) {
             resCtrl.DrawOnce(5);
         }

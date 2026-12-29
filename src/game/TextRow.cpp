@@ -40,9 +40,9 @@ TextRow::~TextRow() {
 }
 
 void TextRow::Draw() {
-    void *list = TextRenderer_GetInstance();
+    TextRenderer *list = TextRenderer::GetInstance();
     for (std::vector<TextManager *>::iterator it = sprites.begin(); it != sprites.end(); it++) {
-        TextRenderer_Draw(list, *it, layer);
+        list->Draw(*it, layer);
     }
 }
 

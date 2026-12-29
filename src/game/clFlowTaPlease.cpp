@@ -197,10 +197,10 @@ void clFlowTaPlease::Draw() {
     sprite->Draw();
     prompt->Draw();
     reverseMark->Draw();
-    void *mgr = TextRenderer_GetInstance();
-    TextRenderer_Draw(mgr, text, 5);
+    TextRenderer *mgr = TextRenderer::GetInstance();
+    mgr->Draw(text, 5);
     for (int i = 0; i < 3; i++) {
-        TextRenderer_Draw(mgr, texts[i], 5);
+        mgr->Draw(texts[i], 5);
     }
     if (leaving == 1) {
         ResCtrl ctrl;

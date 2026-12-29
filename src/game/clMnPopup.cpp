@@ -397,7 +397,7 @@ void clMnPopup::Draw() {
                 ctrls[3].DrawOnce(layer);
             }
             for (int i = 0; i < 4; i++) {
-                TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], layer);
+                TextRenderer::GetInstance()->Draw(&texts[i], layer);
             }
         }
     }

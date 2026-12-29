@@ -159,7 +159,7 @@ void clNoDisp::Start(int delay) {
 clNameDisp::clNameDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), index(1), slide(new clFloatCounter), pop(new clFloatCounter) {
     text = new TextManager;
-    context = TextRenderer_GetInstance();
+    context = TextRenderer::GetInstance();
     slide->Set(220.0f, 0.0f, 7);
     pop->Set(1.0f, 1.0f, 1);
     if (Sci2Card_IsCardInReader() == 1) {
@@ -243,7 +243,7 @@ void clNameDisp::Update() {
     text->SetPos(g_nameDispTextPos[index].x - value, g_nameDispTextPos[index].y);
     float scale = pop->Value();
     text->SetScale(scale, scale);
-    TextRenderer_Draw(context, text, layer);
+    context->Draw(text, layer);
     pop->Step();
     ScaleCounter_ContinuePop(pop);
 }

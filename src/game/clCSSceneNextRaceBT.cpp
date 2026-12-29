@@ -509,7 +509,7 @@ void clCSSceneNextRaceBT::Update() {
 void clCSSceneNextRaceBT::Draw() {
     waiter->Draw();
     panel->Draw();
-    TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
+    TextRenderer::GetInstance()->Draw(text, 1);
     prompt->Draw();
     list->Draw();
     if (popup) {

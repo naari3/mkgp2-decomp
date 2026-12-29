@@ -394,7 +394,7 @@ inline void ChoicePanel::Update(int step, bool confirm) {
 /* Draw the control once on a layer . */
 inline void ResCtrl::Draw(int layer) { DrawOnce(layer); }
 inline void ChoicePanel::Draw() {
-    void *mgr;
+    TextRenderer *mgr;
     if (showFrame) {
         ResCtrl r;
         r.mode = 2;
@@ -421,8 +421,8 @@ inline void ChoicePanel::Draw() {
         }
     }
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) (*it)->Draw();
-    mgr = TextRenderer_GetInstance();
-    for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) TextRenderer_Draw(mgr, *jt, 5);
+    mgr = TextRenderer::GetInstance();
+    for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) mgr->Draw(*jt, 5);
     cursor->Draw();
 }
 

@@ -126,10 +126,10 @@ inline void ResTrio::Draw(int layer) {
 
 inline void HudResSet::Draw() {
     int i;
-    void *ctx = TextRenderer_GetInstance();
+    TextRenderer *ctx = TextRenderer::GetInstance();
     tail.Draw(layer);
     for (i = 0; i < 3; i++) {
-        TextRenderer_Draw(ctx, &texts[i], layer);
+        ctx->Draw(&texts[i], layer);
     }
     for (i = 0; i < 11; i++) {
         res[i].DrawOnce(layer);
