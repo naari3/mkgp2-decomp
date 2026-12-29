@@ -37,6 +37,7 @@ public:
     virtual void Update() = 0;
     virtual void UpdateKart(int kart) = 0;
     virtual void CalcTargetSpeed(int kart) = 0;
+    void UpdateTargetSpeed(int kart, clEnemyThink *ctrl);
     void UpdateItemUseLogic(int kart);
     void DecideAndUseItem(int kart);
     clCarObject *car;         /* the human player's car ranked last (AISystem::Update) */
@@ -567,17 +568,22 @@ static int *ItemList(int kart) {
     items = GetEnemyParam()->GetItemList(mode, cup, round, kart);
     return items;
 }
-/* Before the start a computer kart holds its tuning's start speed; after it,
- * CalcTargetSpeed. An item box hit gives it an item from its list. */
-void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
-    clEnemyThink *ctrl = g_enemyThinks[kart];
-    if (ctrl == 0) return;
+/* Before the start the tuning's start speed, after it CalcTargetSpeed. */
+inline void clEnemyThinkBoxInterface::UpdateTargetSpeed(int kart, clEnemyThink *ctrl) {
     if (!IsRaceStarted()) {
         float speed = StartSpeed(kart);
         ctrl->SetTargetSpeed(speed, speed);
     } else {
         CalcTargetSpeed(kart);
     }
+}
+
+/* Before the start a computer kart holds its tuning's start speed; after it,
+ * CalcTargetSpeed. An item box hit gives it an item from its list. */
+void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
+    clEnemyThink *ctrl = g_enemyThinks[kart];
+    if (ctrl == 0) return;
+    UpdateTargetSpeed(kart, ctrl);
     ctrl->TimedUpdate();
     if (ctrl->HasItemBoxHit()) {
         ctrl->SetItemBoxHit(0);
@@ -1026,12 +1032,7 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     if (!ctrl) return;
     AIItemSlot_SetItemUse(kart, -1);
-    if (!IsRaceStarted()) {
-        float speed = StartSpeed(kart);
-        ctrl->SetTargetSpeed(speed, speed);
-    } else {
-        CalcTargetSpeed(kart);
-    }
+    UpdateTargetSpeed(kart, ctrl);
     AIItemSlot_SetPosition(kart, ctrl->GetPosition());
     g_aiItemSlots[kart].speed = ctrl->GetYawF();
     g_aiItemSlots[kart].accel = ctrl->GetMatrixYaw();
@@ -1229,12 +1230,7 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     if (ctrl == 0) {
         return;
     }
-    if (!IsRaceStarted()) {
-        float speed = StartSpeed(kart);
-        ctrl->SetTargetSpeed(speed, speed);
-    } else {
-        CalcTargetSpeed(kart);
-    }
+    UpdateTargetSpeed(kart, ctrl);
     ctrl->SetPosition(AIItemSlot_GetEntry(kart)->pos);
     ctrl->SetYaw(g_aiItemSlots[kart].speed);
     ctrl->SetMatrixYaw(g_aiItemSlots[kart].accel);
