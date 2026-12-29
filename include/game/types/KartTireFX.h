@@ -79,6 +79,8 @@ public:
     void SetRightStage(int stage);
     unsigned char ResolveJoints(int characterId, int kartType);
     void ShowGearStageJObjs();
+    void ShowPart(HSD_JObj *part);
+    void HidePart(HSD_JObj *part);
 };
 
 #endif /* GAME_TYPES_KARTTIREFX_H */
