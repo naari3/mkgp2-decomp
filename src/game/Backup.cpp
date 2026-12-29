@@ -280,7 +280,7 @@ int Backup_ClearBookkeeping(void)
 
 /* Inserts a finished time into the
  * current course's best-time list and, for a top-10 time, its name record. */
-extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time)
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time)
 {
     int cls = g_ccClass - 1;
     int cup = g_cupId;

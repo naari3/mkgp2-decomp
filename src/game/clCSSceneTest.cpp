@@ -48,11 +48,9 @@
 #include "game/SafeDelete.h"
 #include "game/types/clCSPartsInerface.h"
 #include <dolphin/gx/GXManage.h>
+#include "game/Backup.h"
 extern "C" {
 class clRankLog;
-/* Backup.cpp takes the four entries as unsigned char; with that prototype
- * this call would truncate g_characterId, which the target does not. */
-int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 }
 struct clCSModel;
 

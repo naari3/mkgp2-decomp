@@ -10,7 +10,7 @@
  * outHeight viewport (a quad at z = -1 that just fills the 90-degree view)
  * and the frame is copied to dst in outFormat. clFlowNamcam and clEzNamCam2
  * call it for the photo. */
-extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
+void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
                                 GXTexFmt format, unsigned short left, unsigned short top,
                                 unsigned short right, unsigned short bottom, unsigned short outWidth,
                                 unsigned short outHeight, GXTexFmt outFormat) {

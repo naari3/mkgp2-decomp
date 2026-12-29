@@ -36,4 +36,8 @@ void GameBoot_Init();
 
 }
 
+/* Inserts a finished time into the current course's best-time list. */
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam,
+                          unsigned char titleName, int kart, float time);
+
 #endif /* GAME_BACKUP_H */

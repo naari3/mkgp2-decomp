@@ -8,9 +8,7 @@
  * 8 stage - 1, 9 type, 10 dir, 11..16 the time digits). */
 /* The getters come first in .text. The data is defined above them, so
  * .rodata and .bss keep the order of the definitions. */
-/* Not game/bitread/TaPassword.h: it declares TaPassword_Build with the
- * callers' int parameters, and the definition's bytes and unsigned int
- * make the two forms clash (see the header). */
+#include "game/bitread/TaPassword.h"
 #include "game/TextRenderer_Draw.h"
 #include <dolphin/os/OSTime.h>
 
@@ -139,7 +137,7 @@ static void ShufflePacked(int schedule) {
  * writes a 4-bit checksum into the first and last two bits, and turns the
  * groups into text (g_taPasswordText; also g_taPasswordSavedText when
  * saveBackup is 1). kart above 1 is stored one lower. */
-extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup, int longRound,
+void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup, int longRound,
                       int reverse, unsigned int coins, unsigned char title, unsigned char titleParam,
                       unsigned char titleName, unsigned char saveBackup, float time) {
     int i;

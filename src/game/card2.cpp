@@ -1097,11 +1097,11 @@ inline unsigned char PlayerData::AllCupsCleared(int cc) {
     return ok;
 }
 
+int PlayerData_ReadCardVersion(PlayerData *self, unsigned char *raw);
+unsigned char card_unpack(PlayerData *self, Bitpack *pack, unsigned char publish);
 extern "C" {
 #include "util/bitpack.h"
 
-int PlayerData_ReadCardVersion(void *self, unsigned char *raw);
-unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 #include "game/CardSaveData_Parser.h"
 
 #include "game/types/operator_new.h"
@@ -1371,7 +1371,7 @@ int card_pack(PlayerData *self, unsigned char *out, int mode) {
  * unpacks the current layout, or converts an older card (LegacyCardData).
  * With publish set, a good card also marks the card in use. Returns 1 when
  * the card was read. */
-extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigned char publish) {
+unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigned char publish) {
     unsigned char result;
     int version;
     Bitpack *pack;
@@ -1436,7 +1436,7 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
  * checksum (the byte sum of the CARD_TRACK_BYTES with the CHECKSUM field
  * zeroed) or the three APP-CODE bytes do not match. raw is left as it was;
  * self is not read. */
-extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
+int PlayerData_ReadCardVersion(PlayerData *self, unsigned char *raw) {
     Bitpack pack;
     unsigned int checksum;
     unsigned int value;
@@ -1480,7 +1480,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
  * (COUNTRY), and 0 after the reset for a name NameCheck_CardName rejects;
  * else 1. With publish 1 it also selects the card's last character and kart
  * and sets g_allCupsComplete for each finished class. */
-extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish) {
+unsigned char card_unpack(PlayerData *self, Bitpack *pack, unsigned char publish) {
     unsigned int country;
     unsigned int ch;
     unsigned int value;

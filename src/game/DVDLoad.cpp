@@ -275,7 +275,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
  * page this file starts in, it first waits until 66 microseconds have
  * passed since then. While the read runs, g_dvdLoadCallback hears `stage`
  * every 16 polls and once at the end. 0 when the read cannot start. */
-extern "C" int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, s32 length, s32 offset, int stage)
+int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, s32 length, s32 offset, int stage)
 {
     u32 end = file->startAddr + file->length - 1;
     WaitIfSamePage(file->startAddr);

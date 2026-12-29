@@ -4,6 +4,7 @@
 struct PlayerData;
 
 int card_pack(struct PlayerData *self, unsigned char *out, int mode);
+unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, unsigned char publish);
 extern "C" {
 
 /* The round tests below read PlayerData::cupRank (game/PlayerData.h):
@@ -23,7 +24,6 @@ unsigned char PlayerData_HasReachedRound(struct PlayerData *p, int cc, int cup, 
  * format directly, a version 0/1 card through LegacyCardData. With publish 1
  * a good card also turns card use on. Returns 1 on success, 0 when the data
  * is missing, of an unknown version or does not unpack. */
-unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, unsigned char publish);
 
 }
 

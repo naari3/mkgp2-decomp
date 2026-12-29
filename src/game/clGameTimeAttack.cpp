@@ -137,7 +137,6 @@ extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 
 }
 
