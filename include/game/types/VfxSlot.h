@@ -48,8 +48,8 @@ struct VfxSlot {
     void Release();
     void TickAnim(int update);
     int AnimState() const { return state; }  /* a SpriteAnimState */
-    void BindResource(int resource);
-    void BindResourceEx(unsigned int resource, int noBillboard = 0);
+    void BindResource(unsigned char resource);
+    void BindResourceEx(unsigned char resource, int noBillboard = 0);
     void StartVisible();
 
     void SetPositionFromVec(Vec pos);

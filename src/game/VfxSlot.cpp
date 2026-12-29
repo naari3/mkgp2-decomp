@@ -20,7 +20,7 @@ void VfxSlot_RegisterDraw(void *arg);
 /* Bind a VFX slot to a model resource like VfxSlot::BindResource; with
  * noBillboard 0 (what every caller passes) the model turns to face the camera
  * (JOBJ_RBILLBOARD), as the sprite-like effects do. */
-void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
+void VfxSlot::BindResourceEx(unsigned char resource, int noBillboard) {
     cLNormal3DWrap_Slot *slot;
 
     flags = 0;
@@ -30,7 +30,7 @@ void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
         kind = VFXSLOT_MODEL;
     }
     this->resource = resource;
-    this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
+    this->slot = g_normal3DWrapMgr->AcquireSlot(resource, 1);
     slot = this->slot;
     if (noBillboard == 0) {
         slot->SetRenderFlags(JOBJ_RBILLBOARD);
@@ -41,11 +41,11 @@ void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
 
 /* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
  * reset its animation and register the slot's draw callback. */
-void VfxSlot::BindResource(int resource) {
+void VfxSlot::BindResource(unsigned char resource) {
     flags = 0;
     kind = VFXSLOT_MODEL;
     this->resource = resource;
-    slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
+    slot = g_normal3DWrapMgr->AcquireSlot(resource, 1);
     slot->SetAnimSpeed(0.0f);
     StartVisible();
 }

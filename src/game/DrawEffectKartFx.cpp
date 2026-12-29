@@ -415,10 +415,10 @@ void EffectVfx_KartChildAttached_RenderHook(void *arg)
 }
 
 /* Spawns the effect of one side (variant) for the kart. */
-static inline void SpawnSide(DrawEffectCallback callback, KartFxState *fx, int side) {
+static inline void SpawnSide(DrawEffectCallback callback, KartFxState *fx, unsigned char side) {
     DrawEffect *effect = DrawEffect_SpawnDirect(callback);
     if (effect) {
-        effect->variant = (unsigned char)side;
+        effect->variant = side;
         effect->work.driver = fx->kart;
     }
 }

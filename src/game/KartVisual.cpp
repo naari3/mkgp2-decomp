@@ -46,11 +46,11 @@ inline void ItemEffectBus::GetPosition(float *const x, float *const y, float *co
     *z = position[2];
 }
 
-inline void KartVisual::SetVisualState(int r, int restart) {
+inline void KartVisual::SetVisualState(int r, unsigned char restart) {
     if (r == 0) {
         return;
     }
-    if ((unsigned char)restart == 1) {
+    if (restart == 1) {
         visualStateFrames = 0;
     }
     visualState = r;

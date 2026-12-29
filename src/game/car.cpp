@@ -1740,7 +1740,7 @@ void clCarObject::StartDrift() {
 /* Pushes the kart away from the point (x, y, z) and pulses the wheel.
  * With heavyResists set (every caller passes 1) a kart under
  * ITEMFX_HEAVY_KINOKO skips the first push. */
-void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) {
+void clCarObject::ApplyImpact(bool heavyResists, float x, float y, float z) {
     Matrix44 mtx;
     mtx.Set(movement->orientation);
     Vec3c d(x - mtx.m[3][0], y - mtx.m[3][1], z - mtx.m[3][2]);
@@ -1758,7 +1758,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) {
         }
     }
     d.Scale(-(1.0f / len));
-    if (!driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
+    if (!driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) || !heavyResists) {
         d.Scale(0.2f * len);
         movement->AddImpactClamped(d);
         len = 16.0f - len;
