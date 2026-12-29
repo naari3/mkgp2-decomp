@@ -311,6 +311,15 @@ void clMnCardRenew::Create() {
     }
 }
 
+/* Lit while the proceed button is up. */
+static void SetProceedLamp(int pressed) {
+    if (pressed) {
+        clButtonLamp::GetInstance()->SetLamp0(0);
+    } else {
+        clButtonLamp::GetInstance()->SetLamp0(1);
+    }
+}
+
 void clMnCardRenew::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == 1;
@@ -356,11 +365,7 @@ void clMnCardRenew::Update() {
         break;
     case STATE_INTRO_WAIT:
         if (this->text->state == FlowPanel::STATE_CLOSED) {
-            if (pressed) {
-                clButtonLamp::GetInstance()->SetLamp0(0);
-            } else {
-                clButtonLamp::GetInstance()->SetLamp0(1);
-            }
+            SetProceedLamp(pressed);
             this->fader->Step();
             if (this->fader->Done() || pressed) {
                 if (Sci2Card_IsDispenserEmpty()) {
@@ -378,11 +383,7 @@ void clMnCardRenew::Update() {
         break;
     case STATE_NO_NEW_CARD:
         if (this->text->state == FlowPanel::STATE_CLOSED) {
-            if (pressed) {
-                clButtonLamp::GetInstance()->SetLamp0(0);
-            } else {
-                clButtonLamp::GetInstance()->SetLamp0(1);
-            }
+            SetProceedLamp(pressed);
             this->fader->Step();
             if (this->delay != 0) {
                 --this->delay;
