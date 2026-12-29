@@ -112,7 +112,7 @@ void clCGameDemoWC::Draw() {
         Scene_DrawItemsAndFlush();
         DemoScene_DrawFade(&scene, frame, 270.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 

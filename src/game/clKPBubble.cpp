@@ -58,7 +58,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     HSD_JObjSetFlags(drop->GetRootJObj(), JOBJ_BILLBOARD);
     nodes = HSD_JObjGetDObj(fireBubble->GetRootJObj());
     for (HSD_DObj *d = nodes; d; d = d->next) {
-        HSD_DObjSetFlags(d, 1);
+        HSD_DObjSetFlags(d, DOBJ_HIDDEN);
     }
     for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) {
         ++count;
@@ -213,9 +213,9 @@ void clKPBubble::Draw() {
 
     for (node = nodes, n = 0; node != 0; node = node->next, n++) {
         if (n == selected) {
-            HSD_DObjClearFlags(node, 1);
+            HSD_DObjClearFlags(node, DOBJ_HIDDEN);
         } else {
-            HSD_DObjSetFlags(node, 1);
+            HSD_DObjSetFlags(node, DOBJ_HIDDEN);
         }
     }
 

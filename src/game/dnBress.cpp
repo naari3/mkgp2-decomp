@@ -220,7 +220,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     if (fx) {
         fx->HideJObj(fx->GetRootJObj(), 4);
         JObjTree_SetMObjBufferPreset(fx->GetRootJObj(), 1);
-        HSD_JObjSetFlags(fx->GetRootJObj(), 0x200);
+        HSD_JObjSetFlags(fx->GetRootJObj(), JOBJ_BILLBOARD);
     }
     for (int i = 0; i < 20; i++) {
         breath[i].active = 0;

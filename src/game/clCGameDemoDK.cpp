@@ -149,6 +149,6 @@ void clCGameDemoDK::Draw() {
         DrawManager_FlushFrame();
         DemoScene_DrawFade(&scene, time, 260.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

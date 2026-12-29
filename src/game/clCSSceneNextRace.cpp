@@ -356,6 +356,6 @@ void clCSSceneNextRace::Draw() {
         if (panel) {
             panel->Render();
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

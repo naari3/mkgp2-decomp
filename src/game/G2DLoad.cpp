@@ -421,7 +421,7 @@ void G2D_End(void) {
     GXSetZCompLoc(1);
     GXSetZMode(1, GX_LEQUAL, 1);
     g_g2dSavedGXState.Restore();
-    HSD_StateInvalidate(0xFFFFFFFF);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 /* 0x801F7B74 */

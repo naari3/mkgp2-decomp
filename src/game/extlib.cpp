@@ -165,7 +165,7 @@ int GXChannel::Unbind() {
         HSD_MObjSetCurrent(0);
         HSD_DObjSetCurrent(0);
         HSD_ClearVtxDesc();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         bound = 0;
     }
     return 1;
@@ -302,7 +302,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
                 GXSetTevColor(kTevColorRegs[i - 4], reg[i]);
             }
         }
-        HSD_StateInvalidate(0x10);
+        HSD_StateInvalidate(HSD_STATE_TEV_REGISTER);
         GXPixModeSync();
     }
 }

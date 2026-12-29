@@ -610,5 +610,5 @@ void clCSSceneTest::Draw() {
         break;
     }
     SpriteHandle_DrawAllLayersThunk2();
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }

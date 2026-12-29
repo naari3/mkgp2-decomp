@@ -216,7 +216,7 @@ void clAccoladeTask::Draw() {
         for (int i = 0; i < 8; i++) {
             SpriteHandle_DrawSingleLayer(i);
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         drawPending = 0;
     }
 }
@@ -309,7 +309,7 @@ void clStaffrollTask::Draw() {
         SpriteHandle_DrawAllLayersThunk2();
         KartSet_Draw(karts);
         fadeQuad.DrawOnce(7);
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         drawPending = 0;
     }
 }

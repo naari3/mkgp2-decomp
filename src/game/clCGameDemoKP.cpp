@@ -10,6 +10,7 @@
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -272,6 +273,6 @@ void clCGameDemoKP::Draw() {
         DrawManager_FlushFrame();
         DemoScene_DrawFade(&this->scene, time, 380.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

@@ -1695,12 +1695,12 @@ inline void clCSPartsExplain::Draw() {
         stage->RenderJObjTree(7);
         for (int j = 0; j < 2; j++) {
             if (jobjs[j] != 0) {
-                HSD_JObjClearFlagsAll(jobjs[j], 0x10);
+                HSD_JObjClearFlagsAll(jobjs[j], JOBJ_HIDDEN);
                 objs[j]->effect->DispatchEffectRenderByState();
                 HSD_JObjDispAll(jobjs[j], 0, 7, 0);
                 objs[j]->effect->EndRenderOverride();
                 objs[j]->effect->SubmitRender();
-                HSD_JObjSetFlagsAll(jobjs[j], 0x10);
+                HSD_JObjSetFlagsAll(jobjs[j], JOBJ_HIDDEN);
             }
         }
         scene->RenderJObjTree(7);
@@ -2487,12 +2487,12 @@ inline void clCSPartsSales::Draw() {
         stage->RenderJObjTree(7);
         for (int j = 0; j < 6; j++) {
             if (jobjs[j] != 0) {
-                HSD_JObjClearFlagsAll(jobjs[j], 0x10);
+                HSD_JObjClearFlagsAll(jobjs[j], JOBJ_HIDDEN);
                 effects[j]->DispatchEffectRenderByState();
                 HSD_JObjDispAll(jobjs[j], 0, 7, 0);
                 effects[j]->EndRenderOverride();
                 effects[j]->SubmitRender();
-                HSD_JObjSetFlagsAll(jobjs[j], 0x10);
+                HSD_JObjSetFlagsAll(jobjs[j], JOBJ_HIDDEN);
             }
         }
         scene->RenderJObjTree(7);
@@ -3530,18 +3530,18 @@ void clCSPartsSales2::LoadModeModel(int mode) {
             models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
-            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), JOBJ_HIDDEN);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), JOBJ_HIDDEN);
         }
     }
 }
@@ -4126,7 +4126,7 @@ void clCSSceneAttract::Draw() {
             bannerPhase = 0;
         }
         SpriteHandle_DrawSingleLayer(6);
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 inline clCSPartsSales::clCSPartsSales(int noBgm)
@@ -4427,7 +4427,7 @@ unsigned char clCSSceneAttract::UpdatePage() {
 
 void clCSSceneAttract::DrawPage() {
     scene->Draw();
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 /* The scenes' fade length in frames; clCSScenePlayDemo reads it too.

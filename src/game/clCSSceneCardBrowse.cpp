@@ -985,11 +985,11 @@ void clCSSceneCardBrowse::Draw() {
     if (done == 0 && active == 1) {
         timeSpr->Draw();
         pedalSpr->Draw();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
             SpriteHandle_DrawSingleLayer(i);
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

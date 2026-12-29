@@ -63,7 +63,7 @@ inline void clLensFlare::LoadModel(const char *res) {
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {
-                HSD_DObjSetFlags(dobj, 1);
+                HSD_DObjSetFlags(dobj, DOBJ_HIDDEN);
             }
         }
     }
@@ -218,9 +218,9 @@ void clLensFlare::Draw() {
             if (dobjs[i]) {
                 for (int j = 0; j < dobjCount; j++) {
                     if (j == i) {
-                        HSD_DObjClearFlags(dobjs[j], 1);
+                        HSD_DObjClearFlags(dobjs[j], DOBJ_HIDDEN);
                     } else {
-                        HSD_DObjSetFlags(dobjs[j], 1);
+                        HSD_DObjSetFlags(dobjs[j], DOBJ_HIDDEN);
                     }
                 }
                 MObj_SetAdjustColorAlpha(HSD_DObjGetMObj(dobjs[i]), frame);

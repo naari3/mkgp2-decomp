@@ -1053,6 +1053,6 @@ void clCSSceneAccolade::Draw()
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

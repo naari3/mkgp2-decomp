@@ -89,7 +89,7 @@ void clCSSceneGetTitle::Update() {
 void clCSSceneGetTitle::Draw() {
     if (started) {
         sub->Draw();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 

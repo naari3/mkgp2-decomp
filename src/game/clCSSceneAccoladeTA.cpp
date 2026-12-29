@@ -583,7 +583,7 @@ void clCSSceneAccoladeTA::Draw() {
             record->Draw();
         }
         reverseMark->Draw();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()

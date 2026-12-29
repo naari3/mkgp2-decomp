@@ -1589,7 +1589,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(0x7F);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
 
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */

@@ -1,4 +1,5 @@
 #include "game/DNFlash_private.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
@@ -103,7 +104,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     DebugPrintf(" CreateMapEffect : clDNFlash\n");
     fx = new clNormal3D("ef_camflash.dat", 1);
     JObjTree_SetMObjBufferPreset(fx->GetRootJObj(), 1);
-    HSD_JObjSetFlags(fx->GetRootJObj(), 0x200);
+    HSD_JObjSetFlags(fx->GetRootJObj(), JOBJ_BILLBOARD);
     for (int i = 0; i < 20; i++) {
         parts[i].active = 0;
         parts[i].owner = 0;

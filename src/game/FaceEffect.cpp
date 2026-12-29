@@ -5,6 +5,7 @@
  * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
 #include "game/SoundIds.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
 #include "game/RaceSound.h"
@@ -387,7 +388,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     PreloadResource(RES_CP_DROP);
     PreloadResource(RES_CUTIN_POP_BURST);
     model = new clNormal3D("it_v_02_pencil.dat", 0);
-    model->SetJObjFlagsAll(0x200);
+    model->SetJObjFlagsAll(JOBJ_BILLBOARD);
     model->SetJObjScaleXYZ(0.05f, 0.05f, 0.05f);
     sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);

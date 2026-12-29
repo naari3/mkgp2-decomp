@@ -54,7 +54,7 @@ RainScreen::RainScreen() {
                 dobjs[i] = dobj;
                 i++;
             } else {
-                HSD_DObjSetFlags(dobj, 1);
+                HSD_DObjSetFlags(dobj, DOBJ_HIDDEN);
             }
         }
     }
@@ -97,9 +97,9 @@ void RainScreen::Draw() {
             if (dobjs[i] != 0) {
                 for (int j = 0; j < 1; j++) {
                     if (j == i) {
-                        HSD_DObjClearFlags(dobjs[j], 1);
+                        HSD_DObjClearFlags(dobjs[j], DOBJ_HIDDEN);
                     } else {
-                        HSD_DObjSetFlags(dobjs[j], 1);
+                        HSD_DObjSetFlags(dobjs[j], DOBJ_HIDDEN);
                     }
                 }
                 model->SetJObjPositionXYZ(pos.x, pos.y, pos.z);

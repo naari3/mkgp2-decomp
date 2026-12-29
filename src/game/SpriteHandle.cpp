@@ -797,7 +797,7 @@ static void SpriteHandle_End2D(void) {
     GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
     GXSetProjectionv(g_spriteSavedGXState.proj);
     GXSetCullMode(g_spriteSavedGXState.cullMode);
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
 extern "C" void SpriteHandle_DrawSingleLayer(int type) {

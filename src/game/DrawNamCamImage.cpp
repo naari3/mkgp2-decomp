@@ -73,5 +73,5 @@ extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsi
     GXCopyTex(dst, 0);
     GXPixModeSync();
     GXClearBoundingBox();
-    HSD_StateInvalidate(-1);
+    HSD_StateInvalidate(HSD_STATE_ALL);
 }

@@ -504,7 +504,7 @@ void clScreenEffect::RenderPass(int pass) {
         break;
     }
     if (mode != SCREENFX_FLASH) {
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
         renderState.Restore();
     }

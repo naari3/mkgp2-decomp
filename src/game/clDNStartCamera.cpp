@@ -50,7 +50,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     cam = new clNormal3D("DNA_cameraman_a.dat", 0);
     flash = new clNormal3D("ef_camflash.dat", 1);
     JObjTree_SetMObjBufferPreset(flash->GetRootJObj(), 1);
-    HSD_JObjSetFlags(flash->GetRootJObj(), 0x200);
+    HSD_JObjSetFlags(flash->GetRootJObj(), JOBJ_BILLBOARD);
     cam->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
         cam->SetJObjPositionX(HSD_JObjGetTranslationX(at));

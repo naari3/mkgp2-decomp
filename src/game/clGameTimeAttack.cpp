@@ -766,6 +766,6 @@ void clGameTimeAttack::Draw()
             scene->Render();
         }
         hud->DrawAll();
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

@@ -133,6 +133,6 @@ void clCGameDemoPC::Draw() {
         obj->RenderJObjTree(7);
         DemoScene_DrawFade(&scene, time, 300.0f);
         scene->Render();
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

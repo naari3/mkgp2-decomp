@@ -5,6 +5,7 @@
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
 #include "game/StrPcbDevice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"
@@ -286,7 +287,7 @@ void clMiyazaki::Draw() {
     if (g_miyazakiScene == 0) {
         DbgConsole_Flush();
     }
-    HSD_StateInvalidate(0x7F);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }
 /* Plain static helpers defined further down, each next to the handler it
  * installs: the deferred compile generates them there (their strings land

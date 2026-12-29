@@ -128,7 +128,7 @@ struct NamCamCapture {
             GXTexCoord2f32(u0, v1);
             GXEnd();
             GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
-            HSD_StateInvalidate(0x7F);
+            HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
         }
     }
 };

@@ -428,6 +428,6 @@ void clRsContinue00::Update() {
 void clRsContinue00::Draw() {
     if (!done) {
         list->Draw();
-        HSD_StateInvalidate(~0U);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }

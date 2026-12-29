@@ -474,7 +474,7 @@ void DemoRace::Draw() {
         if (fade > 0.0f) {
             DebugDraw_ScreenFill(scene, 0, 0, 0, 255.0f * fade, 0, 1.0f);
         }
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 

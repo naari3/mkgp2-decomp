@@ -1232,7 +1232,7 @@ void clEFacePoly::DrawPoly() {
         TransformQuads(draw, sQuadNormal, world, i, j);
         if (!Resource_LoadTexUV(photoRes, rect, 0)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 0x5e2);
-            HSD_StateInvalidate(0x7e);
+            HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
             return;
         }
         FillFaceUV(uv, rect);
@@ -1287,7 +1287,7 @@ void clEFacePoly::DrawPoly() {
         color = (color & ~0xff) | ((int)(255.0f * effect->alpha) & 0xff);
         DrawCachedQuads(vertexBase, uvBase, &offset, color);
     }
-    HSD_StateInvalidate(0x7e);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
     GXSetCullMode(GX_CULL_BACK);
     DrawPen(effect->mode, projection, translation, temporary);
 }

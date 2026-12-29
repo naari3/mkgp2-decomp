@@ -1183,6 +1183,6 @@ void clGameBattle::Draw()
         if (finalObject != 0) {
             finalObject->Draw();
         }
-        HSD_StateInvalidate(0x7F);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }

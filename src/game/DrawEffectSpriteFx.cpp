@@ -855,7 +855,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 GXTexCoord2f32(uv1[uvIdx[i][0]][0], uv1[uvIdx[i][1]][1]);
             }
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 
@@ -1100,7 +1100,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
                 }
             }
         }
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 

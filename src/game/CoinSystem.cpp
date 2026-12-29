@@ -86,7 +86,7 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
     g_itemCoinModel->SetFlags(RENDER_XLU, 0);
     g_marioCoinModel->SetFlags(RENDER_XLU, 0);
-    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
+    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), JOBJ_BILLBOARD);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
     g_coinRowCount = 0;

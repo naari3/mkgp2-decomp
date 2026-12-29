@@ -385,7 +385,7 @@ void clCGameWC::Draw() {
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-        HSD_StateInvalidate(0x7f);
+        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }
 }
 

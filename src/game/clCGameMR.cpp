@@ -209,7 +209,7 @@ static inline void DrawCheckpointBands() {
         GXColor1u32(0xE0202080);
     }
     GXSetCullMode(GX_CULL_BACK);
-    HSD_StateInvalidate(0x7e);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
 /* A goal or checkpoint line: two end points, the direction between them
@@ -675,5 +675,5 @@ void clCGameMR::Draw() {
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
-    HSD_StateInvalidate(0x7f);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }

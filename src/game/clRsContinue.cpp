@@ -106,7 +106,7 @@ void clRsContinue::Draw() {
         if (child) {
             child->Draw();
         }
-        HSD_StateInvalidate(~0U);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
 

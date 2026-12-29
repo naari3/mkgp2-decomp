@@ -816,5 +816,5 @@ void clGameSingle::Draw() {
     if (overlay != 0) {
         overlay->Draw();
     }
-    HSD_StateInvalidate(0x7F);
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
 }

@@ -347,6 +347,6 @@ void clMnCard::Draw() {
         clMnYesNoManager_Draw();
         clMnPopupManager_Draw();
         SpriteHandle_DrawAllLayersThunk2();
-        HSD_StateInvalidate(-1);
+        HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
