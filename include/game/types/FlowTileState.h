@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_FLOWTILESTATE_H
 #define GAME_TYPES_FLOWTILESTATE_H
 
+#include "game/sprite/Sprite.h"
+
 /* The selectable tiles of the cup and round screens
  * (clFlowCup::SetTileState, clFlowRound::SetTileState): each state starts
  * an animation of the tile's sprite. */
@@ -13,5 +15,12 @@ enum FlowTileState {
     TILE_CHOSEN = 5,
     TILE_LEAVE = 6       /* the chosen tile leaves with the screen */
 };
+
+/* Draws a tile's sprite if it has one. */
+static inline void DrawTile(Sprite *sprite) {
+    if (sprite != 0) {
+        sprite->Draw();
+    }
+}
 
 #endif /* GAME_TYPES_FLOWTILESTATE_H */

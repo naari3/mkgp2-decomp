@@ -154,12 +154,6 @@ const RoundArrow kRoundArrows[4] = {
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };
 
-static inline void DrawSprite(Sprite *spr) {
-    if (spr != 0) {
-        spr->Draw();
-    }
-}
-
 }
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
@@ -273,7 +267,7 @@ clFlowRound::clFlowRound() {
     first = true;
     mode = g_roundIndex >= 4;
     unlocked = 0;
-    base = mode == clFlowRound::ROUNDS_URA ? 4 : 0;
+    base = mode == ROUNDS_URA ? 4 : 0;
     for (i = 0; i < 4; i++) {
         slots[i].state = TILE_NONE;
         slots[i].step = 0;
@@ -293,7 +287,7 @@ clFlowRound::clFlowRound() {
     }
     round = 0;
     nextScene = -1;
-    phase = clFlowRound::PHASE_OPEN;
+    phase = PHASE_OPEN;
     nextPhase = 0;
     phaseTimer = 0;
     roundLine = 0;
@@ -314,21 +308,21 @@ clFlowRound::clFlowRound() {
         }
     }
     level = 0;
-    if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? 7 : 3) == 1) {
         level = 1;
     }
-    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == clFlowRound::ROUNDS_URA ? 1 : 0)) {
+    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == ROUNDS_URA ? 1 : 0)) {
         level = 2;
     }
     cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
     cupPanel.Show(1212.0f, 187.0f, 1.0f);
     cupPanel.SetColor(-1);
-    if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? 7 : 3) == 1) {
         challengeMsg = new Sprite(SPR_ANI_ROUNDSEL_MSG_CHOK, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     guide = new Sprite(SPR_TAB_TITLE_FONT_LOOP, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
-    if (mode == clFlowRound::ROUNDS_URA) {
+    if (mode == ROUNDS_URA) {
         PreloadResource(RES_CARDINFO_URA_STAR);
         PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
         guide->SetPos(-640.0f, 45.0f);
@@ -341,7 +335,7 @@ clFlowRound::clFlowRound() {
     arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     showArrowLeft = 0;
     showArrowRight = 0;
-    if (mode == clFlowRound::ROUNDS_URA) {
+    if (mode == ROUNDS_URA) {
         modeFlag = new SprFlag;
     }
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
@@ -434,7 +428,7 @@ int clFlowRound::Update() {
             timerOn = 1;
             nextPhase = 1;
             SetRumbleOutput(0, 1);
-            if (mode == clFlowRound::ROUNDS_URA && this->round <= 1) {
+            if (mode == ROUNDS_URA && this->round <= 1) {
                 flag = modeFlag;
                 if (flag != 0) {
                     flag->ShowFlag();
@@ -462,7 +456,7 @@ int clFlowRound::Update() {
             PlaySelectChangeSE();
             flag = modeFlag;
             if (flag != 0) {
-                if (mode == clFlowRound::ROUNDS_URA && this->round <= 1) {
+                if (mode == ROUNDS_URA && this->round <= 1) {
                     if (flag->visible == 0) {
                         flag->ShowFlag();
                     }
@@ -618,15 +612,15 @@ void clFlowRound::Draw() {
     SprSlot_Commit();
 
     if (round % 2 == 0 && slots[round].spr != 0) {
-        DrawSprite(slots[round].spr);
+        DrawTile(slots[round].spr);
     }
     for (i = 0; i < 4; i++) {
         if (i != round && slots[i].spr != 0) {
-            DrawSprite(slots[i].spr);
+            DrawTile(slots[i].spr);
         }
     }
     if (round % 2 == 1 && slots[round].spr != 0) {
-        DrawSprite(slots[round].spr);
+        DrawTile(slots[round].spr);
     }
     if (modeFlag != 0 && modeFlag->visible != 0) {
         modeFlag->spr->Draw();
@@ -658,7 +652,7 @@ int clFlowRound::CheckDecide() {
                 int base = 0;
                 CupCourseEntry *p;
 
-                if (mode == clFlowRound::ROUNDS_URA) {
+                if (mode == ROUNDS_URA) {
                     base = 4;
                 }
                 round = r + base;
