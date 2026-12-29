@@ -33,6 +33,7 @@
 #include "game/types/ResCtrl.h"
 
 #include "game/types/Sprite.h"
+#include "game/ItemPoseInline.h"
 
 extern "C++" {
 #include <memory>
@@ -1830,10 +1831,7 @@ inline void ItemWnd::LoadItem() {
     itemModel = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
     itemModel->SetScreenScale(0.0f, 1.0f);
     itemModel->SetScreenPos(200.0f, 262.0f);
-    itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-    itemModel->SetRotation(MTXDegToRad(pose->rot.x), MTXDegToRad(pose->rot.y), MTXDegToRad(pose->rot.z));
-    float s = 0.02f * pose->scale;
-    itemModel->SetScale(s, s, s);
+    Item_PoseModel(itemModel, pose, 0.02f);
     TextManager tmp;
     tmp.font = 0;
     tmp.SetTexture(Item_GetLocalizedName(itemId));

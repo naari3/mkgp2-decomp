@@ -52,6 +52,7 @@ extern const char *g_accoladeWinnerText[4];
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/CardReward.h"
 #include "game/clFlow.h"
+#include "game/ItemPoseInline.h"
 
 }
 
@@ -547,12 +548,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             itemModel = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
             itemModel->SetScreenScale(0.0f, 1.0f);
             itemModel->SetScreenPos(114.0f, 358.0f);
-            itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-            itemModel->SetRotation(MTXDegToRad(pose->rot.x), MTXDegToRad(pose->rot.y), MTXDegToRad(pose->rot.z));
-            {
-                float s = 0.02f * pose->scale;
-                itemModel->SetScale(s, s, s);
-            }
+            Item_PoseModel(itemModel, pose, 0.02f);
             if (item == ITEM_TRIPLE_TERESA) {
                 itemModel->SetColor(1.3f, 1.3f, 1.3f, 0.0f);
             }

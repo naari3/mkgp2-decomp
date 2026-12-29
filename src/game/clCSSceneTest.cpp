@@ -46,6 +46,7 @@
 #include "game/SpriteHandle.h"
 #include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
+#include "game/ItemPoseInline.h"
 extern "C" {
 class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
@@ -297,10 +298,7 @@ public:
         }
         if (model) {
             model->SetScreenPos(114.0f, 358.0f);
-            model->SetPos(0.02f * p->pos.x, 0.02f * p->pos.y, 0.02f * p->pos.z);
-            model->SetRotation(MTXDegToRad(p->rot.x), MTXDegToRad(p->rot.y), MTXDegToRad(p->rot.z));
-            float scale = 0.02f * p->scale;
-            model->SetScale(scale, scale, scale);
+            Item_PoseModel(model, p, 0.02f);
             Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
             Draw2D_TextF1(layer, 100.0f, 50.0f, "アイテムＮＯ %03d", item);
             Draw2D_TextF1(layer, 100.0f, 74.0f, "ＴＸ：%f", p->pos.x);

@@ -21,6 +21,7 @@
 #include "game/clGame.h"
 #include "game/csAnim.h"
 #include "game/CourseTables.h"
+#include "game/ItemPoseInline.h"
 
 struct ShowAnimCommand {
     int op, frames;
@@ -108,10 +109,7 @@ ItemShowcase::ItemShowcase(int t) {
         model = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 150.0f);
-        model->SetPos(0.028f * xf->pos.x, 0.028f * xf->pos.y, 0.028f * xf->pos.z);
-        model->SetRotation(MTXDegToRad(xf->rot.x), MTXDegToRad(xf->rot.y), MTXDegToRad(xf->rot.z));
-        float s = 0.028f * xf->scale;
-        model->SetScale(s, s, s);
+        Item_PoseModel(model, xf, 0.028f);
         if (itemId == ITEM_TRIPLE_TERESA) {
             model->SetColor(1.3f, 1.3f, 1.3f, alpha);
         } else {
