@@ -1,5 +1,6 @@
 /* PcbListener: the listening socket of the cabinet link, which takes the
- * other cabinets' connections (port 5000). */
+ * other cabinets' connections. It starts on port 5000 and moves one port on
+ * at each close, up to 5008 and around again. */
 
 #include "game/types/PcbListener.h"
 #include "triforce/acsocket.h"
@@ -105,7 +106,7 @@ unsigned char PcbListener::PollOpen() {
     if (socket >= 0) {
         return 1;
     }
-    int result = acSocket(2, 1, 0);
+    int result = acSocket(AC_AF_INET, 1, 0);
     socket = result;
     if (result < 0) {
         TCPConn_LogError(socket, 0, "open");

@@ -199,7 +199,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
         NAMCAM_CONN->state = NAMCAM_SOCK_OPEN;
         break;
     case NAMCAM_SOCK_OPEN:
-        NAMCAM_CONN->socket = acSocket(2, 1, 0);
+        NAMCAM_CONN->socket = acSocket(AC_AF_INET, 1, 0);
         if (NAMCAM_CONN->socket < 0) {
             NAMCAM_CONN->retry = 60;
             DebugPrintf("ERROR Socket : %d \n", NAMCAM_CONN->socket);
@@ -370,7 +370,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
 int NamCam_GetImageBlocking(char *buffer, int size) {
     char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";
 
-    int sock = acSocket(2, 1, 0);
+    int sock = acSocket(AC_AF_INET, 1, 0);
     if (sock < 0) {
         DebugPrintf("ERROR Socket : %d \n", sock);
         return 0;

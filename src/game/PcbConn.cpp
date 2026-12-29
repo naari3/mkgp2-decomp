@@ -326,7 +326,7 @@ void TCPConn::ResetTransfer() {
 unsigned char TCPConn::PollOpen()
 {
     if (socket >= 0) return 1;
-    if ((socket = acSocket(2, 1, 0)) < 0) {
+    if ((socket = acSocket(AC_AF_INET, 1, 0)) < 0) {
         TCPConn_LogError(socket, 0, "open");
         return 0;
     }
