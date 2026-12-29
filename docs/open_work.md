@@ -79,7 +79,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 
 ## C. Source restoration
 
-`python3 -I tools/restoration.py left`, 2026-12-29 09:58Z, over every
+`python3 -I tools/restoration.py left`, 2026-12-29 09:58Z (declaration rows 10:15Z), over every
 tracked source (libraries too; autodata and MSL headers left out). "With a
 reason" means a comment on the line or just above it (for declarations: on
 their own line or above their block); every mark is its own reason.
@@ -91,8 +91,8 @@ their own line or above their block); every mark is its own reason.
 | unk / field_ members | 14 | 0 | 1 | 0 | 0 | 10 | 3 | KartTuningEntry.h 4, autodata.h 3, amsys.h 2 |
 | decompiler-made names (param_1, var_r31, ...) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 | reads and writes by byte offset | 54 | 0 | 0 | 0 | 0 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9 |
-| hand-written function prototypes in a source file | 272 | 9 | 37 | 11 | 21 | 0 | 203 | runtime.c 72, acLib.cpp 12, __start.c 12 |
-| hand-written extern data declarations in a source file | 47 | 13 | 21 | 4 | 6 | 0 | 16 | clGameTimeAttack.cpp 10, clEzNamCam2.cpp 4 |
+| hand-written function prototypes in a source file | 258 | 0 | 34 | 10 | 11 | 0 | 203 | runtime.c 72, __start.c 12, OS.c 11 |
+| hand-written extern data declarations in a source file | 34 | 0 | 11 | 4 | 3 | 0 | 16 | OS.c 3, OSThread.c 2 |
 | type defined again in another file | 33 | 0 | 2 | 0 | 0 | 0 | 31 | OSModule.h 7, OSThread.h 5, dvd.h 5 |
 | code-generation and inlining pragmas | 17 | 0 | 0 | 1 | 0 | 1 | 15 | THPDec.c 3, DebuggerDriver.c 2, acsocket.c 2 |
 | order tables (text / data / extab entries) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
@@ -118,14 +118,15 @@ their own line or above their block); every mark is its own reason.
 
 ### What is open, item by item
 
-1. **Declarations without a reason** (9 prototypes, 13 data externs). By
-   file: src/game/clGameTimeAttack.cpp (2 prototypes, 10 externs: the three
-   merged time attack units' own lines), src/game/clEzNamCam2.cpp (3 and
-   3), src/game/acLib.cpp (2), src/game/clCSSceneGetRace.cpp (1),
-   src/game/clDNFlash.cpp (1). Either the owner header takes the name in
-   the definition's form (`tools/owner_header.py use`, `tools/data_header.py
-   use`, each includer built against main.dol) or the line gets a comment
-   that says what the header form changes.
+1. **Hand-written declarations** (258 prototypes, 34 data externs, each
+   with a reason since 12-29 10:15Z: lane 1 moved acLib's, BootDispatcher's,
+   clEzNamCam2's, clFlowNamcam's and clGameTimeAttack's into the owners'
+   headers, among them the new game/clGameSingle.h and
+   game/DrawNamCamImage.h). What stays is a caller view whose code changes
+   with the definition's type (AmSys_IsReady is tested signed in acLib.cpp),
+   or a declaration no header has yet. A line goes when the owner header
+   takes the name in the definition's form (`tools/owner_header.py use`,
+   `tools/data_header.py use`, each includer built against main.dol).
 2. **Fakematch marks, 12** (Pages' count): src/game/clRsCard.cpp (2),
    src/game/clDNStartDino.cpp, src/game/clEzNamCam2.cpp,
    src/game/clCSSceneNextRace.cpp, src/game/dnBress.cpp,
