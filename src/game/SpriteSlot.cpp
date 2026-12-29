@@ -233,10 +233,10 @@ void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     SetAnim(anim, frame);
 }
 
-/* SpriteSlot::BuildJoint12EulerTransform (0x800D68D4): build the world matrix
- * of an attachment from driver hand joint (KARTJOINT_HAND): rotate by an Euler triple (Y, Z, X),
- * translate by an offset scaled by 1/KartDriver::GetItemSizeFactor, compose with the
- * joint matrix, then apply a uniform scale. */
+/* Build the world matrix of an attachment from driver hand joint
+ * (KARTJOINT_HAND): rotate by an Euler triple (Y, Z, X), translate by an
+ * offset scaled by 1/KartDriver::GetItemSizeFactor, compose with the joint
+ * matrix, then apply a uniform scale. */
 void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec euler, float scale)
 {
     float joint[4][4];
@@ -322,9 +322,8 @@ void JointByName_GetMatrix(Mtx dst, SpriteSlot *holder, const char *name) {
     }
 }
 
-/* SpriteSlot::SetAnim (0x800D657C): select an animation of
- * a sprite slot, clamp the requested frame to the animation's end, and push
- * the resulting frame to the model. */
+/* Select an animation of a sprite slot, clamp the requested frame to the
+ * animation's end, and push the resulting frame to the model. */
 void SpriteSlot::SetAnim(signed char anim, float frame) {
     if (object == 0) {
         return;

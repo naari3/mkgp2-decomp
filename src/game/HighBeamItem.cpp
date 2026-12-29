@@ -49,14 +49,14 @@ enum HighBeamSubStep {
     HIGHBEAM_FADE = 3
 };
 
-/* Item_Tick_HighBeam (0x800FC854): the high beam (ITEM_HIGH_BEAM,
- * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
- * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
- * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
- * spawns the beam (Item_HighBeam_InitOrDestroyBeam), phase 2 ends it when
- * the timer runs out or the kart loses the item flag, and phase 3 fades it
- * out. While thrown it rides in front of the
- * kart, lerped from the hand matrix. State 3 frees the item. */
+/* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat) in the kart's hand.
+ * State 1 keeps it on the hand joint until it is used (flag 1) or discarded
+ * (flag 2). Once used, phase 0 starts the timer (900 or 600 frames by team)
+ * and phase 1 grows it in and spawns the beam
+ * (Item_HighBeam_InitOrDestroyBeam), phase 2 ends it when the timer runs out
+ * or the kart loses the item flag, and phase 3 fades it out. While thrown it
+ * rides in front of the kart, lerped from the hand matrix. State 3 frees the
+ * item. */
 void Item_Tick_HighBeam(ItemObject *self) {
     Mtx44 m;
     Mtx44 root;

@@ -10,8 +10,7 @@
 #include "game/DemoKartScene.h"
 #include "game/clGame.h"
 
-/* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
- * camera scene and starts its camera animation. */
+/* Creates the challenge goal camera scene and starts its camera animation. */
 ChallengeGoalCamera::ChallengeGoalCamera() {
     this->scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
     clACamera *s = this->scene;
@@ -21,16 +20,15 @@ ChallengeGoalCamera::ChallengeGoalCamera() {
     this->t = 0.0f;
 }
 
-/* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
- * camera's clACamera. */
+/* Deletes the goal camera's clACamera. */
 ChallengeGoalCamera::~ChallengeGoalCamera() {
     if (scene != 0) {
         delete scene;
     }
 }
 
-/* ChallengeGoalCamera::Update (0x80124AE8): advances the challenge goal
- * camera animation and loads its projection into GX. */
+/* Advances the challenge goal camera animation and loads its projection into
+ * GX. */
 void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     Vec scissor;
     Vec proj;

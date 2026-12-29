@@ -63,10 +63,10 @@ int g_itemPoolCursor;
 
 /* ---- reset, update and render ---- */
 
-/* ItemObjectManager::TickActiveItems (0x800D85B8): per-frame update of the
- * 256 item objects: run each live item's tick callbacks and sprite anim,
- * refresh its world position (optionally from a named joint) and collision
- * radius, then test every live pair once for item/item or item/kart hits. */
+/* Per-frame update of the 256 item objects: run each live item's tick
+ * callbacks and sprite anim, refresh its world position (optionally from a
+ * named joint) and collision radius, then test every live pair once for
+ * item/item or item/kart hits. */
 void ItemObjectManager::TickActiveItems() {
     ItemObject *a;
 

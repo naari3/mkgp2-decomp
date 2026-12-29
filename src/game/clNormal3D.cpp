@@ -469,11 +469,11 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
     return 1;
 }
 
-/* clNormal3D::Exec (0x80032AAC): per-frame update of a clNormal3D model.
- * Advances and loops the animation frame, then requests and runs the
- * joint/material/shape animation under the profiler timers. When the
- * rotations were converted to quaternions (see clNormal3D::DriveAnimAndSkin),
- * the saved rotations are restored first and converted again afterwards. */
+/* Per-frame update of a clNormal3D model. Advances and loops the animation
+ * frame, then requests and runs the joint/material/shape animation under the
+ * profiler timers. When the rotations were converted to quaternions (see
+ * clNormal3D::DriveAnimAndSkin), the saved rotations are restored first and
+ * converted again afterwards. */
 int clNormal3D::Exec()
 {
     if (!root) return 0;
@@ -527,10 +527,10 @@ int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
     return count;
 }
 
-/* clNormal3D::BlendQuatLerp (0x800326D0): blend two JObj transforms into a
- * third one.  Position and scale are linearly interpolated; the rotation is
- * lerped along the shorter arc (src's quaternion is compared against dst's
- * and dst's is negated when the sum is shorter than the difference). */
+/* Blend two JObj transforms into a third one.  Position and scale are
+ * linearly interpolated; the rotation is lerped along the shorter arc (src's
+ * quaternion is compared against dst's and dst's is negated when the sum is
+ * shorter than the difference). */
 void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,
                               HSD_JObj *blend, float weight)
 {

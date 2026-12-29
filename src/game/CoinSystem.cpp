@@ -148,12 +148,12 @@ extern "C" void CoinSystem_Shutdown()
     g_coinRowCount = 0;
 }
 
-/* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
- * `owner`. Coins in state 4 that belong to the owner are counted; every coin
- * of the owner then loses that many from its counter, and coins whose counter
- * drops below zero are released (state 5) with staggered timers following the
- * already released ones. Stores the number of coins the owner still holds in
- * owner+0x2CC and returns the number removed. */
+/* Take up to `n` coins away from `owner`. Coins in state 4 that belong to the
+ * owner are counted; every coin of the owner then loses that many from its
+ * counter, and coins whose counter drops below zero are released (state 5)
+ * with staggered timers following the already released ones. Stores the
+ * number of coins the owner still holds in owner+0x2CC and returns the number
+ * removed. */
 int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     int removed;
     int held;

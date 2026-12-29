@@ -261,10 +261,9 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     }
 }
 
-/* Item_WaraiBukuro_SettleOnGround (0x80104ED4): bounce-off/settle motion of a dropped item.
- * Bound to a kart it keeps its offset and falls; free it settles on the
- * ground. It fades out after 10 frames (at once after ITEM_REACT_TIMEOUT) and spins
- * by kind. */
+/* Bounce-off/settle motion of a dropped item. Bound to a kart it keeps its
+ * offset and falls; free it settles on the ground. It fades out after 10
+ * frames (at once after ITEM_REACT_TIMEOUT) and spins by kind. */
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

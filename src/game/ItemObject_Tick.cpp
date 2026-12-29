@@ -154,12 +154,12 @@ void Item_Tick_AwaitInitThenFree(ItemObject *self) {
     }
 }
 
-/* Item_Tick_Hammer (0x800E33C4): the hammers and other
- * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
- * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
- * kart's hand joint (KARTJOINT_HAND), grows in with a sine pulse after being fired, hits the
- * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
- * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
+/* The hammers and other swung items held on the kart
+ * (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH, ITEM_SPANNER, ITEM_DODEKA_ENPITU). The
+ * item is attached to the kart's hand joint (KARTJOINT_HAND), grows in with a
+ * sine pulse after being fired, hits the kart that touches it and fades out
+ * on the hold flag 0x18C. ITEM_DENGEKI_STICK also drives a trail effect with
+ * a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 void Item_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
@@ -335,11 +335,11 @@ void Item_Tick_Hammer(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Tick_Food (0x800E2CF0): the food items
- * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
- * kart's hand joint (KARTJOINT_HAND) with a per-kind offset/rotation, scaled by the driver's
- * boost bonus, and drives a child effect until the release flag is set
- * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
+/* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either
+ * by the character's hand or by the kart's hand joint (KARTJOINT_HAND) with a
+ * per-kind offset/rotation, scaled by the driver's boost bonus, and drives a
+ * child effect until the release flag is set (ITEM_NIKU and
+ * ITEM_PRINCESS_DRINK play an SE when dropped). */
 void Item_Tick_Food(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
@@ -521,10 +521,10 @@ void Item_Tick_Food(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Tick_Mushroom (0x800E246C): the mushrooms
- * (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the character until the release flag is set.
- * ITEM_KYODAIKA_KINOKO pulses its scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a
- * second sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
+/* The mushrooms (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the
+ * character until the release flag is set. ITEM_KYODAIKA_KINOKO pulses its
+ * scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a second
+ * sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
 void Item_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
@@ -719,10 +719,10 @@ void Item_Tick_Mushroom(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Tick_KartGear (0x800E1E70): the kart bodies and
- * gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item stays in the character's hand with a per-kind
- * offset/rotation (ITEM_REIKONKA spins) until the release flag is set, and a
- * child effect follows it each frame. */
+/* The kart bodies and gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item
+ * stays in the character's hand with a per-kind offset/rotation
+ * (ITEM_REIKONKA spins) until the release flag is set, and a child effect
+ * follows it each frame. */
 void Item_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
@@ -1071,8 +1071,7 @@ void Item_Tick_Powerup(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* ItemObject_Tick_Star (0x800E10E8): the star (ITEM_STAR) once
- * released. Falls with decaying speed, follows the
+/* The star (ITEM_STAR) once released. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     float m[4][4];
@@ -1160,10 +1159,9 @@ enum FairyStep {
     FAIRY_FADE_OUT = 3
 };
 
-/* ItemObject_Tick_Fairy (0x800E0DE4): the fairy (ITEM_FAIRY) once released
- * circles the kart for two turns, spiralling outward and then back in, with
- * a bob that dips on both turns and rises as it fades out. It leaves an
- * orbit spark every other frame. */
+/* The fairy (ITEM_FAIRY) once released circles the kart for two turns,
+ * spiralling outward and then back in, with a bob that dips on both turns and
+ * rises as it fades out. It leaves an orbit spark every other frame. */
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
@@ -1240,10 +1238,10 @@ enum MonsterShieldStep {
     MSHIELD_GHOSTS_OUT = 2 /* the three ghosts are spawned */
 };
 
-/* ItemObject_Tick_MonsterShield (0x800E0B10): the monster shield
- * (ITEM_MONSTER_SHIELD) once released swings its offset around the kart; after half a turn it spawns
- * the three ghosts, and it retires itself after a full turn. The
- * offset radius and height blend toward kart-scaled targets as it turns. */
+/* The monster shield (ITEM_MONSTER_SHIELD) once released swings its offset
+ * around the kart; after half a turn it spawns the three ghosts, and it
+ * retires itself after a full turn. The offset radius and height blend toward
+ * kart-scaled targets as it turns. */
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     float u;
     float t;
@@ -1311,12 +1309,11 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     Item_HideInFirstPerson(self, w->driver);
 }
 
-/* ItemObject_Tick_MonsterShieldGhost (0x800E076C): one of the three
- * ghosts of the monster shield (ITEM_MONSTER_SHIELD) orbiting a kart. The
- * variant picks the ghost: it shows only that ghost's joint (pink, orange
- * or light blue) and offsets the orbit start by 120 degrees per slot. It circles
- * the kart, faces it, and fades out once the driver's ITEMFX_INVINCIBLE drops or
- * its 600-frame life ends. */
+/* One of the three ghosts of the monster shield (ITEM_MONSTER_SHIELD)
+ * orbiting a kart. The variant picks the ghost: it shows only that ghost's
+ * joint (pink, orange or light blue) and offsets the orbit start by 120
+ * degrees per slot. It circles the kart, faces it, and fades out once the
+ * driver's ITEMFX_INVINCIBLE drops or its 600-frame life ends. */
 void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     HandheldItemWork *w = (HandheldItemWork *)self->work;
     float root[4][4];

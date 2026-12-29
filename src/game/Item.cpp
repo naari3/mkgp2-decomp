@@ -238,9 +238,9 @@ int KartDriver::IsRacer()
     return 0;
 }
 
-/* ItemObject::CheckCollision (0x800DD1EC): resolve the item's hit-registry slot to
- * the kart it touched and classify the contact from the kart's status flags.
- * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
+/* Resolve the item's hit-registry slot to the kart it touched and classify
+ * the contact from the kart's status flags. Returns an ItemCollisionResult
+ * (never ITEMCOLL_HELD). */
 int ItemObject::CheckCollision()
 {
     if (this == 0) {
@@ -385,9 +385,9 @@ unsigned char KartDriver::InFirstPersonView()
     return 0;
 }
 
-/* ItemObject::DispatchHit (0x800DCA70): deliver an item hit to the kart it touched
- * (explicit kart, or the one in the item's hit-registry slot), show the hit
- * message, work out the impact point and spawn the hit effect there. */
+/* Deliver an item hit to the kart it touched (explicit kart, or the one in
+ * the item's hit-registry slot), show the hit message, work out the impact
+ * point and spawn the hit effect there. */
 void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 {
     ItemObject copy;

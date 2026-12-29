@@ -243,10 +243,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     }
 }
 
-/* Item_SealMissile_BounceSettle (0x801022E0): bounce-off/settle motion of a dropped item.
- * Bound to a kart it keeps its offset and falls; free it settles on the
- * ground. It fades out after 10 frames (at once after ITEM_REACT_TIMEOUT) and spins
- * by kind. */
+/* Bounce-off/settle motion of a dropped item. Bound to a kart it keeps its
+ * offset and falls; free it settles on the ground. It fades out after 10
+ * frames (at once after ITEM_REACT_TIMEOUT) and spins by kind. */
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

@@ -42,10 +42,9 @@ RaceContextSlot::~RaceContextSlot() {}
 
 /* ---- the slot array ---- */
 
-/* RaceContextSlot::TryAcquireTarget (0x800A4F64): homing lock-on test. The target
- * must be free, within maxDist and inside +-halfAngle degrees of the item's
- * heading. Karts (RACESLOT_KART_*) that designate this seeker take priority.
- * Other candidates compete on distance. */
+/* Homing lock-on test. The target must be free, within maxDist and inside
+ * +-halfAngle degrees of the item's heading. Karts (RACESLOT_KART_*) that
+ * designate this seeker take priority. Other candidates compete on distance. */
 int RaceContextSlot::TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target) {
     Vec d;
     Vec local;

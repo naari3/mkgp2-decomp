@@ -348,11 +348,11 @@ void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     self->Free();
 }
 
-/* Item_RisingTextSprite_Update (0x800B4804): screen-space text sprite (model
- * 0x91, it_w_04_effect.dat) that rises from the screen centre while growing, then is freed once it
- * leaves the top of the 640x480 view. Speed and growth come from the
- * tunable globals in .sdata. Screen coords are unprojected through the
- * course scene's cached projection matrix. */
+/* Screen-space text sprite (model 0x91, it_w_04_effect.dat) that rises from
+ * the screen centre while growing, then is freed once it leaves the top of
+ * the 640x480 view. Speed and growth come from the tunable globals in .sdata.
+ * Screen coords are unprojected through the course scene's cached projection
+ * matrix. */
 void Item_RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
@@ -693,11 +693,10 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
     }
 }
 
-/* Effect_OjamaFrameBoard_Update (0x800B3AA8): the board that ITEM_OJAMA_FRAME
- * carries (Item_Tick_OjamaFrame spawns it and sets work.driver to the
- * thrower). On its first tick it picks and preloads the thrower's two
- * sprites (NameSprites_Select) and installs the draw callback; once
- * finished it releases them and frees itself. */
+/* The board that ITEM_OJAMA_FRAME carries (Item_Tick_OjamaFrame spawns it and
+ * sets work.driver to the thrower). On its first tick it picks and preloads
+ * the thrower's two sprites (NameSprites_Select) and installs the draw
+ * callback; once finished it releases them and frees itself. */
 void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
@@ -745,7 +744,7 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* Effect_OjamaFrameBoard_Draw (0x800B3250): draws the ojama frame's board. It sets
+/* Draws the ojama frame's board. It sets
  * up a one-texture, vertex-colour GX pass, then draws the back panel
  * (work.handle[1], the line sprite) and the front picture (work.handle[0],
  * the name sprite) as quads through the effect's transposed world matrix.
@@ -864,11 +863,11 @@ void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDrive
     c->victim = victim;
 }
 
-/* Item_OjamaScreen_Update (0x800B2AF8): what ITEM_OJAMA_FRAME puts on the screen
- * of the kart it hits (Item_OjamaFrame spawns it; model 0x8D,
- * it_w_01_ojama.dat). Three carrots wander around the screen, bouncing off
- * its edges, while the horn SE loops; once the timer runs out they leave the
- * screen and the effect frees itself. Picks the character voice lines on its first frame. */
+/* What ITEM_OJAMA_FRAME puts on the screen of the kart it hits
+ * (Item_OjamaFrame spawns it; model 0x8D, it_w_01_ojama.dat). Three carrots
+ * wander around the screen, bouncing off its edges, while the horn SE loops;
+ * once the timer runs out they leave the screen and the effect frees itself.
+ * Picks the character voice lines on its first frame. */
 void Item_OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
 
@@ -1029,11 +1028,11 @@ void Item_OjamaScreen_AddDraw(ItemObject *self) {
         (void (*)(void *))Item_OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
-/* Item_OjamaScreen_Render (0x800B23CC): draws Item_OjamaScreen_Update's three
- * carrots. The models are placed at their screen points projected through
- * the course camera and rendered, then the thrower's two sprites (names[])
- * are drawn as quads through each carrot's matrix. Its tables are initialized locals, whose
- * templates the compiler reads from the first static object of .rodata. */
+/* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
+ * their screen points projected through the course camera and rendered, then
+ * the thrower's two sprites (names[]) are drawn as quads through each
+ * carrot's matrix. Its tables are initialized locals, whose templates the
+ * compiler reads from the first static object of .rodata. */
 void Item_OjamaScreen_Render(ItemObject *self) {
     int i;
     int k;
@@ -1103,12 +1102,12 @@ void Item_OjamaScreen_Render(ItemObject *self) {
     }
 }
 
-/* Item_UsaMimiEars_Update (0x800B2164): the rabbit ears a kart hit by the usa
- * mimi wears on its driver's head (it_w_02_rabbit_jump.dat with the carrot
- * hidden), for 600 frames. They go early once the kart loses ITEMFX_USA_MIMI,
- * or when an item strikes it (ITEMFX_ITEM_STRUCK, from the third frame on),
- * which also clears ITEMFX_USA_MIMI. While visible they follow joint 15 of
- * the kart, scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
+/* The rabbit ears a kart hit by the usa mimi wears on its driver's head
+ * (it_w_02_rabbit_jump.dat with the carrot hidden), for 600 frames. They go
+ * early once the kart loses ITEMFX_USA_MIMI, or when an item strikes it
+ * (ITEMFX_ITEM_STRUCK, from the third frame on), which also clears
+ * ITEMFX_USA_MIMI. While visible they follow joint 15 of the kart, scaled by
+ * 2 and offset per character (g_usaMimiEarsOffsets). */
 void Item_UsaMimiEars_Update(ItemObject *self) {
     float joint[4][4];
     float m[4][4];
@@ -1158,9 +1157,9 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     ItemObject_TickTimers(self->common.timers);
 }
 
-/* Effect_PompSplat_Spawn (0x800B1FBC): one-shot DrawEffect callback that
- * spawns a pump squash (Effect_PompSquash_Update) at the parent's translation plus
- * 6 ink tips (Effect_InkTip_Update) fanned around Z by the angle table, then frees
+/* One-shot DrawEffect callback that spawns a pump squash
+ * (Effect_PompSquash_Update) at the parent's translation plus 6 ink tips
+ * (Effect_InkTip_Update) fanned around Z by the angle table, then frees
  * itself. */
 void Effect_PompSplat_Spawn(DrawEffect *self) {
     float m[4][4];
@@ -1190,9 +1189,9 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
     self->Free();
 }
 
-/* Effect_InkTip_Update (0x800B1DB0): one ink drop of the kart burst (resource
- * 0x81 [eff_tip_ink.dat]). It spins, drifts by its velocity, starts falling after a random
- * delay and follows the kart's movement for 20 frames. */
+/* One ink drop of the kart burst (resource 0x81 [eff_tip_ink.dat]). It spins,
+ * drifts by its velocity, starts falling after a random delay and follows the
+ * kart's movement for 20 frames. */
 void Effect_InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1390,11 +1389,10 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* Item_BananaTrainScatter_Update (0x800B1444): a car of the banana train
- * (model 0x96, it_k_03_triple_banana_model.dat) thrown off when the train
- * hits a kart (Item_Tick_BananaTrain), launched in a random direction from
- * the kart. It follows the kart's movement,
- * spins, sinks slowly and fades out after 10 frames. */
+/* A car of the banana train (model 0x96, it_k_03_triple_banana_model.dat)
+ * thrown off when the train hits a kart (Item_Tick_BananaTrain), launched in
+ * a random direction from the kart. It follows the kart's movement, spins,
+ * sinks slowly and fades out after 10 frames. */
 void Item_BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
@@ -1433,10 +1431,9 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-/* Item_BananaTrainOrbit_Update (0x800B1300): a car of the banana train that
- * stays with the kart the train hit (Item_Tick_BananaTrain): it circles that
- * kart around the offset it had when it was hit, and is freed when the
- * orbit ends. */
+/* A car of the banana train that stays with the kart the train hit
+ * (Item_Tick_BananaTrain): it circles that kart around the offset it had when
+ * it was hit, and is freed when the orbit ends. */
 void Item_BananaTrainOrbit_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 
@@ -1476,11 +1473,10 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* Item_CharaPop_Part_Update (0x800B1014): one of the twelve parts of the
- * character "pop" model (sprite 0x9A, joints g_charaPopJointNames) flying
- * off: the other joints are
- * hidden, the part keeps its offset from the model origin and is flung
- * outward with a spin for 55 frames. */
+/* One of the twelve parts of the character "pop" model (sprite 0x9A, joints
+ * g_charaPopJointNames) flying off: the other joints are hidden, the part
+ * keeps its offset from the model origin and is flung outward with a spin for
+ * 55 frames. */
 void Item_CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {

@@ -129,9 +129,9 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
     }
 }
 
-/* Effect_KlaxonNote_Update (0x800C968C): a music note (one
- * of resources 0x37..0x39 [klaxon_note1..3.dat]) thrown in the kart's local frame toward joint
- * 0xF, with +-15 degree jitter. It grows and fades over 20 frames. */
+/* A music note (one of resources 0x37..0x39 [klaxon_note1..3.dat]) thrown in
+ * the kart's local frame toward joint 0xF, with +-15 degree jitter. It grows
+ * and fades over 20 frames. */
 
 void Effect_KlaxonNote_Update(DrawEffect *self) {
     float inv[4][4];
@@ -322,9 +322,8 @@ void Effect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     }
 }
 
-/* Effect_KoopaFire_Update (0x800C8F3C): a flame (resource
- * 0x4A [_koopa_fire2.dat]) that follows the kart at a fixed offset, spins, grows and fades out
- * once its 20-frame timer runs down. */
+/* A flame (resource 0x4A [_koopa_fire2.dat]) that follows the kart at a fixed
+ * offset, spins, grows and fades out once its 20-frame timer runs down. */
 
 void Effect_KoopaFire_Update(DrawEffect *self) {
     Vec kartPos;
@@ -471,12 +470,11 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
     }
 }
 
-/* Effect_ItemSmoke4Phase_Update (0x800C8490): item smoke puff
- * (FXMODEL_SMOKE_NORMAL_W) with a colour per item type (self->variant = 0x65..0x67).
- * Phase 1 pulses outward, 2 scatters and fades, 3 is pulled into the
- * kart's teresa joint (KARTJOINT_TERESA) and 4 homes onto the tracked item at self->target. self->finished
- * picks the next phase. With self->flags[1] set, it also fades by distance from
- * the camera. */
+/* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
+ * (self->variant = 0x65..0x67). Phase 1 pulses outward, 2 scatters and fades,
+ * 3 is pulled into the kart's teresa joint (KARTJOINT_TERESA) and 4 homes
+ * onto the tracked item at self->target. self->finished picks the next phase.
+ * With self->flags[1] set, it also fades by distance from the camera. */
 
 void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     switch (self->state) {
@@ -655,10 +653,9 @@ void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
     self->Free();
 }
 
-/* Effect_RallyXSmoke_Update (0x800C80C0): smoke puff (resource
- * 0x70) on one of four joints (self->variant). It drifts along that joint's
- * direction in camera space, rides along with the kart's motion, and
- * shrinks away once its 10-frame hold runs out. */
+/* Smoke puff (resource 0x70) on one of four joints (self->variant). It drifts
+ * along that joint's direction in camera space, rides along with the kart's
+ * motion, and shrinks away once its 10-frame hold runs out. */
 
 void Effect_RallyXSmoke_Update(DrawEffect *self) {
     float inv[4][4];

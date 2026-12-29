@@ -212,11 +212,11 @@ enum HarisenbonBoundStep {
     HARISENBON_BOUND_FALL_OFF = 2 /* hops up and fades out after 10 frames */
 };
 
-/* ItemObject_Harisenbon_Tick_HeldAndHoming (0x800E55E4): harisenbon
- * held in the character's hand, then thrown. Thrown it homes in and lunges;
- * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
- * smoke ring). Hits steal or knock the target per the ItemCollision result,
- * walls bounce it, and a planted one ends when its hit entry expires. */
+/* Harisenbon held in the character's hand, then thrown. Thrown it homes in
+ * and lunges; sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3
+ * planted with a smoke ring). Hits steal or knock the target per the
+ * ItemCollision result, walls bounce it, and a planted one ends when its hit
+ * entry expires. */
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub) {
     Vec normal;
     int landed;

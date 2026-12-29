@@ -42,11 +42,11 @@ inline void EnrakuWork::KillSmoke() {
     eff = 0;
 }
 
-/* Item_Tick_Enraku (0x800F0EE0): per-frame tick of the
- * Enraku item. State 1 is held/flying, state 2 dispatches on how it left
- * the flying state: most endings spawn its hit form (ITEM_ENRAKU_HIT) and fade
- * out, others tether it back to the kart or orbit the hit kart. Its smoke
- * cloud effect follows the item's "enraku_smoke" joint. */
+/* Per-frame tick of the Enraku item. State 1 is held/flying, state 2
+ * dispatches on how it left the flying state: most endings spawn its hit form
+ * (ITEM_ENRAKU_HIT) and fade out, others tether it back to the kart or orbit
+ * the hit kart. Its smoke cloud effect follows the item's "enraku_smoke"
+ * joint. */
 void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;

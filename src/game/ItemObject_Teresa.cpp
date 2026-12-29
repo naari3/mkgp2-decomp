@@ -41,11 +41,10 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub);
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub);
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub);
 
-/* Item_Tick_Teresa (0x800E4760): Teresa (Boo) item. State 1
- * runs the hold/throw/homing logic (ItemObject_Teresa_Tick_HeldAndHoming);
- * state 2 plays the ending picked by the end code in mode: track the
- * robbed kart, burst into pieces, tether back to the owner, orbit the kart
- * or fade away. */
+/* Teresa (Boo) item. State 1 runs the hold/throw/homing logic
+ * (ItemObject_Teresa_Tick_HeldAndHoming); state 2 plays the ending picked by
+ * the end code in mode: track the robbed kart, burst into pieces, tether back
+ * to the owner, orbit the kart or fade away. */
 void Item_Tick_Teresa(ItemObject *self) {
     TeresaWork *sub = (TeresaWork *)self->work;
 

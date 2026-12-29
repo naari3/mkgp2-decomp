@@ -125,10 +125,10 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
 };
 
-/* BiribiriObstacles::Update (0x80134A8C): the obstacles' own update, an
- * inline function like their Draw, hit test and destroy helpers. It is too large to be expanded, so its one copy is emitted behind
- * its first user, clCGamePC::Update, while its two local initialisers are
- * written here, where it is parsed: ahead of the class names in .rodata. */
+/* The obstacles' own update, an inline function like their Draw, hit test and
+ * destroy helpers. It is too large to be expanded, so its one copy is emitted
+ * behind its first user, clCGamePC::Update, while its two local initialisers
+ * are written here, where it is parsed: ahead of the class names in .rodata. */
 
 inline void BiribiriObstacles::Update() {
     Vec nearest = { 0.0f, 0.0f, 0.0f };

@@ -392,9 +392,8 @@ clGameTimeAttack::clGameTimeAttack() {
     DebugPrintf("---RACE ----------------------------------------\n");
 }
 
-/* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): the time-attack
- * counterpart of ~clGameSingle (ghost kart, ghost buffer and TA HUD instead
- * of the AI and item HUD). */
+/* The time-attack counterpart of ~clGameSingle (ghost kart, ghost buffer and
+ * TA HUD instead of the AI and item HUD). */
 clGameTimeAttack::~clGameTimeAttack()
 {
 

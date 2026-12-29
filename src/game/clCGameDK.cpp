@@ -248,11 +248,10 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
     }
 }
 
-/* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko challenge
- * mode, the same minigame-ctor shape as clCGameDN::clCGameDN. The TU owns
- * .rodata 0x803561E8..0x80356708, so the icon table and the model file names
- * are addressed off one pool base (r30). Mangled names are mapped in
- * tools/extab_user_renames.json. */
+/* Constructor of the Noko Noko challenge mode, the same minigame-ctor shape
+ * as clCGameDN::clCGameDN. The TU owns .rodata 0x803561E8..0x80356708, so the
+ * icon table and the model file names are addressed off one pool base (r30).
+ * Mangled names are mapped in tools/extab_user_renames.json. */
 clCGameDK::clCGameDK() {
     float x, z;
 
@@ -335,10 +334,10 @@ clCGameDK::~clCGameDK() {
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
-/* clCGameDK::Update (0x801289B8): per-frame update of the Noko Noko
- * challenge. Same frame shape as clCGameYI::Update; adds the DK-coin shots
- * fired at hit shells (CGameCoin.hpp inline), the defeated counter icons and
- * the nearest-shell arrow. */
+/* Per-frame update of the Noko Noko challenge. Same frame shape as
+ * clCGameYI::Update; adds the DK-coin shots fired at hit shells
+ * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
+ * arrow. */
 int clCGameDK::Update() {
     float accel;
     float(*mtx)[4];

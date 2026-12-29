@@ -102,10 +102,9 @@ void Effect_WaterRing_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_YellowAura_Update (0x800CA5EC): owns two yellow aura planes
- * (eff_tip_aura_yellow.dat)
- * (spawned on the first tick) and keeps each one pushed a fixed distance
- * from the parent along the camera->parent direction. */
+/* Owns two yellow aura planes (eff_tip_aura_yellow.dat) (spawned on the first
+ * tick) and keeps each one pushed a fixed distance from the parent along the
+ * camera->parent direction. */
 
 void Effect_YellowAura_Update(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
@@ -166,9 +165,8 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_Fog_Update (0x800CA2C4): a fog plane
- * (FXMODEL_KIRI) with a random roll. It fades in over 15 frames, then
- * keeps growing and fades out once its timer runs down. */
+/* A fog plane (FXMODEL_KIRI) with a random roll. It fades in over 15 frames,
+ * then keeps growing and fades out once its timer runs down. */
 
 void Effect_Fog_Update(DrawEffect *self) {
     switch (self->state) {
@@ -234,9 +232,9 @@ void Effect_IsekiFire_Init(DrawEffect *self) {
     }
 }
 
-/* Effect_Feather_Update (0x800CA000): tumbling feather
- * (FXMODEL_FEATHER_YELLOW or FXMODEL_PEACH_FEATHER) with random spin rates. It bobs by |f(yaw)|,
- * lives 120 frames and then fades out. */
+/* Tumbling feather (FXMODEL_FEATHER_YELLOW or FXMODEL_PEACH_FEATHER) with
+ * random spin rates. It bobs by |f(yaw)|, lives 120 frames and then fades
+ * out. */
 
 void Effect_Feather_Update(DrawEffect *self) {
     switch (self->state) {
@@ -307,10 +305,9 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_Smoke_Update (0x800C9BE8): sparkle spray puff
- * (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts backward. Variant 0 is a
- * small long-lived puff; other variants are large, grow slowly and fade
- * in to half opacity. */
+/* Sparkle spray puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts
+ * backward. Variant 0 is a small long-lived puff; other variants are large,
+ * grow slowly and fade in to half opacity. */
 
 void Effect_Smoke_Update(DrawEffect *self) {
     switch (self->state) {
