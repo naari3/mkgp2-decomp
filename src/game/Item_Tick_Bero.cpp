@@ -16,9 +16,10 @@
 #include "game/ItemTicks.h"
 
 /* Yoshi's tongue (ITEM_BERO, yoshi_bero.dat). It waits on the kart; each use
- * (u00.directHit) plays the tongue animation from the kart's joint 15, and a
- * kart it catches meanwhile loses its item (KartDriver::CancelItem) as a hit,
- * which sets the user's usesLeft. The launch flag frees it. */
+ * (u00.directHit) plays the tongue animation from the head joint
+ * (KARTJOINT_HEAD); a kart it catches meanwhile loses its item
+ * (KartDriver::CancelItem) as a hit, which sets the user's itemResult. The
+ * launch flag frees it. */
 void Item_Tick_Bero(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 

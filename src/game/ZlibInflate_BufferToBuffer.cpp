@@ -4,7 +4,7 @@
 #include "game/types/mem_fns.h"
 
 extern unsigned char g_zlibInBuf[0x6000];  /* input staging buffer */
-extern unsigned char g_zlibOutBuf[0x6000];  /* output staging buffer */
+extern unsigned char g_zlibOutBuf[0x6000]; /* output staging buffer */
 
 extern "C" void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
 {
