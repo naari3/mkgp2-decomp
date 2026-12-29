@@ -146,6 +146,8 @@ struct ItemObject {
     void StopAndReact(int reaction);
     void TimeOutChase(unsigned int &timer);
     void TimeOut(unsigned int &timer);
+    void ChaseKart(float cap50, float cap); /* game/ItemChaseInline.h */
+    void TurnWithLean();
     void SayHit(struct KartDriver *&driver, bool lying = false);
     void SayBlocked(struct KartDriver *&driver);
     template <class Work> void SayIfBlocked(Work *&work, int hit);
