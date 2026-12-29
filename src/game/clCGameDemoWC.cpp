@@ -35,9 +35,7 @@ clCGameDemoWC::clCGameDemoWC() {
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeMapWCFile);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_challengeDemoWCPlayerJoint);
     event = 0;

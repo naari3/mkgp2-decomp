@@ -46,9 +46,7 @@ clCGameDemoRB::clCGameDemoRB() {
     visual = 0;
     PSMTXIdentity(matrix);
     joint = 0;
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeMapRLFile);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 1);
     visual->ResetTireStrength(0.0f, 1.0f);
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);

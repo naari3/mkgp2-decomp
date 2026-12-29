@@ -31,9 +31,7 @@ clCGameDemoMR::clCGameDemoMR() {
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeMapMHFile);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_challengeDemoMHPlayerJoint);
     ProcessSystemTick(0);

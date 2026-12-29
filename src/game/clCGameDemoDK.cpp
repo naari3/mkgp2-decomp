@@ -38,9 +38,7 @@ clCGameDemoDK::clCGameDemoDK() {
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeDemoDKFile);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_challengeDemoDKPlayerJoint);
     driver->EquipItem(ITEM_10T_HAMMER);

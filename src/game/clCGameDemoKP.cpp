@@ -87,9 +87,7 @@ clCGameDemoKP::clCGameDemoKP() {
     }
     skyDomeYaw = 0.0f;
     skyCloudYaw = 0.0f;
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_demoKPDatName);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     anchor = normal->ResolveJointByName(g_demoKPPlayerJointName);
     if (g_characterId == CHARA_BOWSER) {
