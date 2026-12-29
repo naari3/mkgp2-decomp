@@ -1479,7 +1479,7 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
             if (selected > 4) {
                 selected -= 3;
             }
-            TestPage_DrawItems(this, g_gameTestItemsEng, selected + 2);
+            DrawLines(g_gameTestItemsEng, selected + 2);
         } else {
             DrawStandardItems(g_gameTestItems);
         }
@@ -1624,7 +1624,7 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         int joined = PcbSync_CountJoinedPcbs();
-        TestPage_DrawItems(this, g_gameSettingItems, cursor + 3);
+        DrawLines(g_gameSettingItems, cursor + 3);
         if (text != 0) {
             DrawText(text, 364, 48, 2, 1.0f, "GREEN");
             if (joined <= 1) {
@@ -1703,7 +1703,7 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         int joined = PcbSync_CountJoinedPcbs();
-        TestPage_DrawItems(this, g_gameSettingItemsEngA, cursor + 3);
+        DrawLines(g_gameSettingItemsEngA, cursor + 3);
         if (text != 0) {
             DrawText(text, 364, 48, 2, 1.0f, "GREEN");
             if (joined <= 1) {
@@ -1780,7 +1780,7 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         int joined = PcbSync_CountJoinedPcbs();
-        TestPage_DrawItems(this, g_gameSettingItemsEng, cursor + 3);
+        DrawLines(g_gameSettingItemsEng, cursor + 3);
         if (text != 0) {
             DrawText(text, 364, 48, 2, 1.0f, "GREEN");
             if (joined <= 1) {
@@ -1840,7 +1840,7 @@ int clTestMode::IoTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_ioTestItems, cursor + 1);
+        DrawLines(g_ioTestItems, cursor + 1);
         if (!CameraCheck_IsReady()) {
             DrawText(text, 42, 168, 3, 1.0f, "CAMERA CHECK (WAIT %02d)", g_bootCountdownFrames / 60);
         } else if (cursor != IOLINE_CAMERA) {
@@ -1905,7 +1905,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
             }
             return 1;
         }
-        TestPage_DrawItems(this, g_handleInitItems, -1);
+        DrawLines(g_handleInitItems, -1);
         if (text != 0) {
             int ds = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
             int da = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
@@ -2018,7 +2018,7 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
                 DrawText(text, 350, 288, 7, 1.0f, "OFF");
             }
         }
-        TestPage_DrawItems(this, g_switchTestMenuItems, -1);
+        DrawLines(g_switchTestMenuItems, -1);
     }
     return 1;
 }
@@ -2070,7 +2070,7 @@ int clTestMode::LampTestIndiv_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_lampTestIndivItems, cursor + 2);
+        DrawLines(g_lampTestIndivItems, cursor + 2);
         if (text != 0) {
             if (itemLamp == 1) {
                 DrawText(text, 350, 120, 4, 1.0f, "ON");
@@ -2182,7 +2182,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
             }
         } else {
             const char *modes[2] = {"MIRROR", "PHOTO"};
-            TestPage_DrawItems(this, g_cameraTestItems, -1);
+            DrawLines(g_cameraTestItems, -1);
             DrawText(text, 280, 264, 7, 1.0f, "%s", modes[sub]);
             unsigned char colX = 2;
             unsigned char colY = 2;
@@ -2300,7 +2300,7 @@ int clTestMode::MonitorTest_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         if (sub == -1) {
-            TestPage_DrawItems(this, g_monitorTestItems, cursor + 1);
+            DrawLines(g_monitorTestItems, cursor + 1);
         } else if (monitorTest != 0) {
             monitorTest->Draw();
         }
@@ -2402,7 +2402,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_speakerTestItems, cursor + 2);
+        DrawLines(g_speakerTestItems, cursor + 2);
         if (text != 0) {
             DrawText(text, 364, 48, 2, 1.0f, "GREEN");
             DrawText(text, 42, 96, 7, 1.0f, "VOLUME");
@@ -2558,7 +2558,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             if (blink <= BLINK_SHOWN)
                 DrawText(text, 154, 216, 7, 1.0f, "CARD INITIALIZE WAIT");
         } else {
-            TestPage_DrawItems(this, g_cardRwTopItems, cursor + 1);
+            DrawLines(g_cardRwTopItems, cursor + 1);
         }
     }
     return 1;
@@ -2655,7 +2655,7 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_cleaningTestItems, sub + 3);
+        DrawLines(g_cleaningTestItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
@@ -2720,7 +2720,7 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_readWriteTestItems, sub + 3);
+        DrawLines(g_readWriteTestItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
@@ -2783,7 +2783,7 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_dispenseTestItems, sub + 3);
+        DrawLines(g_dispenseTestItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
@@ -2839,7 +2839,7 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_printTestItems, sub + 3);
+        DrawLines(g_printTestItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
@@ -3181,7 +3181,7 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_dataRepairItems, sub + 4);
+        DrawLines(g_dataRepairItems, sub + 4);
         ShowCardRwStatus();
         if (text != 0) {
             BackupData *backup = GetBackup();
@@ -3272,7 +3272,7 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_reprintItems, sub + 3);
+        DrawLines(g_reprintItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
@@ -3385,7 +3385,7 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_cardRwInitItems, sub + 3);
+        DrawLines(g_cardRwInitItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             if (step == HWINIT_START || step == HWINIT_WAIT || step == HWINIT_FONT_START || step == HWINIT_FONT) {
@@ -3471,7 +3471,7 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_renewItems, sub + 3);
+        DrawLines(g_renewItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
@@ -3676,7 +3676,7 @@ int clTestMode::CardCostSetting_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_cardCostItems, cursor + 2);
+        DrawLines(g_cardCostItems, cursor + 2);
         if (text != 0) {
             DrawText(text, 364, 48, 2, 1.0f, "GREEN");
             if (data->freeCard.buy != 0) {
@@ -3745,7 +3745,7 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
-        TestPage_DrawItems(this, g_closeSettingItems, -1);
+        DrawLines(g_closeSettingItems, -1);
         if (text != 0) {
             for (int i = 0; i < 7; i++) {
                 if (i != cursor || sub != 0 || blink <= BLINK_SHOWN) {
@@ -3827,7 +3827,7 @@ int clTestMode::OperationTime_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_operationTimeItems, cursor + 8);
+        DrawLines(g_operationTimeItems, cursor + 8);
         if (text != 0) {
             unsigned int life = OperationClock_GetLifetimeSeconds();
             PlayStats *st = &data->stats;
@@ -3890,7 +3890,7 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
             cardShare = outShare = ta100Share = ta150Share = vs50Share = vs100Share = vs150Share = gp50Share = gp100Share = gp150Share = 0.0f;
         }
         if (region != REGION_ENG) {
-            TestPage_DrawItems(this, g_bookkeepingCardItems, cursor + 15);
+            DrawLines(g_bookkeepingCardItems, cursor + 15);
             DrawText(text, 420, 48, 7, 1.0f, "%08d", this->data->stats.cardPlays);
             DrawText(text, 420, 72, 7, 1.0f, "%05.1f%%", 100.0f * cardShare);
             DrawText(text, 420, 96, 7, 1.0f, "%08d", this->data->stats.cardOuts);
@@ -3898,7 +3898,7 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
             DrawText(text, 420, 144, 7, 1.0f, "%08d", this->data->stats.cardRewrites);
             row = 8;
         } else {
-            TestPage_DrawItems(this, g_bookkeepingCardItemsEng, cursor + 10);
+            DrawLines(g_bookkeepingCardItemsEng, cursor + 10);
             row = 3;
         }
         DrawText(text, 420, row * 24, 7, 1.0f, "%05.1f%%", 100.0f * gp50Share);
@@ -3946,11 +3946,11 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
             ratio = 0.0f;
         }
         if (region != REGION_ENG) {
-            TestPage_DrawItems(this, g_bookkeepingGpItems, cursor + 10);
+            DrawLines(g_bookkeepingGpItems, cursor + 10);
             DrawText(text, 420, 96, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
             row = 6;
         } else {
-            TestPage_DrawItems(this, g_bookkeepingGpItemsEng, cursor + 9);
+            DrawLines(g_bookkeepingGpItemsEng, cursor + 9);
             row = 5;
         }
         DrawText(text, 420, 72, 7, 1.0f, "%08d", total);
@@ -4026,14 +4026,14 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
         }
         if (region != REGION_ENG) {
             if (region == REGION_JPN)
-                TestPage_DrawItems(this, g_bookkeepingVersusItemsJpn, cursor + 13);
+                DrawLines(g_bookkeepingVersusItemsJpn, cursor + 13);
             else
-                TestPage_DrawItems(this, g_bookkeepingVersusItemsEngA, cursor + 13);
+                DrawLines(g_bookkeepingVersusItemsEngA, cursor + 13);
             DrawText(text, 420, 72, 7, 1.0f, "%08d", (int)total);
             DrawText(text, 420, 96, 7, 1.0f, "%05.1f%%", 100.0f * ratio0);
             row = 8;
         } else {
-            TestPage_DrawItems(this, g_bookkeepingVersusItemsEng, cursor + 12);
+            DrawLines(g_bookkeepingVersusItemsEng, cursor + 12);
             DrawText(text, 420, 72, 7, 1.0f, "%08d", total);
             row = 6;
         }
@@ -4111,13 +4111,13 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
         int row;
         if (region != REGION_ENG) {
             if (region == REGION_JPN)
-                TestPage_DrawItems(this, g_bookkeepingTaItemsJpn, cursor + 13);
+                DrawLines(g_bookkeepingTaItemsJpn, cursor + 13);
             else
-                TestPage_DrawItems(this, g_bookkeepingTaItemsEngA, cursor + 13);
+                DrawLines(g_bookkeepingTaItemsEngA, cursor + 13);
             DrawText(text, 420, 96, 7, 1.0f, "%05.1f%%", 100.0f * ratio0);
             row = 7;
         } else {
-            TestPage_DrawItems(this, g_bookkeepingTaItemsEng, cursor + 12);
+            DrawLines(g_bookkeepingTaItemsEng, cursor + 12);
             row = 6;
         }
         DrawText(text, 420, 72, 7, 1.0f, "%08d", (int)total);
@@ -4238,9 +4238,9 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
                 cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
             }
             if (region == REGION_JPN)
-                TestPage_DrawItems(this, g_bookkeepingCharaItemsJpn, cursor + 12);
+                DrawLines(g_bookkeepingCharaItemsJpn, cursor + 12);
             else
-                TestPage_DrawItems(this, g_bookkeepingCharaItemsEngA, cursor + 12);
+                DrawLines(g_bookkeepingCharaItemsEngA, cursor + 12);
             DrawText(text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar0, 100.0f * cardChar1, 100.0f * cardChar2, 100.0f * cardChar3);
             DrawText(text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar4, 100.0f * cardChar5, 100.0f * cardChar6, 100.0f * cardChar7);
             DrawText(text, 98, 168, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar8, 100.0f * cardChar9, 100.0f * cardChar10, 100.0f * cardChar11);
@@ -4250,7 +4250,7 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
             DrawText(text, 98, 288, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
             DrawText(text, 98, 312, 7, 1.0f, "%05.1f%%", 100.0f * noCardChar12);
         } else {
-            TestPage_DrawItems(this, g_bookkeepingCharaItemsEng, cursor + 6);
+            DrawLines(g_bookkeepingCharaItemsEng, cursor + 6);
             DrawText(text, 98, 96, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2, 100.0f * noCardChar3);
             DrawText(text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6, 100.0f * noCardChar7);
             DrawText(text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
@@ -4316,7 +4316,7 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_backupInitItems, -1);
+        DrawLines(g_backupInitItems, -1);
         if (text != 0) {
             if (cursor == CLEARLINE_HI_SCORE) {
                 if (sub == 0) {
@@ -4413,7 +4413,7 @@ int clTestMode::SystemInfo_UI(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(this, g_systemInfoItems, 4);
+        DrawLines(g_systemInfoItems, 4);
         if (text != 0) {
             const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
             const char *regions[3] = {"JPN", "ENG(A)", "ENG"};

@@ -49,23 +49,23 @@ void clCSPartsPageChange::Draw() {
 
     float t = timer;
     if (t < 10.0f) {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0, alpha);
     } else if (t < 15.0f) {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0 + 1, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0 + 1, alpha);
     } else if (t < 25.0f) {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0 + 2, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0 + 2, alpha);
         u = (t - 15.0f) / 10.0f;
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0 + 3, u * alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0 + 3, u * alpha);
     } else if (t < 35.0f) {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0 + 2, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0 + 2, alpha);
         u = (t - 25.0f) / 10.0f;
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0 + 3, (1.0f - u) * alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0 + 3, (1.0f - u) * alpha);
     } else if (t < 40.0f) {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0 + 1, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0 + 1, alpha);
     } else if (t < 45.0f) {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0, alpha);
     } else {
-        DrawPartSprite(this, RES_SEL_RED_BUTTON_0, alpha);
+        DrawSprite(RES_SEL_RED_BUTTON_0, alpha);
     }
 
     t = timer;
@@ -130,31 +130,31 @@ void clCSPartsHandle::Draw() {
 
     float t = timer;
     if (t < 24.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 2, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 2, alpha);
     } else if (t < 28.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 3, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 3, alpha);
     } else if (t < 32.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 4, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 4, alpha);
     } else if (t < 45.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 5, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 5, alpha);
     } else if (t < 50.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 4, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 4, alpha);
     } else if (t < 58.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 3, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 3, alpha);
     } else if (t < 84.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 2, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 2, alpha);
     } else if (t < 88.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 1, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 1, alpha);
     } else if (t < 92.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0, alpha);
+        DrawSprite(RES_SEL_WHEEL_0, alpha);
     } else if (t < 105.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 6, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 6, alpha);
     } else if (t < 110.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0, alpha);
+        DrawSprite(RES_SEL_WHEEL_0, alpha);
     } else if (t < 116.0f) {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 1, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 1, alpha);
     } else {
-        DrawPartSprite(this, RES_SEL_WHEEL_0 + 2, alpha);
+        DrawSprite(RES_SEL_WHEEL_0 + 2, alpha);
     }
 
     t = timer;
@@ -245,19 +245,19 @@ void clCSPartsPedal::Draw() {
 
     float t = timer;
     if (t < 10.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_0, alpha);
+        DrawSprite(RES_SEL_PEDALS_0, alpha);
     } else if (t < 14.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_0 + 1, alpha);
+        DrawSprite(RES_SEL_PEDALS_0 + 1, alpha);
     } else if (t < 18.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_0 + 2, alpha);
+        DrawSprite(RES_SEL_PEDALS_0 + 2, alpha);
     } else if (t < 40.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_0 + 3, alpha);
+        DrawSprite(RES_SEL_PEDALS_0 + 3, alpha);
     } else if (t < 44.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_0 + 2, alpha);
+        DrawSprite(RES_SEL_PEDALS_0 + 2, alpha);
     } else if (t < 50.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_0 + 1, alpha);
+        DrawSprite(RES_SEL_PEDALS_0 + 1, alpha);
     } else {
-        DrawPartSprite(this, RES_SEL_PEDALS_0, alpha);
+        DrawSprite(RES_SEL_PEDALS_0, alpha);
     }
 
     t = timer;
@@ -271,7 +271,7 @@ void clCSPartsPedal::Draw() {
         s = 0.0f;
     }
     if (s > 0.0f) {
-        DrawPartSprite(this, RES_SEL_PEDALS_BRAKE_LIT, s * alpha);
+        DrawSprite(RES_SEL_PEDALS_BRAKE_LIT, s * alpha);
     }
 
     t = timer;

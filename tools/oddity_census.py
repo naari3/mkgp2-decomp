@@ -57,6 +57,10 @@ KINDS = {
 }
 
 
+# `new Foo(this)` and `new(__FILE__, 390) Foo(this)` build an object: not a call.
+NEW_BEFORE = re.compile(r'\bnew\s*(?:\([^()]*\))?\s*$')
+
+
 def late_include(text):
     """#include lines after the first line of code (not at the top)."""
     hits = []
@@ -98,7 +102,8 @@ def census(path):
             out[k] = []
             continue
         out[k] = [(text.count('\n', 0, m.start()) + 1, m.group(0).strip()[:80])
-                  for m in re.finditer(rx, text, fl)]
+                  for m in re.finditer(rx, text, fl)
+                  if k != 'free_this' or not NEW_BEFORE.search(text[max(0, m.start() - 40):m.start()])]
     out['late_include'] = late_include(text)
     out['module_globals'] = module_globals(text)
     return out

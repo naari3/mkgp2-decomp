@@ -69,6 +69,7 @@ public:
     void DrawItems(int sel);
     void DrawCardDataCheckItems();
     void DrawStandardItems(TestMenuLine *items);
+    void DrawLines(TestMenuLine *lines, int sel); /* TestMenuPage.h */
 
     /* The pages (enum TestPageId), in the file's order; startCursor is
      * always -1. */
