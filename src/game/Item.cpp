@@ -399,7 +399,6 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     int hit;
     float radius;
     float dist;
-    float charaScale;
     float scale;
 
     if (this == 0) {
@@ -468,51 +467,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
         dist = Vec3_HorizontalMagnitude(&fromKart);
-        switch (target->chara) {
-        case CHARA_MARIO:
-            charaScale = 1.0f;
-            break;
-        case CHARA_LUIGI:
-            charaScale = 1.0f;
-            break;
-        case CHARA_WARIO:
-            charaScale = 1.1f;
-            break;
-        case CHARA_PEACH:
-            charaScale = 1.0f;
-            break;
-        case CHARA_BOWSER:
-            charaScale = 1.2f;
-            break;
-        case CHARA_TOAD:
-            charaScale = 1.0f;
-            break;
-        case CHARA_DK:
-            charaScale = 1.2f;
-            break;
-        case CHARA_YOSHI:
-            charaScale = 1.0f;
-            break;
-        case CHARA_PACMAN:
-            charaScale = 1.0f;
-            break;
-        case CHARA_MSPACMAN:
-            charaScale = 1.0f;
-            break;
-        case CHARA_BLINKY:
-            charaScale = 1.0f;
-            break;
-        case CHARA_WALUIGI:
-            charaScale = 1.0f;
-            break;
-        case CHARA_MAMETCH:
-            charaScale = 1.0f;
-            break;
-        default:
-            charaScale = 1.0f;
-            break;
-        }
-        scale = 10.0f * charaScale;
+        scale = 10.0f * target->GetBoostFxSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
         KartDriver_GetJoint13_WorldPos(&kartCenter, target);
@@ -647,7 +602,8 @@ float KartDriver::GetItemSizeFactor()
     return 1.5f;
 }
 
-/* The boost flame's size by character: 1.2 for Bowser and DK, 1.1 for Wario. */
+/* The kart's size by character, 1.2 for Bowser and DK, 1.1 for Wario: the boost
+ * flame's scale and how far from the kart items stop. */
 float KartDriver::GetBoostFxSizeFactor() const
 {
     switch (chara) {
@@ -1703,32 +1659,15 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
     Vec toTarget;
-    float charaScale;
     Mtx44_GetTranslation_RowMajor(&kartPos, driver->GetKartRootMtx());
     Vec3_Subtract_DestFirst(&toTarget, &target, &kartPos);
     float mag = Vec3_HorizontalMagnitude(&toTarget);
-    switch (driver->chara) {
-    case CHARA_MARIO: charaScale = 1.0f; break;
-    case CHARA_LUIGI: charaScale = 1.0f; break;
-    case CHARA_WARIO: charaScale = 1.1f; break;
-    case CHARA_PEACH: charaScale = 1.0f; break;
-    case CHARA_BOWSER: charaScale = 1.2f; break;
-    case CHARA_TOAD: charaScale = 1.0f; break;
-    case CHARA_DK: charaScale = 1.2f; break;
-    case CHARA_YOSHI: charaScale = 1.0f; break;
-    case CHARA_PACMAN: charaScale = 1.0f; break;
-    case CHARA_MSPACMAN: charaScale = 1.0f; break;
-    case CHARA_BLINKY: charaScale = 1.0f; break;
-    case CHARA_WALUIGI: charaScale = 1.0f; break;
-    case CHARA_MAMETCH: charaScale = 1.0f; break;
-    default: charaScale = 1.0f; break;
-    }
-    charaScale = 15.0f * charaScale;
+    float reach = 15.0f * driver->GetBoostFxSizeFactor();
     if (mag) {
         mag = 1.0f / mag;
-        Vec3_ScaleXZ(&toTarget, &toTarget, mag * charaScale);
+        Vec3_ScaleXZ(&toTarget, &toTarget, mag * reach);
     } else {
-        Vec3_Set(&toTarget, 0.0f, toTarget.y, charaScale);
+        Vec3_Set(&toTarget, 0.0f, toTarget.y, reach);
     }
     Vec3_Add_DestFirst(out, &kartPos, &toTarget);
 }
