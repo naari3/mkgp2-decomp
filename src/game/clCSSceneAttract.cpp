@@ -2887,7 +2887,33 @@ inline void clCSPartsSales::Release() {
 }
 /* two frame clear colours, RGB */
 static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};
-static const CourseModeInfo g_salesPages[21] = {
+/* clCSPartsSales2::mode: the rows of g_salesPages, under their own names. */
+enum SalesCut {
+    SALES_CUT0,
+    SALES_CUT1,
+    SALES_CUT2,
+    SALES_CUT3,
+    SALES_CUT4, /* ends with the logo in English */
+    SALES_CUT5,
+    SALES_CUT6,
+    SALES_CUT7,
+    SALES_CUT8,
+    SALES_CUT9,
+    SALES_CUT10,
+    SALES_CUT11,
+    SALES_CUT12,
+    SALES_CUT13,
+    SALES_CUT14,
+    SALES_CUT15,
+    SALES_CUT16, /* the coin drops in */
+    SALES_CUT17, /* and moves aside */
+    SALES_CUT18,
+    SALES_CUT19,
+    SALES_CUT20, /* the title */
+    SALES_CUTS
+};
+
+static const CourseModeInfo g_salesPages[SALES_CUTS] = {
     {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut0"},
     {0x78, ATTRACT_CUT1, 1, 0, {0, 0}, 0x0, 0x0, "cut1"},
     {0x78, ATTRACT_CUT2, 1, 0, {0, 0}, 0x0, 0x0, "cut2"},
@@ -2959,8 +2985,8 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     if (mode < -1) {
         mode = -1;
     }
-    if (mode > 20) {
-        mode = 20;
+    if (mode > SALES_CUT20) {
+        mode = SALES_CUT20;
     }
     timer = -1;
     done = 0;
@@ -3061,9 +3087,9 @@ void clCSPartsSales2::Update() {
     if (g_salesPages[mode].time <= timer) {
         if (started == 0) {
             int next = mode + 1;
-            if (next < 21) {
+            if (next < SALES_CUTS) {
                 mode = next;
-                if (mode == 1) {
+                if (mode == SALES_CUT1) {
                     SetSyncTarget(SYNC_MOVIE_START);
                 }
                 timer = 0;
@@ -3095,7 +3121,7 @@ void clCSPartsSales2::Update() {
     }
     {
         int st = PcbSyncTable_Ptr()->ready;
-        if (mode == 1 && g_currentSceneState == SYNC_MOVIE_START) {
+        if (mode == SALES_CUT1 && g_currentSceneState == SYNC_MOVIE_START) {
             if (g_pcbSyncReady && st == 2) {
                 SetSyncTarget(SYNC_ATTRACT);
             } else if (st == 1) {
@@ -3111,7 +3137,7 @@ void clCSPartsSales2::Update() {
     }
     {
         int next = mode + 1;
-        if (next < 21 && g_salesPages[mode].time - 15 <= timer) {
+        if (next < SALES_CUTS && g_salesPages[mode].time - 15 <= timer) {
             LoadModeModel(next);
         }
     }
@@ -3285,7 +3311,7 @@ void clCSPartsSales2::Update() {
         SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
-        if (sprites[i] != 0 && spriteOn[i] == 2 && !sprites[i]->AdvanceAnim(0.0165f) && mode != 20) {
+        if (sprites[i] != 0 && spriteOn[i] == 2 && !sprites[i]->AdvanceAnim(0.0165f) && mode != SALES_CUT20) {
             delete sprites[i];
             sprites[i] = 0;
             spriteOn[i] = 3;
@@ -3296,7 +3322,7 @@ void clCSPartsSales2::Update() {
         float y = 240.0f;
         float s = 100.0f;
         float rot = 0.0f;
-        if (mode == 16) {
+        if (mode == SALES_CUT16) {
             int t = timer;
             if (t >= 0 && t <= 40) {
                 rot = 0.6283184f * (float)t;
@@ -3309,7 +3335,7 @@ void clCSPartsSales2::Update() {
             } else if (t >= 20) {
                 y = 188.0f;
             }
-        } else if (mode == 17) {
+        } else if (mode == SALES_CUT17) {
             int t = timer;
             if (t >= 0 && t <= 20) {
                 x += -13.3f * (float)t;
@@ -3350,10 +3376,10 @@ void clCSPartsSales2::Draw() {
                 env->RenderSubsystemPass2_Timed();
             }
             unsigned char wave = 0;
-            if (mode == 0x11) {
+            if (mode == SALES_CUT17) {
                 wave = 1;
             }
-            if (mode == 0x13) {
+            if (mode == SALES_CUT19) {
                 wave = 1;
             }
             for (i = 0; i < 11; i++) {
@@ -3386,7 +3412,7 @@ void clCSPartsSales2::Draw() {
                     effects[i]->SubmitRender();
                 }
             }
-            if (mode < 0x14 || timer < 0xB4) {
+            if (mode < SALES_CUT20 || timer < 0xB4) {
                 models[mode]->RenderJObjTree(7);
             }
             Scene_DrawItemsAndFlush();
@@ -3400,7 +3426,7 @@ void clCSPartsSales2::Draw() {
         }
     }
     if (isEnglishVersion() == 1) {
-        if (mode == 4) {
+        if (mode == SALES_CUT4) {
             if (timer >= 0xD2) {
                 float a;
                 float t = (float)timer - 210.0f;
@@ -3414,7 +3440,7 @@ void clCSPartsSales2::Draw() {
                 }
                 RaceDrawLogo(a);
             }
-        } else if (mode == 0x14) {
+        } else if (mode == SALES_CUT20) {
             if (timer >= 0x78) {
                 float a;
                 float t = (float)timer - 120.0f;
@@ -3430,7 +3456,7 @@ void clCSPartsSales2::Draw() {
             }
         }
     }
-    if (mode == 0x14 && timer >= 0xAA) {
+    if (mode == SALES_CUT20 && timer >= 0xAA) {
         float a;
         float t = (float)timer - 170.0f;
         if (t <= 3.0f) {
