@@ -340,10 +340,10 @@ enum WaraiClingSubStep {
 };
 
 /* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
- * there laughing (sounds 0xA5 / 0xA6, faster swings while the kart loses a
- * place or bonks) for 480 frames (660 for the long one), and fades out. An
- * item that strikes the kart knocks it off; it then falls away and fades
- * after 10 frames. */
+ * there laughing (SE_WARAI_BUKURO_LAUGH or _2, faster swings while the kart
+ * loses a place or bonks) for 480 frames (660 for the long one), and fades
+ * out. An item that strikes the kart knocks it off; it then falls away and
+ * fades after 10 frames. */
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec home = { 0.0f, 12.0f, 15.0f };
     float m[4][4];

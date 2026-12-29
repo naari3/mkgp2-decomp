@@ -121,8 +121,8 @@ enum NebanebaSubStep {
     NEBANEBA_POOL = 4    /* at rest */
 };
 
-/* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls (sound 0x8E), and turns into the reaction its collision gives. */
+/* In the hand until thrown or dropped, then flies at its target, bouncing off
+ * walls (SE_OIL_HIT), and turns into the reaction its collision gives. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     ItemObject *child;

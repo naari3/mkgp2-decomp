@@ -103,11 +103,10 @@ enum PieThrownSubStep {
     PIE_SLIDE = 4 /* slides on until it stops (ITEM_REACT_LANDED) */
 };
 
-/* Held at the hand until used (with variant set it starts thrown); thrown,
- * it homes in on karts for 30 frames and falls. On the ground it turns face
- * down and slides to a stop. It splashes (sound 0x84) on a kart, a block,
- * an item hit or a wall, and reacts to each; a reflector shield turns it
- * aside. */
+/* Held at the hand until used (with variant set it starts thrown); thrown, it
+ * homes in on karts for 30 frames and falls. On the ground it turns face down
+ * and slides to a stop. It splashes (SE_PIE_HIT) on a kart, a block, an item
+ * hit or a wall, and reacts to each; a reflector shield turns it aside. */
 extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;

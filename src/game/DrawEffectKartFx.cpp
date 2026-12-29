@@ -2672,7 +2672,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
 }
 
 /* The spin swirl (FXMODEL_KART_SPIN) while the kart slides
- * (ItemEffectBus::slipYawRate), with its sound 0x61. */
+ * (ItemEffectBus::slipYawRate), with its SE_KART_SPIN. */
 void KartFx_Spin_Update(DrawEffect *self) {
     float base[4][4], rotation[4][4];
     switch (self->state) {

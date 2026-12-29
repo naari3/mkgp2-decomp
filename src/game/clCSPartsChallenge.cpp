@@ -144,11 +144,11 @@ inline void clCSPartsChallenge::NextState() {
     stateTimer = 0.0f;
 }
 
-/* The steps: the banner and letter fade in (15 frames) and wait for the
- * pedal (up to 300), the screen goes black (15), stays black (30) while the
- * challenge card is set up (sound 0x1A), clears (15), the card fades in
- * (15), and waits for the pedal again (up to 600) before the challenge music
- * fades out. */
+/* The steps: the banner and letter fade in (15 frames) and wait for the pedal
+ * (up to 300), the screen goes black (15), stays black (30) while the
+ * challenge card is set up (SE_CHALLENGE_RESULT_BURST), clears (15), the card
+ * fades in (15), and waits for the pedal again (up to 600) before the
+ * challenge music fades out. */
 void clCSPartsChallenge::Update() {
     float u;
 

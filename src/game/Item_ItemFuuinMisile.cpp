@@ -229,7 +229,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* After a kart hit: hits that kart (sound 0x9A), bounces off it and
+/* After a kart hit: hits that kart (SE_SEAL_MISSILE_HIT), bounces off it and
  * fades. */
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;

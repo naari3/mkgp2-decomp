@@ -353,8 +353,8 @@ static inline void ScaleCloud(ItemObject *self, const char *body, float scaleA, 
 }
 
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
- * (ITEMFX_THUNDER_SHOCK, sound 0x93), the snow and rain clouds start their
- * weather effect, with their looping sounds; it leaves when the kart's
+ * (ITEMFX_THUNDER_SHOCK, SE_THUNDER_SHOCK), the snow and rain clouds start
+ * their weather effect, with their looping sounds; it leaves when the kart's
  * item effect bit ends or the kart is struck. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     float scaleC;
