@@ -20,6 +20,7 @@
 #include "game/types/math_fns.h"
 
 #include "game/types/KartVisual.h"
+#include "game/DemoSceneInline.h"
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
@@ -83,10 +84,7 @@ int clCGameDemoRB::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     obj->SetAnimFrame(time);
     obj->Exec();
     Vec prev;

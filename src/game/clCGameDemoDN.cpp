@@ -19,6 +19,7 @@
 #include "game/types/clDNLensflare.h"
 #include "game/types/clDNStartCamera.h"
 #include "game/JObjInline.h"
+#include "game/DemoSceneInline.h"
 
 extern "C" {
 /* The demo scene's model file and the joint the Waluigi TV hangs from. */
@@ -96,10 +97,7 @@ int clCGameDemoDN::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     PSMTXScale(matrix, 1.0f, 1.0f, 1.0f);

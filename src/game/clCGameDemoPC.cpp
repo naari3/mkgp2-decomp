@@ -19,6 +19,7 @@
 
 #include "game/types/KartVisual.h"
 #include "game/KartItem.h"
+#include "game/DemoSceneInline.h"
 extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
@@ -72,10 +73,7 @@ int clCGameDemoPC::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     obj->SetAnimFrame(time);
     obj->Exec();
     Vec prev;

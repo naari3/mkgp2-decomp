@@ -12,6 +12,7 @@
 #include "game/types/clCGameDemoMR.h"
 #include "game/JObjInline.h"
 #include "game/types/math_fns.h"
+#include "game/DemoSceneInline.h"
 
 extern "C" {
 const char *g_challengeMapMHFile = "MH_challenge_map.dat";
@@ -63,10 +64,7 @@ int clCGameDemoMR::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     obj->SetAnimFrame(time);
     obj->Exec();
     Vec prev;

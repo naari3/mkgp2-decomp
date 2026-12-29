@@ -31,6 +31,7 @@
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
  * its string literals through the hoisted section base like the target. */
 #include "game/speed_curves.h"
+#include "game/DemoSceneInline.h"
 #include "sysdolphin/baselib/jobj.h"
 
 /* Deleting dispatch slot shared by scene and draw-manager objects. */
@@ -153,10 +154,7 @@ int clCGameDemoKP::Update() {
     if (75.0f == time) {
         SoundMgr_Play(SE_HEAVY_LAND);
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     extra->SetAnimFrame(time);
     extra->Exec();
     effect->SetAnimFrame(time);

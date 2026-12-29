@@ -18,6 +18,7 @@
 #include "game/types/str_fns.h"
 #include "game/KartItem.h"
 #include "game/DrawEffectPool.h"
+#include "game/DemoSceneInline.h"
 extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
@@ -72,10 +73,7 @@ int clCGameDemoDK::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     shells->SetAnimFrame(time);
     shells->Exec();
     Vec prev;
