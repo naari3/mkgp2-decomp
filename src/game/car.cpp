@@ -1027,7 +1027,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     probe58(new(__FILE__, 0x18d) CollisionObject(-1, 0)),
     probe5c(new(__FILE__, 0x18e) CollisionObject(-1, 0)), steerInput(0.0f), accelInput(0.0f),
     brakeInput(0.0f), raceStarted(0), progressSnap(0.0f), hopping(0), drifting(0), driftTime(0.0f),
-    airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(0x3c), kartHitCooldown(0), coinCount(0),
+    airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(60), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
     rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
@@ -1116,7 +1116,7 @@ void clCarObject::ApplyInput(
             progressSnap = movement->speedCurve.progress;
             rocketStart = 0;
         }
-        if (startFrames > 0xf0 && startFrames < 0x14a) {
+        if (startFrames > 240 && startFrames < 330) {
             if (movement->speedCurve.progress - progressSnap > 0.0f) {
                 rocketStart = 1;
             }
@@ -1206,7 +1206,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         audio->SetSurfaceSE(0, 0.0f, 0);
         visual->SetTerrainTypes(0, 0);
         visual->ResetTireStrength(0.0f, 0.0f);
-        itemHitCooldown = 0x2d;
+        itemHitCooldown = 45;
         break;
     case CAR_EFFECT_ENDED:
         ApplyWaitingItem(bus, effectTable->Apply(stateBlock->effect.itemId, 0, stateBlock->effect.duration));
@@ -1460,7 +1460,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 audio->PlaySE(SE_HEAVY_KINOKO);
             }
         }
-        wallHitCooldown = 0x1e;
+        wallHitCooldown = 30;
     }
     if (drifting == 1) {
         Vec3c forward; /* sp+0x3c */
@@ -1999,7 +1999,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         visual->SetSecondaryItemVisual(id, 1);
         audio->PlayHitConfirmSE(id);
         LoseHitCoin();
-        itemHitCooldown = 0x2d;
+        itemHitCooldown = 45;
         mv = movement.get();
         Car_ScaleSpeed(mv, 0.0f);
         return 1;
@@ -2086,7 +2086,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             if (driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
                 audio->PlaySE(SE_HEAVY_KINOKO);
             }
-            kartHitCooldown = 0x3c;
+            kartHitCooldown = 60;
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
