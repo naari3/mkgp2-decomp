@@ -596,6 +596,14 @@ int clFlow::Update() {
     return -2;
 }
 
+/* Draws one of the hint lines, if it is up. */
+static inline void DrawHintSprite(Sprite *&sprite) {
+    if (sprite) {
+        sprite->alpha = g_flowHintAlpha;
+        sprite->Draw();
+    }
+}
+
 /* ==== clFlow::Draw (0x801B8BD8) ==== */
 void clFlow::Draw() {
     DrawSprite(g_flowBgSprite);
@@ -623,14 +631,8 @@ void clFlow::Draw() {
     if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
     DrawSprite(g_flowCoinSprite);
     if (g_flowHintAlpha > 0.0f) {
-        if (g_flowHintSpriteA) {
-            g_flowHintSpriteA->alpha = g_flowHintAlpha;
-            g_flowHintSpriteA->Draw();
-        }
-        if (g_flowHintSpriteB) {
-            g_flowHintSpriteB->alpha = g_flowHintAlpha;
-            g_flowHintSpriteB->Draw();
-        }
+        DrawHintSprite(g_flowHintSpriteA);
+        DrawHintSprite(g_flowHintSpriteB);
         if (g_flowHintVariant == 0)
             SprSlot_Create(RES_JOU_CAPTION_SELECT, 5, 0, 0, 0);
         else

@@ -196,6 +196,15 @@ enum FireBallSubStep {
     FIREBALL_PAUSE = 2   /* stops for 3 frames at a bounce (with sparks) */
 };
 
+/* Holds the ball still for three frames after a bounce; its speed waits in
+ * the anchor. */
+static inline void Pause(ItemObject *self, ThrownItemWork *w) {
+    w->timers[1] = 3;
+    Vec3_Copy(&w->anchor, &self->velocity);
+    self->Stop();
+    self->subStep = FIREBALL_PAUSE;
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD); thrown, it bounces on the ground and off walls up to
  * 8 times within 300 frames, with sparks at each bounce and
@@ -325,10 +334,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                         Item_FireBall_SpawnHitSplash(self, w, SPLASH_WALL_BOUNCE, self->rotation.y);
                     }
                     if (w->timers[2] == 0) {
-                        w->timers[1] = 3;
-                        Vec3_Copy(&w->anchor, &self->velocity);
-                        self->Stop();
-                        self->subStep = FIREBALL_PAUSE;
+                        Pause(self, w);
                         return;
                     }
                 } else {
@@ -349,10 +355,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                         Item_FireBall_SpawnHitSplash(self, w, SPLASH_GROUND_BOUNCE, 0.0f);
                     }
                     if (w->timers[2] == 0) {
-                        w->timers[1] = 3;
-                        Vec3_Copy(&w->anchor, &self->velocity);
-                        self->Stop();
-                        self->subStep = FIREBALL_PAUSE;
+                        Pause(self, w);
                         return;
                     }
                 }

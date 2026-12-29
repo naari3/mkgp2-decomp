@@ -185,6 +185,14 @@ void Item_Tick_SealMissile(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+static inline void EaseToFlightScale(ItemObject *self) {
+    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
+        self->EaseScale(2.0f);
+    } else {
+        self->EaseScale(1.5f);
+    }
+}
+
 /* In the hand until thrown or discarded; then it homes (speed 17 at 50cc,
  * else 22) nose along its velocity for up to 300 frames and reacts like the
  * other thrown items. */
@@ -246,11 +254,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         }
         self->HomingScanAndSteer(&self->rotation.y, 0);
         self->rotation.x = Vec3_ToPitch(&self->velocity);
-        if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            self->EaseScale(2.0f);
-        } else {
-            self->EaseScale(1.5f);
-        }
+        EaseToFlightScale(self);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
@@ -371,11 +375,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
         Angle_TurnBy(self->rotation.x, 3.0f);
         break;
     }
-    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-        self->EaseScale(2.0f);
-    } else {
-        self->EaseScale(1.5f);
-    }
+    EaseToFlightScale(self);
 }
 
 /* The steps of the cans on the kart they hit (0 is ITEM_STEP_SETUP), in
@@ -712,10 +712,6 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-        self->EaseScale(2.0f);
-    } else {
-        self->EaseScale(1.5f);
-    }
+    EaseToFlightScale(self);
     self->OrbitThenFinish(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

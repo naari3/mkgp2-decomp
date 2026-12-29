@@ -2273,6 +2273,14 @@ int KartDriver::TickConga() {
     return 1;
 }
 
+/* Spends a use of the item; the last one ends it two frames later. */
+inline void KartDriver::SpendUse() {
+    if (usesLeft > 0 && --usesLeft == 0) {
+        ClearCurrentItem();
+        frameEnd = 2.0f + animFrame;
+    }
+}
+
 /* The hammer swing (KARTANIM_HAMMER):
  * runs the repeating stage timer, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
@@ -2300,10 +2308,7 @@ int KartDriver::TickHammerAttack() {
             GetJointPosition(-1, &pos);
             SoundMgr_SetPos(SE_PIKOPIKO_HAMMER, &pos);
         }
-        if (usesLeft > 0 && --usesLeft == 0) {
-            ClearCurrentItem();
-            frameEnd = 2.0f + animFrame;
-        }
+        SpendUse();
     }
     if (stageTimer >= 19.0f && usesLeft != 0) {
         stageArmed = 1;
@@ -2318,10 +2323,7 @@ inline void KartDriver::TickStage(float hit, float rearm) {
     stageTimer += dt;
     if (stageTimer >= hit && stageArmed == 1) {
         stageArmed = 0;
-        if (usesLeft > 0 && --usesLeft == 0) {
-            ClearCurrentItem();
-            frameEnd = 2.0f + animFrame;
-        }
+        SpendUse();
     }
     if (stageTimer >= rearm && usesLeft != 0) {
         stageArmed = 1;

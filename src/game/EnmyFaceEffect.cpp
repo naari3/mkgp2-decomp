@@ -145,6 +145,18 @@ static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r
     PSMTXConcat(tr, out, out);
 }
 
+/* Frees what a palette slot holds. */
+static inline void FreePalSlot(PalSlot &slot) {
+    if (slot.pal) {
+        TEXReleasePalette(&slot.pal);
+        slot.pal = 0;
+    }
+    if (slot.data) {
+        operator delete[](slot.data);
+        slot.data = 0;
+    }
+}
+
 /* Frees the face palettes and buffers once the last face is gone.
  * Note: a PalSlot is released only when its free flag is already set, and
  * nothing sets it; nothing fills the slots either, so nothing is lost. */
@@ -163,14 +175,7 @@ static void ReleaseFacePalettes() {
         }
         for (int i = 0; i < 10; i++) {
             if (sPalSlots[i].free) {
-                if (sPalSlots[i].pal) {
-                    TEXReleasePalette(&sPalSlots[i].pal);
-                    sPalSlots[i].pal = 0;
-                }
-                if (sPalSlots[i].data) {
-                    operator delete[](sPalSlots[i].data);
-                    sPalSlots[i].data = 0;
-                }
+                FreePalSlot(sPalSlots[i]);
                 sPalSlots[i].free = 1;
             }
         }
@@ -877,14 +882,7 @@ clEFacePoly::~clEFacePoly() {
         if (idx >= 0 && idx < 10) {
             PalSlot *s = &sPalSlots[idx];
             if (s->free) {
-                if (sPalSlots[idx].pal) {
-                    TEXReleasePalette(&sPalSlots[idx].pal);
-                    sPalSlots[idx].pal = 0;
-                }
-                if (sPalSlots[idx].data) {
-                    operator delete[](sPalSlots[idx].data);
-                    sPalSlots[idx].data = 0;
-                }
+                FreePalSlot(sPalSlots[idx]);
                 s->free = 1;
             }
         }

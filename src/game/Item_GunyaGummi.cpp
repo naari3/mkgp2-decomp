@@ -141,6 +141,13 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+static inline void FreeAnim(BounceItemWork *w) {
+    if (w->anim) {
+        AnimStatePool_Free(w->anim);
+    }
+    w->anim = 0;
+}
+
 /* Item held in the driver's hand: spawn its scaling anim state, follow the
  * hand joint while held, and either launch it (phase 1) or drop it (phase
  * 2). */
@@ -175,19 +182,13 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
         case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
             w->launch = 0;
-            if (w->anim) {
-                AnimStatePool_Free(w->anim);
-            }
-            w->anim = 0;
+            FreeAnim(w);
             self->DetachAndLaunch(5.0f, 0.0f, &w->anchor);
             self->NextStep();
             return;
         case ITEM_LAUNCH_DISCARD:
             w->launch = 0;
-            if (w->anim) {
-                AnimStatePool_Free(w->anim);
-            }
-            w->anim = 0;
+            FreeAnim(w);
             self->Finish();
             return;
         }

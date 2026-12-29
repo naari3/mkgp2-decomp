@@ -284,6 +284,7 @@ struct KartDriver {
     int GetMaskVariant();
     void RecordItemHit(int item, int modelIndex);
     void TickStage(float hit, float rearm);
+    void SpendUse();
     void FindSpecialJoints(int characterId, int kartType);
     void FindBaseJoints(int characterId);
     void FindHandJoints(int characterId);

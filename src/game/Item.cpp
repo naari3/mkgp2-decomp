@@ -695,6 +695,13 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     return e;
 }
 
+/* The kart root matrix moved so that its origin stands at `to`. */
+static inline void MoveRootTo(float m[4][4], float root[4][4], Vec & from, Vec &to) {
+    Matrix4_Copy(m, root);
+    Matrix4_PreMultiplyTranslation(-from.x, -from.y, -from.z, m, m);
+    Mtx44_Translate(m, m, to);
+}
+
 /* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's hand
  * joint (KARTJOINT_HAND), raised and scaled for the character, with its
  * animation held in step with the kart's (frame 10 waits until the kart's
@@ -741,9 +748,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
     KartDriver_GetJointPosition(&handPos, kart, KARTJOINT_HAND);
-    Matrix4_Copy(mtx, root);
-    Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, mtx, mtx);
-    Mtx44_Translate(mtx, mtx, handPos);
+    MoveRootTo(mtx, root, rootPos, handPos);
     Matrix4_Identity(sm);
     Mtx44_Scale_Uniform(item->scale, sm, sm);
     Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, sm, sm);
@@ -1137,9 +1142,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
         KartDriver_GetJointPosition(&handPos, item->common.driver, KARTJOINT_HAND);
-        Matrix4_Copy(local, root);
-        Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
-        Mtx44_Translate(local, local, handPos);
+        MoveRootTo(local, root, rootPos, handPos);
         Matrix4_Identity(adjust);
         offset = item->common.driver->GetVfxBindHeightOffset();
         Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
@@ -1180,9 +1183,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Mtx44_GetTranslation_ColMajor(&rootPosition, root);
     Mtx44_GetTranslation_RowMajor(&jointPosition,
         *(Mtx *)common.driver->GetJointByIdx(KARTJOINT_HAND));
-    Matrix4_Copy(work, root);
-    Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
-    Mtx44_Translate(work, work, jointPosition);
+    MoveRootTo(work, root, rootPosition, jointPosition);
     Matrix4_Identity(local);
     Matrix4_PreMultiplyRotX(rotation.x, local, local);
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
@@ -1671,6 +1672,22 @@ void ItemHitRegistry_Reset(void) {
     g_registeredKannsyakuDamaCount = 0;
 }
 
+/* Counts an item that lies in groups of `group`: each group is one hit. */
+static inline void CountHit(int &count, int group) {
+    count++;
+    if (count % group == 0) {
+        g_itemHitTotal++;
+    }
+}
+
+/* The same for an item that goes. */
+static inline void UncountHit(int &count, int group) {
+    count--;
+    if (count % group == 0) {
+        g_itemHitTotal--;
+    }
+}
+
 /* Marks entries whose item is gone (and drops them), and marks the oldest
  * ones while more than 3 are counted, so that their items go (RemoveEntry
  * then answers 1). Three tacks or Rally-X shots, or five firecrackers,
@@ -1691,20 +1708,11 @@ void ItemHitRegistry_PruneStale(void) {
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;
             if (it->kind == ITEM_GABYOU || it->kind == ITEM_TRIPLE_GABYOU) {
-                g_registeredGabyouCount--;
-                if (g_registeredGabyouCount % 3 == 0) {
-                    g_itemHitTotal--;
-                }
+                UncountHit(g_registeredGabyouCount, 3);
             } else if (it->kind == ITEM_RARRY_X_HIT) {
-                g_registeredRallyXHitCount--;
-                if (g_registeredRallyXHitCount % 3 == 0) {
-                    g_itemHitTotal--;
-                }
+                UncountHit(g_registeredRallyXHitCount, 3);
             } else if (it->kind == ITEM_KANNSYAKU_DAMA) {
-                g_registeredKannsyakuDamaCount--;
-                if (g_registeredKannsyakuDamaCount % 5 == 0) {
-                    g_itemHitTotal--;
-                }
+                UncountHit(g_registeredKannsyakuDamaCount, 5);
             } else {
                 g_itemHitTotal--;
             }
@@ -1769,20 +1777,11 @@ int ItemObject::AddHitEntry() {
             g_itemHitRegistry[i].flag = 0;
             g_itemHitRegistry[i].kind = kind;
             if (kind == ITEM_GABYOU || kind == ITEM_TRIPLE_GABYOU) {
-                g_registeredGabyouCount++;
-                if (g_registeredGabyouCount % 3 == 0) {
-                    g_itemHitTotal++;
-                }
+                CountHit(g_registeredGabyouCount, 3);
             } else if (kind == ITEM_RARRY_X_HIT) {
-                g_registeredRallyXHitCount++;
-                if (g_registeredRallyXHitCount % 3 == 0) {
-                    g_itemHitTotal++;
-                }
+                CountHit(g_registeredRallyXHitCount, 3);
             } else if (kind == ITEM_KANNSYAKU_DAMA) {
-                g_registeredKannsyakuDamaCount++;
-                if (g_registeredKannsyakuDamaCount % 5 == 0) {
-                    g_itemHitTotal++;
-                }
+                CountHit(g_registeredKannsyakuDamaCount, 5);
             } else {
                 g_itemHitTotal++;
             }

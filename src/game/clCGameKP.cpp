@@ -1131,6 +1131,14 @@ inline void DefeatDemo::Update() {
     }
 }
 
+/* Stops the boss and its flame sound. */
+static inline void StopKoopa(BossKoopa *koopa) {
+    koopa->reqState = BossKoopa::KOOPA_STOPPED;
+    if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
+        SoundMgr_Stop(SE_KOOPA_FLAME);
+    }
+}
+
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
  * The kart stays in front of Bowser in one of five lanes: left and right on
  * the menu input hop it to the next lane, and an input pattern the command
@@ -1452,19 +1460,13 @@ int clCGameKP::Update() {
                 SetChallengeCoins(coins);
             }
             if (defeated) {
-                koopa->reqState = BossKoopa::KOOPA_STOPPED;
-                if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
-                    SoundMgr_Stop(SE_KOOPA_FLAME);
-                }
+                StopKoopa(koopa);
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
                 SetCourseScene3D(defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
             } else {
-                koopa->reqState = BossKoopa::KOOPA_STOPPED;
-                if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
-                    SoundMgr_Stop(SE_KOOPA_FLAME);
-                }
+                StopKoopa(koopa);
                 playerKart->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
                 scene->SetMode(CAMERA_ORBIT);

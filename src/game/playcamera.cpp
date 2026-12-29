@@ -502,6 +502,14 @@ static double PlayCam_fabsd(double x) {
     return __fabs(x);
 }
 
+/* Takes the course camera's black fade off the screen. */
+static inline void ClearFade(float &weight) {
+    if (weight) {
+        teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+        weight = 0.0f;
+    }
+}
+
 /* The normal camera step: the spin and shake, the speed-effect saturation
  * eased towards its target, then the chase camera (the course camera blend
  * during the intro, the first-person view, ground bumps, the spin's tilt)
@@ -564,10 +572,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
         } else if (firstPersonView == 0) {
-            if (courseCamWeight) {
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
-                courseCamWeight = 0.0f;
-            }
+            ClearFade(courseCamWeight);
             HSD_CObj *cobj = lineCam->cobj;
             if (cobj != 0) {
                 HSD_CObjClearViewMtx(cobj);
@@ -608,10 +613,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         } else {
             float x;
             float y;
-            if (courseCamWeight) {
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
-                courseCamWeight = 0.0f;
-            }
+            ClearFade(courseCamWeight);
             Matrix44 m;
             Matrix44 m2;
             float out[3][4];

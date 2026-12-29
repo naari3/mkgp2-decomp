@@ -30,6 +30,7 @@ struct ItemSelect {
     int GetSlotItemId(int idx);
     int AddSlotItem(int itemId, int uses = 1);
     void Reset(unsigned char newValue);
+    void StopBlinking();
     unsigned char IsBusy(KartDriver *kart);
     void GiveItem(struct clCarObject *car, int item);
     void RollSlot();

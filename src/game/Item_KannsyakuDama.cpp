@@ -122,6 +122,14 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* Frees the item; the first of the set also gives its budget back. */
+static inline void Vanish(ItemObject *self) {
+    if (self->variant == 0) {
+        self->DecrementCategoryBudget();
+    }
+    self->FreeToPool();
+}
+
 /* One firecracker: flies and homes; a kart or item hit or a push make it
  * pop, a fall or a time-out make it fall and fade. */
 void Item_KannsyakuDama_PieceTick(ItemObject *self) {
@@ -161,10 +169,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (self->variant == 0) {
-            self->DecrementCategoryBudget();
-        }
-        self->FreeToPool();
+        Vanish(self);
         return;
     }
     self->Move();
@@ -290,10 +295,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->RemoveHitEntry(sub->timers[0])) {
             self->HitOff();
-            if (self->variant == 0) {
-                self->DecrementCategoryBudget();
-            }
-            self->FreeToPool();
+            Vanish(self);
         }
     }
 }

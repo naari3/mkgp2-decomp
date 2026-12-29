@@ -44,6 +44,14 @@ static void ClearLights() {
     }
 }
 
+/* Ends the blinking and puts a player's item button lights out. */
+inline void ItemSelect::StopBlinking() {
+    cooldown = 0;
+    if (isPlayer == 1) {
+        ClearLights();
+    }
+}
+
 /* An empty selector for kart (its slots, 3 or 5 by the item choice mode,
  * cleared) and its HUD; the player's also turns the item lights off. */
 ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
@@ -62,29 +70,20 @@ ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     queuedItem = -1;
     hud = new ItemSelectChildSprite(player);
     isPlayer = player;
-    cooldown = 0;
-    if (isPlayer == 1) {
-        ClearLights();
-    }
+    StopBlinking();
 }
 
 ItemSelect::~ItemSelect() {
     delete hud;
     hud = 0;
-    cooldown = 0;
-    if (isPlayer == 1) {
-        ClearLights();
-    }
+    StopBlinking();
 }
 
 /* Sets isPlayer; a player's roulette that is reset first stops blinking
  * and clears the cabinet's item button lights (StrPcb). */
 void ItemSelect::Reset(unsigned char newValue) {
     if (isPlayer == 1) {
-        cooldown = 0;
-        if (isPlayer == 1) {
-            ClearLights();
-        }
+        StopBlinking();
     }
     isPlayer = newValue;
 }
@@ -274,10 +273,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             visible = 0;
         }
         if (cooldown <= 0) {
-            cooldown = 0;
-            if (isPlayer == 1) {
-                ClearLights();
-            }
+            StopBlinking();
         } else if (isPlayer != 0) {
             if (visible == 1) {
                 SetLights();
@@ -308,10 +304,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 usesLeft = UsesOf(slots[slot].itemId);
             }
             if (kart->EquipItem(slots[slot].itemId) == 1) {
-                cooldown = 0;
-                if (isPlayer == 1) {
-                    ClearLights();
-                }
+                StopBlinking();
                 visible = 1;
                 if (isPlayer == 1) {
                     SetLights();

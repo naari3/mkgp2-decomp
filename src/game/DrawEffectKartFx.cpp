@@ -425,6 +425,15 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
     self->RenderIfUnmasked();
 }
 
+/* Spawns the effect of one side (variant) for the kart. */
+static inline void SpawnSide(DrawEffectCallback callback, KartFxState *fx, int side) {
+    DrawEffect *effect = DrawEffect_SpawnDirect(callback);
+    if (effect) {
+        effect->variant = (unsigned char)side;
+        effect->work.driver = fx->kart;
+    }
+}
+
 /* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
  * short pulse after a coin): two flame tips at the mufflers; on the frame it turns
  * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
@@ -462,11 +471,7 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
     }
     if (active && edge) {
         for (int i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BazookaBlast_Update);
-            if (effect) {
-                effect->variant = (unsigned char)i;
-                effect->work.driver = fx->kart;
-            }
+            SpawnSide(KartFx_BazookaBlast_Update, fx, i);
         }
     }
 }
@@ -1063,11 +1068,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (active) {
         for (int side = 0; side < 2; ++side) {
             if (fx->terrain[side] == TERRAIN_MUD_SPLASH && 2.0f <= fx->speed && !fx->mudCooldown) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Mud_Update);
-                if (effect) {
-                    effect->variant = (unsigned char)side;
-                    effect->work.driver = fx->kart;
-                }
+                SpawnSide(KartFx_Mud_Update, fx, side);
                 fx->mudCooldown = 3;
             }
         }
@@ -2660,11 +2661,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (active && bus->HasFlag(ITEMFX_OIL) &&
         2.0f <= fx->speed && fx->wheelDelay == 0) {
         for (int i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_OilSplash_Update);
-            if (effect) {
-                effect->variant = (unsigned char)i;
-                effect->work.driver = fx->kart;
-            }
+            SpawnSide(Effect_OilSplash_Update, fx, i);
             fx->wheelDelay = 3;
         }
     }
@@ -3172,6 +3169,15 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* Spawns an effect at position for the kart of self. */
+static inline void SpawnAt(DrawEffectCallback callback, DrawEffect *self, Vec &position) {
+    DrawEffect *child = DrawEffect_SpawnDirect(callback);
+    if (child) {
+        child->work.driver = self->work.driver;
+        Vec3_Copy(&child->pos, &position);
+    }
+}
+
 /* Spawns one note and one spark over a kart the klaxon hit, then frees
  * itself. */
 void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self) {
@@ -3179,16 +3185,8 @@ void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self) {
     position.x = 13.58f * Rand_RangeFloat(-1.0f, 1.0f);
     position.y = 10.955f * Rand_RangeFloat(-1.0f, 1.0f);
     position.z = 20.0f;
-    DrawEffect *child = DrawEffect_SpawnDirect(KartFx_KlaxonNote_Update);
-    if (child) {
-        child->work.driver = self->work.driver;
-        Vec3_Copy(&child->pos, &position);
-    }
-    child = DrawEffect_SpawnDirect(KartFx_KlaxonSpark_Update);
-    if (child) {
-        child->work.driver = self->work.driver;
-        Vec3_Copy(&child->pos, &position);
-    }
+    SpawnAt(KartFx_KlaxonNote_Update, self, position);
+    SpawnAt(KartFx_KlaxonSpark_Update, self, position);
     self->Free();
 }
 

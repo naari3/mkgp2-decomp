@@ -899,6 +899,14 @@ ItemSelectState::~ItemSelectState() {
     ReleaseResource(RES_ITEMSEL_BAR);
 }
 
+/* The "new" mark of the slotIndex-th picked item: N, E, W. */
+static inline int NewTile(int slotIndex) {
+    int tile = RES_ITEM_TILE_NEW_N;
+    if (slotIndex == 1) tile = RES_ITEM_TILE_NEW_E;
+    if (slotIndex == 2) tile = RES_ITEM_TILE_NEW_W;
+    return tile;
+}
+
 /* One frame: the phases, the chooser, then every sprite. */
 void ItemSelectState::Update() {
     int row;
@@ -966,9 +974,7 @@ void ItemSelectState::Update() {
                 Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
                 sprite->SetPos(choiceX[i], choiceY[row]);
                 SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
-                int resource = RES_ITEM_TILE_NEW_N;
-                if (slotIndex == 1) resource = RES_ITEM_TILE_NEW_E;
-                if (slotIndex == 2) resource = RES_ITEM_TILE_NEW_W;
+                int resource = NewTile(slotIndex);
                 groups[SELECT_PACK]->SetAnimParamCached(resource, item);
                 ++slotIndex;
                 if (slotIndex > 2) UiSE_Decide();
@@ -1068,9 +1074,7 @@ void ItemSelectState::FillRemainingSlots() {
         groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
         groups[SELECT_PICK + slotIndex]->sprite->SetPos(choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(itemSprites[row * 11 + column], 0);
-        int oldResource = RES_ITEM_TILE_NEW_N;
-        if (slotIndex == 1) oldResource = RES_ITEM_TILE_NEW_E;
-        if (slotIndex == 2) oldResource = RES_ITEM_TILE_NEW_W;
+        int oldResource = NewTile(slotIndex);
         groups[SELECT_PACK]->SetAnimParamCached(oldResource, item);
         ++slotIndex;
     }
