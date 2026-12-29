@@ -804,7 +804,17 @@ int clFlowCup::SetTileState(int index, int state) {
     return 1;
 }
 
-#include "game/FigureSlotPrivate.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/clFlowCup.h"
+
+/* What clFlowCup::TickSlot, which animates one cup icon, needs: clFlowCup and
+ * the icon table g_cupIconIds. */
+extern "C++" {
+}
+extern "C" {
+extern CupIcon g_cupIconIds[];
+}
 
 static inline float InterpolateFigurePosition(float start, float delta, int ticks) {
     return start + delta * (float)ticks / 12.0f;

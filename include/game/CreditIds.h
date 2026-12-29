@@ -2,7 +2,7 @@
 #define GAME_CREDITIDS_H
 
 /* The credit enums, apart from CreditMgr.h so that units with their own
- * CreditMgr declarations (MnCardRenewPrivate.h) can use them. */
+ * CreditMgr declarations (MnCardRenew.cpp) can use them. */
 
 /* Credit slots: what a credit is spent on (each has its own start cost;
  * the test menu can make the card slots free). */

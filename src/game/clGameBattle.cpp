@@ -72,7 +72,14 @@
 #include "game/clEnemyParam.h"
 #include "game/os_time.h"
 #include "game/RaceSelection.h"
-#include "game/clGameBattlePrivate.h"
+#include "game/types/clLineManager.h"
+#include "game/LapBanner.h"
+#include "game/PathCursor.h"
+#include "game/types/operator_new.h"
+
+extern "C" {
+class clScreenEffect;
+}
 #include "game/types/clScreenEffect.h"
 #include "game/ItemShowcase.h"
 #include "game/ClRomTable_PurgeAll.h"

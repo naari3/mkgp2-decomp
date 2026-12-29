@@ -7,7 +7,13 @@
 #include "game/sprite/Sprite.h"
 #include "game/TCPConn.h"
 #include "game/clsound/ClSound.h"
-#include "game/FlowDispatcher_private.h"
+#include "game/Debug.h"
+#include "game/SceneFlow.h"
+#include "game/SpriteHandle.h"
+
+extern "C" {
+extern const char g_emptyLabel[4];
+}
 
 /* .rodata 0x802E89A0..0x802E8F38: the shared speed curve table, the build
  * stamp, the label the constructor prints, then the string literals of the

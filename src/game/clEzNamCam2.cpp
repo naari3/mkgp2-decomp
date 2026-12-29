@@ -4,13 +4,493 @@
  * `-inline deferred,auto -sym on`: definitions in reverse address order; the
  * template and inline members land in their headers' .text sections.
  * docs/notes/rtti_classes.md, "clEzNamCam2 family". */
-#include "game/NamCamFlow_private.h"
+#include "game/NamCam.h"
+#include "game/PCBCheck.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/Sci2CardRW.h"
+#include "game/types/size_t.h"
+#include "game/FlowScene.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/clMnTaskInterface.h"
+#include "game/types/clYTaskManager.h"
+#include "game/NamCamCountTask.h"
+#include "game/clGame.h"
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+
+#include <dolphin/gx/GXStruct.h>
+
+/* Private views of the camera capture flow, inferred from target accesses. */
+#include "game/types/operator_new.h"
+
+/* What the camera image's two owners point to. ASSUMED: the target deletes the
+ * GX state saver and an unused one-byte object through the same destructor, so
+ * both are held as one type, one byte large with an empty destructor (the
+ * second null check inside the owner's destructor). */
+struct NamCamByte {
+    unsigned char value;
+    ~NamCamByte() {}
+};
+struct NamCamImage {
+    unsigned char ready;
+    char pad01[3];
+    std::auto_ptr<NamCamByte> display;
+    std::auto_ptr<NamCamByte> scratch;
+    GXTexObj texture;
+    NamCamImage();
+    void Draw();
+};
+struct NamCamBuffers {
+    int size;
+    char *pixels;
+    char descriptor[0xC];
+    NamCamBuffers();
+    ~NamCamBuffers() {
+        if (pixels) { delete[] pixels; pixels = 0; }
+    }
+};
+/* The clEzNamCam2 camera session: image and buffer owners plus the pixel
+ * buffer (not the attract/photo-flow NamCamCapture in types/). */
+struct NamCamSession {
+    std::auto_ptr<NamCamImage> image;
+    std::auto_ptr<NamCamBuffers> buffers;
+    unsigned char ready;
+    char pad09[3];
+    char *pixels;
+    NamCamSession();
+    ~NamCamSession() { NamCam_End(); delete[] pixels; }
+};
+
+/* The scene list the camera scene owns (its destructor is defined here, in
+ * NamCamFlow_mntask.inc). */
+#include "game/types/clMnTaskManager.h"
+
+/* The camera scenes' base: capture, fade and the countdown timer. */
+class clNamcamMenuInterface : public clSceneInterface {
+public:
+    std::auto_ptr<NamCamSession> capture;
+    int player;
+    std::auto_ptr<clIntCounter> fade;
+    int color;
+    int timer;
+    unsigned char camera;
+    char pad1D[3];
+    clNamcamMenuInterface(int player);
+    virtual ~clNamcamMenuInterface();
+};
+/* The photo-taking scene. */
+class clEzNamCam2 : public clNamcamMenuInterface {
+public:
+    /* state: Update's steps */
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_COUNTDOWN = 1,   /* TickCountdown; without a camera it skips to REVIEW */
+        STATE_FLASH = 2,       /* the shot: fades out of white */
+        STATE_REVIEW = 3,      /* until a press or the timer runs out */
+        STATE_SYNC = 4,
+        STATE_COPY = 5,        /* copies the capture */
+        STATE_FADE_OUT = 6,
+        STATE_FINISH = 7
+    };
+    int state;
+    std::auto_ptr<clMnTaskManager> list;
+    TextManager *text;
+    clEzNamCam2(int player, int mode);
+    virtual ~clEzNamCam2();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
+    void DrawLabels();
+    void TickCountdown();
+    void DrawPrompt();
+    void CopyCapture();
+};
+
+extern "C" {
+extern const int g_namCamSkipTime;
+struct PcbSyncSnapshot;
+struct InputManager;
+void UiSE_TimeVoice(int);
+void UiSE_NamCamDone();
+extern const int g_namCamReviewTime;
+extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
+extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
+}
 #include "game/InputButtons.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
-#include "game/NamCamFlow_layout_private.h"
-#include "game/NamCamFlow_missing_private.h"
+/* Native shared layout and resource tables, 803BDF20..803BE56C. */
+struct NamCamPoolPrefix { float layout[255]; int palette[14][3]; };
+static const NamCamPoolPrefix kNamCamPrefix = {
+{
+    1.0f,
+    0.7f,
+    0.9f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    66.66667f,
+    1000.0f,
+    66.66667f,
+    2000.0f,
+    66.66667f,
+    3000.0f,
+    66.66667f,
+    4000.0f,
+    66.66667f,
+    5000.0f,
+    66.66667f,
+    0.0f,
+    0.0f,
+    500.0f,
+    83.333336f,
+    1000.0f,
+    83.333336f,
+    2000.0f,
+    83.333336f,
+    3000.0f,
+    83.333336f,
+    4000.0f,
+    83.333336f,
+    5000.0f,
+    83.333336f,
+    0.0f,
+    0.0f,
+    500.0f,
+    83.333336f,
+    1000.0f,
+    83.333336f,
+    2000.0f,
+    83.333336f,
+    3000.0f,
+    83.333336f,
+    4000.0f,
+    83.333336f,
+    5000.0f,
+    83.333336f,
+    0.0f,
+    0.0f,
+    500.0f,
+    83.333336f,
+    1000.0f,
+    83.333336f,
+    2000.0f,
+    83.333336f,
+    3000.0f,
+    83.333336f,
+    4000.0f,
+    83.333336f,
+    5000.0f,
+    83.333336f,
+    0.0f,
+    0.0f,
+    500.0f,
+    83.333336f,
+    1000.0f,
+    83.333336f,
+    2000.0f,
+    83.333336f,
+    3000.0f,
+    83.333336f,
+    4000.0f,
+    83.333336f,
+    5000.0f,
+    83.333336f,
+    0.0f,
+    0.0f,
+    500.0f,
+    83.333336f,
+    1000.0f,
+    83.333336f,
+    2000.0f,
+    83.333336f,
+    3000.0f,
+    83.333336f,
+    4000.0f,
+    83.333336f,
+    5000.0f,
+    83.333336f,
+    0.0f,
+    0.0f,
+    500.0f,
+    83.333336f,
+    1000.0f,
+    83.333336f,
+    2000.0f,
+    83.333336f,
+    3000.0f,
+    83.333336f,
+    4000.0f,
+    83.333336f,
+    5000.0f,
+    83.333336f
+},
+{
+    {0x60, 0xff, 0x0},
+    {0xc8, 0x40, 0x0},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff},
+    {0x0, 0x60, 0xff}
+}
+};
+#include "game/types/shared_data.h"
+#include "game/types/Vec2.h"
+SHARED_STATIC const Vec2 kNamCamBorderA[4] = {
+    {96.0f, 144.0f},
+    {288.0f, 144.0f},
+    {480.0f, 144.0f},
+    {608.0f, 144.0f}
+};
+SHARED_STATIC const Vec2 kNamCamBorderB[4] = {
+    {96.0f, 384.0f},
+    {288.0f, 384.0f},
+    {480.0f, 384.0f},
+    {608.0f, 384.0f}
+};
+static const Vec2 kNamCamLabels[2] = {
+    {139.0f, 54.0f},
+    {195.0f, 59.0f}
+};
+/* A resource id in the Japanese and the English version. */
+struct NamCamLangRes {
+    int jp;
+    int en;
+};
+static const NamCamLangRes kNamCamPlayerLabels[4] = {
+    {0x510, 0x1aa},
+    {0x511, 0x1ab},
+    {0x512, 0x1ac},
+    {0x513, 0x1ad}
+};
+static const Vec2 kNamCamConfirm[2] = {
+    {320.0f, 348.0f},
+    {320.0f, 348.0f}
+};
+static const int kNamCamIcons[11][4] = {
+    {0x55c, 0x55d, 0x55e, 0x55f},
+    {0x558, 0x559, 0x55a, 0x55b},
+    {0x56c, 0x56d, 0x56e, 0x56f},
+    {0x568, 0x569, 0x56a, 0x56b},
+    {0x554, 0x555, 0x556, 0x557},
+    {0x550, 0x551, 0x552, 0x553},
+    {0x54c, 0x54d, 0x54e, 0x54f},
+    {0x570, 0x571, 0x572, 0x573},
+    {0x564, 0x565, 0x566, 0x567},
+    {0x560, 0x561, 0x562, 0x563},
+    {0x548, 0x549, 0x54a, 0x54b}
+};
+static const NamCamLangRes kNamCamModes[11] = {
+    {0x71e, 0x259},
+    {0x71f, 0x25a},
+    {0x722, 0x25d},
+    {0x720, 0x25b},
+    {0x723, 0x25e},
+    {0x724, 0x25f},
+    {0x725, 0x260},
+    {0x721, 0x25c},
+    {0x728, 0x263},
+    {0x727, 0x262},
+    {0x726, 0x261}
+};
+static const Vec2 kNamCamEnglish[2] = {
+    {160.0f, 400.0f},
+    {170.0f, 420.0f}
+};
+static const Vec2 kNamCamJapanese[2] = {
+    {200.0f, 400.0f},
+    {207.5f, 420.0f}
+};
+#include "game/types/Vec2.h"
+#include "game/clTPLLoad.h"
+#include "game/types/clButtonLamp.h"
+#include "game/types/BackupData.h"
+#include "game/G2DLoad.h"
+
+#include <dolphin/gx.h>
+#include <dolphin/os/OSCache.h>
+/* GXPosition2s16 and GXTexCoord1x8 written out: the SDK inlines from
+ * dolphin/gx/GXVert.h change the code of clEzNamCam2's Draw. */
+static inline void NamCamPosition(short x, short y) {
+    *(volatile short *)0xCC008000 = x;
+    *(volatile short *)0xCC008000 = y;
+}
+static inline void NamCamTexCoord(unsigned char index) {
+    *(volatile unsigned char *)0xCC008000 = index;
+}
+
+extern "C" {
+void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
+#ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (clEzNamCam2.cpp) */
+extern const Vec2 kNamCamBorderA[4], kNamCamBorderB[4];
+#endif
+extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
+extern short g_namCamPhotoPosX, g_namCamPhotoPosY;
+extern float g_namCamFrameScale;
+}
 #include "game/types/GXStateSaver.h"
 #include "game/Profiler.h"
 

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLMNCARDRENEW_H
 #define GAME_TYPES_CLMNCARDRENEW_H
 /* The card-renew prompt (game/MnCardRenew.cpp, private parts in
- * game/MnCardRenewPrivate.h); the card setup flow
+ * MnCardRenew.cpp); the card setup flow
  * (game/clRsCard.cpp) creates one. */
 #include "game/FlowScene.h"
 struct CoinCounter; struct ChoicePanel; struct FlowPanel; struct SpritePairOwner;

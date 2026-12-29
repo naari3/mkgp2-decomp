@@ -19,7 +19,17 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
-#include "game/RankingSpriteOwner_private.h"
+#include "game/FlowScene.h"
+#include "dolphin/mtx.h"
+
+extern "C++" {
+#include <memory>
+}
+struct RankingPlacement {
+    float x, y, z, start, field10, field14, rx, ry;
+    float RankingPlacementY() const;
+    float RankingPlacementZ() const;
+};
 #include "game/types/pcb_link.h"
 #include "game/types/size_t.h"
 #include "game/clGame.h"

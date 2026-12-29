@@ -1,7 +1,9 @@
 #include "game/DisplayContext.h"
 #include "game/types/DisplayContext.h"
 extern "C" {
-#include <game/DebugTextPrivate.h>
+#include <dolphin/mtx.h>
+
+#include <dolphin/os/OSFont.h>
 #include <dolphin/gx.h>
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use

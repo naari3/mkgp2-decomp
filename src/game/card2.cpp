@@ -46,7 +46,11 @@ inline int PlayerData::ExcludePairs(int n) {
     return n;
 }
 
-#include "game/PlayerData_GrantItemPrivate.h"
+#include "game/PlayerDataProgressPrivate.h"
+
+/* The unlock table records. */
+#include "game/types/UnlockRemap.h"
+#include "game/types/UnlockGrant.h"
 #include "game/types/shared_data.h"
 /* The shared header table every such unit carries (0x8039C718). */
 #include "game/speed_curves.h"
