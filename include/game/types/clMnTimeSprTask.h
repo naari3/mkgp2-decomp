@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLMNTIMESPRTASK_H
 #define GAME_TYPES_CLMNTIMESPRTASK_H
 #include "game/FlowCountdown.h"
-#include "game/types/clMnTaskInterface.h"
 /* One of the fifteen blinking timer dots (vtable __vt__17clMnTimeLightsSpr). */
 /* clMnTimeLightsSpr::active: one countdown light's blink. */
 enum TimeLightStep {

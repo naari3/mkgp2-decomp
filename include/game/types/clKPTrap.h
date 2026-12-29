@@ -1,15 +1,12 @@
 #ifndef GAME_TYPES_CLKPTRAP_H
 #define GAME_TYPES_CLKPTRAP_H
 
-#include "game/types/size_t.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/GrowEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/types/DListQuadInfo.h"
-#include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_DObj.h"
-#include "game/types/HSD_PObj.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/MapEffectFA.h"
 

@@ -1,10 +1,8 @@
 #ifndef GAME_TYPES_CLMNPEDALTASKS_H
 #define GAME_TYPES_CLMNPEDALTASKS_H
 
-#include "game/FlowCountdown.h"
 #include "game/clMnBackTask.h"
 #include "game/FlowScene.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/GameIds.h"
 #include "game/SpriteHandle.h"
 #include "game/clFloatCntScheduler.h"

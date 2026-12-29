@@ -13,7 +13,6 @@ class clDrawManager;
 // Shared class definitions for the converted EnemyFace methods and face destructor.
 // The remaining renderer units retain their existing private views.
 
-#include "game/types/size_t.h"
 #include "game/Scene3D.h"
 extern "C++" {
 }
@@ -27,14 +26,10 @@ extern "C++" {
 
 #include "game/ItemEffectBusPrivate.h"
 
-#include "game/TireSprite.h"
 
 #include "game/EnemyFaceClasses.h"
 
-#include "game/types/operator_new.h"
 #include "sysdolphin/baselib/cobj.h"
-#include "game/clNormal3D.h"
-#include "game/KartItem.h"
 #include "game/SpriteHandle.h"
 extern "C" {
 extern GXTexObj *g_tireSpriteTextures[2];

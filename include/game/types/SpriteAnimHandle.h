@@ -3,7 +3,6 @@
 
 #include "game/CreditHud.h"
 #include "game/types/SpriteAnimData.h"
-#include "game/types/operator_new.h"
 
 /* A Sprite with a cached copy of its animation parameters (0xCC bytes):
  * keys are the values to show, params what the sprite has now; Flush pushes

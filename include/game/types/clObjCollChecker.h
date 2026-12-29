@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLOBJCOLLCHECKER_H
 #define GAME_TYPES_CLOBJCOLLCHECKER_H
 
-#include "game/types/size_t.h"
 
 struct CollisionObject;
 extern "C++" {

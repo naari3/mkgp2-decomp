@@ -8,7 +8,6 @@
 #include "game/types/ConfettiField.h"
 #include "game/clGame.h"
 #include "game/LObjList.h"
-#include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
 
 
@@ -300,7 +299,6 @@ extern const short g_resultFrameAnimBase[4];
 }
 
 #include "game/types/KartDriver.h"
-#include "game/resultscene/resultscene_nm1.h"
 #include "game/clCSSceneCreators.h"
 #include "game/types/str_fns.h"
 

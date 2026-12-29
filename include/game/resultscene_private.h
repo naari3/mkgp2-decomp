@@ -5,7 +5,6 @@
 /* The popup labels are TextManager lines. */
 #include "game/types/TextManager.h"
 
-#include "game/types/clMenuInput.h"
 
 /* 24-byte staff-roll records: text, cached length, scroll y, colour and
  * a "large font" flag. The table ends with a null text. */

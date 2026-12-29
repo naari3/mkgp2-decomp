@@ -10,13 +10,11 @@
  */
 
 
-#include "game/types/Vec2.h"
 
 /* Stack TextManager built by TextManager::Init; glyph codes start at +0x24. */
 
 class clRankLog;
 
 
-#include "game/types/clCDispInterface.h"
 
 #endif

@@ -11,7 +11,6 @@ enum StrPcbLamp {
 /* StrPcb: the steering wheel board (force feedback), driven over the serial
  * port and the JVS outputs (StrPcbDevice.cpp). */
 #include "game/types/bitfields.h"
-#include "game/types/size_t.h"
 
 typedef unsigned char u8;
 

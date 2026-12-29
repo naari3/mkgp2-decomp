@@ -22,7 +22,6 @@ clCrsDisp *clCrsDisp_Create(int unused, int layer);
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/math_fns.h"
 
 /*
  * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base

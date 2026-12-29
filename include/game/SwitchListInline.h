@@ -6,14 +6,11 @@
  * their copies stand in this header's .text, and inside types/SwitchList.h
  * they move (tried 12-29). */
 
-#include "game/clGame.h"
-#include "game/types/size_t.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/SwitchList.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clNormal3D.h"
 #include <dolphin/mtx.h>
-#include "game/types/operator_new.h"
 
 /* The pair starts with both models shown; the bounding sphere is the
  * high-detail model's, and the switch distance is 2860 units. */

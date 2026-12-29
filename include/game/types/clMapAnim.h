@@ -4,7 +4,6 @@
 #include "game/Debug.h"
 
 #include <vector>
-#include "game/types/size_t.h"
 
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/operator_new.h"

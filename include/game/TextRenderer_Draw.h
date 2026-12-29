@@ -3,7 +3,6 @@
 
 /* The text renderer's functions (TextRenderer_Draw.cpp), as defined there. */
 
-#include "game/types/CharEntry.h"
 #include "game/GlyphLookup.h"
 
 struct TextManager;

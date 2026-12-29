@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_ZPROBE_H
 #define GAME_TYPES_ZPROBE_H
 
-#include "game/types/operator_new.h"
 
 /* A screen point whose depth is read back every frame (zprobe/ZProbe.cpp).
  * Each probe links itself into g_zProbeList when it is built and unlinks

@@ -13,7 +13,6 @@ struct clSceneInterface *clMnSystem_Create(void);
 }
 
 #include "game/clCSSceneCreators.h"
-#include "game/StrPcbDevice.h"
 #include "game/types/RoundResult.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clMnSystem01.h"

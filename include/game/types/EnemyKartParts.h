@@ -8,11 +8,7 @@
  * tools/extab_user_renames.json. C++ only.
  */
 
-#include "game/types/KartDriver.h"
-#include "game/types/KartVisual.h"
-#include "game/types/KartAudioChannel.h"
 #include "game/types/HitPostureMgr.h"
-#include "game/clEnemyRunInterface.h"
 
 /* The kart's waypoint behaviour (types/DriveBehavior.h, needs the MSL C++
  * headers). */

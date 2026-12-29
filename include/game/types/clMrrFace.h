@@ -2,7 +2,6 @@
 #define GAME_CLMRRFACE_H
 
 #include "game/types/VObject.h"
-#include "game/clEnemyParam.h"
 #include "game/GameIds.h"
 #include "game/types/clFaceEffect.h"
 #include "game/types/PathEntry.h"

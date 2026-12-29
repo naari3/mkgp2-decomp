@@ -5,8 +5,6 @@
 #include "game/SpriteHandle.h"
 #include "sysdolphin/baselib/fobj.h"
 #include "game/clLineManager.h"
-#include "game/RaceContext.h"
-#include "game/types/operator_new.h"
 
 extern "C" {
 extern struct ItemSelect *g_itemSelects[4];

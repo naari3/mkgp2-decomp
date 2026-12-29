@@ -4,6 +4,5 @@
 
 #include "game/FlowScene.h"
 #include "game/SpriteHandle.h"
-#include "game/types/math_fns.h"
 
 #endif

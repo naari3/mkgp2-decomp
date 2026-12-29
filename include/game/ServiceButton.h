@@ -1,13 +1,10 @@
 #ifndef GAME_SERVICEBUTTON_H
 #define GAME_SERVICEBUTTON_H
 
-#include "game/Sci2Card.h"
-#include "game/types/size_t.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/BootColor.h"
 #include "game/InputMgr.h"
 #include "game/clGame.h"
-#include "game/types/operator_new.h"
 
 #include <dolphin/vi/vifuncs.h>
 #include <dolphin/gx/GXManage.h>

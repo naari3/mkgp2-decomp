@@ -8,7 +8,6 @@
 #include "game/types/MenuFactoryId.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clMnLabel.h"
-#include "game/types/operator_new.h"
 
 extern "C++" {
 #include <memory>
