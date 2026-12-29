@@ -144,8 +144,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                             group->kyuusyuu.childPhase[index] -= 60.0f;
                         }
                         Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                        float inv = 1.0f / Vec3_Magnitude(&delta);
-                        Vec3_Scale(scale * (5.0f * inv), &delta, &delta);
+                        Vec3_SetLength(&delta, &delta, 5.0f, scale);
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 30.0f) {
@@ -176,8 +175,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                     group->kyuusyuu.spin -= 360.0f;
                 }
                 Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                float inv = 1.0f / Vec3_Magnitude(&delta);
-                Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
+                Vec3_SetLength(&delta, &delta, 6.0f, scale);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                 child->rot.z = Angle_Wrap(DEG_TO_RAD(-group->kyuusyuu.spin));
                 child->PlaceSlot();

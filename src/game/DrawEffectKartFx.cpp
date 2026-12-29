@@ -2096,7 +2096,6 @@ void KartFx_Shield_Update(DrawEffect *self) {
     ShieldChildCursor *cursor;
     int i;
     int ending;
-    float distance;
     int character;
     float factor;
     float scale;
@@ -2328,8 +2327,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&world, root, offset);
     camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&offset, &world, camera);
-    distance = self->scale * (-8.0f * (1.0f / Vec3_Magnitude(&offset)));
-    Vec3_Scale(distance, &offset, &offset);
+    Vec3_SetLength(&offset, &offset, -8.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &offset);
     character = KartFx_GetCharacter(self->work.driver);
     factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
@@ -2851,7 +2849,7 @@ void KartFx_Fire_Update(DrawEffect *self) {
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
     Vec *camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&displacement, &self->pos, camera);
-    Vec3_Scale(-12.0f * (1.0f / Vec3_Magnitude(&displacement)) * self->scale, &displacement, &displacement);
+    Vec3_SetLength(&displacement, &displacement, -12.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &displacement);
     Vec3_Scale(self->scale, &displacement, &self->work.offset);
     Mtx44_TransformVec3(&displacement, g_drawEffectCamera.world, displacement);
@@ -4119,7 +4117,7 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     Mtx44_TransformVec3(&world, m, off);
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
-    Vec3_Scale(-2.5f * (1.0f / Vec3_Magnitude(&off)) * self->scale, &off, &off);
+    Vec3_SetLength(&off, &off, -2.5f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
     self->PlaceSlotUnturned();
     DrawEffect_TickTimers(self->work.timers);

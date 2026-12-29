@@ -222,7 +222,7 @@ void Item_Tick_JigenBakudan(ItemObject *item)
         if (context->effect) {
             JointByName_GetWorldPosition(&cameraEffectPosition, &item->sprite, "item_center_joint");
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
-            Vec3_Scale(item->scale * (2.0f * (1.0f / Vec3_Magnitude(&cameraOffset))), &cameraOffset, &cameraOffset);
+            Vec3_SetLength(&cameraOffset, &cameraOffset, 2.0f, item->scale);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
             if (item->sprite.animated) context->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
             else context->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * item->scale, 0.0f);

@@ -67,6 +67,11 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 inline void Vec3_SetLength(Vec *dst, const Vec *src, float length) {
     Vec3_Scale(length * (1.0f / Vec3_Magnitude(src)), dst, src);
 }
+
+/* The same, for something drawn at `scale`: to length * scale. */
+inline void Vec3_SetLength(Vec *dst, const Vec *src, float length, const float &scale) {
+    Vec3_Scale(length * (1.0f / Vec3_Magnitude(src)) * scale, dst, src);
+}
 #endif
 
 #ifdef __cplusplus

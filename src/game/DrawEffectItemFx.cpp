@@ -110,7 +110,7 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
 
     if (this != 0) {
         Vec3_Subtract_DestFirst(&delta, &origin, &g_drawEffectCamera.eye);
-        Vec3_Scale(2.0f * (1.0f / Vec3_Magnitude(&delta)) * speed, &delta, &delta);
+        Vec3_SetLength(&delta, &delta, 2.0f, speed);
         Vec3_Add_DestFirst(&this->pos, &origin, &delta);
         scale = 1.5f * speed;
         Float_StepUp(&work.fade.level, 0.02f, 1.0f);
