@@ -61,6 +61,15 @@ struct clMnCardT0 : clMnTaskInterface {
     void Start();
     void Advance();
     void Close();
+
+    /* The page's own timer drives the counter on the screen. */
+    void ShowTimeLeft(int time) {
+        clMnTaskInterface *counter = seq->Find(TASK_TIMER);
+        if (counter) {
+            dynamic_cast<clMnTimeSprTask *>(counter)->SetTimer(time);
+        }
+    }
+
     clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(STATE_OPEN), result(0) {
         PreloadResource(RES_BLANK);
         PreloadResource(RES_SEL3_SHADOW);
@@ -239,10 +248,7 @@ void clMnCardT0::run() {
         if (saveTask) {
             saveTimer = dynamic_cast<clMnCardT01 *>(saveTask)->timer;
         }
-        clMnTaskInterface *q = seq->Find(TASK_TIMER);
-        if (q) {
-            dynamic_cast<clMnTimeSprTask *>(q)->SetTimer(saveTimer);
-        }
+        ShowTimeLeft(saveTimer);
         if (!saveTask) {
             state = STATE_CLOSE;
         }
@@ -258,10 +264,7 @@ void clMnCardT0::run() {
         if (p) {
             n = dynamic_cast<clMnCardT02 *>(p)->timer;
         }
-        clMnTaskInterface *q = seq->Find(TASK_TIMER);
-        if (q) {
-            dynamic_cast<clMnTimeSprTask *>(q)->SetTimer(n);
-        }
+        ShowTimeLeft(n);
         if (!p) {
             state = STATE_CLOSE;
         }

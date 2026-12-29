@@ -1484,6 +1484,39 @@ public:
     float width;        /* the ticker's length in pixels */
 };
 
+/* One frame of either page: `alpha` is the black over it. */
+static inline void Namcam_Step(int &state, float &t, float &alpha, float fade) {
+    switch (state) {
+    case NAMCAM_SHOW:
+        t += 1.0f;
+        if (t < fade) {
+            alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
+        } else {
+            alpha = 0.0f;
+        }
+        if (t >= 600.0f) {
+            SetSyncTarget(SYNC_NAMCAM_END);
+            state = NAMCAM_SYNC;
+            t = 0.0f;
+        }
+        break;
+    case NAMCAM_SYNC:
+        alpha = 0.0f;
+        if (PcbSync_AllKartsInValidSelectState()) {
+            state = NAMCAM_FADE_OUT;
+            t = 0.0f;
+        }
+        break;
+    case NAMCAM_FADE_OUT:
+        t += 1.0f;
+        alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
+        if (t >= fade) {
+            state = clCSSceneAttract::clTaskInterface::STATE_DONE;
+        }
+        break;
+    }
+}
+
 /* The logos clCSPartsRogo2 shows (which). */
 enum RogoLogo {
     LOGO_NINTENDO,
@@ -1723,35 +1756,7 @@ inline void clCSPartsNamcam::Update() {
         scroll = 0.0f;
     }
     float fade = g_attractFadeFrames;
-    switch (state) {
-    case NAMCAM_SHOW:
-        t += 1.0f;
-        if (t < fade) {
-            alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
-        } else {
-            alpha = 0.0f;
-        }
-        if (t >= 600.0f) {
-            SetSyncTarget(SYNC_NAMCAM_END);
-            state = NAMCAM_SYNC;
-            t = 0.0f;
-        }
-        break;
-    case NAMCAM_SYNC:
-        alpha = 0.0f;
-        if (PcbSync_AllKartsInValidSelectState()) {
-            state = NAMCAM_FADE_OUT;
-            t = 0.0f;
-        }
-        break;
-    case NAMCAM_FADE_OUT:
-        t += 1.0f;
-        alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
-        if (t >= fade) {
-            state = STATE_DONE;
-        }
-        break;
-    }
+    Namcam_Step(state, t, alpha, fade);
 }
 
 inline clCSPartsNamcam::~clCSPartsNamcam() {
@@ -2129,6 +2134,24 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */
 #include "game/types/clMenuInput.h"
+/* One frame of either logo page: fade in over 30 frames, hold to 90, fade
+ * out over 28 and end at 120. */
+static inline void Logo_Step(int &state, float &t, unsigned char &alpha) {
+    if (state != clCSSceneAttract::clTaskInterface::STATE_DONE) {
+        if (t < 30.0f) {
+            alpha = 255.0f * Saturate<float>(t / 30.0f, 0.0f, 1.0f);
+        } else if (t >= 90.0f) {
+            alpha = 255.0f * (1.0f - Saturate<float>((t - 90.0f) / 28.0f, 0.0f, 1.0f));
+        } else {
+            alpha = 0xFF;
+        }
+        t += 1.0f;
+        if (t >= 120.0f) {
+            state = clCSSceneAttract::clTaskInterface::STATE_DONE;
+        }
+    }
+}
+
 /* The Nintendo logo on white at alpha (see clCSPartsNamco::Draw). */
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
@@ -2187,22 +2210,8 @@ inline unsigned char clCSPartsNintendo::IsDone() {
     return state == STATE_DONE;
 }
 
-/* clCSPartsNintendo::Update and clCSPartsNamco::Update: fade in over 30
- * frames, hold to 90, fade out over 28 and end at 120. */
 inline void clCSPartsNintendo::Update() {
-    if (state != STATE_DONE) {
-        if (t < 30.0f) {
-            alpha = 255.0f * Saturate<float>(t / 30.0f, 0.0f, 1.0f);
-        } else if (t >= 90.0f) {
-            alpha = 255.0f * (1.0f - Saturate<float>((t - 90.0f) / 28.0f, 0.0f, 1.0f));
-        } else {
-            alpha = 0xFF;
-        }
-        t += 1.0f;
-        if (t >= 120.0f) {
-            state = STATE_DONE;
-        }
-    }
+    Logo_Step(state, t, alpha);
 }
 
 inline clCSPartsNintendo::~clCSPartsNintendo() {
@@ -2277,19 +2286,7 @@ inline unsigned char clCSPartsNamco::IsDone() {
 }
 
 inline void clCSPartsNamco::Update() {
-    if (state != STATE_DONE) {
-        if (t < 30.0f) {
-            alpha = 255.0f * Saturate<float>(t / 30.0f, 0.0f, 1.0f);
-        } else if (t >= 90.0f) {
-            alpha = 255.0f * (1.0f - Saturate<float>((t - 90.0f) / 28.0f, 0.0f, 1.0f));
-        } else {
-            alpha = 0xFF;
-        }
-        t += 1.0f;
-        if (t >= 120.0f) {
-            state = STATE_DONE;
-        }
-    }
+    Logo_Step(state, t, alpha);
 }
 
 inline clCSPartsNamco::~clCSPartsNamco() {
@@ -3871,35 +3868,7 @@ void clCSPartsNamcam2::Update() {
         }
     }
     float fade = g_attractFadeFrames;
-    switch (state) {
-    case NAMCAM_SHOW:
-        t += 1.0f;
-        if (t < fade) {
-            alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
-        } else {
-            alpha = 0.0f;
-        }
-        if (t >= 600.0f) {
-            SetSyncTarget(SYNC_NAMCAM_END);
-            state = NAMCAM_SYNC;
-            t = 0.0f;
-        }
-        break;
-    case NAMCAM_SYNC:
-        alpha = 0.0f;
-        if (PcbSync_AllKartsInValidSelectState()) {
-            state = NAMCAM_FADE_OUT;
-            t = 0.0f;
-        }
-        break;
-    case NAMCAM_FADE_OUT:
-        t += 1.0f;
-        alpha = Saturate<float>(t / fade, 0.0f, 1.0f);
-        if (t >= fade) {
-            state = STATE_DONE;
-        }
-        break;
-    }
+    Namcam_Step(state, t, alpha, fade);
     if (0.0f < alpha) {
         ResCtrl c;
         c.Clear();
