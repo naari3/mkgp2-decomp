@@ -13,8 +13,7 @@
 inline CoinContinue::CoinContinue()
     : state(0), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 5)) {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    ChoicePanel *popup = detail.get();
-    popup->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
+    detail.get()->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
     ItemDisplay_GetOrCreate()->Start(0x1AE8);
     Prompt_PlaceAtBottom(prompt);
     prompt->Reset();

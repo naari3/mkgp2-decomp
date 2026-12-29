@@ -72,8 +72,7 @@ static inline void CrossVec(Vec *out, const Vec *a, const Vec *b) {
 }
 
 inline float Car_Vec3Length(const Vec *v) {
-    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    return len;
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
 inline float Car_Vec3Normalize(Vec *v) {
