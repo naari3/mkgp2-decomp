@@ -37,6 +37,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemKartHoldInline.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -574,9 +575,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         }
     } else {
         context->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
-        Mtx44_GetTranslation_RowMajor(&currentTranslation, context->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
+        Item_MoveWithKart(item, context, &currentTranslation);
     }
     item->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + item->rotation.x);
     switch (item->mode) {

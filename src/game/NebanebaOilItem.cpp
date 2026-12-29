@@ -34,6 +34,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemKartHoldInline.h"
 
 /* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
@@ -387,10 +388,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
-            Vec3_Copy(&sub->vel, &self->velocity);
-            Item_Stop(self);
+            Item_HoldToKart(self, sub, &kartTrans);
         }
         self->step++;
         break;
@@ -427,9 +425,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         }
     } else {
         NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&anchorTrans, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
+        Item_MoveWithKart(self, sub, &anchorTrans);
     }
     Item_HideInFirstPerson(self, sub->target);
 }

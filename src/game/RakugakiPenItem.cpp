@@ -36,6 +36,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
+#include "game/ItemKartHoldInline.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -266,10 +267,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
         ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY);
         Item_BeginFallFade(item, &work->timers[0]);
         if (work->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&initialRoot, work->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&work->anchor, &item->position, &initialRoot);
-            Vec3_Copy(&work->vel, &item->velocity);
-            Item_Stop(item);
+            Item_HoldToKart(item, work, &initialRoot);
         }
         item->step++;
         break;
@@ -292,9 +290,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
         }
     } else {
         work->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
-        Mtx44_GetTranslation_RowMajor(&followingRoot, work->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &followingRoot, &work->anchor);
+        Item_MoveWithKart(item, work, &followingRoot);
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
