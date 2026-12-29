@@ -49,13 +49,6 @@ extern signed char g_nextTlutName;
  * this function into itself's levels and calls the stub out of line where the
  * depth runs out. */
 
-/* ASSUMED: two compiled-out assertions. Nothing of them is left in the code,
- * but the inliner counts the empty statements, and with them this function is
- * too heavy for PreloadResource (below) to inline: the target calls it out of
- * line at all four of PreloadResource's self-inlined levels. Two or more
- * anywhere in the function give that; what was asserted is not recoverable
- * (docs/thread_tips.md, "Sprite handle TU"). */
-#define RESSLOT_ASSERT(cond) ((void)0)
 #pragma pop
 
 /*
@@ -1311,10 +1304,10 @@ ResourceSlot::ResourceSlot() {
 
 /* Loads resource id's texture palette (ids from 0x2B00 are display
  * buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones, for
- * each texture in it. */
+ * each texture in it. The two locals (buffer, entry) count in the inliner's
+ * estimate: without one of them PreloadResource inlines this function, which
+ * the target calls (docs/thread_tips.md, "Sprite handle TU"). */
 unsigned char ResourceSlot::Load(int id) {
-    RESSLOT_ASSERT(this);
-    RESSLOT_ASSERT(id >= 0);
     int group = ResourceTable_GetGroupKey(id);
     if (id < 0x2B00) {
         const char *path = ResourceTable_GetFilePathPtr(id);
@@ -1323,7 +1316,8 @@ unsigned char ResourceSlot::Load(int id) {
         }
         TEXLoadPalette_Retry(&palette, path);
     } else {
-        palette = DisplayBuffer_GetByIndex(id - 0x2B00);
+        int buffer = id - 0x2B00;
+        palette = DisplayBuffer_GetByIndex(buffer);
     }
     if (!palette) {
         return 0;
@@ -1335,7 +1329,8 @@ unsigned char ResourceSlot::Load(int id) {
     tlutObjs = new GXTlutObj[count];
     tlutNames = new unsigned char[count];
     for (int i = 0; i < count; i++) {
-        if (TEXGetPaletteEntry(palette, i)->clut) {
+        TEXDescriptor *entry = TEXGetPaletteEntry(palette, i);
+        if (entry->clut) {
             tlutNames[i] = g_nextTlutName;
             g_nextTlutName++;
             if (g_nextTlutName >= 0x10) {
