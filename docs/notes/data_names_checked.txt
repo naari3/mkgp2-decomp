@@ -2671,7 +2671,7 @@ g_courseRowLayouts
 g_cupArrowPositions
 g_cupIconIds
 g_cupMapIds
-g_cupMusicIds
+g_cupBannerIds
 g_cupNames
 g_dbgConsoleBuf
 g_dbgConsoleCols

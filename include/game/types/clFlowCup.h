@@ -50,10 +50,10 @@ public:
     Sprite *pageBack;     /* page back: anim 0x185, 0x18F on page 1 (names from the anims) */
     Sprite *message;
     CupSlot slots[9];
-    Sprite *music;
-    int musicState;
+    Sprite *banner;       /* the cup banner (g_cupBannerIds); state 0 intro, 1 shown, 2 leaving */
+    int bannerState;
     int unlockedRounds;   /* rounds open on this page (RefreshUnlocks) */
-    int musicSel;
+    int bannerSel;
     unsigned char showPageBack; /* pageBack created (frame 40 of the intro) */
     int roundState[4];    /* per round: 1 open, 0 next to open, -1 locked; picks pairs[i]'s mark */
     float timeLeft;
@@ -88,14 +88,14 @@ public:
     void RefreshUnlocks(int round);
     void DrawSide();
     void SetPairAlpha(float a);
-    void PlayCupMusic(int sel);
+    void ShowCupBanner(int sel);
     void UpdateSides();
     int GetRound();
     void ShowTile(CupSlot *slot, int index, int anim, float dy);
 private:
     /* Ordinary functions automatic inlining expands into their callers
      * (clFlowCup.cpp, "Plain helpers"). */
-    void CreateMusic();
+    void CreateBanner();
     void CountDown();
     void StopTimer();
 };
