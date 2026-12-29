@@ -703,10 +703,7 @@ clCGameRB::clCGameRB() {
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(),
                           0, 1, -1, 0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
+    car->GetDriver()->EnableEffects();
     g_playerRenderObj = car->GetDriver();
     SetPlayerCarObject(car);
     float *mtx = car->GetTransformMatrix();

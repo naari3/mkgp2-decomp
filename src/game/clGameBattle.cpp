@@ -295,7 +295,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Player car");
     g_playerRenderObj = g_carObjects[g_vsMyPcb]->GetDriver();
     SetPlayerCarObject(g_carObjects[g_vsMyPcb]);
-    g_playerRenderObj->effectsEnabled = 1;
+    g_playerRenderObj->EnableEffects();
 
     for (i = 0; i < CAR_SLOTS; ++i) {
         if (g_carObjects[i]) {

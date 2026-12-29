@@ -827,7 +827,7 @@ clCGameKP::clCGameKP() {
     clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
-    driver->effectsEnabled = 1;
+    driver->EnableEffects();
     visual = new KartVisual(1, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     visual->ResetTireStrength(0.0f, 1.0f);
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);

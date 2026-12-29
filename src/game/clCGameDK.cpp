@@ -258,14 +258,8 @@ clCGameDK::clCGameDK() {
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
-    {
-        KartDriver *r = car->GetDriver();
-        r->localPlayer = 1;
-    }
+    car->GetDriver()->EnableEffects();
+    car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);

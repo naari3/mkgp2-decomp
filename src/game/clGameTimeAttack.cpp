@@ -75,8 +75,6 @@ extern ItemSelectChildSprite *g_taItemIcon;
 extern class clCarObject *g_taGhostCar;
 }
 
-static void EnableKartEffects(KartDriver *driver) { driver->effectsEnabled = 1; }
-
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 extern "C" {
@@ -274,7 +272,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_kartStartSlot = g_taKartSlot;
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), GetCcClass(), GetKartVariant(), 1, -1, 0, 0);
-    EnableKartEffects(g_carObjects[0]->GetDriver());
+    g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     if (CameraAvailable_Get() && !g_playerData.camera) g_carObjects[0]->GetDriver()->SetRankIcon(0);
     g_playerRenderObj = g_carObjects[0]->GetDriver();

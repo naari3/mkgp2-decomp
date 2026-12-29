@@ -347,10 +347,7 @@ clCGameMR::clCGameMR() {
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 0,
                           0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
+    car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ProcessSystemTick(0);

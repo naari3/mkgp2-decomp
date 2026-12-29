@@ -286,14 +286,8 @@ clCGameDN::clCGameDN() {
     car =
         new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
-    {
-        KartDriver *r = car->GetDriver();
-        r->localPlayer = 1;
-    }
+    car->GetDriver()->EnableEffects();
+    car->GetDriver()->SetLocalPlayer();
     car->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     itemSlot = new ItemSelectChildSprite(0);
     itemSlot->SetItem(ITEM_DASH_KINOKO, 0);

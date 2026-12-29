@@ -262,10 +262,7 @@ clGameSingle::clGameSingle() {
     g_carObjects[0] =
         new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY,
                         GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0);
-    {
-        KartDriver *render = g_carObjects[0]->GetDriver();
-        render->effectsEnabled = 1;
-    }
+    g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamPhotoTaken) {
@@ -310,10 +307,7 @@ clGameSingle::clGameSingle() {
     for (int k = 0; k < 4; k++) {
         g_itemSelects[k] = 0;
     }
-    {
-        KartDriver *variant = RaceSlot_GetDriverPtr(g_playerKartSlot);
-        variant->localPlayer = 1;
-    }
+    RaceSlot_GetDriverPtr(g_playerKartSlot)->SetLocalPlayer();
     g_itemSelects[0] = new ItemSelect(g_playerKartSlot, 1);
     heap = HeapStats_DumpForTag("itemSelect", heap);
     g_carObjects[0]->itemSelect = g_itemSelects[0];
