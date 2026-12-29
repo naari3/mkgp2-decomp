@@ -5,7 +5,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
-#include "game/objview/part_render_private.h"
+#include "game/objview/PartRender.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"

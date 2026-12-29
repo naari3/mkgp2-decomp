@@ -5,7 +5,7 @@
  * star_dust sparkle each frame, two at each of the 12 kShootingStarPoints
  * (60 sparkles at most), and each sparkle fades in for 10 frames and out over
  * 30. */
-#include "game/objview/part_render_private.h"
+#include "game/objview/PartRender.h"
 #include "game/types/clCamera.h"
 #include "game/JObjNav.h"
 #include "game/miyazakishare/DListUtil.h"

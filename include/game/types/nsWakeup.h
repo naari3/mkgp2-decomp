@@ -5,7 +5,7 @@
 #include "game/types/pmf.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/TextRendererPrivate.h"
-#include "game/ServiceButtonPrivate.h"
+#include "game/ServiceButton.h"
 #include "libc/stdarg.h"
 #include "game/types/PrintState.h"
 #include "game/types/Stopwatch.h"

@@ -27,7 +27,7 @@
 #include "game/unused_zero.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/clCSPartsInerface.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/clCSPartsConquer.h"
 

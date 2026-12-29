@@ -11,7 +11,7 @@
 #include "game/CSParts.h"
 #include "game/clGame.h"
 
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbSyncTable.h"
 #include "game/GameIds.h"

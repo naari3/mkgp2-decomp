@@ -1,5 +1,5 @@
-#ifndef GAME_SPRITEANIMHANDLE_PRIVATE_H
-#define GAME_SPRITEANIMHANDLE_PRIVATE_H
+#ifndef GAME_TYPES_SPRITEANIMHANDLE_H
+#define GAME_TYPES_SPRITEANIMHANDLE_H
 
 #include "game/CreditHud.h"
 #include "game/types/SpriteAnimData.h"

@@ -9,7 +9,7 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
-#include "game/KartChoiceOwnerPrivate.h"
+#include "game/types/clFaceRank.h"
 #include "game/CounterPop.h"
 #include "game/SpriteShowInline.h"
 

@@ -3,7 +3,7 @@
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/InputManager.h"
-#include "game/SpriteBrowser_private.h"
+#include "game/SpriteBrowser.h"
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
 

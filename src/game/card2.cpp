@@ -46,7 +46,7 @@ inline int PlayerData::ExcludePairs(int n) {
     return n;
 }
 
-#include "game/PlayerDataProgressPrivate.h"
+#include "game/PlayerDataProgress.h"
 
 /* The unlock table records. */
 #include "game/types/UnlockRemap.h"
@@ -251,7 +251,7 @@ inline int PlayerData::Resolve(int idx) {
     return id;
 }
 
-#include "game/PlayerDataProgressPrivate.h"
+#include "game/PlayerDataProgress.h"
 #include "game/RoundResult.h"
 
 
@@ -1048,7 +1048,7 @@ static const char *const sCupRankTags[3][8] = {
  * round (round 3) cleared, which opens the class's reverse (URA) rounds:
  * FlowCardCheck then counts the URA stars and shows RES_CARDINFO_URA_STAR,
  * RoundResult passes it on as the ura flag. */
-#include "game/PlayerDataProgressPrivate.h"
+#include "game/PlayerDataProgress.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 
 /* The URA (reverse) cups of class cc open once round 3 of all eight cups is

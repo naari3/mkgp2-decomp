@@ -69,7 +69,7 @@
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-#include "game/ServiceButtonPrivate.h"
+#include "game/ServiceButton.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"

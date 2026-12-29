@@ -25,7 +25,7 @@
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/clMnBackTask.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/BootDispatcher.h"
 #include "game/InputButtons.h"

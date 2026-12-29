@@ -20,7 +20,7 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
 #include "game/DrawEffectPool.h"
-#include "game/ServiceButtonPrivate.h"
+#include "game/ServiceButton.h"
 #include "game/types/operator_new.h"
 extern "C" {
 /* NokoNoko's .rodata: the path the walkers follow, the three behaviour

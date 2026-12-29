@@ -5,7 +5,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/ItemSelectChildSprite.h"
-#include "game/KartChoiceOwnerPrivate.h"
+#include "game/types/clFaceRank.h"
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/ItemTables.h"

@@ -1,5 +1,5 @@
-#ifndef SPRITE_BROWSER_PRIVATE_H
-#define SPRITE_BROWSER_PRIVATE_H
+#ifndef GAME_SPRITEBROWSER_H
+#define GAME_SPRITEBROWSER_H
 
 #include "game/SpriteHandle.h"
 #include "game/Profiler.h"

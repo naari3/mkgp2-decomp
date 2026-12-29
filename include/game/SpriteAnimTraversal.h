@@ -1,5 +1,5 @@
-#ifndef SPRITE_ANIM_TRAVERSAL_PRIVATE_H
-#define SPRITE_ANIM_TRAVERSAL_PRIVATE_H
+#ifndef GAME_SPRITEANIMTRAVERSAL_H
+#define GAME_SPRITEANIMTRAVERSAL_H
 
 /* Animation records consumed by the traversal routines. */
 #include "game/types/SpriteAnimData.h"

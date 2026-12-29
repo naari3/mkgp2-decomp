@@ -3,7 +3,7 @@
 
 #include "game/types/TextManager.h"
 
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 
 /* The refill item chooser of the item select screen (0x54 bytes): its
  * sprite groups and texts, the cursor and the items picked so far.

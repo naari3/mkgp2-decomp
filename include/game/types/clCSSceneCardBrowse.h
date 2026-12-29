@@ -1,6 +1,6 @@
 #ifndef GAME_TYPES_CLCSCENECARDBROWSE_H
 #define GAME_TYPES_CLCSCENECARDBROWSE_H
-#include "game/PlayerDataProgressPrivate.h"
+#include "game/PlayerDataProgress.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"

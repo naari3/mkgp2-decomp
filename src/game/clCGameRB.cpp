@@ -53,7 +53,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/ChallengeInput.h"
 #include <dolphin/mtx.h>
-#include "game/ServiceButtonPrivate.h"
+#include "game/ServiceButton.h"
 #include "game/Terrain.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/os_time.h"

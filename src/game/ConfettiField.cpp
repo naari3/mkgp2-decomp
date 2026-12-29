@@ -26,7 +26,7 @@ const unsigned int kConfettiColors[6] = {
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"
 #include <dolphin/mtx.h>
-#include "game/objview/part_render_private.h"
+#include "game/objview/PartRender.h"
 #include "game/types/operator_new.h"
 }
 

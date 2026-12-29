@@ -1,5 +1,5 @@
-#ifndef SERVICE_BUTTON_PRIVATE_H
-#define SERVICE_BUTTON_PRIVATE_H
+#ifndef GAME_SERVICEBUTTON_H
+#define GAME_SERVICEBUTTON_H
 
 #include "game/Sci2Card.h"
 #include "game/types/size_t.h"

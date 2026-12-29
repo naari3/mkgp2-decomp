@@ -8,7 +8,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/Vec2.h"
 #include "game/types/Sprite.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/types/TextManager.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clInputInterface.h"

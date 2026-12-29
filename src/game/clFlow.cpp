@@ -368,7 +368,7 @@ clFlow::~clFlow() {
 /* ==== clFlow::Update (0x801B8EC0) ==== */
 extern "C"{
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
-#include "game/SpriteBrowser_private.h"
+#include "game/SpriteBrowser.h"
 }
 extern "C"{
 /* types/CoinInput.h defines it inline; the flow calls it out of line */

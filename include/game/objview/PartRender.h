@@ -1,5 +1,5 @@
-#ifndef OBJVIEW_PART_RENDER_PRIVATE_H
-#define OBJVIEW_PART_RENDER_PRIVATE_H
+#ifndef GAME_OBJVIEW_PARTRENDER_H
+#define GAME_OBJVIEW_PARTRENDER_H
 
 #include "game/mapobject/mapobject.h"
 #include "game/Scene3D.h"

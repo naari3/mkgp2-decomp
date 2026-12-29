@@ -1,5 +1,5 @@
-#ifndef PLAYER_DATA_PROGRESS_PRIVATE_H
-#define PLAYER_DATA_PROGRESS_PRIVATE_H
+#ifndef GAME_PLAYERDATAPROGRESS_H
+#define GAME_PLAYERDATAPROGRESS_H
 
 #include "game/GameIds.h"
 #include "game/types/RoundResult.h"

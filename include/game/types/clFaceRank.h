@@ -1,5 +1,5 @@
-#ifndef GAME_KARTCHOICEOWNERPRIVATE_H
-#define GAME_KARTCHOICEOWNERPRIVATE_H
+#ifndef GAME_TYPES_CLFACERANK_H
+#define GAME_TYPES_CLFACERANK_H
 
 #include "game/types/Vec2.h"
 #include "game/ResourceTable.h"

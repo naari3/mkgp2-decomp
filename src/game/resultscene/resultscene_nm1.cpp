@@ -10,7 +10,7 @@ struct TextManager;
 #include "game/resultscene_gettitle_panel.h"
 #include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[4] = {
     {137, 135, 134, 136, 106, 436, 105},

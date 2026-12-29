@@ -11,7 +11,7 @@
 #include "game/unused_zero.h"
 #include "game/shared_param_table.h"
 #include "game/speed_curves.h"
-#include "game/SpriteAnimTraversal_private.h"
+#include "game/SpriteAnimTraversal.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
