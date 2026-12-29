@@ -110,9 +110,6 @@ struct SuikaSlot {
     int count;
 };
 
-struct clCamera; struct clShadow;
-struct clCGameMRCoin; struct CourseEnvironment;
-
 extern "C" {
 extern const Vec g_suikaBallCheckpoints[4][2];
 struct RaceSound; extern RaceSound *g_raceSound;
@@ -120,9 +117,7 @@ Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
 
 #pragma section R ".extab_user"
-
 #pragma section R ".extabindex_user"
-
 }
 
 /* .rodata pool 0x80357008..0x80357B00, defined before its first use */
@@ -302,13 +297,6 @@ inline void ShotVec::Zero() {
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
 
-/*
- * clCGameMR::clCGameMR: the mode's constructor. The goal line is built from
- * its six coordinates; GoalSegment's constructor fills two local points and
- * hands them to Set() by value, which is the target's stack layout (two
- * points, then their copies).
- * Float literals in the joint-set loop keep 0.0f from being hoisted into f31.
- */
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
         cam->AddObject(suikaBall->obj->GetRootJObj());
@@ -348,7 +336,9 @@ inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) 
 /* Builds the challenge: course, light and shadow, the kart at the start,
  * Lakitu, camera, HUD, the ball, sea and ripples, the goal line and
  * checkpoints, the Toad, Monty and Poihana figures and the coin
- * bursts. */
+ * bursts. The goal line is built from its six coordinates: GoalSegment's
+ * constructor fills two local points and hands them to Set() by value (two
+ * points on the stack, then their copies). */
 clCGameMR::clCGameMR() {
     Vec pos;
 
