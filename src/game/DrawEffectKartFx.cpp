@@ -2072,6 +2072,17 @@ enum ShieldState { SHIELD_OPENING = 1, SHIELD_HELD, SHIELD_BLOCKING };
  * shield. */
 enum ShieldPart { SHIELD_CONTROLLER, SHIELD_ARROW, SHIELD_GLOW, SHIELD_REFLECT_ARROW, SHIELD_WAVE };
 
+/* Fades a part of the shield by step, up to 1 or down to 0. */
+static inline void Shield_FadeIn(DrawEffect *&part, float step) {
+    part->slot.alpha += step;
+    if (1.0f < part->slot.alpha) part->slot.alpha = 1.0f;
+}
+
+static inline void Shield_FadeOut(DrawEffect *&part, float step) {
+    part->slot.alpha -= step;
+    if (part->slot.alpha < 0.0f) part->slot.alpha = 0.0f;
+}
+
 /* Hides a part of the shield from the player who looks out of the kart; its
  * own visible switch stays as it is. */
 static inline void Shield_HideInFirstPerson(DrawEffect *&part, KartDriver *&kart) {
@@ -2254,17 +2265,14 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 self->rot.z *= 0.95f;
         }
         if (self->work.children[SHIELD_ARROW]) {
-            self->work.children[SHIELD_ARROW]->slot.alpha -= 0.1f;
-            if (self->work.children[SHIELD_ARROW]->slot.alpha < 0.0f) self->work.children[SHIELD_ARROW]->slot.alpha = 0.0f;
+            Shield_FadeOut(self->work.children[SHIELD_ARROW], 0.1f);
         }
         if (self->work.children[SHIELD_REFLECT_ARROW]) {
-            self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha -= 0.1f;
-            if (self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha < 0.0f) self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha = 0.0f;
+            Shield_FadeOut(self->work.children[SHIELD_REFLECT_ARROW], 0.1f);
         }
         if (self->work.children[SHIELD_WAVE]) {
             if (active && 0.5f <= owner->tireStrength) {
-                self->work.children[SHIELD_WAVE]->slot.alpha += 0.1f;
-                if (1.0f < self->work.children[SHIELD_WAVE]->slot.alpha) self->work.children[SHIELD_WAVE]->slot.alpha = 1.0f;
+                Shield_FadeIn(self->work.children[SHIELD_WAVE], 0.1f);
             } else {
                 self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
                 if (self->work.children[SHIELD_WAVE]->slot.alpha < 0.0f) self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;

@@ -16102,6 +16102,13 @@ runs written out more than once. What decided whether a helper fits:
   step has the steps written out.
 - Parameters mostly have to be references (`clCarObject *&car`), and a flag
   passed by reference needs its real type (`unsigned char &finished`).
+- A sprite handle of an array goes in as `int &handle`: the target loads it
+  again for every SpriteHandle_ call. ItemAliasSprite's two icons and
+  ItemSelectChildSprite's overlay were given up with `int handle` (24 to 108
+  lines off) and match with every parameter a reference. Try all of them as
+  references before giving a helper up.
+- `{ int i; for (i = 0; ...` as a block of its own is `for (int i = 0; ...`
+  (19 in DrawEffectKartFx).
 - `fade by a step, then Free and return` does not fit as one function
   returning bool or int (DrawEffect*, 14 to 43 lines off); `if (FadeStep(x))`
   with the two statements after it does.
