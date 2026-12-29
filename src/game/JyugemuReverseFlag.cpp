@@ -11,7 +11,7 @@
 
 #include "game/KartItem.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/JObjInline.h"

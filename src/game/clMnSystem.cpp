@@ -20,9 +20,13 @@
 #include "game/types/clMnSystem01Single.h"
 #include "game/types/clMnSystem01Battle.h"
 #include "game/clGame.h"
+#include "game/clsound/ClSound.h"
+#include "game/MenuFade.h"
+#include "game/MenuInputReset.h"
 
 int g_cardMode;
 
+/* The card mode for the next menu: 2 when another round follows, else 1. */
 inline int RoundResult::SelectCardMode() {
     int mode = 1;
     if (hasNext) {
@@ -56,8 +60,7 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
                 CreateInputState();
             }
             if (!clStream_IsPlaying(BGM_SYS_SLT)) {
-                ClSound_PlayBgmStream(BGM_SYS_SLT);
-                clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+                ClSound_PlayBgm(BGM_SYS_SLT);
             }
         }
     }
@@ -75,9 +78,7 @@ clMnSystem::~clMnSystem() {
     g_roundItemChoices[2] = items[2];
     SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_stop(BGM_SYS_SLT);
-    }
+    clStream_StopIfPlaying(BGM_SYS_SLT);
     SpriteHandle_ResetAll();
     clButtonLamp::Destroy();
     teSingleton<clMenuInput>::DeleteInstance();
@@ -87,6 +88,8 @@ extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
 
 void clMnSystem::Destroy() { delete this; }
 
+/* Reads the menu input, starts the task of the current step, runs it and
+ * moves on when it is done; a card eject task interrupts any step. */
 void clMnSystem::Update() {
     if (teSingleton<clMenuInput>::GetInstance()) {
         SINGLETON_INSTANCE(teSingleton<clMenuInput>::ms_instance)->ProcessInput();
@@ -124,6 +127,8 @@ void clMnSystem::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
+/* Makes the task of step st: the attract scene (resetting the race state
+ * and the menu settings) or the menu; steps 1, 2 and 4 make none. */
 void clMnSystem::StartTask(int st) {
     if (task == 0) {
         Frame_PostDrawOverlay();
@@ -147,9 +152,7 @@ void clMnSystem::StartTask(int st) {
             DemoFlow_ResetTwoFlags();
             break;
         case MNSYSTEM_MENU:
-            if (teSingleton<clMenuInput>::GetInstance()) {
-                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-            }
+            MenuInput_Enable();
             task = clMnSystem01_Create();
             break;
         case 4:
@@ -161,6 +164,10 @@ void clMnSystem::StartTask(int st) {
     }
 }
 
+/* Keeps the menu's choices, destroys the task and picks the next step:
+ * after the attract the menu (standalone) or step 1, after steps 1 and 2
+ * the menu once play is confirmed (versus with a role), after the menu step
+ * 4, then done. */
 void clMnSystem::OnTaskDone(int st) {
     if (task != 0) {
         if (st == MNSYSTEM_MENU) {
@@ -261,6 +268,8 @@ extern "C" clMnSystem01 *clMnSystem01_Create(void) { return new clMnSystem01; }
 
 void clMnSystem01::Destroy() { delete this; }
 
+/* Runs the grand prix or battle menu and, when it is done, copies the
+ * settings it made. */
 void clMnSystem01::Update() {
     if (task != 0) {
         if (!task->done) {
@@ -308,9 +317,8 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         SelectFirstState();
         break;
     }
-    fade->Set(0xFF, 0, 0xF);
-    ClSound_PlayBgmStream(BGM_SYS_SLT);
-    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    fade->Set(255, 0, 15);
+    ClSound_PlayBgm(BGM_SYS_SLT);
     list->AddInitialTask();
     int id = state;
     int mode;
@@ -331,6 +339,9 @@ extern "C" clSceneInterface *clMnSystem01Single_Create(void) { return new clMnSy
 
 void clMnSystem01Single::Destroy() { delete this; }
 
+/* The grand prix menu's next step: card, then the card browser (a valid
+ * card) or the character and name, then the face photo when the camera is
+ * on, then the class, step 12 and the end. */
 void clMnSystem01Single::OnTaskDone(int st) {
     if (task != 0) {
         PlayerData *pd = &g_playerData;
@@ -353,7 +364,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             } else if (g_playerData.camera == 0) {
                 state = 0;
             } else {
-                fade->Set(0, 0xFF, 0xF);
+                fade->Set(0, 255, 15);
                 state = MNFACTORY_NAMCAM;
             }
             break;
@@ -367,7 +378,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 if (g_playerData.camera == 0) {
                     state = 0;
                 } else {
-                    fade->Set(0, 0xFF, 0xF);
+                    fade->Set(0, 255, 15);
                     state = MNFACTORY_NAMCAM;
                 }
             } else {
@@ -378,12 +389,12 @@ void clMnSystem01Single::OnTaskDone(int st) {
             if (pd->camera == 0) {
                 state = 0;
             } else {
-                fade->Set(0, 0xFF, 0xF);
+                fade->Set(0, 255, 15);
                 state = MNFACTORY_NAMCAM;
             }
             break;
         case MNFACTORY_NAMCAM:
-            fade->Set(0xFF, 0, 0xF);
+            fade->Set(255, 0, 15);
             state = 0;
             break;
         case 6:
@@ -394,7 +405,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             break;
         case 12:
             state = MNFACTORY_END;
-            fade->Set(0, 0xFF, 0xF);
+            fade->Set(0, 255, 15);
             break;
         }
         if (task != 0) {
@@ -404,18 +415,8 @@ void clMnSystem01Single::OnTaskDone(int st) {
     }
 }
 
-/* The black fade over the screen, one step a frame. */
-static inline void DrawFade(std::auto_ptr<clIntCounter> &fade) {
-    ResCtrl ctrl;
-    unsigned char a = fade->Value();
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f);
-    ctrl.SetColor(a);
-    ctrl.DrawOnce(7);
-    fade->Step();
-}
-
+/* Makes the step's sub scene when there is none (the end waits for the
+ * fade to black), runs it, and moves on when it is done. */
 void clMnSystem01Single::Update() {
     clMnLabelManager_Update();
     list->Update();
@@ -465,7 +466,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     } else {
         state = MNFACTORY_CHARA;
     }
-    fade->Set(0xFF, 0, 0xF);
+    fade->Set(255, 0, 15);
     if (SyncSlot_GetHostSend() != 0) {
         SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_MENU;
     }
@@ -483,6 +484,8 @@ extern "C" clSceneInterface *clMnSystem01Battle_Create(void) { return new clMnSy
 
 void clMnSystem01Battle::Destroy() { delete this; }
 
+/* The battle menu's next step: card, character, name, then the face photo,
+ * the class, step 12 and the end. */
 void clMnSystem01Battle::OnTaskDone(int st) {
     if (task != 0) {
         PlayerData *pd = &g_playerData;
@@ -521,11 +524,11 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 4:
         case 5:
-            fade->Set(0, 0xFF, 0xF);
+            fade->Set(0, 255, 15);
             state = MNFACTORY_NAMCAM;
             break;
         case MNFACTORY_NAMCAM:
-            fade->Set(0xFF, 0, 0xF);
+            fade->Set(255, 0, 15);
             state = MNFACTORY_CLASS;
             break;
         case MNFACTORY_CLASS:
@@ -533,7 +536,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 12:
             state = MNFACTORY_END;
-            fade->Set(0, 0xFF, 0xF);
+            fade->Set(0, 255, 15);
             break;
         }
         if (task != 0) {
@@ -543,11 +546,12 @@ void clMnSystem01Battle::OnTaskDone(int st) {
     }
 }
 
+/* As clMnSystem01Single::Update, starting the menu music once the link
+ * reaches the menu phase. */
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
         if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
-            ClSound_PlayBgmStream(BGM_SYS_SLT);
-            clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+            ClSound_PlayBgm(BGM_SYS_SLT);
             bgmStarted = true;
         }
     }

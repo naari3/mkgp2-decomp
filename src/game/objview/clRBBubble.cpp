@@ -16,7 +16,6 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_DObj.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 #include "game/RaceSound.h"
@@ -30,7 +29,7 @@ struct HSD_CObj;
 #include "game/types/GXChannel.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/cobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
@@ -43,6 +42,7 @@ struct HSD_CObj;
 
 extern "C" {
 #include "sysdolphin/baselib/mobj.h"
+#include "game/SoundOnceInline.h"
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.
@@ -120,9 +120,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
 }
 
 clRBBubble::~clRBBubble() {
-    if (SoundMgr_IsActive(SE_RB_BUBBLE)) {
-        SoundMgr_Stop(SE_RB_BUBBLE);
-    }
+    SoundMgr_StopIfPlaying(SE_RB_BUBBLE);
     if (emitters != 0) {
         delete[] emitters;
     }
@@ -236,13 +234,13 @@ void clRBBubble::Update() {
             e->delay = 10;
         }
     }
-    if (!SoundMgr_IsActive(SE_RB_BUBBLE)) {
-        SoundMgr_PlaySE(SE_RB_BUBBLE);
-    }
+    SoundMgr_PlayIfStopped(SE_RB_BUBBLE);
     SoundMgr_SetPos(SE_RB_BUBBLE, &nearest);
     UpdateParticles();
 }
 
+/* Draws the bubbles by size: each one in view faces the camera, at its
+ * scale and alpha, pushed sideways along the camera's x by its offset. */
 void clRBBubble::Draw() {
     Mtx inv;
     Mtx m;

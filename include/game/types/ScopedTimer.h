@@ -2,11 +2,11 @@
 #define GAME_TYPES_SCOPEDTIMER_H
 
 #include "game/types/MetricSlot.h"
+#include <dolphin/os/OSTime.h>
 
 /* Profiles the enclosing block: adds the elapsed time in seconds to
  * profiler slot `slot` (a MetricId) when it goes out of scope. */
 extern "C" {
-unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 }
 

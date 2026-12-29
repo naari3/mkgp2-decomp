@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_RESOURCESLOT_H
 #define GAME_TYPES_RESOURCESLOT_H
 
-#include "game/types/GXTexObj.h"   /* GXTexObj, GXTlutObj */
+#include <dolphin/gx/GXStruct.h>
 struct TEXPalette;
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are

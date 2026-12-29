@@ -4,7 +4,17 @@
 #include "game/clFlow.h"
 #include "game/types/clJobRunner.h"
 #include "game/GameIds.h"
-#include "game/MenuModeLane_private.h"
+#include "game/types/size_t.h"
+#include "game/types/PlayerData.h"
+#include "game/InputJumpMode.h"
+#include "game/clYokome.h"
+#include "game/CupRoundTable.h"
+#include "game/SpriteHandle.h"
+#include "game/clRom.h"
+#include "game/types/operator_new.h"
+
+extern "C++" {
+}
 #include "game/types/clResultType00.h"
 #include "game/types/clResultType02.h"
 #include "game/CardSession.h"

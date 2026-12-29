@@ -25,7 +25,6 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
@@ -36,7 +35,7 @@
 #include "game/types/Ember.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clDNStartDino.h"
 #include "game/speed_curves.h"
@@ -634,7 +633,6 @@ extern const TrackKey kDNA_sgate_ra_b_Tracks5[];
 extern const TrackSet kDNA_sgate_ra_b_Tracks;
 extern const TrackBinding kDNA_startgate_a_Joints[];
 extern const float kEmberScaleBase[];
-extern const float kGateShowArea[];
 extern const float kFireShowArea[];
 /* the waterfall joint name list (.sdata2) */
 extern const char *const kDNStartDino_waterfallAnimated[2] = {
@@ -1189,11 +1187,12 @@ extern const TrackGroup kStartGateMotions[2] = {
     { 0, 0, 0, 0 }
 };
 extern const float kEmberScaleBase[3] = {1.0f, 0.2f, 1.0f};
-extern const float kGateShowArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
+#include "game/DnStartGateArea.h"
 extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
+/* Starts an ember at position, half a scaled velocity step along. */
 inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     float vx, vy, vz;
     float half = lbl_806DB508;
@@ -1236,6 +1235,8 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     pos.z = half * vz + position->z;
 }
 
+/* Draws the live embers in view, each colour with its own joint, at their
+ * place, size and alpha. */
 inline void Hinoko::DrawHinoko() {
     if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
         for (int c = 0; c < 3; c++) {
@@ -1244,9 +1245,7 @@ inline void Hinoko::DrawHinoko() {
             for (int i = 0; i < 20; i++) {
                 if (embers[i].active && embers[i].color == c) {
                     PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
-                    em[0][3] = embers[i].pos.x;
-                    em[1][3] = embers[i].pos.y;
-                    em[2][3] = embers[i].pos.z;
+                    Mtx_SetTranslation(em, embers[i].pos);
                     model->SetColorAlphaOnly(embers[i].alpha);
                     ch.PushTransform(em);
                 }
@@ -1414,6 +1413,9 @@ void clDNStartDino::Update() {
     }
 }
 
+/* Puts a fire puff at each free nozzle with a random spread from the
+ * table, its speed, growth and fade following the spread; then waits 5
+ * frames. */
 void clDNStartDino::SpawnFire() {
     for (int i = 0; i < 2; i++) {
         FirePuff *p = freePuffs[i];
@@ -1503,13 +1505,15 @@ void clDNStartDino::UpdateVisible() {
             if (eye.z >= kFireShowArea[1] && eye.z <= kFireShowArea[3]) {
                 hideFire = 0;
             }
-            if (eye.z >= kGateShowArea[1] && eye.z <= kGateShowArea[3]) {
+            if (eye.z >= kDnStartGateArea.minZ && eye.z <= kDnStartGateArea.maxZ) {
                 hideGate = 0;
             }
         }
     }
 }
 
+/* The start gate while in view, and its fire puffs and embers while the
+ * fire is. */
 void clDNStartDino::Draw() {
     Mtx m;
 
@@ -1527,9 +1531,7 @@ void clDNStartDino::Draw() {
         for (int i = 0; i < 20; i++) {
             if (puffs[i].active) {
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
-                m[0][3] = puffs[i].pos.x;
-                m[1][3] = puffs[i].pos.y;
-                m[2][3] = puffs[i].pos.z;
+                Mtx_SetTranslation(m, puffs[i].pos);
                 fire->SetColorAlphaOnly(puffs[i].alpha);
                 ch.PushTransform(m);
             }
@@ -1538,6 +1540,7 @@ void clDNStartDino::Draw() {
     hinoko->DrawHinoko();
 }
 
+/* Moves the live embers and, while on and not waiting, spawns new ones. */
 void Hinoko::Update() {
     if (model == 0) {
         return;
@@ -1555,6 +1558,8 @@ void Hinoko::Update() {
     }
 }
 
+/* Starts an ember at each of the two nozzles with random speed, colour and
+ * drift; then waits 15 frames. */
 void Hinoko::Spawn() {
     int k = 0;
     for (int i = 0; i < 2; i++) {

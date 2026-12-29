@@ -9,6 +9,9 @@
 #include "game/types/Sprite.h"
 #include "game/types/operator_new.h"
 
+/* The roulette animation; its parameter is the item shown. */
+enum { ITEM_DISPLAY_ANIM = 0xC8 };
+
 extern "C" {
 ItemDisplay *g_pItemDisplay;
 }
@@ -72,6 +75,8 @@ void ItemDisplay::Draw() {
     }
 }
 
+/* Opens the roulette on item, or keeps the item for later while the window
+ * is busy. */
 void ItemDisplay::Start(int item) {
     if (state != STATE_IDLE) {
         pendingItemId = item;
@@ -79,11 +84,11 @@ void ItemDisplay::Start(int item) {
     }
     state = STATE_OPEN;
     if (sprite == 0) {
-        sprite = new Sprite(0xC8, 0);
+        sprite = new Sprite(ITEM_DISPLAY_ANIM, 0);
         sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, item);
         sprite->Preload();
     } else {
-        sprite->SetupAnim(0xC8);
+        sprite->SetupAnim(ITEM_DISPLAY_ANIM);
         sprite->SetAnimParam(RES_TITLE_CARD_QUESTION, item);
     }
     currentItemId = item;

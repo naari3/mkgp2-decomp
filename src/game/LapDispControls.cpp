@@ -7,6 +7,8 @@
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
 #include "game/clGame.h"
+#include "game/SpriteShowInline.h"
+#include "game/CounterPop.h"
 
 static const Vec2 sLapDispBasePos[3] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const Vec2 sLapDispSpriteOffsets[3] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
@@ -27,8 +29,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
     res.resId = RES_CP_LAP;
     for (int i = 0; i < 3; ++i) {
         sprites[i] = res.CreateHandle(layer);
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
     SpriteLayer_SetResource(sprites[0], RES_CP_LAP);
 }
@@ -39,6 +40,8 @@ clLapDisp::~clLapDisp() {
     }
 }
 extern "C" clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
+/* Shows the lap (clamped between minLap and the total), changing the
+ * picture only when it changes. */
 void clLapDisp::SetCurrentLap(int currentLap) {
     int clamped = currentLap;
     if (currentLap > totalLaps) {
@@ -52,6 +55,7 @@ void clLapDisp::SetCurrentLap(int currentLap) {
         SpriteLayer_SetResource(sprites[1], this->currentLap + RES_CP_LAP);
     }
 }
+/* Shows the lap total, clamped to 1..9. */
 void clLapDisp::SetTotalLaps(int totalLaps) {
     int clamped = totalLaps;
     if (totalLaps > 9) {
@@ -102,8 +106,7 @@ void clLapDisp::Update() {
         if (slide->Done()) {
             state = STATE_HIDDEN;
             for (int i = 0; i < 3; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
+                SpriteHandle_Hide(sprites[i]);
             }
         }
         break;
@@ -114,14 +117,7 @@ void clLapDisp::Update() {
     case STATE_SHOWN:
         break;
     }
-    if (hideTimer > 0) {
-        hideTimer--;
-        if (hideTimer <= 0) {
-            hideTimer = 0;
-            state = STATE_SLIDE_OUT;
-            slide->Set(0.0f, -220.0f, 7);
-        }
-    }
+    HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, -220.0f);
     if (state != STATE_SHOWN) {
         int gameMode = this->gameMode;
         float offset = slide->Value();
@@ -133,8 +129,7 @@ void clLapDisp::Update() {
         }
     }
     for (int i = 0; i < 3; i++) {
-        SpriteHandle_SetActiveFlag(sprites[i], 1);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Show(sprites[i]);
     }
 }
 void clLapDisp::Draw() {

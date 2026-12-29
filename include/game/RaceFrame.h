@@ -5,6 +5,11 @@
  * and the attract scene's demo race) share in their frame. In their own
  * header so that only their users carry the inlines. */
 
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
+#include "game/types/FinalLapBanner.h"
+#include "game/types/LakituStart.h"
+#include "game/CalcSoundDirection.h"
 #include "game/car.h"
 #include "game/clDrawManager.h"
 #include "game/clItemBoxManager.h"
@@ -13,14 +18,23 @@
 #include "game/CourseEnvironment.h"
 #include "game/DrawManagerFrame.h"
 #include "game/DrawEffectPoolFns.h"
+#include "game/HsdRefInline.h"
+#include "game/HudManager.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
+#include "game/PreloadEffectResources.h"
 #include "game/Scene3D.h"
+#include "game/SceneDrawList.h"
 #include "game/types/clCamera.h"
 #include "game/types/clItemBoxManager.h"
+#include "game/types/clLineManager.h"
+#include "game/types/clRankLog.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/KartDriver.h"
 #include "game/types/teSingleton.h"
+#include "game/clGame.h"
+#include "game/TransitionEffect.h"
+#include "game/types/RaceContextArray.h"
 
 /* The marker over the kart that each kart's homing item aims at. The versus
  * race and the demo race have this loop written out. */
@@ -73,6 +87,148 @@ static inline void Race_FreePlayerAndCoins()
     teSingleton<clItemBoxManager>::DeleteInstance();
     CoinSystem_Shutdown();
     g_raceCamera = 0;
+}
+
+/* Lakitu's flag and wrong-way sign, the lap banner and the course's objects. */
+static inline void Race_DrawCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
+                                   CourseEnvironment *&environment)
+{
+    flag->Render();
+    reverseFlag->Render();
+    banner->RenderIfActive();
+    environment->RenderObjects_Timed();
+    environment->RenderSubsystemPass2_Timed();
+}
+
+/* The same, moved on by a frame. */
+static inline void Race_UpdateCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
+                                     CourseEnvironment *&environment)
+{
+    flag->Tick();
+    reverseFlag->Tick();
+    banner->UpdateAndDriveAnim();
+    environment->UpdateAndCullZones_Timed();
+}
+
+/* Lakitu counts down, and is gone when done. */
+static inline void Race_UpdateLakitu(LakituStart *&lakitu)
+{
+    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
+        delete lakitu;
+        lakitu = 0;
+    }
+}
+
+/* The start of a race: no times yet, lap 1. */
+static inline void Race_ResetProgress() {
+    g_bestLapTime = 0.0f;
+    g_currentLapTime = 0.0f;
+    g_totalRaceTime = 0.0f;
+    g_currentLap = 1;
+    g_raceResultCode = -2;
+    g_finalLapBannerShown = 0;
+    g_lapChangePending = 0;
+}
+
+/* Loads the effects of the current cup's course. */
+static inline void Race_LoadCourseEffects() {
+    switch (g_cupId) {
+    case CUP_MR:
+        PreloadEffectResources(FXSET_CUP_MR);
+        break;
+    case CUP_DK:
+        PreloadEffectResources(FXSET_CUP_DK);
+        break;
+    case CUP_WC:
+        PreloadEffectResources(FXSET_CUP_WC);
+        break;
+    case CUP_PC:
+        PreloadEffectResources(FXSET_CUP_PC);
+        break;
+    case CUP_KP:
+        PreloadEffectResources(FXSET_CUP_KP);
+        break;
+    case CUP_RB:
+        PreloadEffectResources(FXSET_CUP_RB);
+        break;
+    case CUP_YI:
+        PreloadEffectResources(FXSET_CUP_YI);
+        break;
+    case CUP_DN:
+        PreloadEffectResources(FXSET_CUP_DN);
+        break;
+    }
+}
+
+/* Sounds a new lap, with the banner for the last one. */
+static inline void Race_AnnounceLap(FinalLapBanner *&banner) {
+    if (g_finalLapBannerShown) {
+        RaceSound_OnFinalLap();
+        banner->TriggerBannerAnim();
+    } else {
+        RaceSound_OnLap();
+    }
+}
+
+/* Shows the last lap's sign once. */
+static inline void Race_CheckFinalLap(HudManager *&hud) {
+    if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
+        g_finalLapBannerShown = 1;
+        hud->ShowFinalLap();
+    }
+}
+
+/* The kart's speed, the times, the place and the coins on the HUD. */
+static inline void Race_ShowStatus(HudManager *&hud, clCarObject *&car) {
+    hud->SetCurrentLap(g_currentLap);
+    hud->SetTimeLeft(g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
+    hud->SetLapTime(g_currentLapTime);
+    hud->SetBestLapTime(g_bestLapTime);
+    hud->SetRacePosition(g_finalRacePosition);
+}
+
+/* The HUD parts that every race shows. */
+static inline void Race_RegisterHud(HudManager *&hud) {
+    hud->RegisterOverlay(HUD_TIMER);
+    hud->RegisterOverlay(HUD_LAP);
+    hud->RegisterOverlay(HUD_RECORD);
+    hud->RegisterOverlay(HUD_UNUSED_1);
+    hud->RegisterOverlay(HUD_UNUSED_2);
+    hud->RegisterOverlay(HUD_COURSE);
+}
+
+/* Frees the path, the lights, the screen effects and the line drawer. */
+static inline void Race_FreeEffects() {
+    AutoDrivePath_Free();
+    SceneLights_Reset();
+    teSingleton<clScreenEffect>::DeleteInstance();
+    teSingleton<clLineManager>::DeleteInstance();
+}
+
+/* Starts the title counters of a new lap. */
+static inline void Race_StartLapCounters() {
+    clRankLog *stats = teSingleton<clRankLog>::GetInstance();
+    if (stats != 0) {
+        stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
+    }
+}
+
+/* Notes the result of this cabinet's player for the titles. */
+static inline void Race_NoteResult() {
+    clRankLog *stats = teSingleton<clRankLog>::GetInstance();
+    if (stats != 0) {
+        stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
+    }
+}
+
+/* Lets go of the race's shadow light. */
+static inline void Race_FreeShadowLight(HSD_LObj *&light) {
+    if (light != 0) {
+        HsdRef_Unref(light);
+        light = 0;
+    }
 }
 
 #endif /* GAME_RACEFRAME_H */

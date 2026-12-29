@@ -14,8 +14,8 @@
  *   - game/ChoicePanelClass.h as its first include (the class with its
  *     std::vector lists and TextManager's inline destructor), then
  *     game/ChoicePanelInline.h behind its own headers;
- *   - the TexMgr_* setters declared with TextManager * (game/TexMgr.h,
- *     game/TextRenderer.h);
+ *   - the TexMgr_* setters declared with TextManager * (types/TextManager.h,
+ *     game/TextRenderer_Draw.h);
  *   - the MSL headers (MslObject in configure.py);
  *   - the confirm flag of ChoicePanel::Update passed as a bool
  *     (clMenuInput::Decided());

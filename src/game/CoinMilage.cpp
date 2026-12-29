@@ -137,6 +137,8 @@ int g_coinMilageBeforeRace;
 
 extern int g_coinMilestoneRewards[57];
 
+/* How far the race time d is over the par time: 0 under par, 1 within 5
+ * seconds, 2 within 10, 3 more. */
 static int TimeRank(float d) {
     if (d < 0.0f) {
         return 0;
@@ -174,6 +176,7 @@ CoinMilestone *CoinMilestone_Get(int i) {
     return &g_coinMilestones[i];
 }
 
+/* The first of the 93 milestones above mileage, -1 past the last. */
 int CoinMilestone_FindIndex(int mileage) {
     for (int i = 0; i < 93; i++) {
         if (mileage < g_coinMilestones[i].threshold) {
@@ -269,6 +272,7 @@ int CalcEarnedCoins(void) {
     }
 }
 
+/* Adds the challenge coins (none if negative) to the earned coins. */
 void AddChallengeCoins(void) {
     if (g_challengeCoins < 0) {
         g_challengeCoins = 0;

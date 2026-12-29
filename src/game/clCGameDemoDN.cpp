@@ -19,6 +19,7 @@
 #include "game/types/clDNLensflare.h"
 #include "game/types/clDNStartCamera.h"
 #include "game/JObjInline.h"
+#include "game/DemoSceneInline.h"
 
 extern "C" {
 /* The demo scene's model file and the joint the Waluigi TV hangs from. */
@@ -45,9 +46,7 @@ clCGameDemoDN::clCGameDemoDN() {
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_demoDNDatName);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_demoDNWaluigiJointName);
     g_playerRenderObj = driver;
@@ -96,16 +95,10 @@ int clCGameDemoDN::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
-    PSMTXScale(matrix, 1.0f, 1.0f, 1.0f);
-    HSD_JObj *j = joint;
-    HSD_JObjSetupMatrix(j);
-    PSMTXConcat(j->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.0f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;

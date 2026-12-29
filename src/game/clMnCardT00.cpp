@@ -172,7 +172,7 @@ void clMnCardT00::ReadCard() {
         PlayerData_ResetForFlow();
         clMnSetting_GetInstance()->Reset();
         MsgPopup_Open(popup);
-        fader->Set(0, 0x78, 0x78);
+        fader->Set(0, 120, 120);
         subState = READ_SHOW_ERROR;
         break;
     case READ_SHOW_ERROR:
@@ -190,7 +190,7 @@ void clMnCardT00::ReadCard() {
         }
         switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
         case CARDACT_NONE:
-            fader->Set(0, 0x78, 0x78);
+            fader->Set(0, 120, 120);
             subState = READ_TAKE_CARD;
             break;
         case CARDACT_ERROR_LINK:
@@ -238,6 +238,11 @@ void clMnCardT00::ReadCard() {
     }
 }
 
+/* Outside the read, the proceed button flickers the lamp for 10 frames.
+ * Opens "do you have a card?" and starts the insert; an inserted card is
+ * read, a failed insert is cancelled and, with no card in the reader, ends
+ * as "no". A link or device error ends the task. The countdown stops while
+ * reading and never runs out during a card command. */
 void clMnCardT00::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int state = this->state;

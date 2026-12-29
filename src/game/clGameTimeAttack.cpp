@@ -10,16 +10,140 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
-#include "game/TaModeInitPrivate.h"
+#include "sound/SoundChannels.h"
+#include "game/Backup.h"
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
+#include "game/SpriteHandle.h"
+#include "game/CalcSoundDirection.h"
+#include "game/CoinSystem.h"
+#include "game/DrawEffectPool.h"
+#include "game/clLineManager.h"
+#include "game/voice/RaceVoice.h"
+#include "game/clGameMain.h"
+#include "game/LapBanner.h"
+#include "game/types/ISESlot.h"
+#include "game/car.h"
+#include "game/BootDispatcher.h"
+#include "game/RaceContext.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/StrPcbDevice.h"
+#include "game/Scene3D.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/RaceParams.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/types/clShadow.h"
+#include "game/types/PathManager.h"
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
+#include "game/types/FinalLapBanner.h"
+#include "game/types/clObjCollChecker.h"
+#include "game/types/ItemSelect.h"
+#include "game/HudManager.h"
+#include "game/types/ItemShowcase.h"
+#include "game/types/clGameTimeAttack.h"
+#include "sysdolphin/baselib/random.h"
+#include "game/clGame.h"
+#include "game/TransitionEffect.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/ItemSelectChildSprite.h"
+#include "game/RaceShadow.h"
+
+extern "C++" {
+}
+
+#define CLGAMEWORLD_VTABLE_ELSEWHERE
+
+extern "C" {
+
+extern int g_raceRandSeed;
+extern int g_vsPeerLap;
+extern int g_playerKartSlot;
+extern HSD_LObj *g_raceLight;
+extern PathManager *g_pathManager;
+extern unsigned char g_lakituDropOrderIssued;
+extern int g_raceEndExitTimer;
+extern unsigned char g_rendererActivated;
+extern unsigned char g_fullThrottleHoldFlag;
+extern unsigned int g_prevFrameTimestampLo;
+extern unsigned int g_prevFrameTimestampHi;
+
+struct SpawnRow;
+struct KartDriver;
+
+long long OSGetTime(void);
+}
+
+struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
+extern "C" {
+extern int g_taRandSeed, g_taKartSlot, g_taGhostFrame, g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown;
+extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
+extern class clCarObject *g_taGhostCar;
+extern PathManager *g_taPathManager;
+extern void *g_taGhostFileData;
+extern struct TaGhostFrame *g_taGhostCursor;
+extern HSD_LObj *g_taShadowLight;
+extern unsigned long g_taGhostFrameCount;
+extern ItemSelectChildSprite *g_taItemIcon;
+extern float g_taFinishTime;
+extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
+}
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 #include "game/HudManager.h"
 #include "game/RaceSelection.h"
 #include "game/RaceSoundInline.h"
-#include "game/TaMode_FrameUpdate_private.h"
+#include "game/clEzTop.h"
+#include "game/PlayStats.h"
+#include "game/PlayerData.h"
+#include "game/ItemObjectManager.h"
+#include "game/JyugemuFlag.h"
+#include "game/RankLog.h"
+#include "game/RaceSound.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/PlayerData.h"
+#include "game/types/Vec.h"
+#include "game/RaceClock.h"
+#include "game/InputMgr.h"
+#include "game/CalcSoundDirection.h"
+#include "game/PathManager.h"
+#include "game/TransitionEffect.h"
+#include "game/QuantizeInput.h"
+#include "game/TaDemoCamera.h"
+#include <dolphin/mtx.h>
+
+extern "C" {
+class clScreenEffect;
+
+struct InputManager;
+long long OSGetTime(void);
+}
+
+class clRankLog;
+
+class clItemBoxManager;
+
+extern "C" {
+struct TaRecord { int character; const char *name; int score; float time; };
+extern Vec g_taCamEye, g_taCamInterest;
+extern ItemSelectChildSprite *g_taItemIcon;
+extern PathManager *g_taPathManager;
+extern clCarObject *g_taGhostCar;
+extern TaGhostFrame *g_taGhostCursor;
+extern unsigned long g_taGhostFrameCount;
+extern int g_taGhostFrame;
+extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
+extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
+extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
+extern float g_taFinishTime;
+int __ptmf_test(const void *);
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
+
+}
 #include "game/types/clCarObject.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clLineManager.h"
@@ -88,72 +212,24 @@ struct TaGhostFrame {
     float steer, accel, brake;
     signed char started, item, coins, pad;
 };
-/* Shared BATTLE prefix, followed by the time-attack record tables. */
-struct TaBattlePrefix {
-    RaceParams params[8][3][2];
-    TaRecord records[16];
-};
-extern "C" TaBattlePrefix BATTLE = {
-    {
-        {
-            { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-            { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-            { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-        },
-        {
-            { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-            { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-            { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-        },
-        {
-            { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-            { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-            { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-        },
-        {
-            { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-            { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-            { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-        },
-        {
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-            { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-        },
-        {
-            { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-            { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-            { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-        },
-        {
-            { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-            { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-            { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-        },
-        {
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-            { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-        },
-    },
-    {
-        { 0, "ta_mr_short.bin", 7128, 117.0f },
-        { 1, "ta_mr_long.bin", 7192, 118.0f },
-        { 6, "ta_dk_short.bin", 6653, 111.0f },
-        { 6, "ta_dk_long.bin", 6976, 120.0f },
-        { 2, "ta_wc_short.bin", 7052, 119.0f },
-        { 2, "ta_wc_long.bin", 8605, 144.0f },
-        { 8, "ta_pc_short.bin", 7793, 127.0f },
-        { 8, "ta_pc_long.bin", 8983, 150.0f },
-        { 4, "ta_kp_short.bin", 7730, 130.0f },
-        { 4, "ta_kp_long.bin", 7086, 119.0f },
-        { 3, "ta_rb_short.bin", 8575, 140.0f },
-        { 10, "ta_rb_long.bin", 8784, 147.0f },
-        { 3, "ta_yi_short.bin", 8575, 140.0f },
-        { 10, "ta_rb_long.bin", 8784, 147.0f },
-        { 3, "ta_rb_short.bin", 8575, 140.0f },
-        { 10, "ta_rb_long.bin", 8784, 147.0f },
-    }
+#include "game/RaceParamsTa.h"
+extern "C" TaRecord taFirstRecords[16] = {
+    { 0, "ta_mr_short.bin", 7128, 117.0f },
+    { 1, "ta_mr_long.bin", 7192, 118.0f },
+    { 6, "ta_dk_short.bin", 6653, 111.0f },
+    { 6, "ta_dk_long.bin", 6976, 120.0f },
+    { 2, "ta_wc_short.bin", 7052, 119.0f },
+    { 2, "ta_wc_long.bin", 8605, 144.0f },
+    { 8, "ta_pc_short.bin", 7793, 127.0f },
+    { 8, "ta_pc_long.bin", 8983, 150.0f },
+    { 4, "ta_kp_short.bin", 7730, 130.0f },
+    { 4, "ta_kp_long.bin", 7086, 119.0f },
+    { 3, "ta_rb_short.bin", 8575, 140.0f },
+    { 10, "ta_rb_long.bin", 8784, 147.0f },
+    { 3, "ta_yi_short.bin", 8575, 140.0f },
+    { 10, "ta_rb_long.bin", 8784, 147.0f },
+    { 3, "ta_rb_short.bin", 8575, 140.0f },
+    { 10, "ta_rb_long.bin", 8784, 147.0f },
 };
 
 static TaRecord taNormalRecords[16][2] = {
@@ -226,9 +302,9 @@ int g_taRandSeed;
 }
 
 static void ApplyTimeAttackRaceParams() {
-    g_totalLaps = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
-    g_raceTimeRemaining = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
-    g_lapBonusTimeDelta = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
+    g_totalLaps = kRaceParamsTa[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsTa[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsTa[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
 }
 
 /* Builds a time trial: one kart for the player's character at the course
@@ -260,10 +336,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    g_taShadowLight = HSD_LObjLoadDesc(GetCourseLightDesc());
-    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_taShadowLight);
-    Frame_SetHook(0, camera);
-    g_raceCamera = camera;
+    Race_CreateShadow(g_taShadowLight, camera, 0x200);
     ProcessSystemTick("OK shadow!");
     GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(0);
@@ -321,12 +394,7 @@ clGameTimeAttack::clGameTimeAttack() {
     Tachometer_Init();
     hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
-    hud->RegisterOverlay(HUD_TIMER);
-    hud->RegisterOverlay(HUD_LAP);
-    hud->RegisterOverlay(HUD_RECORD);
-    hud->RegisterOverlay(HUD_UNUSED_1);
-    hud->RegisterOverlay(HUD_UNUSED_2);
-    hud->RegisterOverlay(HUD_COURSE);
+    Race_RegisterHud(hud);
     hud->RegisterOverlay(HUD_FACE_RANK);
     hud->RegisterOverlay(HUD_UNUSED_7);
     hud->RegisterOverlay(HUD_UNUSED_15);
@@ -371,16 +439,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK ENEMY Item Model load!");
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
-    switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
-    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
-    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
-    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
-    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
-    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
-    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
-    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
-    }
+    Race_LoadCourseEffects();
     PreloadRaceEffects();
     ProcessSystemTick("OK effect load");
     g_taAutoAccel = 0;
@@ -419,10 +478,7 @@ clGameTimeAttack::~clGameTimeAttack()
     delete environment;
     delete g_taItemIcon;
     ProcessSystemTick("map free!");
-    if (g_taShadowLight != 0) {
-        HsdRef_Unref(g_taShadowLight);
-        g_taShadowLight = 0;
-    }
+    Race_FreeShadowLight(g_taShadowLight);
     Race_FreeObjects();
     lakitu = 0;
     jyugemuFlag = 0;
@@ -434,10 +490,7 @@ clGameTimeAttack::~clGameTimeAttack()
     environment = 0;
     g_taItemIcon = 0;
     Race_FreePlayerAndCoins();
-    AutoDrivePath_Free();
-    SceneLights_Reset();
-    teSingleton<clScreenEffect>::DeleteInstance();
-    teSingleton<clLineManager>::DeleteInstance();
+    Race_FreeEffects();
     ProcessSystemTick("effect autorun light free!");
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
@@ -606,10 +659,7 @@ int clGameTimeAttack::Update()
     ClSound_UpdateListenerFromCourseCamera();
     g_taPathManager->UpdateAll();
     lakitu->UpdateCountdown();
-    jyugemuFlag->Tick();
-    jyugemuReverse->Tick();
-    lapBanner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
     scene->GetEyePosition(&g_taCamEye);
     scene->GetInterest(&g_taCamInterest);
     ItemObjectManager_Update();
@@ -624,19 +674,10 @@ int clGameTimeAttack::Update()
         }
     }
     Tachometer_RenderDigits();
-    hud->SetCurrentLap(g_currentLap);
-    hud->SetTimeLeft(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * g_carObjects[0]->GetSpeedRatio());
-    hud->SetKartSpeed((g_carObjects[0])->GetCurrentSpeed());
-    hud->SetLapTime(g_currentLapTime);
-    hud->SetBestLapTime(g_bestLapTime);
-    hud->SetRacePosition(g_finalRacePosition);
+    Race_ShowStatus(hud, g_carObjects[0]);
     hud->SetCoinCount((g_carObjects[0])->GetDriver()->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
-    if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
-        g_finalLapBannerShown = 1;
-        hud->ShowFinalLap();
-    }
+    Race_CheckFinalLap(hud);
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
@@ -672,12 +713,8 @@ int clGameTimeAttack::Update()
             ++finishFrames;
             g_taFinishTime = g_totalRaceTime;
         } else if (g_lapChangePending) {
-            if (g_finalLapBannerShown) {
-                RaceSound_OnFinalLap();
-                lapBanner->TriggerBannerAnim();
-            } else RaceSound_OnLap();
-            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
-            if (stats) stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
+            Race_AnnounceLap(lapBanner);
+            Race_StartLapCounters();
             g_lapChangePending = 0;
         }
     } else if (finishFrames != 0) {
@@ -689,7 +726,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
-    if (g_raceSound) g_raceSound->Update();
+    RaceSound_UpdateFrame();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) return SCENE_GAME;
     return FLOWJUMP_STAY;
 }
@@ -706,8 +743,7 @@ void clGameTimeAttack::Draw()
 {
     if (g_taFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             if (g_cupId == CUP_TEST) {
                 IsTimerModeEnabled();
             }
@@ -724,11 +760,7 @@ void clGameTimeAttack::Draw()
             }
             scene->DebugDraw();
             lakitu->RenderJObjIfWithinRange();
-            jyugemuFlag->Render();
-            jyugemuReverse->Render();
-            lapBanner->RenderIfActive();
-            environment->RenderObjects_Timed();
-            environment->RenderSubsystemPass2_Timed();
+            Race_DrawCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();

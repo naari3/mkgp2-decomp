@@ -13,12 +13,8 @@ extern "C" {
  * the file is C; the parts that need classes are C++ regions. */
 /* This unit's .data, 0x804221C8..0x80422208. */
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
-int g_tlutNameIds[16] = {
-    0, 1, 2, 3, 4, 5, 6, 7,
-    8, 9, 10, 11, 12, 13, 14, 15
-};
-#include "game/types/GXTexObj.h"
-#include "game/types/GXTlutObj.h"
+#include "game/TlutNames.h"
+#include <dolphin/gx/GXStruct.h>
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
 
@@ -186,7 +182,7 @@ extern SavedGXState g_spriteSavedGXState; /* defined further down in this file *
 #include "game/types/ResCtrl.h"
 #include "game/types/G2DSprite.h"
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 extern "C" {
 /* ---- handle API ---- */
@@ -596,7 +592,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     int resId = id;
     int baseId = id;
     if (mode == RESCTRL_TEV_COLOR) {
-        resId = 0x1B8C;
+        resId = 0x1B8C; /* RES_PLAIN_QUAD (GameIds.h) */
         baseId = 0x1B8C;
     }
     if (!IsValidResourceId(baseId)) {
@@ -1429,7 +1425,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
     float w = d->tex->width;
     float h = d->tex->height;
     if (d->clut) {
-        GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
+        GXLoadTlut(&slot->tlutObjs[idx], kTlutNames[(signed char)slot->tlutNames[idx]]);
     }
     GXLoadTexObj(&slot->texObjs[idx], GX_TEXMAP0);
     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
@@ -1457,7 +1453,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
         w = d->tex->width;
         h = d->tex->height;
         if (d->clut) {
-            GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
+            GXLoadTlut(&slot->tlutObjs[idx], kTlutNames[(signed char)slot->tlutNames[idx]]);
         }
         GXLoadTexObj(&slot->texObjs[idx], GX_TEXMAP1);
         if (uv2) {

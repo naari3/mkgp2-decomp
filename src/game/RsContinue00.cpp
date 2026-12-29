@@ -33,6 +33,7 @@
 
 #include "game/clMnSetting.h"
 #include "game/RankLogInline.h"
+#include "game/CreditMgr.h"
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
@@ -52,12 +53,13 @@ CoinCounter::~CoinCounter() {
     }
 }
 
+/* Opens the "insert coins" panel. */
 void CoinCounter::Show() {
     FlowPanelEntry param;
-    timer = 0xB4;
+    timer = 180;
     done = 0;
     param.resource[0] = -1;
-    param.resource[1] = 0x1CFE;
+    param.resource[1] = RES_CARD_IMG_INSERT_COIN;
     param.text[0] = "";
     param.text[1] = "コインを入れてください";
     param.text[2] = "";
@@ -66,6 +68,8 @@ void CoinCounter::Show() {
     window->Open(&param);
 }
 
+/* Keeps the panel's text on the coins still needed (in coins or yen by the
+ * operator setting); closes when enough are in or the panel closed. */
 void CoinCounter::Update() {
     char buf[0x80];
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
@@ -106,10 +110,7 @@ clRsContinueTask::clRsContinueTask(int id)
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
-    prompt->SetFrontPos(346.0f, 454.0f);
-    prompt->SetFrontHandlePos(400.0f, 450.0f);
-    prompt->SetBackPos(193.0f, 450.0f);
-    prompt->SetBackHandlePos(244.0f, 450.0f);
+    Prompt_PlaceAtBottom(prompt);
     prompt->Reset();
 }
 
@@ -137,17 +138,8 @@ void clRsContinueTask::Select() {
     int mode = detail->Choice();
     bool active = mode != 0;
 
-    cursor += in->dir;
-    if (cursor < 0) {
-        cursor = 0;
-    } else if (cursor > 1) {
-        cursor = 1;
-    }
-    int c = CreditMgr_GetCoinCount(0);
-    if (coins != c) {
-        timer = g_continueTimerStart + 1;
-    }
-    coins = c;
+    Menu_MoveYesNo(cursor, in->dir);
+    Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
     bool ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     if (timer > 0) {
         timer--;
@@ -267,11 +259,7 @@ void clRsContinueTask::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
-            int coins = CreditMgr_GetCoinCount(0);
-            if (this->coins != coins) {
-                timer = g_continueTimerStart + 1;
-            }
-            this->coins = coins;
+            Menu_RestartTimerOnCoin(this->coins, timer, g_continueTimerStart + 1);
             creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();
@@ -356,7 +344,7 @@ extern "C" {
 }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
-    ItemDisplay_GetOrCreate()->Start(0x1ADC);
+    ItemDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     CardSession_PrintResults();
     CardSession_Start(0);

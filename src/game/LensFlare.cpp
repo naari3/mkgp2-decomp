@@ -32,7 +32,7 @@
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
 #include "sysdolphin/baselib/dobj.h"
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern "C" {
 /* video.c defines HSD_VIData as HSD_VIInfo, which starts with the current
  * render mode (current.vi.rmode); this unit reads only that part. */
@@ -50,6 +50,8 @@ static HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return 0;
 }
 
+/* Loads the flare model at 1/100 size; its first ten polygon objects are
+ * the flare's pieces (drawn over everything), the rest are hidden. */
 inline void clLensFlare::LoadModel(const char *res) {
     MObjDefaultClass_Override();
     model = new clNormal3D(res, 0);
@@ -208,6 +210,9 @@ void clLensFlare::Update() {
     }
 }
 
+/* Draws the pieces one at a time along the line from edge (pieces 0 and 1
+ * at the edge, the rest spread toward the other side), each a bit larger
+ * than the last, at the flare's alpha. */
 void clLensFlare::Draw() {
     float t;
 

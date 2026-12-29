@@ -52,11 +52,11 @@
 #include "game/RaceClock.h"
 #include "game/types/clInputInterface.h"
 #include "game/ChallengeInput.h"
-#include "game/types/mtx_fns.h"
-#include "game/ServiceButtonPrivate.h"
+#include <dolphin/mtx.h>
+#include "game/ServiceButton.h"
 #include "game/Terrain.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
@@ -80,6 +80,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ChallengeFrame.h"
+#include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -756,20 +757,11 @@ clCGameRB::~clCGameRB() {
     Frame_SetHook(0, 0);
     g_objCollChecker = 0;
     delete collision;
-    delete scene;
-    delete lakitu;
-    delete goalCamera;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     SetPlayerCarObject(0);
     delete car;
     delete rival;
-    g_raceCamera = 0;
-    if (shadow) {
-        delete shadow;
-    }
-    if (lights) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete participants;
     RaceGame_ReleaseManagers();
@@ -1175,27 +1167,9 @@ int clCGameRB::Update() {
         bool flag;
         clInputInterface *input = GetInputManager()->GetPlayer(0);
         if (g_raceEnded != 1) {
-            float accelerator;
-            if (g_autoAccelerate == 0) {
-                accelerator = input->GetAccelerator();
-            } else {
-                accelerator = 0.8f;
-            }
-            float brake = input->GetBrake();
-            flag = false;
-            if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) {
-                flag = true;
-            }
-            if (HandleBrakeInput(flag) == 1) {
-                accelerator = 1.0f;
-            }
-            car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-            car->FrameUpdate(0);
-            car->UpdateCamera(scene, 0);
+            Challenge_DriveKart(this, input, car, scene);
         } else {
-            car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-            car->SetSpeedScale(0.5f);
-            car->FrameUpdate(0);
+            Challenge_CoastKart(car, 0.5f);
             goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
         }
     }
@@ -1251,9 +1225,7 @@ int clCGameRB::Update() {
         resultFrames++;
     }
     teSingleton<clItemBoxManager>::GetInstance()->Update();
-    if (g_raceSound) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -1262,11 +1234,8 @@ int clCGameRB::Update() {
 void clCGameRB::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            environment->RenderObjects_Timed();
+            Scene_BeginDraw(scene);
+            Challenge_DrawKartAndCourse(car, lakitu, environment);
             environment->RenderSubsystemPass2_Timed();
             rival->car->Render(0);
             ItemObjectManager_Render();

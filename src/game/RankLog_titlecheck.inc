@@ -396,9 +396,9 @@ unsigned char TitleCheck_SixHammerHits(void)
 
 unsigned char TitleCheck_NineThrowHits(void)
 {
-    int target = TargetScore();
+    int boxes = CountRaceItemBoxes();
 
-    if (target <= 0) {
+    if (boxes <= 0) {
         return 0;
     }
     if (g_throwItemsUsed > 0 && g_throwItemHits >= 9) {
@@ -457,12 +457,12 @@ unsigned char TitleCheck_HitSevenTimes(void)
 
 unsigned char TitleCheck_FewBoxItems(void)
 {
-    int target = TargetScore();
+    int boxes = CountRaceItemBoxes();
 
-    if (target <= 0) {
+    if (boxes <= 0) {
         return 0;
     }
-    if (g_boxItems <= target / 4) {
+    if (g_boxItems <= boxes / 4) {
         SetTitle(0x5A, 0);
         return 1;
     }

@@ -5,7 +5,7 @@
  * star_dust sparkle each frame, two at each of the 12 kShootingStarPoints
  * (60 sparkles at most), and each sparkle fades in for 10 frames and out over
  * 30. */
-#include "game/objview/part_render_private.h"
+#include "game/objview/PartRender.h"
 #include "game/types/clCamera.h"
 #include "game/JObjNav.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -184,6 +184,8 @@ void clRBShootingStar::Update() {
     }
 }
 
+/* Draws the shooting stars in view, each on its own animation frame and
+ * matrix, then their sparkles as camera-facing billboards. */
 void clRBShootingStar::Draw() {
     int i;
     float(*view)[4];
@@ -212,9 +214,7 @@ void clRBShootingStar::Draw() {
         if (!(Particle(i)->age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, view, m);
-            m[0][3] = q->pos.x;
-            m[1][3] = q->pos.y;
-            m[2][3] = q->pos.z;
+            Mtx_SetTranslation(m, q->pos);
             billboard->SetColorAlphaOnly(q->alpha);
             ch.PushTransform(m);
         }

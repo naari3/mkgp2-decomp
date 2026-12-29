@@ -9,7 +9,7 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
-#include "game/types/GXColor.h"
+#include <dolphin/gx/GXStruct.h>
 #include "game/types/WGPipe.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_MObj.h"
@@ -24,8 +24,103 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
 #include <dolphin/gx/GXEnum.h>
-#include "game/DListBoundsPrivate.h"
-#include <game/dlistutil_extract_private.h>
+#include "game/Debug.h"
+#include "game/types/Vec.h"
+#include <dolphin/mtx.h>
+#include "game/types/VtxDesc.h"
+#include "game/types/VtxAttrEntry.h"
+#include "game/types/HSD_PObj.h"
+
+/* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
+ * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
+ * unit's other private header (dlistutil_extract_private.h) takes the layout
+ * declarations from here. */
+extern VtxAttrEntry g_dlistVtxAttrs[22];
+extern unsigned int g_dlistVtxSize;
+extern void DList_SetupVtxLayout(VtxDesc *verts);
+extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
+
+static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
+    if (0.0f==lo->x && 0.0f==lo->y && 0.0f==lo->z &&
+        0.0f==hi->x && 0.0f==hi->y && 0.0f==hi->z) {
+        lo->x=v->x; lo->y=v->y; lo->z=v->z;
+        hi->x=v->x; hi->y=v->y; hi->z=v->z;
+    } else {
+        if (v->x<lo->x) lo->x=v->x;
+        if (v->y<lo->y) lo->y=v->y;
+        if (v->z<lo->z) lo->z=v->z;
+        if (v->x>hi->x) hi->x=v->x;
+        if (v->y>hi->y) hi->y=v->y;
+        if (v->z>hi->z) hi->z=v->z;
+    }
+}
+#include "game/types/gx_data.h"
+#include "game/types/DListQuad.h"
+#include "game/types/DListQuadInfo.h"
+#include "game/JObjInline.h"
+
+#include <sysdolphin/baselib/jobj.h>
+
+/* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
+#include "game/types/Vec.h"
+typedef Vec Vec;
+
+/* Private views of the display-list descriptors used by these extractors. */
+#include "game/types/DListVtxDesc.h"
+
+/* The size of the display list command at p, 0 for a primitive (whose
+ * vertices follow its 3-byte header). An unknown command stops the game. */
+static inline unsigned int DListCmdSize(unsigned char *p) {
+    switch (*p) {
+    case 0: return 1;
+    case 0x61: return 5;
+    case 8: return 6;
+    case 0x10: return ((unsigned int)(GXDATA_U16(p + 1) + 1) * 32 + 40) / 8;
+    case 0x20: return 5;
+    case 0x28: return 5;
+    case 0x30: return 5;
+    case 0x38: return 5;
+    }
+    switch (*p & 0xf8) {
+    case 0x80: case 0x90: case 0x98: case 0xa0:
+    case 0xa8: case 0xb0: case 0xb8: return 0;
+    }
+    OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
+    return 0;
+}
+
+/* The position (GX_VA_POS) of the vertex at p, from its index into the
+ * position array. 0 when the layout has none. */
+static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
+    int i;
+    for (i = 0; i < 22; ++i) {
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+            break;
+        }
+        if (g_dlistVtxAttrs[i].desc->attr == 9) {
+            DListVtxDesc *desc;
+            unsigned int index;
+            float *src;
+            if (g_dlistVtxAttrs[i].desc->type == 3) {
+                index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
+            } else {
+                index = p[g_dlistVtxAttrs[i].offset];
+            }
+            desc = g_dlistVtxAttrs[i].desc;
+            src = desc->array;
+            src += index * (desc->stride / 4);
+            out->x = GXDATA_F32(src);
+            out->y = GXDATA_F32(src + 1);
+            out->z = GXDATA_F32(src + 2);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline MtxPtr DListGetMatrix(HSD_JObj *jobj) {
+    return HSD_JObjGetMtxPtr(jobj);
+}
 
 
 /* .rodata 0x80376F60..0x80377030, in the compiler's order: the zero vectors
@@ -579,7 +674,7 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
 static void GXPosition3f32__DebugDraw(float x, float y, float z) {
@@ -1519,6 +1614,7 @@ extern "C" void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y) {
     }
 }
 
+/* Shifts the textures of a joint and its children (not into instances). */
 extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y) {
     if (jobj == 0) {
         return;
@@ -1585,6 +1681,8 @@ extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
 extern "C" void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
     JObjTree_SetMObjBuffers(jobj, GetSrc(mode));
 }
+/* Gives every material of a joint tree a copy of the 12-byte pixel engine
+ * settings src (not into instances). */
 extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     if (jobj != 0 && src != 0) {
         MOBJBUF_ASSERT(jobj);
@@ -1596,6 +1694,8 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
         }
     }
 }
+/* Copies the 12-byte pixel engine settings src into the material, giving
+ * it a block first if it has none. */
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
     if (mobj != 0 && src != 0) {
         if (mobj->pe == 0) {
@@ -1664,6 +1764,7 @@ extern "C" void JObj_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha) {
     }
 }
 
+/* Sets the adjust colour's alpha on every material of a joint tree. */
 extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
     if (jobj == 0) {
         return;
@@ -1683,6 +1784,7 @@ extern "C" void AdjustColorMObj_InitClass(void) {
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }
 
+/* Loads the material as usual and starts its adjust colour black, opaque. */
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     int r = hsdMObj.load(mobj, desc);
     if (r != 0) {
@@ -1695,6 +1797,8 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     return 0;
 }
 
+/* Adds a TEV stage after the material's own that mixes its result with the
+ * adjust colour and alpha. */
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list) {
     HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, tobjTop, list);
     HSD_TExp *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, (HSD_TExp **)list);
@@ -1761,6 +1865,9 @@ static inline void DebugDraw_LoadView(HSD_CObj *cobj) {
     GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
 }
 
+/* Draws a world point in colour (r, g, b, a) through the current camera;
+ * with zalways it shows through everything. Line and Quad below do the
+ * same for two and four points. */
 void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
     if (p0 == 0) {
@@ -1780,6 +1887,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
 }
 
+/* DebugDraw_Point for a line. */
 void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                     unsigned char zalways) {
     if (p0 == 0 || p1 == 0) {
@@ -1800,6 +1908,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     }
 }
 
+/* DebugDraw_Point for a quad. */
 void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g, unsigned char b,
                     unsigned char a, unsigned char zalways) {
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
@@ -1822,6 +1931,8 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
 }
 
+/* Covers the screen with a quad of colour (r, g, b, a) at depth in front
+ * of scene's camera (sized from its field of view), blended over or added. */
 void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, unsigned char b,
                           unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];

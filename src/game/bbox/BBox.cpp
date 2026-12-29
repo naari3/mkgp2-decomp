@@ -6,7 +6,7 @@
 #include "game/types/BBox.h"
 #include "game/types/Vec.h"
 #include "game/types/operator_new.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
 
 extern "C" {
@@ -220,12 +220,15 @@ void BBox::EnsureChild(int oct) {
 
 #define BBOX_ASSERT(cond) ((void)0)
 
+/* With the box in the view frustum, shows or hides each shadow object by
+ * its own sphere (skipping hidden joints) and checks the child boxes;
+ * outside it hides them all. */
 void BBox::Visible() {
     if (Cull_SphereInFrustum(&center, radius)) {
         for (ShadowEntry *l = head; l; l = l->next) {
-            if (!(l->jobj->flags & 0x10)) {
+            if (!(l->jobj->flags & 0x10)) { /* JOBJ_HIDDEN */
                 if (Cull_SphereVisible(&l->pos, l->radius)) {
-                    l->dobj->flags &= ~1;
+                    l->dobj->flags &= ~1; /* DOBJ_HIDDEN */
                 } else {
                     l->dobj->flags |= 1;
                 }

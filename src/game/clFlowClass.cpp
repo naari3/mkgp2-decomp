@@ -76,17 +76,15 @@ clFlowClass::clFlowClass() {
     if (extra != 0) {
         extra->SetPos(320.0f, 374.0f);
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
     FlowTimer_Set(-1.0f);
     InitRumbleController(1);
     if (g_gameMode == GAMEMODE_VS) {
-        FlowGuide_Open(0x1ADE);
+        FlowGuide_Open(RES_TITLE_CLASS_VS);
     } else {
-        FlowGuide_Open(0x1ADF);
+        FlowGuide_Open(RES_TITLE_CLASS_GP);
     }
     EndScreenFade(0);
 }
@@ -187,7 +185,7 @@ int clFlowClass::Update() {
                     sprites[1]->SetPos(208.0f, 204.0f);
                     sprites[2]->SetPos(431.0f, 204.0f);
                     g_gameMode = GAMEMODE_TA;
-                    FlowGuide_SetText(0x1AE0);
+                    FlowGuide_SetText(RES_TITLE_CLASS_TA);
                     FlowModeBanner_SetAnim(0);
                     mode = GAMEMODE_TA;
                     if (selection == CCCLASS_50) {
@@ -204,7 +202,7 @@ int clFlowClass::Update() {
                 sprites[1]->SetPos(320.0f, 204.0f);
                 sprites[2]->SetPos(491.0f, 204.0f);
                 g_gameMode = GAMEMODE_GP;
-                FlowGuide_SetText(0x1ADF);
+                FlowGuide_SetText(RES_TITLE_CLASS_GP);
                 FlowModeBanner_SetAnim(0);
                 mode = GAMEMODE_GP;
             }
@@ -328,8 +326,7 @@ int clFlowClass::Update() {
         sprites[selection]->SetupAnim(anims.values[selection]);
         sprites[selection]->AdvanceAnim(0.0165f);
         FlowGuide_Close();
-        SetRumbleOutput(0, 0);
-        SetRumbleOutput(1, 0);
+        StopRumble();
         advance = 1;
         break;
     }
@@ -422,12 +419,16 @@ int clFlowClass::Update() {
     return -1;
 }
 
+/* Draws the class buttons with the selected one on top (in time attack
+ * the 50cc button is not drawn), the arrows, and once started the
+ * indicator. Moving extra to (320, 374) again after drawing changes
+ * nothing: the constructor put it there. */
 void clFlowClass::Draw() {
     if (extra != 0) {
         extra->Draw();
     }
     if (indicatorStarted != 0) {
-        SprSlot_Create(0x166F, 5);
+        SprSlot_Create(RES_CCSEL_TA_HINT, 5);
         SprSlot_SetPos(320.0f, 378.0f);
         SprSlot_Commit();
         if (indicator != 0) {

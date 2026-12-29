@@ -437,6 +437,8 @@ inline unsigned char Zone::Contains(Vec *pos) {
     return 0;
 }
 
+/* Finds the first zone that holds the camera's eye and shows the course
+ * joints in its mask, hiding the rest; cur is its id, -1 for none. */
 void ZoneVisibility::Update() {
     Vec pos;
     if (!zones) {

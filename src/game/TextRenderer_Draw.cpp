@@ -22,14 +22,15 @@
 #include "libc/stdio.h"
 #include "libc/string.h"
 
-/* Glyph cell sizes { width, height } per language: the narrow (special)
- * glyphs, the full ones and the large font's. .sdata2 0x806DA738..0x806DA768. */
-static const float sCellNarrowEn[2] = { 12.0f, 16.0f };
-static const float sCellFullEn[2] = { 16.0f, 16.0f };
-static const float sCellLargeEn[2] = { 24.0f, 24.0f };
-static const float sCellNarrowJp[2] = { 10.0f, 16.0f };
-static const float sCellFullJp[2] = { 12.0f, 16.0f };
-static const float sCellLargeJp[2] = { 20.0f, 24.0f };
+/* Glyph cell sizes { width, height } per language (Japanese first, the
+ * wider cells): the narrow (special) glyphs, the full ones and the large
+ * font's. .sdata2 0x806DA738..0x806DA768. */
+static const float sCellNarrowJp[2] = { 12.0f, 16.0f };
+static const float sCellFullJp[2] = { 16.0f, 16.0f };
+static const float sCellLargeJp[2] = { 24.0f, 24.0f };
+static const float sCellNarrowEn[2] = { 10.0f, 16.0f };
+static const float sCellFullEn[2] = { 12.0f, 16.0f };
+static const float sCellLargeEn[2] = { 20.0f, 24.0f };
 
 extern "C" {
 CharEntry g_cardCharSjisTable[815] = {
@@ -915,6 +916,7 @@ int Glyph_GetLargeResource(unsigned short c) {
     return 0x23E5;
 }
 
+/* The normal font's sprite of character c, RES_BLANK if it has none. */
 int Glyph_GetNormalResource(unsigned short c) {
     if ((c & GLYPH_WIDE_BIT) == 0) {
         for (int i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
@@ -1007,9 +1009,10 @@ void TextManager::SetScale(float sx, float sy) {
 
 void TextManager::SetAngle(float angle) { this->angle = angle; }
 
+/* The glyph number of the two-byte code at cursor, 0 if not in the table. */
 static unsigned short LookupWide(const char *cursor) {
     int glyph = 0;
-    for (int i = 0; i < 654; ++i) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT; ++i) {
         if (*(const unsigned short *)cursor == sGlyphTable[i].code) {
             glyph = sGlyphTable[i].card;
             break;
@@ -1018,9 +1021,11 @@ static unsigned short LookupWide(const char *cursor) {
     return glyph;
 }
 
+/* The glyph number of the one-byte code at cursor, the narrow space if not
+ * in the table. */
 static unsigned short LookupNarrow(const char *cursor) {
-    int glyph = 654;
-    for (int i = 654; i < 739; ++i) {
+    int glyph = GLYPH_WIDE_COUNT;
+    for (int i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; ++i) {
         if (*cursor == sGlyphTable[i].code) {
             glyph = sGlyphTable[i].card;
             break;
@@ -1029,6 +1034,8 @@ static unsigned short LookupNarrow(const char *cursor) {
     return glyph;
 }
 
+/* Turns Shift-JIS text into glyph numbers (a new line becomes 0xC000), at
+ * most 255, ending with 0xFFFF. */
 inline void TextManager::DecodeText(char *cursor) {
     unsigned short *out = glyphs;
     int count = 0;
@@ -1103,17 +1110,17 @@ void TextManager::ApplyAlign() {
     int i;
 
     if (isEnglishVersion() == 0) {
-        narrow = sCellNarrowEn[0];
-        full = sCellFullEn[0];
-        if (font == 1) {
-            full = sCellLargeEn[0];
-            narrow = 0.5f * full;
-        }
-    } else {
         narrow = sCellNarrowJp[0];
         full = sCellFullJp[0];
         if (font == 1) {
             full = sCellLargeJp[0];
+            narrow = 0.5f * full;
+        }
+    } else {
+        narrow = sCellNarrowEn[0];
+        full = sCellFullEn[0];
+        if (font == 1) {
+            full = sCellLargeEn[0];
             narrow = 0.5f * full;
         }
     }
@@ -1121,7 +1128,7 @@ void TextManager::ApplyAlign() {
         width += full;
         width += spacing;
     }
-    if (glyphs[i - 1] < 0x28E) {
+    if (glyphs[i - 1] < GLYPH_WIDE_COUNT) {
         width -= full;
     } else {
         width -= narrow;
@@ -1174,6 +1181,7 @@ unsigned short CardChar_ToGlyphCode(unsigned short c) {
     return ret;
 }
 
+/* The Shift-JIS code of card character c, the full-width space if unknown. */
 unsigned short CardChar_ToSjis(unsigned short c) {
     unsigned short ret = 0x8140;
     for (int i = 0; i < 0x32F; i++) {
@@ -1185,6 +1193,10 @@ unsigned short CardChar_ToSjis(unsigned short c) {
     return ret;
 }
 
+/* Draws the text glyph by glyph from its position, rotated by its angle
+ * and scaled: the first narrow glyph is the narrow space, code 0 the full
+ * space, 0xC000 a new line; full glyphs advance a full cell, narrow ones a
+ * narrow cell (a full one in the large font). */
 void TextRenderer::Draw(TextManager *manager, int layer) {
     /* Text and layer kept together in one local struct: as two plain locals
      * the register use differs from the target. */
@@ -1199,16 +1211,6 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
     draw.text = manager;
     draw.layer = layer;
     if (!isEnglishVersion()) {
-        specialAdvance = sCellNarrowEn[0];
-        normalAdvance = sCellFullEn[0];
-        lineAdvance = sCellFullEn[1];
-        if (draw.text->font == 1) {
-            float width = sCellLargeEn[0];
-            normalAdvance = width;
-            lineAdvance = sCellLargeEn[1];
-            specialAdvance = 0.5f * width;
-        }
-    } else {
         specialAdvance = sCellNarrowJp[0];
         normalAdvance = sCellFullJp[0];
         lineAdvance = sCellFullJp[1];
@@ -1216,6 +1218,16 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
             float width = sCellLargeJp[0];
             normalAdvance = width;
             lineAdvance = sCellLargeJp[1];
+            specialAdvance = 0.5f * width;
+        }
+    } else {
+        specialAdvance = sCellNarrowEn[0];
+        normalAdvance = sCellFullEn[0];
+        lineAdvance = sCellFullEn[1];
+        if (draw.text->font == 1) {
+            float width = sCellLargeEn[0];
+            normalAdvance = width;
+            lineAdvance = sCellLargeEn[1];
             specialAdvance = 0.5f * width;
         }
     }
@@ -1233,14 +1245,14 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
         px = extraAdvance + (draw.text->x + (cosine * x - sine * y));
         float py = draw.text->y + (sine * x + cosine * y);
         const unsigned short &glyph = draw.text->glyphs[i];
-        if (glyph == 0x28E) {
+        if (glyph == GLYPH_WIDE_COUNT) {
             cursorX += specialAdvance;
         } else if (glyph == 0) {
             cursorX += normalAdvance;
         } else if (glyph == 0xC000) {
             cursorY += lineAdvance;
             cursorX = draw.text->cursorX;
-        } else if (glyph < 0x2E3) {
+        } else if (glyph < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT) {
             ResCtrl ctrl;
             int resource = sGlyphTable[glyph].normalResource;
             if (draw.text->font == 1) {
@@ -1260,7 +1272,7 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
                 ctrl.Show(px, py);
             }
             ctrl.DrawOnce(draw.layer);
-            if (glyph < 0x28E) {
+            if (glyph < GLYPH_WIDE_COUNT) {
                 cursorX += normalAdvance;
             } else if (draw.text->font == 1) {
                 cursorX += normalAdvance;

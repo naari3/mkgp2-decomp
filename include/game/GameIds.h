@@ -168,6 +168,10 @@ enum ResultSyncTarget {
  * slots that start out empty are also looked up by this id. */
 enum CommonResource {
     RES_BLANK = 0x1ECD,
+    /* The resource a RESCTRL_TEV_COLOR quad stands on for its placement
+     * (tpl2_mini_it_a_00.tpl, the small green shell icon; its texture is
+     * not drawn). */
+    RES_PLAIN_QUAD = 0x1B8C,
     /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n. */
     RES_COIN_DIGIT_0 = 0x14BA
 };
@@ -178,10 +182,20 @@ enum SceneSprite {
     /* Card browser (sprite_card_1.tpl, sprite_sel_5_2 / 7 / 8.tpl,
      * item_setsu_1.tpl) */
     RES_CARD_ITEM_OVERLAY_0 = 0x4F3,     /* the streak behind an item picture; overlay n is + n */
+    RES_CARD_ITEM_CLASS_0 = 0x503,       /* item_setsu_1.tpl, the item class plate; class n is + n */
     RES_CARD_PAGE = 0x63F,               /* the folder page */
     RES_CARD_PAGE_TABS = 0x640,
     RES_CARD_STAR_BLUE_0 = 0x644,
     RES_CARD_STAR_BLUE_1 = 0x645,
+    /* the versus page's 100 win places: a grey star, a blue one on the
+     * milestones (3, 5, 7, 15, 25 ...), a numbered one every tenth, and
+     * a cup for each win, its shine on the next five ids */
+    RES_CARD_WIN_MILESTONE = 0x646,
+    RES_CARD_WIN_EMPTY = 0x647,
+    RES_CARD_WIN_MILESTONE_ALT = 0x648,  /* the odd rows' shades */
+    RES_CARD_WIN_EMPTY_ALT = 0x649,
+    RES_CARD_WIN_10 = 0x64A,             /* .. 100 = 0x653 */
+    RES_CARD_WIN_CUP = 0x654,            /* .. its shine, + 1 .. + 5 */
     RES_CARD_BAR_PINK = 0x665,           /* left part */
     RES_CARD_BAR_PINK_END = 0x666,
     RES_CARD_BAR_BLUE = 0x667,
@@ -197,6 +211,7 @@ enum SceneSprite {
     RES_TITLE_LINE = 0x76A,              /* the fading gold line */
     RES_TITLE_ENTER_NAME = 0x8AE,        /* "名前を入力してください" */
     RES_CEREMONY_BAND = 0x8C7,
+    RES_CEREMONY_WREATH = 0x8C9,
     RES_CEREMONY_ARROW = 0x8CD,
     RES_RESULT_RANK_0 = 0x96B,           /* the small "1st"; place n is + n */
     RES_RESULT_TIME = 0x9A4,             /* "TIME" */
@@ -212,6 +227,7 @@ enum SceneSprite {
      * tpl2_JP_res_clear_YP.tpl) */
     RES_AWARD_RANK_RING_0 = 0x14DB,      /* the winner's laurels; place n is + n */
     RES_AWARD_RANK_RING_GLOW = 0x14DE,
+    RES_AWARD_PLACE_4TH = 0x14DF,        /* "4th"; places 5 and 6 follow */
     RES_AWARD_BAR_GOLD = 0x14E6,
     RES_AWARD_WINDOW_LEFT = 0x14E7,
     RES_AWARD_WINDOW_MIDDLE = 0x14E8,
@@ -281,8 +297,17 @@ enum SceneSprite {
     /* Title lines and waiting for the others (tpl2_JP_sp_titleFONT_*.tpl,
      * tpl2_JP_sp_VSwait*.tpl, tpl2_JP_sp_namCAMshot.tpl) */
     RES_NAMCAM_ALIGN_FACE_CAPTION = 0x18DD, /* "顔をフレームにあわせてください" */
+    RES_TITLE_MAKE_CARD = 0x1AD5,        /* "マリオカードを作りますか？" */
+    RES_TITLE_RENEW_CARD = 0x1AD6,       /* "マリオカードを更新しますか？" */
+    RES_TITLE_CHECK_CARD = 0x1AD7,       /* "マリオカードのデータを確認します" */
+    RES_TITLE_ENTER_NAME_GUIDE = 0x1AD8, /* "名前を入力してください" (the title line font) */
+    RES_RESULT_PLATE = 0x971,            /* sp_res_plate.tpl: the result plate, 472x100 */
+    RES_RESULT_PLATE_THIN = 0x972,       /* 476x44 */
+    RES_GHOST_APPEAR_PICTURE = 0x580,    /* sprile_sel_3_5.tpl: karts over a card, for "staff ghost car is available" */
     RES_TITLE_NEW_TITLE_WON = 0x1AD9,    /* "新しい称号を手に入れました" */
     RES_TITLE_REPLACE_TITLE = 0x1ADA,    /* "新しい称号に書きかえますか?" */
+    RES_TITLE_MARIO_COIN = 0x1ADB,       /* "マリオコイン" */
+    RES_TITLE_CONTINUE = 0x1ADC,         /* "コンティニューしますか？" */
     RES_TITLE_CLASS_VS = 0x1ADE,         /* "対戦モード クラスセレクト" */
     RES_TITLE_CLASS_GP = 0x1ADF,
     RES_TITLE_CLASS_TA = 0x1AE0,
@@ -429,7 +454,9 @@ enum TimeupSprite {
 /* The golden laurel wreath of the race result's rank display
  * (tpl2_sp_res_no_1_2.tpl; CSPartsResultRank.cpp). */
 enum ResultRankSprite {
-    RES_RESULT_LAUREL = 0x1E91
+    RES_RESULT_PLACE_1ST = 0x1E90,   /* the big gold "1st" (tpl2_sp_res_no_1.tpl) */
+    RES_RESULT_LAUREL = 0x1E91,
+    RES_RESULT_PLACE_2ND = 0x1E94    /* .. 6th: + 2 per place (tpl2_sp_res_no_2..6.tpl) */
 };
 
 /* The coin mileage prize pictures (tpl2_sp_Coin_prize.tpl), named by where
@@ -651,10 +678,16 @@ enum FlowSprite {
     RES_JOU_CAPTION_SELECT = 0x1875, /* "選択" */
     /* tpl2_JP_sp_titleFONT_*.tpl: the screen's guide line. */
     RES_TITLE_CARD_QUESTION = 0x1AD4, /* "マリオカードを持っていますか？" */
+    RES_TITLE_CHARA_SELECT = 0x1AE1, /* "キャラクターセレクト" */
+    RES_TITLE_KART_SELECT = 0x1AE2, /* "カートセレクト" */
     RES_TITLE_CUP_SELECT = 0x1AE3, /* "カップセレクト" */
     RES_TITLE_ROUND_SELECT = 0x1AE4, /* "ラウンドセレクト" */
+    RES_TITLE_COURSE_SELECT = 0x1AE5, /* "コースセレクト" */
+    RES_TITLE_ITEM_SELECT = 0x1AE6, /* "アイテムセレクト" */
+    RES_TITLE_ROULETTE = 0x1AE7, /* "使用するアイテムを３つ決めます" */
     /* Cup selection (tpl2_JP_sp_CUPsel01/02.tpl, CUPname_a.tpl). */
     RES_CUPSEL_BANNER_YOSHI = 0x1744,
+    RES_CUPSEL_ROUND_PROGRESS = 0x174C, /* "このカップの進行状況" and the four round stars */
     RES_CUPSEL_BANNER_GLOW = 0x175E,
     RES_CUPSEL_ICON_YOSHI = 0x1777,
     RES_CUPSEL_ICON_GLOW = 0x178B,
@@ -695,6 +728,8 @@ enum FlowSprite {
     RES_PLATE_BLUE = 0x1E86,           /* tpl2_sp_plate03.tpl */
     RES_PLATE_BLUE_LARGE = 0x1E88,     /* tpl2_sp_plate04.tpl */
     RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
+    RES_CARD_IMG_INSERT_COIN = 0x1CFE, /* same atlas: a gloved hand at a coin slot */
+    RES_CARD_IMG_NO_THANKS = 0x1D05,   /* same atlas: Mario turning away, "no" bubble */
     RES_POPUP_BAR = 0x157C,            /* tpl2_JP_sp_001.tpl: green bar behind a popup line */
     RES_CHARASEL_BAR = 0x16AD,         /* tpl2_JP_sp_CHARAsel02.tpl: blue bar (character / kart select) */
     RES_ITEMSEL_BAR = 0x1E3D,          /* tpl2_sp_ITEMsel_add.tpl: dark bar */
@@ -789,12 +824,20 @@ enum AttractSprite {
     RES_TITLE_STRIP = 0x9C8,
     RES_TITLE_LOGO_E = 0x3A9,
     RES_TITLE_STRIP_E = 0x3AA,
+    RES_TITLE_LOGO_E2 = 0x55, /* e2_sp_title.tpl, the second English region */
+    RES_TITLE_STRIP_E2 = 0x56,
     RES_TITLE_YEAR_2007_E = 0x2AFD, /* tpl2_E_title_logo01.tpl: "2007" */
     RES_NAMCO_LOGO = 0x50A, /* MnLogo.tpl */
     RES_NAMCAM_GUIDE_MARIO = 0x55C, /* nam_mario.tpl: the face guide */
     RES_RANK_2ND = 0x582, /* sprite01.tpl: "2nd" */
     /* tpl2_JP_at_sp_namcam.tpl: the name camera demo. */
     RES_AT_NAMCAM_FRAME = 0x1499,
+    RES_AT_NAMCAM_BACK = 0x9, /* at_sp_namcam.tpl, the first NamCam page */
+    RES_AT_NAMCAM_TITLE = 0x8, /* "MARIO KART" */
+    RES_AT_NAMCAM_STRIP = 0x7,
+    RES_AT_NAMCAM_BACK_E = 0x72, /* e_at_sp_namcam.tpl */
+    RES_AT_NAMCAM_TITLE_E = 0x71,
+    RES_AT_NAMCAM_STRIP_E = 0x70,
     RES_AT_NAMCAM_MARIO = 0x149B,
     RES_AT_NAMCAM_PACMAN = 0x149C,
     /* sprite_sel_4.tpl: the course records of the attract loop. */
@@ -803,6 +846,10 @@ enum AttractSprite {
     RES_SEL4_REVERSE = 0x75D, /* "REVERSE" */
     RES_SEL4_RANK_1ST = 0x769, /* "1st" */
     RES_SEL4_CLOCK_DIGIT_0 = 0x778, /* + Time_GetClockDigit */
+    /* tpl2_res_TArank.tpl: the time attack ranking after a run. */
+    RES_TARANK_PLACE_1ST = 0x1CDE, /* + row, "1st" to "10th" */
+    RES_TARANK_DIGIT_0 = 0x1CE8, /* + Time_GetClockDigit */
+    RES_TARANK_HIGHLIGHT = 0x1CF4, /* the gold bar on the new record's row */
     /* tpl2_JP_sprite_card_error.tpl */
     RES_CARD_ERROR_NO_PLAY = 0x1553, /* "ただいまカードを使って遊ぶことはできません" */
     RES_CARD_ERROR_NO_NEW_CARD = 0x1554, /* "ただいまカードの新規発行はできません" */

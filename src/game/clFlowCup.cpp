@@ -104,6 +104,7 @@ const CupSide g_cupArrowPositions[8] = {
 };
 extern short g_cupBannerIds[];
 
+/* Sets the alpha of the four next/open marks and the message. */
 inline void clFlowCup::SetPairAlpha(float a) {
     pairs[0].nextMark->alpha = a;
     pairs[0].openMark->alpha = a;
@@ -134,6 +135,10 @@ inline void Sprite::SetX(float x) {
 
 static void TurnArrow(Sprite **arrow, float deg);
 
+/* Refreshes the cup's rounds and puts the page arrows beside the cursor:
+ * the left one hides on the first cup of the first page, the right one on
+ * the last cup unless the ura page is open, and on cup 6 while the last
+ * cup is still locked. */
 inline void clFlowCup::UpdateSides() {
     Sprite *spr;
 
@@ -513,7 +518,7 @@ int clFlowCup::Update() {
             arrowRight = 0;
             advance = 1;
             g_flowHintFade = -1;
-            FlowCaption_Open(0x15, mode, 0);
+            FlowCaption_Open(FLOW_CUP, mode, 0);
         }
         break;
     }
@@ -638,6 +643,9 @@ int clFlowCup::Update() {
     return -1;
 }
 
+/* Draws the page, the cup tiles with the cursor's on top (and on the ura
+ * page its star), the cup name, the round marks and the message; during a
+ * page turn also the other page and its icons. */
 void clFlowCup::Draw() {
     int i;
     int j;
@@ -671,7 +679,7 @@ void clFlowCup::Draw() {
             SpriteAnimSample info;
 
             slots[cursor].sprite->Sample((int)g_cupIconIds[cursor].sub, &info);
-            SprSlot_Create(0x15F4, 5, 0, 0, 0);
+            SprSlot_Create(RES_CARDINFO_URA_STAR, 5, 0, 0, 0);
             SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
             SprSlot_SetScale(0.8f, 0.8f);
             SprSlot_SetColor(info.red, info.green, info.blue, info.alpha);
@@ -693,7 +701,7 @@ void clFlowCup::Draw() {
     }
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
     SprSlot_Commit();
-    SprSlot_Create(0x174C, 4, 0, 0, 0);
+    SprSlot_Create(RES_CUPSEL_ROUND_PROGRESS, 4, 0, 0, 0);
     SprSlot_SetPos(274.0f, 386.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, pairAlpha);
     SprSlot_Commit();
@@ -750,6 +758,9 @@ inline void clFlowCup::ShowTile(CupSlot *slot, int index, int anim, float dy) {
     slot->sprite->SetPos(g_cupIconIds[index].x, dy + g_cupIconIds[index].y);
 }
 
+/* Sets a cup tile's state (see TILE_*) and starts its animation; the
+ * selected and chosen tiles stand 15 higher at full size. Returns 0 when
+ * the tile is in the wrong state for it. */
 int clFlowCup::SetTileState(int index, int state) {
     CupSlot *slot = &slots[index];
     if (state == TILE_APPEAR) {
@@ -794,12 +805,25 @@ int clFlowCup::SetTileState(int index, int state) {
     return 1;
 }
 
-#include "game/FigureSlotPrivate.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/clFlowCup.h"
+
+/* What clFlowCup::TickSlot, which animates one cup icon, needs: clFlowCup and
+ * the icon table g_cupIconIds. */
+extern "C++" {
+}
+extern "C" {
+extern CupIcon g_cupIconIds[];
+}
 
 static inline float InterpolateFigurePosition(float start, float delta, int ticks) {
     return start + delta * (float)ticks / 12.0f;
 }
 
+/* Steps a cup tile: APPEAR goes on to the idle loop, DISMISS frees it,
+ * CHOSEN raises it and then moves it to the middle (320, 260) over 12
+ * frames, LEAVE slides it off to the left over 12. */
 unsigned char clFlowCup::TickSlot(int index) {
     CupSlot *slot = &slots[index];
     if (!slot->sprite) {
@@ -810,7 +834,7 @@ unsigned char clFlowCup::TickSlot(int index) {
     }
     switch (slot->state) {
     case TILE_APPEAR:
-        ShowTile(slot, index, 0x182, 0.0f);
+        ShowTile(slot, index, 386, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetLoop(1);
         break;
@@ -822,9 +846,9 @@ unsigned char clFlowCup::TickSlot(int index) {
     case TILE_CHOSEN:
         if (slot->phase == 0) {
             if (!slot->sprite) {
-                slot->sprite = new Sprite(0x181, 0, 0);
+                slot->sprite = new Sprite(385, 0, 0);
             } else {
-                slot->sprite->SetupAnim(0x181, 0, 0);
+                slot->sprite->SetupAnim(385, 0, 0);
             }
             if (mode == clFlowCup::PAGE_FIRST && index == 7 && !lastCupOpen) {
                 slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
@@ -880,6 +904,10 @@ static inline FigureLabelId FigureLabel(clFlowCup *self) {
     int page = self->mode == clFlowCup::PAGE_SECOND ? 8 : 0;
     return (FigureLabelId)(label + page);
 }
+/* Sets the course to the cursor's cup and works out its rounds: open (1),
+ * the first locked one (0, shown as the next) and hidden (-1); then the
+ * message shows the fourth round's label or the cup's. The argument is
+ * not used. */
 void clFlowCup::RefreshUnlocks(int) {
     unsigned char first;
     int i;

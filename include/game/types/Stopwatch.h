@@ -3,8 +3,8 @@
 
 /* A tick stopwatch (C++ only; the includer declares OSGetTick).
  * ElapsedSeconds converts the ticks since Start with the bus clock at
- * 0x800000F8 (OSTicksToMicroseconds / 1e6, written out: game/os_time.h's
- * macros clash with dolphin/os.h's in units that take both). */
+ * 0x800000F8, as OSTicksToMicroseconds / 1e6 does, but reads the clock
+ * through a volatile pointer. */
 class Stopwatch {
 public:
     Stopwatch() {}

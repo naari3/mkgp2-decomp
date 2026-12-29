@@ -41,6 +41,7 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/CreditReady.h"
 #include "game/RankLogInline.h"
+#include "game/types/clMenuInput.h"
 #include <dolphin/os.h>
 typedef clInputInterface InputPlayer;
 
@@ -60,9 +61,7 @@ struct InputManager;
 }
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
-    main.mode = RESCTRL_TEV_COLOR;
-    main.SetSize(640.0f, 480.0f);
-    main.Show(320.0f, 240.0f);
+    main.FillScreen();
     labels[0].resId = RES_VS_WAIT_BAR;
     labels[0].Show(320.0f, 240.0f);
     labels[1].resId = RES_VS_WAIT_TEXT;
@@ -130,10 +129,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
-    prompt->SetFrontPos(346.0f, 454.0f);
-    prompt->SetFrontHandlePos(400.0f, 450.0f);
-    prompt->SetBackPos(193.0f, 450.0f);
-    prompt->SetBackHandlePos(244.0f, 450.0f);
+    Prompt_PlaceAtBottom(prompt);
     prompt->Reset();
 }
 
@@ -175,12 +171,7 @@ void clRsContinueTaskBT::Select() {
     in = teSingleton<clMenuInput>::GetInstance();
     mode = detail->Choice();
     active = mode != 0;
-    cursor += in->dir;
-    if (cursor < 0) {
-        cursor = 0;
-    } else if (cursor > 1) {
-        cursor = 1;
-    }
+    Menu_MoveYesNo(cursor, in->dir);
     if (timeLeft > 0.5f) {
         c = CreditMgr_GetCoinCount(0);
         if (coins != c) {
@@ -389,6 +380,8 @@ void clRsContinueTaskBT::Update() {
     panel->Update();
 }
 
+/* The waiting text, the tasks, the prompt, the detail and coin panels, and
+ * the course banner while shown. */
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
     list->Draw();

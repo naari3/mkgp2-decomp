@@ -16,10 +16,10 @@
 #include "game/KartItem.h"
 extern "C" {
 int g_deguItemIndex;
-/* PhysicsCollisionPrivate.h declares it with const void * parameters. */
 #include <dolphin/mtx.h>
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
+/* Starts empty and finds the race slot that the kart owns. */
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o;
     visual = a;
@@ -30,7 +30,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
     state = STATE_EMPTY;
     grantedItem = 0;
     cooldown = 0;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *p = GetRaceContextPtr()->GetIfAlive(i);
         if (p != 0 && (unsigned int)p->ownerKart == o) {
             selfId = i;
@@ -79,6 +79,8 @@ void clEnemyItemDegu::Tick() {
 
 unsigned char clEnemyItemDegu::IsIdle() { return state == STATE_EMPTY; }
 
+/* Gives the kart an item: a versus client equips it at once, otherwise
+ * only when empty and the kart can take one. */
 void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(selfId);
@@ -94,6 +96,8 @@ void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     }
 }
 
+/* Hands the item to the kart; once held, waits 60 frames before using it
+ * (the cooldown table's value is overwritten, original_bugs.md). */
 inline void clEnemyItemDegu::Equip(RaceContextSlot *slot, int item) {
     slot->target = 0;
     if (kart->EquipItem(item)) {
@@ -171,12 +175,13 @@ void clEnemyItemDegu::Update() {
     }
 }
 
+/* While an item is held, aims it at the race slot that kart id owns. */
 void clEnemyItemDegu::SetTarget(unsigned int id) {
     RaceContextSlot *slot;
 
     if (state == STATE_HELD) {
         targetId = -1;
-        for (int i = 0; i < 0x80; i++) {
+        for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && (unsigned int)slot->ownerKart == id) {
                 targetId = i;
@@ -188,11 +193,12 @@ void clEnemyItemDegu::SetTarget(unsigned int id) {
 
 void clEnemyItemDegu::ResetTarget() { targetId = -1; }
 
+/* Whether the held item may be used now: cooldown over and a real item. */
 bool clEnemyItemDegu::CanUse() {
     if (cooldown > 0) {
         return 0;
     }
-    if (pendingItem <= 0 || pendingItem >= 0x115) {
+    if (pendingItem <= 0 || pendingItem >= ITEM_COUNT) {
         return 0;
     }
     return state == STATE_HELD;

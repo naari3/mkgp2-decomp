@@ -4,15 +4,33 @@
 /* clScreenEffect (RTTI "clScreenEffect", a teSingleton<clScreenEffect>): the
  * screen transitions (fade, iris, shake, flash, quad, roulette). Defined in
  * clScreenEffect.cpp; teSingleton<clScreenEffect>::ms_instance is the instance. */
-#include "game/TransitionEffectPrivate.h"
+struct TransitionFade {
+    float remaining, delay;
+    unsigned char Tick();
+};
+struct TransitionIris {
+    unsigned char closing;
+    float remaining, radius, step;
+    unsigned int unused, alpha;
+    unsigned char Tick();
+};
+struct TransitionFlash {
+    float remaining;
+    unsigned char active;
+    float r, g, b, alpha;
+    unsigned char Tick();
+};
+struct TransitionQuad { unsigned char active; float r, g, b, alpha; };
 
 extern "C++" {
 #include <memory>
 }
 
 /* The owned types derive from the plain ones in TransitionEffectPrivate.h
- * (tried 12-28: one class each with the constructor in it; RenderPass then
- * loses the registers its base pointers have, 30 words). The shake and the
+ * (tried 12-28 and 12-29: one class each with the constructor in it, with
+ * or without its empty destructor, and RenderPass reading the members
+ * through the auto_ptr instead of a local, in every combination; RenderPass
+ * then loses the registers its base pointers have). The shake and the
  * roulette have no plain part. */
 struct TransitionFadeInit : TransitionFade {
     TransitionFadeInit() { delay = 0.0f; remaining = 0.0f; }

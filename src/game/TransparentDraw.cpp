@@ -24,7 +24,7 @@
 #include "game/types/SceneLightSlot.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern "C" {
 /* slot table row (0x14 bytes) */
 

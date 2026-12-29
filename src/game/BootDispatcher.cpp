@@ -12,7 +12,13 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
-#include "game/BootDispatcher_private.h"
+#include "triforce/amsys.h"
+#include "game/types/BootTimer.h"
+
+#include "game/types/clCallback.h"
+#include "game/types/BootHooks.h"
+#include "game/types/BootColor.h"
+struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/TestMenuPage.h"
 #include "game/SpriteHandle.h"
 #include "game/types/clTestMode.h"

@@ -27,7 +27,7 @@ inline CardRead::CardRead(unsigned char m)
         next = STATE_DONE;
         cardsOff = 1;
     } else {
-        FlowGuide_Open(0x1AD4);
+        FlowGuide_Open(RES_TITLE_CARD_QUESTION);
         if (Sci2Card_IsCardInReader() == 1) {
             card_send_read_cmd_init();
             panel->Choose(0, 0);

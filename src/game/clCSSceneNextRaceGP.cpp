@@ -44,6 +44,8 @@ struct clCSSceneNextRaceGP : clSceneInterface {
 
 static void NextRaceGP_CountFrame(float *time);
 
+/* Counts the race (and a 150 cc race), closes the round in the rank log
+ * and counts a play. */
 inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     state = STATE_INTRO;
     time = 0.0f;

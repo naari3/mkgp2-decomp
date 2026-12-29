@@ -3,7 +3,7 @@
 
 #include "game/ChoicePanel.h"
 #include "game/types/clMnCardClasses.h"
-#include "game/TexMgr.h"
+#include "game/types/TextManager.h"
 #include "game/types/clTimerDisp.h"
 #include "game/types/CoinCounter.h"
 #include "game/types/FlowPanel.h"

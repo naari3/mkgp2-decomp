@@ -35,6 +35,7 @@ MnPromptPair::~MnPromptPair() {
     }
 }
 
+/* Updates the pedal and wheel prompts and drops each once it has finished. */
 void MnPromptPair::Update() {
     if (pedal) {
         if (pedal->CanUpdate()) {
@@ -56,6 +57,7 @@ void MnPromptPair::Update() {
     }
 }
 
+/* Draws the pedal and handle prompts that are ready. */
 void MnPromptPair::Draw() {
     if (pedal) {
         if (pedal->CanDraw()) {
@@ -69,20 +71,21 @@ void MnPromptPair::Draw() {
     }
 }
 
-void MnPromptPair::ShowPedalForMessage() {
+/* Puts a new pedal prompt in place of the old one. */
+inline void MnPromptPair::ReplacePedal(int picture) {
     if (pedal) {
         pedal->Finish();
     }
-    pedal = clMnPedalSprTask_Create(PEDALS_SKIP, layer, 0);
+    pedal = clMnPedalSprTask_Create(picture, layer, 0);
     pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
+void MnPromptPair::ShowPedalForMessage() {
+    ReplacePedal(PEDALS_SKIP);
+}
+
 void MnPromptPair::ShowPedal() {
-    if (pedal) {
-        pedal->Finish();
-    }
-    pedal = clMnPedalSprTask_Create(PEDALS_OK, layer, 0);
-    pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+    ReplacePedal(PEDALS_OK);
 }
 
 void MnPromptPair::ClosePedal() {

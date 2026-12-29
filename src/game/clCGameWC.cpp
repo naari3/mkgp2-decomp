@@ -50,7 +50,7 @@
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/DrawEffectPool.h"
 #include "game/RaceClock.h"
 #include "game/types/size_t.h"
@@ -155,7 +155,6 @@ clCGameWC::clCGameWC() {
 
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
                           Angle_Wrap(GetCourseStartYaw() + DEG_TO_RAD(180.0f)), 0, 0, 1, 0, 0, 0);
@@ -163,9 +162,7 @@ clCGameWC::clCGameWC() {
     car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -264,14 +261,10 @@ int clCGameWC::Update() {
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.5f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.5f);
         goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
     float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&cur, m);
     PSVECSubtract(&cur, &prevPos, &delta);
@@ -339,9 +332,7 @@ int clCGameWC::Update() {
         }
         resultFrame++;
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -349,11 +340,8 @@ int clCGameWC::Update() {
 void clCGameWC::Draw() {
     if (started) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            environment->RenderObjects_Timed();
+            Scene_BeginDraw(scene);
+            Challenge_DrawKartAndCourse(car, lakitu, environment);
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             banana->Render();
@@ -376,25 +364,13 @@ clCGameWC::~clCGameWC() {
         g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow) {
-        delete shadow;
-    }
-    if (lights) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     if (dirLine) {
         delete dirLine;
     }
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }

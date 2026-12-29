@@ -40,7 +40,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/KartItem.h"
 #include "game/GetLangText.h"
 #include "game/BootDispatcher.h"
@@ -142,9 +142,7 @@ clFlowKart::clFlowKart() {
     scene->SetInterest(&vector);
     int character = g_characterId;
     SetupDrivers(character);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
     classText = new TextManager;

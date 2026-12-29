@@ -5,7 +5,7 @@
  * the functions are written in reverse address order.
  */
 #include "game/types/Sprite.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/SpritePairOwner.h"
 #include "game/types/SpriteResourceId.h"
 #include "game/SpriteGroupCreate.h"
@@ -82,6 +82,8 @@ SpriteAnimHandle::~SpriteAnimHandle() {
     }
 }
 
+/* Passes the parameters that changed (up to 50, ending at -1) to the
+ * sprite, then releases it. */
 void SpriteAnimHandle::Flush() {
     if (sprite) {
         for (int i = 0; i < 50; ++i) {

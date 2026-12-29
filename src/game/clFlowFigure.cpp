@@ -7,7 +7,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
@@ -19,10 +19,7 @@
 #include "game/types/teSingleton.h"
 #include "game/TestMenuPage.h"
 #include "game/PlayStats.h"
-extern "C" {
-int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_VS_WAIT_DIGIT_0 + 2,
-                             RES_VS_WAIT_DIGIT_0 + 3, RES_VS_WAIT_DIGIT_4};
-}
+#include "game/PeerDigitAnims.h"
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
@@ -43,20 +40,17 @@ clFlowFigure::clFlowFigure() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    sprites[1]->SetAnimParam(6936, g_figurePeerAnimIds[peerCount]);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    sprites[1]->SetAnimParam(6936, kPeerDigitAnims[peerCount]);
+    MenuInput_Enable();
 }
 
 clFlowFigure::~clFlowFigure() {
     MenuInput_Disable();
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(RES_PLATE_BLUE);
-    sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], 6936);
+    sprites[1]->SetAnimParam(kPeerDigitAnims[peerCount], 6936);
     delete sprites[0];
     delete sprites[1];
     delete sprites[2];
@@ -88,7 +82,7 @@ int clFlowFigure::Update() {
     int peers = CountPeersWithRole(1);
     if (peerCount != peers) {
         if (sprites[1] != 0) {
-            sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], g_figurePeerAnimIds[peers]);
+            sprites[1]->SetAnimParam(kPeerDigitAnims[peerCount], kPeerDigitAnims[peers]);
         }
         peerCount = peers;
     }
@@ -100,6 +94,9 @@ int clFlowFigure::Update() {
     return PollJoin();
 }
 
+/* Sprite 0, the entry plate (animation 0x10, or the still plate
+ * with "entry open" and, when the hint is up, the skip hint),
+ * the sprite at (180, 56), and the full-screen fade in the last 6 seconds. */
 void clFlowFigure::Draw() {
     if (sprites[0] != 0) {
         sprites[0]->Draw();

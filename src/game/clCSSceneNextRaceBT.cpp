@@ -18,7 +18,7 @@
 #include "game/ChoicePanel.h"
 #include "game/types/clButtonLamp.h"
 #include "game/FlowScene.h"
-#include "game/TextRenderer.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/Sprite.h"
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
@@ -34,7 +34,7 @@
 #include "game/types/SpriteBox.h"
 #include "game/singleton/TimerDisp.h"
 #include "game/types/clSceneInterface.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/clFlow.h"
 #include "game/RankLogInline.h"
 
@@ -45,10 +45,6 @@
  * player open a coin popup (NetJoinPopup) while waiting.
  */
 
-typedef long long OSTime;
-#define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
 struct SpriteBox;
 
@@ -170,6 +166,9 @@ NetJoinPopup::~NetJoinPopup() {
     }
 }
 
+/* Dims the screen and plays the window's opening, then asks yes or no
+ * (ok when yes); after the answer closes the choice and the window and
+ * undims. */
 void NetJoinPopup::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == MENUCMD_DECIDE;

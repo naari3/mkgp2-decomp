@@ -11,7 +11,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/clNormal3D.h"
 #include "game/types/KartDriver.h"
 #include "game/types/KartVisual.h"
@@ -116,14 +116,16 @@ static inline void DemoScene_Detach(const int &lights)
     SetCourseScene3D(0);
 }
 
-/* Loads a demo scene's camera run and its model from `file` and starts both
- * at frame 0. */
+/* Starts a demo scene: the managers, then the camera run and the model from
+ * `file`, both at frame 0. */
 static inline void DemoScene_Load(clACamera *&scene, clNormal3D *&normal, const char *const & file)
 {
+    DemoScene_InitManagers();
     scene = new clACamera(file, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(file, 0);
     normal->SetAnimLoop();
+    ProcessSystemTick(0);
 }
 
 /* The player's kart of a demo scene, driven by `matrix`, and its model. */

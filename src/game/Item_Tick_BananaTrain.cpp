@@ -9,7 +9,7 @@
 #include "game/ItemTracker.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/MathLib.h"
 #include "game/Item.h"
 #include "game/ItemAlias.h"

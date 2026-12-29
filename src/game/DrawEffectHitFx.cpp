@@ -126,8 +126,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         }
         if (self->finished) {
             for (i = 0; i < 16; ++i) {
-                group->children[i]->Free();
-                group->children[i] = 0;
+                DrawEffect_FreeAndClear(&group->children[i]);
             }
             self->Free();
         }
@@ -360,8 +359,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         self->scale = self->work.twinkle.size * pulse;
         if (self->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
-            Vec3_Add_DestFirst(&self->pos, &translation, &self->work.offset);
+            DrawEffect_StandByKart(self, translation);
         } else {
             Vec3_Copy(&self->pos, &self->work.offset);
         }
@@ -582,10 +580,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-        Vec3_Copy(&self->work.offset, &translation);
+        DrawEffect_MoveWithKart(self, translation, delta);
     }
     if (self->work.item) {
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,

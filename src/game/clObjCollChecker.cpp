@@ -3,8 +3,15 @@
  * collision lists, and the collision object setters. */
 #include "game/clObjCollChecker.h"
 #include "game/types/Vec3c.h"
-#include "game/Collision.h"
-#include "game/CollisionObjectPrivate.h"
+#include <dolphin/mtx.h>
+#include "game/types/CollisionObject.h"
+
+/*
+ * Collision manager (0x80208E30..0x80209330): two lists of object chains,
+ * tested pairwise once per frame, plus the object setup helpers.
+ */
+
+#include "game/types/clObjCollChecker.h"
 
 #include "game/MathInline.h"
 
@@ -60,6 +67,8 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
  * other code): with type compared directly it goes (tried 12-28). */
 static int Col_GetType(const CollisionObject *o) { return o->type; }
 
+/* The farthest point of the box (its half size grown by margin) in
+ * direction dir; the origin for other shapes. */
 inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     Vec ext;
     Vec row;
@@ -75,6 +84,8 @@ inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     }
 }
 
+/* The shape's farthest point in direction dir: the sphere's radius along
+ * dir, the box's corner, else the origin. */
 inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
     switch (type) {
     case COLL_SPHERE:
@@ -91,6 +102,7 @@ inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
     }
 }
 
+/* How deep two spheres overlap, -1 if they do not. */
 inline float CollisionObject::SphereSphere(CollisionObject *b) {
     float dsq = PSVECSquareDistance(&pos, &b->pos);
     float rs = radius + b->radius;
@@ -154,6 +166,7 @@ void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, 
     SetVec(&this->rot, rot->x, rot->y, rot->z);
 }
 
+/* Makes the object a box of half size (hx, hy, hz) at pos, turned by rot. */
 void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
     type = COLL_BOX;
     half.x = hx;

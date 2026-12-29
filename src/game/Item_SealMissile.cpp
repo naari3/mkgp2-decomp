@@ -443,21 +443,11 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             }
         }
         if (w->timers[0] == 0) {
-            if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(SE_SEAL_MISSILE_CLAMP_JUMP, w->seCh);
-                w->seCh = -1;
-            }
+            SoundMgr_EndSE(SE_SEAL_MISSILE_CLAMP_JUMP, w->seCh);
             Item_NextStep(self);
             return;
         }
-        if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(SE_SEAL_MISSILE_CLAMP_JUMP);
-            if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(SE_SEAL_MISSILE_CLAMP_JUMP, self->position, w->seCh);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_SEAL_MISSILE_CLAMP_JUMP, self->position, w->seCh);
-        }
+        SoundMgr_LoopSE(SE_SEAL_MISSILE_CLAMP_JUMP, self->position, w->seCh);
         break;
     case SEALMISSILE_DROP:
         switch (self->subStep) {
@@ -676,21 +666,11 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->timers[0] = 0;
         }
         if (w->timers[0] == 0) {
-            if (w->seCh >= 0) {
-                SoundMgr_StopSE_OrSpecial(SE_SEAL_MISSILE_CLAMP, w->seCh);
-                w->seCh = -1;
-            }
+            SoundMgr_EndSE(SE_SEAL_MISSILE_CLAMP, w->seCh);
             Item_NextStep(self);
             return;
         }
-        if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(SE_SEAL_MISSILE_CLAMP);
-            if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(SE_SEAL_MISSILE_CLAMP, self->position, w->seCh);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_SEAL_MISSILE_CLAMP, self->position, w->seCh);
-        }
+        SoundMgr_LoopSE(SE_SEAL_MISSILE_CLAMP, self->position, w->seCh);
         break;
     case SEALMISSILE_DROP:
         switch (self->subStep) {

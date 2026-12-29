@@ -197,6 +197,9 @@ void clEnemyFace::Update() {
     }
 }
 
+/* After the start and while not hidden (state below 3): sorts the four
+ * faces, moves each face over its kart with its name and badge at the
+ * projected point, then draws the face models in the sorted order. */
 void clEnemyFace::Draw() {
     if (!IsRaceStarted()) {
         return;

@@ -19,7 +19,17 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
-#include "game/RankingSpriteOwner_private.h"
+#include "game/FlowScene.h"
+#include "dolphin/mtx.h"
+
+extern "C++" {
+#include <memory>
+}
+struct RankingPlacement {
+    float x, y, z, start, field10, field14, rx, ry;
+    float RankingPlacementY() const;
+    float RankingPlacementZ() const;
+};
 #include "game/types/pcb_link.h"
 #include "game/types/size_t.h"
 #include "game/clGame.h"
@@ -41,8 +51,6 @@
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include <list>
-/* The target passes the value as a const short here (it changes register
- * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
 struct Sprite;
 
 extern "C" {
@@ -153,6 +161,8 @@ inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from
 inline float RankingPlacement::RankingPlacementY() const { return y; }
 inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
+/* Moves the plate's kart model along x from `from` to `to` and builds its
+ * matrix: scale 0.45, the placement's x and y rotations, then the position. */
 static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     Mtx scale, rotate, translate;
     self->value = self->from * (1.0f - self->time) + self->to * self->time;
@@ -226,6 +236,8 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     }
 }
 
+/* Moves the plate's sprites and three text lines with the slide track and
+ * advances their animations, then the kart model. */
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
     float x = tracks[3].value;
     back->SetPos(x, y);

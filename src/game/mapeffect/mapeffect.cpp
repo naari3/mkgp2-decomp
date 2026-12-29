@@ -39,6 +39,7 @@ struct DrawEffect;
 
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
+#include "game/SoundOnceInline.h"
 /* x, z corners of the quads whose crossing plays or stops the Yoshi Island
  * ambient sounds (YIState.h). */
 extern const float kYIShortRoundSoundQuad[8] = {
@@ -341,6 +342,8 @@ inline PartsNode::PartsNode(int kind, int prio, clMapEffectParts *parts) {
     next = 0;
 }
 
+/* PartsNode::Append and PartsList::Add put parts at the end of the list;
+ * 0 for no parts. */
 inline int PartsNode::Append(int kind, int prio, clMapEffectParts *parts) {
     if (parts) {
         if (next) {
@@ -365,6 +368,9 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
     return 1;
 }
 
+/* Dino stadium: scrolling textures, the flashes, the starting dinosaur,
+ * outside versus the lens flare and start camera, on the long round the
+ * dinosaur's breath and water, the reverb, and a light blue fog. */
 inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
@@ -392,6 +398,7 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
+/* Yoshi park: scrolling textures, the reverb and the state object. */
 inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int zones) {
     parts = 0;
     state = 0;
@@ -407,6 +414,8 @@ inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int zones) {
     state = new YIState();
 }
 
+/* Rainbow road: shooting stars, bubbles, the satellite, scrolling textures
+ * and the reverb; zones come in as the ZoneVisibility. */
 inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     parts = 0;
     zoneVis = 0;
@@ -426,6 +435,10 @@ inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     }
 }
 
+/* Bowser's castle: lava splashes, the statue, candles, thunder, fire
+ * bubbles (told about the splashes), the Koopa troopers, the traps on
+ * variants 1 and 2, the reverb, the sky joints, the zone tracker and fires
+ * on the ruins' fire joints. Fog stays off until a zone turns it on. */
 inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     parts = 0;
     zone = 0;
@@ -509,6 +522,7 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
     return next ? next->Find(kind) : 0;
 }
 
+/* Pac-Man stage: the grass, on the long round the fruit, and the reverb. */
 inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     parts = 0;
     zoneVis = 0;
@@ -526,6 +540,8 @@ inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     }
 }
 
+/* Wario's colosseum: the yukinko and blossoms, snow on the long round,
+ * scrolling textures and the reverb. */
 inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
@@ -545,6 +561,10 @@ inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int zones) {
     }
 }
 
+/* DK jungle: on the short round the Piranha Plants, ostriches and birds,
+ * on the long round the waterfall sound; water, rain on variant 1, a grey
+ * fog (3000 deep on variant 1, 10000 otherwise), and fires, mist and
+ * smoke on their joints. */
 inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     parts = 0;
     seDelay = 0;
@@ -614,6 +634,10 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     }
 }
 
+/* Mario highway: the sun's lens flare (variants 0 and 1) or the lighthouse
+ * (2), the sea, ripples, the airship, on the long round the Piranha
+ * Plants and the puffer fish, scrolling textures, the reverb and the
+ * volcano's smoke. */
 inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     HSD_JObj *j;
 
@@ -674,6 +698,8 @@ inline PartsNode::~PartsNode() {
     delete parts;
 }
 
+/* clMapEffectMR, WCC and KPC::Update: the parts and the course's ambience
+ * until the start, faded out then. */
 inline void clMapEffectMR::Update() {
     if (parts) {
         parts->Update();
@@ -717,6 +743,8 @@ inline void PartsList::Draw(int mask) {
     }
 }
 
+/* Draws the parts updated this frame whose prio has a bit of mask (0x20:
+ * with the fog off), then the rest of the list. */
 inline void PartsNode::Draw(int mask) {
     if (done && (prio & mask)) {
         if (prio & 0x20) {
@@ -738,9 +766,7 @@ inline clMapEffectDK::~clMapEffectDK() {
         delete parts;
     }
     SceneFog_Release();
-    if (SoundMgr_IsActive(SE_AMBIENCE_DK)) {
-        SoundMgr_Stop(SE_AMBIENCE_DK);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_DK);
 }
 
 /* DK jungle: sound 0x27 plays at a random volume (64-127) and pan after a
@@ -788,14 +814,12 @@ inline clMapEffectWC::~clMapEffectWC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(SE_AMBIENCE_WC)) {
-        SoundMgr_Stop(SE_AMBIENCE_WC);
-    }
-    if (SoundMgr_IsActive(SE_AMBIENCE_WC_START)) {
-        SoundMgr_Stop(SE_AMBIENCE_WC_START);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_WC);
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_WC_START);
 }
 
+/* In time attack plays the start ambience once; otherwise plays the
+ * ambience until the start and fades it out then. */
 inline void clMapEffectWC::Update() {
     if (parts) {
         parts->Update();
@@ -824,14 +848,12 @@ inline clMapEffectPC::~clMapEffectPC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(SE_AMBIENCE_PC)) {
-        SoundMgr_Stop(SE_AMBIENCE_PC);
-    }
-    if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
-        SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_PC);
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_PC_ZONE);
 }
 
+/* Ambience until the start; the zone 0 ambience while in zone 0; parts 7
+ * shown in zone 1 and part 8 in zone 0. */
 inline void clMapEffectPC::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
@@ -844,9 +866,7 @@ inline void clMapEffectPC::Update() {
     }
     if (zoneVis) {
         if (zoneVis->cur == 0) {
-            if (!SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
-                SoundMgr_PlaySE(SE_AMBIENCE_PC_ZONE);
-            }
+            SoundMgr_PlayIfStopped(SE_AMBIENCE_PC_ZONE);
         } else if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE) == 1) {
             SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
         }
@@ -898,6 +918,8 @@ inline void clMapEffectPC::Draw(int mask) {
     }
 }
 
+/* Frees the parts and the zone tracker, releases the fog and stops the fog
+ * and start sounds. */
 inline clMapEffectKP::~clMapEffectKP() {
     if (parts) {
         delete parts;
@@ -918,8 +940,8 @@ inline clMapEffectKP::~clMapEffectKP() {
  * of a phase stepping 30 degrees a frame, x scale shrinking by up to 0.2),
  * the sky dome and the clouds turn slowly, and while the camera is in the
  * zone the fog closes in (start 3000 to 100, end 10000 to 7000) and sound
- * 0x33 rises with it, over 60 frames each way. Sound 0x36 plays before the
- * race starts and fades out after. */
+ * SE_KP_FOG rises with it, over 60 frames each way. SE_AMBIENCE_KP plays
+ * before the race starts and fades out after. */
 inline void clMapEffectKP::Update() {
     if (parts) {
         parts->Update();
@@ -1003,6 +1025,7 @@ inline clMapEffectRB::~clMapEffectRB() {
     }
 }
 
+/* Shows parts 5 in zone 0 and part 2 elsewhere; ambience until the start. */
 inline void clMapEffectRB::Update() {
     if (parts) {
         if (zoneVis) {
@@ -1079,6 +1102,8 @@ inline void clReverbCtrl::Draw() {
     }
 }
 
+/* The course effects' destructors free the parts and stop the sounds they
+ * started. */
 inline clMapEffectDN::~clMapEffectDN() {
     SceneFog_Release();
     if (parts) {
@@ -1092,6 +1117,7 @@ inline clMapEffectDN::~clMapEffectDN() {
     }
 }
 
+/* The ambience at 73 % until the start, faded out then. */
 inline void clMapEffectDN::Update() {
     if (parts) {
         parts->Update();
@@ -1133,9 +1159,7 @@ inline clMapEffectWCC::~clMapEffectWCC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(SE_AMBIENCE_WC_START)) {
-        SoundMgr_Stop(SE_AMBIENCE_WC_START);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_WC_START);
 }
 
 inline void clMapEffectWCC::Update() {
@@ -1179,9 +1203,7 @@ inline void clMapEffectKPC::Update() {
 inline void clMapEffectKPC::Draw(int mask) {}
 
 inline clMapEffectPCC::~clMapEffectPCC() {
-    if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
-        SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_PC_ZONE);
 }
 
 inline void clMapEffectPCC::Update() {

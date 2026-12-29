@@ -1135,7 +1135,6 @@ inline void clTestMode::DrawHMS(int y, unsigned int secs) {
     DrawText(text, 420, y, 7, 1.0f, "%04dh%02dm%02ds", secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
-typedef long long OSTime;
 
 /* CardCreateState::phase. */
 enum CardCreatePhase {

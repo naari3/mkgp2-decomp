@@ -41,10 +41,10 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
     c->y = cy;
     msg->showBg = 1;
     if (withItems == 0) {
-        FlowGuide_Open(0x1AD6);
+        FlowGuide_Open(RES_TITLE_RENEW_CARD);
         FlowTimer_Set(timeLeft);
     } else {
-        ItemDisplay_GetOrCreate()->Start(0x1AD6);
+        ItemDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
         GetFader()->SetTime(timeLeft);
     }
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);

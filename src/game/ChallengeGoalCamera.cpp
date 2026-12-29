@@ -6,7 +6,7 @@
 #include "game/types/clShadow.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/types/Vec.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/DemoKartScene.h"
 #include "game/clGame.h"
 

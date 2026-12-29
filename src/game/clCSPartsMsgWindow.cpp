@@ -1,5 +1,5 @@
 /* clCSPartsMsgWindow (0x80141A6C..0x8014219C): the result screens' message
- * window (sprite 0x57F). It pops open, stays until the pedal, button 0x2000
+ * window (sprite 0x57F). It pops open, stays until the pedal, the item button
  * or 180 frames, and closes; a subclass draws the message in DrawMessage
  * (clCSPartsAppearGhost). The unit emits the class's RTTI and vtable.
  * Deferred definitions are in reverse address order. px2/py2/sx2/sy2 are
@@ -77,7 +77,7 @@ inline void clCSPartsMsgWindow::Scale(float sx2From, float sx2To, float sy2From,
 }
 
 /* Opens in 15 frames (to 1.1 times size by frame 10, then back to 1) and
- * shows the pedal prompt. On the pedal, button 0x2000 or after 180 frames
+ * shows the pedal prompt. On the pedal, the item button or after 180 frames
  * it flashes lamp 0 and closes in 15 frames, swelling for 5 and shrinking
  * to nothing while it fades, then sets finished. Positions are offsets
  * from the window centre (320, 262). */

@@ -54,12 +54,10 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
 }
 
 #include "game/types/KartAudioChannel.h"
-/* Matches with common-subexpression elimination off: the driver pointer is
- * kept in a local while its status pointer is re-read for the store. */
 
 #include "game/types/Matrix44.h"
 #include "game/WarpDashMgr.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/KartVisual.h"
 #include "game/types/clShadowManager.h"
 #include "game/Profiler.h"
@@ -395,6 +393,7 @@ void clEnemyThink::SetTargetSpeed(float min, float max) {
 
 void clEnemyThink::SetItemBoxHit(unsigned char v) { itemBoxHit = v; }
 
+/* Queues an item to receive: kept for 120 frames, used after a random wait. */
 void clEnemyThink::SetPendingItem(int item) {
     pendingItem = item;
     if (item != 0) {
@@ -403,6 +402,7 @@ void clEnemyThink::SetPendingItem(int item) {
     }
 }
 
+/* Aims the held item at target unless the drive has locked it. */
 void clEnemyThink::SetItemTarget(KartDriver *target) {
     if (item.get() != 0) {
         if (!drive->IsItemLocked()) {
@@ -562,7 +562,7 @@ int clEnemyThink::CancelItem() {
 }
 
 /* Gives the kart an item, unless it already holds one (force overrides);
- * ends a running KYUUSYUU_KINOKO effect. */
+ * ends a running ITEM_KYUUSYUU_KINOKO effect. */
 unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;

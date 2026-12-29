@@ -5,14 +5,14 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
-#include "game/objview/part_render_private.h"
+#include "game/objview/PartRender.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/clWCSnow.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clNormal3D.h"
 
 /* Flakes in the particles array. */
@@ -218,6 +218,10 @@ void clWCSnow::Update() {
         }
     }
 }
+/* Draws each live snowflake: its x and y (0..1 across the screen) and
+ * depth give a point in the view frustum, which the inverse view matrix
+ * puts in the world; the flake is drawn there at a tenth of the model's
+ * size, facing the camera, with its own alpha. */
 void clWCSnow::Draw() {
     SnowParticle *p;
     clCamera *scene;

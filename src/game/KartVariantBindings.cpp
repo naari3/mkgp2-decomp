@@ -22,6 +22,7 @@ void KartDriver::RecordItemHit(int item, int modelIndex) {
     }
 }
 
+/* The mask variant of the race slot this kart drives in. */
 int KartDriver::GetMaskVariant() {
     for (int i = 0; i < 8; ++i) {
         if (RaceSlot_GetDriverPtr(i) == this) {

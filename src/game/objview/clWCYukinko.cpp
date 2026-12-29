@@ -18,18 +18,18 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/operator_new.h"
-#include "game/types/MtxTypes.h"
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
 #include "game/types/clWCYukinko.h"
 #include "game/clGame.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SoundOnceInline.h"
 struct YukinkoEntry {
     clNormal3D *model;
     HSD_JObj *scrollJoint, *sourceJoint;
@@ -209,9 +209,7 @@ void clWCYukinko::Update() {
                 entry->delay = (int)(5.0f * NextRand64(delayIndex)) + 2;
             }
         }
-        if (!SoundMgr_IsActive(SE_WC_YUKINKO)) {
-            SoundMgr_PlaySE(SE_WC_YUKINKO);
-        }
+        SoundMgr_PlayIfStopped(SE_WC_YUKINKO);
         SoundMgr_SetPos(SE_WC_YUKINKO, &nearest);
         for (i = 0; i < YUKINKO_PARTICLES; i++) {
             particles[i].UpdateParticle();
@@ -229,9 +227,7 @@ static void DrawParticles(Owner *o, float (*view)[4], int &i) {
         if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);
-            m[0][3] = p->pos.x;
-            m[1][3] = p->pos.y;
-            m[2][3] = p->pos.z;
+            Mtx_SetTranslation(m, p->pos);
             o->model->SetColorAlphaOnly(p->alpha);
             ch.PushTransform(m);
         }

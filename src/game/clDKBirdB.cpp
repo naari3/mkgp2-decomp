@@ -22,11 +22,12 @@
 #include "game/clNormal3D.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/types/size_t.h"
 #include "game/types/clMapEffectParts.h"
+#include "game/KartPosition.h"
 
 /* DKBirdMarker::state: a bird waits until a local kart comes near its
  * trigger point, flies its arc once, and waits again only after the kart
@@ -85,9 +86,7 @@ void clDKBirdB::Update() {
     for (int i = 0; i < 8; i++) {
         kart = RaceSlot_GetDriverPtr(i);
         if (kart && kart->localPlayer) {
-            kp.x = kart->GetKartRootMtx()[0][3];
-            kp.y = kart->GetKartRootMtx()[1][3];
-            kp.z = kart->GetKartRootMtx()[2][3];
+            KartDriver_ReadPosition(kart, &kp);
             for (i = 0; i < 3; i++) {
                 PSVECSubtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
@@ -121,6 +120,7 @@ void clDKBirdB::Update() {
     }
 }
 
+/* Draws each flying bird in view at its frame, place and heading. */
 void clDKBirdB::Draw() {
     for (int i = 0; i < 3; i++) {
         if (markers[i].state == DKBIRD_FLY && Cull_SphereVisible(&markers[i].pos, 30.0f)) {

@@ -14,7 +14,7 @@
 #include "game/JObjInline.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/CharacterData.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/KartJointData.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/KartAnimId.h"

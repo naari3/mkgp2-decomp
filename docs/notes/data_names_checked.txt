@@ -2158,10 +2158,10 @@ g_opDemoJointNames
 g_podiumCamEyeAt
 g_podiumCamPhaseFrames
 g_podiumCharacterNames
-g_podiumPropA
-g_podiumPropB
-g_podiumPropJointA
-g_podiumPropJointB
+g_podiumTrophy
+g_podiumFlower
+g_podiumTrophyJoint
+g_podiumFlowerJoint
 g_podiumPropRefs
 g_podiumSetModelFiles
 g_roundMirrorLabels

@@ -147,6 +147,8 @@ void clCSPartsYNWindow::DrawSprite(int slot, int id, int flags, float x, float y
                             blue * slots[slot].blue, alpha * slots[slot].alpha, id, flags);
 }
 
+/* Formats and draws a line in font 1 through slot's offset, scale and tint
+ * (slot 0 or 1). */
 void clCSPartsYNWindow::DrawText(int slot, const char *fmt, float x, float y, float sx, float sy, float red,
                                  float green, float blue, float alpha, ...) {
     if (slot < 0 || slot >= 2) {

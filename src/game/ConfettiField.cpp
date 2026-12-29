@@ -7,7 +7,6 @@
 
 #include "game/DegToRad.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
 #include "game/types/math_fns.h"
@@ -26,8 +25,8 @@ const unsigned int kConfettiColors[6] = {
 #include "game/GXChannelPrivate.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"
-#include "game/types/mtx_fns.h"
-#include "game/objview/part_render_private.h"
+#include <dolphin/mtx.h>
+#include "game/objview/PartRender.h"
 #include "game/types/operator_new.h"
 }
 
@@ -153,6 +152,8 @@ void ConfettiField::Update() {
     }
 }
 
+/* Draws each live piece as a coloured square of size, in its own matrix,
+ * with the preview light and the orthographic camera. */
 void ConfettiField::Draw() {
     Mtx view;
     Mtx m;

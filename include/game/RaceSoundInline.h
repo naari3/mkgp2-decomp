@@ -24,4 +24,12 @@ static inline void RaceSound_Destroy()
     }
 }
 
+/* The race sounds' frame, while there are any. */
+static inline void RaceSound_UpdateFrame(void)
+{
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
+    }
+}
+
 #endif /* GAME_RACESOUNDINLINE_H */

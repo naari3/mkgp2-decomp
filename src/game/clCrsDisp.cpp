@@ -7,6 +7,7 @@
 #include "game/types/PathManager.h"
 #include "game/types/math_fns.h"
 #include "game/CounterPop.h"
+#include "game/SpriteShowInline.h"
 
 /* Minimap markers. The map images themselves (RES_CP_MAP_*, one per course and
  * round length) are picked in the constructor. */
@@ -101,8 +102,7 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
         sprites[2] = d.CreateHandle(layer);
     }
     for (int i = 0; i < 11; i++) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
     for (int i = 0; i < 8; i++) {
         smallMarker[i] = 0;
@@ -164,6 +164,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
     }
 }
 
+/* (px, pz) turned by angle around the origin. */
 static void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
     if (0.0f != angle) {
         float s = sinf(angle);
@@ -319,8 +320,7 @@ void clCrsDisp::Update() {
         if (slide->Done()) {
             state = STATE_HIDDEN;
             for (int i = 0; i < 11; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
+                SpriteHandle_Hide(sprites[i]);
             }
         }
         break;
@@ -338,14 +338,7 @@ void clCrsDisp::Update() {
     default:
         return;
     }
-    if (hideTimer > 0) {
-        hideTimer--;
-        if (hideTimer <= 0) {
-            hideTimer = 0;
-            state = STATE_SLIDE_OUT;
-            slide->Set(0.0f, -220.0f, 7);
-        }
-    }
+    HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, -220.0f);
     if (self != 0) {
         int cup = CupIndex();
         int longRound = g_longRoundFlag;

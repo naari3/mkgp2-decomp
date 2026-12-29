@@ -25,6 +25,7 @@ void clMnTaskManager::Kill(unsigned int id) {
     }
 }
 
+/* Sorts the tasks by id and updates those that can update. */
 void clMnTaskManager::Update() {
     Sort();
     std::list<clMnTaskInterface *>::iterator it = tasks.begin();

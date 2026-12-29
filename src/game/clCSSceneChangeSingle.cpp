@@ -37,6 +37,7 @@ struct clCSSceneChangeSingle : clSceneInterface {
 };
 
 extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) { return new clCSSceneChangeSingle; }
+/* Starts with the intro and its panel, the menu input on again. */
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     state = STATE_INTRO;
     unusedC = 0.0f;
@@ -44,9 +45,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     unused14 = 1;
     panel = 0;
     panel = new FlowPanel;
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
 }
 
 void clCSSceneChangeSingle::Destroy() { delete this; }

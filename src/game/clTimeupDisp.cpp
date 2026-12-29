@@ -90,6 +90,8 @@ clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_)
 
 void clTimeupTime::Finish() { delete this; }
 
+/* Draws "TIME UP" moving and stretching along its schedules; done when
+ * the movement ends. */
 void clTimeupTime::Update() {
     ResCtrl rc;
     rc.resId = RES_TIMEUP_LOGO;

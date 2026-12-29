@@ -19,6 +19,7 @@
 #include "game/JObjNav.h"
 #include "game/JObjInline.h"
 #include "libc/stdio.h"
+#include "game/KartPosition.h"
 
 extern "C" {
 /* a sysdolphin helper no header in include/ declares */
@@ -181,9 +182,7 @@ void clKPTrap::Update() {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
                 if (kart && kart->lap < g_totalLaps) {
                     Vec p;
-                    p.x = kart->GetKartRootMtx()[0][3];
-                    p.y = kart->GetKartRootMtx()[1][3];
-                    p.z = kart->GetKartRootMtx()[2][3];
+                    KartDriver_ReadPosition(kart, &p);
                     if (e->trigger->Contains(&p)) {
                         e->state = GROW_TRIGGERED;
                         e->sub->active = 1;
@@ -224,6 +223,8 @@ void clKPTrap::Update() {
     }
 }
 
+/* Draws each growing trap with its children stretched to its height, and
+ * its sub-effect. */
 void clKPTrap::Draw() {
     int i;
     GrowEntry *e;

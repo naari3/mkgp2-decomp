@@ -120,6 +120,7 @@ inline void ResTrio::Draw(int layer) {
     res[2].DrawOnce(layer);
 }
 
+/* The panel's tail, its three texts and eleven sprites, once. */
 inline void HudResSet::Draw() {
     int i;
     TextRenderer *ctx = TextRenderer::GetInstance();
@@ -295,6 +296,10 @@ clCSResultChallenge::~clCSResultChallenge() {
     ReleaseResource(RES_MILEAGE_PLATE_END);
 }
 
+/* After the coin count: the record (with an intro on the Bowser castle
+ * challenge when active), the record panel, then the wait to leave; no
+ * card play goes straight to the wait. Turns the coin, moves the sparks up
+ * and runs the confetti. */
 void clCSResultChallenge::Update() {
     switch (state) {
     case STATE_COUNT:
@@ -346,12 +351,12 @@ void clCSResultChallenge::Update() {
     t += 1.0f;
 }
 
+/* Draws the glow over the screen, the sprite layer, the coin count, the
+ * confetti, the record panel, the turning coin and the sparks. */
 void clCSResultChallenge::Draw() {
     ResCtrl rc;
     rc.SetColor(glow);
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f);
+    rc.FillScreen();
     rc.DrawOnce(layer);
     SpriteHandle_DrawSingleLayer(layer);
     if (state == STATE_COUNT && counter->CanDraw() == 1) {
@@ -478,6 +483,10 @@ inline void HudResSet::AnimResult() {
     }
 }
 
+/* The record panel: the tail opens over 15 frames, the texts fade in over
+ * 20, then the extra line (when skipCheck is set) and the result; the
+ * last step reads the pedal and the item button but does nothing with
+ * them. */
 inline void HudResSet::Update() {
     switch (state) {
     case HUD_OPEN:
@@ -513,7 +522,7 @@ inline void HudResSet::Update() {
     case HUD_FINISH: {
         clInputInterface *in = GetInputManager()->GetPlayer(0);
         if (!(in->GetAccelerator() >= 0.7f)) {
-            in->IsPressed(INPUT_ITEM);
+            in->IsPressed(INPUT_ITEM);  /* result unused */
         }
         state = HUD_DONE;
         timer = 0;
@@ -534,6 +543,7 @@ void clCSResultChallenge::TickHud() {
     }
 }
 
+/* Loads the record panel's sprites and texts ahead. */
 extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(RES_MILEAGE_COIN);
     PreloadResource(RES_COIN_DIGIT_0);
@@ -543,7 +553,10 @@ extern "C" void clCSResultChallenge_Load(void) {
     tm.font = 1;
     tm.SetTexture(GetLangText(LANG_CHALLENGE_COINS));
     TexMgr_Apply(&tm);
-    int idx = g_cupId - 8;
+    int idx = g_cupId - 8;  /* the challenge, 1 (CUP_MR_CHALLENGE) .. 8 */
+    /* Original slip: the record panel leaves out challenges 1 and 6, which
+     * have no score text; here it is 9 and 6, so challenge 1 loads text 0
+     * (original_bugs.md). */
     if (idx != 9 && idx != 6) {
         tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before));
         TexMgr_Apply(&tm);

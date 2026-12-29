@@ -6,7 +6,7 @@
 #include "game/SoundIds.h"
 #include "game/nokonoko/NokoNoko.h"
 #include "game/types/SpawnRow.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
@@ -15,12 +15,12 @@
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/Quad.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Terrain.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
 #include "game/DrawEffectPool.h"
-#include "game/ServiceButtonPrivate.h"
+#include "game/ServiceButton.h"
 #include "game/types/operator_new.h"
 extern "C" {
 /* NokoNoko's .rodata: the path the walkers follow, the three behaviour
@@ -143,6 +143,9 @@ static inline void LoadModel(int i, int clone) {
     g_nokonokoModels[i]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
 }
 
+/* Frees any earlier Koopas, loads the four models and makes a Koopa at
+ * each row of the spawn table; value scales their speed. The random index
+ * starts from the clock's seconds. */
 extern "C" void NokoNoko_Init(float value) {
     if (g_nokonokoEnable) {
         while (g_nokonokoHead) {
@@ -221,6 +224,8 @@ extern "C" void NokoNoko_UpdateAll(void) {
     }
 }
 
+/* Stops every Koopa Troopa that has not been knocked over: standing, no
+ * timer, no speed or turning. */
 extern "C" void NokoNoko_StopAllAlive(void) {
     if (g_nokonokoEnable == 0) {
         return;

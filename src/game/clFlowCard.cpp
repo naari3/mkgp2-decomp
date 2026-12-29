@@ -46,8 +46,6 @@ typedef std::unique_ptr<Sprite> OwnedSprite;
 /* 0x230-byte text sprite (ctor TextManager::Init). */
 #define TEXTMANAGER_STRINGNODE_DTOR
 #include "game/types/TextManager.h"
-#include "game/TexMgr.h"
-#include "game/TextRenderer.h"
 
 #include "game/types/clFlowCard.h"
 
@@ -550,6 +548,7 @@ int clFlowCard::Update() {
     return next;
 }
 
+/* Draws the prompt pair while shown, then the step the flow is in. */
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.get();
     if (pair->show) {

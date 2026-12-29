@@ -16,7 +16,6 @@
 #include "game/TransitionEffect.h"
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
-#include "game/TransitionEffectPrivate.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/clScreenEffect.h"

@@ -61,6 +61,8 @@ void SpritePairOwner::Reset() {
     Tick();
 }
 
+/* Moves the alpha by the fade speed (stopping at 0 and 1) and gives it to
+ * both animations and both sprites, advancing the animations a frame. */
 void SpritePairOwner::Tick() {
     alpha += speed;
     if (alpha > 1.0f) {

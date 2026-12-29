@@ -10,7 +10,7 @@
 #include "game/types/ItemObject.h"
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/ItemObjectAccess.h"
 #include "game/types/operator_new.h"
 #include "game/PathCursor.h"

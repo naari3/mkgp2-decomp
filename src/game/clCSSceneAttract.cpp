@@ -65,6 +65,7 @@ class clACamera;
 #include <dolphin/gx/GXVert.h>
 #include "game/clCSSceneAttract.h"
 #include "game/clCSSceneCreators.h"
+#include "game/RaceShadow.h"
 
 /* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
  * joins PLAYDEMO and SALES2, so that every name after them is one off). */
@@ -121,7 +122,7 @@ class clDrawManager;
 #include "game/clDrawManager.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/clNormal3D.h"
@@ -1067,7 +1068,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     float scroll;
     NamCamCapture *cam;
     float alpha;
-    int japanese;
+    int english;
     unsigned char noCam;
 
     clCSPartsNamcam() {
@@ -1075,7 +1076,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
         t = 0.0f;
         scroll = 0.0f;
         alpha = 0.0f;
-        japanese = isEnglishVersion();
+        english = isEnglishVersion();
         noCam = 0;
         cam = 0;
         if (CameraOff_Get()) {
@@ -1199,6 +1200,8 @@ public:
     clNormal3D *AcquireModel(int id);
 };
 
+/* Returns attract sprite file key (0..11), loading it on first use and
+ * counting the users. */
 static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
     if (key >= 12) {
         return 0;
@@ -1333,7 +1336,7 @@ public:
     SprScene *list;
     TextManager *arr;
 
-    clCSPartsSales(int noBgm); /* 0 on the attract loop's first pass: start the BGM */
+    clCSPartsSales(int playBgm); /* 0 on the attract loop's first pass: no demo music then */
     void UpdateJoints();
 };
 
@@ -1529,6 +1532,8 @@ static const int kDemoKartCharas[2] = {6, 0};
 /* the logo quad's width and height */
 static const float kLogoSize[2] = {269.0f, 16.0f};
 
+/* A white bar at alpha behind the logo line of the race demo (under the
+ * screen's middle). */
 static void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
@@ -1582,7 +1587,7 @@ public:
     int scriptIdx;
     CourseEnvironment *env;
     clShadow *camera;
-    HSD_Obj *lights;
+    HSD_LObj *lights;
     clACamera *objs[21];
     LObjList *lists[21];
     clNormal3D *models[21];
@@ -1604,6 +1609,7 @@ public:
     void LoadModeModel(int mode);
 };
 
+/* Loads cut mode's animated camera from path once and shows its first frame. */
 static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
     clACamera *&cam = cams[mode];
     if (cam == 0) {
@@ -1619,6 +1625,7 @@ static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
 
 #include "game/types/TaEntry.h"
 
+/* The ranking entry's title, a little narrower in Japanese. */
 static inline void TaDrawTitle(clRankLog *db, TaEntry *e, float x, float y) {
     if (db != 0) {
         const char *name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
@@ -1632,6 +1639,9 @@ static inline void TaDrawTitle(clRankLog *db, TaEntry *e, float x, float y) {
     }
 }
 
+/* Follows the six karts' joints of the opening demo scene; a kart whose
+ * joint is missing this frame is moved below the ground and its tyre
+ * effects stop until it is back. */
 inline void clCSPartsSales::UpdateJoints() {
     for (int i = 0; i < 6; i++) {
         jobjs[i] = scene->ResolveJointByName(g_opDemoJointNames[i]);
@@ -1661,7 +1671,7 @@ inline void clCSPartsKart::SetMatrix(const float (*m)[4]) {
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm);
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int playBgm);
 
 inline SprInst::~SprInst() {}
 
@@ -1678,6 +1688,9 @@ inline void clCSPartsNamcam::Draw() {
 inline unsigned char clCSPartsNamcam::IsDone() {
     return state == STATE_DONE;
 }
+/* The NamCam attract page: scrolling banners, the guide and the live camera
+ * picture; fades in, shows 600 frames, waits for the other cabinets and
+ * fades out. */
 inline void clCSPartsNamcam::Update() {
     float x;
     NamCamCapture *cam;
@@ -1695,16 +1708,16 @@ inline void clCSPartsNamcam::Update() {
     float u = scroll / 299.0f;
     float y1 = 758.0f - 879.0f * u;
     float y2 = 876.0f - 1120.0f * u;
-    if (japanese == 1) {
-        Draw2D_Sprite(0, 320.0f, 240.0f, 0x72);
-        Draw2D_Sprite(0, x, 95.0f, 0x71, DRAW2D_ADD);
-        Draw2D_Sprite(0, y1, 288.0f, 0x71, DRAW2D_ADD);
-        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70);
+    if (english == 1) {
+        Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_BACK_E);
+        Draw2D_Sprite(0, x, 95.0f, RES_AT_NAMCAM_TITLE_E, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, RES_AT_NAMCAM_TITLE_E, DRAW2D_ADD);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), RES_AT_NAMCAM_STRIP_E);
     } else {
-        Draw2D_Sprite(0, 320.0f, 240.0f, 0x9);
-        Draw2D_Sprite(0, x, 95.0f, 0x8, DRAW2D_ADD);
-        Draw2D_Sprite(0, y1, 288.0f, 0x8, DRAW2D_ADD);
-        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7);
+        Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_BACK);
+        Draw2D_Sprite(0, x, 95.0f, RES_AT_NAMCAM_TITLE, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, RES_AT_NAMCAM_TITLE, DRAW2D_ADD);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), RES_AT_NAMCAM_STRIP);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO);
     if (noCam) {
@@ -1804,6 +1817,9 @@ inline void clCSPartsExplain::Draw() {
 inline unsigned char clCSPartsExplain::IsDone() {
     return state == STATE_DONE;
 }
+/* The how-to-play demo: three 300-frame scenes (item boxes, the homing
+ * marker, coins) with their captions fading in and out over each, the
+ * blinking corner prompt, and a fade at both ends of the 900 frames. */
 inline void clCSPartsExplain::Update() {
     unsigned int n;
     HSD_JObj *jobj;
@@ -2036,6 +2052,8 @@ inline void clCSPartsExplain::Update() {
         state = STATE_DONE;
     }
 }
+/* Frees the karts, the marker, the item, effect, coin and item box systems
+ * and the caches. */
 inline clCSPartsExplain::~clCSPartsExplain() {
     SetCourseScene3D(0);
     delete marker;
@@ -2070,6 +2088,7 @@ inline clCSPartsKart::~clCSPartsKart() {
     delete effect;
     delete robj;
 }
+/* An untextured r, g, b, a rectangle in screen pixels. */
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h) {
     float proj[4][4];
     float view[3][4];
@@ -2113,6 +2132,7 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */
 #include "game/types/clMenuInput.h"
+/* The Nintendo logo on white at alpha (see clCSPartsNamco::Draw). */
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -2170,6 +2190,8 @@ inline void clCSPartsNintendo::Draw() {
 inline unsigned char clCSPartsNintendo::IsDone() {
     return state == STATE_DONE;
 }
+/* clCSPartsNintendo::Update and clCSPartsNamco::Update: fade in over 30
+ * frames, hold to 90, fade out over 28 and end at 120. */
 inline void clCSPartsNintendo::Update() {
     if (state != STATE_DONE) {
         if (t < 30.0f) {
@@ -2195,6 +2217,8 @@ inline clCSPartsNintendo::~clCSPartsNintendo() {
 inline void clCSPartsNintendo::Release() {
     delete this;
 }
+/* The Namco logo on white at alpha; ends with Save where the Nintendo copy
+ * restores (original_bugs.md). */
 inline void clCSPartsNamco::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -2286,6 +2310,8 @@ static const float kPairStartTimes[5] = {
 };
 static const PairPos kPairPos = {320.0f, -50.0f};
 
+/* The cream splash: five small plates and one big one, all at their start
+ * places. */
 inline VObjPair::VObjPair() {
     a = new clCSModel("cream_l.dat", 0);
     b = new clCSModel("eff_plate_cream_s.dat", 0);
@@ -2304,6 +2330,9 @@ inline VObjPair::VObjPair() {
     aVel = 0.0f;
 }
 
+/* In mode 1 each small plate pops up at its start time and then falls; the
+ * big one pops up at once, falls more slowly and stretches; each goes off
+ * below the screen. */
 inline void VObjPair::Update() {
     if (!started) {
         started = 1;
@@ -2357,6 +2386,10 @@ inline void clCSPartsRanking::Draw() {
 inline unsigned char clCSPartsRanking::IsDone() {
     return state == STATE_DONE;
 }
+/* The time attack ranking page of one course: the top record of the short
+ * and long round, normal and reverse, sliding in over 30 frames; 300 frames
+ * with a fade at both ends. The short round's reverse row repeats its
+ * normal row (original_bugs.md). */
 inline void clCSPartsRanking::Update() {
     int i;
     const char *name;
@@ -2488,6 +2521,7 @@ inline clCSPartsRanking::~clCSPartsRanking() {
 inline void clCSPartsRanking::Release() {
     delete this;
 }
+/* The title logo animation, the white bar under it, the year and the fade. */
 inline void clCSPartsTitle::Draw() {
     if (on) {
         if (sprite != 0) {
@@ -2539,6 +2573,9 @@ static const DemoPhase g_salesCameraKeys[10] = {
 /* Nothing reads it. */
 static const char *sDemoArchive = "DN_stadium_short_a.dat";
 
+/* The opening demo's frame: the scene with the karts (those whose joint is
+ * gone hidden), items, the lens flare, confetti, the sprites, the cream
+ * splash and the fade. */
 inline void clCSPartsSales::Draw() {
     if (active && cam->Ready()) {
         lobjs->ApplyForCObj();
@@ -2583,6 +2620,9 @@ static void SprList_PushBack(std::list<SprInst> *l, SprInst *h) {
     l->insert(l->end(), *h);
 }
 
+/* Queues attract sprite id on layer 0 or 1 at x, y with scale, rotation
+ * and colour, unless its bounding box is off the screen; flags 1 adds,
+ * flags 2 tints. */
 inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a) {
     if (layer >= 2) {
         return;
@@ -2630,6 +2670,10 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
     }
     SprList_PushBack(&layers[layer], &inst);
 }
+/* The opening demo (2100 frames): the demo music, ten camera cuts, the
+ * scripted item events of the six karts, their tyre marks, the keyed
+ * caption sprites, confetti at 440..539, the cream splash from 1710, the
+ * title logo from 1715 and a fade at the end. */
 inline void clCSPartsSales::Update() {
     int i;
 
@@ -2773,8 +2817,8 @@ inline void clCSPartsSales::Update() {
         float a = Saturate<float>((t - 1715.0f) / 5.0f, 0.0f, 1.0f);
         switch (variant) {
         case REGION_ENG_A:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x55);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x56);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E2);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP_E2);
             break;
         case REGION_ENG:
             Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E);
@@ -2809,6 +2853,7 @@ inline void clCSPartsSales::Update() {
         state = STATE_DONE;
     }
 }
+/* Frees every cached model, camera, animated camera and light list. */
 inline void SprScene::FreeScenes() {
     while (scenes.size() != 0) {
         SceneCacheEntry &n = *scenes.begin();
@@ -2840,11 +2885,11 @@ inline SprScene::~SprScene() {
     FreeSprites();
     FreeScenes();
 }
+/* Stops the demo music and frees the karts, effects, item and coin systems
+ * and the caches. */
 inline clCSPartsSales::~clCSPartsSales() {
     SetCourseScene3D(0);
-    if (clStream_IsPlaying(BGM_DEMO)) {
-        clStream_stop(BGM_DEMO);
-    }
+    clStream_StopIfPlaying(BGM_DEMO);
     for (int i = 0; i < 6; i++) {
         delete effects[i];
         delete drivers[i];
@@ -3018,10 +3063,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
-    Frame_SetHook(0, camera);
-    g_raceCamera = camera;
+    Race_CreateShadow(lights, camera, 0x200);
     for (i = 0; i < 11; i++) {
         drivers[i] = 0;
         effects[i] = 0;
@@ -3067,6 +3109,12 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     coin = 0;
     PreviewModel_InitLists();
 }
+/* The promotion movie: steps through its cuts when each one's time is up
+ * (loading the next cut 15 frames early and freeing the last one), waits
+ * at the first cut for the other cabinets, then runs the cut's camera and
+ * scene, its script (sprites, effects, music and voices with a card,
+ * karts, coins), the karts on their joints with tyre marks, and the coin
+ * flying in on cuts 16 and 17. */
 void clCSPartsSales2::Update() {
     int i;
     Vec scissor;
@@ -3350,6 +3398,9 @@ void clCSPartsSales2::Update() {
         PreviewModel_Queue(coin, 7);
     }
 }
+/* Draws the cut's scene and karts (with the moving reflection on cuts 17
+ * and 19), its sprites and, in English, the white logo bar on cuts 4 and
+ * 20, and the year from frame 170 of cut 20. */
 void clCSPartsSales2::Draw() {
     int i;
     if (objs[mode] != 0) {
@@ -3589,6 +3640,8 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         break;
     }
 }
+/* Loads cut mode's camera, lights and scene (once each); the character
+ * line-up scene starts with its twelve pop-up characters hidden. */
 void clCSPartsSales2::LoadModeModel(int mode) {
     if (g_salesPages[mode].id == -1) {
         return;
@@ -3656,6 +3709,8 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
         break;
     }
 }
+/* Plays the logo animation once; the caption fades in, holds, or (fade out
+ * state) fades out over 60 frames after frame 180. */
 void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
     if (sprite != 0) {
@@ -3685,6 +3740,7 @@ void clCSPartsRogo2::Update() {
         break;
     }
 }
+/* The logo animation and the two caption lines at alpha. */
 void clCSPartsRogo2::Draw() {
     float a;
     if (sprite != 0) {
@@ -3765,6 +3821,8 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         width = 790.0f;
     }
 }
+/* The second NamCam page: the frame, the mascots, the banner, the scrolling
+ * ticker and the live picture; same timing as clCSPartsNamcam. */
 void clCSPartsNamcam2::Update() {
     NamCamCapture *cam;
     char info[0xC];
@@ -3978,6 +4036,9 @@ clCSSceneAttract::~clCSSceneAttract() {
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
 }
+/* Runs the title animation for duration frames (counted again from 0 when
+ * the coins needed change) and fades out at the end; the fade-in is lost
+ * (original_bugs.md). */
 void clCSPartsTitle::Update() {
     if (state == STATE_DONE) {
         return;
@@ -4008,6 +4069,11 @@ void clCSPartsTitle::Update() {
         state = STATE_DONE;
     }
 }
+/* The attract loop: a coin jumps to the title page; when a page ends the
+ * next step of g_attractStatusEntries starts (the BNG logo only once, the
+ * coin title page skipped, back to step 1 at the end), with the logos, the
+ * opening demo, how to play, the course rankings in turn, the title, the
+ * NamCam pages, the play demos in turn and the promotion movie. */
 void clCSSceneAttract::Update() {
     int prev = coinsNeeded;
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
@@ -4174,6 +4240,8 @@ void clCSSceneAttract::Update() {
     SetRumbleOutput(0, rumble);
     RumbleUpdate();
 }
+/* The page, the card reader's state icon (no card play, no new cards) and
+ * the pulsing coin banner on pages that show credits. */
 void clCSSceneAttract::Draw() {
     if (!done) {
         if (scene != 0) {
@@ -4206,7 +4274,11 @@ void clCSSceneAttract::Draw() {
         HSD_StateInvalidate(HSD_STATE_ALL);
     }
 }
-inline clCSPartsSales::clCSPartsSales(int noBgm)
+/* The opening demo: the six karts, the Mario highway stage with its sun
+ * flare, confetti, the cream splash, the board ids, the caption tracks for
+ * the language and card reader, and its ten scenes preloaded. Without
+ * playBgm the music flag starts set, so no music is started. */
+inline clCSPartsSales::clCSPartsSales(int playBgm)
 {
     unsigned int j;
 
@@ -4228,7 +4300,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     flare = 0;
     confetti = 0;
     pair = 0;
-    if ((unsigned char)noBgm == 0) {
+    if ((unsigned char)playBgm == 0) {
         bgmOn = 1;
     }
     if (isEnglishVersion() == 1) {
@@ -4291,10 +4363,10 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     PreloadItemResources(ITEM_TARAI);
     PreloadItemResources(ITEM_DENGEKI_STICK);
 }
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm) {
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int playBgm) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
-    return new clCSPartsSales(noBgm);
+    return new clCSPartsSales(playBgm);
 }
 inline clACamera *SprScene::AcquireACamera(int id) {
     return (clACamera *)Acquire(id, CACHED_ACAMERA);
@@ -4364,6 +4436,8 @@ inline void *SprScene::Acquire(unsigned int id, unsigned int type)
 inline clNormal3D *SprScene::AcquireModel(int id) {
     return (clNormal3D *)Acquire(id, CACHED_MODEL);
 }
+/* The how-to-play demo: the DK stage, two karts on mud, the homing marker,
+ * item boxes, coins, the three scenes and the captions of the language. */
 inline clCSPartsExplain::clCSPartsExplain()
 {
     int i;

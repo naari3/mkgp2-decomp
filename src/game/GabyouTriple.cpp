@@ -29,7 +29,7 @@
 #include "game/KartItem.h"
 #include "game/types/DrawEffect.h"
 
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 #include "game/MathLib.h"
 #include "game/Item.h"
@@ -45,12 +45,9 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemKartHoldInline.h"
-/* The definition takes three floats. Declaring `target` as double is what
- * makes MWCC pass the double pitch values below without rounding them first; on
- * PowerPC both travel in the same register, elsewhere they do not. */
 
 /* Built with -inline deferred, which emits functions in reverse: written
- * Parent, Update, TickActive, TickHitResolve to come out in target order. */
+ * Parent, Update, Active, HitResolve to come out in target order. */
 void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub);
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);

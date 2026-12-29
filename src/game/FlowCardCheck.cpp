@@ -6,12 +6,13 @@
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
-#include "game/FlowCardCheckPages_private.h"
+#include "game/FlowCardCheckPages.h"
 #include "game/GameIds.h"
 #include "game/unused_zero.h"
 #include "game/shared_param_table.h"
 #include "game/speed_curves.h"
-#include "game/SpriteAnimTraversal_private.h"
+#include "game/SpriteAnimTraversal.h"
+#include "game/MenuInputReset.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -84,7 +85,7 @@ static const int kGPRankParams[4][2] = {{RES_CARDINFO_ROUND_STAR_1, 0x2467}, {RE
                                            {RES_CARDINFO_ROUND_STAR_1 + 2, 0x246B}, {RES_CARDINFO_ROUND_STAR_1 + 3, 0x246D}};
 static const int kGPCupAnim[8] = {RES_CARDINFO_CUP_CHALLENGE, RES_CARDINFO_CUP_CHALLENGE + 2, RES_CARDINFO_CUP_CHALLENGE + 4, RES_CARDINFO_CUP_CHALLENGE + 6,
                                 RES_CARDINFO_CUP_CHALLENGE + 8, RES_CARDINFO_CUP_CHALLENGE + 10, RES_CARDINFO_CUP_CHALLENGE + 12, RES_CARDINFO_CUP_CHALLENGE + 14};
-static const int kGPCupIds[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
+#include "game/CupOrder.h"
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
 
@@ -142,6 +143,9 @@ static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     }
 }
 
+/* Fills group slot with row index of character page which: the character's
+ * five item tiles from pd (unknown while locked), or for the row without a
+ * character (page 1 row 5, or an empty row) the star tile; then its heads. */
 static void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index,
                                           PlayerData *pd) {
     int id = kCharaGroups[which][index];
@@ -168,6 +172,8 @@ static void SetCharaGroup(SpriteAnimHandle **groups, int slot, const int &which,
     SetCharaGroupForPlayer(groups, slot, which, index, pd);
 }
 
+/* SetCharaGroupForPlayer for the page's own row index (group index + 2)
+ * and g_playerData, written out. */
 inline void clFlowCCCharaItem::SetPageCharaGroup(int index) {
     int id = kCharaGroups[which][index];
     SpriteAnimHandle *group = grp[index + 2];
@@ -189,6 +195,8 @@ inline void clFlowCCCharaItem::SetPageCharaGroup(int index) {
     group->SetCharaGroupFrame(which, index);
 }
 
+/* The cards of a character group: 30, or 26 when the group has no sixth
+ * character. */
 static int CharaCardCount(int which) {
     int max = 30;
     if (kCharaGroups[which][5] == -1) {
@@ -350,13 +358,13 @@ int clFlowCCDate::Update() {
             if (camera == 0) {
                 camera = 1;
                 changed = 1;
-                grp[2]->Reload(0x166);
-                grp[3]->Reload(0x163);
+                grp[2]->Reload(358);
+                grp[3]->Reload(355);
             } else {
                 camera = 0;
                 changed = 1;
-                grp[2]->Reload(0x165);
-                grp[3]->Reload(0x164);
+                grp[2]->Reload(357);
+                grp[3]->Reload(356);
             }
         }
         if (changed) {
@@ -435,6 +443,8 @@ int clFlowCCDate::Update() {
     }
 }
 
+/* Draws the page's sprites, the sprite layers, its twelve text lines and
+ * the page indicator. */
 void clFlowCCDate::Draw() {
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) {
@@ -464,7 +474,7 @@ void clFlowCCDate::OnHidden() {
 void clFlowCCDate::Unused14() {}
 
 clFlowCCItem::clFlowCCItem() :
-    cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(0x1E1D), first(0),
+    cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
     indicator(0) {
     PlayerData *pd = &g_playerData;
     for (int k = 0; k < 7; k++) {
@@ -643,6 +653,7 @@ int clFlowCCItem::Update() {
     indicator->Tick();
 }
 
+/* The seven sprite groups, then the eight text lines. */
 void clFlowCCItem::Draw() {
     for (int i = 0; i < 7; i++) {
         if (grp[i] != 0) {
@@ -692,7 +703,7 @@ void clFlowCCItem::Select(int delta) {
         int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) {
-            anim = param + 0x1E1D;
+            anim = param + RES_ITEM_OVERLAY_0;
         }
         grp[1]->SetAnimParamCached(paramId, anim);
         resId = res;
@@ -721,7 +732,7 @@ void clFlowCCItem::Unused14() {}
 
 clFlowCCCharaItem::clFlowCCCharaItem(int which) :
     which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1),
-    resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(0x1E1D) {
+    resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0) {
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 11; i++) {
         grp[i] = 0;
@@ -885,6 +896,8 @@ int clFlowCCCharaItem::Update() {
     }
 }
 
+/* clFlowCCCharaItem::Draw and clFlowCCItem::Draw: the page's sprites and
+ * texts. */
 void clFlowCCCharaItem::Draw() {
     for (int i = 0; i < 11; i++) {
         if (grp[i] != 0) {
@@ -966,7 +979,7 @@ void clFlowCCCharaItem::Select(int delta) {
         int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) {
-            newParam = anim + 0x1E1D;
+            newParam = anim + RES_ITEM_OVERLAY_0;
         }
         grp[1]->SetAnimParamCached(paramId, newParam);
         resId = res;
@@ -977,8 +990,8 @@ void clFlowCCCharaItem::Select(int delta) {
         grp[9]->sprite->SetPos(x, y);
         grp[10]->sprite->SetPos(x, y);
         if (oldGroup != cursorGroup) {
-            grp[oldGroup + 2]->Reload(0x15E);
-            grp[cursorGroup + 2]->Reload(0x15F);
+            grp[oldGroup + 2]->Reload(350);
+            grp[cursorGroup + 2]->Reload(351);
             SetPageCharaGroup(oldGroup);
             SetPageCharaGroup(cursorGroup);
         }
@@ -1020,8 +1033,8 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     }
     int i;
     for (i = 0; i < 8; i++) {
-        if (kGPCupIds[i] != CUP_RB || g_allCupsComplete[this->cc] != 0) {
-            int rank = pd->GetCupRank(this->cc, kGPCupIds[i]) - sub;
+        if (kCupOrder[i] != CUP_RB || g_allCupsComplete[this->cc] != 0) {
+            int rank = pd->GetCupRank(this->cc, kCupOrder[i]) - sub;
             if (rank < -1) {
                 rank = -1;
             }
@@ -1163,6 +1176,8 @@ int clFlowCCGP::Update() {
     }
 }
 
+/* The GP page's sprites and texts, and the URA star once the class's URA
+ * cups are open. */
 void clFlowCCGP::Draw() {
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
@@ -1324,6 +1339,8 @@ int clFlowCCBattle::Update() {
     }
 }
 
+/* Draws the page and its seven text lines, then a cup for each of the
+ * card's wins, 20 to a row, each on its own animation time. */
 void clFlowCCBattle::Draw() {
     for (int i = 0; i < 2; i++) {
         if (grp[i] != 0) {
@@ -1366,13 +1383,11 @@ clFlowCardCheck::clFlowCardCheck() :
         pages[k] = 0;
     }
     SetSyncTarget(FLOW_CARD);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
-    FlowGuide_Open(0x1AD7);
-    FlowGuide_SetText(0x1AD7);
+    FlowGuide_Open(RES_TITLE_CHECK_CARD);
+    FlowGuide_SetText(RES_TITLE_CHECK_CARD);
     FlowTimer_Set(timeLeft);
     for (int k = 0; k < 8; k++) {
         pages[k] = 0;
@@ -1497,8 +1512,7 @@ int clFlowCardCheck::Update() {
                 timeLeft = -1.0f;
                 UiSE_Decide2();
                 state = STATE_EXIT;
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
             }
         }
         break;
@@ -1523,6 +1537,8 @@ int clFlowCardCheck::Update() {
     return result;
 }
 
+/* The current page and, while it slides out, the previous one, then the
+ * page indicator. */
 void clFlowCardCheck::Draw() {
     clFlowCCInterface *p = pages[page];
     if (p != 0 && p->active == 1) {

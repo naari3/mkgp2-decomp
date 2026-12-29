@@ -20,6 +20,7 @@
 #include "game/types/math_fns.h"
 
 #include "game/types/KartVisual.h"
+#include "game/DemoSceneInline.h"
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
@@ -45,9 +46,7 @@ clCGameDemoRB::clCGameDemoRB() {
     visual = 0;
     PSMTXIdentity(matrix);
     joint = 0;
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeMapRLFile);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 1);
     visual->ResetTireStrength(0.0f, 1.0f);
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
@@ -83,19 +82,13 @@ int clCGameDemoRB::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     obj->SetAnimFrame(time);
     obj->Exec();
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
-    PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    HSD_JObj *j = joint;
-    HSD_JObjSetupMatrix(j);
-    PSMTXConcat(j->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;
@@ -111,8 +104,7 @@ int clCGameDemoRB::Update() {
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->itemBus->SnapshotAndFullReset();
-    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
-    visual->Tick(GetDisplayBufferIndex());
+    DemoScene_DriveKart(driver, visual, angle, dist);
     driver->itemBus->TickStruckFrames();
     Vec eye;
     Vec target;

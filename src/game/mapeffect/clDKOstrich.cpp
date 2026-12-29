@@ -24,13 +24,14 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
 #include "game/types/clDKOstrich.h"
 #include "game/speed_curves.h"
 #include "game/JObjInline.h"
+#include "game/KartPosition.h"
 
 /* jobj.h inlines */
 
@@ -102,9 +103,7 @@ void clDKOstrich::Update() {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {
             Vec p;
-            p.x = kart->GetKartRootMtx()[0][3];
-            p.y = kart->GetKartRootMtx()[1][3];
-            p.z = kart->GetKartRootMtx()[2][3];
+            KartDriver_ReadPosition(kart, &p);
             if (zone->Contains(&p)) {
                 hit = 1;
             }
@@ -155,6 +154,8 @@ void clDKOstrich::Update() {
     }
 }
 
+/* Draws each ostrich still on the course and in view at its frame,
+ * place and heading. */
 void clDKOstrich::Draw() {
     Vec view;
     for (int i = 0; i < 2; ++i) {

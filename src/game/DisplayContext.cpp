@@ -1,7 +1,9 @@
 #include "game/DisplayContext.h"
 #include "game/types/DisplayContext.h"
 extern "C" {
-#include <game/DebugTextPrivate.h>
+#include <dolphin/mtx.h>
+
+#include <dolphin/os/OSFont.h>
 #include <dolphin/gx.h>
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use
@@ -24,7 +26,7 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
     {GX_VA_NULL, GX_POS_XYZ, GX_S16, 0}
 };
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 #include <dolphin/os.h>
 
@@ -74,6 +76,8 @@ DisplayContext::~DisplayContext() {
     }
 }
 
+/* Formats a text line and queues it for Flush; the queue takes one line
+ * less than it has room for (count < DISPLAY_TEXT_ENTRIES - 1). */
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[sizeof(ctx->current.text)];
     va_list args;
@@ -93,6 +97,9 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
     }
 }
 
+/* Draws the queued text lines with the IPL font on a 640x480 screen and
+ * empties the queue, saving the cull mode, projection, viewport and scissor
+ * first and setting them back after. */
 void DisplayContext::Flush()
 {
     Mtx texture;
@@ -150,6 +157,10 @@ void DisplayContext::Flush()
     }
 }
 
+/* Draws one line glyph by glyph, loading the font sheet a glyph is on when
+ * it changes; '\n' starts a new line and a space only advances. The case
+ * 0x8140 (the full-width space) can never match a char, so that space is
+ * drawn as a glyph (original_bugs.md). */
 void DisplayContext::DrawEntry(TextEntry *entry)
 {
     GXTexObj texture;

@@ -1,7 +1,7 @@
 /* clFlowEntry (0x801BA1A4..0x801BA9A0): the entry countdown, in which
- * linked cabinets gather (button 0x2000 sends this one's entry). When it
+ * linked cabinets gather (the item button sends this one's entry). When it
  * ends the race is a versus while this cabinet keeps its link role
- * (g_localPcbRole), else a Grand Prix; button 0x400 opens a choice whose
+ * (g_localPcbRole), else a Grand Prix; the cancel button opens a choice whose
  * option 0 drops the role and leaves at once for a Grand Prix alone. Poll, then
  * Draw, Update, the destructor and the constructor.
  * Deferred compilation emits the definitions below in reverse source order.
@@ -29,9 +29,8 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/BootDispatcher.h"
+#include "game/PeerDigitAnims.h"
 extern "C" {
-/* Entry-screen animation for 0..4 peers. */
-int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 
 struct InputManager;
 
@@ -51,15 +50,13 @@ clFlowEntry::clFlowEntry() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     takeCard = 1;
-    sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, g_entryPeerAnimIds[peers]);
+    sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peers]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
         takeCard = 0;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     SetupBgSprites(1);
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
@@ -72,11 +69,10 @@ clFlowEntry::clFlowEntry() {
 }
 
 clFlowEntry::~clFlowEntry() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     MenuInput_Disable();
-    if (sprite) sprite->SetAnimParam(g_entryPeerAnimIds[peers], RES_VS_WAIT_DIGIT_0);
+    if (sprite) sprite->SetAnimParam(kPeerDigitAnims[peers], RES_VS_WAIT_DIGIT_0);
     delete choice;
     delete sprite;
     delete fade;
@@ -84,7 +80,7 @@ clFlowEntry::~clFlowEntry() {
 }
 
 /* Follows the shared countdown and the number of linked cabinets, fading
- * in the last 6 seconds. Button 0x400, with more than 3 seconds left,
+ * in the last 6 seconds. The cancel button, with more than 3 seconds left,
  * opens the choice; under 1.5 seconds it closes on option 1. Once done,
  * waits for the host to confirm the lobby, sets versus or Grand Prix and
  * returns FLOW_CARD; returns -1 until then. */
@@ -93,7 +89,7 @@ int clFlowEntry::Update() {
     if (takeCard) card_insert_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
-        if (sprite) sprite->SetAnimParam(g_entryPeerAnimIds[this->peers], g_entryPeerAnimIds[peers]);
+        if (sprite) sprite->SetAnimParam(kPeerDigitAnims[this->peers], kPeerDigitAnims[peers]);
         this->peers = peers;
     }
     this->timeLeft = PcbSyncTable_GetMyValue();

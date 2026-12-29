@@ -412,15 +412,12 @@ CoinIcons::CoinIcons(int n) {
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers(); SetReverseRoundFlag(0);
     ChallengeGame_CreateCourse(env, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->losesCoins=0; car->coinBonusEnabled=0;
     car->GetDriver()->EnableEffects();
     car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
-    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
@@ -442,26 +439,14 @@ clCGameYI::clCGameYI() {
 clCGameYI::~clCGameYI() {
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete env;
+    ChallengeGame_DeleteCourse(env, lights, shadow);
     delete icons;
     delete hud;
     CoinSystem_Shutdown();
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 inline void CoinIcons::SetIcons(int shown) {
@@ -488,6 +473,7 @@ inline void CoinIcons::UpdateIcons() {
 }
 
 #include "game/ChallengeInput.h"
+#include "game/ChallengeDrive.h"
 
 /* The Yoshi Island coin challenge: drive and pick up targetCoins coins before
  * the time runs out. With a card, every divisor coins earns an award (the
@@ -498,31 +484,18 @@ int clCGameYI::Update() {
     int before;
     int after;
     InputPlayer *input;
-    float accelerator, brake;
     Vec eye, interest;
     if (active == 0) active = 1;
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
         input = GetInputManager()->GetPlayer(0);
-        if (g_autoAccelerate == 0) accelerator = input->GetAccelerator();
-        else accelerator = 0.8f;
-        brake = input->GetBrake();
-        bool holding = false;
-        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) holding = true;
-        if (HandleBrakeInput(holding) == 1) accelerator = 1.0f;
-        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        car->FrameUpdate(0);
-        car->UpdateCamera(scene, 0);
+        Challenge_DriveKart(this, input, car, scene);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.2f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.2f);
         if (endDelay > 0) car->UpdateCamera(scene, 0);
         else goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    env->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, env);
     before = car->GetDriver()->coins;
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
@@ -576,7 +549,7 @@ int clCGameYI::Update() {
             ++resultFrames;
         }
     }
-    if (g_raceSound) g_raceSound->Update();
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -586,9 +559,7 @@ void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
             Challenge_BeginScene(scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            env->RenderObjects_Timed();
+            Challenge_DrawKartAndCourse(car, lakitu, env);
             CoinRows_DrawTimed();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();

@@ -18,13 +18,13 @@
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/GXChannel.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/JObjInline.h"
 #include "sysdolphin/baselib/dobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/FloatStep.h"
+#include "game/MtxTranslationInline.h"
 
 /* Loads the three models (the bubble's display objects start hidden) and
  * gives each child of root a fireball whose points are the translations of
@@ -196,6 +196,8 @@ void clKPBubble::Update() {
     }
 }
 
+/* Shows only the selected polygon object, then draws each fireball in
+ * view (its sphere and its fire bubble, turned) and every live drop. */
 void clKPBubble::Draw() {
     int n;
     FireballSlot *it;
@@ -247,9 +249,7 @@ void clKPBubble::Draw() {
             if (it->drops[i].scale > 0.0f && Cull_SphereVisible(&it->drops[i].pos, 10.0f)) {
                 Mtx m;
                 PSMTXScale(m, it->drops[i].scale, it->drops[i].scale, it->drops[i].scale);
-                m[0][3] = it->drops[i].pos.x;
-                m[1][3] = it->drops[i].pos.y;
-                m[2][3] = it->drops[i].pos.z;
+                Mtx_SetTranslation(m, it->drops[i].pos);
                 ch.PushTransform(m);
             }
         }

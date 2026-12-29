@@ -2,7 +2,7 @@
 #define GAME_FLATAXES_H
 
 #include "game/types/Vec.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 /* The kart's right and forward axes in the ground plane and the direction
  * `delta`, all of length one. */

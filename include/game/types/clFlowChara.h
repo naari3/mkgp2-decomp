@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLFLOWCHARA_H
 #define GAME_TYPES_CLFLOWCHARA_H
 
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/clFlowProcess.h"
 #include "game/types/ResCtrl.h"
 

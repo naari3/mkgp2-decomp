@@ -31,7 +31,7 @@ extern "C" {
 #define CLCSORGKARTMODEL_IMPL
 #include "game/types/clCSOrgKartModel.h"
 
-static const int animIds[4] = {0, 5, 42, 43};
+#include "game/KartPreviewAnims.h"
 
 static const char *drivers[CHARA_COUNT] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
 static const char *tireFiles[CHARA_COUNT] = {"sp_tire_set_mario.dat", "sp_tire_set_luigi.dat", "sp_tire_set_wario.dat", "sp_tire_set_peach.dat", "sp_tire_set_koopa.dat", "sp_tire_set_kinopio.dat", "sp_tire_set_donkey.dat", "sp_tire_set_yoshi.dat", "sp_tire_set_pacman.dat", "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat", "sp_tire_set_mametch.dat"};
@@ -145,7 +145,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     HideTire("cart_snow_tire_rr_joint");
     if (withDriver == 1) {
         for (int i = 0; i < 4; i++) {
-            anims[i] = new clNormal3D(cd->anims[animIds[i]], 0);
+            anims[i] = new clNormal3D(cd->anims[kKartPreviewAnims[i]], 0);
         }
         driverAnim->SetAnimLoop(30.0f, anims[0], 0.0f);
         driver->BlendOrCopyTimed(driverAnim->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
@@ -212,6 +212,9 @@ void clCSOrgKartModel::Update() {
     }
 }
 
+/* Draws the kart, tires, driver and pony; with no kart matrix of its own
+ * it opens the preview camera (shifted by viewX/viewY) and light around
+ * them. */
 void clCSOrgKartModel::Draw() {
     if (OrthoCam_GetView() != 0 && PreviewLight_Get() != 0) {
         if (kartMtx != 0) {
@@ -258,6 +261,8 @@ void clCSOrgKartModel::SetPos(float x, float y, float z) {
     }
 }
 
+/* Scales the kart, tires and, if loaded, the driver, its animation and the
+ * pony. */
 void clCSOrgKartModel::SetScale(float x, float y, float z) {
     if (kart != 0) {
         kart->SetJObjScaleXYZ(x, y, z);
@@ -272,6 +277,8 @@ void clCSOrgKartModel::SetScale(float x, float y, float z) {
     }
 }
 
+/* Turns the kart, its tires and, if loaded, the driver and the driver's
+ * animation to the same angles. */
 void clCSOrgKartModel::SetRotation(float x, float y, float z) {
     if (kart != 0) {
         kart->SetJObjRotationX(x);
@@ -291,6 +298,7 @@ void clCSOrgKartModel::SetRotation(float x, float y, float z) {
     }
 }
 
+/* Tints the kart, tires, driver and pony (not the driver's animation). */
 void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
     if (kart != 0) {
         kart->SetColorRGBA(0, r, gr, b, a);
@@ -304,6 +312,7 @@ void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
     }
 }
 
+/* Fades the kart, tires, driver and pony (not the driver's animation). */
 void clCSOrgKartModel::SetAlpha(float a) {
     if (kart != 0) {
         kart->SetColorAlphaOnly(a);

@@ -26,6 +26,7 @@ struct SpawnRow *GetCourseItemBoxes(void);
 struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
+float *GetFinishLineSegment(void);
 void *GetDisplayContext(int);
 struct KartModelFiles *GetKartModelNameEntry(int chara, int kart = -1);
 int GetKartSlotCharId(int i);

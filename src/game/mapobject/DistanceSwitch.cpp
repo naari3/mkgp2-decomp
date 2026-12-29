@@ -11,9 +11,9 @@
 #include "game/types/SwitchList.h"
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
-#include "game/MapSwitchBoundsPrivate.h"
+#include "game/SwitchListInline.h"
 
 inline void SwitchList::AppendSwitchPair(HSD_JObj *lowDetail, HSD_JObj *highDetail) {
     if (lowDetail && highDetail) {
@@ -55,6 +55,8 @@ SwitchList::~SwitchList() {
     }
 }
 
+/* Shows each switched object's far model beyond its distance from the
+ * camera and its near model within it; both hidden outside the view. */
 void SwitchList::Update() {
     for (SwitchNode *entry = head; entry; entry = entry->next) {
         if (0.0f != entry->radius) {

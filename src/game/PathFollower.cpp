@@ -29,6 +29,8 @@ extern "C" {
 extern const int g_pathFollowerCooldown;
 }
 
+/* Puts the cursor on the follower's path (making it the first time), at the
+ * point nearest the kart, and steps it on once. */
 inline void PathFollower::ResetFollower() {
     Waypoint *pathData = PathData::Get()->GetByContext(path);
     if (cursor.get()) {

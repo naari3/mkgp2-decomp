@@ -14,7 +14,7 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/KartItem.h"
@@ -37,7 +37,8 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
-#include "game/DrawEffectScatter.h"
+#include "game/ItemSmokeInline.h"
+#include "game/ItemChaseInline.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -173,9 +174,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HomingScanAndSteer(&self->rotation.y, 0);
-    Item_AccelForClass(self, 17.0f, 22.0f);
-    RaceVoice_OnItemMove(&self->position.x);
+    Item_ChaseKart(self, 17.0f, 22.0f);
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
@@ -305,20 +304,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->anchor.y -= 1.0f;
         if (sub->timers[0] == 0) {
             self->DispatchHit(0, &self->position, sub->target);
-            for (int i = 0; i < 6; i++) {
-                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-                if (e) {
-                    Vec3_Copy(&e->pos, &self->position);
-                    Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    DrawEffect_Scatter(e, -180.0f, 180.0f);
-                    e->work.smoke.grows = 1;
-                    e->work.smoke.size = SMOKE_NORMAL;
-                    e->work.smoke.kind = SMOKE_SIRATAMA;
-                    e->work.driver = sub->target;
-                    Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
-                    e->work.smoke.shade = SMOKE_FULL;
-                }
-            }
+            Item_SmokeBurst(6, self, -180.0f, 180.0f, SMOKE_NORMAL, SMOKE_SIRATAMA, sub, 1.0f, 1.0f, 1.0f);
             PlaySE(self);
             Item_Finish(self);
             return;

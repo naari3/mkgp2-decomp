@@ -31,4 +31,10 @@ void SetRumbleOutput(unsigned int ch, bool on);
 
 }
 
+/* Stops both rumble motors of the wheel. */
+static inline void StopRumble() {
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+}
+
 #endif /* GAME_RUMBLE_H */

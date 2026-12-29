@@ -1,6 +1,12 @@
 /* Item and resource-set dependencies, 0x800DD940..0x800DF56C. */
 #include "game/ItemModelTables.h"
-#include "game/PreloadItemResources_private.h"
+#include "game/PreloadEffectResources.h"
+#include "game/SpriteHandle.h"
+#include "game/ItemAlias.h"
+#include "game/clRom.h"
+
+
+struct clRom;
 #include "game/GameIds.h"
 #include "game/PreloadItemResources.h"
 

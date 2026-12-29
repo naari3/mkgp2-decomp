@@ -4,7 +4,7 @@
  * model with up to six posed character models (PoseChar). Vtable
  * clCSPartsPlatform uses the canonical CSParts base. The compiler emits its
  * vtable (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
- * prop models (g_podiumPropA/g_podiumPropB) are reference-counted across PoseChars and
+ * prop models (g_podiumTrophy/g_podiumFlower) are reference-counted across PoseChars and
  * have their matrices copied from character joints each frame.
  * Built with -inline deferred, so the functions stand in reverse text order:
  * the RTTI names are made when the first member function is read, before the
@@ -20,7 +20,6 @@
 #include "game/types/size_t.h"
 #include "game/miyazakishare/DListUtil.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 
@@ -34,7 +33,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
 #include "game/LUT_Trig.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/JObjInline.h"
 #include "game/CSParts.h"
 #include "game/types/clCSPartsPlatform.h"
@@ -63,10 +62,10 @@ const char *g_podiumSetModelFiles[13] = {
     "waluigi_set.dat",
     "mametch_set.dat",
 };
-clNormal3D *g_podiumPropA;
-clNormal3D *g_podiumPropB;
-HSD_JObj *g_podiumPropJointA;
-HSD_JObj *g_podiumPropJointB;
+clNormal3D *g_podiumTrophy;
+clNormal3D *g_podiumFlower;
+HSD_JObj *g_podiumTrophyJoint;
+HSD_JObj *g_podiumFlowerJoint;
 int g_podiumPropRefs;
 
 }
@@ -136,35 +135,36 @@ extern const int g_podiumCamPhaseFrames[5] = {40, 140, 0, 40, 10};
 /* The trophy and flower props are shared by every posed character. */
 static void PodiumProps_Acquire(void) {
     if (g_podiumPropRefs == 0) {
-        g_podiumPropA = 0;
-        g_podiumPropB = 0;
-        g_podiumPropJointA = 0;
-        g_podiumPropJointB = 0;
-        g_podiumPropA = new clNormal3D("trpy_hanyou.dat", 0);
-        g_podiumPropB = new clNormal3D("flower.dat", 0);
-        if (g_podiumPropA) {
-            g_podiumPropJointA = g_podiumPropA->GetRootJObj();
+        g_podiumTrophy = 0;
+        g_podiumFlower = 0;
+        g_podiumTrophyJoint = 0;
+        g_podiumFlowerJoint = 0;
+        g_podiumTrophy = new clNormal3D("trpy_hanyou.dat", 0);
+        g_podiumFlower = new clNormal3D("flower.dat", 0);
+        if (g_podiumTrophy) {
+            g_podiumTrophyJoint = g_podiumTrophy->GetRootJObj();
         }
-        if (g_podiumPropB) {
-            g_podiumPropJointB = g_podiumPropB->GetRootJObj();
+        if (g_podiumFlower) {
+            g_podiumFlowerJoint = g_podiumFlower->GetRootJObj();
         }
     }
     ++g_podiumPropRefs;
 }
 
+/* Drops one user of the trophy and flower models; the last one frees them. */
 static void PodiumProps_Release(void) {
     if (g_podiumPropRefs > 0) {
         if (--g_podiumPropRefs == 0) {
-            if (g_podiumPropA) {
-                delete g_podiumPropA;
+            if (g_podiumTrophy) {
+                delete g_podiumTrophy;
             }
-            if (g_podiumPropB) {
-                delete g_podiumPropB;
+            if (g_podiumFlower) {
+                delete g_podiumFlower;
             }
-            g_podiumPropA = 0;
-            g_podiumPropB = 0;
-            g_podiumPropJointA = 0;
-            g_podiumPropJointB = 0;
+            g_podiumTrophy = 0;
+            g_podiumFlower = 0;
+            g_podiumTrophyJoint = 0;
+            g_podiumFlowerJoint = 0;
         }
     }
 }
@@ -176,8 +176,8 @@ struct PoseChar {
     Vec rot;
     clNormal3D *model;
     HSD_JObj *head;
-    HSD_JObj *propJointB;
-    HSD_JObj *propJointA;
+    HSD_JObj *leftHand;
+    HSD_JObj *rightHand;
     float frame;
 
     PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale);
@@ -199,8 +199,8 @@ void clCSPartsPlatform::Start() {
 
 inline void PoseChar::FindJoints(const char *name, int prop) {
     head = model->ResolveJointByName(name);
-    propJointB = model->ResolveJointByName(sPoseJointFmt[prop]);
-    propJointA = model->ResolveJointByName(sPoseJointFmt[prop + 1]);
+    leftHand = model->ResolveJointByName(sPoseJointFmt[prop]);
+    rightHand = model->ResolveJointByName(sPoseJointFmt[prop + 1]);
 }
 
 inline void PoseChar::HideJoint(const char *name) {
@@ -225,8 +225,8 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     this->rot = *rot;
     model = 0;
     head = 0;
-    propJointB = 0;
-    propJointA = 0;
+    leftHand = 0;
+    rightHand = 0;
     frame = 0.0f;
     if (this->kind < 0 || this->kind >= CHARA_COUNT) {
         return;
@@ -262,6 +262,9 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     }
 }
 
+/* Draws the posed character (Mametch scaled) and its props: the trophy in
+ * the winner's right hand (smaller for Toad), a flower in the right hand
+ * of 2nd place and in the left hand of 1st and 3rd. */
 void PoseChar::Draw() {
     Mtx m;
     Mtx s;
@@ -274,23 +277,23 @@ void PoseChar::Draw() {
         return;
     }
     model->RenderJObjTree(7);
-    if (place == 0 && g_podiumPropJointA && propJointA) {
-        PSMTXCopy(HSD_JObjGetMtxPtr(propJointA), m);
+    if (place == 0 && g_podiumTrophyJoint && rightHand) {
+        PSMTXCopy(HSD_JObjGetMtxPtr(rightHand), m);
         if (kind == CHARA_TOAD) {
             PSMTXIdentity(s);
             PSMTXScale(s, 0.7f, 0.7f, 0.7f);
             PSMTXConcat(m, s, m);
         }
-        JObjCopyMtx(g_podiumPropJointA, m);
-        g_podiumPropA->RenderJObjTree(7);
+        JObjCopyMtx(g_podiumTrophyJoint, m);
+        g_podiumTrophy->RenderJObjTree(7);
     }
-    if (place == 1 && g_podiumPropJointB && propJointA) {
-        JObjCopyMtx(g_podiumPropJointB, HSD_JObjGetMtxPtr(propJointA));
-        g_podiumPropB->RenderJObjTree(7);
+    if (place == 1 && g_podiumFlowerJoint && rightHand) {
+        JObjCopyMtx(g_podiumFlowerJoint, HSD_JObjGetMtxPtr(rightHand));
+        g_podiumFlower->RenderJObjTree(7);
     }
-    if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
-        JObjCopyMtx(g_podiumPropJointB, HSD_JObjGetMtxPtr(propJointB));
-        g_podiumPropB->RenderJObjTree(7);
+    if ((place == 0 || place == 2) && g_podiumFlowerJoint && leftHand) {
+        JObjCopyMtx(g_podiumFlowerJoint, HSD_JObjGetMtxPtr(leftHand));
+        g_podiumFlower->RenderJObjTree(7);
     }
 }
 
@@ -302,31 +305,31 @@ void PoseChar::DrawScaled() {
     Mtx b;
 
     model->RenderJObjTree(7);
-    if ((place == 0 || place == 1) && propJointA) {
-        InvWorldScale(propJointA, a);
+    if ((place == 0 || place == 1) && rightHand) {
+        InvWorldScale(rightHand, a);
         a[0][0] *= 0.7f;
         a[1][1] *= 0.7f;
         a[2][2] *= 0.7f;
-        PSMTXConcat(HSD_JObjGetMtxPtr(propJointA), a, a);
+        PSMTXConcat(HSD_JObjGetMtxPtr(rightHand), a, a);
     }
-    if ((place == 0 || place == 2) && propJointB) {
-        InvWorldScale(propJointB, b);
+    if ((place == 0 || place == 2) && leftHand) {
+        InvWorldScale(leftHand, b);
         b[0][0] *= 0.7f;
         b[1][1] *= 0.7f;
         b[2][2] *= 0.7f;
-        PSMTXConcat(HSD_JObjGetMtxPtr(propJointB), b, b);
+        PSMTXConcat(HSD_JObjGetMtxPtr(leftHand), b, b);
     }
-    if (place == 0 && g_podiumPropJointA && propJointA) {
-        JObjCopyMtx(g_podiumPropJointA, a);
-        g_podiumPropA->RenderJObjTree(7);
+    if (place == 0 && g_podiumTrophyJoint && rightHand) {
+        JObjCopyMtx(g_podiumTrophyJoint, a);
+        g_podiumTrophy->RenderJObjTree(7);
     }
-    if (place == 1 && g_podiumPropJointB && propJointA) {
-        JObjCopyMtx(g_podiumPropJointB, a);
-        g_podiumPropB->RenderJObjTree(7);
+    if (place == 1 && g_podiumFlowerJoint && rightHand) {
+        JObjCopyMtx(g_podiumFlowerJoint, a);
+        g_podiumFlower->RenderJObjTree(7);
     }
-    if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
-        JObjCopyMtx(g_podiumPropJointB, b);
-        g_podiumPropB->RenderJObjTree(7);
+    if ((place == 0 || place == 2) && g_podiumFlowerJoint && leftHand) {
+        JObjCopyMtx(g_podiumFlowerJoint, b);
+        g_podiumFlower->RenderJObjTree(7);
     }
 }
 

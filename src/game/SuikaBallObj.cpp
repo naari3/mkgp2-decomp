@@ -12,10 +12,9 @@
 #include "game/types/operator_new.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec.h"
-#include "game/MapSwitchBoundsPrivate.h"
-#include "game/types/mtx_fns.h"
+#include "game/SwitchListInline.h"
+#include <dolphin/mtx.h>
 #include "game/MtxTranslationInline.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/BallProbes.h"
 #include "game/Terrain.h"
 
@@ -219,9 +218,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
                 PSMTXConcat(rolling_rotation, mtx, mtx);
             }
         }
-        mtx[0][3] = pos.x;
-        mtx[1][3] = pos.y;
-        mtx[2][3] = pos.z;
+        Mtx_SetTranslation(mtx, pos);
         obj->DriveAnimMatrix();
     }
     if (goal) {

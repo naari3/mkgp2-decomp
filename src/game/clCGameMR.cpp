@@ -61,7 +61,7 @@
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -342,7 +342,6 @@ clCGameMR::clCGameMR() {
     courseData = (const MRCourseData *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 0,
                           0, 0);
@@ -350,9 +349,7 @@ clCGameMR::clCGameMR() {
     car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -408,19 +405,10 @@ clCGameMR::~clCGameMR() {
     SoundMgr_Stop(SE_AMBIENCE_MR);
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    delete scene;
-    delete lakitu;
-    delete goalCamera;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete suikaBall;
     if (goalLine != 0) {
@@ -445,10 +433,7 @@ clCGameMR::~clCGameMR() {
         }
         delete[] slots;
     }
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 /* One frame: course music before the start, drives the kart and pushes the
@@ -495,19 +480,13 @@ int clCGameMR::Update() {
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else if (state < 0) {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.5f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.5f);
         car->UpdateCamera(scene, 0);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.5f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.5f);
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
 
     mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
@@ -603,9 +582,7 @@ int clCGameMR::Update() {
         }
         state++;
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -616,11 +593,8 @@ void clCGameMR::Draw() {
         return;
     }
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&scene);
-        car->Render(0);
-        lakitu->RenderJObjIfWithinRange();
-        environment->RenderObjects_Timed();
+        Scene_BeginDraw(scene);
+        Challenge_DrawKartAndCourse(car, lakitu, environment);
         environment->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         suikaBall->Render();

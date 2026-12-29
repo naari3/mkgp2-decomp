@@ -27,7 +27,7 @@ inline NewCardBuy::NewCardBuy()
         timeLeft = -1.0f;
     } else {
         msg->autoClose = 0;
-        FlowGuide_Open(0x1AD5);
+        FlowGuide_Open(RES_TITLE_MAKE_CARD);
     }
     SetRumbleOutput(0, 1);
 }

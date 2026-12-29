@@ -31,6 +31,7 @@
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
  * its string literals through the hoisted section base like the target. */
 #include "game/speed_curves.h"
+#include "game/DemoSceneInline.h"
 #include "sysdolphin/baselib/jobj.h"
 
 /* Deleting dispatch slot shared by scene and draw-manager objects. */
@@ -86,9 +87,7 @@ clCGameDemoKP::clCGameDemoKP() {
     }
     skyDomeYaw = 0.0f;
     skyCloudYaw = 0.0f;
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_demoKPDatName);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     anchor = normal->ResolveJointByName(g_demoKPPlayerJointName);
     if (g_characterId == CHARA_BOWSER) {
@@ -153,10 +152,7 @@ int clCGameDemoKP::Update() {
     if (75.0f == time) {
         SoundMgr_Play(SE_HEAVY_LAND);
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     extra->SetAnimFrame(time);
     extra->Exec();
     effect->SetAnimFrame(time);
@@ -242,8 +238,7 @@ int clCGameDemoKP::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
-    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
-    visual->Tick(GetDisplayBufferIndex());
+    DemoScene_DriveKart(driver, visual, angle, dist);
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

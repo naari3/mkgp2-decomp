@@ -6,6 +6,7 @@
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
+#include "game/clsound/ClSound.h"
 /* The first step: the accolade after a finished race, else (challenge
  * games, or a race that did not reach the goal) the new title or the coin
  * mileage. A race that did not reach the goal also selects lap bonus set 1. */
@@ -31,6 +32,9 @@ clResultType00::clResultType00() {
     Enter(state);
 }
 clResultType00::~clResultType00() {}
+/* Starts the child scene of a step (the result music is made sure of for
+ * all but the ending and game over; the backdrop shows behind the title and
+ * coin mileage and restarts for the continue). */
 void clResultType00::Enter(unsigned int state) {
     if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
@@ -62,9 +66,7 @@ void clResultType00::Enter(unsigned int state) {
             child = clCSSceneEnding_Create(RoundResult_GetInstance()->ending);
             break;
         case RESULT_GAME_OVER:
-            if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                clStream_stop(BGM_SYS_SLT);
-            }
+            clStream_StopIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
@@ -74,6 +76,11 @@ void clResultType00::Enter(unsigned int state) {
         }
     }
 }
+/* Picks the step after the one that ended and destroys its scene: after
+ * the coin mileage, the new race when the rank improved before the last
+ * round, the ending when there is one, else the continue. The new-race
+ * branch fades the backdrop out but the Hide after it clears it at once
+ * (original_bugs.md). */
 void clResultType00::Leave(unsigned int state) {
     /* The alias carries the match: without it the function grows by 0x20. */
     clResultType00 *self = this;
@@ -97,9 +104,7 @@ void clResultType00::Leave(unsigned int state) {
                 self->state = RESULT_GET_RACE;
             }
             if (RoundResult_GetInstance()->HasEnding() == 1) {
-                if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_stop(BGM_SYS_SLT);
-                }
+                clStream_StopIfPlaying(BGM_SYS_SLT);
                 self->state = RESULT_ENDING;
             }
             g_flashFx->Hide();
@@ -118,7 +123,7 @@ void clResultType00::Leave(unsigned int state) {
             }
             break;
         case RESULT_ENDING:
-            ResultBgm_Play();
+            ClSound_PlayBgm(BGM_SYS_SLT);
             self->state = RESULT_CONTINUE;
             break;
         case RESULT_GAME_OVER:

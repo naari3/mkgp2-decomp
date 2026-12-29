@@ -24,7 +24,21 @@
 
 /* The cup id of course select slot i (each slot has a normal and a mirror row). */
 namespace course_rows {
-#include "game/C8CourseRowsPrivate.h"
+#include "game/sprite/Sprite.h"
+#include "game/CreditHud.h"
+/* One course row of the course select: the course's thumbnail, map and
+ * name resources, which stand in for Mario Beach's (RES_COURSE_THUMB_,
+ * _MAP_ and _NAME_MARIO_BEACH) in the row sprite's animation (SetAnimParam;
+ * thumb and thumb + 6 are preloaded), then its position. */
+struct RowLayout { short thumb,map,name,pad; float x,y,alternateY; };
+struct RowAnimation { int resource; float scale; };
+extern "C" {
+extern RowLayout g_courseRowLayouts[];
+extern RowAnimation g_courseRowAnims[];
+}
+inline void SetRowScale(Sprite *p, float scale) {
+    p->scaleX = scale; p->scaleY = scale;
+}
 }
 
 /* === .data 0x8049B1E0 === */
@@ -124,6 +138,9 @@ static inline void UpdatePreview(clFlowCourse *self, int selection) {
     self->preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
+/* Puts the two page arrows beside the selected course; the left one hides
+ * on the first course, the right one on the last (or on course 7 when only
+ * the first page can be picked). */
 static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
     self->prevArrowShown = 0;
     if (self->prevArrow) {
@@ -200,13 +217,15 @@ inline CourseIcon::CourseIcon(int n) {
     ctrl.Show(-300.0f, -300.0f, 1.0f);
     ctrl.SetColor(0xFFFFFF00);
 }
+/* The "waiting for the other players" screen: a black backing, the bar and
+ * its text, hidden. */
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = RESCTRL_TEV_COLOR;
     main.SetSize(640.0f, 480.0f);
     main.Show(320.0f, 240.0f, 1.0f);
     labels[0].resId = RES_VS_WAIT_BAR;
     labels[0].Show(320.0f, 240.0f, 1.0f);
-    labels[1].resId = 0x1B13;
+    labels[1].resId = RES_VS_WAIT_TEXT;
     labels[1].Show(320.0f, 232.0f, 1.0f);
     main.SetColor(0);
     labels[0].SetColor(0xFFFFFF00);
@@ -337,7 +356,7 @@ clFlowCourse::clFlowCourse() {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
-    FlowGuide_Open(0x1AE5);
+    FlowGuide_Open(RES_TITLE_COURSE_SELECT);
     InitBGM();
     SetupBgSprites(1);
     g_syncCupId = 0;
@@ -855,6 +874,9 @@ void clFlowCourse::TickDecision() {
     FlowTimer_Set(timeLeft);
 }
 
+/* Draws the frame sprites, the course preview, the rows (the selected one
+ * last, on top) and the arrows; in versus also the players' icons and the
+ * banner of the course they picked. */
 void clFlowCourse::Draw() {
     CourseBanner *b;
     int i;
@@ -922,6 +944,10 @@ static inline void SetRowPictures(CourseSlot *row, course_rows::RowLayout *layou
     row->sprite->Preload();
 }
 
+/* Starts a row's animation for state (see RowState) from g_courseRowAnims,
+ * at its place in g_courseRowLayouts moved by scrollX; the selected,
+ * chosen and leaving rows stand at the alternate height. Returns 0 when
+ * the row is in the wrong state for it. */
 int clFlowCourse::SetRowState(int index, int state) {
     using course_rows::RowAnimation;
     using course_rows::RowLayout;
@@ -1040,6 +1066,9 @@ int clFlowCourse::SetRowState(int index, int state) {
     return 1;
 }
 
+/* Steps a row's animation; when it ends, APPEAR goes on to IDLE, CHOSEN
+ * to SELECTED, and LEAVE and DISMISS free the row. Returns 0 once the row
+ * is empty. */
 int clFlowCourse::AdvanceRow(int index) {
     using course_rows::RowAnimation;
     using course_rows::RowLayout;

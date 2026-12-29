@@ -30,6 +30,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
+#include "game/ItemChaseInline.h"
 
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
@@ -82,10 +83,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
 }
 
 inline void KuppaShellWork::StopRollSE() {
-    if (seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_KUPPA_SHELL_ROLL, seCh);
-        seCh = -1;
-    }
+    SoundMgr_EndSE(SE_KUPPA_SHELL_ROLL, seCh);
 }
 
 /* Held and flying states of the Kuppa (Bowser) shell. Sub-state 1 holds it in
@@ -201,15 +199,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
                                              self->position.y - gy);
-                if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
-                    if (0.0f < self->rotation.z) {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
-                    } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
-                    }
-                }
+                Item_TurnWithLean(self);
             }
         } else {
             Item_HitOff(self);
@@ -223,14 +213,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }
-        if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(SE_KUPPA_SHELL_ROLL);
-            if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
-        }
+        SoundMgr_LoopSE(SE_KUPPA_SHELL_ROLL, self->position, w->seCh);
         break;
     }
 }
@@ -267,13 +250,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
-            if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
-            } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
-            }
-        }
+        Item_TurnWithLean(self);
     }
 }
 

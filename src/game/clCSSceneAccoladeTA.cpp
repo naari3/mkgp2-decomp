@@ -54,16 +54,7 @@ static const int sCourseTitleRes[2][8][2] = {
       { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } }
 };
 static const float s_partX[9] = { 165.0f, 206.0f, 243.0f, 274.0f, 315.0f, 361.0f, 399.0f, 440.0f, 483.0f };
-static const short s_courseRes[8][2] = {
-    { 0x1AB6, 0x1AB7 }, /* CUP_MR */
-    { 0x1ABA, 0x1ABB }, /* CUP_DK */
-    { 0x1AC4, 0x1AC5 }, /* CUP_WC */
-    { 0x1AC6, 0x1AC7 }, /* CUP_PC */
-    { 0x1AC8, 0x1AC9 }, /* CUP_KP */
-    { 0x1ACA, 0x1ACB }, /* CUP_RB */
-    { 0x1AB4, 0x1AB5 }, /* CUP_YI */
-    { 0x1AB8, 0x1AB9 } /* CUP_DN */
-};
+#include "game/CourseNameAnims.h"
 static const float s_rowY[3] = { 244.0f, 278.0f, 312.0f };
 /* The lap and value columns, by isEnglishVersion(). */
 static const float kLapX[2] = { 76.0f, 52.0f };
@@ -85,7 +76,9 @@ inline void clCSSceneAccoladeTA::MakeDigits(int &res) {
     }
 }
 
-static void StripNameSpaces(unsigned short *buf) {
+/* Clears the name entry's empty-place marks (0x8162 '｜') in the five
+ * characters. */
+static void ClearEmptyMarks(unsigned short *buf) {
     for (int i = 0; i < 5; buf++, i++) {
         if (*buf == 0x8162) {
             *buf = 0;
@@ -114,7 +107,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
     Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND);
-    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag]);
+    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, kCourseNameAnims[g_cupId - 1][g_longRoundFlag]);
     Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
@@ -210,9 +203,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
     rc.Clear();
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f);
+    rc.FillScreen();
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
@@ -382,7 +373,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case STATE_NAME_ENTRY_START:
         entry = new NameEntry(HasKanaKeyboard());
-        ItemDisplay_GetOrCreate()->Start(0x1AD8);
+        ItemDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
         state = STATE_NAME_ENTRY;
         break;
     case STATE_NAME_ENTRY:
@@ -391,7 +382,7 @@ void clCSSceneAccoladeTA::Update() {
             unsigned short buf[5];
             CopyCardWide(buf, entry->name.c + 1, 5);
             unsigned short *p = buf;
-            StripNameSpaces(p);
+            ClearEmptyMarks(p);
             name.c[0] = *p;
             for (int k = 1; k < 5; k++) name.c[k] = buf[k];
             delete entry;
@@ -545,13 +536,14 @@ void clCSSceneAccoladeTA::Update() {
     RumbleUpdate();
     reverseMark->Update();
 }
+/* The black fade over everything, then (until done) the course picture
+ * with a brown band, the skip prompt, the first-clear banner, and the
+ * title, coin, entry and record panels during their steps. */
 void clCSSceneAccoladeTA::Draw() {
     {
         ResCtrl bg;
         unsigned int c = 255.0f * fade;
-        bg.mode = RESCTRL_TEV_COLOR;
-        bg.SetSize(640.0f, 480.0f);
-        bg.Show(320.0f, 240.0f);
+        bg.FillScreen();
         bg.SetColor(c);
         bg.DrawOnce(7);
     }
@@ -560,9 +552,7 @@ void clCSSceneAccoladeTA::Draw() {
         {
             ResCtrl band;
             unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course->alpha));
-            band.mode = RESCTRL_TEV_COLOR;
-            band.SetSize(640.0f, 480.0f);
-            band.Show(320.0f, 240.0f);
+            band.FillScreen();
             band.SetColor(c2);
             band.DrawOnce(0);
         }

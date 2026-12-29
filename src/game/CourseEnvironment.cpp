@@ -450,8 +450,13 @@ static CourseObject g_courseObjects_vs[] = {
 
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/operator_new.h"
-#include "game/PathManager_UpdateAllPrivate.h"
-#include "game/types/mtx_fns.h"
+#include "game/PCBCheck.h"
+#include "game/types/PathManager.h"
+#include "game/RaceClock.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/types/ISESlot.h"
+#include <dolphin/mtx.h>
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
 #include "game/SceneDrawList.h"
@@ -459,7 +464,7 @@ static CourseObject g_courseObjects_vs[] = {
 #include "game/Terrain.h"
 #include "game/clRom.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/Debug.h"
 #include "game/ShadowTree.h"
 #include "game/WarpDashMgr.h"

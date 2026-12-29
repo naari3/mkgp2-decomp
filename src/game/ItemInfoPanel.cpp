@@ -19,7 +19,7 @@ extern const ItemInfoEntry g_itemInfoPanelEntries[];
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
 const ItemInfoEntry g_itemInfoPanelEntries[] = {
-    { 0x19F, { 0x17A4, 0x1E1D, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { RES_SYSFONT_DIGIT_0, RES_SYSFONT_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4 } },
+    { 0x19F, { RES_ITEMINFO_PANEL_GREEN, RES_ITEM_OVERLAY_0, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { RES_SYSFONT_DIGIT_0, RES_SYSFONT_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4 } },
 };
 
 /* MSL <wchar.h>, which game units do not see. */
@@ -86,21 +86,21 @@ void ItemInfoPanel::SetLayerAndSprite(int v) {
 
 void ItemInfoPanel::SetLayer(int v) { layer = v; }
 
-/* Shows item's tier picture (0x17A3 + tier), overlay icon (0x1E1D + n) and
- * icon, swapping each anim key for the new picture; with loadText also its
- * name and three short description lines. */
+/* Shows item's tier picture (RES_ITEMINFO_PANEL_RED + tier), overlay icon
+ * (RES_ITEM_OVERLAY_0 + n) and icon, swapping each anim key for the new
+ * picture; with loadText also its name and three short description lines. */
 void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
     int a;
 
     short v = Item_GetTier(item);
     if (v >= 0) {
-        a = v + 0x17A3;
+        a = v + RES_ITEMINFO_PANEL_RED;
         sprite->SetAnimParam(params[0], a);
         params[0] = a;
     }
     v = Item_GetOverlayIcon(item);
     if (v >= 0) {
-        a = v + 0x1E1D;
+        a = v + RES_ITEM_OVERLAY_0;
         sprite->SetAnimParam(params[1], a);
         params[1] = a;
     }
@@ -128,6 +128,8 @@ void ItemInfoPanel::SetAlpha(float v) {
     alpha = v;
 }
 
+/* One text line at its place in the panel, in the colour given and the
+ * panel's alpha. */
 inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsigned char g,
                              unsigned char b) {
     float y = this->y + part->y;
@@ -142,6 +144,7 @@ inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsig
     TextRenderer::GetInstance()->Draw(&t, layer);
 }
 
+/* The panel, the item's name in red and its up to three lines in white. */
 void ItemInfoPanel::Draw() {
     sprite->Draw();
     if ((unsigned char)(g_itemInfoPanelEntries[kind].name >= 0) == 1) {

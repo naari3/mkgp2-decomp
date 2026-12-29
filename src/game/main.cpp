@@ -92,9 +92,6 @@ main(void)
     Game_Shutdown();
 }
 
-/* Nothing calls input_state or CreateInputState, but removing either one
- * changes the build (tried 12-27): the definitions are part of the unit's
- * shape, and `new clMenuInput` makes it emit the class's weak tables. */
 #include "game/types/clTitle.h"
 #include "game/types/clStageSelect.h"
 #include "game/types/clSeqEnding.h"

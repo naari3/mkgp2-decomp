@@ -14,8 +14,10 @@
 #include "game/speed_curves.h"
 #include "game/RaceSound.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
+#include "game/SoundOnceInline.h"
+#include "game/KartPosition.h"
 
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
@@ -96,9 +98,7 @@ void clPacnflower::Update() {
     if (count == 0) {
         return;
     }
-    if (!SoundMgr_IsActive(SE_PACNFLOWER_LOOP)) {
-        SoundMgr_PlaySE(SE_PACNFLOWER_LOOP);
-    }
+    SoundMgr_PlayIfStopped(SE_PACNFLOWER_LOOP);
     SoundMgr_SetPosNearest(SE_PACNFLOWER_LOOP, pos, count);
     unsigned int triggered = 0;
     for (int i = 0; i < count; i++) {
@@ -120,9 +120,7 @@ void clPacnflower::Update() {
             kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
-                p.x = kart->GetKartRootMtx()[0][3];
-                p.y = kart->GetKartRootMtx()[1][3];
-                p.z = kart->GetKartRootMtx()[2][3];
+                KartDriver_ReadPosition(kart, &p);
                 PSVECSubtract(&p, &pos[i], &p);
                 if (PSVECSquareMag(&p) < 90000.0f) {
                     if (f->active == 0) {
@@ -159,6 +157,8 @@ extern "C" {
 struct clNormal3D;
 
 }
+/* Draws each flower in view (its sphere raised by yoff) on its own
+ * animation frame, at its place and turn. */
 void clPacnflower::Draw() {
     Vec p;
     if (count == 0) {

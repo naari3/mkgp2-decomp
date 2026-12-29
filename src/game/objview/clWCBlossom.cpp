@@ -14,10 +14,11 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/GXChannel.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
+#include "game/MtxTranslationInline.h"
 
 /* Petals in the particles array. */
 enum { BLOSSOM_PETALS = 70 };
@@ -193,6 +194,8 @@ extern "C" {
 struct clNormal3D;
 }
 
+/* Draws each live petal in view at 0.6 size, turned by its Z, X and Y
+ * angles, with its own alpha. */
 void clWCBlossom::Draw() {
     GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     Mtx rot;
@@ -207,9 +210,7 @@ void clWCBlossom::Draw() {
             PSMTXConcat(m, rot, m);
             PSMTXRotRad(rot, 'Y', e->rotation.y);
             PSMTXConcat(m, rot, m);
-            m[0][3] = e->position.x;
-            m[1][3] = e->position.y;
-            m[2][3] = e->position.z;
+            Mtx_SetTranslation(m, e->position);
             model->SetColorAlphaOnly(e->alpha);
             ch.PushTransform(m);
         }

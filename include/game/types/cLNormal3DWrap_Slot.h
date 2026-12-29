@@ -1,10 +1,9 @@
 #ifndef GAME_TYPES_CLNORMAL3DWRAP_SLOT_H
 #define GAME_TYPES_CLNORMAL3DWRAP_SLOT_H
 
-#include "game/types/MtxTypes.h"
 #include "game/types/clRefNode.h"
 #include "game/types/Vec.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 struct clNormal3D;
 struct HSD_JObj;

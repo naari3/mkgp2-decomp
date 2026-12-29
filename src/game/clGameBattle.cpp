@@ -70,9 +70,17 @@
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/RaceSelection.h"
-#include "game/clGameBattlePrivate.h"
+#include "game/types/clLineManager.h"
+#include "game/LapBanner.h"
+#include "game/PathCursor.h"
+#include "game/types/operator_new.h"
+#include "game/RaceShadow.h"
+
+extern "C" {
+class clScreenEffect;
+}
 #include "game/types/clScreenEffect.h"
 #include "game/ItemShowcase.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -153,51 +161,7 @@ clGameBattle::clGameBattle()
     g_btUnreadFlag = 0;
 }
 
-struct VSRaceRow { signed char laps; float remaining, bonus; };
-
-/* Laps, time limit and time bonus of a versus race: [cup][class][round]. */
-static VSRaceRow VS_MODE[8][3][2] = {
-    {
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-    },
-    {
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-    },
-    {
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-    },
-    {
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-    },
-};
+#include "game/RaceParamsVs.h"
 
 extern "C" {
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
@@ -229,10 +193,7 @@ void VSMode_Init(void* self_)
     self->environment = new CourseEnvironment;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    g_vsShadowLight = HSD_LObjLoadDesc(GetCourseLightDesc());
-    self->camera = new clShadow(1000.0f, 0.1f, 0x100, 0x100, g_vsShadowLight);
-    Frame_SetHook(0, self->camera);
-    g_raceCamera = self->camera;
+    Race_CreateShadow(g_vsShadowLight, self->camera, 0x100);
     ProcessSystemTick("OK shadow!");
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
@@ -339,12 +300,7 @@ void VSMode_Init(void* self_)
     HitMessageOverlay_Init();
     self->hud = new HudManager(g_vsPathManager);
     g_raceHud = self->hud;
-    self->hud->RegisterOverlay(HUD_TIMER);
-    self->hud->RegisterOverlay(HUD_LAP);
-    self->hud->RegisterOverlay(HUD_RECORD);
-    self->hud->RegisterOverlay(HUD_UNUSED_1);
-    self->hud->RegisterOverlay(HUD_UNUSED_2);
-    self->hud->RegisterOverlay(HUD_COURSE);
+    Race_RegisterHud(self->hud);
     self->hud->RegisterOverlay(HUD_RIVALS);
     self->hud->RegisterOverlay(HUD_FACE_RANK);
     self->hud->RegisterOverlay(HUD_UNUSED_7);
@@ -396,21 +352,15 @@ void VSMode_Init(void* self_)
     SetCourseScene3D(self->scene);
     g_raceEnded = 0;
     g_finalRacePosition = 0;
-    g_bestLapTime = 0.0f;
-    g_currentLapTime = 0.0f;
-    g_totalRaceTime = 0.0f;
-    g_currentLap = 1;
-    g_raceResultCode = -2;
-    g_finalLapBannerShown = 0;
-    g_lapChangePending = 0;
+    Race_ResetProgress();
     g_vsUnreadA = 0;
     g_vsUnreadB = 0;
     g_vsFirstFinishPending = 1;
     g_vsFirstFrameDone = 0;
     g_vsFramesSinceFinish = 0;
-    g_totalLaps = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].laps;
-    g_raceTimeRemaining = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].remaining;
-    g_lapBonusTimeDelta = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].bonus;
+    g_totalLaps = kRaceParamsVs[GetCupId() - 1][GetCcClass()][GetLongRound()].laps;
+    g_raceTimeRemaining = kRaceParamsVs[GetCupId() - 1][GetCcClass()][GetLongRound()].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsVs[GetCupId() - 1][GetCcClass()][GetLongRound()].lapBonus;
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
     AutoDrivePath_Load();
@@ -418,17 +368,7 @@ void VSMode_Init(void* self_)
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
     g_battleRouletteCounter = 0;
-    switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
-    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
-    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
-    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
-    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
-    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
-    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
-    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
-    default: break;
-    }
+    Race_LoadCourseEffects();
     ProcessSystemTick("OK etc course effect file load!");
     PreloadEffectResources(FXSET_KART);
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
@@ -519,10 +459,7 @@ clGameBattle::~clGameBattle() {
         if (camera) delete camera;
         delete environment;
         ProcessSystemTick("car shadow free!");
-        if (g_vsShadowLight) {
-            HsdRef_Unref(g_vsShadowLight);
-            g_vsShadowLight = 0;
-        }
+    Race_FreeShadowLight(g_vsShadowLight);
         Race_FreeObjects();
         lakitu = 0;
         flag = 0;
@@ -936,14 +873,8 @@ int clGameBattle::Update()
     }
     ClSound_UpdateListenerFromCourseCamera();
     g_vsPathManager->UpdateAll();
-    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
-        delete lakitu;
-        lakitu = 0;
-    }
-    flag->Tick();
-    reverseFlag->Tick();
-    lapBanner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateLakitu(lakitu);
+    Race_UpdateCourse(flag, reverseFlag, lapBanner, environment);
 
     /* rank among the humans, and the gap to the neighbours */
     for (int i = 0; i < CAR_SLOTS; i++) {
@@ -1020,10 +951,7 @@ int clGameBattle::Update()
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount(g_playerRenderObj->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
-    if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
-        g_finalLapBannerShown = 1;
-        hud->ShowFinalLap();
-    }
+    Race_CheckFinalLap(hud);
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
@@ -1052,20 +980,14 @@ int clGameBattle::Update()
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;
-            stats = teSingleton<clRankLog>::GetInstance();
-            if (stats != 0) {
-                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
-            }
+            Race_NoteResult();
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 lapBanner->TriggerBannerAnim();
             } else {
                 RaceSound_OnLap();
             }
-            stats = teSingleton<clRankLog>::GetInstance();
-            if (stats != 0) {
-                stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
-            }
+            Race_StartLapCounters();
             g_lapChangePending = 0;
         }
     } else if (g_vsFramesSinceFinish != 0) {
@@ -1075,9 +997,7 @@ int clGameBattle::Update()
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */
         for (int i = 0; i < CAR_SLOTS; i++) {
@@ -1120,8 +1040,7 @@ void clGameBattle::Draw()
 {
     if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             if (g_cupId == CUP_TEST) {
                 IsTimerModeEnabled();
             }
@@ -1129,11 +1048,7 @@ void clGameBattle::Draw()
             if (lakitu != 0) {
                 lakitu->RenderJObjIfWithinRange();
             }
-            flag->Render();
-            reverseFlag->Render();
-            lapBanner->RenderIfActive();
-            environment->RenderObjects_Timed();
-            environment->RenderSubsystemPass2_Timed();
+            Race_DrawCourse(flag, reverseFlag, lapBanner, environment);
             ItemObjectManager_Render();
             ai->RenderAll(1);
             collision->Render();

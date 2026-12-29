@@ -59,7 +59,6 @@ extern "C++" {
 }
 
 /* 0x230-byte text manager. */
-#include "game/TexMgr.h"
 
 struct SpriteBox;
 

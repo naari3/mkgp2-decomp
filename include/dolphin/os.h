@@ -8,8 +8,7 @@
 extern "C" {
 #endif
 
-typedef s64 OSTime;
-typedef u32 OSTick;
+#include <dolphin/os/OSTime.h>
 
 #include <dolphin/os/OSAlloc.h>
 #include <dolphin/os/OSCache.h>
@@ -22,7 +21,6 @@ typedef u32 OSTick;
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSResetSW.h>
 #include <dolphin/os/OSError.h>
-#include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSSerial.h>
 #include <dolphin/os/OSRtc.h>
 #include <dolphin/os/OSMessage.h>
@@ -58,8 +56,6 @@ volatile int __OSTVMode AT_ADDRESS(OS_BASE_CACHED | 0x00CC);
 OSThreadQueue __OSActiveThreadQueue AT_ADDRESS(OS_BASE_CACHED | 0x00DC);
 OSThread* __OSCurrentThread AT_ADDRESS(OS_BASE_CACHED | 0x00E4);
 u32 __OSSimulatedMemSize AT_ADDRESS(OS_BASE_CACHED | 0x00F0);
-u32 __OSBusClock AT_ADDRESS(OS_BASE_CACHED | 0x00F8);
-u32 __OSCoreClock AT_ADDRESS(OS_BASE_CACHED | 0x00FC);
 volatile u16 __OSDeviceCode AT_ADDRESS(OS_BASE_CACHED | 0x30E6);
 u16 __OSWirelessPadFixMode AT_ADDRESS(OS_BASE_CACHED | 0x30E0);
 
@@ -67,22 +63,8 @@ u16 __OSWirelessPadFixMode AT_ADDRESS(OS_BASE_CACHED | 0x30E0);
 OSThread* __gUnkThread1 AT_ADDRESS(OS_BASE_CACHED | 0x00D8);
 int __gUnknown800030C0[2] AT_ADDRESS(OS_BASE_CACHED | 0x30C0);
 u8 __gUnknown800030E3 AT_ADDRESS(OS_BASE_CACHED | 0x30E3);
-#else
-#define __OSBusClock  (*(u32 *)(OS_BASE_CACHED | 0x00F8))
-#define __OSCoreClock (*(u32 *)(OS_BASE_CACHED | 0x00FC))
 #endif
 
-#define OS_BUS_CLOCK   __OSBusClock
-#define OS_CORE_CLOCK  __OSCoreClock
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK/4)
-
-#define OSTicksToSeconds(ticks)      ((ticks)   / (OS_TIMER_CLOCK))
-#define OSTicksToMilliseconds(ticks) ((ticks)   / (OS_TIMER_CLOCK/1000))
-#define OSTicksToMicroseconds(ticks) ((ticks) * 8 / (OS_TIMER_CLOCK/125000))
-#define OSSecondsToTicks(sec)        ((sec) * (OS_TIMER_CLOCK))
-#define OSMillisecondsToTicks(msec)  ((msec) * (OS_TIMER_CLOCK / 1000))
-#define OSNanosecondsToTicks(nsec)   (((nsec) * (OS_TIMER_CLOCK / 125000)) / 8000)
-#define OSMicrosecondsToTicks(usec)  (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
 
 u32 OSGetConsoleType(void);
 void OSInit(void);
@@ -103,22 +85,6 @@ u32 __OSGetDIConfig(void);
 
 void OSDefaultExceptionHandler(__OSException exception, OSContext* context);
 
-/* Same guard as game/types/OSCalendarTime.h, so either may come first. */
-#ifndef GAME_TYPES_OSCALENDARTIME_H
-#define GAME_TYPES_OSCALENDARTIME_H
-typedef struct OSCalendarTime {
-    /* 0x00 */ int sec;
-    /* 0x04 */ int min;
-    /* 0x08 */ int hour;
-    /* 0x0C */ int mday;
-    /* 0x10 */ int mon;
-    /* 0x14 */ int year;
-    /* 0x18 */ int wday;
-    /* 0x1C */ int yday;
-    /* 0x20 */ int msec;
-    /* 0x24 */ int usec;
-} OSCalendarTime;
-#endif
 
 #include <dolphin/dvd.h>
 typedef struct OSBootInfo_s {
@@ -151,10 +117,6 @@ OSTime OSCheckStopwatch(OSStopwatch* sw);
 void OSResetStopwatch(OSStopwatch* sw);
 void OSDumpStopwatch(OSStopwatch* sw);
 
-OSTick OSGetTick(void);
-OSTime OSGetTime(void);
-void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime* td);
-OSTime OSCalendarTimeToTicks(OSCalendarTime* td);
 BOOL OSEnableInterrupts(void);
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);

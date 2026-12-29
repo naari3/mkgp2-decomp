@@ -37,8 +37,7 @@ extern void Effect_ExplosionDrops_Update(DrawEffect *self);
 
 extern void Effect_TipFire_Update(DrawEffect *self);
 
-/* per child: three times, three scales, three alphas */
-float g_kartJointStageParams[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
+#include "game/BazookaBlastCurves.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -48,22 +47,22 @@ static float stageValue(float start, float end, float fraction) {
     return start + fraction * (end - start);
 }
 
-static void interpolate(DrawEffect **child, float *row, float age) {
-    if (row[0] <= age && age < row[1]) {
-        float t = stageFraction(row[0], row[1], age);
-        (*child)->scale = stageValue(row[3], row[4], t);
-        (*child)->slot.alpha = stageValue(row[6], row[7], t);
+static void interpolate(DrawEffect **child, BazookaBlastCurve *curve, int stage, float age) {
+    if (curve->keys[stage] <= age && age < curve->keys[stage + 1]) {
+        float t = stageFraction(curve->keys[stage], curve->keys[stage + 1], age);
+        (*child)->scale = stageValue(curve->scale[stage], curve->scale[stage + 1], t);
+        (*child)->slot.alpha = stageValue(curve->alpha[stage], curve->alpha[stage + 1], t);
     }
 }
 
 /* Moves child i to the effect and sets its scale and alpha from the two
  * stages of its timing row, or hides it outside them. */
-static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, int i) {
+static void updateChild(BazookaBlastCurve *curve, DrawEffectWork *group, DrawEffect *effect, int i) {
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
-        if (row[0] <= group->clock.time && group->clock.time < row[2]) {
+        if (curve->keys[0] <= group->clock.time && group->clock.time < curve->keys[2]) {
             for (int stage = 0; stage < 2; ++stage) {
-                interpolate(&group->children[i], row + stage, group->clock.time);
+                interpolate(&group->children[i], curve, stage, group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;
@@ -379,10 +378,7 @@ void Effect_DengekiStickGlow_Init(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        links->children[0]->Free();
-        links->children[1]->Free();
-        links->children[0] = 0;
-        links->children[1] = 0;
+        DrawEffect_FreeTwoChildren(links);
         self->Free();
     }
 }
@@ -854,19 +850,14 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
     }
     group->clock.time += 0.5f;
     if (7.0f < group->clock.time) {
-        group->children[0]->Free();
-        group->children[1]->Free();
-        group->children[2]->Free();
-        group->children[0] = 0;
-        group->children[1] = 0;
-        group->children[2] = 0;
+        DrawEffect_FreeThreeChildren(group);
         self->Free();
         return;
     }
     Mtx_TransposeToMtx44(matrix, group->driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->pos, matrix, group->offset);
     for (int i = 0; i < 3; ++i) {
-        updateChild(g_kartJointStageParams[i], group, self, i);
+        updateChild(&kBazookaBlastCurves[i], group, self, i);
     }
 }
 
@@ -1143,14 +1134,8 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        group->children[0]->Free();
-        group->children[1]->Free();
-        group->children[0] = 0;
-        group->children[1] = 0;
-        if (group->flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_TIP_SPARK, group->flags[0]);
-            group->flags[0] = -1;
-        }
+        DrawEffect_FreeTwoChildren(group);
+        SoundMgr_EndSE(SE_TIP_SPARK, group->flags[0]);
         self->Free();
     }
 }
@@ -1191,14 +1176,7 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
                 group->children[i]->slot.visible = 1;
             }
         }
-        if (group->flags[0] < 0) {
-            group->flags[0] = SoundMgr_FindFreeSEChannel(SE_TIP_SPARK);
-            if (group->flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(SE_TIP_SPARK, pos, group->flags[0]);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_TIP_SPARK, pos, group->flags[0]);
-        }
+        SoundMgr_LoopSE(SE_TIP_SPARK, pos, group->flags[0]);
     }
 }
 

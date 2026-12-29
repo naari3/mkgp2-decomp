@@ -11,6 +11,7 @@
 #include "game/types/clDKRain.h"
 #include "game/speed_curves.h"
 #include "game/types/operator_new.h"
+#include "game/SoundOnceInline.h"
 
 /* This TU owns its rodata pool (0x8036CF68..0x8036D540): the ctor reaches it
  * through the section anchor, which puts the pool lis ahead of the vtable
@@ -63,6 +64,9 @@ clDKRain::~clDKRain() {
     DebugPrintf(" DeleteMapEffect : clDKRain\n");
 }
 
+/* Tests a point 30 ahead of the camera against the jungle zone: inside,
+ * the rain sound at 70 and the jungle drip shown; outside, the sound at 100
+ * and the screen rain. The drip texture scrolls down. */
 void clDKRain::Update() {
     Vec p;
 
@@ -75,15 +79,11 @@ void clDKRain::Update() {
         p.z += 30.0f * view[10];
         inZone = zone->Contains(&p);
         if (inZone) {
-            if (!SoundMgr_IsActive(SE_DK_RAIN)) {
-                SoundMgr_PlaySE(SE_DK_RAIN);
-            }
-            SoundMgr_SetVolume(SE_DK_RAIN, 0x46);
+            SoundMgr_PlayIfStopped(SE_DK_RAIN);
+            SoundMgr_SetVolume(SE_DK_RAIN, 70);
         } else {
-            if (!SoundMgr_IsActive(SE_DK_RAIN)) {
-                SoundMgr_PlaySE(SE_DK_RAIN);
-            }
-            SoundMgr_SetVolume(SE_DK_RAIN, 0x64);
+            SoundMgr_PlayIfStopped(SE_DK_RAIN);
+            SoundMgr_SetVolume(SE_DK_RAIN, 100);
             screen->Update(cam->GetFrustum(), (float(*)[4])view);
         }
     }

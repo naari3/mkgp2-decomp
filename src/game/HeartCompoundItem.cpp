@@ -14,7 +14,7 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSmokeFx.h"

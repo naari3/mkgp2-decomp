@@ -18,6 +18,7 @@
 #include "game/types/str_fns.h"
 #include "game/KartItem.h"
 #include "game/DrawEffectPool.h"
+#include "game/DemoSceneInline.h"
 extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
@@ -37,9 +38,7 @@ clCGameDemoDK::clCGameDemoDK() {
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeDemoDKFile);
-    ProcessSystemTick(0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_challengeDemoDKPlayerJoint);
     driver->EquipItem(ITEM_10T_HAMMER);
@@ -72,19 +71,13 @@ int clCGameDemoDK::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     shells->SetAnimFrame(time);
     shells->Exec();
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
-    PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    HSD_JObj *j = joint;
-    HSD_JObjSetupMatrix(j);
-    PSMTXConcat(j->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;
@@ -99,8 +92,7 @@ int clCGameDemoDK::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * asinf(c.x + c.y + c.z);
     }
-    driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
-    visual->Tick(GetDisplayBufferIndex());
+    DemoScene_DriveKart(driver, visual, angle, dist);
     Vec t;
     Vec eye;
     Vec target;

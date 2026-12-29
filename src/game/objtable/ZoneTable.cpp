@@ -92,6 +92,7 @@ static const ZoneSrc sRBZones2[1] = {
     {{{3839.0f, 0.0f, 443.0f}, {4086.0f, 0.0f, 634.0f}, {4086.0f, 0.0f, 1148.0f}, {3839.0f, 0.0f, 1345.0f}}, 4, 0.0f, 0.0f},
 };
 
+/* Frees every zone and the list. */
 inline ZoneTable::~ZoneTable() {
     if (count > 0) {
         for (int i = 0; i < count; i++) {
@@ -163,6 +164,7 @@ ZoneTable::ZoneTable() {
     }
 }
 
+/* The first zone that contains pos, or -1. */
 int ZoneTable::FindContaining(Vec *pos) {
     if (count == 0) {
         return -1;

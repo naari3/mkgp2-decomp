@@ -10,7 +10,7 @@
 #include "game/SpriteHandle.h"
 #include "game/types/BackupData.h"
 extern "C" {
-#include "game/SpriteAnimTraversal_private.h"
+#include "game/SpriteAnimTraversal.h"
 /* the int views of SpriteHandle.h that this file's calls show */
 
 /* Sprite animation file names (.rodata 0x8037DDE0..0x803810A4) and the
@@ -380,6 +380,8 @@ static void SpriteAnim_Scale(float *matrix, float sx, float sy) {
     SpriteAnim_Concat(matrix, matrix, scale);
 }
 
+/* Draws the animation's frames with the sprite moved to (x, y), turned by
+ * rot and scaled; nothing without data. */
 int Sprite::Draw() {
     float matrix[6];
     float transform[6];
@@ -482,6 +484,8 @@ static void SpriteAnim_InitLayers(int *ids, int *sorted) {
     for (int i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
 }
 
+/* Queues the frame's sprite resources with the composed UV transform,
+ * colour and colour offset. */
 static void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
     float *composed, short rr, short gg, short bb, short aa,
     float cr, float cg, float cb, float newAlpha) {

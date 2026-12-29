@@ -54,6 +54,8 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     return r;
 }
 
+/* Decimal digit pos of value (0 the ones, up to 3), 0 for any other pos;
+ * written with shifts and subtraction instead of multiply and divide. */
 extern "C" int Fraction_GetDigit(int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
@@ -145,6 +147,8 @@ bool clFloatCntScheduler::Done() {
     return false;
 }
 
+/* Steps the tween; when it ends, loads the next step, or the first again
+ * when looping. */
 void clFloatCntScheduler::Update() {
     tween->Step();
     if (tween->Done()) {

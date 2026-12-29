@@ -25,4 +25,13 @@ static inline void RaceGame_ReleaseManagers(void)
     teSingleton<clScreenEffect>::DeleteInstance();
 }
 
+/* The end of a challenge scene's teardown. */
+static inline void ChallengeGame_ReleaseAll(void)
+{
+    RaceGame_ReleaseManagers();
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
+    teSingleton<clDrawManager>::DeleteInstance();
+}
+
 #endif /* GAME_RACEGAMETEARDOWN_H */

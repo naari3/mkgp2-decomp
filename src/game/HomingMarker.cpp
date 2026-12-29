@@ -22,6 +22,7 @@
 #include "game/types/HomingMarker.h"
 #include "game/KartItem.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SoundOnceInline.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -89,6 +90,7 @@ int g_homingSharedEffectRefs;
 }
 
 /* Generated behind the functions that call it, being templates. */
+/* Brings v into lo..hi by adding or taking away the range's width. */
 template <class T>
 T WrapRange(T v, T lo, T hi) {
     T range = hi - lo;
@@ -127,6 +129,8 @@ inline void HomingReticle::SetPos(float x, float y, float z) {
     pos.z = z;
 }
 
+/* Off, with no rings on; the first reticle makes the shared effect, which
+ * the reticles count. */
 inline HomingReticle::HomingReticle() {
     if (g_homingSharedEffect == 0) {
         g_homingSharedEffect = new SharedEffect();
@@ -301,9 +305,7 @@ void HomingMarker::Update() {
     reticle->Update();
     if (driver->localPlayer) {
         if (state == HomingReticle::PHASE_LOCKED) {
-            if (!SoundMgr_IsActive(SE_HOMING_LOCKED)) {
-                SoundMgr_PlaySE(SE_HOMING_LOCKED);
-            }
+            SoundMgr_PlayIfStopped(SE_HOMING_LOCKED);
         } else {
             SoundMgr_Stop(SE_HOMING_LOCKED);
         }
@@ -382,6 +384,7 @@ inline void HomingReticleLayer::ApproachSize(float size, float t) {
     sy = Approach(sy, size, t);
 }
 
+/* Turns the layer on at scale, rotation and colour. */
 inline void HomingReticleLayer::SetScalar(const float &scale, float rotation, float red, float green, float blue,
                               float alpha) {
     on = 1;
@@ -417,6 +420,7 @@ inline void HomingReticleLayer::Fade(float scale, float rotation, const float *r
     color[3] += -color[3] * t;
 }
 
+/* Turns the layer on with the colour t of the way from a to b. */
 inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
                                     float alpha) {
     float blue = Interpolate(a[2], b[2], t);
@@ -614,6 +618,8 @@ void EffectHandle::Update() {
     reticle->Update();
 }
 
+/* Draws one layer of a marker at (x, y) when it is on: its size, turn and
+ * colour (0..1, clamped to bytes) on the marker's sprite object. */
 inline void SharedEffect::DrawLayerAt(HomingReticleLayer *sub, int marker, G2DSprite *slot, float x, float y,
                                int drawMode, int blend) {
     if (sub->on) {

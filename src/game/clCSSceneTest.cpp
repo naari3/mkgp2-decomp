@@ -311,11 +311,11 @@ public:
             tier = Item_GetTier(item);
             overlay = Item_GetOverlayIcon(item);
             if (tier < 0) tierSprite = -1;
-            else tierSprite = tier + 0x503;
-            overlaySprite = overlay < 0 ? -1 : overlay + 0x4f3;
+            else tierSprite = tier + RES_CARD_ITEM_CLASS_0;
+            overlaySprite = overlay < 0 ? -1 : overlay + RES_CARD_ITEM_OVERLAY_0;
             params = ItemClass_GetColor(tier);
             Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, RES_CEREMONY_BAND, 0);
-            Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9);
+            Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, RES_CEREMONY_WREATH);
             int icon = Cup_GetModelResource(g_cupId, 0);
             Draw2D_SpriteRGBA(layer + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon);
             Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, tierSprite);
@@ -527,6 +527,8 @@ clCSSceneTest::~clCSSceneTest() {
     }
 }
 
+/* Runs the panel under test; the repeated TA result builds a new one each
+ * time the last finishes, the others end the scene with their panel. */
 void clCSSceneTest::Update() {
     if (done != 0) {
         return;
@@ -565,6 +567,7 @@ void clCSSceneTest::Update() {
     }
 }
 
+/* Draws the panel with the sprite layers and models its kind needs. */
 void clCSSceneTest::Draw() {
     if (done != 0) {
         return;

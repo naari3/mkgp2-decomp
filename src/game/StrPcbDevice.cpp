@@ -21,7 +21,7 @@ extern "C" StrPcb *g_strPcbInstance;
  * registers for destruction at exit. */
 #include "game/types/BackupData.h"
 #include "game/types/str_fns.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/acLib.h"
 extern "C" {
 extern Stopwatch g_strPcbLastOutputTick;

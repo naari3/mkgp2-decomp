@@ -4,6 +4,14 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+/* The labels clMnLabel_Select takes (kMnLabelResIds); the card menu's: */
+enum MnLabel {
+    MNLABEL_CHECK_CARD = 15,  /* "マリオカードのデータを確認します" (the card browser) */
+    MNLABEL_RENEW_CARD = 16,  /* "マリオカードを更新しますか？" */
+    MNLABEL_MAKE_CARD = 17,   /* "マリオカードを作りますか？" */
+    MNLABEL_HAVE_CARD = 18    /* "マリオカードを持っていますか？" */
+};
+
 extern "C" {
 
 void clMnLabelManager_Draw(void);

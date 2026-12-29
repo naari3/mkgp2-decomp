@@ -17,10 +17,13 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/GameIds.h"
 #include "game/clGame.h"
+#include "game/MenuFade.h"
 extern "C" {
 struct clSceneInterface;
 clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 }
+/* Starts on the continue route, fading in from black when the backdrop is
+ * not up, and saves the card. */
 inline clRsContinue::clRsContinue()
     : child(0), route(ROUTE_CONTINUE), list(new clMnTaskManager), fader(new clIntCounter) {
     PreloadResource(RES_BLANK);
@@ -89,14 +92,7 @@ void clRsContinue::Update() {
             Finish(route);
         }
     }
-    ResCtrl ctrl;
-    unsigned char color = fader->Value();
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f);
-    ctrl.SetColor(color);
-    ctrl.DrawOnce(7);
-    fader->Step();
+    DrawFade(fader);
 }
 
 void clRsContinue::Draw() {
@@ -177,6 +173,7 @@ extern "C" clSceneInterface *clRsContinueTA_Create() { return new clRsContinueTA
 
 void clRsContinueTA::Destroy() { delete this; }
 
+/* The child scene of a route: the continue, or the card. */
 void clRsContinueTA::Start(int route) {
     if (!child) {
         switch (route) {
@@ -194,6 +191,8 @@ void clRsContinueTA::Start(int route) {
     }
 }
 
+/* After the continue, the card (when the reader is on and the player did
+ * not continue) or the fade-out; after the card, the fade-out. */
 void clRsContinueTA::Finish(int route) {
     if (child) {
         switch (route) {
@@ -228,6 +227,8 @@ extern "C" clSceneInterface *clRsContinueBT_Create() { return new clRsContinueBT
 
 void clRsContinueBT::Destroy() { delete this; }
 
+/* The child scene of a route: the next race, the continue, the change to
+ * a single game, or the card (leaving the link first). */
 void clRsContinueBT::Start(int route) {
     if (!child) {
         switch (route) {

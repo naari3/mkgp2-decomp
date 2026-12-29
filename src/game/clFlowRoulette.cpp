@@ -26,7 +26,7 @@
 
 #include "game/types/operator_new.h"
 
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
@@ -144,13 +144,11 @@ clFlowRoulette::clFlowRoulette() :
         textures[i][2]->advance = -1.0f;
         textures[i][3]->advance = -1.0f;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
     ItemDisplay_GetOrCreate();
-    ItemDisplay_GetOrCreate()->Start(0x1AE7);
+    ItemDisplay_GetOrCreate()->Start(RES_TITLE_ROULETTE);
     PreloadResource(RES_ITEMINFO_HOW_TO_GET);
     ticks = 0;
     stage = STAGE_SPIN;
@@ -319,6 +317,10 @@ void RandomState::Step() {
     }
 }
 
+/* The intro: for 8 frames the three reels fade in (with the spin sound each
+ * frame), then the frame sprite fades in by frame 15, and at 16 the lever
+ * loops, the result slot appears and the 5 second timer starts. Every frame
+ * the reels step and show their item's tile, overlay and tier panel. */
 int clFlowRoulette::Update() {
     RumbleUpdate();
     ++ticks;
@@ -328,6 +330,9 @@ int clFlowRoulette::Update() {
             SpriteHandle_SetCornerAlpha(sprite[0], 255.0f * (((float)intro - 9.0f) / 6.0f));
         } else {
             UI_PlayRouletteSpinSE();
+            /* original slip, probably: intro / 8 is integer division (asm:
+             * srawi 3), so the reels sit at 160 and jump to 205 on frame 8
+             * instead of sliding down with the fade */
             float y = 160.0f + 45.0f * (float)(intro / 8);
             groups[0]->sprite->y = y;
             groups[1]->sprite->y = y;

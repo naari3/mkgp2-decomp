@@ -10,7 +10,7 @@ struct TextManager;
 #include "game/resultscene_gettitle_panel.h"
 #include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[4] = {
     {137, 135, 134, 136, 106, 436, 105},
@@ -187,14 +187,19 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     SpriteHandle_Destroy(sprite);
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
-    ReleaseResource(0x971);
-    ReleaseResource(0x972);
+    ReleaseResource(RES_RESULT_PLATE);
+    ReleaseResource(RES_RESULT_PLATE_THIN);
     ReleaseResource(RES_TITLE_NEW_TITLE_WON);
     ReleaseResource(RES_TITLE_REPLACE_TITLE);
     ReleaseResource(RES_TITLE_PLATE);
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
 }
 
+/* The new title screen: fades the panel in over 15 frames and shows "new
+ * title won" for up to 300 frames or until pressed. Without an earlier
+ * title it fades out and saves; with one it moves the panel up, asks
+ * "replace the title?" with a 10 second countdown (time out keeps the
+ * old one), saves the answer and fades out. */
 void clCSPartsGetTitle::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = RSInput_Pressed(in);
@@ -236,10 +241,7 @@ void clCSPartsGetTitle::Update() {
                 anims[2]->Reload(0xc7);
                 anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
                 prompt = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
-                prompt->SetFrontPos(346.0f, 454.0f);
-                prompt->SetFrontHandlePos(400.0f, 450.0f);
-                prompt->SetBackPos(193.0f, 450.0f);
-                prompt->SetBackHandlePos(244.0f, 450.0f);
+                Prompt_PlaceAtBottom(prompt);
             } else {
                 state = STATE_FADE_OUT;
             }
@@ -351,6 +353,8 @@ int g_titleResultGroup0Id[1] = { 155 };
 int g_titleResultGroup1Id[1] = { 153 };
 int g_titleResultGroup2Id[1] = { 200 };
 
+/* Draws the panels, the prompt, the title text at the panel's text place,
+ * the choice and the fade to black. */
 void clCSPartsGetTitle::Draw() {
     if (state == STATE_DONE) {
         return;

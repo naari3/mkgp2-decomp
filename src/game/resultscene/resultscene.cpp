@@ -16,6 +16,7 @@
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 #include "game/clGame.h"
+#include "game/clsound/ClSound.h"
 #include <vector>
 
 extern "C" {
@@ -160,6 +161,8 @@ inline void clMessageTask::SetAlpha(float t) {
     message.SetColor(c);
 }
 
+/* The ending message: fades in over 30 frames, holds up to 600 frames or
+ * until the item button or the pedal, fades out over 30. */
 void clMessageTask::Update() {
     if (done == 1) {
         return;
@@ -204,6 +207,8 @@ clMessageTask::~clMessageTask() {
     }
 }
 
+/* Draws the podium, confetti, dim and fade, and from the accolade on its
+ * animation, once per Update. */
 void clAccoladeTask::Draw() {
     if (drawPending) {
         platform->Render();
@@ -221,6 +226,9 @@ void clAccoladeTask::Draw() {
     }
 }
 
+/* Plays the fanfare, fades in (30 frames), holds up to 90 (or decide),
+ * dims (30), plays the accolade animation, shows it up to 60 more (or
+ * decide) and fades out over 80. */
 void clAccoladeTask::Update() {
     if (stage == STAGE_DONE) {
         return;
@@ -301,6 +309,7 @@ clAccoladeTask::~clAccoladeTask() {
     SpriteHandle_ResetAll();
 }
 
+/* The slides, the stars, the karts and the fade, once per Update. */
 void clStaffrollTask::Draw() {
     if (drawPending) {
         Fade_Draw(slides);
@@ -315,6 +324,9 @@ void clStaffrollTask::Draw() {
 }
 
 extern "C" {
+/* Throws a shooting star every 60..159 frames until stopped; each falls
+ * with gravity, leaving a sparkle every fourth frame, until it is below
+ * the screen. */
 void ResultFlakes::Update() {
     if (!stopped) {
         if (++timer >= interval) {
@@ -348,6 +360,9 @@ void ResultFlakes::Update() {
     }
 }
 
+/* Draws a staff roll line in the ending font, 15 apart, fading out below
+ * 300; letters (either case), digits 2, . < > ( ) + - & and ? for the
+ * copyright sign. */
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
@@ -391,6 +406,11 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 }
 }
 
+/* The staff roll: the slides change every 211 (192 on the second half)
+ * frames after 150, the karts drive in at 60 and 2575, the stars stop at
+ * 2842, the credits scroll up, and from 3042 the closing notices rise into
+ * place. The item button or the pedal fades the music and the screen out
+ * early. */
 void clStaffrollTask::Update() {
     float a;
     timer += 1.0f;
@@ -500,9 +520,7 @@ clCSSceneEnding::~clCSSceneEnding() {
     if (task) {
         delete task;
     }
-    if (clStream_IsPlaying(BGM_SYS_END)) {
-        clStream_stop(BGM_SYS_END);
-    }
+    clStream_StopIfPlaying(BGM_SYS_END);
 }
 
 clStaffrollTask::clStaffrollTask(int cup) {
@@ -527,14 +545,12 @@ clStaffrollTask::clStaffrollTask(int cup) {
     backdrop.colors[2] = 0;
     backdrop.colors[0] = 0xff;
     backdrop.colors[3] = 0xff;
-    fadeQuad.mode = RESCTRL_TEV_COLOR;
-    fadeQuad.SetSize(640.0f, 480.0f);
-    fadeQuad.Show(320.0f, 240.0f);
+    fadeQuad.FillScreen();
     fadeQuad.SetColor(0);
     for (int i = 0; i < 13; i++) {
         PreloadResource(g_resultFrameAnimBase[half] + i);
     }
-    for (int i = 0x1da1; i <= 0x1de9; i++) {
+    for (int i = RES_ENDING_FONT_A; i <= RES_ENDING_FONT_A + 72; i++) {
         PreloadResource(i);
     }
     if (region == REGION_ENG) {
@@ -547,14 +563,15 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(RES_ED_COPYRIGHT_E);
     }
     PreloadResource(RES_NAMCO_LOGO);
-    ClSound_PlayBgmStream(BGM_SYS_END);
-    clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
+    ClSound_PlayBgm(BGM_SYS_END);
 }
 
 extern "C" {
 unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
 #include "dolphin/gx/GXManage.h"
 }
+/* The ending message over its plate animation: the URA cups opening on even
+ * endings, the 4000-coin hint on odd ones, each with its sound. */
 inline clMessageTask::clMessageTask(int i) :
     idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
     message.Show(320.0f, 240.0f);
@@ -567,25 +584,23 @@ inline clMessageTask::clMessageTask(int i) :
     }
     message.SetColor(0xffffff00);
 }
+/* The accolade for ending i: the fanfare, confetti, the player's
+ * character on the podium and ending i's intro animation, starting black. */
 inline clAccoladeTask::clAccoladeTask(int i) {
     SpriteHandle_ResetAll();
     idx = i;
     stage = STAGE_FADE_IN;
     timer = 0.0f;
     drawPending = 0;
-    sound = 0x1f;
+    sound = SE_FANFARE;
     soundStarted = 0;
     confetti = new ConfettiField;
     platform = new clCSPartsPlatform(0);
     platform->Spawn(0, g_characterId);
     sprite = new Sprite(EndingIntroSpriteIds[i]);
-    dim.mode = RESCTRL_TEV_COLOR;
-    dim.SetSize(640.0f, 480.0f);
-    dim.Show(320.0f, 240.0f);
+    dim.FillScreen();
     dim.SetColor(0);
-    fade.mode = RESCTRL_TEV_COLOR;
-    fade.SetSize(640.0f, 480.0f);
-    fade.Show(320.0f, 240.0f);
+    fade.FillScreen();
     fade.SetColor(0xff);
 }
 /* Run the tasks of the ending one after another (see types/clCSSceneEnding.h). */

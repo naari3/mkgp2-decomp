@@ -16,7 +16,9 @@
  * zero-fills these; only clFloatCounter's base list at 0x804EE898, a local,
  * is left between them. */
 #include "game/clNameDisp.h"
-#include "game/RaceDigitGapPrivate.h"
+#include "game/Sci2CardRW.h"
+#include "game/types/clRecDisp.h"
+#include "game/RaceClock.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clNameDisp.h"
@@ -26,6 +28,7 @@
 #include "game/clGame.h"
 #include "game/CounterPop.h"
 #include "game/TextRenderer_Draw.h"
+#include "game/SpriteShowInline.h"
 
 /* Draw shows kanaLabels when isEnglishVersion() returns 0, as it always does
  * on this board (BootDispatcher.cpp). */
@@ -78,8 +81,7 @@ clNoDisp::clNoDisp(int layer_)
     ResCtrl ctrl;
     ctrl.resId = resource;
     sprite = ctrl.CreateHandle(layer);
-    SpriteHandle_SetActiveFlag(sprite, 0);
-    SpriteHandle_RecomputeCull(sprite);
+    SpriteHandle_Hide(sprite);
     if (g_gameMode != GAMEMODE_VS) {
         state = STATE_HIDDEN;
     }
@@ -92,6 +94,8 @@ clNoDisp::~clNoDisp() {
 
 extern "C" clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
+/* Slides the cabinet-number panel in when the countdown reaches 3, pops it
+ * to 1.2x at 2, then slides it out once hideTimer runs out. */
 void clNoDisp::Update() {
     switch (state) {
     case STATE_WAIT:
@@ -124,8 +128,7 @@ void clNoDisp::Update() {
         slide->Step();
         if (slide->Done()) {
             state = STATE_HIDDEN;
-            SpriteHandle_SetActiveFlag(sprite, 0);
-            SpriteHandle_RecomputeCull(sprite);
+            SpriteHandle_Hide(sprite);
             return;
         }
         break;
@@ -142,8 +145,7 @@ void clNoDisp::Update() {
     float offset = g_nameDispPlatePos[index].x - slide->Value();
     SpriteHandle_SetScale(sprite, scale->Value(), scale->Value());
     SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
-    SpriteHandle_SetActiveFlag(sprite, 1);
-    SpriteHandle_RecomputeCull(sprite);
+    SpriteHandle_Show(sprite);
     scale->Step();
     ScaleCounter_ContinuePop(scale);
 }

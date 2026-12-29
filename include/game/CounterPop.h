@@ -21,4 +21,18 @@ static inline void ScaleCounter_ContinuePop(std::auto_ptr<clFloatCounter> &scale
     }
 }
 
+/* Counts down the frames until a HUD part slides out; at the end it starts
+ * the slide to offset. */
+static inline void HudPart_CountHideDelay(int &delay, int &state, int slideOut,
+                                          std::auto_ptr<clFloatCounter> &slide, float offset) {
+    if (delay > 0) {
+        delay--;
+        if (delay <= 0) {
+            delay = 0;
+            state = slideOut;
+            slide->Set(0.0f, offset, 7);
+        }
+    }
+}
+
 #endif

@@ -29,7 +29,7 @@ inline CardRenew::CardRenew(unsigned char rw)
         timeLeft = -1.0f;
         noticeOnly = 1;
     } else {
-        FlowGuide_Open(0x1AD6);
+        FlowGuide_Open(RES_TITLE_RENEW_CARD);
         FlowTimer_Set(20.0f);
     }
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);

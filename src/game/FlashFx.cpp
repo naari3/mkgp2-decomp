@@ -1,5 +1,6 @@
 /* FlashFx (g_flashFx): the animated backdrop of the result screens, a body
- * sprite chosen by game mode and a ring (0x4B once, then 0x4C looping).
+ * sprite chosen by game mode and a ring (FLASH_RING_OPEN once, then
+ * FLASH_RING_LOOP looping).
  * Show fades it in, FadeOut fades it out, Hide clears it at once. */
 #include "game/clGame.h"
 #include "game/types/FlashFx.h"
@@ -8,10 +9,13 @@
  * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
  */
 
+/* The ring's animations: the opening, played once, then the loop. */
+enum { FLASH_RING_OPEN = 0x4B, FLASH_RING_LOOP = 0x4C };
+
 /* The body sprite of each game mode: the unit's .rodata. */
 static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
 
-inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode])), ring(new Sprite(0x4B)) {
+inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode])), ring(new Sprite(FLASH_RING_OPEN)) {
     state = 0;
     alpha = 0.0f;
     speed = 0.0f;
@@ -39,9 +43,12 @@ extern "C" void FlashFx_Destroy(void) {
     }
 }
 
+/* Starts the ring's loop once its opening has played, moves the alpha by
+ * the fade speed (stopping at 0 and 1) and advances both sprites while
+ * visible. */
 void FlashFx::Update() {
     if (state == 0 && !ring->IsPlaying()) {
-        ring->SetupAnim(0x4C);
+        ring->SetupAnim(FLASH_RING_LOOP);
         ring->SetLoop(1);
         state = 1;
     }
@@ -75,7 +82,7 @@ void FlashFx::Show() {
     }
     speed = 0.025f;
     state = 0;
-    ring->SetupAnim(0x4B);
+    ring->SetupAnim(FLASH_RING_OPEN);
     ring->SetLoop(0);
     body->SetupAnim(sFlashBodyRes[g_gameMode]);
 }

@@ -3,11 +3,14 @@
 #include "game/GameIds.h"
 /* Deferred generation emits definitions in reverse target-address order.
  * The compiler emits the primary/secondary vtables and destructor thunk. */
-#include "game/HudFlowPrivate.h"
+#include "game/ResultBgm.h"
 #include "game/types/clResultType01.h"
 #include "game/clCSSceneAccoladeTA.h"
 #include "game/SceneRoleTransitions.h"
 #include "game/CoinMilage.h"
+#include "game/clsound/ClSound.h"
+/* Counts the earned coins, then starts with the accolade after a finished
+ * race, else the new title or the coin mileage. */
 clResultType01::clResultType01() {
     CalcEarnedCoins();
     if (g_raceEnded == 1) {
@@ -20,6 +23,7 @@ clResultType01::clResultType01() {
     Enter(state);
 }
 clResultType01::~clResultType01() {}
+/* Starts the child scene of a step, as clResultType00::Enter does. */
 void clResultType01::Enter(unsigned int state) {
     if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
@@ -44,9 +48,7 @@ void clResultType01::Enter(unsigned int state) {
             child = clRsContinueTA_Create();
             break;
         case RESULT_GAME_OVER:
-            if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                clStream_stop(BGM_SYS_SLT);
-            }
+            clStream_StopIfPlaying(BGM_SYS_SLT);
             RoundResult_Destroy();
             child = new clGameOver;
             break;
@@ -56,6 +58,9 @@ void clResultType01::Enter(unsigned int state) {
         }
     }
 }
+/* Picks the step after the one that ended (the accolade and the title lead
+ * to the coin mileage, then the continue, then game over unless continued)
+ * and destroys its scene. */
 void clResultType01::Leave(unsigned int state) {
     if (child) {
         switch (state) {

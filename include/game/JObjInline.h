@@ -4,7 +4,7 @@
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/HSD_JObj.h"
 #include "game/JObjNav.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 /*
  * The sysdolphin jobj.h inlines the game uses, under their HSD names. The

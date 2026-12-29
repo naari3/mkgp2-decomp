@@ -10,7 +10,12 @@
 #include "game/PathCursor.h"
 #include "game/KartItem.h"
 extern "C" {
-#include "game/PathManager_UpdateAllPrivate.h"
+#include "game/PCBCheck.h"
+#include "game/types/PathManager.h"
+#include "game/RaceClock.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/types/ISESlot.h"
 
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;

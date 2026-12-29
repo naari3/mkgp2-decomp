@@ -17,10 +17,9 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/types/PlayerData.h"
 #include "game/types/ResCtrl.h"
@@ -45,6 +44,7 @@
 
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
 #include "game/unused_zero.h"
+#include "game/MtxTranslationInline.h"
 static const int kCpuNameRes[30] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
@@ -170,6 +170,7 @@ void clFaceNRightEye::Draw() {}
 
 enum { FACE_TEARS, FACE_LEFT_EYE, FACE_RIGHT_EYE };
 
+/* Makes the task of one part of the crying face: the tears or an eye. */
 clFaceNamidaITask *CreateFaceNamida(int part, int id) {
     switch (part) {
     case FACE_TEARS:
@@ -182,32 +183,12 @@ clFaceNamidaITask *CreateFaceNamida(int part, int id) {
     return 0;
 }
 
-struct EmblemRes {
-    int score;
-    short id;
-    short id2;
-};
-
 struct RankKey {
     int type;
     int value;
 };
 
-/* The ten wig frames of the NamCam photo (clFlowNamcam's frames 1-10): the
- * coin mileage that opens each (as clFlowNamcam's table), the wig picture
- * used as the name plate, and the photo frame (tpl2_namCAMshot_frame*). */
-static EmblemRes sEmblems[10] = {
-    {0x46, RES_CP_WIG_PROFESSOR, RES_NAMCAM_FRAME_WIG_PROFESSOR},
-    {0x136, RES_CP_WIG_COWBOY, RES_NAMCAM_FRAME_WIG_COWBOY},
-    {0x226, RES_CP_WIG_COLOURFUL, RES_NAMCAM_FRAME_WIG_COLOURFUL},
-    {0x316, RES_CP_WIG_CLEOPATRA, RES_NAMCAM_FRAME_WIG_CLEOPATRA},
-    {0x406, RES_CP_WIG_PIRATE, RES_NAMCAM_FRAME_WIG_PIRATE},
-    {0x4F6, RES_CP_WIG_SAMURAI, RES_NAMCAM_FRAME_WIG_SAMURAI},
-    {0x5E6, RES_CP_WIG_BEAR, RES_NAMCAM_FRAME_WIG_BEAR},
-    {0x6D6, RES_CP_WIG_CAT, RES_NAMCAM_FRAME_WIG_CAT},
-    {0x7C6, RES_CP_WIG_HATTER, RES_NAMCAM_FRAME_WIG_HATTER},
-    {0x8B6, RES_CP_WIG_DINOSAUR, RES_NAMCAM_FRAME_WIG_DINOSAUR},
-};
+#include "game/NamcamWigs.h"
 
 static RankKey sRankKeys[26] = {
     {1, 0}, {4, sRankKeys[2].value},
@@ -268,7 +249,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotFrame) {
             frame = g_namCamFrameChoice;
         }
         if (frame > 0) {
-            res = sEmblems[frame - 1].id;
+            res = kNamcamWigs[frame - 1].nameplate;
         }
         return res;
     }
@@ -290,6 +271,7 @@ int FaceEffect_GetEmblemRes(int slot) {
     return kEmblemRes[slot];
 }
 
+/* Whether id is one of the wig emblems (RES_CP_WIG_COLOURFUL..HATTER). */
 unsigned char FaceEffect_IsEmblemId(int id) {
     unsigned char r;
     if (id >= RES_CP_WIG_COLOURFUL && id <= RES_CP_WIG_HATTER) {
@@ -305,9 +287,8 @@ int FaceEffect_EmblemIndex(int id) {
     if (FaceEffect_IsEmblemId(id) == 0) {
         return -1;
     }
-    EmblemRes *e = sEmblems;
-    for (int i = 0; i < 10; i++, e++) {
-        if (id == e->id) {
+    for (int i = 0; i < 10; i++) {
+        if (id == kNamcamWigs[i].nameplate) {
             return i;
         }
     }
@@ -318,7 +299,7 @@ short FaceEffect_GetEmblemId(int idx) {
     if (idx < 0 || (unsigned int)idx >= 10) {
         return -1;
     }
-    return sEmblems[idx].id;
+    return kNamcamWigs[idx].nameplate;
 }
 
 /* The photo, name and emblem pictures of a kart's face panel, when the name
@@ -654,9 +635,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             v.x = penX;
             v.y = penY;
             PSMTXMultVec(GetCourseScene3D()->GetInvViewMatrix(), &v, &v);
-            s[0][3] = v.x;
-            s[1][3] = v.y;
-            s[2][3] = v.z;
+            Mtx_SetTranslation(s, v);
             s[2][2] = 0.05f;
             s[1][1] = 0.05f;
             s[0][0] = 0.05f;
@@ -696,6 +675,7 @@ void clFaceEffect::FadeOut() { state = STATE_FADE_OUT; }
 
 void clFaceEffect::Hide() { state = STATE_RESET; }
 
+/* Whether no mark is coming or going (reset, idle or shown). */
 bool clFaceEffect::IsIdle() {
     int s = state;
     bool r = false;

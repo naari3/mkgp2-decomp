@@ -40,7 +40,7 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/TransitionEffect.h"
 #include "game/TireSprite.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/cLNormal3DWrap.h"
 #include "game/SoundMgr_SE.h"
@@ -194,11 +194,7 @@ extern const char *g_mutekiStarJointNames[3];
 
 /* .data: the curves and scales of the kart effects below, then the star
  * aura joint names. */
-BazookaBlastCurve g_bazookaBlastCurves[3] = {
-    { { 0.0f, 2.0f, 4.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 2.0f, 3.0f, 4.0f }, { 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 4.0f, 5.5f, 7.0f }, { 1.0f, 1.5f, 2.0f }, { 1.0f, 0.5f, 0.0f } }
-};
+#include "game/BazookaBlastCurves.h"
 FlameCurve g_subFlameCurves[2] = {
     { { 0.0f, 1.0f, 10.0f, 22.0f, 29.0f }, { 100.0f, 150.0f, 120.0f, 80.0f, 0.0f } },
     { { 0.0f, 5.0f, 10.0f, 40.0f, 54.0f }, { 60.0f, 80.0f, 100.0f, 50.0f, 30.0f } }
@@ -680,12 +676,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
 
     ext->clock.time += 0.5f;
     if (7.0f < ext->clock.time) {
-        ext->children[0]->Free();
-        ext->children[1]->Free();
-        ext->children[2]->Free();
-        ext->children[0] = 0;
-        ext->children[1] = 0;
-        ext->children[2] = 0;
+        DrawEffect_FreeThreeChildren(ext);
         self->Free();
         return;
     }
@@ -701,7 +692,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
         if (ext->children[i] != 0) {
 
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
-            BazookaBlastCurve *curve = &g_bazookaBlastCurves[i];
+            BazookaBlastCurve *curve = &kBazookaBlastCurves[i];
             if (curve->keys[0] <= ext->clock.time && ext->clock.time < curve->keys[2]) {
                 for (int j = 0; j < 2; j++) {
                     if (curve->keys[j] <= ext->clock.time && ext->clock.time < curve->keys[j + 1]) {
@@ -2650,10 +2641,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (self->finished) {
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_KART_SPIN, self->work.flags[0]);
         self->Free();
         return;
     }
@@ -2670,10 +2658,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
         if (self->work.timers[0] == 0) {
             if (DrawEffect_FadeStep(self, 0.1f)) {
                 self->slot.alpha = 0.0f;
-                if (self->work.flags[0] >= 0) {
-                    SoundMgr_StopSE_OrSpecial(SE_KART_SPIN, self->work.flags[0]);
-                    self->work.flags[0] = -1;
-                }
+                SoundMgr_EndSE(SE_KART_SPIN, self->work.flags[0]);
             }
         }
         self->rot.y = Angle_Wrap(self->rot.y + self->work.steer.spin);
@@ -2890,8 +2875,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
         }
     }
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+    DrawEffect_StandByKart(self, root);
     if (self->work.timers[0]) self->work.piece.grow += 0.05f;
     else self->work.piece.grow -= 0.02f;
     self->scale = self->work.piece.grow * self->work.piece.size;
@@ -3507,8 +3491,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx44_GetTranslation_RowMajor(&currentRoot, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &currentRoot, &self->work.offset);
+    DrawEffect_StandByKart(self, currentRoot);
     self->scale = 1.5f * (self->work.scaled.base * self->work.scaled.grow);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_PlaceSlot(self);
@@ -3761,10 +3744,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
     }
 
     if (self->finished) {
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_GURU_SWIRL, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_GURU_SWIRL, self->work.flags[0]);
         if (self->work.children[0] != 0) {
             self->work.children[0]->finished = 1;
         }
@@ -3796,18 +3776,8 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
         Vec3_Copy(&self->pos, &pos);
     }
     if (on) {
-        if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_GURU_SWIRL);
-            if (self->work.flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
-        }
-    } else if (self->work.flags[0] >= 0) {
-        SoundMgr_StopSE_OrSpecial(SE_GURU_SWIRL, self->work.flags[0]);
-        self->work.flags[0] = -1;
-    }
+        SoundMgr_LoopSE(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
+    } else SoundMgr_EndSE(SE_GURU_SWIRL, self->work.flags[0]);
 }
 
 Vec g_itemStatusScales[11] = {
@@ -4404,10 +4374,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
             self->work.children[0]->finished = 1;
         }
         self->work.children[0] = 0;
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_KYUUSYUU, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_KYUUSYUU, self->work.flags[0]);
         self->Free();
         return;
     }
@@ -4426,10 +4393,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
         if (DrawEffect_FadeStep(self, 0.05f)) {
             self->slot.alpha = 0.0f;
         }
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_KYUUSYUU, self->work.flags[0]);
-            self->work.flags[0] = -1;
-        }
+        SoundMgr_EndSE(SE_KYUUSYUU, self->work.flags[0]);
     }
 
     KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);

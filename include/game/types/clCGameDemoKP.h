@@ -9,7 +9,7 @@ struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
 struct DemoVfx;
-#include "game/types/MtxTypes.h"
+#include <dolphin/mtx.h>
 
 /* The KP challenge cup's opening demo (clCGameDemoKP.cpp). */
 struct clCGameDemoKP : clCGameDemo {

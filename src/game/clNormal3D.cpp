@@ -16,8 +16,7 @@
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 #include <dolphin/gx/GXManage.h>
-#include "game/types/MtxTypes.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -38,12 +37,6 @@ void EulerToQuat(Vec *, Quat *);
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"
 
-/* The quaternion calls are declared here: mtx_fns.h has none, and the SDK's
- * take its Quaternion, not game/types/Quat.h's Quat. */
-extern void PSQUATAdd(const Quat *p, const Quat *q, Quat *r);
-extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
-extern float PSQUATDotProduct(const Quat *p, const Quat *q);
-extern void C_QUATLerp(const Quat *p, const Quat *q, Quat *r, float t);
 
 typedef void (*AnimCallback)(void);
 #include "game/types/operator_new.h"

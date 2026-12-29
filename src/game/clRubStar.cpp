@@ -99,7 +99,7 @@ void clRubStar::OnItem(int id, KartDriver *k) {
                 id == ITEM_MEMAI_KIN) {
                 if (old != item) {
                     if (timer == 0) {
-                        timer = 0x9A;
+                        timer = 154;
                     }
                     hold = 1;
                     fader->Set(0.0f, 0.0f, 10);

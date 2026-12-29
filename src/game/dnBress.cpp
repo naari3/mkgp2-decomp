@@ -29,7 +29,6 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
@@ -42,13 +41,14 @@
 #include "game/types/clDNBress.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 #include "game/car.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 
+/* Whether (x, z) is inside the rectangle { minX, minZ, maxX, maxZ }. */
 static bool InRect(float x, float z, const float *r) {
     if (x < r[0]) {
         return 0;
@@ -502,6 +502,7 @@ void clDNBress::Tick() {
     }
 }
 
+/* The kart in first place, 0 if none. */
 static KartDriver *FindLeaderKart() {
     KartDriver *kart = 0;
     for (int i = 0; i < 8; i++) {
@@ -514,7 +515,7 @@ static KartDriver *FindLeaderKart() {
     return kart;
 }
 
-/* WAIT_KART until the leader (or the player) is within the trigger distance,
+/* STATE_WAIT_KART until the leader (or the player) is within the trigger distance,
  * then WINDUP (roar at its sound frame), BREATHE, RECOVER, REST, and again
  * from WINDUP. */
 void clDNBress::Update() {
@@ -595,6 +596,9 @@ void clDNBress::Update() {
     model->DriveAnimMatrix();
 }
 
+/* Draws the dinosaur, then its 20 breath puffs and, outside versus, its 4
+ * smoke puffs as copies of the effect model in their own colour and alpha.
+ * pos is read and never used. */
 void clDNBress::Draw() {
     Mtx m;
 
@@ -614,9 +618,7 @@ void clDNBress::Draw() {
     for (int i = 0; i < 20; i++) {
         if (breath[i].active) {
             PSMTXScale(m, breath[i].scale, breath[i].scale, breath[i].scale);
-            m[0][3] = breath[i].pos.x;
-            m[1][3] = breath[i].pos.y;
-            m[2][3] = breath[i].pos.z;
+            Mtx_SetTranslation(m, breath[i].pos);
             fx->SetColorRGBA(0, breath[i].c[0], breath[i].c[1], breath[i].c[2], breath[i].alpha);
             ch.PushTransform(m);
         }
@@ -627,9 +629,7 @@ void clDNBress::Draw() {
     for (int i = 0; i < 4; i++) {
         if (smoke[i].active == 1) {
             PSMTXScale(m, smoke[i].scale, smoke[i].scale, smoke[i].scale);
-            m[0][3] = smoke[i].pos.x;
-            m[1][3] = smoke[i].pos.y;
-            m[2][3] = smoke[i].pos.z;
+            Mtx_SetTranslation(m, smoke[i].pos);
             fx->SetColorRGBA(0, smoke[i].c[0], smoke[i].c[1], smoke[i].c[2], smoke[i].alpha);
             ch.PushTransform(m);
         }

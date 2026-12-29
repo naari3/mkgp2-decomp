@@ -12,7 +12,18 @@
 #include "game/TerrainFlags.h"
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
-#include "game/PhysicsCollisionPrivate.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
+#include "game/types/math_fns.h"
+#include "game/clObjCollChecker.h"
+#include "game/KartItem.h"
+#include "sysdolphin/baselib/mtx.h"
+/* Owned by clGameMain.h and types/AISystem.h, which need the MSL headers
+ * (<memory>); this unit builds without them. */
+extern "C" {
+extern struct clEnemyThink *g_enemyThinks[];
+extern struct clObjCollChecker *g_objCollChecker;
+struct clCarObject *GetPlayerCarBySlot(int slot);
+}
 #include "game/types/math_fns.h"
 
 #include "game/types/Vec.h"

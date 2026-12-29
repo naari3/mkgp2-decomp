@@ -54,6 +54,7 @@ struct clMrrItemEffect {
 extern "C" {
 #include <dolphin/gx/GXEnum.h>
 }
+/* Advances a counter one frame, stopping at its duration. */
 inline void MrrTweenTick(clCounterInterface *t) {
     t->frame++;
     short limit = t->duration;
@@ -67,6 +68,9 @@ static unsigned int MaskColor(int value) {
 }
 clMrrItemEffect::~clMrrItemEffect() {}
 
+/* The explosion burst behind a used item: grows and turns in over 10
+ * frames, then shrinks and fades over 10. It always returns 1, so the
+ * caller never frees it (original_bugs.md). */
 bool clMrrItemEffect::Draw(unsigned char draw) {
     bool result = 1;
     ResCtrl c;
@@ -123,6 +127,9 @@ clMrrItem::~clMrrItem() {
     burst = 0;
 }
 
+/* When the driver uses an item, notes how (thrown, dropped, or used on
+ * itself, the hammer counting as that) from the use counters, starts the
+ * pop and the burst. */
 void clMrrItem::Trigger() {
     if (state < STATE_GONE) {
         ItemUseStats *s = owner->itemStats;
@@ -159,6 +166,9 @@ void clMrrItem::Trigger() {
     }
 }
 
+/* Steps the counters and the icon's states: it pops in at 1.5 and settles,
+ * on use pops again and then flies up (thrown), stays and pulses (self) or
+ * drops down and fades (dropped). */
 void clMrrItem::Update() {
     zoom->Step();
     alpha->Step();
@@ -288,6 +298,8 @@ inline void clMrrItem::CheckUsed() {
     }
 }
 
+/* Checks for a use, draws the burst, the round frame and the item icon with
+ * its flash, then updates. */
 void clMrrItem::Draw(unsigned char visible) {
     Trigger();
     CheckUsed();
@@ -334,6 +346,8 @@ void clMrrItem::Draw(unsigned char visible) {
     Update();
 }
 
+/* Starts a new item icon when the rival gets an item, drops it once the item
+ * is gone, and draws it at x, y. */
 inline void clMrrFace::DrawPanelItem(float x, float y, float scale) {
     unsigned char visible = active;
     int item = render->itemStats->GetEquippedItemId();
@@ -385,6 +399,7 @@ clMrrFace::~clMrrFace() {
     }
 }
 
+/* Shows the caution mark while the face is at full size (scale 0.95..1). */
 void clMrrFace::DrawCaution(float x, float y, float scale) {
     unsigned char visible = active;
     if (scale <= 1.0f && scale >= 0.95f) {
@@ -404,6 +419,10 @@ void clMrrFace::DrawCaution(float x, float y, float scale) {
     }
 }
 
+/* A rival's face in the mirror: the arrow, the NamCam photo or emblem, the
+ * character, the caution mark (drawn twice, original_bugs.md), the face
+ * mark and the item icon, all scaled with the face; nothing while the rival
+ * is invisible. */
 void clMrrFace::DrawItemPanel() {
     unsigned char saved = active;
     unsigned char visible = saved;
@@ -487,6 +506,8 @@ clMrrDisp2::~clMrrDisp2() {
 
 extern "C" clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
 
+/* Loads the mirror's pictures and, outside time attack, the items of the
+ * computer karts' five item lists for this round. */
 extern "C" void clMrrDisp2_Load(void) {
     int round, cup, mode;
     int *items;
@@ -510,6 +531,7 @@ extern "C" void clMrrDisp2_Load(void) {
     }
 }
 
+/* Makes a face for every other kart on the path. */
 void clMrrDisp2::SetPath(PathManager *path) {
     if (path) {
         this->path = path;
@@ -545,6 +567,7 @@ static float Complement(float value) {
     return value;
 }
 
+/* bias + factor * (1 - offset / range). */
 static float ScaleFromOffset(float offset, float range, float factor, float bias) {
     range = offset / range;
     range = Complement(range);
@@ -553,6 +576,10 @@ static float ScaleFromOffset(float offset, float range, float factor, float bias
     return range;
 }
 
+/* Places each rival's face: x by how far it is to the side of the course
+ * from the player, size by how many waypoints it is behind (1..30 shown;
+ * a kart a lap down counts a lap further), and sorts the faces farthest
+ * first so the nearest draws on top. */
 void clMrrDisp2::UpdateFaces() {
     float slide = this->slide->Value();
     clCarObject *player = GetPlayerCarObject();
@@ -654,6 +681,7 @@ static void SubtractScaled(RivalVector *out, RivalVector *direction, float amoun
     scaled.Scale(amount);
     out->Sub(scaled);
 }
+/* The direction from b to a after turning by angle. */
 static float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
     float x = ax - bx;
     float z = az - bz;
@@ -661,6 +689,8 @@ static float RotatedAngle(float ax, float az, float bx, float bz, double angle) 
     float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
+/* The signed distance of position from the line through waypoints index
+ * and index + 1 (negative on the left). */
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     PathManager *path = GetPath();
     int next = (index + 1) % path->cursor.GetTotalCount();
@@ -687,7 +717,8 @@ float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     return distance;
 }
 
-static void LoadRivalResources() {
+/* Releases what clMrrDisp2_Load loaded, but the face picture. */
+static void ReleaseRivalResources() {
     ReleaseResource(RES_CP_MARK_DOWN);
     ReleaseResource(RES_CP_ROUND_FRAME);
     ReleaseResource(RES_NAM_EXPLOSION);
@@ -709,6 +740,8 @@ static void LoadRivalResources() {
     }
 }
 
+/* Slides in when the countdown starts, counts hideTimer down to slide out,
+ * releases the pictures at the end, and draws the faces. */
 void clMrrDisp2::Update() {
     switch (state) {
     case STATE_WAIT:
@@ -728,7 +761,7 @@ void clMrrDisp2::Update() {
         state = STATE_RELEASE;
         break;
     case STATE_RELEASE:
-        LoadRivalResources();
+        ReleaseRivalResources();
         return;
     default:
         return;
@@ -750,6 +783,9 @@ void clMrrDisp2::Update() {
     slide->Step();
 }
 
+/* Calls each marker's face effect in the sorted order, but
+ * clFaceEffect::Dummy is empty, so nothing is drawn here (Update sets the
+ * markers' sprites up). */
 void clMrrDisp2::Draw() {
     for (int i = 0; i < 8; ++i) {
         clMrrFace *face = markers[order[i]];

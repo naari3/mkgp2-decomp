@@ -20,9 +20,8 @@
 #include "game/types/clCamera.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
 
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
 #include "game/texPalette.h"
@@ -116,6 +115,7 @@ static unsigned char sLoaded;
 /* The rotation part of a face matrix from three angles. */
 #include "game/FaceRotMtx.h"
 
+/* Scale, then rotation, then position. */
 template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
@@ -126,6 +126,7 @@ template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r
     PSMTXConcat(tr, out, out);
 }
 
+/* As MakeMtx with pivot applied before the scale. */
 static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
@@ -935,6 +936,8 @@ extern "C" {
 #include "sysdolphin/baselib/cobj.h"
 }
 
+/* Transforms the two quads of the face by their two matrices: the plain
+ * quads without a photo, the paletted photo's or the standard photo's. */
 static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase,
                                   FaceMtx *world) {
     FaceMtx *matrix;
@@ -974,6 +977,7 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
         ++matrix;
     }
 }
+/* Transforms the two quads by their two matrices. */
 static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
     const FaceDrawVec *src = quads;
@@ -993,6 +997,9 @@ static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, Face
         ++matrix;
     }
 }
+/* UVs of the two quads from rect (left, top, right, bottom): the upper
+ * quad from the middle line up to the top, the lower from the bottom up to
+ * the middle. */
 static void FillFaceUV(float *uv, const float *rect) {
     float mid = 0.5f * (rect[3] - rect[1]) + rect[1];
     uv[0] = rect[0];
@@ -1013,6 +1020,8 @@ static void FillFaceUV(float *uv, const float *rect) {
     uv[15] = mid;
 }
 
+/* The same UVs as FillFaceUV (a second copy, written with locals); the
+ * name is ours. */
 static void FillFaceUVExpanded(float *uv, const float *rect) {
     float bottom, left, mid, right;
     float top = rect[1];
@@ -1045,6 +1054,7 @@ static void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offse
     offset->z += offset->z;
 }
 
+/* UVs of one quad covering the whole rect. */
 static void FillTopFaceUV(float *uv, const float *rect) {
     float top, left, right;
     left = rect[0];
@@ -1061,6 +1071,8 @@ static void FillTopFaceUV(float *uv, const float *rect) {
     uv[7] = top;
 }
 
+/* Sends one quad, shifted by offset's x and z, with one colour and its UVs.
+ * DrawFaceQuadPlain is the same without the shift. */
 static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float z, x;
@@ -1080,6 +1092,7 @@ static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigne
         FIFO.f32 = f;
     }
 }
+/* One quad in a single colour (offset is not used). */
 static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (int k = 0; k < 4; ++k) {
@@ -1118,6 +1131,8 @@ struct FaceMtxRef {
     float (*rows)[4];
     FaceMtxRef(float (*matrix)[4]) : rows(matrix) {}
 };
+/* Transforms the overlay quads by each effect matrix raised by the rise
+ * offset, then scaled and moved. */
 static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase,
                                      FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
     int j;
@@ -1253,7 +1268,7 @@ void clEFacePoly::DrawPoly() {
         int i, j, quad;
         TransformQuads(draw, sQuadNormal, world, i, j);
         if (!Resource_LoadTexUV(photoRes, rect)) {
-            DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 0x5e2);
+            DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 1506);
             HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
             return;
         }

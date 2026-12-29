@@ -40,7 +40,7 @@
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -69,7 +69,7 @@
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-#include "game/ServiceButtonPrivate.h"
+#include "game/ServiceButton.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
@@ -89,12 +89,13 @@
 #include "game/types/RaceSound.h"
 #include "game/types/teSingleton.h"
 #include "game/QuantizeInput.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeFrame.h"
+#include "game/SoundOnceInline.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -280,12 +281,6 @@ inline void BlackShell::Draw() {
     effect->Draw();
 }
 
-static inline void SetTranslation(float (*m)[4], const Vec &pos) {
-    m[0][3] = pos.x;
-    m[1][3] = pos.y;
-    m[2][3] = pos.z;
-}
-
 /* Draws each live flame twice, an outer and an inner billboard, scaled
  * and faded by g_koopaFlameOuter* / Inner*; the inner one fades out over its
  * last 10 frames. */
@@ -311,7 +306,7 @@ inline void KoopaFireball::Draw() {
         PSMTXConcat(m, proj, m);
         PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
         PSMTXConcat(m, rot, m);
-        SetTranslation(m, flames[i].pos);
+        Mtx_SetTranslation(m, flames[i].pos);
         model->SetColorAlphaOnly(alpha);
         channel.PushTransform(m);
         scale = flames[i].scale * g_koopaFlameInnerScale;
@@ -321,7 +316,7 @@ inline void KoopaFireball::Draw() {
         }
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
-        SetTranslation(m, flames[i].pos);
+        Mtx_SetTranslation(m, flames[i].pos);
         model->SetColorAlphaOnly(alpha);
         channel.PushTransform(m);
     }
@@ -600,9 +595,7 @@ inline void BlackShell::UpdateRolling() {
     pos.x += vel.x * speed;
     pos.y += vel.y * speed;
     pos.z += vel.z * speed;
-    mtx[0][3] = pos.x;
-    mtx[1][3] = pos.y;
-    mtx[2][3] = pos.z;
+    Mtx_SetTranslation(mtx, pos);
     if (!landed) {
         if (ground->Contains(&pos) == 1) {
             landed = 1;
@@ -871,9 +864,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     SetCourseScene3D(0);
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete driver;
     delete visual;
@@ -894,10 +885,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete debris;
     delete demoVfx;
     delete defeatDemo;
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 /* The black shell: held in the hand it fades in over 60 frames, dropping
@@ -1123,9 +1111,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     anims[state]->Exec();
     if (state == BossKoopa::KOOPA_FLAME && frame >= 60.0f && frame <= 150.0f) {
         fireball->SetActive(1);
-        if (!SoundMgr_IsActive(SE_KOOPA_FLAME)) {
-            SoundMgr_PlaySE(SE_KOOPA_FLAME);
-        }
+        SoundMgr_PlayIfStopped(SE_KOOPA_FLAME);
     } else {
         fireball->SetActive(0);
         if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {
@@ -1309,8 +1295,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (!busy) {
                     if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
                         playerKart->AnimThrowShell()) {
-                        SetRumbleOutput(0, 0);
-                        SetRumbleOutput(1, 0);
+                        StopRumble();
                         SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
                         SoundMgr_PlaySE(SE_ITEM_ATTACK);
                         blackShell->Launch();
@@ -1414,8 +1399,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (hitFlame) {
             ss = blackShell;
             if (ss->state == BlackShell::SHELL_HELD && course->loseShellOnHit) {
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
                 ss = blackShell;
                 if (ss->state == BlackShell::SHELL_HELD) {
                     ss->state = BlackShell::SHELL_DROPPED;
@@ -1476,9 +1460,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         goalCam->Update(scene, kartMtx);
     }
 
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    env->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, env);
     particles->Update();
     debris->Update();
     demoVfx->Update();
@@ -1500,15 +1482,13 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (debris->AllActive()) {
             demoMode = 1;
             defeated = 1;
-            SetRumbleOutput(0, 0);
-            SetRumbleOutput(1, 0);
+            StopRumble();
         } else if (g_raceTimeRemaining >= 0.0f) {
             g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 demoMode = 1;
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
             }
         }
     }
@@ -1572,9 +1552,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, at);
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     RumbleUpdate();
     return FLOWJUMP_STAY;
 }
@@ -1611,8 +1589,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         }
     } else {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             playerKart->Draw();
             lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();
@@ -1629,8 +1606,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
  * black shell, items, Bowser and the effects, then the iris and shake. */
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&scene);
+        Scene_BeginDraw(scene);
         visual->DispatchEffectRenderByState();
         playerKart->Draw();
         visual->EndRenderOverride();

@@ -226,6 +226,8 @@ clSea::~clSea() {
     DebugPrintf(" DeleteMapEffect : clSea\n");
 }
 
+/* Scrolls the sea texture: both wave phases turn by their speeds (wrapping
+ * at 360), and the texture coordinates are rebuilt and flushed. */
 void clSea::Update() {
     WaveTex *w = wave;
     if (w && w->node) {

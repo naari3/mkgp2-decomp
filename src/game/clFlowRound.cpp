@@ -234,8 +234,8 @@ clFlowRound::clFlowRound() {
     phase = clFlowRound::PHASE_OPEN;
     nextPhase = 0;
     phaseTimer = 0;
-    spr28 = 0;
-    sprEC = 0;
+    roundLine = 0;
+    challengeMsg = 0;
     modeFlag = 0;
     title = 0;
     titleState = 0;
@@ -244,7 +244,7 @@ clFlowRound::clFlowRound() {
     cupBannerAlpha = 0.0f;
     courseAlpha = 0.0f;
     mirrorLabelAlpha = 0.0f;
-    spr28 = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    roundLine = new Sprite(0x1C0, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 3; i >= 0; i--) {
         if (g_playerData.RoundIsUnlocked(base + i) == 1) {
             round = i == 3 ? 3 : i + 1;
@@ -262,7 +262,7 @@ clFlowRound::clFlowRound() {
     cupPanel.Show(1212.0f, 187.0f, 1.0f);
     cupPanel.SetColor(-1);
     if (g_playerData.RoundIsUnlocked(mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
-        sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+        challengeMsg = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
@@ -287,7 +287,7 @@ clFlowRound::clFlowRound() {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
-    FlowCaption_Open(0x1B, mode, 0);
+    FlowCaption_Open(FLOW_ROUND, mode, 0);
     FlowCaption_Decide(0);
     InitBGM();
     SetupBgSprites(1);
@@ -307,9 +307,9 @@ clFlowRound::~clFlowRound() {
     ReleaseResource(g_roundMirrorLabels[0]);
     delete arrowRight;
     delete arrowLeft;
-    delete sprEC;
+    delete challengeMsg;
     delete title;
-    delete spr28;
+    delete roundLine;
     delete guide;
     {
         owned = modeFlag;
@@ -363,14 +363,14 @@ int clFlowRound::Update() {
         }
         if (phaseTimer >= 20 && phaseTimer <= 25) {
             t = ((float)phaseTimer - 20.0f) / 5.0f;
-            if (spr28 != 0) {
-                spr28->alpha = t;
+            if (roundLine != 0) {
+                roundLine->alpha = t;
             }
         }
         if (phaseTimer >= 25) {
             t = (float)(phaseTimer - 25) / 5.0f;
-            if (sprEC != 0) {
-                sprEC->alpha = t;
+            if (challengeMsg != 0) {
+                challengeMsg->alpha = t;
             }
             courseAlpha = t;
             mirrorLabelAlpha = t;
@@ -429,10 +429,10 @@ int clFlowRound::Update() {
                     SetTileState(i, TILE_DISMISS);
                 }
             }
-            delete spr28;
+            delete roundLine;
             FlowGuide_Close();
             g_flowHintFade = -1;
-            spr28 = 0;
+            roundLine = 0;
             phaseTimer = 0;
             timerOn = 0;
             nextPhase = 1;
@@ -441,11 +441,11 @@ int clFlowRound::Update() {
     case PHASE_DECIDED:
         if (phaseTimer <= 5) {
             t = 1.0f - (float)phaseTimer / 5.0f;
-            if (sprEC != 0) {
-                sprEC->alpha = t;
+            if (challengeMsg != 0) {
+                challengeMsg->alpha = t;
             }
-            if (spr28 != 0) {
-                spr28->alpha = t;
+            if (roundLine != 0) {
+                roundLine->alpha = t;
             }
             {
                 unsigned char al = (int)(255.0f * t);
@@ -526,11 +526,11 @@ int clFlowRound::Update() {
     if (guide != 0) {
         guide->AdvanceAnim(0.0165f);
     }
-    if (sprEC != 0) {
-        sprEC->AdvanceAnim(0.0165f);
+    if (challengeMsg != 0) {
+        challengeMsg->AdvanceAnim(0.0165f);
     }
-    if (spr28 != 0) {
-        spr28->AdvanceAnim(0.0165f);
+    if (roundLine != 0) {
+        roundLine->AdvanceAnim(0.0165f);
     }
     for (int j = 0; j < 4; j++) {
         UpdateTile(j);
@@ -549,6 +549,9 @@ int clFlowRound::Update() {
     return -1;
 }
 
+/* Draws the panels, the round label ("mirror" in ura), the cup banner and
+ * the course name, then the four tiles with the selected one over the
+ * others: on top for the lower tiles (1, 3), first for the upper ones. */
 void clFlowRound::Draw() {
     short cup;
     int i;
@@ -556,14 +559,14 @@ void clFlowRound::Draw() {
     if (guide != 0) {
         guide->Draw();
     }
-    if (spr28 != 0) {
-        spr28->Draw();
+    if (roundLine != 0) {
+        roundLine->Draw();
     }
     if (title != 0) {
         title->Draw();
     }
-    if (sprEC != 0) {
-        sprEC->Draw();
+    if (challengeMsg != 0) {
+        challengeMsg->Draw();
     }
     cupPanel.DrawOnce(5);
     modePanel.DrawOnce(5);
@@ -607,6 +610,9 @@ void clFlowRound::Draw() {
     }
 }
 
+/* On the decide button or when the 20 seconds run out, sets the course of
+ * the selected round (ura rounds are 4..7) and moves on to the item screen
+ * or the race prompt. Returns the next flow, -1 while undecided. */
 int clFlowRound::CheckDecide() {
     int round;
     int next = nextScene;
@@ -614,7 +620,7 @@ int clFlowRound::CheckDecide() {
     switch (next) {
     case -1:
         timeLeft -= 1.0f / 60.0f;
-        GetInputManager()->GetPlayer(0);
+        GetInputManager()->GetPlayer(0);  /* result unused */
         if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
             MenuInput_Disable();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
@@ -648,8 +654,9 @@ int clFlowRound::CheckDecide() {
     return next;
 }
 
-/* SetTileState: sets one round tile's state and (re)creates its sprite. */
 extern "C" {
+/* Sets one round tile's state and (re)creates its sprite; APPEAR only on
+ * an empty tile, the others only on a shown one (0 otherwise). */
 int clFlowRound::SetTileState(int index, int state) {
     RoundSlot *slot = &slots[index];
     if (state == TILE_APPEAR) { if (slot->state != TILE_NONE) return 0; }
@@ -683,6 +690,8 @@ int clFlowRound::SetTileState(int index, int state) {
 }
 }
 
+/* (Re)creates tile j's sprite with animation base (+ the tile's variant)
+ * and puts the round number and course map in it, dy above its place. */
 void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     RoundSlot *slot = &slots[j];
     RoundPos *pos = &g_roundTilePos[j];
@@ -719,6 +728,8 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     slot->spr->SetScale(scale, scale);
 }
 
+/* Steps a tile: APPEAR slides it in from the right over 12 frames, CHOSEN
+ * goes on to the raised loop, DISMISS and LEAVE free it at the end. */
 void clFlowRound::UpdateTile(int j) {
     RoundSlot *slot = &slots[j];
 
@@ -759,6 +770,8 @@ void clFlowRound::CreateTitle() {
     }
 }
 
+/* Puts the arrows beside the selected round: the left one from round 2
+ * on, the right one while a later round is unlocked. */
 void clFlowRound::PlaceArrows() {
     showArrowLeft = 0;
     if (arrowLeft != 0) {

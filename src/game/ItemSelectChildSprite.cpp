@@ -5,11 +5,12 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/ItemSelectChildSprite.h"
-#include "game/KartChoiceOwnerPrivate.h"
+#include "game/types/clFaceRank.h"
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/ItemTables.h"
 #include "game/speed_curves.h"
+#include "game/SpriteShowInline.h"
 
 /* The child layout tables, behind the shared curves in .rodata. */
 extern const Vec2 childOrigins[4] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
@@ -23,6 +24,7 @@ inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
     ReleaseResource(RES_ITEM_LOCK_X);
 }
 
+/* The two shine sprites around a child, hidden, the fade already full. */
 inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter) {
     fade->Set(1.0f, 1.0f, 1);
@@ -36,6 +38,8 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 
+/* The lock mark over a child: a plain copy and a tinted copy for the
+ * pulse, both hidden. */
 inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter), alpha(new clIntCounter),
       pulse(new clIntCounter) {
@@ -79,8 +83,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     rc.Clear();
     rc.resId = RES_CP_ITEM_FRAME;
     handle = rc.CreateHandle(3);
-    SpriteHandle_SetActiveFlag(handle, 0);
-    SpriteHandle_RecomputeCull(handle);
+    SpriteHandle_Hide(handle);
     overlay = new ItemSelectChildOverlay;
     variant = g_gameMode;
     if (g_cupId == CUP_DN_CHALLENGE) {
@@ -108,8 +111,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
     case STATE_WAIT:
         if (g_countdownPhase < 4) {
             state = STATE_SLIDE_IN;
-            SpriteHandle_SetActiveFlag(handle, 1);
-            SpriteHandle_RecomputeCull(handle);
+            SpriteHandle_Show(handle);
         }
         break;
     case STATE_SLIDE_IN:
@@ -269,6 +271,8 @@ void ItemSelectChildOverlay::SetEnabled(unsigned char enabled) {
     }
 }
 
+/* Places the two effect sprites, squashed from below by the fade, and
+ * marks the effect finished once the fade reaches 1. */
 inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
     ItemSelectChildEffect *effect = this->effect;
     float sx = effect->scale;
@@ -290,6 +294,8 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
     }
 }
 
+/* Places the overlay's two sprites, grown by the fade; the second pulses
+ * between 0 and 255 every 5 frames and shows only once the fade is full. */
 inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     ItemSelectChildOverlay *overlay;
     unsigned char pulse;
@@ -338,6 +344,9 @@ inline void ItemAliasSprite::SetItemScale(float scale) {
 }
 
 
+/* Places the item picture, the effect, the frame and the overlay at the
+ * child's position (the variant's origin plus its offsets), all at the same
+ * scale, and shows them when active. */
 void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     ResCtrl rc;
     float scale;

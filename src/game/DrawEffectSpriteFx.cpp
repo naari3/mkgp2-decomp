@@ -50,7 +50,7 @@
 #include "game/clGame.h"
 #include "game/Scene3D.h"
 #include "game/cLNormal3DWrap.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/clDrawManager.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/teSingleton.h"
@@ -62,6 +62,7 @@
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
 #include "game/FloatStep.h"
+#include "game/SpriteShowInline.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -991,10 +992,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     }
 
     if (c->gone[0] && c->gone[1] && c->gone[2]) {
-        if (c->se >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_OJAMA_SCREEN, c->se);
-            c->se = -1;
-        }
+        SoundMgr_EndSE(SE_OJAMA_SCREEN, c->se);
         if (c->names[0] != -1) {
             ReleaseResource(c->names[0]);
         }
@@ -1221,10 +1219,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
     if (self->work.driver != 0) {
         Vec now;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&now, self->work.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &now, &self->work.offset);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-        Vec3_Copy(&self->work.offset, &now);
+        DrawEffect_MoveWithKart(self, now, delta);
     }
     { self->slot.SetPositionFromVec(self->pos); }
     DrawEffect_UpdateSlotRotScale(self);
@@ -1254,8 +1249,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     }
     self->scale = 3.0f * self->work.ramp.t;
     self->slot.alpha = 1.0f - self->work.ramp.t;
-    Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+    DrawEffect_StandByKart(self, root);
     DrawEffect_PlaceSlotUnturned(self);
 }
 
@@ -1678,8 +1672,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
         int behind = frame - 1;
         if (frame >= 0 && frame < 68) {
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
-            SpriteHandle_SetActiveFlag(self->work.handle[0], 1);
-            SpriteHandle_RecomputeCull(self->work.handle[0]);
+            SpriteHandle_Show(self->work.handle[0]);
         } else {
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
@@ -1693,8 +1686,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
                                         (unsigned char)(int)(255.0f * self->work.fade.level));
-            SpriteHandle_SetActiveFlag(self->work.handle[1], 1);
-            SpriteHandle_RecomputeCull(self->work.handle[1]);
+            SpriteHandle_Show(self->work.handle[1]);
         }
         if (self->work.timers[0] > 190) {
             SpriteHandle_Destroy(self->work.handle[0]);

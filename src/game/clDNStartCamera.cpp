@@ -8,12 +8,11 @@
 #include "game/speed_curves.h"
 #include "game/MtxTranslationInline.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/GXChannel.h"
 #include "game/types/clDNStartCamera.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/KartItem.h"
 #include "game/JObjInline.h"
 #include "game/clGame.h"
@@ -34,7 +33,7 @@ struct KartDriver;
 
 #include "game/types/Rect.h"
 #include "game/ModelJointInline.h"
-extern const Rect g_dnStartCameraArea = {300.0f, -7900.0f, 1500.0f, -300.0f};
+#include "game/DnStartGateArea.h"
 
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
@@ -104,7 +103,7 @@ void clDNStartCamera::UpdateFlash(int i) {
 }
 
 /* The press photographers at the Dino stadium start: while the player's kart
- * is inside g_dnStartCameraArea they are shown and all ten turn to face it,
+ * is inside kDnStartGateArea they are shown and all ten turn to face it,
  * and their cameras flash. */
 void clDNStartCamera::Update() {
     KartDriver *k;
@@ -117,8 +116,8 @@ void clDNStartCamera::Update() {
     float a;
     float x = m[0][3];
     float z = m[2][3];
-    if (x >= g_dnStartCameraArea.minX && x <= g_dnStartCameraArea.maxX && z >= g_dnStartCameraArea.minZ &&
-        z <= g_dnStartCameraArea.maxZ) {
+    if (x >= kDnStartGateArea.minX && x <= kDnStartGateArea.maxX && z >= kDnStartGateArea.minZ &&
+        z <= kDnStartGateArea.maxZ) {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
             a = HSD_JObjGetTranslationX(men[i]) - x;
@@ -135,6 +134,8 @@ void clDNStartCamera::Update() {
     }
 }
 
+/* Draws the camera model, then its six flashes as copies of the flash
+ * model at their owners' positions. */
 void clDNStartCamera::Draw() {
     Mtx m;
 
@@ -146,9 +147,7 @@ void clDNStartCamera::Draw() {
     for (int i = 0; i < 6; i++) {
         if (flashes[i].fp.active) {
             PSMTXScale(m, flashes[i].fp.scale, flashes[i].fp.scale, flashes[i].fp.scale);
-            m[0][3] = flashes[i].fp.owner->pos.x;
-            m[1][3] = flashes[i].fp.owner->pos.y;
-            m[2][3] = flashes[i].fp.owner->pos.z;
+            Mtx_SetTranslation(m, flashes[i].fp.owner->pos);
             flash->SetColorAlphaOnly(flashes[i].fp.alpha);
             ch.PushTransform(m);
         }

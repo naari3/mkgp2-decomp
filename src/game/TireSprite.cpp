@@ -64,6 +64,7 @@ void TireSprite_Load() {
     DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
+/* Frees the two palettes and their textures and TLUTs. */
 void TireSprite_Release() {
     for (int i = 0; i < 2; i++) {
         if (g_tireSpritePalettes[i]) {
@@ -89,6 +90,9 @@ void TireSprite_Queue(TireSprite *s) {
     }
 }
 
+/* Loads the two tire-mark texture palettes and makes a texture (and a TLUT
+ * for colour-indexed ones) for each picture in them; stops at the first one
+ * already loaded or missing. */
 static inline void LoadTireSpriteResources() {
     DebugPrintf("Start LoadEffect - tire sprite\012");
     GXTlutObj **tluts;
@@ -130,6 +134,7 @@ static void TirePosition(float x, float y, float z) {
     GXFIFO.f32 = z;
 }
 
+/* The quad's four corners in one colour, the texture moved by (u, v). */
 inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
     const Vec2 *uv = kEnemyFaceUVs;
     for (int i = 0; i < 4; ++i) {

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_COLLISIONOBJECT_H
 #define GAME_TYPES_COLLISIONOBJECT_H
 
-/* A collision shape of the manager in game/Collision.h. C++ only. */
+/* A collision shape of the manager of clObjCollChecker.cpp. C++ only. */
 
 #include "game/types/Vec.h"
 

@@ -34,6 +34,7 @@ void clPCFruit::Update() {
         HSD_JObjAddRotationY(jobj, MTXDegToRad(2.0f));
     }
 }
+/* Draws each fruit joint within view (radius 200). */
 void clPCFruit::Draw() {
     Vec v;
 

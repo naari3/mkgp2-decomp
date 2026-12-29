@@ -35,7 +35,7 @@ static void SetDrawFlags(ResCtrl &r, unsigned int flags) {
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
         r.blendDst = 1;  /* GX_BL_ONE: added */
     }
-    if (flags & 2) {
+    if (flags & DRAW2D_TINT) {
         r.mode = RESCTRL_TEV_TINT;
     }
 }
@@ -142,6 +142,8 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     r.DrawOnce(layer);
 }
 
+/* Draws sprite id at (x, y) scaled, turned by rotation, with alpha;
+ * DRAW2D_ADD adds it, DRAW2D_TINT tints it. */
 void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy, float rotation, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
@@ -481,7 +483,8 @@ extern "C" {
  * and colour are guesses that follow the text helpers.
  * The templates are Shift-JIS: \x81\x66 is the minutes mark ('), \x81\x68
  * the seconds mark ("), \x81\x40 a full-width space in place of a leading
- * zero, so the clock reads 01'23"456. */
+ * zero, so the clock reads 01'23"456. flags 1 shows two minute digits,
+ * flags 2 two with a space for a leading zero, otherwise one. */
 void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) {
     TimeDigits init = { 0 };
     int *digits = init.d;
@@ -509,6 +512,7 @@ void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) 
     }
 }
 
+/* Draw2D_TimeF0 with alpha. */
 void Draw2D_TimeF0Alpha(int layer, unsigned int flags, float x, float y, float alpha, float time) {
     TimeDigits init = { 0 };
     int *digits = init.d;
@@ -536,6 +540,7 @@ void Draw2D_TimeF0Alpha(int layer, unsigned int flags, float x, float y, float a
     }
 }
 
+/* Draw2D_TimeF0 in colour. */
 void Draw2D_TimeF0RGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                        float alpha, float time) {
     TimeDigits init = { 0 };
@@ -564,6 +569,7 @@ void Draw2D_TimeF0RGBA(int layer, unsigned int flags, float x, float y, float re
     }
 }
 
+/* Draw2D_TimeF0 scaled. */
 void Draw2D_TimeF0Scaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
     TimeDigits init = { 0 };
     int *digits = init.d;
@@ -591,6 +597,7 @@ void Draw2D_TimeF0Scaled(int layer, unsigned int flags, float x, float y, float 
     }
 }
 
+/* Draw2D_TimeF0 in font 1. */
 void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time) {
     TimeDigits init = { 0 };
     int *digits = init.d;
@@ -618,6 +625,7 @@ void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time) {
     }
 }
 
+/* Draw2D_TimeF0 in font 1 with alpha. */
 void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alpha, float time) {
     TimeDigits init = { 0 };
     int *digits = init.d;
@@ -644,6 +652,7 @@ void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alp
                            digits[3], digits[2], digits[1], digits[0]);
     }
 }
+/* Draw2D_TimeF0 in font 1 in colour. */
 void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                      float alpha, float time) {
     TimeDigits init = { 0 };
@@ -671,6 +680,7 @@ void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red,
                           digits[4], digits[3], digits[2], digits[1], digits[0]);
     }
 }
+/* Draw2D_TimeF0 in font 1, scaled. */
 void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
     TimeDigits init = { 0 };
     int *digits = init.d;
@@ -701,9 +711,7 @@ void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx
 /* Covers the whole screen with one colour (0 to 1 a channel), for fades. */
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha) {
     ResCtrl r;
-    r.mode = RESCTRL_TEV_COLOR;
-    r.SetSize(640.0f, 480.0f);
-    r.Show(320.0f, 240.0f);
+    r.FillScreen();
     r.SetColor(((unsigned char)(255.0f * red) << 24) |
                ((unsigned char)(255.0f * green) << 16) |
                ((unsigned char)(255.0f * blue) << 8) |

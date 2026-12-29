@@ -26,7 +26,6 @@
 #include "game/types/GXChannel.h"
 #include "game/JObjNav.h"
 #include "game/types/Matrix44.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/RoundResult.h"
 #include "game/clGame.h"
 #include "game/types/operator_new.h"
@@ -36,12 +35,13 @@
 
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/Terrain.h"
 #include "game/types/teSingleton.h"
 #include "game/unused_zero.h"
+#include "game/KartPosition.h"
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -426,9 +426,7 @@ void CoinSystem_UpdateAll() {
         case COIN_DROP:
         case COIN_DROP_2: {
             float t = c->timer / 20.0f;
-            c->cur.x = c->owner->GetKartRootMtx()[0][3];
-            c->cur.y = c->owner->GetKartRootMtx()[1][3];
-            c->cur.z = c->owner->GetKartRootMtx()[2][3];
+            KartDriver_ReadPosition(c->owner, &c->cur);
             if (GetCourseScene3D() != 0) {
                 GetCourseScene3D()->GetEyePosition(&eye);
                 GetCourseScene3D()->GetInterest(&at);

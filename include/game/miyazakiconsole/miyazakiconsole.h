@@ -29,17 +29,17 @@ enum DbgMenuMsg {
  * keys also move the cursor (UP/DOWN) before they are reported. */
 enum DbgMenuKey {
     DBGMENU_KEY_NONE = 0,
-    DBGMENU_KEY_DECIDE = 1,  /* button 0x1; picks the line in a popup */
-    DBGMENU_KEY_BUTTON2 = 2, /* button 0x2 */
-    DBGMENU_KEY_BUTTON3 = 3, /* button 0x4 */
-    DBGMENU_KEY_BUTTON4 = 4, /* button 0x8 */
+    DBGMENU_KEY_DECIDE = 1,  /* INPUT_DECIDE; picks the line in a popup */
+    DBGMENU_KEY_BUTTON2 = 2, /* INPUT_BUTTON2 */
+    DBGMENU_KEY_BUTTON3 = 3, /* INPUT_BUTTON3 */
+    DBGMENU_KEY_BUTTON4 = 4, /* INPUT_BUTTON4 */
     DBGMENU_KEY_LEFT = 5,    /* INPUT_STEER_MINUS, repeats while held */
     DBGMENU_KEY_RIGHT = 6,   /* INPUT_STEER_PLUS, repeats while held */
-    DBGMENU_KEY_UP = 7,      /* button 0x40, repeats while held */
-    DBGMENU_KEY_DOWN = 8,    /* button 0x80, repeats while held */
+    DBGMENU_KEY_UP = 7,      /* INPUT_UP, repeats while held */
+    DBGMENU_KEY_DOWN = 8,    /* INPUT_DOWN, repeats while held */
     DBGMENU_KEY_ACCEL = 9,   /* INPUT_ACCEL */
     DBGMENU_KEY_BRAKE = 10,  /* INPUT_BRAKE */
-    DBGMENU_KEY_CANCEL = 11  /* button 0x400; closes a popup */
+    DBGMENU_KEY_CANCEL = 11  /* INPUT_CANCEL; closes a popup */
 };
 
 /* value: the key (DBGMENU_MSG_KEY) or the line picked in the popup

@@ -11,7 +11,7 @@
 #include "game/types/math_fns.h"
 #include "game/types/PathManager.h"
 #include "game/car.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
@@ -25,7 +25,7 @@
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/RaceContextSlot.h"
 #include "game/types/VoiceQueueEntry.h"
 #include "game/PathManager.h"
@@ -974,7 +974,6 @@ typedef struct RaceEntry {
 
 extern RaceEntry g_raceEntryArray[8];
 
-typedef long long OSTime;
 int g_countdownVoiceId = -1;
 int g_currentVoiceStreamHandle = -1;
 int g_vsHostVoiceId = -1;
@@ -1239,6 +1238,19 @@ static unsigned char RaceVoice_Queued(short priority) {
     }
     return 0;
 }
+/* The voice that says the name of a kart's driver. */
+static inline short RaceVoice_NameOf(const RaceEntry &entry, short variant = 1) {
+    return Voice_LookupCharacterLine(entry.character, entry.id, variant);
+}
+
+static inline short RaceVoice_NameOfEntry(RaceEntry *const &entry, short variant = 1) {
+    return Voice_LookupCharacterLine(entry->character, entry->id, variant);
+}
+
+static inline short RaceVoice_NameOfSlot(const int &slot, short variant = 1) {
+    return Voice_LookupCharacterLine(g_raceEntryArray[slot].character, g_raceEntryArray[slot].id, variant);
+}
+
 /* The clip that names finishing place rank (0-5, from VOICE_LIVE_F01); other ranks get
  * the first place one. */
 static short RankVoice(int rank) {
@@ -1856,10 +1868,10 @@ int RaceVoice_SilenceEntry(int kart) {
  * handling), then picks the announcer's call unless the versus host does
  * the voice, the goal fanfare has started or a call is running. For the
  * followed kart (g_voiceTopParticipantEntry): a dropped item with a kart
- * close behind, or a thrown one (not the dimension bombs, MEMAI_KIN or
- * HANDLE_KIN) with a kart ahead, starts an item attack / use call naming
- * the item; ITEM_STAR, swung items, HONOO_NO_MOTO, BIYOYON_PUNCH and
- * HEAVY_KINOKO get a short call. CPU karts get lower-priority calls for
+ * close behind, or a thrown one (not the dimension bombs, ITEM_MEMAI_KIN
+ * or ITEM_HANDLE_KIN) with a kart ahead, starts an item attack / use call
+ * naming the item; ITEM_STAR, swung items, ITEM_HONOO_NO_MOTO,
+ * ITEM_BIYOYON_PUNCH and ITEM_HEAVY_KINOKO get a short call. CPU karts get lower-priority calls for
  * the same items. 0 before the voice system is up or for a bad
  * kart, else 1; the paths that start a call return no value (an int
  * function ending in a bare return, as the original). */
@@ -1945,8 +1957,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             maps = g_voiceItemMap;
             if (ItemVoice(item, 0) != -1) {
                 if (VoiceQueue_Push(
-                        Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                  g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                         VOICE_PRIORITY_ITEM_ATTACK, 1, 1)) {
                     VoiceQueue_Push(ItemVoiceWalk(maps, item, 0), VOICE_PRIORITY_ITEM_ATTACK, 1, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z100, VOICE_PRIORITY_ITEM_ATTACK, 1, 1);
@@ -2007,7 +2018,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (kart == g_voiceTopParticipantEntry) {
         if (item == ITEM_STAR) {
             if (VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1),
+                    RaceVoice_NameOfSlot(kart),
                     VOICE_PRIORITY_ITEM_USE, 1, 1)) {
                 variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
@@ -2021,7 +2032,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             }
         } else if (g_raceEntryArray[kart].itemClass == VOICEITEM_SWUNG) {
             if (VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1),
+                    RaceVoice_NameOfSlot(kart),
                     VOICE_PRIORITY_ITEM_USE, 1, 1)) {
                 variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
@@ -2036,21 +2047,21 @@ int RaceVoice_OnItemUse(int kart, int item) {
             }
         } else if (item == ITEM_HONOO_NO_MOTO) {
             if (VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1),
+                    RaceVoice_NameOfSlot(kart),
                     VOICE_PRIORITY_ITEM_USE, 1, 1)) {
                 VoiceQueue_Push(VOICE_LIVE_Z153, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 g_voiceCallState = VOICECALL_ITEM_USE;
             }
         } else if (item == ITEM_BIYOYON_PUNCH) {
             if (VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1),
+                    RaceVoice_NameOfSlot(kart),
                     VOICE_PRIORITY_ITEM_USE, 1, 1)) {
                 VoiceQueue_Push(VOICE_LIVE_Z154, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 g_voiceCallState = VOICECALL_ITEM_USE;
             }
         } else if (item == ITEM_HEAVY_KINOKO) {
             if (VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1),
+                    RaceVoice_NameOfSlot(kart),
                     VOICE_PRIORITY_ITEM_USE, 1, 1)) {
                 VoiceQueue_Push(VOICE_LIVE_Z155, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 g_voiceCallState = VOICECALL_ITEM_USE;
@@ -2077,7 +2088,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     }
     if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_STAR) {
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_CPU_STAR, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_CPU_STAR, 0,
             1);
         variant = g_voiceTickCounter % 3;
         if (variant == 0) {
@@ -2091,7 +2102,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     }
     if (!RaceVoice_Queued(VOICE_PRIORITY_CPU_SWING) && g_raceEntryArray[kart].id == RACESLOT_CPU_KART && g_raceEntryArray[kart].itemClass == VOICEITEM_SWUNG) {
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_CPU_SWING, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_CPU_SWING, 0,
             1);
         variant = g_voiceTickCounter % 3;
         if (variant == 0) {
@@ -2107,28 +2118,28 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (item == ITEM_BERO && g_voiceTickCounter % 10 < 3) {
         VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_BERO, 0, 1);
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_BERO, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_BERO, 0,
             0);
         VoiceQueue_Push(VOICE_LIVE_Z152, VOICE_PRIORITY_BERO, 0, 0);
         return 1;
     }
     if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_HONOO_NO_MOTO) {
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_CPU_FIRE, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_CPU_FIRE, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z153, VOICE_PRIORITY_CPU_FIRE, 0, 0);
         return 1;
     }
     if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_BIYOYON_PUNCH) {
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_CPU_PUNCH, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_CPU_PUNCH, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z154, VOICE_PRIORITY_CPU_PUNCH, 0, 0);
         return 1;
     }
     if (g_raceEntryArray[kart].id == RACESLOT_CPU_KART && item == ITEM_HEAVY_KINOKO) {
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_CPU_HEAVY, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_CPU_HEAVY, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z155, VOICE_PRIORITY_CPU_HEAVY, 0, 0);
         return 1;
@@ -2136,7 +2147,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (item == ITEM_KYODAIKA_KINOKO && g_voiceTickCounter % 10 < 3) {
         VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_GIANT, 0, 1);
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_GIANT, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_GIANT, 0,
             0);
         VoiceQueue_Push(VOICE_LIVE_Z156, VOICE_PRIORITY_GIANT, 0, 0);
         return 1;
@@ -2144,7 +2155,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (item == ITEM_TOUMEI_KINOKO && g_voiceTickCounter % 10 < 3) {
         VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_INVISIBLE, 0, 1);
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_INVISIBLE, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_INVISIBLE, 0,
             0);
         VoiceQueue_Push(VOICE_LIVE_Z157, VOICE_PRIORITY_INVISIBLE, 0, 0);
         return 1;
@@ -2164,7 +2175,7 @@ int RaceVoice_OnSuperStarUse(int kart) {
     }
     if (g_goalFanfareTriggered) {
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_ANY_TIME, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_ANY_TIME, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z215, VOICE_PRIORITY_ANY_TIME, 0, 1);
         return 1;
@@ -2182,19 +2193,19 @@ int RaceVoice_OnSuperStarUse(int kart) {
     case 0:
         VoiceQueue_Push(VOICE_LIVE_Z216, VOICE_PRIORITY_ANY_TIME, 0, 1);
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_ANY_TIME, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_ANY_TIME, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z217, VOICE_PRIORITY_ANY_TIME, 0, 1);
         break;
     case 1:
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_ANY_TIME, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_ANY_TIME, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z218, VOICE_PRIORITY_ANY_TIME, 0, 1);
         break;
     default:
         VoiceQueue_Push(
-            Voice_LookupCharacterLine(g_raceEntryArray[kart].character, g_raceEntryArray[kart].id, 1), VOICE_PRIORITY_ANY_TIME, 0,
+            RaceVoice_NameOfSlot(kart), VOICE_PRIORITY_ANY_TIME, 0,
             1);
         VoiceQueue_Push(VOICE_LIVE_Z219, VOICE_PRIORITY_ANY_TIME, 0, 1);
         VoiceQueue_Push(RankVoice(player), VOICE_PRIORITY_ANY_TIME, 0, 1);
@@ -2204,6 +2215,8 @@ int RaceVoice_OnSuperStarUse(int kart) {
     return 1;
 }
 
+/* Records that kart idx's homing item is after kart target (both 0..7);
+ * 0 when out of range or before the voice system starts. */
 int RaceVoice_SetHomingTarget(int idx, int target) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -2408,8 +2421,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
     }
     if (g_voiceCallState == VOICECALL_ITEM_ATTACK && g_itemCallAttacker == kart->raceSlot &&
         g_itemCallTarget == target->raceSlot) {
-        VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                  g_raceEntryArray[g_itemCallTarget].id, 1),
+        VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                         VOICE_PRIORITY_ITEM_ATTACK, 1, 1);
         if (g_voiceTickCounter % 3 == 0) {
             VoiceQueue_Push(VOICE_LIVE_Z078, VOICE_PRIORITY_ITEM_ATTACK, 1, 1);
@@ -2426,8 +2438,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
                 voice = ItemVoice(voice, 1);
                 g_itemCallTarget = target->raceSlot;
                 if (voice != -1 && g_voiceClipTable[voice].playCount == 0) {
-                    VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                              g_raceEntryArray[g_itemCallTarget].id, 1),
+                    VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_ITEM_USE, 1, 1);
                     VoiceQueue_Push(voice, VOICE_PRIORITY_ITEM_USE, 1, 1);
                     g_voiceCallState = VOICECALL_NONE;
@@ -2444,8 +2455,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
                         g_raceEntryArray[g_itemCallAttacker].lapsLeft >
                             g_raceEntryArray[g_itemCallTarget].lapsLeft) {
                         VoiceQueue_Push(
-                            Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallAttacker].character,
-                                                      g_raceEntryArray[g_itemCallAttacker].id, 1),
+                            RaceVoice_NameOf(g_raceEntryArray[g_itemCallAttacker]),
                             VOICE_PRIORITY_ITEM_USE, 1, 1);
                         VoiceQueue_Push(VOICE_LIVE_Z117, VOICE_PRIORITY_ITEM_USE, 1, 1);
                         g_voiceCallState = VOICECALL_NONE;
@@ -2456,8 +2466,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             }
         } else if (g_itemCallTarget == kart->raceSlot) {
             VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_ITEM_USE, 1, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                      g_raceEntryArray[g_itemCallTarget].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                             VOICE_PRIORITY_ITEM_USE, 1, 1);
             if ((g_voiceTickCounter & 1) == 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z088, VOICE_PRIORITY_ITEM_USE, 1, 1);
@@ -2482,21 +2491,18 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
                 if (g_voiceTickCounter % 3 == 0) {
                     VoiceQueue_Push(VOICE_LIVE_Z080, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 } else if (g_voiceTickCounter % 3 == 1) {
-                    VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                              g_raceEntryArray[g_itemCallTarget].id, 1),
+                    VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_ITEM_USE, 1, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z078, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 } else {
-                    VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                              g_raceEntryArray[g_itemCallTarget].id, 1),
+                    VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_ITEM_USE, 1, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z079, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 }
                 if (g_voiceClipTable[VOICE_LIVE_Z117].playCount == 0 &&
                     g_raceEntryArray[g_itemCallAttacker].lapsLeft >
                         g_raceEntryArray[g_itemCallTarget].lapsLeft) {
-                    VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallAttacker].character,
-                                                              g_raceEntryArray[g_itemCallAttacker].id, 1),
+                    VoiceQueue_Push(RaceVoice_NameOf(g_raceEntryArray[g_itemCallAttacker]),
                                     VOICE_PRIORITY_ITEM_USE, 1, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z117, VOICE_PRIORITY_ITEM_USE, 1, 1);
                     g_voiceCallState = VOICECALL_NONE;
@@ -2506,8 +2512,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             }
         } else if (g_itemCallTarget == kart->raceSlot) {
             VoiceQueue_Push(VOICE_LIVE_Z087, VOICE_PRIORITY_ITEM_USE, 1, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                      g_raceEntryArray[g_itemCallTarget].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                             VOICE_PRIORITY_ITEM_USE, 1, 1);
             if ((g_voiceTickCounter & 1) == 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z088, VOICE_PRIORITY_ITEM_USE, 1, 1);
@@ -2569,8 +2574,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
         VoiceItemMap *maps = g_voiceItemMap;
         int item_p34x = voice;
         if (ItemVoice(item_p34x, 1) != -1) {
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[target->raceSlot].character,
-                                                      g_raceEntryArray[target->raceSlot].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(target->raceSlot),
                             VOICE_PRIORITY_HIT_RESPONSE, 1, 1);
             VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 1), VOICE_PRIORITY_HIT_RESPONSE, 1, 1);
             return 1;
@@ -2584,8 +2588,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             VoiceItemMap *maps = g_voiceItemMap;
             int item_p34x = voice;
             if (ItemVoice(item_p34x, 0) != -1) {
-                if (VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                              g_raceEntryArray[g_itemCallTarget].id, 1),
+                if (VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_HIT, 1, 1)) {
                     VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), VOICE_PRIORITY_HIT, 1, 1);
                     if ((g_voiceTickCounter & 1) == 0) {
@@ -2609,8 +2612,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             VoiceItemMap *maps = g_voiceItemMap;
             int item_p34x = voice;
             if (ItemVoice(item_p34x, 0) != -1) {
-                if (VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                              g_raceEntryArray[g_itemCallTarget].id, 1),
+                if (VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                     VOICE_PRIORITY_CHILD_HIT, 1, 1)) {
                     VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), VOICE_PRIORITY_CHILD_HIT, 1, 1);
                     if ((g_voiceTickCounter & 1) == 0) {
@@ -2679,8 +2681,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
         }
     }
     if (priority != -1) {
-        short voice = Voice_LookupCharacterLine(g_raceEntryArray[selectedEntry].character,
-                                                g_raceEntryArray[selectedEntry].id, 1);
+        short voice = RaceVoice_NameOfSlot(selectedEntry);
         VoiceQueue_Push(voice, priority, 1, 1);
         if ((g_voiceTickCounter & 1) == 0) {
             VoiceQueue_Push(VOICE_LIVE_Z085, priority, 1, 1);
@@ -3168,7 +3169,7 @@ void RaceVoice_PushVsCourseIntro(void) {
     for (int i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].participant) {
             VoiceQueue_Push(
-                Voice_LookupCharacterLine(g_raceEntryArray[i].character, g_raceEntryArray[i].id, 0), VOICE_PRIORITY_INTRO, 0, 0);
+                RaceVoice_NameOfSlot(i, 0), VOICE_PRIORITY_INTRO, 0, 0);
         }
     }
     if (participants == 4) {
@@ -3252,21 +3253,18 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                 if (variant == 0) {
                     VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
                     VoiceQueue_Push(
-                        Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                  g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                         VOICE_PRIORITY_ANY_TIME, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z159, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 } else if (variant == 1) {
                     VoiceQueue_Push(
-                        Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                  g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                         VOICE_PRIORITY_ANY_TIME, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z160, VOICE_PRIORITY_ANY_TIME, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z161, VOICE_PRIORITY_ANY_TIME, 0, 1);
                 } else {
                     VoiceQueue_Push(
-                        Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                  g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                         VOICE_PRIORITY_ANY_TIME, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z160, VOICE_PRIORITY_ANY_TIME, 0, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z162, VOICE_PRIORITY_ANY_TIME, 0, 1);
@@ -3301,14 +3299,12 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                     unsigned int variant = g_voiceTickCounter % 3;
                     if (variant == 0) {
                         VoiceQueue_Push(
-                            Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                      g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                            RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
                         VoiceQueue_Push(VOICE_LIVE_Z171, VOICE_PRIORITY_ANY_TIME, 0, 1);
                     } else if (variant == 1) {
                         VoiceQueue_Push(
-                            Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                      g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                            RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
                         VoiceQueue_Push(VOICE_LIVE_Z172, VOICE_PRIORITY_ANY_TIME, 0, 1);
                     } else {
@@ -3363,8 +3359,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
             g_raceEntryArray[g_voiceTopParticipantEntry].kart->GetParticipantIndex());
         if (diff < 3) {
             VoiceQueue_Push(VOICE_LIVE_Z158, VOICE_PRIORITY_ANY_TIME, 0, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                      g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
             {
                 unsigned int variant = g_voiceTickCounter % 3;
@@ -3378,8 +3373,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
             }
         } else if (diff >= 3) {
             VoiceQueue_Push(VOICE_LIVE_Z177, VOICE_PRIORITY_ANY_TIME, 0, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                      g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
             {
                 unsigned int variant = g_voiceTickCounter % 3;
@@ -3418,8 +3412,7 @@ unsigned char VoiceEvent_PushRace(void) {
     }
     if (g_raceEntryArray[g_currentRaceEventPlayer].state == RACEVOICE_HIT) {
         if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_currentRaceEventPlayer].character,
-                                                      g_raceEntryArray[g_currentRaceEventPlayer].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOf(g_raceEntryArray[g_currentRaceEventPlayer]),
                             VOICE_PRIORITY_ANY_TIME, 0, 1);
             VoiceQueue_Push(VOICE_LIVE_Z221, VOICE_PRIORITY_ANY_TIME, 0, 1);
         }
@@ -3574,8 +3567,7 @@ void RaceVoice_TickOpeningCall(void) {
                     for (int i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() == SPEEDCLASS_ROCKET_START) {
-                            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
-                                                                      g_raceEntryArray[i].id, 1),
+                            VoiceQueue_Push(RaceVoice_NameOfSlot(i),
                                             VOICE_PRIORITY_INTRO, 0, 0);
                         }
                     }
@@ -3594,8 +3586,7 @@ void RaceVoice_TickOpeningCall(void) {
                     for (int i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() != SPEEDCLASS_ROCKET_START) {
-                            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
-                                                                      g_raceEntryArray[i].id, 1),
+                            VoiceQueue_Push(RaceVoice_NameOfSlot(i),
                                             VOICE_PRIORITY_INTRO, 0, 0);
                         }
                     }
@@ -3649,14 +3640,12 @@ void RaceVoice_TickFirstLapCall(void) {
                         !g_raceEntryArray[i].silent) {
                         switch (g_voiceTickCounter % 3) {
                         case 0:
-                            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
-                                                                      g_raceEntryArray[i].id, 1),
+                            VoiceQueue_Push(RaceVoice_NameOfSlot(i),
                                             VOICE_PRIORITY_FIRST_LAP, 0, 0);
                             VoiceQueue_Push(VOICE_LIVE_Z025, VOICE_PRIORITY_FIRST_LAP, 0, 0);
                             break;
                         case 1:
-                            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
-                                                                      g_raceEntryArray[i].id, 1),
+                            VoiceQueue_Push(RaceVoice_NameOfSlot(i),
                                             VOICE_PRIORITY_FIRST_LAP, 0, 0);
                             VoiceQueue_Push(VOICE_LIVE_Z026, VOICE_PRIORITY_FIRST_LAP, 0, 0);
                             break;
@@ -3764,9 +3753,9 @@ void RaceVoice_TickFinalLapCall(void) {
                     if (gap != -1 && gap <= 0) {
                         VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
                         VoiceQueue_PushSimple(
-                            Voice_LookupCharacterLine(byRank[first]->character, byRank[first]->id, 1), VOICE_PRIORITY_RANKS);
+                            RaceVoice_NameOfEntry(byRank[first]), VOICE_PRIORITY_RANKS);
                         VoiceQueue_PushSimple(
-                            Voice_LookupCharacterLine(byRank[second]->character, byRank[second]->id, 1), VOICE_PRIORITY_RANKS);
+                            RaceVoice_NameOfEntry(byRank[second]), VOICE_PRIORITY_RANKS);
                         VoiceQueue_PushSimple(VOICE_LIVE_Z033, VOICE_PRIORITY_RANKS);
                         g_voiceFinalLapPlayed = 1;
                     } else if ((byRank[0]->active || byRank[1]->active) && byRank[1]->distance > 0 &&
@@ -4304,8 +4293,8 @@ unsigned char RaceVoice_TickLeaderCall(void) {
     }
     if (gap != -1 && gap <= 0) {
         VoiceQueue_PushSimple(VOICE_LIVE_Z060, VOICE_PRIORITY_RANKS);
-        VoiceQueue_PushSimple(Voice_LookupCharacterLine(byRank[second]->character, byRank[second]->id, 1), VOICE_PRIORITY_RANKS);
-        VoiceQueue_PushSimple(Voice_LookupCharacterLine(byRank[third]->character, byRank[third]->id, 1), VOICE_PRIORITY_RANKS);
+        VoiceQueue_PushSimple(RaceVoice_NameOfEntry(byRank[second]), VOICE_PRIORITY_RANKS);
+        VoiceQueue_PushSimple(RaceVoice_NameOfEntry(byRank[third]), VOICE_PRIORITY_RANKS);
         VoiceQueue_PushSimple(VOICE_LIVE_Z067, VOICE_PRIORITY_RANKS);
         g_raceAnnouncerDone = 1;
         return 0;
@@ -4495,8 +4484,7 @@ void RaceVoice_TickReactionCalls(void) {
                     int i;
                     for (i = 0; i < 8; i++) {
                         if (g_voiceRivalNearFlags[i]) {
-                            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
-                                                                      g_raceEntryArray[i].id, 1),
+                            VoiceQueue_Push(RaceVoice_NameOfSlot(i),
                                             VOICE_PRIORITY_RIVALS, 1, 1);
                         }
                     }
@@ -4544,8 +4532,7 @@ void RaceVoice_TickReactionCalls(void) {
                 if (RaceVoice_EntryCrossedSegment(g_voiceCupLongRoundTable[i].line,
                                                   &g_raceEntryArray[g_voiceTopParticipantEntry]) &&
                     VoiceQueue_Push(
-                        Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                  g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                        RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                         VOICE_PRIORITY_COURSE_POINT_NAME, 0, 1)) {
                     if (g_voiceTickCounter % 2 == 0) {
                         VoiceQueue_Push(VOICE_LIVE_Z143, VOICE_PRIORITY_COURSE_POINT, 0, 0);
@@ -4625,8 +4612,7 @@ void RaceVoice_TickReactionCalls(void) {
         if (item != 0 && CarObject_GetDrift(item, &timer)) {
             if (!g_voiceBoostCallPlayed && timer >= 3.0f &&
                 VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                              g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+                    RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                     VOICE_PRIORITY_DRIFT_COINS, 0, 1)) {
                 if (g_voiceTickCounter % 3 == 0) {
                     VoiceQueue_Push(VOICE_LIVE_Z238, VOICE_PRIORITY_DRIFT_COINS, 0, 0);
@@ -4642,8 +4628,7 @@ void RaceVoice_TickReactionCalls(void) {
             g_voiceBoostCallPlayed = 0;
         }
         if (g_coinStreakCount >= 5 &&
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
-                                                      g_raceEntryArray[g_voiceTopParticipantEntry].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceTopParticipantEntry),
                             VOICE_PRIORITY_DRIFT_COINS, 0, 1)) {
             VoiceQueue_Push(VOICE_LIVE_Z241, VOICE_PRIORITY_DRIFT_COINS, 0, 0);
             g_coinStreakCount = 0;
@@ -4875,7 +4860,7 @@ void RaceVoice_TickFinalStretchCall(void) {
         for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].announced) {
                 VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[i].character, g_raceEntryArray[i].id, 2), VOICE_PRIORITY_ANY_TIME,
+                    RaceVoice_NameOfSlot(i, 2), VOICE_PRIORITY_ANY_TIME,
                     0, 1);
                 if (g_voiceTickCounter % 2 == 0) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z197, VOICE_PRIORITY_ANY_TIME, 0, 1);
@@ -4941,12 +4926,10 @@ void RaceVoice_TickGoalFanfare(void) {
                 g_raceEntryArray[g_voiceLeaderEntry].kart->GetParticipantIndex(),
                 g_raceEntryArray[g_goalFanfarePlayerIndex].kart->GetParticipantIndex()) <= 0) {
             VoiceQueue_Push(VOICE_LIVE_Z202, VOICE_PRIORITY_GOAL, 0, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceLeaderEntry].character,
-                                                      g_raceEntryArray[g_voiceLeaderEntry].id, 2),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceLeaderEntry, 2),
                             VOICE_PRIORITY_GOAL, 0, 1);
             VoiceQueue_Push(VOICE_MUON_08, VOICE_PRIORITY_GOAL, 0, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                                      g_raceEntryArray[g_goalFanfarePlayerIndex].id, 1),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex),
                             VOICE_PRIORITY_GOAL, 0, 1);
             VoiceQueue_Push(VOICE_LIVE_Z209, VOICE_PRIORITY_GOAL, 0, 1);
         } else {
@@ -4973,17 +4956,14 @@ void RaceVoice_TickGoalFanfare(void) {
     int player = g_raceEntryArray[g_goalFanfarePlayerIndex].rank;
     if (g_goalFanfarePlayerIndex == g_goalTriggerPlayerIndex && player != 0) {
         VoiceQueue_Push(VOICE_LIVE_Z202, VOICE_PRIORITY_GOAL, 0, 1);
-        VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceLeaderEntry].character,
-                                                  g_raceEntryArray[g_voiceLeaderEntry].id, 2),
+        VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceLeaderEntry, 2),
                         VOICE_PRIORITY_GOAL, 0, 1);
-        VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                                  g_raceEntryArray[g_goalFanfarePlayerIndex].id, 1),
+        VoiceQueue_Push(RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex),
                         VOICE_PRIORITY_GOAL, 0, 1);
         VoiceQueue_Push(VOICE_LIVE_Z203, VOICE_PRIORITY_GOAL, 0, 1);
     } else if (g_goalFanfarePlayerIndex != g_goalTriggerPlayerIndex && player == 0) {
         VoiceQueue_Push(VOICE_LIVE_Z202, VOICE_PRIORITY_GOAL, 0, 1);
-        VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                                  g_raceEntryArray[g_goalFanfarePlayerIndex].id, 2),
+        VoiceQueue_Push(RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex, 2),
                         VOICE_PRIORITY_GOAL, 0, 1);
         VoiceQueue_Push(VOICE_LIVE_Z204, VOICE_PRIORITY_GOAL, 0, 1);
     } else {
@@ -4992,8 +4972,7 @@ void RaceVoice_TickGoalFanfare(void) {
             if (entry && entry->distance <= 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z202, VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                              g_raceEntryArray[g_goalFanfarePlayerIndex].id, 2),
+                    RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex, 2),
                     VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z208, VOICE_PRIORITY_GOAL, 0, 1);
                 return;
@@ -5001,8 +4980,7 @@ void RaceVoice_TickGoalFanfare(void) {
         }
         if (player == 0) {
             VoiceQueue_Push(VOICE_LIVE_Z202, VOICE_PRIORITY_GOAL, 0, 1);
-            VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                                      g_raceEntryArray[g_goalFanfarePlayerIndex].id, 2),
+            VoiceQueue_Push(RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex, 2),
                             VOICE_PRIORITY_GOAL, 0, 1);
             if (g_voiceTickCounter % 3 == 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z205, VOICE_PRIORITY_GOAL, 0, 1);
@@ -5017,27 +4995,23 @@ void RaceVoice_TickGoalFanfare(void) {
                 g_raceEntryArray[g_goalFanfarePlayerIndex].kart->GetParticipantIndex());
             if (player != 0 && comparison <= 0) {
                 VoiceQueue_Push(VOICE_LIVE_Z202, VOICE_PRIORITY_GOAL, 0, 1);
-                VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceLeaderEntry].character,
-                                                          g_raceEntryArray[g_voiceLeaderEntry].id, 2),
+                VoiceQueue_Push(RaceVoice_NameOfSlot(g_voiceLeaderEntry, 2),
                                 VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_MUON_08, VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                              g_raceEntryArray[g_goalFanfarePlayerIndex].id, 1),
+                    RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex),
                     VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z209, VOICE_PRIORITY_GOAL, 0, 1);
             } else if (player == 1 || player == 2) {
                 RaceVoice_FindEntryByPlayer(player + 1);
                 VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                              g_raceEntryArray[g_goalFanfarePlayerIndex].id, 2),
+                    RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex, 2),
                     VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z210, VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z212, VOICE_PRIORITY_GOAL, 0, 1);
             } else if (player >= 3) {
                 VoiceQueue_Push(
-                    Voice_LookupCharacterLine(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
-                                              g_raceEntryArray[g_goalFanfarePlayerIndex].id, 2),
+                    RaceVoice_NameOfSlot(g_goalFanfarePlayerIndex, 2),
                     VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z210, VOICE_PRIORITY_GOAL, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z213, VOICE_PRIORITY_GOAL, 0, 1);
@@ -5050,8 +5024,7 @@ void RaceVoice_TickGoalFanfare(void) {
  * after it started with the target's name and Z103 or Z104. */
 void RaceVoice_TickItemAttackCall(void) {
     if ((float)(OSTicksToMilliseconds(OSGetTime() - g_voiceCallStateTime)) / 1000.0f > 2.5f) {
-        VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                  g_raceEntryArray[g_itemCallTarget].id, 1),
+        VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                         VOICE_PRIORITY_ITEM_ATTACK, 1, 1);
         if ((g_voiceTickCounter % 2) == 0) {
             VoiceQueue_Push(VOICE_LIVE_Z103, VOICE_PRIORITY_ITEM_ATTACK, 1, 1);
@@ -5098,8 +5071,7 @@ void RaceVoice_TickItemUseCall(void) {
                 VoiceQueue_Push(ItemVoiceCharacterForEntry(current), VOICE_PRIORITY_ITEM_USE, 1, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z092, VOICE_PRIORITY_ITEM_USE, 1, 1);
             } else if (g_voiceTickCounter % 4 == 2) {
-                VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
-                                                          g_raceEntryArray[g_itemCallTarget].id, 1),
+                VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
                                 VOICE_PRIORITY_ITEM_USE, 1, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z115, VOICE_PRIORITY_ITEM_USE, 1, 1);
             } else {

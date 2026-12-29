@@ -234,6 +234,8 @@ void HudManager::ShowFinish() {
     }
 }
 
+/* Once the result overlay is done, adds the challenge result and hides the
+ * race HUD. */
 void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode) {
     if (ResultOverlayDone()) {
         clCTaskManager *tasks = list.get();

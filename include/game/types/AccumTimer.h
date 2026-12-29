@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_ACCUMTIMER_H
 #define GAME_TYPES_ACCUMTIMER_H
 
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 
 /* Adds the time from its construction to its destruction to a profile slot, in
  * frames. Only SpriteHandle.cpp uses it. */

@@ -209,6 +209,9 @@ struct clCSSceneNextRace : clSceneInterface {
 };
 
 extern "C" clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
+/* The next race screen: the cup and round from the round result, their
+ * course and variant, and the card's prize item for them (none without
+ * the card reader). */
 inline clCSSceneNextRace::clCSSceneNextRace() {
     panel = 0;
     active = 0;
@@ -347,6 +350,7 @@ void clCSSceneNextRace::Update() {
         active = 1;
     }
 }
+/* Every sprite layer and the panel's model. */
 void clCSSceneNextRace::Draw() {
     if (!done && active == 1) {
         for (int i = 0; i < 8; i++) {

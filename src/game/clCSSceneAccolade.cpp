@@ -237,6 +237,8 @@ inline void GtSetScale(clCSModel *o, float s, float k) {
     o->SetScale(v, v, v);
 }
 
+/* Three banana models for the item panel, placed by the trio tables and
+ * starting invisible. */
 inline ObjTrio::ObjTrio() {
     layer = 1;
     for (int i = 0; i < 3; i++) {
@@ -545,10 +547,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             pumpPair = new ObjPair;
             pumpPair->SetAlpha(0.0f);
         } else {
-            itemModel = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
-            itemModel->SetScreenScale(0.0f, 1.0f);
-            itemModel->SetScreenPos(114.0f, 358.0f);
-            Item_PoseModel(itemModel, pose, 0.02f);
+            Item_ShowModel(itemModel, item, pose, 114.0f, 358.0f, 0.02f);
             if (item == ITEM_TRIPLE_TERESA) {
                 itemModel->SetColor(1.3f, 1.3f, 1.3f, 0.0f);
             }
@@ -566,9 +565,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         itemFader->alpha = 0.0f;
         itemFader->SetLoop(1);
     }
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_stop(BGM_SYS_SLT);
-    }
+    clStream_StopIfPlaying(BGM_SYS_SLT);
     if (titleEarned == 1) {
         titlePanel = new clCSPartsConquer;
         titlePanel->SetLayer(0);
@@ -623,13 +620,16 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         clRom_PurgeAll();
 
 }
+/* The new-item panel for a winner at this cabinet: the item's class plate,
+ * icon, name in its class colour, three description lines and its 3D model,
+ * all at alpha. */
 void clCSSceneAccolade::DrawItem(float alpha) {
     int item = this->item;
     int tier = Item_GetTier(item);
     int overlay = Item_GetOverlayIcon(item);
     int tierSprite;
     if (tier >= 0) {
-        tierSprite = tier + 0x503;
+        tierSprite = tier + RES_CARD_ITEM_CLASS_0;
     } else {
         tierSprite = -1;
     }
@@ -665,6 +665,9 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     itemFader->alpha = alpha;
 }
+/* The prize panel when the winner is not at this cabinet: the item's icon
+ * and name, and "<winner> got the prize" with the winner's entered name or,
+ * without one, the character's. */
 void clCSSceneAccolade::DrawPrize(float alpha) {
     int item = this->item;
     ItemClassColor *col = ItemClass_GetColor(Item_GetTier(item));
@@ -727,6 +730,12 @@ inline void clCSSceneAccolade::RunBothScenes() {
     titleScene->Draw();
 }
 
+/* The accolade sequence: fanfare and fade in (30 frames), the podium, 120
+ * frames of results, then in turn the prize panel (up to 240, or a pedal or
+ * item press), a new title, the coin panel and the title change scene,
+ * skipping the parts not earned, and a 30-frame fade out. The title music
+ * starts once the fanfare ends if only the title changed.
+ * STATE_TITLE_SCENE_HOLD is never entered. */
 void clCSSceneAccolade::Update() {
     if (done != 0) {
         return;
@@ -958,8 +967,7 @@ void clCSSceneAccolade::Update() {
     }
     if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
         !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
-        ClSound_PlayBgmStream(BGM_SYS_SLT);
-        clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+        ClSound_PlayBgm(BGM_SYS_SLT);
     }
     RumbleUpdate();
     t += 1.0f;
@@ -967,6 +975,8 @@ void clCSSceneAccolade::Update() {
         updated = 1;
     }
 }
+/* After the podium, fades in the photo, nameplate and emblem of each
+ * placed racer beside the podium. */
 void clCSSceneAccolade::Draw()
 {
     if (done) {
@@ -1014,7 +1024,7 @@ void clCSSceneAccolade::Draw()
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + RES_AWARD_RANK_RING_0);
                 } else {
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, RES_AWARD_RANK_RING_GLOW);
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + 0x14DC);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + (RES_AWARD_PLACE_4TH - 3));
                 }
                 const RankVec2 *q = &sRankNamePos[kart][i];
                 Draw2D_WTextF0Alpha(0, q->x, q->y, portraitAlpha, slot->name);

@@ -20,9 +20,9 @@
 
 #include "game/speed_curves.h"
 #include "game/types/clCSPartsPlayDemo.h"
-#include "game/types/DemoRaceLimits.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceFrame.h"
+#include "game/RaceShadow.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -52,78 +52,56 @@ static int *GetDemoItemList() {
  * (clCSPartsPlayDemo) writes its names ahead of the code's strings, the next
  * one (clCSScenePlayDemo) behind them. */
 #include "game/types/clCSScenePlayDemo.h"
+#include "game/RaceSoundInline.h"
 
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
 
-/* Laps, time and lap bonus of the attract-mode demo races (.data
- * 0x80490B60): a row per cup (g_cupId 1..8, so row g_cupId - 1) and the
- * round in column g_longRoundFlag + 2 (the demos use columns 2 and 3). */
-DemoRaceLimits DEMO[8][6] = {
-    {
-        { 6, { 0, 0, 0 }, 120.0f, 15.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 6, { 0, 0, 0 }, 120.0f, 15.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 9, { 0, 0, 0 }, 90.0f, 15.0f },
-        { 6, { 0, 0, 0 }, 90.0f, 20.0f },
+#include "game/types/RaceParams.h"
+
+/* Laps, time limit and lap bonus of the attract scene's demo races:
+ * [cup - 1][cc class][round] (round: short, long). */
+static RaceParams kRaceParamsDemo[8][3][2] = {
+    { /* CUP_MR */
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
     },
-    {
-        { 8, { 0, 0, 0 }, 120.0f, 10.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 8, { 0, 0, 0 }, 120.0f, 10.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 9, { 0, 0, 0 }, 90.0f, 10.0f },
-        { 6, { 0, 0, 0 }, 90.0f, 20.0f },
+    { /* CUP_DK */
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
     },
-    {
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 6, { 0, 0, 0 }, 90.0f, 20.0f },
-        { 5, { 0, 0, 0 }, 90.0f, 30.0f },
+    { /* CUP_WC */
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
     },
-    {
-        { 3, { 0, 0, 0 }, 120.0f, 40.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 50.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 40.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 50.0f },
-        { 4, { 0, 0, 0 }, 100.0f, 40.0f },
-        { 4, { 0, 0, 0 }, 100.0f, 50.0f },
+    { /* CUP_PC */
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
     },
-    {
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 35.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 35.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 30.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 35.0f },
+    { /* CUP_KP */
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
     },
-    {
-        { 2, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 120.0f, 100.0f },
-        { 2, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 120.0f, 100.0f },
-        { 3, { 0, 0, 0 }, 100.0f, 90.0f },
-        { 3, { 0, 0, 0 }, 100.0f, 100.0f },
+    { /* CUP_RB */
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
     },
-    {
-        { 3, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 150.0f, 100.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 150.0f, 100.0f },
-        { 4, { 0, 0, 0 }, 100.0f, 90.0f },
-        { 3, { 0, 0, 0 }, 150.0f, 100.0f },
+    { /* CUP_YI */
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
     },
-    {
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 30.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 30.0f },
+    { /* CUP_DN */
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
     },
 };
 
@@ -207,10 +185,7 @@ DemoRace::DemoRace(int demo, int record) {
     environment = new CourseEnvironment;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 512, 512, lights);
-    Frame_SetHook(0, shadow);
-    g_raceCamera = shadow;
+    Race_CreateShadow(lights, shadow, 512);
     GetRaceContextPtr()->ClearSlots();
     ProcessSystemTick(0);
     if (g_cupId == CUP_RB && g_roundIndex == ROUND_INDEX_FIRST) clItemBoxManager_GetOrCreate(0);
@@ -271,29 +246,14 @@ DemoRace::DemoRace(int demo, int record) {
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;
-    g_bestLapTime = 0.0f;
-    g_currentLapTime = 0.0f;
-    g_totalRaceTime = 0.0f;
-    g_currentLap = 1;
-    g_raceResultCode = -2;
-    g_finalLapBannerShown = 0;
-    g_lapChangePending = 0;
-    g_totalLaps = DEMO[g_cupId - 1][g_longRoundFlag + 2].laps;
-    g_raceTimeRemaining = DEMO[g_cupId - 1][g_longRoundFlag + 2].time;
-    g_lapBonusTimeDelta = DEMO[g_cupId - 1][g_longRoundFlag + 2].bonus;
+    Race_ResetProgress();
+    g_totalLaps = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].lapBonus;
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
-    switch (g_cupId) {
-    case CUP_MR: PreloadEffectResources(FXSET_CUP_MR); break;
-    case CUP_DK: PreloadEffectResources(FXSET_CUP_DK); break;
-    case CUP_WC: PreloadEffectResources(FXSET_CUP_WC); break;
-    case CUP_PC: PreloadEffectResources(FXSET_CUP_PC); break;
-    case CUP_KP: PreloadEffectResources(FXSET_CUP_KP); break;
-    case CUP_RB: PreloadEffectResources(FXSET_CUP_RB); break;
-    case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
-    case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
-    }
+    Race_LoadCourseEffects();
     ProcessSystemTick(0);
     PreloadRaceEffects();
     ProcessSystemTick(0);
@@ -367,10 +327,7 @@ unsigned char DemoRace::Tick() {
     ClSound_UpdateListenerFromCourseCamera();
     paths->UpdateAll();
     lakitu->UpdateCountdown();
-    flag->Tick();
-    reverseFlag->Tick();
-    banner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateCourse(flag, reverseFlag, banner, environment);
     scene->GetEyePosition(&g_playDemoEye);
     scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
@@ -409,16 +366,13 @@ unsigned char DemoRace::Tick() {
             g_lakituStartAnimDone = 0;
             if (time > 60.0f) time = 60.0f;
         } else if (g_lapChangePending) {
-            if (g_finalLapBannerShown) {
-                RaceSound_OnFinalLap();
-                banner->TriggerBannerAnim();
-            } else RaceSound_OnLap();
+            Race_AnnounceLap(banner);
             g_lapChangePending = 0;
         }
     }
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
-    if (g_raceSound) g_raceSound->Update();
+    RaceSound_UpdateFrame();
     if (time > 0.0f) time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;
@@ -434,15 +388,10 @@ unsigned char DemoRace::Tick() {
 void DemoRace::Draw() {
     if (done != 1 && ready) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             scene->DebugDraw();
             lakitu->RenderJObjIfWithinRange();
-            flag->Render();
-            reverseFlag->Render();
-            banner->RenderIfActive();
-            environment->RenderObjects_Timed();
-            environment->RenderSubsystemPass2_Timed();
+            Race_DrawCourse(flag, reverseFlag, banner, environment);
             ai->RenderAll(1);
             collision->Render();
             AutoDrive_DebugDraw();
@@ -514,10 +463,7 @@ DemoRace::~DemoRace() {
     environment = 0;
     Race_FreePlayerAndCoins();
     ProcessSystemTick(0);
-    AutoDrivePath_Free();
-    SceneLights_Reset();
-    teSingleton<clScreenEffect>::DeleteInstance();
-    teSingleton<clLineManager>::DeleteInstance();
+    Race_FreeEffects();
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);

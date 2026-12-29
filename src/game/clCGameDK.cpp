@@ -64,7 +64,7 @@
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/RaceSoundInline.h"
 #include "game/CoinMilage.h"
 #include "game/JObjInline.h"
@@ -255,7 +255,6 @@ clCGameDK::clCGameDK() {
 
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
     car->GetDriver()->EnableEffects();
@@ -264,9 +263,7 @@ clCGameDK::clCGameDK() {
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
     water = new clWater;
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -296,27 +293,15 @@ clCGameDK::~clCGameDK() {
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete shots;
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     delete water;
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete icons;
     delete hud;
     NokoNoko_Shutdown();
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 /* Per-frame update of the Noko Noko challenge. Same frame shape as
@@ -350,9 +335,7 @@ int clCGameDK::Update() {
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.2f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.2f);
         if (endDelay > 0) {
             car->UpdateCamera(scene, 0);
         } else {
@@ -363,9 +346,7 @@ int clCGameDK::Update() {
         car->GetDriver()->UseItem(0, 0);
         GetRender()->usesLeft = -1;
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();
@@ -476,9 +457,7 @@ int clCGameDK::Update() {
             resultFrames++;
         }
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -490,9 +469,7 @@ void clCGameDK::Draw() {
     }
     if (scene->Ready() == 1) {
         Challenge_BeginScene(scene);
-        car->Render(0);
-        lakitu->RenderJObjIfWithinRange();
-        environment->RenderObjects_Timed();
+        Challenge_DrawKartAndCourse(car, lakitu, environment);
         NokoNoko_Render();
         shots->Draw();
         teSingleton<clItemBoxManager>::GetInstance()->Draw();

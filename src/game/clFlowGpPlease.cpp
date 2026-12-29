@@ -23,7 +23,7 @@ extern "C" {
 }
 
 #include "game/FlowGpPleaseNodes.h"
-#include "game/FlowGpPleasePayload.h"
+#include "game/types/ItemInfoPanel.h"
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"

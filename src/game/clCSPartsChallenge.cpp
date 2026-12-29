@@ -25,7 +25,7 @@
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/clMnBackTask.h"
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/BootDispatcher.h"
 #include "game/InputButtons.h"
@@ -160,8 +160,7 @@ void clCSPartsChallenge::Update() {
         }
     }
     if (!ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
-        ClSound_PlayBgmStream(BGM_CHA_SYS);
-        clStream_setVolume(BGM_CHA_SYS, ClSound_GetBgmVolume());
+        ClSound_PlayBgm(BGM_CHA_SYS);
     }
     switch (state) {
     case CHALLENGE_TITLE_IN:
@@ -174,7 +173,7 @@ void clCSPartsChallenge::Update() {
         break;
     case CHALLENGE_TITLE_WAIT:
         if (0.0f == stateTimer) {
-            anims[0]->Reload(0x1BC);
+            anims[0]->Reload(444);
             OpenPedal();
         }
         if ((stateTimer += 1.0f) > 300.0f || pressed) {

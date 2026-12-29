@@ -11,7 +11,7 @@
 #include "game/CSParts.h"
 #include "game/clGame.h"
 
-#include "game/SpriteAnimHandle_private.h"
+#include "game/types/SpriteAnimHandle.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbSyncTable.h"
 #include "game/GameIds.h"
@@ -174,6 +174,8 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
     ReleaseResource(RES_SLOT_FRAME_ABSENT_0);
 }
 
+/* Keeps each of the four slot icons on its slot's state; once closing,
+ * stops after 15 frames. The icons animate in every state. */
 void clCSPartsContPlayerBT::Update() {
     switch (state) {
     case STATE_INIT:
@@ -218,10 +220,11 @@ void clCSPartsContPlayerBT::BeginClose() {
     }
 }
 
+/* The slots waiting or at the entry figure. */
 int clCSPartsContPlayerBT::CountFlagged() {
     int n = 0;
     for (int i = 0; i < 4; i++) {
-        if (slotState[i] == 1 || slotState[i] == 3) {
+        if (slotState[i] == SLOT_WAITING || slotState[i] == SLOT_FIGURE) {
             n++;
         }
     }

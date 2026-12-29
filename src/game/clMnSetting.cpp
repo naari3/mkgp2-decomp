@@ -42,6 +42,9 @@ extern const float g_pedalPromptY = 457.0f;
 extern "C" int MenuInput_GetDir(clInputInterface *input) {
     return teSingleton<clMenuInput>::GetInstance()->dir;
 }
+/* Clears the card info and sets its default flags, six entries each (what
+ * the arrays a1..f4 hold is not known); with the card reader on, entry 5
+ * of a1..a4 is 0 and only column 0 of c1..c4 is set. */
 void clMnCardInfo::Init() {
     int i;
     checkCount = 0;

@@ -12,6 +12,7 @@
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CounterPop.h"
+#include "game/SpriteShowInline.h"
 
 /* Where the rank sits on screen. */
 static const float sRankPos[2] = { 582.5f, 58.5f };
@@ -33,8 +34,7 @@ clRnkDisp::clRnkDisp(int layer_)
     res.mode = RESCTRL_TEV_TINT;
     sprites[1] = res.CreateHandle(layer);
     for (int i = 0; i < 2; ++i) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
 }
 clRnkDisp::~clRnkDisp() {
@@ -43,6 +43,7 @@ clRnkDisp::~clRnkDisp() {
     }
 }
 extern "C" clRnkDisp *clRnkDisp_Create(int layer) { return new clRnkDisp(layer); }
+/* Sets the place (clamped to 0..7), popping the number when it changes. */
 void clRnkDisp::SetPosition(int newPosition) {
     int p = newPosition;
     if (p >= 8) {
@@ -111,8 +112,7 @@ void clRnkDisp::Update() {
             state = STATE_HIDDEN;
             ReleaseResource(RES_RANK_0);
             for (int i = 0; i < 2; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
+                SpriteHandle_Hide(sprites[i]);
             }
             return;
         }

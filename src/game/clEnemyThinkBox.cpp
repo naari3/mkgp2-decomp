@@ -26,7 +26,7 @@
 #include "game/types/AISystem.h"
 #include "game/EnemyParamAux.h"
 #include "game/types/Vec.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/Vec3c.h"
 #include "game/clNormal3D.h"
 #include "game/car.h"
@@ -42,7 +42,7 @@ public:
     void DecideAndUseItem(int kart);
     clCarObject *car;         /* the human player's car ranked last (AISystem::Update) */
     clCarObject *partnerCar;  /* and the one ranked first */
-    int frame, characterCount;
+    int frame, dkCount; /* karts driven by Donkey Kong; nothing reads it */
     float DistanceBonus(clEnemyThink *ctrl, int kart);
 };
 /* Versus, client cabinet. */
@@ -104,10 +104,12 @@ inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
     car = 0;
     partnerCar = 0;
     frame = 0;
-    characterCount = 0;
+    dkCount = 0;
     for (int i = 0; i < 8; ++i)
-        if (GetKartSlotCharId(i) == 6) ++characterCount;
+        if (GetKartSlotCharId(i) == CHARA_DK) ++dkCount;
 }
+/* Follows at a tenth of the course's path points and picks the first pair
+ * record whose kart is a player's (slot 0..3). */
 inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
     followDistance = g_pathSystem->cursor.GetTotalCount() / 10;
     useBoost = 0;
@@ -127,6 +129,8 @@ inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
 }
 inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
+/* The grand prix think box, also for a hosting cabinet outside versus; the
+ * versus host's or, on a client cabinet, the client's. */
 extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
     if (g_gameMode == GAMEMODE_GP) return new clEnemyThinkBoxGrandPrix;
     if (g_isCommHost) {
@@ -144,6 +148,7 @@ extern "C"{
 #include "game/clEnemyParam.h"
 #include "game/clGameMain.h"
 }
+/* Empties the 8 pair records. */
 static void ResetPairRecords()
 {
     for (int i = 0; i < 8; i++) {
@@ -262,6 +267,7 @@ static clCarObject *FindLast() {
     }
     return last;
 }
+/* The players' car ranked first. */
 static clCarObject *FindFirst() {
     clCarObject *first = 0;
     int best = 8;
@@ -311,6 +317,7 @@ void AISystem::Update() {
 }
 
 extern "C" {
+/* Debug drawing of every computer kart and the path, outside time attack. */
 void AISystem::RenderAll(int arg) {
     if (g_gameMode != GAMEMODE_TA) {
         for (int i = 0; i < 8; i++) {
@@ -334,6 +341,8 @@ float PseudoRandom_Next(void) {
     }
     return tbl[g_pseudoRandomCounter++ % 16];
 }
+/* 0..15: in versus from the host's synced seed, else the next entry of a
+ * fixed shuffle. */
 int PseudoRandom_NextIndex(void) {
     int tbl[16] = {13, 7, 8, 9, 10, 12, 2, 1, 3, 14, 11, 4, 6, 0, 15, 5};
     if (g_gameMode == GAMEMODE_VS) {
@@ -402,6 +411,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
         }
     }
 }
+/* From index on, the first pair record whose kart has that rank. */
 static void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPairRecord *&record) {
     for (; index < 8; ++index) {
         record = &g_aiPairRecords[index];
@@ -570,6 +580,7 @@ static float StartSpeed(int kart) {
 extern "C"{
 #include "game/Rand.h"
 }
+/* The kart's item list for this mode, cup and round. */
 static int *ItemList(int kart) {
     int mode;
     int *items;
@@ -612,6 +623,7 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 
 extern "C" {
 #include "MSL_C/arith.h"
+/* The kart's speed range for this cup and round, scaled by its own factor. */
 static void SetInitialSpeed(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int cup = g_cupId;
@@ -623,6 +635,7 @@ static void SetInitialSpeed(int kart) {
     max *= scale;
     ctrl->SetSpeed(min, max);
 }
+/* The speed bonus for the laps left, the waypoint and the rank. */
 inline float clEnemyThink::LapBonus(int kart) {
     int lap;
     int rank = GetDriver()->rank;
@@ -775,6 +788,9 @@ float clEnemyThinkBoxGrandPrix::CatchUpBonus(AIPairRecord *record, AIPairRecord 
     if (bonus < 0.0f) bonus = -bonus;
     return bonus;
 }
+/* Starts holding the kart back for 120 frames: a slowdown of 2.4 per
+ * waypoint that the gap to the other kart differs from followDistance
+ * (always negative). */
 float clEnemyThinkBoxGrandPrix::HoldBackBonus(AIPairRecord *record, AIPairRecord *other) {
     if (record->paceState != AI_PACE_FREE) return 0.0f;
     record->paceState = AI_PACE_HOLD_BACK;
@@ -977,6 +993,7 @@ static void ResetSpeedBonus(AIPairRecord *record) {
         record->inSpeedRange = 0;
     }
 }
+/* Gives every pair record the bonus and refreshes it against position. */
 static void UpdateRecords(int &i, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
         AIPairRecord *record = &g_aiPairRecords[i];

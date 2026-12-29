@@ -21,7 +21,7 @@
 
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "game/types/HSD_JObj.h"

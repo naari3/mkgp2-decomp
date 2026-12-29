@@ -35,6 +35,8 @@ void JObjTranslateDObjs(struct HSD_JObj *jobj, float x, float y);
 void JObjTree_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
 void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
 void JObjTree_SetMObjBuffers(struct HSD_JObj *jobj, void *src);
+/* a buffer setting for JObjTree_SetMObjBuffers (miyazakishare.cpp's data) */
+extern unsigned char g_mobjBufferMode1[];
 void JObjTree_SetMObjBufferPreset(struct HSD_JObj *jobj, int mode);
 void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
 /* Sets render-mode flags on a material (miyazakishare.cpp). */

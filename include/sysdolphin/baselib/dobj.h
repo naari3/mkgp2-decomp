@@ -31,6 +31,9 @@ void HSD_DObjAddAnimAll(HSD_DObj* dobj, HSD_MatAnim* matanim,
                  HSD_ShapeAnimDObj* shapeanimdobj);  /* HSD_DObjAddAnimAll */
 void HSD_DObjReqAnimAllByFlags(HSD_DObj* dobj, float frame, unsigned int flags);
 void HSD_DObjAnimAll(HSD_DObj* dobj);                    /* HSD_DObjAnimAll */
+HSD_DObj* HSD_DObjAlloc(void);
+void HSD_DObjInsertNext(HSD_DObj* dobj, HSD_DObj* next);
+void HSD_DObjRemove(HSD_DObj* dobj);
 
 #ifdef __cplusplus
 }

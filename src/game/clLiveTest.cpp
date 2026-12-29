@@ -2,10 +2,11 @@
  * clLiveTest (0x801B70EC..0x801B76C8): the "Live Test" entry of the debug scene list
  * (main.cpp), a browser for the race voice clips. Steering scrolls the clip
  * list, the accelerator and brake lengthen or shorten the selected clip's
- * length, button 0x800 steps to the next clip, 0x2000 plays the selected one
- * and 0x400 calls RaceVoice_LiveTestButton. Draw lists five clips around the
+ * length, the service button steps to the next clip, the item button plays
+ * the selected one and the cancel button calls RaceVoice_LiveTestButton. Draw lists five clips around the
  * selection and the play time of the voice stream. The destructor deletes
- * g_displayContext only when it is already null, so the context is kept.
+ * g_displayContext only when it is already null, so the context is kept
+ * (original_bugs.md).
  */
 #include "game/InputButtons.h"
 #include "game/voice/RaceVoice.h"
@@ -17,16 +18,9 @@
 #include "game/BootDispatcher.h"
 #include "game/speed_curves.h"
 #include "game/TestMenuPage.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/VoiceClip.h"
 #include "game/FloatStep.h"
-
-/* What clLiveTest.cpp uses from the voice code that no header declares. */
-
-extern "C" {
-int VoiceClip_WrapId(int id);
-extern OSTime g_voiceStreamLastPollTime, g_voiceStreamStartTime;
-}
 
 struct clLiveTest : clJobRunner {
     clLiveTest() {
@@ -55,6 +49,9 @@ clLiveTest::~clLiveTest() {
     VoiceSystem_Shutdown();
 }
 
+/* The wheel scrolls the clip list (the service button steps one down),
+ * the pedals lengthen or shorten the selected clip's length, the item
+ * button plays it and the cancel button runs the race voice test. */
 int clLiveTest::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     VoiceClip *clip = VoiceClip_Get(selection);
@@ -92,6 +89,9 @@ int clLiveTest::Update() {
     return FLOWJUMP_STAY;
 }
 
+/* Lists five clips around the selection with their lengths, marks the
+ * wheel's direction above or below, and shows how long the stream has
+ * played. */
 void clLiveTest::Draw() {
     if (context) {
         float axis = GetInputManager()->GetPlayer(0)->GetSteering();

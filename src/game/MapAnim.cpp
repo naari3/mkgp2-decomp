@@ -601,6 +601,7 @@ void clMapAnim::Draw() {
     }
 }
 
+/* The frame of a track's last key (the keys end with frame -1). */
 static int TrackLength(const TrackKey *keys) {
     const TrackKey *cursor = keys;
     int count = 0;
@@ -640,6 +641,7 @@ static void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
 
 static const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
 
+/* Moves the nine tracks (position, rotation, scale) to frame. */
 void clMapAnim::Seek(int frame) {
     SeekTrack(GetTrack(tracks, 0), &state[0], frame);
     SeekTrack(GetTrack(tracks, 1), &state[1], frame);
@@ -701,7 +703,7 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
     int index = 0;
     for (; cursor->name; ++cursor, ++index) {
         if (strcmp(cursor->name, name) == 0) {
-            DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 0x164);
+            DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 356);
             DebugPrintf("  %d : %s\n", group, name);
             AddTracks(&groups[index], group, model);
             AddAnimated(groups[index].animated, group, model);
@@ -712,6 +714,8 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
     return 0;
 }
 
+/* A task per named joint of the group's track list, animating that joint;
+ * a name the model lacks is reported and skipped. */
 void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D *model) {
     const TrackBinding *cursor;
     const TrackBinding *first = entry->tracks;
@@ -723,7 +727,7 @@ void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D 
         HSD_JObj *joint = model->ResolveJointByName(cursor->name);
         if (!joint) {
             DebugPrintf("  [ Anim Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", cursor->name,
-                        0x18E);
+                        398);
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, cursor->tracks);
@@ -744,7 +748,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
         HSD_JObj *joint = model->ResolveJointByName(cursor->name);
         if (!joint) {
             DebugPrintf("  [ Instance Original ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n",
-                        cursor->name, 0x1B1);
+                        cursor->name, 433);
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, &kTrk_None);
@@ -752,7 +756,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
         for (name = cursor->children; *name; ++name) {
             HSD_JObj *child = model->ResolveJointByName(*name);
             if (!child) {
-                DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 0x1C7);
+                DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 455);
                 continue;
             }
             task->AddChild(child);
@@ -760,6 +764,8 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
     }
 }
 
+/* A task per named joint that plays the model's own (HSD) animation; a
+ * name the model lacks is reported and skipped. */
 void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNormal3D *model) {
     const char *const *cursor;
     if (!animated) {
@@ -769,7 +775,7 @@ void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNor
     for (; *cursor; ++cursor) {
         HSD_JObj *joint = model->ResolveJointByName(*cursor);
         if (!joint) {
-            DebugPrintf("  [ Anim HSD Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *cursor, 0x1ED);
+            DebugPrintf("  [ Anim HSD Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *cursor, 493);
             continue;
         }
         clMapAnimHSD *task = new clMapAnimHSD(joint);
@@ -810,6 +816,9 @@ void clMapAnimManager::DrawGroup(int group) {
         }
     }
 }
+/* Moves every track task of the group to frame value. The range check
+ * compares group with the size of that group's list rather than with the
+ * 32 groups (original_bugs.md); the only callers pass group 0. */
 void clMapAnimManager::SeekMapAnims(int group, int value) {
     if (group < 0 || group >= buckets[group].size()) {
         return;

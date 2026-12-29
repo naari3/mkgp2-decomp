@@ -11,7 +11,7 @@
 #include "game/ChoicePanel.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/Sprite.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clInputInterface.h"
@@ -30,10 +30,8 @@ typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
 
+#include "game/PeerDigitAnims.h"
 extern "C" {
-int g_entryBTPeerAnimIds[5] = {
-    6936, 6937, 6938, 6939, 7874
-};
 struct InputManager;
 }
 
@@ -53,15 +51,13 @@ clFlowEntryBT::clFlowEntryBT() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     takeCard = 1;
-    icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
+    icon->SetAnimParam(6936, kPeerDigitAnims[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
         takeCard = 0;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     SetupBgSprites(1);
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
@@ -74,12 +70,11 @@ clFlowEntryBT::clFlowEntryBT() {
 }
 
 clFlowEntryBT::~clFlowEntryBT() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     MenuInput_Disable();
     if (icon != 0) {
-        icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], 6936);
+        icon->SetAnimParam(kPeerDigitAnims[peerCount], 6936);
     }
     delete dialog;
     delete icon;
@@ -99,7 +94,7 @@ int clFlowEntryBT::Update() {
     int n = CountPeersInBattleWithRole(g_localPcbRole);
     if (peerCount != n) {
         if (icon != 0) {
-            icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], g_entryBTPeerAnimIds[n]);
+            icon->SetAnimParam(kPeerDigitAnims[peerCount], kPeerDigitAnims[n]);
         }
         peerCount = n;
     }
@@ -189,6 +184,7 @@ int clFlowEntryBT::Update() {
     return -1;
 }
 
+/* The icon, the full-screen fade once sync is under 6, and the dialog. */
 void clFlowEntryBT::Draw() {
     if (icon != 0) {
         icon->Draw();

@@ -19,7 +19,7 @@
 #include "game/types/Vec.h"
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
@@ -275,6 +275,8 @@ void clWater::Update() {
     }
 }
 
+/* Dino stadium's water as one, unless the camera is inside it; elsewhere
+ * every water item. */
 void clWater::Draw() {
     if (type == CUP_DN) {
         if (inside == 1) {

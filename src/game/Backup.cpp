@@ -11,9 +11,8 @@
 #include "game/PCBCheck.h"
 #include "triforce/acsocket.h"
 #include "triforce/ambackup.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/BackupData.h"
-#include "game/types/OSCalendarTime.h"
 #include "triforce/amcoin.h"
 #include "triforce/coin_config.h"
 #include "game/types/HiScoreName.h"

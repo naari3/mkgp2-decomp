@@ -46,18 +46,13 @@
 extern "C" {
 struct InputManager;
 #include <dolphin/gx/GXManage.h>
-/* clEzNamCam2's image copy; its header (NamCamFlow_missing_private.h) also
- * brings that unit's GX inlines, so the prototype is repeated here. */
+/* clEzNamCam2's image copy (clEzNamCam2.cpp, which has no header). */
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
 
 extern unsigned char g_confirmFlag;
 
 }
 
-struct MileageEntry {
-    int miles;
-    short label, title;
-};
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */
@@ -82,15 +77,10 @@ static MileageCharacterAnims mileageCharacter[CHARA_COUNT] = {
     {RES_NAMCAM_FRAME_WALUIGI,RES_CP_CAP_WALUIGI}, /* CHARA_WALUIGI */
     {RES_NAMCAM_FRAME_MAMETCH,RES_CP_CAP_MAMETCH} /* CHARA_MAMETCH */
 };
-static MileageEntry mileageEntries[NAMCAM_FRAMES - 1] = {
-    {70,RES_CP_WIG_PROFESSOR,RES_NAMCAM_FRAME_WIG_PROFESSOR},{310,RES_CP_WIG_COWBOY,RES_NAMCAM_FRAME_WIG_COWBOY},{550,RES_CP_WIG_COLOURFUL,RES_NAMCAM_FRAME_WIG_COLOURFUL},
-    {790,RES_CP_WIG_CLEOPATRA,RES_NAMCAM_FRAME_WIG_CLEOPATRA},{1030,RES_CP_WIG_PIRATE,RES_NAMCAM_FRAME_WIG_PIRATE},{1270,RES_CP_WIG_SAMURAI,RES_NAMCAM_FRAME_WIG_SAMURAI},
-    {1510,RES_CP_WIG_BEAR,RES_NAMCAM_FRAME_WIG_BEAR},{1750,RES_CP_WIG_CAT,RES_NAMCAM_FRAME_WIG_CAT},{1990,RES_CP_WIG_HATTER,RES_NAMCAM_FRAME_WIG_HATTER},
-    {2230,RES_CP_WIG_DINOSAUR,RES_NAMCAM_FRAME_WIG_DINOSAUR}
-};
+#include "game/NamcamWigs.h"
 
 /* Frame 0 (the character's) is always offered; frame i of 1 to 10 once the
- * card's coin mileage reaches mileageEntries[i - 1] (below the first step,
+ * card's coin mileage reaches kNamcamWigs[i - 1] (below the first step,
  * one random frame instead); all of them without card play. The photo is
  * skipped (on to FLOW_CUP or FLOW_COURSE) when the card's NamCam setting
  * is off outside versus, or the camera is missing or switched off;
@@ -102,11 +92,11 @@ clFlowNamcam::clFlowNamcam() {
         available[i] = 0;
     }
     available[0] = 1;
-    if (GetCoinMilage(&g_playerData) < mileageEntries[0].miles) {
+    if (GetCoinMilage(&g_playerData) < kNamcamWigs[0].mileage) {
         available[rand() % (NAMCAM_FRAMES - 1) + 1] = 1;
     } else {
         for (int i = 1; i < NAMCAM_FRAMES; i++) {
-            if (GetCoinMilage(&g_playerData) >= mileageEntries[i - 1].miles) {
+            if (GetCoinMilage(&g_playerData) >= kNamcamWigs[i - 1].mileage) {
                 available[i] = 1;
             }
         }
@@ -127,7 +117,7 @@ clFlowNamcam::clFlowNamcam() {
         } else {
             if (available[i]) {
                 icons[i] = new Sprite(0x1b3, 0);
-                icons[i]->SetAnimParam(RES_CP_WIG_COLOURFUL, mileageEntries[i - 1].label);
+                icons[i]->SetAnimParam(RES_CP_WIG_COLOURFUL, kNamcamWigs[i - 1].nameplate);
                 icons[i]->Preload();
                 icons[i]->alpha = 0.7f;
                 icons[i]->SetScale(0.6f);
@@ -136,7 +126,7 @@ clFlowNamcam::clFlowNamcam() {
                 icons[i] = new Sprite(0x1b1);
             }
             labels[i] = new Sprite(0x1ae, 0);
-            labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageEntries[i - 1].title);
+            labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, kNamcamWigs[i - 1].frame);
             labels[i]->Preload();
         }
         icons[i]->SetPos(51.0f * (float)i + 65.0f, 308.0f);
@@ -161,9 +151,7 @@ clFlowNamcam::clFlowNamcam() {
     namcam = new NamCamCapture;
     next = -1;
     namcam->Start();
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     SetupBgSprites(0);
     g_confirmFlag = 0;
     unsigned char allow = 1;
@@ -334,7 +322,7 @@ void clFlowNamcam::Draw() {
     frameCursor->Draw();
     labels[selection]->Draw();
     icons[selection]->Draw();
-    SprSlot_Create(0x18dd, 5);
+    SprSlot_Create(RES_NAMCAM_ALIGN_FACE_CAPTION, 5);
     SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {

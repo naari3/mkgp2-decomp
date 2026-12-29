@@ -153,6 +153,8 @@ clEzTop::~clEzTop() {
     clRom_PurgeAll();
 }
 
+/* Runs the settings scene; once it is done, copies the settings back,
+ * makes the first item the race reward item and destroys the scene. */
 int clEzTop::Update() {
     if (!scene) {
         return SCENE_GAME_MAIN;
@@ -360,6 +362,10 @@ inline void clEzTopForText::StepItem(int &item) {
         }
     }
 }
+/* Decide changes the setting of the row under the cursor (each wraps around;
+ * the round row also takes the course of that round of the cup in grand
+ * prix); up and down, or service, move the cursor while decide is not held;
+ * cancel ends the scene. */
 void clEzTopForText::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char pressed = input->IsPressed(INPUT_DECIDE);
@@ -488,6 +494,8 @@ void clEzTopForText::Update() {
     }
 }
 
+/* One text line per setting with ">>" at the cursor row, the item names,
+ * and the item widgets (the second and third only when itemChoiceMode is 1). */
 void clEzTopForText::Draw() {
     OverlayText(2, 0, row, ">>");
     OverlayText(2, 3, 0, "stage       : %02d : %s", cup, DebugOverlay_GetCupLabel(cup));

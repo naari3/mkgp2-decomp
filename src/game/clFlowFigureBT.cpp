@@ -1,7 +1,7 @@
 /*
  * 0x8020D1C0..0x8020DAA0: the join screen of a linked battle, the battle
  * twin of clFlowFigure: the "versus entry open" banner (RES_VS_ENTRY_OPEN),
- * the number of joined cabinets (g_figureBTPeerAnimIds) and the countdown
+ * the number of joined cabinets (kPeerDigitAnims) and the countdown
  * of the sync table; a coin inserted meanwhile sets g_pcbCreditChanged.
  * Step picks the next sync target.
  */
@@ -12,7 +12,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/Sprite.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clFlowFigureBT.h"
@@ -29,11 +29,8 @@ typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
 
+#include "game/PeerDigitAnims.h"
 extern "C" {
-int g_figureBTPeerAnimIds[5] = {
-    RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_VS_WAIT_DIGIT_0 + 2, RES_VS_WAIT_DIGIT_0 + 3,
-    RES_VS_WAIT_DIGIT_4
-};
 struct InputManager;
 }
 
@@ -56,20 +53,17 @@ clFlowFigureBT::clFlowFigureBT() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    sprites[1]->SetAnimParam(RES_VS_WAIT_DIGIT_0, g_figureBTPeerAnimIds[peerCount]);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    sprites[1]->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
+    MenuInput_Enable();
 }
 
 clFlowFigureBT::~clFlowFigureBT() {
     MenuInput_Disable();
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(RES_PLATE_BLUE);
-    sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], RES_VS_WAIT_DIGIT_0);
+    sprites[1]->SetAnimParam(kPeerDigitAnims[peerCount], RES_VS_WAIT_DIGIT_0);
     delete sprites[0];
     delete sprites[1];
     delete sprites[2];
@@ -102,7 +96,7 @@ int clFlowFigureBT::Update() {
     int n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
         if (sprites[1] != 0) {
-            sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], g_figureBTPeerAnimIds[n]);
+            sprites[1]->SetAnimParam(kPeerDigitAnims[peerCount], kPeerDigitAnims[n]);
         }
         peerCount = n;
     }
@@ -117,6 +111,9 @@ int clFlowFigureBT::Update() {
     return Step();
 }
 
+/* Sprite 0, the entry plate (animation 0x10, or the still plate
+ * with "entry open" and, when the hint is up, the skip hint),
+ * the sprite at (180, 56), and the full-screen fade once sync is under 6. */
 void clFlowFigureBT::Draw() {
     if (sprites[0] != 0) {
         sprites[0]->Draw();

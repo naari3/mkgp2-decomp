@@ -48,7 +48,7 @@
 #include "game/types/CoinTable.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/mem_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -74,7 +74,9 @@
 #include "game/types/Vec.h"
 #include "game/HsdRefInline.h"
 #include "game/ChallengeFrame.h"
+#include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
+#include "game/SoundOnceInline.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;
@@ -172,13 +174,9 @@ inline void BiribiriObstacles::Update() {
     }
     model[6]->Exec();
     if (dist >= 0.0f) {
-        if (!SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
-            SoundMgr_PlaySE(SE_ELECTRIC_LOOP);
-        }
+        SoundMgr_PlayIfStopped(SE_ELECTRIC_LOOP);
         SoundMgr_SetPos(SE_ELECTRIC_LOOP, &nearest);
-    } else if (SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
-        SoundMgr_Stop(SE_ELECTRIC_LOOP);
-    }
+    } else SoundMgr_StopIfPlaying(SE_ELECTRIC_LOOP);
 }
 
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
@@ -282,7 +280,6 @@ clCGamePC::clCGamePC() {
     unused.z = 0.0f;
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 3,
                           0, 0);
@@ -290,9 +287,7 @@ clCGamePC::clCGamePC() {
     car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -319,28 +314,16 @@ clCGamePC::~clCGamePC() {
         g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
-    delete scene;
-    delete lakitu;
-    delete goalCamera;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow) {
-        delete shadow;
-    }
-    if (lights) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete obstacles;
     if (goal) {
         delete goal;
     }
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of
@@ -380,28 +363,12 @@ int clCGamePC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        float accelerator;
-        if (g_autoAccelerate == 0) {
-            accelerator = input->GetAccelerator();
-        } else {
-            accelerator = 0.8f;
-        }
-        float brake = input->GetBrake();
-        if (HandleBrakeInput(accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
-            accelerator = 1.0f;
-        }
-        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        car->FrameUpdate(0);
-        car->UpdateCamera(scene, 0);
+        Challenge_DriveKart(this, input, car, scene);
     } else {
-        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        car->SetSpeedScale(0.5f);
-        car->FrameUpdate(0);
+        Challenge_CoastKart(car, 0.5f);
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
-    ClSound_UpdateListenerFromCourseCamera();
-    lakitu->UpdateCountdown();
-    environment->UpdateAndCullZones_Timed();
+    Challenge_UpdateSurroundings(lakitu, environment);
     obstacles->Update();
     if (finished == 0) {
         Vec pos;
@@ -468,9 +435,7 @@ int clCGamePC::Update() {
         }
         resultTimer++;
     }
-    if (g_raceSound) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -517,11 +482,8 @@ void clCGamePC::Draw() {
         return;
     }
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&scene);
-        car->Render(0);
-        lakitu->RenderJObjIfWithinRange();
-        environment->RenderObjects_Timed();
+        Scene_BeginDraw(scene);
+        Challenge_DrawKartAndCourse(car, lakitu, environment);
         environment->RenderSubsystemPass2_Timed();
         obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();

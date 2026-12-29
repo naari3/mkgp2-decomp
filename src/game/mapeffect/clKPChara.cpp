@@ -25,8 +25,9 @@
 #include "game/Debug.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/clKPChara.h"
+#include "game/KartPosition.h"
 
 /* CoursePropData::kind of the Koopa course characters: index into sKinds. */
 enum KPCharaKind {
@@ -122,6 +123,10 @@ static const CoursePropData **SelectCourseProps() {
     }
 }
 
+/* The Koopa Paratroopa watches Bowser: when the first Bowser kart (only
+ * the first is tested) comes within 500, it turns to look (frames 41..59),
+ * watches while he stays (60..100), then turns back (101..120); otherwise
+ * it idles on frames 0..40. */
 inline void clKPCharaData_NokoPata::Update() {
     KartDriver *k;
     unsigned char near = 0;
@@ -129,9 +134,7 @@ inline void clKPCharaData_NokoPata::Update() {
     for (int i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
-            v.x = k->GetKartRootMtx()[0][3];
-            v.y = k->GetKartRootMtx()[1][3];
-            v.z = k->GetKartRootMtx()[2][3];
+            KartDriver_ReadPosition(k, &v);
             PSVECSubtract(&v, (const Vec *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) {
                 near = 1;
@@ -244,6 +247,8 @@ void clKPChara::Update() {
     }
 }
 
+/* Draws each castle character in view on its own frame, place, turn and
+ * its kind's scale. */
 void clKPChara::Draw() {
     for (clKPCharaData *node = nodes; node != 0; node = node->next) {
         const CoursePropData *d = node->data;

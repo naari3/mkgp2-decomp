@@ -123,8 +123,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
     if (11.0f <= group->clock.time) {
         i = 0;
         for (; i < 4; ++i) {
-            group->children[i]->Free();
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         self->Free();
         return;
@@ -277,10 +276,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec translation;
             Vec delta;
-            Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
-            Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-            Vec3_Copy(&self->work.offset, &translation);
+            DrawEffect_MoveWithKart(self, translation, delta);
         }
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         { self->slot.SetPositionFromVec(self->pos); }
@@ -856,10 +852,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
     if (self->work.driver != 0) {
         Vec kartPos;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&delta, &kartPos, &self->work.offset);
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
-        Vec3_Copy(&self->work.offset, &kartPos);
+        DrawEffect_MoveWithKart(self, kartPos, delta);
     }
     { self->slot.SetPositionFromVec(self->pos); }
     { self->slot.SetRotationXYZFromVec(self->rot); }

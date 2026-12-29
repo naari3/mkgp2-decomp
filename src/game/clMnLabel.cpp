@@ -1,7 +1,7 @@
 /*
  * clMnLabel @ 0x80202180..0x80202CC0: the menu's title label (one of the
  * kMnLabelResIds sprites). clMnLabel_Select switches it, sliding the old
- * title out and the new one in; the card menu (clMnCardT0) picks 0x10..0x12.
+ * title out and the new one in; the card menu (clMnCardT0) picks MNLABEL_RENEW_CARD .. MNLABEL_HAVE_CARD.
  */
 
 #include "game/FlowCountdown.h"
@@ -72,6 +72,9 @@ extern "C" int clMnLabel_Add(int cur) {
     return 1;
 }
 
+/* Switches the title to label sel, sliding the old one out. The range
+ * check tests the old label, not sel (original_bugs.md); every caller
+ * passes a valid label. */
 extern "C" int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;

@@ -25,7 +25,13 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/KartDriver.h"
-#include "game/PhysicsCollisionPrivate.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
+#include "game/types/math_fns.h"
+#include "game/clObjCollChecker.h"
+#include "game/KartItem.h"
+#include "sysdolphin/baselib/mtx.h"
+#include "game/clGameMain.h"
+#include "game/types/AISystem.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/types/Vec.h"
 #include "game/types/AIPairRecord.h"
@@ -550,7 +556,7 @@ void clEnemyRunInterface::GroundedMovement() {
 
 /* 0x801EE7F0..0x801EECD8 */
 #include "game/PathManager.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/types/PathManager.h"
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
@@ -988,6 +994,7 @@ static void WrapHitDegrees(float &yaw)
     while (yaw < 0.0f) yaw += 360.0f;
 }
 
+/* yaw relative to heading, in degrees, wrapped. */
 static float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
@@ -997,6 +1004,8 @@ static float RelativeHitYaw(float yaw, float heading)
     return yaw;
 }
 
+/* Scales this frame's movement (position - previous) by scale and moves
+ * position to match. */
 static void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
     movement = position;
@@ -1166,6 +1175,8 @@ void clEnemyRunInterface::TravelForward() {
 
 /* 0x801EC9AC..0x801ECA14 */
 extern "C" {
+/* Picks the kart's start dash, if any: its frames and its speed (the
+ * table's value divided by 60 three times). */
 void clEnemyRunInterface::PickStartDash() {
     float value;
     int id = EnemyStartDash_Pick(kartId);

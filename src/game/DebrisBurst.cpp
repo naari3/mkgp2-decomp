@@ -16,7 +16,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clLavaSplash.h"
 #include "game/types/CastleDebris.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"
@@ -141,6 +141,8 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
     return -1;
 }
 
+/* Lets each live piece of the castle fall (gravity 0.2 a frame, at most
+ * 10); below -110 it splashes into the lava and hides. */
 void CastleDebris::Update() {
     Vec pos;
 

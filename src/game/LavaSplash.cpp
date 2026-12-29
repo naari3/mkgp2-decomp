@@ -14,7 +14,6 @@
 
 #include "game/types/clNormal3D.h"
 
-#include "game/types/MtxTypes.h"
 
 #include "game/types/GXChannel.h"
 
@@ -30,9 +29,10 @@
 
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
+#include "game/MtxTranslationInline.h"
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
@@ -98,6 +98,9 @@ clLavaSplash::~clLavaSplash() {
     DebugPrintf(" DeleteMapEffect : clLavaSplash\n");
 }
 
+/* Starts a splash of size at (x, y, z) in a free slot of 30: ten drops
+ * thrown out at random angles and upward. Returns 0 when none is free or
+ * the models are missing. */
 int clLavaSplash::Spawn(float x, float y, float z, float size) {
     if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return 0;
@@ -121,7 +124,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
                 bursts[i].sparks[j].pos.x = x;
                 bursts[i].sparks[j].pos.y = y;
                 bursts[i].sparks[j].pos.z = z;
-                bursts[i].sparks[j].drag = 0.1f * size;
+                bursts[i].sparks[j].scale = 0.1f * size;
                 bursts[i].sparks[j].gravity = 0.2f * size;
             }
             bursts[i].active = 1;
@@ -131,6 +134,8 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
     return 0;
 }
 
+/* Steps the splashes: the column rises over 7 frames and sinks by 15,
+ * the drops fly and fall, and a splash ends after 37 frames. */
 void clLavaSplash::Update() {
     if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return;
@@ -158,6 +163,8 @@ void clLavaSplash::Update() {
     }
 }
 
+/* Draws the splashes in view: the rising column, the ring (one of its
+ * eight joints shown per two frames, for 15 frames) and the drops. */
 void clLavaSplash::Draw() {
     LavaSparkBurst *b;
     Mtx m;
@@ -177,9 +184,7 @@ void clLavaSplash::Draw() {
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible && b->scale > 0.0f) {
                 PSMTXScale(m, b->size, b->size * b->scale, b->size);
-                m[0][3] = b->pos.x;
-                m[1][3] = b->pos.y;
-                m[2][3] = b->pos.z;
+                Mtx_SetTranslation(m, b->pos);
                 ch.PushTransform(m);
             }
         }
@@ -201,10 +206,8 @@ void clLavaSplash::Draw() {
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible) {
                 for (int j = 0; j < 10; j++) {
-                    PSMTXScale(m, b->sparks[j].drag, b->sparks[j].drag, b->sparks[j].drag);
-                    m[0][3] = b->sparks[j].pos.x;
-                    m[1][3] = b->sparks[j].pos.y;
-                    m[2][3] = b->sparks[j].pos.z;
+                    PSMTXScale(m, b->sparks[j].scale, b->sparks[j].scale, b->sparks[j].scale);
+                    Mtx_SetTranslation(m, b->sparks[j].pos);
                     ch.PushTransform(m);
                 }
             }

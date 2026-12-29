@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_MTX_H_
 #define _DOLPHIN_MTX_H_
 
-#include <dolphin/types.h>
+#include <dolphin/types_base.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -20,9 +20,14 @@ typedef struct {
     s16 x, y, z;
 } S16Vec, *S16VecPtr;
 
-typedef struct {
+/* game/types/Quat.h defines the same struct under the same guard. */
+#ifndef QUAT_DEFINED
+#define QUAT_DEFINED
+typedef struct Quat {
 	f32 x, y, z, w;
-} Quaternion, *QuaternionPtr, Qtrn, *QtrnPtr;
+} Quat;
+#endif
+typedef Quat Quaternion, *QuaternionPtr, Qtrn, *QtrnPtr;
 
 typedef f32 Mtx[3][4];
 typedef f32 (*MtxPtr)[4];

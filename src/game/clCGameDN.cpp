@@ -38,6 +38,7 @@
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
+#include "game/SoundOnceInline.h"
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
@@ -84,7 +85,7 @@ extern const GoalZone g_jumpDistanceGoalZone = { { 1900.0f, -7800.0f, 2100.0f, -
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 #include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/RaceSoundInline.h"
 struct clCamera;
 #include "game/PreloadEffectResources.h"
@@ -128,9 +129,7 @@ inline GoalLine::GoalLine(const GoalLinePair *pair) {
 }
 
 inline JumpGauge::~JumpGauge() {
-    if (SoundMgr_IsActive(SE_AMBIENCE_DN)) {
-        SoundMgr_Stop(SE_AMBIENCE_DN);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_DN);
 }
 inline void JumpGauge::Set(int n) {
     count = n;
@@ -280,7 +279,6 @@ clCGameDN::clCGameDN() {
     pastGoal = 0;
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(env, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
@@ -299,9 +297,7 @@ clCGameDN::clCGameDN() {
     lines[0] = new GoalLine(&sGoalLine0);
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -328,8 +324,7 @@ clCGameDN::clCGameDN() {
 #include "game/RaceGameTeardown.h"
 
 clCGameDN::~clCGameDN() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
@@ -338,20 +333,11 @@ clCGameDN::~clCGameDN() {
     if (jumpCam != 0) {
         delete jumpCam;
     }
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete car;
     delete itemSlot;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete env;
+    ChallengeGame_DeleteCourse(env, lights, shadow);
     delete gauge;
     delete timer;
     delete hud;
@@ -693,9 +679,7 @@ int clCGameDN::Update() {
             resultFrames++;
         }
     }
-    if (g_raceSound) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 
@@ -734,9 +718,7 @@ void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
             Challenge_BeginScene(scene);
-            car->Render(0);
-            lakitu->RenderJObjIfWithinRange();
-            env->RenderObjects_Timed();
+            Challenge_DrawKartAndCourse(car, lakitu, env);
             itemSlot->Draw();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();
@@ -852,8 +834,7 @@ void clCGameDN::HandlePhysics() {
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
                 car->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                 itemSlot->SetItem(-1, 0);
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
             }
         }
         car->FrameUpdate(buttons);

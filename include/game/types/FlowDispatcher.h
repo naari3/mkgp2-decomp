@@ -11,7 +11,7 @@
  *                           service button; it ends on Update's -3, the
  *                           service button (test mode) or a link or
  *                           steering board error (an error screen until
- *                           cabinet button 0x1000)
+ *                           the test button)
  *   FlowDispatcher::TransitionTo       deletes the current runner and builds the next:
  *                           -4 the sequence menu, -1 the next row of the
  *                           table, otherwise that row

@@ -1,10 +1,16 @@
 #ifndef GAME_CARDSAVEDATA_PARSER_H
 #define GAME_CARDSAVEDATA_PARSER_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+#include "game/Debug.h"
+#include <dolphin/types_base.h>
 
+/* The unit's functions are LegacyCardData members (types/LegacyCardData.h);
+ * here are the unlock rule table's row and the bit-packed field reader that
+ * card2.cpp shares with it. */
 
-/* The unit's functions are LegacyCardData members (types/LegacyCardData.h). */
+typedef struct CardUnlockRule {
+    int id, category, savedFlag, group, slot;
+} CardUnlockRule;
+extern "C" u8 bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 
 #endif /* GAME_CARDSAVEDATA_PARSER_H */

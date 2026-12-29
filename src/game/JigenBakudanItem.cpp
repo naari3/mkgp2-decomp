@@ -36,7 +36,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/DrawEffectScatter.h"
+#include "game/ItemSmokeInline.h"
 #include "game/ItemKartHoldInline.h"
 
 /* Defined below. */
@@ -606,20 +606,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
     }
     case ITEM_HANDLE_KIN: case ITEM_MEMAI_KIN:
         if (context->aliased == 0) {
-            for (int i = 0; i < 3; ++i) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-                if (effect) {
-                    Vec3_Copy(&effect->pos, &item->position);
-                    Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    DrawEffect_Scatter(effect, -60.0f, 0.0f);
-                    effect->work.smoke.grows = 1;
-                    effect->work.smoke.size = SMOKE_SMALL;
-                    effect->work.smoke.kind = SMOKE_SIRATAMA;
-                    effect->work.driver = context->target;
-                    Vec3_Set(&effect->work.offset, 0.5f, 0.5f, 1.0f);
-                    effect->work.smoke.shade = SMOKE_FULL;
-                }
-            }
+            Item_SmokeBurst(3, item, -60.0f, 0.0f, SMOKE_SMALL, SMOKE_SIRATAMA, context, 0.5f, 0.5f, 1.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, item->position);
         } else {
             SpawnSmallExplosion(item, context);

@@ -28,6 +28,8 @@ struct HSD_Joint;
 void HSD_JObjAddAnimAll(HSD_JObj* jobj, struct HSD_AnimJoint* ajoint, struct HSD_MatAnimJoint* matjoint, struct HSD_ShapeAnimJoint* sjoint);
 void HSD_JObjCheckDepend(HSD_JObj* jobj);
 void HSD_JObjCheckDependAll(HSD_JObj* jobj);
+void HSD_JObjAddDObj(HSD_JObj* jobj, HSD_DObj* dobj);
+HSD_JObj* HSD_JObjAlloc(void);
 void HSD_JObjClearFlags(HSD_JObj* jobj, unsigned int mask);
 void HSD_JObjClearFlagsAll(HSD_JObj* jobj, unsigned int flags);
 void HSD_JObjDispAll(HSD_JObj* jobj, float (*vmtx)[4], unsigned int flags, unsigned int rendermode);

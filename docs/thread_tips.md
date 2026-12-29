@@ -10954,7 +10954,7 @@ copies with guessed names. Method that kept every step byte-identical:
 - `tools/helpers/decl_to_header.py UNIT... [--write]` replaces a unit's
   hand-written declarations by the owners' headers and keeps a change only
   when the unit's code stays the same (PSMTX* / PSVEC* and the Vec3_* helpers
-  are in `include/game/types/mtx_fns.h`). When code changes, the usual causes
+  come from `<dolphin/mtx.h>`). When code changes, the usual causes
   are a parameter the header types `bool` (the caller then normalises an
   `unsigned char`: type the member `bool`), and an inline member the header
   shows that the unit called out of line.
@@ -15782,6 +15782,11 @@ at a time and then all together. What is left as a private helper:
   When one caller out of many refuses, look at who inlines that caller: the
   longer written-out body can be what keeps it above the 512 limit.
 - A shared inline that changes the code when it takes `T *p` often fits when it takes the caller's pointer by reference (`T *&p`, or `T *const &p` where some callers pass an expression): a member or `children[i]` is then read again at each step, as the written-out code does. `Item_PoseModel`, `Model_MoveToJoint` and the `DrawEffect_PlaceSlot` family went from no site to nearly every site this way. A scratch `Vec` goes in as the caller's (`Vec *root`), not as a local of the inline. When a site still refuses, look at the function around it: `Item_Finish` in `Item_HanakusoBakudan.cpp` makes its function small enough to be inlined into the tick, so the written-out form is the only one there.
+- When only a field of an object is needed, pass the object, not the field's address: `Item_SmokeBurst(ItemObject *&item, ..., ItemWorkCommon *&work)` fits where `(Vec *from, KartDriver *&driver)` keeps an extra register alive across the loop.
+- When an inlined body differs only in which of two float registers holds what (f30/f31 swapped), declare the locals in the other order; `Challenge_DriveKart` needs `float brake;` before `float accel;`.
+- **By-value `Vec` steps can come out after all when the inline is split in two** (12-29 09:15Z): the copies of the arguments are laid out by inlining depth, so an inline whose second call sits in an inline of its own puts them in the target's order. `SoundMgr_LoopSE` (its else branch calls `SoundMgr_MoveSE`) fits 11 of 15 places where every flat form was 6 stack offsets off. How the copies are laid out: those of calls written in the function itself go from the top of the area down in code order (and the last parameter of one call below the one before it); those of an inline's own calls go under them, upwards. A single call with two `Vec` arguments (`Item_ComputeYawRelativeApproach`, 31 files) therefore cannot be in an inline of any depth, and the 4 refusing LoopSE places have other copies in the caller that lie as if all of it were written out: the original probably had these steps written out or in a macro, and the inline is only our shorter way to write them.
+- An inline that passes a `Vec` by value moves that copy's place in the caller's frame, so steps with `SoundMgr_PlaySE_Positional`, `SpriteSlot::SetTransform` or `ItemObject_GetGroundTypeAt` do not come out as shared inlines (checked on 80 sites): they were written out.
+- Two more steps that stay written out: `for (...) SpriteHandle_Destroy(handles[i])` (13 of 13 places refuse a helper that takes the array, 12-29) and `if (ch >= 0) SoundMgr_PlaySE_Positional(...)` (15 of 15). The interrupt-safe `vsprintf` in the text printers calls `OSDisableInterrupts` before `va_start`, so it cannot have been a function.
 - Default arguments compile like the written ones. Where nearly every call ends in the same "nothing special" value (`0` for an output nobody wants, `-1` for the current language), `tools/helpers/default_args.py HEADER FUNCTION VALUE...` puts the default in the declaration and drops it at the calls; without arguments it lists candidates. The defaults are our reading, not something the binary shows.
 - **A block written out in several places is usually one inline function**
   (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`
@@ -15861,3 +15866,15 @@ what the compiler makes of `type == A || type == B || type == C`. If the chain o
 a local gives other code, test the member itself each time
 (`e->type == A || e->type == B`): clCSSceneAttract, Item.cpp, PakkunFlowerItem and
 Item_FireBall all came out this way, and no such cast is left in src/game.
+
+## The same table in several units
+
+A table with the same bytes in more than one unit was a `static` of a header:
+the laps and time limits of the race modes (`RaceParamsGp.h` and its two
+siblings), the cup order (`CupOrder.h`), the course name sprites
+(`CourseNameAnims.h`), the bazooka explosion (`BazookaBlastCurves.h`) and others
+came back this way, each written out under its own name in every file before.
+`tools/helpers/same_tables.py` lists what is left. Include the header where the
+table stood. A table that the unit does not use is still emitted when the unit's
+.data is pooled, so give each table its own header. `static const` goes to
+.rodata, `static` alone to .data: the target's section says which it was.

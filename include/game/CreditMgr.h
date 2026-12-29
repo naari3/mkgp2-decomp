@@ -26,4 +26,13 @@ bool CreditMgr_TryConfirmPlay(int slot);
 
 }
 
+/* A coin put in starts the screen's timer again. */
+static inline void Menu_RestartTimerOnCoin(int &coins, int &timer, int start) {
+    int now = CreditMgr_GetCoinCount(0);
+    if (coins != now) {
+        timer = start;
+    }
+    coins = now;
+}
+
 #endif /* GAME_CREDITMGR_H */

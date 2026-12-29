@@ -19,9 +19,9 @@
 #include "game/misc3d/Draw2D.h"
 
 #include "game/resultscene_private.h"
-#include "game/TexMgr.h"
+#include "game/types/TextManager.h"
 #include "game/types/BackupData.h"
-#include "game/TextRenderer.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/PlayerData.h"
 
 #include "game/types/PopupInfo.h"
@@ -300,7 +300,7 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 
 #include "game/types/Vec.h"
 extern "C" {
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 extern const short g_resultFrameAnimBase[4];
 }
 

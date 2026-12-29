@@ -1,4 +1,77 @@
-#include "game/DNFlash_private.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include <dolphin/mtx.h>
+#include "game/types/Vec.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/GXChannel.h"
+#include "game/types/clDNFlash.h"
+#include "game/clGame.h"
+#include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
+
+/*
+ * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
+ * src/game/clDNFlash.cpp.
+ * Flash points are read from DNA_cameraF_trans.dat into a 3x3 grid of
+ * areas; while the player is near, flashes pop at random points of the
+ * player's row and column, and a burst plays when the player drives through
+ * one of four trigger boxes in the right direction. The TU owns .rodata
+ * 0x803D0390..0x803D08A8, addressed off one hoisted base. The trigger box
+ * bounds are dynamically initialized (__sinit_clDNFlash_cpp is the static
+ * initializer, Max<float> / Min<float> follow it).
+ */
+
+extern "C++" {
+}
+
+struct KartDriver;
+
+struct TriggerBox {
+    Vec a;
+    Vec b;
+};
+
+extern "C" {
+extern const Vec g_dnFlashAreaMin[4];
+extern const Vec g_dnFlashAreaMax[4];
+int rand(void);
+}
+
+extern const float g_dnFlashScales[3];
+extern const float g_dnFlashAreaX[3];
+extern const float g_dnFlashAreaZ[3];
+extern const TriggerBox g_dnFlashTriggerBoxes[4];
+
+template <class T> T Min(const T &a, const T &b) {
+    return a < b ? a : b;
+}
+template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
+
+/* The cell of a 3x3 grid that p is in (column by x, row by z), -1 outside
+ * the grid. */
+static inline int AreaIndexV(const Vec &p) {
+    int ix = -1;
+    int iz = ix;
+    for (int i = 0; i < 3; i++) {
+        if (p.x < g_dnFlashAreaX[i]) {
+            ix = i;
+            break;
+        }
+    }
+    for (int i = 0; i < 3; i++) {
+        if (p.z > g_dnFlashAreaZ[i]) {
+            iz = i;
+            break;
+        }
+    }
+    if (ix < 0 || iz < 0) {
+        return -1;
+    }
+    return ix + iz * 3;
+}
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/KartDriver.h"
@@ -80,6 +153,8 @@ void FlashPart::Init() {
 
 void FlashPart::Start(FlashPoint *pt) { StartPart(pt); }
 
+/* Grows the flash each frame and fades it over its last 5; when its life
+ * ends it frees its point. */
 void FlashPart::Tick() {
     if (!active) {
         return;
@@ -290,6 +365,8 @@ unsigned char clDNFlash::Check() {
     return prev != 1;
 }
 
+/* Draws each of the 20 live flashes as a copy of the effect model at its
+ * owner's position, scaled and faded. */
 void clDNFlash::Draw() {
     Mtx m;
 
@@ -300,9 +377,7 @@ void clDNFlash::Draw() {
     for (int i = 0; i < 20; i++) {
         if (parts[i].active && parts[i].owner) {
             PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);
-            m[0][3] = parts[i].owner->pos.x;
-            m[1][3] = parts[i].owner->pos.y;
-            m[2][3] = parts[i].owner->pos.z;
+            Mtx_SetTranslation(m, parts[i].owner->pos);
             fx->SetColorAlphaOnly(parts[i].alpha);
             ch.PushTransform(m);
         }

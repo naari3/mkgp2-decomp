@@ -27,6 +27,7 @@
 #include "game/CoinSystem.h"
 #include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/clGame.h"
+#include "game/DemoSceneInline.h"
 /* The model file, the camera path joint and the coin joint prefix. */
 const char *g_demoYIDatName = "challenge_demo_YI.dat";
 const char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
@@ -45,9 +46,7 @@ clCGameDemoYI::clCGameDemoYI() {
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_demoYIDatName);
-    ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
@@ -100,16 +99,10 @@ int clCGameDemoYI::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    DemoScene_SeekCamera(scene, time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
-    PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    HSD_JObj *j = joint;
-    HSD_JObjSetupMatrix(j);
-    PSMTXConcat(j->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;

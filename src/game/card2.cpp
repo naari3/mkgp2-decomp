@@ -46,7 +46,11 @@ inline int PlayerData::ExcludePairs(int n) {
     return n;
 }
 
-#include "game/PlayerData_GrantItemPrivate.h"
+#include "game/PlayerDataProgress.h"
+
+/* The unlock table records. */
+#include "game/types/UnlockRemap.h"
+#include "game/types/UnlockGrant.h"
 #include "game/types/shared_data.h"
 /* The shared header table every such unit carries (0x8039C718). */
 #include "game/speed_curves.h"
@@ -212,6 +216,7 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     { ITEM_JIGEN_BAKUDAN_BIG, 59, 48, -1, -1 },
 };
 #include "game/PlayStats.h"
+/* The unlocked items, the pairs counted once. */
 inline int PlayerData::CountUnlocked() {
     int n = 0, i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
@@ -227,6 +232,8 @@ inline int PlayerData::CheckRemap(const UnlockRemap *r, int id) {
     }
     return -1;
 }
+/* The item id of unlock slot idx: its base id, or the stronger item that
+ * replaces it once the matching extra flag is set (kItemUnlockRemap). */
 inline int PlayerData::Resolve(int idx) {
     const UnlockRemap *remap;
     int id, i, r;
@@ -245,7 +252,7 @@ inline int PlayerData::Resolve(int idx) {
     return id;
 }
 
-#include "game/PlayerDataProgressPrivate.h"
+#include "game/PlayerDataProgress.h"
 #include "game/RoundResult.h"
 
 
@@ -329,6 +336,7 @@ inline unsigned char PlayerData::RankReachedSigned(int cc, int cup) {
     }
     return 0;
 }
+/* Whether every cup but Rainbow Road passes RankReachedSigned in class cc. */
 inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
     unsigned char all = 1;
     int cup;
@@ -525,7 +533,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
             for (coin = 0; coin < mileage; coin++) {
                 int index = CoinMilestone_FindIndex(coin);
                 if (index < 0) {
-                    DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 0x219);
+                    DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 537);
                     return;
                 }
                 if (maximum < index) {
@@ -536,7 +544,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                         CardReward_PickForCharacter(character);
                         int item = CardReward_GetPicked();
                         g_playerData.GrantItem(item, 1);
-                        DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
+                        DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 555);
                     }
                 }
             }
@@ -589,6 +597,7 @@ unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     return 0;
 }
 
+/* Marks each class whose cups are all complete (never clears a mark). */
 void PlayerData::RefreshAllCupsComplete() {
     int cc;
     for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
@@ -695,6 +704,8 @@ void PlayerData::MarkCourseCompleted() {
     }
 }
 
+/* Marks the current course (cup, round length, direction) visited in the
+ * class's row; 50 cc and out-of-range classes are not recorded. */
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
@@ -1039,9 +1050,11 @@ static const char *const sCupRankTags[3][8] = {
  * round (round 3) cleared, which opens the class's reverse (URA) rounds:
  * FlowCardCheck then counts the URA stars and shows RES_CARDINFO_URA_STAR,
  * RoundResult passes it on as the ura flag. */
-#include "game/PlayerDataProgressPrivate.h"
+#include "game/PlayerDataProgress.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 
+/* The URA (reverse) cups of class cc open once round 3 of all eight cups is
+ * cleared (cupRank 4 or more). */
 bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
     int i;
     if (cc < 0 || cc > 2) {
@@ -1068,7 +1081,6 @@ bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
 extern "C" {
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
-#include "game/CardSaveParserPrivate.h"
 #include "game/BootDispatcher.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
 class clRankLog;
@@ -1077,6 +1089,7 @@ class clRankLog;
 }
 
 
+/* Whether round 3 of every cup but Rainbow Road is cleared in class cc. */
 inline unsigned char PlayerData::AllCupsCleared(int cc) {
     unsigned char ok = 1;
     for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
@@ -1131,6 +1144,9 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
 }
 
 extern "C" {
+/* Whether the cup's rank in class cc opens round (0..3, the ura rounds
+ * 4..7): the rank must be above the round, the ura ones counting one more
+ * for the cleared cup between them (CUPRANK_CLEARED). */
 unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
     int need;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
@@ -1168,6 +1184,8 @@ unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
 
 extern "C" {
 
+/* Whether the cup's last round (the ura one with ura) is open in 150cc:
+ * PlayerData_HasReachedRound for round 3 or 7 written out. */
 unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;
     int need;
@@ -1288,7 +1306,7 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
         return 0;
     }
     memset(buf, 0, CARD_TRACK_BYTES);
-    bitpack_init(&pack, g_cardFieldLayout, 0x49, buf, 1);
+    bitpack_init(&pack, g_cardFieldLayout, 73, buf, 1);
     DebugPrintf("card memory %d(byte) %d(bit)\n", bitpack_get_used_bytes(&pack), bitpack_get_used_bits(&pack));
     if (bitpack_get_used_bytes(&pack) > CARD_TRACK_BYTES) {
         DebugPrintf("over card memory %d\n", bitpack_get_used_bytes(&pack));
@@ -1384,6 +1402,10 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     memcpy(out, buf, CARD_TRACK_BYTES);
 }
 
+/* Reads a card track into self: checks the checksum and version, then
+ * unpacks the current layout, or converts an older card (LegacyCardData).
+ * With publish set, a good card also marks the card in use. Returns 1 when
+ * the card was read. */
 extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigned char publish) {
     unsigned char result;
     int version;
@@ -1404,7 +1426,7 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     memcpy(copy, raw, CARD_TRACK_BYTES);
     if (self->cardState >= 0) {
         if (self->cardState == CARDVER_CURRENT) {
-            pack = new Bitpack(g_cardFieldLayout, 0x49, copy, 0);
+            pack = new Bitpack(g_cardFieldLayout, 73, copy, 0);
             if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES) {
                 result = card_unpack(self, pack, publish);
             }
@@ -1431,9 +1453,9 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     }
     if (pack) {
         DebugPrintf("card memory %d(byte) %d(bit) remain %d(bit)\n", bitpack_get_used_bytes(pack), bitpack_get_used_bits(pack),
-                    0x228 - bitpack_get_used_bits(pack));
+                    CARD_TRACK_BYTES * 8 - bitpack_get_used_bits(pack));
         if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) {
-            return 0;
+            return 0;  /* pack is not freed; the layout always fits */
         }
         delete pack;
     }

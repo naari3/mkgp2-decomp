@@ -246,10 +246,7 @@ void Item_Tornado_Flight(ItemObject *self) {
             sub->tornado.children[i]->FreeToPool();
             sub->tornado.children[i] = 0;
         }
-        if (sub->common.rollSeCh >= 0) {
-            SoundMgr_StopSE_OrSpecial(SE_TORNADO, sub->common.rollSeCh);
-            sub->common.rollSeCh = -1;
-        }
+        SoundMgr_EndSE(SE_TORNADO, sub->common.rollSeCh);
         self->FreeToPool();
         return;
     }

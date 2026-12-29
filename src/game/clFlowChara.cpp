@@ -6,7 +6,6 @@
  * course select. .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4;
  * the functions reach both through shared pool bases. */
 #include "game/types/Vec2.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
 #include "game/LObjList.h"
@@ -41,7 +40,7 @@
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/HSD_JObj.h"
 #include "game/clRom.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/JObjInline.h"
 #include "game/types/teSingleton.h"
 /* Frames of the select model's animation: the idle loop (0-120), then the
@@ -364,7 +363,7 @@ int clFlowChara::Update() {
         }
         if (frame == 13) {
             SetFrameSprite(0, 0x169, 16, 0.7f);
-            FlowCaption_Open(13, 0, captions[selection]);
+            FlowCaption_Open(FLOW_CHARA, 0, captions[selection]);
         }
         if (frame == 22) {
             header = new Sprite(0x16A);
@@ -388,7 +387,7 @@ int clFlowChara::Update() {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 SetFrameSprite(i, 0x20, -1, 0.7f);
             }
-            FlowGuide_Open(0x1AE1);
+            FlowGuide_Open(RES_TITLE_CHARA_SELECT);
             SetupModelMatrix();
             SetupCharacterDisplay(CharacterAtSlot(selection));
             display = 1;
@@ -617,7 +616,7 @@ int clFlowChara::Update() {
  * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(0x16ac, 4);
+        SprSlot_Create(RES_CHARASEL_EXPERT, 4);
         SprSlot_SetPos(428.0f, 214.0f);
         SprSlot_Commit();
         SprSlot_Create(g_charaFrameParams[selection].icon, 5);

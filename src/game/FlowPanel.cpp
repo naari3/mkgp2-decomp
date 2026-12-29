@@ -20,7 +20,7 @@
 #include "game/types/Sprite.h"
 #include "game/types/size_t.h"
 #include "game/types/ResCtrl.h"
-#include "game/FlowPanelNative.h"
+#include "game/TitleNameHud.h"
 #include "game/SpriteHandle.h"
 #include "game/UISeHelpers.h"
 #include "game/types/operator_new.h"
@@ -42,6 +42,7 @@ static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffse
 
 static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y); }
 
+/* Closed, auto-closing, layer 5, with three icon controls. */
 inline void FlowPanel::InitMembers() {
     state = FlowPanel::STATE_CLOSED;
     layout = 0;
@@ -62,6 +63,7 @@ inline void FlowPanel::InitMembers() {
  * here. */
 void FlowPanel_GetTextStyle(float &advance, float &scale);
 
+/* Forgets the layout waiting to be shown. */
 inline void FlowPanel::ClearPending() {
     nextLayout = -1;
     queued = 0;
@@ -223,9 +225,7 @@ void FlowPanel::Draw() {
 
     if (showBg == 1) {
         ResCtrl rc;
-        rc.mode = RESCTRL_TEV_COLOR;
-        rc.SetSize(640.0f, 480.0f);
-        rc.Show(320.0f, 240.0f);
+        rc.FillScreen();
         unsigned int color = (unsigned char)alpha;
         for (int k = 0; k < 4; k++) {
             rc.colors[k] = color;

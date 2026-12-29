@@ -95,6 +95,8 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 
 }
+/* The result screen's card save: "take your card" if the reader is done,
+ * "saving" otherwise; starts the card session and asks for the eject. */
 inline clRsCardT1::clRsCardT1() :
     clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel),
     phase(PHASE_WAIT_START) {
@@ -229,9 +231,7 @@ void clRsCardT1::DrawError() {
         error = 0;
     }
     ResCtrl ctrl;
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f);
+    ctrl.FillScreen();
     ctrl.SetColor(255);
     ctrl.DrawOnce(6);
     TextManager text;
@@ -324,9 +324,7 @@ void clRsCardT1::Draw() {
 clRsCard::clRsCard() :
     list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
     message(new FlowPanel), oldCard(0) {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
     name = new NameEntry(isEnglishVersion() == 0 ? 1 : 0);
     message->showBg = 1;
@@ -374,7 +372,7 @@ void clRsCard::Initial() {
         } else {
             g_cardMenuStep = 5;
             this->list->Add(clMnCardT01_Create(TASK_SELECT), 40);
-            ItemDisplay_GetOrCreate()->Start(0x1AD5);
+            ItemDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
             state = STATE_SELECT;
         }
     } else if (g_playerData.cardState != CARDVER_CURRENT) {
@@ -420,7 +418,7 @@ void clRsCard::Select() {
         PlayStats_CountCardPlay(1);
         if (selection == 0) {
             state = STATE_NAME;
-            ItemDisplay_GetOrCreate()->Start(0x1AD8);
+            ItemDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
         } else {
             state = STATE_CLOSE;
         }
@@ -503,6 +501,10 @@ void clRsCard::RewriteOldCard() {
     }
 }
 
+/* Runs the step of the card screen after a race (the notice waits for the
+ * fade or the decide button); then closes the handle, pedal and timer
+ * tasks and is done once they and the message are gone. The old card's
+ * rewrite panel is drawn here, in Update. */
 void clRsCard::Update() {
     if (!done) {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();

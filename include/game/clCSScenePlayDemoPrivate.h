@@ -37,7 +37,6 @@
 #include "game/types/FinalLapBanner.h"
 #include "game/types/AISystem.h"
 #include "game/types/ItemSelect.h"
-#include "game/types/DemoRaceLimits.h"
 #include "game/Rand.h"
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
@@ -67,7 +66,6 @@ extern "C" {
 extern unsigned long *HSD_RandSeedPtr;
 extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
-extern DemoRaceLimits DEMO[8][6];
 void EnemyItemDegu_ResetItemCycle();
 void srand(unsigned int seed);
 void *OSAllocFromHeap(int heap, unsigned long size);

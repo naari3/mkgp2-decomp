@@ -38,12 +38,11 @@
 #include "game/types/KartDriver.h"
 #include "game/PathCursor.h"
 #include "game/clNormal3D.h"
-#include "game/types/MtxTypes.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ItemEffectState.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 #include "game/ItemObjectAccess.h"
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
@@ -61,6 +60,7 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"
+#include "game/SoundOnceInline.h"
 
 extern "C" {
 /* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
@@ -1386,48 +1386,31 @@ int KartDriver::SetSteerYaw(float y) {
     return 1;
 }
 
-int KartDriver::SetWheel0TranslateY(float y) {
-    if (model == 0 || driver == 0) {
+static inline int KartDriver_SetWheelTranslateY(KartDriver *kart, int index, float y) {
+    if (kart->model == 0 || kart->driver == 0) {
         return 0;
     }
-    HSD_JObj *jobj = wheel[0];
+    HSD_JObj *jobj = kart->wheel[index];
     if (jobj != 0) {
         HSD_JObjSetTranslateY(jobj, y);
     }
     return 1;
+}
+
+int KartDriver::SetWheel0TranslateY(float y) {
+    return KartDriver_SetWheelTranslateY(this, 0, y);
 }
 
 int KartDriver::SetWheel1TranslateY(float y) {
-    if (model == 0 || driver == 0) {
-        return 0;
-    }
-    HSD_JObj *jobj = wheel[1];
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, y);
-    }
-    return 1;
+    return KartDriver_SetWheelTranslateY(this, 1, y);
 }
 
 int KartDriver::SetWheel2TranslateY(float y) {
-    if (model == 0 || driver == 0) {
-        return 0;
-    }
-    HSD_JObj *jobj = wheel[2];
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, y);
-    }
-    return 1;
+    return KartDriver_SetWheelTranslateY(this, 2, y);
 }
 
 int KartDriver::SetWheel3TranslateY(float y) {
-    if (model == 0 || driver == 0) {
-        return 0;
-    }
-    HSD_JObj *jobj = wheel[3];
-    if (jobj != 0) {
-        HSD_JObjSetTranslateY(jobj, y);
-    }
-    return 1;
+    return KartDriver_SetWheelTranslateY(this, 3, y);
 }
 
 float (*KartDriver::GetKartRootMtx())[4] {
@@ -1540,34 +1523,30 @@ int KartDriver::ReactRear() {
     return 1;
 }
 
-/* The side hit KARTANIM_HIT_L. */
-int KartDriver::ReactHitL() {
-    if (animLoop == 0) {
+/* A hit from the side, from the plain driving pose only. */
+static inline int KartDriver_ReactSideHit(KartDriver *kart, int anim, const float &speed, const float &blendIn, const float &blendOut,
+                                          const float &weight) {
+    if (kart->animLoop == 0) {
         return 0;
     }
-    if (currentState != KARTANIM_HANDLE) {
+    if (kart->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (currentItemId == ITEM_ONARA) {
+    if (kart->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(this, KARTANIM_HIT_L, 0, 1, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut, g_kartAnimHitLWeight);
+    SetAnimState(kart, anim, 0, 1, speed, blendIn, blendOut, weight);
     return 1;
 }
 
-/* The side hit KARTANIM_HIT_R. */
+int KartDriver::ReactHitL() {
+    return KartDriver_ReactSideHit(this, KARTANIM_HIT_L, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut,
+                                   g_kartAnimHitLWeight);
+}
+
 int KartDriver::ReactHitR() {
-    if (animLoop == 0) {
-        return 0;
-    }
-    if (currentState != KARTANIM_HANDLE) {
-        return 0;
-    }
-    if (currentItemId == ITEM_ONARA) {
-        return 0;
-    }
-    SetAnimState(this, KARTANIM_HIT_R, 0, 1, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut, g_kartAnimHitRWeight);
-    return 1;
+    return KartDriver_ReactSideHit(this, KARTANIM_HIT_R, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut,
+                                   g_kartAnimHitRWeight);
 }
 
 /* The hop (car.cpp, clEnemyRunInterface, clCGameDemoPC): the jump pose of the
@@ -2223,9 +2202,7 @@ int KartDriver::TickHonooNoMoto() {
     if (effectPhase == 1) {
         Vec pos;
 
-        if (!SoundMgr_IsActive(se)) {
-            SoundMgr_PlaySE(se);
-        }
+        SoundMgr_PlayIfStopped(se);
         GetJointPosition(-1, &pos);
         SoundMgr_SetPos(se, &pos);
     }

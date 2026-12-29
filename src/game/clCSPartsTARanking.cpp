@@ -37,25 +37,15 @@ struct clCSPartsTARanking;
 extern "C" {
 extern const float kTaRankingSlideX[2][3];
 class clRankLog;
-extern const short kTaRankingCourseAnims[][2];
 
 }
 
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 
+#include "game/CourseNameAnims.h"
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
-extern const short kTaRankingCourseAnims[8][2] = {
-    {0x1AB6, 0x1AB7}, /* CUP_MR */
-    {0x1ABA, 0x1ABB}, /* CUP_DK */
-    {0x1AC4, 0x1AC5}, /* CUP_WC */
-    {0x1AC6, 0x1AC7}, /* CUP_PC */
-    {0x1AC8, 0x1AC9}, /* CUP_KP */
-    {0x1ACA, 0x1ACB}, /* CUP_RB */
-    {0x1AB4, 0x1AB5}, /* CUP_YI */
-    {0x1AB8, 0x1AB9} /* CUP_DN */
-};
-extern const short g_taRankingColumnNodes[0x26] = {
+extern const short g_taRankingColumnNodes[38] = {
     0x1CDE, 0x1D23, 0x2467, 0x2469, 0x246B, 0x246D, 0x246F,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
@@ -67,6 +57,8 @@ extern const float kTaRankingSlideX[2][3] = {
 };
 }
 
+/* Draws an active panel item and its sprite, flushing the sprite layers
+ * when the item asks. */
 static void DrawItem(PanelItem *p) {
     if (p->active) {
         if (p->sprite) {
@@ -79,6 +71,8 @@ static void DrawItem(PanelItem *p) {
     }
 }
 
+/* After its delay, steps the item's five tracks (alpha, x and y scale,
+ * x, y) and puts the running ones on its sprite. */
 static void PanelItem_Tick(PanelItem *p) {
     if (p->delay > 0) {
         p->delay--;
@@ -120,8 +114,9 @@ using namespace std;
  * title's glyphs, then the nine time digits. */
 enum {
     TACOL_TITLE = 7,
-    TACOL_TITLE_GLYPHS = 0x16,
-    TACOL_TIME = TACOL_TITLE + TACOL_TITLE_GLYPHS
+    TACOL_TITLE_GLYPHS = 22,
+    TACOL_TIME = TACOL_TITLE + TACOL_TITLE_GLYPHS,
+    TACOL_COUNT = TACOL_TIME + 9  /* 38 sprites a row */
 };
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
@@ -137,7 +132,7 @@ clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f),
             x += 9.0f;
         }
     } else {
-        xs[0x12] = 16.0f + xs[0x11];
+        xs[TACOL_TITLE + 11] = 16.0f + xs[TACOL_TITLE + 10];
     }
     delete s;
 }
@@ -153,7 +148,7 @@ clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_
             x += 9.0f;
         }
     } else {
-        xs[0x12] = 16.0f + xs[0x11];
+        xs[TACOL_TITLE + 11] = 16.0f + xs[TACOL_TITLE + 10];
     }
     delete s;
 }
@@ -172,7 +167,7 @@ void clCSPartsTARanking::AdjustColumns()
             x += 9.0f;
         }
     } else {
-        xs[0x12] = 16.0f + xs[0x11];
+        xs[TACOL_TITLE + 11] = 16.0f + xs[TACOL_TITLE + 10];
     }
 }
 
@@ -199,7 +194,7 @@ void clCSPartsTARanking::Show() {
     for (int row = 0; row < 10; row++) {
         time = TaRecord_GetTime_Current(row);
         entry = TaRecord_GetEntry_Current(row);
-        vec.push_back(new PanelIcon(960.0f + xs[0], y, 0x1cde + row, 7));
+        vec.push_back(new PanelIcon(960.0f + xs[0], y, RES_TARANK_PLACE_1ST + row, 7));
         vec.push_back(new PanelIcon(960.0f + xs[1], y, Chara_GetIconId(entry->chara), 7));
         for (int part = 0; part < 5; part++) {
             res = Glyph_GetLargeResource(entry->name[part]);
@@ -239,16 +234,16 @@ void clCSPartsTARanking::Show() {
         }
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
-            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TIME + d], y, 0x1ce8 + digit, 7));
+            vec.push_back(new PanelIcon(960.0f + xs[TACOL_TIME + d], y, RES_TARANK_DIGIT_0 + digit, 7));
         }
         y += 36.0f;
     }
 
-    item = new PanelIcon(254.0f, 32.0f, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
+    item = new PanelIcon(254.0f, 32.0f, kCourseNameAnims[g_cupId - 1][g_longRoundFlag], 5);
     item->tracks[0].Set(0.0f, 1.0f, 1.0f / 15.0f);
     vec.push_back(item);
 
-    item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
+    item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, RES_TARANK_HIGHLIGHT, 3, 0x23, 1);
     item->tracks[0].Set(0.0f, 1.0f, 0.125f);
     item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
     vec.push_back(item);
@@ -280,18 +275,23 @@ void clCSPartsTARanking::Start() {
     timer = 0.0f;
 }
 
+/* Starts closing: the highlight, pedal and skip caption (the items after
+ * the ten rows and the course name) fade out, and the reverse mark too. */
 void clCSPartsTARanking::Close() {
     state = STATE_CLOSE;
     timer = 0.0f;
-    PanelItem *e = vec.at(0x17d);
+    PanelItem *e = vec.at(10 * TACOL_COUNT + 1); /* the highlight */
     e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
-    e = vec.at(0x17e);
+    e = vec.at(10 * TACOL_COUNT + 2); /* the pedal */
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    e = vec.at(0x17f);
+    e = vec.at(10 * TACOL_COUNT + 3); /* "skip" */
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     reverseMark->FadeOut();
 }
 
+/* Slides the ten rows in (STATE_OPEN) or out (STATE_CLOSE), one row every
+ * second frame from the top, from the slide positions for card play or
+ * not; then the reverse mark fades in. Steps every sprite of the board. */
 void clCSPartsTARanking::Update() {
     if (state != STATE_HIDDEN && visible) {
         int row = IsCardPlayAvailable() == 1 ? 0 : 1;
@@ -299,8 +299,8 @@ void clCSPartsTARanking::Update() {
         case STATE_OPEN:
             for (int i = 0; i < 10; i++) {
                 if ((int)timer == i * 2) {
-                    int off = i * 0x26;
-                    for (int k = 0; k < 0x26; k++) {
+                    int off = i * TACOL_COUNT;
+                    for (int k = 0; k < TACOL_COUNT; k++) {
                         (vec.at(off + k))
                             ->tracks[3]
                             .Set(xs[k] + kTaRankingSlideX[row][0],
@@ -321,8 +321,8 @@ void clCSPartsTARanking::Update() {
             SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
                 if ((int)timer == i * 2) {
-                    int off = i * 0x26;
-                    for (int k = 0; k < 0x26; k++) {
+                    int off = i * TACOL_COUNT;
+                    for (int k = 0; k < TACOL_COUNT; k++) {
                         (vec.at(off + k))
                             ->tracks[3]
                             .Set(xs[k] + kTaRankingSlideX[row][1],

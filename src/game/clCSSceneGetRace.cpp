@@ -8,7 +8,66 @@
  * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings.
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
-#include "game/clCSSceneGetRace_private.h"
+#include "game/Rumble.h"
+/*
+ * 0x80224ECC..0x802253EC: fade-in/out banner scene (vtable __vt__16clCSSceneGetRace,
+ * base clSceneInterface __vt__16clSceneInterface). Fades the screen in, shows a sprite
+ * for up to two seconds (or until the button is pressed) and fades out.
+ */
+
+#include "game/types/size_t.h"
+#include "game/types/ResCtrl.h"
+extern "C++" {
+#include "game/types/operator_new.h"
+}
+
+#include "game/types/clMenuInput.h"
+
+#include "game/types/Sprite.h"
+
+#include "game/types/SpritePairOwner.h"
+
+#include "game/types/RoundResult.h"
+
+#include "game/clGame.h"
+#include "game/CreditMgr.h"
+#include "game/types/SpriteResourceId.h"
+#include "game/SpriteHandle.h"
+extern "C" {
+void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
+}
+
+static inline void DeleteSprite(Sprite *&s) {
+    if (s) {
+        delete s;
+        s = 0;
+    }
+}
+
+#include "game/types/clSceneInterface.h"
+
+struct clCSSceneGetRace : clSceneInterface {
+    /* state: Update's steps; a scene with nothing to show starts at
+     * FADE_OUT, already done */
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_SHOW_IN = 1,
+        STATE_SHOW = 2,       /* until a press or 120 frames */
+        STATE_SHOW_OUT = 3,
+        STATE_FADE_OUT = 4
+    };
+    SpritePairOwner *obj;
+    int xc;
+    int timer;
+    int state;
+    Sprite *spr[1];
+    int fade;
+    clCSSceneGetRace();
+    ~clCSSceneGetRace();
+    void Destroy();
+    void Update();
+    void Draw();
+};
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 
@@ -46,9 +105,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
     Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, 320.0f, 220.0f);
     spr[0]->alpha = 0.0f;
     ResCtrl rc;
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f);
+    rc.FillScreen();
     rc.SetColor(0);
     fade = rc.CreateHandle(3);
 }
