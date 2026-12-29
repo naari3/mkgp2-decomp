@@ -245,6 +245,7 @@ void clCSSceneCourceAdj::Update() {
     }
 }
 
+/* The course model being adjusted, then the sprites. */
 void clCSSceneCourceAdj::Draw() {
     if (g_adjViewerScene != 0 && g_adjViewerModel != 0) {
         if (g_adjViewerScene->Ready() == 1) {

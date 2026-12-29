@@ -484,6 +484,8 @@ static void SpriteAnim_InitLayers(int *ids, int *sorted) {
     for (int i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
 }
 
+/* Queues the frame's sprite resources with the composed UV transform,
+ * colour and colour offset. */
 static void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
     float *composed, short rr, short gg, short bb, short aa,
     float cr, float cg, float cb, float newAlpha) {

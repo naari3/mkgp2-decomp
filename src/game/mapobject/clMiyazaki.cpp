@@ -354,6 +354,7 @@ static inline void CreateBankMenu(const char *name) {
         for (int i=0;i<9;i++) m->AddItem(g_miyazakiSoundBankNames[i]);
     }
 }
+/* The eleven voice sets (the original characters' names). */
 inline void Menu::AddSoundKinds() {
     AddItem("MARIO");
     AddItem("LUIGI");

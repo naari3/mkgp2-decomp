@@ -350,6 +350,7 @@ void clCSSceneNextRace::Update() {
         active = 1;
     }
 }
+/* Every sprite layer and the panel's model. */
 void clCSSceneNextRace::Draw() {
     if (!done && active == 1) {
         for (int i = 0; i < 8; i++) {

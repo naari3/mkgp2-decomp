@@ -398,6 +398,7 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
+/* Yoshi park: scrolling textures, the reverb and the state object. */
 inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int zones) {
     parts = 0;
     state = 0;
@@ -697,6 +698,8 @@ inline PartsNode::~PartsNode() {
     delete parts;
 }
 
+/* clMapEffectMR, WCC and KPC::Update: the parts and the course's ambience
+ * until the start, faded out then. */
 inline void clMapEffectMR::Update() {
     if (parts) {
         parts->Update();
@@ -1099,6 +1102,8 @@ inline void clReverbCtrl::Draw() {
     }
 }
 
+/* The course effects' destructors free the parts and stop the sounds they
+ * started. */
 inline clMapEffectDN::~clMapEffectDN() {
     SceneFog_Release();
     if (parts) {

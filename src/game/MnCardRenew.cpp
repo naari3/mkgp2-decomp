@@ -521,6 +521,7 @@ void clMnCardRenew::Update() {
     mark->Tick();
 }
 
+/* The list, the choice, the text, the prompt and the mark. */
 void clMnCardRenew::Draw() {
     list->Draw();
     if (choice) {

@@ -270,6 +270,7 @@ void clCSResultTA::Update() {
     RumbleUpdate();
 }
 
+/* The record box, the goal sign and the ghost message. */
 void clCSResultTA::Draw() {
     box->Draw();
     if (goal != 0) {
