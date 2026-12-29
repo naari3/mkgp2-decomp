@@ -81,7 +81,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     SetCountdownHoldFrames(0);
 }
 
-/* Deletes the Lakitu's model (clNormal3D). / */
+/* Deletes Lakitu's model. */
 LakituStart::~LakituStart() {
     if (model != 0) {
         delete model;
@@ -179,7 +179,7 @@ unsigned char LakituStart::UpdateCountdown() {
             ShowCountdownJoint(2);
             SoundMgr_PlaySE(SE_COUNTDOWN);
         }
-    } else if (true) {
+    } else {
         if (phase < LAKITU_PHASE_GO) {
             phase = LAKITU_PHASE_GO;
             HideCountdown();
