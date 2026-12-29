@@ -131,6 +131,15 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     ReleaseResource(RES_INVITE_LETTER_ALPHA);
 }
 
+/* A new pedal prompt; the old one goes. */
+inline void clCSPartsChallenge::OpenPedal() {
+    if (pedal) {
+        pedal->Finish();
+    }
+    pedal = clMnPedalSprTask_Create(1, obj, 0);
+    pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+}
+
 /* The steps: the banner and letter fade in (15 frames) and wait for the
  * pedal (up to 300), the screen goes black (15), stays black (30) while the
  * challenge card is set up (sound 0x1A), clears (15), the card fades in
@@ -167,11 +176,7 @@ void clCSPartsChallenge::Update() {
     case CHALLENGE_TITLE_WAIT:
         if (0.0f == stateTimer) {
             anims[0]->Reload(0x1BC);
-            if (pedal) {
-                pedal->Finish();
-            }
-            pedal = clMnPedalSprTask_Create(1, obj, 0);
-            pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+            OpenPedal();
         }
         if ((stateTimer += 1.0f) > 300.0f || pressed) {
             if (pedal) {
@@ -221,11 +226,7 @@ void clCSPartsChallenge::Update() {
         break;
     case CHALLENGE_CARD_WAIT:
         if (!HasPedal()) {
-            if (pedal) {
-                pedal->Finish();
-            }
-            pedal = clMnPedalSprTask_Create(1, obj, 0);
-            pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+            OpenPedal();
         }
         if ((stateTimer += 1.0f) > 600.0f || pressed) {
             clStream_fade(BGM_CHA_SYS, 5);
