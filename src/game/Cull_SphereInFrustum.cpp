@@ -131,7 +131,7 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
     d = -(n.x * a->x + n.y * a->y + n.z * a->z);
 }
 
-static inline void MirrorY(Vec &mirrored, const Vec &corner) {
+static inline void MirrorY(Vec &mirrored, Vec &corner) {
     mirrored.x = corner.x;
     mirrored.y = -corner.y;
     mirrored.z = corner.z;
