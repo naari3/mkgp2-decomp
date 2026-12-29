@@ -113,6 +113,13 @@ public:
     void FailCardTest();
     void StartCardTest(CardFlowStep *steps);
     void ResetCardTest();
+    void DrawBlinking(int y, const char *message);
+    void LeaveCardTest(int line);
+    void DrawSteeringPower(int y);
+    void DrawItemButtonColor(int y);
+    void DrawVsBonus(int y, int line);
+    void DrawCardRw(int y, int line);
+    void DrawSetting(int y, bool on, const char *onText, const char *offText);
 
     clTestMode(int pageId);
     virtual int Update();
