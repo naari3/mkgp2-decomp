@@ -1207,13 +1207,13 @@ void clEnemyRunInterface::SetBrake(unsigned char value) {
 
 /* 0x801EC894..0x801EC99C */
 extern "C" {
-/* clEnemyRunInterface::AccelInterpolate: step minimumSpeed and maximumSpeed
- * toward the requested minSpeed/maxSpeed by at most ten times the kart's
- * tuned accel rate per call, and store the requests as the targets. */
-
 inline float KartTuningEntry::AccelRate() {
     return 1000.0f * accelRate;
 }
+
+/* clEnemyRunInterface::AccelInterpolate: step minimumSpeed and maximumSpeed
+ * toward the requested minSpeed/maxSpeed by at most ten times the kart's
+ * tuned accel rate per call, and store the requests as the targets. */
 
 void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     int round = g_roundIndex;
