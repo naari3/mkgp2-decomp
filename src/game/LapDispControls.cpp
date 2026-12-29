@@ -23,7 +23,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
         totalLaps = 9;
     }
     slide->Set(-220.0f, 0.0f, 7);
-    scale->Set(1.0f, 1.2f, 4);
+    ScaleCounter_StartPop(scale);
     ResCtrl res;
     res.Clear();
     res.resId = RES_CP_LAP;
@@ -87,7 +87,7 @@ void clLapDisp::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            scale->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(scale);
         }
         break;
     case STATE_POP_GROW:

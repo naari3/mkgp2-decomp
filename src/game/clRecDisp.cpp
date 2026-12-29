@@ -11,6 +11,7 @@
 #include "game/RaceClock.h"
 #include "game/types/clCDispInterface.h"
 #include "game/SpriteShowInline.h"
+#include "game/CounterPop.h"
 
 /* Each digit starts where the one before it ends, so the x offsets after the
  * first are computed at startup (the static initializer). */
@@ -153,7 +154,7 @@ void DigitPanel::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            slide->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(slide);
         }
         break;
     case STATE_POP_GROW:
@@ -371,7 +372,7 @@ void clRecDisp::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            slide->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(slide);
         }
         break;
     case STATE_POP_GROW:

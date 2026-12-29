@@ -52,7 +52,7 @@ void clRnkDisp::SetPosition(int newPosition) {
         p = 0;
     }
     if (position != p) {
-        scale->Set(1.0f, 1.2f, 4);
+        ScaleCounter_StartPop(scale);
     }
     position = p;
 }
@@ -78,10 +78,7 @@ void clRnkDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
         if (scale->Done() && scale->Value() == 1.0f) {

@@ -136,10 +136,7 @@ void clTitleDisp2::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
         if (scale->Done()) {
@@ -167,8 +164,7 @@ void clTitleDisp2::Update() {
     for (int j = 0; j < count; j++) {
         SpriteHandle_RecomputeCull(sprites[j]);
     }
-    scale->Step();
-    ScaleCounter_ContinuePop(scale);
+    ScaleCounter_StepPop(scale);
 }
 
 void clTitleDisp2::Draw() {}

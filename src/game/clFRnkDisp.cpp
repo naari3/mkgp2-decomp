@@ -176,7 +176,7 @@ void clFRnkDisp::Update() {
         break;
     case PHASE_READY:
         if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(scale);
             phase = PHASE_POP;
         }
         break;
@@ -233,8 +233,7 @@ void clFRnkDisp::Update() {
         this->faceEffect->scale = 1.4f;
         this->faceEffect->Update(1);
     }
-    scale->Step();
-    ScaleCounter_ContinuePop(scale);
+    ScaleCounter_StepPop(scale);
 }
 
 void clFRnkDisp::Draw() {

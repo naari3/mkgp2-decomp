@@ -301,10 +301,7 @@ void clCrsDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            zoom->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, zoom);
         break;
     case STATE_POP:
         if (zoom->Done() && zoom->Value() == 1.0f) {
@@ -389,8 +386,7 @@ void clCrsDisp::Update() {
             blink->Set(0xFF, 0x7F, 30);
         }
     }
-    zoom->Step();
-    ScaleCounter_ContinuePop(zoom);
+    ScaleCounter_StepPop(zoom);
     float z = zoom->Value();
     for (int i = 0; i < 3; i++) {
         SpriteHandle_SetScale(sprites[i], z, z);

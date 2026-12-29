@@ -11,6 +11,7 @@
 #include "game/ItemTables.h"
 #include "game/speed_curves.h"
 #include "game/SpriteShowInline.h"
+#include "game/CounterPop.h"
 
 /* The child layout tables, behind the shared curves in .rodata. */
 extern const Vec2 childOrigins[4] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
@@ -125,7 +126,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            slide->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(slide);
         }
         break;
     case STATE_POP_GROW:

@@ -120,7 +120,7 @@ clTimDisp::clTimDisp(int layer_)
     PreloadResource(RES_LAST_DIGIT_0);
     slide->Set(220.0f, 0.0f, 7);
     digitScale->Set(0.9f, 1.08f, 4);
-    iconScale->Set(1.0f, 1.2f, 4);
+    ScaleCounter_StartPop(iconScale);
     ResCtrl rc;
     rc.resId = RES_TIME_ICON;
     for (int i = 0; i < 4; i++) {
@@ -173,7 +173,7 @@ void clTimDisp::Update() {
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
             digitScale->Set(0.9f, 1.08f, 4);
-            iconScale->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(iconScale);
         }
         break;
     case STATE_POP_GROW:

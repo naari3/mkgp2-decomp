@@ -110,10 +110,7 @@ void clNoDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
         if (scale->Done() && scale->Value() == 1.0f) {
@@ -144,8 +141,7 @@ void clNoDisp::Update() {
     SpriteHandle_SetScale(sprite, scale->Value(), scale->Value());
     SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
     SpriteHandle_Show(sprite);
-    scale->Step();
-    ScaleCounter_ContinuePop(scale);
+    ScaleCounter_StepPop(scale);
 }
 
 void clNoDisp::Draw() {}
@@ -208,10 +204,7 @@ void clNameDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            pop->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, pop);
         break;
     case STATE_POP:
         if (pop->Done() && pop->Value() == 1.0f) {
@@ -243,8 +236,7 @@ void clNameDisp::Update() {
     float scale = pop->Value();
     text->SetScale(scale, scale);
     context->Draw(text, layer);
-    pop->Step();
-    ScaleCounter_ContinuePop(pop);
+    ScaleCounter_StepPop(pop);
 }
 
 void clNameDisp::Draw() {}
