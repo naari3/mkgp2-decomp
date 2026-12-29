@@ -63,6 +63,13 @@ public:
     float scale;
 
 protected:
+    /* Where the posture moves the kart to. */
+    void MoveTo(float x, float y, float z) {
+        trans.m[3][0] = x;
+        trans.m[3][1] = y;
+        trans.m[3][2] = z;
+    }
+
     /* Raise the kart by its rolled height: |h sin(ang)| while it leans less
      * than 90 degrees either way, the full height otherwise. The wrapped
      * angle n is computed but not used, in all three hit postures. */
@@ -270,9 +277,7 @@ void clEnemyHitGaraga::Update() {
     }
     rot.RotateY(ang);
     rot.Scale(scale);
-    trans.m[3][0] = 0.0f;
-    trans.m[3][1] = h;
-    trans.m[3][2] = 0.0f;
+    MoveTo(0.0f, h, 0.0f);
 }
 
 clEnemyHitPress::~clEnemyHitPress() {}
@@ -371,28 +376,20 @@ void clEnemyHitTornado::Update() {
         float r = 20.0f * sinf(a);
         float sn = sinf(spin);
         float cs = cosf(spin);
-        trans.m[3][0] = r * sn;
-        trans.m[3][1] = 50.0f * f;
-        trans.m[3][2] = r * cs;
+        MoveTo(r * sn, 50.0f * f, r * cs);
         if (e >= 90) {
             phase = 1;
-            trans.m[3][0] = 0.0f;
-            trans.m[3][1] = 50.0f;
-            trans.m[3][2] = 0.0f;
+            MoveTo(0.0f, 50.0f, 0.0f);
         }
     } else if (phase == 1) {
         float f = (float)(e - 90) / 15.0f;
         float a = 1.5707964f;
         a *= f;
         float c = cosf(a);
-        trans.m[3][0] = 0.0f;
-        trans.m[3][1] = 50.0f * c;
-        trans.m[3][2] = 0.0f;
+        MoveTo(0.0f, 50.0f * c, 0.0f);
         if (e >= 105) {
             phase = 2;
-            trans.m[3][0] = 0.0f;
-            trans.m[3][1] = 0.0f;
-            trans.m[3][2] = 0.0f;
+            MoveTo(0.0f, 0.0f, 0.0f);
         }
     } else if (phase == 2) {
         float f = (float)(e - 105) / 15.0f;
