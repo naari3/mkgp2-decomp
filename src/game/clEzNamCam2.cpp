@@ -6,6 +6,7 @@
  * docs/notes/rtti_classes.md, "clEzNamCam2 family". */
 #include "game/NamCam.h"
 #include "game/PCBCheck.h"
+#include "game/types/PcbLinkSlot.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/Sci2CardRW.h"
 #include "game/types/size_t.h"
@@ -720,7 +721,7 @@ void clEzNamCam2::DrawLabels() {
     int player = GetDisplayBufferIndex();
     int role = player;
     if (g_localPcbRole >= PCBROLE_GROUP)
-        role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
+        role = SyncSlot_GetRecv()->unwritten[player];
     rc.Clear();
     rc.resId = kNamCamIcons[this->player][role];
     rc.Show(320.0f, 144.0f);

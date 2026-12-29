@@ -26,7 +26,7 @@ struct DemoInput {
 };
 
 struct DemoRace {
-    int pad0;
+    unsigned long randSeed;   /* 0x00 the demo's own random seed: HSD_RandSeedPtr points here while it runs */
     unsigned int seed;        /* 0x04 HSD_RandSeedPtr to put back */
     unsigned char random;     /* 0x08 RandSeedDebug enable to put back */
     unsigned char recording;  /* 0x09 1: record the inputs, else replay */

@@ -196,14 +196,14 @@ void VSMode_Init(void* self_)
         teSingleton<clRankLog>::GetInstance()->OnRaceStart();
     ProcessSystemTick("OK master or slave");
     DebugPrintf("MY_PCB %d master %d ENEMY MAX %d\n", g_vsMyPcb, g_vsMasterPcb, peers);
-    signed char* packet = (signed char*)SyncSlot_GetRecv();
+    PcbSyncSnapshot *packet = SyncSlot_GetRecv();
     peers = 4 - peers;
     for (i = 0; i < peers; ++i)
-        RaceSlot_InitSlot(i, 6, packet[i + 0x15], 1, 0);
+        RaceSlot_InitSlot(i, 6, packet->randomCharacter[i], 1, 0);
     for (i = 0; i < 4; ++i)
         if (table[i].hdr.bytes.head.role ==
             table[g_vsMyPcb].hdr.bytes.head.role && i == g_vsMyPcb)
-            g_vsKartSlot = packet[i + 9];
+            g_vsKartSlot = packet->position[i];
     g_kartStartSlot = g_vsKartSlot;
     ProcessSystemTick("OK setting!");
 
@@ -212,9 +212,9 @@ void VSMode_Init(void* self_)
         if (peer->hdr.bytes.head.role == table[g_vsMyPcb].hdr.bytes.head.role) {
             unsigned char human;
             int cameraPeer;
-            int slot = packet[i + 9];
+            int slot = packet->position[i];
             human = 0;
-            int lap = packet[i + 0x11];
+            int lap = packet->unwritten[i];
             cameraPeer = -1;
             if (i == g_vsMyPcb) human = 1;
             if (peer->hdr.bytes.status.confirmed) cameraPeer = i;
@@ -300,7 +300,7 @@ void VSMode_Init(void* self_)
         PcbLinkSlot* peer = &table[i];
         if (i == g_vsMyPcb ||
             peer->hdr.bytes.head.role == table[g_vsMyPcb].hdr.bytes.head.role) {
-            int slot = packet[i + 9];
+            int slot = packet->position[i];
             if (i == g_vsMyPcb) g_itemSelects[i] = new ItemSelect(slot, 1);
             else g_itemSelects[i] = new ItemSelect(slot, 0);
             g_carObjects[i]->itemSelect = g_itemSelects[i];

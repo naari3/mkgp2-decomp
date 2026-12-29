@@ -85,9 +85,10 @@ struct PcbSyncSnapshot {
     /* 0x03 */ unsigned char pad_03;
     /* 0x04 */ int commonItem;
     /* 0x08 */ unsigned char scene;
-    /* 0x09 */ unsigned char position[4];
-    /* 0x0D */ unsigned char pad_0D[8];
-    /* 0x15 */ unsigned char randomCharacter[2];
+    /* 0x09 */ signed char position[4];
+    /* 0x0D */ unsigned char pad_0D[4];
+    /* 0x11 */ signed char unwritten[4]; /* one per cabinet: read (clGameBattle as the peer's lap, clEzNamCam2 as the icon row) but no code writes it, so always 0 */
+    /* 0x15 */ signed char randomCharacter[2];
     /* 0x17 */ unsigned char pad_17;
     /* 0x18 */ short voiceId; /* the host's time-attack voice, -1: none (RaceVoice) */
     /* 0x1A */ unsigned char sequence;

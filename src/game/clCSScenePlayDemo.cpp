@@ -112,7 +112,7 @@ DemoRace::DemoRace(int demo, int record) {
     ReplayRandCursor_Reset();
     ProcessSystemTick(0);
     unsigned long *oldSeed = HSD_RandSeedPtr;
-    HSD_RandSeedPtr = (unsigned long *)this;
+    HSD_RandSeedPtr = &randSeed;
     seed = (unsigned int)oldSeed;
     srand(1);
     Rand_SetSeedDebug(1);

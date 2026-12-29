@@ -3,7 +3,6 @@
  * stand at its top, in .rodata order. */
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
-#include "game/types/SoundSource.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
 #include "game/BootDispatcher.h"
@@ -436,7 +435,7 @@ void KartAudioChannel::SetEngineVolume(float volume) {
 void KartAudioChannel::PlaySE(unsigned int mask) {
     SoundMgr_PlaySE(mask | SE_CHANNEL(channel));
     if (muted == 0) {
-        float *mtx = (float *)source;
+        float *mtx = source;
         if (mtx != 0) {
             Vec pos = { 0.0f, 0.0f, 0.0f };
             pos.x = mtx[3];
@@ -450,7 +449,7 @@ void KartAudioChannel::PlaySE(unsigned int mask) {
 /* Moves a looping SE with the kart, the player's own included. */
 inline void KartAudioChannel::FollowSource(unsigned int se) {
     if (source != 0) {
-        float *mtx = (float *)source;
+        float *mtx = source;
         Vec pos = { 0.0f, 0.0f, 0.0f };
         pos.x = mtx[3];
         pos.y = mtx[7];
@@ -552,7 +551,7 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
     muted = player;
     voicesOn = enabled;
     channel = slot;
-    source = (SoundSource *)mtx;
+    source = mtx;
     loopTarget = 0.0f;
     loopLevel = 0.0f;
     loopPlaying = 0;
