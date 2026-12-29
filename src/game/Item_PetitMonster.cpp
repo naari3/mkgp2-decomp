@@ -71,9 +71,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;

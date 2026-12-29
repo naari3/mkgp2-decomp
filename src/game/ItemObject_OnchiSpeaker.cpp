@@ -232,10 +232,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(item, 0);
         ItemObject_GetGroundTypeAt(item->position, &state->u14.height, 0);
-        Item_SetFadeDelay(item, &state->timers[0]);
-        if (item->mode == ITEM_REACT_TIMEOUT) {
-            item->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(item, &state->timers[0]);
         if (state->target) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &initialRoot);
@@ -269,9 +266,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     if (state->target == 0) {
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            item->velocity.y += -0.1f;
-        }
+        Item_FallUnlessTimeout(item, -0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
             item->position.y += height - state->u14.height;
             state->u14.height = height;

@@ -224,10 +224,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        Item_SetFadeDelay(self, &sub->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &sub->timers[0]);
         if (sub->target) {
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
@@ -245,9 +242,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->target == 0) {
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.1f;
-        }
+        Item_FallUnlessTimeout(self, -0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;

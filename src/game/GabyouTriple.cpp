@@ -429,9 +429,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
     if (sub->target == 0) {
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.1f;
-        }
+        Item_FallUnlessTimeout(self, -0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
             self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;

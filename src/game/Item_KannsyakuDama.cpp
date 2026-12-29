@@ -326,9 +326,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
+    Item_FallUnlessTimeout(self, -0.1f);
     self->EaseScale(2.0f);
 }
 

@@ -341,10 +341,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
-        Item_SetFadeDelay(self, &w->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -355,9 +352,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
             return;
         }
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.2f;
-    }
+    Item_FallUnlessTimeout(self, -0.2f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y += gy - w->groundY;
         w->groundY = gy;

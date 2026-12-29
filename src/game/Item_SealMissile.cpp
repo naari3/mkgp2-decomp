@@ -250,10 +250,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
-        Item_SetFadeDelay(self, &w->timers[0]);
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_BeginFallFade(self, &w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
             Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
@@ -277,9 +274,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
     if (w->target == 0) {
         float groundY;
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.2f;
-        }
+        Item_FallUnlessTimeout(self, -0.2f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
             w->u14.groundY = groundY;
