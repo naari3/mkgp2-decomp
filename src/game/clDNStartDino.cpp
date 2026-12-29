@@ -1192,6 +1192,7 @@ extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
+/* Starts an ember at position, half a scaled velocity step along. */
 inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     float vx, vy, vz;
     float half = lbl_806DB508;
@@ -1234,6 +1235,8 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     pos.z = half * vz + position->z;
 }
 
+/* Draws the live embers in view, each colour with its own joint, at their
+ * place, size and alpha. */
 inline void Hinoko::DrawHinoko() {
     if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
         for (int c = 0; c < 3; c++) {
@@ -1412,6 +1415,9 @@ void clDNStartDino::Update() {
     }
 }
 
+/* Puts a fire puff at each free nozzle with a random spread from the
+ * table, its speed, growth and fade following the spread; then waits 5
+ * frames. */
 void clDNStartDino::SpawnFire() {
     for (int i = 0; i < 2; i++) {
         FirePuff *p = freePuffs[i];
@@ -1508,6 +1514,8 @@ void clDNStartDino::UpdateVisible() {
     }
 }
 
+/* The start gate while in view, and its fire puffs and embers while the
+ * fire is. */
 void clDNStartDino::Draw() {
     Mtx m;
 
@@ -1536,6 +1544,7 @@ void clDNStartDino::Draw() {
     hinoko->DrawHinoko();
 }
 
+/* Moves the live embers and, while on and not waiting, spawns new ones. */
 void Hinoko::Update() {
     if (model == 0) {
         return;
@@ -1553,6 +1562,8 @@ void Hinoko::Update() {
     }
 }
 
+/* Starts an ember at each of the two nozzles with random speed, colour and
+ * drift; then waits 15 frames. */
 void Hinoko::Spawn() {
     int k = 0;
     for (int i = 0; i < 2; i++) {
