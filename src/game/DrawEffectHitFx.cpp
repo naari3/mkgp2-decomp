@@ -439,7 +439,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.piece.grow += 0.005f;
         self->work.piece.alpha -= 0.02f;
         if (self->work.piece.alpha < 0.0f) {

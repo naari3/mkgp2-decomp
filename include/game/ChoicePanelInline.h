@@ -412,7 +412,7 @@ inline void ResCtrl::Draw(int layer) { DrawOnce(layer); }
 inline void ChoicePanel::Draw() {
     if (showFrame) {
         ResCtrl r;
-        r.mode = 2;
+        r.mode = RESCTRL_TEV_COLOR;
         r.SetSize(640.0f, 480.0f);
         r.Show(320.0f, 240.0f);
         r.SetColor(0x80);

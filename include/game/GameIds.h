@@ -1323,8 +1323,8 @@ enum SystemSyncTarget {
  * power-ups; things the driver eats or drinks; kart bodies and kart gear;
  * things thrown ahead (shells, bombs, barrels); pies and the hallucination
  * mushroom; things dropped behind (bananas, blocks, oil); the cannons
- * (`hou 2`); conga and fart; the dash mushroom. 8 is unused; -1 marks
- * "no equip". */
+ * (`hou 2`); conga and fart; the dash mushroom. No row has
+ * ITEMCAT_UNUSED; -1 marks "no equip". */
 enum ItemCategory {
     ITEMCAT_NONE = 0,
     ITEMCAT_HAMMER = 1,
@@ -1334,6 +1334,7 @@ enum ItemCategory {
     ITEMCAT_THROW = 5,
     ITEMCAT_PIE = 6,
     ITEMCAT_DROP = 7,
+    ITEMCAT_UNUSED = 8,
     ITEMCAT_CANNON = 9,
     ITEMCAT_BURST = 10,
     ITEMCAT_DASH = 11

@@ -2,7 +2,9 @@
 #define GAME_TYPES_ITEMSELECT_H
 
 /* A kart's item roulette (0x88 bytes; ItemSelect.cpp has its members, the
- * race scenes create it). Slot 3 is also the direct-give staging slot. */
+ * race scenes create it). Its slots are three or five by the item choice
+ * mode; an item given directly goes to ITEMSLOT_GIVEN. */
+enum { ITEMSLOT_GIVEN = 3 };
 struct KartDriver;
 struct ItemSlot { int itemId; int uses; };
 /* ItemSelect::usesLeft during a spin: set from the item once the roulette stops. */

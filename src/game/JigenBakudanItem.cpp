@@ -136,7 +136,7 @@ void Item_Tick_JigenBakudan(ItemObject *item)
                 Item_JigenBakudan_OnImpact(item, context);
             else Item_JigenBakudan_OnHitFlush(item, context);
             break;
-        case 2: break;
+        case ITEM_REACT_UNUSED: break;
         case ITEM_REACT_LANDED: break;
         }
         break;

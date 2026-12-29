@@ -352,7 +352,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < 4; ++i) {
         if (g_itemSelects[i])
-            for (int slot = 0; slot < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); ++slot) {
+            for (int slot = 0; slot < ItemSelect_SlotCount(); ++slot) {
                 unsigned char item = g_itemSelects[i]->GetSlotItemId(slot);
                 if (item) {
                     PreloadItemResources(item);

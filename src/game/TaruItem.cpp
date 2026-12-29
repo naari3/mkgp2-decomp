@@ -81,7 +81,7 @@ void Item_Tick_Taru(ItemObject *item) {
             Item_Taru_OnGroundDrift(item, state);
             break;
         case ITEM_REACT_BLOCKED:
-        case 2:
+        case ITEM_REACT_UNUSED:
         case ITEM_REACT_PUSHED:
         case ITEM_REACT_LANDED:
             break;

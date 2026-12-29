@@ -327,7 +327,7 @@ void ItemUseStats::Increment(int category)
         break;
     case ITEMCAT_THROW:
     case ITEMCAT_PIE:
-    case 8:
+    case ITEMCAT_UNUSED:
         thrown++;
         break;
     case ITEMCAT_DROP:
@@ -353,7 +353,7 @@ void ItemUseStats::Decrement(int category)
         break;
     case ITEMCAT_THROW:
     case ITEMCAT_PIE:
-    case 8:
+    case ITEMCAT_UNUSED:
         thrown--;
         break;
     case ITEMCAT_DROP:

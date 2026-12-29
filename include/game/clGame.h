@@ -85,6 +85,10 @@ extern unsigned char g_isCommHost;
  * gives three item choices, anything else five. */
 enum { ITEMCHOICE_THREE = 1 };
 extern int g_itemChoiceMode;
+/* The choices of one item roulette. */
+static inline int ItemSelect_SlotCount(void) {
+    return g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5;
+}
 extern int g_kartStartSlot;
 extern int g_kartVariant; /* enum KartType of the player's kart */
 extern unsigned char g_lakituStartAnimDone;
