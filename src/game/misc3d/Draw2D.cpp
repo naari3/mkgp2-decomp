@@ -35,7 +35,7 @@ static void SetDrawFlags(ResCtrl &r, unsigned int flags) {
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
         r.blendDst = 1;  /* GX_BL_ONE: added */
     }
-    if (flags & 2) {
+    if (flags & DRAW2D_TINT) {
         r.mode = RESCTRL_TEV_TINT;
     }
 }

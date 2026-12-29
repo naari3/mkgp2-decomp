@@ -1113,6 +1113,8 @@ static int FindSlot(unsigned int id) {
     return -1;
 }
 
+/* The index of id in the event queue, or -1 (the queue ends at the first
+ * empty entry). */
 static int SoundQueue_Find(unsigned int id) {
     for (int i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) {
@@ -1245,6 +1247,10 @@ unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     return 1;
 }
 
+/* ClSound_Stop, _StopGroup and _StopAll drop the pending events of the
+ * sound, the group's sounds or every sound and mark their voices stopping
+ * (the next update silences them). They return 1, also before the sound
+ * system starts. */
 unsigned char ClSound_Stop(unsigned int id) {
     if (!ClSound_Initialized) {
         return 1;
@@ -1305,6 +1311,9 @@ unsigned char ClSound_IsReady(unsigned int id) {
     return 1;
 }
 
+/* ClSound_SetPosXYZ and _SetPos move a playing 3D sound; 1 when it does
+ * not play or before the sound system starts, and SetPos gives 0 for no
+ * position. */
 unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     if (!ClSound_Initialized) {
         return 1;
@@ -1388,6 +1397,8 @@ unsigned char ClSound_SetVolumeScale(unsigned int id, float scale) {
     return 1;
 }
 
+/* ClSound_SetVolume, _SetPan, _SetSurround and _SetPitch change a playing
+ * sound; they return 1 when it does not play. */
 unsigned char ClSound_SetVolume(unsigned int id, unsigned char volume) {
     if (!ClSound_Initialized) {
         return 1;
@@ -1717,6 +1728,8 @@ unsigned char clStream_fade(unsigned int id, unsigned char speed) {
     return 1;
 }
 
+/* clStream_stop and clStream_StopAll stop the streams with sound id (or
+ * all four); 0 if the stream player refuses. */
 unsigned char clStream_stop(unsigned int id) {
     if (!ClSound_Initialized) {
         return 1;
@@ -1749,6 +1762,7 @@ unsigned char clStream_StopAll(void) {
     return 1;
 }
 
+/* Whether a stream with sound id plays. */
 unsigned char clStream_IsPlaying(unsigned int id) {
     if (!ClSound_Initialized) {
         return 0;

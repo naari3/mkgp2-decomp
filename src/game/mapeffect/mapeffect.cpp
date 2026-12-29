@@ -341,6 +341,8 @@ inline PartsNode::PartsNode(int kind, int prio, clMapEffectParts *parts) {
     next = 0;
 }
 
+/* PartsNode::Append and PartsList::Add put parts at the end of the list;
+ * 0 for no parts. */
 inline int PartsNode::Append(int kind, int prio, clMapEffectParts *parts) {
     if (parts) {
         if (next) {
@@ -737,6 +739,8 @@ inline void PartsList::Draw(int mask) {
     }
 }
 
+/* Draws the parts updated this frame whose prio has a bit of mask (0x20:
+ * with the fog off), then the rest of the list. */
 inline void PartsNode::Draw(int mask) {
     if (done && (prio & mask)) {
         if (prio & 0x20) {
@@ -922,6 +926,8 @@ inline void clMapEffectPC::Draw(int mask) {
     }
 }
 
+/* Frees the parts and the zone tracker, releases the fog and stops the fog
+ * and start sounds. */
 inline clMapEffectKP::~clMapEffectKP() {
     if (parts) {
         delete parts;
@@ -942,8 +948,8 @@ inline clMapEffectKP::~clMapEffectKP() {
  * of a phase stepping 30 degrees a frame, x scale shrinking by up to 0.2),
  * the sky dome and the clouds turn slowly, and while the camera is in the
  * zone the fog closes in (start 3000 to 100, end 10000 to 7000) and sound
- * 0x33 rises with it, over 60 frames each way. Sound 0x36 plays before the
- * race starts and fades out after. */
+ * SE_KP_FOG rises with it, over 60 frames each way. SE_AMBIENCE_KP plays
+ * before the race starts and fades out after. */
 inline void clMapEffectKP::Update() {
     if (parts) {
         parts->Update();
@@ -1117,6 +1123,7 @@ inline clMapEffectDN::~clMapEffectDN() {
     }
 }
 
+/* The ambience at 73 % until the start, faded out then. */
 inline void clMapEffectDN::Update() {
     if (parts) {
         parts->Update();
