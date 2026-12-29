@@ -25,7 +25,7 @@ SYMS = 'config/GNLJ82/symbols.txt'
 NM = 'build/binutils/powerpc-eabi-nm'
 TOKEN = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[{}]', re.S)
 BLOCK = re.compile(r'^extern "C" \{[^\n]*\n', re.M)
-FUNC = re.compile(r'^(?:extern )?(?:const )?(?:(?:unsigned|signed|struct|enum|class|union) )*'
+FUNC = re.compile(r'^(?:extern )?(?:const )?(?:(?:inline|unsigned|signed|struct|enum|class|union) )*'
                   r'[A-Za-z_][\w:]*[ \*&]+(?:const )?\*?(\w+)\((?!\*)', re.M)
 INC = re.compile(r'#include "([^"]+)"')
 SDKINC = re.compile(r'#include [<"](?!game/)')
@@ -65,7 +65,7 @@ def blocks(t):
 
 
 def first_name(t, pos):
-    m = FUNC.match(t, pos)
+    m = FUNC.match(t[pos:pos + 400])
     return m[1] if m else None
 
 

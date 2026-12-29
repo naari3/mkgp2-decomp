@@ -43,7 +43,7 @@ struct OrthoVec {
     }
 };
 
-extern "C" inline void Mtx34_Orthonormalize(float (*m)[4]) {
+inline void Mtx34_Orthonormalize(float (*m)[4]) {
     OrthoVec x(m[0][0], m[0][1], m[0][2]);
     OrthoVec y(m[1][0], m[1][1], m[1][2]);
     OrthoVec z(m[2][0], m[2][1], m[2][2]);
