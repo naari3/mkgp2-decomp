@@ -437,7 +437,7 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
     owner->kart->physicsOn = 1;
 }
 
-/* CarDamageActions::TornadoLift @ 0x80053AE0: arm the tornado lift effect from a
+/* Arm the tornado lift effect from a
  * pose matrix, seeding both the start and current matrices.
  *
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]

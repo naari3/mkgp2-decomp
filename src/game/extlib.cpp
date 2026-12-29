@@ -61,7 +61,7 @@ extern "C" void HSD_ClearVtxDesc(); /* pobj.c; no header declares it */
 static void SetupArrayDesc(HSD_VtxDescList *list);
 static void SetupVtxDesc(HSD_PObj *pobj);
 
-/* GXChannel::GXChannel @ 0x8007DA5C: the constructor.
+/* The constructor.
  *
  * Stores the JObj, DObj and MObj setup argument, clears the bound state and,
  * when `bind` is 1, binds the channel right away (Bind is inlined by the
@@ -84,7 +84,7 @@ GXChannel::~GXChannel() {
     Unbind();
 }
 
-/* GXChannel::Bind @ 0x8007D834: make a GX channel current.
+/* Make a GX channel current.
  *
  * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
  * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
@@ -171,8 +171,7 @@ int GXChannel::Unbind() {
     return 1;
 }
 
-/*
- * GXChannel_PushChannelColors @ 0x8007D2AC: the game's copy of sysdolphin's
+/* The game's copy of sysdolphin's
  * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
  * colour registers of a TEV constant list and pushes the changed ones with
  * GXSetTevKColor / GXSetTevColor.
@@ -308,7 +307,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
     }
 }
 
-/* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
+/* Draw a bound GX channel with a
  * new model matrix.
  *
  * Copies `mtx` into the channel's JObj, builds the position matrix against

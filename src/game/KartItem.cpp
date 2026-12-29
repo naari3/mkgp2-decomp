@@ -2191,7 +2191,7 @@ void KartDriver::ReportStuckItem(int itemId) {
     }
 }
 
-/* KartDriver::ReleaseHeldItem @ 0x8003F13C: once the use animation reaches
+/* Once the use animation reaches
  * frame 9, has the item's ISE slot release it (ISESlot::RequestRelease:
  * 5 thrown forward, 6 backwards, 3 eaten) and clears the held item. */
 int KartDriver::ReleaseHeldItem(int releaseMode) {
@@ -2213,7 +2213,7 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
     return 1;
 }
 
-/* KartDriver::TickHonooNoMoto @ 0x8003EF20: the fire breath (ITEM_HONOO_NO_MOTO):
+/* The fire breath (ITEM_HONOO_NO_MOTO):
  * steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 int KartDriver::TickHonooNoMoto() {
@@ -2249,7 +2249,7 @@ int KartDriver::TickHonooNoMoto() {
     return 1;
 }
 
-/* KartDriver::TickConga @ 0x8003ED8C: the conga drum (ITEM_CONGA): steps the beat
+/* The conga drum (ITEM_CONGA): steps the beat
  * of the held item effect and clears the item once the stun has run its course. */
 int KartDriver::TickConga() {
     int slot = currentISESlot;
@@ -2273,7 +2273,7 @@ int KartDriver::TickConga() {
     return 1;
 }
 
-/* KartDriver::TickHammerAttack @ 0x8003EB20: the hammer swing (KARTANIM_HAMMER):
+/* The hammer swing (KARTANIM_HAMMER):
  * runs the repeating stage timer, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
 int KartDriver::TickHammerAttack() {
@@ -2329,7 +2329,7 @@ inline void KartDriver::TickStage(float hit, float rearm) {
     }
 }
 
-/* KartDriver::TickBiyoyonPunch @ 0x8003E8BC: the spring punch (ITEM_BIYOYON_PUNCH);
+/* The spring punch (ITEM_BIYOYON_PUNCH);
  * waits out the wind-up, then runs the stage timer like TickBeroAttack. */
 int KartDriver::TickBiyoyonPunch() {
     if (animFrame < 10.0f) {
@@ -2363,7 +2363,7 @@ int KartDriver::TickBiyoyonPunch() {
     return 1;
 }
 
-/* KartDriver::TickBeroAttack @ 0x8003E694: the tongue attack (ITEM_BERO, in
+/* The tongue attack (ITEM_BERO, in
  * KARTANIM_BIYOYONPUNCH): runs the repeating stage timer, clearing the
  * item when its uses run out. */
 int KartDriver::TickBeroAttack() {
@@ -2546,7 +2546,7 @@ int KartDriver::UpdateEquipped() {
     return 1;
 }
 
-/* KartDriver::ShowCannonAmmo @ 0x8003DDAC: show the bazooka accessory's
+/* Show the bazooka accessory's
  * joint for the shot (banana, poison banana, dash mushroom or killer) and
  * hide the other three. */
 int KartDriver::ShowCannonAmmo(int index) {

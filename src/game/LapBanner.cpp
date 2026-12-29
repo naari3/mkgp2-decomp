@@ -65,7 +65,7 @@ inline void clNormal3D::SetRotationY(float v) {
     HSD_JObjSetRotationY(GetRootJObj(), v);
 }
 
-/* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
+/* Builds the final-lap banner
  * model (Japanese or overseas variant) used by FinalLapBanner and places
  * its root JObj. */
 

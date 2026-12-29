@@ -130,7 +130,7 @@ extern int g_vsPeerLap;
 extern unsigned char g_btUnreadFlag;
 }
 
-/* clGameBattle::clGameBattle @ 0x800A05D0: the linked versus race (the game
+/* The linked versus race (the game
  * calls it a battle in its own strings). Sets GAMEMODE_VS, resets the race
  * slots for four karts and starts the voice system, logging each step. */
 clGameBattle::clGameBattle()

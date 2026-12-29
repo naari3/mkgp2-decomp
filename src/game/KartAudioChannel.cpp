@@ -470,8 +470,7 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
     }
 }
 
-/*
- * KartAudioChannel::Update @ 0x80058F5C..0x800594D4: per-frame update of a
+/* Per-frame update of a
  * kart audio channel (laid out by the constructor). Fades the
  * engine loop volume (0x10/0x14) and the second channel (0x1C/0x20) toward
  * their targets in steps of 0.1, starts/stops the loop SEs, pushes volume

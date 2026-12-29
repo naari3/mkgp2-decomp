@@ -80,8 +80,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     SetCountdownHoldFrames(0);
 }
 
-/*
- * LakituStart::~LakituStart @ 0x8003DAE0 (size 0x60): deletes the
+/* Deletes the
  * Lakitu's model (clNormal3D).
  */
 LakituStart::~LakituStart() {

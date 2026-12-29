@@ -31,7 +31,7 @@ RearTargetPicker::RearTargetPicker(KartDriver *kart) {
     cur.Reset();
 }
 
-/* RearTargetPicker::PickNearest @ 0x8007B534: runs the test over every
+/* Runs the test over every
  * kart slot and picks the nearest hit, keeping the previous pick when it
  * still passes. */
 int RearTargetPicker::PickNearest() {
