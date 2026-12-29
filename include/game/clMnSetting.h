@@ -50,7 +50,7 @@ struct clMnCardInfo {
     void Init();
     void CopyName(void *dst);
     void Reset();
-    void IncCardCheckCount();
+    void incCardCheckCount();
 };
 struct clMnSetting : clMnCardInfo {
     int role;

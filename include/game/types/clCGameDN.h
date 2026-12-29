@@ -14,7 +14,7 @@
 
 struct clCarObject;
 struct LakituStart;
-struct CourseEnvironment;
+struct clMap;
 struct clCamera;
 struct ChallengeGoalCamera;
 struct ItemSelectChildSprite;
@@ -112,7 +112,7 @@ struct clCGameDN : clCGame {
     };
     struct clCarObject *car;
     LakituStart *lakitu;
-    CourseEnvironment *env;
+    clMap *env;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
     struct ItemSelectChildSprite *itemSlot;

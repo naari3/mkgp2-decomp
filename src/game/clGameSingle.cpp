@@ -172,7 +172,7 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("ObjectWorkInit()", heap);
     VfxSlotMgr_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
-    environment = new CourseEnvironment;
+    environment = new clMap;
     heap = HeapStats_DumpForTag("map", heap);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     heap = HeapStats_DumpForTag("map manager", heap);
@@ -227,7 +227,7 @@ clGameSingle::clGameSingle() {
     coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
     g_objCollChecker = coll;
-    ai = new AISystem(g_pathManager, coll, 0);
+    ai = new clEnemyThinkManager(g_pathManager, coll, 0);
     heap = HeapStats_DumpForTag("clEnemyThinkManager", heap);
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;

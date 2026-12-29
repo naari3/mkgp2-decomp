@@ -1,4 +1,4 @@
-/* 0x80046960..0x8004893C: CourseEnvironment, a course's scenery: the course
+/* 0x80046960..0x8004893C: clMap, a course's scenery: the course
  * model, its collision archive and scene lights, and the zone objects (map
  * objects by zone), which it loads per course, culls and updates by zone
  * each frame and draws. */
@@ -489,7 +489,7 @@ enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
-CourseEnvironment::CourseEnvironment() {
+clMap::clMap() {
     ZeroInit();
     if (g_cupId >= 0) Load(g_cupId);
 }
@@ -497,7 +497,7 @@ CourseEnvironment::CourseEnvironment() {
 /* Frees the renderers, effects, object managers, models, collision and
  * archive, the course's lights, the plane hits, warp dashes and shadow areas,
  * and the zone models. */
-CourseEnvironment::~CourseEnvironment() {
+clMap::~clMap() {
     Occluder_FreeAll();
     for (int i = 0; i < COURSE_MODELS; ++i) {
         if (renderers[i]) {
@@ -570,7 +570,7 @@ CourseEnvironment::~CourseEnvironment() {
 }
 
 /* Every pointer and joint 0, before Load. */
-void CourseEnvironment::ZeroInit() {
+void clMap::ZeroInit() {
     objects = 0;
     secondaryModel = 0;
     shareRoadJoint = 0;
@@ -607,7 +607,7 @@ static RoundDirection GetRoundDirection() {
     return g_reverseRoundFlag != 0 ? ROUND_REVERSE : ROUND_FORWARD;
 }
 
-static void PrintRendererStatistics(const char *format, CourseEnvironment *self, int (*count)(void *),
+static void PrintRendererStatistics(const char *format, clMap *self, int (*count)(void *),
                                            int elementSize) {
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
@@ -616,7 +616,7 @@ static void PrintRendererStatistics(const char *format, CourseEnvironment *self,
  * already shares the slot; any other takes the next free one and is loaded.
  * `slot` is Load's own variable: with a local one here, two registers of the
  * search swap. */
-inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot) {
+inline void clMap::LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot) {
     for (; object->kind != ZONEOBJ_END; ++object) {
         for (slot = 0; slot < slotCount; ++slot) {
             if (object->kind == ZONEOBJ_MODEL) {
@@ -661,14 +661,14 @@ inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCoun
 }
 
 /* Shows a joint of the course model, if the model has it. */
-inline void CourseEnvironment::ShowJoint(HSD_JObj *joint) {
+inline void clMap::ShowJoint(HSD_JObj *joint) {
     if (joint) {
         models[0]->ShowJObj(joint, JOBJ_HIDDEN);
     }
 }
 
 /* Hides a joint of the course model, if the model has it. */
-inline void CourseEnvironment::HideJoint(HSD_JObj *joint) {
+inline void clMap::HideJoint(HSD_JObj *joint) {
     if (joint) {
         models[0]->HideJObj(joint, JOBJ_HIDDEN);
     }
@@ -678,7 +678,7 @@ inline void CourseEnvironment::HideJoint(HSD_JObj *joint) {
  * collision archive with the scene lights, the course objects (in versus,
  * except on the PAC-MAN and Rainbow courses, the shared versus set) and
  * zone objects, and finds the course's named joints. */
-int CourseEnvironment::Load(int course) {
+int clMap::Load(int course) {
     if (course < 0 || course >= CUP_COUNT) {
         return 0;
     }
@@ -896,14 +896,14 @@ int CourseEnvironment::Load(int course) {
     return 1;
 }
 
-HSD_JObj *CourseEnvironment::ResolveJointInSlot0(const char *name) {
+HSD_JObj *clMap::ResolveJointInSlot0(const char *name) {
     if (models[0]) {
         return models[0]->ResolveJointByName(name);
     }
     return 0;
 }
 
-void CourseEnvironment::UpdateAndCullZones_Timed() {
+void clMap::UpdateAndCullZones_Timed() {
     ScopedTimer timer(METRIC_MAP_EXEC);
     UpdateAndCullZones();
 }
@@ -927,7 +927,7 @@ static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float
  * updates visibility, effects and the subsystem, and counts for each zone
  * slot the zones the camera is in that use it (for this lap); slots in use
  * run their models, joint-only slots are shown or hidden. */
-void CourseEnvironment::UpdateAndCullZones() {
+void clMap::UpdateAndCullZones() {
     PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), view);
     view[2][3] = 0.0f;
     view[1][3] = 0.0f;
@@ -1008,7 +1008,7 @@ void CourseEnvironment::UpdateAndCullZones() {
     }
 }
 
-void CourseEnvironment::RenderObjects_Timed() {
+void clMap::RenderObjects_Timed() {
     ScopedTimer timer(METRIC_MAP_DRAW);
     RenderObjects();
 }
@@ -1016,7 +1016,7 @@ void CourseEnvironment::RenderObjects_Timed() {
 /* Draws the course model (split around the subsystem's pass 1 where it has
  * the two joints for it, one joint again without fog), the course objects
  * by depth range, the zone slots in use and the effects. */
-void CourseEnvironment::RenderObjects() {
+void clMap::RenderObjects() {
     for (int i = 0; i < COURSE_MODELS; ++i) {
         if (renderers[i]) {
             renderers[i]->Cull();
@@ -1078,14 +1078,14 @@ void CourseEnvironment::RenderObjects() {
     }
 }
 
-void CourseEnvironment::RenderSubsystemPass2_Timed() {
+void clMap::RenderSubsystemPass2_Timed() {
     ScopedTimer timer(METRIC_MAP_EFFECT);
     if (subsystem) {
         subsystem->Draw(2);
     }
 }
 
-void CourseEnvironment::RenderSubsystemPass4_Timed() {
+void clMap::RenderSubsystemPass4_Timed() {
     ScopedTimer timer(METRIC_MAP_EFFECT);
     if (subsystem) subsystem->Draw(4);
 }
@@ -1095,7 +1095,7 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
  * compiler expands the function into itself four levels deep; the accessor
  * has to return the matrix as a `float (*)[4]` (as jobj.h does) and hold no
  * cast, or the register numbers of the outermost level change. */
-void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
+void clMap::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
     if (hi >= 0.0f) {

@@ -324,7 +324,7 @@ inline void BossKoopa::Draw() {
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
 struct InputCmd; struct KartVisual;
-struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
+struct LakituStart; struct clMap; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 /* Koopa coin challenge (MiniGame). The destructor is declared first, so it
  * is the key function: see the note at its definition. */
@@ -748,7 +748,7 @@ clCGameKP::clCGameKP() {
 
     InitFields();
     RaceGame_InitManagers();
-    env = new CourseEnvironment;
+    env = new clMap;
     coinVObj = 0;
     lights = 0;
     g_raceCamera = 0;

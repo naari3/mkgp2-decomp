@@ -251,7 +251,7 @@ public:
     Vec a;
     Vec b;
     Vec c;
-    CourseEnvironment *env;
+    clMap *env;
     clCamera *scene;
     clNormal3D *obj;
 public:
@@ -1040,7 +1040,7 @@ void clHidaka_test02::UpdateCamera() {
         g_longRoundFlag = lr;
         SetReverseRoundFlag(rev);
         g_courseVariantIdx = variant;
-        env = new CourseEnvironment;
+        env = new clMap;
         scene = new clCamera(GetKartModelNameEntry(0)->full);
         GetStartPosition(0, &pos.x, &pos.y, &pos.z);
         pos.y += 20.0f;

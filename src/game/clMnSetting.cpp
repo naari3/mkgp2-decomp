@@ -117,7 +117,7 @@ void clMnCardInfo::Init() {
     chara = 0;
 }
 
-void clMnCardInfo::IncCardCheckCount() {
+void clMnCardInfo::incCardCheckCount() {
     int prev = checkCount;
     checkCount = prev + 1;
     DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, checkCount);

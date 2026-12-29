@@ -6,7 +6,7 @@ struct HSD_JObj;
 struct Quat;
 struct Vec;
 
-/* A model loaded from a .dat archive (clNormal3D::Load). 0x5C bytes. The
+/* A model loaded from a .dat archive (clNormal3D::load). 0x5C bytes. The
  * class file is src/game/clNormal3D.cpp. */
 struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */
@@ -35,7 +35,7 @@ struct clNormal3D {
     unsigned char _pad_3a[2];     /* +0x3a */
     HSD_JObj *boundJoint; /* +0x3c: the joint mtx/animMtx drive (the root by default) */
     HSD_JObj **table;     /* +0x40: every joint of the model */
-    int   count;          /* +0x44: entries in table, -1 before Load */
+    int   count;          /* +0x44: entries in table, -1 before load */
     unsigned char enabled;        /* +0x48 */
     unsigned char _pad_49[3];     /* +0x49 */
     float colorR;       /* +0x4c */
@@ -45,7 +45,7 @@ struct clNormal3D {
     clNormal3D(const char *file, unsigned char useSkinModel);
     ~clNormal3D();
 
-    int Load(const char *path, int slot, unsigned char construct);
+    int load(const char *path, int slot, unsigned char construct);
     void ReleaseAnimResource();
     void SetEnabled(unsigned char value);
     void SetFlags(unsigned int flags, HSD_JObj *jobj);

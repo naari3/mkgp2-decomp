@@ -2,7 +2,7 @@
 #define GAME_TYPES_COURSEOBJECT_H
 
 /* One row of a course's object table (clGame.cpp's g_*Objects, read by
- * CourseEnvironment through GetCourseObjectTable): the model file and the
+ * clMap through GetCourseObjectTable): the model file and the
  * joint it hangs from, with its draw range; model and joint are filled in
  * at load time. A row with no filename ends the table. */
 struct clNormal3D;

@@ -2,14 +2,14 @@
 #define GAME_MODELBANK_H
 
 struct ItemModelSet;
-struct ModelBank;
+struct clCharSelTank;
 
 extern "C" {
 
 void ItemModelSet_Destroy(void);
 struct ItemModelSet *ItemModelSet_GetInstance(void);
 void ModelBank_Destroy(void);
-struct ModelBank *ModelBank_GetInstance(void);
+struct clCharSelTank *ModelBank_GetInstance(void);
 
 }
 
@@ -26,10 +26,10 @@ struct ModelPair {
     inline ~ModelPair();
 };
 
-struct ModelBank {
+struct clCharSelTank {
     ModelPair *pairs[13];
-    inline ModelBank();
-    inline ~ModelBank();
+    inline clCharSelTank();
+    inline ~clCharSelTank();
 };
 
 #endif /* GAME_MODELBANK_H */

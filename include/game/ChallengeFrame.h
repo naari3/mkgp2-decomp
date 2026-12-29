@@ -63,7 +63,7 @@ static inline void Challenge_CoastKart(clCarObject *&car, float scale)
 
 /* What runs each frame around the kart: the sound listener, Lakitu's
  * countdown and the course. */
-static inline void Challenge_UpdateSurroundings(LakituStart *&lakitu, CourseEnvironment *&course)
+static inline void Challenge_UpdateSurroundings(LakituStart *&lakitu, clMap *&course)
 {
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
@@ -71,7 +71,7 @@ static inline void Challenge_UpdateSurroundings(LakituStart *&lakitu, CourseEnvi
 }
 
 /* The kart, Lakitu over it and the course's objects. */
-static inline void Challenge_DrawKartAndCourse(clCarObject *&car, LakituStart *&lakitu, CourseEnvironment *&course)
+static inline void Challenge_DrawKartAndCourse(clCarObject *&car, LakituStart *&lakitu, clMap *&course)
 {
     car->Render(0);
     lakitu->RenderJObjIfWithinRange();

@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct clCarObject; struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct LakituStart; struct clObjCollChecker; struct PathManager; struct RIRival; struct HudManager; struct clCamera; struct clJobRunner; struct clShadow;
+struct clCarObject; struct ChallengeGoalCamera; struct clMap; struct HSD_LObj; struct LakituStart; struct clObjCollChecker; struct PathManager; struct RIRival; struct HudManager; struct clCamera; struct clJobRunner; struct clShadow;
 
 /* The RB rival-run challenge (src/game/clCGameRB.cpp). */
 struct clCGameRB : clCGame {
@@ -12,7 +12,7 @@ struct clCGameRB : clCGame {
     virtual ~clCGameRB();
     clCarObject *car;         /* 0x08 */
     LakituStart *lakitu;      /* 0x0C */
-    CourseEnvironment *environment; /* 0x10 */
+    clMap *environment; /* 0x10 */
     clCamera *scene;            /* 0x14 */
     ChallengeGoalCamera *goalCamera;   /* 0x18 */
     clShadow *shadow;           /* 0x1C */

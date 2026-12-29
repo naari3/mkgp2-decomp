@@ -181,7 +181,7 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     VfxSlotMgr_Init();
     ProcessSystemTick(0);
-    environment = new CourseEnvironment;
+    environment = new clMap;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     Race_CreateShadow(lights, shadow, 512);
@@ -225,7 +225,7 @@ DemoRace::DemoRace(int demo, int record) {
     collision = new clObjCollChecker;
     g_objCollChecker = collision;
     ProcessSystemTick(0);
-    ai = new AISystem(paths, collision, 0);
+    ai = new clEnemyThinkManager(paths, collision, 0);
     ProcessSystemTick(0);
     g_sceneTransitionTimer = -1;
     for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;

@@ -55,6 +55,6 @@ Waypoint *PathData::GetByContext(int variant) {
     return teSingleton<clLineManager>::GetInstance()->GetPath(variant);
 }
 
-/* AISystem::RenderAll calls this after clEnemyThink::Render for each kart, with
+/* clEnemyThinkManager::RenderAll calls this after clEnemyThink::Render for each kart, with
  * 0. Empty in this build (a path debug draw). */
 void PathData::Render(int arg) {}

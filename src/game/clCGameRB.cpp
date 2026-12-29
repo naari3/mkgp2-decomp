@@ -685,7 +685,7 @@ clCGameRB::clCGameRB() {
     const RIRivalInfo *course = (const RIRivalInfo *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     SetReverseRoundFlag(0);
-    environment = new CourseEnvironment;
+    environment = new clMap;
     CourseData_GetOrCreate(6, 0, 0);
     lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);

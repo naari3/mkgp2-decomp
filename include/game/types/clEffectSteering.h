@@ -6,7 +6,7 @@
 /* The kart's steering-wheel effect (its debug text names the class),
  * owned by clCarObject (car.cpp); members in game/EffectSteering.cpp. One
  * clAction per effect type; `input` is the one running, picked by
- * InitStandard from `inputMode`. */
+ * initStandard from `inputMode`. */
 extern "C++" {
 #include <memory>
 class clCarObject;
@@ -25,7 +25,7 @@ struct clActionScale;
 struct clActionDelay;
 }
 
-/* clEffectSteering::inputMode: which action InitStandard binds to `input`.
+/* clEffectSteering::inputMode: which action initStandard binds to `input`.
  * VIBRATE runs for its own frame count, VIBRATE_UNTIMED for the whole
  * effect (clEffectSteering::InitForVibrate_Untimed). No Init function sets
  * INPUT_VISCOSITY. */
@@ -79,7 +79,7 @@ struct clEffectSteering {
     void SetForce(float v);
     void SetDamper(float v);
     void SetVibration(float v);
-    unsigned char InitStandard(ESInputMode mode, float duration);
+    unsigned char initStandard(ESInputMode mode, float duration);
 };
 
 } /* extern "C++" */

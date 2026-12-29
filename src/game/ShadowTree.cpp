@@ -35,7 +35,7 @@ static inline void ShadowSetupMatrix(HSD_JObj *j) {
     if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
 
-/* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
+/* Live counts of the objects ShadowTree_CloneJoint allocates; clMap
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
 int g_shadowJObjCount;
 int g_shadowDObjCount;

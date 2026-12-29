@@ -127,7 +127,7 @@ void clMnCardT00::ReadCard() {
         sel = -1;
         switch (CardErr_CheckRead(Sci2Card_GetJobResult())) {
         case CARDACT_NONE:
-            clMnSetting_GetInstance()->IncCardCheckCount();
+            clMnSetting_GetInstance()->incCardCheckCount();
             clMnSetting_GetInstance()->Reset();
             subState = READ_OK;
             DebugPrintf("card read ok *************\n");
@@ -158,7 +158,7 @@ void clMnCardT00::ReadCard() {
         if (sel == -1) {
             break;
         }
-        clMnSetting_GetInstance()->IncCardCheckCount();
+        clMnSetting_GetInstance()->incCardCheckCount();
         popup = popups[sel * 2];
         if (clMnSetting_GetInstance()->checkCount >= 3) {
             popup = popups[sel * 2 + 1];

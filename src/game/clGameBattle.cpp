@@ -168,7 +168,7 @@ void VSMode_Init(void* self_)
     SceneLights_Init();
     TransitionEffect_GetOrCreate();
     ProcessSystemTick("clScreenEffect::create()");
-    self->environment = new CourseEnvironment;
+    self->environment = new clMap;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     Race_CreateShadow(g_vsShadowLight, self->camera, 0x100);
@@ -268,7 +268,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;
-    self->ai = new AISystem(g_vsPathManager, self->collision, 0);
+    self->ai = new clEnemyThinkManager(g_vsPathManager, self->collision, 0);
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;
     if (g_isCommHost)

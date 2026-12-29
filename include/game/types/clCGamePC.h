@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 #include "game/types/Vec.h"
-struct ChallengeGoalLine; struct HudManager; struct BiribiriObstacles; struct ChallengeGoalCamera; struct HSD_LObj; struct LakituStart; struct clShadow; struct clCamera; struct CourseEnvironment;
+struct ChallengeGoalLine; struct HudManager; struct BiribiriObstacles; struct ChallengeGoalCamera; struct HSD_LObj; struct LakituStart; struct clShadow; struct clCamera; struct clMap;
 
 /* The PC (biribiri obstacle) challenge (src/game/clCGamePC.cpp). */
 class clCGamePC : public clCGame {
@@ -13,7 +13,7 @@ public:
     virtual ~clCGamePC();
     struct clCarObject *car;
     LakituStart *lakitu;
-    CourseEnvironment *environment;
+    clMap *environment;
     clCamera *scene;
     ChallengeGoalCamera *goalCamera;
     clShadow *shadow;

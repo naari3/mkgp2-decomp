@@ -98,7 +98,7 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     colorG   = -1.0f;
     colorB   = -1.0f;
     colorA   = -1.0f;
-    Load(filename, 0, useSkinModel);
+    load(filename, 0, useSkinModel);
 }
 
 clNormal3D::~clNormal3D() {
@@ -129,7 +129,7 @@ static void* FirstAnimation(void** list)
  * render setup (construct 1, translucent pass off) or as a bare joint
  * tree, then the flat joint table (hangs if the count disagrees) and
  * whether the row has any animation. 0 when already loaded or missing. */
-int clNormal3D::Load(const char* path, int slot, unsigned char construct)
+int clNormal3D::load(const char* path, int slot, unsigned char construct)
 {
     AnimRow** rows;
     AnimRow** cursor;

@@ -25,9 +25,9 @@
 
 /* The course, its lights and the shadow under the karts, then the race
  * itself (RaceGame_StartWithCamera). */
-static inline void ChallengeGame_CreateCourse(CourseEnvironment *&environment, HSD_LObj *&lights, clShadow *&shadow)
+static inline void ChallengeGame_CreateCourse(clMap *&environment, HSD_LObj *&lights, clShadow *&shadow)
 {
-    environment = new CourseEnvironment;
+    environment = new clMap;
     lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
@@ -63,7 +63,7 @@ static inline void ChallengeGame_CreateHud(HudManager **hud)
 }
 
 /* Deletes what ChallengeGame_CreateCourse made. */
-static inline void ChallengeGame_DeleteCourse(CourseEnvironment *&environment, HSD_LObj *&lights, clShadow *&shadow)
+static inline void ChallengeGame_DeleteCourse(clMap *&environment, HSD_LObj *&lights, clShadow *&shadow)
 {
     g_raceCamera = 0;
     if (shadow != 0) {

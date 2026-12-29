@@ -21,9 +21,9 @@ static const char *const selectModels[CHARA_COUNT] = {"select_mario.dat", "selec
 struct ItemModelSet;
 extern "C" {
 ItemModelSet *g_itemModelSet;
-ModelBank *g_modelBank;
+clCharSelTank *g_modelBank;
 }
-extern "C" ModelBank *g_modelBank;
+extern "C" clCharSelTank *g_modelBank;
 
 /* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
  * models (item id, count) of the item boxes, ending with { -1, -1 }: three
@@ -154,7 +154,7 @@ inline ModelPair::~ModelPair() {
     }
 }
 
-inline ModelBank::~ModelBank() {
+inline clCharSelTank::~clCharSelTank() {
     ModelPair *p;
 
     for (int i = 12; i >= 0; i--) {
@@ -195,16 +195,16 @@ inline ModelPair::ModelPair(int n) : id(n) {
     }
 }
 
-inline ModelBank::ModelBank() {
+inline clCharSelTank::clCharSelTank() {
     DebugPrintf("clCharSelTank _ct\n");
     for (int i = 0; i < CHARA_COUNT; i++) {
         pairs[i] = new ModelPair(i);
     }
 }
 
-extern "C" ModelBank *ModelBank_GetInstance() {
+extern "C" clCharSelTank *ModelBank_GetInstance() {
     if (!g_modelBank) {
-        g_modelBank = new ModelBank;
+        g_modelBank = new clCharSelTank;
     }
     return g_modelBank;
 }

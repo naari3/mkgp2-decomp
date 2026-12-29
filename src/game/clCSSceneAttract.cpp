@@ -1571,7 +1571,7 @@ public:
     char pad12[2];
     int cardSlot;
     int scriptIdx;
-    CourseEnvironment *env;
+    clMap *env;
     clShadow *camera;
     HSD_LObj *lights;
     clACamera *objs[21];
@@ -3077,7 +3077,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_cupId = CUP_DN;
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
-    env = new CourseEnvironment;
+    env = new clMap;
     Race_CreateShadow(lights, camera, 0x200);
     for (i = 0; i < 11; i++) {
         drivers[i] = 0;

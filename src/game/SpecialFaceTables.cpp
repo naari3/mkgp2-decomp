@@ -1,5 +1,5 @@
 /* The special collision faces of the courses that have them (clPlaneHitManager
- * reads one group per cup and length, CourseEnvironment picks it). A data-only
+ * reads one group per cup and length, clMap picks it). A data-only
  * unit between ItemRes_LookupDatPathByKey and RankLog: .rodata 0x80324B10..
  * 0x80324B98, .data 0x8040F168..0x80411458, .sdata 0x806CF1C0..0x806CF1E8. */
 #include "game/types/SpecialFaceSource.h"

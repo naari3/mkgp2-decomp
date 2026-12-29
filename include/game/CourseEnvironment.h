@@ -29,10 +29,10 @@ struct CourseZoneSlot {
 
 enum { COURSE_MODELS = 8, COURSE_ZONE_SLOTS = 32 };
 
-class CourseEnvironment {
+class clMap {
 public:
-    CourseEnvironment();
-    ~CourseEnvironment();
+    clMap();
+    ~clMap();
     void ZeroInit();
     void ShowJoint(struct HSD_JObj *joint);
     void HideJoint(struct HSD_JObj *joint);

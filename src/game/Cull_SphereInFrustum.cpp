@@ -1,7 +1,7 @@
 /*
  * 0x801375D8..0x80138CE4: frustum and occluder culling of spheres.
  * Scene3D builds the frustum and calls Cull_BeginFrame each frame;
- * CourseEnvironment collects the course's occluders and frees them.
+ * clMap collects the course's occluders and frees them.
  */
 #include "game/Cull_SphereInFrustum.h"
 

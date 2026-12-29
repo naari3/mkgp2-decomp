@@ -1,7 +1,7 @@
 #include "game/ItemRes_LookupDatPathByKey.h"
 #include "game/GameIds.h"
 /* Item model files by key (ItemRes_LookupDatPathByKey: ItemShowcase,
- * ItemViewer, ModelBank, DbgMenu), and the card title code helpers. */
+ * ItemViewer, clCharSelTank, DbgMenu), and the card title code helpers. */
 
 struct ItemResKey {
     int key;

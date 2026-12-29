@@ -50,7 +50,7 @@ public:
     void UpdateTargetSpeed(int kart, clEnemyThink *ctrl);
     void UpdateItemUseLogic(int kart);
     void DecideAndUseItem(int kart);
-    clCarObject *car;         /* the human player's car ranked last (AISystem::Update) */
+    clCarObject *car;         /* the human player's car ranked last (clEnemyThinkManager::Update) */
     clCarObject *partnerCar;  /* and the one ranked first */
     int frame, dkCount; /* karts driven by Donkey Kong; nothing reads it */
     float DistanceBonus(clEnemyThink *ctrl, int kart);
@@ -203,7 +203,7 @@ static void InitializeSlot(int i, int flag) {
 }
 
 /* No computer karts in time attack: then nothing is loaded and box stays empty. */
-AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
+clEnemyThinkManager::clEnemyThinkManager(PathManager *path, clObjCollChecker *coll, int flag) {
     g_pseudoRandomCounter = 0;
     g_pathSystem = path;
     ResetPairRecords();
@@ -223,7 +223,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     }
 }
 
-AISystem::~AISystem()
+clEnemyThinkManager::~clEnemyThinkManager()
 {
     for (int i = 7; i >= 0; i--) {
         SAFE_DELETE(g_enemyThinks[i]);
@@ -284,7 +284,7 @@ inline void clEnemyThink::Notify() {
 }
 
 /* One computer kart's frame, then its collision object is registered. */
-inline void AISystem::UpdateKart(int i) {
+inline void clEnemyThinkManager::UpdateKart(int i) {
     clEnemyThink *ctrl = g_enemyThinks[i];
     if (ctrl) {
         box->UpdateKart(i);
@@ -292,17 +292,17 @@ inline void AISystem::UpdateKart(int i) {
     }
 }
 
-inline void AISystem::UpdateAll() {
+inline void clEnemyThinkManager::UpdateAll() {
     for (int i = 0; i < 8; ++i) UpdateKart(i);
 }
 
-inline clEnemyThinkBoxInterface *AISystem::GetThinkBox() {
+inline clEnemyThinkBoxInterface *clEnemyThinkManager::GetThinkBox() {
     return box.get();
 }
 
 /* Once a frame. The think box paces the computer karts against the last
  * player kart (car) and, in linked games, the first one (partnerCar). */
-void AISystem::Update() {
+void clEnemyThinkManager::Update() {
     if (g_gameMode == GAMEMODE_TA) return;
     if (IsRaceStarted()) {
         clEnemyThinkBoxInterface *tb = GetThinkBox();
@@ -315,7 +315,7 @@ void AISystem::Update() {
 }
 
 /* Debug drawing of every computer kart and the path, outside time attack. */
-void AISystem::RenderAll(int arg) {
+void clEnemyThinkManager::RenderAll(int arg) {
     if (g_gameMode != GAMEMODE_TA) {
         for (int i = 0; i < 8; i++) {
             if (g_enemyThinks[i] != 0) {

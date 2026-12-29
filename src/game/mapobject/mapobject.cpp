@@ -1,6 +1,6 @@
 /*
  * mapobject (0x8017AA80..0x8017CE1C): the course's placed models. The
- * clModelMgr that CourseEnvironment builds picks this course's ModelEntry
+ * clModelMgr that clMap builds picks this course's ModelEntry
  * table (by cup, course and round) and makes one clModelGroup per entry: a
  * clNormal3D and a list of clModel joints of it, of the kind each ModelDef
  * names (still, placed, placed and turned, or moving along a path). Update

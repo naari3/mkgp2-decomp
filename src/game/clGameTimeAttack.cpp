@@ -283,7 +283,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
-    environment = new CourseEnvironment;
+    environment = new clMap;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     Race_CreateShadow(g_taShadowLight, camera, 0x200);
     ProcessSystemTick("OK shadow!");

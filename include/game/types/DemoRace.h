@@ -10,14 +10,14 @@
 struct HSD_LObj;
 struct clShadow;
 struct clCamera;
-struct CourseEnvironment;
+struct clMap;
 struct PathManager;
 struct LakituStart;
 struct JyugemuFlag;
 struct JyugemuReverseFlag;
 struct FinalLapBanner;
 struct clObjCollChecker;
-struct AISystem;
+struct clEnemyThinkManager;
 
 /* One frame of recorded input; the destructor prints them as a table. */
 struct DemoInput {
@@ -33,7 +33,7 @@ struct DemoRace {
     char padA[2];
     DemoInput *inputs;        /* 0x0C 2700 frames */
     int inputIndex;           /* 0x10 */
-    CourseEnvironment *environment; /* 0x14 */
+    clMap *environment; /* 0x14 */
     HSD_LObj *lights;         /* 0x18 */
     clShadow *shadow;         /* 0x1C */
     int slot;                 /* 0x20 the kart's start slot */
@@ -43,7 +43,7 @@ struct DemoRace {
     JyugemuReverseFlag *reverseFlag; /* 0x30 */
     FinalLapBanner *banner;          /* 0x34 */
     clObjCollChecker *collision;       /* 0x38 */
-    AISystem *ai;                    /* 0x3C */
+    clEnemyThinkManager *ai;                    /* 0x3C */
     unsigned char done;       /* 0x40 */
     unsigned char ready;      /* 0x41 */
     char pad42[2];
