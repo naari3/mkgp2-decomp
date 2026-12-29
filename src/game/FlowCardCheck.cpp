@@ -14,6 +14,7 @@
 #include "game/SpriteAnimTraversal.h"
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
+#include <dolphin/gx/GXEnum.h>
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -95,8 +96,6 @@ static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f,
 inline int PlayerData::CardRes(int i) {
     return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(this, kCards[i / 12][i % 12]));
 }
-
-#include <dolphin/gx/GXEnum.h>
 
 /* Puts the cursor frames (grp 4 to 6) on the selected cell and the row
  * highlight on its row. */

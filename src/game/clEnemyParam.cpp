@@ -29,6 +29,9 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/clGame.h"
 extern "C" {
+#include "game/types/KartTuningEntry.h"
+}
+extern "C" {
 
 clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
@@ -89,8 +92,6 @@ extern LateralOffsetEntry g_lateralOffsetTable[];
 
 extern int g_enemyItemListCount;
 extern EnemyItemListEntry g_enemyItemListTable[];
-
-#include "game/types/KartTuningEntry.h"
 
 extern ItemList g_aiItemLists[];
 

@@ -22,18 +22,28 @@
 #include "game/flowcard/name_tables.h"
 
 #include "game/clMnSetting.h"
+#include "game/types/OldCardRewrite.h"
+#include "game/types/clRsCardT1.h"
+#include "game/types/clTimerDisp.h"
+#include "game/clFlowItem.h"
+#include "game/types/clMenuNode.h"
+#include "game/clMnBackTask.h"
+#include "game/PlayStats.h"
+#include "game/types/FlowPanel.h"
+#include "game/CardSession.h"
+#include "game/SpriteHandle.h"
+#include "game/Sci2CardRW.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/PlayerData.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/GetLangText.h"
+#include "game/clRsCard.h"
 extern "C" {
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 }
 
-#include "game/types/OldCardRewrite.h"
-
-#include "game/types/clRsCardT1.h"
-
-#include "game/types/clTimerDisp.h"
-#include "game/clFlowItem.h"
 /* The name entry screen (game/types/NameEntry.h). */
-#include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef std::auto_ptr<Sprite> OwnedSprite;
 #include "game/types/NameEntry.h"
@@ -85,15 +95,6 @@ struct clRsCard : clSceneInterface {
     void Initial();
 };
 #include "game/types/clMnCardRenew.h"
-#include "game/clMnBackTask.h"
-#include "game/PlayStats.h"
-#include "game/types/FlowPanel.h"
-#include "game/CardSession.h"
-#include "game/SpriteHandle.h"
-#include "game/Sci2CardRW.h"
-#include "game/Debug.h"
-
-#include "sysdolphin/baselib/state.h"
 
 /* The result screen's card save: "take your card" if the reader is done,
  * "saving" otherwise; starts the card session and asks for the eject. */
@@ -116,13 +117,10 @@ inline clRsCardT1::clRsCardT1() :
     CardSession_RequestEject();
 }
 
-#include "game/PlayerData.h"
 #include "game/clMnCardT01.h"
 extern "C" {
 extern int g_cardMenuStep;
 }
-#include "game/TextRenderer_Draw.h"
-#include "game/GetLangText.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
@@ -136,7 +134,6 @@ inline void clMnTaskInterface::ClosePedalTask() {
 inline void clMnTaskInterface::CloseHandleTask() {
     dynamic_cast<clMnHandleTask *>(this)->Close();
 }
-#include "game/clRsCard.h"
 /* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },

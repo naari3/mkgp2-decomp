@@ -17,7 +17,19 @@
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
-void AdjustColorMObj_InitClass(void);
+#include "game/types/DListQuad.h"
+#include "game/types/DListQuadInfo.h"
+#include "game/JObjInline.h"
+#include "game/types/DListVtxDesc.h"
+#include <dolphin/gx.h>
+#include "sysdolphin/baselib/state.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "sysdolphin/baselib/class.h"
+#include "sysdolphin/baselib/mobj.h"
+#include "sysdolphin/baselib/texp.h"
+#include "game/JObjNav.h"
+#include "game/types/clCamera.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -26,6 +38,9 @@ extern "C" {
 #include <dolphin/mtx.h>
 #include "game/types/HSD_PObj.h"
 #include "game/types/Vec3c.h"
+}
+void AdjustColorMObj_InitClass(void);
+extern "C" {
 
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. */
@@ -48,15 +63,11 @@ static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
         if (v->z>hi->z) hi->z=v->z;
     }
 }
-#include "game/types/DListQuad.h"
-#include "game/types/DListQuadInfo.h"
-#include "game/JObjInline.h"
 
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
 typedef Vec Vec;
 
 /* Private views of the display-list descriptors used by these extractors. */
-#include "game/types/DListVtxDesc.h"
 
 /* The size of the display list command at p, 0 for a primitive (whose
  * vertices follow its 3-byte header). An unknown command stops the game. */
@@ -658,12 +669,7 @@ float g_randTable48[49] = {
 /* defined at the end of the file; the class record below points at it */
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
-#include <dolphin/gx.h>
-#include "sysdolphin/baselib/state.h"
-#include "sysdolphin/baselib/cobj.h"
-
 }
-#include "game/miyazakishare/DListUtil.h"
 /* the material class (baselib/mobj.c), read through this unit's own
  * MObjClassView of its method table rather than baselib's class type */
 extern "C" MObjClassView hsdMObj;
@@ -672,9 +678,6 @@ VtxAttrEntry g_dlistVtxAttrs[22];
 unsigned int g_dlistVtxSize;
 void *g_savedMObjDefaultClass;
 }
-#include "sysdolphin/baselib/class.h"
-#include "sysdolphin/baselib/mobj.h"
-#include "sysdolphin/baselib/texp.h"
 typedef struct HSD_TExp HSD_TExp;
 /* this file's own class methods, defined further down */
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
@@ -742,9 +745,6 @@ static void ShiftWindow__DList_WorldQuads(Vec *pos) {
         pos[i] = pos[i + 1];
     }
 }
-#include "game/JObjNav.h"
-
-#include "game/types/clCamera.h"
 
 struct HSD_JObj;
 struct HSD_DObj;

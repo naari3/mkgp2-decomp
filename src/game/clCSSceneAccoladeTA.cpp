@@ -34,17 +34,18 @@
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include <vector>
-/* The panel as the class it is: std::vector lists, owning sprite slots and
- * the inline functions of game/ChoicePanelInline.h. */
-struct Sprite;
 #include <memory>
 #include "game/clCSSceneAccoladeTA_types.h"
 #include "game/ChoicePanelInline.h"
-
 #include "game/misc3d/Draw2D.h"
-/* Shared tables nothing here reads. */
 #include "game/popup_tables.h"
 #include "game/SafeDelete.h"
+#include "game/RaceSelection.h"
+/* The panel as the class it is: std::vector lists, owning sprite slots and
+ * the inline functions of game/ChoicePanelInline.h. */
+struct Sprite;
+
+/* Shared tables nothing here reads. */
 /* The cup and course title sprites, the values of CSPartsResultStage.cpp's
  * kStageCupSprites and kStageCourseSprites (normal cups, challenge cups). */
 static const int sCupTitleRes[8] = {
@@ -70,7 +71,6 @@ static const float kValueX[2] = { 384.0f, 432.0f };
 
 TaRun g_taRaceRecord; /* the time attack run just finished */
 
-#include "game/RaceSelection.h"
 /* The digit loop is an inline in the original: only then is the strength-
  * reduced offset counter initialised with `mr` from `i` (regalloc_patterns 94).
  * `res` is the caller's local (reference parameter), so it is coloured after

@@ -30,6 +30,7 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/types/clInputInterface.h"
+#include "game/speed_curves.h"
 
 /* One course row of the course select: the course's thumbnail, map and
  * name resources, which stand in for Mario Highway's (RES_COURSE_THUMB_,
@@ -92,7 +93,6 @@ struct ArrowLayout {
     float x2, y2, angle2;
 };
 /* .rodata 8039B990..8039BF3C: the shared curves, then the tables below. */
-#include "game/speed_curves.h"
 static const Vec2 iconOffsets[4] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
 static const short animIds[8] = {
     RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,

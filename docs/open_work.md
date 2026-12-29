@@ -200,8 +200,8 @@ agreed yet.
 
 | kind | count | owner |
 |---|---|---|
-| `#include` after code (merged units) | 786 in 120 files | lane 3 |
-| functions defined `extern "C"` in C++ files | 482 in 155 | open: the PC port calls some by C name |
+| `#include` after code (merged units) | 786 in 120 files; 78 in 29 left (lane 3, 12-29 21:40Z): each of these moves breaks the build (a header that needs declarations or data of the unit before it: Sci2Card.h, clMapAnim.h, YIState.h ...) or changes the object (inline functions, extab entries, string pools move) | lane 3 |
+| functions defined `extern "C"` in C++ files | 482 in 155 | done 12-29 (lane 3): 5 left, docs/notes/extern_c_functions.md |
 | padding written as members (`pad09[3]`) | 378 in 139; 131 removed 12-29, 243 left: see "Unknown bytes" below (`tools/pad_evidence.py`) | lane 1 |
 | `typedef struct X {} X;` in C++ | 251 in 184 | lane 3 (headers), lane 1 (.cpp) |
 | free function called with `this` (TestPage_DrawItems(this, ..)) | 244 in 46 | lane 1; asm thread in its files |

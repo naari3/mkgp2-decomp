@@ -41,11 +41,11 @@
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
 #include "libc/stdlib.h"
-
+#include "game/DrawNamCamImage.h"
 extern "C" {
 #include <dolphin/gx/GXManage.h>
 }
-#include "game/DrawNamCamImage.h"
+
 extern "C" {
 
 extern unsigned char g_confirmFlag;

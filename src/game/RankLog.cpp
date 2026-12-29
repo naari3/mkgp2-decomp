@@ -1,3 +1,33 @@
+#include "game/types/clCarObject.h"
+#include "libc/wchar.h"
+#include "dolphin/os.h"
+#include "game/mapeffect/clItemboxCheck.h"
+#include "game/GameIds.h"
+#include "game/KartItem.h"
+#include "game/objtable/ZoneTable.h"
+#include "game/types/size_t.h"
+#include "game/types/RoundResult.h"
+#include "game/BootDispatcher.h"
+#include "game/CoinSystem.h"
+#include "game/car.h"
+extern "C" {
+#include "game/types/KartDriver.h"
+#include "game/PlayerData.h"
+#include "game/Debug.h"
+#include "game/types/str_fns.h"
+#include "game/types/mem_fns.h"
+#include "game/types/operator_new.h"
+#include "game/types/Vec.h"
+#include "game/speed_curves.h"
+#include "game/types/TitleName.h"
+#include <dolphin/os/OSTime.h>
+#include "game/types/BackupData.h"
+#include "game/RaceParamsGp.h"
+#include "game/RaceParamsVs.h"
+#include "game/RaceParamsTa.h"
+#include "game/PlayerDataCard.h"
+#include "game/Backup.h"
+}
 /* game/ranklog.cpp (the file name is in its own error strings),
  * 0x800A59F0..0x800A8D34: clRankLog, the per-race stat counters used to pick
  * the player's title after a race, the title check predicates and the
@@ -8,15 +38,7 @@
 /* ~teSingleton<clRankLog> is defined in RankLog_singleton.inc. */
 #define TESINGLETON_DTOR_SPECIALIZED
 /* Ahead of dolphin/os.h: its <memory> brings the MSL va_list. */
-#include "game/types/clCarObject.h"
-#include "libc/wchar.h"
 #include "game/RankLog.h"
-#include "dolphin/os.h"
-#include "game/mapeffect/clItemboxCheck.h"
-#include "game/GameIds.h"
-#include "game/KartItem.h"
-#include "game/objtable/ZoneTable.h"
-#include "game/types/size_t.h"
 
 extern "C" {
 #ifdef __MWERKS__
@@ -27,9 +49,7 @@ extern "C" {
 /* The name lookups share the read-only table of 187 bilingual titles. */
 
 }
-#include "game/types/RoundResult.h"
 extern "C" {
-#include "game/types/KartDriver.h"
 
 #include "game/clGame.h"
 
@@ -84,32 +104,19 @@ extern int g_rankLogPrevZone;
 extern int g_rankLogStandstillFrames;
 extern int g_longestLeadStandstill;
 
-#include "game/PlayerData.h"
-
 PlayerData g_playerDataAtRaceStart;
 
-#include "game/Debug.h"
 void DetermineTitle(unsigned char mode); /* defined below */
 extern const char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
 }
-#include "game/BootDispatcher.h"
 extern "C" {
-#include "game/types/str_fns.h"
-#include "game/types/mem_fns.h"
-#include "game/types/operator_new.h"
 
 typedef struct TitleEntry {
     int type;
     const char *jp;
     const char *en;
 } TitleEntry;
-
-#include "game/types/Vec.h"
-
-#include "game/speed_curves.h"
-
-#include "game/types/TitleName.h"
 
 extern TitleName g_titleNames[38];
 
@@ -118,12 +125,6 @@ extern TitleCheckFn RankLog_GpTitleChecks[32];
 extern TitleCheckFn RankLog_TaTitleChecks[16];
 extern TitleCheckFn RankLog_BtTitleChecks[40];
 
-#include <dolphin/os/OSTime.h>
-
-#include "game/types/BackupData.h"
-#include "game/RaceParamsGp.h"
-#include "game/RaceParamsVs.h"
-#include "game/RaceParamsTa.h"
 /* The title names: their file names are literals, right after the speed
  * table, ahead of the title table and of the functions' data. */
 TitleName g_titleNames[38] = {
@@ -421,13 +422,11 @@ extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
-#include "game/PlayerDataCard.h"
 
 /* defined in RankLog_titlecheck.inc, further down */
 int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
-#include "game/Backup.h"
 
 int DateTitle_GetHourSlot(void); /* defined below */
 
@@ -511,8 +510,6 @@ static int CupSlot(int cup) {
     }
     return 0;
 }
-
-#include "game/CoinSystem.h"
 
 /* How many item boxes the race's laps pass in all. The tables start at the
  * first cup, but the cup number (from 1) is used as it is, so this reads the
@@ -1049,8 +1046,6 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 }
-
-#include "game/car.h"
 
 /* teSingleton<clRankLog>::~teSingleton, generated right after ~clRankLog;
  * in a file of its own so that under -sym on its .text follows the main

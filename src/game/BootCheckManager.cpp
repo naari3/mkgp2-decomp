@@ -2,12 +2,12 @@
  * BootDispatcher runs as nsWakeup tasks (the steering handle, the buttons,
  * the card reader and the camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
-static const char *const g_bootCheckStateNames[6] = {
-    "NG", "CHECKING...", "OK", "Error", "NG", "NG"
-};
 #include "game/types/BootCheckEntry.h"
 #include "game/types/BootCheckManager.h"
 #include "game/types/BootCheckFactory.h"
+static const char *const g_bootCheckStateNames[6] = {
+    "NG", "CHECKING...", "OK", "Error", "NG", "NG"
+};
 /* One header per nsWakeup task class: states inline in the class body (the
  * compiler's pointer-to-member constants for them are this unit's .data from
  * 803FE5C0), virtuals inline after it. Built with -inline deferred and
