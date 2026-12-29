@@ -29,6 +29,7 @@
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
 #include "game/FloatStep.h"
+#include <dolphin/gx/GXEnum.h>
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
    presentation. One original TU, 0x802379F8..0x8023B1A8: the clFlowItem
