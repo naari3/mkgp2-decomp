@@ -9,6 +9,8 @@
 #include "game/SceneRoleTransitions.h"
 #include "game/CoinMilage.h"
 #include "game/clsound/ClSound.h"
+/* Counts the earned coins, then starts with the accolade after a finished
+ * race, else the new title or the coin mileage. */
 clResultType01::clResultType01() {
     CalcEarnedCoins();
     if (g_raceEnded == 1) {
@@ -21,6 +23,7 @@ clResultType01::clResultType01() {
     Enter(state);
 }
 clResultType01::~clResultType01() {}
+/* Starts the child scene of a step, as clResultType00::Enter does. */
 void clResultType01::Enter(unsigned int state) {
     if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
@@ -55,6 +58,9 @@ void clResultType01::Enter(unsigned int state) {
         }
     }
 }
+/* Picks the step after the one that ended (the accolade and the title lead
+ * to the coin mileage, then the continue, then game over unless continued)
+ * and destroys its scene. */
 void clResultType01::Leave(unsigned int state) {
     if (child) {
         switch (state) {

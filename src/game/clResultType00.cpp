@@ -32,6 +32,9 @@ clResultType00::clResultType00() {
     Enter(state);
 }
 clResultType00::~clResultType00() {}
+/* Starts the child scene of a step (the result music is made sure of for
+ * all but the ending and game over; the backdrop shows behind the title and
+ * coin mileage and restarts for the continue). */
 void clResultType00::Enter(unsigned int state) {
     if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
@@ -73,6 +76,11 @@ void clResultType00::Enter(unsigned int state) {
         }
     }
 }
+/* Picks the step after the one that ended and destroys its scene: after
+ * the coin mileage, the new race when the rank improved before the last
+ * round, the ending when there is one, else the continue. The new-race
+ * branch fades the backdrop out but the Hide after it clears it at once
+ * (original_bugs.md). */
 void clResultType00::Leave(unsigned int state) {
     /* The alias carries the match: without it the function grows by 0x20. */
     clResultType00 *self = this;

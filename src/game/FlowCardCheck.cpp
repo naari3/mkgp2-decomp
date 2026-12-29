@@ -701,7 +701,7 @@ void clFlowCCItem::Select(int delta) {
         int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) {
-            anim = param + 0x1E1D;
+            anim = param + RES_ITEM_OVERLAY_0;
         }
         grp[1]->SetAnimParamCached(paramId, anim);
         resId = res;
@@ -977,7 +977,7 @@ void clFlowCCCharaItem::Select(int delta) {
         int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) {
-            newParam = anim + 0x1E1D;
+            newParam = anim + RES_ITEM_OVERLAY_0;
         }
         grp[1]->SetAnimParamCached(paramId, newParam);
         resId = res;

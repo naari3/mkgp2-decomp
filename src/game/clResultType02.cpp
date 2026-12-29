@@ -7,11 +7,13 @@
 #include "game/clFlow.h"
 #include "game/SceneRoleTransitions.h"
 #include "game/clsound/ClSound.h"
+/* Always starts with the accolade. */
 clResultType02::clResultType02() {
     state = RESULT_ACCOLADE;
     Enter(state);
 }
 clResultType02::~clResultType02() {}
+/* Starts the child scene of a step, as clResultType00::Enter does. */
 void clResultType02::Enter(unsigned int state) {
     if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
@@ -41,6 +43,10 @@ void clResultType02::Enter(unsigned int state) {
         }
     }
 }
+/* Picks the step after the one that ended (accolade, coin mileage,
+ * continue, game over unless continued; the game over clears the continue
+ * flags) and destroys its scene. The continue step fades the backdrop out
+ * twice. */
 void clResultType02::Leave(unsigned int state) {
     if (child) {
         switch (state) {

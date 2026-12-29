@@ -58,7 +58,7 @@ last section.
 | `Sprite::Preload` | sprite/Sprite.cpp | The data test is the wrong way round: it only passes a null data on, so it never preloads. | asm |
 | `Console_PutRow` | miyazakiconsole.cpp | Never advances in the source string, so a row gets n copies of the first character. | asm |
 | `clMiyoshi::~clMiyoshi` | clMiyoshiCardCreate.cpp | Tests `g_displayContext == 0` before deleting it, so it deletes only a null pointer and never frees the context. | asm |
-| `card_unpack_legacy_dispatch` | CardSaveData_Parser.cpp | The overflow path returns before releasing pack. | asm |
+| `LegacyCardData::Unpack` | CardSaveData_Parser.cpp | The overflow path returns before releasing pack. | asm |
 | `NokoNoko_CheckHitAndKill` | nokonoko/NokoNoko.cpp | The early exit returns no value (whatever r3 holds, here pos). | asm |
 | `PcbRole_PromoteToClientConfirmed` | clGame.cpp | No return value after the store (the only caller ignores it). | asm |
 | `Resource_LoadTexUV` | SpriteHandle.cpp | The half texel is added to u twice and never to v. | asm |
@@ -82,6 +82,7 @@ last section.
 | `clCSPartsRanking::Update` | clCSSceneAttract.cpp | The attract ranking page draws the short course's normal-direction record in both its normal and reverse rows (the time and entry are not fetched again for the reverse row); the long course's rows fetch reverse 0 and 1. | asm (three fetches) |
 | `clCSPartsTitle::Update` | clCSSceneAttract.cpp | Computes the fade-in alpha for the first fade frames and then overwrites it at once with 0 (or the fade-out value): the attract title page never fades in, it starts fully shown. | asm |
 | `clItemViewer::Update` | ItemViewer.cpp | Stepping the item number past the last coin model wraps it to 0, and the next check (`item <= 0`) turns 0 back into the last coin: going forward sticks at the last coin and item 0 is never shown. | asm |
+| `NextWnd::Count` | csSceneCoinMilage.cpp | The fade-out test is `timer >= 250 && timer >= 260` (probably `timer < 260` was meant) and its alpha `1 - timer / 10` (probably `(timer - 250) / 10`): it runs only on frame 260, the frame that closes the window, with a negative alpha, so the coins-to-go count vanishes instead of fading. | asm |
 
 ## Reads and writes outside an array
 
@@ -148,3 +149,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `clMapAnimManager::SeekMapAnims` | MapAnim.cpp | The range check is `group >= buckets[group].size()`: it reads the group's list before checking the group and compares the group number with that list's length instead of with the 32 groups. The only callers (dnBress.cpp) pass group 0, which passes whenever the list is not empty. | asm |
 | `clEzNamCamDebug::Draw` | clEzNamCam2.cpp | The four setting lines are all printed at row 0, so they overwrite each other, and "PHOTO SCALE" prints g_namCamFrameScale like "FRAME SCALE". Debug screen only. | asm |
 | `clEnemyItemDegu::Equip` | clEnemyItemDegu.cpp | Sets the use cooldown from g_deguItemCooldownSecs (seconds * 60 + 120) and then overwrites it with 60, so the table only advances its index. | asm |
+| `clResultType00::Leave` | clResultType00.cpp | After the coin mileage, the branch to the new-race screen calls `g_flashFx->FadeOut()`, but the step ends with `g_flashFx->Hide()` in every case, so the backdrop disappears at once instead of fading. | asm |
