@@ -204,7 +204,7 @@ void Effect_WarioGas_Update(DrawEffect *self) {
     Vec offset = { 0.0f, 10.0f, -10.0f };
     Mtx44_TransformVec3(&self->pos, matrix, offset);
     self->slot.SetPositionFromVec(self->pos);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* The heart item's hearts (HeartCompoundItem.cpp): spawns the hearts and
@@ -369,8 +369,8 @@ void Effect_Heart_Update(DrawEffect *self) {
         Mtx44_TransformVec3(&self->pos, m, self->pos);
     }
     self->PlaceSlotUnturned();
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
@@ -478,7 +478,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
         }
         puff->slot.alpha = puff->work.puff.fade * alpha;
         puff->PlaceSlotUnturned();
-        DrawEffect_TickTimers(puff->work.timers);
+        puff->TickTimers();
     }
 }
 
@@ -542,7 +542,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Effect_OilPool_Update's last states: how it goes away (OilPoolEnd). */
@@ -624,7 +624,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         Mtx44_Scale_Uniform(self->scale, m, m);
         self->LayOnGround(m);
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Effect_RakugakiInk_Update's states once it has grown. */
@@ -667,7 +667,7 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The kakukaku tyre's smoke and glow (FXMODEL_KAKUKAKU_SMOKE / _GLOW) at
@@ -837,5 +837,5 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
     if (self->work.timers[0] != 0) {
         self->work.timers[0]--;
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }

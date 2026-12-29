@@ -98,7 +98,7 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
@@ -184,7 +184,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1) and eight puffs
@@ -255,7 +255,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
         }
     }
     self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The fire breath flame's effect (Item_Tick_HonooNoMotoFlame in
@@ -343,7 +343,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
     Angle_Turn(self->rot.z, self->work.impactRing.spin);
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The electric stick's effect (Item_Tick_Hammer): two hidden matrix-driven
@@ -610,7 +610,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->slot.alpha = self->work.orb.alpha;
     }
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The Rally-X car's smoke: one Effect_RallyXSmoke_Update puff for
@@ -690,8 +690,8 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->work.origin, &v);
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner
@@ -1001,7 +1001,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     Matrix4_Identity(matrix);
     Mtx44_Scale_Uniform(self->scale, matrix, matrix);
     self->LayOnGround(matrix);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
@@ -1063,7 +1063,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     if (oldJoint != self->work.jointChain.shown) {
         self->slot.ResolveJoint(g_driftExplosionJointNames[self->work.jointChain.shown]);
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A spark (FXMODEL_TIP_FIRE) thrown up by an explosion; it falls and fades. */
@@ -1092,7 +1092,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
     self->vel.y -= 0.15f;
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->slot.SetPositionFromVec(self->pos);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Parent of two sparks (FXMODEL_TIP_SPARK) and their looping sound. */
@@ -1179,7 +1179,7 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
     self->rot.z = DEG_TO_RAD(Rand_RangeFloatMax(360.0f));
     self->scale = Rand_RangeFloat(0.2f, 0.5f);
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Effect_Kansyakudama_Update's third state: the delay is over. */
@@ -1225,8 +1225,8 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         self->PlaceSlotUnturned();
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of
@@ -1263,6 +1263,6 @@ void Effect_BombRing_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleVec3(self->scale, self->scale * self->work.ramp.t, self->scale);
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }

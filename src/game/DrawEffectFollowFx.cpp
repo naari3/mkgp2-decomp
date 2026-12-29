@@ -225,8 +225,8 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), matrix, matrix);
     Mtx44_Scale_Uniform(self->scale, matrix, matrix);
     self->LayOnGround(matrix);
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 static inline void ShowChild(DrawEffect *&child, DrawEffect *&self) {
@@ -705,9 +705,9 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
         self->StandByKart(root);
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung
@@ -783,6 +783,6 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }

@@ -71,7 +71,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A ring on the water that grows, and fades after 10 frames. */
@@ -94,7 +94,7 @@ void Effect_WaterRing_Update(DrawEffect *self) {
         break;
     }
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Owns two yellow aura planes (eff_tip_aura_yellow.dat) (spawned on the first
@@ -156,7 +156,7 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A fog plane (FXMODEL_KIRI) with a random roll. It fades in over 15 frames,
@@ -193,7 +193,7 @@ void Effect_Fog_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     float w = 3.0f * self->scale;
     self->slot.SetScaleVec3(w, self->scale, w);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A ruins fire placed on the course: binds isekifire.dat once, at scale 0.6
@@ -289,7 +289,7 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
             self->work.timers[0] = (unsigned char)Rand_RangeInt(90, 150);
         }
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Sparkle spray puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts
@@ -340,5 +340,5 @@ void Effect_Smoke_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }

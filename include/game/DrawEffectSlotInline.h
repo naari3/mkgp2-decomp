@@ -55,6 +55,11 @@ inline void DrawEffect::HideInFirstPerson(struct KartDriver *kart)
     else slot.visible = 1;
 }
 
+inline void DrawEffect::HideInFirstPerson()
+{
+    HideInFirstPerson(work.driver);
+}
+
 /* Hide the effect's slot and give the effect back to the pool. */
 inline void DrawEffect::HideAndFree()
 {

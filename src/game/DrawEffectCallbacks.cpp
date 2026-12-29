@@ -492,7 +492,7 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         self->PlaceSlotUnturned();
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A puff or drop behind an item: starts full grown at a random place under the
@@ -555,7 +555,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
         }
     }
     ItemSpray_Place(self);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on

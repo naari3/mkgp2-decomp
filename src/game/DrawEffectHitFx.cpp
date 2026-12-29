@@ -362,7 +362,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         break;
     }
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlotUnturned();
 }
 
@@ -484,8 +484,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* One splash piece of a hit (HitSplashVariant; three times the size with
@@ -587,6 +587,6 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         float anisotropy = self->work.hitBurst.stretch;
         self->slot.SetScaleVec3(self->scale * (1.0f + anisotropy), self->scale * (1.0f - anisotropy), self->scale);
     }
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }

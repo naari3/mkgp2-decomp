@@ -1197,7 +1197,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         self->MoveWithKart(now, delta);
     }
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The pump's squash puff (FXMODEL_POMP_SQUASH) on the hit kart: grows and
@@ -1284,7 +1284,7 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
         self->work.children[1]->Free();
         self->Free();
     } else {
-        DrawEffect_TickTimers(self->work.timers);
+        self->TickTimers();
     }
 }
 

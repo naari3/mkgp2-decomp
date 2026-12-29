@@ -26,4 +26,9 @@ static inline void DrawEffect_TickTimers(unsigned int *timers)
     DrawEffect_TickTimer(&timers[3]);
 }
 
+inline void DrawEffect::TickTimers()
+{
+    DrawEffect_TickTimers(work.timers);
+}
+
 #endif

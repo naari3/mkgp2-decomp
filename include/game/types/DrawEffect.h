@@ -211,11 +211,14 @@ struct DrawEffect {
     void Scatter(float low, float high);
     void ThrowFrom(Vec *const &from, float speed, float low, float high);
     void SetSmoke(int size, int kind, struct KartDriver *&driver, float r, float g, float b, int shade);
+    /* game/DrawEffectAccess.h */
+    void TickTimers();
     /* game/DrawEffectSlotInline.h */
     void UpdateSlotRotScale();
     void PlaceSlot();
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
+    void HideInFirstPerson(); /* of its own kart */
     void LayOnGround(float (*matrix)[4]);
     void HideAndFree();
     void GoTo(int state);
