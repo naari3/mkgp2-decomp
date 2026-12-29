@@ -4,10 +4,8 @@ extern "C" unsigned int g_kartSlotMaskVariant[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xF
 struct KartDriver;
 #include "game/GameIds.h"
 #include "game/clEnemyFace.h"
-extern "C" {
 #include "game/KartVariantBindings.h"
 #include "game/clGame.h"
-}
 
 /* An item hit this kart: put up its face mark, and keep the hitting item's
  * model; for the mask (ITEM_KAMEN) the model says which of the three masks. */

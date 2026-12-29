@@ -31,28 +31,28 @@
 #include "game/SpriteGroupCreate.h"
 #include "game/clGame.h"
 #include "game/types/SpritePairOwner.h"
-extern "C" {
 #include "game/GetLangText.h"
-struct InputManager;
 #include "game/InputMgr.h"
-/* the C++ runtime's array destructor helper (no header on the game units' path) */
 #include "game/ResourceTable.h"
-#include "sysdolphin/baselib/state.h"
 #include "game/FaceEffect.h"
 #include "game/ItemTables.h"
 #include "game/CourseTables.h"
 #include "game/types/ItemClassColor.h"
 #include "game/types/stCSItemData.h"
-extern const char *g_accoladeWinnerText[4];
 #include "game/clRom.h"
 #include "game/CoinMilage.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
-
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/CardReward.h"
 #include "game/clFlow.h"
 #include "game/ItemPoseInline.h"
+extern "C" {
+struct InputManager;
+/* the C++ runtime's array destructor helper (no header on the game units' path) */
+#include "sysdolphin/baselib/state.h"
+extern const char *g_accoladeWinnerText[4];
+
 
 }
 

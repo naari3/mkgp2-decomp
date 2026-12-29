@@ -4,7 +4,6 @@
  * of a file (SprSlot_). The functions stand apart from sprite/Sprite.cpp's:
  * Sprite's members call SpriteAnimData_Free and SpriteAnimData_Preload where
  * a function of the same file would have been expanded. */
-extern "C" {
 #include "game/sprite/Sprite.h"
 #include "game/clRom.h"
 #include "game/types/SpriteAnimData.h"
@@ -12,6 +11,7 @@ extern "C" {
 #include "game/types/ResCtrl.h"
 #include "game/types/SprMgr.h"
 #include "game/types/operator_new.h"
+extern "C" {
 
 /* The resources that SprSlot_Create draws additively. */
 int g_sprSlotSpecialIds[24] = {

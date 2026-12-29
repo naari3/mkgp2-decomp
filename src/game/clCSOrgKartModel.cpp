@@ -18,13 +18,13 @@
 #include "game/types/CharacterData.h"
 #include "game/types/operator_new.h"
 
-extern "C" {
-#include "sysdolphin/baselib/jobj.h"
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
 #include "game/clNormal3D.h"
 #include "game/clGame.h"
 #include "game/types/str_fns.h"
+extern "C" {
+#include "sysdolphin/baselib/jobj.h"
 }
 
 #include "game/JObjInline.h"

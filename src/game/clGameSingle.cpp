@@ -51,11 +51,8 @@
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
-extern "C" {
 #include "game/speed_curves.h"
 #include "game/RaceSoundInline.h"
-
-}
 
 #include "game/types/clGameSingle.h"
 #include "game/KartItem.h"

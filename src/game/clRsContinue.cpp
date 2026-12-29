@@ -16,10 +16,10 @@
 #include "game/clCSSceneNextRaceGP.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/GameIds.h"
+#include "game/clGame.h"
 extern "C" {
 struct clSceneInterface;
 clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
-#include "game/clGame.h"
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(ROUTE_CONTINUE), list(new clMnTaskManager), fader(new clIntCounter) {

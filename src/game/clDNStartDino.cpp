@@ -48,6 +48,7 @@
 
 struct KartDriver;
 
+#include "game/ModelJointInline.h"
 extern "C" {
 #pragma push
 #pragma explicit_zero_data on
@@ -87,7 +88,6 @@ extern const float lbl_806DB570; /* 0.05f */
 extern const char lbl_806DB574[7]; /* "jobj.h", the file name of jobj.h's asserts */
 extern const char lbl_806DB57C[5]; /* "jobj" */
 #include "sysdolphin/baselib/debug.h"
-#include "game/ModelJointInline.h"
 }
 #pragma pop
 

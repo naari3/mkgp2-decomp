@@ -20,8 +20,8 @@
 
 #include "game/flowcard/name_tables.h"
 
-extern "C" {
 #include "game/clMnSetting.h"
+extern "C" {
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 }
 
@@ -30,9 +30,7 @@ extern const int g_cardFadeFrames = g_mnFadeFrames;
 #include "game/types/clRsCardT1.h"
 
 #include "game/types/clTimerDisp.h"
-extern "C" {
 #include "game/clFlowItem.h"
-}
 /* The name entry screen (game/types/NameEntry.h). */
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
@@ -85,17 +83,17 @@ struct clRsCard : clSceneInterface {
 };
 #include "game/types/clMnCardRenew.h"
 #include "game/clMnBackTask.h"
-extern "C" {
 #include "game/clMnPopup.h"
 #include "game/PlayStats.h"
 #include "game/types/FlowPanel.h"
-
-#include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
 #include "game/SpriteHandle.h"
-
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
+extern "C" {
+
+#include "sysdolphin/baselib/state.h"
+
 }
 inline clRsCardT1::clRsCardT1() :
     clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel),
@@ -117,9 +115,9 @@ inline clRsCardT1::clRsCardT1() :
 }
 
 #include "game/types/PlayerData.h"
+#include "game/clMnCardT01.h"
 extern "C" {
 extern int g_cardMenuStep;
-#include "game/clMnCardT01.h"
 }
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"

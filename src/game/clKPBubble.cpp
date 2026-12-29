@@ -23,11 +23,8 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "game/JObjInline.h"
 #include "sysdolphin/baselib/dobj.h"
-extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/FloatStep.h"
-
-}
 
 /* Loads the three models (the bubble's display objects start hidden) and
  * gives each child of root a fireball whose points are the translations of

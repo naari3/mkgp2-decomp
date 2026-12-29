@@ -11,9 +11,7 @@
  * save four or fewer and get single stores either way).
  */
 
-extern "C" {
 #include "game/CardTrack.h"
-}
 
 /* The singleton pointer opens this file's .sdata2, although the two functions
  * below write it: a mutable member of a const object. ASSUMED: the struct

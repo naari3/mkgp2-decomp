@@ -15,9 +15,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 
-extern "C" {
 #include "game/Cull_SphereInFrustum.h"
-}
 
 clKPCandle::clKPCandle(HSD_JObj *src) {
     DebugPrintf(" CreateMapEffect : clKPCandle\n");

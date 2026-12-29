@@ -185,6 +185,8 @@ extern SavedGXState g_spriteSavedGXState; /* defined further down in this file *
 #include "game/types/ResCtrl.h"
 #include "game/types/G2DSprite.h"
 
+#include "game/types/mtx_fns.h"
+#include "game/LUT_Trig.h"
 extern "C" {
 /* ---- handle API ---- */
 /*
@@ -192,11 +194,9 @@ extern "C" {
  * resource preload and pool GC) and the ResCtrl resource list.
  */
 void SpriteHandle_DrawLayer(int type);
-#include "game/types/mtx_fns.h"
 #include <dolphin/gx/GXGet.h>
 extern unsigned int g_spriteCachedTexSlots[];
 extern int g_spriteResRefCounts[600];
-#include "game/LUT_Trig.h"
 /* The definition returns unsigned char; declared as such the unit's code
  * changes. */
 signed char ResourceTable_GetFlagsByte(int id);

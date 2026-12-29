@@ -17,9 +17,7 @@
 #include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
-extern "C" {
 #include "game/SpritePairOwner.h"
-}
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/RankLog.h"
@@ -33,11 +31,11 @@ extern "C" {
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"
 
+#include "game/clMnSetting.h"
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
 
-#include "game/clMnSetting.h"
 extern const int g_continueTimerStart = g_countdownFrames;
 }
 
@@ -362,14 +360,14 @@ struct clRsContinue00 : clSceneInterface {
 struct ItemDisplay;
 class clRankLog;
 #include "game/BattleContinueScene.h"
-extern "C" {
 #include "game/clFlow.h"
-#include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/PCBCheck.h"
 #include "game/types/clRankLog.h"
+extern "C" {
+#include "sysdolphin/baselib/state.h"
 }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {

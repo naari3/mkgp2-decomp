@@ -39,6 +39,7 @@
 #include "game/types/size_t.h"
 #include "game/types/FlowEntry.h"
 #include "game/types/clMenu.h"
+#include "game/SpriteHandle.h"
 extern "C" {
 extern const char *const g_buildStampLabel;
 const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
@@ -46,7 +47,6 @@ extern "C" const char g_emptyLabel[] = "";
 static const char s_applicationLabel[] = "application\n";
 
 void StrPcb_DrawErrorScreen(void); /* no header declares it */
-#include "game/SpriteHandle.h"
 }
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }

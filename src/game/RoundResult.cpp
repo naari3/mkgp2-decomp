@@ -10,13 +10,13 @@
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/PlayerDataCard.h"
-extern "C" {
-unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
 #include "game/RaceClock.h"
 #include "game/types/PlayerData.h"
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
 #include "game/PlayerData_IsUraUnlocked.h"
+extern "C" {
+unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
 }
 
 #define ROUNDRESULT_IMPL

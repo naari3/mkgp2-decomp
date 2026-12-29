@@ -59,21 +59,16 @@ struct KartPose {
 
 #include "game/ItemDisplay.h"
 
-extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/types/FlashFx.h"
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-#include "libc/stdlib.h"
 #include "game/types/math_fns.h"
 #include "game/types/str_fns.h"
-#include "libc/string.h"
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/CourseTables.h"
 #include "game/types/stCSItemData.h"
 #include "game/GetLangText.h"
-
 #include "game/CardSession.h"
 #include "game/CardReward.h"
 #include "game/ItemUnlockGrid.h"
@@ -82,6 +77,11 @@ extern "C" {
 #include "game/SpriteGroupCreate.h"
 #include "game/CoinMilage.h"
 #include "game/PlayerData.h"
+extern "C" {
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
+#include "libc/stdlib.h"
+#include "libc/string.h"
+
 }
 
 /* Coin mileage display poses and diagnostic resource pool. */

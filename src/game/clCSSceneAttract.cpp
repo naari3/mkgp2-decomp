@@ -115,7 +115,6 @@ struct ListPos {
 class clDrawManager;
 
 #include "game/SpriteGroupCreate.h"
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/BootDispatcher.h"
 #include "game/DrawEffectPoolFns.h"
@@ -127,17 +126,38 @@ extern "C" {
 #include "game/PreloadItemResources.h"
 #include "game/clNormal3D.h"
 #include "game/clRom.h"
-#include "sound/SoundChannels.h"
 #include "game/types/clScreenEffect.h"
 #include "game/SpriteHandle.h"
-#include "triforce/amsys.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
-#include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbSyncTable.h"
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"
+#include "game/NamCam.h"
+#include "game/Rumble.h"
+#include "game/texPalette.h"
+#include "game/RankLog.h"
+#include "game/types/BackupData.h"
+#include "game/Profiler.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/SceneDrawList.h"
+#include "game/DrawEffectPool.h"
+#include "game/LObjList.h"
+#include "game/TransparentDraw.h"
+#include "game/Scene3D.h"
+#include "game/MathLib.h"
+#include "game/shadow.h"
+#include "game/PreviewModel.h"
+#include "game/clGameMain.h"
+#include "game/CourseTables.h"
+#include "game/CoinSystem.h"
+#include "game/types/clCSModel.h"
+extern "C" {
+#include "sound/SoundChannels.h"
+#include "triforce/amsys.h"
+#include "sysdolphin/baselib/state.h"
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXCull.h>
@@ -148,34 +168,14 @@ extern "C" {
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/gx/GXTransform.h>
-#include "game/NamCam.h"
-#include "game/Rumble.h"
-#include "game/texPalette.h"
 class clRankLog;
-#include "game/RankLog.h"
 extern const float g_attractFadeFrames;
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
-#include "game/types/BackupData.h"
-#include "game/Profiler.h"
-#include "game/TextRenderer_Draw.h"
-#include "game/ClRomTable_PurgeAll.h"
-#include "game/SceneDrawList.h"
-#include "game/DrawEffectPool.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/LObjList.h"
-#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/tobj.h"
-#include "game/Scene3D.h"
-#include "game/MathLib.h"
-#include "game/shadow.h"
-#include "game/PreviewModel.h"
 struct clRom;
-#include "game/clGameMain.h"
-#include "game/CourseTables.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/CoinSystem.h"
-#include "game/types/clCSModel.h"
 
 struct PairPos {
     float x;
@@ -320,8 +320,8 @@ struct RaceKartDescR {
 #include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
-extern "C" {
 #include "game/unused_zero.h"
+extern "C" {
 /* The attract demo's model, camera and light files, by cut. */
 /* The rows of g_attractModelFiles: the attract demo's scenes, named after
  * their files (s01.dat .. AT_demo_cut17.dat). */
@@ -1023,10 +1023,7 @@ static AttractScriptEntry g_attractScriptNoCard[46] = {
 
 #include "game/types/ListNode.h"
 
-extern "C" {
 #include "game/clCSPartsPlayDemo.h"
-
-}
 
 #include "game/types/clSceneInterface.h"
 

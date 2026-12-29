@@ -283,46 +283,46 @@ typedef clInputInterface InputPlayer;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-extern "C" {
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/RaceClock.h"
-
-/* Draw */
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/car.h"
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-#include "sysdolphin/baselib/state.h"
 #include "game/SpriteHandle.h"
-
-/* Update */
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
-
-/* destructor */
 #include "game/BootDispatcher.h"
 #include "game/CoinSystem.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
+#include "game/ItemObjectManager.h"
+#include "game/clGameMain.h"
+#include "game/PreloadEffectResources.h"
+#include "game/RaceSoundInline.h"
+extern "C" {
+
+/* Draw */
+#include "sysdolphin/baselib/state.h"
+
+/* Update */
+struct InputManager;
+
+/* destructor */
 
 /* constructor */
 #include "sound/SoundChannels.h"
-#include "game/ItemObjectManager.h"
-#include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/PreloadEffectResources.h"
-#include "game/RaceSoundInline.h"
 
 }
 

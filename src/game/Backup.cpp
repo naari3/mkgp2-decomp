@@ -26,11 +26,11 @@
 #include "game/CreditMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/mem_fns.h"
+#include "game/speed_curves.h"
 extern "C" {
 
 /* The speed table of the shared header opens this file's .rodata
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
-#include "game/speed_curves.h"
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {

@@ -18,11 +18,28 @@
 #include "game/types/clTestMode.h"
 #include <dolphin/gx.h>
 
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
 #include "game/types/BootCheckManager.h"
+#include "game/acLib.h"
+#include "game/SceneFlow.h"
+#include "game/Backup.h"
+#include "game/PlayStats.h"
+#include "game/Sci2CardRW.h"
+#include "game/InputMgr.h"
+#include "game/clInputJAMMA.h"
+#include "game/types/InputManager.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/types/ZProbe.h"
+#include "game/Sci2Card.h"
+#include "game/CreditMgr.h"
+#include "game/Sci2Card_Status.h"
+#include "game/clGame.h"
+#include "game/types/clGame.h"
+#include "game/TCPConn.h"
+#include "game/PCBCheck.h"
+extern "C" {
 void BootStateStruct_RefreshIfDue(); /* defined below */
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
@@ -31,33 +48,16 @@ unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, a
 const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
 int AmSys_IsStarted(); /* triforce/amsys.c; triforce/amsys.h leaves it out */
-#include "game/acLib.h"
-#include "game/SceneFlow.h"
 #include "dolphin/os/OSAlloc.h"
 void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include <dolphin/vi.h>
-#include "game/Backup.h"
-#include "game/PlayStats.h"
-#include "game/Sci2CardRW.h"
-#include "game/InputMgr.h"
-#include "game/clInputJAMMA.h"
-#include "game/types/InputManager.h"
 #include "sysdolphin/baselib/video.h"
-#include "game/TextRenderer_Draw.h"
 
 #include "sysdolphin/baselib/initialize.h"
-#include "game/types/ZProbe.h"
-#include "game/Sci2Card.h"
-#include "game/CreditMgr.h"
-#include "game/Sci2Card_Status.h"
-#include "game/clGame.h"
-#include "game/types/clGame.h"
-#include "game/TCPConn.h"
 #include "dolphin/dvd.h"
 #include "triforce/acsocket.h"
 #include "triforce/amsrv.h"
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
-#include "game/PCBCheck.h"
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
 }
@@ -127,9 +127,7 @@ extern "C" BootTextBuffer *g_bootTextBuffer;
 /* This block stands here because a declaration behind BootDispatcher makes
  * the compiler emit the queued destructors of BootNotice and Stopwatch now,
  * which is where their exception tables are (docs/thread_tips.md). */
-extern "C" {
 #include "game/OSAlloc_Game.h"
-}
 
 /* ASSUMED: a memory report nothing calls (the linker drops it); only its
  * three format strings are left in the target. */

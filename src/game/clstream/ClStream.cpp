@@ -1,16 +1,17 @@
 #include "dolphin/os.h"
-extern "C" {
 #include "game/clstream/ClStream.h"
 #include "game/OSAlloc_Game.h"
 #include "game/types/mem_fns.h"
-
-/* ClStream (0x80194184..0x801954F4): the streamed audio players, five
- * slots read from DVD into a ring buffer (g_ClStreams). */
 #include "game/types/ClStream.h"
-
 #include "game/clsound/ClSound.h"
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
+#include "game/Debug.h"
+extern "C" {
+
+/* ClStream (0x80194184..0x801954F4): the streamed audio players, five
+ * slots read from DVD into a ring buffer (g_ClStreams). */
+
 ClStream g_ClStreams[5];
 unsigned char g_ClStream_Initialized;
 unsigned char g_clStreamAttractMode;
@@ -23,7 +24,6 @@ unsigned char g_clStreamAttractVolume = 0x80;
 unsigned char g_clStreamBus0Volume = 0x80;
 unsigned char g_clStreamBus1Volume = 0x80;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
-#include "game/Debug.h"
 
 #include "dolphin/dvd.h"
 } /* extern "C" */
