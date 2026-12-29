@@ -217,6 +217,27 @@ float DVDLoad_GetLastReadSec(void) {
     return g_dvdLastReadSec;
 }
 
+/* If the read lands on the same 1 KiB page as the previous one, spin until
+ * 66 us have passed since it. Returns the number of spins. */
+static inline int WaitIfSamePage(u32 offset) {
+    int spins = 0;
+    if (g_dvdLastReadPage == (offset >> 10)) {
+        while (1) {
+            if (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) >= 66) {
+                break;
+            }
+            spins++;
+        }
+    }
+    return spins;
+}
+
+/* Notes where a read ended and when. */
+static inline void RecordRead(u32 offset) {
+    g_dvdLastReadPage = offset >> 10;
+    g_dvdLastReadTick = OSGetTick();
+}
+
 /* Opens a DVD file, reads a range of it with priority 2 while polling the
  * callback, and records how long the read took (DVDLoad_GetLastReadSec /
  * DVDLoad_GetMaxReadSec). */
@@ -228,10 +249,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
         return 0;
     }
     u32 end = info.startAddr + info.length - 1;
-    if (g_dvdLastReadPage == info.startAddr >> 10) {
-        while (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) < 66) {
-        }
-    }
+    WaitIfSamePage(info.startAddr);
     if (DVDReadAsyncPrio(&info, buf, len, offset, 0, 2) == 0) {
         return 0;
     }
@@ -245,8 +263,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
     }
     g_dvdLastReadSec = (float)OSTicksToMilliseconds(OSGetTime() - start) / 1000.0f;
     g_dvdLoadCallback(stage);
-    g_dvdLastReadPage = end >> 10;
-    g_dvdLastReadTick = OSGetTick();
+    RecordRead(end);
     DVDClose(&info);
     if (g_dvdMaxReadSec <= g_dvdLastReadSec) {
         g_dvdMaxReadSec = g_dvdLastReadSec;
@@ -261,9 +278,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
 extern "C" int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, s32 length, s32 offset, int stage)
 {
     u32 end = file->startAddr + file->length - 1;
-    if (g_dvdLastReadPage == (file->startAddr >> 10)) {
-        while (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) < 66) {}
-    }
+    WaitIfSamePage(file->startAddr);
     if (!DVDReadAsyncPrio(file, dst, length, offset, 0, 2)) return 0;
     int countdown = 16;
     while (DVDGetCommandBlockStatus(&file->cb) == DVD_STATE_BUSY) {
@@ -273,32 +288,18 @@ extern "C" int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, s32 length,
         }
     }
     g_dvdLoadCallback(stage);
-    g_dvdLastReadPage = end >> 10;
-    g_dvdLastReadTick = OSGetTick();
+    RecordRead(end);
     return 1;
 }
 
 void DVDLoad_RecordOpStart(unsigned int offset)
 {
-    g_dvdLastReadPage = offset >> 10;
-    g_dvdLastReadTick = OSGetTick();
+    RecordRead(offset);
 }
 
-/* If the read lands on the same 1 KiB page as the previous one, spin until
- * 66 us have passed since it. Returns the number of spins. */
 int DVDLoad_WaitIfSamePage(unsigned int offset)
 {
-    int spins = 0;
-
-    if (g_dvdLastReadPage == (offset >> 10)) {
-        while (1) {
-            if (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) >= 66) {
-                break;
-            }
-            spins++;
-        }
-    }
-    return spins;
+    return WaitIfSamePage(offset);
 }
 
 /* Length of a disc file, or -1 if it cannot be opened. */
