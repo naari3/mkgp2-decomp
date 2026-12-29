@@ -757,20 +757,11 @@ clCGameRB::~clCGameRB() {
     Frame_SetHook(0, 0);
     g_objCollChecker = 0;
     delete collision;
-    delete scene;
-    delete lakitu;
-    delete goalCamera;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     SetPlayerCarObject(0);
     delete car;
     delete rival;
-    g_raceCamera = 0;
-    if (shadow) {
-        delete shadow;
-    }
-    if (lights) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete participants;
     RaceGame_ReleaseManagers();

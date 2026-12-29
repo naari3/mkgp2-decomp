@@ -872,9 +872,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     SetCourseScene3D(0);
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete driver;
     delete visual;
@@ -895,10 +893,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete debris;
     delete demoVfx;
     delete defeatDemo;
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 /* The black shell: held in the hand it fades in over 60 frames, dropping

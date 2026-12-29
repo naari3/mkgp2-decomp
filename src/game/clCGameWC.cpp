@@ -155,7 +155,6 @@ clCGameWC::clCGameWC() {
 
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
                           Angle_Wrap(GetCourseStartYaw() + DEG_TO_RAD(180.0f)), 0, 0, 1, 0, 0, 0);
@@ -163,9 +162,7 @@ clCGameWC::clCGameWC() {
     car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -367,25 +364,13 @@ clCGameWC::~clCGameWC() {
         g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow) {
-        delete shadow;
-    }
-    if (lights) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     if (dirLine) {
         delete dirLine;
     }
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }

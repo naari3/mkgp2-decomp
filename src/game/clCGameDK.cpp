@@ -255,7 +255,6 @@ clCGameDK::clCGameDK() {
 
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
     car->GetDriver()->EnableEffects();
@@ -264,9 +263,7 @@ clCGameDK::clCGameDK() {
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
     water = new clWater;
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -296,27 +293,15 @@ clCGameDK::~clCGameDK() {
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete shots;
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     delete water;
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete environment;
+    ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete icons;
     delete hud;
     NokoNoko_Shutdown();
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 /* Per-frame update of the Noko Noko challenge. Same frame shape as

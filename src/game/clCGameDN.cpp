@@ -279,7 +279,6 @@ clCGameDN::clCGameDN() {
     pastGoal = 0;
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(env, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
@@ -298,9 +297,7 @@ clCGameDN::clCGameDN() {
     lines[0] = new GoalLine(&sGoalLine0);
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
-    ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -336,20 +333,11 @@ clCGameDN::~clCGameDN() {
     if (jumpCam != 0) {
         delete jumpCam;
     }
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete car;
     delete itemSlot;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete env;
+    ChallengeGame_DeleteCourse(env, lights, shadow);
     delete gauge;
     delete timer;
     delete hud;

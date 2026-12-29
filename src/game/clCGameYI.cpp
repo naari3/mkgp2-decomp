@@ -412,15 +412,12 @@ CoinIcons::CoinIcons(int n) {
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers(); SetReverseRoundFlag(0);
     ChallengeGame_CreateCourse(env, lights, shadow);
-    RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->losesCoins=0; car->coinBonusEnabled=0;
     car->GetDriver()->EnableEffects();
     car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
-    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ProcessSystemTick(0);
-    ChallengeGame_WidenView(&scene);
-    ChallengeGame_CreateHud(&hud);
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ChallengeGame_FinishView(&scene, &hud);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
@@ -442,26 +439,14 @@ clCGameYI::clCGameYI() {
 clCGameYI::~clCGameYI() {
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    delete scene;
-    delete lakitu;
-    delete goalCam;
+    ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);
     delete car;
-    g_raceCamera = 0;
-    if (shadow != 0) {
-        delete shadow;
-    }
-    if (lights != 0) {
-        HsdRef_Unref(lights);
-    }
-    delete env;
+    ChallengeGame_DeleteCourse(env, lights, shadow);
     delete icons;
     delete hud;
     CoinSystem_Shutdown();
-    RaceGame_ReleaseManagers();
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
-    teSingleton<clDrawManager>::DeleteInstance();
+    ChallengeGame_ReleaseAll();
 }
 
 inline void CoinIcons::SetIcons(int shown) {
