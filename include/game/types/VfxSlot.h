@@ -1,6 +1,12 @@
 #ifndef GAME_TYPES_VFXSLOT_H
 #define GAME_TYPES_VFXSLOT_H
 
+/* VfxSlot::kind. */
+enum VfxSlotKind {
+    VFXSLOT_BILLBOARD = 0x10, /* BindResourceEx */
+    VFXSLOT_MODEL = 0x11
+};
+
 #include "game/types/Vec.h"
 
 /* An effect model slot of VfxSlot.cpp: the layout of SpriteSlot up to
@@ -9,7 +15,7 @@ typedef struct VfxSlot VfxSlot;
 struct VfxSlot {
     /* 0x000 */ signed char flags;  /* SpriteSlotFlag; a slot with its own draw callback
                                        * may use it otherwise (TireSprite_Queue: the terrain variant) */
-    /* 0x001 */ unsigned char kind;  /* never read: 0x10 = billboard (BindResourceEx), 0x11 = model */
+    /* 0x001 */ unsigned char kind;  /* enum VfxSlotKind, never read */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot::BindResource acquires */
     /* 0x008 */ signed char resource;

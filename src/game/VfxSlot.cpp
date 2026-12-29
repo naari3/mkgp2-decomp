@@ -28,9 +28,9 @@ void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
 
     flags = 0;
     if (noBillboard == 0) {
-        kind = 0x10;
+        kind = VFXSLOT_BILLBOARD;
     } else {
-        kind = 0x11;
+        kind = VFXSLOT_MODEL;
     }
     this->resource = resource;
     this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
@@ -46,7 +46,7 @@ void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
  * reset its animation and register the slot's draw callback. */
 void VfxSlot::BindResource(int resource) {
     flags = 0;
-    kind = 0x11;
+    kind = VFXSLOT_MODEL;
     this->resource = resource;
     slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
     slot->SetAnimSpeed(0.0f);

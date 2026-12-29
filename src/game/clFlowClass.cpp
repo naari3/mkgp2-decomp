@@ -56,7 +56,7 @@ clFlowClass::clFlowClass() {
     state = STATE_INTRO;
     unused40 = 0;
     advance = 0;
-    selection = 1;
+    selection = CCCLASS_100;
     result = -1;
     mode = GAMEMODE_GP;
     timeLeft = 20.0f;
@@ -190,13 +190,13 @@ int clFlowClass::Update() {
                     FlowGuide_SetText(0x1AE0);
                     FlowModeBanner_SetAnim(0);
                     mode = GAMEMODE_TA;
-                    if (selection == 0) {
+                    if (selection == CCCLASS_50) {
                         sprites[0]->SetupAnim(0x14D, 1, 0);
                         sprites[0]->SetLoop(1);
                         sprites[1]->SetupAnim(2, 1, 0);
                         sprites[1]->SetLoop(1);
                         PlaySelectChangeSE();
-                        selection = 1;
+                        selection = CCCLASS_100;
                     }
                 }
             } else if (mode == GAMEMODE_TA) {
@@ -214,21 +214,21 @@ int clFlowClass::Update() {
             clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
             selection += in->dir;
             if (mode) {
-                if (selection > 2) {
-                    selection = 2;
+                if (selection > CCCLASS_150) {
+                    selection = CCCLASS_150;
                 }
-                if (selection < 1) {
-                    selection = 1;
+                if (selection < CCCLASS_100) {
+                    selection = CCCLASS_100;
                 }
             } else {
-                if (selection > 2) {
-                    selection = 2;
+                if (selection > CCCLASS_150) {
+                    selection = CCCLASS_150;
                 }
-                if (selection < 0) {
-                    selection = 0;
+                if (selection < CCCLASS_50) {
+                    selection = CCCLASS_50;
                 }
             }
-            if (selection == 2) {
+            if (selection == CCCLASS_150) {
                 selectedSpecial = 1;
             } else {
                 selectedSpecial = 0;
@@ -245,21 +245,21 @@ int clFlowClass::Update() {
         }
         if (!mode) {
             left->SetPos(233.0f, 240.0f);
-            if (selection == 0) {
+            if (selection == CCCLASS_50) {
                 if (left) {
                     left->SetScale(1.0f, 1.0f);
                 }
                 if (right) {
                     right->SetScale(0.0f, 1.0f);
                 }
-            } else if (selection == 1) {
+            } else if (selection == CCCLASS_100) {
                 if (left) {
                     left->SetScale(-1.0f, 1.0f);
                 }
                 if (right) {
                     right->SetScale(1.0f, 1.0f);
                 }
-            } else if (selection == 2) {
+            } else if (selection == CCCLASS_150) {
                 if (left) {
                     left->SetScale(0.0f, 1.0f);
                 }
@@ -270,11 +270,11 @@ int clFlowClass::Update() {
         } else {
             left->SetPos(320.0f, 240.0f);
             right->SetScale(0.0f, 0.0f);
-            if (selection == 1) {
+            if (selection == CCCLASS_100) {
                 if (left) {
                     left->SetScale(1.0f, 1.0f);
                 }
-            } else if (selection == 2) {
+            } else if (selection == CCCLASS_150) {
                 if (left) {
                     left->SetScale(-1.0f, 1.0f);
                 }
@@ -435,20 +435,20 @@ void clFlowClass::Draw() {
         }
     }
     if (mode) {
-        if (selection != 1 && sprites[1] != 0) {
+        if (selection != CCCLASS_100 && sprites[1] != 0) {
             sprites[1]->Draw();
         }
-        if (selection != 2 && sprites[2] != 0) {
+        if (selection != CCCLASS_150 && sprites[2] != 0) {
             sprites[2]->Draw();
         }
     } else {
-        if (selection != 0 && sprites[0] != 0) {
+        if (selection != CCCLASS_50 && sprites[0] != 0) {
             sprites[0]->Draw();
         }
-        if (selection != 1 && sprites[1] != 0) {
+        if (selection != CCCLASS_100 && sprites[1] != 0) {
             sprites[1]->Draw();
         }
-        if (selection != 2 && sprites[2] != 0) {
+        if (selection != CCCLASS_150 && sprites[2] != 0) {
             sprites[2]->Draw();
         }
     }
@@ -483,13 +483,13 @@ int clFlowClass::TickConfirm() {
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         MenuInput_Disable();
-        if (selection == 0) {
+        if (selection == CCCLASS_50) {
             g_ccClass = CCCLASS_50;
         }
-        if (selection == 1) {
+        if (selection == CCCLASS_100) {
             g_ccClass = CCCLASS_100;
         }
-        if (selection == 2) {
+        if (selection == CCCLASS_150) {
             g_ccClass = CCCLASS_150;
         }
         if (g_gameMode != GAMEMODE_VS) {

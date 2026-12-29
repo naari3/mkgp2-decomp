@@ -40,7 +40,7 @@ public:
     unsigned char mode;          /* 0x05 GAMEMODE_GP, or GAMEMODE_TA while pad bit 0x400 is held in SELECT (g_gameMode follows it) */
     unsigned char fading;        /* 0x06 */
     int count;                   /* 0x08 sprites still animating */
-    int selection;               /* 0x0C cursor: 0 = 50, 1 = 100, 2 = 150 cc */
+    int selection;               /* 0x0C cursor: enum CcClass */
     int unused10;                /* 0x10: no source names it */
     int state;                   /* 0x14 */
     int selectedSpecial;         /* 0x18 cursor on 150 cc */
