@@ -446,14 +446,12 @@ inline void CoinIcons::SetIcons(int shown) {
 }
 
 inline void CoinIcons::UpdateIcons() {
-    int *cursor;
     if (exiting != 0) {
         if (slide >= 1.0f) return;
-        const Vec2 *positions = g_coinChallengeHudPos;
-        cursor = icons;
         slide += 0.1f;
-        for (int j = 0; j < 9; ++j, ++positions, ++cursor)
-            SpriteHandle_SetPos(*cursor, 640.0f * slide + positions->x, positions->y);
+        for (int j = 0; j < 9; ++j) {
+            SpriteHandle_SetPos(icons[j], 640.0f * slide + g_coinChallengeHudPos[j].x, g_coinChallengeHudPos[j].y);
+        }
     }
     for (int i = 0; i < 9; ++i)
         SpriteHandle_RecomputeCull(icons[i]);

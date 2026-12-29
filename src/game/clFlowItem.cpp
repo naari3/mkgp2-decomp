@@ -1199,15 +1199,13 @@ int clFlowItem::Update() {
             SetSpriteAlpha(hudSpr[0], alpha);
         }
         if (itemSelection->shownFlag == 1) {
-            i = 0;
-            do {
+            for (i = 0; i < 3; i++) {
                 id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
                 ok = pd->HasItem(id);
                 if (ok == 0) {
                     break;
                 }
-                i++;
-            } while (i < 3);
+            }
             if (ok == 0) {
                 subState = ITEMFLOW_SELECT;
                 OpenSelection(itemSelection, timeLeft);

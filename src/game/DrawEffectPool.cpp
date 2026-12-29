@@ -70,8 +70,7 @@ static void BuildCamera(Vec origin, const Vec &target) {
 /* Runs each active effect's callback and sets its culling sphere (radius
  * 20 times its scale). */
 static void UpdateSlots(DrawEffect *slot) {
-    int i = 0;
-    do {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++, slot++) {
         if (slot->active) {
             if (slot->callback) {
                 slot->callback(slot);
@@ -82,9 +81,7 @@ static void UpdateSlots(DrawEffect *slot) {
                 slot->cullRadius = 1.0f;
             }
         }
-        ++i;
-        ++slot;
-    } while (i < DRAWEFFECT_SLOTS);
+    }
 }
 
 /* The effect camera and the per-frame slot update. */
