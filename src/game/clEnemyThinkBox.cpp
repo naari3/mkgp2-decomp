@@ -37,6 +37,7 @@ public:
     virtual void Update() = 0;
     virtual void UpdateKart(int kart) = 0;
     virtual void CalcTargetSpeed(int kart) = 0;
+    void CountFrame();
     void UpdateTargetSpeed(int kart, clEnemyThink *ctrl);
     void UpdateItemUseLogic(int kart);
     void DecideAndUseItem(int kart);
@@ -420,6 +421,13 @@ static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *riva
     playerProgress += playerRemaining;
     rivalProgress += rivalRemaining;
 }
+/* Counts the frames of the start phase and stops at its end. */
+inline void clEnemyThinkBoxInterface::CountFrame() {
+    int maxFrames = g_aiStartPhaseFrames;
+    ++frame;
+    if (maxFrames < frame) frame = maxFrames;
+}
+
 /* Once a frame in GP, against the last-placed player kart (car): starts the
  * near-player timer of the kart closest to it, sets useBoost when that player
  * leads 2nd place by GetLeadGap or more and useBrake when it is 6th and
@@ -427,9 +435,7 @@ static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *riva
  * just came within the rule's radius when more than its minCount are there. */
 void clEnemyThinkBoxGrandPrix::Update() {
     float distance;
-    int maxFrames = g_aiStartPhaseFrames;
-    ++this->frame;
-    if (maxFrames < this->frame) this->frame = maxFrames;
+    CountFrame();
     KartDriver *player = this->car->GetDriver();
     float (*mtx)[4] = player->GetKartRootMtx();
     float px = mtx[0][3], py = mtx[1][3], pz = mtx[2][3];
@@ -985,9 +991,7 @@ void clEnemyThinkBoxVSsvr::Update() {
     KartDriver *player;
     AIPairRecord *record;
     int i;
-    int maxFrames = g_aiStartPhaseFrames;
-    ++this->frame;
-    if (maxFrames < this->frame) this->frame = maxFrames;
+    CountFrame();
     if (GetPlayerCarObject())
         player = (GetPlayerCarObject())->GetDriver();
     else
@@ -1206,9 +1210,7 @@ void clEnemyThinkBoxVScli::Update() {
     AIPairRecord *record;
     AIVec p;
     AIVec pos;
-    int maxFrames = g_aiStartPhaseFrames;
-    ++this->frame;
-    if (maxFrames < this->frame) this->frame = maxFrames;
+    CountFrame();
     for (int i = 0; i < 8; ++i) {
         record = &g_aiPairRecords[i];
         if (record && record->driver) {
