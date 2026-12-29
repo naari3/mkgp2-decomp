@@ -69,14 +69,11 @@
 struct RaceSound;
 extern RaceSound *g_raceSound;
 
-extern "C" {
-
 extern const Vec2 g_reverseStartQuad[4] = {
     {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f}
 };
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
-}
 
 /* The edges of g_reverseStartQuad, each from its corner to the next. */
 struct RCQuadEdges {

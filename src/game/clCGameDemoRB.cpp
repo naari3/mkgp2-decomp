@@ -21,7 +21,6 @@
 
 #include "game/types/KartVisual.h"
 #include "game/DemoSceneInline.h"
-extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapRLFile;
@@ -31,7 +30,6 @@ const char *g_challengeMapRLFile = "RL_challenge_map.dat";
 const char *g_challengeDemoRLPlayerJoint = "RL_demo_plyer_set_joint";
 const char *g_roboMarioBFile = "robo_mario_b.dat";
 const char *g_roboMarioWFile = "robo_mario_w.dat";
-}
 
 /* Loads the challenge map with its camera, Robo Mario (the white one on the
  * ura course) and the player's kart on the map's player joint. */

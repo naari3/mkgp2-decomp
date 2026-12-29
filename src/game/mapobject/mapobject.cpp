@@ -281,9 +281,7 @@ inline void clModelGroup::DrawGroup(int mask) {
  * own unit defines. The strings after the tables are the compiler's: the
  * clModel code's literals and the RTTI names of the model classes. */
 
-extern "C" {
 float g_modelCullScale;
-}
 
 static const ModelDef sDefs_MRA_fuusen_A[2] = {
     { 0, MODEL_PLAIN, 0.0f, 600.0f, MODEL_ANIMATED | MODEL_NOT_CULLED | MODEL_WHOLE, 0, -1 },

@@ -14,10 +14,8 @@
 #include "game/types/math_fns.h"
 #include "game/DemoSceneInline.h"
 
-extern "C" {
 const char *g_challengeMapMHFile = "MH_challenge_map.dat";
 const char *g_challengeDemoMHPlayerJoint = "MH_challenge_demo_player_set_joint";
-}
 
 /* Loads the challenge map with its camera, the challenge object and the
  * player's kart (a demo driver and visual) on the map's player joint. */

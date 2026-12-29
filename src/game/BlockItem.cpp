@@ -115,8 +115,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     float groundHeight;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ++item->step;
-        item->subStep = 0;
+        item->NextStep();
         /* Initialization continues through the holding state. */
     case ITEM_STEP_HELD:
         switch (item->subStep) {
@@ -132,8 +131,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 context->launch = 0;
                 context->launched = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
-                ++item->step;
-                item->subStep = 0;
+                item->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 item->Discard(&context->launch);

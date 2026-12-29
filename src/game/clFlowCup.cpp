@@ -26,7 +26,7 @@
  * with -inline deferred: the functions are in reverse address order. */
 
 /* The first trophy of each cup; the next trophy sheets are 8 and 16 on. */
-extern "C" const short g_figureCupLabelIds[8] = {
+extern const short g_figureCupLabelIds[8] = {
     RES_TROPHY_1, RES_TROPHY_1 + 1, RES_TROPHY_1 + 2, RES_TROPHY_1 + 3,
     RES_TROPHY_1 + 4, RES_TROPHY_1 + 5, RES_TROPHY_1 + 6, RES_TROPHY_1 + 7
 };

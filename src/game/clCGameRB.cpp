@@ -72,7 +72,6 @@
 #include "game/RaceSoundInline.h"
 #include "game/SafeDelete.h"
 #include "game/RaceBeginInline.h"
-extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
 struct RIRival {
@@ -98,7 +97,6 @@ struct RIRival {
     void Update();
     void Tactics();
 };
-} /* extern "C" */
 
 /* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
@@ -595,12 +593,8 @@ float g_rivalAiSpeedBase = 100.0f;
 float g_rivalAiSpeedRange = 100.0f;
 float g_rivalAiSteerFull = 1.0f;
 
-extern "C" {
-
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
-
-} /* extern "C" */
 
 /* A path follower on lane 0 that searches for its waypoint first; Update
  * fills in the target, direction and end distance at once. */

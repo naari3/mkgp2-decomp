@@ -15,7 +15,6 @@
 #include "game/StrPcbDevice.h"
 #include "game/types/ItemSelect.h"
 
-extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per
  * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. */
 int g_multiItemByCount[13][3] = {
@@ -33,7 +32,6 @@ int g_multiItemByCount[13][3] = {
     { ITEM_TATUMAKI_HIT, ITEM_TATUMAKI_HIT_X2, ITEM_TATUMAKI_HIT_X3 }, /* 0x4F: the hit form, where the other rows hold the item itself */
     { ITEM_BLACK_KOURA, ITEM_BLACK_KOURA_X2, ITEM_BLACK_KOURA_X3 }
 };
-} /* extern "C" */
 
 static void ClearLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {

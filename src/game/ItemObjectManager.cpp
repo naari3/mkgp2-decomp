@@ -44,11 +44,9 @@ static inline int ItemAlias_FindSource(int id, signed char *found)
     return id;
 }
 
-extern "C" {
 ItemObjectManager g_itemObjectManager;
 
 int g_itemPoolCursor;
-} /* extern "C" */
 
 /* Per-frame update of the 256 item objects: run each live item's tick
  * callbacks and sprite anim, refresh its world position (optionally from a

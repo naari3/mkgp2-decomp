@@ -85,7 +85,6 @@ struct BiribiriObstacles {
     ~BiribiriObstacles();
 };
 
-extern "C" {
 float g_biribiriGlowYOffset = -20.0f;
 
 struct BiribiriObstacleDesc {
@@ -174,11 +173,8 @@ inline void BiribiriObstacles::Update() {
 
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
-}
 
-extern "C" {
 extern const char *g_biribiriObjFiles[];
-}
 
 inline BiribiriObstacles::BiribiriObstacles() {
     for (int i = 0; i < 7; i++) {

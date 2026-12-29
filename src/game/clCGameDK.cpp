@@ -152,9 +152,7 @@ struct IconSet {
     void SetCounter(int shown);
 };
 
-extern "C" {
 Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
-}
 
 inline KartDriver *clCGameDK::GetRender() {
     return car->GetDriver();

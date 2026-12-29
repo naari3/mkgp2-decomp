@@ -50,11 +50,8 @@
 #include "game/CardSession.h"
 #include "game/CreditMgr.h"
 #include <dolphin/gx/GXManage.h>
-extern "C" {
 #include "game/clJobRunner.h"
 #include "game/types/clFlowProcess.h"
-}
-extern "C" {
 /* .bss: the countdown's sprites and their digits' anim params. */
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -107,13 +104,9 @@ public:
 
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
-} /* extern "C" */
 struct clJobRunner *clFlow_Create(void) {
     return new clFlow;
 }
-extern "C" {
-
-extern "C" {
 
 /* The course entry of round (-1: the current one) of the current cup;
  * an unknown cup counts as the first. */
@@ -155,12 +148,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
     return &g_courseSelectEntries[idx];
 }
 
-} /* extern "C" */
-
-}
-
 void FlowCoinDisplay_Show(int);
-extern "C" {
 /* g_flowGuideState: the guide bar at the top. */
 enum FlowGuideState {
     GUIDE_OPENING = 0,
@@ -232,7 +220,6 @@ unsigned char g_screenFadeOut;
 float g_screenFadeY;
 signed char g_screenFadeLevel;
 int FlowTimer_Set(float);
-}
 
 /* Puts the coins inserted and the coins a credit costs on the coin display;
  * a cost of one digit stands in the tens place. */
@@ -398,9 +385,7 @@ clFlow::~clFlow() {
 }
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
-extern "C" {
 int FlowTimer_UpdateDigits();
-}
 
 /* Puts the guide text in its place at the top, once it has slid in. */
 static inline void ShowGuideText(int &msgId) {
@@ -695,7 +680,6 @@ int SetupBgSprites(unsigned char enable) {
 }
 
 /* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
-extern "C" {
 /* With flag, puts the banner on its alternate animation; without, puts
  * the background on the game mode's animation (the banner only has to
  * exist). */
@@ -722,7 +706,6 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
     }
     return 1;
 }
-} /* extern "C" */
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
 int FlowGuide_Open(int value) {
@@ -740,7 +723,6 @@ int FlowGuide_Open(int value) {
 }
 
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
-extern "C" {
 /* Changes the open guide bar's text to title line value (the loop
  * animation); 0 when the bar is not open. */
 int FlowGuide_SetText(int value) {
@@ -754,10 +736,8 @@ int FlowGuide_SetText(int value) {
     ShowGuideText(value);
     return 1;
 }
-} /* extern "C" */
 
 /* ==== FlowGuide_Close (0x801B87D8) ==== */
-extern "C" {
 /* Starts the open guide bar's closing animation with its text (state 2). */
 int FlowGuide_Close(void) {
     if (g_flowGuideSprite == 0) {
@@ -782,7 +762,6 @@ unsigned char FlowGuide_IsActive(void) {
     }
     return g_flowGuideState != GUIDE_OPENING;
 }
-} /* extern "C" */
 
 /* ==== FlowCaption_Open (0x801B85DC) ==== */
 /* The plate behind the rounds or cups, of the normal or the ura page. */
@@ -1043,8 +1022,6 @@ void FlowCoinDisplay_Show(int player) {
     }
 }
 
-extern "C" {
-
 void PlaySelectChangeSE(void) {
     SoundMgr_Play(SE_MENU_SELECT_CHANGE);
 }
@@ -1142,4 +1119,3 @@ void EndScreenFade(unsigned char reset) {
         g_screenFadeOut = 1;
     }
 }
-} /* extern "C" */

@@ -14,10 +14,8 @@
 #include "game/JObjInline.h"
 #include "game/KartItem.h"
 #include "game/MtxTranslationInline.h"
-extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
-}
 /* What the driver does at each frame of g_demoWCEventFrames; a negative frame
  * ends the list. */
 enum DemoWCAction {

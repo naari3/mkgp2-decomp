@@ -15,9 +15,7 @@
 /* The roulette animation; its parameter is the item shown. */
 enum { ITEM_DISPLAY_ANIM = SPR_ANI_TITLE_FONT_START };
 
-extern "C" {
 ItemDisplay *g_pItemDisplay;
-}
 
 inline ItemDisplay::ItemDisplay() : sprite(0), state(STATE_IDLE), styleId(4), currentItemId(0), pendingItemId(-1) {}
 

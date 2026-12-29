@@ -67,7 +67,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeDrive.h"
 #include "game/SceneDrawInline.h"
-extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
+SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
     {-534.7105f, 0.0f, -4582.087f, 1},
     {-540.5416f, 0.0f, -4815.255f, 1},
@@ -145,7 +145,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-535.9207f, 0.0f, -4133.316f, 1},
     {0.0f, 0.0f, 0.0f, 2}
 };
-extern "C" SpawnRow g_coinChallengeCoinsClass1[76] = {
+SpawnRow g_coinChallengeCoinsClass1[76] = {
     {-514.0044f, 0.0f, -4377.231f, 1},
     {-521.1787f, 0.0f, -4607.368f, 1},
     {-532.2858f, 0.0f, -4831.117f, 1},
@@ -223,7 +223,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass1[76] = {
     {-733.5922f, 0.0f, -5752.212f, 1},
     {0.0f, 0.0f, 0.0f, 2}
 };
-extern "C" SpawnRow g_coinChallengeCoinsClass2[76] = {
+SpawnRow g_coinChallengeCoinsClass2[76] = {
     {-436.2071f, 0.0f, -4612.894f, 1},
     {-437.6294f, 0.0f, -4889.757f, 1},
     {-493.8167f, 0.0f, -5126.498f, 1},
@@ -303,7 +303,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass2[76] = {
 };
 
 /* per cc class: the coin table for the short and the long round (the same one) */
-extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
+SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass0, g_coinChallengeCoinsClass0},
     {g_coinChallengeCoinsClass1, g_coinChallengeCoinsClass1},
     {g_coinChallengeCoinsClass2, g_coinChallengeCoinsClass2}
@@ -335,7 +335,7 @@ struct CoinIcons {
 
 /* The screen positions of CoinIcons' nine sprites, in icons[] order. Read
  * by CoinIcons::CoinIcons and UpdateIcons below. */
-extern "C" const Vec2 g_coinChallengeHudPos[9] = {
+extern const Vec2 g_coinChallengeHudPos[9] = {
     {320.0f, 71.25f}, {250.0f, 69.25f}, {320.0f, 33.25f}, {285.0f, 71.25f}, {315.0f, 69.25f},
     {345.0f, 69.25f}, {365.0f, 76.25f}, {380.0f, 83.25f}, {398.0f, 83.25f}
 };

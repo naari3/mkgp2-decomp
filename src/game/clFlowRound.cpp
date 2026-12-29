@@ -39,7 +39,6 @@ struct SprFlag {
     void Update();
 };
 
-extern "C" {
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
     short id0;
@@ -160,7 +159,6 @@ extern const RoundArrow kRoundArrows[4] = {
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };
 
-}
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
  * order (SetTileState, Draw, Update, destructor, constructor). The

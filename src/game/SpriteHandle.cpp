@@ -107,7 +107,6 @@ struct SpriteList {
     void Clear();
     void Release(SpriteNode *n);
 };
-extern "C" {
 unsigned char g_spriteCachedDepthTest;
 signed char g_spriteCachedTevMode;
 GXTexObj *g_spriteCachedTexObj;
@@ -115,7 +114,6 @@ GXTexObj *g_spriteCachedTexObj2;
 signed char g_spriteCachedUseTex2;
 signed char g_nextTlutName;
 SpriteList *g_spriteList;
-}
 
 void SpriteHandle_Begin2D(unsigned char depthTest);
 
@@ -128,15 +126,13 @@ struct SpriteListHolder {
 std::list<int> g_spriteLists[8];
 SpriteListHolder g_spriteListHolder;
 void SpriteHandle_DrawAllLayers(void);
-extern "C" {
 unsigned int g_spriteCachedTexSlots[0x10];
 SavedGXState g_spriteSavedGXState;
 ResourceSlot g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
-int SpriteResId_Resolve(int x);
-}
+extern "C" int SpriteResId_Resolve(int x);
 
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id);
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut, unsigned int id);

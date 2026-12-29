@@ -241,9 +241,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             break;
         }
 
-        if (sub->items[i]->common.timers[0] == 0) {
-            ItemTracker_SetTrackPhase(sub->items[i], 1);
-        }
+        sub->items[i]->BackOnTrackAfter(sub->items[i]->common.timers[0]);
         if (sub->items[i]->common.timers[0] != 0) {
             sub->items[i]->common.timers[0]--;
         }

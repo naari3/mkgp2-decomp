@@ -11,9 +11,7 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/FlowScene.h"
 
-extern "C" {
 extern const ItemInfoEntry g_itemInfoPanelEntries[];
-}
 
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */

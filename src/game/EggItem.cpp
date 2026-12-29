@@ -123,8 +123,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 self->DetachAndLaunch(5.0f, DEG_TO_RAD(-10.0f), &sub->anchor);
-                self->step++;
-                self->subStep = 0;
+                self->NextStep();
                 return;
             case ITEM_LAUNCH_DISCARD:
                 self->Discard(&sub->launch);

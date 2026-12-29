@@ -100,7 +100,6 @@ struct SuikaSlot {
     int count;
 };
 
-extern "C" {
 extern const Vec g_suikaBallCheckpoints[4][2];
 struct RaceSound;
 extern RaceSound *g_raceSound;
@@ -109,7 +108,6 @@ Vec g_suikaCamInterest;
 
 #pragma section R ".extab_user"
 #pragma section R ".extabindex_user"
-}
 
 /* .rodata pool 0x80357008..0x80357B00, defined before its first use */
 /* A coin's joint in the model and in the set model. */
@@ -123,7 +121,7 @@ struct JointSetDesc {
     const JointPair *joints;
     int count;
 };
-extern "C" const JointPair g_kinopioJointNames[10] = {
+extern const JointPair g_kinopioJointNames[10] = {
     { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint" },
     { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint" },
     { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint" },
@@ -135,7 +133,7 @@ extern "C" const JointPair g_kinopioJointNames[10] = {
     { "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint" },
     { "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint" },
 };
-extern "C" const JointPair g_monteJointNames[6] = {
+extern const JointPair g_monteJointNames[6] = {
     { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint" },
     { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint" },
     { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint" },
@@ -143,7 +141,7 @@ extern "C" const JointPair g_monteJointNames[6] = {
     { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint" },
     { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint" },
 };
-extern "C" const JointPair g_poihanaJointNames[8] = {
+extern const JointPair g_poihanaJointNames[8] = {
     { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint" },
     { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint" },
     { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint" },
@@ -160,7 +158,7 @@ static const JointSetDesc s_jointSets[3] = {
 };
 
 /* The four checkpoint lines the ball has to cross in order (end points). */
-extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
+extern const Vec g_suikaBallCheckpoints[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
     { { 1166.56f, 0.0f, 949.29f }, { 1142.48f, 0.0f, 1045.98f } },
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
@@ -277,7 +275,6 @@ inline bool GoalLineSet::UpdateGates(Vec *pos) {
     }
     return false;
 }
-
 
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {

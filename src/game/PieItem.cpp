@@ -39,14 +39,6 @@
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
 
-extern "C" {
-
-/* The flight / lock-on state machine. Vec value arguments use the native
- * C++ ABI and compiler-owned copies. */
-
-}
-
-/* Defined below. */
 /* How a splash particle flies off. */
 enum PieSplash {
     PIESPLASH_UP,      /* up, to any side */
@@ -134,8 +126,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             item->SetStep(ITEM_STEP_THROWN);
             return;
         }
-        ++item->step;
-        item->subStep = 0;
+        item->NextStep();
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
@@ -145,18 +136,14 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             ++item->subStep;
         case ITEM_STEP_RUN:
             item->HoldOnItemSetHand(context->child, ITEMHOLD_FADE_IN, 0.0f, 0.0f, 0.9f);
-            if (context->driver->IsFirstPersonViewer())
-                item->sprite.animated = 0;
-            else
-                item->sprite.animated = 1;
+            item->HideInFirstPerson(context->driver);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
                 item->LetGo(&context->launch);
                 context->child->FreeToPool();
                 context->child = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);
-                ++item->step;
-                item->subStep = 0;
+                item->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 context->launch = 0;
@@ -237,11 +224,9 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             return;
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item, 1); break;
         }
-        if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
+        item->BackOnTrackAfter(context->timers[2]);
         if (item->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(item);
-            i = 0;
-            item->hitState = ITEMHIT_OFF;
+            item->HitOff();
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
                 for (i = 0; i < 8; ++i) {
@@ -254,7 +239,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            for (; i < 8; ++i) {
+            for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                 if (effect) InitializeParticle(effect, item, context, PIESPLASH_STILL, 0.0f);
             }
@@ -303,7 +288,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                     float groundPitch;
                     item->position.y = angle * item->scale + height;
                     if (context->timers[1] == 0) {
-                        DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, 2);
+                        DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, HITFX_MEDIUM);
                         context->timers[1] = 3;
                     }
                     groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, item->position.y - height));
@@ -325,7 +310,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                 case PIE_SLIDE:
                     item->position.y = height;
                     if (context->timers[1] == 0) {
-                        DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, 2);
+                        DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, HITFX_MEDIUM);
                         context->timers[1] = 3;
                     }
                     item->rotation.x = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f));
@@ -402,10 +387,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     item->EaseScale(2.0f);
-    if (context->target->IsFirstPersonViewer())
-        item->sprite.animated = 0;
-    else
-        item->sprite.animated = 1;
+    item->HideInFirstPerson(context->target);
 }
 
 /* ITEM_REACT_HIT_KART: the pie sits in the face of the kart it hit (its
@@ -455,8 +437,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
         Vec3_HorizontalYawTo(&item->position, &hand), DEG_TO_RAD(10.0f));
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
         Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_PitchTo(&item->position, &hand)), DEG_TO_RAD(10.0f));
-    if (context->target->IsFirstPersonViewer()) item->sprite.animated = 0;
-    else item->sprite.animated = 1;
+    item->HideInFirstPerson(context->target);
 }
 
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)

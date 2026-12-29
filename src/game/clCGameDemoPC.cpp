@@ -20,10 +20,8 @@
 #include "game/types/KartVisual.h"
 #include "game/KartItem.h"
 #include "game/DemoSceneInline.h"
-extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
-}
 
 /* Loads the challenge map with its camera, the challenge object and the
  * player's kart on the map's player joint. */

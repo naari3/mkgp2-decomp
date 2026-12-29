@@ -101,7 +101,6 @@ struct CoinVObj {
     virtual void Draw();
 };
 
-extern "C" {
 extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
@@ -117,8 +116,6 @@ extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
-
-}
 
 /* The scene classes under their real names. clACamera's destructor is
  * inline, so this unit emits a weak copy of its table (the linker keeps

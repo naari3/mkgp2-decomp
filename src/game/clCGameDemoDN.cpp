@@ -21,7 +21,6 @@
 #include "game/JObjInline.h"
 #include "game/DemoSceneInline.h"
 
-extern "C" {
 /* The demo scene's model file and the joint the Waluigi TV hangs from. */
 const char *g_demoDNDatName = "challenge_demo_dn.dat";
 const char *g_demoDNWaluigiJointName = "DN_stadium_waluigi_null_joint";
@@ -31,7 +30,6 @@ const char *g_demoDNStadiumModels[9] = {
     "DNA_dino_as.dat", "DNA_dino_a_walk.dat", "DNA_spotlight_a.dat",
     "DNA_dino_b.dat", "DNA_airship_as.dat", "DNA_startgate_challenge.dat",
 };
-}
 
 /* The intro of the Dino challenge game: the stadium camera run with the
  * player's kart on Waluigi's joint. Only the first 3 of

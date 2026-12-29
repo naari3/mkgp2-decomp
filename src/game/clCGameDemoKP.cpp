@@ -36,12 +36,10 @@
 /* The model file and the camera path joint. */
 const char *g_demoKPDatName = "challenge_demo_KP.dat";
 const char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
-extern "C" {
 float g_demoKPEffectTexU = 1.0f;
 
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
-}
 
 /* Loads the demo scene and camera (challenge_demo_KP.dat), the player's
  * kart, Bowser (Mecha Bowser when the player is Bowser), the wind effects

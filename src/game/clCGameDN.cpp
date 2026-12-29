@@ -88,7 +88,6 @@
 #include "game/SceneDrawInline.h"
 #include "game/InputMgr.h"
 #include "game/MtxTranslationInline.h"
-extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
@@ -120,7 +119,6 @@ struct GoalZone {
 extern const GoalZone g_jumpDistanceGoalZone = { { 1900.0f, -7800.0f, 2100.0f, -7400.0f }, { 0.0f, 0.0f, 0.0f } };
 
 struct clCamera;
-}
 
 /* PredictLanding steps a copy of the kart movement. */
 struct SpriteHandle;
@@ -683,7 +681,6 @@ inline void LandingGrid::DrawDigit(GridCell *g) {
         }
     }
 }
-
 
 /* The visible digits of both rows, on cabinets with cards. */
 inline void LandingGrid::Draw() {

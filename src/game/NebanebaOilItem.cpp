@@ -244,9 +244,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 sub->child->common.timers[0] = 5;
                 break;
             }
-            if (sub->child->common.timers[0] == 0) {
-                ItemTracker_SetTrackPhase(sub->child, 1);
-            }
+            sub->child->BackOnTrackAfter(sub->child->common.timers[0]);
         }
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();

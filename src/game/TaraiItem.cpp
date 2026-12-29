@@ -155,8 +155,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->ShowFadingIn();
             item->subStep++;
         case ITEM_STEP_RUN: {
-            if (state->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
-            else item->sprite.animated = 1;
+            item->HideInFirstPerson(state->driver);
             Vec bind = { 0.0f, 0.0f, -0.8f };
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             Vec rotation = { DEG_TO_RAD(110.0f), 0.0f, 0.0f };
@@ -264,8 +263,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
     Vec root, joint;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-    if (state->target->IsFirstPersonViewer()) item->sprite.animated = 0;
-    else item->sprite.animated = 1;
+    item->HideInFirstPerson(state->target);
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->Stop();

@@ -47,7 +47,6 @@ struct RowAnimation {
     float scale;
 };
 /* === .data 0x8049B1E0 === */
-extern "C" {
 RowLayout g_courseRowLayouts[18] = {
     {RES_COURSE_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1, RES_COURSE_NAMESEL_YI_1, 92.0f, 260.0f, 245.0f},
     {RES_COURSE_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2, RES_COURSE_NAMESEL_YI_2, 158.0f, 168.0f, 188.0f},
@@ -84,7 +83,6 @@ short g_cupMapIds[8][2] = {
     {RES_CUPSEL_ICON_WC, RES_CUPSEL_NAME_WC}, {RES_CUPSEL_ICON_PC, RES_CUPSEL_NAME_PC},
     {RES_CUPSEL_ICON_KP, RES_CUPSEL_NAME_KP}, {RES_CUPSEL_ICON_RB, RES_CUPSEL_NAME_RB}
 };
-}
 
 /* Where the previous-course arrow (x, y, angle) and the next-course one
  * (x2, y2, angle2) stand beside a course. */

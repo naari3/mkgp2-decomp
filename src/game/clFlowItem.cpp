@@ -73,7 +73,6 @@ struct ItemGridState {
     void DrawGrid();
 };
 
-extern "C" {
 // Shared item-selection palette and default item IDs.
 const int kItemSelectPalette[15][3] = { /* RGB triples */
     {0, 0, 0},
@@ -101,12 +100,10 @@ extern const int g_itemGridIds[6][10] = {
     {24, 31, 35, 34, 33, 18, 37, 16, 47, 51},
     {46, 54, 48, 50, 53, 57, 55, 56, 49, 52},
 };
-}
 static const float choiceX[11] = {102.0f, 144.0f, 185.0f, 227.0f, 269.0f, 310.0f, 352.0f, 394.0f, 435.0f, 477.0f, 532.0f};
 static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f};
 static const int choiceResources[3] = {RES_ITEM_TILE_NEW_N, RES_ITEM_TILE_NEW_E, RES_ITEM_TILE_NEW_W};
 
-extern "C" {
 clTimerDisp *g_timerDisp;
 
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
@@ -133,7 +130,6 @@ int sItemSelectGroup4Id = SPR_TAB_ITEMICON_SEL_STD;
 int sItemSelectGroup5Id = SPR_TAB_ITEMICON_SEL_STD;
 int sFlowItemBg1Id = SPR_ANI_HANDLE_ROT;
 int sFlowItemBg0Id = SPR_ANI_PEDAL_A;
-}
 
 inline ItemGridState::~ItemGridState() {
     int j;

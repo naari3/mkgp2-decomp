@@ -263,8 +263,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
     int collision;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ++item->step;
-        item->subStep = 0;
+        item->NextStep();
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
@@ -289,16 +288,14 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, item, ITEMHOLD_FADE_IN);
                 break;
             }
-            if (context->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
-            else item->sprite.animated = 1;
+            item->HideInFirstPerson(context->driver);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
                 item->LetGo(&context->launch);
                 item->sprite.alpha = 1.0f;
                 if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);
-                ++item->step;
-                item->subStep = 0;
+                item->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 context->launch = 0;
@@ -449,8 +446,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 item->rotation.y = Angle_Wrap(progress);
             }
             if (context->t == 1.0f) {
-                if (context->target->IsFirstPersonViewer()) item->sprite.animated = 0;
-                else item->sprite.animated = 1;
+                item->HideInFirstPerson(context->target);
             } else item->sprite.animated = 1;
             if (context->t == 1.0f) {
                 if (context->attached == 0) {

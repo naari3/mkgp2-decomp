@@ -12,7 +12,6 @@
 #include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
-extern "C" {
 /* The update callback of each DrawEffect type, read by the spawn functions. */
 CameraView g_drawEffectCamera;
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
@@ -35,15 +34,12 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     Effect_FadeToBlackB_Update,
     0
 };
-}
 
 /* The model manager the slots take their models from. */
-extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
+clNormal3DNodeManager *g_normal3DWrapMgr;
 
 /* The pool. */
-extern "C" {
 DrawEffect g_drawEffectSlots[DRAWEFFECT_SLOTS];
-}
 
 /* Pool start-up: every slot free, a new model manager. */
 void VfxSlotMgr_Init() {
