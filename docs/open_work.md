@@ -146,12 +146,13 @@ their own line or above their block); every mark is its own reason.
    Hinoko::Spawn changes registers when it reads them as literals. They go
    when the literal form keeps the code.
 5. **Zero data no source defines**: `python3 -I tools/zero_data_survey.py`
-   lists 8 ranges (12-29). Game ones: .bss 0x80657208 (g_spriteProfileTimes,
-   SpriteHandle.cpp reads it), .sbss 0x806D0FC8..0x806D0FE0 (the boot text
-   console; BootDispatcher.cpp reads it, but the bytes lie behind another
-   unit's data), .sbss 0x806D2238 (g_dvdLoadCallback, BootDispatcher.cpp and
-   DVDLoad.cpp). The rest is library data (Debug_BBA, the global destructor
-   chain, errno) and two unread .bss ranges. Recipe:
+   lists 6 ranges (12-29). Game's one: .sbss 0x806D2238 (g_dvdLoadCallback,
+   read by BootDispatcher.cpp and DVDLoad.cpp, lying between sysdolphin's
+   wobj.c and class.c). The boot text console (BootText.cpp) and the sprite
+   profiler's slots (AccumTimer.cpp) have files of their own since 12-29: the
+   linker kept none of their functions, only the zero data between their
+   neighbours', so the files are ASSUMED. The rest is library data (Debug_BBA, the
+   global destructor chain, errno) and two unread .bss ranges. Recipe:
    `tools/own_zero_data.py`, docs/thread_tips.md "Zero data to its owner".
 6. **Data a source still names by address.** restoration.py counts 171
    unnamed symbols that sources reach by name; nearly all are compiler-made

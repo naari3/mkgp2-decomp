@@ -99,8 +99,6 @@ unsigned char g_backupBufferCopyEnabled = 1;
  * (current.vi.clear_clr at 0x48), without the sysdolphin video header. */
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
-extern char *g_bootTextChars;
-extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
 }
 
@@ -116,16 +114,7 @@ static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error 
 
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
-/* The boot text screen's cell size: width and height are a character cell
- * in pixels (the columns and rows of g_bootTextCols / g_bootTextRows come
- * from them). The first four words are zeroed by the constructor (fieldC
- * not even that) and nothing reads them. */
-struct BootTextBuffer {
-    unsigned int field0, field4, field8, fieldC, width, height;
-    BootTextBuffer() { field4=0; field8=0; width=11; height=14; field0=0; }
-};
-extern "C" BootTextBuffer *g_bootTextBuffer;
-
+#include "game/BootText.h"
 /* This block stands here because a declaration behind BootDispatcher makes
  * the compiler emit the queued destructors of BootNotice and Stopwatch now,
  * which is where their exception tables are (docs/thread_tips.md). */

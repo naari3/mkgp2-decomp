@@ -696,6 +696,8 @@ config.libs = [
             Object(Matching, "game/clCGameDemoWC.cpp", extab_padding=b"\x00\x00", extra_cflags=["-sym off", "-inline deferred"]),
             Object(Matching, "game/Debug.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/BootDispatcher.cpp", extab_padding=b"", extra_cflags=["-inline deferred", "-i include/libc"]),
+            Object(Matching, "game/BootText.cpp"),
+            Object(Matching, "game/AccumTimer.cpp"),
             Object(Matching, "game/Profiler.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/LObjList.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/Sci2Card.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),

@@ -55,9 +55,6 @@ extern signed char g_nextTlutName;
  * under the frame profiler.
  */
 
-/* .bss just ahead of this unit's section (docs/open_work.md,
- * g_spriteProfileTimes) */
-extern float g_spriteProfileTimes[];
 }
 
 extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this file */

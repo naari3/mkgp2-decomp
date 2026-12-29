@@ -75,6 +75,9 @@ game/Scene3D.cpp:
 	.sbss       start:0x806D0FC0 end:0x806D0FC8
 	.sdata2     start:0x806D22E0 end:0x806D2340
 
+game/BootText.cpp:
+	.sbss       start:0x806D0FC8 end:0x806D0FE0
+
 game/clNormal3D.cpp:
 	extab       start:0x80005950 end:0x80005BC0
 	extabindex  start:0x8001F604 end:0x8001F814
@@ -1104,6 +1107,9 @@ game/Item.cpp:
 	.bss        start:0x80656F08 end:0x80657208
 	.sbss       start:0x806D14D8 end:0x806D14E8
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
+
+game/AccumTimer.cpp:
+	.bss        start:0x80657208 end:0x80657228
 
 game/ItemTracker.cpp:
 	extab       start:0x8000B47C end:0x8000B4AC

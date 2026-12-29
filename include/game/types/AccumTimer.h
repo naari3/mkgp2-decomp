@@ -3,6 +3,8 @@
 
 #include <dolphin/os/OSTime.h>
 
+extern "C" float g_spriteProfileTimes[8]; /* AccumTimer.cpp */
+
 /* Adds the time from its construction to its destruction to a profile slot, in
  * frames. Only SpriteHandle.cpp uses it. */
 class AccumTimer {
