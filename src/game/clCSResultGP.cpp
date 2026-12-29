@@ -5,7 +5,17 @@
  * their .text order.
  */
 #include "game/DegToRad.h"
-#include "game/types/RaceHud_support.h"
+#include "game/ResourceTable.h"
+#include "game/FaceEffect.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/misc3d/Draw2D.h"
+#include "game/types/KartDriver.h"
+#include "game/types/RankSlot.h"
+extern "C" {
+extern const float g_resultGPSlotX[6];
+void clCSPartsGoal_Load(void);
+void clCSPartsResultRank_Preload(void);
+}
 #include "game/GameIds.h"
 #include "game/types/clResultTask.h"
 #include "game/CSParts.h"

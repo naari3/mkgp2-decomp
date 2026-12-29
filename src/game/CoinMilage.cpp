@@ -21,7 +21,8 @@
 #include "game/speed_curves.h"
 #include "game/CardReward.h"
 #include "game/Debug.h"
-#include "game/types/RaceHud_support.h"
+#include "game/RaceClock.h"
+#include "game/types/RankSlot.h"
 #include "game/RoundResult.h"
 
 /* The reward tables and the time trial records (the constant pool of
