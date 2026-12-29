@@ -70,7 +70,7 @@
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/RaceSelection.h"
 #include "game/types/clLineManager.h"
 #include "game/LapBanner.h"

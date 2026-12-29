@@ -89,7 +89,7 @@
 #include "game/types/RaceSound.h"
 #include "game/types/teSingleton.h"
 #include "game/QuantizeInput.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
 #include "game/SceneDrawInline.h"

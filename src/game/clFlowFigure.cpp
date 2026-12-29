@@ -7,7 +7,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"

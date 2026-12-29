@@ -12,7 +12,7 @@
  * callers' int parameters, and the definition's bytes and unsigned int
  * make the two forms clash (see the header). */
 #include "game/TextRenderer_Draw.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 
 /* Bit offsets and the six sentinel-terminated scrambling schedules. */
 extern "C" {

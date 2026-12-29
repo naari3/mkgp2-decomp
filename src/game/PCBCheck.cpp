@@ -29,7 +29,7 @@
 #include "game/QuantizeInput.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/types/mem_fns.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/operator_new.h"
 #include "game/types/size_t.h"
 #include "game/PlayerDataCard.h"

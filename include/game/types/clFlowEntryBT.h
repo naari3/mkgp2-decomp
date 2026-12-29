@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLFLOWENTRYBT_H
 
 #include "game/types/clFlowProcess.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 
 struct Sprite
 ;struct ChoicePanel;

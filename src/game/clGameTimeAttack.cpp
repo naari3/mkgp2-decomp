@@ -10,7 +10,7 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "sound/SoundChannels.h"

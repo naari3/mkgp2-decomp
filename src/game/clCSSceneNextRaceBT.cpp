@@ -34,7 +34,7 @@
 #include "game/types/SpriteBox.h"
 #include "game/singleton/TimerDisp.h"
 #include "game/types/clSceneInterface.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/clFlow.h"
 #include "game/RankLogInline.h"
 
@@ -45,10 +45,6 @@
  * player open a coin popup (NetJoinPopup) while waiting.
  */
 
-typedef long long OSTime;
-#define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
 struct SpriteBox;
 

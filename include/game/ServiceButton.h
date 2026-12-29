@@ -12,13 +12,13 @@
 #include <dolphin/vi/vifuncs.h>
 #include <dolphin/gx/GXManage.h>
 #include <dolphin/gx/GXTexture.h>
+#include <dolphin/os/OSTime.h>
 extern "C" {
 extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_cardRwOff;
 extern struct BootCheckManager *g_bootCheckManager;
 extern struct BootTimer *g_bootTimer;
 extern BootColor g_frameClearColor;
 struct InputManager;
-unsigned int OSGetTick();
 void ClSound_Update(); void FrameUpdate();
 void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 

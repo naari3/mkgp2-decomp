@@ -50,7 +50,7 @@ struct clCameraChecker;
 }
 using namespace nsWakeup;
 /* FlowScene.h sees the TextManager destructor out of line; this unit emits it. */
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 extern "C" {
 extern void *__vt__Q28nsWakeup11clInterface[], *__vt__Q28nsWakeup15clButtonChecker[];
 extern CardTextLine g_steerCheckerLines[][2];
@@ -65,7 +65,7 @@ unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold);
 void CardPrinterChecker_DrawStatusErrorLabel(int code);
 int NamCam_PollEnd();
 int OSDisableInterrupts();
-void OSRestoreInterrupts(int);
+int OSRestoreInterrupts(int);
 int vsprintf(char *, const char *, va_list);
 void TexMgr_DrawText_Format(float, float, int, int, int, int, int, const char *, ...);
 void TexMgr_DrawText_Format_Variant2(int, float, float, const char *, ...);

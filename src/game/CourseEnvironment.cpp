@@ -464,7 +464,7 @@ static CourseObject g_courseObjects_vs[] = {
 #include "game/Terrain.h"
 #include "game/clRom.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/Debug.h"
 #include "game/ShadowTree.h"
 #include "game/WarpDashMgr.h"

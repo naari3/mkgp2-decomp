@@ -3,10 +3,9 @@
  * clock (game/types/OperationClockState.h), which times a play from
  * StartTick to CommitDelta and counts on past midnight. */
 
-#include "game/types/OSCalendarTime.h"
+#include <dolphin/os/OSTime.h>
 #include "dolphin/os.h"
 
-#include "game/os_time.h"
 
 #include "game/types/OperationClockState.h"
 #include "game/OperationClockState.h"

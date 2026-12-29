@@ -13,7 +13,7 @@
 #include "sysdolphin/baselib/archive.h"
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "sysdolphin/baselib/mobj.h"
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage

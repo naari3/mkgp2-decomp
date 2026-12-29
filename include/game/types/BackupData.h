@@ -3,7 +3,7 @@
 
 #include "game/types/PlayerData.h"
 #include "game/types/HiScoreName.h"
-#include "game/types/OSCalendarTime.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/PlayStats.h"
 
 /* BackupData::options.region, named as the test menu prints it. */

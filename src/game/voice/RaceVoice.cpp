@@ -11,7 +11,7 @@
 #include "game/types/math_fns.h"
 #include "game/types/PathManager.h"
 #include "game/car.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
@@ -974,7 +974,6 @@ typedef struct RaceEntry {
 
 extern RaceEntry g_raceEntryArray[8];
 
-typedef long long OSTime;
 int g_countdownVoiceId = -1;
 int g_currentVoiceStreamHandle = -1;
 int g_vsHostVoiceId = -1;

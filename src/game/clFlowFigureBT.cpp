@@ -12,7 +12,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/Sprite.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clFlowFigureBT.h"

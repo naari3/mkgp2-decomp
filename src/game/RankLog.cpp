@@ -114,7 +114,7 @@ extern TitleCheckFn RankLog_GpTitleChecks[32];
 extern TitleCheckFn RankLog_TaTitleChecks[16];
 extern TitleCheckFn RankLog_BtTitleChecks[40];
 
-#include "game/types/OSCalendarTime.h"
+#include <dolphin/os/OSTime.h>
 
 #include "game/types/BackupData.h"
 #include "game/RaceParamsGp.h"
@@ -421,7 +421,6 @@ TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
 int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
-#include "game/os_time.h"
 #include "game/Backup.h"
 
 int DateTitle_GetHourSlot(void); /* defined below */

@@ -56,7 +56,7 @@
 #include "game/ServiceButton.h"
 #include "game/Terrain.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"

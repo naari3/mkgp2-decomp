@@ -723,13 +723,13 @@ u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
 int Card_VerifyChecksum(void *unused, u8 *raw)
 {
     Bitpack pack;
-    u32 checksum;
-    u32 signature;
+    unsigned int checksum;
+    unsigned int signature;
     int j;
     bitpack_init(&pack, g_cardHeaderFields, 3, raw, 0);
     u8 *p = raw;
     checksum = 0;
-    u32 sum = 0;
+    unsigned int sum = 0;
     bitpack_read_field_by_name(&pack, "CHECKSUM", &checksum, 0);
     bitpack_write_field(&pack, 0, "CHECKSUM", 0);
     for (int i = 0; i < CARD_TRACK_BYTES; i++) {
@@ -748,13 +748,13 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
         if (kAppCode[j] != signature) return -1;
     }
     DebugPrintf("\n");
-    u32 version = -1;
+    unsigned int version = -1;
     bitpack_read_field_by_name(&pack, "VERSION", &version, 0);
     DebugPrintf("version %d\n", version);
     return version;
 }
 
-/* A word of the card read as yes or no. It takes a long: a u32 parameter is
+/* A word of the card read as yes or no. It takes a long: a unsigned int parameter is
  * replaced by the caller's word, and then `progress` in the two result
  * inlines below gets another register. */
 static bool CardFlag(long word) { return word != 0; }
@@ -762,9 +762,9 @@ static bool CardFlag(long word) { return word != 0; }
 /* UnpackV1 decodes a version-0 card (CARDVER_LEGACY_0, the
  * g_cardFieldsV0 schema; see the dispatcher above), whatever its name says. */
 u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
-    u32 locale = 0;
-    u32 name_value;
-    u32 value;
+    unsigned int locale = 0;
+    unsigned int name_value;
+    unsigned int value;
     u8 flag0 = 0;
     u8 flag1 = 0;
     u8 flag2 = 0;
@@ -800,7 +800,7 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
     remain = value;
     bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
     update = CardFlag(value);
-    u32 flag_value = 0;
+    unsigned int flag_value = 0;
     for (int unlock_index = 0; unlock_index < 100; unlock_index++) {
         bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &flag_value, unlock_index);
         if (flag_value == 1) {
@@ -824,9 +824,9 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
 /* Stores course i's time attack rank, wins, cleared and visited flags, and
  * class progress 2 with an award, else 0. */
 void LegacyCardData::StoreRaceResult(int i,
-    const u32 &rank, const u32 &wins, const u32 &cleared,
-    const u32 &visited, const u32 &award) {
-    u32 progress = 2;
+    const unsigned int &rank, const unsigned int &wins, const unsigned int &cleared,
+    const unsigned int &visited, const unsigned int &award) {
+    unsigned int progress = 2;
     recordTa[i] = rank;
     recordStg[i] = wins;
     recordCrs[i] = CardFlag(cleared);
@@ -835,9 +835,9 @@ void LegacyCardData::StoreRaceResult(int i,
     recordClass[i] = progress;
 }
 
-void LegacyCardData::StoreTotalResult(const u32 &rank, const u32 &wins, const u32 &cleared,
-    const u32 &visited, const u32 &award) {
-    u32 progress = 2;
+void LegacyCardData::StoreTotalResult(const unsigned int &rank, const unsigned int &wins, const unsigned int &cleared,
+    const unsigned int &visited, const unsigned int &award) {
+    unsigned int progress = 2;
     taRecordTa = rank;
     taRecordStg = wins;
     taRecordCrs = CardFlag(cleared);
@@ -849,11 +849,11 @@ void LegacyCardData::StoreTotalResult(const u32 &rank, const u32 &wins, const u3
 /* Decodes a version-1 card (CARDVER_LEGACY_1, the g_cardFieldsV1 schema). */
 u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 {
-    u32 locale = 0, name, value;
-    u32 cupRank;
-    u32 rank, wins, cleared, visited, award;
-    u32 grid, extra, unlock, counter, enabled, selection, selectedFlag;
-    u32 mileage;
+    unsigned int locale = 0, name, value;
+    unsigned int cupRank;
+    unsigned int rank, wins, cleared, visited, award;
+    unsigned int grid, extra, unlock, counter, enabled, selection, selectedFlag;
+    unsigned int mileage;
     unsigned int cupGroup;
     int nameIndex;
     const char *const *fields;
@@ -980,7 +980,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "PLAY-SUNDAYCOUNT-TAG", &mileage, 0);
     dest->playSundayCount = mileage;
     dest->playTotal = dest->playSundayCount + dest->playCount;
-    u32 total = 0;
+    unsigned int total = 0;
     bitpack_read_field_by_name(pack, "ITEMPACK-LAST-TAG", &total, 0);
     dest->itemPackLast = total;
     if (publish == 1) g_characterId = (CharacterId)dest->chara;

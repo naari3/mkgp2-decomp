@@ -97,7 +97,7 @@ extern int g_vsPeerLap;
 #include "game/PlayStats.h"
 #include "game/Debug.h"
 #include "game/Tachometer.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
 

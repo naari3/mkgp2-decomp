@@ -18,7 +18,7 @@
 #include "game/BootDispatcher.h"
 #include "game/speed_curves.h"
 #include "game/TestMenuPage.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/types/VoiceClip.h"
 #include "game/FloatStep.h"
 

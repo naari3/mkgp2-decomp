@@ -6,7 +6,7 @@
 #include "game/SoundIds.h"
 #include "game/nokonoko/NokoNoko.h"
 #include "game/types/SpawnRow.h"
-#include "game/os_time.h"
+#include <dolphin/os/OSTime.h>
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
