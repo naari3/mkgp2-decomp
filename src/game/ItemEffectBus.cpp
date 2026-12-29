@@ -25,7 +25,7 @@ void ItemEffectBus::SnapshotAndFullReset() {
  * 0x4000 and 0x8000. */
 void ItemEffectBus::SnapshotAndClearSpawnFlags() {
     snapshot = mask;
-    ClearMask((ITEMFX_REFRESH | 0x4000ULL | 0x8000ULL));
+    ClearMask(ITEMFX_REFRESH | 0x4000ULL | 0x8000ULL);
 }
 
 /* Clears ITEMFX_THUNDER_SHOCK and ITEMFX_HIT_BLOCKED, and ITEMFX_ITEM_STRUCK
@@ -181,7 +181,7 @@ int ItemEffectBus::MarkItemStruck(int id) {
 void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     ItemEffectMask add = 0;
     actionMode = mode;
-    ClearMask((ITEMFX_MEMAI_KIN | ITEMFX_HANDLE_KIN | ITEMFX_THUNDER_SHOCK));
+    ClearMask(ITEMFX_MEMAI_KIN | ITEMFX_HANDLE_KIN | ITEMFX_THUNDER_SHOCK);
     switch (event) {
     case ITEM_KINOKO_NO_KONA:
         add = ITEMFX_KINOKO_NO_KONA;
@@ -500,7 +500,7 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
         ClearMask(ITEMFX_UNIBO);
         break;
     case ITEM_BANANA_TRAIN:
-        ClearMask((ITEMFX_BANANA_TRAIN | ITEMFX_BANANA_TRAIN_DONE));
+        ClearMask(ITEMFX_BANANA_TRAIN | ITEMFX_BANANA_TRAIN_DONE);
         break;
     case ITEM_PUMP:
         ClearMask(ITEMFX_PUMP);
