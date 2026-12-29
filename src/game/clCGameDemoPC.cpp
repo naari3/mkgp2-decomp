@@ -65,8 +65,9 @@ clCGameDemoPC::~clCGameDemoPC() {
 }
 
 /* One frame: the map, camera and object at frame `time`, the kart on the
- * joint, hopping at frame 150 and landing at 190. Returns 15 after 300
- * frames or when INPUT_CANCEL skips the demo, -2 otherwise. */
+ * joint, hopping at frame 150 and landing at 190. Returns SCENE_CHALLENGE
+ * after 300 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY
+ * otherwise. */
 int clCGameDemoPC::Update() {
     if (first) {
         first = 0;

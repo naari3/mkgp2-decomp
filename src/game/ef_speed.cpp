@@ -18,12 +18,12 @@
 namespace nsEffectSpeed {
 class clAction {
 public:
-  clAction() {}
-  virtual bool Process() = 0;
-  virtual void Reset() = 0;
-  virtual ~clAction() {}
-  clEffectSpeed *owner;
-  float value;
+    clAction() {}
+    virtual bool Process() = 0;
+    virtual void Reset() = 0;
+    virtual ~clAction() {}
+    clEffectSpeed *owner;
+    float value;
 };
 class clActionSpeedScale : public clAction {
 public:
@@ -93,12 +93,12 @@ void clEffectSpeed::Stop() {
     }
     active = 0;
     mode = SPEEDFX_NONE;
-    KartDriver *render = kart->GetDriver();
-    render->itemBus->ClearMask(0ULL);
+    KartDriver *driver = kart->GetDriver();
+    driver->itemBus->ClearMask(0ULL);
 }
 
 clEffectSpeed::clEffectSpeed(clCarObject *p) :
-    kart(p), mode(0), active(0),
+    kart(p), mode(SPEEDFX_NONE), active(0),
     scale(new(__FILE__, 0x95) nsEffectSpeed::clActionSpeedScale(this)),
     mue(new(__FILE__, 0x96) nsEffectSpeed::clActionMueScale(this)) {
     Stop();

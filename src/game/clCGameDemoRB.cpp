@@ -76,9 +76,9 @@ clCGameDemoRB::~clCGameDemoRB() {
     DemoScene_ReleaseManagers();
 }
 
-/* One frame: the map, camera and Robo Mario at frame `time`, the kart on
- * the joint, steered by its own turn. Returns 15 after 490 frames or when
- * INPUT_CANCEL skips the demo, -2 otherwise. */
+/* One frame: the map, camera and Robo Mario at frame `time`, the kart on the
+ * joint, steered by its own turn. Returns SCENE_CHALLENGE after 490 frames or
+ * when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
 int clCGameDemoRB::Update() {
     if (first) {
         first = 0;

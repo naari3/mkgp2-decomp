@@ -54,8 +54,8 @@ inline void clACamera::SetSceneFrame(float frame) {
 }
 
 /* One frame: the map, camera and blossoms at frame `frame`, the kart on the
- * joint with the hand pose due at this frame. Returns 15 after 270 frames
- * or when INPUT_CANCEL skips the demo, -2 otherwise. */
+ * joint with the hand pose due at this frame. Returns SCENE_CHALLENGE after
+ * 270 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
 int clCGameDemoWC::Update() {
     Vec previous, current, delta, eye, target;
     HSD_JObj *joint;

@@ -56,8 +56,9 @@ clCGameDemoMR::~clCGameDemoMR() {
 }
 
 /* One frame: the map, camera and object at frame `time`, the kart moved to
- * the joint (scaled 1.45) and steered by how its path turns. Returns 15
- * after 260 frames or when INPUT_CANCEL skips the demo, -2 otherwise. */
+ * the joint (scaled 1.45) and steered by how its path turns. Returns
+ * SCENE_CHALLENGE after 260 frames or when INPUT_CANCEL skips the demo,
+ * FLOWJUMP_STAY otherwise. */
 int clCGameDemoMR::Update() {
     if (first) {
         first = 0;
