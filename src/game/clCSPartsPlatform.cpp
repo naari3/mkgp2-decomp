@@ -187,11 +187,23 @@ struct PoseChar {
         PodiumProps_Release();
     }
     void DrawScaled();
+    void FindJoints(const char *name, int prop);
+    void HideJoint(const char *name);
     void Draw();
 };
 
 void clCSPartsPlatform::Start() {
     started = 1;
+}
+
+inline void PoseChar::FindJoints(const char *name, int prop) {
+    head = model->ResolveJointByName(name);
+    propJointB = model->ResolveJointByName(sPoseJointFmt[prop]);
+    propJointA = model->ResolveJointByName(sPoseJointFmt[prop + 1]);
+}
+
+inline void PoseChar::HideJoint(const char *name) {
+    HSD_JObjSetFlagsAll(model->ResolveJointByName(name), JOBJ_HIDDEN);
 }
 
 /* Loads the character's podium model at its own scale times *scale and
@@ -227,33 +239,25 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     sprintf(nameC, sPoseJointFmt[1], g_podiumCharacterNames[kind]);
     sprintf(nameD, sPoseJointFmt[3], g_podiumCharacterNames[kind]);
     if (this->place == 0) {
-        head = model->ResolveJointByName(nameA);
-        propJointB = model->ResolveJointByName(sPoseJointFmt[4]);
-        propJointA = model->ResolveJointByName(sPoseJointFmt[5]);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameB), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameC), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameD), JOBJ_HIDDEN);
+        FindJoints(nameA, 4);
+        HideJoint(nameB);
+        HideJoint(nameC);
+        HideJoint(nameD);
     } else if (this->place == 1) {
-        head = model->ResolveJointByName(nameB);
-        propJointB = model->ResolveJointByName(sPoseJointFmt[8]);
-        propJointA = model->ResolveJointByName(sPoseJointFmt[9]);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameA), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameC), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameD), JOBJ_HIDDEN);
+        FindJoints(nameB, 8);
+        HideJoint(nameA);
+        HideJoint(nameC);
+        HideJoint(nameD);
     } else if (this->place == 2) {
-        head = model->ResolveJointByName(nameC);
-        propJointB = model->ResolveJointByName(sPoseJointFmt[6]);
-        propJointA = model->ResolveJointByName(sPoseJointFmt[7]);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameA), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameB), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameD), JOBJ_HIDDEN);
+        FindJoints(nameC, 6);
+        HideJoint(nameA);
+        HideJoint(nameB);
+        HideJoint(nameD);
     } else {
-        head = model->ResolveJointByName(nameD);
-        propJointB = model->ResolveJointByName(sPoseJointFmt[10]);
-        propJointA = model->ResolveJointByName(sPoseJointFmt[11]);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameA), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameB), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameC), JOBJ_HIDDEN);
+        FindJoints(nameD, 10);
+        HideJoint(nameA);
+        HideJoint(nameB);
+        HideJoint(nameC);
     }
 }
 
