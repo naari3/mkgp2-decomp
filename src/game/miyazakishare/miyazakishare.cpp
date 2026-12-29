@@ -23,6 +23,7 @@ extern "C" {
 #include "game/types/HSD_TObj.h"
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
+#include <dolphin/gx/GXEnum.h>
 #include "game/types/VtxAttrEntry.h"
 #include "game/DListBoundsPrivate.h"
 #include "game/types/size_t.h"
@@ -616,7 +617,7 @@ static unsigned char HasAttr__DList_Indices(int attr) {
         return 0;
     }
     for (int i = 0; i < 22; i++) {
-        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
         }
         if (attr == g_dlistVtxAttrs[i].desc->attr) {
@@ -629,11 +630,11 @@ static unsigned char HasAttr__DList_Indices(int attr) {
  * layout says). 0 when the layout has no attr. */
 static unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int idx) {
     for (int i = 0; i < 22; i++) {
-        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
         }
         if (attr == g_dlistVtxAttrs[i].desc->attr) {
-            if (g_dlistVtxAttrs[i].desc->type == 3) {
+            if (g_dlistVtxAttrs[i].desc->type == GX_INDEX16) {
                 GXDATA_SET_U16(vtx + g_dlistVtxAttrs[i].offset, idx);
                 return 1;
             } else {
@@ -648,11 +649,11 @@ static unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int i
  * no attr. */
 static unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
     for (int i = 0; i < 22; i++) {
-        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == 0xff) {
+        if (g_dlistVtxAttrs[i].desc == 0 || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
         }
         if (attr == g_dlistVtxAttrs[i].desc->attr) {
-            if (g_dlistVtxAttrs[i].desc->type == 3) {
+            if (g_dlistVtxAttrs[i].desc->type == GX_INDEX16) {
                 *out = GXDATA_U16(vtx + g_dlistVtxAttrs[i].offset);
                 return 1;
             } else {
@@ -726,21 +727,21 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         g_dlistVtxAttrs[i].desc = verts;
         g_dlistVtxAttrs[i].offset = g_dlistVtxSize;
         switch (verts->attr) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case GX_VA_PNMTXIDX:
+        case GX_VA_TEX0MTXIDX:
+        case GX_VA_TEX1MTXIDX:
+        case GX_VA_TEX2MTXIDX:
+        case GX_VA_TEX3MTXIDX:
+        case GX_VA_TEX4MTXIDX:
+        case GX_VA_TEX5MTXIDX:
+        case GX_VA_TEX6MTXIDX:
+        case GX_VA_TEX7MTXIDX:
             g_dlistVtxSize++;
             break;
-        case 9:
-            if (verts->type == 3) {
+        case GX_VA_POS:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
-            } else if (verts->type == 2) {
+            } else if (verts->type == GX_INDEX8) {
                 g_dlistVtxSize++;
             } else {
                 DebugPrintf("GX_VA_POS\n");
@@ -749,52 +750,52 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
                 return;
             }
             break;
-        case 10:
-        case 25:
-            if (verts->type == 3) {
+        case GX_VA_NRM:
+        case GX_VA_NBT:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
             } else {
                 g_dlistVtxSize++;
             }
             break;
-        case 13:
-        case 14:
-        case 15:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-        case 20:
-            if (verts->type == 3) {
+        case GX_VA_TEX0:
+        case GX_VA_TEX1:
+        case GX_VA_TEX2:
+        case GX_VA_TEX3:
+        case GX_VA_TEX4:
+        case GX_VA_TEX5:
+        case GX_VA_TEX6:
+        case GX_VA_TEX7:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
             } else {
                 g_dlistVtxSize++;
             }
             break;
-        case 11:
-        case 12:
-            if (verts->type == 3) {
+        case GX_VA_CLR0:
+        case GX_VA_CLR1:
+            if (verts->type == GX_INDEX16) {
                 g_dlistVtxSize += 2;
-            } else if (verts->type == 2) {
+            } else if (verts->type == GX_INDEX8) {
                 g_dlistVtxSize++;
             } else {
                 switch (verts->format) {
-                case 0:
-                case 3:
+                case GX_RGB565:
+                case GX_RGBA4:
                     g_dlistVtxSize += 2;
                     break;
-                case 1:
-                case 4:
+                case GX_RGB8:
+                case GX_RGBA6:
                     g_dlistVtxSize += 3;
                     break;
-                case 2:
-                case 5:
+                case GX_RGBX8:
+                case GX_RGBA8:
                     g_dlistVtxSize += 4;
                     break;
                 }
             }
             break;
-        case 255:
+        case GX_VA_NULL:
             return;
         default:
             DebugPrintf("  who is this \n");
