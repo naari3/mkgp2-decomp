@@ -462,12 +462,13 @@ NetResetState* Net_GetResetState(void) {
     return &g_amNet.rs;
 }
 
-/* One of the 4 words the board can read with AmSrv_ReadStateWord. */
-s32 Net_SetCallback(u32 idx, void* cb) {
+/* One of the 4 block addresses the board can ask for with
+ * AmSrv_ReadStateWord. */
+s32 Net_SetSharedBlock(u32 idx, void* block) {
     if (idx > 3) {
         return 1;
     }
-    g_amNet.rs.cb[idx] = cb;
+    g_amNet.rs.shared[idx] = block;
     return 0;
 }
 

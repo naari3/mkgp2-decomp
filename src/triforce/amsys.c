@@ -35,7 +35,7 @@ typedef struct AmBackup {
     /* 0x008 */ u8 gameId[8];
     /* 0x010 */ u8 coinCfg[0x20];
     /* 0x030 */ AmCoinSlot slot[4];
-    /* 0x070 */ u8 jvsCfg[0x40];
+    /* 0x070 */ u8 coinStats[0x40]; /* CoinStats */
     /* 0x0B0 */ AmOutputCfg outCfg;
     /* 0x0C0 */ u8 padC0[0x134];
 } AmBackup;
@@ -343,7 +343,7 @@ s32 AmSys_SaveCoinBackup(void) {
         g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(2)) {
-        AmCoin_GetStats(bk->jvsCfg);
+        AmCoin_GetStats(bk->coinStats);
         g_amSys.dirty = 1;
     }
     if (g_amSys.dirty != 0) {
@@ -572,7 +572,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
             }
         }
     }
-    AmCoin_Init(bk->coinCfg, bk->slot, bk->jvsCfg);
+    AmCoin_Init(bk->coinCfg, bk->slot, bk->coinStats);
     if (AmCoin_TakeDirty(0)) {
         AmCoin_GetConfig(bk->coinCfg);
         g_amSys.dirty = 1;
@@ -582,7 +582,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
         g_amSys.dirty = 1;
     }
     if (AmCoin_TakeDirty(2)) {
-        AmCoin_GetStats(bk->jvsCfg);
+        AmCoin_GetStats(bk->coinStats);
         g_amSys.dirty = 1;
     }
     if (!AmSys_ValidateOutputCfg(&bk->outCfg)) {
@@ -595,9 +595,9 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (Net_Init(netArg) != 0) {
         return 3;
     }
-    Net_SetCallback(0, bk->jvsCfg);
+    Net_SetSharedBlock(0, bk->coinStats);
     info = &g_amSys.info;
-    Net_SetCallback(1, info);
+    Net_SetSharedBlock(1, info);
     AmSys_StartNetThreads();
     if (AmJvs_Init() != 0) {
         return 4;

@@ -113,7 +113,8 @@ s32 AmSrv_ReadMemBlock(u8 ch) {
     return 1;
 }
 
-/* Replies with callback word idx (Net_SetCallback). idx is not checked. */
+/* Replies with the address of shared block idx (Net_SetSharedBlock), which
+ * the board can then read with the memory commands. idx is not checked. */
 s32 AmSrv_ReadStateWord(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -122,7 +123,7 @@ s32 AmSrv_ReadStateWord(u8 ch) {
     u32 idx = BSWAP32(req->result);
 
     rsp->result = BSWAP32(rs->status);
-    rsp->arg[0] = BSWAP32(((u32*)rs->cb)[idx]);
+    rsp->arg[0] = BSWAP32(((u32*)rs->shared)[idx]);
     REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
