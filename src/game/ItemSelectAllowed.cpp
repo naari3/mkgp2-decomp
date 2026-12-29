@@ -55,6 +55,12 @@ const int g_roundItemTable[8][4][3] = {
     }
 };
 
+static inline void SetRoundItems(const int (&items)[3]) {
+    g_roundItemChoices[0] = items[0];
+    g_roundItemChoices[1] = items[1];
+    g_roundItemChoices[2] = items[2];
+}
+
 /* 1 on an item-select round with a card in (the player picks the items);
  * otherwise g_roundItemChoices gets the round's three items and the result
  * is 0. */
@@ -64,9 +70,7 @@ unsigned char IsItemSelectAllowed(void) {
      * enum-typed local is not propagated"). */
     enum CupId cup;
     enum RoundIndex round;
-    g_roundItemChoices[0] = selected[0];
-    g_roundItemChoices[1] = selected[1];
-    g_roundItemChoices[2] = selected[2];
+    SetRoundItems(selected);
     DebugPrintf("IsItemSelect : %d\n", IsItemSelectRound() == 1 ? 1 : 0);
     DebugPrintf("getCardUse   : %d\n", g_cardUse == 1 ? 1 : 0);
     if (IsItemSelectRound() == 1 && g_cardUse == 1) {
@@ -77,8 +81,6 @@ unsigned char IsItemSelectAllowed(void) {
     selected[0] = SelectRoundItem(g_roundItemTable, cup, round, 0);
     selected[1] = SelectRoundItem(g_roundItemTable, cup, round, 1);
     selected[2] = SelectRoundItem(g_roundItemTable, cup, round, 2);
-    g_roundItemChoices[0] = selected[0];
-    g_roundItemChoices[1] = selected[1];
-    g_roundItemChoices[2] = selected[2];
+    SetRoundItems(selected);
     return 0;
 }
