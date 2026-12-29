@@ -1,5 +1,6 @@
 /* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
  * ITEM_FIRE_BALL_L). */
+#include "game/ItemLaunchInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -228,9 +229,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->HoldOnHandJoint(w->driver, 4.0f, 0.0f, 0.7f);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                self->sprite.SetMatrixSourceEnabled(0);
+                self->LetGo(&w->launch);
                 w->applyTransform = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
                 self->NextStep();
@@ -274,8 +273,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
+            self->RunOn();
             break;
         case FIREBALL_PAUSE:
             if (w->timers[1] == 0) {
@@ -293,8 +291,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, w->driver);
-            self->HitOffKeepTarget(&w->target);
+            self->SayBlockedHitOff(w);
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:

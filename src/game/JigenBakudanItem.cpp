@@ -1,6 +1,7 @@
 /* 0x800E69E8..0x800E8818: the two time bombs and the two viruses (steering
  * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
  * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
+#include "game/ItemLaunchInline.h"
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -292,9 +293,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             else item->sprite.animated = 1;
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
-                item->sprite.animated = 1;
-                context->launch = 0;
-                item->sprite.SetMatrixSourceEnabled(0);
+                item->LetGo(&context->launch);
                 item->sprite.alpha = 1.0f;
                 if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);
@@ -325,8 +324,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             break;
         case ITEM_STEP_RUN: break;
         }
-        item->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&item->position);
+        item->RunOn();
         item->HomingScanAndSteer(&item->rotation.y, 0);
         item->EaseScale(1.0f);
         EaseToKindScale(item);

@@ -210,8 +210,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->AccelForClass(17.0f, 22.0f);
-    RaceVoice_OnItemMove(&self->position);
+    self->RunOn();
     self->HomingScanAndSteer(&self->rotation.y, 0);
     self->EaseScale(2.0f);
     int collision = self->CheckCollision();

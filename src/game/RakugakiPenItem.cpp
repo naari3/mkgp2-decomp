@@ -183,8 +183,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             }
             break;
         case ITEM_CHASE_RUN:
-            item->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&item->position);
+            item->RunOn();
             break;
         }
         JointByName_GetWorldPosition(&joint, &item->sprite, "item_center_joint");
@@ -196,8 +195,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->HitKart(work);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(item, work->driver);
-            item->HitOffKeepTarget(&work->target);
+            item->SayBlockedHitOff(work);
             item->PopUp(0.1f);
             Vec3_Copy(&item->position, &joint);
             item->sprite.SetAnim(PENANIM_HELD);

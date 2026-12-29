@@ -1,5 +1,6 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
+#include "game/ItemLaunchInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -177,9 +178,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                self->sprite.SetMatrixSourceEnabled(0);
+                self->LetGo(&w->launch);
                 Item_FreeAndClear(&w->setEffect);
                 KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
@@ -242,8 +241,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
+        self->RunOn();
         Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
         GreenShell_Spin(self, w);
         int hit = self->CheckCollision();
@@ -251,9 +249,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
+            Item_SayIfBlocked(self, w, hit);
             self->EndHit(&w->target, &w->bounces, hit);
             w->StopRollSE();
             self->React(ITEM_REACT_HIT_KART);

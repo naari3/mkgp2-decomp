@@ -106,6 +106,28 @@ inline void ItemObject::RollOn()
     rotation.y = AngleStepTowards_Shortest(rotation.y, Vec3_ToYaw(&velocity), DEG_TO_RAD(10.0f));
 }
 
+/* One frame of a thrown item that runs along the ground: speeds up, with
+ * its voice line. */
+inline void ItemObject::RunOn()
+{
+    AccelForClass(17.0f, 22.0f);
+    RaceVoice_OnItemMove(&position);
+}
+
+/* One frame of a homing item in the air: falls and turns to its target. */
+inline void ItemObject::FallAndSteer()
+{
+    velocity.y += -0.1f;
+    HomingScanAndSteer(&rotation.y, 1);
+}
+
+/* Locks the item's tracker on its target and puts the item on the track. */
+inline void ItemObject::BeginTracking()
+{
+    ItemTracker_AcquireLock(this);
+    ItemTracker_SetTrackPhase(this, 1);
+}
+
 /* Turns probe by yaw and moves it to stand off origin. */
 static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
     Vec2_RotateY(&probe, &probe, yaw);

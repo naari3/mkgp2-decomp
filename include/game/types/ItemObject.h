@@ -148,6 +148,7 @@ struct ItemObject {
     void TimeOut(unsigned int &timer);
     template <class Work> void HitKart(Work *&work);
     template <class Work> void EndKartHit(Work *&work, int hit);
+    template <class Work> void SayBlockedHitOff(Work *&work);
     template <class Work> void TetherToKart(Work *&work);
     template <class Work> void StopRolling(Work *&work, int reaction);
     void ReactToHit();
@@ -161,6 +162,7 @@ struct ItemObject {
     void MoveWithKart(ItemWorkCommon *work, Vec *root);
     /* game/ItemLaunchInline.h */
     void DetachAndLaunch(float distance, float bend, const Vec *origin);
+    void LetGo(signed char *launch);
     void Throw(signed char *launch, float distance, float bend, const Vec *origin);
     /* game/ItemMotionInline.h */
     void Stop();
@@ -175,6 +177,9 @@ struct ItemObject {
     void KnockUp(float keep);
     void AccelForClass(float cap50, float cap);
     void RollOn();
+    void RunOn();
+    void FallAndSteer();
+    void BeginTracking();
     void FollowGround(float &ground, float &last);
     /* game/ItemPlaceInline.h */
     void Place(float (*work)[4]);
@@ -201,6 +206,7 @@ struct ItemObject {
     /* game/ItemSpriteInline.h */
     void BeginFadeIn();
     void ShowFadingIn();
+    void ShowTransparent();
     void HideInFirstPerson(struct KartDriver *kart);
     void HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale);
     /* game/ItemStateInline.h */

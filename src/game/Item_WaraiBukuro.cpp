@@ -208,8 +208,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
+        self->RunOn();
         self->HomingScanAndSteer(&self->rotation.y, 0);
         self->EaseScale(1.0f);
         switch (self->CheckCollision()) {
@@ -220,8 +219,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, w->driver);
-            self->HitOffKeepTarget(&w->target);
+            self->SayBlockedHitOff(w);
             self->PopUp(0.2f);
             self->React(ITEM_REACT_BLOCKED);
             return;

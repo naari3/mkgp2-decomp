@@ -206,8 +206,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
     case DOSSUN_STOMP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
+            self->BeginTracking();
             w->yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             self->AddHitEntry();

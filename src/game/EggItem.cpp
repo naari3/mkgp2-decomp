@@ -156,9 +156,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_SayHit(self, sub->driver);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            Item_SayIfBlocked(self, sub, collision);
             self->HitOffKeepTarget(&sub->target);
             sub->StopRollSE();
             Item_NoteDirectHit(&sub->directHit, collision);

@@ -178,8 +178,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->HitKart(state);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(item, state->driver);
-            item->HitOffKeepTarget(&state->target);
+            item->SayBlockedHitOff(state);
             item->PopUp(0.1f);
             item->React(ITEM_REACT_BLOCKED);
             return;

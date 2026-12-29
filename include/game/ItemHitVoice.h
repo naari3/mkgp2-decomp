@@ -20,6 +20,14 @@ static inline void Item_SayBlocked(ItemObject *&item, KartDriver *&driver) {
     RaceVoice_OnItemBlocked(driver, ItemTracker_GetTargetKart(item));
 }
 
+/* The same, if that is how the item met the kart (hit: ITEMCOLL_*). */
+template <class Work>
+static inline void Item_SayIfBlocked(ItemObject *&item, Work *&work, int hit) {
+    if (hit == ITEMCOLL_BLOCKED) {
+        Item_SayBlocked(item, work->driver);
+    }
+}
+
 /* It was thrown back. */
 static inline void Item_SayDeflected(ItemObject *&item, KartDriver *&driver) {
     RaceVoice_OnItemDeflected(driver, ItemTracker_GetTargetKart(item));
@@ -53,6 +61,15 @@ inline void ItemObject::EndKartHit(Work *&work, int hit)
     }
     EndHit(&work->target, &work->directHit, hit);
     React(ITEM_REACT_HIT_KART);
+}
+
+/* The shield stopped it: the blocked voice, and the item keeps whom it met. */
+template <class Work>
+inline void ItemObject::SayBlockedHitOff(Work *&work)
+{
+    ItemObject *item = this;
+    Item_SayBlocked(item, work->driver);
+    HitOffKeepTarget(&work->target);
 }
 
 /* A hit on a kart (hit: ITEMCOLL_HIT or _BLOCKED): the blocked voice, or the

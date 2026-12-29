@@ -265,8 +265,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             self->subStep++;
             self->AddHitEntry();
         case ITEM_STEP_RUN:
-            self->velocity.y += -0.1f;
-            self->HomingScanAndSteer(&self->rotation.y, 1);
+            self->FallAndSteer();
             self->EaseScale(4.5f);
             if (WasKicked(self, w->hand)) {
                 HitOffWithHand(self, w);
@@ -296,8 +295,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
     case PAKKUN_PLANTED:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
+            self->BeginTracking();
             if (w->hand != 0) {
                 ItemTracker_AcquireLock(w->hand);
                 ItemTracker_SetTrackPhase(w->hand, 0);

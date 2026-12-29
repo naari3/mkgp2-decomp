@@ -160,8 +160,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.1f;
-        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->FallAndSteer();
         Angle_TurnBy(self->rotation.x, 20.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();

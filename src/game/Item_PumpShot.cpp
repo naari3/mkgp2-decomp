@@ -478,9 +478,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
-        if (collision == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, sub->driver);
-        }
+        Item_SayIfBlocked(self, sub, collision);
         sub->target = ItemTracker_GetTargetKart(self);
         if (collision == ITEMCOLL_HIT) {
             self->DispatchHit(0, 0, 0);

@@ -184,8 +184,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->HitKart(sub);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, sub->driver);
-            self->HitOffKeepTarget(&sub->target);
+            self->SayBlockedHitOff(sub);
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:

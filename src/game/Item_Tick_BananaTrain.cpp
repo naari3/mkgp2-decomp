@@ -215,9 +215,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            Item_SayIfBlocked(self, sub, hit);
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             sub->items[i]->DispatchHit(0, 0, 0);
             for (int j = 0; j < TRIPLE_ITEMS; j++) {

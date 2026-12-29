@@ -1,5 +1,6 @@
 /* 0x80100284..0x80100F64: the mushroom powder item (ITEM_KINOKO_NO_KONA,
  * it_q_03_kinoko_powder.dat). */
+#include "game/ItemLaunchInline.h"
 #include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -115,9 +116,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                self->sprite.SetMatrixSourceEnabled(0);
+                self->LetGo(&sub->launch);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->sprite.SetSpeed(1.0f);
@@ -142,8 +141,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.1f;
-        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->FallAndSteer();
         Angle_TurnBy(self->rotation.x, 5.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();

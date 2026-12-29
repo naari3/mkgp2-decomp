@@ -131,9 +131,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            Item_SayIfBlocked(self, sub, collision);
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);

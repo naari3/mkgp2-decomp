@@ -249,8 +249,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->StartAnimAfter(SEALANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
+            self->RunOn();
             break;
         }
         self->HomingScanAndSteer(&self->rotation.y, 0);
@@ -266,8 +265,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, w->driver);
-            self->HitOffKeepTarget(&w->target);
+            self->SayBlockedHitOff(w);
             self->PopUp(0.2f);
             self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
             self->React(ITEM_REACT_BLOCKED);

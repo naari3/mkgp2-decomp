@@ -34,8 +34,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_mameDrinkModelIndex);
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:

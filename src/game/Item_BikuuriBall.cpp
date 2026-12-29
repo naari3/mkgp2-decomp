@@ -127,17 +127,14 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.1f;
-        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->FallAndSteer();
         self->EaseScale(1.0f);
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            Item_SayIfBlocked(self, sub, collision);
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);

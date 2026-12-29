@@ -156,8 +156,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
+        self->RunOn();
         self->EaseScale(3.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
@@ -167,8 +166,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, sub->driver);
-            self->HitOffKeepTarget(&sub->target);
+            self->SayBlockedHitOff(sub);
             self->PopUp(0.2f);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             self->React(ITEM_REACT_BLOCKED);

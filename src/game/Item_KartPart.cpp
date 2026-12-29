@@ -259,8 +259,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             }
             break;
         case ITEM_CHASE_RUN:
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
+            self->RunOn();
             break;
         }
         self->HomingScanAndSteer(&self->rotation.y, 0);
@@ -270,9 +269,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
+            Item_SayIfBlocked(self, w, hit);
             self->EndHit(&w->target, &w->bounces, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;

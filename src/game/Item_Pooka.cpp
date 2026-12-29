@@ -230,9 +230,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            Item_SayIfBlocked(self, sub, hit);
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);

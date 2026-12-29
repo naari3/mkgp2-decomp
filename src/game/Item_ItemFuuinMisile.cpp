@@ -160,8 +160,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
+        self->RunOn();
         self->EaseScale(0.6f);
         self->HomingScanAndSteer(&self->rotation.y, 0);
         hit = self->CheckCollision();
@@ -169,9 +168,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            Item_SayIfBlocked(self, sub, hit);
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);

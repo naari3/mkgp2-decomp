@@ -192,8 +192,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         item->HomingScanAndSteer(0, 0);
-        item->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&item->position);
+        item->RunOn();
         Angle_TurnBy(item->rotation.y, 20.0f);
         Angle_TurnBy(state->lift, 30.0f);
         item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->lift);

@@ -270,8 +270,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             break;
         }
         self->sprite.Init(g_hammerPoses[self->variant][0].modelIndex);
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         w->grow = 1.0f;
@@ -458,8 +457,7 @@ void Item_Tick_Food(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         switch (self->kind) {
         case ITEM_POWER_ESA:
         case ITEM_STAR_BANANA:
@@ -602,8 +600,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->fade = 0.0f;
         w->phase = 0.0f;
         KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
@@ -801,8 +798,7 @@ void Item_Tick_KartGear(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->spin = 0.0f;
         switch (self->kind) {
         case ITEM_WARIO_CAR:
@@ -1512,8 +1508,7 @@ void Item_Tick_Conga(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_R_05_CONGA);
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->timers[0] = 0;
         w->sePlaying = 0;
         self->SetState(ITEM_STATE_ACTIVE);

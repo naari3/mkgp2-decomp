@@ -272,8 +272,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetAnim(1);
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
+        self->BeginTracking();
         self->sprite.castShadow = 1;
         w->timers[1] = 0;
         w->angle = 0.0f;

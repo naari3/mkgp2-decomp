@@ -32,8 +32,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_U_05_UNI);
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         break;
@@ -67,8 +66,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_U_05_UNI);
         self->sprite.castShadow = 1;
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
+        self->BeginTracking();
         w->t = 0.0f;
         {
             /* The starting yaw of each of the three spiny balls. */

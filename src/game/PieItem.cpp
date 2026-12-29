@@ -1,6 +1,7 @@
 /* 0x800FA3D8..0x800FBBD4: the cream pie (ITEM_PIE, it_b_02_pie.dat).
  * Held until used, thrown it homes in on karts, falls, and on landing
  * flips face down and slides to a stop; a kart it hits gets it in the face. */
+#include "game/ItemLaunchInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
@@ -150,9 +151,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                 item->sprite.animated = 1;
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
-                item->sprite.animated = 1;
-                context->launch = 0;
-                item->sprite.SetMatrixSourceEnabled(0);
+                item->LetGo(&context->launch);
                 context->child->FreeToPool();
                 context->child = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);

@@ -106,8 +106,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->sprite.castShadow = 1;
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
+        self->BeginTracking();
         self->hitPriority = ITEMPRI_FRAGILE;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
@@ -242,8 +241,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->scale = 40.0f;
         w->timers[0] = 10;
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
+        self->BeginTracking();
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
         if (e) {
             Vec3_Copy(&e->pos, &self->position);

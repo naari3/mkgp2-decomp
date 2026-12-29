@@ -169,9 +169,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_SayHit(item, context->driver);
         }
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(item, context->driver);
-            }
+            Item_SayIfBlocked(item, context, collision);
         case ITEMCOLL_DEFLECTED:
             if (collision == ITEMCOLL_DEFLECTED) {
                 Item_SayDeflected(item, context->driver);
