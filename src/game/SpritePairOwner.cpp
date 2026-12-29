@@ -3,6 +3,7 @@
 #include "game/SpritePairOwner.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SpritePairOwner.h"
+#include "game/SafeDelete.h"
 
 /* SpritePairOwner: alpha fade speed per tick. */
 
@@ -39,10 +40,7 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
 
 SpritePairOwner::~SpritePairOwner() {
     for (int i = 0; i < 2; ++i) {
-        if (sprites[i]) {
-            delete sprites[i];
-            sprites[i] = 0;
-        }
+        SAFE_DELETE(sprites[i]);
     }
     for (int i = 0; i < 2; ++i) {
         if (handles[i] >= 0) {

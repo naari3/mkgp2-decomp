@@ -4,6 +4,7 @@
  * Show fades it in, FadeOut fades it out, Hide clears it at once. */
 #include "game/clGame.h"
 #include "game/types/FlashFx.h"
+#include "game/SafeDelete.h"
 
 /*
  * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
@@ -37,10 +38,7 @@ extern "C" FlashFx *FlashFx_GetInstance(void) {
 }
 
 extern "C" void FlashFx_Destroy(void) {
-    if (g_flashFx != 0) {
-        delete g_flashFx;
-        g_flashFx = 0;
-    }
+    SAFE_DELETE(g_flashFx);
 }
 
 /* Starts the ring's loop once its opening has played, moves the alpha by

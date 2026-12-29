@@ -33,6 +33,7 @@
 
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
 #include "game/CupOrder.h"
+#include "game/SafeDelete.h"
 static const int sUnusedZeros16[16] = {0}; /* nothing reads it */
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},
@@ -143,10 +144,7 @@ clCSPartsConquer::~clCSPartsConquer() {
         ReleaseResource(s_cupParam[i][1]);
     }
     for (int j = 0; j < 5; j++) {
-        if (anims[j]) {
-            delete anims[j];
-            anims[j] = 0;
-        }
+        SAFE_DELETE(anims[j]);
     }
 }
 
@@ -230,10 +228,7 @@ void clCSPartsConquer::Update() {
         }
         if (t >= 80.0f) {
             for (int i = 0; i < 5; i++) {
-                if (anims[i]) {
-                    delete anims[i];
-                    anims[i] = 0;
-                }
+                SAFE_DELETE(anims[i]);
             }
             state = STATE_DONE;
         }

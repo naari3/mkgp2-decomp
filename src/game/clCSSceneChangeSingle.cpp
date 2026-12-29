@@ -14,6 +14,7 @@
 #include "game/clGame.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
+#include "game/SafeDelete.h"
 
 struct clCSSceneChangeSingle : clSceneInterface {
     /* state: shows one FlowPanel message, then is done */
@@ -51,10 +52,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
 void clCSSceneChangeSingle::Destroy() { delete this; }
 
 clCSSceneChangeSingle::~clCSSceneChangeSingle() {
-    if (panel) {
-        delete panel;
-        panel = 0;
-    }
+    SAFE_DELETE(panel);
     MenuInput_Disable();
 }
 

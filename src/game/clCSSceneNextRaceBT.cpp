@@ -37,6 +37,7 @@
 #include <dolphin/os/OSTime.h>
 #include "game/clFlow.h"
 #include "game/RankLogInline.h"
+#include "game/SafeDelete.h"
 
 /*
  * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the next versus race scene (vtable
@@ -150,19 +151,10 @@ NetJoinPopup::NetJoinPopup() {
 }
 
 NetJoinPopup::~NetJoinPopup() {
-    if (popup) {
-        delete popup;
-        popup = 0;
-    }
-    if (spr) {
-        delete spr;
-        spr = 0;
-    }
+    SAFE_DELETE(popup);
+    SAFE_DELETE(spr);
     for (int i = 0; i < 3; i++) {
-        if (boxes[i]) {
-            delete boxes[i];
-            boxes[i] = 0;
-        }
+        SAFE_DELETE(boxes[i]);
     }
 }
 
@@ -316,34 +308,13 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
 
 clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    if (popup) {
-        delete popup;
-        popup = 0;
-    }
-    if (prompt) {
-        delete prompt;
-        prompt = 0;
-    }
-    if (text) {
-        delete text;
-        text = 0;
-    }
-    if (panel) {
-        delete panel;
-        panel = 0;
-    }
-    if (box) {
-        delete box;
-        box = 0;
-    }
-    if (waiter) {
-        delete waiter;
-        waiter = 0;
-    }
-    if (list) {
-        delete list;
-        list = 0;
-    }
+    SAFE_DELETE(popup);
+    SAFE_DELETE(prompt);
+    SAFE_DELETE(text);
+    SAFE_DELETE(panel);
+    SAFE_DELETE(box);
+    SAFE_DELETE(waiter);
+    SAFE_DELETE(list);
 }
 
 /* Versus "waiting for the others" screen after a race. Pressing the button
@@ -422,10 +393,7 @@ void clCSSceneNextRaceBT::Update() {
             time = 0.0f;
             state = STATE_WAIT;
             joined = 0;
-            if (popup) {
-                delete popup;
-                popup = 0;
-            }
+            SAFE_DELETE(popup);
             break;
         }
         if (popup->state == NetJoinPopup::STATE_DONE) {
@@ -442,20 +410,14 @@ void clCSSceneNextRaceBT::Update() {
                 time = 0.0f;
                 ButtonLamp_SetMode1(LAMP_ON);
             }
-            if (popup) {
-                delete popup;
-                popup = 0;
-            }
+            SAFE_DELETE(popup);
             break;
         }
         if (t <= 1.5f) {
             time = 0.0f;
             state = STATE_WAIT;
             joined = 0;
-            if (popup) {
-                delete popup;
-                popup = 0;
-            }
+            SAFE_DELETE(popup);
         }
         break;
     case STATE_DECIDED:

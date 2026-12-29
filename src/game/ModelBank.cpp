@@ -13,6 +13,7 @@
 #include "game/BootDispatcher.h"
 #include "game/ItemUnlockGrid.h"
 #include "game/HideJointInline.h"
+#include "game/SafeDelete.h"
 
 static const char *const characterNames[CHARA_COUNT] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
 static const char *const demoModels[CHARA_COUNT] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
@@ -147,18 +148,12 @@ extern "C" ItemModelSet *ItemModelSet_GetInstance() {
 }
 
 extern "C" void ItemModelSet_Destroy(void) {
-    if (g_itemModelSet != 0) {
-        delete g_itemModelSet;
-        g_itemModelSet = 0;
-    }
+    SAFE_DELETE(g_itemModelSet);
 }
 
 inline ModelPair::~ModelPair() {
     for (int i = 0; i < 2; i++) {
-        if (models[i]) {
-            delete models[i];
-            models[i] = 0;
-        }
+        SAFE_DELETE(models[i]);
     }
 }
 
@@ -218,8 +213,5 @@ extern "C" ModelBank *ModelBank_GetInstance() {
 }
 
 extern "C" void ModelBank_Destroy(void) {
-    if (g_modelBank) {
-        delete g_modelBank;
-        g_modelBank = 0;
-    }
+    SAFE_DELETE(g_modelBank);
 }

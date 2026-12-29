@@ -12,6 +12,7 @@
 #include "game/types/clLensFlare.h"
 #include "game/types/clDNLensflare.h"
 #include "game/clGame.h"
+#include "game/SafeDelete.h"
 
 struct KartDriver;
 
@@ -34,10 +35,7 @@ clDNLensflare::clDNLensflare() {
 
 clDNLensflare::~clDNLensflare() {
     for (int i = 0; i < 4; i++) {
-        if (flares[i]) {
-            delete flares[i];
-            flares[i] = 0;
-        }
+        SAFE_DELETE(flares[i]);
     }
 }
 

@@ -11,6 +11,7 @@
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SafeDelete.h"
 
 /*
  * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
@@ -215,10 +216,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
 }
 
 clDNFlash::~clDNFlash() {
-    if (fx) {
-        delete fx;
-        fx = 0;
-    }
+    SAFE_DELETE(fx);
     DebugPrintf(" DeleteMapEffect : clDNFlash\n");
 }
 

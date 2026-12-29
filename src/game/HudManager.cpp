@@ -47,6 +47,7 @@
 #include "game/Sci2CardRW.h"
 #include "game/clItemBoxManager.h"
 #include "libc/string.h"
+#include "game/SafeDelete.h"
 
 /* One bit per part slot, for DrawMasked; the race scenes combine them. */
 extern "C" const unsigned int g_hudPartMask0 = 0x1;
@@ -102,10 +103,7 @@ HudManager::~HudManager() {
         list->KillAll();
     }
     for (int i = 22; i >= 0; i--) {
-        if (parts[i]) {
-            delete parts[i];
-            parts[i] = 0;
-        }
+        SAFE_DELETE(parts[i]);
     }
     SpriteHandle_ResetAll();
 }

@@ -71,6 +71,7 @@
 #include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/SafeDelete.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;
@@ -303,10 +304,7 @@ inline BiribiriObstacles::~BiribiriObstacles() {
 /* Frees all of it again (the car through its virtual destructor) and purges
  * the ROM cache. */
 clCGamePC::~clCGamePC() {
-    if (g_raceSound) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     SetPlayerCarObject(0);

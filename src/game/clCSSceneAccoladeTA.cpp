@@ -44,6 +44,7 @@ struct TextManager;
 #include "game/misc3d/Draw2D.h"
 /* Shared tables nothing here reads. */
 #include "game/popup_tables.h"
+#include "game/SafeDelete.h"
 /* The cup and course title sprites, the values of CSPartsResultStage.cpp's
  * kStageCupSprites and kStageCourseSprites (normal cups, challenge cups). */
 static const int sCupTitleRes[8] = { 0x16EE, 0x16F0, 0x1705, 0x1706, 0x1707, 0x1708, 0x16ED, 0x16EF };
@@ -356,10 +357,7 @@ void clCSSceneAccoladeTA::Update() {
         DrawResult(1.0f);
         if (timer >= 40.0f) {
             timer = 0.0f;
-            if (banner != 0) {
-                delete banner;
-                banner = 0;
-            }
+            SAFE_DELETE(banner);
             if (rank >= 0 && rank < 10) {
                 if (noRecord == 0) {
                     state = STATE_NAME_ENTRY_START;
@@ -632,23 +630,11 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
 }
 clCSSceneAccoladeTA::~clCSSceneAccoladeTA() {
     for (int i = 0; i < 9; i++) {
-        if (digits[i] != 0) {
-            delete digits[i];
-            digits[i] = 0;
-        }
+        SAFE_DELETE(digits[i]);
     }
-    if (credit != 0) {
-        delete credit;
-        credit = 0;
-    }
-    if (record != 0) {
-        delete record;
-        record = 0;
-    }
-    if (banner != 0) {
-        delete banner;
-        banner = 0;
-    }
+    SAFE_DELETE(credit);
+    SAFE_DELETE(record);
+    SAFE_DELETE(banner);
     if (entry) {
         delete entry;
     }

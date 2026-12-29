@@ -125,6 +125,7 @@ Vec g_raceCamInterest;
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/QuantizeInput.h"
+#include "game/SafeDelete.h"
 }
 
 #include "game/HsdRefInline.h"
@@ -355,10 +356,7 @@ clGameSingle::~clGameSingle() {
     VoiceSystem_Shutdown();
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    if (overlay != 0) {
-        delete overlay;
-        overlay = 0;
-    }
+    SAFE_DELETE(overlay);
     ProcessSystemTick("OK Prize free!");
     delete ai;
     delete coll;

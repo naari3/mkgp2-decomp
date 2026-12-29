@@ -33,6 +33,7 @@
 #include "game/types/ResCtrl.h"
 
 #include "game/ItemPoseInline.h"
+#include "game/SafeDelete.h"
 
 extern "C++" {
 #include <memory>
@@ -256,19 +257,10 @@ struct ItemWnd {
     ItemWnd();
     ~ItemWnd() {
         for (int i = 0; i < 3; i++) {
-            if (spr[i] != 0) {
-                delete spr[i];
-                spr[i] = 0;
-            }
+            SAFE_DELETE(spr[i]);
         }
-        if (itemModel) {
-            delete itemModel;
-            itemModel = 0;
-        }
-        if (kartModel) {
-            delete kartModel;
-            kartModel = 0;
-        }
+        SAFE_DELETE(itemModel);
+        SAFE_DELETE(kartModel);
     }
     void LoadItem();
     void LoadKart();
@@ -330,10 +322,7 @@ struct NextWnd {
     NextWnd();
     ~NextWnd() {
         for (int i = 0; i < 2; i++) {
-            if (spr[i] != 0) {
-                delete spr[i];
-                spr[i] = 0;
-            }
+            SAFE_DELETE(spr[i]);
         }
     }
     void SetDigits() {
@@ -868,10 +857,7 @@ void ItemWnd::Open() {
             sub = 0;
             timer = 0;
             state = STATE_SHOW;
-            if (spr[2] != 0) {
-                delete spr[2];
-                spr[2] = 0;
-            }
+            SAFE_DELETE(spr[2]);
             spr[2] = new Sprite(0x14A);
             spr[2]->SetPos(320.0f, 240.0f);
             spr[2]->layer = 5;
@@ -936,10 +922,7 @@ void ItemWnd::ShowItem() {
         short ra = a >= 0 ? a + RES_ITEMINFO_PANEL_RED : -1;
         short rb = b >= 0 ? b + RES_ITEM_OVERLAY_0 : -1;
         ItemClass_GetColor(a);
-        if (spr[1] != 0) {
-            delete spr[1];
-            spr[1] = 0;
-        }
+        SAFE_DELETE(spr[1]);
         spr[1] = new Sprite(0x19F);
         spr[1]->SetPos(386.0f, 256.0f);
         spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
@@ -1028,10 +1011,7 @@ void ItemWnd::ShowItem() {
             sub = 0;
             timer = 0;
             state = STATE_CLOSE;
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
             texts[0].SetTexture("");
             texts[1].SetTexture("");
             texts[2].SetTexture("");
@@ -1050,10 +1030,7 @@ void ItemWnd::ShowTicket() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
-        if (spr[1] != 0) {
-            delete spr[1];
-            spr[1] = 0;
-        }
+        SAFE_DELETE(spr[1]);
         spr[1] = new Sprite(0x1B3);
         spr[1]->SetPos(320.0f, 258.0f);
         spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
@@ -1096,10 +1073,7 @@ void ItemWnd::ShowTicket() {
             state = STATE_CLOSE;
             sub = 0;
             timer = 0;
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
             SetTextAlpha(0xFFFFFF00);
             texts[0].SetTexture("");
             texts[1].SetTexture("");
@@ -1115,10 +1089,7 @@ void ItemWnd::ShowKart() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case KARTSHOW_SETUP: {
-        if (spr[1] != 0) {
-            delete spr[1];
-            spr[1] = 0;
-        }
+        SAFE_DELETE(spr[1]);
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param));
         if (entry->type == MILESTONE_ORIGINAL_KART) {
@@ -1129,10 +1100,7 @@ void ItemWnd::ShowKart() {
             texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1), name);
             texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2));
             label.resId = RES_COIN_PRIZE_TUNE;
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
             spr[1] = new Sprite(0x21);
             spr[1]->SetPos(320.0f, 260.0f);
             spr[1]->layer = 6;
@@ -1209,10 +1177,7 @@ void ItemWnd::ShowKart() {
             texts[0].SetTexture("");
             texts[1].SetTexture("");
             texts[2].SetTexture("");
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
         }
         break;
     }
@@ -1304,10 +1269,7 @@ void ItemWnd::Update() {
         case CLOSE_START:
             sub++;
             timer = 0;
-            if (spr[2] != 0) {
-                delete spr[2];
-                spr[2] = 0;
-            }
+            SAFE_DELETE(spr[2]);
             break;
         case CLOSE_SHRINK: {
             float f = 1.0f - timer / 20.0f;
@@ -1856,10 +1818,7 @@ void clCSSceneCoinMilage::StateSum() {
 /* Loads the item's model and the textures of its name and description. */
 inline void ItemWnd::LoadItem() {
     stCSItemData *pose = Item_GetDisplayXform(itemId);
-    if (itemModel) {
-        delete itemModel;
-        itemModel = 0;
-    }
+    SAFE_DELETE(itemModel);
     Item_ShowModel(itemModel, itemId, pose, 200.0f, 262.0f, 0.02f);
     TextManager tmp;
     tmp.font = 0;
@@ -1875,10 +1834,7 @@ inline void ItemWnd::LoadItem() {
 /* Loads the character's kart in the pose of kKartPoses, invisible. */
 inline void ItemWnd::LoadKart() {
     int k = CoinMilestone_GetChara(entry->param);
-    if (kartModel) {
-        delete kartModel;
-        kartModel = 0;
-    }
+    SAFE_DELETE(kartModel);
     kartModel = new clCSOrgKartModel(k, 2, 0, 1);
     kartModel->SetViewOffset(kKartPoses[k].x, kKartPoses[k].y);
     kartModel->SetRotation(MTXDegToRad(kKartPoses[k].rot[0]), MTXDegToRad(kKartPoses[k].rot[1]), MTXDegToRad(kKartPoses[k].rot[2]));

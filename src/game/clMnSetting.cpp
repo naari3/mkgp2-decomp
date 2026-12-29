@@ -8,6 +8,7 @@
 #include "game/CupRoundTable.h"
 #include "game/types/teSingleton.h"
 #include "libc/wchar.h"
+#include "game/SafeDelete.h"
 typedef unsigned char u8;
 extern "C" { clMnSetting *g_mnSetting; }
 
@@ -135,10 +136,7 @@ extern "C" clMnSetting *clMnSetting_GetInstance(void) {
 }
 
 extern "C" void clMnSetting_Destroy(void) {
-    if (g_mnSetting) {
-        delete g_mnSetting;
-        g_mnSetting = 0;
-    }
+    SAFE_DELETE(g_mnSetting);
 }
 
 void clMnSetting::SetCup(int value) { cup = value; }

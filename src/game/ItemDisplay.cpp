@@ -8,6 +8,7 @@
 #include "game/ItemDisplay.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/operator_new.h"
+#include "game/SafeDelete.h"
 
 /* The roulette animation; its parameter is the item shown. */
 enum { ITEM_DISPLAY_ANIM = 0xC8 };
@@ -28,10 +29,7 @@ extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
 }
 
 extern "C" void ItemDisplay_Destroy(void) {
-    if (g_pItemDisplay) {
-        delete g_pItemDisplay;
-        g_pItemDisplay = 0;
-    }
+    SAFE_DELETE(g_pItemDisplay);
 }
 
 /* Plays the open animation, then shows currentItemId; a new item waiting in

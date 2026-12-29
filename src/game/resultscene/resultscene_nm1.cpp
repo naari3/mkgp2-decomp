@@ -11,6 +11,7 @@ struct TextManager;
 #include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/SpriteAnimHandle.h"
+#include "game/SafeDelete.h"
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[4] = {
     {137, 135, 134, 136, 106, 436, 105},
@@ -173,16 +174,10 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
         delete detail;
     }
     for (i = 0; i < 3; i++) {
-        if (anims[i]) {
-            delete anims[i];
-            anims[i] = 0;
-        }
+        SAFE_DELETE(anims[i]);
     }
     for (i = 0; i < 2; i++) {
-        if (texts[i]) {
-            delete texts[i];
-            texts[i] = 0;
-        }
+        SAFE_DELETE(texts[i]);
     }
     SpriteHandle_Destroy(sprite);
     SetRumbleOutput(0, 0);

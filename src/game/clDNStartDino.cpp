@@ -86,6 +86,7 @@ extern const float lbl_806DB570; /* 0.05f */
 extern const char lbl_806DB574[7]; /* "jobj.h", the file name of jobj.h's asserts */
 extern const char lbl_806DB57C[5]; /* "jobj" */
 #include "sysdolphin/baselib/debug.h"
+#include "game/SafeDelete.h"
 }
 #pragma pop
 
@@ -101,10 +102,7 @@ struct Hinoko {
 
     Hinoko();
     ~Hinoko() {
-        if (model) {
-            delete model;
-            model = 0;
-        }
+        SAFE_DELETE(model);
     }
     void SetPos(const Vec *p) {
         pos[0] = p[0];
@@ -1303,26 +1301,11 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
 
 clDNStartDino::~clDNStartDino() {
     SoundMgr_Stop(SE_FIRE_BREATH);
-    if (anim) {
-        delete anim;
-        anim = 0;
-    }
-    if (gate) {
-        delete gate;
-        gate = 0;
-    }
-    if (unused) {
-        delete unused;
-        unused = 0;
-    }
-    if (fire) {
-        delete fire;
-        fire = 0;
-    }
-    if (hinoko) {
-        delete hinoko;
-        hinoko = 0;
-    }
+    SAFE_DELETE(anim);
+    SAFE_DELETE(gate);
+    SAFE_DELETE(unused);
+    SAFE_DELETE(fire);
+    SAFE_DELETE(hinoko);
     DebugPrintf(" DeleteMapEffect : clDNStartDino\n");
 }
 

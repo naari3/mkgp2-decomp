@@ -29,6 +29,7 @@
 #include "game/CourseTables.h"
 #include "game/InputMgr.h"
 #include "game/Debug.h"
+#include "game/SafeDelete.h"
 
 extern "C" {
 #pragma push
@@ -102,10 +103,7 @@ extern "C" clSceneInterface *clItemViewer_Create(void) { return new clItemViewer
 void clItemViewer::Destroy() { delete this; }
 
 clItemViewer::~clItemViewer() {
-    if (model) {
-        delete model;
-        model = 0;
-    }
+    SAFE_DELETE(model);
 }
 
 /* Edits the selected field with the pedals, 0.1 a frame for the position, 3
@@ -256,10 +254,7 @@ void clItemViewer::Draw() {
  * item table, or one of the two coin models after the items. */
 void clItemViewer::LoadModel() {
     float s;
-    if (model) {
-        delete model;
-        model = 0;
-    }
+    SAFE_DELETE(model);
     if (item < ITEM_NO_EQUIP) {
         stCSItemData *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;

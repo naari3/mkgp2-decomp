@@ -36,6 +36,7 @@
 #include "sysdolphin/baselib/debug.h"
 #include "dolphin/mtx.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/SafeDelete.h"
 #include <dolphin/gx.h>
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
@@ -395,10 +396,7 @@ G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
 TPLHolder::TPLHolder(const char *name) { p = new clTPLLoad(name); }
 
 TPLHolder::~TPLHolder() {
-    if (p != 0) {
-        delete p;
-        p = 0;
-    }
+    SAFE_DELETE(p);
 }
 
 extern "C" {

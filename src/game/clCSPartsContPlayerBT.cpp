@@ -17,6 +17,7 @@
 #include "game/GameIds.h"
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/SpriteHandle.h"
+#include "game/SafeDelete.h"
 
 /* Images of the icon animation, one of each per slot (+ slot 0..3). The
  * animation keys its two parts by slot 0's images. State 0 is a slot that
@@ -59,10 +60,7 @@ struct SlotIcon {
         }
     }
     ~SlotIcon() {
-        if (anim != 0) {
-            delete anim;
-            anim = 0;
-        }
+        SAFE_DELETE(anim);
     }
     void SetState(int t);
 };
@@ -159,10 +157,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
 
 clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
     for (int i = 0; i < 4; i++) {
-        if (icons[i] != 0) {
-            delete icons[i];
-            icons[i] = 0;
-        }
+        SAFE_DELETE(icons[i]);
     }
     ReleaseResource(RES_VS_STATE_OUT);
     ReleaseResource(RES_VS_STATE_READY);

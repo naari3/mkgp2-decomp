@@ -42,6 +42,7 @@
 #include "game/CreditReady.h"
 #include "game/RankLogInline.h"
 #include "game/types/clMenuInput.h"
+#include "game/SafeDelete.h"
 #include <dolphin/os.h>
 typedef clInputInterface InputPlayer;
 
@@ -136,18 +137,9 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
 clRsContinueTaskBT::~clRsContinueTaskBT() {
     ButtonLamp_SetMode(LAMP_ON);
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
-    if (detail) {
-        delete detail;
-        detail = 0;
-    }
-    if (waiter) {
-        delete waiter;
-        waiter = 0;
-    }
-    if (counter) {
-        delete counter;
-        counter = 0;
-    }
+    SAFE_DELETE(detail);
+    SAFE_DELETE(waiter);
+    SAFE_DELETE(counter);
 }
 
 extern "C" clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }

@@ -35,6 +35,7 @@
 #include "game/types/clRubStar.h"
 
 #include "libc/wchar.h"
+#include "game/SafeDelete.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
 extern "C" {
@@ -75,15 +76,9 @@ clRubStar::clRubStar()
 
 clRubStar::~clRubStar() {
     for (int i = 0; i < 2; i++) {
-        if (sprites[i]) {
-            delete sprites[i];
-            sprites[i] = 0;
-        }
+        SAFE_DELETE(sprites[i]);
     }
-    if (text) {
-        delete text;
-        text = 0;
-    }
+    SAFE_DELETE(text);
 }
 
 /* The "super star" alert is put on hold while the player carries a

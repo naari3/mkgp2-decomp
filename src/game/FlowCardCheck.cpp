@@ -13,6 +13,7 @@
 #include "game/speed_curves.h"
 #include "game/SpriteAnimTraversal.h"
 #include "game/MenuInputReset.h"
+#include "game/SafeDelete.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -322,21 +323,12 @@ clFlowCCDate::~clFlowCCDate() {
         }
     }
     for (int i = 0; i < 6; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 12; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
-    if (indicator != 0) {
-        delete indicator;
-        indicator = 0;
-    }
+    SAFE_DELETE(indicator);
     ReleaseResource(RES_CARDINFO_NASHI);
     ReleaseResource(RES_CARDINFO_ARI);
     ReleaseResource(RES_BLANK);
@@ -561,26 +553,17 @@ clFlowCCItem::~clFlowCCItem() {
         }
     }
     for (int i = 0; i < 7; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 8; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
     SpriteHandle_Destroy(handle);
     for (int i = 0; i < 60; i++) {
         SpriteHandle_Destroy(handles[i]);
     }
     ReleaseResource(RES_ITEMSEL_BAR);
-    if (indicator != 0) {
-        delete indicator;
-        indicator = 0;
-    }
+    SAFE_DELETE(indicator);
 }
 
 /* On the first frame the page stops sliding, makes the 60 item icons and the
@@ -841,16 +824,10 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
         ReleaseResource(kCharaFrames[which][i][1]);
     }
     for (int i = 0; i < 11; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 8; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
 }
 
@@ -1118,16 +1095,10 @@ clFlowCCGP::~clFlowCCGP() {
     ReleaseResource(RES_CARDINFO_ROUND_STAR_1);
     ReleaseResource(RES_CARDINFO_CUP_CHALLENGE);
     for (int i = 0; i < 9; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 4; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
 }
 
@@ -1271,16 +1242,10 @@ clFlowCCBattle::~clFlowCCBattle() {
         }
     }
     for (int i = 0; i < 3; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 7; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
     for (int i = 0; i < 10; i++) {
         ReleaseResource(i + RES_CARDINFO_DIGIT_0);
@@ -1411,15 +1376,9 @@ clFlowCardCheck::~clFlowCardCheck() {
         ReleaseResource(pd->CardRes(i));
     }
     for (int i = 0; i < 8; i++) {
-        if (pages[i] != 0) {
-            delete pages[i];
-            pages[i] = 0;
-        }
+        SAFE_DELETE(pages[i]);
     }
-    if (indicator != 0) {
-        delete indicator;
-        indicator = 0;
-    }
+    SAFE_DELETE(indicator);
 }
 
 /* Returns -1 while the screen runs, then FLOW_CLASS. The page button

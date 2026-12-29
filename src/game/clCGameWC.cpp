@@ -68,6 +68,7 @@
 #include "game/ChallengeSetup.h"
 #include "game/ChallengeFrame.h"
 #include "game/RaceSoundInline.h"
+#include "game/SafeDelete.h"
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -352,10 +353,7 @@ void clCGameWC::Draw() {
 
 /* Frees all of it again and purges the ROM cache. */
 clCGameWC::~clCGameWC() {
-    if (g_raceSound) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);

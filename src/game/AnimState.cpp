@@ -8,6 +8,7 @@
 #include "game/AnimState.h"
 #include "game/types/AnimEntry.h"
 #include "game/MathLib.h"
+#include "game/SafeDelete.h"
 
 /* Per-axis counters used while initializing parameter tracks. */
 typedef struct AnimCounter {
@@ -27,10 +28,7 @@ void AnimStatePool_ZeroInit() {
 
 void AnimStatePool_FreeAll() {
     for (int i = 0; i < ANIM_STATE_SLOTS; ++i) {
-        if (g_animStatePool[i] != 0) {
-            delete g_animStatePool[i];
-            g_animStatePool[i] = 0;
-        }
+        SAFE_DELETE(g_animStatePool[i]);
     }
 }
 

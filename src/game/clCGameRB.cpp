@@ -75,6 +75,7 @@
 #include "game/ChallengeFrame.h"
 #include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
+#include "game/SafeDelete.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -743,10 +744,7 @@ inline RIRival::~RIRival() {
 
 /* Frees everything the constructor made and the race managers. */
 clCGameRB::~clCGameRB() {
-    if (g_raceSound) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     g_objCollChecker = 0;
     delete collision;

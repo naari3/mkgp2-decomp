@@ -18,6 +18,7 @@
 #include "game/clDrawManager.h"
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SafeDelete.h"
 
 /* The animation row the slot plays. */
 inline SpriteAnimEntry *SpriteSlot::GetAnim() {
@@ -139,10 +140,7 @@ void SpriteSlot::RegisterDraw() {
 
 /* Destroy a sprite slot's object. */
 void SpriteSlot::Destroy() {
-    if (object != 0) {
-        delete object;
-        object = 0;
-    }
+    SAFE_DELETE(object);
 }
 
 /* ASSUMED: the counterpart of SetRotationQuat; only its inline copies are

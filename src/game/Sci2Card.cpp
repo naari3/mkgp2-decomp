@@ -12,6 +12,7 @@
  */
 
 #include "game/CardTrack.h"
+#include "game/SafeDelete.h"
 
 /* The singleton pointer opens this file's .sdata2, although the two functions
  * below write it: a mutable member of a const object. ASSUMED: the struct
@@ -467,10 +468,7 @@ extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
 
 extern "C" void Sci2Card_Shutdown(void)
 {
-    if (g_sci2CardInstance.p != 0) {
-        delete g_sci2CardInstance.p;
-        g_sci2CardInstance.p = 0;
-    }
+    SAFE_DELETE(g_sci2CardInstance.p);
 }
 
 /*

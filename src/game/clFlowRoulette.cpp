@@ -38,6 +38,7 @@
 #include "game/ItemTables.h"
 #include "game/Rand.h"
 #include "dolphin/os.h"
+#include "game/SafeDelete.h"
 struct WeightedEntry { int id, weight; };
 
 extern "C" {
@@ -257,10 +258,7 @@ clFlowRoulette::~clFlowRoulette() {
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
-            if (textures[i][j]) {
-                delete textures[i][j];
-                textures[i][j] = 0;
-            }
+            SAFE_DELETE(textures[i][j]);
         }
     }
     MenuInput_Disable();
@@ -268,19 +266,13 @@ clFlowRoulette::~clFlowRoulette() {
         g_roundItemChoices[k] = selected[k];
     }
     for (int i = 0; i < 5; ++i) {
-        if (groups[i]) {
-            delete groups[i];
-            groups[i] = 0;
-        }
+        SAFE_DELETE(groups[i]);
     }
     for (int i = 0; i < SPRITE_COUNT; ++i) {
         SpriteHandle_Destroy(sprite[i]);
     }
     for (int i = 0; i < 3; ++i) {
-        if (random[i]) {
-            delete random[i];
-            random[i] = 0;
-        }
+        SAFE_DELETE(random[i]);
     }
     SpriteHandle_ResetAll();
 }

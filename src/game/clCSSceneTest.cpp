@@ -47,6 +47,7 @@
 #include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
 #include "game/ItemPoseInline.h"
+#include "game/SafeDelete.h"
 extern "C" {
 class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
@@ -174,10 +175,7 @@ public:
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {
-            if (preview) {
-                delete preview;
-                preview = 0;
-            }
+            SAFE_DELETE(preview);
         }
         if (!preview) {
             g_playerData.lastCharacter = character;
@@ -256,7 +254,7 @@ public:
         if (next != item) {
             GXDrawDone();
             PreviewModel_ClearLists();
-            if (model) { delete model; model = 0; }
+            SAFE_DELETE(model);
             if (next >= ITEM_COUNT) item = 1;
             else if (next <= 0) item = ITEM_COUNT - 1;
             else item = next;

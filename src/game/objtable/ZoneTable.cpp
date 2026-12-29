@@ -8,6 +8,7 @@
 #include "game/objtable/ZoneTable.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
+#include "game/SafeDelete.h"
 
 ZoneTable *g_zoneTable;
 
@@ -96,10 +97,7 @@ static const ZoneSrc sRBZones2[1] = {
 inline ZoneTable::~ZoneTable() {
     if (count > 0) {
         for (int i = 0; i < count; i++) {
-            if (items[i] != 0) {
-                delete items[i];
-                items[i] = 0;
-            }
+            SAFE_DELETE(items[i]);
         }
         delete[] items;
     }
@@ -114,10 +112,7 @@ extern "C" void ZoneTable_Create(void) {
 }
 
 extern "C" void ZoneTable_Destroy(void) {
-    if (g_zoneTable != 0) {
-        delete g_zoneTable;
-        g_zoneTable = 0;
-    }
+    SAFE_DELETE(g_zoneTable);
 }
 
 extern "C" ZoneTable *ZoneTable_Get(void) {

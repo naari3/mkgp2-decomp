@@ -44,6 +44,7 @@
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
 #include "game/unused_zero.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SafeDelete.h"
 static const int kCpuNameRes[30] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
@@ -395,18 +396,9 @@ clFaceEffect::~clFaceEffect() {
     ReleaseResource(RES_CP_SWIRL);
     ReleaseResource(RES_CP_SPLASH);
     ReleaseResource(RES_CP_DROP);
-    if (model) {
-        delete model;
-        model = 0;
-    }
-    if (sprL) {
-        delete sprL;
-        sprL = 0;
-    }
-    if (sprR) {
-        delete sprR;
-        sprR = 0;
-    }
+    SAFE_DELETE(model);
+    SAFE_DELETE(sprL);
+    SAFE_DELETE(sprR);
 }
 
 /* The mark of an item effect on another kart's face (scribble, nose, beard,

@@ -13,6 +13,7 @@
 #include "game/clMnPopup.h"
 #include "game/clMnYesNoWindow.h"
 #include "game/Debug.h"
+#include "game/SafeDelete.h"
 /* clMnCdAllow's start position, and the x / y offsets of the two button
  * sprites (RES_SEL3_SHADOW, then RES_SEL3_WINDOW): named objects, the head of the .sdata2 pool
  * (0x806DAAF8..0x806DAB10). */
@@ -180,10 +181,7 @@ void clMnYesNoManager_Load(int layer) {
 }
 
 void clMnYesNoManager_Free(void) {
-    if (g_yesNoTasks) {
-        delete g_yesNoTasks;
-        g_yesNoTasks = 0;
-    }
+    SAFE_DELETE(g_yesNoTasks);
     g_yesNoLayer = 0;
     ReleaseResource(RES_SEL3_WINDOW);
     ReleaseResource(RES_SEL_HAVE_IT);

@@ -18,6 +18,7 @@
 #include "game/InputMgr.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/clInputInterface.h"
+#include "game/SafeDelete.h"
 
 /* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
 /* One course of the viewer: its model and scale, and the course map sprite
@@ -92,14 +93,8 @@ void clCSSceneCourceAdj::Destroy() {
  * degrees, and its field of view saved. */
 extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
     GXDrawDone();
-    if (g_adjViewerScene) {
-        delete g_adjViewerScene;
-        g_adjViewerScene = 0;
-    }
-    if (g_adjViewerModel) {
-        delete g_adjViewerModel;
-        g_adjViewerModel = 0;
-    }
+    SAFE_DELETE(g_adjViewerScene);
+    SAFE_DELETE(g_adjViewerModel);
     if (resId) {
         g_adjViewerScene = new clCamera(resId);
         g_adjViewerModel = new clNormal3D(resId, 0);
@@ -128,14 +123,8 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
 
 clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     GXDrawDone();
-    if (g_adjViewerScene) {
-        delete g_adjViewerScene;
-        g_adjViewerScene = 0;
-    }
-    if (g_adjViewerModel) {
-        delete g_adjViewerModel;
-        g_adjViewerModel = 0;
-    }
+    SAFE_DELETE(g_adjViewerScene);
+    SAFE_DELETE(g_adjViewerModel);
     SpriteHandle_ResetAll();
 }
 

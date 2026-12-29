@@ -29,6 +29,7 @@
 #include "game/types/Vec3c.h"
 #include "game/clNormal3D.h"
 #include "game/car.h"
+#include "game/SafeDelete.h"
 class clEnemyThinkBoxInterface {
 public:
     clEnemyThinkBoxInterface();
@@ -226,10 +227,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
 AISystem::~AISystem()
 {
     for (int i = 7; i >= 0; i--) {
-        if (g_enemyThinks[i] != 0) {
-            delete g_enemyThinks[i];
-            g_enemyThinks[i] = 0;
-        }
+        SAFE_DELETE(g_enemyThinks[i]);
     }
     ResetPairRecords();
     EnemyParam_ReleaseAux();

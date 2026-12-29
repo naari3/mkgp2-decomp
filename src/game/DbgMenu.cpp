@@ -63,6 +63,7 @@
 #include "game/DrawManagerFrame.h"
 #include "game/ItemPoseInline.h"
 #include "game/AngleTurnInline.h"
+#include "game/SafeDelete.h"
 #include <dolphin/gx/GXEnum.h>
 typedef clInputInterface InputPlayer;
 
@@ -1586,10 +1587,7 @@ void clHidaka_test13::Draw() {
 }
 
 clHidaka_test13::~clHidaka_test13() {
-    if (obj != 0) {
-        delete obj;
-        obj = 0;
-    }
+    SAFE_DELETE(obj);
 }
 
 unsigned char clHidaka_test99::Update() {

@@ -11,6 +11,7 @@
 #include "game/types/operator_new.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/clTimerDisp.h"
+#include "game/SafeDelete.h"
 
 /* The digit images (n is TIMER_DIGIT_0 + n); the digit animations name their
  * digit parameters after the image they start with. From 5 seconds down
@@ -57,16 +58,10 @@ clTimerDisp::clTimerDisp() {
 clTimerDisp::~clTimerDisp() {
     int i;
     for (i = 0; i < 4; i++) {
-        if (rings[i]) {
-            delete rings[i];
-            rings[i] = 0;
-        }
+        SAFE_DELETE(rings[i]);
     }
     for (i = 0; i < 3; i++) {
-        if (digitSpr[i]) {
-            delete digitSpr[i];
-            digitSpr[i] = 0;
-        }
+        SAFE_DELETE(digitSpr[i]);
     }
 }
 

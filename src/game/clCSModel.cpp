@@ -31,6 +31,7 @@
 #include "game/JObjInline.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/str_fns.h"
+#include "game/SafeDelete.h"
 
 typedef std::list<clCSModelInterface *> PreviewList;
 
@@ -87,10 +88,7 @@ int PreviewModel_InitLists() {
 }
 
 extern "C" void PreviewModel_FreeLists() {
-    if (g_previewLists) {
-        delete g_previewLists;
-        g_previewLists = 0;
-    }
+    SAFE_DELETE(g_previewLists);
 }
 
 extern "C" void PreviewModel_ClearLists() {

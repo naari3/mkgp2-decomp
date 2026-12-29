@@ -17,6 +17,7 @@
 #include "game/SpriteHandle.h"
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
+#include "game/SafeDelete.h"
 #include <list>
 
 extern "C" {
@@ -136,10 +137,7 @@ extern "C" void clMnPopupManager_Load(int layer) {
 extern "C" void clMnPopupManager_Free(void) {
     g_popupState.cur = -1;
     g_popupState.pending = -1;
-    if (g_popupTasks) {
-        delete g_popupTasks;
-        g_popupTasks = 0;
-    }
+    SAFE_DELETE(g_popupTasks);
     g_popupLayer = 0;
     ReleaseResource(RES_SEL3_SHADOW);
     ReleaseResource(RES_SEL3_WINDOW_WIDE);

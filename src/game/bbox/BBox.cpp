@@ -8,6 +8,7 @@
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
+#include "game/SafeDelete.h"
 
 extern "C" {
 /* The eight corner directions of a box (.data). */
@@ -101,14 +102,8 @@ void BBox::SetBounds(Vec *min, Vec *max) {
 /* Deletes the box's children and the boxes after it, frees its shadow entries
  * and zeroes its bounds. */
 void BBox::Clear() {
-    if (next) {
-        delete next;
-        next = 0;
-    }
-    if (child) {
-        delete child;
-        child = 0;
-    }
+    SAFE_DELETE(next);
+    SAFE_DELETE(child);
     FreeEntries();
     min.x = 0.0f;
     min.y = 0.0f;

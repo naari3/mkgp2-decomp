@@ -22,6 +22,7 @@
 #include "game/KartItem.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/SafeDelete.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -327,10 +328,7 @@ EffectHandle::EffectHandle() {
 }
 
 EffectHandle::~EffectHandle() {
-    if (reticle) {
-        delete reticle;
-        reticle = 0;
-    }
+    SAFE_DELETE(reticle);
 }
 
 /* Shows the reticle (from its appear phase) unless it is already up, fully

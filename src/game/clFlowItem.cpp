@@ -45,6 +45,7 @@
 #include "game/types/teSingleton.h"
 #include "game/singleton/TimerDisp.h"
 #include "game/MenuInputReset.h"
+#include "game/SafeDelete.h"
 
 struct ItemGridState {
     SpriteAnimHandle *groups[7];
@@ -134,17 +135,11 @@ inline ItemGridState::~ItemGridState() {
     int i;
     for (j = 0; j < 3; j++) {
         for (i = 0; i < 4; i++) {
-            if (texts[j][i]) {
-                delete texts[j][i];
-                texts[j][i] = 0;
-            }
+            SAFE_DELETE(texts[j][i]);
         }
     }
     for (i = 0; i < 7; i++) {
-        if (groups[i]) {
-            delete groups[i];
-            groups[i] = 0;
-        }
+        SAFE_DELETE(groups[i]);
     }
     SpriteHandle_Destroy(handle);
     ReleaseResource(RES_PLATE_GREEN);
@@ -829,10 +824,7 @@ void ItemSelectState::Update() {
             }
         }
         if (phaseFrames >= 15) {
-            if (groups[0]) {
-                delete groups[0];
-                groups[0] = 0;
-            }
+            SAFE_DELETE(groups[0]);
             SpriteHandle_SetActiveFlag(sprites[0], 1);
         }
         if (phaseFrames >= 25) {
@@ -1043,19 +1035,10 @@ clFlowItem::~clFlowItem() {
     TimerDisp_Destroy();
     ItemDisplay_Destroy();
     for (int i = 0; i < 2; i++) {
-        if (bgSpr[i]) {
-            delete bgSpr[i];
-            bgSpr[i] = 0;
-        }
+        SAFE_DELETE(bgSpr[i]);
     }
-    if (itemSelection) {
-        delete itemSelection;
-        itemSelection = 0;
-    }
-    if (itemGrid) {
-        delete itemGrid;
-        itemGrid = 0;
-    }
+    SAFE_DELETE(itemSelection);
+    SAFE_DELETE(itemGrid);
     for (int i = 0; i < 4; i++) {
         SpriteHandle_Destroy(hudSpr[i]);
     }
@@ -1138,10 +1121,7 @@ int clFlowItem::Update() {
                     itemSelection->slots[j].item = itemGrid->itemIndices[j];
                 }
             }
-            if (itemGrid) {
-                delete itemGrid;
-                itemGrid = 0;
-            }
+            SAFE_DELETE(itemGrid);
         }
         break;
     case ITEMFLOW_SELECT:

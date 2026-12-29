@@ -30,6 +30,7 @@
 
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
 #include "sysdolphin/baselib/dobj.h"
+#include "game/SafeDelete.h"
 
 #include <dolphin/mtx.h>
 extern "C" {
@@ -134,10 +135,7 @@ void clLensFlare::SetScreenSize() {
 }
 
 clLensFlare::~clLensFlare() {
-    if (model) {
-        delete model;
-        model = 0;
-    }
+    SAFE_DELETE(model);
     DebugPrintf(" DeleteMapEffect : clLensFlare\n");
 }
 

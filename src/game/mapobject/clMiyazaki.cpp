@@ -56,6 +56,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clInputInterface.h"
 #include "game/InputMgr.h"
+#include "game/SafeDelete.h"
 
 /* Virtual input view: axis slots 0x10/0x14 return floats here. */
 
@@ -835,10 +836,7 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
 }
 
 static void DeleteViewerModel(void) {
-    if (g_miyazakiViewerModel != 0) {
-        delete g_miyazakiViewerModel;
-        g_miyazakiViewerModel = 0;
-    }
+    SAFE_DELETE(g_miyazakiViewerModel);
     if (g_miyazakiViewerDrawId >= 0) {
         SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
         g_miyazakiViewerDrawId = -1;
@@ -853,10 +851,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     while (g_miyazakiPathCurrent != 0) {
         MapDebugRemoveNode(g_miyazakiPathCurrent);
     }
-    if (g_miyazakiViewerCamera != 0) {
-        delete g_miyazakiViewerCamera;
-        g_miyazakiViewerCamera = 0;
-    }
+    SAFE_DELETE(g_miyazakiViewerCamera);
     SetCourseScene3D(0);
     DeleteViewerModel();
     if (name == 0) {
@@ -1256,10 +1251,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
         while (g_miyazakiPathCurrent) MapDebugRemoveNode(g_miyazakiPathCurrent);
         DeleteViewerModel();
         SceneLights_Reset();
-        if (g_miyazakiViewerCamera) {
-            delete g_miyazakiViewerCamera;
-            g_miyazakiViewerCamera = 0;
-        }
+        SAFE_DELETE(g_miyazakiViewerCamera);
         SetCourseScene3D(0);
         if (g_miyazakiViewerMenuShown == 0) {
             if (g_dbgMenuActive != 1) g_dbgMenuActive = 1;
@@ -1271,10 +1263,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
 }
 
 static inline void ClearScene() {
-    if (g_miyazakiScene) {
-        delete g_miyazakiScene;
-        g_miyazakiScene = 0;
-    }
+    SAFE_DELETE(g_miyazakiScene);
     if (g_dbgMenuActive != 1) g_dbgMenuActive = 1;
 }
 inline void clSceneInterface::SetScene() {

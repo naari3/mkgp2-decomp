@@ -20,6 +20,7 @@
 #include "game/mapobject/mapobject.h"
 #include "game/types/MapEffectFA.h"
 #include "game/types/MapEffectDef.h"
+#include "game/SafeDelete.h"
 
 /* MapEffectFA.cpp's data (the Kamek model shared by all of them, the spell
  * models and their files) and what the unit includes. */
@@ -141,15 +142,9 @@ MapEffectFA::MapEffectFA() {
 
 /* Frees the shared model and the three effect models. */
 static void Release(void) {
-    if (g_mapEffectFASharedModel != 0) {
-        delete g_mapEffectFASharedModel;
-        g_mapEffectFASharedModel = 0;
-    }
+    SAFE_DELETE(g_mapEffectFASharedModel);
     for (int i = 0; i < 3; i++) {
-        if (g_mapEffectFAModels[i] != 0) {
-            delete g_mapEffectFAModels[i];
-            g_mapEffectFAModels[i] = 0;
-        }
+        SAFE_DELETE(g_mapEffectFAModels[i]);
     }
 }
 

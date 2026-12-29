@@ -29,6 +29,7 @@
 #include "game/types/clCSPartsChallenge.h"
 #include "game/BootDispatcher.h"
 #include "game/InputButtons.h"
+#include "game/SafeDelete.h"
 extern "C" {
 /* This unit's .rodata, 0x80360498..0x803604F8. */
 extern const int g_resultCupModelRes[8][2] = {
@@ -110,10 +111,7 @@ clCSPartsChallenge::~clCSPartsChallenge() {
         pedal->Finish();
     }
     for (int i = 0; i < 3; i++) {
-        if (anims[i]) {
-            delete anims[i];
-            anims[i] = 0;
-        }
+        SAFE_DELETE(anims[i]);
     }
     SpriteHandle_Destroy(sprite);
     int idx = cup - 1;

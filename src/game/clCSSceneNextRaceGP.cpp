@@ -21,6 +21,7 @@
 #include "game/types/clRankLog.h"
 #include "game/RoundResult.h"
 #include "game/PlayStats.h"
+#include "game/SafeDelete.h"
 
 class clRankLog;
 
@@ -67,10 +68,7 @@ extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) { return new clCSS
 void clCSSceneNextRaceGP::Destroy() { delete this; }
 
 clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
-    if (panel) {
-        delete panel;
-        panel = 0;
-    }
+    SAFE_DELETE(panel);
 }
 
 /* Waits 30 frames, shows the next-race message (picture 0x18D1) until it is

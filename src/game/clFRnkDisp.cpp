@@ -12,6 +12,7 @@
 #include "game/types/clFaceRank.h"
 #include "game/CounterPop.h"
 #include "game/SpriteShowInline.h"
+#include "game/SafeDelete.h"
 
 extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
@@ -141,14 +142,8 @@ clFRnkDisp::clFRnkDisp(int layer_)
 }
 
 clFRnkDisp::~clFRnkDisp() {
-    if (faceEffect) {
-        delete faceEffect;
-        faceEffect = 0;
-    }
-    if (faceRank) {
-        delete faceRank;
-        faceRank = 0;
-    }
+    SAFE_DELETE(faceEffect);
+    SAFE_DELETE(faceRank);
 }
 
 extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(layer); }

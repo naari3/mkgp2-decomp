@@ -40,6 +40,7 @@
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
+#include "game/SafeDelete.h"
 
 /* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
 static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -877,20 +878,14 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
 
 clEFacePoly::~clEFacePoly() {
     for (int i = 0; i < 2; i++) {
-        if (models[i]) {
-            delete models[i];
-            models[i] = 0;
-        }
+        SAFE_DELETE(models[i]);
     }
     /* Bug: releases sFaceSprites[12] (an empty entry) 12 times, where
      * sFaceSprites[i] was surely meant, so the face sprites stay loaded. */
     for (int i = 0; i < 12; i++) {
         ReleaseResource(sFaceSprites[12]);
     }
-    if (effect) {
-        delete effect;
-        effect = 0;
-    }
+    SAFE_DELETE(effect);
     if (hasPal) {
         int idx = palIdx;
         if (idx >= 0 && idx < 10) {

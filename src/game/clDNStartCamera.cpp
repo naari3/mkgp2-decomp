@@ -33,6 +33,7 @@ struct KartDriver;
 #include "game/types/Rect.h"
 #include "game/ModelJointInline.h"
 #include "game/DnStartGateArea.h"
+#include "game/SafeDelete.h"
 
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
@@ -67,14 +68,8 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
 }
 
 clDNStartCamera::~clDNStartCamera() {
-    if (cam) {
-        delete cam;
-        cam = 0;
-    }
-    if (flash) {
-        delete flash;
-        flash = 0;
-    }
+    SAFE_DELETE(cam);
+    SAFE_DELETE(flash);
 }
 
 /* One camera flash: fires at its joint after a random wait (under 60

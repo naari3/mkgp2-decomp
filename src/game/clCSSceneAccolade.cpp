@@ -51,6 +51,7 @@ extern "C" {
 struct InputManager;
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 #include "sysdolphin/baselib/state.h"
+#include "game/SafeDelete.h"
 extern const char *g_accoladeWinnerText[4];
 
 
@@ -587,10 +588,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
 }
 clCSSceneAccolade::~clCSSceneAccolade() {
         PreviewModel_FreeLists();
-        if (itemFader != 0) {
-            delete itemFader;
-            itemFader = 0;
-        }
+        SAFE_DELETE(itemFader);
         delete platform;
         delete resultStage;
         delete windowArrow;

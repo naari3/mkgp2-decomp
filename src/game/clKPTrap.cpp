@@ -19,6 +19,7 @@
 #include "game/JObjInline.h"
 #include "libc/stdio.h"
 #include "game/KartPosition.h"
+#include "game/SafeDelete.h"
 
 extern "C" {
 /* a sysdolphin helper no header in include/ declares */
@@ -152,14 +153,8 @@ clKPTrap::~clKPTrap() {
                 entries[i].faces = 0;
                 entries[i].faceCount = 0;
             }
-            if (entries[i].trigger) {
-                delete entries[i].trigger;
-                entries[i].trigger = 0;
-            }
-            if (entries[i].sub) {
-                delete entries[i].sub;
-                entries[i].sub = 0;
-            }
+            SAFE_DELETE(entries[i].trigger);
+            SAFE_DELETE(entries[i].sub);
         }
         delete[] entries;
     }

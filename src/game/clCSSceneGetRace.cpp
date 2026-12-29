@@ -19,6 +19,7 @@
 #include "game/types/ResCtrl.h"
 extern "C++" {
 #include "game/types/operator_new.h"
+#include "game/SafeDelete.h"
 }
 
 #include "game/types/clMenuInput.h"
@@ -38,10 +39,7 @@ void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabl
 }
 
 static inline void DeleteSprite(Sprite *&s) {
-    if (s) {
-        delete s;
-        s = 0;
-    }
+    SAFE_DELETE(s);
 }
 
 #include "game/types/clSceneInterface.h"
@@ -113,10 +111,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
 clCSSceneGetRace::~clCSSceneGetRace() {
     DestroyRumbleController();
     SpriteHandle_Destroy(fade);
-    if (obj) {
-        delete obj;
-        obj = 0;
-    }
+    SAFE_DELETE(obj);
     for (int i = 0; i < 1; i++) {
         DeleteSprite(spr[i]);
     }

@@ -11,6 +11,7 @@
 #include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/SafeDelete.h"
 extern "C" const unsigned int kMnLabelResIds[22] = {
     0x8A9, 0x8A9, 0x8AA, 0x8AB, 0x8AC, 0x8AD, 0x8AE, 0x8AF, 0x8B0, 0x8B1, 0x8B2,
     0x8B3, 0x8B4, 0x8B5, 0x8B6, 0x8B7, 0x8B8, 0x8B9, 0x8BA, 0x8BB, 0x8BC, 0x1ADB
@@ -53,10 +54,7 @@ extern "C" void clMnLabelManager_Load(int layer) {
 }
 
 extern "C" void clMnLabelManager_Free(void) {
-    if (g_labelTasks) {
-        delete g_labelTasks;
-        g_labelTasks = 0;
-    }
+    SAFE_DELETE(g_labelTasks);
     g_labelLayer = 0;
     ReleaseResource(RES_SEL_MARIO_KART_GLOW);
     ReleaseResource(RES_SEL_SPARKLE);

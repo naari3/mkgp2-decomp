@@ -27,6 +27,7 @@
 #include "game/FlowScene.h"
 #include "game/types/mem_fns.h"
 #include "game/types/FlowPanelOffset.h"
+#include "game/SafeDelete.h"
 
 struct TextManager;
 static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPanelOffset &b) {
@@ -94,25 +95,13 @@ FlowPanel::FlowPanel() {
 FlowPanel::~FlowPanel() {
     int i;
 
-    if (busyIcon != 0) {
-        delete busyIcon;
-        busyIcon = 0;
-    }
-    if (frame != 0) {
-        delete frame;
-        frame = 0;
+    SAFE_DELETE(busyIcon);
+    SAFE_DELETE(frame);
+    for (i = 0; i < 3; i++) {
+        SAFE_DELETE(icons[i]);
     }
     for (i = 0; i < 3; i++) {
-        if (icons[i] != 0) {
-            delete icons[i];
-            icons[i] = 0;
-        }
-    }
-    for (i = 0; i < 3; i++) {
-        if (texts[i] != 0) {
-            delete texts[i];
-            texts[i] = 0;
-        }
+        SAFE_DELETE(texts[i]);
     }
 }
 

@@ -24,6 +24,7 @@
 #include "game/KartItem.h"
 
 #include "game/ResourceTable.h"
+#include "game/SafeDelete.h"
 extern "C" {
 extern const float g_itemPanelFacePartOffsets[12];
 }
@@ -380,22 +381,10 @@ extern "C" const float g_itemPanelFacePartOffsets[12] = {
 clMrrCaution::~clMrrCaution() {}
 
 clMrrFace::~clMrrFace() {
-    if (item) {
-        delete item;
-        item = 0;
-    }
-    if (mark) {
-        delete mark;
-        mark = 0;
-    }
-    if (unusedObject) {
-        delete unusedObject;
-        unusedObject = 0;
-    }
-    if (caution) {
-        delete caution;
-        caution = 0;
-    }
+    SAFE_DELETE(item);
+    SAFE_DELETE(mark);
+    SAFE_DELETE(unusedObject);
+    SAFE_DELETE(caution);
 }
 
 /* Shows the caution mark while the face is at full size (scale 0.95..1). */
@@ -406,10 +395,7 @@ void clMrrFace::DrawCaution(float x, float y, float scale) {
             caution = new clMrrCaution((int)render, layer);
         }
     } else {
-        if (caution) {
-            delete caution;
-            caution = 0;
-        }
+        SAFE_DELETE(caution);
     }
     if (caution) {
         caution->SetPosition(x, y);
@@ -495,10 +481,7 @@ void clMrrFace::DrawItemPanel() {
 
 clMrrDisp2::~clMrrDisp2() {
     for (int i = 7; i >= 0; --i) {
-        if (markers[i]) {
-            delete markers[i];
-            markers[i] = 0;
-        }
+        SAFE_DELETE(markers[i]);
         karts[i] = 0;
     }
 }

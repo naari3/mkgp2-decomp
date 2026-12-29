@@ -75,6 +75,7 @@
 #include "game/PathCursor.h"
 #include "game/types/operator_new.h"
 #include "game/RaceShadow.h"
+#include "game/SafeDelete.h"
 
 extern "C" {
 class clScreenEffect;
@@ -413,15 +414,9 @@ clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
     g_battleLoadDone = 0;
     if (g_currentSceneState != SYNC_RACE_ENTER) {
-        if (g_raceSound) {
-            delete g_raceSound;
-            g_raceSound = 0;
-        }
+        SAFE_DELETE(g_raceSound);
         Frame_SetHook(0, 0);
-        if (finalObject) {
-            delete finalObject;
-            finalObject = 0;
-        }
+        SAFE_DELETE(finalObject);
         ProcessSystemTick("OK Prize free!");
         delete ai;
         delete collision;

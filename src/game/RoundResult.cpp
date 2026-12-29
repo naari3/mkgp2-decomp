@@ -15,6 +15,7 @@
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
 #include "game/PlayerData_IsUraUnlocked.h"
+#include "game/SafeDelete.h"
 extern "C" {
 unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
 }
@@ -38,10 +39,7 @@ extern "C" RoundResult *RoundResult_GetInstance(void) {
 }
 
 extern "C" void RoundResult_Destroy(void) {
-    if (g_roundResult) {
-        delete g_roundResult;
-        g_roundResult = 0;
-    }
+    SAFE_DELETE(g_roundResult);
 }
 
 /* Whether the round result screen follows: in GP after winning one of the

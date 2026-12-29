@@ -8,6 +8,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/InputButtons.h"
 #include "game/InputMgr.h"
+#include "game/SafeDelete.h"
 
 struct TextBuffer { char text[256]; void Clear() { text[0]=0; } };
 
@@ -42,10 +43,7 @@ extern "C" Menu *DbgMenu_Push(const char *name) {
 /* Closes the popup and the top menu, going back to its parent; at the
  * root it frees the whole menu. */
 extern "C" void DbgMenu_Pop(void) {
-    if (g_dbgMenuPopup != 0) {
-        delete g_dbgMenuPopup;
-        g_dbgMenuPopup = 0;
-    }
+    SAFE_DELETE(g_dbgMenuPopup);
     if (g_dbgMenuTop != g_dbgMenuRoot) {
         g_dbgMenuTop = g_dbgMenuTop->parent;
         delete g_dbgMenuTop->child;
@@ -60,10 +58,7 @@ extern "C" void DbgMenu_Pop(void) {
 
 /* Closes the popup and frees every open menu. */
 extern "C" void DbgMenu_CloseAll(void) {
-    if (g_dbgMenuPopup != 0) {
-        delete g_dbgMenuPopup;
-        g_dbgMenuPopup = 0;
-    }
+    SAFE_DELETE(g_dbgMenuPopup);
     if (g_dbgMenuRoot != 0) {
         g_dbgMenuRoot->DeleteChildren();
         delete g_dbgMenuRoot;
@@ -337,10 +332,7 @@ extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
     if (g_dbgMenuRoot == 0) {
         return 0;
     }
-    if (g_dbgMenuPopup != 0) {
-        delete g_dbgMenuPopup;
-        g_dbgMenuPopup = 0;
-    }
+    SAFE_DELETE(g_dbgMenuPopup);
     g_dbgMenuPopup = new Menu(name);
     g_dbgMenuPopupAtCursor = atCursor;
     return g_dbgMenuPopup;
