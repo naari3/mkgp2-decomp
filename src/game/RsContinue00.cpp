@@ -194,7 +194,10 @@ void clRsContinueTask::Select() {
  * inline member called there, put it in the middle of the function; a done
  * flag, or the choice in an inline bool member with the block behind its
  * call, keeps the flag in a register. `do { ... break; } while (0)` gives the
- * same code as the goto. */
+ * same code as the goto. Lane 1, later 12-29: the block in place with a
+ * return gives the same instruction list in which four branches have other
+ * targets, and main.dol differs; the decide branch as
+ * `cursor != 0 / !ready / TryConfirmPlay` with the block last is 10 off. */
 confirmed:
     detail->Close();
     g_continueChosen = 1;
