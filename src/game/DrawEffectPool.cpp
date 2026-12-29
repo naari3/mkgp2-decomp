@@ -36,10 +36,10 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
 };
 }
 
-/* Pool shutdown: release every slot, then the model manager. */
+/* The model manager the slots take their models from. */
 extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
 
-/* The effect camera and the per-frame slot update. */
+/* The pool. */
 extern "C" {
 DrawEffect g_drawEffectSlots[0x200];
 }
@@ -53,6 +53,7 @@ extern "C" void VfxSlotMgr_Init() {
     TireSprite_Load();
 }
 
+/* The effect camera: at `origin`, looking at `target`. */
 static void BuildCamera(Vec origin, const Vec &target) {
     Vec rotation;
     Vec direction;
@@ -85,6 +86,7 @@ static void UpdateSlots(DrawEffect *slot) {
     } while (i < 512);
 }
 
+/* The effect camera and the per-frame slot update. */
 extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
     ScopedTimer timer(METRIC_EFFECT_EXEC);
     Vec eye = position;
@@ -93,6 +95,7 @@ extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
     UpdateSlots(g_drawEffectSlots);
 }
 
+/* Pool shutdown: release every slot, then the model manager. */
 extern "C" void VfxSlotMgr_Shutdown() {
     for (int i = 0; i < 512; ++i) {
         DrawEffect *slot = &g_drawEffectSlots[i];
