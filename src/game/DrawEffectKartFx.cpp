@@ -4369,7 +4369,7 @@ void Effect_Refresh_Update(DrawEffect *self)
     if (self->variant == 0) {
         self->slot.SetScaleUniform(self->scale);
     } else {
-        self->slot.SetScaleVec3(self->scale * (1.0f - 0.5f * self->work.ramp.t), self->scale * (1.5999999f * self->work.ramp.t + 0.2f), self->scale);
+        self->slot.SetScaleVec3(self->scale * (1.0f - 0.5f * self->work.ramp.t), self->scale * ((1.8f - 0.2f) * self->work.ramp.t + 0.2f), self->scale);
     }
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
     {

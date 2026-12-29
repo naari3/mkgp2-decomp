@@ -523,7 +523,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 }
             }
         }
-        scaleC = 0.39999998f * (x / 30.0f) + 1.0f;
+        scaleC = (1.4f - 1.0f) * (x / 30.0f) + 1.0f;
     } else {
         scaleB.x = curveB.x[4];
         scaleB.y = curveB.y[4];

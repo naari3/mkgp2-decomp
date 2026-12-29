@@ -1342,7 +1342,7 @@ float clEnemyRunType1::CalcSteering(float scale) {
         steering = 0.0f;
     }
     steering *= 0.01f;
-    float result = 0.59999996f * steering + 0.1f;
+    float result = (0.7f - 0.1f) * steering + 0.1f;
     result *= scale;
     if (avoiding) {
         result *= 0.15f;

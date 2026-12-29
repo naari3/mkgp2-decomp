@@ -211,7 +211,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         float ratio = Math_FAbs(Angle_Wrap(self->rotation.x)) / DEG_TO_RAD(1.0f);
-        if (self->AdvanceFallingDrop((ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
+        if (self->AdvanceFallingDrop((ratio < 90.0f) ? 3.0f : (3.2f - 3.0f) * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {

@@ -1594,7 +1594,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
                 self->scale = 1.0f;
             }
         } else {
-            self->scale += 0.20000005f / (float)(celebDuration[self->variant] - 5);
+            self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
             self->slot.alpha -= 1.0f / (float)(celebDuration[self->variant] - 5);
             if (self->slot.alpha < 0.0f) {
                 self->slot.alpha = 0.0f;
