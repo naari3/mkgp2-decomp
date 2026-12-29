@@ -290,6 +290,11 @@ void Effect_HeartChild_Update(DrawEffect *self) {
     }
 }
 
+/* The heart item's six small hearts, two trails of three (each smaller and
+ * further behind than the last) on either side, 4 x scale out from the
+ * effect at the source matrix's position. Mode 0 turns them round it 5
+ * degrees a frame; mode 1 holds them at the sides. Each bobs by 10 degrees
+ * as it goes and remembers where it was. */
 void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
     Vec childPos;
