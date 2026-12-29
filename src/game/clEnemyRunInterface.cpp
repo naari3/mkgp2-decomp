@@ -94,8 +94,8 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     collision.Set(0.0f,0.0f,0.0f);
     push.Set(0.0f,0.0f,0.0f);
     vector12C.Set(0.0f,0.0f,0.0f);
-    vectorA8.Set(0.0f,0.0f,0.0f);
-    vectorB4.Set(0.0f,0.0f,0.0f);
+    spinLift.Set(0.0f,0.0f,0.0f);
+    spinFall.Set(0.0f,0.0f,0.0f);
     if (character < 0 || character >= 10)
         characterId = 0;
     else
@@ -860,8 +860,8 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
     unsigned char wasAirborne = spinning;
     float airborneHeight = position->y;
     if (wasAirborne) {
-        vectorB4.y -= 24.5f / 60.0f;
-        airborneHeight += vectorA8.y + vectorB4.y;
+        spinFall.y -= 24.5f / 60.0f;
+        airborneHeight += spinLift.y + spinFall.y;
     }
     if (collisionTimer > 0) --collisionTimer;
     else collisionTimer = 0;
@@ -910,7 +910,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
     if (wasAirborne) {
         if (airborneHeight <= groundHeight) {
             spinning = 0;
-            vectorA8.x = 0.0f; vectorA8.y = 0.0f; vectorA8.z = 0.0f; vectorB4.x = 0.0f; vectorB4.y = 0.0f; vectorB4.z = 0.0f;
+            spinLift.x = 0.0f; spinLift.y = 0.0f; spinLift.z = 0.0f; spinFall.x = 0.0f; spinFall.y = 0.0f; spinFall.z = 0.0f;
             collisionTimer = 20;
             position->y = groundHeight;
         } else {
@@ -1124,8 +1124,8 @@ void clEnemyRunInterface::StartSpin() {
         if (!busy) {
             spinning = 1;
             owner->SetAnimJump();
-            vectorA8.y = 2.5f;
-            vectorB4.Set(0.0f, 0.0f, 0.0f);
+            spinLift.y = 2.5f;
+            spinFall.Set(0.0f, 0.0f, 0.0f);
         }
     }
 }

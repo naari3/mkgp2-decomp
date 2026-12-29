@@ -145,19 +145,19 @@ struct clMnYesNoInterface : clMnTaskInterface {
 struct clMnSelYes : clMnYesNoInterface {
     unsigned char promptActive;
     unsigned char showText;
-    std::auto_ptr<clIntCounter> fader70;
-    std::auto_ptr<clFloatCounter> fader74;
-    std::auto_ptr<clFloatCounter> fader78;
+    std::auto_ptr<clIntCounter> glowAlpha;
+    std::auto_ptr<clFloatCounter> glowScaleX;
+    std::auto_ptr<clFloatCounter> glowScaleY;
     TextManager *texts;
     bool creditReady; /* no more coins needed: the button shows its own text */
     void FadePrompt(unsigned char on);
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
-        fader70(new clIntCounter), fader74(new clFloatCounter), fader78(new clFloatCounter) {
+        glowAlpha(new clIntCounter), glowScaleX(new clFloatCounter), glowScaleY(new clFloatCounter) {
         PreloadResource(RES_SEL3_YES);
         PreloadResource(RES_SEL3_GLOW);
-        fader70->Set(0, 0, 1);
-        fader74->Set(0.5f, 0.5f, 1);
-        fader78->Set(0.5f, 0.5f, 1);
+        glowAlpha->Set(0, 0, 1);
+        glowScaleX->Set(0.5f, 0.5f, 1);
+        glowScaleY->Set(0.5f, 0.5f, 1);
         texts = new TextManager[2];
         texts[0].font = 1;
         texts[0].SetTexture(text0);

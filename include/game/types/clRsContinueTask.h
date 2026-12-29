@@ -79,7 +79,6 @@ struct clRsContinueTask : clMnCardT0Interface {
     int coins;
     unsigned char creditReady;
     unsigned char started;
-    unsigned char align32[2];
     CoinCounter *counter;
     ChoicePanel *detail;
     std::auto_ptr<SpritePairOwner> prompt;

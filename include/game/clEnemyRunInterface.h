@@ -32,17 +32,13 @@ public:
     Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
     unsigned char active;
-    char reserved65[3];
     float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
     unsigned char enabled;
-    char reserved89[3];
     float angularVelocity,yawBias,turnStep,slipStrength;
     unsigned char avoidanceEnabled,avoiding;
-    char reserved9E[2];
     int cooldown;
     unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
-    char reservedA6[2];
-    Vec3c vectorA8,vectorB4;
+    Vec3c spinLift,spinFall; /* StartSpin hop: upward speed, and the fall that gravity adds each frame */
     int collisionTimer;
     int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
     int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
@@ -52,7 +48,6 @@ public:
     KartDriver *collidedKart;    /* 0x128: driver of the kart hit this frame */
     Vec3c vector12C;
     unsigned char wallHit;       /* 0x138 */
-    char reserved139[3];
     float scale,lateralPosition,lateralWander;
     int wanderTimer,avoidanceMode,avoidanceTimer;
     float startDashSpeed;
@@ -61,10 +56,8 @@ public:
     int selectedPath,previousSelectedPath;
     float fallingVelocity;
     unsigned char airborne;
-    char reserved16D[3];
     Vec targetPosition,velocity;
     unsigned char warped;
-    char reserved189[3];
     int currentPath,previousPath;
     float pathBlend;
 

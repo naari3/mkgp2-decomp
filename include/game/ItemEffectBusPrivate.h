@@ -9,13 +9,11 @@ enum PunctureSide { PUNCTURE_BOTH, PUNCTURE_LEFT, PUNCTURE_RIGHT };
 struct ItemEffectBus {
     struct KartDriver *driver;
     unsigned char bonkPending;
-    unsigned char pad05[3];
     struct KartDriver *nextTarget; /* 0x08: the kart a held item (2E..31) moves on to; clEnemyThink::Collide stores the kart that pushed it */
     unsigned int pad0C;
     ItemEffectMask mask;
     ItemEffectMask snapshot;
     unsigned char positionPending;
-    unsigned char pad21[3];
     float timer24;
     float slipYawRate;     /* yaw turned per frame by a slip or spin (horn, attract demo, hit posture, traps); above 4 degrees the skid effect shows */
     int actionMode;        /* PunctureSide; the other items pass one too, nothing reads it */

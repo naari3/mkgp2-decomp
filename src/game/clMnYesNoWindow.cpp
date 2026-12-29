@@ -453,9 +453,9 @@ void clMnSelYes::DrawLabel() {
     if (promptActive && state <= YESNO_OPEN) {
         c.Clear();
         c.resId = RES_SEL3_GLOW;
-        c.SetColor((col & ~0xFF) | fader70->Value());
-        float sy = scaleY * fader78->Value();
-        float sx = scaleX * fader74->Value();
+        c.SetColor((col & ~0xFF) | glowAlpha->Value());
+        float sy = scaleY * glowScaleY->Value();
+        float sx = scaleX * glowScaleX->Value();
         c.SetScaleXY(sx, sy);
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
@@ -579,36 +579,36 @@ void clMnSelYes::run() {
     }
     Animate();
     if (promptActive) {
-        fader70->Step();
-        fader74->Step();
-        fader78->Step();
-        if (fader74->Done()) {
-            float v = fader74->Value();
+        glowAlpha->Step();
+        glowScaleX->Step();
+        glowScaleY->Step();
+        if (glowScaleX->Done()) {
+            float v = glowScaleX->Value();
             if (v == 2.65f) {
-                fader74->Set(2.65f, 2.6f, 5);
-                fader78->Set(2.6f, 2.65f, 5);
+                glowScaleX->Set(2.65f, 2.6f, 5);
+                glowScaleY->Set(2.6f, 2.65f, 5);
                 return;
             }
             if (v == 2.6f) {
-                fader74->Set(2.6f, 2.4f, 0xF);
-                fader78->Set(2.65f, 2.35f, 0xF);
+                glowScaleX->Set(2.6f, 2.4f, 0xF);
+                glowScaleY->Set(2.65f, 2.35f, 0xF);
                 return;
             }
             if (v == 2.4f) {
-                fader70->Set(0xFF, 0, 0xF);
-                fader74->Set(2.4f, 2.35f, 5);
-                fader78->Set(2.35f, 2.4f, 5);
+                glowAlpha->Set(0xFF, 0, 0xF);
+                glowScaleX->Set(2.4f, 2.35f, 5);
+                glowScaleY->Set(2.35f, 2.4f, 5);
                 return;
             }
             if (v == 2.35f) {
-                fader70->Set(0xFF, 0, 0xF);
-                fader74->Set(2.35f, 2.47f, 0xA);
-                fader78->Set(2.4f, 2.47f, 0xA);
+                glowAlpha->Set(0xFF, 0, 0xF);
+                glowScaleX->Set(2.35f, 2.47f, 0xA);
+                glowScaleY->Set(2.4f, 2.47f, 0xA);
                 return;
             }
-            fader70->Set(0, 0xFF, 0x14);
-            fader74->Set(2.5f, 2.65f, 0xF);
-            fader78->Set(2.5f, 2.6f, 0xF);
+            glowAlpha->Set(0, 0xFF, 0x14);
+            glowScaleX->Set(2.5f, 2.65f, 0xF);
+            glowScaleY->Set(2.5f, 2.6f, 0xF);
         }
     }
 }
@@ -786,13 +786,13 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
  * dropped at link. */
 void clMnSelYes::FadePrompt(unsigned char on) {
     if (on) {
-        fader70->Set(0, 0xFF, 0x14);
-        fader74->Set(2.5f, 2.65f, 0xF);
-        fader78->Set(2.5f, 2.6f, 0xF);
+        glowAlpha->Set(0, 0xFF, 0x14);
+        glowScaleX->Set(2.5f, 2.65f, 0xF);
+        glowScaleY->Set(2.5f, 2.6f, 0xF);
     } else {
-        fader70->Set(0, 0, 1);
-        fader74->Set(0.5f, 0.5f, 1);
-        fader78->Set(0.5f, 0.5f, 1);
+        glowAlpha->Set(0, 0, 1);
+        glowScaleX->Set(0.5f, 0.5f, 1);
+        glowScaleY->Set(0.5f, 0.5f, 1);
     }
 }
 

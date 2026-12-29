@@ -337,7 +337,6 @@ struct clRsContinue00 : clSceneInterface {
     std::auto_ptr<clMnTaskManager> list;
     int result;
     unsigned char missing;
-    unsigned char align11[3];
     clRsContinue00();
 };
 
