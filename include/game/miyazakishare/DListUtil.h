@@ -102,6 +102,18 @@ extern float g_randTable48[];
 extern float g_randTable64[64];
 }
 
+/* To the next place in one of the two tables, back to the start at the end. */
+inline void StepRand64(int &index) {
+    if (++index >= 64) {
+        index = 0;
+    }
+}
+inline void StepRand48(int &index) {
+    if (++index >= 48) {
+        index = 0;
+    }
+}
+
 /* The next value (0 to 1) of one of the two tables of random numbers;
  * index is the reader's own place in it and goes round and round. */
 inline float NextRand64(int &index) {

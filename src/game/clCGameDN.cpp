@@ -462,9 +462,7 @@ void LandingGrid::Update() {
                                 10.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkle]) + cells[i].x;
                             cells[i].slots[j].y =
                                 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkle]) + cells[i].y;
-                            if (++sparkle >= 64) {
-                                sparkle = 0;
-                            }
+                            StepRand64(sparkle);
                             break;
                         }
                     }

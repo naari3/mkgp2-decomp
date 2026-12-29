@@ -367,12 +367,8 @@ void CoinSystem_UpdateAll() {
                         c->sparks[i].offset.y = 10.0f * g_randTable48[g_coinSparkYIdx];
                         c->sparks[i].offset.z =
                             5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
-                        if (++g_coinSparkAngleIdx >= 64) {
-                            g_coinSparkAngleIdx = 0;
-                        }
-                        if (++g_coinSparkYIdx >= 48) {
-                            g_coinSparkYIdx = 0;
-                        }
+                        StepRand64(g_coinSparkAngleIdx);
+                        StepRand48(g_coinSparkYIdx);
                         break;
                     }
                 }
@@ -416,9 +412,7 @@ void CoinSystem_UpdateAll() {
                 c->rot = DEG_TO_RAD(90.0f) * g_randTable48[g_coinSparkYIdx] - DEG_TO_RAD(45.0f);
                 c->scale = 0.0f;
                 c->state = (c->state == COIN_DROP_WAIT_2) ? COIN_DROP_2 : COIN_DROP;
-                if (++g_coinSparkYIdx >= 48) {
-                    g_coinSparkYIdx = 0;
-                }
+                StepRand48(g_coinSparkYIdx);
             }
             break;
         case COIN_DROP:

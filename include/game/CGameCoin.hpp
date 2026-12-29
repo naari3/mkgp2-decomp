@@ -308,12 +308,8 @@ struct clCGameKPCoin : clCGameCoinBase {
                             break;
                         }
                     }
-                    if (++xC >= 64) {
-                        xC = 0;
-                    }
-                    if (++x10 >= 48) {
-                        x10 = 0;
-                    }
+                    StepRand64(xC);
+                    StepRand48(x10);
                 }
                 if (++shots[i].timer >= 100) {
                     shots[i].active = 0;

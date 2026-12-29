@@ -102,9 +102,7 @@ int CastleDebris::CountActive() {
 }
 
 float CastleDebris::Rand() {
-    if (++randIdx >= 64) {
-        randIdx = 0;
-    }
+    StepRand64(randIdx);
     return g_randTable64[randIdx];
 }
 

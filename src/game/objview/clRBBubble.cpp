@@ -210,14 +210,10 @@ void clRBBubble::Update() {
         if (!p) {
             continue;
         }
-        if (++rand64 >= 64) {
-            rand64 = 0;
-        }
+        StepRand64(rand64);
         float r = 0.2f * g_randTable64[rand64] - 0.1f;
         p->pos = pos;
-        if (++rand48 >= 48) {
-            rand48 = 0;
-        }
+        StepRand48(rand48);
         p->type = (int)(3.0f * g_randTable48[rand48]);
         p->age = 0.0f;
         p->scale = r * scale[p->type] + scale[p->type];

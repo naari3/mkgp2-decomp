@@ -168,21 +168,13 @@ void clKPBubble::Update() {
                 Float_StepDown(&it->drops[i].scale, 0.1f, 0.0f);
             } else if (it->delay == 0 && spawned < 1 && it->cooldown == 0) {
                 it->drops[i].scale = 0.5f * g_randTable48[it->randIdx] + 1.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 it->drops[i].pos.x = 20.0f * g_randTable48[it->randIdx] + it->pos.x - 10.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 it->drops[i].pos.y = 20.0f * g_randTable48[it->randIdx] + it->pos.y - 10.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 it->drops[i].pos.z = 20.0f * g_randTable48[it->randIdx] + it->pos.z - 10.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 spawned++;
                 it->cooldown = 3;
             }
