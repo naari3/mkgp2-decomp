@@ -22,6 +22,13 @@
 #include "game/CreditHud.h"
 #include "game/CourseUiTables.h"
 #include "game/clGame.h"
+#include "game/PCBCheck.h"
+#include "game/Debug.h"
+#include "game/SpriteHandle.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
+#include "game/types/clInputInterface.h"
 
 /* One course row of the course select: the course's thumbnail, map and
  * name resources, which stand in for Mario Highway's (RES_COURSE_THUMB_,
@@ -80,10 +87,12 @@ short g_cupMapIds[8][2] = {
 };
 }
 
-/* clFlowCourse::Update, 801CF360..801D0C30 (6352 bytes). */
-
-struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
-#include "game/types/clInputInterface.h"
+/* Where the previous-course arrow (x, y, angle) and the next-course one
+ * (x2, y2, angle2) stand beside a course. */
+struct ArrowLayout {
+    float x, y, angle;
+    float x2, y2, angle2;
+};
 /* .rodata 8039B990..8039BF3C: the shared curves, then the tables below. */
 #include "game/speed_curves.h"
 static const Vec2 iconOffsets[4] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
@@ -184,21 +193,6 @@ inline void clFlowCourse::SetupExitSprites() {
         cupName->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 1, 0);
         cupName->SetAnimParam(RES_ROUND_BANNER_MR, animIds[selection / 2]);
     }
-}
-
-/* 801D0C30..801D1800 share an exception table in reverse function order. */
-
-extern "C" {
-extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
-#include "game/PCBCheck.h"
-#include "game/Debug.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-#include "game/CourseUiTables.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/MenuInputReset.h"
-#include "game/types/clMenuInput.h"
 }
 
 inline CoursePulse::CoursePulse() {
