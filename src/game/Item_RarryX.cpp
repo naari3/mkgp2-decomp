@@ -199,11 +199,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-            } else {
-                Item_React(self, ITEM_REACT_PUSHED);
-            }
+            Item_ReactToHit(self);
         } else if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);

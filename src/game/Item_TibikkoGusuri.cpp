@@ -186,12 +186,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_Stop(self);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
-            return;
-        }
-        Item_React(self, ITEM_REACT_PUSHED);
+        Item_ReactToHitStopping(self);
         return;
     }
     if (self->CheckWallCollision(&wallResult, 0) != 0) {

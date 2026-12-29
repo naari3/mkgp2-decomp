@@ -221,11 +221,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
-        if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_React(self, ITEM_REACT_ITEM_HIT);
-            return;
-        }
-        Item_React(self, ITEM_REACT_PUSHED);
+        Item_ReactToHit(self);
         return;
     }
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {

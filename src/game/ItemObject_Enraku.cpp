@@ -194,11 +194,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         Item_BackOnTrackAfter(self, w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
+            Item_ReactToHit(self);
             return;
         }
         if (self->CheckWallCollision(0, 0)) {

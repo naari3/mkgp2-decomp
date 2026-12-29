@@ -347,12 +347,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         Item_BackOnTrackAfter(item, context->timers[2]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(item);
-                Recover(item, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Recover(item, ITEM_REACT_PUSHED);
+            Item_ReactToHitStopping(item);
             return;
         }
         if (item->CheckWallCollision(0, 0)) {
