@@ -39,6 +39,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub);
@@ -270,7 +271,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    sub->u14.angle = Angle_Wrap(DEG_TO_RAD(5.0f) + sub->u14.angle);
+    Angle_TurnBy(sub->u14.angle, 5.0f);
     v.x = 10.0f * cosf(sub->u14.angle);
     float t = sinf(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;

@@ -41,6 +41,7 @@
 #include "game/FloatStep.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
@@ -262,7 +263,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 10.0f);
         break;
     }
     self->EaseScale(3.0f);

@@ -37,6 +37,7 @@
 #include "game/ItemChaseInline.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
  * Held in the hand until used, then thrown (speed 10) and flying for 300
@@ -279,7 +280,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     case USAMIMI_DROP_SPIN:
-        self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
+        Angle_TurnBy(self->rotation.y, 20.0f);
         if (sub->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {

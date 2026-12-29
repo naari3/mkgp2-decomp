@@ -35,6 +35,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Scale curves of the two child parts (.data). */
 HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
@@ -82,7 +83,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 3.0f);
         break;
     }
 }
@@ -483,7 +484,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         w->u34.vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 3.0f);
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);

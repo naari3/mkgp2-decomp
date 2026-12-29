@@ -40,6 +40,7 @@
 #include "game/ItemSmokeInline.h"
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -227,7 +228,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_Finish(self);
         return;
     }
-    sub->u18.angle = Angle_Wrap(DEG_TO_RAD(15.0f) + sub->u18.angle);
+    Angle_TurnBy(sub->u18.angle, 15.0f);
     self->position.y += 1.5f * sinf(sub->u18.angle);
     if (sub->timers[0] != 0) {
         return;

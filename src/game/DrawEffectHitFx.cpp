@@ -13,6 +13,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/VfxSlot.h"
 #include "game/FloatStep.h"
+#include "game/AngleTurnInline.h"
 
 struct StarJoints { const char *joints[3]; };
 
@@ -274,7 +275,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         ++self->state;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
-        self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
+        Angle_TurnBy(self->rot.z, 2.0f);
         self->scale =
             self->work.pulse.size *
             (1.0f - Math_FAbs(sinf(DEG_TO_RAD(180.0f * self->work.pulse.t + 90.0f))));
@@ -315,7 +316,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
         self->work.twinkle.yOffset -= 0.1f;
-        self->work.twinkle.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + self->work.twinkle.phase);
+        Angle_TurnBy(self->work.twinkle.phase, 30.0f);
         {
             float oscillation = sinf(self->work.twinkle.phase);
             self->scale = self->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
@@ -353,7 +354,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN: {
         self->work.offset.y -= 0.1f;
-        self->work.twinkle.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + self->work.twinkle.phase);
+        Angle_TurnBy(self->work.twinkle.phase, 30.0f);
         float wave = sinf(self->work.twinkle.phase);
         float pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
         self->scale = self->work.twinkle.size * pulse;

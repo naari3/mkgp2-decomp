@@ -53,6 +53,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
+#include "game/AngleTurnInline.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -1508,7 +1509,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
         if (0.0f < yawDifference) {
             yawDifference = Angle_Wrap(yawDifference - DEG_TO_RAD(60.0f));
         } else {
-            yawDifference = Angle_Wrap(DEG_TO_RAD(60.0f) + yawDifference);
+            Angle_TurnBy(yawDifference, 60.0f);
         }
         Vec2_RotateY(&item->velocity, &item->velocity, -yawDifference);
     }

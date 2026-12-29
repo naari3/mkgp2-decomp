@@ -63,6 +63,7 @@
 #include "game/types/HSD_JObj.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ItemPoseInline.h"
+#include "game/AngleTurnInline.h"
 #include <dolphin/gx/GXEnum.h>
 typedef clInputInterface InputPlayer;
 
@@ -617,12 +618,12 @@ inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
     if (0.1f < yawP || 0.1f < yawN) {
-        yaw = Angle_Wrap(DEG_TO_RAD(yawP) + yaw);
+        Angle_TurnBy(yaw, yawP);
         yaw = Angle_Wrap(yaw - DEG_TO_RAD(yawN));
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
-        pitch = Angle_Wrap(DEG_TO_RAD(pitchP) + pitch);
+        Angle_TurnBy(pitch, pitchP);
         pitch = Angle_Wrap(pitch - DEG_TO_RAD(pitchN));
         changed = 1;
     }

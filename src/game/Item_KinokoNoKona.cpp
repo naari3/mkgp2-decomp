@@ -21,6 +21,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
  * mushroom powder. Held over the kart's item-set effect, then tossed
@@ -144,7 +145,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->velocity.y += -0.1f;
         self->HomingScanAndSteer(&self->rotation.y, 1);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 5.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -210,7 +211,7 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+    Angle_TurnBy(self->rotation.x, 5.0f);
     self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);

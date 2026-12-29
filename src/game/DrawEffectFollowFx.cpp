@@ -23,6 +23,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectFollowFx.h"
 #include "game/FloatStep.h"
+#include "game/AngleTurnInline.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
  * first four at random (.sdata 0x806CF310..0x806CF320). */
@@ -435,7 +436,7 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
         this->scale = 0.5f * scale;
         slot.alpha = alpha;
         slot.visible = 1;
-        work.turn.yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + work.turn.yaw);
+        Angle_TurnBy(work.turn.yaw, 6.0f);
         float yaw = Angle_Wrap(DEG_TO_RAD(-30.0f) + Vec3_HorizontalYawTo(&pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(this->scale, matrix, matrix);
@@ -773,7 +774,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     self->vel.x *= 0.99f;
     self->rot.z = atan2f(self->vel.x, self->vel.y);
     if (self->work.flags[0]) {
-        self->rot.z = Angle_Wrap(DEG_TO_RAD(90.0f) + self->rot.z);
+        Angle_TurnBy(self->rot.z, 90.0f);
     } else {
         self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(90.0f));
     }

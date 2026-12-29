@@ -27,6 +27,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
@@ -162,7 +163,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         }
         self->velocity.y += -0.1f;
         self->HomingScanAndSteer(&self->rotation.y, 1);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 20.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -229,7 +230,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+    Angle_TurnBy(self->rotation.x, 20.0f);
     self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);

@@ -32,6 +32,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
@@ -139,7 +140,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        self->rotation.y = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.y);
+        Angle_TurnBy(self->rotation.y, 15.0f);
         self->EaseScale(8.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -241,7 +242,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     self->velocity.y += -0.2f;
     self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.y = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.y);
+    Angle_TurnBy(self->rotation.y, 15.0f);
     self->EaseScale(8.0f);
     if (self->CheckWallCollision(&n)) {
         Item_BounceOffWall(0.5f, 0.0f, self, n, 0, HITFX_NONE);

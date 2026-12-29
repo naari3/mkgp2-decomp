@@ -37,6 +37,7 @@
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
@@ -151,7 +152,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.2f;
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 15.0f);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
         self->EaseScale(3.0f);
@@ -271,7 +272,7 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->velocity.y += -0.2f;
     Item_AccelForClass(self, 12.0f, 17.0f);
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+    Angle_TurnBy(self->rotation.x, 15.0f);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(3.0f);
     if (self->CheckWallCollision(&wallResult) != 0) {
@@ -315,7 +316,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
         self->EaseScale(3.0f);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 15.0f);
     }
 }
 

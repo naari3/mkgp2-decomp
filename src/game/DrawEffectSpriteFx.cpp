@@ -62,6 +62,7 @@
 #include "game/types/operator_new.h"
 #include "game/FloatStep.h"
 #include "game/SpriteShowInline.h"
+#include "game/AngleTurnInline.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -930,7 +931,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
                 } else {
                     c->pos[i].y = 520.0f;
                 }
-                c->yaw[i] = Angle_Wrap(DEG_TO_RAD(90.0f) + c->yaw[i]);
+                Angle_TurnBy(c->yaw[i], 90.0f);
                 c->yaw[i] *= -1.0f;
                 c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(90.0f));
                 hit = 1;

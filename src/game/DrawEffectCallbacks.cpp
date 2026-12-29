@@ -15,6 +15,7 @@
 #include "game/Item.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCallbacks.h"
+#include "game/AngleTurnInline.h"
 
 /* The dust colours of road, sand and mud ground (TerrainType 1..3); they
  * share the TU's data-section base register. */
@@ -142,13 +143,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case HITFX_SMALL:
-                yaw = Angle_Wrap(DEG_TO_RAD(180.0f) + yaw);
+                Angle_TurnBy(yaw, 180.0f);
                 break;
             case HITFX_MEDIUM:
-                yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw);
+                Angle_TurnBy(yaw, 90.0f);
                 break;
             case HITFX_LARGE:
-                yaw = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw);
+                Angle_TurnBy(yaw, 45.0f);
                 break;
             }
         }
@@ -183,13 +184,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case HITFX_SMALL:
-                yaw2 = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw2);
+                Angle_TurnBy(yaw2, 90.0f);
                 break;
             case HITFX_MEDIUM:
-                yaw2 = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw2);
+                Angle_TurnBy(yaw2, 45.0f);
                 break;
             case HITFX_LARGE:
-                yaw2 = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw2);
+                Angle_TurnBy(yaw2, 45.0f);
                 break;
             }
         }

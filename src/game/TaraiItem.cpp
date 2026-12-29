@@ -30,6 +30,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/AngleTurnInline.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
@@ -81,7 +82,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
             state->u14.groundY = height;
         }
     }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);
+    if (item->mode != ITEM_REACT_TIMEOUT) Angle_TurnBy(item->rotation.x, 3.0f);
     item->EaseScale(3.0f);
 }
 
@@ -197,8 +198,8 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->position);
-        item->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + item->rotation.y);
-        state->u18.lift = Angle_Wrap(DEG_TO_RAD(30.0f) + state->u18.lift);
+        Angle_TurnBy(item->rotation.y, 20.0f);
+        Angle_TurnBy(state->u18.lift, 30.0f);
         item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->u18.lift);
         item->EaseScale(3.0f);
         state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
@@ -224,7 +225,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         if (item->CheckWallCollision(&wall)) {
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
-            item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
+            Angle_TurnBy(item->rotation.x, 10.0f);
             Item_React(item, ITEM_REACT_WALL);
             break;
         }
@@ -287,8 +288,8 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             state->wobble = 0.0f;
             item->subStep++;
         case TARAI_WOBBLE:
-            item->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + item->rotation.y);
-            state->wobble = Angle_Wrap(DEG_TO_RAD(30.0f) + state->wobble);
+            Angle_TurnBy(item->rotation.y, 20.0f);
+            Angle_TurnBy(state->wobble, 30.0f);
             item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->wobble);
             if (state->timers[0] == 0) item->subStep++;
             break;
@@ -360,7 +361,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             if (state->u00.count == 0) state->u14.vy = 2.0f;
-            item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
+            Angle_TurnBy(item->rotation.x, 10.0f);
             state->timers[0] = 10;
             item->subStep++;
         case ITEM_STEP_RUN:
@@ -376,7 +377,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         state->u14.vy += -0.1f;
         state->anchor.y += state->u14.vy;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 3.0f);
         item->EaseScale(3.0f * state->target->GetItemSizeFactor());
         break;
     case TARAI_TETHER:

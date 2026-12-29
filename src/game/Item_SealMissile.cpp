@@ -35,6 +35,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table: where the
  * jump seal missile and the cans sit in the hand and on the kart they clamp. */
@@ -295,7 +296,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 3.0f);
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
@@ -466,7 +467,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            self->rotation.x = Angle_Wrap(DEG_TO_RAD(-5.0f) + self->rotation.x);
+            Angle_TurnBy(self->rotation.x, -5.0f);
             if (w->timers[0] == 0) {
                 if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);
@@ -691,7 +692,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            self->rotation.x = Angle_Wrap(DEG_TO_RAD(-5.0f) + self->rotation.x);
+            Angle_TurnBy(self->rotation.x, -5.0f);
             if (w->timers[0] == 0) {
                 if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);

@@ -37,6 +37,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
@@ -311,7 +312,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 10.0f);
         break;
     }
 }
@@ -452,7 +453,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         case 3:
             if (w->u18.amplitude < DEG_TO_RAD(75.0f)) {
-                w->u18.amplitude = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u18.amplitude);
+                Angle_TurnBy(w->u18.amplitude, 2.0f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4);
@@ -461,13 +462,13 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         switch (self->sprite.anim) {
         case 0:
-            w->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u14.angle);
+            Angle_TurnBy(w->u14.angle, 2.0f);
             break;
         case 2:
-            w->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u14.angle);
+            Angle_TurnBy(w->u14.angle, 2.0f);
             break;
         case 3:
-            w->u14.angle = Angle_Wrap(DEG_TO_RAD(4.5f) + w->u14.angle);
+            Angle_TurnBy(w->u14.angle, 4.5f);
             break;
         }
         Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * sinf(w->u14.angle));

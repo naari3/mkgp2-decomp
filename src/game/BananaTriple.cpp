@@ -34,6 +34,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 extern unsigned char g_bananaTripleModelIndex[6];
 extern const char g_bananaHitJointName[];
@@ -480,7 +481,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
         if (item->mode == ITEM_REACT_ITEM_HIT) {
             item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
         } else {
-            item->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + item->rotation.x);
+            Angle_TurnBy(item->rotation.x, 5.0f);
         }
     }
 }

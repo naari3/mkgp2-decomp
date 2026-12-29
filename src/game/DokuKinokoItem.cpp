@@ -36,6 +36,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -168,7 +169,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 20.0f);
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
             Item_AccelForClass(self, 17.0f, 22.0f);
@@ -299,16 +300,16 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, -3.0f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, -3.0f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 20.0f);
         break;
     case ITEM_REACT_TIMEOUT:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 20.0f);
         break;
     }
     self->EaseScale(2.0f);
@@ -358,7 +359,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
+    Angle_TurnBy(self->rotation.x, 3.0f);
     self->EaseScale(2.0f);
     Item_HideInFirstPerson(self, sub->target);
 }

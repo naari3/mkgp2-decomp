@@ -42,6 +42,7 @@
 #include "game/FloatStep.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -261,7 +262,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
         item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 3.0f);
         break;
     }
     if (state->target == 0) {
@@ -330,7 +331,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         }
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         Float_StepUp(&state->u14.t, 0.05f, 1.0f);
-        state->u18.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + state->u18.angle);
+        Angle_TurnBy(state->u18.angle, 2.0f);
         Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };

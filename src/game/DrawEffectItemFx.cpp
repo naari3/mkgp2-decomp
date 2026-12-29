@@ -38,6 +38,7 @@ extern void Effect_ExplosionDrops_Update(DrawEffect *self);
 extern void Effect_TipFire_Update(DrawEffect *self);
 
 #include "game/BazookaBlastCurves.h"
+#include "game/AngleTurnInline.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -204,7 +205,7 @@ void Effect_DossunPressSpawner_Update(DrawEffect *self) {
             Vec3_Copy(&e->pos, &self->pos);
             e->rot.y = yaw;
         }
-        yaw = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw);
+        Angle_TurnBy(yaw, 45.0f);
     }
     self->Free();
 }
@@ -727,8 +728,8 @@ void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
     float spin[4][4];
 
     if (this != 0) {
-        rot.z = Angle_Wrap(DEG_TO_RAD(10.0f) + rot.z);
-        work.wave.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + work.wave.phase);
+        Angle_TurnBy(rot.z, 10.0f);
+        Angle_TurnBy(work.wave.phase, 30.0f);
         float pulse = sinf(work.wave.phase);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
@@ -928,7 +929,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
                     piece->work.smoke.shade = SMOKE_FULL;
                     Vec3_Set(&piece->work.offset, 0.1f, 0.1f, 0.1f);
                 }
-                angle = Angle_Wrap(DEG_TO_RAD(60.0f) + angle);
+                Angle_TurnBy(angle, 60.0f);
             }
             self->Free();
         }
@@ -1148,7 +1149,7 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
     if (this != 0) {
         DrawEffectWork *group = &work;
         Vec3_Copy(&pos, &position);
-        group->turn.yaw = Angle_Wrap(DEG_TO_RAD(15.0f) + group->turn.yaw);
+        Angle_TurnBy(group->turn.yaw, 15.0f);
         float childScale = 0.2f * scale;
         for (int i = 0; i < 2; i++) {
             if (group->children[i] != 0) {

@@ -27,6 +27,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The bagubaguti (ITEM_BAGUBAGUTI, it_v_03_bag.dat): a biting bag held in the
  * hand and thrown (ITEM_LAUNCH_RELEASE) or taken away (ITEM_LAUNCH_DISCARD).
@@ -129,8 +130,8 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(3.0f) + sub->u14.angle);
-        sub->u18.angle = Angle_Wrap(DEG_TO_RAD(3.0f) + sub->u18.angle);
+        Angle_TurnBy(sub->u14.angle, 3.0f);
+        Angle_TurnBy(sub->u18.angle, 3.0f);
         self->rotation.y = sub->u14.angle;
         sn = sinf(self->rotation.y);
         self->velocity.x = 0.5f * (3.0f * sn);
@@ -144,7 +145,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             dir.z = 100.0f * (dir.z / d);
             self->position.x = sub->anchor.x + dir.x;
             self->position.z = sub->anchor.z + dir.z;
-            sub->u14.angle = Angle_Wrap(DEG_TO_RAD(90.0f) + sub->u14.angle);
+            Angle_TurnBy(sub->u14.angle, 90.0f);
         }
         break;
     }
@@ -169,7 +170,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
-        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(180.0f) + sub->u14.angle);
+        Angle_TurnBy(sub->u14.angle, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
@@ -179,7 +180,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_BackOnTrackAfter(self, sub->timers[1]);
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
-        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(10.0f) + sub->u14.angle);
+        Angle_TurnBy(sub->u14.angle, 10.0f);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }

@@ -30,6 +30,7 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
@@ -168,15 +169,15 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        w->yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + w->yaw);
-        w->wobble = Angle_Wrap(DEG_TO_RAD(3.0f) + w->wobble);
+        Angle_TurnBy(w->yaw, 6.0f);
+        Angle_TurnBy(w->wobble, 3.0f);
         self->rotation.y = DEG_TO_RAD(20.0f) * sinf(w->wobble) + w->yaw;
         self->velocity.x = 3.0f * sinf(self->rotation.y);
         self->velocity.z = 3.0f * cosf(self->rotation.y);
         dist = Vec3_HorizontalDistance(&self->position, &w->anchor);
         if (100.0f < dist) {
             PullToRadius(&self->position, &w->anchor, dist, 100.0f);
-            w->yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + w->yaw);
+            Angle_TurnBy(w->yaw, 90.0f);
         }
         break;
     }
@@ -198,7 +199,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, w->driver);
-        w->yaw = Angle_Wrap(DEG_TO_RAD(180.0f) + w->yaw);
+        Angle_TurnBy(w->yaw, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;
@@ -213,7 +214,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         return;
     }
     if (self->CheckWallCollision(&normal, &pos)) {
-        w->yaw = Angle_Wrap(DEG_TO_RAD(10.0f) + w->yaw);
+        Angle_TurnBy(w->yaw, 10.0f);
         self->position.x = pos.x;
         self->position.z = pos.z;
     }

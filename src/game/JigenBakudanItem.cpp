@@ -39,6 +39,7 @@
 #include "game/ItemSmokeInline.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -576,9 +577,9 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         context->vel.y += -0.1f;
         Item_MoveWithKart(item, context, &currentTranslation);
     }
-    item->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + item->rotation.x);
+    Angle_TurnBy(item->rotation.x, -3.0f);
     switch (item->mode) {
-    case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x); break;
+    case ITEM_REACT_FELL: Angle_TurnBy(item->rotation.x, 3.0f); break;
     case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(3.0f)); break;
     case ITEM_REACT_TIMEOUT: default: break;
     }

@@ -38,6 +38,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
@@ -301,7 +302,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
         item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_TIMEOUT:
         item->rotation.x = Vec3_ToPitch(&item->velocity);

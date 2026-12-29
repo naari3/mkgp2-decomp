@@ -32,6 +32,7 @@
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
  * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
@@ -283,7 +284,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
     }
     if (self->mode == ITEM_REACT_FELL) {
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 5.0f);
     }
     self->EaseScale(3.0f);
 }

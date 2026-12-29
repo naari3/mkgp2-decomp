@@ -34,6 +34,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used, then
  * thrown with a glow trail; for 300 frames the ball hops along the ground
@@ -166,7 +167,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    w->frame = Angle_Wrap(DEG_TO_RAD(6.0f) + w->frame);
+    Angle_TurnBy(w->frame, 6.0f);
     float s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);

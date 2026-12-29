@@ -35,6 +35,7 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemKartHoldInline.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
@@ -175,7 +176,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             /* fall through */
         case NEBANEBA_FALL:
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
-            self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+            Angle_TurnBy(self->rotation.x, 20.0f);
             self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case NEBANEBA_SETTLE:
@@ -406,7 +407,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 5.0f);
         break;
     case ITEM_REACT_HIT_KART:
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));

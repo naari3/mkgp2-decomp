@@ -45,6 +45,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemKartHoldInline.h"
+#include "game/AngleTurnInline.h"
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, Active, HitResolve to come out in target order. */
@@ -313,7 +314,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
             switch (self->subStep) {
             case GABYOU_FALL:
-                self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
+                Angle_TurnBy(self->rotation.x, 20.0f);
                 if (sum.y < groundY) {
                     self->position.y = groundY;
                     self->velocity.y = 0.0f;
@@ -412,7 +413,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REACT_TIMEOUT:
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 5.0f);
         break;
     }
     if ((unsigned char)sub->target->IsFirstPersonViewer() != 0) {

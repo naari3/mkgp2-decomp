@@ -29,6 +29,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
@@ -167,7 +168,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         self->HomingScanAndSteer(0, 1);
-        self->rotation.y = Angle_Wrap(DEG_TO_RAD(10.0f) + self->rotation.y);
+        Angle_TurnBy(self->rotation.y, 10.0f);
         self->EaseScale(5.0f);
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;

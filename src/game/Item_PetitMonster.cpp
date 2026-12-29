@@ -32,6 +32,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a small
  * ghost that blinks (two eye joints, every 30 frames). Held until used, then
@@ -77,7 +78,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
-    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
+    Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);
 }
 
@@ -187,7 +188,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
-        self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
+        Angle_TurnBy(self->rotation.y, 20.0f);
         self->EaseScale(5.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -291,7 +292,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
+    Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);
     Item_HideInFirstPerson(self, sub->target);
 }

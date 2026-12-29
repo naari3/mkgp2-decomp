@@ -35,6 +35,7 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
@@ -136,7 +137,7 @@ inline void GreenShellWork::StopRollSE() {
 
 static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
-    w->phase = Angle_Wrap(DEG_TO_RAD(30.0f) + w->phase);
+    Angle_TurnBy(w->phase, 30.0f);
     self->rotation.x = DEG_TO_RAD(45.0f) * sinf(w->phase);
     self->EaseScale(1.75f);
 }

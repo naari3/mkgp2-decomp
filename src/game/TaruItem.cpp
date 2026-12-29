@@ -32,6 +32,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
@@ -178,7 +179,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.2f;
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 15.0f);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
         self->EaseScale(5.0f);
@@ -315,7 +316,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.y += -0.2f;
     self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+    Angle_TurnBy(self->rotation.x, 15.0f);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
     if (self->CheckWallCollision(&normal)) {
@@ -357,7 +358,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
         item->EaseScale(5.0f);
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 15.0f);
     }
 }
 

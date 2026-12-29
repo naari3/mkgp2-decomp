@@ -29,6 +29,7 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { DEG_TO_RAD(-30.0f), DEG_TO_RAD(165.0f), 0.0f };
@@ -245,7 +246,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     item->EaseScale(2.0f);
     if (item->mode == ITEM_REACT_FELL) {
         item->velocity.y += -0.1f;
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 5.0f);
     }
 }
 

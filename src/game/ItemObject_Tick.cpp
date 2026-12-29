@@ -48,6 +48,7 @@
 #include "game/FloatStep.h"
 #include "game/types/ItemLaunch.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 struct PulseKey {
     float t[9];
@@ -745,7 +746,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         }
         break;
     case ITEM_TOUMEI_KINOKO:
-        w->phase = Angle_Wrap(DEG_TO_RAD(2.0f) + w->phase);
+        Angle_TurnBy(w->phase, 2.0f);
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
@@ -842,7 +843,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     rot.y = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.y);
     rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
     if (self->kind == ITEM_REIKONKA) {
-        w->u14.spin = Angle_Wrap(DEG_TO_RAD(5.0f) + w->u14.spin);
+        Angle_TurnBy(w->u14.spin, 5.0f);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
@@ -982,7 +983,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         rot.z = DEG_TO_RAD(g_powerupPoses[self->variant].rot.z);
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
-            sub->u14.angle = Angle_Wrap(DEG_TO_RAD(5.0f) + sub->u14.angle);
+            Angle_TurnBy(sub->u14.angle, 5.0f);
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
@@ -1127,7 +1128,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         work->u14.speed = 0.0f;
     }
     work->offset.y += work->u14.speed;
-    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
+    Angle_TurnBy(self->rotation.y, 20.0f);
 
     if (work->driver != 0) {
         Mtx_TransposeToMtx44(m, work->driver->GetKartRootMtx());
@@ -1171,7 +1172,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
         }
     }
     sub->offset.y += sub->u14.angle;
-    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
+    Angle_TurnBy(self->rotation.y, 20.0f);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
