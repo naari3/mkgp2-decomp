@@ -916,7 +916,8 @@ void CourseEnvironment::UpdateAndCullZones_Timed() {
     UpdateAndCullZones();
 }
 
-/* The byte result keeps the same conditional islands as the inline geometry
+/* 1 when (x, z) is on the inner side of the edge a..b of a zone quad. The
+ * byte result keeps the same conditional islands as the inline geometry
  * test. */
 static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
     if ((bx - ax) * (z - az) - (bz - az) * (x - ax) > 0.0f) {
@@ -925,6 +926,7 @@ static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x,
     return 1;
 }
 
+/* The same test for the quad's closing edge. */
 static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
@@ -1098,11 +1100,10 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
 }
 
 /* Renders a joint chain: every joint whose depth from the camera (the
- * environment's view and eye) is in
- * [lo, hi], then its first child. The compiler expands the function into
- * itself four levels deep; the accessor has to return the matrix as a
- * `float (*)[4]` (as jobj.h does) and hold no cast, or the register numbers
- * of the outermost level change. */
+ * environment's view and eye) is in [lo, hi], then its first child. The
+ * compiler expands the function into itself four levels deep; the accessor
+ * has to return the matrix as a `float (*)[4]` (as jobj.h does) and hold no
+ * cast, or the register numbers of the outermost level change. */
 void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
