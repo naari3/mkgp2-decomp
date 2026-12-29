@@ -1,11 +1,11 @@
-/* clGameBattle: the linked versus race, GAMEMODE_VS (.text 0x8009E0D4..0x800A06D0,
- * .rodata 0x80320960..0x80321178, .data 0x8040E728..0x8040E780,
- * .sdata 0x806CF150..0x806CF160).
+/* clGameBattle: the linked versus race, GAMEMODE_VS (.text
+ * 0x8009E0D4..0x800A06D0, .rodata 0x80320960..0x80321178, .data
+ * 0x8040E728..0x8040E780, .sdata 0x806CF150..0x806CF160).
  *
  * Original layout, read off the data: a keyed class (clGameBattle, key = the
  * destructor) and a keyless pure base (clGameWorld). The file is compiled in
- * deferred mode, so the definitions below are in REVERSE address order:
- * the class action of clGameBattle runs first (base list, vtable, names
+ * deferred mode, so the definitions below are in REVERSE address order: the
+ * class action of clGameBattle runs first (base list, vtable, names
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
  * destructor (0x800A0688), queued by the constructor's base vtable store. */

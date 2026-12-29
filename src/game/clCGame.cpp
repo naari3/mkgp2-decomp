@@ -1,14 +1,11 @@
-/*
- * Mini-game setup (.text 0x80122BB0..0x8012347C): the per-course tables and
+/* Mini-game setup (.text 0x80122BB0..0x8012347C): the per-course tables and
  * their lookups, the mini-game base class clCGame, the factory
  * MiniGame_CreateByCupId and the timer lookup. One translation unit: its
- * static initializer (__sinit_clCGame_cpp, the last function) fills the last entry of
- * the 24 step tables, which sit between the first and the second pointer
- * table of this file's .data.
- * Compiled with -inline deferred (base list and vtable come before the
- * factory's jump table in .data), so the functions are written from the last
- * address to the first.
- */
+ * static initializer (__sinit_clCGame_cpp, the last function) fills the last
+ * entry of the 24 step tables, which sit between the first and the second
+ * pointer table of this file's .data. Compiled with -inline deferred (base
+ * list and vtable come before the factory's jump table in .data), so the
+ * functions are written from the last address to the first. */
 #include "game/MiniGame.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"

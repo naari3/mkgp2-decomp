@@ -1,12 +1,10 @@
-/*
- * 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning, pickup
- * and drawing.
+/* 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning,
+ * pickup and drawing.
  *
- * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target has
- * two separate 0.0f pool entries (the one at 0x806D73E0 used only before
+ * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target
+ * has two separate 0.0f pool entries (the one at 0x806D73E0 used only before
  * 0x80138CE4, 0.0f only from here on), and MWCC pools every 0.0f literal of
- * one TU into a single constant, so this was an original TU boundary.
- */
+ * one TU into a single constant, so this was an original TU boundary. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/HSD_RenderMode.h"

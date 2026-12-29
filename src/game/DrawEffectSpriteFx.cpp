@@ -747,13 +747,13 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* Draws the ojama frame's board. It sets
- * up a one-texture, vertex-colour GX pass, then draws the back panel
- * (work.handle[1], the line sprite) and the front picture (work.handle[0],
- * the name sprite) as quads through the effect's transposed world matrix.
- * Front sprites outside Ribbon_GetKind's kind 0 are rebuilt from the
- * texture's own size, centred on the panel. Its tables are file statics, which the compiler reads from
- * the first static object of .rodata (the speed table) plus an offset.
+/* Draws the ojama frame's board. It sets up a one-texture, vertex-colour GX
+ * pass, then draws the back panel (work.handle[1], the line sprite) and the
+ * front picture (work.handle[0], the name sprite) as quads through the
+ * effect's transposed world matrix. Front sprites outside Ribbon_GetKind's
+ * kind 0 are rebuilt from the texture's own size, centred on the panel. Its
+ * tables are file statics, which the compiler reads from the first static
+ * object of .rodata (the speed table) plus an offset.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */

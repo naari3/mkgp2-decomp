@@ -1,19 +1,18 @@
-/*
- * The "hit" message overlay of a race (0x800ABF58..0x800AC884), one unit:
+/* The "hit" message overlay of a race (0x800ABF58..0x800AC884), one unit:
  * HitMessageOverlay_Show / _FrameUpdate / _Destroy / _Init and the two
  * counters it fades with, clFloatCounter : clCounterInterface (the ones of
- * game/FlowScene.h). Both destructors are inline, so their tables, records and names are weak/local data of this unit; the
- * other units that use the counters only reference them.
+ * game/FlowScene.h). Both destructors are inline, so their tables, records
+ * and names are weak/local data of this unit; the other units that use the
+ * counters only reference them.
  *
  * Built with -inline deferred, the functions are generated in reverse source
  * order, which is why the source runs Init, Destroy, FrameUpdate, Show. That
  * gives the data order (clCounterInterface's table first) and ~clFloatCounter
  * inlining ~clCounterInterface's body as in the target. The two counters are
- * in their headers (game/types/clCounters.h, clCounterInterface.h) and
- * the unit is built with -sym on, so their destructors' .text follows this
- * file's in that order (generation: Show, FrameUpdate, Destroy,
- * ~clFloatCounter, Init, ~clCounterInterface).
- */
+ * in their headers (game/types/clCounters.h, clCounterInterface.h) and the
+ * unit is built with -sym on, so their destructors' .text follows this file's
+ * in that order (generation: Show, FrameUpdate, Destroy, ~clFloatCounter,
+ * Init, ~clCounterInterface). */
 #include <dolphin/gx/GXEnum.h>
 #include "game/DegToRad.h"
 #include "game/HitMessageOverlay.h"

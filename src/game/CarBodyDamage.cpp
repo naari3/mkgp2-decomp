@@ -4,22 +4,22 @@
  * One original TU, 0x80052F20..0x80056150 (docs/notes/rtti_classes.md,
  * "nsCarBodyDamage").
  *
- * GC/2.6 (the game's compiler), code generated as it is read: the
- * definitions are in address order. The compiler emits the base lists, the
- * six vtables, the RTTI records and names in the target's order: each derived class is queued
- * at its destructor (the key function), the base, whose destructor is
- * inline, when ~clDamage first names its table, and the queue is emitted
- * last in, first out. The out-of-line ~clDamageAction follows the
- * CarDamageActions constructor, whose exception table is its first user.
+ * GC/2.6 (the game's compiler), code generated as it is read: the definitions
+ * are in address order. The compiler emits the base lists, the six vtables,
+ * the RTTI records and names in the target's order: each derived class is
+ * queued at its destructor (the key function), the base, whose destructor is
+ * inline, when ~clDamage first names its table, and the queue is emitted last
+ * in, first out. The out-of-line ~clDamageAction follows the CarDamageActions
+ * constructor, whose exception table is its first user.
  * clTornadoDamage::Work, clFlyDamage::Snap and clTractorBeamDamage::Work are
  * inline and read in that order (the order of their initialiser images at
- * .rodata 0x802EDB20); the two Work copies come out behind their Tick.
- * The arming helpers that set a damage action up from outside (BossGrab,
- * the TryArm* functions, TornadoLift as CarDamageActions members;
+ * .rodata 0x802EDB20); the two Work copies come out behind their Tick. The
+ * arming helpers that set a damage action up from outside (BossGrab, the
+ * TryArm* functions, TornadoLift as CarDamageActions members;
  * clFlyDamage::Start and clDamage::Start) take the action objects directly.
  *
- * -sym on: the four weak auto_ptr destructors are the .text of
- * <memory>, so they land behind the Tick functions. */
+ * -sym on: the four weak auto_ptr destructors are the .text of <memory>, so
+ * they land behind the Tick functions. */
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
 #include "game/types/clPlaneHitManager.h"

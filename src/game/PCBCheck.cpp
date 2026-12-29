@@ -1,5 +1,4 @@
-/*
- * The link between the cabinets, 0x8008299C..0x80086A0C: this cabinet's state
+/* The link between the cabinets, 0x8008299C..0x80086A0C: this cabinet's state
  * is broadcast to the other three, theirs is received, the host computes what
  * all must agree on (class, course, items, start order), and the race runs
  * from a ring of input entries. Also the boot-time link check, the debug
@@ -14,10 +13,10 @@
  *   6 CardRow           a packed player card
  *
  * The functions are written last address first (-inline deferred,auto):
- * PCBComm_Init, PCBComm_ComputeSyncState and PcbSync_CountJoinedPcbsAdvancedKarts
- * hold expanded calls of functions with a higher address. Functions marked
- * "no symbol" are expanded everywhere; their names are guesses.
- */
+ * PCBComm_Init, PCBComm_ComputeSyncState and
+ * PcbSync_CountJoinedPcbsAdvancedKarts hold expanded calls of functions with
+ * a higher address. Functions marked "no symbol" are expanded everywhere;
+ * their names are guesses. */
 #include "game/InputButtons.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
