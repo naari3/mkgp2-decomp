@@ -253,6 +253,14 @@ inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value
     return 1;
 }
 
+/* The kart's item roulette each frame. A queued item is given once the
+ * kart is free; the item lamps blink while the cooldown runs. While the
+ * roulette spins (timer), the item button stops it on the slot shown (in
+ * VS only the host decides; the others take its result); when the timer
+ * reaches 0 the kart takes that slot's item with the stop sound and its
+ * voice, and the HUD shows it with its uses. With no roulette running, the
+ * item button uses the item (not in the air) and counts a use; the last
+ * use empties the slot. */
 void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, unsigned char active,
                                float value) {
     KartDriver *kart = car->GetDriver();
