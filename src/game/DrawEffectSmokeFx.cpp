@@ -28,7 +28,7 @@
 
 #define CH (d->children[i])
 
-/* Keep the offset and child-size products separate: each rounds to float. */
+/* The offset and child-size products are separate: each rounds to float. */
 static float ChildLineScale(float inverseLength, float offset, float childScale, float factor) {
     offset *= inverseLength;
     offset = childScale * offset;

@@ -125,9 +125,9 @@ struct BootTextBuffer {
 };
 extern "C" BootTextBuffer *g_bootTextBuffer;
 
-/* Keep this block here: a declaration behind BootDispatcher makes the
- * compiler emit the queued destructors of BootNotice and Stopwatch now, which
- * is where their exception tables are (docs/thread_tips.md). */
+/* This block stands here because a declaration behind BootDispatcher makes
+ * the compiler emit the queued destructors of BootNotice and Stopwatch now,
+ * which is where their exception tables are (docs/thread_tips.md). */
 extern "C" {
 #include "game/OSAlloc_Game.h"
 }

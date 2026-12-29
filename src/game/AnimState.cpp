@@ -307,7 +307,7 @@ int AnimState::Step() {
                 }
             }
             k++;
-            /* Keep address arithmetic in the stream's 32-bit address domain. */
+            /* The address is computed as a 32-bit integer, as in the target. */
             e = (AnimEntry *)((unsigned int)entries + k * sizeof(AnimEntry));
         }
     }

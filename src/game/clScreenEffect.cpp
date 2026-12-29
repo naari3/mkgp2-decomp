@@ -362,7 +362,7 @@ void clScreenEffect::RenderPass(int pass) {
     unsigned int fadeAlpha;
     unsigned int r, g, b, a;
     unsigned int quadR, quadG, quadB;
-    /* Keep each pass's escaped matrices in the target stack order. */
+    /* Each pass's matrices are declared in the target's stack order. */
     Mtx view1;
     Mtx44 projection1;
     Mtx view2;

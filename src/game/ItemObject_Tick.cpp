@@ -1435,7 +1435,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Keep both terms when this general interpolation is inlined at a zero
+/* Both terms stay even where this interpolation is inlined with a zero
  * target. */
 static float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);
