@@ -327,7 +327,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         item->sprite.castShadow = 0;
         Item_NextStep(item);
     case ITEM_STEP_RUN: {
-        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
+        Mtx_TransposeToMtx44(joint, work->target->GetJointByIdx(KARTJOINT_HEAD));
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
@@ -384,7 +384,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             break;
         }
         Mtx44_TransformVec3(&item->position, joint, work->anchor);
-        Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
+        Mtx_TransposeToMtx44(orientation, work->target->GetJointByIdx(KARTJOINT_HEAD));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));

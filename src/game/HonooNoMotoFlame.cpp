@@ -34,7 +34,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
         float m[4][4];
         float m34[3][4];
 
-        Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, KARTJOINT_FIRE));
+        Mtx_TransposeToMtx44(m, w->driver->GetJointByIdx(KARTJOINT_FIRE));
         Matrix4_Copy(w->mtx, m);
         Float_StepUp(&w->u14.t, 0.05f, 1.0f);
         self->scale = 5.0f * (4.0f * (9.0f * w->u14.t));

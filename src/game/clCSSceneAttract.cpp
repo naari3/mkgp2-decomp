@@ -3324,7 +3324,7 @@ void clCSPartsSales2::Update() {
                 effects[i]->SetTerrainTypes(col, col);
                 effects[i]->Tick(0);
                 if (drivers[i]->chara == CHARA_BLINKY) {
-                    drivers[i]->SetFrontTireSpinAndPropeller(-Mtx_GetPitchOfPosZ(KartDriver_GetJointByIdx(drivers[i], KARTJOINT_TIRE_FL)));
+                    drivers[i]->SetFrontTireSpinAndPropeller(-Mtx_GetPitchOfPosZ(drivers[i]->GetJointByIdx(KARTJOINT_TIRE_FL)));
                 }
                 active[i] = 1;
             } else {

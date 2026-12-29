@@ -110,7 +110,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                         Work(c)->aliased = sub->aliased;
                         Work(c)->aliasKind = sub->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&c->position,
-                                                      KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                                                      sub->driver->GetJointByIdx(KARTJOINT_HAND));
                         Vec3_Copy(&Work(c)->dir, &sub->launchDir);
                         Work(c)->owner = sub->owner;
                         Work(c)->driver = sub->driver;

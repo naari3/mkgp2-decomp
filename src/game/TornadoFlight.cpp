@@ -130,7 +130,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
             if (shot != 0) {
                 shot->common.SetAliasFrom(sub->common);
                 Mtx44_GetTranslation_RowMajor(&shot->position,
-                                              KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
+                                              sub->common.driver->GetJointByIdx(KARTJOINT_HAND));
                 Vec3_Copy(&shot->common.dir, &sub->common.dir);
                 shot->common.SetUserFrom(sub->common);
                 Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);

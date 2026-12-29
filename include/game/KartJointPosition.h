@@ -7,7 +7,7 @@
 #include "game/MathLib.h"
 
 static inline void KartDriver_GetJointPosition(Vec *out, KartDriver *&driver, int joint) {
-    Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, joint));
+    Mtx44_GetTranslation_RowMajor(out, driver->GetJointByIdx(joint));
 }
 
 #endif /* GAME_KARTJOINTPOSITION_H */

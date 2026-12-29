@@ -243,6 +243,10 @@ struct KartDriver {
     int GetParticipantIndex() const { return participantIndex; }
     ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
+    float (*GetJointByIdx(int idx))[4]; /* a KARTJOINT_* joint's matrix, 0 when the kart has none */
+    void SetAnimState(int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
+    int SetWheelTranslateY(int index, float y);
+    int ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut, const float &weight);
     float (*GetKartRootMtx())[4];
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);

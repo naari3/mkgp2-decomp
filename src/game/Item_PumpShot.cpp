@@ -331,7 +331,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         sub->timers[0] = 0;
     }
 
-    Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HEAD));
+    Mtx_TransposeToMtx44(joint, sub->driver->GetJointByIdx(KARTJOINT_HEAD));
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), m, m);
     Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetCharaIndex()]);

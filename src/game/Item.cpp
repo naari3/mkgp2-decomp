@@ -1230,7 +1230,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Mtx_TransposeToMtx44(root, *(Mtx *)common.driver->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPosition, root);
     Mtx44_GetTranslation_RowMajor(&jointPosition,
-        *(Mtx *)KartDriver_GetJointByIdx(common.driver, KARTJOINT_HAND));
+        *(Mtx *)common.driver->GetJointByIdx(KARTJOINT_HAND));
     Matrix4_Copy(work, root);
     Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
     Mtx44_Translate(work, work, jointPosition);
@@ -1346,7 +1346,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         if (origin != 0) {
             Mtx44_GetTranslation_RowMajor(&jointRelative,
-                KartDriver_GetJointByIdx(self->common.driver, KARTJOINT_HAND));
+                self->common.driver->GetJointByIdx(KARTJOINT_HAND));
             Vec3_Subtract_DestFirst(&jointRelative, &jointRelative, origin);
             Vec2_RotateY(&jointRelative, &jointRelative, -self->rotation.y);
             if (jointRelative.z < 0.0f)

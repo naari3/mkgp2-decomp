@@ -87,7 +87,7 @@ enum KartType {
     KART_ORIGINAL_ENHANCED = 3
 };
 
-/* The joints KartDriver_GetJointByIdx (KartItem.cpp) returns, from the kart
+/* The joints KartDriver::GetJointByIdx (KartItem.cpp) returns, from the kart
  * model (KartDriver::FindModelJoints) and the driver model. */
 enum KartJointIndex {
     KARTJOINT_TIRE_FL = 0,

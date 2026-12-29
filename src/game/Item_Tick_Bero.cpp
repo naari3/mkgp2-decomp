@@ -57,7 +57,7 @@ void Item_Tick_Bero(ItemObject *self) {
             ItemTracker_SetTrackPhase(self, 0);
         }
         if (self->sprite.animated) {
-            Mtx_Copy(self->sprite.matrix, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HEAD));
+            Mtx_Copy(self->sprite.matrix, w->driver->GetJointByIdx(KARTJOINT_HEAD));
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.0f;
         }
