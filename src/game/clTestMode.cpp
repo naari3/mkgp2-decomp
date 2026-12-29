@@ -2394,14 +2394,14 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                         ClSound_SetAttractMode(0);
                     }
                     if (sub == 1) {
-                        timer = 0xB4;
+                        timer = 180;
                         SoundMgr_Play(SE_SPEAKER_CHECK);
                     } else {
-                        timer = 0x258;
+                        timer = 600;
                         ClSound_PlayBgmStream(streams[sub - 2], 0);
                     }
                 } else {
-                    timer = 0x258;
+                    timer = 600;
                 }
             }
         } else {
@@ -2448,9 +2448,9 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                 if (sub == 0) {
                     DrawText(text, 0xB6, 0x138, 7, 1.0f, "NO SOUND");
                 } else if (sub == 1) {
-                    if (timer > 0x78) {
+                    if (timer > 120) {
                         DrawText(text, 0xB6, 0x138, 7, 1.0f, "RIGHT");
-                    } else if (timer > 0x3C) {
+                    } else if (timer > 60) {
                         DrawText(text, 0xB6, 0x138, 7, 1.0f, "LEFT");
                     } else {
                         DrawText(text, 0xB6, 0x138, 7, 1.0f, "LEFT+RIGHT");
@@ -2465,9 +2465,9 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                 if (sub == 0) {
                     DrawText(text, 0xB6, 0x138, 7, 1.0f, "NO SOUND");
                 } else if (sub == 1) {
-                    if (timer > 0x2D) {
+                    if (timer > 45) {
                         DrawText(text, 0xB6, 0x138, 7, 1.0f, "LEFT");
-                    } else if (timer > 0x19) {
+                    } else if (timer > 25) {
                         DrawText(text, 0xB6, 0x138, 7, 1.0f, "RIGHT");
                     } else {
                         DrawText(text, 0xB6, 0x138, 7, 1.0f, "LEFT+RIGHT");
@@ -3671,7 +3671,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
                 y = (st->cursor + 3) * 24;
             }
             st->timer &= 0x1F;
-            if (st->timer < 0x18) {
+            if (st->timer < 24) {
                 DrawText(text, 0xE, y, 7, 1.0f, "*");
             }
         }

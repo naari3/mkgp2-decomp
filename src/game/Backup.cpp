@@ -85,7 +85,7 @@ void GameBoot_Init(void) {
     g_scheduleGateValue = 0;
     g_backupWriteDelay = 0;
     g_backupAvailable = 1;
-    g_bootCountdownFrames = 0x708;
+    g_bootCountdownFrames = 1800;
     g_frameCounter = 0;
     Backup_LoadFromMemoryOrInit();
     Backup_ClearBookkeeping();

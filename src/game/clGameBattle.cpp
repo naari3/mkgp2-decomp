@@ -720,7 +720,7 @@ int clGameBattle::Update()
                 SetSyncTarget(SYNC_RACE_EXIT);
             }
         } else {
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
         }
     } else {
         int finished = 0;
@@ -731,7 +731,7 @@ int clGameBattle::Update()
             }
         }
         if (peers != 0 && peers == finished) {
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
         }
         if (finished != 0 && g_vsFirstFinishPending != 0) {
             g_vsFirstFinishPending = 0;
@@ -1004,7 +1004,7 @@ int clGameBattle::Update()
             if (g_playerRenderObj->goalReached == 0) {
                 hud->ShowTimeUp();
             }
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
             g_raceTimeRemaining = 0.0f;
             RaceSound_OnFinish(0);
             VoiceSystem_StartGoalFanfare();

@@ -275,7 +275,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             } else {
                 model->SetColorAlphaOnly(0.7f, 0);
             }
-            renderFrames = 0x3C;
+            renderFrames = 60;
             break;
         case ITEM_BOSS_GARAGA:
             if (!same) {
@@ -292,7 +292,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     if (r != 0) {
         SetVisualState(r, restart);
     } else if (!same) {
-        itemCooldown = 0x1E;
+        itemCooldown = 30;
     }
 }
 

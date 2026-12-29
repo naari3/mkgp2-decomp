@@ -552,12 +552,12 @@ int clGameSingle::Update() {
                 return SCENE_RESULT;
             }
         } else {
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
         }
     }
     if (g_currentSceneState != SYNC_RACE_EXIT && g_sceneTransitionTimer > 0) {
         if (--g_sceneTransitionTimer <= 0) {
-            g_sceneTransitionTimer = 0xB4;
+            g_sceneTransitionTimer = 180;
             SetSyncTarget(SYNC_RACE_EXIT);
         }
     }
@@ -660,7 +660,7 @@ int clGameSingle::Update() {
             g_raceTimeRemaining = 0.0f;
             if (!g_raceEnded) {
                 hud->ShowTimeUp();
-                g_sceneTransitionTimer = 0x3C;
+                g_sceneTransitionTimer = 60;
                 RaceSound_OnFinish(0);
                 VoiceSystem_StartGoalFanfare();
                 g_nonFirstFinishFlag = 1;
@@ -738,8 +738,8 @@ int clGameSingle::Update() {
             g_lapChangePending = 0;
         }
     } else if (g_raceEndExitTimer != 0 && g_currentSceneState != SYNC_RACE_EXIT) {
-        if (++g_raceEndExitTimer >= 0x3C) {
-            g_sceneTransitionTimer = 0xB4;
+        if (++g_raceEndExitTimer >= 60) {
+            g_sceneTransitionTimer = 180;
             SetSyncTarget(SYNC_RACE_EXIT);
         }
     }
