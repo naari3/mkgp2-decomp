@@ -166,6 +166,20 @@ inline void PaceKey::Eval(float x, float *out) {
     }
 }
 
+/* 1 when the flower or the hand that holds it was hit by an item; the
+ * hand's push goes to the flower. */
+static inline int WasKicked(ItemObject *self, ItemObject *&hand) {
+    int kicked = 0;
+    if (self->hitState == ITEMHIT_HIT) {
+        kicked = 1;
+    }
+    if (hand != 0 && hand->hitState == ITEMHIT_HIT) {
+        Vec3_Copy(&self->hitImpulse, &hand->hitImpulse);
+        kicked = 1;
+    }
+    return kicked;
+}
+
 /* The piranha plant's step after ITEM_STEP_THROWN, where it lands, and its
  * sub steps (0 is ITEM_STEP_SETUP). */
 enum PakkunStep {
@@ -184,7 +198,6 @@ enum PakkunPlantedSubStep {
  * object ends the flight. */
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
     Vec n;
-    int kicked;
     int hit;
     int landed;
     float p;
@@ -242,15 +255,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             self->velocity.y += -0.1f;
             self->HomingScanAndSteer(&self->rotation.y, 1);
             self->EaseScale(4.5f);
-            kicked = 0;
-            if (self->hitState == ITEMHIT_HIT) {
-                kicked = 1;
-            }
-            if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
-                Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
-                kicked = 1;
-            }
-            if (kicked) {
+            if (WasKicked(self, w->hand)) {
                 self->hitState = ITEMHIT_OFF;
                 if (w->hand != 0) {
                     w->hand->hitState = ITEMHIT_OFF;
@@ -373,15 +378,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 return;
             }
         }
-        kicked = 0;
-        if (self->hitState == ITEMHIT_HIT) {
-            kicked = 1;
-        }
-        if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
-            Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
-            kicked = 1;
-        }
-        if (kicked) {
+        if (WasKicked(self, w->hand)) {
             self->HitOff();
             ReleaseHand(w);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);

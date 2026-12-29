@@ -1476,6 +1476,21 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     self->HideInFirstPerson(sub->driver);
 }
 
+/* Stops the conga loop, if it plays. */
+static inline void StopCongaLoop(HornWork *w) {
+    if (w->sePlaying != 0) {
+        SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
+        w->sePlaying = 0;
+    }
+}
+
+/* Ends the conga item. */
+static inline void EndConga(ItemObject *self, HornWork *w) {
+    StopCongaLoop(w);
+    self->sprite.animated = 0;
+    self->Dispose();
+}
+
 /* The conga's steps, and the sub steps of both. */
 enum CongaStep {
     CONGA_IN_HAND = 0,
@@ -1526,12 +1541,7 @@ void Item_Tick_Conga(ItemObject *self) {
                     if (w->blast != 0) {
                         self->SetStep(CONGA_BEAT);
                     } else {
-                        if (w->sePlaying != 0) {
-                            SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
-                            w->sePlaying = 0;
-                        }
-                        self->sprite.animated = 0;
-                        self->Dispose();
+                        EndConga(self, w);
                         return;
                     }
                 }
@@ -1562,10 +1572,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 break;
             case CONGA_FADE_OUT:
                 if (self->FadeStep(0.1f)) {
-                    if (w->sePlaying != 0) {
-                        SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
-                        w->sePlaying = 0;
-                    }
+                    StopCongaLoop(w);
                     self->sprite.alpha = 0.0f;
                     self->sprite.animated = 0;
                     self->Dispose();
@@ -1588,12 +1595,7 @@ void Item_Tick_Conga(ItemObject *self) {
         }
         if (w->launch == ITEM_LAUNCH_DISCARD) {
             w->launch = 0;
-            if (w->sePlaying != 0) {
-                SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
-                w->sePlaying = 0;
-            }
-            self->sprite.animated = 0;
-            self->Dispose();
+            EndConga(self, w);
             return;
         }
         break;
