@@ -110,6 +110,7 @@ inline float clMnYesNoInterface::SlidingX(float offset, float slide) const {
     return scaleX * (offset + slide) + (x + slideX);
 }
 
+/* The button's shadow and its window, the window slid by the fade. */
 inline void clMnSelYes::DrawBackground() {
     ResCtrl c;
     int lay = layer;

@@ -84,7 +84,7 @@ struct clMnSystem01Single : clSceneInterface {
             task = clMnCard_Create();
             break;
         case MNFACTORY_CARD_BROWSE:
-            clMnLabel_Select(0xF);
+            clMnLabel_Select(MNLABEL_CHECK_CARD);
             task = clCSSceneCardBrowse_Create();
             break;
         case MNFACTORY_NAMCAM:

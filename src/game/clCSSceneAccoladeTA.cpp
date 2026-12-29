@@ -534,6 +534,9 @@ void clCSSceneAccoladeTA::Update() {
     RumbleUpdate();
     reverseMark->Update();
 }
+/* The black fade over everything, then (until done) the course picture
+ * with a brown band, the skip prompt, the first-clear banner, and the
+ * title, coin, entry and record panels during their steps. */
 void clCSSceneAccoladeTA::Draw() {
     {
         ResCtrl bg;

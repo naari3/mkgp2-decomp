@@ -166,6 +166,9 @@ NetJoinPopup::~NetJoinPopup() {
     }
 }
 
+/* Dims the screen and plays the window's opening, then asks yes or no
+ * (ok when yes); after the answer closes the choice and the window and
+ * undims. */
 void NetJoinPopup::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == MENUCMD_DECIDE;

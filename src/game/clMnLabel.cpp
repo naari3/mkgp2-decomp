@@ -72,6 +72,9 @@ extern "C" int clMnLabel_Add(int cur) {
     return 1;
 }
 
+/* Switches the title to label sel, sliding the old one out. The range
+ * check tests the old label, not sel (original_bugs.md); every caller
+ * passes a valid label. */
 extern "C" int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;
