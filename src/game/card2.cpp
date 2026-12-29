@@ -532,7 +532,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
             for (coin = 0; coin < mileage; coin++) {
                 int index = CoinMilestone_FindIndex(coin);
                 if (index < 0) {
-                    DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 0x219);
+                    DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 537);
                     return;
                 }
                 if (maximum < index) {
@@ -543,7 +543,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                         CardReward_PickForCharacter(character);
                         int item = CardReward_GetPicked();
                         g_playerData.GrantItem(item, 1);
-                        DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
+                        DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 555);
                     }
                 }
             }

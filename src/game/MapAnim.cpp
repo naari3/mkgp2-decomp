@@ -701,7 +701,7 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
     int index = 0;
     for (; cursor->name; ++cursor, ++index) {
         if (strcmp(cursor->name, name) == 0) {
-            DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 0x164);
+            DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 356);
             DebugPrintf("  %d : %s\n", group, name);
             AddTracks(&groups[index], group, model);
             AddAnimated(groups[index].animated, group, model);
