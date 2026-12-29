@@ -5,6 +5,7 @@
  * line, for coins. */
 
 #include "game/DegToRad.h"
+#include "game/ChallengeDrive.h"
 #include "game/SoundIds.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -424,11 +425,7 @@ int clCGameMR::Update() {
             accel = 0.8f;
         }
         float brake = pad->GetBrake();
-        bool braking = false;
-        if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
-            braking = true;
-        }
-        if (HandleBrakeInput(braking) == 1) {
+        if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());

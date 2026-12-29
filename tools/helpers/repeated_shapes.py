@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Find runs of lines that repeat within a file with other names in them.
 
-    python3 -I tools/helpers/repeated_shapes.py <min lines> <file regex>
+    python3 -I tools/helpers/repeated_shapes.py [--across] <min lines> <file regex>
+
+With --across it looks for runs that two or more of the files share.
 
 Every identifier that is not called and not a member is renamed by its order
 in the run, so `a->tlut = x;` and `b->tlut = y;` count as the same. Prints the
@@ -24,11 +26,44 @@ def shape(lines):
     return WORD.sub(lambda m: m[0] if m[0] in KEEP else names.setdefault(m[0], '$%d' % len(names)), '\n'.join(lines))
 
 
-def main():
-    size, want = int(sys.argv[1]), re.compile(sys.argv[2])
-    for path in sorted(glob.glob('src/game/**/*.cpp', recursive=True)):
-        if not want.search(path):
+def across(paths, size):
+    runs = collections.defaultdict(list)
+    for path in paths:
+        text = STRIP.sub(lambda m: '\n' * m[0].count('\n'), open(path, errors='replace').read())
+        lines = [(i + 1, x.strip()) for i, x in enumerate(text.split('\n')) if x.strip() and not x.startswith('#')]
+        body = [x for _, x in lines]
+        for i in range(len(body) - size):
+            run = body[i:i + size]
+            if run[0].startswith(('}', 'case', 'break', 'default', '{', '"', 'extern', 'static')):
+                continue
+            if sum(x.endswith(';') or x.startswith('if') for x in run) < max(2, size * 0.6):
+                continue
+            depth = 0
+            for x in run:
+                depth += x.count('{') - x.count('}')
+                if depth < 0:
+                    break
+            if depth or any(re.match(r'[\w\s*]+;$', x) or x.startswith(('case', 'extern')) for x in run):
+                continue
+            runs[shape(run)].append((path[9:], lines[i][0], run[0]))
+    last = None
+    for at in sorted((v for v in runs.values() if len({a[0] for a in v}) > 1), key=lambda v: (v[0][0], v[0][1])):
+        key = [(a[0], a[1]) for a in at]
+        if last and len(last) == len(key) and all(a[0] == b[0] and 0 < a[1] - b[1] < 4 for a, b in zip(key, last)):
+            last = key
             continue
+        last = key
+        print('%d x%d %s | %s' % (size, len(at), ' '.join('%s:%d' % a[:2] for a in at[:5]), at[0][2][:60]))
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != '--across']
+    size, want = int(args[0]), re.compile(args[1])
+    paths = [p for p in sorted(glob.glob('src/game/**/*.cpp', recursive=True)) if want.search(p)]
+    if '--across' in sys.argv:
+        across(paths, size)
+        return
+    for path in paths:
         text = STRIP.sub(lambda m: '\n' * m[0].count('\n'), open(path, errors='replace').read())
         lines = [(i + 1, x.strip()) for i, x in enumerate(text.split('\n')) if x.strip() and not x.startswith('#')]
         body = [x for _, x in lines]

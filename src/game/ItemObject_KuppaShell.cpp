@@ -146,12 +146,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
+            Item_HitKart(self, w->driver, hit, 0);
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_DEFLECTED:

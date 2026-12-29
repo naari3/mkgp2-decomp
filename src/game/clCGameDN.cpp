@@ -7,6 +7,7 @@
  * and the landing prediction.
  */
 #include "game/DegToRad.h"
+#include "game/ChallengeDrive.h"
 #include "game/InputButtons.h"
 #include "game/SoundIds.h"
 #include "game/clJobRunner.h"
@@ -796,11 +797,7 @@ void clCGameDN::HandlePhysics() {
         } else {
             accel = 0.8f;
         }
-        bool braking = false;
-        if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
-            braking = true;
-        }
-        if (HandleBrakeInput(braking) == 1) {
+        if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());

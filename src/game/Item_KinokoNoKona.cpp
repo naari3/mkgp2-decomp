@@ -151,12 +151,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, &self->position, 0);
-            }
+            Item_HitKartHere(self, sub->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:

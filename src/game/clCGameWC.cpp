@@ -3,6 +3,7 @@
  * round, through a field of bananas to the goal line before time runs out.
  * The class's RTTI is emitted here. */
 #include "game/DegToRad.h"
+#include "game/ChallengeDrive.h"
 #include "game/types/ItemObject.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -169,7 +170,6 @@ int clCGameWC::Update() {
     float brake;
     float steer;
     float a;
-    bool holding;
 
     if (started == 0) {
         started = 1;
@@ -185,11 +185,7 @@ int clCGameWC::Update() {
         accel = a;
         brake = input->GetBrake();
         steer = input->GetSteering();
-        holding = false;
-        if (Input_IsIdle(a, brake) && IsRaceStarted()) {
-            holding = true;
-        }
-        if (HandleBrakeInput(holding) == 1) {
+        if (HandleBrakeInput(Challenge_HoldsBrake(a, brake)) == 1) {
             accel = 1.0f;
         }
         Mtx44_GetTranslation_RowMajor(&pos, car->GetDriver()->GetKartRootMtx());

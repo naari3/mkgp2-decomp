@@ -55,4 +55,25 @@ inline void ItemObject::EndKartHit(Work *&work, int hit)
     React(ITEM_REACT_HIT_KART);
 }
 
+/* A hit on a kart (hit: ITEMCOLL_HIT or _BLOCKED): the blocked voice, or the
+ * hit itself, at `at`. */
+static inline void Item_HitKart(ItemObject *&item, KartDriver *&driver, int hit, Vec *at) {
+    if (hit == ITEMCOLL_BLOCKED) {
+        Item_SayBlocked(item, driver);
+    }
+    if (hit == ITEMCOLL_HIT) {
+        item->DispatchHit(0, at, 0);
+    }
+}
+
+/* The same, at the item's own place. */
+static inline void Item_HitKartHere(ItemObject *&item, KartDriver *&driver, int hit) {
+    if (hit == ITEMCOLL_BLOCKED) {
+        Item_SayBlocked(item, driver);
+    }
+    if (hit == ITEMCOLL_HIT) {
+        item->DispatchHit(0, &item->position, 0);
+    }
+}
+
 #endif /* GAME_ITEMHITVOICE_H */

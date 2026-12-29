@@ -169,12 +169,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         case ITEMCOLL_HIT:
             Item_SayHit(self, w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, &self->position, 0);
-            }
+            Item_HitKartHere(self, w->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:

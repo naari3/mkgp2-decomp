@@ -295,12 +295,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_SayHit(self, work->driver);
             /* fall through */
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, work->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
+            Item_HitKart(self, work->driver, hit, 0);
             ItemTracker_SetTrackPhase(self, 1);
             if (work->homing == ItemTracker_GetTargetKart(self)) {
                 work->homing = 0;

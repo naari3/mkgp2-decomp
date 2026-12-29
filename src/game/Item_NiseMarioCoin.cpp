@@ -186,12 +186,7 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     case ITEMCOLL_HIT:
         Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
-        if (hit == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, w->driver);
-        }
-        if (hit == ITEMCOLL_HIT) {
-            self->DispatchHit(0, &self->position, 0);
-        }
+        Item_HitKartHere(self, w->driver, hit);
         self->StopAndReact(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
