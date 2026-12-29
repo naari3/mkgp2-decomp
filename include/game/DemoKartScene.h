@@ -126,6 +126,13 @@ static inline void DemoScene_Load(clACamera *&scene, clNormal3D *&normal, const 
     normal->SetAnimLoop();
 }
 
+/* The player's kart of a demo scene, driven by `matrix`, and its model. */
+static inline void DemoScene_CreateKart(KartDriver *&driver, KartVisual *&visual, Mtx matrix, unsigned char tires)
+{
+    driver = new DemoDriver(g_characterId, matrix);
+    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, tires, 0.0f);
+}
+
 /* The start of a demo scene's frame: draw buckets cleared, the
  * transparent list sorted and drawn, the camera's debug lines flushed and
  * the course fog set. The camera goes by address: the scenes read the

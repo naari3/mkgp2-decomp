@@ -39,8 +39,7 @@ clCGameDemoPC::clCGameDemoPC() {
     DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_challengeMapPLFile);
     ProcessSystemTick(0);
-    driver = new DemoDriver(g_characterId, matrix);
-    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
+    DemoScene_CreateKart(driver, visual, matrix, 1);
     visual->ResetTireStrength(0.0f, 1.0f);
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     joint = normal->ResolveJointByName(g_challengeDemoPLPlayerJoint);

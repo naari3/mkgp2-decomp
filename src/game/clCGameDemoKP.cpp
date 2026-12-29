@@ -89,8 +89,7 @@ clCGameDemoKP::clCGameDemoKP() {
     DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_demoKPDatName);
     ProcessSystemTick(0);
-    driver = new DemoDriver(g_characterId, matrix);
-    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    DemoScene_CreateKart(driver, visual, matrix, 0);
     anchor = normal->ResolveJointByName(g_demoKPPlayerJointName);
     if (g_characterId == CHARA_BOWSER) {
         extra = new clNormal3D("boss_meka_koopa.dat", 0);
