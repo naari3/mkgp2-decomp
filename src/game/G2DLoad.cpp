@@ -307,6 +307,8 @@ void clSprite::Setup() {
     }
 }
 
+/* One textured quad with a colour per corner, rotated, flat or at the
+ * sprite's depth. */
 void clSprite::Draw() {
     RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);

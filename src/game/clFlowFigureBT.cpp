@@ -113,6 +113,9 @@ int clFlowFigureBT::Update() {
     return Step();
 }
 
+/* Sprite 0, the entry plate (animation 0x10, or the still plate
+ * with "entry open" and, when the hint is up, the skip hint),
+ * the sprite at (180, 56), and the full-screen fade once sync is under 6. */
 void clFlowFigureBT::Draw() {
     if (sprites[0] != 0) {
         sprites[0]->Draw();

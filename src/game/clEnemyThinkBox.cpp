@@ -42,7 +42,7 @@ public:
     void DecideAndUseItem(int kart);
     clCarObject *car;         /* the human player's car ranked last (AISystem::Update) */
     clCarObject *partnerCar;  /* and the one ranked first */
-    int frame, characterCount;
+    int frame, dkCount; /* karts driven by Donkey Kong; nothing reads it */
     float DistanceBonus(clEnemyThink *ctrl, int kart);
 };
 /* Versus, client cabinet. */
@@ -104,10 +104,12 @@ inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
     car = 0;
     partnerCar = 0;
     frame = 0;
-    characterCount = 0;
+    dkCount = 0;
     for (int i = 0; i < 8; ++i)
-        if (GetKartSlotCharId(i) == 6) ++characterCount;
+        if (GetKartSlotCharId(i) == CHARA_DK) ++dkCount;
 }
+/* Follows at a tenth of the course's path points and picks the first pair
+ * record whose kart is a player's (slot 0..3). */
 inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
     followDistance = g_pathSystem->cursor.GetTotalCount() / 10;
     useBoost = 0;
@@ -144,6 +146,7 @@ extern "C"{
 #include "game/clEnemyParam.h"
 #include "game/clGameMain.h"
 }
+/* Empties the 8 pair records. */
 static void ResetPairRecords()
 {
     for (int i = 0; i < 8; i++) {

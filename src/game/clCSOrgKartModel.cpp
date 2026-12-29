@@ -212,6 +212,9 @@ void clCSOrgKartModel::Update() {
     }
 }
 
+/* Draws the kart, tires, driver and pony; with no kart matrix of its own
+ * it opens the preview camera (shifted by viewX/viewY) and light around
+ * them. */
 void clCSOrgKartModel::Draw() {
     if (OrthoCam_GetView() != 0 && PreviewLight_Get() != 0) {
         if (kartMtx != 0) {
