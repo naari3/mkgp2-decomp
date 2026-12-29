@@ -45,6 +45,13 @@ extern "C" {
 }
 
 /* Defined below. */
+/* How a splash particle flies off. */
+enum PieSplash {
+    PIESPLASH_UP,      /* up, to any side */
+    PIESPLASH_STILL,   /* stays with the item that hit the pie */
+    PIESPLASH_BACK,    /* up and away from an angle */
+    PIESPLASH_FORWARD  /* the way the pie faces */
+};
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle);
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
@@ -195,7 +202,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                 if (effect) {
-                    InitializeParticle(effect, item, context, 0, 0.0f);
+                    InitializeParticle(effect, item, context, PIESPLASH_UP, 0.0f);
                 }
             }
             Mtx44_GetTranslation_RowMajor(&hand, context->target->GetJointByIdx(KARTJOINT_HEAD));
@@ -240,7 +247,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                     if (effect) {
-                        InitializeParticle(effect, item, context, 0, 0.0f);
+                        InitializeParticle(effect, item, context, PIESPLASH_UP, 0.0f);
                     }
                 }
                 item->ApplyHitImpulse();
@@ -250,7 +257,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             }
             for (; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
-                if (effect) InitializeParticle(effect, item, context, 1, 0.0f);
+                if (effect) InitializeParticle(effect, item, context, PIESPLASH_STILL, 0.0f);
             }
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
@@ -265,7 +272,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                     if (effect) {
-                        InitializeParticle(effect, item, context, 2, angle);
+                        InitializeParticle(effect, item, context, PIESPLASH_BACK, angle);
                     }
                 }
                 PieItem_React(item, ITEM_REACT_WALL);
@@ -306,7 +313,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                         for (i = 0; i < 8; ++i) {
                             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                             if (effect) {
-                                InitializeParticle(effect, item, context, 3, 0.0f);
+                                InitializeParticle(effect, item, context, PIESPLASH_FORWARD, 0.0f);
                             }
                         }
                         Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.6f * context->groundY);
@@ -492,21 +499,20 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     item->EaseScale(2.0f);
 }
 
-/* One splash particle of the pie at its position: kind 0 thrown up in a
- * random direction, 1 still (work.target: the item that hit the pie), 2
- * thrown back from `angle` and then turned with the pie. */
+/* One splash particle of the pie at its position, thrown as `kind`
+ * (PieSplash) says; `angle` is for PIESPLASH_BACK. */
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
 {
     Vec velocity;
     effect->variant = HITSPLASH_PIE;
     Vec3_Copy(&effect->pos, &item->position);
     Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-    if (kind == 0) {
+    if (kind == PIESPLASH_UP) {
         Vec2_RotateX(&velocity, &velocity, Rand_Angle(-90.0f, -30.0f));
         Vec2_RotateY(&velocity, &velocity, Rand_Angle(-180.0f, 180.0f));
-    } else if (kind == 1) {
+    } else if (kind == PIESPLASH_STILL) {
         Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
-    } else if (kind == 2) {
+    } else if (kind == PIESPLASH_BACK) {
         Vec2_RotateX(&velocity, &velocity, Rand_Angle(-90.0f, -30.0f));
         Vec2_RotateY(&velocity, &velocity, Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + angle));
     } else {
@@ -516,5 +522,5 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     }
     Vec3_Copy(&effect->vel, &velocity);
     effect->work.driver = context->target;
-    if (kind == 1) effect->work.target = item->hitBy;
+    if (kind == PIESPLASH_STILL) effect->work.target = item->hitBy;
 }

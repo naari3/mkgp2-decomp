@@ -373,7 +373,7 @@ void KartDriver::Init()
     iseActive = 0;
     noItems = 0;
     noItemsClearPending = 0;
-    effectPhase = 0;
+    effectPhase = EFFECTPHASE_WAITING;
     SetGoalReached(0);
     currentISESlot = -1;
     currentItemId = -1;
@@ -1618,7 +1618,7 @@ void KartDriver::ClearCurrentItem()
     }
     refusesItems = 0;
     iseActive = 0;
-    effectPhase = 0;
+    effectPhase = EFFECTPHASE_WAITING;
     currentISESlot = -1;
     currentItemId = -1;
     throwBack = 0;
@@ -1745,7 +1745,7 @@ unsigned char KartDriver::EquipItem(int item) {
     refusesItems = 0;
     iseActive = 1;
     noItems = 0;
-    effectPhase = 0;
+    effectPhase = EFFECTPHASE_WAITING;
     currentISESlot = slot;
     currentItemId = item;
     if (targetPicker != 0) {
@@ -2168,12 +2168,12 @@ int KartDriver::TickHonooNoMoto() {
     if (currentISESlot == -1) {
         return 0;
     }
-    if (effectPhase == 0 && animFrame >= 5.0f) {
+    if (effectPhase == EFFECTPHASE_WAITING && animFrame >= 5.0f) {
         seSlots[currentISESlot]->RequestRelease(5);
-        effectPhase = 1;
+        effectPhase = EFFECTPHASE_RUNNING;
     }
     int se = SE_CHANNEL(raceSlot) | SE_HONOO_NO_MOTO;
-    if (effectPhase == 1) {
+    if (effectPhase == EFFECTPHASE_RUNNING) {
         Vec pos;
 
         SoundMgr_PlayIfStopped(se);
@@ -2184,9 +2184,9 @@ int KartDriver::TickHonooNoMoto() {
         animFrame = 15.0f;
         usesLeft--;
     }
-    if (effectPhase == 1 && animFrame >= 85.0f) {
+    if (effectPhase == EFFECTPHASE_RUNNING && animFrame >= 85.0f) {
         seSlots[currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
-        effectPhase = 2;
+        effectPhase = EFFECTPHASE_DONE;
         ClearCurrentItem();
         SoundMgr_Stop(se);
     }
@@ -2200,17 +2200,17 @@ int KartDriver::TickConga() {
     if (currentISESlot == -1) {
         return 0;
     }
-    if (effectPhase == 0 && animFrame >= 14.0f) {
+    if (effectPhase == EFFECTPHASE_WAITING && animFrame >= 14.0f) {
         seSlots[currentISESlot]->StopEffect(0, 1);
-        effectPhase = 1;
+        effectPhase = EFFECTPHASE_RUNNING;
     }
     if (usesLeft != 0 && animFrame >= 190.0f) {
         animFrame = 10.0f;
         usesLeft--;
     }
-    if (effectPhase == 1 && animFrame >= 200.0f) {
+    if (effectPhase == EFFECTPHASE_RUNNING && animFrame >= 200.0f) {
         seSlots[currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
-        effectPhase = 2;
+        effectPhase = EFFECTPHASE_DONE;
         ClearCurrentItem();
     }
     return 1;

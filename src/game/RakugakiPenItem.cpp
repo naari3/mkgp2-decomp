@@ -63,6 +63,14 @@ void Item_RakugakiPen_FallRecovery(ItemObject *, ItemWorkCommon *);
 
 void Item_RakugakiPen_FlightAndLockOn(ItemObject *, ItemWorkCommon *);
 
+/* What Item_SpawnHitBurstParticles lets fly: five particles, or one. */
+enum PenBurst {
+    PENBURST_UP,    /* ink, up to any side */
+    PENBURST_BACK,  /* ink, up and away from an angle */
+    PENBURST_STILL, /* a splash that follows what hit the pen */
+    PENBURST_ONE    /* one drop of ink */
+};
+
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw);
 static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work);
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
@@ -223,12 +231,12 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->sprite.SetSpeed(0.0f);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 item->KnockUp(0.2f);
-                Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
+                Item_SpawnHitBurstParticles(item, work, PENBURST_UP, 0.0f);
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
                 item->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_SpawnHitBurstParticles(item, work, 2, 0.0f);
+            Item_SpawnHitBurstParticles(item, work, PENBURST_STILL, 0.0f);
             item->React(ITEM_REACT_PUSHED);
             return;
         }
@@ -243,7 +251,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             work->angle = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles(item, work, 1, work->angle);
+            Item_SpawnHitBurstParticles(item, work, PENBURST_BACK, work->angle);
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
@@ -395,7 +403,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));
         item->EaseScale(0.8f * work->target->GetItemSizeFactor());
         if (item->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
-            Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
+            Item_SpawnHitBurstParticles(item, work, PENBURST_ONE, 0.0f);
             work->timers[1] = 10;
         }
         if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
@@ -492,12 +500,12 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     int count = 1;
     Vec velocity;
 
-    if (kind != 3) {
+    if (kind != PENBURST_ONE) {
         count = 5;
     }
     int signedKind = kind;
     for (int i = 0; i < count; i++) {
-        if (signedKind != 2) {
+        if (signedKind != PENBURST_STILL) {
             effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {
             effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -507,17 +515,17 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             Vec3_Copy(&effect->pos, &item->position);
             Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             switch (signedKind) {
-            case 0:
-            case 3:
+            case PENBURST_UP:
+            case PENBURST_ONE:
                 Vec2_RotateX(&velocity, &velocity, Rand_Angle(-90.0f, -30.0f));
                 Vec2_RotateY(&velocity, &velocity, Rand_Angle(-180.0f, 180.0f));
                 break;
-            case 1:
+            case PENBURST_BACK:
                 Vec2_RotateX(&velocity, &velocity, Rand_Angle(-90.0f, -30.0f));
                 Vec2_RotateY(&velocity, &velocity,
                              Angle_Wrap(yaw + DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f))));
                 break;
-            case 2:
+            case PENBURST_STILL:
                 Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
                 break;
             default:
@@ -525,7 +533,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             }
             Vec3_Copy(&effect->vel, &velocity);
             effect->work.driver = work->target;
-            if (kind == 2) {
+            if (kind == PENBURST_STILL) {
                 effect->work.item = item->hitBy;
             }
         }

@@ -24,6 +24,13 @@ enum KartRenderPass {
     KART_RENDER_KART = 4
 };
 
+/* How far the held item's effect is (KartDriver::effectPhase). */
+enum ItemEffectPhase {
+    EFFECTPHASE_WAITING, /* for the animation's frame */
+    EFFECTPHASE_RUNNING,
+    EFFECTPHASE_DONE
+};
+
 /* What the bazooka (KartDriver::ShowCannonAmmo) is loaded with. */
 enum CannonAmmo {
     CANNONAMMO_BANANA,
@@ -128,7 +135,7 @@ struct KartDriver {
     /* 0x2B1 */ unsigned char noItems;
     /* 0x2B2 */ unsigned char noItemsClearPending;
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
-    /* 0x2B4 */ int effectPhase;
+    /* 0x2B4 */ int effectPhase; /* ItemEffectPhase */
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
     /* 0x2BC */ float a2BC;  /* -1 when an item is equipped (KartDriver::EquipItem); nothing reads it */
     /* 0x2C0 */ long currentItemId;
