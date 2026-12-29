@@ -338,7 +338,7 @@ unsigned char ResCtrl::IsOnScreen() {
     float y;
 
     int id = 0x1B8C;
-    if (mode != 2) {
+    if (mode != RESCTRL_TEV_COLOR) {
         id = resId;
     }
     sx = scaleX;
@@ -596,7 +596,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     int id = this->resId;
     int resId = id;
     int baseId = id;
-    if (mode == 2) {
+    if (mode == RESCTRL_TEV_COLOR) {
         resId = 0x1B8C;
         baseId = 0x1B8C;
     }

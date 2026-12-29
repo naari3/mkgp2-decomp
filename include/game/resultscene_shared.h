@@ -227,7 +227,7 @@ static inline bool RSInput_Pressed(clMenuInput *in) {
 }
 
 static inline int RSDetail_Mode(ChoicePanel *d) {
-    return d->state < 2 ? 2 : d->mode;
+    return d->state < ChoicePanel::STATE_START_CONFIRM ? 2 : d->mode;
 }
 
 static inline bool RSDetail_Accept(ChoicePanel *d) {

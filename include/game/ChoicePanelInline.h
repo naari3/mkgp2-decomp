@@ -82,7 +82,7 @@ inline ChoicePanel::~ChoicePanel() {
 }
 
 inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
-    : active(enabled), sprites(2), state(0), shownMode(2), mode(initialMode),
+    : active(enabled), sprites(2), state(STATE_OPENING), shownMode(2), mode(initialMode),
       ax(213.0f), ay(250.0f), bx(426.0f), by(250.0f),
       idxA(index), idxB(index), credits(-1), creditOn(0), showFrame(0), showPrompts(0),
       nextIdx(0), fadeAlpha(0), fadeFrame(0), creditMgr(-1), changed(1), labels(4),
@@ -137,7 +137,7 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
 }
 
 inline int ChoicePanel::Choose(int v, bool unused) {
-    if (state == 0) return 0;
+    if (state == STATE_OPENING) return 0;
     mode = v;
     shownMode = -1;
     Update(0, unused);
@@ -165,7 +165,7 @@ inline void ChoicePanel::StartConfirm() {
     }
     sprites.at(1)->SetupAnim(anim, 1, 0);
     RefreshLayout();
-    state = 3;
+    state = STATE_CONFIRM;
 }
 
 inline void ChoicePanel::TickConfirm() {
@@ -182,7 +182,7 @@ inline void ChoicePanel::TickConfirm() {
         }
         cursor->Release();
         RefreshLayout();
-        state = 4;
+        state = STATE_HIDING;
     }
 }
 
@@ -208,7 +208,7 @@ inline void ChoicePanel::TickHide() {
         RefreshLayout();
         fadeAlpha = 0x80;
         fadeFrame = 0;
-        state = 5;
+        state = STATE_FADING_OUT;
         showPrompts = 0;
         frame->SetupAnim(0x11, 1, 0);
     }
@@ -246,7 +246,7 @@ inline void ChoicePanel::RefreshLayout() {
 }
 
 inline void ChoicePanel::UpdateCredits() {
-    if (state < 2 && creditOn == 1) {
+    if (state < STATE_START_CONFIRM && creditOn == 1) {
         bool unavailable;
         int needed = CreditMgr_GetCoinsNeeded(creditMgr);
         unavailable = needed <= 0 || CreditMgr_GetCoinsPerCredit(creditMgr) == -1;
@@ -268,7 +268,7 @@ inline void ChoicePanel::UpdateCredits() {
             labels.at(1)->SetTexture(PopupInfo_Get(idxA)->textB);
             labels.at(0)->ApplyAlign();
             labels.at(1)->ApplyAlign();
-            if (state == 0) {
+            if (state == STATE_OPENING) {
                 sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn, 1, 0);
             } else {
                 sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenLoop, 1, 0);
@@ -330,7 +330,7 @@ inline void ChoicePanel::PlaceTexts() {
 }
 
 inline void ChoicePanel::Update(int step, bool confirm) {
-    if (state == 0) {
+    if (state == STATE_OPENING) {
         if (fadeFrame <= 10) {
             fadeAlpha = (int)(128.0f * ((float)fadeFrame / 10.0f));
             fadeFrame++;
@@ -338,17 +338,17 @@ inline void ChoicePanel::Update(int step, bool confirm) {
         if (CountIdle() == 2 && cursor->IsRunning() != 1) {
             cursor->SetupAnim(0x9c, 1, 0);
             cursor->SetLoop(1);
-            state = 1;
+            state = STATE_CHOOSING;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
             showPrompts = 1;
             shownMode = -1;
         }
-    } else if (state == 1) {
+    } else if (state == STATE_CHOOSING) {
         if (!confirm) changed = 0;
         if (confirm == 1 && !changed) {
-            state = 2;
+            state = STATE_START_CONFIRM;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
             }
@@ -357,20 +357,20 @@ inline void ChoicePanel::Update(int step, bool confirm) {
             mode = Clamp<int>(old + step, 0, 1);
             if (old != mode) UiSE_SelectChange();
         }
-    } else if (state == 2) {
+    } else if (state == STATE_START_CONFIRM) {
         StartConfirm();
-    } else if (state == 3) {
+    } else if (state == STATE_CONFIRM) {
         TickConfirm();
-    } else if (state == 4) {
+    } else if (state == STATE_HIDING) {
         TickHide();
-    } else if (state == 5) {
+    } else if (state == STATE_FADING_OUT) {
         if (fadeFrame <= 15) {
             fadeAlpha = (int)(128.0f * (1.0f - (float)fadeFrame / 15.0f));
             fadeFrame++;
         }
-        if (CountIdle() == 2) state = 6;
+        if (CountIdle() == 2) state = STATE_CLOSED;
     }
-    if (shownMode != mode && state < 3 && state > 0) {
+    if (shownMode != mode && state < STATE_CONFIRM && state > STATE_OPENING) {
         int anim = mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenLoop : g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherLoop;
         sprites.at(0)->SetupAnim(anim, 1, 0);
         anim = mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenLoop : g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherLoop;

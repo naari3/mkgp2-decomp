@@ -307,7 +307,7 @@ void clMnCardT01::Update() {
     case STATE_FINISH:
         prompt->FadeOut();
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
-        if (detail->state == 6) {
+        if (detail->state == ChoicePanel::STATE_CLOSED) {
             state = STATE_DONE;
         }
         break;
@@ -322,7 +322,7 @@ void clMnCardT01::Update() {
         TextRenderer::GetInstance()->Draw(&texts[2], 4);
     }
     if (detail) {
-        if (state == 5) {
+        if (state == STATE_WAIT_PROMPT) {
             detail->Update(0, 0);
         } else {
             detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);

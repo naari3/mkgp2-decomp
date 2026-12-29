@@ -77,7 +77,7 @@ inline void CoinContinue::Update() {
         Select();
         break;
     case 2:
-        if (detail->state == 6) {
+        if (detail->state == ChoicePanel::STATE_CLOSED) {
             ItemDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
             o->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);

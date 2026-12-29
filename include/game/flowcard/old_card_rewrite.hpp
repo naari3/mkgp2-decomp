@@ -145,7 +145,7 @@ inline void OldCardRewrite::TickChoice() {
 }
 
 inline void OldCardRewrite::TickAccepted() {
-    if (this->msg->state == 0) {
+    if (this->msg->state == FlowPanel::STATE_CLOSED) {
         Finish();
         this->state = OldCardRewrite::STATE_CLOSE;
     }
@@ -215,14 +215,14 @@ inline void OldCardRewrite::Update() {
         TickEject();
         break;
     case OldCardRewrite::STATE_CLOSE:
-        if (this->credit->done != 0 && this->panel->state == 6 && this->msg->state == 0) {
+        if (this->credit->done != 0 && this->panel->state == ChoicePanel::STATE_CLOSED && this->msg->state == FlowPanel::STATE_CLOSED) {
             this->state = OldCardRewrite::STATE_DONE;
         }
         break;
     case OldCardRewrite::STATE_ERROR:
         break;
     case OldCardRewrite::STATE_NOTICE:
-        if (this->msg->state == 0) {
+        if (this->msg->state == FlowPanel::STATE_CLOSED) {
             PlayerData_ResetForFlow();
             this->state = OldCardRewrite::STATE_EJECT;
             card_eject_init();

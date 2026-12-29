@@ -288,7 +288,7 @@ void clRsCardT1::Update() {
         }
         break;
     case PHASE_CHECK_PLAYS:
-        if (message->state == 0) {
+        if (message->state == FlowPanel::STATE_CLOSED) {
             if (g_playerData.playsLeft <= 0) {
                 message->SetLayout(FLOWMSG_RENEW_DUE);
                 fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
@@ -307,7 +307,7 @@ void clRsCardT1::Update() {
         }
         break;
     case PHASE_CLOSE:
-        if (message->state == 0) {
+        if (message->state == FlowPanel::STATE_CLOSED) {
             finishState = 1;
             phase = PHASE_ERROR;
         }
@@ -552,7 +552,7 @@ void clRsCard::Update() {
             break;
         }
         case STATE_CLOSING:
-            if (list->Count() <= 0 && message->state == 0) {
+            if (list->Count() <= 0 && message->state == FlowPanel::STATE_CLOSED) {
                 done = 1;
                 state = STATE_DONE;
             }
