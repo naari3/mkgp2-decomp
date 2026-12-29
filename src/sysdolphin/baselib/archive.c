@@ -1,6 +1,7 @@
-// mkgp2's archive.c: HSD_ArchiveParse lives elsewhere in this build, and the
-// TU has extra helpers that are not in melee. Names of the non-melee
-// functions are guesses from their behavior.
+// mkgp2's archive.c has no HSD_ArchiveParse: the game reads an archive in
+// pieces from the disc and fills HSD_Archive itself (src/game/DVDLoad.cpp).
+// HSD_ArchiveGetPublicName, HSD_ArchiveTakeData and HSD_ArchiveFree are not
+// in melee; their names are guesses from what they do.
 #include "archive.h"
 
 #include <Runtime/platform.h>

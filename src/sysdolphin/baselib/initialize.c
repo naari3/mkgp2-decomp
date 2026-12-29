@@ -23,9 +23,10 @@ struct _HSD_ObjAllocData; /* initialize.h names it in a prototype before objallo
 #include <dolphin/os.h>
 #include <dolphin/vi.h>
 
-/* Triforce disk-ID setup (GCAInitDiskID). */
-extern void DI_InitMediaBoardCommands(s32);
-extern s32 AmBoot_ReadDiskID(void);
+/* Triforce disk-ID setup (GCAInitDiskID): src/triforce/dvdlow.c and
+ * amboot.c, whose headers do not declare them. */
+extern void DI_InitMediaBoardCommands(u32 seed);
+extern BOOL AmBoot_ReadDiskID(void);
 
 static void HSD_DVDInit(void);
 static void HSD_GXInit(void);
