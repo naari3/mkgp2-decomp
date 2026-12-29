@@ -3,6 +3,7 @@
  * ItemObject::DispatchHit), the held item's size and attach transform per character,
  * ground probes, launch and flight steps, wall bounces, hits spread to the
  * karts around, and the hit registry (ItemHitRegistry_*). */
+#include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
@@ -261,7 +262,7 @@ int ItemObject::CheckCollision()
         switch (result) {
         case ITEMCOLL_BLOCKED:
             if (st->HasFlag(ITEMFX_SHIELD)) {
-                SoundMgr_PlaySE_Positional(0xD4, position, 0);
+                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
@@ -303,7 +304,7 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
     switch (collision) {
     case ITEMCOLL_BLOCKED:
         if (bus->HasFlag(ITEMFX_SHIELD)) {
-            SoundMgr_PlaySE_Positional(0xD4, position, 0);
+            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
         }
     case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
@@ -1063,7 +1064,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
         }
-        SoundMgr_PlaySE_Positional(0x62, position, 0);
+        SoundMgr_PlaySE_Positional(SE_GROUND_EXPLOSION, position, 0);
     }
 }
 

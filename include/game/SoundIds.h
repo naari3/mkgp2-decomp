@@ -28,10 +28,12 @@ enum SoundId {
     SE_DK_RANDOM_AMBIENCE = 0x27, /* clMapEffectDK/DKC: at random times, volumes and pans */
     SE_DK_FALL = 0x2A,            /* clDKFallSound */
     SE_AMBIENCE_DK = 0x2C,        /* until the start: clMapEffectDK, clMapEffectDKC */
+    SE_WC_YUKINKO = 0x2D,         /* clWCYukinko */
     SE_AMBIENCE_WC = 0x2E,        /* until the start: clMapEffectWC */
     SE_AMBIENCE_PC = 0x31,        /* until the start: clMapEffectPC */
     SE_AMBIENCE_KP = 0x36,        /* until the start: clMapEffectKP, clMapEffectKPC */
     SE_KOOPA_FLAME = 0x37,        /* the KP challenge's Bowser breathing fire */
+    SE_RB_BUBBLE = 0x38,          /* clRBBubble */
     SE_AMBIENCE_RB = 0x39,        /* until the start: clMapEffectRB */
     SE_DK_RAIN = 0x3A,            /* clDKRain */
     SE_AMBIENCE_YI = 0x3E,        /* until the start: YIState */

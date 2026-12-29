@@ -5,6 +5,7 @@
  * so the functions are in reverse address order; the ==== markers give each
  * function's address.
  */
+#include "game/SoundIds.h"
 #include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/MenuInputReset.h"
@@ -939,7 +940,7 @@ int FlowTimer_Set(float value) {
         break;
     }
     if (crossed) {
-        SoundMgr_Play(3);
+        SoundMgr_Play(SE_TIME_WARNING);
         --g_flowTimerBeepsLeft;
     }
     g_flowTimerValue = value;
@@ -1045,23 +1046,23 @@ extern "C" void FlowCoinDisplay_Show(int player) {
 extern "C" {
 
 void PlaySelectChangeSE(void) {
-    SoundMgr_Play(5);
+    SoundMgr_Play(SE_MENU_SELECT_CHANGE);
 }
 
 void PlayCursorMoveSE(void) {
-    SoundMgr_Play(6);
+    SoundMgr_Play(SE_MENU_CURSOR);
 }
 
 void PlayDecideSE(void) {
-    SoundMgr_Play(8);
+    SoundMgr_Play(SE_MENU_DECIDE);
 }
 
 void PlayKeyPressSE(void) {
-    SoundMgr_Play(9);
+    SoundMgr_Play(SE_MENU_KEY);
 }
 
 void PlayNameDecideSE(void) {
-    SoundMgr_Play(8);
+    SoundMgr_Play(SE_MENU_DECIDE);
 }
 
 /* Plays the course-name voice for a course index. */

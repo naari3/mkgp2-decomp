@@ -1,6 +1,7 @@
 /* Item_MameBlock (0x80198ABC..0x801998F8): the MameBlock item: its tick
  * (Item_Tick_MameBlock, with the seek for the nearest kart ahead) and its
  * hit on a kart (Item_MameBlock_HitKart). */
+#include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/MathLib.h"
 #include "game/ItemMotionInline.h"
@@ -171,7 +172,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -181,7 +182,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (self->CheckWallCollision(&wall, 0)) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
-        SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -262,7 +263,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 alias = ItemAlias_HitRemapLookup(self->kind);
                 RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
                 self->DispatchHit(0, &self->position, state->target);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                 if (effect != 0) {
                     Vec3_Copy(&effect->pos, &self->position);
@@ -276,7 +277,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 if (result == ITEMCOLL_DEFLECTED) {
                     RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
                 }
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
                 break;
             case ITEMCOLL_NO_HIT:
                 Item_SetStep(self, MAME_FALL_OFF);

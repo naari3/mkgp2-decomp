@@ -8,6 +8,7 @@
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
+#include "game/SoundIds.h"
 #include "game/KartItem.h"
 #include "game/types/RaceContextArray.h"
 #include "game/HomingMarker.h"
@@ -2292,9 +2293,9 @@ int KartDriver::TickHammerAttack() {
         if (currentItemId == ITEM_PIKOPIKO_HAMMER || currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
             Vec pos;
 
-            SoundMgr_PlaySE(0xC0);
+            SoundMgr_PlaySE(SE_PIKOPIKO_HAMMER);
             GetJointPosition(-1, &pos);
-            SoundMgr_SetPos(0xC0, &pos);
+            SoundMgr_SetPos(SE_PIKOPIKO_HAMMER, &pos);
         }
         if (itemResult > 0 && --itemResult == 0) {
             ClearCurrentItem();
@@ -2442,11 +2443,11 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     self->stageArmed = 1;
     float *m = *self->model->GetJObjLocalMatrix();
     if (state == KARTANIM_ITEM_ATTACK) {
-        SoundMgr_PlaySE(0x68);
-        SoundMgr_SetPosXYZ(0x68, m[3], m[7], m[11]);
+        SoundMgr_PlaySE(SE_ITEM_ATTACK);
+        SoundMgr_SetPosXYZ(SE_ITEM_ATTACK, m[3], m[7], m[11]);
     } else if (state == KARTANIM_ITEM_B_ATTACK) {
-        SoundMgr_PlaySE(0x69);
-        SoundMgr_SetPosXYZ(0x69, m[3], m[7], m[11]);
+        SoundMgr_PlaySE(SE_ITEM_B_ATTACK);
+        SoundMgr_SetPosXYZ(SE_ITEM_B_ATTACK, m[3], m[7], m[11]);
     }
 }
 

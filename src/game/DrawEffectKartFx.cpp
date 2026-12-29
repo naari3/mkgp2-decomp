@@ -6,6 +6,7 @@
  * Effect_X_Update below is one effect's per-frame callback. The tables
  * first: per-character scales (CHARA_* order) and the curves the effects
  * read. */
+#include "game/SoundIds.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/MathLib.h"
 #include "game/types/KartFxState.h"
@@ -2307,7 +2308,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if(self->work.children[3]) { self->work.children[3]->slot.visible=1; self->work.children[3]->slot.alpha=1.0f; self->work.children[3]->rot.z=0.0f; }
             if(self->work.children[4]) self->work.children[4]->slot.visible=0;
             self->work.charge.scale=1.0f; self->work.charge.t=0.0f;
-            if(self->variant!=0) SoundMgr_PlaySE_Positional(0xA4,self->pos,0);
+            if(self->variant!=0) SoundMgr_PlaySE_Positional(SE_HANSYA_SHIELD,self->pos,0);
             ++self->step;
             break;
         case DRAWEFFECT_STATE_RUN: break;
@@ -2396,10 +2397,10 @@ void KartFx_Shield_Update(DrawEffect *self) {
     if(self->variant==0) {
         if(self->work.flags[1]<0) {
             if(self->work.flags[0]) {
-                self->work.flags[1]=SoundMgr_FindFreeSEChannel(0xA3);
-                if(self->work.flags[1]>=0) SoundMgr_PlaySE_Positional(0xA3,self->pos,self->work.flags[1]);
+                self->work.flags[1]=SoundMgr_FindFreeSEChannel(SE_SHIELD_LOOP);
+                if(self->work.flags[1]>=0) SoundMgr_PlaySE_Positional(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
             }
-        } else SoundMgr_PlaySE_WithChannel(0xA3,self->pos,self->work.flags[1]);
+        } else SoundMgr_PlaySE_WithChannel(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
     }
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -3815,7 +3816,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
 
     if (self->finished) {
         if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x99, self->work.flags[0]);
+            SoundMgr_StopSE_OrSpecial(SE_GURU_SWIRL, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
         if (self->work.children[0] != 0) {
@@ -3850,15 +3851,15 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
     }
     if (on) {
         if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_FindFreeSEChannel(0x99);
+            self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_GURU_SWIRL);
             if (self->work.flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(0x99, self->pos, self->work.flags[0]);
+                SoundMgr_PlaySE_Positional(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x99, self->pos, self->work.flags[0]);
+            SoundMgr_PlaySE_WithChannel(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
         }
     } else if (self->work.flags[0] >= 0) {
-        SoundMgr_StopSE_OrSpecial(0x99, self->work.flags[0]);
+        SoundMgr_StopSE_OrSpecial(SE_GURU_SWIRL, self->work.flags[0]);
         self->work.flags[0] = -1;
     }
 }
@@ -4484,7 +4485,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
         }
         self->work.children[0] = 0;
         if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x9F, self->work.flags[0]);
+            SoundMgr_StopSE_OrSpecial(SE_KYUUSYUU, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
         self->Free();
@@ -4497,12 +4498,12 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
             self->slot.alpha = 1.0f;
         }
         if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_FindFreeSEChannel(0x9F);
+            self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_KYUUSYUU);
             if (self->work.flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(0x9F, self->pos, self->work.flags[0]);
+                SoundMgr_PlaySE_Positional(SE_KYUUSYUU, self->pos, self->work.flags[0]);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0x9F, self->pos, self->work.flags[0]);
+            SoundMgr_PlaySE_WithChannel(SE_KYUUSYUU, self->pos, self->work.flags[0]);
         }
     } else {
         self->slot.alpha -= 0.05f;
@@ -4510,7 +4511,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
             self->slot.alpha = 0.0f;
         }
         if (self->work.flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0x9F, self->work.flags[0]);
+            SoundMgr_StopSE_OrSpecial(SE_KYUUSYUU, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
     }

@@ -9,6 +9,7 @@
  * 0x80495E50..0x80495E80 and .sdata 0x806CFC18..0x806CFC30; the compiler
  * emits the class names, RTTI, base list and vtable.
  */
+#include "game/SoundIds.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
@@ -120,8 +121,8 @@ clRBBubble::clRBBubble(clNormal3D *root) {
 }
 
 clRBBubble::~clRBBubble() {
-    if (SoundMgr_IsActive(0x38)) {
-        SoundMgr_Stop(0x38);
+    if (SoundMgr_IsActive(SE_RB_BUBBLE)) {
+        SoundMgr_Stop(SE_RB_BUBBLE);
     }
     if (emitters != 0) {
         delete[] emitters;
@@ -141,8 +142,8 @@ clRBBubble::~clRBBubble() {
 }
 
 void clRBBubble::Enable(bool on) {
-    if (!on && SoundMgr_IsActive(0x38)) {
-        SoundMgr_Stop(0x38);
+    if (!on && SoundMgr_IsActive(SE_RB_BUBBLE)) {
+        SoundMgr_Stop(SE_RB_BUBBLE);
     }
 }
 
@@ -238,10 +239,10 @@ void clRBBubble::Update() {
             e->delay = 10;
         }
     }
-    if (!SoundMgr_IsActive(0x38)) {
-        SoundMgr_PlaySE(0x38);
+    if (!SoundMgr_IsActive(SE_RB_BUBBLE)) {
+        SoundMgr_PlaySE(SE_RB_BUBBLE);
     }
-    SoundMgr_SetPos(0x38, &nearest);
+    SoundMgr_SetPos(SE_RB_BUBBLE, &nearest);
     UpdateParticles();
 }
 
