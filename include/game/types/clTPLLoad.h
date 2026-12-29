@@ -11,8 +11,7 @@
 /* GXTexObj/GXTlutObj: the SDK's when the unit has them (G2DLoad.cpp), else
  * the same-sized stand-ins (clTPLLoad.cpp builds without include/libc). */
 #ifndef _DOLPHIN_GX_GXSTRUCT_H_
-#include "game/types/GXTexObj.h"
-#include "game/types/GXTlutObj.h"
+#include <dolphin/gx/GXStruct.h>
 #endif
 
 /* One palette entry bound for drawing (TEXBindPaletteEntry_CI/_RGB), with

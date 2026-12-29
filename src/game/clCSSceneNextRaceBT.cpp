@@ -18,7 +18,7 @@
 #include "game/ChoicePanel.h"
 #include "game/types/clButtonLamp.h"
 #include "game/FlowScene.h"
-#include "game/TextRenderer.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/Sprite.h"
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"

@@ -10,7 +10,7 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
-#include "game/TextRenderer.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/ChoicePanelInline.h"
 #include "game/clMnSetting.h"
 #include "game/CardSave_Tick.h"

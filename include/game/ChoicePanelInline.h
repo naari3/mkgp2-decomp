@@ -21,8 +21,8 @@
  * game/resultscene_shared.h (which declares the same things). */
 #include "game/sprite/Sprite.h"
 #include "game/resultscene_private.h"
-#include "game/TexMgr.h"
-#include "game/TextRenderer.h"
+#include "game/types/TextManager.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/PopupInfo.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/ResCtrl.h"

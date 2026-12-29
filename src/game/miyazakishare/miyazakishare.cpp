@@ -9,7 +9,7 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
-#include "game/types/GXColor.h"
+#include <dolphin/gx/GXStruct.h>
 #include "game/types/WGPipe.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_MObj.h"

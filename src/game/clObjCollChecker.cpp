@@ -3,8 +3,8 @@
  * collision lists, and the collision object setters. */
 #include "game/clObjCollChecker.h"
 #include "game/types/Vec3c.h"
-#include "game/Collision.h"
-#include "game/Collision.h"
+#include <dolphin/mtx.h>
+#include "game/types/CollisionObject.h"
 
 /*
  * Collision manager (0x80208E30..0x80209330): two lists of object chains,

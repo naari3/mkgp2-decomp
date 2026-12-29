@@ -46,8 +46,6 @@ typedef std::unique_ptr<Sprite> OwnedSprite;
 /* 0x230-byte text sprite (ctor TextManager::Init). */
 #define TEXTMANAGER_STRINGNODE_DTOR
 #include "game/types/TextManager.h"
-#include "game/TexMgr.h"
-#include "game/TextRenderer.h"
 
 #include "game/types/clFlowCard.h"
 

@@ -4,7 +4,6 @@
 #include "game/types/size_t.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/TexMgr.h"
 #include "game/BootDispatcher.h"
 #include "game/CreditMgr.h"
 #include "game/types/clMnTaskManager.h"

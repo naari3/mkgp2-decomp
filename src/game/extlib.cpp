@@ -10,7 +10,7 @@
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/types/GXColor.h"
+#include <dolphin/gx/GXStruct.h>
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/DObjNav.h"

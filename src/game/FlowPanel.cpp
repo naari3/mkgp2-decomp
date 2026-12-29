@@ -20,7 +20,7 @@
 #include "game/types/Sprite.h"
 #include "game/types/size_t.h"
 #include "game/types/ResCtrl.h"
-#include "game/FlowPanelNative.h"
+#include "game/TitleNameHud.h"
 #include "game/SpriteHandle.h"
 #include "game/UISeHelpers.h"
 #include "game/types/operator_new.h"

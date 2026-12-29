@@ -14,8 +14,7 @@ extern "C" {
 /* This unit's .data, 0x804221C8..0x80422208. */
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
 #include "game/TlutNames.h"
-#include "game/types/GXTexObj.h"
-#include "game/types/GXTlutObj.h"
+#include <dolphin/gx/GXStruct.h>
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
 
