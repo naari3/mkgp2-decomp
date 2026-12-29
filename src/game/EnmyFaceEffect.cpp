@@ -921,8 +921,7 @@ union FaceDrawPipe { float f32; unsigned int u32; };
 
 /* Transforms the two quads of the face by their two matrices: the plain
  * quads without a photo, the paletted photo's or the standard photo's. */
-static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase,
-                                  FaceMtx *world) {
+inline void clEFacePoly::BuildFaceQuads(FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
     FaceMtx *matrix;
     const FaceDrawVec *standard;
     const FaceDrawVec *alternate;
@@ -941,9 +940,9 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
         a = alternate;
         s = standard;
         for (j = 0; j < 4; ++j) {
-            if (self->photoRes < 0) {
+            if (photoRes < 0) {
                 PSMTXMultVec(*matrix, n, q);
-            } else if (self->hasPal == 1) {
+            } else if (hasPal == 1) {
                 PSMTXMultVec(*matrix, a, q);
             } else {
                 PSMTXMultVec(*matrix, s, q);
@@ -1112,16 +1111,16 @@ struct FaceMtxRef {
 
 /* Transforms the overlay quads by each effect matrix raised by the rise
  * offset, then scaled and moved. */
-static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase,
-                                     FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
+inline void clEFacePoly::BuildOverlayQuads(FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase, FaceMtx scale,
+                                           FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
     int j;
     int i;
     FaceDrawVec *dstRow = vertexBase;
     int matrixOffset;
     for (i = 0, matrixOffset = 0; i < 2; ++i) {
-        float(*source)[4] = ((clEFacePolyEffect *)((char *)self->effect + matrixOffset))->mtx[0];
+        float(*source)[4] = ((clEFacePolyEffect *)((char *)effect + matrixOffset))->mtx[0];
         PSMTXCopy(FaceMtxRef(source).rows, copy);
-        Vec3c localOffset(self->effect->riseOffset);
+        Vec3c localOffset(effect->riseOffset);
         copy[0][3] += localOffset.x;
         copy[1][3] += localOffset.y;
         copy[2][3] += localOffset.z;
@@ -1267,7 +1266,7 @@ void clEFacePoly::DrawPoly() {
     FaceDrawVec *vertexBase = vertices;
     Vec2 *uvBase;
     const FaceDrawVec *alternateBase = sQuadWide;
-    BuildFaceQuads(this, vertexBase, alternateBase, world);
+    BuildFaceQuads(vertexBase, alternateBase, world);
     Resource_LoadTexUV(nameRes, rect);
     uvBase = uv;
     FillDisplacedFaceUV(uvBase, rect, &offset);
@@ -1294,7 +1293,7 @@ void clEFacePoly::DrawPoly() {
     }
     int kind = effect->anim;
     if (kind != -1) {
-        BuildOverlayQuads(this, vertexBase, alternateBase, scale, translation, temporary, copy);
+        BuildOverlayQuads(vertexBase, alternateBase, scale, translation, temporary, copy);
         Resource_LoadTexUV(sFaceSprites[kind], rect);
         offset.x += offset.x;
         offset.z += offset.z;

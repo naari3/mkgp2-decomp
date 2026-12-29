@@ -170,6 +170,10 @@ public:
     void Draw();
     void DrawPen(const int &pen, float (&projection)[3][4], float (&translation)[3][4], float (&temporary)[3][4]);
     void DrawPoly();
+    /* DrawPoly's vertices (EnmyFaceEffect.cpp). */
+    inline void BuildFaceQuads(Vec *vertexBase, const Vec *alternateBase, Mtx *world);
+    inline void BuildOverlayQuads(Vec *vertexBase, const Vec *&alternateBase, Mtx scale, Mtx translation, Mtx temporary,
+                                  Mtx copy);
     void Trigger(int item);
     void FaceScale(float scale);
     void FacePosition(clEFace3D *face);
