@@ -1,9 +1,7 @@
-/* 0x800F2620..0x800F2D60: the heart (ITEM_HEART, it_m_05_heart.dat). Update
- * drives a three-state machine (spawn / active / release); while active it
- * alternates between the carry phase (item orbits above the holder's kart)
- * and the release phase (glow effects on every other kart holding an item,
- * then the item drifts away). `sub` is the item's common work area. */
-
+/* 0x800F2620..0x800F2D60: the heart (ITEM_HEART, it_m_05_heart.dat). It
+ * bobs above the holder's hand until used; used, it sends six hearts around
+ * every other kart that holds an item, takes those items 20 frames later
+ * and rises away. */
 #include "game/DegToRad.h"
 #include "game/types/DrawEffect.h"
 #include "game/JointByName.h"
@@ -150,7 +148,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* The sub steps of the used heart compound (0 is ITEM_STEP_SETUP). */
+/* The sub steps of the used heart (0 is ITEM_STEP_SETUP). */
 enum HeartCompoundSubStep {
     HEART_CIRCLE = 1, /* the hearts circle the other karts for 20 frames */
     HEART_TAKEN = 2   /* their items are gone */
