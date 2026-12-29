@@ -397,6 +397,13 @@ extern "C" unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold)
     return (CalendarSeconds(&now) - CalendarSeconds(&boot)) / 3600 >= threshold;
 }
 
+static inline void SetRegionOptions(int card, int coin, int speedKmh) {
+    g_backupData.options.cardRw = card;
+    g_backupData.options.cardRwAvailable = card;
+    g_backupData.options.coin = coin;
+    g_backupData.options.speedKmh = speedKmh;
+}
+
 /* Stamps the backup working copy with OSGetTime() and, when backup is
  * available and idle, publishes it to g_backupShadowCopy.d. */
 void Backup_PublishShadowCopy(void) {
@@ -427,15 +434,9 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.options.b28 = 0;
     g_backupData.options.vsBonus = 0;
     if (g_backupData.options.region == 0) {
-        g_backupData.options.cardRw = 1;
-        g_backupData.options.cardRwAvailable = 1;
-        g_backupData.options.coin = 1;
-        g_backupData.options.speedKmh = 1;
+        SetRegionOptions(1, 1, 1);
     } else if (g_backupData.options.region == 1) {
-        g_backupData.options.cardRw = 1;
-        g_backupData.options.cardRwAvailable = 1;
-        g_backupData.options.coin = 0;
-        g_backupData.options.speedKmh = 1;
+        SetRegionOptions(1, 0, 1);
     } else {
         g_backupData.options.cardRw = 0;
         g_backupData.options.cardRwAvailable = 0;
