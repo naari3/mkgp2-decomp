@@ -425,7 +425,7 @@ void Item_Tick_Onara(ItemObject *self) {
         break;
     case ITEM_STATE_ACTIVE:
         if (self->common.timers[0] == 0) {
-            ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
+            ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT);
             if (cloud != 0) {
                 cloud->common.SetAliasFrom(self->common);
                 Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());

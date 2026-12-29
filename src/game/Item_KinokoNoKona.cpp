@@ -224,7 +224,7 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) 
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
+        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT);
         if (p != 0) {
             p->common.SetAliasFrom(*w);
             Vec3_Copy(&p->position, &self->position);

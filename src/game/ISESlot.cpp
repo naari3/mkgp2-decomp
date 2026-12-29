@@ -133,7 +133,7 @@ int ISESlot::FrameUpdate() {
                 if (item != 0) {
                     ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
                 }
-                item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT, 0xFF);
+                item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT);
                 ItemObject_SetOwner(item, kartIdx, owner);
             } else {
                 AimItem();
@@ -226,7 +226,7 @@ void ISESlot::TimedRemapAndSpawn() {
         result = ITEM_BLACK_KOURA;
     }
     timer = 0.0f;
-    item = ItemObject_SpawnWithAlias(result, 0xFF);
+    item = ItemObject_SpawnWithAlias(result);
     ItemObject_SetOwner(item, kartIdx, owner);
     subState++;
 }

@@ -41,7 +41,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     if (w->launch) {
         if (w->launch == ITEM_LAUNCH_RELEASE) {
             for (int i = 0; i < 3; i++) {
-                ItemObject *o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
+                ItemObject *o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT);
                 if (o) {
                     o->variant = i;
                     o->common.SetUserFrom(*w);

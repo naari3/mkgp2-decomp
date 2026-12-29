@@ -41,7 +41,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work);
 
 static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
 {
-    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
     if (spawn) {
         spawn->common.SetAliasFrom(*work);
         Vec3_Copy(&spawn->position, &item->position);

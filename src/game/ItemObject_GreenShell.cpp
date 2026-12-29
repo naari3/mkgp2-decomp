@@ -385,7 +385,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
         }
         break;
     case ITEM_BLACK_KOURA:
-        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
         if (o != 0) {
             o->common.SetAliased(w->aliased);
             if (copyTimer) {

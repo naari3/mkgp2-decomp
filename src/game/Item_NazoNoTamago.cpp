@@ -59,7 +59,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             break;
         case 1:
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
-            e = ItemObject_SpawnWithAlias(ITEM_TERESA, 0xFF);
+            e = ItemObject_SpawnWithAlias(ITEM_TERESA);
             if (e != 0) {
                 e->variant = 1;
                 Vec3_Copy(&e->position, &self->position);
@@ -68,7 +68,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case 2:
-            e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+            e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
             if (e != 0) {
                 e->common.SetAliasFrom(*sub);
                 Vec3_Copy(&e->position, &self->position);

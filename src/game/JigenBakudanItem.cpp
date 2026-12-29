@@ -47,7 +47,7 @@ extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *c
 extern "C" void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context);
 static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
 {
-    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
     if (spawn) {
         Vec3_Copy(&spawn->position, &item->position);
         spawn->common.SetUserFrom(*context);
@@ -596,7 +596,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     case ITEM_JIGEN_BAKUDAN_BIG: {
-        ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+        ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
         if (spawn) {
             spawn->common.SetAliasFrom(*context);
             Vec3_Copy(&spawn->position, &item->position);

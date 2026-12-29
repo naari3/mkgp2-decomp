@@ -7,13 +7,13 @@
 #include "game/DrawEffectBurstFx.h"
 #include "game/ItemHitFlash.h"
 #include "game/DrawEffectKartFx.h"
+#include "game/DrawEffectSpriteFx.h"
 #include "game/types/SpriteSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
 extern "C" {
 /* The update callback of each DrawEffect type, read by the spawn functions. */
-#include "game/DrawEffectSpriteFx.h"
 CameraView g_drawEffectCamera;
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
