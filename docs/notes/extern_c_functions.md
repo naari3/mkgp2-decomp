@@ -38,5 +38,10 @@ linkage: the sweep closed such blocks around SpriteHandle.h,
 BootDispatcher.h and types/RoundResult.h where it had to (RankLog.cpp,
 ChoicePanelInline.h, resultscene_shared.h).
 
-Functions defined inside an `extern "C" { }` block (no prefix of their own)
-were not part of this sweep.
+Functions declared or defined inside an `extern "C" { }` block (no prefix of
+their own) were not part of this sweep. `tools/helpers/unwrap_c_linkage.py
+<headers or .cpp files>` does those: it drops the blocks, keeps what a C unit
+uses, takes the mangled names from the objects into symbols.txt and checks
+main.dol. Done so far (12-29, fakematch thread): the item, draw effect,
+sprite and flow headers (227 functions). Blocks around data do nothing in
+MWCC (a global's name is never mangled), so they only have to go.
