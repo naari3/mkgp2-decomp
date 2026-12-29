@@ -57,8 +57,14 @@ static const int kPerfectBonus[3] = {
 };
 /* By cup, short and long. */
 static const float kParTime[8][2] = {
-    { 114.0f, 116.0f }, { 126.0f, 117.0f }, { 117.0f, 142.0f }, { 125.0f, 150.0f },
-    { 130.0f, 157.0f }, { 137.0f, 144.0f }, { 135.0f, 132.0f }, { 144.0f, 142.0f },
+    { 114.0f, 116.0f }, /* CUP_MR */
+    { 126.0f, 117.0f }, /* CUP_DK */
+    { 117.0f, 142.0f }, /* CUP_WC */
+    { 125.0f, 150.0f }, /* CUP_PC */
+    { 130.0f, 157.0f }, /* CUP_KP */
+    { 137.0f, 144.0f }, /* CUP_RB */
+    { 135.0f, 132.0f }, /* CUP_YI */
+    { 144.0f, 142.0f } /* CUP_DN */
 };
 extern const int g_coinMilestoneCharas[CHARA_COUNT] = {
     CHARA_MARIO, CHARA_PEACH, CHARA_DK, CHARA_MSPACMAN, CHARA_WALUIGI, CHARA_YOSHI, CHARA_BOWSER,

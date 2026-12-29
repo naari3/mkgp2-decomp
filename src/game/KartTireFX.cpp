@@ -34,7 +34,19 @@ extern "C" {
 /* Wheel scale per CharacterId on the shared cart_tire.dat (Mametchi's are
  * smaller); a character's own tire set is not scaled. */
 float g_kartTireScaleByCharacter[CHARA_COUNT] = {
-    1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f
+    1.0f, /* CHARA_MARIO */
+    1.0f, /* CHARA_LUIGI */
+    1.0f, /* CHARA_WARIO */
+    1.0f, /* CHARA_PEACH */
+    1.0f, /* CHARA_BOWSER */
+    1.0f, /* CHARA_TOAD */
+    1.0f, /* CHARA_DK */
+    1.0f, /* CHARA_YOSHI */
+    1.0f, /* CHARA_PACMAN */
+    1.0f, /* CHARA_MSPACMAN */
+    1.0f, /* CHARA_BLINKY */
+    1.0f, /* CHARA_WALUIGI */
+    0.75f /* CHARA_MAMETCH */
 };
 }
 

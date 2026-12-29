@@ -34,8 +34,26 @@
 #include "game/InputButtons.h"
 extern "C" {
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
-extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
-extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
+extern const int g_resultCupModelRes[8][2] = {
+    { 2720, 2721 }, /* CUP_MR */
+    { 2692, 2693 }, /* CUP_DK */
+    { 2678, 2679 }, /* CUP_WC */
+    { 2734, 2735 }, /* CUP_PC */
+    { 2706, 2707 }, /* CUP_KP */
+    { 2752, 2753 }, /* CUP_RB */
+    { 2772, 2773 }, /* CUP_YI */
+    { 2762, 2763 } /* CUP_DN */
+};
+extern const int g_resultCupSpriteRes[8] = {
+    5286, /* CUP_MR */
+    5284, /* CUP_DK */
+    5283, /* CUP_WC */
+    5287, /* CUP_PC */
+    5285, /* CUP_KP */
+    5288, /* CUP_RB */
+    5290, /* CUP_YI */
+    5289 /* CUP_DN */
+};
 } /* extern "C" */
 
 struct InputManager;
