@@ -211,6 +211,13 @@ inline void TextManager::PositionOffsetText(const Vec2 &position, float offset, 
     SetPos(x + slide, position.y);
 }
 
+static inline void SetItemTexts(TextManager *(&text)[8], const char *string) {
+    text[4]->SetTexture(string);
+    text[5]->SetTexture(string);
+    text[6]->SetTexture(string);
+    text[7]->SetTexture(string);
+}
+
 clFlowCCDate::clFlowCCDate() : camera(1), live(1), brakeLatched(0), flashTimer(0), indicator(0) {
     int i;
     indicator = new SpritePairOwner(0x75, 0x4A, RES_JOU_CAPTION_SELECT, RES_JOU_CAPTION_SELECT, 6);
@@ -508,10 +515,7 @@ clFlowCCItem::clFlowCCItem() :
     text[3]->SetTexture(GetLangText(LANG_CHECK_ITEMS_OF, -1), count, 60);
     /* Written out one by one: a loop over texts 4..7 changes the code.
      * not matching: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
-    text[4]->SetTexture(" ");
-    text[5]->SetTexture(" ");
-    text[6]->SetTexture(" ");
-    text[7]->SetTexture(" ");
+    SetItemTexts(text, " ");
     text[0]->advance = -6.0f;
     text[2]->advance = -1.0f;
     text[1]->advance = -2.0f;
@@ -786,10 +790,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) :
     text[3]->SetTexture(GetLangText(LANG_CHECK_ITEMS_OF, -1), unlockedCount, 56);
     /* Written out one by one: a loop over texts 4..7 changes the code.
      * not matching: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
-    text[4]->SetTexture(" ");
-    text[5]->SetTexture(" ");
-    text[6]->SetTexture(" ");
-    text[7]->SetTexture(" ");
+    SetItemTexts(text, " ");
     text[0]->advance = -6.0f;
     text[2]->advance = -1.0f;
     text[1]->advance = -2.0f;
@@ -808,10 +809,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) :
     if (unlockedCount == 0) {
         /* Written out one by one: a loop over texts 4..7 changes the code.
          * not matching: `for (i = 4; i < 8; i++) text[i]->SetTexture("");` */
-        text[4]->SetTexture("");
-        text[5]->SetTexture("");
-        text[6]->SetTexture("");
-        text[7]->SetTexture("");
+        SetItemTexts(text, "");
         grp[1]->SetAnimParamCached(resId, RES_BLANK);
         grp[1]->SetAnimParamCached(paramId, RES_BLANK);
     }
@@ -969,10 +967,7 @@ void clFlowCCCharaItem::Select(int delta) {
             if (oldSlot < 0) {
                 /* Written out one by one: a loop over texts 4..7 changes the code.
                  * not matching: `for (i = 4; i < 8; i++) text[i]->SetTexture("");` */
-                text[4]->SetTexture("");
-                text[5]->SetTexture("");
-                text[6]->SetTexture("");
-                text[7]->SetTexture("");
+                SetItemTexts(text, "");
                 grp[1]->SetAnimParamCached(resId, RES_BLANK);
                 grp[1]->SetAnimParamCached(paramId, RES_BLANK);
             }
