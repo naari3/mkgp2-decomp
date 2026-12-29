@@ -514,7 +514,7 @@ static void DbgScene_Setup2D() {
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
-    GXSetScissor(0, 0, 0x280, 0x1E0);
+    GXSetScissor(0, 0, 640, 480);
     up.x = 0.0f;
     up.y = -1.0f;
     up.z = 0.0f;

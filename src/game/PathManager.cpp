@@ -200,68 +200,68 @@ int PathManager::UpdateAll()
         if (e->pathVariant != e->kart->lapSegment) {
             int variant = e->kart->lapSegment;
             if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
-                e->SetSegmentNode(variant, 0x2E, 0x65, 0xE, 0x47);
+                e->SetSegmentNode(variant, 46, 101, 14, 71);
             }
             if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
-                e->SetSegmentNode(variant, 0x38, 0xB7, 0x47, 0x141);
+                e->SetSegmentNode(variant, 56, 183, 71, 321);
             }
             if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
-                e->SetSegmentNode(variant, 0x3B, 0xA3, 0x24, 0x82);
+                e->SetSegmentNode(variant, 59, 163, 36, 130);
             }
             e->pathVariant = variant;
         }
         if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x38,0x3E)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0xB7,0xC1)) node = FindNode(cursor, e, e->node,0,4);
+                if (RANGE(56,62)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(183,193)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             } else {
-                if (RANGE(0x47,0x4D)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0x141,0x147)) node = FindNode(cursor, e, e->node,0,4);
+                if (RANGE(71,77)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(321,327)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             }
         } else if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x3A,0x40)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0xA2,0xA8)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0x69,0xA2)) node = FindNode(cursor, e, e->node,0,5);
+                if (RANGE(58,64)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(162,168)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(105,162)) node = FindNode(cursor, e, e->node,0,5);
                 else NORMAL();
             } else {
-                if (RANGE(0x23,0x29)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0x81,0x87)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0x32,0x78)) node = FindNode(cursor, e, e->node,0,5);
+                if (RANGE(35,41)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(129,135)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(50,120)) node = FindNode(cursor, e, e->node,0,5);
                 else NORMAL();
                 if (node >= e->node) { if (node == 0x64) node++; }
                 else { if (node == 0x64) node--; }
             }
         } else if (g_cupId == CUP_KP) {
             if (g_longRoundFlag == 0) {
-                if (RANGE(0x1E,0x37)) node = FindNode(cursor, e, e->node,0,5); else NORMAL();
+                if (RANGE(30,55)) node = FindNode(cursor, e, e->node,0,5); else NORMAL();
             } else {
-                if (RANGE(0x1E,0x37)) node = FindNode(cursor, e, e->node,0,5); else NORMAL();
+                if (RANGE(30,55)) node = FindNode(cursor, e, e->node,0,5); else NORMAL();
             }
         } else if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x2E,0x34)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0x65,0x6B)) node = FindNode(cursor, e, e->node,0,4);
+                if (RANGE(46,52)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(101,107)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             } else {
-                if (RANGE(0xE,0x14)) node = FindNode(cursor, e, e->node,0,4);
-                else if (RANGE(0x47,0x4D)) node = FindNode(cursor, e, e->node,0,4);
+                if (RANGE(14,20)) node = FindNode(cursor, e, e->node,0,4);
+                else if (RANGE(71,77)) node = FindNode(cursor, e, e->node,0,4);
                 else NORMAL();
             }
         } else if (g_cupId == CUP_YI) {
             if (g_longRoundFlag == 0) {
                 if (g_reverseRoundFlag == 0) {
-                    if (RANGE(0x5C,0x60)) node = FindNode(cursor, e, 0x60,-1,2); else NORMAL();
+                    if (RANGE(92,96)) node = FindNode(cursor, e, 96,-1,2); else NORMAL();
                 } else {
-                    if (RANGE(0x12,0x17)) node = FindNode(cursor, e, 0x17,-1,2); else NORMAL();
+                    if (RANGE(18,23)) node = FindNode(cursor, e, 23,-1,2); else NORMAL();
                 }
             } else {
                 if (g_reverseRoundFlag == 0) {
-                    if (RANGE(0x98,0x9D)) node = FindNode(cursor, e, 0x9D,-1,2); else NORMAL();
+                    if (RANGE(152,157)) node = FindNode(cursor, e, 157,-1,2); else NORMAL();
                 } else {
-                    if (RANGE(0x14,0x18)) node = FindNode(cursor, e, 0x18,-1,2); else NORMAL();
+                    if (RANGE(20,24)) node = FindNode(cursor, e, 24,-1,2); else NORMAL();
                 }
             }
         } else NORMAL();
