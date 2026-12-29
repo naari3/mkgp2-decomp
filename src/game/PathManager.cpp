@@ -36,9 +36,8 @@ static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int t
 extern "C" unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos);
 float Point_Distance(float ax, float ay, float az, float bx, float by, float bz);
 
-/* The path
- * manager embeds the path cursor at offset 0 (PathManager.h
- * has the layout). */
+/* The path manager embeds the path cursor at offset 0 (PathManager.h has the
+ * layout). */
 PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, float *x, float *y, float *z) : cursor(0)
 {
     DetachAll();
@@ -55,9 +54,9 @@ PathManager::~PathManager()
     DetachAll();
 }
 
-/* Claim a path participant slot
- * (first free one when slot == -1) for a car and reset its progress.
- * The free-slot search is a plain loop; mwcc fully unrolls it. */
+/* Claim a path participant slot (first free one when slot == -1) for a car
+ * and reset its progress. The free-slot search is a plain loop; mwcc fully
+ * unrolls it. */
 int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject *car, KartDriver *kart, int slot)
 {
     if (cursor.HasPathLoaded() == 0) {

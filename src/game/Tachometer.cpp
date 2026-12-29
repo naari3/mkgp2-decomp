@@ -116,9 +116,8 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 float Tach_GetDigitSpeed();
 void Tach_PlaceFrame();
 
-/* The three ResCtrl
- * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
- * its destroy-local actions. */
+/* The three ResCtrl locals have an empty inline dtor (__dt__7ResCtrlFv),
+ * which gives the extab its destroy-local actions. */
 extern "C" int Tachometer_Init()
 {
     if (g_tachometer_isInitialized == 1) {
