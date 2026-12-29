@@ -315,8 +315,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
 
     self->velocity.y += -0.2f;
-    self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+    Item_AccelForClass(self, 12.0f, 17.0f);
     Angle_TurnBy(self->rotation.x, 15.0f);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);

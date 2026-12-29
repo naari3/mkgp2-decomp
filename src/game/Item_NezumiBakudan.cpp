@@ -183,8 +183,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, w->driver);

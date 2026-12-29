@@ -105,7 +105,6 @@ void Item_Tick_Teresa(ItemObject *self) {
  * mode. */
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     Vec kartPos;
-    short alias;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -175,8 +174,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         self->EaseScale(1.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            alias = ItemAlias_HitRemapLookup(self->kind);
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias);
+            Item_SayHit(self, sub->driver);
             sub->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);

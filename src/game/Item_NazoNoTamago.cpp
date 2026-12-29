@@ -191,17 +191,8 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         self->EaseScale(3.0f);
         hit = self->CheckCollision();
         switch (hit) {
-        case ITEMCOLL_HIT: {
-            short alias;
-            int last;
-            if (self->subStep == ITEM_TOSS_LANDED) {
-                last = 1;
-            } else {
-                last = 0;
-            }
-            alias = ItemAlias_HitRemapLookup(self->kind);
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!last);
-        }
+        case ITEMCOLL_HIT:
+            Item_SayHit(self, sub->driver, self->subStep == ITEM_TOSS_LANDED ? 1 : 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, sub->driver);

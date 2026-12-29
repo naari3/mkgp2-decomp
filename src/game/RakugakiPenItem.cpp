@@ -164,8 +164,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             }
             break;
         case ITEM_CHASE_RUN:
-            item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelForClass(item, 17.0f, 22.0f);
             RaceVoice_OnItemMove(&item->position);
             break;
         }
@@ -174,14 +173,12 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         item->EaseScale(1.0f);
         switch (item->CheckCollision()) {
-        case ITEMCOLL_HIT: {
-            short alias = ItemAlias_HitRemapLookup(item->kind);
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias);
+        case ITEMCOLL_HIT:
+            Item_SayHit(item, work->driver);
             work->target = ItemTracker_GetTargetKart(item);
             item->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
-        }
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(item, work->driver);
             Item_HitOffKeepTarget(item, &work->target);

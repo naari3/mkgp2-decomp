@@ -199,8 +199,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(self, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
         self->HomingScanAndSteer(&self->rotation.y, 0);
         self->EaseScale(1.0f);

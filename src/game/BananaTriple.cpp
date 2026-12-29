@@ -279,8 +279,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             break;
         case BANANA_SHOT_FLY:
             self->HomingScanAndSteer(&self->rotation.y, 0);
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelForClass(self, 17.0f, 22.0f);
             if (w->timers[0] == 0) {
                 self->subStep++;
             }
@@ -307,8 +306,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         int result = self->CheckCollision();
         switch (result) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), self->subStep == BANANA_ON_GROUND ? 1 : 0);
+            Item_SayHit(self, w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (result == ITEMCOLL_BLOCKED) {

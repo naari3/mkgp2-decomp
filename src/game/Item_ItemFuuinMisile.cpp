@@ -161,8 +161,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(self, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
         self->EaseScale(0.6f);
         self->HomingScanAndSteer(&self->rotation.y, 0);

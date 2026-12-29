@@ -192,8 +192,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         item->HomingScanAndSteer(0, 0);
-        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(item, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&item->position);
         Angle_TurnBy(item->rotation.y, 20.0f);
         Angle_TurnBy(state->u18.lift, 30.0f);

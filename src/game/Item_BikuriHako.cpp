@@ -165,8 +165,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;
     Vec wallPos;
-    short alias;
-    int lastHit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -191,13 +189,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(1.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        if (self->subStep == ITEM_DROPPED_SETTLED) {
-            lastHit = 1;
-        } else {
-            lastHit = 0;
-        }
-        alias = ItemAlias_HitRemapLookup(self->kind);
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
+        Item_SayHit(self, sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
         Item_HitOffKeepTarget(self, &sub->target);
         Item_Stop(self);
         Item_React(self, ITEM_REACT_HIT_KART);

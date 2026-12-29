@@ -223,8 +223,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             break;
         }
         Fall(self);
-        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, DEG_TO_RAD(5.0f));
         self->rotation.x =

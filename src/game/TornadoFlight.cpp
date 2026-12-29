@@ -343,8 +343,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             break;
         case TORNADO_ON_GROUND:
             self->EaseScale(1.0f);
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelForClass(self, 12.0f, 17.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }

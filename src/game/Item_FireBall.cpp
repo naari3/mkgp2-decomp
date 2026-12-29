@@ -266,8 +266,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelForClass(self, 17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         case FIREBALL_PAUSE:

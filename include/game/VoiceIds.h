@@ -16,7 +16,7 @@ enum VoicePriority {
     VOICE_PRIORITY_ITEM_USE = 11, /* VOICECALL_ITEM_USE */
     VOICE_PRIORITY_HIT_RESPONSE = 13, /* a cabinet player hit: the item's response clip */
     VOICE_PRIORITY_HIT = 14, /* VOICECALL_HIT */
-    VOICE_PRIORITY_CHILD_HIT = 15, /* VOICECALL_CHILD_HIT */
+    VOICE_PRIORITY_TRAP_HIT = 15, /* VOICECALL_TRAP_HIT */
     VOICE_PRIORITY_BLOCKED = 16,
     VOICE_PRIORITY_RIVALS = 17, /* the karts running close to the player */
     VOICE_PRIORITY_COURSE_POINT = 18, /* the leader near the goal, the points of a cup's long round */

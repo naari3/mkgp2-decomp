@@ -1,6 +1,7 @@
 /* 0x800FA3D8..0x800FBBD4: the cream pie (ITEM_PIE, it_b_02_pie.dat).
  * Held until used, thrown it homes in on karts, falls, and on landing
  * flips face down and slides to a stop; a kart it hits gets it in the face. */
+#include "game/ItemHitVoice.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
@@ -173,7 +174,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             context->timers[2] = 0;
             ++item->subStep;
         case PIE_FLY:
-            item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 6.0f : 6.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelForClass(item, 6.0f, 6.0f);
             RaceVoice_OnItemMove(&item->position);
             item->HomingScanAndSteer(&item->rotation.y,1);
             if (context->timers[0] == 0) ++item->subStep;
@@ -186,7 +187,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         item->EaseScale(2.0f);
         switch (item->CheckCollision()) {
         case ITEMCOLL_HIT: {
-            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind));
+            Item_SayHit(item, context->driver);
             item->DispatchHit(0,0,0);
             context->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);

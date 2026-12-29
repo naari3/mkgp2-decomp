@@ -40,7 +40,7 @@ int RaceVoice_PlaySyncRecvVoice(void);
 int RaceVoice_OnItemUse(int kart, int item);
 void RaceVoice_OnItemMove(void *pos);
 int RaceVoice_OnItemBlocked(struct KartDriver *kart, struct KartDriver *target);
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool childHit = 0);
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool trapHit = 0);
 int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target);
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 

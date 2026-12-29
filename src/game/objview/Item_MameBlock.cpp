@@ -216,7 +216,6 @@ enum MameBlockDropSubStep {
 void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
-    short alias;
     DrawEffect *effect;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     switch (self->step) {
@@ -257,8 +256,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->ApplyEffectToTarget(state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:
-                alias = ItemAlias_HitRemapLookup(self->kind);
-                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias);
+                Item_SayHit(self, state->driver);
                 self->DispatchHit(0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);

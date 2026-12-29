@@ -317,8 +317,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             break;
         case ITEM_STEP_RUN: break;
         }
-        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(item, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&item->position);
         item->HomingScanAndSteer(&item->rotation.y, 0);
         item->EaseScale(1.0f);

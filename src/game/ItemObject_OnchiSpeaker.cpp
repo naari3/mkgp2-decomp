@@ -165,18 +165,15 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             break;
         }
         item->HomingScanAndSteer(&item->rotation.y, 0);
-        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(item, 17.0f, 22.0f);
         item->EaseScale(3.0f);
         switch (item->CheckCollision()) {
-        case ITEMCOLL_HIT: {
-            short hit = ItemAlias_HitRemapLookup(item->kind);
-            RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit);
+        case ITEMCOLL_HIT:
+            Item_SayHit(item, state->driver);
             state->target = ItemTracker_GetTargetKart(item);
             item->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
-        }
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(item, state->driver);
             Item_HitOffKeepTarget(item, &state->target);

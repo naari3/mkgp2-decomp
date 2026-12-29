@@ -242,8 +242,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelForClass(self, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
         Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
         GreenShell_Spin(self, w);

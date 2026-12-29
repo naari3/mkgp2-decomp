@@ -215,8 +215,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case ITEM_CHASE_RUN:
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelForClass(self, 12.0f, 17.0f);
             RaceVoice_OnItemMove(&self->position);
             Float_StepUp(&sub->u14.size, 0.3f, 5.0f);
             break;

@@ -1227,7 +1227,7 @@ enum VoiceCallState {
     VOICECALL_ITEM_ATTACK = 7,          /* RaceVoice_TickItemAttackCall */
     VOICECALL_COUNTDOWN = 8,            /* RaceVoice_TickCountdownCall */
     VOICECALL_HIT = 14,                 /* RaceVoice_TickHitCall */
-    VOICECALL_CHILD_HIT = 15,           /* RaceVoice_TickChildHitCall */
+    VOICECALL_TRAP_HIT = 15,           /* RaceVoice_TickTrapHitCall */
     VOICECALL_ITEM_USE_AFTER_CLIP = 110, /* RaceVoice_TickItemUseCall once the item clip has played */
     VOICECALL_ITEM_USE = 111            /* RaceVoice_TickItemUseCall at once */
 };
@@ -1398,7 +1398,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other);
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other);
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry);
 RaceEntry *RaceVoice_FindEntryByPlayer(int player);
-void RaceVoice_TickChildHitCall(void);
+void RaceVoice_TickTrapHitCall(void);
 void RaceVoice_TickHitCall(void);
 void RaceVoice_TickItemUseCall(void);
 static int VoiceCallTimedOut(void);
@@ -1917,8 +1917,8 @@ int RaceVoice_Update(void) {
                 if (g_voiceCallState == VOICECALL_HIT) {
                     RaceVoice_TickHitCall();
                 }
-                if (g_voiceCallState == VOICECALL_CHILD_HIT) {
-                    RaceVoice_TickChildHitCall();
+                if (g_voiceCallState == VOICECALL_TRAP_HIT) {
+                    RaceVoice_TickTrapHitCall();
                 }
             } else {
                 RaceVoice_TickOpeningCall();
@@ -1961,8 +1961,8 @@ int RaceVoice_Update(void) {
                     if (g_voiceCallState == VOICECALL_HIT) {
                         RaceVoice_TickHitCall();
                     }
-                    if (g_voiceCallState == VOICECALL_CHILD_HIT) {
-                        RaceVoice_TickChildHitCall();
+                    if (g_voiceCallState == VOICECALL_TRAP_HIT) {
+                        RaceVoice_TickTrapHitCall();
                     }
                 } else {
                     RaceVoice_TickOpeningCall();
@@ -2641,9 +2641,9 @@ int RaceVoice_OnItemHitWall(KartDriver *kart) {
     return 1;
 }
 
-/* childHit: the item's child made the hit (NebanebaOil's spill); the call
- * then uses lines VOICE_LIVE_Z125 / VOICE_LIVE_Z126 and RaceVoice_TickChildHitCall. */
-int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bool childHit) {
+/* trapHit: the item lay on the road (a banana, tacks, spilt oil); the call
+ * then uses lines VOICE_LIVE_Z125 / VOICE_LIVE_Z126 and RaceVoice_TickTrapHitCall. */
+int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bool trapHit) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2829,7 +2829,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             return 1;
         }
     }
-    if (!childHit) {
+    if (!trapHit) {
         g_itemCallAttacker = kart->raceSlot;
         g_itemCallTarget = target->raceSlot;
         if (g_raceEntryArray[g_itemCallAttacker].participant ||
@@ -2852,7 +2852,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             }
         }
     }
-    if (childHit) {
+    if (trapHit) {
         g_itemCallAttacker = kart->raceSlot;
         g_itemCallTarget = target->raceSlot;
         if (g_raceEntryArray[g_itemCallAttacker].participant ||
@@ -2860,14 +2860,14 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
             VoiceItemMap *maps = g_voiceItemMap;
             if (ItemVoice(voice, 0) != -1) {
                 if (VoiceQueue_Push(RaceVoice_NameOfSlot(g_itemCallTarget),
-                                    VOICE_PRIORITY_CHILD_HIT, 1, 1)) {
-                    VoiceQueue_Push(ItemVoiceWalk(maps, voice, 0), VOICE_PRIORITY_CHILD_HIT, 1, 1);
+                                    VOICE_PRIORITY_TRAP_HIT, 1, 1)) {
+                    VoiceQueue_Push(ItemVoiceWalk(maps, voice, 0), VOICE_PRIORITY_TRAP_HIT, 1, 1);
                     if ((g_voiceTickCounter & 1) == 0) {
-                        VoiceQueue_Push(VOICE_LIVE_Z125, VOICE_PRIORITY_CHILD_HIT, 1, 1);
+                        VoiceQueue_Push(VOICE_LIVE_Z125, VOICE_PRIORITY_TRAP_HIT, 1, 1);
                     } else {
-                        VoiceQueue_Push(VOICE_LIVE_Z126, VOICE_PRIORITY_CHILD_HIT, 1, 1);
+                        VoiceQueue_Push(VOICE_LIVE_Z126, VOICE_PRIORITY_TRAP_HIT, 1, 1);
                     }
-                    g_voiceCallState = VOICECALL_CHILD_HIT;
+                    g_voiceCallState = VOICECALL_TRAP_HIT;
                     g_itemCallAttackerRank = g_raceEntryArray[g_itemCallAttacker].rank;
                     g_itemCallTargetRank = g_raceEntryArray[g_itemCallTarget].rank;
                 }
@@ -5312,19 +5312,19 @@ void RaceVoice_TickHitCall(void) {
 
 /* Like RaceVoice_TickHitCall for a hit by an item's child: once the queue
  * is empty, if the attacker moved up, its name and Z115 or Z092. */
-void RaceVoice_TickChildHitCall(void) {
+void RaceVoice_TickTrapHitCall(void) {
     if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
         if (g_itemCallAttackerRank > g_raceEntryArray[g_itemCallAttacker].rank) {
             if ((g_itemCallAttackerRank + g_raceEntryArray[g_itemCallAttacker].rank) % 2 == 0) {
                 VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallAttacker].character,
                                                           g_raceEntryArray[g_itemCallAttacker].id, 1),
-                                VOICE_PRIORITY_CHILD_HIT, 1, 1);
-                VoiceQueue_Push(VOICE_LIVE_Z115, VOICE_PRIORITY_CHILD_HIT, 1, 1);
+                                VOICE_PRIORITY_TRAP_HIT, 1, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z115, VOICE_PRIORITY_TRAP_HIT, 1, 1);
             } else {
                 VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallAttacker].character,
                                                           g_raceEntryArray[g_itemCallAttacker].id, 1),
-                                VOICE_PRIORITY_CHILD_HIT, 1, 1);
-                VoiceQueue_Push(VOICE_LIVE_Z092, VOICE_PRIORITY_CHILD_HIT, 1, 1);
+                                VOICE_PRIORITY_TRAP_HIT, 1, 1);
+                VoiceQueue_Push(VOICE_LIVE_Z092, VOICE_PRIORITY_TRAP_HIT, 1, 1);
             }
         }
         g_voiceCallState = VOICECALL_NONE;

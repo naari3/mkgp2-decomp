@@ -89,9 +89,7 @@ static inline void Item_KnockUp(ItemObject *item, float keep)
  * 1 and `cap50` in 50cc, 2 and `cap` otherwise. */
 static inline void Item_AccelForClass(ItemObject *item, float cap50, float cap)
 {
-    float step = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    float speedCap = (g_ccClass == CCCLASS_50) ? cap50 : cap;
-    item->AccelClampVelocity(speedCap, step);
+    item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? cap50 : cap, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
 }
 
 #endif /* GAME_ITEMMOTIONINLINE_H */

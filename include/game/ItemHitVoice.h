@@ -8,11 +8,11 @@
 #include "game/ItemTracker.h"
 #include "game/types/ItemObject.h"
 
-/* It hit. */
-static inline void Item_SayHit(ItemObject *&item, KartDriver *&driver) {
-    RaceVoice_OnItemHitKart(driver, ItemTracker_GetTargetKart(item), ItemAlias_HitRemapLookup(item->kind));
+/* It hit; `lying` tells an item that lay on the road from one that was
+ * thrown or dropped onto the kart. */
+static inline void Item_SayHit(ItemObject *&item, KartDriver *&driver, bool lying = false) {
+    RaceVoice_OnItemHitKart(driver, ItemTracker_GetTargetKart(item), ItemAlias_HitRemapLookup(item->kind), lying);
 }
-
 
 /* The other kart was shielded. */
 static inline void Item_SayBlocked(ItemObject *&item, KartDriver *&driver) {
