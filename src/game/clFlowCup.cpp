@@ -1,3 +1,4 @@
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
@@ -54,32 +55,33 @@ inline void clFlowCup::DrawSide() {
 }
 
 CupIcon g_cupIconIds[10] = {
-    { 0x1777, 0x1780, 90.0f, 185.0f },
-    { 0x1778, 0x1781, 161.0f, 263.0f },
-    { 0x1779, 0x1782, 221.0f, 185.0f },
-    { 0x177A, 0x1783, 292.0f, 263.0f },
-    { 0x177B, 0x1784, 353.0f, 185.0f },
-    { 0x177C, 0x1785, 424.0f, 263.0f },
-    { 0x177D, 0x1786, 484.0f, 185.0f },
-    { 0x177E, 0x1787, 555.0f, 263.0f },
-    { 0x177F, 0x1787, 555.0f, 263.0f },
+    { RES_CUPSEL_ICON_YI, RES_CUPSEL_NAME_YI, 90.0f, 185.0f },
+    { RES_CUPSEL_ICON_MR, RES_CUPSEL_NAME_MR, 161.0f, 263.0f },
+    { RES_CUPSEL_ICON_DN, RES_CUPSEL_NAME_DN, 221.0f, 185.0f },
+    { RES_CUPSEL_ICON_DK, RES_CUPSEL_NAME_DK, 292.0f, 263.0f },
+    { RES_CUPSEL_ICON_WC, RES_CUPSEL_NAME_WC, 353.0f, 185.0f },
+    { RES_CUPSEL_ICON_PC, RES_CUPSEL_NAME_PC, 424.0f, 263.0f },
+    { RES_CUPSEL_ICON_KP, RES_CUPSEL_NAME_KP, 484.0f, 185.0f },
+    { RES_CUPSEL_ICON_RB, RES_CUPSEL_NAME_RB, 555.0f, 263.0f },
+    { RES_CUPSEL_ICON_RB_LOCKED, RES_CUPSEL_NAME_RB, 555.0f, 263.0f },
     { 0, 0, 0.0f, 0.0f },
 };
 
 /* The cup banner under the tiles (RES_CUPSEL_BANNER_*), by cursor. */
 short g_cupBannerIds[10] = {
-    0x1744, 0x1745, 0x1746, 0x1747, 0x1748, 0x1749, 0x174A, 0x174B, 0, 0,
+    RES_CUPSEL_BANNER_YI, RES_CUPSEL_BANNER_MR, RES_CUPSEL_BANNER_DN, RES_CUPSEL_BANNER_DK, RES_CUPSEL_BANNER_WC,
+    RES_CUPSEL_BANNER_PC, RES_CUPSEL_BANNER_KP, RES_CUPSEL_BANNER_RB, 0, 0,
 };
 
 CupName g_cupNames[9] = {
-    { 0x1758, 0x1729, 127.0f, 142.0f },
-    { 0x1758, 0x172A, 117.0f, 137.0f },
-    { 0x1759, 0x172B, 137.0f, 157.0f },
-    { 0x1759, 0x172C, 102.0f, 102.0f },
-    { 0x1759, 0x172D, 117.0f, 137.0f },
-    { 0x175A, 0x172E, 132.0f, 152.0f },
-    { 0x175A, 0x172F, 112.0f, 152.0f },
-    { 0x175A, 0x1730, 132.0f, 162.0f },
+    { RES_CUPSEL_LEVEL_EASY, RES_CUP_NAME_YI, 127.0f, 142.0f },
+    { RES_CUPSEL_LEVEL_EASY, RES_CUP_NAME_MR, 117.0f, 137.0f },
+    { RES_CUPSEL_LEVEL_NORMAL, RES_CUP_NAME_DN, 137.0f, 157.0f },
+    { RES_CUPSEL_LEVEL_NORMAL, RES_CUP_NAME_DK, 102.0f, 102.0f },
+    { RES_CUPSEL_LEVEL_NORMAL, RES_CUP_NAME_WC, 117.0f, 137.0f },
+    { RES_CUPSEL_LEVEL_HARD, RES_CUP_NAME_PC, 132.0f, 152.0f },
+    { RES_CUPSEL_LEVEL_HARD, RES_CUP_NAME_KP, 112.0f, 152.0f },
+    { RES_CUPSEL_LEVEL_HARD, RES_CUP_NAME_RB, 132.0f, 162.0f },
     { 0, 0, 0.0f, 0.0f },
 };
 
@@ -115,8 +117,8 @@ inline void clFlowCup::SetPairAlpha(float a) {
 inline void clFlowCup::ShowCupBanner(int sel) {
     if (banner != 0 && bannerState == 1) {
         bannerSel = sel;
-        banner->SetupAnim(0x183, 0, 0);
-        banner->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupBannerIds[bannerSel]);
+        banner->SetupAnim(SPR_TAB_CUPSEL_INFOBASE, 0, 0);
+        banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[bannerSel]);
         banner->Preload();
         banner->SetLoop(1);
     }
@@ -188,15 +190,15 @@ clFlowCup::clFlowCup() {
     PreloadResource(g_cupNames[0].id1);
     PreloadResource(RES_CUPNAME_GLOW);
     PreloadResource(RES_TITLE_CUP_SELECT);
-    PreloadResource(RES_CUPSEL_ICON_YOSHI);
+    PreloadResource(RES_CUPSEL_ICON_YI);
     PreloadResource(RES_CUPSEL_ICON_GLOW);
     PreloadResource(RES_ROUND_1);
     PreloadResource(RES_ROUND_1_GLOW);
-    PreloadResource(RES_ROUND_BANNER_YOSHI);
+    PreloadResource(RES_ROUND_BANNER_YI);
     PreloadResource(RES_ROUND_BANNER_GLOW);
-    PreloadResource(RES_CUPSEL_NAME_YOSHI);
+    PreloadResource(RES_CUPSEL_NAME_YI);
     PreloadResource(RES_CUPSEL_NAME_GLOW);
-    PreloadResource(RES_CUPSEL_BANNER_YOSHI);
+    PreloadResource(RES_CUPSEL_BANNER_YI);
     PreloadResource(RES_CUPSEL_BANNER_GLOW);
     PreloadResource(RES_TROPHY_1);
     PreloadResource(RES_TROPHY_2);
@@ -252,36 +254,36 @@ clFlowCup::clFlowCup() {
     if (!IsCardPlayAvailable()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
-    pairs[0].nextMark = new Sprite(0x186, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].nextMark = new Sprite(0x187, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].nextMark = new Sprite(0x188, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].nextMark = new Sprite(0x189, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[0].openMark = new Sprite(0x18A, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].openMark = new Sprite(0x18B, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].openMark = new Sprite(0x18C, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].openMark = new Sprite(0x18D, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].nextMark = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].nextMark = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].nextMark = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].nextMark = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].openMark = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].openMark = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].openMark = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].openMark = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 0; i < 4; i++) {
         roundState[i] = -1;
     }
-    message = new Sprite(0x1DE, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    message = new Sprite(SPR_TAB_TROPHY, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = message->FindParam(0x175B);
-    valueParam = message->FindParam(0x1EA3);
+    valueParam = message->FindParam(RES_TROPHY_1_MR);
     RefreshUnlocks(cursor);
     for (int k = 0; k < 9; k++) {
-        icons[k] = new Sprite(0x180, 1, 0);
-        icons[k]->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[k].label);
+        icons[k] = new Sprite(SPR_TAB_CUPFIG_NONSEL_STD, 1, 0);
+        icons[k]->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[k].label);
         icons[k]->SetPos(640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
-    switchBack = new Sprite(0x18F, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchTitle = new Sprite(0x18E, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchCaption = new Sprite(0x1C7, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchTitle = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     if (mode == clFlowCup::PAGE_SECOND) {
-        pageTitle = new Sprite(0x3A, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(0x1C7, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageTitle = new Sprite(SPR_ANI_CUPSEL_UBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     } else {
-        pageTitle = new Sprite(0x38, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(0xC8, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageTitle = new Sprite(SPR_ANI_CUPSEL_OBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(SPR_ANI_TITLE_FONT_START, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
     }
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
@@ -372,25 +374,25 @@ int clFlowCup::Update() {
         }
         if (timer == 30) {
             if (mode == clFlowCup::PAGE_SECOND) {
-                pageTitle->SetupAnim(0x18E, 1, 0);
-                pageCaption->SetupAnim(0x1C7, 1, 0);
+                pageTitle->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
             } else {
-                pageTitle->SetupAnim(0x184, 1, 0);
-                pageCaption->SetupAnim(0x1DD, 1, 0);
+                pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 1, 0);
                 pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
             }
         }
         if (timer == 40) {
             if (mode == clFlowCup::PAGE_SECOND) {
-                pageBack = new Sprite(0x18F, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+                pageBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             } else {
-                pageBack = new Sprite(0x185, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+                pageBack = new Sprite(SPR_TAB_CUPSEL_O_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             }
             showPageBack = 1;
         }
         if (timer == 60) {
-            arrowLeft = new Sprite(0x9C, 1, 0);
-            arrowRight = new Sprite(0x9C, 1, 0);
+            arrowLeft = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0);
+            arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0);
             arrowLeft->SetLoop(1);
             arrowRight->SetLoop(1);
             SetTileState(cursor, TILE_SELECTED);
@@ -426,9 +428,9 @@ int clFlowCup::Update() {
                 cursor = 7;
                 if (mode == clFlowCup::PAGE_FIRST &&
                     PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
-                    switchBack->SetupAnim(0x18F, 1, 0);
-                    switchTitle->SetupAnim(0x18E, 1, 0);
-                    switchCaption->SetupAnim(0x1C7, 1, 0);
+                    switchBack->SetupAnim(SPR_TAB_CUPSEL_U_LINE, 1, 0);
+                    switchTitle->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+                    switchCaption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
                     mode = clFlowCup::PAGE_SECOND;
                     cursor = 0;
                     state = clFlowCup::STATE_PAGE_TURN;
@@ -438,9 +440,9 @@ int clFlowCup::Update() {
             if (cursor < 0) {
                 cursor = 0;
                 if (mode == clFlowCup::PAGE_SECOND) {
-                    switchBack->SetupAnim(0x185, 1, 0);
-                    switchTitle->SetupAnim(0x184, 1, 0);
-                    switchCaption->SetupAnim(0x1DD, 1, 0);
+                    switchBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
+                    switchTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+                    switchCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 1, 0);
                     switchCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
                     mode = clFlowCup::PAGE_FIRST;
                     cursor = 7;
@@ -521,8 +523,8 @@ int clFlowCup::Update() {
             FlowGuide_Close();
             if (banner != 0 && bannerState == 1) {
                 bannerState = 2;
-                banner->SetupAnim(0x35, 0, 0);
-                banner->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupBannerIds[bannerSel]);
+                banner->SetupAnim(SPR_ANI_CUPSEL_INFOBASE_END, 0, 0);
+                banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[bannerSel]);
                 banner->Preload();
             }
             showPageBack = 0;
@@ -559,16 +561,16 @@ int clFlowCup::Update() {
             timer = 0;
             if (mode == clFlowCup::PAGE_FIRST) {
                 cursor = 7;
-                pageBack->SetupAnim(0x185, 1, 0);
-                pageTitle->SetupAnim(0x184, 1, 0);
-                pageCaption->SetupAnim(0x1DD, 0, 0);
+                pageBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
+                pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
                 pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
                 pageCaption->Preload();
             } else {
                 cursor = 0;
-                pageBack->SetupAnim(0x18F, 1, 0);
-                pageTitle->SetupAnim(0x18E, 1, 0);
-                pageCaption->SetupAnim(0x1C7, 1, 0);
+                pageBack->SetupAnim(SPR_TAB_CUPSEL_U_LINE, 1, 0);
+                pageTitle->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
             }
         }
         base = 640.0f + cupSlideX;
@@ -740,13 +742,13 @@ inline void clFlowCup::ShowTile(CupSlot *slot, int index, int anim, float dy) {
         slot->sprite->SetupAnim(anim, 0, 0);
     }
     if (mode == clFlowCup::PAGE_FIRST && index == 7 && lastCupOpen == 0) {
-        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
+        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
     } else if (mode == clFlowCup::PAGE_SECOND && index == 7 && lastCupOpenSecond == 0) {
-        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
+        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
     } else {
-        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index].label);
+        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index].label);
     }
-    slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YOSHI, g_cupIconIds[index].sub);
+    slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YI, g_cupIconIds[index].sub);
     slot->sprite->Preload();
     slot->sprite->SetPos(g_cupIconIds[index].x, dy + g_cupIconIds[index].y);
 }
@@ -835,18 +837,18 @@ unsigned char clFlowCup::TickSlot(int index) {
     case TILE_CHOSEN:
         if (slot->phase == 0) {
             if (!slot->sprite) {
-                slot->sprite = new Sprite(385, 0, 0);
+                slot->sprite = new Sprite(SPR_TAB_CUPFIG_SEL_STD, 0, 0);
             } else {
-                slot->sprite->SetupAnim(385, 0, 0);
+                slot->sprite->SetupAnim(SPR_TAB_CUPFIG_SEL_STD, 0, 0);
             }
             if (mode == clFlowCup::PAGE_FIRST && index == 7 && !lastCupOpen) {
-                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
+                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
             } else if (mode == clFlowCup::PAGE_SECOND && index == 7 && !lastCupOpenSecond) {
-                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
+                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
             } else {
-                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index].label);
+                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index].label);
             }
-            slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YOSHI, g_cupIconIds[index].sub);
+            slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YI, g_cupIconIds[index].sub);
             slot->sprite->Preload();
             slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
             slot->sprite->SetScale(1.0f);
@@ -885,8 +887,8 @@ unsigned char clFlowCup::TickSlot(int index) {
  * .text. */
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {
-    FIGURE_LABEL_CUP_FIRST = 0x1EA2,
-    FIGURE_LABEL_VARIANT_LAST = 0x1EB9
+    FIGURE_LABEL_CUP_FIRST = RES_TROPHY_1,
+    FIGURE_LABEL_VARIANT_LAST = RES_TROPHY_3_RB
 } FigureLabelId;
 static inline FigureLabelId FigureLabel(clFlowCup *self) {
     int label = g_figureCupLabelIds[self->cursor];
@@ -955,8 +957,8 @@ void clFlowCup::CreateBanner() {
     if (banner == 0) {
         bannerState = 0;
         bannerSel = 0;
-        banner = new Sprite(0x36, 0, 0);
-        banner->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupBannerIds[0]);
+        banner = new Sprite(SPR_ANI_CUPSEL_INFOBASE_START, 0, 0);
+        banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[0]);
         banner->Preload();
         banner->SetPos(320.0f, 370.0f);
     }
