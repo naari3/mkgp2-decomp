@@ -50,7 +50,7 @@
 struct SpriteBox;
 
 extern "C" {
-/* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
+/* The unit's static initializer (__sinit_clCSSceneNextRaceBT_cpp) sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
 }
