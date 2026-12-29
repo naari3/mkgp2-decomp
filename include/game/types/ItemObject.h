@@ -88,7 +88,6 @@ struct ItemObject {
     float ProbeForward();
     float ProbeLateral();
     void DestroySlots();
-    /* Members from free functions (tools/helpers/to_member.py). */
     void EaseScale(float scalar);
     int CheckWallCollision(Vec *outNormal = 0, Vec *outHitPosition = 0);
     void HomingScanAndSteer(float *yaw, int scanEnabled);

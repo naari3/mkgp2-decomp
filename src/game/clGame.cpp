@@ -14,7 +14,7 @@
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
 #include "game/CreditMgr.h"
-#include "game/types/NameDelimiterPair.h"
+#include "game/types/MaskedNameWord.h"
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 #include "game/types/Vec.h"
@@ -45,13 +45,6 @@
 extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
-
-/* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
-/* The original TU owned the race/course data .data block
- * (0x80401118..0x8040DE94); GetCourseFarPlane touches five of its per-cup
- * tables, so the compiler addresses them off the pooled section base. The
- * data below is emitted from the target in order (pointers kept as
- * relocations). */
 
 extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
@@ -4312,16 +4305,9 @@ struct TaBookend g_taDemoCameraBookends[17][2] = {  /* [cup][round] */
      {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
 };
 
-/* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
- * accessors, course table getters, SetCourseParams, the player-data
- * wrappers, the cold reset, the RaceContext class (ctor / dtor / singleton)
- * and the static constructor of the driver array.
- * One TU: it owns the .bss pool 0x805AC600..0x805D2AA8, and
- * RaceFlow_ResetState_FullColdInit / the clGame constructor reach several
- * pool objects off one section anchor (`addi r5, r30, 0x6348`), which MWCC
- * only does in the unit that defines them. Merged from 14 over-split files;
- * each part keeps its own local views of the pool behind #define/#undef
- * renames (tools/extab_user_renames.json maps X_pN back to X). */
+/* The race context: race, rank and kart slot accessors, the course table
+ * getters, SetCourseParams, the player data wrappers, the cold reset and the
+ * RaceContext class. */
 
 /* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
 typedef struct LatestResult {
@@ -4664,7 +4650,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     return ApplyCourse(cup, longRound, variant, reverse);
 }
 
-/* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 
 typedef unsigned short NameCode;
 typedef unsigned char NameBool;
@@ -5815,8 +5800,6 @@ static const NameCharacterSets sCharacterSets[10] = {
     { sLower, LETTER_CODES, sSymbols, 24 },
 };
 
-/* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
-/* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
@@ -6577,19 +6560,11 @@ TaBookend *TaMode_GetDemoCameraBookend(void)
     return &g_taDemoCameraBookends[g_cupId][g_longRoundFlag];
 }
 
-/* ==== card-name check ==== */
-/* NameCheck: card-name filter (0x80099994..0x8009B98C), merged from
- * NameCheck_CardName.c + NameCheck_ScanBanned.c.
- *
- * Both functions address their tables through this TU's .rodata section
- * anchor (0x80318270, +0x10000 for offsets past 32K), so the TU owns the whole
- * pool 0x80318270..0x80320960; the tables and strings the code reads are
- * static objects, everything referenced from other TUs keeps its global name.
- * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
- */
+/* The card name filter (NameCheck_*). */
 
-/* The bracket pairs and the separators the banned-word scan looks for. */
-NameDelimiterPair g_nameDelimiterPairs[12] = {
+/* First and last letters of short banned words, as somebody hides them: with
+ * signs written over the letters in between. */
+MaskedNameWord g_maskedNameWords[12] = {
     { "え", "ち" },
     { "お", "こ" },
     { "ち", "こ" },
@@ -6603,7 +6578,8 @@ NameDelimiterPair g_nameDelimiterPairs[12] = {
     { "ＳＨ", "Ｔ" },
     { "ｓｈ", "ｔ" }
 };
-const char *g_bannedNameWords[5] = {
+/* The signs that hide a letter. */
+const char *g_nameMaskSigns[5] = {
     "＊",
     "×",
     "◇",
@@ -6730,7 +6706,8 @@ static void PrintParts(NameCode (*parts)[NAME_CHARS]) {
 /* 1 when the name (up to NAME_CHARS Shift-JIS characters) gives one of
  * the 1067 banned words (sBannedWords) in any of the ways tried: as it
  * is, with the characters of one class taken out (sCharacterSets), the
- * text between a delimiter pair (g_nameDelimiterPairs), around a full-width
+ * first and last letter of a word with letters hidden by signs
+ * (g_maskedNameWords), around a full-width
  * "Ｓ" or "ＳＳ", without its symbols, and every run of its characters. */
 NameBool NameCheck_ScanBannedWords(NameCode *name)
 {
@@ -6773,17 +6750,17 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         if ((int)group >= 11) { boundary_set = sLower; boundary_count = LETTER_CODES; }
         else if ((int)group >= 10) { boundary_set = sUpper; boundary_count = LETTER_CODES; }
         else if ((int)group >= 5) { boundary_set = sKatakana; boundary_count = KANA_CODES; }
-        next = find_code(buf, g_nameDelimiterPairs[group].open);
+        next = find_code(buf, g_maskedNameWords[group].first);
         open = next;
         if (next) {
             while (next) {
-                next = find_code(open + 1, g_nameDelimiterPairs[group].open);
+                next = find_code(open + 1, g_maskedNameWords[group].first);
                 if (next) open = next;
             }
             DebugPrintf("checkHaed\n");
             if (open != buf && contains_at(open - 1, boundary_set, boundary_count) == 1) break;
             DebugPrintf("checkBack\n");
-            close = find_code(open, g_nameDelimiterPairs[group].close);
+            close = find_code(open, g_maskedNameWords[group].last);
             if (close) {
                 /* The original guard tests byte-address + 1, then reads a code unit. */
                 if ((char *)close + 1 && contains_at(close + 1, boundary_set, boundary_count) == 1) break;
@@ -6802,7 +6779,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 if (invalid == 1) break;
                 for (NameCode *p = open + 1; *p != *close; p++) {
                     for (int j = 0; (unsigned int)j < 5; j++) {
-                        if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
+                        if (NAMECODE_STRNCMP(p, g_nameMaskSigns[j], 2) == 0) return 1;
                     }
                 }
                 break;

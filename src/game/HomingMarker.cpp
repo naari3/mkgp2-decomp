@@ -170,8 +170,6 @@ HomingMarker::~HomingMarker() {
     SoundMgr_Stop(SE_HOMING_LOCKED);
 }
 
-/* Real C++ for the inlined deletes; mangled names are bridged in
- * tools/extab_user_renames.json. */
 inline void HomingReticle::SetActive(unsigned char on) {
     if (active != on) {
         active = on;

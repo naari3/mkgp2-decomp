@@ -1,9 +1,6 @@
 /*
  * clCSSceneCardBrowse (0x80157F1C..0x8015B70C): the card browse scene and
  * its page helpers, written in reverse address order (deferred generation).
- * The factory clCSSceneCardBrowse_Create (0x8015B6D0) comes first: a real
- * new-expression for the DELETEPOINTER extab action; mangled names are
- * bridged in tools/extab_user_renames.json.
  */
 
 #include "game/DegToRad.h"

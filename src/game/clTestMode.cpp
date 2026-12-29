@@ -1,3 +1,4 @@
+/* The service menu (TEST button) and its pages. */
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/clstream/ClStream.h"
@@ -5,13 +6,6 @@
 #include "game/TestMenuPage.h"
 #include "game/StrPcbDevice.h"
 #include "game/sprite/Sprite.h"
-/* The test mode's pages, .text 0x80066350..0x80073F6C: units merged by
- * tools/merge_tus.py, with CardRW_ErrorDisplay (0x80066350) joined in front
- * 12-22: it reads this file's .rodata block and its 1.0f (0x806D2D44) from
- * the same .sdata2 pool, which the file owns (0x806D2C70..0x806D2EA0, all
- * literals). The functions are at the end of the file, last to first (see
- * there); the ==== markers give each page's address. */
-/* ==== pool (tools/data2c.py) ==== */
 #include "game/types/TestPage.h"
 #include "game/PlayerData.h"
 #include "game/types/BackupData.h"
@@ -1323,8 +1317,7 @@ extern unsigned int AmJvs_GetBaseStatus(void);
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode :
  * clJobRunner". */
 
-/* ==== functions, in reverse address order ====
- * The file is compiled with -inline deferred: the functions are emitted last
+/* The file is compiled with -inline deferred: the functions are emitted last
  * to first, and generated (with their literals) only after the whole file is
  * parsed. That is why the local initialiser templates (the camera modes, the
  * speaker streams, the day and model names) sit in the pool in front of every

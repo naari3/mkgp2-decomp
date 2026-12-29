@@ -6,8 +6,6 @@ struct ZoneVolume;
 struct MapEffectFA;
 struct HSD_JObj;
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* GrowEntry::state (clKPTrap): a trap waits until a kart enters its
  * trigger, runs its sub effect, then grows out of the floor (its faces join
  * the special face mesh) and stays. */

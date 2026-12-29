@@ -275,7 +275,6 @@ struct KartDriver {
     void BlendFromPart(const int &from, const float &blend);
     void StepLoop();
     void StepTransition();
-    /* Members from free functions (tools/helpers/to_member.py). */
     int IsRacer();
     int EffectsEnabled();
     unsigned char InFirstPersonView();

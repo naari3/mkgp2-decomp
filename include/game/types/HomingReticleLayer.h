@@ -1,8 +1,6 @@
 #ifndef GAME_TYPES_HOMINGRETICLELAYER_H
 #define GAME_TYPES_HOMINGRETICLELAYER_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* One drawn layer of a HomingReticle: on, size, rotation and colour. */
 typedef struct HomingReticleLayer HomingReticleLayer;
 struct HomingReticleLayer {

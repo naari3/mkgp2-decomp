@@ -1,8 +1,6 @@
 #ifndef GAME_TYPES_COURSEPROPRESOURCE_H
 #define GAME_TYPES_COURSEPROPRESOURCE_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* The model and size of one kind of course prop (clKPChara's sKinds): model
  * file, culling radius, height and scale. */
 typedef struct CoursePropResource CoursePropResource;

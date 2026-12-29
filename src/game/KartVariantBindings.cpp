@@ -1,4 +1,3 @@
-/* --- owned .data 0x804EE5D8..0x804EE618 (tools/own_data.py) --- */
 extern "C" unsigned int g_kartSlotLastHitModel[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
 extern "C" unsigned int g_kartSlotMaskVariant[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
 struct KartDriver;

@@ -118,7 +118,6 @@ struct DrawEffect {
     int GetDoneFlag();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
-    /* Members from free functions (tools/helpers/to_member.py). */
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
     void GlowTrail_FollowItem(Vec position, float scale, float intensity);
     void SparkSpray_PlaceChildren(Vec position, float scale, float alpha);

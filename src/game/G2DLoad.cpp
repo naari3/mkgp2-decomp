@@ -168,8 +168,6 @@ struct RotatedQuad {
     float Y(int i) const { return corners[i][1]; }
 };
 
-/* ==== definitions, highest address first ==== */
-
 void clTile::Setup() {
     GXSetNumTexGens(0);
     GXSetNumChans(1);

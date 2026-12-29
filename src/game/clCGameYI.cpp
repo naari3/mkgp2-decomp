@@ -67,7 +67,6 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeDrive.h"
 #include "game/SceneDrawInline.h"
-/* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */
 extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
     {-534.7105f, 0.0f, -4582.087f, 1},

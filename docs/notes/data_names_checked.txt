@@ -1465,8 +1465,8 @@ g_cupFarPlanes7
 g_cupFarPlanes8
 g_taDemoCameraBookends
 g_debugDaytimeLabels
-g_nameDelimiterPairs
-g_bannedNameWords
+g_maskedNameWords
+g_nameMaskSigns
 VS_MODE
 g_courseLightWObj
 kRaceParamsTable

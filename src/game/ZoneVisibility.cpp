@@ -5,9 +5,7 @@
  * in. The constructor picks a joint-name list and a zone list for the
  * current cup and round (the Mario and DK cups have none), resolves the
  * joints, and builds a linked list of zones; each frame the first zone
- * containing the camera decides which joints are visible (Update). Real C++
- * for the inlined zone deletes; mangled names are bridged in
- * tools/extab_user_renames.json.
+ * containing the camera decides which joints are visible (Update).
  */
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"

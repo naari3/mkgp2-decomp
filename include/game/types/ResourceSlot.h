@@ -4,8 +4,6 @@
 #include <dolphin/gx/GXStruct.h>
 struct TEXPalette;
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct ResourceSlot ResourceSlot;
 struct ResourceSlot {
     /* 0x000 */ int id;

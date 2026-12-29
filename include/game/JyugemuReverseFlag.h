@@ -4,8 +4,7 @@
 struct clNormal3D;
 
 /* Lakitu's "reverse" warning sign over the player's kart (0x14 bytes,
- * src/game/JyugemuReverseFlag.cpp; the members keep their Jyugemu_ReverseFlag_*
- * names through tools/extab_user_renames.json). */
+ * src/game/JyugemuReverseFlag.cpp). */
 struct KartDriver;
 struct JyugemuReverseFlag {
     clNormal3D *model;

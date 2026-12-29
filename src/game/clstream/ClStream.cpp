@@ -12,8 +12,6 @@
 
 struct StreamInfo;
 
-/* Merged from 10 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* ClStream::state, stepped by the stream tick (ClStream.cpp). */
 enum ClStreamState {
     CLSTREAM_IDLE = 0,

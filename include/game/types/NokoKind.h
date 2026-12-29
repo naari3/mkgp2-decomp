@@ -1,8 +1,6 @@
 #ifndef GAME_TYPES_NOKOKIND_H
 #define GAME_TYPES_NOKOKIND_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* NokoNoko::state and NokoKind::state. States below NOKO_KNOCKED are alive
  * and come from the behaviour tables; a hit knocks one flying, and after
  * 60 frames it is gone. NOKO_STATE_END ends a behaviour table. */

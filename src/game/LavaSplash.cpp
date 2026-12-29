@@ -1,10 +1,7 @@
 /*
  * 0x80170EE0..0x80171754: clLavaSplash, a set of 30 lava splash bursts of 10
  * sparks each: draw, update (each burst scales in, holds and fades by its timer
- * while sparks fall), spawn, destructor and constructor. The TU owns
- * .rodata 0x8036E728..0x8036E840 (class names and resource names), which
- * CW addresses through one hoisted base. Real C++ ctor for its EH actions;
- * mangled names are bridged in tools/extab_user_renames.json.
+ * while sparks fall), spawn, destructor and constructor.
  */
 
 #include "game/DegToRad.h"

@@ -65,9 +65,6 @@ static inline void KartDriver_StopItemSound(KartDriver *driver) {
 /* KartDriver::usesLeft while the klaxon is held and silent. */
 enum { KLAXON_SE_STOPPED = 10000 };
 
-/* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
- * (tools/data2c.py). The functions reach them through the unit's .rodata
- * anchor. */
 /* The model file tables. Their strings are literals: the compiler places an
  * initializer's literals in .rodata while it parses it, which is where the
  * target has them (0x802EA37C..0x802EAC60). */

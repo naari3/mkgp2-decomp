@@ -195,9 +195,7 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
 }
 
 /* Constructor of the Noko Noko challenge mode, the same minigame-ctor shape
- * as clCGameDN::clCGameDN. The TU owns .rodata 0x803561E8..0x80356708, so the
- * icon table and the model file names are addressed off one pool base (r30).
- * Mangled names are mapped in tools/extab_user_renames.json. */
+ * as clCGameDN::clCGameDN. */
 clCGameDK::clCGameDK() {
     float x, z;
 

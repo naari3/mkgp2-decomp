@@ -198,8 +198,7 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
 /* ---- handle pool drawing ---- */
 
 /* ASSUMED: a debug print nothing calls (the linker drops it); only its two
- * format strings are left in the target, after the table, kept by "active:"
- * renames in tools/extab_user_renames.json. */
+ * format strings are left in the target, after the table. */
 static void SpriteHandle_DebugReport(int id, float x, float y, float rot, int line, const char *file)
 {
     OSReport("id:%d, pos:%f,%f rot:%f", id, x, y, rot);

@@ -29,8 +29,6 @@
 
 /* ---- the object's parts -------------------------------------------------- */
 
-/* ==== declarations ==================================================== */
-
 #include "game/EnemyItemTable.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/types/Matrix44.h"
@@ -66,8 +64,7 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
     this->effectItem = effectItem;
 }
 
-/* ==== definitions, last first ============================================
- * The TU is built with -inline deferred, which generates the functions in the
+/* The TU is built with -inline deferred, which generates the functions in the
  * reverse of their source order; so they are written here from the end of
  * the TU (0x801E8C7C) back to its start (0x801E5A84). */
 

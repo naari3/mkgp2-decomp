@@ -26,8 +26,6 @@ unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius);
 
 #include "game/types/Vec.h"
 
-/* Merged from 7 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct NokoNoko NokoNoko;
 /* The walking Koopa Troopas on the course (nokonoko/NokoNoko.cpp). */
 struct NokoNoko {

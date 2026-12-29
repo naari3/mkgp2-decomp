@@ -1070,8 +1070,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
 /* ~clCarObject: the members' std::auto_ptr owners and the two bases are
  * destroyed by the compiler after the body; `delete` of the CollisionObject
  * probes calls their destructor directly, since MWCC destructors test `this`
- * themselves. The owned classes' deleting destructors are renamed in
- * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
+ * themselves. */
 clCarObject::~clCarObject() {
     g_playerCarObject = 0;
     if (isPlayer == 1 && keepWheelState == 0) {

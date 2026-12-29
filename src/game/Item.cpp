@@ -552,7 +552,6 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     }
 }
 
-/* ==== per-character getters (0x800dc784..0x800dca70, last one first) ==== */
 /* The character as an index into per-character tables (an unknown id gives
  * 0). */
 int KartDriver::GetCharaIndex() const
@@ -676,7 +675,6 @@ float KartDriver::GetBoostFxSizeFactor() const
     }
 }
 
-/* ==== KartDriver_TransformWorldToLocalY0 (0x800dc6d0) ==== */
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
 {
     float m[4][4];
@@ -690,13 +688,11 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     Mtx44_TransformVec3(out, m, v);
 }
 
-/* ==== KartDriver_GetJoint13_WorldPos (0x800dc690) ==== */
 void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 {
     KartDriver_GetJointPosition(out, driver, KARTJOINT_TERESA);
 }
 
-/* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
 unsigned char KartDriver::IsFirstPersonViewer()
 {
     if (this == 0) {
@@ -708,7 +704,6 @@ unsigned char KartDriver::IsFirstPersonViewer()
     return 0;
 }
 
-/* ==== FindNearestDriverWithinConeAndRadius (0x800dc4c8) ==== */
 KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
@@ -906,7 +901,6 @@ float distance, float heightAdjustment)
     return pitch;
 }
 
-/* ==== ground pitch probes (0x800dba00) ==== */
 float Item_ProbeLateralGroundPitch(Vec origin, float yaw,
 float distance, float heightAdjustment)
 {
@@ -930,7 +924,6 @@ float distance, float heightAdjustment)
     return pitch;
 }
 
-/* ==== ItemObject::AdvanceTrackedHomingState (0x800db864) ==== */
 inline float ItemObject::GetGain() { return common.gain; }
 
 /* One step of a circling flight: the climb speed moves by `step` towards
@@ -975,7 +968,6 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
     return 0;
 }
 
-/* ==== Item_ComputeYawRelativeApproach (0x800db784) ==== */
 void Item_ComputeYawRelativeApproach(Vec *out, KartDriver *kart,
 Vec position, Vec direction)
 {
@@ -1008,7 +1000,6 @@ void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
     }
 }
 
-/* ==== ground explosion (0x800db3c0) ==== */
 /* Set the item off along `yaw`, following the slope of the ground ahead. */
 inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
     Vec probe;
@@ -1068,7 +1059,6 @@ void ItemObject::SpawnGroundExplosionAndFX()
     }
 }
 
-/* ==== ItemObject::KnockOffStuckOnTarget (0x800db2b0) ==== */
 /* Another jigen bakudan or kin already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
     for (int i = 0; i < 0x100; i++) {
@@ -1186,7 +1176,6 @@ void ItemObject::DecrementCategoryBudget() {
     }
 }
 
-/* ==== the hand joint transform (0x800dabbc) ==== */
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
  * plus the character's hand height, turned by yaw. mode is an ItemHoldMode. */
@@ -1227,7 +1216,6 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     }
 }
 
-/* ==== ItemObject::HoldInHand (0x800da890) ==== */
 /* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset
  * and turned by rotation, scaled by baseScale and the character's hand scale.
  * mode is an ItemHoldMode. */
@@ -1321,7 +1309,6 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
-/* ==== launch from the kart (0x800da1e4) ==== */
 static void BendLaunchVelocity(Vec *velocity, Vec position,
 float yaw, float length, float bend)
 {
@@ -1387,7 +1374,6 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     }
 }
 
-/* ==== ItemObject::AccelClampVelocity (0x800da118) ==== */
 void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
 {
     if (this == 0) {
@@ -1413,8 +1399,6 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
     }
 }
 
-/* ==== homing (0x800d9d74), with the inline functions at the top of the file
- * ==== */
 void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
 {
     float currentYaw;
@@ -1436,7 +1420,6 @@ void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
     }
 }
 
-/* ==== ItemObject::EaseScale (0x800d9d50) ==== */
 void ItemObject::EaseScale(float scalar)
 {
     if (this != 0) {
@@ -1588,7 +1571,6 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
     return (int)this;
 }
 
-/* ==== motion: gravity, falling drop, wall bounce (0x800d957c) ==== */
 int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity)
 {
     Vec nextPosition;
@@ -1638,7 +1620,6 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
     return (int)this;
 }
 
-/* ==== ItemObject::OrbitAnchorKart (0x800d9340) ==== */
 /* Rides along with the item that hit this one (hitBy) at *off, which
  * ItemObject::AdvanceTrackedHomingState swings round it, spinning by spinX and
  * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
@@ -1694,7 +1675,6 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     return 0;
 }
 
-/* ==== hit rebound (0x800d8ff0) ==== */
 void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state)
 {
     Vec kartPosition;
@@ -1720,7 +1700,6 @@ void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int 
     }
 }
 
-/* ==== Vec3_AddNormalizedXZ (0x800d8f6c) ==== */
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 {
     Vec step;

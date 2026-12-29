@@ -1547,9 +1547,7 @@ unsigned char ClSound_Update3DVoice(int index, const Vec *position) {
     return 1;
 }
 
-/* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
- * over-split per-function files (ClSound_Update3DVoice needs the listener pool that
- * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
+/* The voices and the listener. */
 
 /* A 0..1 volume scale as a 0..128 volume. Its constants stand in front of the
  * 3D voice ones in the pool, so it is defined here, ahead of them. */

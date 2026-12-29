@@ -1,8 +1,7 @@
 #ifndef GAME_TYPES_SPRITENODE_H
 #define GAME_TYPES_SPRITENODE_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* A link of SpriteHandle's lists: the handle's index and its neighbours. */
 typedef struct SpriteNode SpriteNode;
 struct SpriteNode {
     /* 0x000 */ int index;

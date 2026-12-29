@@ -1,7 +1,6 @@
 /* The course screens' id tables: course background images, cup names,
  * round labels, course name sprites and the record cursor's x position. */
 #include "game/CourseUiTables.h"
-/* --- owned .rodata 0x8039EA10..0x8039ECC8 (tools/own_data.py) --- */
 const short g_courseBgImages[17][8][2] = {
     { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } },
     { { 2708, 2709 }, { 2710, 2711 }, { 2712, 2713 }, { 2714, 2715 }, { 2708, 2709 }, { 2716, 2717 }, { 2718, 2719 }, { 2714, 2715 } }, /* CUP_MR */

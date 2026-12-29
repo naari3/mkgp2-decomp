@@ -11,7 +11,6 @@
  * members) go to their header's .text after this file's, while the exception
  * table keeps generation order. PartsNode's constructor and Append are
  * defined here, so they stay in this file's .text.
- * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
 #include "game/DegToRad.h"

@@ -156,7 +156,6 @@ static int CourseClearIndex(int course, int reverse, int isLong) { return isLong
 } /* extern "C" */
 
 /* The coin ticket and milestone tables and their lookups. */
-/* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
 
 extern "C" {
 void CheckCoinMilestones(PlayerData *playerData, int add);
