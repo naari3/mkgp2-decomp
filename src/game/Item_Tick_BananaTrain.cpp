@@ -165,6 +165,13 @@ static inline void PlaceAt(ItemObject *&item, ItemObject *&banana) {
     item->scale = banana->scale;
 }
 
+/* The banana leaves the train. */
+static inline void DropBanana(ItemObject *&banana) {
+    ItemTracker_ReleaseLock(banana);
+    banana->hitState = ITEMHIT_OFF;
+    banana->sprite.animated = 0;
+}
+
 /* Released: the cars trail behind the kart on the ground, the first kept
  * within 25 of a point 3 behind it and each other within 25 of the car
  * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
@@ -221,9 +228,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                         PlaceAt(n, sub->items[j]);
                         n->common.target = sub->hitKart;
                     }
-                    ItemTracker_ReleaseLock(sub->items[j]);
-                    sub->items[j]->hitState = ITEMHIT_OFF;
-                    sub->items[j]->sprite.animated = 0;
+                    DropBanana(sub->items[j]);
                 }
             }
             sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
@@ -261,9 +266,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                             n->hitBy = sub->items[i]->hitBy;
                         }
                     }
-                    ItemTracker_ReleaseLock(sub->items[j]);
-                    sub->items[j]->hitState = ITEMHIT_OFF;
-                    sub->items[j]->sprite.animated = 0;
+                    DropBanana(sub->items[j]);
                 }
             }
             sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
@@ -321,9 +324,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                         n->common.target = sub->driver;
                     }
                 }
-                ItemTracker_ReleaseLock(sub->items[j]);
-                sub->items[j]->hitState = ITEMHIT_OFF;
-                sub->items[j]->sprite.animated = 0;
+                DropBanana(sub->items[j]);
             }
         }
         self->state = ITEM_STATE_DONE;
