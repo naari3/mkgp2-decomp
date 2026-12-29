@@ -265,6 +265,7 @@ static clCarObject *FindLast() {
     }
     return last;
 }
+/* The players' car ranked first. */
 static clCarObject *FindFirst() {
     clCarObject *first = 0;
     int best = 8;

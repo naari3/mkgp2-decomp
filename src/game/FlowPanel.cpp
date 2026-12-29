@@ -42,6 +42,7 @@ static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffse
 
 static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y); }
 
+/* Closed, auto-closing, layer 5, with three icon controls. */
 inline void FlowPanel::InitMembers() {
     state = FlowPanel::STATE_CLOSED;
     layout = 0;

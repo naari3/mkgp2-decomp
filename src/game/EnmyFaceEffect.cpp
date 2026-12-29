@@ -1090,6 +1090,7 @@ static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigne
         FIFO.f32 = f;
     }
 }
+/* One quad in a single colour (offset is not used). */
 static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (int k = 0; k < 4; ++k) {

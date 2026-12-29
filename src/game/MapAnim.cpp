@@ -601,6 +601,7 @@ void clMapAnim::Draw() {
     }
 }
 
+/* The frame of a track's last key (the keys end with frame -1). */
 static int TrackLength(const TrackKey *keys) {
     const TrackKey *cursor = keys;
     int count = 0;
@@ -746,7 +747,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
         HSD_JObj *joint = model->ResolveJointByName(cursor->name);
         if (!joint) {
             DebugPrintf("  [ Instance Original ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n",
-                        cursor->name, 0x1B1);
+                        cursor->name, 433);
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, &kTrk_None);
@@ -754,7 +755,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
         for (name = cursor->children; *name; ++name) {
             HSD_JObj *child = model->ResolveJointByName(*name);
             if (!child) {
-                DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 0x1C7);
+                DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 455);
                 continue;
             }
             task->AddChild(child);
@@ -762,6 +763,8 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
     }
 }
 
+/* A task per named joint that plays the model's own (HSD) animation; a
+ * name the model lacks is reported and skipped. */
 void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNormal3D *model) {
     const char *const *cursor;
     if (!animated) {
@@ -771,7 +774,7 @@ void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNor
     for (; *cursor; ++cursor) {
         HSD_JObj *joint = model->ResolveJointByName(*cursor);
         if (!joint) {
-            DebugPrintf("  [ Anim HSD Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *cursor, 0x1ED);
+            DebugPrintf("  [ Anim HSD Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *cursor, 493);
             continue;
         }
         clMapAnimHSD *task = new clMapAnimHSD(joint);

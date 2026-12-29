@@ -67,6 +67,8 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
  * other code): with type compared directly it goes (tried 12-28). */
 static int Col_GetType(const CollisionObject *o) { return o->type; }
 
+/* The farthest point of the box (its half size grown by margin) in
+ * direction dir; the origin for other shapes. */
 inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     Vec ext;
     Vec row;
@@ -82,6 +84,8 @@ inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     }
 }
 
+/* The shape's farthest point in direction dir: the sphere's radius along
+ * dir, the box's corner, else the origin. */
 inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
     switch (type) {
     case COLL_SPHERE:

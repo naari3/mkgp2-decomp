@@ -21,6 +21,8 @@ void clCTaskManager::Update() {
     }
 }
 
+/* Draws the tasks that can draw, and removes those whose finishState has
+ * reached 2. */
 void clCTaskManager::Draw() {
     std::list<clCTaskInterface *>::iterator it = tasks.begin();
     while (it != tasks.end()) {

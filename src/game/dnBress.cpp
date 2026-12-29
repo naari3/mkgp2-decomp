@@ -48,6 +48,7 @@
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 
+/* Whether (x, z) is inside the rectangle { minX, minZ, maxX, maxZ }. */
 static bool InRect(float x, float z, const float *r) {
     if (x < r[0]) {
         return 0;

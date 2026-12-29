@@ -152,6 +152,8 @@ void FlashPart::Init() {
 
 void FlashPart::Start(FlashPoint *pt) { StartPart(pt); }
 
+/* Grows the flash each frame and fades it over its last 5; when its life
+ * ends it frees its point. */
 void FlashPart::Tick() {
     if (!active) {
         return;

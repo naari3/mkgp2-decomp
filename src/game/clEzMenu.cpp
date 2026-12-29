@@ -223,6 +223,8 @@ void clEzMenu::TickTitleWait() {
 
 void clEzMenu::DrawTitle() { DrawFirstSprites(); }
 
+/* Fades the title (sprites 0..6) out and the choices (12..19) in, then
+ * resets the steering board's commands and waits on the page. */
 void clEzMenu::TickTitleToSelect() {
     unsigned char v = fade->Value();
     SetColorRange(0, 6, WithAlpha(0xFFFFFF00, v));
@@ -255,6 +257,9 @@ void clEzMenu::DrawTitleAndSelect() {
     DrawFirstSprites();
 }
 
+/* Fades the choice page (sprites 6..19) in from black (the fade value is
+ * the brightness, the sprites stay opaque); then resets the steering
+ * board's commands and waits on the page. */
 void clEzMenu::TickSelectFadeIn() {
     unsigned int v = fade->Value();
     unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;

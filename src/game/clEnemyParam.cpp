@@ -3774,17 +3774,20 @@ float clEnemyParam::GetBaseSpeedMax(int cup, int round) {
     return BaseSpeedEntry(cup, round)->max;
 }
 
+/* The tuning of a kart: in grand prix one entry per cup, class, round and
+ * kart (192 a cup), in the other modes one per cup and class; entry 0 for a
+ * cup outside the normal ones. */
 static KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     int mode = g_gameMode;
     if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         cup = 0;
-    } else if (mode == 0) {
+    } else if (mode == GAMEMODE_GP) {
         cup = (cup - 1) * 192 + g_ccClass * 64 + round * 8 + kart;
     } else {
         cup += g_ccClass * 8;
         cup--;
     }
-    if (mode == 0) {
+    if (mode == GAMEMODE_GP) {
         return &g_kartTuningTable[cup];
     }
     return &g_kartTuningTableNonRace[cup];
@@ -3977,6 +3980,7 @@ int clEnemyParam4Player::GetHitPenaltyFrames() {
     return t->hitFrames;
 }
 
+/* Whether the current race fits the condition (-1 matches anything). */
 static unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
         return 0;

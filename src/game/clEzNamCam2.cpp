@@ -1073,6 +1073,9 @@ void clEzNamCamDebug::Draw() {
     OverlayText(0, 0, 0, "FRAME SCALE = %7.3f％", g_namCamFrameScale);
 }
 
+/* The camera setting screen: the borders, the "unavailable" picture and
+ * the face label, then an empty sprite (no resource set after Clear) at
+ * the photo position. */
 void clEzNamCamDebug::Update() {
     NamCamDrawBorders();
     ResCtrl rc;

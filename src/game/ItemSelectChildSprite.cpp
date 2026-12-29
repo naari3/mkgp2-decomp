@@ -37,6 +37,8 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 
+/* The lock mark over a child: a plain copy and a tinted copy for the
+ * pulse, both hidden. */
 inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter), alpha(new clIntCounter),
       pulse(new clIntCounter) {
