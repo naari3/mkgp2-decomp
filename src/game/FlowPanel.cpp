@@ -37,6 +37,16 @@ static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { ic
 extern "C" {
 extern const FlowPanelOffset g_flowPanelOffsets[];
 }
+/* Entries of g_flowPanelOffsets. All but the first are added to it. */
+enum FlowPanelPlace {
+    PANEL_ORIGIN = 0,
+    PANEL_TEXT_CENTERED = 1, /* the three lines of a centred entry (align 1) */
+    PANEL_TEXT = 4,          /* the three lines of any other entry */
+    PANEL_PICTURE_LEFT = 7,
+    PANEL_PICTURE_TOP = 8,
+    PANEL_PICTURE_CENTER = 9,
+    PANEL_PLACE_COUNT = 10
+};
 static inline void PanelPlaceText(TextManager *t, const FlowPanelOffset &p) { t->SetPos(p.x,p.y); }
 static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffset &b) { FlowPanelOffset r; r.x=x+b.x; r.y=y+b.y; return r; }
 
@@ -309,7 +319,7 @@ static const FlowPanelEntry sPanelTextsEN[32] = {
 };
 
 /* The panel layout: the panel position, then the text and icon offsets. */
-extern "C" const FlowPanelOffset g_flowPanelOffsets[10] = {
+extern "C" const FlowPanelOffset g_flowPanelOffsets[PANEL_PLACE_COUNT] = {
     { 320.0f, 230.0f },
     { 0.0f, -45.0f },
     { 0.0f, -5.0f },
@@ -335,11 +345,11 @@ void FlowPanel::SetLayout(int kind) {
     }
     if (isEnglishVersion() == 1 && layout == FLOWMSG_RENEW_DUE) {
         FlowPanelOffset p;
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[4];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT];
         texts[0]->SetPos(p.x - 10.0f, p.y);
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[5];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT + 1];
         texts[1]->SetPos(p.x - 10.0f, p.y);
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[6];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT + 2];
         texts[2]->SetPos(p.x - 10.0f, p.y);
         for (int i = 0; i < 3; i++) {
             texts[i]->SetScale(0.7f, 0.7f);
@@ -369,7 +379,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     } else {
         frame = new Sprite(0x10);
     }
-    frame->SetPos(g_flowPanelOffsets[0].x, g_flowPanelOffsets[0].y);
+    frame->SetPos(g_flowPanelOffsets[PANEL_ORIGIN].x, g_flowPanelOffsets[PANEL_ORIGIN].y);
     frame->layer = layer;
     texts[0]->SetTexture(entry->text[0]);
     texts[1]->SetTexture(entry->text[1]);
@@ -378,18 +388,18 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         texts[i]->SetAlign(entry->align);
     }
     if (entry->align == 1) {
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[1];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT_CENTERED];
         PanelPlaceText(texts[0], p);
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[2];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT_CENTERED + 1];
         PanelPlaceText(texts[1], p);
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[3];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT_CENTERED + 2];
         PanelPlaceText(texts[2], p);
     } else {
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[4];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT];
         PanelPlaceText(texts[0], p);
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[5];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT + 1];
         PanelPlaceText(texts[1], p);
-        p = g_flowPanelOffsets[0] + g_flowPanelOffsets[6];
+        p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_TEXT + 2];
         PanelPlaceText(texts[2], p);
     }
     float scale;
@@ -405,18 +415,18 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     }
     icons[1]->Clear();
     icons[1]->resId = entry->resource[1];
-    p = g_flowPanelOffsets[0] + g_flowPanelOffsets[7];
+    p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_PICTURE_LEFT];
     PanelShowIcon(icons[1], p);
     icons[0]->resId = RES_PLATE_BLUE;
-    p = g_flowPanelOffsets[0] + g_flowPanelOffsets[9];
+    p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_PICTURE_CENTER];
     PanelShowIcon(icons[0], p);
     icons[2]->Clear();
     icons[2]->resId = entry->resource[0];
-    p = g_flowPanelOffsets[0] + g_flowPanelOffsets[8];
+    p = g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_PICTURE_TOP];
     PanelShowIcon(icons[2], p);
     iconMode = entry->iconMode;
     if (iconMode == FLOWPANEL_ICON_CENTER) {
-        PanelShowIcon(icons[1], g_flowPanelOffsets[0] + g_flowPanelOffsets[9]);
+        PanelShowIcon(icons[1], g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_PICTURE_CENTER]);
     }
     if (entry->iconMode == FLOWPANEL_ICON_BUSY) {
         if (busyIcon) {
@@ -426,7 +436,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         }
         busyIcon->SetLoop(1);
         busyIcon->layer = 6;
-        PanelSetSpritePos(busyIcon, g_flowPanelOffsets[0] + g_flowPanelOffsets[7]);
+        PanelSetSpritePos(busyIcon, g_flowPanelOffsets[PANEL_ORIGIN] + g_flowPanelOffsets[PANEL_PICTURE_LEFT]);
     }
     /* Never true: layout was set to -1 above and FlowPanel::SetLayout sets
      * it only after Open returns. */
@@ -485,31 +495,31 @@ void FlowPanel::SetPos(float x, float y) {
         frame->SetPos(x, y);
     }
     if (align == 1) {
-        p = PanelOffsetAt(x, y, g_flowPanelOffsets[1]);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_TEXT_CENTERED]);
         PanelPlaceText(texts[0], p);
-        p = PanelOffsetAt(x, y, g_flowPanelOffsets[2]);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_TEXT_CENTERED + 1]);
         PanelPlaceText(texts[1], p);
-        p = PanelOffsetAt(x, y, g_flowPanelOffsets[3]);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_TEXT_CENTERED + 2]);
         PanelPlaceText(texts[2], p);
     } else {
-        p = PanelOffsetAt(x, y, g_flowPanelOffsets[4]);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_TEXT]);
         PanelPlaceText(texts[0], p);
-        p = PanelOffsetAt(x, y, g_flowPanelOffsets[5]);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_TEXT + 1]);
         PanelPlaceText(texts[1], p);
-        p = PanelOffsetAt(x, y, g_flowPanelOffsets[6]);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_TEXT + 2]);
         PanelPlaceText(texts[2], p);
     }
-    p = PanelOffsetAt(x, y, g_flowPanelOffsets[7]);
+    p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_PICTURE_LEFT]);
     PanelShowIconAt(icons[1], p);
-    p = PanelOffsetAt(x, y, g_flowPanelOffsets[9]);
+    p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_PICTURE_CENTER]);
     PanelShowIconAt(icons[0], p);
-    p = PanelOffsetAt(x, y, g_flowPanelOffsets[8]);
+    p = PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_PICTURE_TOP]);
     PanelShowIconAt(icons[2], p);
     if (iconMode == FLOWPANEL_ICON_CENTER) {
-        PanelShowIconAt(icons[1], PanelOffsetAt(x, y, g_flowPanelOffsets[9]));
+        PanelShowIconAt(icons[1], PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_PICTURE_CENTER]));
     }
     if (iconMode == FLOWPANEL_ICON_BUSY) {
-        PanelSetSpritePos(busyIcon, PanelOffsetAt(x, y, g_flowPanelOffsets[7]));
+        PanelSetSpritePos(busyIcon, PanelOffsetAt(x, y, g_flowPanelOffsets[PANEL_PICTURE_LEFT]));
     }
 }
 

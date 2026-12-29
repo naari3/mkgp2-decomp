@@ -2,6 +2,7 @@
  * (the item-use gauge), 0x80242DEC..0x80245700: one TU, they share one
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
+#include "game/types/Vec2.h"
 #include "game/clMrrDisp2.h"
 #include "game/DegToRad.h"
 #include "game/PathManager.h"
@@ -27,7 +28,7 @@
 #include "game/SafeDelete.h"
 #include <dolphin/gx/GXEnum.h>
 extern "C" {
-extern const float g_itemPanelFacePartOffsets[12];
+extern const Vec2 g_itemPanelFacePartOffsets[6];
 }
 inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }
 inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,float scale) {
@@ -371,9 +372,9 @@ inline void clMrrFace::DrawPanelItem(float x, float y, float scale) {
 }
 
 /* Offsets of the face parts, scaled with the face. */
-extern "C" const float g_itemPanelFacePartOffsets[12] = {
-    0.0f, 0.0f, 0.0f, -49.0f, 0.0f, -49.0f, 0.0f, -49.0f,
-    27.0f, -24.0f, 0.0f, -49.0f
+extern "C" const Vec2 g_itemPanelFacePartOffsets[6] = {
+    { 0.0f, 0.0f }, { 0.0f, -49.0f }, { 0.0f, -49.0f },
+    { 0.0f, -49.0f }, { 27.0f, -24.0f }, { 0.0f, -49.0f }
 };
 
 clMrrCaution::~clMrrCaution() {}
@@ -419,7 +420,7 @@ void clMrrFace::DrawItemPanel() {
     int layer = this->layer;
     rc.Clear();
     rc.resId = RES_CP_MARK_DOWN;
-    rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y);
+    rc.Show(g_itemPanelFacePartOffsets[0].x * scale + x, g_itemPanelFacePartOffsets[0].y * scale + y);
     rc.SetScale(scale);
     if (visible) {
         rc.DrawOnce(layer);
@@ -428,7 +429,7 @@ void clMrrFace::DrawItemPanel() {
         ResCtrl overlay;
         overlay.Clear();
         overlay.resId = photo;
-        overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y);
+        overlay.Show(g_itemPanelFacePartOffsets[1].x * scale + x, g_itemPanelFacePartOffsets[1].y * scale + y);
         overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
         if (visible) {
             overlay.DrawOnce(layer);
@@ -437,14 +438,14 @@ void clMrrFace::DrawItemPanel() {
     if (texture != -1) {
         ResCtrl extra;
         extra.resId = texture;
-        extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y);
+        extra.Show(g_itemPanelFacePartOffsets[5].x * scale + x, g_itemPanelFacePartOffsets[5].y * scale + y);
         extra.SetScaleXY(320.0f / 450.0f * scale, 390.0f / 545.0f * scale);
         if (visible) {
             extra.DrawOnce(this->layer);
         }
     }
-    px = g_itemPanelFacePartOffsets[4] * this->scale + x;
-    py = g_itemPanelFacePartOffsets[5] * this->scale + y;
+    px = g_itemPanelFacePartOffsets[2].x * this->scale + x;
+    py = g_itemPanelFacePartOffsets[2].y * this->scale + y;
     if (photo < 0) {
         size = this->scale;
     } else if (flip == 0) {
@@ -460,17 +461,17 @@ void clMrrFace::DrawItemPanel() {
     if (visible) {
         rc.DrawOnce(this->layer);
     }
-    DrawCaution(g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
+    DrawCaution(g_itemPanelFacePartOffsets[2].x * scale + x, g_itemPanelFacePartOffsets[2].y * scale + y,
                           scale);
-    DrawCaution(g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
+    DrawCaution(g_itemPanelFacePartOffsets[2].x * scale + x, g_itemPanelFacePartOffsets[2].y * scale + y,
                           scale);
-    float mx = g_itemPanelFacePartOffsets[6] * scale + x;
-    float my = g_itemPanelFacePartOffsets[7] * scale + y;
+    float mx = g_itemPanelFacePartOffsets[3].x * scale + x;
+    float my = g_itemPanelFacePartOffsets[3].y * scale + y;
     if (mark) {
         DrawPanelMark(this, active, mx, my, scale);
     }
-    itemX = g_itemPanelFacePartOffsets[8] * scale + x;
-    itemY = g_itemPanelFacePartOffsets[9] * scale + y;
+    itemX = g_itemPanelFacePartOffsets[4].x * scale + x;
+    itemY = g_itemPanelFacePartOffsets[4].y * scale + y;
     DrawPanelItem(itemX, itemY, scale);
     if (render->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
         active = saved;

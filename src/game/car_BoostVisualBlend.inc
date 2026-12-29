@@ -7,11 +7,11 @@ extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovemen
         g_boostBlendScale = 0.0f;
         if (*counter > 0) {
             (*counter)--;
-            mv->boostSpeed = sBoostVisualBlend[1];
-            mv->boostAccel = sBoostVisualBlend[2];
-            mv->boostGrip = sBoostVisualBlend[3];
+            mv->boostSpeed = sBoostVisualBlend[0].speed;
+            mv->boostAccel = sBoostVisualBlend[0].accel;
+            mv->boostGrip = sBoostVisualBlend[0].grip;
             mv->wallDamping = 1.0f;
-            *outA = sBoostVisualBlend[0];
+            *outA = sBoostVisualBlend[0].visual;
         } else {
             mv->boostSpeed = 0.0f;
             mv->boostAccel = 0.0f;
@@ -25,10 +25,10 @@ extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovemen
         sat = Saturate<float>((float)ticks - 1.0f, 0.0f, 2.0f);
         s = sat / 2.0f;
         inv = 1.0f - s;
-        a = inv * sBoostVisualBlend[0] + s * sBoostVisualBlend[4];
-        r = inv * sBoostVisualBlend[1] + s * sBoostVisualBlend[5];
-        g = inv * sBoostVisualBlend[2] + s * sBoostVisualBlend[6];
-        b = inv * sBoostVisualBlend[3] + s * sBoostVisualBlend[7];
+        a = inv * sBoostVisualBlend[0].visual + s * sBoostVisualBlend[1].visual;
+        r = inv * sBoostVisualBlend[0].speed + s * sBoostVisualBlend[1].speed;
+        g = inv * sBoostVisualBlend[0].accel + s * sBoostVisualBlend[1].accel;
+        b = inv * sBoostVisualBlend[0].grip + s * sBoostVisualBlend[1].grip;
         mv->boostSpeed = r;
         mv->boostAccel = g;
         mv->boostGrip = b;

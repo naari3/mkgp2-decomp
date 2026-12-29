@@ -322,8 +322,12 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
  * file-local, so functions that touch two or more of them address them off
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
  * ItemStateBlock::TryStartByCategory does. */
-static const float sBoostVisualBlend[8] = {
-    0.625f, 5.0f / 9.0f, 0.1f, 0.0325f, 1.25f, 5.0f / 9.0f, 0.2f, 0.065f
+struct BoostVisualBlend {
+    float visual, speed, accel, grip;
+};
+static const BoostVisualBlend sBoostVisualBlend[2] = {
+    { 0.625f, 5.0f / 9.0f, 0.1f, 0.0325f },
+    { 1.25f, 5.0f / 9.0f, 0.2f, 0.065f }
 };
 
 /* Initial values of the half-extent / centre vectors in

@@ -456,38 +456,38 @@ void clCSPartsPlatform::Update() {
         cam->GetInterest(&viewport);
         switch (state) {
         case CAM_WAIT:
-            if (timer >= g_podiumCamPhaseFrames[0]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_WAIT]) {
                 timer = 0;
                 state = CAM_SWEEP;
             }
             break;
         case CAM_SWEEP: {
-            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) +
+            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[CAM_SWEEP])) +
                 0.5f;
             EyeOnArc(p0, p1, p2, eye, t);
-            if (timer >= g_podiumCamPhaseFrames[1]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_SWEEP]) {
                 timer = 0;
                 state = CAM_HOLD;
             }
             break;
         }
         case CAM_WAIT_B:
-            if (timer >= g_podiumCamPhaseFrames[2]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_WAIT_B]) {
                 timer = 0;
                 state = CAM_ARC_B;
             }
             break;
         case CAM_ARC_B: {
-            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
+            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[CAM_ARC_B]) + 0.5f;
             EyeOnArc(p0, p1, p2, eye, t);
-            if (timer >= g_podiumCamPhaseFrames[3]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_ARC_B]) {
                 timer = 0;
                 state = CAM_HOLD;
             }
             break;
         }
         case CAM_HOLD:
-            if (timer >= g_podiumCamPhaseFrames[4]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_HOLD]) {
                 timer = 0;
                 state = CAM_DONE;
             }

@@ -41,6 +41,7 @@
 #include "game/types/teSingleton.h"
 /* Frames of the select model's animation: the idle loop (0-120), then the
  * pose after the confirm (140-220, held on its last frame). */
+enum ModelAnimFrame { IDLE_START, IDLE_END, POSE_START, POSE_END };
 static const float modelAnimFrames[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
 static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
@@ -419,7 +420,7 @@ int clFlowChara::Update() {
         }
         if (HandleConfirm() != -1) {
             SetFrameSprite(selection, 0x1F, -1, 1.0f);
-            normals[selection]->SetAnimLoop(modelAnimFrames[2], 0, 1.0f, modelAnimFrames[2], modelAnimFrames[3]);
+            normals[selection]->SetAnimLoop(modelAnimFrames[POSE_START], 0, 1.0f, modelAnimFrames[POSE_START], modelAnimFrames[POSE_END]);
             g_flowHintFade = -1;
             delete leftArrow;
             delete rightArrow;
@@ -562,9 +563,9 @@ int clFlowChara::Update() {
         }
         if (normals[selection]) {
             normals[selection]->Exec();
-            if (state >= 3 && normals[selection]->GetAnimFrame() >= (modelAnimFrames)[3]) {
+            if (state >= 3 && normals[selection]->GetAnimFrame() >= modelAnimFrames[POSE_END]) {
                 complete = 1;
-                float end = (modelAnimFrames)[3] - 1.0f;
+                float end = modelAnimFrames[POSE_END] - 1.0f;
                 normals[selection]->SetAnimLoop(end, 0, 1.0f, end, end);
             }
             normals[selection]->DriveAnimMatrix();
@@ -781,7 +782,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     } else {
         this->cursor = character;
     }
-    normals[selection]->SetAnimLoop(modelAnimFrames[0], 0, 1.0f, modelAnimFrames[0], modelAnimFrames[1]);
+    normals[selection]->SetAnimLoop(modelAnimFrames[IDLE_START], 0, 1.0f, modelAnimFrames[IDLE_START], modelAnimFrames[IDLE_END]);
     if (alternateNormals[selection]) {
         alternateNormals[selection]->SetAnimLoop(1.0f);
     }
