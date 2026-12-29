@@ -154,7 +154,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->variant != 0) {
+        if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                                            g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);

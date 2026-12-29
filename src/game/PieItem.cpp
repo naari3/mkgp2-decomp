@@ -123,7 +123,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
     float height, angle;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (item->variant) {
+        if (item->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y, 10.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&item->position, item->position, context->driver);
             item->scale = 2.0f;

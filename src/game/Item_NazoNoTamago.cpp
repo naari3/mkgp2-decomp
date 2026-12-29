@@ -71,7 +71,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             e = ItemObject_SpawnWithAlias(ITEM_TERESA);
             if (e != 0) {
-                e->variant = 1;
+                e->variant = ITEMORIGIN_LOOSE;
                 Vec3_Copy(&e->position, &self->position);
                 e->common.SetUserFrom(*sub);
                 e->common.target = sub->target;

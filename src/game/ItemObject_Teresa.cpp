@@ -118,7 +118,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->variant != 0) {
+        if (self->variant != ITEMORIGIN_HAND) {
             Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
             self->rotation.y = Vec3_HorizontalYawTo(&self->position, &kartPos);
             self->scale = 1.0f;

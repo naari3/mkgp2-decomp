@@ -40,7 +40,7 @@ struct ItemObject {
     /* 0x004 */ void (*tick)(ItemObject *self);
     /* 0x008 */ int kind;  /* ItemId */
     /* 0x00C */ int released;
-    /* 0x010 */ int variant;
+    /* 0x010 */ int variant;  /* which look or which of a set (each item's own enum), or ItemOrigin */
     /* 0x014 */ SpriteSlot sprite;
     /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot::RegisterDraw */
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
@@ -234,6 +234,13 @@ enum ItemReaction {
     ITEM_REACT_WALL = 7,     /* hit a wall with no bounces left */
     ITEM_REACT_LANDED = 8,   /* a dropped item came to rest on the ground */
     ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
+};
+
+/* ItemObject::variant of the items that can also start without a hand: the
+ * shells, the pie, the washtub and the Boo. */
+enum ItemOrigin {
+    ITEMORIGIN_HAND,
+    ITEMORIGIN_LOOSE /* put straight on the road, already full size */
 };
 
 /* How the functions that put an item in its driver's hand bring it in. */

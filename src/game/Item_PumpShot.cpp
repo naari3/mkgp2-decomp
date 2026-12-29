@@ -542,7 +542,7 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
     for (int i = 0; i < 5; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
-            e->variant = 2;
+            e->variant = HITSPLASH_INK;
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             e->Scatter(-90.0f, -30.0f);
@@ -582,7 +582,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     for (int i = 0; i < 5; i++) {
         e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
-            e->variant = 2;
+            e->variant = HITSPLASH_INK;
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(&e->vel, &e->vel, Rand_Angle(-90.0f, -30.0f));

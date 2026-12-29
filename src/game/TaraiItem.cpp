@@ -35,7 +35,7 @@
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
- * Held until used, then thrown (variant != 0: put straight on the road) and
+ * Held until used, then thrown (ITEMORIGIN_LOOSE: put straight on the road) and
  * homing for 300 frames (Item_Tarai_Active). The first kart within 30 units
  * and 45 degrees of its heading gets it on the head (Item_Tarai_DropOnKart):
  * it rises above the kart, spinning, and drops on it once (three times for
@@ -137,7 +137,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
     Vec wall;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (item->variant != 0) {
+        if (item->variant != ITEMORIGIN_HAND) {
             float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
             Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y,
                 speed, 0.0f);
