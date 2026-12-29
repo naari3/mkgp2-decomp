@@ -1,12 +1,12 @@
 /* nsCarBodyDamage: the car body's five damage actions (impact, tornado lift,
  * explosion tumble, slip, tractor-beam spin) under their abstract base
  * clDamageAction, and CarDamageActions, the per-car owner that creates them.
- * One original TU, 0x80052F20..0x80056150, merged from 21 units
- * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
+ * One original TU, 0x80052F20..0x80056150 (docs/notes/rtti_classes.md,
+ * "nsCarBodyDamage").
  *
  * GC/2.6 (the game's compiler), code generated as it is read: the
- * definitions are in address order. The compiler emits the base lists, the six vtables, the RTTI
- * records and names in the target's order: each derived class is queued
+ * definitions are in address order. The compiler emits the base lists, the
+ * six vtables, the RTTI records and names in the target's order: each derived class is queued
  * at its destructor (the key function), the base, whose destructor is
  * inline, when ~clDamage first names its table, and the queue is emitted
  * last in, first out. The out-of-line ~clDamageAction follows the
