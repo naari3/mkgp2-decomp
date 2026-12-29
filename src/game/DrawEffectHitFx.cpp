@@ -586,10 +586,8 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationZ(self->rot.z);
     {
-        float scale;
         float anisotropy = self->work.hitBurst.stretch;
-        scale = self->scale;
-        self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
+        self->slot.SetScaleVec3(self->scale * (1.0f + anisotropy), self->scale * (1.0f - anisotropy), self->scale);
     }
     DrawEffect_TickTimers(self->work.timers);
     self->HideInFirstPerson(self->work.driver);

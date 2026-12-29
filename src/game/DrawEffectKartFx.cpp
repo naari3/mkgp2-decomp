@@ -279,11 +279,10 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
             return -1;
         }
     }
-    int character = driver->chara;
-    if (character < 0 || character >= 15) {
+    if (driver->chara < 0 || driver->chara >= 15) {
         return -1;
     }
-    return character;
+    return driver->chara;
 }
 
 extern const Vec g_driftSparkColor;

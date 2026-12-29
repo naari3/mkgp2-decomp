@@ -169,8 +169,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     if (100.0f < phase) {
         self->scale *= 0.002f * (phase - 100.0f) + 1.0f;
     }
-    Vec pos = self->pos;
-    self->slot.SetPositionFromVec(pos);
+    self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
     if ((unsigned char)self->slot.resource == FXMODEL_GRAY_HIT) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);

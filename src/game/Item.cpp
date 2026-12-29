@@ -1192,8 +1192,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
     float height = common.driver->GetVfxBindHeightOffset();
-    float renderScale = this->scale;
-    Matrix4_PreMultiplyTranslation(offset.x * renderScale, offset.y * renderScale + height, offset.z * renderScale, local, local);
+    Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height, offset.z * this->scale, local, local);
     Matrix4_Multiply(work, local, work);
     Matrix4_Identity(local);
     Mtx44_Scale_Uniform(this->scale, local, local);

@@ -1192,7 +1192,6 @@ int clCGameKP::Update() {
     int coins;
     CoinTable *divisor;
     int dir;
-    KoopaFireball *fb;
     clCGameKP *me = this; /* the kart matrix is reached through a copy of
                            * this, which keeps its address from being
                            * computed once for the whole function */
@@ -1373,8 +1372,7 @@ int clCGameKP::Update() {
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
 
         koopa->UpdateAnim();
-        fb = koopa->fireball;
-        hitFlame = fb->HitsPlayer(pos);
+        hitFlame = koopa->fireball->HitsPlayer(pos);
         if (hitFlame) {
             if (blackShell->IsHeld() && course->loseShellOnHit) {
                 StopRumble();

@@ -95,7 +95,6 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
 void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int hit;
-    ItemObject *g;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -110,9 +109,8 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
-            g = sub->child;
-            if (g != 0) {
-                self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);
+            if (sub->child != 0) {
+                self->sprite.SetAnim(self->sprite.anim, sub->child->sprite.frame);
             }
             self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {

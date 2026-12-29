@@ -568,7 +568,6 @@ inline void TimerDisplay::UpdateDigits() {
                                 g_jumpDistanceHudPos[i].y);
         }
     }
-    int value = this->value;
     int hundreds = value / 100 % 10;
     int tens = value / 10 % 10;
     int ones = value % 10;
@@ -640,7 +639,6 @@ int clCGameDN::Update() {
             endDelay--;
         } else {
             if (resultFrames == 0) {
-                float distance;
 
                 if (coinCount > 15) {
                     coinCount = 15;
@@ -648,7 +646,6 @@ int clCGameDN::Update() {
                 grid->pending = coinCount - grid->next;
                 SetChallengeCoins(coinCount);
                 int ok = MiniGame_GetTargetDistance();
-                distance = this->distance;
                 ok = distance >= (float)ok;
                 if (reached != 0) {
                     hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
