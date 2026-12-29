@@ -181,8 +181,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint((-2.0f), DEG_TO_RAD(30.0f), 0.2f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(work->driver);
+            self->HoldOnHandJoint(work->driver, (-2.0f), DEG_TO_RAD(30.0f), 0.2f);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;

@@ -43,9 +43,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale,
-                                          self, ITEMHOLD_FADE_IN);
-    self->HideInFirstPerson(w->driver);
+    self->HoldOnHandJoint(w->driver, g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);

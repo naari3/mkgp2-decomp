@@ -179,8 +179,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.56f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(w->driver);
+            self->HoldOnHandJoint(w->driver, 0.0f, DEG_TO_RAD(165.0f), 0.56f);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->Throw(&w->launch, 5.0f, 0.0f, &w->offset);

@@ -86,8 +86,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                 self->sprite.SetMatrixSourceEnabled(1);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(170.0f), 1.2f, self, ITEMHOLD_FADE_IN);
-                self->HideInFirstPerson(sub->driver);
+                self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(170.0f), 1.2f);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
                     self->sprite.animated = 1;

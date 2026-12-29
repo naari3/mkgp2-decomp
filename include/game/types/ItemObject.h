@@ -182,6 +182,7 @@ struct ItemObject {
     void BeginFadeIn();
     void ShowFadingIn();
     void HideInFirstPerson(struct KartDriver *kart);
+    void HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale);
     /* game/ItemStateInline.h */
     void SetState(int state);
     void React(int mode);

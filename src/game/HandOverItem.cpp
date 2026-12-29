@@ -105,8 +105,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(-15.0f), 1.5f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(sub->driver);
+            self->HoldOnHandJoint(sub->driver, 1.0f, DEG_TO_RAD(-15.0f), 1.5f);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.SetMatrixSourceEnabled(0);

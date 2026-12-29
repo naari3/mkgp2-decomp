@@ -4,6 +4,7 @@
 /* Writes to an item object's sprite that the item ticks repeat. In their
  * own header so that only their users carry the inlines. */
 
+#include "game/Item.h"
 #include "game/types/ItemObject.h"
 
 #include "game/types/KartDriver.h"
@@ -31,6 +32,14 @@ inline void ItemObject::HideInFirstPerson(struct KartDriver *kart)
     } else {
         sprite.animated = 1;
     }
+}
+
+/* Holds the item on its driver's hand joint while it fades in, out of sight
+ * from the driver's own seat. */
+inline void ItemObject::HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale)
+{
+    Item_BuildLocalTransformFromHandJoint(height, yaw, scale, this, ITEMHOLD_FADE_IN);
+    HideInFirstPerson(kart);
 }
 
 /* Fades the sprite in by rate, up to opaque. */

@@ -125,8 +125,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             item->BeginFadeIn();
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, ITEMHOLD_FADE_IN);
-            item->HideInFirstPerson(context->driver);
+            item->HoldOnHandJoint(context->driver, 0.0f, DEG_TO_RAD(-15.0f), 1.0f);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
                 item->sprite.animated = 1;

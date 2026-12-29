@@ -76,8 +76,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             self->sprite.alpha = 0.0f;
             self->step++;
         case ITEM_STEP_HELD:
-            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(135.0f), 1.2f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(self->common.driver);
+            self->HoldOnHandJoint(self->common.driver, 2.0f, DEG_TO_RAD(135.0f), 1.2f);
             switch (self->common.launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;

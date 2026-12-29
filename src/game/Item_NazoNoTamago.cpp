@@ -155,8 +155,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(sub->driver);
+            self->HoldOnHandJoint(sub->driver, 3.0f, 0.0f, 1.2f);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->Throw(&sub->launch, 1.0f, 0.0f, 0);

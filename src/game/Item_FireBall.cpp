@@ -216,8 +216,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(w->driver);
+            self->HoldOnHandJoint(w->driver, 4.0f, 0.0f, 0.7f);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;

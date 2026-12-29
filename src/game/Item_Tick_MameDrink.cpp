@@ -41,9 +41,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale,
-                                          self, ITEMHOLD_FADE_IN);
-    self->HideInFirstPerson(w->driver);
+    self->HoldOnHandJoint(w->driver, g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);

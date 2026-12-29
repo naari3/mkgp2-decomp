@@ -74,8 +74,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                 self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, ITEMHOLD_FADE_IN);
-                self->HideInFirstPerson(sub->driver);
+                self->HoldOnHandJoint(sub->driver, 0.0f, 0.0f, 1.5f);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
                     self->BeginFadeIn();

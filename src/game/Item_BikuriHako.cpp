@@ -70,8 +70,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
                 self->ShowFadingIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, ITEMHOLD_FADE_IN);
-                self->HideInFirstPerson(sub->driver);
+                self->HoldOnHandJoint(sub->driver, 8.0f, 0.0f, 0.5f);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
                     self->Throw(&sub->launch, 1.0f, 0.0f, 0);

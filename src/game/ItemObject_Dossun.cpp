@@ -135,8 +135,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->sprite.SetAnim(DOSSUNANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(-1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-            self->HideInFirstPerson(w->driver);
+            self->HoldOnHandJoint(w->driver, -1.0f, DEG_TO_RAD(165.0f), 1.0f);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;

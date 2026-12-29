@@ -141,8 +141,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->BeginFadeIn();
             item->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(165.0f), 1.2f, item, ITEMHOLD_FADE_IN);
-            item->HideInFirstPerson(state->driver);
+            item->HoldOnHandJoint(state->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
                 item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
