@@ -4,10 +4,12 @@
 #include "game/types/ShotVec.h"
 struct clNormal3D;
 
-/* The owning unit defines ShotVec::Zero. */
-
 /* One coin shot and its 20-point trail. */
-struct CoinShotTrail { int age; ShotVec pos; };
+struct CoinShotTrail {
+    int age; /* -1: free */
+    ShotVec pos;
+    bool Spawn(float turn, float height);
+};
 struct CoinShot {
     int active;
     int x4;
@@ -33,12 +35,8 @@ struct clCGameCoinBase {
     int x10;
     CoinShot shots[6];
     int trailCount;
-    clCGameCoinBase(const char *modelFile, const char *trailFile);
-    clCGameCoinBase(const char *modelFile, const char *trailFile, int trails); /* clCGameKPCoin */
+    clCGameCoinBase(const char *modelFile, const char *trailFile, int trails = 5);
     int FindFreeShot();
-    void FireShot(Vec *pos, Vec *dir);
-    void Spawn(int kind, const Vec &pos, float angle);
-    void Launch(Vec *pos, float kx, float kz, float spread);
 };
 
 #endif /* GAME_TYPES_CLGAMECOINBASE_H */

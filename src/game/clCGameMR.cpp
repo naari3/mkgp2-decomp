@@ -77,7 +77,6 @@
 #include "game/types/clShadow.h"
 #include "game/RaceSelection.h"
 #include "game/types/clCamera.h"
-#include "game/types/ShotVec.h"
 #include "game/types/clSea.h"
 #include "game/types/clRipple.h"
 #include "game/BootDispatcher.h"
@@ -274,41 +273,12 @@ inline void clCGameMR::FreeBufs() {
     }
 }
 
-#define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
-#include "game/SoundOnceInline.h"
 #include "game/RaceBeginInline.h"
 
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
         cam->AddObject(suikaBall->obj->GetRootJObj());
-    }
-}
-
-/* Deferred code generation emits these in target address order. */
-inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
-    if (IsCardPlayAvailable()) {
-        DebugPrintf("Start to MRCoin.  %s - %d\n", "CGameCoin.hpp", 0x2d8);
-        SoundMgr_Restart(SE_COIN);
-        int i = 0;
-        for (int k = 0; k < 6; k++) {
-            if (shots[k].active == 0) {
-                i = k;
-                break;
-            }
-        }
-        float heading = atan2f(kx - pos->x, kz - pos->z);
-        float angle = heading + spread;
-        shots[i].active = 1;
-        shots[i].timer = 0;
-        shots[i].alpha = 0.0f;
-        shots[i].rot = 0.0f;
-        shots[i].pos.x = pos->x;
-        shots[i].pos.y = pos->y;
-        shots[i].pos.z = pos->z;
-        shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
-        shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
-        shots[i].vel.y = 0.7f * 2.6f;
     }
 }
 

@@ -66,7 +66,6 @@
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
-#include "game/types/ShotVec.h"
 #include "game/MiniGame.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
@@ -177,40 +176,8 @@ static bool NkShouldHoldBrake(float accel, float brake) {
     return holding;
 }
 
-#define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
-#include "game/SoundOnceInline.h"
 #include "game/RaceBeginInline.h"
-
-inline int clCGameCoinBase::FindFreeShot() {
-    int idx = 0;
-    for (int i = 0; i < 6; i++) {
-        if (shots[i].active == 0) {
-            idx = i;
-            break;
-        }
-    }
-    return idx;
-}
-
-/* Throws a coin from pos with velocity dir, when card play is on. */
-inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
-    if (IsCardPlayAvailable()) {
-        DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
-        SoundMgr_Restart(SE_COIN);
-        int i = FindFreeShot();
-        shots[i].active = 1;
-        shots[i].timer = 0;
-        shots[i].alpha = 0.0f;
-        shots[i].rot = 0.0f;
-        shots[i].pos.x = pos->x;
-        shots[i].pos.y = pos->y;
-        shots[i].pos.z = pos->z;
-        shots[i].vel.x = dir->x;
-        shots[i].vel.z = dir->z;
-        shots[i].vel.y = dir->y;
-    }
-}
 
 /* When the kart at pos knocks out a Koopa Troopa within radius, throws a
  * coin from it, away from the kart and along the kart's velocity. */
@@ -224,8 +191,8 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
         dir.x = 0.42f * (0.4f * vel.x + dir.x);
         dir.z = 0.42f * (0.4f * vel.z + dir.z);
         dir.y = 2.0f;
-        clCGameCoinBase *shots = this->shots;
-        shots->FireShot(&hit, &dir);
+        clCGameDKCoin *coins = shots;
+        coins->FireShot(&hit, &dir);
     }
 }
 

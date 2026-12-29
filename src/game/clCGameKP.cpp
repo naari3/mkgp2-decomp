@@ -64,7 +64,6 @@
 #include "game/ServiceButton.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/ShotVec.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameKP.h"
@@ -319,7 +318,6 @@ inline void BossKoopa::Draw() {
     fireball->Draw();
 }
 
-#define CGAMECOIN_KP
 #include "game/CGameCoin.hpp"
 
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
@@ -399,49 +397,6 @@ inline void BlackShell::AttachToJoint() {
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
 #include "game/RaceBeginInline.h"
-
-/* Throws a coin of kind (enum CoinShotKind) from pos in direction angle, when card play is on. */
-inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
-    if (!IsCardPlayAvailable()) {
-        return;
-    }
-    DebugPrintf("Start to KPCoin. Coin kind is %d.  %s - %d\n", kind, "CGameCoin.hpp", 0x1F2);
-    SoundMgr_Restart(SE_COIN);
-    int idx = 0;
-    for (int i = 0; i < 6; i++) {
-        if (shots[i].active == 0) {
-            idx = i;
-            break;
-        }
-    }
-    shots[idx].active = 1;
-    shots[idx].timer = 0;
-    shots[idx].alpha = 0.0f;
-    shots[idx].rot = 0.0f;
-    shots[idx].pos.x = pos.x;
-    shots[idx].pos.y = pos.y;
-    shots[idx].pos.z = pos.z;
-    shots[idx].vel.x = 3.0f * LUTTrig_SinDeg(angle);
-    shots[idx].vel.y = 3.0f;
-    shots[idx].vel.z = 3.0f * LUTTrig_CosDeg(angle);
-    switch (kind) {
-    case COINSHOT_SLOW:
-        shots[idx].vel.x *= 0.9f;
-        shots[idx].vel.z *= 0.9f;
-        break;
-    case COINSHOT_FLAT:
-        shots[idx].vel.x *= 1.45f;
-        shots[idx].vel.z *= 1.45f;
-        shots[idx].vel.y *= 0.73f;
-        break;
-    case COINSHOT_HIGH:
-        shots[idx].vel.x *= 0.9f;
-        shots[idx].vel.z *= 0.9f;
-        shots[idx].vel.y *= 1.4f;
-        trailCount = 10;
-        break;
-    }
-}
 
 inline unsigned char BlackShell::IsReady() {
     if (state == BlackShell::SHELL_HELD && t >= 60.0f) {
