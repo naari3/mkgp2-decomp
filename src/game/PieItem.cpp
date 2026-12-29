@@ -2,6 +2,7 @@
  * Held until used, thrown it homes in on karts, falls, and on landing
  * flips face down and slides to a stop; a kart it hits gets it in the face. */
 #include "game/ItemHitVoice.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
@@ -382,10 +383,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     if (!context->target) {
         if (item->mode != ITEM_REACT_LANDED)
             item->velocity.y += -0.1f;
-        if (ItemObject_GetGroundTypeAt(item->position, &height) != 0) {
-            item->position.y += height - context->groundY;
-            context->groundY = height;
-        }
+        item->FollowGround(height, context->groundY);
     } else {
         context->vel.y += -0.1f;
         item->MoveWithKart(context, &currentKartPosition);

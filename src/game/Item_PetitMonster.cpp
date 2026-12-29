@@ -56,14 +56,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[1] = 10;
-        } else {
-            sub->timers[1] = 0;
-        }
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        self->BeginFallFade(&sub->timers[1]);
         self->step++;
     case ITEM_STEP_RUN:
         break;

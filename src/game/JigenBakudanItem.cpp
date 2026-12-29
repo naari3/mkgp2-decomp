@@ -572,7 +572,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
-        if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
+        item->FallUnlessTimeout(-0.1f);
         item->FollowGround(groundY, context->groundY);
     } else {
         context->vel.y += -0.1f;

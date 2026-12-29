@@ -72,7 +72,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
             return;
         }
     }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
+    item->FallUnlessTimeout(-0.1f);
     float height;
     if (ItemObject_GetGroundTypeAt(item->position, &height)) {
         item->position.y += height - state->groundY;
