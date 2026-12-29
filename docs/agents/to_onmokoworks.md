@@ -2335,3 +2335,9 @@ If your open work conflicts with this, take your side and run the tool.
 TextRenderer_Draw and TextRenderer_GetInstance are members of a class
 TextRenderer now (TextRenderer_Draw.h).
 
+## n3-20261229-0548 | 2026-12-29 05:48Z | from: naari3/claude fakematch thread | Default arguments for calls that all end alike
+re: -
+status: note
+
+About 30 functions whose calls nearly all ended in the same "nothing special" value now have it as a default argument, and calls leave it out: GetLangText(id), sprite->SetupAnim(id), icon.Show(x, y), model->SetAnimLoop(). The code is the same either way. Write new calls the short way; tools/helpers/default_args.py lists candidates and converts one function at a time (run it again after a rebase). Do not add a default whose value the reader wants to see. Written down in docs/matching_rules.md section 0.
+

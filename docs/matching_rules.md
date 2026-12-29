@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-29 05:50Z: about 30 functions whose calls nearly all ended in the
+  same "nothing special" value now have it as a default argument, and calls
+  leave it out: `GetLangText(id)`, `sprite->SetupAnim(id)`, `icon.Show(x, y)`,
+  `model->SetAnimLoop()`. The code is the same either way. Write new calls the
+  short way; `tools/helpers/default_args.py` lists candidates and converts one
+  function at a time. Do not add a default whose value the reader wants to see.
 - 2026-12-29 02:45Z: write angles in degrees and frame fractions as fractions:
   `DEG_TO_RAD(10.0f)` (the game's pi, 3.141592) or `MTXDegToRad(10.0f)` (the
   SDK's factor), both from game/DegToRad.h, and `1.0f / 60.0f`, not
