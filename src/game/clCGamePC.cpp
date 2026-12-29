@@ -293,9 +293,7 @@ clCGamePC::clCGamePC() {
         r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCamera = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);

@@ -314,8 +314,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Player car center!");
     if (SyncSlot_GetHostSend())
         SyncSlot_GetHostSend()->start.ready = 0;
-    self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
-        0.0f, 0.0f, 0.0f);
+    self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot);
     self->lakitu->SetCountdownHoldFrames(20000);
     self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot))->full);
     self->flag = new JyugemuFlag(self->scene);

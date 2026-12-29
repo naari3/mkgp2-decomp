@@ -270,9 +270,7 @@ clCGameDK::clCGameDK() {
     }
     SetPlayerCarObject(car);
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCam = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
     water = new clWater;
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);

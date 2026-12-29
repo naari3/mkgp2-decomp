@@ -310,7 +310,7 @@ clGameTimeAttack::clGameTimeAttack() {
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
-    lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot))->full);
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());

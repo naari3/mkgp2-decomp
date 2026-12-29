@@ -281,7 +281,7 @@ clGameSingle::clGameSingle() {
                                         g_carObjects[0]->GetDriver(), &m[12], &m[13], &m[14]);
     }
     heap = HeapStats_DumpForTag("center", heap);
-    lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot);
     lakitu->SetCountdownHoldFrames(10000);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot))->full);
     jyugemuFlag = new JyugemuFlag(scene);

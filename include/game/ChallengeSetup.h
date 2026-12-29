@@ -2,9 +2,24 @@
 #define GAME_CHALLENGESETUP_H
 
 #include "game/HudManager.h"
+#include "game/clGame.h"
+#include "game/RaceSelection.h"
+#include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
+#include "game/types/KartModelFiles.h"
+#include "game/types/LakituStart.h"
 
-/* Two steps of the setup that the challenge scenes (clCGame*) share. */
+/* Steps of the setup that the challenge scenes (clCGame*) share. */
+
+/* Lakitu with the start signal, `x` to the side, the course camera of the
+ * player's character and the camera for the goal. */
+static inline void ChallengeGame_CreateCameras(LakituStart *&lakitu, clCamera *&scene, ChallengeGoalCamera *&goalCamera,
+                                               float x)
+{
+    lakitu = new LakituStart("jyugemu_start.dat", 0, x);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
+    goalCamera = new ChallengeGoalCamera;
+}
 
 /* Open the camera's view by 10 degrees. */
 static inline void ChallengeGame_WidenView(clCamera **scene)

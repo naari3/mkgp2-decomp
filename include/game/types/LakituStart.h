@@ -26,7 +26,7 @@ struct LakituStart {
     clNormal3D *model;      /* 0x44 */
     float x, y, z;          /* 0x48 */
     int holdFrames;         /* 0x54 */
-    LakituStart(const char *file, int start, float x, float y, float z);
+    LakituStart(const char *file, int start, float x = 0.0f, float y = 0.0f, float z = 0.0f);
     ~LakituStart();
     unsigned char UpdateCountdown();
 

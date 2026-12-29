@@ -242,7 +242,7 @@ DemoRace::DemoRace(int demo, int record) {
     scene->SetFarClip(GetCourseFarPlane());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
-    lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", slot);
     lakitu->SetCountdownHoldFrames(320);
     flag = new JyugemuFlag(scene);
     reverseFlag = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
