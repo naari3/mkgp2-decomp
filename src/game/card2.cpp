@@ -56,6 +56,10 @@
 #include "game/CardSaveData_Parser.h"
 #include "game/types/teSingleton.h"
 #include "game/RankLog.h"
+extern "C" {
+#include "game/ItemRes_LookupDatPathByKey.h"
+#include "util/bitpack.h"
+}
 
 extern "C" {
 
@@ -1073,13 +1077,7 @@ bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
  * function, and the cup rank and streak accessors ---- */
 
 extern "C" {
-#include "game/Debug.h"
-#include "game/types/mem_fns.h"
-#include "game/BootDispatcher.h"
-#include "game/ItemRes_LookupDatPathByKey.h"
 class clRankLog;
-#include "game/types/teSingleton.h"
-#include "game/clGame.h"
 }
 
 /* Whether round 3 of every cup but Rainbow Road is cleared in class cc. */
@@ -1099,13 +1097,6 @@ inline unsigned char PlayerData::AllCupsCleared(int cc) {
 
 int PlayerData_ReadCardVersion(PlayerData *self, unsigned char *raw);
 unsigned char card_unpack(PlayerData *self, Bitpack *pack, unsigned char publish);
-extern "C" {
-#include "util/bitpack.h"
-
-#include "game/CardSaveData_Parser.h"
-
-#include "game/types/operator_new.h"
-}
 
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down

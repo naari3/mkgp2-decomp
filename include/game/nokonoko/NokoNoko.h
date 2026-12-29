@@ -1,5 +1,6 @@
 #ifndef GAME_NOKONOKO_NOKONOKO_H
 #define GAME_NOKONOKO_NOKONOKO_H
+#include "game/types/Vec.h"
 
 /* game/nokonoko/NokoNoko.cpp: the Koopa Troopas of the Noko Noko challenge.
  * The challenge (clCGameDK.cpp) passes its own vector type as void * and
@@ -23,8 +24,6 @@ extern "C" {
  * none is left (or pos or out is null). */
 
 }
-
-#include "game/types/Vec.h"
 
 typedef struct NokoNoko NokoNoko;
 /* The walking Koopa Troopas on the course (nokonoko/NokoNoko.cpp). */

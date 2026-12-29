@@ -51,6 +51,10 @@
 #include "game/CreditMgr.h"
 #include <dolphin/gx/GXManage.h>
 extern "C" {
+#include "game/clJobRunner.h"
+#include "game/types/clFlowProcess.h"
+}
+extern "C" {
 /* .bss: the countdown's sprites and their digits' anim params. */
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -89,8 +93,6 @@ CourseSelectEntry g_courseSelectEntries[16] = {
     { CUP_RB, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_RB }
 };
 
-#include "game/clJobRunner.h"
-#include "game/types/clFlowProcess.h"
 /* The menu flow: owns the current menu scene (child) and the countdown,
  * coin and fade sprites shared by the menu screens. */
 class clFlow : public clJobRunner {

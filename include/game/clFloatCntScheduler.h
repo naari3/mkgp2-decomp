@@ -1,11 +1,10 @@
 #ifndef GAME_CLFLOATCNTSCHEDULER_H
 #define GAME_CLFLOATCNTSCHEDULER_H
+#include "game/FlowScene.h"
+#include "game/types/clFloatCntSchedule.h"
+#include "game/types/clCounters.h"
 
 int Fraction_GetDigit(int value, int pos);
-extern "C" {
-
-
-}
 
 /*
  * clFloatCntScheduler (RTTI name at 0x803C2E20): plays a chain of
@@ -17,10 +16,6 @@ extern "C" {
  * (the linker keeps
  * clFloatCntSchedule.cpp's). The base is in clCntScheduleInterface.h.
  */
-
-#include "game/FlowScene.h"
-#include "game/types/clFloatCntSchedule.h"
-#include "game/types/clCounters.h"
 
 class clFloatCntScheduler : public clCntSchedulerInterface {
 public:

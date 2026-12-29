@@ -42,6 +42,9 @@
 #include "game/PCBCheck.h"
 #include "game/types/clRankLog.h"
 extern "C" {
+#include "sysdolphin/baselib/state.h"
+}
+extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
 
@@ -342,9 +345,6 @@ struct clRsContinue00 : clSceneInterface {
 
 struct ItemDisplay;
 class clRankLog;
-extern "C" {
-#include "sysdolphin/baselib/state.h"
-}
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
     ItemDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);

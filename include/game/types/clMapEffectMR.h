@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_CLMAPEFFECTMR_H
 #define GAME_TYPES_CLMAPEFFECTMR_H
-
-struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
+
+struct clNormal3D;
 
 /* The Mario cup courses' map effects: CreateMapEffect makes one for CUP_MR.
  * */

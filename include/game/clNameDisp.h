@@ -1,21 +1,16 @@
 #ifndef GAME_CLNAMEDISP_H
 #define GAME_CLNAMEDISP_H
+#include "game/FlowScene.h"
+#include "game/types/TextManager.h"
+#include "game/types/clCDispInterface.h"
 
 class clNameDisp;
 class clNoDisp;
 
 clNameDisp *clNameDisp_Create(int layer);
 clNoDisp *clNoDisp_Create(int layer);
-extern "C" {
-
-
-}
 
 /* The player name and card number panels of the race HUD (clNameDisp.cpp). */
-
-#include "game/FlowScene.h"
-#include "game/types/TextManager.h"
-#include "game/types/clCDispInterface.h"
 
 /* The player's name in the race HUD: the card name with a card in the
  * reader, else the character's name. */

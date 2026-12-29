@@ -4,14 +4,13 @@
 #include "game/types/clCGameDemo.h"
 #include <dolphin/mtx.h>
 #include "game/types/clMapEffectParts.h"
+#include <vector>
 
 struct clACamera;
 struct clNormal3D;
 struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
-
-#include <vector>
 
 /* The DN challenge cup's opening demo (clCGameDemoDN.cpp). */
 struct clCGameDemoDN : clCGameDemo {

@@ -38,11 +38,12 @@
 #include "game/ShadowAreaMgr.h"
 #include "game/types/ScopedTimer.h"
 #include "game/types/teSingleton.h"
-struct clNormal3D;
 extern "C" {
-
 #include "game/JObjEvalInline.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "libc/string.h"
 }
+struct clNormal3D;
 
 struct clMapAnimManager;
 
@@ -466,8 +467,6 @@ static CourseObject g_courseObjects_vs[] = {
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 extern "C" {
-#include "sysdolphin/baselib/jobj.h"
-#include "libc/string.h"
 struct FaceSourceGroup;
 struct WarpDashMgr;
 extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */

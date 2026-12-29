@@ -1,19 +1,14 @@
 #ifndef GAME_CLRNKDISP_H
 #define GAME_CLRNKDISP_H
+#include "game/types/clCDispInterface.h"
+#include <memory>
 
 struct clRnkDisp;
 
 clRnkDisp *clRnkDisp_Create(int layer);
-extern "C" {
-
-
-}
-
-#include "game/types/clCDispInterface.h"
 
 /* clRnkDisp: the race position of the race HUD (game/clRnkDisp.cpp). */
 extern "C++" { /* includers may wrap this header in extern "C" */
-#include <memory>
 }
 class clFloatCounter;
 class clIntCounter;

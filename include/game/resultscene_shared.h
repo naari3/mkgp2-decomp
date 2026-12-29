@@ -23,6 +23,36 @@
 #include "game/PlayerData.h"
 
 #include "game/types/PopupInfo.h"
+#include "game/types/clCSModel.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/clCSSceneEnding.h"
+#include <memory>
+#include "game/types/ResCtrl.h"
+#include "game/types/clTimerDisp.h"
+#include "game/types/SpritePairOwner.h"
+#include "game/types/ChoicePanel.h"
+#include "game/SpriteHandle.h"
+#include "game/singleton/TimerDisp.h"
+#include "game/clRaceCountNum.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/clCSSceneGetTitle.h"
+#include "game/BootDispatcher.h"
+#include "game/types/clCamera.h"
+#include "game/types/clRankLog.h"
+#include "game/types/teSingleton.h"
+#include "game/CreditMgr.h"
+#include "game/types/clMenuInput.h"
+#include "game/types/FlashFx.h"
+#include "game/types/Vec.h"
+#include "game/types/KartDriver.h"
+#include "game/clCSSceneCreators.h"
+#include "game/types/str_fns.h"
+extern "C" {
+#include "game/InputMgr.h"
+#include "game/types/operator_new.h"
+#include "game/PopupInline.h"
+#include <dolphin/mtx.h>
+}
 
 /* This TU owns its rodata (0x803682B0..0x80369238). Code reaches it through
  * the section anchor, which is what schedules the pool address early in the
@@ -41,28 +71,7 @@ extern const PopupAnim g_titlePopupAnims[4];
  * result-scene groups. The independent message-length initializer
  * occupies 0x8015E928..0x8015F0FC between those groups. */
 
-#include "game/types/clCSModel.h"
-
-#include "game/types/clSceneInterface.h"
-
-#include "game/types/clCSSceneEnding.h"
-
-#include <memory>
-
-#include "game/types/ResCtrl.h"
-
-#include "game/types/clTimerDisp.h"
-
-#include "game/types/SpritePairOwner.h"
-
-#include "game/types/ChoicePanel.h"
-
-#include "game/SpriteHandle.h"
-
-#include "game/singleton/TimerDisp.h"
-
 /* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */
-#include "game/clRaceCountNum.h"
 
 struct clCSPartsGetTitle : clCTaskInterface {
     /* Update's steps: the title appears (rumble), stays for 300 frames or a
@@ -106,33 +115,12 @@ struct clCSPartsGetTitle : clCTaskInterface {
     void DeletePrompt();
 };
 
-#include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-extern "C" {
-#include "game/InputMgr.h"
-
-}
-
-#include "game/types/clCSSceneGetTitle.h"
 inline clCSSceneGetTitle::clCSSceneGetTitle() {
     started = 0;
     sub = new clCSPartsGetTitle(0, 0);
 }
-
-extern "C" {
-
-#include "game/types/operator_new.h"
-
-}
-#include "game/BootDispatcher.h"
-extern "C" {
-
-#include "game/PopupInline.h"
-
-}
-
-#include "game/types/clCamera.h"
 
 struct ResultSparkle {
     int n;
@@ -199,17 +187,9 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
     for (int i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
 }
 
-#include "game/types/clRankLog.h"
-
-#include "game/types/teSingleton.h"
 class clRankLog;
 
-#include "game/CreditMgr.h"
-#include "game/types/clMenuInput.h"
-
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
-
-#include "game/types/FlashFx.h"
 
 static inline bool RSInput_Pressed(clMenuInput *in) {
     return in->held == 1;
@@ -286,15 +266,9 @@ extern const float kStaffRollColors[][4];
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 }
 
-#include "game/types/Vec.h"
 extern "C" {
-#include <dolphin/mtx.h>
 extern const short g_resultFrameAnimBase[4];
 }
-
-#include "game/types/KartDriver.h"
-#include "game/clCSSceneCreators.h"
-#include "game/types/str_fns.h"
 
 struct ResultKartSlot {
     ResultKartSlot(int n) {

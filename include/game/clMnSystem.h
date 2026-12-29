@@ -1,17 +1,5 @@
 #ifndef GAME_CLMNSYSTEM_H
 #define GAME_CLMNSYSTEM_H
-
-/* The menu system's factory (clMnSystem.cpp); it returns the new scene as
- * the scene interface. */
-
-struct clSceneInterface;
-
-struct clSceneInterface *clMnSystem_Create(void);
-extern "C" {
-
-
-}
-
 #include "game/clCSSceneCreators.h"
 #include "game/types/RoundResult.h"
 #include "game/types/clButtonLamp.h"
@@ -21,6 +9,13 @@ extern "C" {
 #include "game/types/operator_new.h"
 #include "game/main.h"
 #include "game/Backup.h"
+
+/* The menu system's factory (clMnSystem.cpp); it returns the new scene as
+ * the scene interface. */
+
+struct clSceneInterface;
+
+struct clSceneInterface *clMnSystem_Create(void);
 
 /*
  * 0x8020C974..0x8020D1C0: card mode root scene. Runs the card attract /

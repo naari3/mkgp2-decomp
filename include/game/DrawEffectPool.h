@@ -4,6 +4,7 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/mem_fns.h"
 #include "game/types/Vec.h"
+#include "game/types/CameraView.h"
 
 /* The DrawEffect pool: DRAWEFFECT_SLOTS entries of 0x1CC bytes at g_drawEffectSlots. */
 
@@ -34,7 +35,6 @@ enum DrawEffectType {
 
 /* The camera the pool builds each frame (DrawEffectPool.cpp) and the effects
  * draw with. */
-#include "game/types/CameraView.h"
 extern "C" CameraView g_drawEffectCamera;
 
 void VfxSlotMgr_Init();

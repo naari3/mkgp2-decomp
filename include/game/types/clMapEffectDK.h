@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_CLMAPEFFECTDK_H
 #define GAME_TYPES_CLMAPEFFECTDK_H
-
-struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
+
+struct clNormal3D;
 
 /* The Donkey Kong cup courses' map effects: CreateMapEffect makes one for
  * CUP_DK. */

@@ -2,8 +2,8 @@
 #define GAME_TYPES_ITEMSHOWCASE_H
 
 #include "game/types/clCSAnim.h"
-struct clCSModel;
 #include "game/types/ItemHolders.h"
+struct clCSModel;
 
 struct ItemShowcase {
     int timer;

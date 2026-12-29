@@ -1,5 +1,6 @@
 #ifndef GAME_TYPES_CLMENUINPUT_H
 #define GAME_TYPES_CLMENUINPUT_H
+#include "game/types/teSingleton.h"
 
 /* The step the stick or wheel asks for this frame. */
 typedef enum InputStep {
@@ -19,7 +20,6 @@ enum MenuCommand {
 /* The menu input singleton (RTTI name), 0x28 bytes. The flow
  * steps read the stick direction and the button edges through it and set
  * `enabled` (with held/edge cleared) while they take input. */
-#include "game/types/teSingleton.h"
 
 class clMenuInput : public teSingleton<clMenuInput> {
 public:

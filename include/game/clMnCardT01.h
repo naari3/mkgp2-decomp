@@ -1,16 +1,5 @@
 #ifndef GAME_CLMNCARDT01_H
 #define GAME_CLMNCARDT01_H
-
-/* clMnCardT01.cpp: the function other units call to make the task. */
-
-struct clMnCardT01;
-
-clMnCardT01 *clMnCardT01_Create(int id);
-extern "C" {
-
-
-}
-
 #include "game/types/clMnCardClasses.h"
 #include "game/types/TextManager.h"
 #include "game/types/clTimerDisp.h"
@@ -20,6 +9,13 @@ extern "C" {
 #include "game/types/clMenuInput.h"
 #include "game/types/ChoicePanel.h"
 #include "game/singleton/TimerDisp.h"
+#include <memory>
+
+/* clMnCardT01.cpp: the function other units call to make the task. */
+
+struct clMnCardT01;
+
+clMnCardT01 *clMnCardT01_Create(int id);
 
 struct ChoicePanel;
 
@@ -27,10 +23,6 @@ void CreditHud_SetActiveSlot(int slot);
 extern "C" {
 extern const char *g_noCardWarningText[][3];
 
-}
-
-extern "C++" {
-#include <memory>
 }
 
 /* The card menu's buy screen (clMnCardT01.cpp). */

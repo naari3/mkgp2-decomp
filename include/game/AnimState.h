@@ -1,5 +1,6 @@
 #ifndef GAME_ANIMSTATE_H
 #define GAME_ANIMSTATE_H
+#include "game/types/Vec.h"
 
 /* The animation-state functions (AnimState.cpp), as defined there. */
 
@@ -13,8 +14,6 @@ void AnimStatePool_FreeAll();
 void AnimStatePool_ZeroInit();
 
 }
-
-#include "game/types/Vec.h"
 
 struct AnimEntry;
 

@@ -1,14 +1,5 @@
 #ifndef GAME_CLCRSDISP_H
 #define GAME_CLCRSDISP_H
-
-struct clCrsDisp;
-
-clCrsDisp *clCrsDisp_Create(int unused, int layer);
-extern "C" {
-
-
-}
-
 #include "game/types/Vec2.h"
 #include "game/types/clCDispInterface.h"
 #include "game/GameIds.h"
@@ -19,6 +10,10 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
+
+struct clCrsDisp;
+
+clCrsDisp *clCrsDisp_Create(int unused, int layer);
 
 /*
  * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base

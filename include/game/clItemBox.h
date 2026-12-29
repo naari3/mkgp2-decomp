@@ -1,5 +1,8 @@
 #ifndef GAME_CLITEMBOX_H
 #define GAME_CLITEMBOX_H
+#include "game/types/DebrisBurst.h"
+#include "game/types/pmf.h"
+#include "game/types/Vec3c.h"
 
 /* The three materials the item boxes are drawn in, one pass each
  * (clItemBoxManager::Draw_Inner). */
@@ -17,10 +20,6 @@ void clItemBoxManager_TeardownAssets();
 void clItemBoxManager_UnbindCurrent();
 
 }
-
-#include "game/types/DebrisBurst.h"
-#include "game/types/pmf.h"
-#include "game/types/Vec3c.h"
 
 typedef struct clItemBox clItemBox;
 PMF_TYPE(clItemBoxStep, clItemBox, int, ());

@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_CLMAPEFFECTYI_H
 #define GAME_TYPES_CLMAPEFFECTYI_H
-
-struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/YIState.h"
 #include "game/types/clMapEffect.h"
+
+struct clNormal3D;
 
 /* The Yoshi cup courses' map effects: CreateMapEffect makes one for CUP_YI
  * and CUP_YI_CHALLENGE. */

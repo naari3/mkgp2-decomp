@@ -15,6 +15,7 @@
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
 #include "game/types/operator_new.h"
+#include <dolphin/os/OSTime.h>
 
 namespace nsWakeup {
 /* What a check's Tick returns (clInterface::state); the overlay shows
@@ -46,7 +47,6 @@ namespace nsWakeup {
 }
 using namespace nsWakeup;
 /* FlowScene.h sees the TextManager destructor out of line; this unit emits it. */
-#include <dolphin/os/OSTime.h>
 int Sci2Card_ClassifyStatusToCode();
 void CardRwCheckFailed_Set(unsigned char value);
 void CameraCheckFailed_Set(unsigned char value);

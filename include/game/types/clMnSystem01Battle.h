@@ -8,17 +8,15 @@
 #include "game/types/MenuFactoryId.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clMnLabel.h"
-
-extern "C++" {
 #include <memory>
-}
+#include "game/types/clSceneInterface.h"
+
 /*
  * 0x8020B4F8..0x8020BD68: battle menu scene (menuFactory state machine that
  * spawns the card / character select sub scenes and fades the screen).
  */
 
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
-#include "game/types/clSceneInterface.h"
 
 clMnTaskInterface *clMnBackTask_Create(int id);
 extern "C" {

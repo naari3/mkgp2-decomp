@@ -5,11 +5,11 @@
  * rendered from a light. Its methods are in shadow.cpp; the games
  * create one per race and delete it through the virtual destructor. */
 #include "game/types/clCallback.h"
+#include "game/types/Vec.h"
 
 struct HSD_LObj;
 struct HSD_JObj;
 struct HSD_Shadow;
-#include "game/types/Vec.h"
 
 class clShadow : public clCallback {
 public:

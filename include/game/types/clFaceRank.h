@@ -7,6 +7,7 @@
 #include "game/clGame.h"
 #include "game/FaceEffect.h"
 #include "game/Sci2CardRW.h"
+#include "game/SpriteHandle.h"
 
 /* clFaceRank and the helpers of the face-rank display (types/clFRnkDisp.h). */
 /* clFaceRank has no base class; the first virtual declaration fixes its vptr. */
@@ -24,7 +25,6 @@ public:
     void Draw();
     void HideFaceRank();
 };
-#include "game/SpriteHandle.h"
 extern "C" {
 extern const Vec2 g_faceRankHudPos[2];
 /* The face-rank code passes the corner alpha and the active flag as ints;

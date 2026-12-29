@@ -10,11 +10,10 @@
  */
 
 #include "game/types/Matrix44.h"
+#include "game/types/Vec3c.h"
 
 struct KartDriver;
 struct clNormal3D;
-
-#include "game/types/Vec3c.h"
 
 /* KartVisual::visualState: the tint DispatchEffectRenderByState adds to the
  * kart (the KartItem_RenderCb_<colour> pairs). secondaryVisualState takes

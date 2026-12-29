@@ -8,8 +8,8 @@
  * header so that only its users carry the inline. */
 
 #include "game/types/teSingleton.h"
-class clDrawManager;
 #include "game/clDrawManager.h"
+class clDrawManager;
 
 /* Close the frame and draw what the buckets collected. */
 static inline void DrawManager_FlushFrame(void)

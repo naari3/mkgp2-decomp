@@ -133,6 +133,21 @@
 #include "game/types/clShadow.h"
 #include "game/types/TaEntry.h"
 #include "game/types/clMenuInput.h"
+extern "C" {
+#include "sound/SoundChannels.h"
+#include "triforce/amsys.h"
+#include "sysdolphin/baselib/state.h"
+#include <dolphin/gx/GXEnum.h>
+#include <dolphin/gx/GXStruct.h>
+#include <dolphin/gx/GXCull.h>
+#include <dolphin/gx/GXGeometry.h>
+#include <dolphin/gx/GXLighting.h>
+#include <dolphin/gx/GXManage.h>
+#include <dolphin/gx/GXPixel.h>
+#include <dolphin/gx/GXTev.h>
+#include <dolphin/gx/GXTexture.h>
+#include <dolphin/gx/GXTransform.h>
+}
 
 /* The animated-camera 3D scenes (SprScene::AcquireACamera, the sales
  * reels); defined below with clCamera. */
@@ -179,19 +194,6 @@ class clDrawManager;
 
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" {
-#include "sound/SoundChannels.h"
-#include "triforce/amsys.h"
-#include "sysdolphin/baselib/state.h"
-#include <dolphin/gx/GXEnum.h>
-#include <dolphin/gx/GXStruct.h>
-#include <dolphin/gx/GXCull.h>
-#include <dolphin/gx/GXGeometry.h>
-#include <dolphin/gx/GXLighting.h>
-#include <dolphin/gx/GXManage.h>
-#include <dolphin/gx/GXPixel.h>
-#include <dolphin/gx/GXTev.h>
-#include <dolphin/gx/GXTexture.h>
-#include <dolphin/gx/GXTransform.h>
 class clRankLog;
 extern const float g_attractFadeFrames;
 

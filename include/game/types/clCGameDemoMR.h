@@ -2,13 +2,13 @@
 #define GAME_TYPES_CLCGAMEDEMOMR_H
 
 #include "game/types/clCGameDemo.h"
+#include <dolphin/mtx.h>
 
 struct clACamera;
 struct clNormal3D;
 struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
-#include <dolphin/mtx.h>
 
 /* The MR challenge cup's opening demo (clCGameDemoMR.cpp). */
 

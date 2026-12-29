@@ -1,14 +1,13 @@
 #ifndef GAME_TYPES_VFXSLOT_H
 #define GAME_TYPES_VFXSLOT_H
+#include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 /* VfxSlot::kind. */
 enum VfxSlotKind {
     VFXSLOT_BILLBOARD = 0x10, /* BindResourceEx */
     VFXSLOT_MODEL = 0x11
 };
-
-#include "game/types/Vec.h"
-#include "game/MathLib.h"
 
 /* An effect model slot of VfxSlot.cpp: the layout of SpriteSlot up to
  * 0x64, then its draw callback and a fixed position. */

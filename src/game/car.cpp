@@ -65,7 +65,8 @@
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
 #include "game/speed_curves.h"
-extern "C++" {
+extern "C" {
+#include "sysdolphin/baselib/mtx.h"
 }
 extern "C" {
 /* .sbss in declaration order (C++; C would lay them out backwards) */
@@ -130,8 +131,6 @@ struct ItemStateBlock {
     inline int UpdateCurItem();
     inline ItemStateBlock(clCarObject *o);
 };
-
-#include "sysdolphin/baselib/mtx.h"
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */

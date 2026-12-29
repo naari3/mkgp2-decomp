@@ -2,10 +2,10 @@
 #define GAME_TYPES_CLMAPEFFECTKP_H
 
 #include "game/types/HSD_JObj.h"
-struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/clMapEffect.h"
+struct clNormal3D;
 
 /* The Bowser cup courses' map effects: CreateMapEffect makes one for CUP_KP.
  * */

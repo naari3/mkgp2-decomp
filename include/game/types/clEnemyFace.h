@@ -7,22 +7,16 @@
 
 #include <memory>
 #include <dolphin/gx.h>
+#include "game/Scene3D.h"
+#include "game/texPalette.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/EnemyFaceClasses.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "game/SpriteHandle.h"
 
 // Shared class definitions for the converted EnemyFace methods and face destructor.
 // The remaining renderer units retain their existing private views.
 
-#include "game/Scene3D.h"
-extern "C++" {
-}
-
-#include "game/texPalette.h"
-
-#include "game/ItemEffectBusPrivate.h"
-
-#include "game/EnemyFaceClasses.h"
-
-#include "sysdolphin/baselib/cobj.h"
-#include "game/SpriteHandle.h"
 extern "C" {
 extern GXTexObj *g_tireSpriteTextures[2];
 extern TEXPalette *g_tireSpritePalettes[2];

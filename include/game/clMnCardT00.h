@@ -1,19 +1,14 @@
 #ifndef GAME_CLMNCARDT00_H
 #define GAME_CLMNCARDT00_H
+#include "game/FlowScene.h"
+#include "game/UISeHelpers.h"
 
 /* clMnCardT00.cpp: the function other units call to make the task. */
 
 struct clMnCardT00;
 
 struct clMnCardT00 *clMnCardT00_Create(int id);
-extern "C" {
 
-
-}
-
-#include "game/FlowScene.h"
-
-#include "game/UISeHelpers.h"
 /* clMnCardT00: the card menu's insert / read task (game/clMnCardT00.cpp);
  * game/clMnCardT0.cpp casts to it. */
 struct clMnCardT00 : clMnCardT0Interface {

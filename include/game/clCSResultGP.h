@@ -1,15 +1,11 @@
 #ifndef GAME_CLCSRESULTGP_H
 #define GAME_CLCSRESULTGP_H
+#include "game/types/clYTaskInterface.h"
 
 void clCSResultGP_Load(void);
-extern "C" {
-
-
-}
 
 /* The GP result board (game/clCSResultGP.cpp): the six podium entries,
  * the goal logo and the rank badge. */
-#include "game/types/clYTaskInterface.h"
 
 struct clCSPartsResultRank;
 struct clCSKartModel;

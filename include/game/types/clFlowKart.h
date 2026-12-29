@@ -3,14 +3,13 @@
 
 #include "game/types/clFlowProcess.h"
 #include "game/types/ResCtrl.h"
+#include "game/types/Vec.h"
 
 struct Sprite;
 struct clCamera;
 struct LObjList;
 struct TextManager;
 struct KartDriver;
-
-#include "game/types/Vec.h"
 
 /* The kart select flow scene (game/clFlowKart.cpp). */
 struct clMenuInput;

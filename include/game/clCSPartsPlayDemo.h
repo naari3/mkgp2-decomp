@@ -1,5 +1,7 @@
 #ifndef GAME_CLCSPARTSPLAYDEMO_H
 #define GAME_CLCSPARTSPLAYDEMO_H
+#include "game/types/clCSSceneAttract.h"
+#include "game/types/DemoRace.h"
 
 /* Functions of clCSScenePlayDemo.cpp that other units call. */
 
@@ -12,8 +14,6 @@ extern "C" {
 
 }
 
-#include "game/types/clCSSceneAttract.h"
-#include "game/types/DemoRace.h"
 struct clCSPartsPlayDemo : clCSSceneAttract::clTaskInterface {
     virtual ~clCSPartsPlayDemo();
     virtual void Release();

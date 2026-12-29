@@ -1,5 +1,8 @@
 #ifndef GAME_CLMNSETTING_H
 #define GAME_CLMNSETTING_H
+#include "game/Debug.h"
+#include "game/CupRoundTable.h"
+#include "game/clYokome.h"
 
 class clInputInterface;
 struct clMnSetting;
@@ -9,7 +12,6 @@ struct clMnSetting *clMnSetting_GetInstance(void);
 void clMnSetting_Destroy(void);
 extern "C" {
 
-
 extern const int g_countdownFrames;
 extern const int g_mnFadeFrames;
 extern const int g_mnProceedButtons[2];
@@ -18,10 +20,6 @@ extern const float g_pedalPromptY;
 extern const int g_namCamMenuTime, g_namCamMenuTimeShort;
 extern const int g_namCamSkipTime, g_namCamReviewTime;
 }
-
-#include "game/Debug.h"
-#include "game/CupRoundTable.h"
-#include "game/clYokome.h"
 
 /*
  * clMnSetting (RTTI): the singleton that carries the menu choices of the

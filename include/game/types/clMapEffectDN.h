@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_CLMAPEFFECTDN_H
 #define GAME_TYPES_CLMAPEFFECTDN_H
-
-struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
+
+struct clNormal3D;
 
 /* The Dino cup courses' map effects: CreateMapEffect makes one for CUP_DN and
  * CUP_DN_CHALLENGE. */

@@ -1,18 +1,14 @@
 #ifndef GAME_CLCPOP_H
 #define GAME_CLCPOP_H
+#include "game/types/clYTaskInterface.h"
+#include <memory>
 
 void clCpopFail_Preload(void);
 void clCpopSuccess_Preload(void);
-extern "C" {
-
-
-}
 
 /* The card prompt shown on the challenge result (game/clCpop.cpp):
  * clCpopSuccess when the challenge was cleared, else clCpopFail. */
-#include "game/types/clYTaskInterface.h"
 extern "C++" { /* includers may wrap this header in extern "C" */
-#include <memory>
 }
 
 class clCTaskManager;

@@ -1,15 +1,9 @@
 #ifndef GAME_CLTPLLOAD_H
 #define GAME_CLTPLLOAD_H
+#include "game/texPalette.h"
 
 void OverlayView_Setup(unsigned int mode);
 void G2DSprite_GetWrapSize(float *, float *);
-extern "C" {
-
-
-
-}
-
-#include "game/texPalette.h"
 
 /*
  * clTPLexp (RTTI): a counted handle on a loaded TPL palette. clTPLLoad: the

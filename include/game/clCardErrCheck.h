@@ -1,5 +1,6 @@
 #ifndef GAME_CLCARDERRCHECK_H
 #define GAME_CLCARDERRCHECK_H
+#include "game/FlowScene.h"
 
 /* The card error checks of MnCardSys.cpp: each maps a Sci2Card result
  * code to a CARDACT_* action (game/CardRwResult.h) and records it in
@@ -19,8 +20,6 @@ extern "C" {
  * the dispenser (buy screen). */
 
 }
-
-#include "game/FlowScene.h"
 
 /* Owns a menu task list at +4 and runs it (vtable __vt__14clCardErrCheck:
  * the destructor only), defined in game/MnCardSys.cpp; it is a base

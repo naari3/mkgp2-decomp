@@ -1,8 +1,8 @@
 #ifndef GAME_ITEM_H
 #define GAME_ITEM_H
+#include "game/types/Vec.h"
 
 struct ItemObject;
-#include "game/types/Vec.h"
 
 extern "C" {
 
