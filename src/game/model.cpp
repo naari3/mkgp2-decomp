@@ -57,7 +57,7 @@ MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };
 /* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a) {
     if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
-        __assert("model.c", 0x31, "hsdIsDerivedFrom(mjobj, &mJObj)");
+        __assert("model.c", 49, "hsdIsDerivedFrom(mjobj, &mJObj)");
     }
     CLAMP_U8(self->rgba[0], r)
     CLAMP_U8(self->rgba[1], g)

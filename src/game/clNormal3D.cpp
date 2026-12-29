@@ -250,7 +250,7 @@ int clNormal3D::SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj)
  * source binding, JObj display, and the per-frame matrix drive (timed). */
 static void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
-    HSD_JOBJ_ASSERT(0x4af, jobj);
+    HSD_JOBJ_ASSERT(1199, jobj);
     jobj->flags &= ~flags;
 }
 

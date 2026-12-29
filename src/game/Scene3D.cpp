@@ -220,7 +220,7 @@ int clCamera::SetViewMatrix(float (*matrix)[4]) {
     }
     HSD_CObj *camera = cobj;
     if (camera == 0) {
-        __assert("cobj.h", 0x1A2, "cobj");
+        __assert("cobj.h", 418, "cobj");
     }
     camera->flags |= 0x80000002;
     PSMTXCopy(matrix, camera->view_mtx);

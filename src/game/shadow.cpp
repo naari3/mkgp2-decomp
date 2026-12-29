@@ -35,14 +35,14 @@ struct HSD_Shadow {
 
 static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {
-        __assert("shadow.h", 0x76, "shadow");
+        __assert("shadow.h", 118, "shadow");
     }
     shadow->lobj = lobj;
 }
 
 static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
     if (shadow == 0) {
-        __assert("shadow.h", 0x67, "shadow");
+        __assert("shadow.h", 103, "shadow");
     }
     shadow->intensity = intensity;
 }

@@ -302,7 +302,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
 
 static void CObj_ClearFlag2(HSD_CObj *cobj) {
     if (cobj == 0) {
-        __assert("cobj.h", 0x1AE, "cobj");
+        __assert("cobj.h", 430, "cobj");
     }
     cobj->flags &= ~2;
 }
