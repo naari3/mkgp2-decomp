@@ -345,7 +345,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     self->work.impactRing.grow += 0.05f;
     self->scale = self->work.impactRing.grow * self->work.impactRing.size;
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.impactRing.spin);
+    Angle_Turn(self->rot.z, self->work.impactRing.spin);
     self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -576,7 +576,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         }
         Vec3_Scale(self->work.orbAbsorb.t, &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->rot.z = Angle_Wrap(self->rot.z + self->work.orbAbsorb.spin);
+        Angle_Turn(self->rot.z, self->work.orbAbsorb.spin);
         self->scale = self->work.orbAbsorb.startScale * (1.0f - self->work.orbAbsorb.t);
         Float_StepUp(&self->work.orb.alpha, 0.03f, 1.0f);
         break;

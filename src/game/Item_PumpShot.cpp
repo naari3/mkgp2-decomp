@@ -1,6 +1,7 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
 #include "game/DegToRad.h"
+#include "game/AngleTurnInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
@@ -306,7 +307,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         }
         if (sub->timers[1] == 0) {
             float yaw = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
-            yaw = Angle_Wrap(yaw + sub->swing);
+            Angle_Turn(yaw, sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
@@ -390,7 +391,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
-            it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
+            Angle_Turn(it->rotation.y, sub->swing);
             it->common.SetUserFrom(*sub);
             it->common.homing = sub->target;
         }

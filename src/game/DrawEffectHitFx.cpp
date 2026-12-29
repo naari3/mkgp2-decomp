@@ -462,7 +462,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         Vec3_Copy(&self->work.offset, &translation);
         Vec3_Copy(&self->work.origin, &delta);
     }
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
+    Angle_Turn(self->rot.z, self->work.piece.spin);
     switch (self->work.smoke.kind) {
     case SMOKE_WHITE:
         self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
@@ -563,7 +563,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->vel.y += -0.05f;
     self->vel.x *= 0.99f;
     self->vel.z *= 0.99f;
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.hitBurst.spin);
+    Angle_Turn(self->rot.z, self->work.hitBurst.spin);
     if (Math_FAbs(self->work.hitBurst.stretch) < 0.01f) {
         self->work.hitBurst.stretch = 0.0f;
     } else if (self->work.hitBurst.stretch < 0.0f) {

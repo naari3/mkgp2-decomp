@@ -62,7 +62,7 @@ static inline void SealMissile_SwayPitch(ItemObject *self, SealMissileWork *w) {
     if (DEG_TO_RAD(5.0f) < w->pitchVel) {
         w->pitchVel = DEG_TO_RAD(5.0f);
     }
-    self->rotation.x = Angle_Wrap(self->rotation.x + w->pitchVel);
+    Angle_Turn(self->rotation.x, w->pitchVel);
     if (DEG_TO_RAD(60.0f) < self->rotation.x) {
         self->rotation.x = DEG_TO_RAD(60.0f);
         w->pitchVel = 0.0f;
@@ -634,7 +634,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             if (DEG_TO_RAD(5.0f) < w->rollVel) {
                 w->rollVel = DEG_TO_RAD(5.0f);
             }
-            self->rotation.z = Angle_Wrap(self->rotation.z + w->rollVel);
+            Angle_Turn(self->rotation.z, w->rollVel);
             if (DEG_TO_RAD(45.0f) < Math_FAbs(self->rotation.z)) {
                 if (0.0f < self->rotation.z) {
                     self->rotation.z = DEG_TO_RAD(45.0f);

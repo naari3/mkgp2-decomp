@@ -836,7 +836,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
     if (self->kind == ITEM_REIKONKA) {
         Angle_TurnBy(w->spin, 5.0f);
-        rot.y = Angle_Wrap(rot.y + w->spin);
+        Angle_Turn(rot.y, w->spin);
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
                                    g_kartGearPoses[self->variant].scale);
@@ -976,7 +976,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
             Angle_TurnBy(sub->angle, 5.0f);
-            rot.y = Angle_Wrap(rot.y + sub->angle);
+            Angle_Turn(rot.y, sub->angle);
             ofs.y += (1.0f + sinf(sub->angle)) / 2.0f;
         }
         self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);

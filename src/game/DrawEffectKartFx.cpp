@@ -872,7 +872,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
             self->vel.y *= 2.0f;
         }
         self->scale += 0.1f;
-        self->rot.z = Angle_Wrap(self->rot.z + self->work.driftRing.spin);
+        Angle_Turn(self->rot.z, self->work.driftRing.spin);
         self->vel.x *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.z *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.y *= 0.9f * (1.0f - self->work.driftRing.squash);
@@ -1639,7 +1639,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
 
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.spark.spin);
+    Angle_Turn(self->rot.z, self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
     self->PlaceSlot();
     for (int i = 0; i < 4; i++) {
@@ -1700,7 +1700,7 @@ void KartFx_Mud_Update(DrawEffect *self)
     Mtx44_GetTranslation_RowMajor(&joint, self->work.driver->GetJointByIdx(joints[self->variant]));
     Vec3_Add_DestFirst(&self->pos, &joint, &self->pos);
     self->pos.y += 0.5f;
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.orbit.spin);
+    Angle_Turn(self->rot.z, self->work.orbit.spin);
     self->scale = 0.4f * self->work.orbit.size;
     self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
@@ -2723,7 +2723,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
                 SoundMgr_EndSE(SE_KART_SPIN, self->work.loopSe.channel);
             }
         }
-        self->rot.y = Angle_Wrap(self->rot.y + self->work.steer.spin);
+        Angle_Turn(self->rot.y, self->work.steer.spin);
     }
     KartDriver_ReadMatrix(base, self->work.driver);
     Matrix4_Identity(rotation);
@@ -3600,7 +3600,7 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
         d->kakukaku.speed = DEG_TO_RAD(Rand_RangeFloat(1.0f, 6.0f));
         d->timers[0] = Rand_RangeInt(30, 60);
     }
-    d->kakukaku.angle = Angle_Wrap(d->kakukaku.angle + d->kakukaku.speed);
+    Angle_Turn(d->kakukaku.angle, d->kakukaku.speed);
     self->HideInFirstPerson(d->driver);
     for (int i = 0; i < 2; i++) {
         if (d->children[i] != 0) {
@@ -3708,7 +3708,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     KartDriver_ReadMatrix(m, self->work.driver);
     Mtx44_TransformVec3(&self->pos, m, self->work.offset);
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
+    Angle_Turn(self->rot.z, self->work.piece.spin);
     self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
     self->slot.alpha = self->work.piece.alpha;
     self->PlaceSlot();

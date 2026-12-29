@@ -823,8 +823,8 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         break;
     }
 
-    self->rot.x = Angle_Wrap(self->rot.x + self->work.tumble.spinX);
-    self->rot.y = Angle_Wrap(self->rot.y + self->work.tumble.spinY);
+    Angle_Turn(self->rot.x, self->work.tumble.spinX);
+    Angle_Turn(self->rot.y, self->work.tumble.spinY);
     self->vel.y = self->work.tumble.fall * (-0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f));
     Vec3_ScaleXZ(&self->vel, &self->vel, 0.8f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);

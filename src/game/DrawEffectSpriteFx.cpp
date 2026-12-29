@@ -1182,7 +1182,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
     if (self->work.timers[1] == 0) {
         self->vel.y += -0.1f;
     }
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
+    Angle_Turn(self->rot.z, self->work.roll.step);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver != 0) {
         Vec now;
@@ -1464,9 +1464,9 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     }
     self->velocity.y += -0.1f;
     self->Move();
-    self->rotation.x = Angle_Wrap(self->rotation.x + w->vel.x);
-    self->rotation.y = Angle_Wrap(self->rotation.y + w->vel.y);
-    self->rotation.z = Angle_Wrap(self->rotation.z + w->vel.z);
+    Angle_Turn(self->rotation.x, w->vel.x);
+    Angle_Turn(self->rotation.y, w->vel.y);
+    Angle_Turn(self->rotation.z, w->vel.z);
     float m[4][4];
     Matrix4_Identity(m);
     Mtx44_Translate(m, m, w->anchor);

@@ -698,7 +698,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
             return;
         }
     }
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
+    Angle_Turn(self->rot.z, self->work.roll.step);
     self->vel.y -= 0.1f;
     if (!self->work.driver) {
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);

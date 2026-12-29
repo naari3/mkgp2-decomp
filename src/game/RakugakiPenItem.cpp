@@ -486,7 +486,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         break;
     }
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->angle, DEG_TO_RAD(0.5f));
-    item->rotation.x = Angle_Wrap(item->rotation.x + work->turnRate);
+    Angle_Turn(item->rotation.x, work->turnRate);
     if (item->rotation.x < -DEG_TO_RAD(90.0f)) {
         item->rotation.x = DEG_TO_RAD(-90.0f);
     }

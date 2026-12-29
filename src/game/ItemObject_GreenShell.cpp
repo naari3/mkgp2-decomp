@@ -138,7 +138,7 @@ inline void GreenShellWork::StopRollSE() {
 }
 
 static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
-    self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
+    Angle_Turn(self->rotation.y, w->spin);
     Angle_TurnBy(w->phase, 30.0f);
     self->rotation.x = DEG_TO_RAD(45.0f) * sinf(w->phase);
     self->EaseScale(1.75f);

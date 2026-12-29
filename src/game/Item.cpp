@@ -1560,8 +1560,8 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
         }
     }
     Vec3_Add_DestFirst(&position, &hitBy->position, off);
-    rotation.x = Angle_Wrap(rotation.x + spinX);
-    rotation.y = Angle_Wrap(rotation.y + spinY);
+    Angle_Turn(rotation.x, spinX);
+    Angle_Turn(rotation.y, spinY);
     return 0;
 }
 
@@ -1590,8 +1590,8 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);
-    item->rotation.x = Angle_Wrap(item->rotation.x + spinX);
-    item->rotation.y = Angle_Wrap(item->rotation.y + spinY);
+    Angle_Turn(item->rotation.x, spinX);
+    Angle_Turn(item->rotation.y, spinY);
     return 0;
 }
 /* The item hit its target kart and rebounds: steps it back two frames, stops
