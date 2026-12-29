@@ -230,7 +230,8 @@ void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw) {
     *outPitch = atan2f(up, horizontal);
 }
 
-void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
+/* src as a unit vector, or +Z when it is (nearly) zero. */
+void Vec3_NormalizeOrForward(Vec *dst, Vec *src) {
     float mag = PSVECMag(src);
 
     if (0.0001f < mag) {

@@ -38,7 +38,7 @@ void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]);
 void Mtx_Copy(float dst[3][4], const float src[3][4]);
 float Mtx_GetPitchOfNegX(float src[3][4]);
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t);
-void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src);
+void Vec3_NormalizeOrForward(Vec *dst, Vec *src);
 float Rand_RangeFloat(float min, float max);
 float Rand_RangeFloatMax(float max);
 int Rand_RangeInt(int min, int max);
