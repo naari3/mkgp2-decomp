@@ -541,6 +541,13 @@ inline void KartDriver::FindHandJoints(int characterId) {
     }
 }
 
+inline void KartDriver::FindBaseJoints(int characterId) {
+    this->info = this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
+    this->head = this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
+    this->handNull = this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+}
+
+
 
 /* Loads everything a racing kart needs: kart (with its middle and far
  * models unless an original kart), driver, bones, all 49 animations, the
@@ -632,9 +639,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
         this->headNormalJoint = 0;
         this->headSadJoint = 0;
     } else {
-        this->info = this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
-        this->head = this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
-        this->handNull = this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+        FindBaseJoints(characterId);
         this->handFinJoint = this->driver->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
         if (this->chara == CHARA_BOWSER)
             this->fireJoint = this->driver->ResolveJointByName("chara_koopa_fire_null_joint");
@@ -738,9 +743,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
     HeapStats_DumpForTag("model", heap);
     FindModelJoints(characterId);
-    this->info = this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
-    this->head = this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
-    this->handNull = this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+    FindBaseJoints(characterId);
     this->handFinJoint = 0;
     this->fireJoint = 0;
     this->positionJoint = 0;
