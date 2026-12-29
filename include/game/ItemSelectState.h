@@ -3,7 +3,6 @@
 
 #include "game/types/RefillChoice.h"
 
-typedef unsigned int u32;
 struct PlayerData;
 struct ItemSelectState {
     RefillChoice *refill;  /* the item chooser (cursor and the items picked) */
@@ -15,8 +14,8 @@ struct ItemSelectState {
     struct SpriteAnimHandle *groups[SELECT_GROUPS];
     /* sprites[]; SPRITE_BAR marks the cursor's row, SPRITE_DIM darkens the screen. */
     enum SpriteIndex { SPRITE_PANEL, SPRITE_HEAD, SPRITE_OWN_ITEMS, SPRITE_BAR, SPRITE_DIM, SPRITE_COUNT };
-    u32 sprites[SPRITE_COUNT];
-    u32 itemSprites[66];
+    unsigned int sprites[SPRITE_COUNT];
+    unsigned int itemSprites[66];
     TextManager *prompt;   /* "pick three items" */
     /* phase: SLIDE_IN brings the item table in (ItemSel_Begin), DIM_IN and
      * DIM_OUT fade the overlay sprite, PICK takes three items, and PICKED

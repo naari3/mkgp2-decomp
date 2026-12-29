@@ -844,7 +844,7 @@ ItemSelectState::ItemSelectState() {
     sprites[SPRITE_OWN_ITEMS] = res.CreateHandle(6);
     {
         ResCtrl last;
-        last.mode = 2;
+        last.mode = RESCTRL_TEV_COLOR;
         last.width = 640.0f;
         last.height = 480.0f;
         last.flag = 1;
@@ -1102,7 +1102,7 @@ clFlowItem::clFlowItem() {
     desc.Show(400.0f, 450.0f);
     hudSpr[0] = desc.CreateHandle(6);
     desc.Clear();
-    desc.mode = 2;
+    desc.mode = RESCTRL_TEV_COLOR;
     desc.SetSize(640.0f, 480.0f);
     desc.Show(320.0f, 240.0f);
     for (int k = 0; k < 4; k++) desc.colors[k] = 0;
@@ -1110,7 +1110,7 @@ clFlowItem::clFlowItem() {
     SpriteHandle_SetActiveFlag(hudSpr[2], 0);
     SpriteHandle_RecomputeCull(hudSpr[2]);
     desc.Clear();
-    desc.mode = 2;
+    desc.mode = RESCTRL_TEV_COLOR;
     desc.SetSize(640.0f, 480.0f);
     desc.Show(320.0f, 240.0f);
     for (int k = 0; k < 4; k++) desc.colors[k] = 0;
