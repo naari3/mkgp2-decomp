@@ -27,8 +27,9 @@ TerrainTypeEntry g_terrainTypeTable[9]
 
 char g_terrainDebugString[0x400];
 
-/* ---- traction and slip ---- */
-
+/* The CUP_DK slip remap: of the flags only TERRAINF_SLIP2 stays, with
+ * TERRAINF_SLOWDOWN added to it (Terrain_PatchHi below is the same by
+ * value). */
 static void Terrain_PatchHiInPlace(unsigned int *flags) {
     unsigned int keep = 0;
     unsigned int set = 0;
@@ -108,10 +109,8 @@ char *Terrain_FlagsToDebugString(unsigned int flags) {
     return buf;
 }
 
-/*
- * Terrain traction and slip factors for a face's flags, 0x800A5284..0x800A5384.
- * One unit: the two functions share their float literals.
- */
+/* The traction and slip factors of a face's flags follow (0x800A5284..
+ * 0x800A5384; one unit with the above, they share their float literals). */
 static unsigned int Terrain_PatchHi(unsigned int flags) {
     unsigned int mask = 0;
     unsigned int add = 0;
