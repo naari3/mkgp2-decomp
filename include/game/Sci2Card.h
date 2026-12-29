@@ -3,21 +3,8 @@
 
 /* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). The
  * method names are guesses. */
-/* The UART functions (triforce/amuart.c) as clTriforceSci2Device and Sci2Card's inlines
- * call them: triforce/amuart.h takes long and long * (these pass an int *) and
- * does not declare AmUart_Open1. */
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
-extern "C" {
-int AmUart_SetMaxSend(int ch, unsigned short max);
-int AmUart_Close1(void);
-int AmUart_PutByte(int ch, unsigned char c);
-int AmUart_GetRxCount(int ch, int *count);
-unsigned char AmUart_GetByte(int ch);
-int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
-                unsigned short txSize, void *port);
-}
-#include "game/Debug.h"
 #include "game/types/Sci2Port.h"
 
 /* Sci2Card::m_state, the steps of one command exchange (Sci2Card::Tick). */

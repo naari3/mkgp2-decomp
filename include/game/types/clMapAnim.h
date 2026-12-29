@@ -10,6 +10,9 @@
 #include "game/clNormal3D.h"
 #include <dolphin/mtx.h>
 #include "game/clGame.h"
+#include "game/JObjInline.h"
+#include "game/types/TrackKey.h"
+#include "game/types/TrackGroup.h"
 extern "C" {
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjReqAnim(HSD_JObj *, float);
@@ -18,10 +21,6 @@ int strcmp(const char *, const char *);
 void HSD_JObjAnim(HSD_JObj *);
 }
 
-extern "C++" {
-}
-
-#include "game/JObjInline.h"
 
 static inline void DirtyMatrix(HSD_JObj *j) {
     HSD_JObjSetMtxDirty(j);
@@ -36,7 +35,6 @@ static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
     DirtyMatrix(j);
 }
 
-#include "game/types/TrackKey.h"
 struct TrackState { int key, frame; };
 struct clMapAnimBase {
     virtual ~clMapAnimBase() {}
@@ -95,5 +93,4 @@ struct clMapAnimHSD : clMapAnimBase {
 typedef std::vector<clMapAnimBase *> TaskBucket;
 #define CLMAPANIMMANAGER_BUCKETS TaskBucket
 #include "game/types/clMapAnimManager.h"
-#include "game/types/TrackGroup.h"
 #endif

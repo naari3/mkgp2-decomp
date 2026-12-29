@@ -39,6 +39,13 @@
 #include "game/types/clMenuNode.h"
 
 #include <vector>
+#include <memory>
+#include "game/types/clCSSceneGetTitle.h"
+#include "game/types/TaEntry.h"
+#include "game/flowcard/menu_input.hpp"
+#include "game/flowcard/name_entry.hpp"
+#include "game/Backup.h"
+#include "game/resultscene/resultscene_nm1.h"
 
 /*
  * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable 0x804EDD98,
@@ -47,20 +54,12 @@
  *
  */
 
-extern "C++" {
-}
-
-extern "C++" {
-#include <memory>
-}
-
 /* 0x230-byte text manager. */
 
 struct SpriteBox;
 
 /* The result-screen title scene (resultscene_nm1.cpp), reached through
  * dynamic_cast from the scene factory's current scene. */
-#include "game/types/clCSSceneGetTitle.h"
 
 struct NameEntry;
 
@@ -75,8 +74,6 @@ struct TaRun {
     int kart;
     void Set(int k, int ch, int c, bool rev, bool lng, int cu, int t) { time = t; cup = cu; longRound = lng; reverse = rev; cc = c; chara = ch; kart = k; }
 };
-
-#include "game/types/TaEntry.h"
 
 /* A player name as the name entry builds it (TaEntry::name). */
 struct RecName {
@@ -93,8 +90,6 @@ extern TaRun g_taRaceRecord;
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
     s->SetAnimParam(key, Course_GetBgImage(g_cupId, g_roundIndex, idx));
 }
-
-#include "game/flowcard/menu_input.hpp"
 
 /* NameEntry's sprite owner. */
 typedef std::auto_ptr<Sprite> OwnedSprite;
@@ -140,9 +135,6 @@ struct RecordBanner {
 
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
-#include "game/flowcard/name_entry.hpp"
-#include "game/Backup.h"
-#include "game/resultscene/resultscene_nm1.h"
 
 /* Coin continue panel (0x1C bytes). */
 struct CoinContinue {

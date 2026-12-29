@@ -39,6 +39,11 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
 #include "game/clRsCard.h"
+#include "game/types/NameEntry.h"
+#include "game/types/clMnCardRenew.h"
+#include "game/clMnCardT01.h"
+#include "game/types/clMnTimeSprTask.h"
+#include "game/types/clMnPedalTasks.h"
 extern "C" {
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 }
@@ -46,7 +51,6 @@ extern const int g_cardFadeFrames = g_mnFadeFrames;
 /* The name entry screen (game/types/NameEntry.h). */
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef std::auto_ptr<Sprite> OwnedSprite;
-#include "game/types/NameEntry.h"
 struct clRsCard : clSceneInterface {
     /* Steps of the card setup: read the card, then with no card ask
      * whether to buy one (clMnCardT01) and take its name, renew a card with
@@ -94,7 +98,6 @@ struct clRsCard : clSceneInterface {
     void Select();
     void Initial();
 };
-#include "game/types/clMnCardRenew.h"
 
 /* The result screen's card save: "take your card" if the reader is done,
  * "saving" otherwise; starts the card session and asks for the eject. */
@@ -117,12 +120,9 @@ inline clRsCardT1::clRsCardT1() :
     CardSession_RequestEject();
 }
 
-#include "game/clMnCardT01.h"
 extern "C" {
 extern int g_cardMenuStep;
 }
-#include "game/types/clMnTimeSprTask.h"
-#include "game/types/clMnPedalTasks.h"
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
     dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }
