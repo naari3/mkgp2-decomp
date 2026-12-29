@@ -104,10 +104,10 @@ void Item_Tick_Bomb(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
-/* Item_Bomb_Active: held and flying states of the bomb item. Sub-state 1
- * holds it in the character's hand until it is thrown, sub-state 2 flies it
- * forward with homing, bounces it off walls and leaves the flying state on a
- * kart hit, a landing or a timeout. */
+/* Held and flying states of the bomb item. Sub-state 1 holds it in the
+ * character's hand until it is thrown, sub-state 2 flies it forward with
+ * homing, bounces it off walls and leaves the flying state on a kart hit, a
+ * landing or a timeout. */
 void Item_Bomb_Active(ItemObject *self, BombWork *w) {
     int hit;
     int landed;

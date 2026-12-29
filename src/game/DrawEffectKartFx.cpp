@@ -741,11 +741,11 @@ static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
 }
 
-/* DrawEffect::DispatchLandingFx: the kart effect controller (KartFxState) on a
- * landing. pendingTireStrength comes from KartVisual::ResumeTireEffect (car.cpp
- * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
- * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
- * and a water ring (water). */
+/* The kart effect controller (KartFxState) on a landing. pendingTireStrength
+ * comes from KartVisual::ResumeTireEffect (car.cpp passes 2.3 x air time
+ * after a hop); at half of it 0.1 or more both wheels on the same terrain
+ * give a ring of smoke puffs (road, sand, mud) or water drops and a water
+ * ring (water). */
 void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     Vec position;
     float base[4][4];
@@ -2530,10 +2530,9 @@ void KartFx_DashLine_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect::DispatchBusFlagFx: the kart effect controller (KartFxState) spawns
- * the effects for the kart's item effect bus flags. The flags and latches are independent: callbacks
- * can mutate kart state, so later dispatches deliberately reload their flags.
- */
+/* The kart effect controller (KartFxState) spawns the effects for the kart's
+ * item effect bus flags. The flags and latches are independent: callbacks can
+ * mutate kart state, so later dispatches deliberately reload their flags. */
 void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
         /* Keep the double result named: this also preserves compare direction. */

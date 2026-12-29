@@ -307,10 +307,9 @@ static ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
     return obj;
 }
 
-/* ItemObject_SpawnWithAlias: allocates an item object for an item id,
- * resolving alias ids to their source item first. Id 0x10E (or
- * ITEM_HONOO_NO_MOTO_HIT spawned with arg 0x10E) is forced to a plain
- * ITEM_HONOO_NO_MOTO_HIT item. */
+/* Allocates an item object for an item id, resolving alias ids to their
+ * source item first. Id 0x10E (or ITEM_HONOO_NO_MOTO_HIT spawned with arg
+ * 0x10E) is forced to a plain ITEM_HONOO_NO_MOTO_HIT item. */
 extern "C" ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
     ItemObject *obj = ItemObject_CreateSpecial(id, aliasKind);
     if (obj) {

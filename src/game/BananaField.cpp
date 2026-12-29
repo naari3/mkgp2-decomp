@@ -221,7 +221,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     }
 }
 
-/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
+/* Draws idle bananas, then the bouncing/fading hit ones. */
 void BananaField::Render() {
     if (model == 0 || items == 0 || count == 0) {
         return;

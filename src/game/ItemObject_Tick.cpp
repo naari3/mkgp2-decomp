@@ -1403,11 +1403,10 @@ enum UsoAlarmStep {
     USOALARM_FADE_OUT = 3
 };
 
-/* ItemObject_Tick_UsoAlarm: the fake alarm (ITEM_USO_ALARM) once released,
- * attached over the kart. It hits all drivers, then on the trigger flag
- * switches to its second animation for 180 frames with a child effect, and
- * fades out. Its offset eases toward a rest point and its scale pulses along
- * a 4-segment keyframe curve. */
+/* The fake alarm (ITEM_USO_ALARM) once released, attached over the kart. It
+ * hits all drivers, then on the trigger flag switches to its second animation
+ * for 180 frames with a child effect, and fades out. Its offset eases toward
+ * a rest point and its scale pulses along a 4-segment keyframe curve. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec scale;

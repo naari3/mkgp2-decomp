@@ -164,12 +164,12 @@ enum PakkunPlantedSubStep {
     PAKKUN_SNAP = 2  /* snaps at karts until its hit registry entry goes */
 };
 
-/* Item_PakkunFlower_LaunchAndTickStateMachine: held, flying and landed states of
- * the pakkun flower item and its partner object. Sub-state 1 holds it in the
- * kart's hand until it is thrown, sub-state 2 flies it until it lands, and
- * sub-state 3 lets the partner spin on the ground, pacing its animation
- * along a keyframe curve, until its timer runs out and the return flight
- * starts. A kart hit or a kick on either object ends the flight. */
+/* Held, flying and landed states of the pakkun flower item and its partner
+ * object. Sub-state 1 holds it in the kart's hand until it is thrown,
+ * sub-state 2 flies it until it lands, and sub-state 3 lets the partner spin
+ * on the ground, pacing its animation along a keyframe curve, until its timer
+ * runs out and the return flight starts. A kart hit or a kick on either
+ * object ends the flight. */
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
     Vec n;
     int kicked;
@@ -430,10 +430,10 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     self->EaseScale(4.5f);
 }
 
-/* Item_PakkunFlower_ReturnAndAcquireTarget: pakkun flower homing state
- * machine. State 1 picks the nearest racer within 300 units, state 2 turns
- * toward it (5 deg/frame) until within 100 units or 30 frames, then swings
- * back (10 deg/frame) until the tracker reports the return. */
+/* Pakkun flower homing state machine. State 1 picks the nearest racer within
+ * 300 units, state 2 turns toward it (5 deg/frame) until within 100 units or
+ * 30 frames, then swings back (10 deg/frame) until the tracker reports the
+ * return. */
 void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work) {
     ItemObject *hand = work->hand;
     float bestDist;

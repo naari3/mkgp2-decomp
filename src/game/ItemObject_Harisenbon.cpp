@@ -85,12 +85,12 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     }
 }
 
-/* Item_Tick_Harisenbon: harisenbon (it_c_04_harisenbon_A) with its two
- * child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
- * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending
- * picked by the end code in 0xCB (orbit the bound kart, tether back, fall
- * and fade out). Every frame the children follow the parent's null joint,
- * scaled by a keyframe curve of the parent's animation. */
+/* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
+ * and _C). State 1 runs the hold/throw logic
+ * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
+ * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
+ * out). Every frame the children follow the parent's null joint, scaled by a
+ * keyframe curve of the parent's animation. */
 void Item_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
@@ -432,11 +432,10 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     }
 }
 
-/* ItemObject_Harisenbon_BoundToVictimTick: per-frame motion of a harisenbon
- * bound to a kart. State 0 picks a hit rebound or captures the launch
- * offset, state 1 slides along the bound direction, state 2 bounces up once
- * and then fades out. The world position is always the kart position plus
- * the stored offset. */
+/* Per-frame motion of a harisenbon bound to a kart. State 0 picks a hit
+ * rebound or captures the launch offset, state 1 slides along the bound
+ * direction, state 2 bounces up once and then fades out. The world position
+ * is always the kart position plus the stored offset. */
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
     Vec kartPos;
 

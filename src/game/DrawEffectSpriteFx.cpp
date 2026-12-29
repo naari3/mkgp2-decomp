@@ -336,9 +336,9 @@ void Effect_DebrisArray_DrawForward(DrawEffect *self) {
     self->work.responder->Rebind();
 }
 
-/* Effect_RisingTextAndBurst_Spawn: what the bikuri hako shows the kart it hits
- * (Item_BikuriHako, when that kart draws effects): the rising text sprite
- * at the box and the screen burst, then this one-shot effect frees itself. */
+/* What the bikuri hako shows the kart it hits (Item_BikuriHako, when that
+ * kart draws effects): the rising text sprite at the box and the screen
+ * burst, then this one-shot effect frees itself. */
 void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     Vec3_Copy(
         &(ItemObject_AllocFromPool((void (*)(ItemObject *))Item_RisingTextSprite_Update))->position,
@@ -1017,9 +1017,8 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     }
 }
 
-/* Item_OjamaScreen_AddDraw: queue Item_OjamaScreen_Render in the sorted draw
- * list at the camera-transformed anchor (same shape as
- * PompInkDrip_AddDraw). */
+/* Queue Item_OjamaScreen_Render in the sorted draw list at the
+ * camera-transformed anchor (same shape as PompInkDrip_AddDraw). */
 void Item_OjamaScreen_AddDraw(ItemObject *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);

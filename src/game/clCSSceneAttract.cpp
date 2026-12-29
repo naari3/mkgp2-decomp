@@ -4224,12 +4224,10 @@ inline clACamera *SprScene::AcquireACamera(int id) {
 inline LObjList *SprScene::AcquireLights(int id) {
     return (LObjList *)Acquire(id, 3);
 }
-/*
- * SprScene::Acquire (0x8014DD80): returns the cached object for (id, type),
- * bumping its reference count, or builds it from g_attractModelFiles[id] and
- * appends it to the cache: type 0 clNormal3D, 1 clCamera, 2 clACamera
- * (started), 3 LObjList. Returns 0 if the allocation fails.
- */
+/* Returns the cached object for (id, type), bumping its reference count, or
+ * builds it from g_attractModelFiles[id] and appends it to the cache: type 0
+ * clNormal3D, 1 clCamera, 2 clACamera (started), 3 LObjList. Returns 0 if the
+ * allocation fails. */
 inline void *SprScene::Acquire(unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;

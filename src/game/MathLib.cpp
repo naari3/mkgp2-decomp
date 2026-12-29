@@ -369,10 +369,9 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
     Mtx44_Scale_PerAxis(dst, src, s, s, s);
 }
 
-/* Mtx44_Inverse_GaussJordan: 4x4 matrix inverse by Gauss-Jordan elimination
- * with partial pivoting (same algorithm as the SDK's C_MTX44Inverse, but
- * dst-first and without a return value). Leaves dst partially reduced if src
- * is singular. */
+/* 4x4 matrix inverse by Gauss-Jordan elimination with partial pivoting (same
+ * algorithm as the SDK's C_MTX44Inverse, but dst-first and without a return
+ * value). Leaves dst partially reduced if src is singular. */
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
     int k;

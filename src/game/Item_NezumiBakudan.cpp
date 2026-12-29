@@ -30,13 +30,12 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 
-/* Item_NezumiBakudan_CircleOnGround: state tick of an item that circles a
- * fixed anchor point on the ground: it orbits with a wobbling yaw, is pulled
- * back onto a 100-unit radius around the anchor, and leaves the tracking
- * state on a kart hit, a kart-held drop or when its hit-registry lifetime
- * expires. A two-child effect follows it and is released together with it.
- * The hit call's last parameter is a bool, so the int ternary argument is
- * normalised (neg/or/srwi) at the call. */
+/* State tick of an item that circles a fixed anchor point on the ground: it
+ * orbits with a wobbling yaw, is pulled back onto a 100-unit radius around
+ * the anchor, and leaves the tracking state on a kart hit, a kart-held drop
+ * or when its hit-registry lifetime expires. A two-child effect follows it
+ * and is released together with it. The hit call's last parameter is a bool,
+ * so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);

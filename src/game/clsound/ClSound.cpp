@@ -974,9 +974,9 @@ unsigned char ClSound_GetBgmVolume(void) {
     return 90;
 }
 
-/* ClSound_CardVolumeLevel: the volume for setting forcedId 0-4 (0x00,
- * 0x50, 0x5F, 0x73, 0x7F; anything else 0x5F). -1 reads the setting from
- * g_playerData.volume, or gives 0x5F when no card is in the reader. */
+/* The volume for setting forcedId 0-4 (0x00, 0x50, 0x5F, 0x73, 0x7F; anything
+ * else 0x5F). -1 reads the setting from g_playerData.volume, or gives 0x5F
+ * when no card is in the reader. */
 unsigned char ClSound_CardVolumeLevel(int forcedId) {
     if (forcedId < 0) {
         if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {

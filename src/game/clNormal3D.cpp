@@ -949,8 +949,8 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
     }
 }
 
-/* clNormal3D::GetFirstChildJObj: the first child of `target`, or of the
- * model's root joint (at 0x2C of the model object) when target is null. */
+/* The first child of `target`, or of the model's root joint (at 0x2C of the
+ * model object) when target is null. */
 HSD_JObj *clNormal3D::GetFirstChildJObj(HSD_JObj *target)
 {
     if (target == 0) {

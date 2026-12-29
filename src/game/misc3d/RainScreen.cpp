@@ -86,10 +86,10 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)HSD_DObjGetMObj(dobjs[0])), layer->u, layer->v);
 }
 
-/* Draw: draws the rain overlay at its place and size, one pass per drop
- * layer with only that layer shown. There is one layer (dobjs[1]), so both
- * loops run once; the target still compares the two loop counters
- * (`li r4,0; cmpw r4,r0`) and skips the pass when the layer is missing. */
+/* Draws the rain overlay at its place and size, one pass per drop layer with
+ * only that layer shown. There is one layer (dobjs[1]), so both loops run
+ * once; the target still compares the two loop counters (`li r4,0; cmpw
+ * r4,r0`) and skips the pass when the layer is missing. */
 void RainScreen::Draw() {
     if (model != 0 && visible != 0) {
         for (int i = 0; i < 1; i++) {

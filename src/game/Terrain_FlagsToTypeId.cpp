@@ -40,9 +40,9 @@ static void Terrain_PatchHiInPlace(unsigned int *flags) {
     *flags |= set;
 }
 
-/* Terrain_FlagsToDebugString: debug name for a terrain flag word
- * ("ROAD_ISIDATAMI_..."). In CUP_DK a TERRAINF_MUD_SPLASH surface reads as
- * TERRAINF_WATER_SPLASH and the slip bits are remapped. */
+/* Debug name for a terrain flag word ("ROAD_ISIDATAMI_..."). In CUP_DK a
+ * TERRAINF_MUD_SPLASH surface reads as TERRAINF_WATER_SPLASH and the slip
+ * bits are remapped. */
 char *Terrain_FlagsToDebugString(unsigned int flags) {
     unsigned int f;
     char *buf = g_terrainDebugString;

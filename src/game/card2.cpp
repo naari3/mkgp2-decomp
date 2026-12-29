@@ -1305,9 +1305,9 @@ void PlayerData_DebugPrint(PlayerData *self) {
 }
 }
 
-/* card_pack: packs the player record into the 0x45-byte card image.
- * The flag tables are written masked to 2 bits ((x == 1) & 3), which is what
- * emits the target's extrwi 2,25. */
+/* Packs the player record into the 0x45-byte card image. The flag tables are
+ * written masked to 2 bits ((x == 1) & 3), which is what emits the target's
+ * extrwi 2,25. */
 extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     Bitpack pack;
     unsigned char buf[CARD_TRACK_BYTES];
@@ -1522,11 +1522,11 @@ extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
     return version;
 }
 
-/* card_unpack: restores the player record from an unpacked card bitpack.
- * Returns 0, leaving the record untouched, for a card of the other language
- * version (COUNTRY), and 0 after the reset for a name NameCheck_CardName
- * rejects; else 1. With publish 1 it also selects the card's last character
- * and kart and sets g_allCupsComplete for each finished class. */
+/* Restores the player record from an unpacked card bitpack. Returns 0,
+ * leaving the record untouched, for a card of the other language version
+ * (COUNTRY), and 0 after the reset for a name NameCheck_CardName rejects;
+ * else 1. With publish 1 it also selects the card's last character and kart
+ * and sets g_allCupsComplete for each finished class. */
 extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish) {
     unsigned int country;
     unsigned int ch;

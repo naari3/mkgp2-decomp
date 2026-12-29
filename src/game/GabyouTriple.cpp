@@ -59,10 +59,10 @@ static ItemWorkCommon *Work(ItemObject *o) {
     return (ItemWorkCommon *)o->work;
 }
 
-/* Item_Tick_GabyouTriple: triple-gabyou (thumbtack) item held over the
- * kart. It shows three sprite children around a carried gabyou. When
- * released (launch == ITEM_LAUNCH_RELEASE) it launches three ItemObject objects in a spread
- * and frees itself. */
+/* Triple-gabyou (thumbtack) item held over the kart. It shows three sprite
+ * children around a carried gabyou. When released (launch ==
+ * ITEM_LAUNCH_RELEASE) it launches three ItemObject objects in a spread and
+ * frees itself. */
 void Item_Tick_GabyouTriple(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     int i;

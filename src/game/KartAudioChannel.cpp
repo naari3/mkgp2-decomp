@@ -283,16 +283,14 @@ void KartAudioChannel::PlayVoice(int ofs)
     }
 }
 
-/*
- * KartAudioChannel::PlaySEByItemId: plays the character voice line that goes
- * with using an item. The voice SE id is (per-character voice base +
- * per-item offset); six item ids have no voice. Every played voice is
- * followed by the positional update and pendingStopSE (0x28) is reset to -1.
+/* Plays the character voice line that goes with using an item. The voice SE
+ * id is (per-character voice base + per-item offset); six item ids have no
+ * voice. Every played voice is followed by the positional update and
+ * pendingStopSE is reset to -1.
  *
  * The target addresses the voice table, the exclusion list and the zero
  * vector through one hoisted base (table, then +0x34 / +0xB4), which CW
- * emits only for objects defined in the same file: the tables at the top.
- */
+ * emits only for objects defined in the same file: the tables at the top. */
 void KartAudioChannel::PlaySEByItemId(int itemId) {
     signed char aliasScratch;
     int srcId;

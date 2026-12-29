@@ -238,7 +238,7 @@ extern "C" void NokoNoko_StopAllAlive(void) {
     }
 }
 
-/* NokoNoko_Render (0x80188B24): draws every visible NokoNoko, blending the secondary animation. */
+/* Draws every visible NokoNoko, blending the secondary animation. */
 extern "C" void NokoNoko_Render(void) {
     if (g_nokonokoEnable == 0) {
         return;
@@ -300,9 +300,9 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
     return 0;
 }
 
-/* NokoNoko_CheckHitAndKill (0x801888B8): knocks out every NokoNoko inside the
- * sphere; returns 1 if any was hit, and out (if given) gets the last hit point.
- * With NokoNoko disabled or no sphere the return value is undefined. */
+/* Knocks out every NokoNoko inside the sphere; returns 1 if any was hit, and
+ * out (if given) gets the last hit point. With NokoNoko disabled or no sphere
+ * the return value is undefined. */
 extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
 #ifdef __MWERKS__
@@ -323,7 +323,7 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
     return hit;
 }
 
-/* NokoNoko_FindNearest (0x801887BC): nearest live NokoNoko (state < 4) to a point. */
+/* Nearest live NokoNoko (state < 4) to a point. */
 extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     float bestDist;
     Vec diff;

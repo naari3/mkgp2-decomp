@@ -1665,7 +1665,7 @@ clModelMgr::~clModelMgr() {
     }
 }
 
-/* clModel::Update: advances a looping model's frame. */
+/* Advances a looping model's frame. */
 inline void clModel::Update() {
     UpdateFrame();
 }
@@ -1677,10 +1677,10 @@ void clModelMgr::Update() {
     }
 }
 
-/* clModel::Draw (0x8017AB28): draws a course model joint when its bounding
- * sphere (radius def->height) is in view; animated models only advance
- * their animation while they are near enough (view.z within the radius
- * times g_modelCullScale). Always-drawn models (flag 2) skip the cull. */
+/* Draws a course model joint when its bounding sphere (radius def->height) is
+ * in view; animated models only advance their animation while they are near
+ * enough (view.z within the radius times g_modelCullScale). Always-drawn
+ * models (flag 2) skip the cull. */
 inline void clModel::Draw() {
     HSD_JObj *j = jobj;
     Vec pos;

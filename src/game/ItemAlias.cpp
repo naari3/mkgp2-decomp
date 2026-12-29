@@ -17,10 +17,10 @@
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */
 
-/* ItemTable_PopulateAliasedSlots: copies the class entry of each alias
- * source into item ids 0x9F..0x114, then fills the fixed extra slots
- * 0x109..0x114 from the hit forms (ItemObject_CreateSpecial spawns 0x10E as
- * an aliased ITEM_HONOO_NO_MOTO_HIT). */
+/* Copies the class entry of each alias source into item ids 0x9F..0x114, then
+ * fills the fixed extra slots 0x109..0x114 from the hit forms
+ * (ItemObject_CreateSpecial spawns 0x10E as an aliased
+ * ITEM_HONOO_NO_MOTO_HIT). */
 void ItemTable_PopulateAliasedSlots() {
     for (int id = 0x9F; id < 0x115; id++) {
         signed char found;

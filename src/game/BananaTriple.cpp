@@ -201,11 +201,10 @@ enum BananaThrownSubStep {
     BANANA_ON_GROUND = 3 /* lies there for 900 frames */
 };
 
-/* Item_BananaTriple_HeldAndHoming: banana variants 0x32..0x36 while held on
- * the kart (ITEM_STEP_HELD) and while thrown/homing or lying on the ground
- * (ITEM_STEP_THROWN). w is the item's work area (BananaWork). The hit call's last parameter
- * is a bool, so the int ternary argument is normalised (neg/or/srwi) at the
- * call. */
+/* Banana variants 0x32..0x36 while held on the kart (ITEM_STEP_HELD) and
+ * while thrown/homing or lying on the ground (ITEM_STEP_THROWN). w is the
+ * item's work area (BananaWork). The hit call's last parameter is a bool, so
+ * the int ternary argument is normalised (neg/or/srwi) at the call. */
 void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
     Vec n;
     int landed;

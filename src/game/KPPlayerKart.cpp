@@ -36,7 +36,7 @@ extern "C" {
 } /* extern "C" */
 #endif
 
-/* KPPlayerKart::Clear: clears the player kart before its models are loaded. */
+/* Clears the player kart before its models are loaded. */
 void KPPlayerKart::Clear() {
     kart = 0;
     tireFx = 0;

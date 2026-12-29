@@ -88,11 +88,10 @@ inline void KuppaShellWork::StopRollSE() {
     }
 }
 
-/* Item_KuppaShell_Held: held and flying states of the Kuppa (Bowser)
- * shell. Sub-state 1 holds it in the kart's hand until it is thrown,
- * sub-state 2 rolls it forward, bouncing off walls a few times and hopping
- * along the ground, until a kart hit, a wall stop, a fall or a timeout ends
- * the flight. */
+/* Held and flying states of the Kuppa (Bowser) shell. Sub-state 1 holds it in
+ * the kart's hand until it is thrown, sub-state 2 rolls it forward, bouncing
+ * off walls a few times and hopping along the ground, until a kart hit, a
+ * wall stop, a fall or a timeout ends the flight. */
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int hit;

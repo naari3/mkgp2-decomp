@@ -118,11 +118,11 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
     }
 }
 
-/* Item_Taru_HeldAndHoming: the barrel item while held on the kart (state
- * 1) and while rolling/homing after launch (state 2). Structural twin of
- * Item_Egg_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
- * life, timers[1] landing burst, timers[2] track timer, bounces = wall
- * bounces left, rollSeCh = SE 0xbd channel. */
+/* The barrel item while held on the kart (state 1) and while rolling/homing
+ * after launch (state 2). Structural twin of Item_Egg_HeldAndHoming. sub =
+ * self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
+ * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd
+ * channel. */
 void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
@@ -291,11 +291,11 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Item_Taru_OnGroundDrift: the barrel rolling loose on the ground.  After
- * an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out and
- * hands over to state 3.  Otherwise it falls, accelerates (class-
- * dependent), spins, steers its yaw towards the velocity, bounces off walls
- * and, on landing, tilts with the ground and veers down steep slopes. */
+/* The barrel rolling loose on the ground.  After an optional linger time
+ * (none after ITEM_REACT_TIMEOUT) it fades out and hands over to state 3.
+ * Otherwise it falls, accelerates (class- dependent), spins, steers its yaw
+ * towards the velocity, bounces off walls and, on landing, tilts with the
+ * ground and veers down steep slopes. */
 void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;

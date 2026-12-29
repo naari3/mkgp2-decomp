@@ -109,8 +109,8 @@ void Item_Tick_Enraku(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Item_Enraku_Held: held and flying states of the Enraku item. Sub-state 1
- * holds it on the kart's hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown,
+/* Held and flying states of the Enraku item. Sub-state 1 holds it on the
+ * kart's hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown,
  * sub-state 2 flies it forward with homing and a spin, and leaves the flying
  * state on a kart hit, a wall, a landing or a timeout. */
 void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {

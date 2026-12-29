@@ -465,9 +465,9 @@ inline void TPLHolder::LoadTexture(G2DSprite *s) {
     }
 }
 
-/* TPLHolder::Draw: draws one sprite description with the node for its blend
- * mode (4 coloured, 3 textured, else mixed). ~clLightSpr (0x801F7A74),
- * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
+/* Draws one sprite description with the node for its blend mode (4 coloured,
+ * 3 textured, else mixed). ~clLightSpr (0x801F7A74), ~clTile (0x801F7AD0) and
+ * ~clSprInterface (0x801F7B2C) follow it. */
 void TPLHolder::Draw(G2DSprite *s) {
     unsigned char changed = 0;
     if (g_g2dCachedDraw.mode != s->drawMode) {
