@@ -59,6 +59,13 @@ int g_hitMessageScaleIndex;
 
 }
 
+static inline void ResetSwing(float speed) {
+    g_hitMessageFrame = 0;
+    g_hitMessageBlinkFrame = 0;
+    g_hitMessageSwing = 0.0f;
+    g_hitMessageSwingSpeed = speed;
+}
+
 /* Sets the hit message up once (its tweens, nothing shown yet) and loads
  * the cut-in burst sprites. 0 when it is already set up. */
 extern "C" int HitMessageOverlay_Init()
@@ -70,10 +77,7 @@ extern "C" int HitMessageOverlay_Init()
     g_hitMessageActive = 1;
     g_hitMessageNameRes = -1;
     g_hitMessagePhotoRes = -1;
-    g_hitMessageFrame = 0;
-    g_hitMessageBlinkFrame = 0;
-    g_hitMessageSwing = 0.0f;
-    g_hitMessageSwingSpeed = 0.2f;
+    ResetSwing(0.2f);
     g_hitMessageSlideTween = new clFloatCounter;
     g_hitMessageBlinkTween = new clFloatCounter;
     PreloadResource(RES_CUTIN_POP_BURST);
@@ -268,10 +272,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
         }
     }
     g_hitMessageNameRes = nameRes;
-    g_hitMessageFrame = 0;
-    g_hitMessageBlinkFrame = 0;
-    g_hitMessageSwing = 0.0f;
-    g_hitMessageSwingSpeed = 1.0f;
+    ResetSwing(1.0f);
     g_hitMessageSlideTween->Set(140.0f, 0.0f, 0x10);
     g_hitMessageBlinkTween->Set(0.0f, 1.0f, 0xA);
     return 1;
