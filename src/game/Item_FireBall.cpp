@@ -42,6 +42,17 @@
  * it circles the pusher; a fall or its time running out make it fade on the
  * ground. */
 
+/* What the ball did when Item_FireBall_SpawnHitSplash sprays its sparks. */
+enum FireBallSplash {
+    SPLASH_THROW = 0,
+    SPLASH_WALL_BOUNCE = 1,
+    SPLASH_GROUND_BOUNCE = 2,
+    SPLASH_BLOCKED = 3, /* or rebound; this and the next two are the end bursts */
+    SPLASH_ITEM_HIT = 4,
+    SPLASH_WALL_END = 5,
+    SPLASH_PUSHED = 6
+};
+
 /* Defined below. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw);
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w);
@@ -54,13 +65,13 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 static void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, SPLASH_BLOCKED, 0.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Item_FireBall_SpawnHitSplash(self, w, 4, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, SPLASH_ITEM_HIT, 0.0f);
         break;
     case ITEM_REACT_WALL:
-        Item_FireBall_SpawnHitSplash(self, w, 5, self->rotation.y);
+        Item_FireBall_SpawnHitSplash(self, w, SPLASH_WALL_END, self->rotation.y);
         break;
     }
     Item_Finish(self);
@@ -82,7 +93,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
         if (w->bounces) {
             self->DispatchHit(0, 0, w->target);
         }
-        Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, SPLASH_BLOCKED, 0.0f);
         Item_Finish(self);
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
@@ -236,7 +247,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);
             self->sprite.SetSpeed(1.0f);
-            Item_FireBall_SpawnHitSplash(self, w, 0, 0.0f);
+            Item_FireBall_SpawnHitSplash(self, w, SPLASH_THROW, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
@@ -320,7 +331,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 }
                 if (w->bounces != 0) {
                     if (w->timers[2] == 0) {
-                        Item_FireBall_SpawnHitSplash(self, w, 1, self->rotation.y);
+                        Item_FireBall_SpawnHitSplash(self, w, SPLASH_WALL_BOUNCE, self->rotation.y);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -344,7 +355,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                     self->position.y = 0.6f * self->scale + gy;
                     self->velocity.y = 4.0f;
                     if (w->timers[2] == 0) {
-                        Item_FireBall_SpawnHitSplash(self, w, 2, 0.0f);
+                        Item_FireBall_SpawnHitSplash(self, w, SPLASH_GROUND_BOUNCE, 0.0f);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -413,7 +424,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
-        Item_FireBall_SpawnHitSplash(self, w, 6, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, SPLASH_PUSHED, 0.0f);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -425,10 +436,8 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
 }
 
 /* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up
- * and round (types 0, 2, 3, 4), back from a wall at yaw (1, 5) or held on
- * the kart that pushed it (6). type says what happened: 0 throw, 1 wall
- * bounce, 2 ground bounce, 3 blocked or rebound, 4 item hit, 5 wall,
- * 6 pushed; 3, 4 and 5 are the end bursts. */
+ * and round, back from a wall at yaw (SPLASH_WALL_*) or held on the kart that
+ * pushed it (SPLASH_PUSHED). */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
 
@@ -443,33 +452,33 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
             Vec3_Copy(&e->pos, &src->position);
             Vec3_Set(&dir, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.8f, 1.2f));
             switch (type) {
-            case 0:
-            case 2:
-            case 3:
-            case 4:
+            case SPLASH_THROW:
+            case SPLASH_GROUND_BOUNCE:
+            case SPLASH_BLOCKED:
+            case SPLASH_ITEM_HIT:
                 Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
                 Vec2_RotateY(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 break;
-            case 1:
-            case 5:
+            case SPLASH_WALL_BOUNCE:
+            case SPLASH_WALL_END:
                 Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
                 Vec2_RotateY(&dir, &dir,
                              Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + yaw));
                 break;
-            case 6:
+            case SPLASH_PUSHED:
                 Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);
                 break;
             }
             Vec3_Copy(&e->vel, &dir);
-            if (type == 0) {
+            if (type == SPLASH_THROW) {
                 e->work.driver = work->driver;
             } else {
                 e->work.driver = work->target;
             }
-            if (type == 6) {
+            if (type == SPLASH_PUSHED) {
                 e->work.target = src->hitBy;
             }
-            if (type == 3 || type == 4 || type == 5) {
+            if (type == SPLASH_BLOCKED || type == SPLASH_ITEM_HIT || type == SPLASH_WALL_END) {
                 e->work.flags[0] = 1;
             }
         }
