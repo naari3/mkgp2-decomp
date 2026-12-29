@@ -209,6 +209,12 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     return 1;
 }
 
+static void ShowNoPhoto(void) {
+    g_hitMessagePhotoRes = -1;
+    g_hitMessageEmblemRes = -1;
+    g_hitMessageScaleIndex = 0;
+}
+
 /* src hit this cabinet's player dst (another cabinet's kart or a CPU, not
  * the player itself): shows who it was. In a grand prix that is the
  * player's camera photo, name and emblem once a photo was taken, in versus
@@ -243,9 +249,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
             g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
         } else {
             nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
-            g_hitMessagePhotoRes = -1;
-            g_hitMessageEmblemRes = -1;
-            g_hitMessageScaleIndex = 0;
+            ShowNoPhoto();
         }
     }
     if (g_gameMode == GAMEMODE_VS) {
@@ -260,9 +264,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
             }
         } else {
             nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
-            g_hitMessagePhotoRes = -1;
-            g_hitMessageEmblemRes = -1;
-            g_hitMessageScaleIndex = 0;
+            ShowNoPhoto();
         }
     }
     g_hitMessageNameRes = nameRes;
