@@ -14,7 +14,7 @@ left in the source (otherwise the file is restored).
 Run from the repo root after a build. Skips TUs claimed by others when the
 census rows carry a claim (see tools/regswap_classify.py --claims).
 """
-import argparse, json, re, subprocess, sys
+import argparse, os, json, re, subprocess, sys
 
 OBJDIFF = os.path.normpath('build/tools/objdiff-cli' + ('.exe' if os.name == 'nt' else ''))
 

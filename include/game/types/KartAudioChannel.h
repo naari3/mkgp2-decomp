@@ -3,7 +3,6 @@
 
 #include "game/SoundIds.h"
 
-struct SoundSource;
 
 /* The voice lines of a character, offsets from kCharVoiceSeBase
  * (KartAudioChannel::PlayVoice). Lines 0, 10 and 20 are never asked for. */
@@ -51,13 +50,11 @@ struct KartAudioChannel {
     /* 0x004 */ unsigned char muted;  /* the player's own kart: no positional copy */
     /* 0x005 */ unsigned char enabled;
     /* 0x006 */ unsigned char voicesOn;  /* character voices on */
-    /* 0x007 */ unsigned char pad_007[0x1];
     /* 0x008 */ int channel;
-    /* 0x00C */ struct SoundSource *source;
+    /* 0x00C */ float *source;  /* the kart's 3x4 matrix: its sound is placed at the translation column ([3], [7], [11]) */
     /* 0x010 */ float loopTarget;  /* level of mode's looping SE (0x51 / 0x52): KartAudioChannel::SetLoopVolume */
     /* 0x014 */ float loopLevel;   /* ramps to loopTarget by 0.1; above 0 plays the loop, also its pitch */
     /* 0x018 */ unsigned char loopPlaying;
-    /* 0x019 */ unsigned char pad_019[0x3];
     /* 0x01C */ float engineTarget;  /* engine SE (0x50) level: KartAudioChannel::SetEngineVolume */
     /* 0x020 */ float engineLevel;   /* ramps to engineTarget by 0.1; the engine pitch */
     /* 0x024 */ int mode;  /* KartAudioMode: which looping SE plays */

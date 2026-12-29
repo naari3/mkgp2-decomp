@@ -28,19 +28,63 @@ static const int sItemPoolNamco[5] = {
     ITEM_POWER_ESA, ITEM_PIKOPIKO_HAMMER, ITEM_RARRY_X, ITEM_FAIRY,
     ITEM_BOSS_GARAGA,
 };
-/* Alias item ids (g_itemAliasTable's third column), nearly all of them the
- * aliases of the normal pool's items in that pool's order (the first is
- * RARRY_X's alias; 0x9F and 0x5E are plain ids). The six-entry table below
- * holds the aliases of the Namco pool's items. */
+
+/* The aliases of the normal pool's items, in nearly that pool's order; the
+ * first belongs to ITEM_RARRY_X and the last is a plain id. The six-entry
+ * table below holds the aliases of the Namco pool's items. */
 static const int sItemPoolNormalAlias[44] = {
-    256, 169, 172, 176, 173, 174, 175, 185, 159, 160,
-    161, 178, 179, 168, 180, 192, 181, 205, 177, 204,
-    163, 186, 187, 189, 203, 182, 166, 162, 184, 190,
-    191, 183, 170, 167, 197, 199, 200, 188, 196, 201,
-    202, 194, 198, 94
+    ITEM_RARRY_X_ALIAS,
+    ITEM_TARAI_ALIAS,
+    ITEM_TERESA_ALIAS,
+    ITEM_HARISENBON_ALIAS,
+    ITEM_KAKUKAKU_TIYA_ALIAS,
+    ITEM_DEKATIBI_TIYA_ALIAS,
+    ITEM_ONBORO_HANDLE_ALIAS,
+    ITEM_JIGEN_BAKUDAN_SMALL_ALIAS,
+    ITEM_MIDORI_KOURA_ALIAS,
+    ITEM_BANANA_ALIAS,
+    ITEM_TATUMAKI_ALIAS,
+    ITEM_GABYOU_ALIAS,
+    ITEM_NEBANEBA_OIL_ALIAS,
+    ITEM_PIE_ALIAS,
+    ITEM_DENGEKI_STICK_ALIAS,
+    ITEM_AMA_GUMO_ALIAS,
+    ITEM_RAI_UN_ALIAS,
+    ITEM_ONCHI_SPEAKER_ALIAS,
+    ITEM_KLAXON_ALIAS,
+    ITEM_WARAI_BUKURO_ALIAS,
+    ITEM_DOKU_BANANA_HOU_2_ALIAS,
+    ITEM_JIGEN_BAKUDAN_BIG_ALIAS,
+    ITEM_HANDLE_KIN_ALIAS,
+    ITEM_ITEM_FUUIN_MISILE_ALIAS,
+    ITEM_RAKUGAKI_PEN_ALIAS,
+    ITEM_YUKI_GUMO_ALIAS,
+    ITEM_BANANA_HOU_2_ALIAS,
+    ITEM_BLACK_KOURA_ALIAS,
+    ITEM_AKIKAN_ALIAS,
+    ITEM_MAGIC_HAND_ALIAS,
+    ITEM_KINOKO_HOU_2_ALIAS,
+    ITEM_KANNSYAKU_DAMA_ALIAS,
+    ITEM_ENRAKU_ALIAS,
+    ITEM_HIGH_BEAM_ALIAS,
+    ITEM_TOUMEI_KINOKO_ALIAS,
+    ITEM_KYODAIKA_KINOKO_ALIAS,
+    ITEM_HEAVY_KINOKO_ALIAS,
+    ITEM_MEMAI_KIN_ALIAS,
+    ITEM_KYUUSYUU_KINOKO_ALIAS,
+    ITEM_SHIELD_ALIAS,
+    ITEM_HANSYA_SHIELD_ALIAS,
+    ITEM_JUMP_FUUIN_MISILE_ALIAS,
+    ITEM_NURUNURU_KINOKO_ALIAS,
+    ITEM_WARAI_BUKURO,
 };
 static const int sItemPoolNamcoAlias[6] = {
-    258, 252, 254, 253, 257, 254
+    ITEM_BOSS_GARAGA_ALIAS,
+    ITEM_POWER_ESA_ALIAS,
+    ITEM_PIKOPIKO_HAMMER_ALIAS,
+    ITEM_POOKA_ALIAS,
+    ITEM_FAIRY_ALIAS,
+    ITEM_PIKOPIKO_HAMMER_ALIAS,
 };
 static const int sItemPoolTripleA[6] = {
     ITEM_TRIPLE_SHELL, ITEM_TRIPLE_BANANA, ITEM_TRIPLE_TARAI, ITEM_TRIPLE_ENMAKU,
@@ -50,6 +94,7 @@ static const int sItemPoolTripleB[6] = {
     ITEM_TRIPLE_GABYOU, ITEM_TRIPLE_KAKUKAKU_TIYA, ITEM_TRIPLE_HARISENBON, ITEM_TRIPLE_TATUMAKI,
     ITEM_TRIPLE_KURO_KOURA, ITEM_TRIPLE_RAKUGAKI_PEN,
 };
+
 /* The item pools by kind; the last list is the three gold items at the start. */
 static const struct CardPoolItemLists { int gold[3]; struct { const void *items; int count; } lists[7]; } sItemPoolLists = {
     {ITEM_GOLD_KOURA, ITEM_GOLD_BANANA, ITEM_GOLD_TARAI}, {

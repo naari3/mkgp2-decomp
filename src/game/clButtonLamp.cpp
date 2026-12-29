@@ -9,6 +9,7 @@
 
 #include "game/types/clButtonLamp.h"
 #include "game/StrPcbDevice.h"
+#include "game/SafeDelete.h"
 
 /* The PCB status bit of each lamp. */
 static const unsigned char s_lamp0StatusBit = STRPCB_LAMP_BLUE;
@@ -31,10 +32,7 @@ clButtonLamp *clButtonLamp::GetInstance(void) {
 }
 
 void clButtonLamp::Destroy(void) {
-    if (g_buttonLamp != 0) {
-        delete g_buttonLamp;
-        g_buttonLamp = 0;
-    }
+    SAFE_DELETE(g_buttonLamp);
 }
 
 /* Drives the two cabinet button lamps through the PCB status bits: slow blink

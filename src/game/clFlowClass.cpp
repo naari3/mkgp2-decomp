@@ -7,7 +7,6 @@
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/size_t.h"
 #include "game/types/clFlowClass.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/AnimIds.h"
@@ -21,10 +20,8 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
+#include "game/FlowScene.h"
 
-extern "C" {
-struct InputManager;
-}
 static float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
     return step * frame + start;
@@ -100,10 +97,12 @@ clFlowClass::~clFlowClass() {
     ReleaseResource(RES_CCSEL_50CC);
     ReleaseResource(RES_VS_WAIT_BAR);
     ReleaseResource(RES_VS_WAIT_TEXT);
-    /* Written out one by one: the three class sprites are deleted last
-         * to first, one by one.
-         * not matching: for (int i = 2; i >= 0; i--) delete this->sprites[i];
-         * (12-27, lane 2: the destructor's code changes). */
+    /* fakematch (unrolled): the three class sprites are deleted last to first,
+     * one by one.
+     * natural: for (int i = 2; i >= 0; i--) delete sprites[i];
+     * (12-27, lane 2: the destructor's code changes). Lane 1, 12-29: that
+     * loop and `sprites[2 - i]` from 0 are 31 off, a pointer from &sprites[2]
+     * down 32, a do loop 34; no loop with a call in it is unrolled. */
     delete sprites[2];
     delete sprites[1];
     delete sprites[0];
@@ -467,7 +466,6 @@ void clFlowClass::Draw() {
 }
 
 /* ---- clFlowClass::TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
-#include "game/FlowScene.h"
 extern "C" {
 /* Counts the time left down; a press (clMenuInput::held) or the time
  * running out picks the class under the cursor (g_ccClass). A solo game

@@ -4,15 +4,20 @@
 #include "game/SpriteHandle.h"
 #include "game/ItemAlias.h"
 #include "game/clRom.h"
-
-
-struct clRom;
 #include "game/GameIds.h"
 #include "game/PreloadItemResources.h"
 
+
+struct clRom;
+
 /* Opens the archives of effect model set `set` (and the sets it uses)
- * ahead of time, so that they are in memory when first drawn. */
-extern "C" void PreloadEffectResources(int set) {
+ * ahead of time, so that they are in memory when first drawn.
+ * fakematch (unrolled): several cases open runs of consecutive table
+ * entries one call at a time.
+ * natural: a loop over each run (12-27, lane 2: the loops change the
+ * function). Lane 1, 12-29: a loop over a table of the ids would be a loop
+ * with a call in it too, which the compiler never unrolls (thread_tips). */
+void PreloadEffectResources(int set) {
     switch (set) {
     case FXSET_CUP_MR:
         FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
@@ -169,10 +174,11 @@ extern "C" void PreloadEffectResources(int set) {
     }
 }
 
-/* Written out one by one: several cases open runs of consecutive table
+/* fakematch (unrolled): several cases open runs of consecutive table
  * entries one call at a time.
- * not matching: a loop over each run (12-27, lane 2: the loops change the
- * function). PreloadEffectResources above is the same. */
+ * natural: a loop over each run (12-27, lane 2: the loops change the
+ * function). Lane 1, 12-29: a loop over a table of the ids would be a loop
+ * with a call in it too, which the compiler never unrolls (thread_tips). */
 void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
     case ITEM_HAMMER_L:

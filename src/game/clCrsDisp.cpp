@@ -130,7 +130,7 @@ clCrsDisp::~clCrsDisp() {
     }
 }
 
-extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
+clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
 
 static bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
 
@@ -165,7 +165,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
 
 /* (px, pz) turned by angle around the origin. */
 static void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
-    if (0.0f != angle) {
+    if (angle != 0.0f) {
         float s = sinf(angle);
         float c = cosf(angle);
         *rx = *px * c - *pz * s;
@@ -301,13 +301,10 @@ void clCrsDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            zoom->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, zoom);
         break;
     case STATE_POP:
-        if (zoom->Done() && 1.0f == zoom->Value()) {
+        if (zoom->Done() && zoom->Value() == 1.0f) {
             state = STATE_SHOWN;
         }
         break;
@@ -389,8 +386,7 @@ void clCrsDisp::Update() {
             blink->Set(0xFF, 0x7F, 30);
         }
     }
-    zoom->Step();
-    ScaleCounter_ContinuePop(zoom);
+    ScaleCounter_StepPop(zoom);
     float z = zoom->Value();
     for (int i = 0; i < 3; i++) {
         SpriteHandle_SetScale(sprites[i], z, z);
@@ -416,7 +412,6 @@ void clCrsDisp::Start(int n) {
     }
 }
 
-extern "C" {
 const Vec2 g_crsDispPosByMode[3] = {
     { 561.0f, 260.0f },
     { 561.0f, 260.0f },
@@ -469,4 +464,3 @@ const MapInfo kCourseMapInfo[9][3] = {
         { 0.0f, 0.0f, 0.03f, 0.03f, 0.0f }
     },
 };
-}

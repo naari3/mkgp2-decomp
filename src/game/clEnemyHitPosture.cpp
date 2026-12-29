@@ -258,7 +258,7 @@ void clEnemyHitGaraga::Update() {
     int e = d - timer;
     float scale = 1.0f;
     float h;
-    float ang = k * ((1.0f / (float)d) * (float)e);
+    float ang = (1.0f / (float)d) * (float)e * k;
     if (e < 0) {
         h = 0.0f;
         scale -= h;
@@ -296,25 +296,19 @@ void clEnemyHitPress::Update() {
     int e = 30 - timer;
     if (e < 30) {
         rot.m[1][1] = Lerp(0.2f, 1.0f, (1.0f / 30.0f) * (float)(30 - e));
-        {
-            float v = Lerp(1.0f, 1.2f, Mul2((float)e, 1.0f / 30.0f));
-            rot.m[0][0] = v;
-            rot.m[2][2] = v;
-        }
+        float v = Lerp(1.0f, 1.2f, Mul2((float)e, 1.0f / 30.0f));
+        rot.m[0][0] = v;
+        rot.m[2][2] = v;
     } else if (e < 50) {
         rot.m[1][1] = Lerp(0.2f, 1.2f, 0.05f * (float)(e - 30));
-        {
-            float v = Lerp(0.8f, 1.2f, 0.05f * (float)(50 - e));
-            rot.m[0][0] = v;
-            rot.m[2][2] = v;
-        }
+        float v = Lerp(0.8f, 1.2f, 0.05f * (float)(50 - e));
+        rot.m[0][0] = v;
+        rot.m[2][2] = v;
     } else if (e < 30) {
         rot.m[1][1] = Lerp(1.0f, 1.2f, -0.05f * (float)(30 - e));
-        {
-            float v = Lerp(0.8f, 1.0f, -0.05f * (float)(e - 50));
-            rot.m[0][0] = v;
-            rot.m[2][2] = v;
-        }
+        float v = Lerp(0.8f, 1.0f, -0.05f * (float)(e - 50));
+        rot.m[0][0] = v;
+        rot.m[2][2] = v;
     }
 }
 
@@ -368,8 +362,7 @@ unsigned char clEnemyHitTornado::IsDone() { return 0; }
 void clEnemyHitTornado::Update() {
     int e = 120 - timer;
     if (phase == TORNADO_RISE) {
-        float f;
-        f = (float)e / 90.0f;
+        float f = (float)e / 90.0f;
         float a = MTXDegToRad(180.0f);
         a *= f;
         float spin = MTXDegToRad(2160.0f);
@@ -383,20 +376,17 @@ void clEnemyHitTornado::Update() {
             MoveTo(0.0f, 50.0f, 0.0f);
         }
     } else if (phase == TORNADO_DROP) {
-        float f = (float)(e - 90) / 15.0f;
         float a = MTXDegToRad(90.0f);
-        a *= f;
-        float c = cosf(a);
-        MoveTo(0.0f, 50.0f * c, 0.0f);
+        a *= (float)(e - 90) / 15.0f;
+        MoveTo(0.0f, 50.0f * cosf(a), 0.0f);
         if (e >= 105) {
             phase = TORNADO_GROW;
             MoveTo(0.0f, 0.0f, 0.0f);
         }
     } else if (phase == TORNADO_GROW) {
-        float f = (float)(e - 105) / 15.0f;
         float v = 0.5f;
         float base = v;
-        v *= f;
+        v *= (float)(e - 105) / 15.0f;
         v += base;
         rot.m[1][1] = v;
         if (e >= 120) {
@@ -421,7 +411,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
-    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, MTXDegToRad(180.0f))), 5.0f), 0.0f);
+    trans.SetTranslation(0.0f, Scaled(sinf(DegToRad(180.0f) * ((float)(20 - timer) / 20.0f)), 5.0f), 0.0f);
 }
 
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
@@ -451,23 +441,23 @@ HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     slip.reset(new clEnemyHitSlip);
     tornado.reset(new clEnemyHitTornado);
     jump.reset(new clEnemyHitJump);
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < POSTURE_COUNT; i++) {
         actions[i] = 0;
     }
-    actions[0] = normal.get();
-    actions[1] = small.get();
-    actions[2] = medium.get();
-    actions[3] = large.get();
-    actions[4] = futtobi.get();
-    actions[5] = garaga.get();
-    actions[6] = press.get();
-    actions[7] = air.get();
-    actions[8] = slip.get();
-    actions[9] = tornado.get();
-    actions[10] = jump.get();
-    push[0] = 0.0f;
-    push[1] = 0.0f;
-    push[2] = 0.0f;
+    actions[POSTURE_NORMAL] = normal.get();
+    actions[POSTURE_SMALL] = small.get();
+    actions[POSTURE_MEDIUM] = medium.get();
+    actions[POSTURE_LARGE] = large.get();
+    actions[POSTURE_FUTTOBI] = futtobi.get();
+    actions[POSTURE_GARAGA] = garaga.get();
+    actions[POSTURE_PRESS] = press.get();
+    actions[POSTURE_AIR] = air.get();
+    actions[POSTURE_SLIP] = slip.get();
+    actions[POSTURE_TORNADO] = tornado.get();
+    actions[POSTURE_JUMP] = jump.get();
+    for (int i = 0; i < 3; i++) {
+        push[i] = 0.0f;
+    }
 }
 
 HitPostureMgr::~HitPostureMgr() { EnemyItemTable::Release(); }
@@ -510,9 +500,9 @@ void HitPostureMgr::Update() {
             ClearItem();
         }
     }
-    push[0] = 0.0f;
-    push[1] = 0.0f;
-    push[2] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        push[i] = 0.0f;
+    }
 }
 
 Matrix44 *HitPostureMgr::GetRotMatrix() { return &rot; }
@@ -529,9 +519,8 @@ unsigned char HitPostureMgr::IsBlocking() const {
 }
 
 unsigned char HitPostureMgr::IsDone() const {
-    clEnemyHitPostureInterface *a = cur;
-    if (a) {
-        return a->IsDone();
+    if (cur) {
+        return cur->IsDone();
     }
     return 0;
 }
@@ -798,9 +787,9 @@ void DriveBehavior::ApplyDriveType(int item) {
         noSpin = 1;
         break;
     case DRIVE_SHRINK:
-        mtx.m[0][0] = 0.75f;
-        mtx.m[1][1] = 0.75f;
-        mtx.m[2][2] = 0.75f;
+        for (int i = 0; i < 3; i++) {
+            mtx.m[i][i] = 0.75f;
+        }
         break;
     case DRIVE_SQUASH: {
         phase += 1.0f / 120.0f;

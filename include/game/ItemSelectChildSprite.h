@@ -12,13 +12,9 @@ struct ItemSelectChildEffect {
     int handles[2];
     std::auto_ptr<clFloatCounter> fade;
     ItemSelectChildEffect();
-    void SetPos(float y_, float x_) {
-        float px;
-        float py;
-        px = x_;
-        py = y_;
-        x = px;
-        y = py;
+    void SetPos(float x_, float y_) {
+        x = x_;
+        y = y_;
     }
     ~ItemSelectChildEffect() {
         for (int i=0; i<2; ++i) SpriteHandle_Destroy(handles[i]);
@@ -31,13 +27,9 @@ struct ItemSelectChildOverlay {
     std::auto_ptr<clFloatCounter> fade;
     std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
-    void SetPos(float y_, float x_) {
-        float px;
-        float py;
-        px = x_;
-        py = y_;
-        x = px;
-        y = py;
+    void SetPos(float x_, float y_) {
+        x = x_;
+        y = y_;
     }
     ~ItemSelectChildOverlay();
 
@@ -65,12 +57,13 @@ struct ItemSelectChildSprite {
     float y, scale;
     int color;
     unsigned char mode;
-    int handle, variant;
+    int handle, place; /* place: g_gameMode or CHILD_PLACE_DN_CHALLENGE */
     clFloatCounter *fade;
     int countdown;
     float x, baseY;
     ItemSelectChildSprite(int mode);
     ~ItemSelectChildSprite();
+    void GetPosition(int part, float x, float y, float &outX, float &outY) const;
     void ApplyLayout(unsigned char active);
     void OnItemDecided();
     void OnRouletteStart();
@@ -84,9 +77,5 @@ struct ItemSelectChildSprite {
 extern "C" {
 struct ItemAliasSprite;
 }
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-struct MenuWidget;
 
 #endif

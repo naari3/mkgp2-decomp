@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLCSPARTSINERFACE_H
 #define GAME_TYPES_CLCSPARTSINERFACE_H
 
+#include "game/misc3d/Draw2D.h"
+
 /*
  * clCSPartsInerface (sic, the RTTI name): the base of the result-screen
  * parts (trophy, yes/no window, message window, ranking panel, pedal
@@ -37,6 +39,10 @@ struct clCSPartsInerface {
         if (l >= 0 && l < 8) {
             obj = l;
         }
+    }
+    /* Sprite id at the part's place on its layer, white at alpha a. */
+    void DrawSprite(int id, float a) {
+        Draw2D_SpriteRGBA(obj, x, y, 1.0f, 1.0f, 1.0f, a, id);
     }
 };
 

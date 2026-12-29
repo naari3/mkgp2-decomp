@@ -5,7 +5,6 @@
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 
 #include "game/types/SwitchList.h"
@@ -59,7 +58,7 @@ SwitchList::~SwitchList() {
  * camera and its near model within it; both hidden outside the view. */
 void SwitchList::Update() {
     for (SwitchNode *entry = head; entry; entry = entry->next) {
-        if (0.0f != entry->radius) {
+        if (entry->radius != 0.0f) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec pos;
                 GetCourseScene3D()->GetEyePosition(&pos);

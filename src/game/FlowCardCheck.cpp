@@ -13,6 +13,7 @@
 #include "game/speed_curves.h"
 #include "game/SpriteAnimTraversal.h"
 #include "game/MenuInputReset.h"
+#include "game/SafeDelete.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -102,9 +103,9 @@ inline int PlayerData::CardRes(int i) {
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
     float y = kItemY[cursorRow];
-    grp[4]->sprite->SetPos(x, y);
-    grp[5]->sprite->SetPos(x, y);
-    grp[6]->sprite->SetPos(x, y);
+    for (int i = 4; i < 7; i++) {
+        grp[i]->sprite->SetPos(x, y);
+    }
     SpriteHandle_SetPos(handle, 320.0f, y);
 }
 
@@ -210,8 +211,14 @@ inline void TextManager::PositionOffsetText(const Vec2 &position, float offset, 
     SetPos(x + slide, position.y);
 }
 
-/* The empty lines below the item name. One call after another: a loop over
- * texts 4..7 changes the code of all three users. */
+/* The empty lines below the item name.
+ * fakematch (unrolled): a loop over texts 4..7 changes the code of all three
+ * users (four places until the calls were gathered here).
+ * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(string);`
+ * Lane 1, 12-29: that loop is 21 / 22 / 44 off in the three users; a
+ * pointer walk, `p < &text[8]`, `i + 4` from 0, a do loop or an unsigned i
+ * are 21 to 44 too. No loop with a call in it is unrolled (thread_tips,
+ * "The compiler never unrolls a loop with a call in it"). */
 static inline void SetItemTexts(TextManager *(&text)[8], const char *string) {
     text[4]->SetTexture(string);
     text[5]->SetTexture(string);
@@ -228,7 +235,12 @@ static inline void SpaceItemTexts(TextManager *(&text)[8]) {
     text[4]->advance = -1.0f;
 }
 
-/* Positions of the eight texts (written out: a loop changes the code). */
+/* Positions of the eight texts.
+ * fakematch (unrolled): a loop over the eight texts changes the code of both
+ * users.
+ * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(pos[i].x, pos[i].y);`
+ * Lane 1, 12-29: that loop, a pointer over `pos` or a while loop is 171 off
+ * in clFlowCCItem's constructor and 58 in clFlowCCCharaItem's. */
 static inline void PlaceItemTexts(TextManager *(&text)[8], const Vec2 (&pos)[8]) {
     text[0]->SetPos(pos[0].x, pos[0].y);
     text[1]->SetPos(pos[1].x, pos[1].y);
@@ -322,21 +334,12 @@ clFlowCCDate::~clFlowCCDate() {
         }
     }
     for (int i = 0; i < 6; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 12; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
-    if (indicator != 0) {
-        delete indicator;
-        indicator = 0;
-    }
+    SAFE_DELETE(indicator);
     ReleaseResource(RES_CARDINFO_NASHI);
     ReleaseResource(RES_CARDINFO_ARI);
     ReleaseResource(RES_BLANK);
@@ -477,8 +480,8 @@ clFlowCCItem::clFlowCCItem() :
     cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
     indicator(0) {
     PlayerData *pd = &g_playerData;
-    for (int k = 0; k < 7; k++) {
-        grp[k] = 0;
+    for (int i = 0; i < 7; i++) {
+        grp[i] = 0;
     }
     indicator = new SpritePairOwner(-1, 0x4A, -1, RES_JOU_CAPTION_SELECT, 4);
     indicator->SetBackPos(597.0f + slide, 344.0f);
@@ -561,26 +564,17 @@ clFlowCCItem::~clFlowCCItem() {
         }
     }
     for (int i = 0; i < 7; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 8; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
     SpriteHandle_Destroy(handle);
     for (int i = 0; i < 60; i++) {
         SpriteHandle_Destroy(handles[i]);
     }
     ReleaseResource(RES_ITEMSEL_BAR);
-    if (indicator != 0) {
-        delete indicator;
-        indicator = 0;
-    }
+    SAFE_DELETE(indicator);
 }
 
 /* On the first frame the page stops sliding, makes the 60 item icons and the
@@ -592,9 +586,9 @@ int clFlowCCItem::Update() {
     if (IsIdle() == 1) {
         if (first == 0) {
             first = 1;
-            grp[4]->sprite->layer = 6;
-            grp[5]->sprite->layer = 6;
-            grp[6]->sprite->layer = 6;
+            for (int i = 4; i < 7; i++) {
+                grp[i]->sprite->layer = 6;
+            }
             ResCtrl rc;
             for (int row = 0; row < 5; row++) {
                 for (int col = 0; col < 12; col++) {
@@ -841,16 +835,10 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
         ReleaseResource(kCharaFrames[which][i][1]);
     }
     for (int i = 0; i < 11; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 8; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
 }
 
@@ -948,11 +936,9 @@ void clFlowCCCharaItem::Select(int delta) {
                     special = 1;
                     break;
                 }
-            } else {
-                if (!(id == -1 && cursorSlot >= 1) &&
-                    pd->unlockFlags[ItemUnlock_Get(id, cursorSlot + 1)] == 1) {
-                    break;
-                }
+            } else if (!(id == -1 && cursorSlot >= 1) &&
+                pd->unlockFlags[ItemUnlock_Get(id, cursorSlot + 1)] == 1) {
+                break;
             }
         }
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) {
@@ -986,9 +972,9 @@ void clFlowCCCharaItem::Select(int delta) {
         paramId = newParam;
         float x = slots[cursorGroup % 2][cursorSlot];
         float y = kCharaY[cursorGroup / 2];
-        grp[8]->sprite->SetPos(x, y);
-        grp[9]->sprite->SetPos(x, y);
-        grp[10]->sprite->SetPos(x, y);
+        for (int i = 8; i < 11; i++) {
+            grp[i]->sprite->SetPos(x, y);
+        }
         if (oldGroup != cursorGroup) {
             grp[oldGroup + 2]->Reload(350);
             grp[cursorGroup + 2]->Reload(351);
@@ -1009,8 +995,8 @@ void clFlowCCCharaItem::Unused14() {}
  * Rainbow Road stays blank until every other cup is complete. */
 clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     PlayerData *pd = &g_playerData;
-    for (int k = 0; k < 9; k++) {
-        grp[k] = 0;
+    for (int i = 0; i < 9; i++) {
+        grp[i] = 0;
     }
     SpriteGroup_CreateOrInit(&grp[0], kGPGrp0, 0, kGPGrpPos[0].x, kGPGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kGPGrp1, 0, kGPGrpPos[1].x, kGPGrpPos[1].y);
@@ -1067,9 +1053,9 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     for (i = 0; i < 4; i++) {
         text[i] = new TextManager();
     }
-    text[0]->font = 1;
-    text[1]->font = 1;
-    text[2]->font = 1;
+    for (int n = 0; n < 3; n++) {
+        text[n]->font = 1;
+    }
     text[3]->font = 0;
     text[0]->SetTexture("%d/8", this->cc + 5);
     text[1]->SetTexture(GetLangText(LANG_CHECK_GP_MODE));
@@ -1118,16 +1104,10 @@ clFlowCCGP::~clFlowCCGP() {
     ReleaseResource(RES_CARDINFO_ROUND_STAR_1);
     ReleaseResource(RES_CARDINFO_CUP_CHALLENGE);
     for (int i = 0; i < 9; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 4; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
 }
 
@@ -1204,9 +1184,9 @@ void clFlowCCGP::Unused14() {}
  * losses counter is blanked. */
 clFlowCCBattle::clFlowCCBattle() : blink(0) {
     PlayerData *pd = &g_playerData;
-    grp[0] = 0;
-    grp[1] = 0;
-    grp[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        grp[i] = 0;
+    }
     for (int i = 0; i < 101; i++) {
         grid[i] = 0.0f;
     }
@@ -1231,8 +1211,8 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     for (int i = 0; i < 7; i++) {
         text[i] = new TextManager();
     }
-    for (int k = 0; k < 6; k++) {
-        text[k]->font = 1;
+    for (int i = 0; i < 6; i++) {
+        text[i]->font = 1;
     }
     text[6]->font = 0;
     text[0]->SetTexture("8/8");
@@ -1245,8 +1225,8 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[1]->advance = -2.0f;
-    for (int k = 2; k < 6; k++) {
-        text[k]->advance = -1.0f;
+    for (int i = 2; i < 6; i++) {
+        text[i]->advance = -1.0f;
     }
     int i;
     for (i = 0; i < 7; i++) {
@@ -1271,16 +1251,10 @@ clFlowCCBattle::~clFlowCCBattle() {
         }
     }
     for (int i = 0; i < 3; i++) {
-        if (grp[i] != 0) {
-            delete grp[i];
-            grp[i] = 0;
-        }
+        SAFE_DELETE(grp[i]);
     }
     for (int i = 0; i < 7; i++) {
-        if (text[i] != 0) {
-            delete text[i];
-            text[i] = 0;
-        }
+        SAFE_DELETE(text[i]);
     }
     for (int i = 0; i < 10; i++) {
         ReleaseResource(i + RES_CARDINFO_DIGIT_0);
@@ -1379,8 +1353,8 @@ clFlowCardCheck::clFlowCardCheck() :
     stickLatch(0), page(PAGE_DATE), prevPage(-1), timer(0), state(STATE_START), timeLeft(30.0f), result(-1),
     indicator(0) {
     PlayerData *pd = &g_playerData;
-    for (int k = 0; k < 8; k++) {
-        pages[k] = 0;
+    for (int i = 0; i < 8; i++) {
+        pages[i] = 0;
     }
     SetSyncTarget(FLOW_CARD);
     MenuInput_Enable();
@@ -1389,8 +1363,8 @@ clFlowCardCheck::clFlowCardCheck() :
     FlowGuide_Open(RES_TITLE_CHECK_CARD);
     FlowGuide_SetText(RES_TITLE_CHECK_CARD);
     FlowTimer_Set(timeLeft);
-    for (int k = 0; k < 8; k++) {
-        pages[k] = 0;
+    for (int i = 0; i < 8; i++) {
+        pages[i] = 0;
     }
     for (int i = 0; i < 60; i++) {
         PreloadResource(pd->CardRes(i));
@@ -1411,15 +1385,9 @@ clFlowCardCheck::~clFlowCardCheck() {
         ReleaseResource(pd->CardRes(i));
     }
     for (int i = 0; i < 8; i++) {
-        if (pages[i] != 0) {
-            delete pages[i];
-            pages[i] = 0;
-        }
+        SAFE_DELETE(pages[i]);
     }
-    if (indicator != 0) {
-        delete indicator;
-        indicator = 0;
-    }
+    SAFE_DELETE(indicator);
 }
 
 /* Returns -1 while the screen runs, then FLOW_CLASS. The page button

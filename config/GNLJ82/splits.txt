@@ -75,6 +75,9 @@ game/Scene3D.cpp:
 	.sbss       start:0x806D0FC0 end:0x806D0FC8
 	.sdata2     start:0x806D22E0 end:0x806D2340
 
+game/BootText.cpp:
+	.sbss       start:0x806D0FC8 end:0x806D0FE0
+
 game/clNormal3D.cpp:
 	extab       start:0x80005950 end:0x80005BC0
 	extabindex  start:0x8001F604 end:0x8001F814
@@ -996,14 +999,8 @@ game/DrawEffectKartFx.cpp:
 	.rodata     start:0x80329E20 end:0x8032A730
 	.data       start:0x8041A1B8 end:0x8041A398
 	.sbss       start:0x806D14B8 end:0x806D14C0
-	.sdata2     start:0x806D51A0 end:0x806D51BC
+	.sdata2     start:0x806D51A0 end:0x806D53E0
 	.sbss2      start:0x806DCF30 end:0x806DCF38
-
-game/autodata/sdata2_806D51BC.c:
-	.sdata2     start:0x806D51BC end:0x806D52E0
-
-game/autodata/sdata2_806D52E0.c:
-	.sdata2     start:0x806D52E0 end:0x806D53E0
 
 game/DrawEffectSmokeFx.cpp:
 	extab       start:0x8000A920 end:0x8000A998
@@ -1104,6 +1101,9 @@ game/Item.cpp:
 	.bss        start:0x80656F08 end:0x80657208
 	.sbss       start:0x806D14D8 end:0x806D14E8
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
+
+game/AccumTimer.cpp:
+	.bss        start:0x80657208 end:0x80657228
 
 game/ItemTracker.cpp:
 	extab       start:0x8000B47C end:0x8000B4AC

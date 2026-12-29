@@ -19,6 +19,8 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
+#include "game/KartPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
@@ -52,15 +54,15 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offset
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
-            Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+            KartDriver_ReadMatrix(m, sub->driver);
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
-        Item_SetState(self, ITEM_STATE_REACT);
+        self->SetState(ITEM_STATE_REACT);
         break;
     case ITEM_LAUNCH_DISCARD:
         sub->launch = 0;
-        Item_SetState(self, ITEM_STATE_DONE);
+        self->SetState(ITEM_STATE_DONE);
         break;
     }
 }
@@ -77,7 +79,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HeldTick(self, sub, offsets);
         break;
@@ -85,14 +87,11 @@ void Item_Tick_SuperStar(ItemObject *self) {
         Item_SuperStar_OrbitKart(self, sub);
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx) {
-            sub->fx->finished = 1;
-        }
-        sub->fx = 0;
+        DrawEffect_FinishAndClear(&sub->fx);
         self->FreeToPool();
         return;
     }
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx) {
         Vec pos;
@@ -118,7 +117,7 @@ enum SuperStarStep {
  * stays at the spot by the kart where it was let go, spins two turns, then
  * rises, dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and
  * easing to g_superStarOrbitScale. The fade test of the rise compares
- * g_superStarFadeHeight with u18.f, which the spin left at 0.
+ * g_superStarFadeHeight with phase, which the spin left at 0.
  * ITEM_LAUNCH_DISCARD removes it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
@@ -126,24 +125,24 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        sub->u14.height = 0.0f;
-        sub->u18.f = 0.0f;
+        sub->height = 0.0f;
+        sub->phase = 0.0f;
         sub->timers[0] = 0;
         self->step++;
     case SUPERSTAR_SPIN:
-        sub->u18.f += DEG_TO_RAD(40.0f);
-        if (DEG_TO_RAD(730.0f) < sub->u18.f) {
-            sub->u18.f = 0.0f;
-            sub->u1C.speed = 0.0f;
+        sub->phase += DEG_TO_RAD(40.0f);
+        if (DEG_TO_RAD(730.0f) < sub->phase) {
+            sub->phase = 0.0f;
+            sub->speed = 0.0f;
             self->step++;
         }
         break;
     case SUPERSTAR_RISE:
-        sub->u1C.speed += g_superStarRiseAccel;
-        sub->u14.height += sub->u1C.speed;
-        if (g_superStarFadeHeight < sub->u18.f) {
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
+        sub->speed += g_superStarRiseAccel;
+        sub->height += sub->speed;
+        if (g_superStarFadeHeight < sub->phase) {
+            if (self->FadeStep(0.1f)) {
+                self->Finish();
                 return;
             }
         }
@@ -160,9 +159,9 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
-        v.y += sub->u14.height;
-        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+        v.y += sub->height;
+        KartDriver_ReadMatrix(m, sub->driver);
         Mtx44_TransformVec3(&self->position, m, v);
-        self->rotation.y = Angle_Wrap(sub->u18.f + (DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m)));
+        self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + sub->phase);
     }
 }

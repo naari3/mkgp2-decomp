@@ -26,7 +26,6 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/pmf.h"
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 
@@ -43,9 +42,9 @@
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-#include "game/car.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
+#include "game/SafeDelete.h"
 
 /* Whether (x, z) is inside the rectangle { minX, minZ, maxX, maxZ }. */
 static bool InRect(float x, float z, const float *r) {
@@ -245,22 +244,10 @@ clDNBress::clDNBress(HSD_JObj *) {
 
 clDNBress::~clDNBress() {
     SoundMgr_Stop(SE_DINO_BREATH);
-    if (anim) {
-        delete anim;
-        anim = 0;
-    }
-    if (model) {
-        delete model;
-        model = 0;
-    }
-    if (unusedModel14) {
-        delete unusedModel14;
-        unusedModel14 = 0;
-    }
-    if (fx) {
-        delete fx;
-        fx = 0;
-    }
+    SAFE_DELETE(anim);
+    SAFE_DELETE(model);
+    SAFE_DELETE(unusedModel14);
+    SAFE_DELETE(fx);
     DebugPrintf(" DeleteMapEffect : clDNBress\n");
 }
 

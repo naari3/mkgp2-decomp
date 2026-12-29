@@ -1,16 +1,9 @@
 /* clEnemyThink: the controller of one computer kart (0x801E5A84..0x801E8CB8).
  *
- * One TU (GC/2.6, -inline deferred, -sym on). It used to be 37 units cut out of it
- * function by function. The compiler now emits the class's vtable (with the
- * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
- * overriders appended to the primary table, which clEnemyThink::Update calls
- * through), the RTTI records and class names, and the weak std::auto_ptr<T>
- * destructors after the constructor. docs/notes/rtti_classes.md,
- * "clEnemyThink".
- *
- * Most accessors are free functions with C names.
+ * GC/2.6, -inline deferred, -sym on. The class derives from clHitReaction
+ * too, hence the `this -= 12` thunks at the end of the file
+ * (docs/notes/rtti_classes.md, "clEnemyThink").
  */
-#include "game/types/size_t.h"
 #include "game/ItemTracker.h"
 #include "game/KartItem.h"
 #include "game/Terrain.h"
@@ -30,13 +23,25 @@
 
 /* ---- the object's parts -------------------------------------------------- */
 
-/* ==== declarations ==================================================== */
-
 #include "game/EnemyItemTable.h"
+#include "game/types/KartAudioChannel.h"
+#include "game/types/Matrix44.h"
+#include "game/WarpDashMgr.h"
+#include <dolphin/mtx.h>
+#include "game/types/KartVisual.h"
+#include "game/types/clShadowManager.h"
+#include "game/Profiler.h"
+#include "game/ThinkBoxCreate.h"
+#include "game/PathManager.h"
+#include "game/Debug.h"
+#include "game/clEnemyParam.h"
+#include "game/speed_curves.h"
+#include "game/clNormal3D.h"
+#include "game/kart_bounds.h"
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
-static clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
+inline clEnemyItemDegu *clEnemyThink::ItemDegu() const { return (clEnemyItemDegu *)item.get(); }
 
 /* Clears every item effect timer; effectItem becomes the given item. */
 inline void clEnemyThink::ResetEffects(int effectItem) {
@@ -53,21 +58,7 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
     this->effectItem = effectItem;
 }
 
-#include "game/types/KartAudioChannel.h"
-
-#include "game/types/Matrix44.h"
-#include "game/WarpDashMgr.h"
-#include <dolphin/mtx.h>
-#include "game/types/KartVisual.h"
-#include "game/types/clShadowManager.h"
-#include "game/Profiler.h"
-#include "game/ThinkBoxCreate.h"
-#include "game/PathManager.h"
-#include "game/Debug.h"
-#include "game/clEnemyParam.h"
-
-/* ==== definitions, last first ============================================
- * The TU is built with -inline deferred, which generates the functions in the
+/* The TU is built with -inline deferred, which generates the functions in the
  * reverse of their source order; so they are written here from the end of
  * the TU (0x801E8C7C) back to its start (0x801E5A84). */
 
@@ -156,27 +147,23 @@ void clEnemyThink::TimedUpdate() {
     Update();
 }
 
-#include "game/speed_curves.h"
-#include "game/clNormal3D.h"
-#include "game/kart_bounds.h"
-extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
-}
 
 static void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     float mtx[3][4];
     Mtx4x4_TransposeTo4x3(matrix, mtx);
     PSMTXMultVec(mtx, offset, offset);
 }
+
 /* The point (x, y, z) times the row-vector matrix, written out through a
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
 static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
     float *dst = &out.x;
-    *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
-    *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
-    *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
+    *dst++ = z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]) + mat.m[3][0];
+    *dst++ = z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]) + mat.m[3][1];
+    *dst++ = z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]) + mat.m[3][2];
 }
 
 /* A computer kart's frame: the posture and drive step set the speed range,
@@ -191,18 +178,18 @@ void clEnemyThink::Update() {
         return;
     }
     previous = position;
-    if (this->posture->IsBlocking()) {
+    if (posture->IsBlocking()) {
         run->SetAccel(0);
     } else {
         run->SetAccel(1);
     }
-    if (this->posture->IsDone()) {
+    if (posture->IsDone()) {
         run->SetBrake(0);
     } else {
         run->SetBrake(1);
     }
     DriveBehavior *drive = this->drive.get();
-    float postureScale = this->posture->GetScale();
+    float postureScale = posture->GetScale();
     float driveScale = drive->GetSpeedFactor();
     float scale = driveScale * postureScale;
     if (scale < 1.0f) {
@@ -215,7 +202,7 @@ void clEnemyThink::Update() {
     physics = run.get();
     physics->SetTurnStep(this->drive->GetTurnStep());
     unsigned char grounded = 0;
-    if (this->posture->GetState() == 0 && !this->drive->IsNoSpin()) {
+    if (posture->GetState() == 0 && !this->drive->IsNoSpin()) {
         grounded = 1;
     }
     run->SetGrounded(grounded);
@@ -235,7 +222,7 @@ void clEnemyThink::Update() {
     }
     run->UpdateSmoothing();
     physics = run.get();
-    physics->AddPush(this->posture->GetPush());
+    physics->AddPush(posture->GetPush());
     HitPostureMgr *posture = this->posture.get();
     posture->SetHold(run->IsColliding());
     this->posture->Update();
@@ -277,8 +264,7 @@ void clEnemyThink::Update() {
     driver->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
     KartVisual *visual = UpdateTerrainColors(mat);
-    const Vec *offsetData = &sKartAttachOffset;
-    offset = *offsetData;
+    offset = sKartAttachOffset;
     TransformOffset(&mat, &offset);
     visual->SetMatrixRow(offset.x, offset.y, offset.z);
     visual->SetModelMatrix(&mat.m[0][0]);
@@ -335,12 +321,12 @@ CollisionObject *clEnemyThink::GetCollidedObject() {
 unsigned char clEnemyThink::HasItemBoxHit() { return itemBoxHit; }
 
 unsigned int clEnemyThink::GetItemType() const {
-    clEnemyItemDegu *holder = ItemDegu(this);
+    clEnemyItemDegu *holder = ItemDegu();
     return holder ? (unsigned int)holder->GetItemType() : 0;
 }
 
 bool clEnemyThink::HasItem() {
-    clEnemyItemDegu *holder = ItemDegu(this);
+    clEnemyItemDegu *holder = ItemDegu();
     if (holder) {
         return holder->HasItem();
     }
@@ -449,11 +435,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     if (item <= 0 || item >= ITEM_COUNT) {
         return 0;
     }
-    float y = itemObj->velocity.y;
-    float x = itemObj->velocity.x;
-    float z = itemObj->velocity.z;
     Vec3c velocity;
-    velocity.Set(x, y, z);
+    velocity.Set(itemObj->velocity.x, itemObj->velocity.y, itemObj->velocity.z);
     Vec3c direction(velocity.x, velocity.y, velocity.z);
     float length = sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
                    (float)direction.z * (float)direction.z);
@@ -477,7 +460,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         run->SetItemBoost(1);
         return 1;
     case HITREACT_LOSE_ITEM:
-        ItemDegu(this)->Cancel();
+        ItemDegu()->Cancel();
         break;
     }
     posture->ApplyItemHit(item, itemObj);
@@ -556,7 +539,7 @@ inline void clEnemyThink::Expire(ItemEffectBus *bus, int &timer, int id) {
 
 int clEnemyThink::CancelItem() {
     int result = driver->CancelHeldItem();
-    ItemDegu(this)->Cancel();
+    ItemDegu()->Cancel();
     return result;
 }
 
@@ -566,10 +549,10 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
     }
-    if (force == 0 && ItemDegu(this)->GetItemType() != 0) {
+    if (force == 0 && ItemDegu()->GetItemType() != 0) {
         return 0;
     }
-    ItemDegu(this)->SetItem(itemId, 0);
+    ItemDegu()->SetItem(itemId, 0);
     audio->PlayVoice(CHARAVOICE_ITEM);
     if (kyuusyuuTimer > 0) {
         driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
@@ -580,9 +563,8 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     return 1;
 }
 
-/* 0x801E6594 */
 extern "C" {
-unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
+unsigned char clEnemyThink::IsItemIdle() { return ItemDegu()->IsIdle(); }
 }
 
 /* Item effect timers */
@@ -595,7 +577,7 @@ void clEnemyThink::UpdateItemEffects() {
         if (pendingTimer <= 0) {
             pendingTimer = 0;
             if (pendingItem != 0) {
-                ItemDegu(this)->SetItem(pendingItem, 1);
+                ItemDegu()->SetItem(pendingItem, 1);
             }
             pendingItem = 0;
         }
@@ -607,10 +589,10 @@ void clEnemyThink::UpdateItemEffects() {
     } else {
         bus->ClearMask(ITEMFX_UNHITTABLE);
     }
-    ItemDegu(this)->Tick();
+    ItemDegu()->Tick();
     bus = driver->itemBus;
     EnemyItemTable *catalog = EnemyItemTable::Get();
-    int effectItem = ItemDegu(this)->GetGrantedItem();
+    int effectItem = ItemDegu()->GetGrantedItem();
     if (this->effectItem != effectItem) {
         switch (EnemyItemTable::Get()->GetEffectKind(effectItem)) {
         case EFFECT_HIGH_BEAM:
@@ -763,17 +745,16 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (drive->IsItemLocked()) {
         return 0;
     }
-    int current = effectItem;
-    if (current == ITEM_BANANA_TRAIN) {
+    if (effectItem == ITEM_BANANA_TRAIN) {
         return 0;
     }
-    if (current == ITEM_UNIBO) {
+    if (effectItem == ITEM_UNIBO) {
         return 0;
     }
-    if (current == ITEM_MAGNET) {
+    if (effectItem == ITEM_MAGNET) {
         return 0;
     }
-    if (current == ITEM_PUMP) {
+    if (effectItem == ITEM_PUMP) {
         return 0;
     }
     itemBoxHit = 1;

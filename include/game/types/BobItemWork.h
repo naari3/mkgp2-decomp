@@ -21,6 +21,7 @@ struct BobItemWork {
     /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     float Bob();
+    void StepPhase();
 };
 
 #endif /* GAME_TYPES_BOBITEMWORK_H */

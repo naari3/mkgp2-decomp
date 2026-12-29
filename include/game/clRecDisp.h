@@ -1,14 +1,11 @@
 #ifndef GAME_CLRECDISP_H
 #define GAME_CLRECDISP_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 class clRecDisp;
 
+clRecDisp *clRecDisp_Create(int mode, int layer);
 extern "C" {
 
-clRecDisp *clRecDisp_Create(int mode, int layer);
 
 }
 
@@ -16,18 +13,17 @@ clRecDisp *clRecDisp_Create(int mode, int layer);
 #include "game/types/Vec2.h"
 #include "game/FlowScene.h"
 #include "game/types/DigitPosition.h"
-#include "game/types/DigitMap.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 
 extern "C++" {
 #include <list>
 }
+unsigned int RecTime_GetDigit(int pos, float time);
 extern "C" {
 extern Vec2 g_recDigitOffsets[3][10];
 extern const RecPanelPositions g_recDigitPanelPositions[2];
 /* Defined in clFloatCntScheduler.cpp, which has no header. */
-unsigned int RecTime_GetDigit(int pos, float time);
 }
 struct DigitPanel {
     /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,
@@ -62,24 +58,6 @@ struct DigitPanel {
     void BeginHide();
 };
 typedef std::auto_ptr<DigitPanel> DigitOwner;
-struct DigitHudBase {
-    virtual void Key();
-    virtual ~DigitHudBase();
-    int id;
-    DigitHudBase():id(-1) {}
-};
-struct DigitHud : DigitHudBase {
-    int layer;
-    int sprites[4];
-    int state, mode;
-    float offset,scale;
-    std::auto_ptr<clFloatCounter> slide;
-    int pad30;
-    std::list<float> list;
-    DigitOwner main, others[5];
-    DigitHud(int,int);
-    virtual void Key();
-};
 #include "game/types/clCDispInterface.h"
 class clRecDisp : public clCDispInterface {
 public:

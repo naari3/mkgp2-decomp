@@ -14,12 +14,10 @@ struct RankSlot {
     /* 0x014 */ int character;
     /* 0x018 */ unsigned char flag18;
     /* 0x019 */ unsigned char flag19;
-    /* 0x01A */ unsigned char pad_01A[0x2];
     /* 0x01C */ int icon;
     /* 0x020 */ float value20;
     /* 0x024 */ float value24;
     /* 0x028 */ unsigned char finished;     /* 1 once the kart crossed the goal (KartDriver::RecordFinishRank) */
-    /* 0x029 */ unsigned char pad_029[0x3];
 };
 
 #endif /* GAME_TYPES_RANKSLOT_H */

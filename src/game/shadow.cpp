@@ -1,4 +1,3 @@
-#include "game/shadow.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/HSD_JObj.h"
 #include "sysdolphin/baselib/debug.h"
@@ -9,45 +8,13 @@
 #include "sysdolphin/baselib/initialize.h"
 #include "game/types/ScopedTimer.h"
 #include "sysdolphin/baselib/mtx.h"
+#include "game/types/Vec3c.h"
 /* clShadow methods and constructor, 0x8003A764..0x8003AC84.
  * Deferred generation emits the definitions below in reverse source order.
  * clCallback keeps its out-of-line destructor in callback.cpp; each TU
  * emits its own RTTI record, as in the original shadow.cpp/callback.cpp.
  */
 
-struct SRSList { SRSList *next; struct HSD_JObj *data; };
-struct HSD_CObj;
-
-/* sysdolphin's shadow, as libs/melee/src/sysdolphin/baselib/shadow.h has it
- * (the game's sysdolphin/baselib/shadow.h only declares the functions).
- * intensity is the shadow's grey level; the game keeps its light in
- * user_data, here lobj. */
-struct HSD_Shadow {
-    SRSList *objects;
-    HSD_CObj *camera;          /* 0x04 */
-    struct HSD_TObj *texture;  /* 0x08 */
-    float scaleS, scaleT;      /* 0x0C */
-    float transS, transT;      /* 0x14 */
-    int active;                /* 0x1C */
-    unsigned char intensity;   /* 0x20 */
-    HSD_LObj *lobj;            /* 0x24, user_data */
-};
-
-static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
-    if (shadow == 0) {
-        __assert("shadow.h", 118, "shadow");
-    }
-    shadow->lobj = lobj;
-}
-
-static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
-    if (shadow == 0) {
-        __assert("shadow.h", 103, "shadow");
-    }
-    shadow->intensity = intensity;
-}
-
-extern "C" {
 /* sysdolphin's HSD_ViewingRect (shadow.c). */
 struct HSD_ViewingRect {
     Vec origin, up_v, right_v, eye_v, eye_vn;
@@ -55,7 +22,6 @@ struct HSD_ViewingRect {
     float top, bottom, left, right;
     int bits;
 };
-}
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
     m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {
@@ -158,10 +124,6 @@ void clShadow::Render() {
 }
 
 void clShadow::SetViewport(float x, float y, float z, float dx, float dy, float dz) {
-    interest.x = x;
-    interest.y = y;
-    interest.z = z;
-    direction.x = dx;
-    direction.y = dy;
-    direction.z = dz;
+    SetVec(&interest, x, y, z);
+    SetVec(&direction, dx, dy, dz);
 }

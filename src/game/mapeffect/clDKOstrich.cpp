@@ -11,7 +11,6 @@
  */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/clNormal3D.h"
 #include "game/types/Vec.h"
@@ -31,6 +30,7 @@
 #include "game/speed_curves.h"
 #include "game/JObjInline.h"
 #include "game/KartPosition.h"
+#include "game/Lerp.h"
 
 /* jobj.h inlines */
 
@@ -70,11 +70,10 @@ clDKOstrich::clDKOstrich() {
     model->SetAnimLoop();
     zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
     birds = new Ostrich[2];
-    const OstrichDesc *desc = sDescs;
     for (int i = 0; i < 2; ++i) {
-        birds[i].joint = model->ResolveJointByName(desc[i].joint);
-        birds[i].pos = desc[i].start;
-        birds[i].rot = desc[i].rot;
+        birds[i].joint = model->ResolveJointByName(sDescs[i].joint);
+        birds[i].pos = sDescs[i].start;
+        birds[i].rot = sDescs[i].rot;
         birds[i].state = Ostrich::STATE_WAIT;
         birds[i].unused = 0.0f;
         birds[i].frame = 0.0f;
@@ -121,9 +120,9 @@ void clDKOstrich::Update() {
             m->frame += 1.0f;
             if (m->frame > 25.0f) {
                 float t = 1.0f - LUT_CosineDeg(90.0f * ((m->frame - 25.0f) / 155.0f));
-                m->pos.x = t * (d->end.x - d->start.x) + d->start.x;
-                m->pos.y = t * (d->end.y - d->start.y) + d->start.y;
-                m->pos.z = t * (d->end.z - d->start.z) + d->start.z;
+                m->pos.x = Lerp(d->start.x, d->end.x, t);
+                m->pos.y = Lerp(d->start.y, d->end.y, t);
+                m->pos.z = Lerp(d->start.z, d->end.z, t);
             }
             if (m->frame > 180.0f) {
                 birds[i].state = Ostrich::STATE_GONE;

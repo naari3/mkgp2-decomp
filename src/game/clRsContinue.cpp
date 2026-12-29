@@ -2,7 +2,8 @@
  * battle variants. */
 #include "game/ItemDisplay.h"
 #include "game/PlayerData.h"
-#include "game/types/clRsContinue.h"
+#include "game/FlowScene.h"
+#include "game/types/clSceneInterface.h"
 #include "game/SceneRoleTransitions.h"
 #include "game/SpriteHandle.h"
 #include "game/types/FlashFx.h"
@@ -18,9 +19,51 @@
 #include "game/GameIds.h"
 #include "game/clGame.h"
 #include "game/MenuFade.h"
+struct clRsContinue : clSceneInterface {
+    /* route: the scene Start creates for it, as each Start case shows. */
+    enum Route {
+        ROUTE_NEXT_RACE = 4,     /* clCSSceneNextRaceGP / BT */
+        ROUTE_CONTINUE = 5,      /* clRsContinue00, the continue prompt */
+        ROUTE_CHANGE_SINGLE = 6, /* clCSSceneChangeSingle (battle) */
+        ROUTE_CARD = 7,          /* clRsCard */
+        ROUTE_FADE_OUT = 10      /* no scene: fade out, then done */
+    };
+    clSceneInterface *child;
+    int route;
+    std::auto_ptr<clMnTaskManager> list;
+    std::auto_ptr<clIntCounter> fader;
+    clRsContinue();
+    virtual ~clRsContinue();
+    virtual void Destroy() = 0;
+    virtual void Update();
+    virtual void Draw();
+    virtual void Start(int) = 0;
+    virtual void Finish(int) = 0;
+};
+struct clRsContinueBT : clRsContinue {
+    clRsContinueBT();
+    virtual ~clRsContinueBT();
+    virtual void Destroy();
+    virtual void Start(int);
+    virtual void Finish(int);
+};
+struct clRsContinueTA : clRsContinue {
+    clRsContinueTA();
+    virtual ~clRsContinueTA();
+    virtual void Destroy();
+    virtual void Start(int);
+    virtual void Finish(int);
+};
+struct clRsContinueGP : clRsContinue {
+    clRsContinueGP();
+    virtual ~clRsContinueGP();
+    virtual void Destroy();
+    virtual void Start(int);
+    virtual void Finish(int);
+};
+clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 extern "C" {
 struct clSceneInterface;
-clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 }
 /* Starts on the continue route, fading in from black when the backdrop is
  * not up, and saves the card. */
@@ -31,12 +74,13 @@ inline clRsContinue::clRsContinue()
     PreloadResource(RES_SEL_CARD_MARIO);
     PreloadResource(RES_SEL3_GLOW);
     /* the `== 1` on the comparison is in the code (a cror and a test) */
-    if ((0.0f == g_flashFx->alpha) == 1) {
+    if ((g_flashFx->alpha == 0.0f) == 1) {
         fader->Set(255, 0, 15);
     }
     card_force_backup_now();
     CardSession_PrintResults();
 }
+
 inline clRsContinueBT::clRsContinueBT() {
     if (g_continueAfterGpClear) {
         route = ROUTE_NEXT_RACE;
@@ -45,11 +89,13 @@ inline clRsContinueBT::clRsContinueBT() {
     }
     Start(route);
 }
+
 inline clRsContinueTA::clRsContinueTA() {
     fader->Set(255, 0, 15);
     route = ROUTE_CONTINUE;
     Start(route);
 }
+
 inline clRsContinueGP::clRsContinueGP() {
     g_playerData.RefreshAllCupsComplete();
     if (g_continueAfterGpClear && g_continueChosen) {
@@ -77,7 +123,7 @@ void clRsContinue::Update() {
     if (!child) {
         if (route == ROUTE_FADE_OUT) {
             g_flashFx->FadeOut();
-            if (0.0f == g_flashFx->alpha && fader->Value() == 255) {
+            if (g_flashFx->alpha == 0.0f && fader->Value() == 255) {
                 list->Kill(0);
                 done = 1;
             }
@@ -107,7 +153,7 @@ void clRsContinue::Draw() {
 
 clRsContinueGP::~clRsContinueGP() {}
 
-extern "C" clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP; }
+clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP; }
 
 void clRsContinueGP::Destroy() { delete this; }
 
@@ -146,13 +192,11 @@ void clRsContinueGP::Finish(int route) {
             if (g_continueChosen) {
                 fader->Set(0, 255, 15);
                 this->route = ROUTE_FADE_OUT;
+            } else if (CardRwAvailable_Get() && !CardRwOff_Get()) {
+                this->route = ROUTE_CARD;
             } else {
-                if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-                    this->route = ROUTE_CARD;
-                } else {
-                    fader->Set(0, 255, 15);
-                    this->route = ROUTE_FADE_OUT;
-                }
+                fader->Set(0, 255, 15);
+                this->route = ROUTE_FADE_OUT;
             }
             break;
         case ROUTE_CARD:
@@ -169,7 +213,7 @@ void clRsContinueGP::Finish(int route) {
 
 clRsContinueTA::~clRsContinueTA() {}
 
-extern "C" clSceneInterface *clRsContinueTA_Create() { return new clRsContinueTA; }
+clSceneInterface *clRsContinueTA_Create() { return new clRsContinueTA; }
 
 void clRsContinueTA::Destroy() { delete this; }
 
@@ -223,7 +267,7 @@ void clRsContinueTA::Finish(int route) {
 
 clRsContinueBT::~clRsContinueBT() {}
 
-extern "C" clSceneInterface *clRsContinueBT_Create() { return new clRsContinueBT; }
+clSceneInterface *clRsContinueBT_Create() { return new clRsContinueBT; }
 
 void clRsContinueBT::Destroy() { delete this; }
 
@@ -274,13 +318,11 @@ void clRsContinueBT::Finish(int route) {
                 } else {
                     this->route = ROUTE_CHANGE_SINGLE;
                 }
+            } else if (CardRwAvailable_Get() && !CardRwOff_Get()) {
+                this->route = ROUTE_CARD;
             } else {
-                if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-                    this->route = ROUTE_CARD;
-                } else {
-                    fader->Set(0, 255, 15);
-                    this->route = ROUTE_FADE_OUT;
-                }
+                fader->Set(0, 255, 15);
+                this->route = ROUTE_FADE_OUT;
             }
             break;
         case ROUTE_CHANGE_SINGLE:

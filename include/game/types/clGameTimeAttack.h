@@ -4,7 +4,7 @@
 #include "game/types/clGameWorld.h"
 
 struct LakituStart; struct JyugemuFlag; struct JyugemuReverseFlag;
-struct FinalLapBanner; struct CourseEnvironment; struct clCamera;
+struct FinalLapBanner; struct clMap; struct clCamera;
 struct clShadow; struct HudManager; struct ItemShowcase;
 
 /* The time-attack race (src/game/clGameTimeAttack.cpp). */
@@ -13,7 +13,7 @@ struct clGameTimeAttack : clGameWorld {
     JyugemuFlag *jyugemuFlag;      /* 0x08 */
     JyugemuReverseFlag *jyugemuReverse; /* 0x0C */
     FinalLapBanner *lapBanner;     /* 0x10 */
-    CourseEnvironment *environment;   /* 0x14 */
+    clMap *environment;   /* 0x14 */
     void *unused18;     /* 0x18: never read or written */
     clCamera *scene;                /* 0x1C */
     void *unused20[2];  /* 0x20: never read or written */

@@ -6,8 +6,8 @@ usage: cmp.py file.c [--cc GC/1.2.5n] [--preset runtime|dolphin|hsd|base] [-v] [
 import os, re, struct, subprocess, sys, argparse
 from elftools.elf.elffile import ELFFile
 
-ROOT = os.environ.get("MKROOT", "/home/claude/mkgp2-decomp")
-OUT = os.environ.get("CMPOUT", "/home/claude/work/out")
+ROOT = os.environ.get("MKROOT", os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+OUT = os.environ.get("CMPOUT", os.path.join(ROOT, "build", "cmp"))
 os.makedirs(OUT, exist_ok=True)
 
 BASE = ['-nodefaults', '-proc', 'gekko', '-align', 'powerpc', '-enum', 'int', '-fp', 'hardware',
@@ -134,7 +134,7 @@ def main():
 
 
 def disasm_bytes(b, addr):
-    p = "/tmp/claude-0/_d.bin"
+    p = os.path.join(OUT, "_d.bin")
     open(p, "wb").write(b)
     r = subprocess.run([f"{ROOT}/build/binutils/powerpc-eabi-objdump", "-D", "-b", "binary", "-m", "powerpc:common",
                         "-EB", f"--adjust-vma={addr:#x}", p], capture_output=True, text=True).stdout

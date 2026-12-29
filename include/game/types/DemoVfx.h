@@ -10,7 +10,6 @@ struct clNormal3D;
  * its per-frame step) that sways it and pulses its alpha. */
 struct ScreenParticle {
     unsigned char active;
-    char pad01[0x3];
     float u;
     float v;
     float depth;

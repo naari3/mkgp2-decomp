@@ -44,11 +44,9 @@ clCoinDisp::clCoinDisp(int layer_)
             a.resId = RES_CP_COIN_PANEL;
             sprites[4] = a.CreateHandle(layer);
         }
-        {
-            ResCtrl b;
-            b.resId = RES_CP_COIN_PANEL_END;
-            sprites[5] = b.CreateHandle(layer);
-        }
+        ResCtrl b;
+        b.resId = RES_CP_COIN_PANEL_END;
+        sprites[5] = b.CreateHandle(layer);
     } else {
         sprites[4] = 0;
         sprites[5] = 0;
@@ -80,9 +78,9 @@ clCoinDisp::~clCoinDisp() {
     }
 }
 
-extern "C" clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(layer); }
+clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(layer); }
 
-extern "C" void clCoinDisp_Load(void) {
+void clCoinDisp_Load(void) {
     PreloadResource(RES_CP_COIN_ICON);
     PreloadResource(RES_CP_COINS);
     PreloadResource(RES_CP_COIN_PANEL);
@@ -114,13 +112,10 @@ void clCoinDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            zoom->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, zoom);
         break;
     case STATE_POP:
-        if (zoom->Done() && 1.0f == zoom->Value()) {
+        if (zoom->Done() && zoom->Value() == 1.0f) {
             state = STATE_SHOWN;
         }
         break;
@@ -163,8 +158,7 @@ void clCoinDisp::Update() {
     }
     Tachometer_SetSlideX(off);
     Tachometer_SetScale(zoom->Value());
-    zoom->Step();
-    ScaleCounter_ContinuePop(zoom);
+    ScaleCounter_StepPop(zoom);
 }
 
 void clCoinDisp::Draw() {}

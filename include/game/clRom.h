@@ -21,17 +21,14 @@ struct clRom {
     void TakeArchiveData();
 };
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+struct clRom *FileLoader_Open(const char *name);
+void SetResourceLoadingFlag(unsigned char flag);
+void *DVDFile_LoadSync(const char *path);
+int Collision_RegisterSpecialFaces();
+int clRom_PurgeAll();
 extern "C" {
 
 struct clRom;
-void *DVDFile_LoadSync(const char *path);
-struct clRom *FileLoader_Open(const char *name);
-void SetResourceLoadingFlag(unsigned char flag);
-int clRom_PurgeAll();
-int Collision_RegisterSpecialFaces();
 unsigned int clRom_GetPeakCount();
 
 }

@@ -3,9 +3,9 @@
 
 /* One card error screen entry of the card setup scene: the error code and the
  * text texture (g_printErrorCaptions). */
-typedef struct PrintErrorCaption {
+struct PrintErrorCaption {
     int code;
     int texture;
-} PrintErrorCaption;
+};
 
 #endif /* GAME_TYPES_PRINTERRORCAPTION_H */

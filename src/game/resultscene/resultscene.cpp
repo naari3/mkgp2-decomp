@@ -6,6 +6,7 @@
  * are generated behind clCSSceneEnding::Update, which names them, and sit
  * in their headers' .text behind this file's; the static initializer follows
  * them. */
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/SoundIds.h"
@@ -18,6 +19,8 @@
 #include "game/clGame.h"
 #include "game/clsound/ClSound.h"
 #include <vector>
+#include "dolphin/gx/GXManage.h"
+#include "game/types/clCSSceneEnding.h"
 
 extern "C" {
 extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
@@ -28,6 +31,7 @@ extern const float kStaffRollColors[3][4] = {
     {1.0f, 0.5f, 0.0f, 1.0f},
     {1.0f, 1.0f, 1.0f, 1.0f},
 };
+
 /* The staff roll. Each line keeps its strlen, measured when the game starts
  * (the static initialiser at the end of the file). */
 #define STAFF(text, y, color, big) { text, strlen(text), y, -1, color, big }
@@ -134,9 +138,12 @@ ResultMessageRecord g_resultMessageRecords[99] = {
 };
 #undef STAFF
 /* First sprite of the 13-frame ending picture set per cup half. */
-extern const short g_resultFrameAnimBase[4] = {7572, 7546, 7559, 0};
+extern const short g_resultFrameAnimBase[4] = {
+    RES_ENDING_50CC_01, RES_ENDING_100CC_01, RES_ENDING_150CC_01, 0
+};
 extern const int EndingIntroSpriteIds[6] = {
-    0x79, 0x7D, 0x77, 0x7B, 0x78, 0x7C,
+    SPR_ANI_RES_CLEAR_50CC, SPR_ANI_RES_CLEAR_SP50CC, SPR_ANI_RES_CLEAR_100CC,
+    SPR_ANI_RES_CLEAR_SP100CC, SPR_ANI_RES_CLEAR_150CC, SPR_ANI_RES_CLEAR_SP150CC,
 };
 }
 
@@ -157,8 +164,7 @@ void clMessageTask::Draw() {
 
 inline void clMessageTask::SetAlpha(float t) {
     sprite->alpha = t;
-    unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-    message.SetColor(c);
+    message.SetColor(0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
 }
 
 /* The ending message: fades in over 30 frames, holds up to 600 frames or
@@ -170,8 +176,7 @@ void clMessageTask::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     switch (phase) {
     case MESSAGE_FADE_IN: {
-        float t = (float)timer / 30.0f;
-        SetAlpha(t);
+        SetAlpha((float)timer / 30.0f);
         if (timer >= 30) {
             timer = 0;
             phase++;
@@ -185,8 +190,7 @@ void clMessageTask::Update() {
         }
         break;
     case MESSAGE_FADE_OUT: {
-        float t = 1.0f - (float)timer / 30.0f;
-        SetAlpha(t);
+        SetAlpha(1.0f - (float)timer / 30.0f);
         if (timer >= 30) {
             timer = 0;
             done = 1;
@@ -201,9 +205,9 @@ void clMessageTask::Update() {
 
 clMessageTask::~clMessageTask() {
     if (idx % 2 == 0) {
-        ClSound_Stop(SE_RESULT_MESSAGE_1);
+        clSound::stop(SE_RESULT_MESSAGE_1);
     } else {
-        ClSound_Stop(SE_RESULT_MESSAGE_2);
+        clSound::stop(SE_RESULT_MESSAGE_2);
     }
 }
 
@@ -323,14 +327,13 @@ void clStaffrollTask::Draw() {
     }
 }
 
-extern "C" {
 /* Throws a shooting star every 60..159 frames until stopped; each falls
  * with gravity, leaving a sparkle every fourth frame, until it is below
  * the screen. */
 void ResultFlakes::Update() {
     if (!stopped) {
         if (++timer >= interval) {
-            ResultFlakes_Spawn(this);
+            Spawn();
             timer = 0;
             interval = rand() % 100 + 60;
         }
@@ -404,7 +407,6 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
         }
     }
 }
-}
 
 /* The staff roll: the slides change every 211 (192 on the second half)
  * frames after 150, the karts drive in at 60 and 2575, the stars stop at
@@ -427,33 +429,31 @@ void clStaffrollTask::Update() {
         }
         Fade_Update(slides);
     }
-    if (60.0f == timer) {
+    if (timer == 60.0f) {
         karts->on = 1;
     }
-    if (2575.0f == timer) {
+    if (timer == 2575.0f) {
         karts->on2 = 1;
     }
     KartSet_Update(karts);
-    if (2842.0f == timer) {
+    if (timer == 2842.0f) {
         flakes->stopped = 1;
     }
     flakes->Update();
-    {
-        float base = 1.2785f * (timer - 20.0f) + -332.0f;
-        for (int i = 0;; i++) {
-            const char *text = g_resultMessageRecords[i].text;
-            float y;
-            if (!text) {
-                break;
-            }
-            y = g_resultMessageRecords[i].y - base;
-            if (y > -32.0f && y < 332.0f) {
-                float x = g_resultMessageRecords[i].big == 1 ? 280.0f : 312.0f;
-                EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
-            }
+    float base = 1.2785f * (timer - 20.0f) + -332.0f;
+    for (int i = 0;; i++) {
+        const char *text = g_resultMessageRecords[i].text;
+        float y;
+        if (!text) {
+            break;
+        }
+        y = g_resultMessageRecords[i].y - base;
+        if (y > -32.0f && y < 332.0f) {
+            float x = g_resultMessageRecords[i].big == 1 ? 280.0f : 312.0f;
+            EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
         }
     }
-    if (3042.2917f == timer) {
+    if (timer == 3042.2917f) {
         backdrop.SetColor(-0x100);
     }
     if (timer > 3042.2917f) {
@@ -474,8 +474,8 @@ void clStaffrollTask::Update() {
     if ((GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM) ||
          GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL)) &&
         fade < 0.0f) {
-        if (clStream_IsPlaying(BGM_SYS_END)) {
-            clStream_fade(BGM_SYS_END, 1);
+        if (clSound::isStreamPlaying(BGM_SYS_END)) {
+            clSound::fadeStream(BGM_SYS_END, 1);
         }
         fade = 0.0f;
     }
@@ -506,10 +506,8 @@ clStaffrollTask::~clStaffrollTask() {
     SpriteHandle_ResetAll();
 }
 
-extern "C" {
 clSceneInterface *clCSSceneEnding_Create(int cup) {
     return new clCSSceneEnding(cup);
-}
 }
 
 void clCSSceneEnding::Destroy() {
@@ -520,7 +518,7 @@ clCSSceneEnding::~clCSSceneEnding() {
     if (task) {
         delete task;
     }
-    clStream_StopIfPlaying(BGM_SYS_END);
+    clSound::stopStreamIfPlaying(BGM_SYS_END);
 }
 
 clStaffrollTask::clStaffrollTask(int cup) {
@@ -563,17 +561,16 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(RES_ED_COPYRIGHT_E);
     }
     PreloadResource(RES_NAMCO_LOGO);
-    ClSound_PlayBgm(BGM_SYS_END);
+    clSound::playBgm(BGM_SYS_END);
 }
 
 extern "C" {
 unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
-#include "dolphin/gx/GXManage.h"
 }
 /* The ending message over its plate animation: the URA cups opening on even
  * endings, the 4000-coin hint on odd ones, each with its sound. */
 inline clMessageTask::clMessageTask(int i) :
-    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
+    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(SPR_ANI_SGPLATE_EF_ADD, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
     message.Show(320.0f, 240.0f);
     if (idx % 2 == 0) {
         message.resId = RES_ENDING_URA_CUP;
@@ -584,6 +581,7 @@ inline clMessageTask::clMessageTask(int i) :
     }
     message.SetColor(0xffffff00);
 }
+
 /* The accolade for ending i: the fanfare, confetti, the player's
  * character on the podium and ending i's intro animation, starting black. */
 inline clAccoladeTask::clAccoladeTask(int i) {
@@ -603,6 +601,7 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     fade.FillScreen();
     fade.SetColor(0xff);
 }
+
 /* Run the tasks of the ending one after another (see types/clCSSceneEnding.h). */
 void clCSSceneEnding::Update() {
     if (done) {
@@ -645,20 +644,17 @@ void clCSSceneEnding::Update() {
                 break;
             }
         }
+    } else if (task->IsFinished()) {
+        GXDrawDone();
+        delete task;
+        task = 0;
+        ++state;
     } else {
-        if (task->IsFinished()) {
-            GXDrawDone();
-            delete task;
-            task = 0;
-            ++state;
-        } else {
-            task->Update();
-        }
+        task->Update();
     }
 }
 
 /* 0x8015BED4..0x8015BF18: draw the running task of the ending. */
-#include "game/types/clCSSceneEnding.h"
 
 void clCSSceneEnding::Draw() {
     if (!done && task) {

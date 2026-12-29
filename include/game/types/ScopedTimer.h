@@ -6,8 +6,8 @@
 
 /* Profiles the enclosing block: adds the elapsed time in seconds to
  * profiler slot `slot` (a MetricId) when it goes out of scope. */
-extern "C" {
 void Profiler_RecordFrame(int slot, float value);
+extern "C" {
 }
 
 class ScopedTimer {

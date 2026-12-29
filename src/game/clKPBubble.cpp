@@ -7,7 +7,6 @@
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
 #include "game/clNormal3D.h"
@@ -56,7 +55,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     for (HSD_DObj *d = nodes; d; d = d->next) {
         HSD_DObjSetFlags(d, DOBJ_HIDDEN);
     }
-    for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) {
+    for (HSD_JObj *j = root == 0 ? 0 : root->child; j; j = j->next) {
         ++count;
     }
     if (count == 0) {
@@ -68,7 +67,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
         return;
     }
     int i = 0;
-    j = (root == 0 ? 0 : root->child);
+    j = root == 0 ? 0 : root->child;
     for (; j; j = j->next, ++i) {
         if (i > count) {
             break;
@@ -140,7 +139,7 @@ void clKPBubble::Update() {
                 it->t = 0.0f;
             }
         } else {
-            if (0.0f == it->t && splash) {
+            if (it->t == 0.0f && splash) {
                 splash->Spawn(it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
             }
             if (it->t >= 1.0f) {
@@ -168,21 +167,13 @@ void clKPBubble::Update() {
                 Float_StepDown(&it->drops[i].scale, 0.1f, 0.0f);
             } else if (it->delay == 0 && spawned < 1 && it->cooldown == 0) {
                 it->drops[i].scale = 0.5f * g_randTable48[it->randIdx] + 1.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 it->drops[i].pos.x = 20.0f * g_randTable48[it->randIdx] + it->pos.x - 10.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 it->drops[i].pos.y = 20.0f * g_randTable48[it->randIdx] + it->pos.y - 10.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 it->drops[i].pos.z = 20.0f * g_randTable48[it->randIdx] + it->pos.z - 10.0f;
-                if (++it->randIdx >= 48) {
-                    it->randIdx = 0;
-                }
+                StepRand48(it->randIdx);
                 spawned++;
                 it->cooldown = 3;
             }

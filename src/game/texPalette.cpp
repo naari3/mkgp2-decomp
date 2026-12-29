@@ -6,25 +6,21 @@
  */
 #include "game/types/le.h"
 #include "dolphin/dvd.h"
-#include "game/types/TEXHeader.h"
-#include "game/types/CLUTHeader.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/types/TEXPalette.h"
+#include "game/texPalette.h"
 #include "game/extlib.h"
 #include "game/OSAlloc_Game.h"
 #include "game/types/str_fns.h"
 #include "game/Debug.h"
-#include "game/texPalette.h"
 
 #include "game/texconfig.h"
 #include "game/DVDLoad.h"
+#include "dolphin/os/OSCache.h"
+#include <dolphin/gx/GXTexture.h>
+void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen); /* no header declares it */
 extern "C" {
 unsigned int g_texPaletteTotalLoadedSize;
 /* 1: palette files are compressed */
 
-void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen); /* no header declares it */
-#include "dolphin/os/OSCache.h"
-#include <dolphin/gx/GXTexture.h>
 
 }
 
@@ -81,8 +77,7 @@ void TEXLoadPalette(TEXPalette **pal, const char *path)
         OSFreeToHeap(__OSCurrHeap, header);
         return;
     }
-    unsigned int x = *header;
-    int size = LE32(x); /* uncompressed size, little-endian in the file */
+    int size = LE32(*header); /* uncompressed size, little-endian in the file */
     OSFreeToHeap(__OSCurrHeap, header);
     if (size <= 0) {
         DVDClose(&file);

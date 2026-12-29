@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_ZPROBE_H
 #define GAME_TYPES_ZPROBE_H
 
-#include "game/types/operator_new.h"
 
 /* A screen point whose depth is read back every frame (zprobe/ZProbe.cpp).
  * Each probe links itself into g_zProbeList when it is built and unlinks
@@ -11,7 +10,7 @@
 
 #include <dolphin/types.h>
 
-typedef struct ZProbe {
+struct ZProbe {
     unsigned char active;
     unsigned short x;
     unsigned short y;
@@ -19,11 +18,11 @@ typedef struct ZProbe {
     struct ZProbe *next;
     ZProbe();
     ~ZProbe();
-} ZProbe;
+};
 
+void ZProbe_SampleAll(void);
 extern "C" {
 extern ZProbe *g_zProbeList;
-void ZProbe_SampleAll(void);
 }
 
 #endif /* GAME_TYPES_ZPROBE_H */

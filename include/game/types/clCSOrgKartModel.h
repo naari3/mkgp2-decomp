@@ -6,9 +6,6 @@
  * model on the 2D screens (character select, coin mileage items, result
  * screens). Code in game/clCSOrgKartModel.cpp; the setters are the
  * ObjGroup_* and clCSOrgKartModel::SetViewOffset functions there.
- *
- * CLCSORGKARTMODEL_IMPL: the inline DrawPony, for the unit that sees the
- * complete clNormal3D and HSD_JObj.
  */
 #include "game/types/clCSModelInterface.h"
 
@@ -23,8 +20,13 @@ struct clCSOrgKartModel : clCSModelInterface {
     clNormal3D *anims[4];
     clNormal3D *pony;
     HSD_JObj *ponyJoint;
-    HSD_JObj *tireJoints[4];
-    HSD_JObj *handJoints[3];
+    HSD_JObj *tireJointFL;  /* cart_tireset_fl_joint .. _rr_joint */
+    HSD_JObj *tireJointFR;
+    HSD_JObj *tireJointRL;
+    HSD_JObj *tireJointRR;
+    HSD_JObj *handGooJoint; /* chara_*_hand_goo_joint: the fist */
+    HSD_JObj *handPaJoint;  /* chara_*_hand_pa_joint: the open hand, hidden */
+    HSD_JObj *handFinJoint; /* chara_*_hand_fin_joint, hidden */
     int character;
     int animSel;
     float animTime;
@@ -38,19 +40,7 @@ struct clCSOrgKartModel : clCSModelInterface {
     void HideTire(const char *joint);
     virtual void Draw();
     void Update();
-#ifdef CLCSORGKARTMODEL_IMPL
-    void DrawPony() {
-        if (pony != 0) {
-            HSD_JObj *j = ponyJoint;
-            if (j != 0) {
-                HSD_JObjSetupMatrix(j);
-                pony->SetAnimBinding(j->mtx);
-                pony->DriveAnimMatrix();
-                pony->RenderJObjTree(7);
-            }
-        }
-    }
-#endif
+    void DrawPony();
     void SetViewOffset(float x, float y);
 
     void SetPos(float x, float y, float z);

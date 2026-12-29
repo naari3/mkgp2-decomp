@@ -7,6 +7,16 @@
  * object's faces in world space.
  */
 
+void JObjTranslateDObjs(struct HSD_JObj *jobj, float x, float y);
+void JObjTree_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
+void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
+void JObjTree_SetMObjBufferPreset(struct HSD_JObj *jobj, int mode);
+void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
+void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
+void MObj_SetAdjustColorAlpha(struct HSD_MObj *mobj, unsigned char alpha);
+void JObj_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
+int MObjDefaultClass_Override(void);
+void MObjDefaultClass_Restore(void);
 extern "C" {
 
 struct HSD_JObj;
@@ -31,20 +41,10 @@ void Curve_SinArcPoint(const struct Vec *start, const struct Vec *peak, const st
 void Curve_QuadBezier(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *out, float t);
 
 /* JObj trees. */
-void JObjTranslateDObjs(struct HSD_JObj *jobj, float x, float y);
-void JObjTree_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
-void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
 void JObjTree_SetMObjBuffers(struct HSD_JObj *jobj, void *src);
 /* a buffer setting for JObjTree_SetMObjBuffers (miyazakishare.cpp's data) */
 extern unsigned char g_mobjBufferMode1[];
-void JObjTree_SetMObjBufferPreset(struct HSD_JObj *jobj, int mode);
-void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
 /* Sets render-mode flags on a material (miyazakishare.cpp). */
-void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
-void MObj_SetAdjustColorAlpha(struct HSD_MObj *mobj, unsigned char alpha);
-void JObj_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
-int MObjDefaultClass_Override(void);
-void MObjDefaultClass_Restore(void);
 
 /* Bounds. JObjTree_GetBounds grows min / max (the caller zeroes them) by the
  * vertices of every visible joint of the tree, in world space; 0 without a
@@ -93,13 +93,21 @@ void DebugDraw_Line(struct Vec *p0, struct Vec *p1, unsigned char r, unsigned ch
 void DebugDraw_Point(struct Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
-}
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-extern "C" {
 extern float g_randTable48[];
 extern float g_randTable64[64];
+}
+
+/* To the next place in one of the two tables, back to the start at the end. */
+inline void StepRand64(int &index) {
+    if (++index >= 64) {
+        index = 0;
+    }
+}
+
+inline void StepRand48(int &index) {
+    if (++index >= 48) {
+        index = 0;
+    }
 }
 
 /* The next value (0 to 1) of one of the two tables of random numbers;
@@ -110,6 +118,7 @@ inline float NextRand64(int &index) {
     }
     return g_randTable64[index++];
 }
+
 inline float NextRand48(int &index) {
     if (index >= 48) {
         index = 0;

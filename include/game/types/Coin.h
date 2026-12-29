@@ -7,10 +7,10 @@
 
 /* A course coin (g_coinRows): CoinSystem_UpdateAll runs its state
  * machine, CoinSystem_RemoveCoins takes coins back from a kart. */
-typedef struct CoinSpark {
+struct CoinSpark {
     float life;  /* 0x0: frames since spawn, < 0 = idle */
     Vec offset;  /* 0x4: from the coin's current position */
-} CoinSpark;
+};
 
 /* Coin::state, the step CoinSystem_UpdateAll runs. 8..10 have code there
  * (8/9 behave as 5/6, 10 homes with a shorter lead and catch radius) but
@@ -31,7 +31,7 @@ enum CoinState {
 
 enum { COIN_SPARKS = 5 };
 
-typedef struct Coin {
+struct Coin {
     int mode;              /* 0x00: enum CoinKind (CoinSystem.h) */
     Vec pos;               /* 0x04 */
     KartDriver *owner;       /* 0x10 */
@@ -43,13 +43,12 @@ typedef struct Coin {
     float spin;            /* 0x30 */
     float scale;           /* 0x34 */
     unsigned char visible; /* 0x38: set while the coin is drawn */
-    unsigned char pad39[3];
     float mtx[3][4];       /* 0x3C: draw matrix */
     int unused6C;           /* 0x6C: cleared by CoinSystem_Init, not read */
     CoinSpark sparks[COIN_SPARKS]; /* 0x70 */
     void WrapSpin();
     void StartHoming();
     void StartCollect();
-} Coin;
+};
 
 #endif /* GAME_TYPES_COIN_H */

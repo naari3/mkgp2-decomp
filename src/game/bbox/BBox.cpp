@@ -8,6 +8,8 @@
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
+#include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 extern "C" {
 /* The eight corner directions of a box (.data). */
@@ -34,13 +36,12 @@ inline int BBox::FindOctant(Vec *pos, float radius) {
     hy = 0.25f * (max.y - min.y);
     hz = 0.25f * (max.z - min.z);
     for (cursor = 0; cursor < 8; cursor++) {
-        int oct = cursor;
-        cx = hx * g_bboxOctantDirs[oct].x + center.x;
-        float cy = hy * g_bboxOctantDirs[oct].y + center.y;
-        float cz = hz * g_bboxOctantDirs[oct].z + center.z;
+        cx = hx * g_bboxOctantDirs[cursor].x + center.x;
+        float cy = hy * g_bboxOctantDirs[cursor].y + center.y;
+        float cz = hz * g_bboxOctantDirs[cursor].z + center.z;
         if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz &&
             pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) {
-            return oct;
+            return cursor;
         }
     }
     return -1;
@@ -48,12 +49,8 @@ inline int BBox::FindOctant(Vec *pos, float radius) {
 
 BBox::BBox() {
     g_bboxNodeCount++;
-    min.x = 0.0f;
-    min.y = 0.0f;
-    min.z = 0.0f;
-    max.x = 0.0f;
-    max.y = 0.0f;
-    max.z = 0.0f;
+    SetVec(&min, 0.0f, 0.0f, 0.0f);
+    SetVec(&max, 0.0f, 0.0f, 0.0f);
     oct = 0;
     parent = 0;
     next = 0;
@@ -63,12 +60,8 @@ BBox::BBox() {
 
 BBox::BBox(Vec *min_, Vec *max_, BBox *parent_, int oct_) {
     g_bboxNodeCount++;
-    min.x = 0.0f;
-    min.y = 0.0f;
-    min.z = 0.0f;
-    max.x = 0.0f;
-    max.y = 0.0f;
-    max.z = 0.0f;
+    SetVec(&min, 0.0f, 0.0f, 0.0f);
+    SetVec(&max, 0.0f, 0.0f, 0.0f);
     oct = oct_;
     parent = parent_;
     next = 0;
@@ -101,14 +94,8 @@ void BBox::SetBounds(Vec *min, Vec *max) {
 /* Deletes the box's children and the boxes after it, frees its shadow entries
  * and zeroes its bounds. */
 void BBox::Clear() {
-    if (next) {
-        delete next;
-        next = 0;
-    }
-    if (child) {
-        delete child;
-        child = 0;
-    }
+    SAFE_DELETE(next);
+    SAFE_DELETE(child);
     FreeEntries();
     min.x = 0.0f;
     min.y = 0.0f;
@@ -179,25 +166,19 @@ void BBox::EnsureChild(int oct) {
     BBox *c;
     Vec lo;
     Vec hi;
-    float hx, hy;
     for (c = child; c != 0; c = c->next) {
-        int o = c->oct & 0xf;
-        if (o == oct) {
+        if ((c->oct & 0xf) == oct) {
             return;
         }
     }
-    hx = 0.25f * (max.x - min.x);
-    hy = 0.25f * (max.y - min.y);
+    float hx = 0.25f * (max.x - min.x);
+    float hy = 0.25f * (max.y - min.y);
     float hz = 0.25f * (max.z - min.z);
     float cx = hx * g_bboxOctantDirs[oct].x + center.x;
     float cy = hy * g_bboxOctantDirs[oct].y + center.y;
     float cz = hz * g_bboxOctantDirs[oct].z + center.z;
-    lo.x = cx - hx;
-    lo.y = cy - hy;
-    lo.z = cz - hz;
-    hi.x = cx + hx;
-    hi.y = cy + hy;
-    hi.z = cz + hz;
+    SetVec(&lo, cx - hx, cy - hy, cz - hz);
+    SetVec(&hi, cx + hx, cy + hy, cz + hz);
     BBox *nb = new BBox(&lo, &hi, this, oct);
     if (child == 0) {
         child = nb;
@@ -212,13 +193,9 @@ void BBox::EnsureChild(int oct) {
  * recurses into the children; a box outside the frustum is hidden whole
  * with Hide, which sets the hidden bit on every shadow of the box and its
  * children (HideList).
- *
- * ASSUMED: HideList and Hide carry one compiled-out assertion each. Nothing
- * of an assertion is left in a release build, but the inliner counts the
- * empty statement, and that weight gives the expansion depth of both
- * recursive functions (docs/thread_tips.md, "Draw utility TU, solved"). */
-
-#define BBOX_ASSERT(cond) ((void)0)
+ * The draw object is a local in HideList: the inliner counts that statement,
+ * and it gives the expansion depth of both recursive functions
+ * (docs/thread_tips.md, "Draw utility TU, solved"). */
 
 /* With the box in the view frustum, shows or hides each shadow object by
  * its own sphere (skipping hidden joints) and checks the child boxes;
@@ -226,7 +203,7 @@ void BBox::EnsureChild(int oct) {
 void BBox::Visible() {
     if (Cull_SphereInFrustum(&center, radius)) {
         for (ShadowEntry *l = head; l; l = l->next) {
-            if (!(l->jobj->flags & 0x10)) { /* JOBJ_HIDDEN */
+            if (!(l->jobj->flags & JOBJ_HIDDEN)) {
                 if (Cull_SphereVisible(&l->pos, l->radius)) {
                     l->dobj->flags &= ~1; /* DOBJ_HIDDEN */
                 } else {
@@ -243,14 +220,13 @@ void BBox::Visible() {
 }
 
 void BBox::HideList() {
-    BBOX_ASSERT(this);
     for (ShadowEntry *l = head; l; l = l->next) {
-        l->dobj->flags |= 1;
+        FlagObject *dobj = l->dobj;
+        dobj->flags |= 1; /* DOBJ_HIDDEN */
     }
 }
 
 void BBox::Hide() {
-    BBOX_ASSERT(this);
     HideList();
     for (BBox *c = child; c; c = c->next) {
         c->Hide();

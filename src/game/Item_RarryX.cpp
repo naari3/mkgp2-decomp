@@ -19,7 +19,6 @@
 
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
-#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 #include "game/ItemObjectManager.h"
@@ -31,19 +30,18 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
 
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart
  * (ITEM_RARRY_X_HIT, Item_Tick_RarryXSmoke), and the item goes. */
-static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { DEG_TO_RAD(15.0f), DEG_TO_RAD(145.0f), 0.0f };
 
 /* Defined below. */
 void Item_Tick_RarryXSmoke(ItemObject *self);
 
 /* The Rally-X car's tick: held, then on use it lays three smoke screens
  * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's joints 10
- * and 11, and ends. u00.directHit counts the smoke screens here. */
+ * and 11, and ends. screens counts the smoke screens here. */
 void Item_Tick_RarryX(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec j10;
@@ -56,22 +54,24 @@ void Item_Tick_RarryX(ItemObject *self) {
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_GROW, 0.8f);
+            Vec offset = { 0.0f, 1.0f, 0.0f };
+            Vec rotation = { DEG_TO_RAD(15.0f), DEG_TO_RAD(145.0f), 0.0f };
+            self->HoldInHand(offset, rotation, ITEMHOLD_GROW, 0.8f);
         }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 self->sprite.animated = 0;
-                Item_SetStep(self, ITEM_STEP_RUN);
+                self->SetStep(ITEM_STEP_RUN);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             }
             break;
@@ -79,23 +79,23 @@ void Item_Tick_RarryX(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 w->timers[0] = 30;
-                w->u00.directHit = 0;
+                w->screens = 0;
                 self->subStep++;
             case ITEM_STEP_RUN:
                 if (w->timers[0] == 0) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
                         o->common.SetAliasFrom(*w);
-                        Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_L));
-                        Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_R));
+                        KartDriver_GetJointPosition(&j10, w->driver, KARTJOINT_MUFFLER_L);
+                        KartDriver_GetJointPosition(&j11, w->driver, KARTJOINT_MUFFLER_R);
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
                         o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
                         o->common.SetUserFrom(*w);
                     }
-                    w->u00.directHit++;
-                    if (w->u00.directHit >= 3) {
-                        Item_SetState(self, ITEM_STATE_DONE);
+                    w->screens++;
+                    if (w->screens >= 3) {
+                        self->SetState(ITEM_STATE_DONE);
                     } else {
                         w->timers[0] = 30;
                     }
@@ -108,7 +108,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     ItemObject_TickTimers(w->timers);
@@ -133,7 +133,7 @@ static void Item_RarryX_Smoke(ItemObject *self) {
     case ITEM_STEP_RUN:
         self->scale -= 0.4f;
         if (self->scale < 0.0f) {
-            Item_Finish(self);
+            self->Finish();
         }
         break;
     }
@@ -152,12 +152,12 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         self->kind = ITEM_RARRY_X_HIT;
         self->sprite.InitBillboard(ITEMMODEL_SMOKE_POLY);
         w->active = 1;
-        Item_StartActiveWithPriority(self, 1);
+        self->StartActiveWithPriority(1);
         self->AddHitEntry();
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
+            self->HitOn();
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
@@ -179,22 +179,22 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             if (hit == ITEMCOLL_DEFLECTED) {
                 Item_SayDeflected(self, w->driver);
             }
-            Item_StrikeAndEnd(self, hit, &w->target);
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->StrikeAndEnd(hit, &w->target);
+            self->React(ITEM_REACT_HIT_KART);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHit(self);
+            self->HitOff();
+            self->ReactToHit();
         } else if (self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
+            self->HitOff();
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
             self->FreeToPool();
         }
@@ -205,13 +205,13 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_TETHER:
-            Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, 0.0f, 0.0f);
+            self->ReturnToOwner(&w->tether, &w->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_ITEM_HIT:
             Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_PUSHED:
-            Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, 0.0f, 0.0f);
+            self->OrbitHitter(&w->anchor, &w->timers[0], 2.0f, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_RarryX_Smoke(self);
@@ -222,7 +222,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

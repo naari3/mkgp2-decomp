@@ -19,7 +19,6 @@
 
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/types/DebrisResponder.h"
 
 #include "game/DrawEffectAccess.h"
@@ -31,7 +30,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/types/TwinYaws.h"
 #include "game/PlayerData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/Vec2.h"
@@ -62,6 +60,7 @@
 #include "game/types/operator_new.h"
 #include "game/FloatStep.h"
 #include "game/SpriteShowInline.h"
+#include "game/AngleTurnInline.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -83,6 +82,7 @@ Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 1.7f, -1.0f }
 };
+
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimA_track0[5] = {
     0, 2, 150, 210, -1
@@ -97,12 +97,13 @@ float g_twinOverlayAnimA_track11[4] = {
     1.0f, 1.0f, 1.0f, 0.0f
 };
 AnimEntry g_twinOverlayAnimA[5] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_twinOverlayAnimA_track0 },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_twinOverlayAnimA_track8 },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_twinOverlayAnimA_track9 },
-    { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimA_track11 },
-    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, &g_twinOverlayAnimA_track0 },
+    { ANIMTRACK_SCALE_X, &g_twinOverlayAnimA_track8 },
+    { ANIMTRACK_SCALE_Y, &g_twinOverlayAnimA_track9 },
+    { ANIMTRACK_VALUE, &g_twinOverlayAnimA_track11 },
+    { ANIMTRACK_END, 0 }
 };
+
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0[4] = {
     0, 7, 210, -1
@@ -113,6 +114,7 @@ float g_twinOverlayAnimB_track8[3] = {
 float g_twinOverlayAnimB_track9[3] = {
     0.1f, 1.0f, 2.0f
 };
+
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0b[4] = {
     0, 150, 210, -1
@@ -121,12 +123,12 @@ float g_twinOverlayAnimB_track11[3] = {
     1.0f, 1.0f, 0.0f
 };
 AnimEntry g_twinOverlayAnimB[6] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_twinOverlayAnimB_track0 },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_twinOverlayAnimB_track8 },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_twinOverlayAnimB_track9 },
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_twinOverlayAnimB_track0b },
-    { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimB_track11 },
-    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, &g_twinOverlayAnimB_track0 },
+    { ANIMTRACK_SCALE_X, &g_twinOverlayAnimB_track8 },
+    { ANIMTRACK_SCALE_Y, &g_twinOverlayAnimB_track9 },
+    { ANIMTRACK_KEYS, &g_twinOverlayAnimB_track0b },
+    { ANIMTRACK_VALUE, &g_twinOverlayAnimB_track11 },
+    { ANIMTRACK_END, 0 }
 };
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
@@ -142,9 +144,6 @@ void Item_CharaPop_Part_Update(ItemObject *self);
  * queues Render in the sorted draw list; Render draws the child sprite
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
-struct TwinOffsets {
-    Vec v[3];
-};
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
 extern "C" void HSD_StateSetCullMode(GXCullMode mode);
@@ -178,6 +177,7 @@ static unsigned char SpriteFx_SetupGX() {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     return 1;
 }
+
 /* A 640x480 screen position to the point in front of the course camera. */
 static void ScreenToWorld(Vec *out, Vec screen) {
     Vec v;
@@ -187,6 +187,7 @@ static void ScreenToWorld(Vec *out, Vec screen) {
     PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &v, &v);
     Vec3_Copy(out, &v);
 }
+
 /* A carrot's matrix: scaled down and turned to face the camera. */
 static void Carrot_Billboard(float m[4][4]) {
     Vec eye, at;
@@ -213,11 +214,8 @@ struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 };
-struct RibbonPts { Vec p[8]; };
-struct RibbonSigns { int s[8][2]; };
-struct RibbonF4 { float v[4]; };
-struct RibbonUvIdx { int i[4][2]; };
-extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
+/* What a ribbon's front sprite shows. */
+enum { RIBBON_FACE = 0, RIBBON_CAP = 1, RIBBON_OTHER = 2 };
 static int Ribbon_GetKind(int id) {
     switch (id) {
     case RES_CP_FACE_MARIO:
@@ -235,7 +233,7 @@ static int Ribbon_GetKind(int id) {
     case RES_CP_FACE_MAMETCH:
     case RES_CP_FACE_ROBO_BLACK:
     case RES_CP_FACE_ROBO_WHITE:
-        return 0;
+        return RIBBON_FACE;
     case RES_CP_MARIO_CAP:
     case RES_CP_CAP_LUIGI:
     case RES_CP_CAP_PACMAN:
@@ -249,12 +247,12 @@ static int Ribbon_GetKind(int id) {
     case RES_CP_CAP_WARIO:
     case RES_CP_CAP_DK:
     case RES_CP_CAP_BOWSER:
-        return 1;
+        return RIBBON_CAP;
     default:
-        return 2;
+        return RIBBON_OTHER;
     }
 }
-struct RibbonTexIds { int id[4]; };
+
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
  *
@@ -275,6 +273,7 @@ struct BurstParticle {
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
 };
+
 /* Defined below. */
 void Effect_ParticleBurst_Draw(DrawEffect *self);
 /* The first half of the particles is drawn in front, the second behind. */
@@ -306,7 +305,7 @@ void Effect_DebrisArray_DrawCb(DrawEffect *self);
  * spawns it where the box breaks, at its position and velocity. A
  * DebrisResponder owns and moves the pieces; the effect is freed when they
  * are done. */
-extern "C" void Effect_DebrisArray_Update(DrawEffect *self)
+void Effect_DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -387,12 +386,10 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
         break;
     }
 
-    {
-        Vec pos;
-        ScreenToWorld(&pos, self->position);
-        float sc = 0.02f * self->scale;
-        self->sprite.SetTransform(pos, self->rotation, sc);
-    }
+    Vec pos;
+    ScreenToWorld(&pos, self->position);
+    float sc = 0.02f * self->scale;
+    self->sprite.SetTransform(pos, self->rotation, sc);
     DrawEffect_TickTimers(w->timers);
 }
 
@@ -402,10 +399,9 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
 void Effect_ParticleBurst_Update(DrawEffect *self) {
     float edge;
     int i;
-    int allDead;
     float speed;
 
-    allDead = 1;
+    int allDead = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;
@@ -567,11 +563,8 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
 /* Called by the magnet item each frame: copies the item's matrix, takes
  * the item's alpha for the pieces, puts the ring at the item and advances
  * the master phase, the sin phase and the three staggered arm phases.
- *
- * The master phase is advanced with `++`: written `+= 1.0f` the 1.0 and
- * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
- * be worked around with `#pragma opt_common_subs off`.
- */
+ * The master phase is advanced with `++`: `+= 1.0f` swaps the registers of
+ * the 1.0 and the wrap test's 90.0. */
 void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     if (this != 0) {
         Mtx_TransposeToMtx44((float(*)[4])ring.mtx, itemMtx);
@@ -590,17 +583,15 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
         ring.phaseSin /= 30.0f;
         ring.phaseSin = sinf(DEG_TO_RAD(360.0f) * ring.phaseSin);
 
-        {
-            float stag[3] = { 0.0f, 15.0f, 30.0f };
+        float stag[3] = { 0.0f, 15.0f, 30.0f };
 
-            for (int i = 0; i < 3; ++i) {
-                ring.phases[i] = ring.masterPhase + stag[i];
-                while (45.0f < ring.phases[i]) {
-                    ring.phases[i] -= 45.0f;
-                }
-                ring.phases[i] /= 45.0f;
-                ring.phases[i] = 1.5f * (1.0f - ring.phases[i]);
+        for (int i = 0; i < 3; ++i) {
+            ring.phases[i] = ring.masterPhase + stag[i];
+            while (45.0f < ring.phases[i]) {
+                ring.phases[i] -= 45.0f;
             }
+            ring.phases[i] /= 45.0f;
+            ring.phases[i] = 1.5f * (1.0f - ring.phases[i]);
         }
     }
 }
@@ -665,30 +656,30 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
 static void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
-    {
-        int lines[4] = { 0x2B00, 0x2B01, 0x2B02, 0x2B03 };
-        int slot = driver->slot;
-        if (g_gameMode == GAMEMODE_GP) {
-            if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
-                slot != RACESLOT_CPU_KART) {
-                ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
-                ids[1] = lines[slot];
-            }
-        } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
-                   PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
-            ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
+    int lines[4] = {
+        RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
+    };
+    int slot = driver->slot;
+    if (g_gameMode == GAMEMODE_GP) {
+        if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
+            slot != RACESLOT_CPU_KART) {
+            ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
             ids[1] = lines[slot];
         }
-        if (ids[0] == -1 && ids[1] == -1) {
-            ids[0] = FaceEffect_GetNameRes(6, driver->chara, 0);
-            ids[1] = -1;
-        }
-        if (ids[0] != -1) {
-            PreloadResource(ids[0]);
-        }
-        if (ids[1] != -1) {
-            PreloadResource(ids[1]);
-        }
+    } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
+               PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
+        ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
+        ids[1] = lines[slot];
+    }
+    if (ids[0] == -1 && ids[1] == -1) {
+        ids[0] = FaceEffect_GetNameRes(6, driver->chara, 0);
+        ids[1] = -1;
+    }
+    if (ids[0] != -1) {
+        PreloadResource(ids[0]);
+    }
+    if (ids[1] != -1) {
+        PreloadResource(ids[1]);
     }
 }
 
@@ -726,66 +717,44 @@ void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners
- * (back then front), the corner signs, two zeroed scratch rows and the uv
- * corners. */
-static const RibbonPts sRibbonPts = {{
-    {-1.61452f, 1.54501f, 0.28736f},
-    {1.58029f, 1.54501f, 0.28736f},
-    {1.58029f, 5.03625f, 0.28736f},
-    {-1.61452f, 5.03625f, 0.28736f},
-    {-1.61452f, 1.54501f, 0.087359995f},
-    {1.58029f, 1.54501f, 0.087359995f},
-    {1.58029f, 5.03625f, 0.087359995f},
-    {-1.61452f, 5.03625f, 0.087359995f}
-}};
-static const RibbonSigns sRibbonSigns = {{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {1, 1}, {-1, 1}}};
-static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
-static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
-static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
-
 /* Draws the ojama frame's board. It sets up a one-texture, vertex-colour GX
  * pass, then draws the back panel (work.handle[1], the line sprite) and the
  * front picture (work.handle[0], the name sprite) as quads through the
  * effect's transposed world matrix. Front sprites outside Ribbon_GetKind's
- * kind 0 are rebuilt from the texture's own size, centred on the panel. Its
- * tables are file statics, which the compiler reads from the first static
- * object of .rodata (the speed table) plus an offset.
+ * kind 0 are rebuilt from the texture's own size, centred on the panel.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
 void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
-        Vec pts[8];
         float m[4][4];
-        int signs[8][2];
-        Vec out[4];
-        int uvIdx[4][2];
-        float dims[4];
-        float ctr[4];
-        float uv0[2][2];
-        Vec v;
-        Vec p;
-        float uv1[2][2];
-
-        /* A 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or)
-         * instead of oris/ori. */
-        int color = (int)(__cvt_fp2unsigned(255.0f * self->slot.alpha) | 0xFFFFFFFFFFFFFF00LL);
+        unsigned int color = 0xFFFFFF00 | (unsigned int)(255.0f * self->slot.alpha);
         Mtx_TransposeToMtx44(m, self->slot.mtx);
-        *(RibbonPts *)pts = sRibbonPts;
-        *(RibbonSigns *)signs = sRibbonSigns;
-        *(RibbonF4 *)dims = sRibbonDims;
-        dims[0] = Math_FAbs(pts[0].x - pts[1].x);
-        dims[1] = Math_FAbs(pts[1].y - pts[2].y);
-        dims[2] = Math_FAbs(pts[4].x - pts[5].x);
-        dims[3] = Math_FAbs(pts[5].y - pts[6].y);
-        *(RibbonF4 *)ctr = sRibbonCtr;
-        ctr[0] = (pts[0].x + pts[1].x) / 2.0f;
-        ctr[1] = (pts[1].y + pts[2].y) / 2.0f;
-        ctr[2] = (pts[4].x + pts[5].x) / 2.0f;
-        ctr[3] = (pts[5].y + pts[6].y) / 2.0f;
-        *(RibbonUvIdx *)uvIdx = sRibbonUvIdx;
-
+        Vec pts[8] = {
+            {-1.61452f, 1.54501f, 0.28736f},
+            {1.58029f, 1.54501f, 0.28736f},
+            {1.58029f, 5.03625f, 0.28736f},
+            {-1.61452f, 5.03625f, 0.28736f},
+            {-1.61452f, 1.54501f, 0.087359995f},
+            {1.58029f, 1.54501f, 0.087359995f},
+            {1.58029f, 5.03625f, 0.087359995f},
+            {-1.61452f, 5.03625f, 0.087359995f}
+        };
+        int signs[8][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
+        Vec2 dims[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+        dims[0].x = Math_FAbs(pts[0].x - pts[1].x);
+        dims[0].y = Math_FAbs(pts[1].y - pts[2].y);
+        dims[1].x = Math_FAbs(pts[4].x - pts[5].x);
+        dims[1].y = Math_FAbs(pts[5].y - pts[6].y);
+        Vec2 ctr[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+        ctr[0].x = (pts[0].x + pts[1].x) / 2.0f;
+        ctr[0].y = (pts[1].y + pts[2].y) / 2.0f;
+        ctr[1].x = (pts[4].x + pts[5].x) / 2.0f;
+        ctr[1].y = (pts[5].y + pts[6].y) / 2.0f;
+        float uv0[2][2];
+        Vec out[4];
+        int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
+        Vec v;
         if (self->work.handle[1] != -1) {
             if (!Resource_LoadTexUV(self->work.handle[1], uv0[0])) {
                 return;
@@ -803,11 +772,12 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
             int id = self->work.handle[0];
             int kind = Ribbon_GetKind(id);
 
-            if (kind == 0) {
+            if (kind == RIBBON_FACE) {
                 for (int i = 0; i < 4; i++) {
                     Mtx44_TransformVec3(&out[i], m, pts[i]);
                 }
             } else {
+                Vec p;
                 float sx;
                 float sy;
                 float h;
@@ -815,19 +785,19 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 float scale = 1.0f / (1.4f * g_faceIconScaleX);
                 float off = 0.0f;
 
-                if (kind == 1) {
+                if (kind == RIBBON_CAP) {
                     off = 10.0f;
                 }
                 ResourceTable_GetSizeXY(id, &sx, &sy);
-                h = dims[1];
-                cy = ctr[1];
+                h = dims[0].y;
+                cy = ctr[0].y;
                 for (int i = 0; i < 4; i++) {
                     p = pts[i];
-                    p.x = scale * (dims[0] / 2.0f / 64.0f * (sx / 2.0f));
+                    p.x = scale * (dims[0].x / 2.0f / 64.0f * (sx / 2.0f));
                     if (signs[i][0] == 1) {
-                        p.x = ctr[0] + p.x;
+                        p.x = ctr[0].x + p.x;
                     } else {
-                        p.x = ctr[0] - p.x;
+                        p.x = ctr[0].x - p.x;
                     }
                     if (signs[i][1] == 1) {
                         p.y = scale * (h / 2.0f / 64.0f * (sy / 2.0f + off));
@@ -843,6 +813,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 }
             }
 
+            float uv1[2][2];
             if (!Resource_LoadTexUV(self->work.handle[0], uv1[0])) {
                 return;
             }
@@ -883,10 +854,10 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         c->skipDelay = 3;
         c->holdDelay = 3;
         for (int i = 0; i < 3; i++) {
-            Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
+            float yaw[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
             c->pos[i].x = 320.0f;
             c->pos[i].y = 240.0f;
-            c->yaw[i] = (&yaw.x)[i];
+            c->yaw[i] = yaw[i];
             c->gone[i] = 0;
         }
         c->se = -1;
@@ -902,7 +873,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
             SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
+        SoundMgr_SetPos_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
     }
 
     for (int i = 0; i < 3; i++) {
@@ -930,9 +901,9 @@ void Item_OjamaScreen_Update(ItemObject *self) {
                 } else {
                     c->pos[i].y = 520.0f;
                 }
-                c->yaw[i] = Angle_Wrap(DEG_TO_RAD(90.0f) + c->yaw[i]);
+                Angle_TurnBy(c->yaw[i], 90.0f);
                 c->yaw[i] *= -1.0f;
-                c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(90.0f));
+                Angle_TurnBackBy(c->yaw[i], 90.0f);
                 hit = 1;
             }
             if (hit) {
@@ -1054,10 +1025,10 @@ void Item_OjamaScreen_Render(ItemObject *self) {
     }
 
     if (SpriteFx_SetupGX()) {
-        Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f },  { 1.58029f, 1.54501f, 0.18735999f },
+        Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f }, { 1.58029f, 1.54501f, 0.18735999f },
                        { 1.58029f, 5.03625f, 0.18735999f },   { -1.61452f, 5.03625f, 0.18735999f },
                        { -1.61452f, 1.54501f, 0.087359995f }, { 1.58029f, 1.54501f, 0.087359995f },
-                       { 1.58029f, 5.03625f, 0.087359995f },  { -1.61452f, 5.03625f, 0.087359995f } };
+                       { 1.58029f, 5.03625f, 0.087359995f }, { -1.61452f, 5.03625f, 0.087359995f } };
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         float uv[2][2];
         if (carrots->names[1] != -1) {
@@ -1134,7 +1105,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         self->common.timers[0] = 0;
     }
 
-    Item_HideInFirstPerson(self, self->common.target);
+    self->HideInFirstPerson(self->common.target);
 
     if (self->common.timers[0] == 0) {
         self->FreeToPool();
@@ -1142,7 +1113,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     }
 
     if (self->sprite.animated) {
-        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, KARTJOINT_HEAD));
+        Mtx_TransposeToMtx44(joint, self->common.target->GetJointByIdx(KARTJOINT_HEAD));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
         Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
@@ -1171,17 +1142,15 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
     Vec3_Copy(&child->pos, &pos);
     child->work.driver = self->work.driver;
 
-    float *angle = angles;
     for (int i = 0; i < 6; i++) {
         child = DrawEffect_SpawnDirect(Effect_InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, DEG_TO_RAD(45.0f));
-        Vec2_RotateZ(&child->vel, &child->vel, DEG_TO_RAD(*angle + Rand_RangeFloat(-18.0f, 18.0f)));
+        Vec2_RotateZ(&child->vel, &child->vel, DEG_TO_RAD(angles[i] + Rand_RangeFloat(-18.0f, 18.0f)));
         Vec2_RotateY(&child->vel, &child->vel, DEG_TO_RAD(-90.0f));
         Mtx44_TransformVec3(&child->vel, m, child->vel);
         child->work.driver = self->work.driver;
-        angle++;
     }
     self->Free();
 }
@@ -1196,8 +1165,8 @@ void Effect_InkTip_Update(DrawEffect *self) {
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
         self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
-        self->work.timers[0] = 0x14;
-        self->work.timers[1] = Rand_RangeInt(5, 0xF);
+        self->work.timers[0] = 20;
+        self->work.timers[1] = Rand_RangeInt(5, 15);
         if (self->work.driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }
@@ -1211,17 +1180,16 @@ void Effect_InkTip_Update(DrawEffect *self) {
         return;
     }
     if (self->work.timers[1] == 0) {
-        self->vel.y += (-0.1f);
+        self->vel.y += -0.1f;
     }
     self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver != 0) {
         Vec now;
         Vec delta;
-        DrawEffect_MoveWithKart(self, now, delta);
+        self->MoveWithKart(now, delta);
     }
-    { self->slot.SetPositionFromVec(self->pos); }
-    DrawEffect_UpdateSlotRotScale(self);
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -1248,8 +1216,8 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     }
     self->scale = 3.0f * self->work.ramp.t;
     self->slot.alpha = 1.0f - self->work.ramp.t;
-    DrawEffect_StandByKart(self, root);
-    DrawEffect_PlaceSlotUnturned(self);
+    self->StandByKart(root);
+    self->PlaceSlotUnturned();
 }
 
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
@@ -1268,7 +1236,7 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
         self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
         self->slot.draw = PompInkDrip_AddDraw;
         self->slot.drawArg = self;
-        self->work.flags[0] = 0;
+        self->work.inkDrip.ending = 0;
         self->work.fade.level = 1.0f;
         self->work.timers[0] = 3;
         self->work.timers[1] = 60;
@@ -1278,12 +1246,12 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
     }
 
     if (self->work.timers[0] == 0 && self->work.driver->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-        self->work.flags[0] = 1;
+        self->work.inkDrip.ending = 1;
     }
     if (self->work.timers[1] == 0 && !self->work.driver->itemBus->HasFlag(ITEMFX_PUMP_HIT)) {
-        self->work.flags[0] = 1;
+        self->work.inkDrip.ending = 1;
     }
-    if (self->work.flags[0]) {
+    if (self->work.inkDrip.ending) {
         self->work.fade.level -= 0.1f;
     }
 
@@ -1320,18 +1288,6 @@ void PompInkDrip_AddDraw(VfxSlot *self) {
                                                                      p.z, 0.0f);
 }
 
-/* Screen offsets of the twin overlay sprites; Render copies the first three. */
-const Vec g_twinSpriteOffsets[7] = {
-    {300.0f, -40.0f, 0.0f},
-    {340.0f, -100.0f, 0.0f},
-    {0.0f, 0.0f, 0.0f},
-    {90.0f, -22.0f, 0.0f},
-    {300.0f, -80.0f, 0.0f},
-    {642.0f, -40.0f, 0.0f},
-    {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)},
-};
-
-static const TwinYaws twinYaws = {{0.0f, DEG_TO_RAD(180.0f)}};
 static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     Vec eye, at;
     g_courseScene3D->GetEyePosition(&eye);
@@ -1339,38 +1295,39 @@ static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     *pitch = Vec3_PitchTo(&at, &eye);
     *yaw = Vec3_HorizontalYawTo(&at, &eye);
 }
-/* Draws the drip model twice, at the first two g_twinSpriteOffsets screen
+
+/* Draws the drip model twice, at two screen
  * points (the second turned round), facing the camera, sized and faded by
  * the overlay animation and the effect's level. */
 void PompInkDrip_Render(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    TwinOffsets offsets;
-    float m[4][4];
-    float m34[3][4];
-    Vec pos;
     float sy;
-    float pitch;
-    float yaw;
 
     if (self->work.children[1] != 0 && self->work.animations[1] != 0) {
-        offsets = (*(TwinOffsets *)g_twinSpriteOffsets);
-        TwinYaws yaws = twinYaws;
+        Vec offsets[3] = {{300.0f, -40.0f, 0.0f}, {340.0f, -100.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
+        /* Never read: another set of the two sprites' offsets and angles. */
+        Vec oldOffsets[3] = {{90.0f, -22.0f, 0.0f}, {300.0f, -80.0f, 0.0f}, {642.0f, -40.0f, 0.0f}};
+        float oldYaws[3] = {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)};
+        float yaws[2] = {0.0f, DEG_TO_RAD(180.0f)};
+        float m[4][4];
+        float m34[3][4];
         cLNormal3DWrap_Slot *wrap = self->work.children[1]->slot.slot;
         float sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
         float w = self->work.animations[1]->GetTotalValue();
         sx *= 0.04f;
         sy *= 0.04f;
-        float scaleX = sx;
-        float scaleY = sy;
         w *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, w);
         for (int i = 0; i < 2; i++) {
-            ScreenToWorld(&pos, offsets.v[i]);
+            Vec pos;
+            float pitch;
+            float yaw;
+            ScreenToWorld(&pos, offsets[i]);
             Camera_GetBillboardAngles(&pitch, &yaw);
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotY(yaws.y[i], m, m);
-            Mtx44_Scale_PerAxis(m, m, scaleX, scaleY, 1.0f);
+            Matrix4_PreMultiplyRotY(yaws[i], m, m);
+            Mtx44_Scale_PerAxis(m, m, sx, sy, 1.0f);
             Matrix4_PreMultiplyRotX(pitch, m, m);
             Matrix4_PreMultiplyRotY(yaw, m, m);
             Mtx44_Translate(m, m, pos);
@@ -1403,13 +1360,13 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     }
 
     if ((w->timers[0]) == 0) {
-        if (Item_FadeStep(self, 0.1f)) {
+        if (self->FadeStep(0.1f)) {
             self->FreeToPool();
             return;
         }
     }
     self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
-    self->velocity.y += (-0.1f);
+    self->velocity.y += -0.1f;
     if (w->target != 0) {
         Vec kartPos;
         Vec delta;
@@ -1418,7 +1375,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
         Vec3_Copy((&w->anchor), &kartPos);
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     DrawEffect_TickTimers(w->timers);
 }
@@ -1442,7 +1399,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
@@ -1505,20 +1462,18 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    self->velocity.y += (-0.1f);
-    Item_Move(self);
+    self->velocity.y += -0.1f;
+    self->Move();
     self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
     self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));
     self->rotation.z = Angle_Wrap(self->rotation.z + (w->vel.z));
-    {
-        float m[4][4];
-        Matrix4_Identity(m);
-        Mtx44_Translate(m, m, *(&w->anchor));
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-        Mtx44_Translate(m, m, self->position);
-        self->sprite.SetMatrix(m);
-    }
+    float m[4][4];
+    Matrix4_Identity(m);
+    Mtx44_Translate(m, m, *(&w->anchor));
+    Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+    Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+    Mtx44_Translate(m, m, self->position);
+    self->sprite.SetMatrix(m);
     DrawEffect_TickTimers(w->timers);
 }
 
@@ -1586,7 +1541,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
             Float_StepUp(&self->scale, 0.2f, 1.0f);
         } else {
             self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
-            if (DrawEffect_FadeStep(self, 1.0f / (float)(celebDuration[self->variant] - 5))) {
+            if (self->FadeStep(1.0f / (float)(celebDuration[self->variant] - 5))) {
                 self->slot.alpha = 0.0f;
             }
         }
@@ -1632,7 +1587,7 @@ const int g_fireMovieFrames[68] = {
  * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
  * frames ahead and releasing the previous one, then fades in a full-screen
  * overlay after frame 110 and tears both sprites down after frame 190. */
-extern "C" void Effect_FireMovie_Update(DrawEffect *self)
+void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1643,22 +1598,20 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             movie.resId = g_fireMovieFrames[0];
             movie.Show(320.0f, 240.0f);
             movie.SetScale(2.0f);
-            movie.blendMode = 1;
-            movie.blendSrc = 4;
-            movie.blendDst = 1;
+            movie.blendMode = GX_BM_BLEND;
+            movie.blendSrc = GX_BL_SRCALPHA;
+            movie.blendDst = GX_BL_ONE;
             self->work.handle[0] = movie.CreateHandle(6);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
-        {
-            ResCtrl overlay;
-            overlay.Clear();
-            overlay.mode = RESCTRL_TEV_COLOR;
-            overlay.Show(320.0f, 240.0f);
-            overlay.SetSize(640.0f, 480.0f);
-            overlay.SetColor(0);
-            self->work.handle[1] = overlay.CreateHandle(0);
-            SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
-        }
+        ResCtrl overlay;
+        overlay.Clear();
+        overlay.mode = RESCTRL_TEV_COLOR;
+        overlay.Show(320.0f, 240.0f);
+        overlay.SetSize(640.0f, 480.0f);
+        overlay.SetColor(0);
+        self->work.handle[1] = overlay.CreateHandle(0);
+        SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
 
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 0;
@@ -1728,10 +1681,10 @@ static void FadeToBlack(DrawEffect *self) {
 }
 
 /* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
-extern "C" void Effect_FadeToBlackA_Update(DrawEffect *self) {
+void Effect_FadeToBlackA_Update(DrawEffect *self) {
     FadeToBlack(self);
 }
 
-extern "C" void Effect_FadeToBlackB_Update(DrawEffect *self) {
+void Effect_FadeToBlackB_Update(DrawEffect *self) {
     FadeToBlack(self);
 }

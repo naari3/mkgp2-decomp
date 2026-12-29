@@ -5,11 +5,11 @@
 
 /* Where a placed course model stands and how it is rotated (mapobject.cpp's
  * sPlace_* tables). */
-typedef struct ModelParam {
+struct ModelParam {
     Vec pos;
     float rotX;
     float rotY;
     float rotZ;
-} ModelParam;
+};
 
 #endif /* GAME_TYPES_MODELPARAM_H */

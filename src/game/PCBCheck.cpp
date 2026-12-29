@@ -31,7 +31,6 @@
 #include "game/types/mem_fns.h"
 #include <dolphin/os/OSTime.h>
 #include "game/types/operator_new.h"
-#include "game/types/size_t.h"
 #include "game/PlayerDataCard.h"
 #include "game/Profiler.h"
 #include "game/DVDLoad.h"
@@ -43,6 +42,7 @@
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 #include "game/types/PcbSyncTable.h"
 #include "game/CardReward.h"
+#include "libc/stdlib.h"
 
 /* Message 1, what every cabinet sends about itself: the first 0x2C bytes of
  * its link slot and one input sample. */
@@ -55,20 +55,17 @@ struct PcbBroadcast {
     /* 0x4E */ unsigned char queued; /* ring entries not yet used */
     /* 0x4F */ unsigned char tail[5];
 };
+
 /* Message 5: the sync table (game/types/PcbSyncTable.h). */
 /* Message 3: one block of the display context. */
 struct PcbBlockMessage {
     int index;
     unsigned char data[0x200];
 };
-/* Message 6: a packed player card. */
-
-struct CardPointers { CardRow *row[LINK_PCBS]; };
 
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
 extern "C" {
-#include "libc/stdlib.h"
 
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */
@@ -358,9 +355,9 @@ void DebugOverlay_DumpPcbState(void)
     if (g_pcbCommEnabled == 0) {
         return;
     }
-    PcbListener *listener = g_pcbListener;
-    if (listener != 0) {
-        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId, listener->GetStateName(), listener->portCycle);
+    if (g_pcbListener != 0) {
+        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId,
+                    g_pcbListener->GetStateName(), g_pcbListener->portCycle);
     }
     for (i = 0; i < LINK_PCBS; i++) {
         r = g_pcbLinkSlots[i].readIndex;
@@ -564,9 +561,8 @@ static void ApplyRole(unsigned char role)
  * sync is ready), take the role over. 1 when taken. */
 unsigned char PCBComm_ConfirmHostLobby(void)
 {
-    int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != FLOW_ENTRY + 1) return 0;
+    if (g_currentSceneState != FLOW_ENTRY + 1) return 0;
     if (role == PCBROLE_ENTRY) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY + 1) return 0;
     ApplyRole(role);
@@ -577,9 +573,8 @@ unsigned char PCBComm_ConfirmHostLobby(void)
  * role still to be replaced is PCBROLE_ENTRY_BT. */
 unsigned char PCBComm_ConfirmHostBattle(void)
 {
-    int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (scene != FLOW_ENTRY_BT + 1) return 0;
+    if (g_currentSceneState != FLOW_ENTRY_BT + 1) return 0;
     if (role == PCBROLE_ENTRY_BT) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY_BT + 1) return 0;
     ApplyRole(role);
@@ -1021,11 +1016,10 @@ int PCBComm_UpdateSyncPhase5(void)
 /* Clears *ready when a linked PCB with this role is in another scene. */
 static void PCBComm_PeersReady(int role, unsigned char *ready)
 {
-    int i;
     if (role != PCBROLE_NONE) {
         unsigned int scene = g_currentSceneState;
         PcbLinkSlot *peer = g_pcbLinkSlots;
-        for (i = 0; i < LINK_PCBS; ++i, ++peer)
+        for (int i = 0; i < LINK_PCBS; ++i, ++peer)
             if (peer->hdr.bytes.head.role == role &&
                 PCB_HDR_SCENE(peer->hdr.word) != scene) *ready = 0;
     }
@@ -1033,44 +1027,40 @@ static void PCBComm_PeersReady(int role, unsigned char *ready)
 
 static void CountClassVotes(PcbLinkSlot *peer, int *votes, int role)
 {
-    int i;
-    for (i = 0; i < 3; ++i) votes[i] = 0;
-    for (i = 0; i < LINK_PCBS; ++i, ++peer)
+    for (int i = 0; i < 3; ++i) votes[i] = 0;
+    for (int i = 0; i < LINK_PCBS; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
             ++votes[peer->info.classes.bytes.cc];
 }
 
 static void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
 {
-    int i;
-    for (i = 0; i < 16; ++i) votes[i] = 0;
-    for (i = 0; i < LINK_PCBS; ++i, ++peer)
+    for (int i = 0; i < 16; ++i) votes[i] = 0;
+    for (int i = 0; i < LINK_PCBS; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
             ++votes[peer->info.round.round];
 }
 
 static void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
 {
-    int i;
-    for (i = 0; i < 2; ++i) votes[i] = 0;
-    for (i = 0; i < LINK_PCBS; ++i, ++peer)
+    for (int i = 0; i < 2; ++i) votes[i] = 0;
+    for (int i = 0; i < LINK_PCBS; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
             ++votes[peer->info.round.reverse];
 }
 
 static void SelectRoleCards(PcbLinkSlot *peer, CardRow *card,
-                                   CardPointers *cards, int role)
+                                   CardRow **cards, int role)
 {
     for (int i = 0; i < LINK_PCBS; ++i, ++peer, ++card) {
-        if (peer->hdr.bytes.head.role == role) cards->row[i] = card;
-        else cards->row[i] = 0;
+        if (peer->hdr.bytes.head.role == role) cards[i] = card;
+        else cards[i] = 0;
     }
 }
 
 static void MarkUsedCharacters(PcbLinkSlot *peer, unsigned char *used, int role)
 {
-    int i;
-    for (i = 0; i < LINK_PCBS; ++i, ++peer)
+    for (int i = 0; i < LINK_PCBS; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
             used[peer->info.display.character] = 1;
 }
@@ -1090,7 +1080,7 @@ int PCBComm_ComputeSyncState(void)
     unsigned char usedPositions[LINK_PCBS];
     PcbLinkSlot *firstPeer;
     PcbSyncSnapshot *out = SyncSlot_GetHostSend();
-    int i, winner;
+    int winner;
 
     if (out == 0) {
         if (g_localPcbRole != PCBROLE_NONE) return 0;
@@ -1103,7 +1093,7 @@ int PCBComm_ComputeSyncState(void)
     if ((int)out->scene == FLOW_CLASS + 1) {
         CountClassVotes(g_pcbLinkSlots, classVotes, g_localPcbRole);
         winner = 0;
-        for (i = 1; i < 3; ++i)
+        for (int i = 1; i < 3; ++i)
             if (classVotes[i] > classVotes[winner]) winner = i;
         out->choice.bytes.cc = winner;
         out->commonItem = -1;
@@ -1115,30 +1105,28 @@ int PCBComm_ComputeSyncState(void)
     if ((int)out->scene == FLOW_COURSE_BT + 1) {
         int winner = 0;
         CountTrackVotes(g_pcbLinkSlots, trackVotes, g_localPcbRole);
-        for (i = 0; i < 16; ++i)
+        for (int i = 0; i < 16; ++i)
             if (trackVotes[i] > trackVotes[winner]) winner = i;
         PCB_CHOICE_SET_TRACK(out->choice, winner);
     }
     if ((int)out->scene == FLOW_COURSE_BT + 1) {
         int winner = 0;
         CountReverseVotes(g_pcbLinkSlots, reverseVotes, g_localPcbRole);
-        for (i = 0; i < 2; ++i)
+        for (int i = 0; i < 2; ++i)
             if (reverseVotes[i] > reverseVotes[winner]) winner = i;
         out->choice.bytes.reverse = winner;
     }
     if ((int)out->scene == FLOW_COURSE_BT + 1 && out->commonItem == -1) {
-        CardPointers cards = { 0, 0, 0, 0 };
+        CardRow *cards[LINK_PCBS] = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
         firstPeer = g_pcbLinkSlots;
-        PcbLinkSlot *peer = firstPeer;
-        int role = g_localPcbRole;
-        SelectRoleCards(peer, g_pcbCardSnapshots, &cards, role);
-        out->commonItem = CardSnapshot_ResolveCommonItems(cards.row);
+        SelectRoleCards(firstPeer, g_pcbCardSnapshots, cards, g_localPcbRole);
+        out->commonItem = CardSnapshot_ResolveCommonItems(cards);
         int positionCount = 0;
-        for (i = 0; i < LINK_PCBS; ++i) usedPositions[i] = 0;
+        for (int i = 0; i < LINK_PCBS; ++i) usedPositions[i] = 0;
         for (; positionCount < LINK_PCBS - CountPeersWithRole(-1); ++positionCount)
             usedPositions[positionCount] = 1;
-        for (i = 0; i < LINK_PCBS; ++i) {
+        for (int i = 0; i < LINK_PCBS; ++i) {
             int peerRole = firstPeer[i].hdr.bytes.head.role;
             if (peerRole == g_localPcbRole) {
                 int position;
@@ -1149,7 +1137,7 @@ int PCBComm_ComputeSyncState(void)
             }
         }
         int characterCount = 0;
-        for (i = 0; i < CHARA_COUNT; ++i) usedCharacters[i] = 0;
+        for (int i = 0; i < CHARA_COUNT; ++i) usedCharacters[i] = 0;
         MarkUsedCharacters(firstPeer, usedCharacters, g_localPcbRole);
         do {
             int character = rand() % CHARA_COUNT;
@@ -1182,10 +1170,8 @@ int PCBComm_SendToAllPeers(void)
             scene != FLOW_FIGURE_BT && scene != FLOW_ENTRY_BT && scene != FLOW_ENTRY_BT + 1) {
             if (g_localPcbRole <= PCBROLE_ENTRY || peer->hdr.bytes.head.role != g_localPcbRole) {
                 if (peer->flags.byte.received == 0) continue;
-            } else {
-                if (scene < SYNC_RACE_ENTER || scene > SYNC_RACE_RUN) {
-                    if (peer->flags.byte.received == 0) continue;
-                }
+            } else if (scene < SYNC_RACE_ENTER || scene > SYNC_RACE_RUN) {
+                if (peer->flags.byte.received == 0) continue;
             }
         }
         if (peer->flags.byte.sendUp != 1) continue;
@@ -1287,11 +1273,9 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                 if (slot->secondary->PollRecvComplete() > 0) {
                     PCBCheck_HandleMessages(i);
                 }
-                {
-                    int next = (slot->readIndex + 1) % 64;
-                    if (next != slot->writeIndex) {
-                        slot->readIndex = next;
-                    }
+                int next = (slot->readIndex + 1) % 64;
+                if (next != slot->writeIndex) {
+                    slot->readIndex = next;
                 }
                 if (g_isCommHost == 1) {
                     int cursor;
@@ -1438,9 +1422,9 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->info.classes.bytes.kart = g_kartVariant;
     PCB_CLASS_SET_FRAME(slot->info.classes, g_namCamFrameChoice);
     slot->info.value = g_pcbSendInfoValue;
-    slot->info.items[0] = g_roundItemChoices[0];
-    slot->info.items[1] = g_roundItemChoices[1];
-    slot->info.items[2] = g_roundItemChoices[2];
+    for (int i = 0; i < 3; i++) {
+        slot->info.items[i] = g_roundItemChoices[i];
+    }
     slot->info.wins = g_playerData.wins;
     slot->info.losses = g_playerData.losses;
     slot->info.title[0] = g_playerData.title;

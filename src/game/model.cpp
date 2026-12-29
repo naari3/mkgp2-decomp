@@ -124,7 +124,7 @@ void MObj1_ClassInit() {
 /* Makes the model root and loads row's joint tree under it with its
  * joint, material and shape animations, its materials of the tinting class
  * above (owned by this model). */
-extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
+void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
     HSD_JObj *jobj;
     void *heap;
 
@@ -145,7 +145,7 @@ extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj *
 }
 
 /* Set an MJObj's RGBA colour from float channels (0.0 .. 1.0). */
-extern "C" void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
+void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
 {
     int ir = 0.5f * (255.0f * r);
     int ig = 0.5f * (255.0f * g);

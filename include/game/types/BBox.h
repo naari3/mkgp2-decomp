@@ -2,19 +2,19 @@
 #define GAME_TYPES_BBOX_H
 #include "game/types/Vec.h"
 
-typedef struct FlagObject { unsigned char pad[0x14]; unsigned int flags; } FlagObject;
+struct FlagObject { unsigned char pad[0x14]; unsigned int flags; };
 
 /* One shadow caster stored in an octree node. */
-typedef struct ShadowEntry {
+struct ShadowEntry {
     struct ShadowEntry *next;
     FlagObject *dobj;
     Vec pos;
     float radius;
     FlagObject *jobj;
-} ShadowEntry;
+};
 
 /* Octree node of the shadow set. */
-typedef struct BBox {
+struct BBox {
     Vec min, max, center;
     float radius;
     int oct;
@@ -34,5 +34,5 @@ typedef struct BBox {
     void Hide();
     void HideList();
     int FindOctant(Vec *pos, float radius);
-} BBox;
+};
 #endif

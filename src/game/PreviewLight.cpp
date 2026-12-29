@@ -1,8 +1,6 @@
 /* The ref-counted light set (an HSD LObj) of the kart preview
  * (0x8013C334..0x8013C4A4), made like OrthoCam's camera. */
 
-#include "game/types/size_t.h"
-
 #include "game/PreviewLight.h"
 
 #include "game/types/operator_new.h"
@@ -26,6 +24,7 @@ HSD_LightDesc g_previewLightDirDesc = {
     0, 0, 0x000D, 0, { 0xFF, 0xFF, 0xFF, 0xFF },
     &g_previewLightPosDesc, 0, &g_previewLightShininess
 };
+
 /* a light descriptor followed by one zero word */
 struct BuiltinLightDescPad {
     HSD_LightDesc desc;
@@ -42,7 +41,7 @@ inline PreviewLight::PreviewLight() {
     lobj = HSD_LObjLoadDesc(&g_previewLightAmbientDesc);
 }
 
-extern "C" int PreviewLight_Acquire() {
+int PreviewLight_Acquire() {
     if (g_previewLightRefCount == 0) {
         PreviewLight *h = new PreviewLight;
         g_previewLight = h;

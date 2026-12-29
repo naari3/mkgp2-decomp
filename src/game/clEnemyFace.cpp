@@ -135,13 +135,11 @@ void clEnemyFace::Sort() {
             }
         }
     }
-    order[0] = 0;
-    order[1] = 1;
-    order[2] = 2;
-    order[3] = 3;
+    for (int i = 0; i < 4; i++) {
+        order[i] = i;
+    }
     int t;
-    int i;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         for (int j = i + 1; j < 4; j++) {
             if (dist[i] < dist[j]) {
                 t = order[i];

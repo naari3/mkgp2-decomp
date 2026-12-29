@@ -28,10 +28,11 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 
-/* Hand offset and rotation of the held horn, and the rest scale of both
- * bells. */
-static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sHornRotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
+/* The animations of the horn's model. */
+enum KlaxonAnim {
+    KLAXONANIM_IDLE = 0,
+    KLAXONANIM_HONK = 1
+};
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * one per axis x, y, z of each bell (.data). */
@@ -70,9 +71,9 @@ void Item_Tick_Klaxon(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_05_KLAXON);
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_StartSpriteAnim(self, 0);
+        self->StartSpriteAnim(KLAXONANIM_IDLE);
         self->sprite.alpha = 0.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         break;
     }
@@ -82,20 +83,22 @@ void Item_Tick_Klaxon(ItemObject *self) {
         self->FadeIn(0.1f);
         break;
     case ITEM_LAUNCH_RELEASE:
-        if (Item_FadeStep(self, 0.02f)) {
-            Item_Dispose(self);
+        if (self->FadeStep(0.02f)) {
+            self->Dispose();
             return;
         }
         break;
     case ITEM_LAUNCH_DISCARD:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
 
-    self->HoldInHandEuler(sHornOffset, sHornRotation, ITEMHOLD_AS_IS, 1.3f);
+    Vec offset = { 0.0f, 0.0f, 0.0f };
+    Vec rotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
+    self->HoldInHandEuler(offset, rotation, ITEMHOLD_AS_IS, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
-        Item_StartSpriteAnim(self, 1);
+        self->StartSpriteAnim(KLAXONANIM_HONK);
         memset(&hit, 0, sizeof(ItemObject));
         hit.kind = ITEM_KLAXON;
         hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
@@ -112,21 +115,20 @@ void Item_Tick_Klaxon(ItemObject *self) {
         SoundMgr_PlaySE_Positional(SE_KLAXON, self->position);
         w->blast = 0;
     }
-    if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {
-        Item_StartSpriteAnim(self, 0);
+    if (self->sprite.anim == KLAXONANIM_HONK && self->sprite.state == SPRITE_ANIM_DONE) {
+        self->StartSpriteAnim(KLAXONANIM_IDLE);
     }
-    if (self->sprite.anim == 1) {
-        float scale[6] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
+    if (self->sprite.anim == KLAXONANIM_HONK) {
+        float scale[2][3] = { { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f } };
         float x = self->sprite.frame;
         for (int n = 0; n < 2; n++) {
             ScaleKey *k = g_hornScaleKeys[n];
-            float *out = &scale[n * 3];
             for (int i = 0; i < 3; i++) {
-                k[i].Eval(x, &out[i]);
+                k[i].Eval(x, &scale[n][i]);
             }
         }
-        self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0], scale[1], scale[2]);
-        self->sprite.SetJointScaleByName("horn_chn6_joint", scale[3], scale[4], scale[5]);
+        self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0][0], scale[0][1], scale[0][2]);
+        self->sprite.SetJointScaleByName("horn_chn6_joint", scale[1][0], scale[1][1], scale[1][2]);
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
 }

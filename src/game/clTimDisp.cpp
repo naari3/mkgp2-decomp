@@ -99,10 +99,8 @@ struct LastSecondsDigit {
                 fade->Set(255, 255, 1);
             }
             SpriteHandle_SetCornerAlpha(sprite, fade->Value() < 0 ? 0 : (unsigned char)fade->Value());
-            {
-                unsigned char c = 0x100 - ((fade->Value() + 0x100) >> 1);
-                SpriteHandle_SetRGB(sprite, c, c, c);
-            }
+            unsigned char c = 0x100 - ((fade->Value() + 0x100) >> 1);
+            SpriteHandle_SetRGB(sprite, c, c, c);
             int side = g_gameMode == GAMEMODE_TA ? 1 : 0;
             float px = x + sTimerDigitPos[side][6].x;
             float s = scale->Value();
@@ -122,16 +120,14 @@ clTimDisp::clTimDisp(int layer_)
     PreloadResource(RES_LAST_DIGIT_0);
     slide->Set(220.0f, 0.0f, 7);
     digitScale->Set(0.9f, 1.08f, 4);
-    iconScale->Set(1.0f, 1.2f, 4);
-    {
-        ResCtrl rc;
-        rc.resId = RES_TIME_ICON;
-        for (int i = 0; i < 4; i++) {
-            sprites[i] = rc.CreateHandle(layer);
-            SpriteHandle_Hide(sprites[i]);
-        }
-        mark = new LastSecondsDigit(layer);
+    ScaleCounter_StartPop(iconScale);
+    ResCtrl rc;
+    rc.resId = RES_TIME_ICON;
+    for (int i = 0; i < 4; i++) {
+        sprites[i] = rc.CreateHandle(layer);
+        SpriteHandle_Hide(sprites[i]);
     }
+    mark = new LastSecondsDigit(layer);
 }
 
 clTimDisp::~clTimDisp() {
@@ -141,7 +137,7 @@ clTimDisp::~clTimDisp() {
     delete mark;
 }
 
-extern "C" clTimDisp *clTimDisp_Create(int layer) { return new clTimDisp(layer); }
+clTimDisp *clTimDisp_Create(int layer) { return new clTimDisp(layer); }
 
 /* Sets the time left, clamped to 0..999 seconds. */
 void clTimDisp::SetTimeLeft(float v) {
@@ -177,7 +173,7 @@ void clTimDisp::Update() {
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
             digitScale->Set(0.9f, 1.08f, 4);
-            iconScale->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(iconScale);
         }
         break;
     case STATE_POP_GROW:
@@ -214,74 +210,70 @@ void clTimDisp::Update() {
         return;
     }
     HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, 220.0f);
-    {
-        float off, x;
-        float v = timeLeft;
-        if (v > 6.0f) {
-            lastSeconds = 0;
-            if (v >= 100.0f) {
-                showDigits = 1;
-            } else {
-                showDigits = 0;
-            }
+    float off, x;
+    float v = timeLeft;
+    if (v > 6.0f) {
+        lastSeconds = 0;
+        if (v >= 100.0f) {
+            showDigits = 1;
         } else {
             showDigits = 0;
-            lastSeconds = 1;
         }
-        side = 0;
-        if (g_gameMode == GAMEMODE_TA) {
-            side = 1;
+    } else {
+        showDigits = 0;
+        lastSeconds = 1;
+    }
+    side = 0;
+    if (g_gameMode == GAMEMODE_TA) {
+        side = 1;
+    }
+    if (side == 0) {
+        off = slide->Value();
+    } else {
+        off = -slide->Value();
+    }
+    float ds = digitScale->Value();
+    float is = iconScale->Value();
+    int res = RES_TIME_ICON;
+    if (lastSeconds) {
+        res = RES_TIME_ICON_LAST;
+    }
+    x = sTimerOrigin[side].x - off;
+    SpriteLayer_SetResource(sprites[0], res);
+    SpriteHandle_SetPos(sprites[0], x, sTimerOrigin[side].y);
+    SpriteHandle_SetScale(sprites[0], is, is);
+    SpriteHandle_SetActiveFlag(sprites[0], 1);
+    SpriteHandle_SetActiveFlag(sprites[3], 1);
+    if (showDigits) {
+        for (int i = 0; i < 3; i++) {
+            int d = Fraction_GetDigit((int)v, i);
+            x = sTimerDigitPos[side][i].x - off;
+            SpriteLayer_SetResource(sprites[3 - i], d + RES_TIME_DIGIT_0);
+            SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i].y);
+            SpriteHandle_SetScale(sprites[3 - i], ds, ds);
         }
-        if (side == 0) {
-            off = slide->Value();
-        } else {
-            off = -slide->Value();
+        SpriteHandle_SetActiveFlag(sprites[1], 1);
+        SpriteHandle_SetActiveFlag(sprites[2], 1);
+    } else if (lastSeconds) {
+        int d = Fraction_GetDigit((int)v, 0);
+        if (d != lastDigit) {
+            mark->Start(d);
         }
-        float ds = digitScale->Value();
-        float is = iconScale->Value();
-        {
-            int res = RES_TIME_ICON;
-            if (lastSeconds) {
-                res = RES_TIME_ICON_LAST;
-            }
-            x = sTimerOrigin[side].x - off;
-            SpriteLayer_SetResource(sprites[0], res);
-            SpriteHandle_SetPos(sprites[0], x, sTimerOrigin[side].y);
-            SpriteHandle_SetScale(sprites[0], is, is);
-            SpriteHandle_SetActiveFlag(sprites[0], 1);
-            SpriteHandle_SetActiveFlag(sprites[3], 1);
+        lastDigit = d;
+        mark->x = -off;
+        SpriteHandle_SetActiveFlag(sprites[3], 0);
+        SpriteHandle_SetActiveFlag(sprites[1], 0);
+        SpriteHandle_SetActiveFlag(sprites[2], 0);
+    } else {
+        for (i = 0; i < 2; i++) {
+            int d = Fraction_GetDigit((int)v, i);
+            x = sTimerDigitPos[side][i + 3].x - off;
+            SpriteLayer_SetResource(sprites[3 - i], d + RES_TIME_DIGIT_0);
+            SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i + 3].y);
+            SpriteHandle_SetScale(sprites[3 - i], ds, ds);
         }
-        if (showDigits) {
-            for (int i = 0; i < 3; i++) {
-                int d = Fraction_GetDigit((int)v, i);
-                x = sTimerDigitPos[side][i].x - off;
-                SpriteLayer_SetResource(sprites[3 - i], d + RES_TIME_DIGIT_0);
-                SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i].y);
-                SpriteHandle_SetScale(sprites[3 - i], ds, ds);
-            }
-            SpriteHandle_SetActiveFlag(sprites[1], 1);
-            SpriteHandle_SetActiveFlag(sprites[2], 1);
-        } else if (lastSeconds) {
-            int d = Fraction_GetDigit((int)v, 0);
-            if (d != lastDigit) {
-                mark->Start(d);
-            }
-            lastDigit = d;
-            mark->x = -off;
-            SpriteHandle_SetActiveFlag(sprites[3], 0);
-            SpriteHandle_SetActiveFlag(sprites[1], 0);
-            SpriteHandle_SetActiveFlag(sprites[2], 0);
-        } else {
-            for (i = 0; i < 2; i++) {
-                int d = Fraction_GetDigit((int)v, i);
-                x = sTimerDigitPos[side][i + 3].x - off;
-                SpriteLayer_SetResource(sprites[3 - i], d + RES_TIME_DIGIT_0);
-                SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i + 3].y);
-                SpriteHandle_SetScale(sprites[3 - i], ds, ds);
-            }
-            SpriteHandle_SetActiveFlag(sprites[1], 0);
-            SpriteHandle_SetActiveFlag(sprites[2], 1);
-        }
+        SpriteHandle_SetActiveFlag(sprites[1], 0);
+        SpriteHandle_SetActiveFlag(sprites[2], 1);
     }
     if (!lastSeconds) {
         mark->Hide();

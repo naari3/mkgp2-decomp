@@ -10,7 +10,7 @@ usage (repo root, after a normal build):
     SRC  src/game/Foo.c      OBJ game/Foo      FN function name (or mangled)
 Only the block of plain declarations (no initializer) right after the
 function's opening brace is permuted. Prints the best score and writes the
-best source to /tmp/claude-0/declsweep/<FN>.best.<ext>.
+best source to build/declsweep/<FN>.best.<ext>.
 """
 import argparse, os, re, random, subprocess, sys, glob, difflib, shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -46,7 +46,7 @@ ext = os.path.splitext(a.src)[1]
 srcdir = os.path.dirname(os.path.abspath(a.src))
 
 def score(text, k):
-    d = f'/tmp/claude-0/declsweep/w{k}'; os.makedirs(d, exist_ok=True)
+    d = os.path.join(ROOT, f'build/declsweep/w{k}'); os.makedirs(d, exist_ok=True)
     for f in glob.glob(d + '/*.o') + glob.glob(d + '/.*.o'): os.remove(f)
     sp = os.path.join(srcdir, f'.declsweep_w{k}{ext}')
     open(sp, 'w').write(text)
@@ -149,9 +149,9 @@ finally:
     for k in range(a.j + 1):
         p = os.path.join(srcdir, f'.declsweep_w{k}{ext}')
         if os.path.exists(p): os.remove(p)
-os.makedirs('/tmp/claude-0/declsweep', exist_ok=True)
+os.makedirs('build/declsweep', exist_ok=True)
 if best[1] is not None:
-    out = f'/tmp/claude-0/declsweep/{a.fn}.best{ext}'
+    out = f'build/declsweep/{a.fn}.best{ext}'
     open(out, 'w').write(head + '\n'.join(cands[best[1]]) + '\n' + rest)
     print(f'BEST {best[0]} (base {base}) -> {out}')
 else:

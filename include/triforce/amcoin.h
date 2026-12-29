@@ -22,6 +22,7 @@ long AmCoin_SetCreditMax(unsigned char max);
 long AmCoin_Clear(void);
 long AmCoin_Init(struct CoinConfig* cfg, struct CoinSlot* slots, struct CoinStats* stats);
 long AmCoin_ApplyConfigBytes(struct CoinConfig* dst, unsigned char* src);
+long AmCoin_SetChuteModes(unsigned long mode1, unsigned long mode2);
 
 #ifdef __cplusplus
 }

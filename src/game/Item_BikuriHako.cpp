@@ -20,7 +20,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -34,6 +33,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartPosition.h"
 
 /* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
  * held in the hand, then thrown or dropped. It hovers 8 units above the
@@ -60,24 +60,23 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         self->sprite.SetAnim(3);
         self->sprite.SetSpeed(-1.0f);
         self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
-        Item_StartActiveWithPriority(self, 2);
+        self->StartActiveWithPriority(2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                Item_ShowFadingIn(self);
+                self->ShowFadingIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, ITEMHOLD_FADE_IN);
-                Item_HideInFirstPerson(self, sub->driver);
+                self->HoldOnHandJoint(sub->driver, 8.0f, 0.0f, 0.5f);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
-                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
+                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
                     break;
                 case ITEM_LAUNCH_DISCARD:
-                    Item_Discard(self, &sub->launch);
+                    self->Discard(&sub->launch);
                     break;
                 }
                 break;
@@ -108,10 +107,10 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -125,7 +124,7 @@ static void SpawnDebris(ItemObject *self) {
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
     SpawnDebris(self);
     SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position);
-    Item_Finish(self);
+    self->Finish();
 }
 
 /* Hits the kart, bursts (text and burst, or just debris for a kart with
@@ -134,7 +133,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
 
-    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+    KartDriver_ReadMatrix(m, sub->target);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Mtx44_Inverse_GaussJordan(inv, m);
@@ -149,7 +148,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
             SpawnDebris(self);
         }
         SoundMgr_PlaySE_Positional(SE_BIKURI_HAKO_OPEN, self->position);
-        Item_Finish(self);
+        self->Finish();
         break;
     }
 }
@@ -165,13 +164,10 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;
     Vec wallPos;
-    int collision;
-    short alias;
-    int lastHit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         sub->timers[0] = 900;
         sub->timers[1] = 0;
         sub->timers[2] = 10;
@@ -190,23 +186,16 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
     self->velocity.y = -1.0f;
     self->EaseScale(1.0f);
-    collision = self->CheckCollision();
-    switch (collision) {
+    switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        if (self->subStep == ITEM_DROPPED_SETTLED) {
-            lastHit = 1;
-        } else {
-            lastHit = 0;
-        }
-        alias = ItemAlias_HitRemapLookup(self->kind);
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
-        Item_HitOffKeepTarget(self, &sub->target);
-        Item_Stop(self);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        Item_SayHit(self, sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->HitOffKeepTarget(&sub->target);
+        self->Stop();
+        self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
         Item_SayBlocked(self, sub->driver);
-        Item_StopAndReact(self, ITEM_REACT_BLOCKED);
+        self->StopAndReact(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
@@ -217,10 +206,10 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, sub->timers[1]);
+    self->BackOnTrackAfter(sub->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOffAndStop(self);
-        Item_ReactToHit(self);
+        self->HitOffAndStop();
+        self->ReactToHit();
         return;
     }
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
@@ -239,17 +228,17 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
     self->position.y += Bob(sub->phase);
     if (self->RemoveHitEntry(sub->timers[0])) {
-        Item_HitOffAndStop(self);
-        Item_Dispose(self);
+        self->HitOffAndStop();
+        self->Dispose();
     }
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(1.0f);
-    Item_FadeOut(self, 0.1f);
+    self->FadeOut(0.1f);
 }

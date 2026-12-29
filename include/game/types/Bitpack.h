@@ -30,7 +30,6 @@ struct Bitpack {
     /* 0x004 */ int count;
     /* 0x008 */ unsigned char *dest;
     /* 0x00C */ unsigned char options;
-    /* 0x00D */ unsigned char pad_00D[0x3];
     /* 0x010 */ int total_bits;
     /* 0x014 */ int total_bytes;
 #ifdef __cplusplus

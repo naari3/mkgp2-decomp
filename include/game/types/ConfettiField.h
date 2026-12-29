@@ -27,15 +27,11 @@ struct ConfettiField {
     void Draw();
     void Update();
     float Rand48() {
-        if (++rand48Idx >= 48) {
-            rand48Idx = 0;
-        }
+        StepRand48(rand48Idx);
         return g_randTable48[rand48Idx];
     }
     float Rand64() {
-        if (++rand64Idx >= 64) {
-            rand64Idx = 0;
-        }
+        StepRand64(rand64Idx);
         return g_randTable64[rand64Idx];
     }
 };

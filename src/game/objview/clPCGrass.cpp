@@ -29,7 +29,7 @@ T AbsValue(T x) {
  * a and c / d on 1; a and d / d on 2; b and e / e on 3. */
 clPCGrass::clPCGrass() {
     int mask = 0;
-    int i, n;
+    int i;
     models = 0;
     count = 0;
     angle = 0.0f;
@@ -79,7 +79,7 @@ clPCGrass::clPCGrass() {
     for (i = 0; i < count; i++) {
         models[i] = 0;
     }
-    n = 0;
+    int n = 0;
     for (i = 0; i < 5; i++) {
         if (n >= count) {
             break;
@@ -108,9 +108,8 @@ void clPCGrass::Update() {
         return;
     }
     angle += 1.0f;
-    float a = angle;
-    if (a >= 60.0f) {
-        angle = a - 60.0f;
+    if (angle >= 60.0f) {
+        angle = angle - 60.0f;
     }
     float odd = 0.3f * AbsValue<float>(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
     float even = 0.3f * AbsValue<float>(LUT_CosineDeg(3.0f * angle)) + 1.0f;

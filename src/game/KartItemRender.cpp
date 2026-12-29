@@ -7,7 +7,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/hsd_desc.h"
 #include <dolphin/gx/GXStruct.h>
-#include "game/types/operator_new.h"
 #include "game/types/KartVisual.h"
 #include "game/clNormal3D.h"
 #include "game/DVDLoad.h"
@@ -26,7 +25,7 @@ HSD_ImageDesc g_kartItemFlashImageDesc
 HSD_TObjDesc g_kartItemFlashTObjDesc = {
     0, 0, 0, 4,
     { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f },
-    0, 0, 1, 1, { 0, 0 }, 0x30081, 1.0f, 1,
+    0, 0, 1, 1, 0x30081, 1.0f, 1,
     &g_kartItemFlashImageDesc, 0, 0, 0
 };
 HSD_Material g_kartItemFlashMaterial = {
@@ -525,6 +524,7 @@ HSD_Material g_kartItemFadeMaterial = {
 HSD_MObjDesc g_kartItemFadeMObjDesc = {
     0, 0x4000200D, 0, &g_kartItemFadeMaterial, 0, 0
 };
+
 /*
  * KartItem render-callback scheduling, 0x80056388..0x800566D4: the kart's
  * visual controller (KartVisual) picks the flash or fade material and
@@ -736,24 +736,17 @@ void KartVisual::EndRenderOverride() {
 }
 
 void KartVisual::FlushRenderIfReady() {
-    int state = secondaryVisualState;
 
-    if ((state == KARTVIS_INVISIBLE || visualState == 0) && state != KARTVIS_HEAVY) {
+    if ((secondaryVisualState == KARTVIS_INVISIBLE || visualState == 0) && secondaryVisualState != KARTVIS_HEAVY) {
         DispatchEffectRenderByState();
     }
 }
 
 /* EndRenderOverride, for the states in which FlushRenderIfReady draws. */
 void KartVisual::FlushPendingRender() {
-    int state = secondaryVisualState;
 
-    if ((state == KARTVIS_INVISIBLE || visualState == 0) && state != KARTVIS_HEAVY) {
-        if (state != KARTVIS_INVISIBLE && (visualState != 0 || itemCooldown % 6 <= 3)) {
-            TevStageHook_End();
-        }
-        if (secondaryVisualState != 0) {
-            HSD_MObjSetOverride(0);
-        }
+    if ((secondaryVisualState == KARTVIS_INVISIBLE || visualState == 0) && secondaryVisualState != KARTVIS_HEAVY) {
+        EndRenderOverride();
     }
 }
 }

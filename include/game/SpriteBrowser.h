@@ -5,7 +5,4 @@
 #include "game/Profiler.h"
 #include "game/InputMgr.h"
 
-extern "C" {
-struct InputManager;
-}
 #endif

@@ -2,6 +2,7 @@
 #define MAPOBJECT_H
 
 #include "game/Debug.h"
+#include "game/JObjInline.h"
 #include "game/types/math_fns.h"
 #include "game/miyazakishare/DListUtil.h"
 #include <dolphin/mtx.h>
@@ -16,7 +17,6 @@ extern float g_modelCullScale;
 void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 }
 
 #endif

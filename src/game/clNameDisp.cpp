@@ -18,7 +18,6 @@
 #include "game/clNameDisp.h"
 #include "game/Sci2CardRW.h"
 #include "game/clRecDisp.h"
-#include "game/RaceClock.h"
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
 #include "game/types/HudPosition.h"
@@ -91,7 +90,7 @@ clNoDisp::~clNoDisp() {
     SpriteHandle_Destroy(sprite);
 }
 
-extern "C" clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
+clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
 /* Slides the cabinet-number panel in when the countdown reaches 3, pops it
  * to 1.2x at 2, then slides it out once hideTimer runs out. */
@@ -111,10 +110,7 @@ void clNoDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
         if (scale->Done() && scale->Value() == 1.0f) {
@@ -145,8 +141,7 @@ void clNoDisp::Update() {
     SpriteHandle_SetScale(sprite, scale->Value(), scale->Value());
     SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
     SpriteHandle_Show(sprite);
-    scale->Step();
-    ScaleCounter_ContinuePop(scale);
+    ScaleCounter_StepPop(scale);
 }
 
 void clNoDisp::Draw() {}
@@ -190,7 +185,7 @@ clNameDisp::~clNameDisp() {
     context = 0;
 }
 
-extern "C" clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
+clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
 
 /* Slides in during the countdown, pops at "GO", slides out when hideTimer
  * runs out; the text is drawn from here. */
@@ -209,10 +204,7 @@ void clNameDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            pop->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, pop);
         break;
     case STATE_POP:
         if (pop->Done() && pop->Value() == 1.0f) {
@@ -240,13 +232,11 @@ void clNameDisp::Update() {
             slide->Set(0.0f, 220.0f, 7);
         }
     }
-    float value = slide->Value();
-    text->SetPos(g_nameDispTextPos[index].x - value, g_nameDispTextPos[index].y);
+    text->SetPos(g_nameDispTextPos[index].x - slide->Value(), g_nameDispTextPos[index].y);
     float scale = pop->Value();
     text->SetScale(scale, scale);
     context->Draw(text, layer);
-    pop->Step();
-    ScaleCounter_ContinuePop(pop);
+    ScaleCounter_StepPop(pop);
 }
 
 void clNameDisp::Draw() {}

@@ -33,7 +33,12 @@ public:
     KartDriver* drivers[2];
     float matrix[3][4];
     Vec position;
-    Sprite* sprites[6];
+    Sprite* nameplate;
+    Sprite* leftArrow;
+    Sprite* rightArrow;
+    Sprite* accelBar;
+    Sprite* weightBar;
+    Sprite* topSpeedBar;
     TextManager* classText;  /* the character's weight class (sCharacterWeightClass) */
     ResCtrl enhancedMark;    /* RES_COIN_PRIZE_TUNE, dimmed below the second enhancement mileage */
     clFlowKart();

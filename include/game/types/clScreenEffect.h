@@ -26,7 +26,7 @@ extern "C++" {
 #include <memory>
 }
 
-/* The owned types derive from the plain ones in TransitionEffectPrivate.h
+/* The owned types derive from the plain ones above
  * (tried 12-28 and 12-29: one class each with the constructor in it, with
  * or without its empty destructor, and RenderPass reading the members
  * through the auto_ptr instead of a local, in every combination; RenderPass

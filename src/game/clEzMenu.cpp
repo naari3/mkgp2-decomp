@@ -95,6 +95,7 @@ static G2DRect menuLevelIcon[6] = {
     {0.0f, 168.0f, 256.0f, 45.0f},
     {0.0f, 213.0f, 256.0f, 43.0f},
 };
+
 /* MWCC emits the default ptmf records and the .ctors initializer. */
 static clEzMenuMethod liveA[clEzMenu::STATE_COUNT] = {
     PMF_OF(&clEzMenu::TickTitleFadeIn),
@@ -140,6 +141,7 @@ inline void clEzMenu::SetColorRange(int from, int to, unsigned int c) {
         sprites[i].SetColor(c);
     }
 }
+
 inline void clEzMenu::SetAlphaRange(int from, int to, unsigned char alpha) {
     int i;
     unsigned int c = 0xFFFFFF00 | alpha;
@@ -203,9 +205,8 @@ void clEzMenu::Draw() {
 /* Fades the title (sprites 0..6) in from black like TickSelectFadeIn. */
 void clEzMenu::TickTitleFadeIn() {
     unsigned int v = fade->Value();
-    unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     for (int i = 0; i < 6; ++i) {
-        sprites[i].SetColor(c);
+        sprites[i].SetColor((v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255);
     }
     fade->Step();
     if (fade->Done()) {
@@ -264,9 +265,8 @@ void clEzMenu::DrawTitleAndSelect() {
  * board's commands and waits on the page. */
 void clEzMenu::TickSelectFadeIn() {
     unsigned int v = fade->Value();
-    unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     for (int i = 6; i < 19; ++i) {
-        sprites[i].SetColor(c);
+        sprites[i].SetColor((v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255);
     }
     fade->Step();
     if (fade->Done()) {

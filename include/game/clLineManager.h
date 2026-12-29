@@ -1,15 +1,12 @@
 #ifndef GAME_CLLINEMANAGER_H
 #define GAME_CLLINEMANAGER_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct clLineManager;
 struct Waypoint;
 
+void *CourseData_GetOrCreate(int first, int second, int third);
 extern "C" {
 
-void *CourseData_GetOrCreate(int first, int second, int third);
 
 }
 

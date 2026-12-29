@@ -13,11 +13,11 @@ enum BananaState {
 
 /* One banana of a BananaField: its state, where it lies, its turn, and a
  * timer. */
-typedef struct Banana {
+struct Banana {
     int state; /* BananaState */
     Vec pos;
     float angle;
     float timer;
-} Banana;
+};
 
 #endif /* GAME_TYPES_BANANA_H */

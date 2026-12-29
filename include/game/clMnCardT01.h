@@ -5,13 +5,12 @@
 
 struct clMnCardT01;
 
+clMnCardT01 *clMnCardT01_Create(int id);
 extern "C" {
 
-clMnCardT01 *clMnCardT01_Create(int id);
 
 }
 
-#include "game/ChoicePanel.h"
 #include "game/types/clMnCardClasses.h"
 #include "game/types/TextManager.h"
 #include "game/types/clTimerDisp.h"
@@ -24,9 +23,9 @@ clMnCardT01 *clMnCardT01_Create(int id);
 
 struct ChoicePanel;
 
+void CreditHud_SetActiveSlot(int slot);
 extern "C" {
 extern const char *g_noCardWarningText[][3];
-void CreditHud_SetActiveSlot(int slot);
 
 }
 
@@ -69,7 +68,7 @@ struct clMnCardT01 : clMnCardT0Interface {
     clMnCardT01(int id);
     virtual ~clMnCardT01();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void ChooseNo();
     void ChooseYes();

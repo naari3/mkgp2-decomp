@@ -86,23 +86,23 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
 }
 
 inline void OldCardRewrite::TickPanelOpen() {
-    if (this->panel->IsOpen() == 1) {
+    if (panel->IsOpen() == 1) {
         if (Sci2Card_IsDispenserEmpty() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-            this->panel->Choose(1, 0);
-            this->msg->autoClose = 1;
-            this->msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
-            this->state = OldCardRewrite::STATE_NOTICE;
-            this->timeLeft = -1.0f;
-            this->ok = 0;
+            panel->Choose(1, 0);
+            msg->autoClose = 1;
+            msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
+            state = OldCardRewrite::STATE_NOTICE;
+            timeLeft = -1.0f;
+            ok = 0;
         } else if (CardRwOff_Get()) {
-            this->panel->Choose(1, 0);
-            this->msg->autoClose = 1;
-            this->msg->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
-            this->state = OldCardRewrite::STATE_NOTICE;
-            this->timeLeft = -1.0f;
-            this->ok = 0;
+            panel->Choose(1, 0);
+            msg->autoClose = 1;
+            msg->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
+            state = OldCardRewrite::STATE_NOTICE;
+            timeLeft = -1.0f;
+            ok = 0;
         } else {
-            this->state = OldCardRewrite::STATE_CHOICE;
+            state = OldCardRewrite::STATE_CHOICE;
             SetRumbleOutput(0, 1);
         }
     }
@@ -114,52 +114,52 @@ inline void OldCardRewrite::TickChoice() {
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (this->credit->done == 1) {
-        this->panel->Update(dir, press);
-        this->timeLeft -= 1.0f / 60.0f;
-        if (this->timeLeft < 0.0f) {
-            this->timeLeft = -1.0f;
+    if (credit->done == 1) {
+        panel->Update(dir, press);
+        timeLeft -= 1.0f / 60.0f;
+        if (timeLeft < 0.0f) {
+            timeLeft = -1.0f;
         }
     } else {
-        this->panel->Update(0, 0);
+        panel->Update(0, 0);
     }
-    if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
+    if (panel->Choice() == 1 || timeLeft <= 0.0f) {
         PlayerData_ResetForFlow();
-        this->panel->Choose(1, 1);
-        this->state = OldCardRewrite::STATE_EJECT;
+        panel->Choose(1, 1);
+        state = OldCardRewrite::STATE_EJECT;
         card_eject_init();
-        this->msg->SetLayout(FLOWMSG_TAKE_CARD);
-        this->msg->autoClose = 0;
-        this->ok = 0;
-    } else if (this->panel->Choice() == 0) {
+        msg->SetLayout(FLOWMSG_TAKE_CARD);
+        msg->autoClose = 0;
+        ok = 0;
+    } else if (panel->Choice() == 0) {
         PlayStats_IncCardRewrite();
-        this->state = OldCardRewrite::STATE_ACCEPTED;
-        this->timeLeft = -1.0f;
-        this->msg->SetLayout(FLOWMSG_DATA_TRANSFERRED);
-        this->msg->autoClose = 1;
-        this->ok = 1;
-        if (this->withItems == 0) {
+        state = OldCardRewrite::STATE_ACCEPTED;
+        timeLeft = -1.0f;
+        msg->SetLayout(FLOWMSG_DATA_TRANSFERRED);
+        msg->autoClose = 1;
+        ok = 1;
+        if (withItems == 0) {
             g_playerData.cardState = CARDVER_CURRENT;
         }
     }
 }
 
 inline void OldCardRewrite::TickAccepted() {
-    if (this->msg->state == FlowPanel::STATE_CLOSED) {
+    if (msg->state == FlowPanel::STATE_CLOSED) {
         Finish();
-        this->state = OldCardRewrite::STATE_CLOSE;
+        state = OldCardRewrite::STATE_CLOSE;
     }
 }
 
 inline void OldCardRewrite::Finish() {
-    this->panel->Close();
-    this->msg->Close();
-    if (this->withItems == 0) {
+    panel->Close();
+    msg->Close();
+    if (withItems == 0) {
         FlowGuide_Close();
     } else {
         ItemDisplay_GetOrCreate()->Hide();
     }
-    for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         FadeObj *n = *it;
         n->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
     }
@@ -176,18 +176,18 @@ inline bool OldCardRewrite::EjectFailed() {
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;
     case CARDRW_CARD_EMPTY:
-        this->errTex = GetLangText(CARDERRTEX_CARD_EMPTY, -1);
-        this->state = STATE_ERROR;
+        errTex = GetLangText(CARDERRTEX_CARD_EMPTY, -1);
+        state = STATE_ERROR;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
-        this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+        SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         break;
     case CARDRW_ERR_JAM:
-        this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+        SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
         break;
     case CARDRW_ERR_LINK:
-        this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+        SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
         break;
     case CARDRW_OK:
         return false;
@@ -199,13 +199,13 @@ inline void OldCardRewrite::TickEject() {
     if (card_eject_state_machine() == 1) {
         if (!EjectFailed()) {
             Finish();
-            this->state = OldCardRewrite::STATE_CLOSE;
+            state = OldCardRewrite::STATE_CLOSE;
         }
     }
 }
 
 inline void OldCardRewrite::Update() {
-    switch (this->state) {
+    switch (state) {
     case OldCardRewrite::STATE_OPEN:
         TickPanelOpen();
         break;
@@ -219,34 +219,34 @@ inline void OldCardRewrite::Update() {
         TickEject();
         break;
     case OldCardRewrite::STATE_CLOSE:
-        if (this->credit->done != 0 && this->panel->state == ChoicePanel::STATE_CLOSED && this->msg->state == FlowPanel::STATE_CLOSED) {
-            this->state = OldCardRewrite::STATE_DONE;
+        if (credit->done != 0 && panel->state == ChoicePanel::STATE_CLOSED && msg->state == FlowPanel::STATE_CLOSED) {
+            state = OldCardRewrite::STATE_DONE;
         }
         break;
     case OldCardRewrite::STATE_ERROR:
         break;
     case OldCardRewrite::STATE_NOTICE:
-        if (this->msg->state == FlowPanel::STATE_CLOSED) {
+        if (msg->state == FlowPanel::STATE_CLOSED) {
             PlayerData_ResetForFlow();
-            this->state = OldCardRewrite::STATE_EJECT;
+            state = OldCardRewrite::STATE_EJECT;
             card_eject_init();
-            this->msg->SetLayout(FLOWMSG_TAKE_CARD);
-            this->msg->autoClose = 0;
+            msg->SetLayout(FLOWMSG_TAKE_CARD);
+            msg->autoClose = 0;
         }
         break;
     }
-    if (this->state != OldCardRewrite::STATE_CHOICE) {
-        this->panel->Update(0, 0);
+    if (state != OldCardRewrite::STATE_CHOICE) {
+        panel->Update(0, 0);
     }
-    this->msg->Update(GetInput()->held == 1);
-    this->credit->Update();
-    if (this->withItems == 0) {
-        FlowTimer_Set(this->timeLeft);
+    msg->Update(GetInput()->held == 1);
+    credit->Update();
+    if (withItems == 0) {
+        FlowTimer_Set(timeLeft);
     } else {
-        GetFader()->SetTime(this->timeLeft);
+        GetFader()->SetTime(timeLeft);
         ItemDisplay_GetOrCreate()->Update();
     }
-    for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Tick();
     }
 }
@@ -270,16 +270,16 @@ inline OldCardRewrite::~OldCardRewrite() {
 }
 
 inline void OldCardRewrite::Draw() {
-    if (this->state == OldCardRewrite::STATE_ERROR) {
-        DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
+    if (state == OldCardRewrite::STATE_ERROR) {
+        DRAW_CARD_ERROR(errTex, errCode, errCode != 0)
     } else {
-        this->panel->Draw();
-        this->msg->Draw();
-        this->credit->Draw();
-        for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
+        panel->Draw();
+        msg->Draw();
+        credit->Draw();
+        for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
             (*it)->Render();
         }
-        if (this->withItems == 1) {
+        if (withItems == 1) {
             GetFader()->Draw();
             ItemDisplay_GetOrCreate()->Draw();
         }

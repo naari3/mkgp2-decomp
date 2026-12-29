@@ -2,7 +2,6 @@
 #define GAME_CSPARTS_H
 
 #include "game/clGame.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clCSAnim.h"
 #include "game/SpriteHandle.h"

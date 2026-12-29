@@ -3,7 +3,6 @@
 #include "game/InputButtons.h"
 #include "game/MenuInputReset.h"
 #include "game/types/clInputInterface.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PCBCheck.h"
 #include "game/GameIds.h"
@@ -19,12 +18,12 @@ struct InputManager;
 #include "game/types/clFlowTitle.h"
 #include "game/SpriteHandle.h"
 
+clJobRunner *clAttract_Create(void);
 extern "C" {
 extern unsigned char g_flowTitleActive;
 
 /* Returns the attract-mode clAttract (clAttract.cpp), a clJobRunner. */
 struct clJobRunner;
-clJobRunner *clAttract_Create(void);
 }
 
 clFlowTitle::clFlowTitle() {
@@ -75,17 +74,14 @@ void clFlowTitle::Draw() {
 /* The entry check: a start press with the coins in, or a linked host that
  * has started. */
 int clFlowTitle::PollEntry() {
-    unsigned char ready;
-    clInputInterface *player;
-
     if (next != -1) {
         return next;
     }
-    ready = 0;
+    unsigned char ready = 0;
     if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }
-    player = GetInputManager()->GetPlayer(0);
+    clInputInterface *player = GetInputManager()->GetPlayer(0);
     unsigned char confirmed = 0;
     if (g_creditReadyAtTitle == 1) {
         if (player->IsPressed(INPUT_ITEM | INPUT_ACCEL) && CreditMgr_TryConfirmPlay(0)) {

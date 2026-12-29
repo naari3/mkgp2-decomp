@@ -15,7 +15,7 @@ and static inlines) the sweep tries the other types of the same width, one
 declaration at a time, greedily keeping a change when the TU's summed objdiff
 match rises and no function drops. Run from the repo root after a build.
 """
-import argparse, json, re, subprocess
+import argparse, os, json, re, subprocess
 
 OBJDIFF = os.path.normpath('build/tools/objdiff-cli' + ('.exe' if os.name == 'nt' else ''))
 W32 = ['int', 'long', 'unsigned int', 'unsigned long']

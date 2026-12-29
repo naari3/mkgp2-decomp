@@ -1,30 +1,41 @@
 /* clCSResultTA, the time attack result board (0x80149D90..0x8014ADB4):
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "libc/wchar.h"
 #include "game/Clamp.h"
-#include "game/types/RaceHud_support.h"
+#include "game/Backup.h"
+#include "game/misc3d/Backup_Region.h"
+#include "game/StrPcbDevice.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/Rumble.h"
+#include "game/misc3d/Draw2D.h"
+#include "game/types/RoundResult.h"
+#include "game/InputMgr.h"
+#include "game/BootDispatcher.h"
+#include "game/RaceClock.h"
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
 #include "game/speed_curves.h"
 #include "game/CSParts.h"
-#include "game/types/clResultTask.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/types/clCSPartsResultTimeNum.h"
 #include "game/types/clCSPartsResultStage.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clCSResultTA.h"
 #include "game/types/TaEntry.h"
+#include "game/types/clCSPartsGoal.h"
+struct InputManager;
+class clRankLog;
 /* Eight row heights nothing reads (38 apart). */
 static const float sUnusedRowY[8] = { 37.0f, 75.0f, 113.0f, 151.0f, 189.0f, 227.0f, 265.0f, 303.0f };
 
 /* clCSPartsGoal: the constructor's EH cleanup deletes through the global
  * operator delete (a class operator delete would make it call a weak one
  * the target does not have). */
-#include "game/types/clCSPartsGoal.h"
 
 struct clCSPartsAppearGhost;
 
@@ -60,7 +71,7 @@ inline void clCSResultTA::DrawRank(float alpha) {
     for (int i = 0; i < 9; i++) {
         if (!(slideT < 10.0f + 2.0f * (float)i)) {
             t = Saturate<float>((slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
-            if (0.0f == t) {
+            if (t == 0.0f) {
                 digits[i]->Start();
             }
             digits[i]->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
@@ -104,7 +115,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     banner = new clCSPartsResultStage;
     unused64 = 0;
     banner->SetLayer(ly);
-    box = new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 4);
+    box = new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 4);
     box->Reset();
     box->SetFrontPos(286.0f, 454.0f);
     box->SetFrontHandlePos(345.0f, 450.0f);
@@ -135,14 +146,14 @@ clCSPartsAppearGhost::~clCSPartsAppearGhost() {
 /* Shows the rank board until 450 frames pass or, after 145, the accel or
  * the item button is pressed; then waits up to 600 frames more (or for those
  * buttons) and is done. The states between (see State) are never entered. */
-void clCSResultTA::Update() {
+void clCSResultTA::run() {
     float a;
     float t;
     float x;
     switch (state) {
     case STATE_RANK:
         DrawRank(1.0f);
-        if (145.0f == timer) {
+        if (timer == 145.0f) {
             StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
             box->FadeIn();
         }
@@ -247,7 +258,7 @@ void clCSResultTA::Update() {
         }
         break;
     case STATE_WAIT:
-        if (0.0f == timer) {
+        if (timer == 0.0f) {
             ReleaseResource(RES_TITLE_ENTER_NAME);
         }
         DrawScreenFill(layer, 0.0f, 0.0f, 0.0f, 0.5f);
@@ -261,7 +272,7 @@ void clCSResultTA::Update() {
     box->Tick();
     if (goal != 0) {
         if (goal->CanUpdate()) {
-            goal->Update();
+            goal->run();
         }
     }
     if (ghostMsg != 0) {

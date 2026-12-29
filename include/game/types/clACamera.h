@@ -12,12 +12,14 @@ static inline struct HSD_CameraAnim *Scene3DCameraAnim_Value(Scene3DCameraAnim *
     }
     return (struct HSD_CameraAnim *)anim->value;
 }
+
 static inline struct HSD_CameraAnim *Scene3DCamera_Anim(Scene3DCamera *camera) {
     if (camera == 0) {
         return 0;
     }
     return Scene3DCameraAnim_Value(camera->anim);
 }
+
 static inline struct HSD_CameraAnim *Scene3DDesc_CameraAnim(Scene3DDesc *desc) {
     if (desc == 0) {
         return 0;

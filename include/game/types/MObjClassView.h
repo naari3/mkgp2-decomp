@@ -3,8 +3,6 @@
 
 #include "game/types/MObjView.h"
 
-/* Merged from 4 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct MObjClassView MObjClassView;
 struct MObjClassView {
     /* 0x000 */ void (*info_init)(void);

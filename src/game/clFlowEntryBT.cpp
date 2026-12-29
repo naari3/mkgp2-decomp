@@ -5,10 +5,9 @@
  * has the card reader take in a card when the service settings allow it.
  */
 
-#include "game/ChoicePanelClass.h"
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
-#include "game/ChoicePanel.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include <dolphin/os/OSTime.h>
@@ -26,14 +25,10 @@
 #include "game/InputMgr.h"
 #include "game/PCBCheck.h"
 #include "game/Sci2CardRW.h"
+#include "game/PeerDigitAnims.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
-
-#include "game/PeerDigitAnims.h"
-extern "C" {
-struct InputManager;
-}
 
 /* The versus entry wait: shows how many cabinets have joined and the time
  * left, and takes a card if the card reader is fitted and turned on. */
@@ -47,11 +42,11 @@ clFlowEntryBT::clFlowEntryBT() {
     dialog = 0;
     sync = PcbSyncTable_GetMyValue();
     peerCount = CountPeersInBattleWithRole(g_localPcbRole);
-    icon = new Sprite(0x1E5, 1, 0.0f, 0.0f);
-    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    icon = new Sprite(SPR_TAB_VSWAIT_STD, 1, 0.0f, 0.0f);
+    fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     takeCard = 1;
-    icon->SetAnimParam(6936, kPeerDigitAnims[peerCount]);
+    icon->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
     } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
@@ -65,7 +60,7 @@ clFlowEntryBT::clFlowEntryBT() {
     if (takeCard) {
         card_send_insert_cmd_init();
     } else {
-        icon->SetAnimParam(6945, 6944);
+        icon->SetAnimParam(RES_VS_WAIT_INSERT_CARD, RES_VS_WAIT_FOR_OTHERS);
     }
 }
 
@@ -74,7 +69,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     DestroyRumbleController();
     MenuInput_Disable();
     if (icon != 0) {
-        icon->SetAnimParam(kPeerDigitAnims[peerCount], 6936);
+        icon->SetAnimParam(kPeerDigitAnims[peerCount], RES_VS_WAIT_DIGIT_0);
     }
     delete dialog;
     delete icon;
@@ -100,11 +95,8 @@ int clFlowEntryBT::Update() {
     }
     sync = PcbSyncTable_GetMyValue();
     FlowTimer_Set(sync);
-    {
-        float s = sync;
-        if (s < 6.0f && fade != 0) {
-            fade->SetAnimTime(6.0f - s);
-        }
+    if (sync < 6.0f && fade != 0) {
+        fade->SetAnimTime(6.0f - sync);
     }
     if (icon != 0) {
         icon->AdvanceAnim(0.0165f);
@@ -117,8 +109,7 @@ int clFlowEntryBT::Update() {
     }
     InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (waiting) {
-        int st = state;
-        if (st == -1) {
+        if (state == -1) {
             if (active) {
                 int dir = 0;
                 bool edge = false;
@@ -170,11 +161,11 @@ int clFlowEntryBT::Update() {
             }
         } else if (dialog != 0) {
             if (dialog->state == ChoicePanel::STATE_CLOSED) {
-                return st;
+                return state;
             }
             dialog->Update(0, 0);
         } else {
-            return st;
+            return state;
         }
     }
     if (sync > 0.0f && in->GetPressed(INPUT_ITEM)) {
@@ -210,18 +201,15 @@ int clFlowEntryBT::Step() {
             finished = 0;
             dialog = 0;
         }
-    } else {
-        OSTime now = OSGetTime();
-        if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
-            if (g_localPcbRole != PCBROLE_NONE) {
-                g_gameMode = GAMEMODE_VS;
-                SetTimerModeEnabled(1);
-            } else {
-                g_gameMode = GAMEMODE_GP;
-                SetTimerModeEnabled(0);
-            }
-            state = FLOW_CARD;
+    } else if (OSTicksToMilliseconds(OSGetTime() - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
+        if (g_localPcbRole != PCBROLE_NONE) {
+            g_gameMode = GAMEMODE_VS;
+            SetTimerModeEnabled(1);
+        } else {
+            g_gameMode = GAMEMODE_GP;
+            SetTimerModeEnabled(0);
         }
+        state = FLOW_CARD;
     }
     return state;
 }

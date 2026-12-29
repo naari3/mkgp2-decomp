@@ -30,6 +30,7 @@ const int g_courseTablesZero[3] = {
 const stCSItemData g_itemDisplayXformDefault[1] = {
     { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f }
 };
+
 /* Japanese and English text of every course, cup, character and message
  * label (.data); the fallback is the empty string (.sdata2). */
 const char g_emptyString[] = "";
@@ -195,6 +196,7 @@ const char *g_langTexts[0xA0][2] = {
     { "データを正しく印字できませんでした。", "Card printing has failed" },
     { "カードがありません。", "Card Empty" }
 };
+
 /* The challenge courses' mission texts (the strings lie back to back in
  * .rodata, ahead of these rows). */
 const ChallengeTextRow g_challengeTextRowsRegion0[8] = {
@@ -238,14 +240,22 @@ const int g_cupModelResources[8][2] = {
     { -1, -1 } /* CUP_DN */
 };
 const int g_cupSpriteResources[8][2][4] = {
-    { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } }, /* CUP_MR */
-    { { 2368, 2369, 2370, -1 }, { 2371, 2372, 2373, -1 } }, /* CUP_DK */
-    { { 2376, 2377, 2378, -1 }, { 2379, 2380, 2381, -1 } }, /* CUP_WC */
-    { { 2384, 2385, 2385, 2385 }, { 2386, 2387, 2387, 2387 } }, /* CUP_PC */
-    { { 2390, 2391, 2391, 2391 }, { 2392, 2393, 2393, 2393 } }, /* CUP_KP */
-    { { 2396, 2398, 2397, 2399 }, { 2400, 2402, 2401, 2403 } }, /* CUP_RB */
-    { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } }, /* CUP_YI */
-    { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } } /* CUP_DN */
+    { { RES_RESULT_COURSE_1A, RES_RESULT_COURSE_1B, RES_RESULT_COURSE_1C, -1 },
+      { RES_RESULT_COURSE_1D, RES_RESULT_COURSE_1E, RES_RESULT_COURSE_1F, -1 } }, /* CUP_MR */
+    { { RES_RESULT_COURSE_2A, RES_RESULT_COURSE_2B, RES_RESULT_COURSE_2C, -1 },
+      { RES_RESULT_COURSE_2D, RES_RESULT_COURSE_2E, RES_RESULT_COURSE_2F, -1 } }, /* CUP_DK */
+    { { RES_RESULT_COURSE_3A, RES_RESULT_COURSE_3B, RES_RESULT_COURSE_3C, -1 },
+      { RES_RESULT_COURSE_3D, RES_RESULT_COURSE_3E, RES_RESULT_COURSE_3F, -1 } }, /* CUP_WC */
+    { { RES_RESULT_COURSE_4A, RES_RESULT_COURSE_4B, RES_RESULT_COURSE_4B, RES_RESULT_COURSE_4B },
+      { RES_RESULT_COURSE_4C, RES_RESULT_COURSE_4D, RES_RESULT_COURSE_4D, RES_RESULT_COURSE_4D } }, /* CUP_PC */
+    { { RES_RESULT_COURSE_5A, RES_RESULT_COURSE_5B, RES_RESULT_COURSE_5B, RES_RESULT_COURSE_5B },
+      { RES_RESULT_COURSE_5C, RES_RESULT_COURSE_5D, RES_RESULT_COURSE_5D, RES_RESULT_COURSE_5D } }, /* CUP_KP */
+    { { RES_RESULT_COURSE_6A, RES_RESULT_COURSE_6C, RES_RESULT_COURSE_6B, RES_RESULT_COURSE_6D },
+      { RES_RESULT_COURSE_6E, RES_RESULT_COURSE_6G, RES_RESULT_COURSE_6F, RES_RESULT_COURSE_6H } }, /* CUP_RB */
+    { { RES_RESULT_COURSE_1A, RES_RESULT_COURSE_1B, RES_RESULT_COURSE_1C, -1 },
+      { RES_RESULT_COURSE_1D, RES_RESULT_COURSE_1E, RES_RESULT_COURSE_1F, -1 } }, /* CUP_YI */
+    { { RES_RESULT_COURSE_1A, RES_RESULT_COURSE_1B, RES_RESULT_COURSE_1C, -1 },
+      { RES_RESULT_COURSE_1D, RES_RESULT_COURSE_1E, RES_RESULT_COURSE_1F, -1 } } /* CUP_DN */
 };
 const ItemClassColor g_itemClassColors[4] = {
     { 1.0f, 0.5f, 0.5f, 1.0f },
@@ -533,15 +543,16 @@ const stCSItemData CSData_ItemData[277] = {
     { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 0.3f }
 };
 const int g_charaIconIds[CHARA_COUNT] = {
-    7459, 7460, 7469, 7463, 7471, 7468, 7470, 7464,
-    7461, 7467, 7465, 7462, 7466
+    RES_HEAD_MARIO, RES_HEAD_LUIGI, RES_HEAD_WARIO, RES_HEAD_PEACH, RES_HEAD_BOWSER, RES_HEAD_TOAD,
+    RES_HEAD_DK, RES_HEAD_YOSHI, RES_HEAD_PACMAN, RES_HEAD_MSPACMAN, RES_HEAD_BLINKY, RES_HEAD_WALUIGI,
+    RES_HEAD_MAMETCH
 };
 
 const char *g_langTextFallback = g_emptyString;
 
 /* g_langTexts by (id, lang); an id past the table gives the fallback, a
  * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4.) */
-extern "C" const char *GetLangText(unsigned int id, int lang) {
+const char *GetLangText(unsigned int id, int lang) {
     if (id >= 0xA0) {
         return g_langTextFallback;
     }
@@ -563,7 +574,7 @@ const char *Chara_GetName(int chara, int lang) {
 }
 
 /* "Round1" .. "Round4" for round 0-3; 4-7 give the same four texts again. */
-extern "C" const char *Round_GetName(int id, int lang) {
+const char *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
         return g_langTextFallback;
     }
@@ -659,7 +670,7 @@ int Cup_GetModelResource(int cup, int mode) {
 
 /* The sprite resource of cup (the challenge cup shares the row) for kind
  * 0..1 and variant 0..3; -1 when out of range. */
-extern "C" int Cup_GetSpriteResource(int cup, int kind, int variant) {
+int Cup_GetSpriteResource(int cup, int kind, int variant) {
     int idx;
     if (cup <= 0 || cup >= CUP_COUNT) {
         return -1;

@@ -10,35 +10,35 @@
 #include "game/MathLib.h"
 
 /* Stop the item where it is and hide its shadow. */
-static inline void Item_StopNoShadow(ItemObject *item)
+inline void ItemObject::StopNoShadow()
 {
-    Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
-    item->sprite.castShadow = 0;
+    Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
+    sprite.castShadow = 0;
 }
 
 /* Stop the item, hide its shadow and keep its offset from the kart that
  * hit it in `anchor`. */
-static inline void Item_BeginOrbitHitter(ItemObject *item, Vec *anchor)
+inline void ItemObject::BeginOrbitHitter(Vec *anchor)
 {
-    Item_StopNoShadow(item);
-    Vec3_Subtract_DestFirst(anchor, &item->position, &item->hitBy->position);
+    StopNoShadow();
+    Vec3_Subtract_DestFirst(anchor, &position, &hitBy->position);
 }
 
 /* Begin circling back round the hitter for `frames` frames, counted down
  * in `*timer`. */
-static inline void Item_BeginOrbitHitterFor(ItemObject *item, Vec *anchor, unsigned int *timer, unsigned int frames)
+inline void ItemObject::BeginOrbitHitterFor(Vec *anchor, unsigned int *timer, unsigned int frames)
 {
-    Item_BeginOrbitHitter(item, anchor);
+    BeginOrbitHitter(anchor);
     *timer = frames;
 }
 
 /* Stop the item, hide its shadow and start its way back to the owner's
  * hand: no progress yet, at the item's present scale. */
-static inline void Item_BeginReturnToOwner(ItemObject *item, float *tether, float *tetherScale)
+inline void ItemObject::BeginReturnToOwner(float *tether, float *tetherScale)
 {
-    Item_StopNoShadow(item);
+    StopNoShadow();
     *tether = 0.0f;
-    *tetherScale = item->scale;
+    *tetherScale = scale;
 }
 
 #endif /* GAME_ITEMORBITINLINE_H */

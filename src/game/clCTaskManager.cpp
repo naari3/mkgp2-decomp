@@ -16,7 +16,7 @@ void clCTaskManager::Update() {
     while (it != tasks.end()) {
         clCTaskInterface *t = *it;
         if (t->CanUpdate()) {
-            t->Update();
+            t->run();
         }
         ++it;
     }

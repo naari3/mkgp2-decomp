@@ -5,16 +5,48 @@
  */
 #include "game/extlib.h"
 #include "game/types/GXChannel.h"
-
-#include "game/GXChannelPrivate.h"
+#include "game/types/HSD_PObj.h"
+#include "game/types/HSD_MObj.h"
+#include "game/types/HSD_TObj.h"
+#include "sysdolphin/baselib/dobj.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_CObj.h"
+#include "sysdolphin/baselib/cobj.h"
+#include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/lobj.h"
-#include <dolphin/gx/GXStruct.h>
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/DObjNav.h"
+
+/* GXChannel binds an HSD JObj/DObj pair (with its MObj and first PObj) as
+ * the current GX render state. The HSD objects are the shared game/types
+ * views of the sysdolphin baselib ones (JOBJ_* flags: game/types/HSD_JObj.h);
+ * GX types are the SDK's. */
+
+/* game/types/VtxDesc.h (HSD_PObj::verts) with the SDK's enum types, for the
+ * GX calls. */
+typedef struct HSD_VtxDescList {
+    GXAttr attr;          /* 0x00 */
+    GXAttrType attr_type; /* 0x04 */
+    GXCompCnt comp_cnt;   /* 0x08 */
+    GXCompType comp_type; /* 0x0C */
+    u8 frac;              /* 0x10 */
+    u16 stride;           /* 0x12 */
+    void *vertex;         /* 0x14 */
+} HSD_VtxDescList;
+
+#define POBJ_CULLFRONT (1 << 14)
+#define POBJ_CULLBACK (1 << 15)
+
+/* sysdolphin functions that no header here declares. */
 extern "C" {
+void HSD_JObjSetCurrent(HSD_JObj *jobj);
+void HSD_MObjSetCurrent(HSD_MObj *mobj);
+void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
+void HSD_StateSetCullMode(GXCullMode mode);
+
 /* Heap the texture palettes are loaded into (texPalette.cpp is its only
  * user), -1 = the current heap. Defined here: it lies in .sdata right behind
  * the unit in front of this file and ahead of every later unit's. */
@@ -27,9 +59,6 @@ enum PObjSetupFlag {
     SETUP_HIGHLIGHT = 1 << 2,
     SETUP_NORMAL_PROJECTION = SETUP_REFLECTION | SETUP_HIGHLIGHT
 };
-
-#define TEX_COORD_REFLECTION 1
-#define TEX_COORD_HILIGHT 2
 
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
 extern const int g_lightingSetupFlags;
@@ -54,7 +83,7 @@ struct HSD_TECnst {
     u8 idx;           /* 0x0F */
 };
 
-/* dolphin/gx/GXTev.h clashes with this unit's own u32 */
+/* The konstant colour registers GXChannel_PushChannelColors loads (.data). */
 GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 
 static const GXTevRegID kTevColorRegs[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
@@ -131,7 +160,8 @@ int GXChannel::Bind() {
  * setupArrayDesc and setupVtxDesc. With them as functions of their own Bind
  * has 30 statements or fewer, so the compiler inlines it into the
  * constructor by itself (with the loops written out it has 33 and the
- * constructor needed a hand copy). */static void SetupVtxDesc(HSD_PObj *pobj) {
+ * constructor needed a hand copy). */
+static void SetupVtxDesc(HSD_PObj *pobj) {
     GXClearVtxDesc();
     for (HSD_VtxDescList *desc = (HSD_VtxDescList *)pobj->verts; desc->attr != GX_VA_NULL; desc++) {
         GXSetVtxDesc(desc->attr, desc->attr_type);
@@ -175,8 +205,7 @@ int GXChannel::Unbind() {
     return 1;
 }
 
-/* The game's copy of sysdolphin's
- * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
+/* The game's copy of sysdolphin's HSD_TExpSetReg (texp.c). Collects the constant
  * colour registers of a TEV constant list and pushes the changed ones with
  * GXSetTevKColor / GXSetTevColor.
  *
@@ -309,8 +338,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
     }
 }
 
-/* Draw a bound GX channel with a
- * new model matrix.
+/* Draw a bound GX channel with a new model matrix.
  *
  * Copies `mtx` into the channel's JObj, builds the position matrix against
  * the current camera view, loads position/normal(/texture) matrices the way
@@ -360,7 +388,7 @@ int GXChannel::PushTransform(Mtx mtx) {
         }
     }
 
-    GXChannel_PushChannelColors((HSD_TECnst *)this->dobj->mobj->texp);
+    GXChannel_PushChannelColors((HSD_TECnst *)dobj->mobj->texp);
 
     for (HSD_DObj *dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         for (HSD_PObj *pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {

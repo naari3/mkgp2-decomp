@@ -5,6 +5,13 @@
 #include "game/types/PcbConnState.h"
 #include "triforce/acsocket.h"
 
+/* The link runs on one of the ports 5000 to 5008: listener and connection
+ * step through them when one does not work. */
+enum {
+    PCB_PORT_BASE = 5000,
+    PCB_PORT_LAST = 8  /* the highest portCycle */
+};
+
 struct PcbListener {
     /* 0x00 */ int socket;
     /* 0x04 */ int state;  /* PcbConnState: OPEN .. ACCEPT, ACTIVE once a peer is accepted */
@@ -12,9 +19,9 @@ struct PcbListener {
     /* 0x0C */ int acceptedSocket;
     /* 0x10 */ int addressSize;  /* acAccept's in/out length */
     /* 0x14 */ int retries;
-    /* 0x18 */ int portCycle;  /* port 5000 + portCycle */
+    /* 0x18 */ int portCycle;  /* PCB_PORT_BASE + portCycle */
     /* 0x1C */ int timeout;
-    /* 0x20 */ AcSockAddrIn address;   /* ours, port 5000 + portCycle */
+    /* 0x20 */ AcSockAddrIn address;   /* ours, PCB_PORT_BASE + portCycle */
     /* 0x30 */ AcSockAddrIn accepted;  /* the peer acAccept returned */
 
     PcbListener();

@@ -13,8 +13,8 @@ int ItemTable_Find(const T *tbl, int count, int itemId) {
     return -1;
 }
 
-inline int ItemStateBlock::TryStart(int itemId, ItemObject *source) { /* 0x800512E4 size:0x20 */
-    return this->TryStartByCategory(itemId, source);
+inline int ItemStateBlock::TryStart(int itemId, ItemObject *source) {
+    return TryStartByCategory(itemId, source);
 }
 
 /* The category tables are file-local .rodata (see the definitions near the
@@ -37,69 +37,70 @@ static void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, int idx) 
     m4->ClearVelocity();
     self->effect = sBossGrabItems[idx].effect;
 }
-inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { /* 0x80051304 size:0x344 */
+
+inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) {
     int idx;
 
     idx = ItemTable_Find(sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
-        if (this->curItemId >= 0) {
+        if (curItemId >= 0) {
             return ITEMAPPLY_NO_HIT;
         }
         if (itemId == ITEM_BLOCK_M || itemId == ITEM_BLOCK_L) {
-            int st = this->owner->driver->chara;
+            int st = owner->driver->chara;
             if (st == CHARA_MARIO || st == CHARA_LUIGI) {
                 return ITEMAPPLY_NO_HIT;
             }
         }
-        this->curItemId = itemId;
-        this->Projectile(idx, source);
+        curItemId = itemId;
+        Projectile(idx, source);
         return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sTrapItems, 0xb, itemId);
     if (idx >= 0) {
-        if (this->curItemId >= 0) {
+        if (curItemId >= 0) {
             return ITEMAPPLY_NO_HIT;
         }
-        this->curItemId = itemId;
-        this->Trap(idx, source);
+        curItemId = itemId;
+        Trap(idx, source);
         return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sExplosionItems, 0x9, itemId);
     if (idx >= 0) {
-        if (this->curItemId >= 0) {
+        if (curItemId >= 0) {
             return ITEMAPPLY_NO_HIT;
         }
-        this->curItemId = itemId;
-        this->Explosion(idx, source);
+        curItemId = itemId;
+        Explosion(idx, source);
         return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
         clPlayCamera *bb;
 
-        if (this->curItemId >= 0) {
+        if (curItemId >= 0) {
             return ITEMAPPLY_NO_HIT;
         }
-        this->curItemId = itemId;
-        this->damage->TornadoLift(&this->owner->movement->orientation);
-        this->owner->ShakeWheel();
-        KartMovement *m = this->owner->movement.get();
+        curItemId = itemId;
+        damage->TornadoLift(&owner->movement->orientation);
+        owner->ShakeWheel();
+        KartMovement *m = owner->movement.get();
         m->ClearVelocity();
-        bb = this->owner->camera.get();
+        bb = owner->camera.get();
         bb->SetHoldMode(CAMHOLD_FIXED_XZ);
         Vec3c vt;
-        KartMovement *m2 = this->owner->movement.get();
+        KartMovement *m2 = owner->movement.get();
         vt.Set(m2->orientation.m[3][0], m2->orientation.m[3][1], m2->orientation.m[3][2]);
         bb->SetFixedPosition(&vt);
-        this->effect = sTornadoItems[idx].effect;
+        effect = sTornadoItems[idx].effect;
         return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sBossGrabItems, 0x1, itemId);
     if (idx >= 0) {
-        if (this->curItemId >= 0) {
+        if (curItemId >= 0) {
             return ITEMAPPLY_NO_HIT;
         }
-        this->curItemId = itemId;
+        curItemId = itemId;
         TryStartBossGrab(this, source, idx);
         return ITEMAPPLY_STARTED;
     }
@@ -118,7 +119,7 @@ static void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
 /* const source: GC/2.6 then hoists the velocity loads into the prologue. The
  * three vectors have destructors; p is declared where it is filled, so its
  * cleanup range starts there as in the target's table. */
-inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x80051648 size:0x1EC */
+inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) {
     const ItemObject *obj = source;
     Vec3c a(0.0f, 20.0f, 0.0f); /* sp+0x24 */
     Vec3c d; /* sp+0x18 */
@@ -126,28 +127,28 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x
 
     d.Set(obj->velocity.x, obj->velocity.y, obj->velocity.z);
     d.Normalize();
-    this->damage->TryArmFly(&a, &d, &this->owner->movement->orientation);
-    this->owner->ShakeWheel();
-    KartMovement *m = this->owner->movement.get();
+    damage->TryArmFly(&a, &d, &owner->movement->orientation);
+    owner->ShakeWheel();
+    KartMovement *m = owner->movement.get();
     m->ClearVelocity();
-    bb = this->owner->camera.get();
+    bb = owner->camera.get();
     bb->SetHoldMode(CAMHOLD_RISE);
     Vec3c p; /* sp+0xc */
-    KartMovement *m2 = this->owner->movement.get();
+    KartMovement *m2 = owner->movement.get();
     p.Set(m2->orientation.m[3][0], m2->orientation.m[3][1], m2->orientation.m[3][2]);
     bb->SetFixedPosition(&p);
-    this->effect = sExplosionItems[idx].effect;
+    effect = sExplosionItems[idx].effect;
 }
 
-/* Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv: matched 2026-11-10, see regalloc_patterns §83
- * (literal 1/60, id/flag pair copied as a struct). */
-inline void ItemStateBlock::Trap(int idx, ItemObject *source) { /* 0x80051834 size:0x23C */
+/* The kart ran into a trap item (Trap) or was hit by a thrown one
+ * (Projectile). */
+inline void ItemStateBlock::Trap(int idx, ItemObject *source) {
     float scale = 1.0f;
     int i;
     if (source != 0) {
         ItemObject *o = source;
         Matrix44 mtx;
-        mtx.Set(this->owner->movement->orientation);
+        mtx.Set(owner->movement->orientation);
         Vec3c d(o->position.x - mtx.m[3][0], o->position.y - mtx.m[3][1], o->position.z - mtx.m[3][2]);
         Vec3c dir(mtx.m[0][0], mtx.m[0][1], mtx.m[0][2]);
         if (dir.Dot(d) < 0.0f) {
@@ -156,35 +157,31 @@ inline void ItemStateBlock::Trap(int idx, ItemObject *source) { /* 0x80051834 si
         scale *= sTrapItems[idx].slipScale;
     }
     {
-        KartMovement *mv = this->owner->movement.get();
+        KartMovement *mv = owner->movement.get();
         Vec3c v;
         ItemGetVelocity(&v, mv);
         v.Scale(1.0f / 60.0f);
         v.Scale(sTrapItems[idx].velocityScale);
-        this->damage->TryArmSlip(&v, sTrapItems[idx].timer, mv->yaw, scale);
+        damage->TryArmSlip(&v, sTrapItems[idx].timer, mv->yaw, scale);
     }
-    {
-        this->owner->driver->itemBus->slipYawRate = scale;
-        this->effect = sTrapItems[idx].effect;
-    }
+    owner->driver->itemBus->slipYawRate = scale;
+    effect = sTrapItems[idx].effect;
 }
 
 /* The item pushes the kart along the item's direction, at the kart's own speed
  * scaled by the row's velocityScale (the impact damage action). */
-inline void ItemStateBlock::Projectile(int idx, ItemObject *source) { /* 0x80051A70 size:0x248 */
+inline void ItemStateBlock::Projectile(int idx, ItemObject *source) {
     const ItemObject *obj = source;
     Vec3c d;
     d.Set(obj->velocity.x, obj->velocity.y, obj->velocity.z);
     d.Normalize();
-    KartMovement *mv = this->owner->movement.get();
+    KartMovement *mv = owner->movement.get();
     Vec3c ownVelocity;
     ItemGetVelocity(&ownVelocity, mv);
     d.Scale(ownVelocity.Length());
     d.Scale(1.0f / 60.0f);
     d.Scale(sProjectileItems[idx].velocityScale);
-    this->damage->TryArmImpact(&d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
-    {
-        this->effect = sProjectileItems[idx].effect;
-    }
+    damage->TryArmImpact(&d, &owner->movement->orientation, sProjectileItems[idx].timer);
+    effect = sProjectileItems[idx].effect;
 }
 

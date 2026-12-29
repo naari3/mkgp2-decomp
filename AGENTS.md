@@ -29,7 +29,10 @@ downloaded.
    offset of the DOL (the Python lines in `tools/cloud_setup.sh` step 1 cut
    it out and check the hash), or extract `sys/main.dol` with Dolphin.
 3. `python3 configure.py` then `ninja`. The first configure downloads the
-   compilers, dtk, wibo, binutils, objdiff-cli and sjiswrap into `build/`.
+   compilers (from `files.decomp.dev`), dtk, wibo, binutils, objdiff-cli and
+   sjiswrap (GitHub releases) into `build/`. If only the compilers are blocked,
+   unpack `compilers_<tag>.zip` into `build/compilers` and configure with
+   `--compilers build/compilers`.
    On a machine where those downloads are blocked, fill `build/compilers`,
    `build/binutils` and `build/tools` yourself and ALWAYS configure with
    `python3 configure.py --binutils build/binutils --compilers build/compilers --wrapper build/tools/wibo`
@@ -121,6 +124,13 @@ not the way to set up anyone else's machine.
   `SJIS_WORD`, `ARGS_ORDER`, the `#ifdef __MWERKS__` wrappers) and write new
   code the same way (`docs/notes/port_abi.md`). PC-only behaviour does not
   belong here; it lives in mkgp2-pc as a patch.
+  `python3 -I tools/host_check.py` checks that the units you changed still
+  compile with the port's clang. `--link` also links the whole tree the
+  way the port does without graphics (about 2 minutes the first time; needs
+  clang, gcc-multilib and lib32z1-dev) and reports, without failing,
+  port patches that no longer apply, units that do not compile, link
+  errors, and game functions or data the PC link now has to stub (`LOST
+  CODE` / `LOST DATA`): a definition the port loses with this change.
 - **Knowledge goes into the repository**: a technique that worked gets a
   section in `docs/regalloc_patterns.md` or `docs/notes/`, a tool goes under
   `tools/`. A rule change gets ONE dated line at the top of

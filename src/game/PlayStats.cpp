@@ -132,6 +132,14 @@ static void PlayStats_Count(unsigned int *counter) {
     }
 }
 
+/* Counts one event a play, noted in `counted`. */
+static inline void PlayStats_CountOnce(unsigned char &counted, unsigned int *counter) {
+    if (counted == 0) {
+        counted = 1;
+        PlayStats_Count(counter);
+    }
+}
+
 void PlayStats_IncCoinInserted() {
     if (g_playStatsEnabled == 0) {
         return;
@@ -229,20 +237,11 @@ void PlayStats_IncAllCupsCleared3rdMilestone() {
         return;
     }
     if (g_ccClass == CCCLASS_50) {
-        if (g_allCups3rdCounted0 == 0) {
-            g_allCups3rdCounted0 = 1;
-            PlayStats_Count(&g_playStats.allCups3rd[0]);
-        }
+        PlayStats_CountOnce(g_allCups3rdCounted0, &g_playStats.allCups3rd[0]);
     } else if (g_ccClass == CCCLASS_100) {
-        if (g_allCups3rdCounted1 == 0) {
-            g_allCups3rdCounted1 = 1;
-            PlayStats_Count(&g_playStats.allCups3rd[1]);
-        }
+        PlayStats_CountOnce(g_allCups3rdCounted1, &g_playStats.allCups3rd[1]);
     } else {
-        if (g_allCups3rdCounted2 == 0) {
-            g_allCups3rdCounted2 = 1;
-            PlayStats_Count(&g_playStats.allCups3rd[2]);
-        }
+        PlayStats_CountOnce(g_allCups3rdCounted2, &g_playStats.allCups3rd[2]);
     }
 }
 
@@ -252,20 +251,11 @@ void PlayStats_IncAllCupsClearedFinalMilestone() {
         return;
     }
     if (g_ccClass == CCCLASS_50) {
-        if (g_allCupsFinalCounted0 == 0) {
-            g_allCupsFinalCounted0 = 1;
-            PlayStats_Count(&g_playStats.allCupsFinal[0]);
-        }
+        PlayStats_CountOnce(g_allCupsFinalCounted0, &g_playStats.allCupsFinal[0]);
     } else if (g_ccClass == CCCLASS_100) {
-        if (g_allCupsFinalCounted1 == 0) {
-            g_allCupsFinalCounted1 = 1;
-            PlayStats_Count(&g_playStats.allCupsFinal[1]);
-        }
+        PlayStats_CountOnce(g_allCupsFinalCounted1, &g_playStats.allCupsFinal[1]);
     } else {
-        if (g_allCupsFinalCounted2 == 0) {
-            g_allCupsFinalCounted2 = 1;
-            PlayStats_Count(&g_playStats.allCupsFinal[2]);
-        }
+        PlayStats_CountOnce(g_allCupsFinalCounted2, &g_playStats.allCupsFinal[2]);
     }
 }
 
@@ -329,7 +319,7 @@ void PlayStats_IncVsPlay() {
 }
 
 /* Counts a time trial play of this course and round (short, long, reverse). */
-extern "C" void PlayStats_IncTaPlay() {
+void PlayStats_IncTaPlay() {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -356,7 +346,7 @@ extern "C" void PlayStats_IncTaPlay() {
 /* Counts, for this course and round, a 150cc time trial without the ghost
  * that beat the course record (clGameTimeAttack; the bookkeeping shows it
  * as STAFF GHOST PLAY NUMBER). */
-extern "C" void PlayStats_IncTaBestRecord() {
+void PlayStats_IncTaBestRecord() {
     if (g_playStatsEnabled == 0) {
         return;
     }

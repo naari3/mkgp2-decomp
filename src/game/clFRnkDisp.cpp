@@ -12,11 +12,14 @@
 #include "game/types/clFaceRank.h"
 #include "game/CounterPop.h"
 #include "game/SpriteShowInline.h"
+#include "game/SafeDelete.h"
+#include "game/ItemEffectBusPrivate.h"
 
 extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
     {64.399994f, 408.2f}
 };
+
 /* Where the face moves while a reaction plays; the head of the
  * unit's .sdata2 pool (8 bytes, so a named object there, before the code's
  * literals). */
@@ -85,8 +88,8 @@ void clFaceRank::Draw() {
         return;
     }
     float sy;
-    float sx = this->scale * (1.4f * g_faceIconScaleX);
-    sy = this->scale * (1.4f * g_faceIconScaleY);
+    float sx = scale * (1.4f * g_faceIconScaleX);
+    sy = scale * (1.4f * g_faceIconScaleY);
     unsigned char active = 0;
     if (photo != -1) {
         SpriteHandle_SetPos(sprites[0], x, y);
@@ -96,7 +99,7 @@ void clFaceRank::Draw() {
     }
     SpriteHandle_SetActiveFlag(sprites[0], active);
     SpriteHandle_RecomputeCull(sprites[0]);
-    float width = 310.0f / (450.0f / 1.4f) * this->scale;
+    float width = 310.0f / (450.0f / 1.4f) * scale;
     float scale = this->scale;
     SpriteHandle_SetPos(sprites[2], x, y);
     SpriteHandle_SetScale(sprites[2], width, 1.4f * 380.0f / 545.0f * scale);
@@ -141,17 +144,11 @@ clFRnkDisp::clFRnkDisp(int layer_)
 }
 
 clFRnkDisp::~clFRnkDisp() {
-    if (faceEffect) {
-        delete faceEffect;
-        faceEffect = 0;
-    }
-    if (faceRank) {
-        delete faceRank;
-        faceRank = 0;
-    }
+    SAFE_DELETE(faceEffect);
+    SAFE_DELETE(faceRank);
 }
 
-extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(layer); }
+clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(layer); }
 
 inline void clFaceRank::HideFaceRank() {
     hidden = 1;
@@ -159,6 +156,7 @@ inline void clFaceRank::HideFaceRank() {
         SpriteHandle_Hide(sprites[i]);
     }
 }
+
 /* The player's face with the rank in the HUD: slides in during the countdown,
  * pops at "GO". A slide-out just hides it at once (the slide set for it is
  * never shown). */
@@ -178,22 +176,22 @@ void clFRnkDisp::Update() {
         break;
     case PHASE_READY:
         if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(scale);
             phase = PHASE_POP;
         }
         break;
     case PHASE_POP:
-        if (scale->Done() && 1.0f == scale->Value()) {
+        if (scale->Done() && scale->Value() == 1.0f) {
             phase = PHASE_SHOWN;
         }
         break;
     case PHASE_SHOWN:
         break;
     case PHASE_SLIDE_OUT: {
-        this->faceRank->HideFaceRank();
+        faceRank->HideFaceRank();
         phase = PHASE_HIDDEN;
-        this->x = g_faceRankHudPos[hudRow].x;
-        this->y = g_faceRankHudPos[hudRow].y;
+        x = g_faceRankHudPos[hudRow].x;
+        y = g_faceRankHudPos[hudRow].y;
         selected = 0;
         state = STATE_IDLE;
         break;
@@ -221,22 +219,21 @@ void clFRnkDisp::Update() {
         y = this->y;
         x = this->x - value;
     }
-    if (this->faceRank) {
+    if (faceRank) {
         clFaceRank *faceRank = this->faceRank;
         faceRank->x = x;
         faceRank->y = y;
         this->faceRank->scale = scale->Value();
         this->faceRank->Draw();
     }
-    if (this->faceEffect) {
+    if (faceEffect) {
         clFaceEffect *faceEffect = this->faceEffect;
         faceEffect->x = x;
         faceEffect->y = y;
         this->faceEffect->scale = 1.4f;
         this->faceEffect->Update(1);
     }
-    scale->Step();
-    ScaleCounter_ContinuePop(scale);
+    ScaleCounter_StepPop(scale);
 }
 
 void clFRnkDisp::Draw() {
@@ -254,7 +251,6 @@ void clFRnkDisp::Start(int delay) {
 }
 
 /* Keep the bus test and the reaction check in the same inline operation. */
-#include "game/ItemEffectBusPrivate.h"
 
 /* Whether an item struck the kart and set a reaction. */
 inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
@@ -264,6 +260,7 @@ inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
     }
     return changed;
 }
+
 /* When the player is newly struck by a face item (graffiti, Wario's nose,
  * pie, pump, Waluigi missile, giant pencil, mask) the face flies to the
  * middle of the screen (g_faceRankCenterPos), plays that reaction and flies

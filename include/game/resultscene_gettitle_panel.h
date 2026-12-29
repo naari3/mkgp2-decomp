@@ -14,7 +14,7 @@
  * while their exception tables are generated right behind the function that
  * first names each (Finish through the class's table, ChoicePanel::Draw
  * behind clCSPartsGetTitle::Draw, ChoicePanel::Update and what it calls
- * behind clCSPartsGetTitle::Update, the constructor and destructor behind
+ * behind clCSPartsGetTitle::run, the constructor and destructor behind
  * the detail screen's). That is how inline functions of an included file
  * are generated. The other users of the panel (clFlowEntry, clMnCardT01,
  * the continue screens ...) come later in the link and call this copy.

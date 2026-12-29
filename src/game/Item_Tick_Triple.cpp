@@ -9,7 +9,7 @@
 
 /* The triple items (ITEM_TRIPLE_SHELL .. ITEM_TRIPLE_KURO_KOURA). The item
  * itself is never thrown: it spawns the single item (`child`) the kart holds
- * next. A use (u00.directHit) throws that one and spawns the next;
+ * next. A use (used) throws that one and spawns the next;
  * ITEM_LAUNCH_RELEASE throws it and ends, ITEM_LAUNCH_DISCARD takes it away
  * unused and ends. */
 void Item_Tick_Triple(ItemObject *self) {
@@ -18,7 +18,7 @@ void Item_Tick_Triple(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->state++;
     case ITEM_STATE_ACTIVE:
-        w->u00.directHit = 0;
+        w->used = 0;
         w->child = 0;
         switch (self->kind) {
         case ITEM_TRIPLE_SHELL:
@@ -67,7 +67,7 @@ void Item_Tick_Triple(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_REACT:
-        if (w->u00.directHit || w->launch == ITEM_LAUNCH_RELEASE) {
+        if (w->used || w->launch == ITEM_LAUNCH_RELEASE) {
             if (w->child) {
                 ItemObject_SetLaunch(w->child, ITEM_LAUNCH_RELEASE);
                 ItemObject_SetDirection(w->child, w->dir);

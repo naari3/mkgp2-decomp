@@ -12,32 +12,20 @@
 #include "game/TerrainFlags.h"
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
-#include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/math_fns.h"
-#include "game/clObjCollChecker.h"
 #include "game/KartItem.h"
 #include "sysdolphin/baselib/mtx.h"
-/* Owned by clGameMain.h and types/AISystem.h, which need the MSL headers
- * (<memory>); this unit builds without them. */
-extern "C" {
-extern struct clEnemyThink *g_enemyThinks[];
-extern struct clObjCollChecker *g_objCollChecker;
-struct clCarObject *GetPlayerCarBySlot(int slot);
-}
-#include "game/types/math_fns.h"
 
 #include "game/types/Vec.h"
 #include "game/clNormal3D.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/ItemGroundProbe.h"
+#include "game/Terrain_FlagsToTypeId.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/KartVisual.h"
 #include "game/Item.h"
-#include "game/StrPcbDevice.h"
 #include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
-#include "game/KartItem.h"
 
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */
@@ -74,11 +62,10 @@ inline void KartVisual::SetVisualState(int r, int restart) {
 /* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
  * KartVisual::ClearItemVisual (the self-call there passes no eq). */
 inline void KartVisual::ReapplyCompact(int item, int restart) {
-    int prev = primaryItem;
-    unsigned char same = item == prev;
+    unsigned char same = item == primaryItem;
 
-    if (prev != -1) {
-        ClearItemVisual(prev);
+    if (primaryItem != -1) {
+        ClearItemVisual(primaryItem);
     }
     primaryItem = item;
     int r = 0;
@@ -143,12 +130,11 @@ void KartVisual::TriggerShadowArea() {
  * invisible mushrooms', in the secondary state). restart 1 starts the
  * state's frame count again. */
 void KartVisual::SetPrimaryItemVisual(int item, int restart) {
-    int prev = primaryItem;
-    ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
+    ItemVisualChange change = item == primaryItem ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
 
-    if (prev != -1) {
-        ClearItemVisual(prev);
+    if (primaryItem != -1) {
+        ClearItemVisual(primaryItem);
     }
     primaryItem = item;
     int r = 0;
@@ -210,11 +196,10 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
  * the kart, the tornado fades its model for 60 frames. A hit without a visual
  * state gives 30 frames of the damage blink instead. */
 void KartVisual::SetSecondaryItemVisual(int item, int restart) {
-    int prev = secondaryItem;
-    ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
+    ItemVisualChange change = item == secondaryItem ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
-    if (prev != -1) {
-        ClearItemVisual(prev);
+    if (secondaryItem != -1) {
+        ClearItemVisual(secondaryItem);
     }
     secondaryItem = item;
     int r = 0;
@@ -418,9 +403,8 @@ void KartVisual::ClearItemVisual(int item) {
     } else {
         secondaryItem = -1;
     }
-    int prev = primaryItem;
-    if (prev != -1) {
-        ReapplyCompact(prev, 1);
+    if (primaryItem != -1) {
+        ReapplyCompact(primaryItem, 1);
     } else if (secondaryItem != -1) {
         SetSecondaryItemVisual(secondaryItem, 1);
     }
@@ -585,9 +569,6 @@ void KartVisual::PulseDashFx() {
  * ITEMFX_PUNCTURE is set, the side from actionMode), and eases the kart's
  * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
-    float l;
-    float r;
-
     ItemEffectBus *st = driver->itemBus;
     if (shadowAreaFrames > 0) {
         shadowAreaFrames--;
@@ -666,35 +647,28 @@ void KartVisual::Tick(int display) {
     }
     driver->SetUniformScale_4Wheels(wheelScale);
 
-    {
-        float inc;
-        if (tireRate < 0.7f) {
-            inc = 0.1f;
-        } else {
-            inc = -0.1f;
-        }
-        float max = 0.49f;
-        if (fullTireStrength == 1) {
-            max = 1.0f;
-        }
-        tireStrength = Saturate<float>(tireStrength + inc, 0.0f, max);
+    float inc;
+    if (tireRate < 0.7f) {
+        inc = 0.1f;
+    } else {
+        inc = -0.1f;
     }
-    {
-        float steer = this->steer;
-        float a;
-        l = tireStrength;
-        r = l;
-        {
-            double d = __fabs(steer);
-            a = d;
-        }
-        if (a > 0.2f) {
-            float k = 0.5f * (1.0f - a) + 0.5f;
-            if (steer < 0.0f) {
-                l *= k;
-            } else {
-                r = l * k;
-            }
+    float max = 0.49f;
+    if (fullTireStrength == 1) {
+        max = 1.0f;
+    }
+    tireStrength = Saturate<float>(tireStrength + inc, 0.0f, max);
+    float steer = this->steer;
+    float l = tireStrength;
+    float r = l;
+    double d = __fabs(steer);
+    float a = d;
+    if (a > 0.2f) {
+        float k = 0.5f * (1.0f - a) + 0.5f;
+        if (steer < 0.0f) {
+            l *= k;
+        } else {
+            r = l * k;
         }
     }
     if (tireEffectsEnabled == 0 || suppressTireEffect == 1 || dashFx == 1) {
@@ -731,19 +705,17 @@ void KartVisual::Tick(int display) {
         pendingTireStrength = 0.0f;
     }
 
-    {
-        float add = 0.0f;
-        st = driver->itemBus;
-        if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
-            if (st->actionMode == 1) {
-                add = (-10.0f);
-            } else {
-                add = 10.0f;
-            }
+    float add = 0.0f;
+    st = driver->itemBus;
+    if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
+        if (st->actionMode == PUNCTURE_LEFT) {
+            add = -10.0f;
+        } else {
+            add = 10.0f;
         }
-        lean += Saturate<float>(targetLean + add - lean, (-1.5f), 1.5f);
-        st->timer48 = DEG_TO_RAD_D(lean);
     }
+    lean += Saturate<float>(targetLean + add - lean, (-1.5f), 1.5f);
+    st->lean = DEG_TO_RAD_D(lean);
     if (drawSpecialEffect == 1) {
         effect->SetDrawSpecialEffect(1);
     } else {

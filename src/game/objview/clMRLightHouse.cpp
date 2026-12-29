@@ -24,7 +24,7 @@ clMRLightHouse::~clMRLightHouse() {
 
 void clMRLightHouse::Update() {
     if (model) {
-        rot += 0.006283186f;
+        rot += 0.001f * MTXDegToRad(360.0f);
         if (rot >= MTXDegToRad(360.0f)) {
             rot -= MTXDegToRad(360.0f);
         }

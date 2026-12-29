@@ -3,7 +3,7 @@
 
 /* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). The
  * method names are guesses. */
-/* The UART functions (triforce/amuart.c) as Sci2Port and Sci2Card's inlines
+/* The UART functions (triforce/amuart.c) as clTriforceSci2Device and Sci2Card's inlines
  * call them: triforce/amuart.h takes long and long * (these pass an int *) and
  * does not declare AmUart_Open1. */
 #include "game/types/operator_new.h"
@@ -54,7 +54,7 @@ enum Sci2CardCmd {
 };
 
 /* The card reader link on the Triforce SCI2 port (Sci2Card.cpp). */
-typedef struct Sci2Card {
+struct Sci2Card {
     Sci2Card();
     inline ~Sci2Card(); /* Sci2Card.cpp */
     void AllocAndOpenSci2();
@@ -148,9 +148,7 @@ typedef struct Sci2Card {
     /* Sends n bytes, each repeated until the port takes it. */
     inline void SendRaw(int n, unsigned char *p)
     {
-        int i;
-
-        for (i = 0; n > 0;) {
+        for (int i = 0; n > 0;) {
             if (SendByte(p[i]) == 0) {
                 i++;
                 n--;
@@ -207,21 +205,16 @@ typedef struct Sci2Card {
      * 3 for a bad sum. Receive writes the same test out. */
     inline int CheckFrame(unsigned char *rx, int rxLen)
     {
-        int len;
-        unsigned char *q;
-        int sum;
-        int i;
-
         if (rxLen < 2) {
             return 1;
         }
-        len = rx[1];
+        int len = rx[1];
         if (rxLen != len + 2) {
             return 1;
         }
-        sum = len;
-        q = rx + 2;
-        for (i = len - 1; i > 0; i--) {
+        int sum = len;
+        unsigned char *q = rx + 2;
+        for (int i = len - 1; i > 0; i--) {
             sum ^= *q++;
         }
         if ((unsigned char)sum != rx[len + 1]) {
@@ -242,7 +235,6 @@ typedef struct Sci2Card {
         unsigned char *q;
         int sum;
         int len;
-        int i;
 
         if (Available(&count) == 0 && count > 0) {
             while (RecvByte(&c) == 0) {
@@ -261,7 +253,7 @@ typedef struct Sci2Card {
                     } else {
                         sum = len;
                         q = rx + 2;
-                        for (i = len - 1; i > 0; i--) {
+                        for (int i = len - 1; i > 0; i--) {
                             sum ^= *q++;
                         }
                         if ((unsigned char)sum != rx[len + 1]) {
@@ -292,23 +284,20 @@ typedef struct Sci2Card {
     int m_txLen;
     unsigned char *m_rxBuf;
     int m_rxLen;
-    struct Sci2Port *m_port;
+    struct clTriforceSci2Device *m_port;
     int m_retry;
     int m_sendDelay;     /* frames to wait before the next send (0 after SetState) */
     int m_replyTimeout;  /* frames left for the reply (120 after SetState) */
-} Sci2Card;
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+};
 
 struct Sci2Card;
 
-extern "C" {
-
 struct Sci2Card *Sci2Card_Singleton_Get(void);
-/* BootDispatcher's call leaves 0 in r3, as if the function took an int */
 struct Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused);
 void Sci2Card_Shutdown(void);
+extern "C" {
+
+/* BootDispatcher's call leaves 0 in r3, as if the function took an int */
 
 }
 

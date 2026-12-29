@@ -1,13 +1,10 @@
 #ifndef GAME_CLCPOP_H
 #define GAME_CLCPOP_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-extern "C" {
-
 void clCpopFail_Preload(void);
 void clCpopSuccess_Preload(void);
+extern "C" {
+
 
 }
 
@@ -34,7 +31,7 @@ struct clCpopSuccess : clCTaskInterface {
     clCpopSuccess(int layer_, int id_);
     ~clCpopSuccess();
     void Finish() { delete this; }
-    void Update();
+    void run();
     void Draw();
     void Intro();
     void StepWord();
@@ -47,7 +44,7 @@ struct clCpopFail : clCTaskInterface {
     clCpopFail(int layer_, int id_);
     ~clCpopFail();
     void Finish() { delete this; }
-    void Update();
+    void run();
     void Draw();
 };
 

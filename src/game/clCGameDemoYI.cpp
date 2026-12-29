@@ -15,7 +15,6 @@
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
-#include "game/Scene3D.h"
 #include "game/Terrain.h"
 #include "game/types/clCGameDemo.h"
 #include "game/types/CollisionFile.h"
@@ -40,7 +39,7 @@ clCGameDemoYI::clCGameDemoYI() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     driver = 0;
     visual = 0;
@@ -52,7 +51,7 @@ clCGameDemoYI::clCGameDemoYI() {
     DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_demoYIPlayerJointName);
     ProcessSystemTick(0);
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
     for (int i = 0; i < 50; i++) {
         char name[0x40];
         sprintf(name, "%s_%d_joint", g_demoYICoinJointPrefix, i);
@@ -75,8 +74,8 @@ clCGameDemoYI::clCGameDemoYI() {
 
 clCGameDemoYI::~clCGameDemoYI() {
     Frame_SetHook(0, 0);
-    if (drawHandle >= 0) {
-        SceneLights_RemoveByOwner(drawHandle);
+    if (lightsOwner >= 0) {
+        SceneLights_RemoveByOwner(lightsOwner);
     }
     CoinSystem_Shutdown();
     SetPlayerCarObject(0);
@@ -94,10 +93,8 @@ clCGameDemoYI::~clCGameDemoYI() {
 int clCGameDemoYI::Update() {
     if (first) {
         first = 0;
-    } else {
-        if ((time += 1.0f) >= 300.0f) {
-            return SCENE_CHALLENGE;
-        }
+    } else if ((time += 1.0f) >= 300.0f) {
+        return SCENE_CHALLENGE;
     }
     DemoScene_Seek(normal, scene, time);
     Vec prev;
@@ -108,7 +105,7 @@ int clCGameDemoYI::Update() {
     Vec d;
     PSVECSubtract(&cur, &prev, &d);
     float dist = PSVECMag(&d);
-    if (0.0f != dist && time > 0.0f) {
+    if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);

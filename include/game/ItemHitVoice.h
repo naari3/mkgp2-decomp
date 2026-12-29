@@ -7,12 +7,13 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemHitInline.h"
 
-/* It hit. */
-static inline void Item_SayHit(ItemObject *&item, KartDriver *&driver) {
-    RaceVoice_OnItemHitKart(driver, ItemTracker_GetTargetKart(item), ItemAlias_HitRemapLookup(item->kind));
+/* It hit; `lying` tells an item that lay on the road from one that was
+ * thrown or dropped onto the kart. */
+static inline void Item_SayHit(ItemObject *&item, KartDriver *&driver, bool lying = false) {
+    RaceVoice_OnItemHitKart(driver, ItemTracker_GetTargetKart(item), ItemAlias_HitRemapLookup(item->kind), lying);
 }
-
 
 /* The other kart was shielded. */
 static inline void Item_SayBlocked(ItemObject *&item, KartDriver *&driver) {
@@ -27,6 +28,31 @@ static inline void Item_SayDeflected(ItemObject *&item, KartDriver *&driver) {
 /* The other kart keeps it. */
 static inline void Item_SayHeld(ItemObject *&item, KartDriver *&driver) {
     RaceVoice_OnItemHeld(driver, ItemTracker_GetTargetKart(item));
+}
+
+/* It hit the kart it was locked on, which becomes the work area's target;
+ * the item goes to its reaction. */
+template <class Work>
+inline void ItemObject::HitKart(Work *&work)
+{
+    ItemObject *item = this;
+    Item_SayHit(item, work->driver);
+    work->target = ItemTracker_GetTargetKart(this);
+    DispatchHit(0, 0, 0);
+    HitOffAndReact(ITEM_REACT_HIT_KART);
+}
+
+/* The end of a hit on a kart, taken by it or by its shield: the item keeps
+ * whom it struck and goes to its reaction. */
+template <class Work>
+inline void ItemObject::EndKartHit(Work *&work, int hit)
+{
+    ItemObject *item = this;
+    if (hit == ITEMCOLL_BLOCKED) {
+        Item_SayBlocked(item, work->driver);
+    }
+    EndHit(&work->target, &work->directHit, hit);
+    React(ITEM_REACT_HIT_KART);
 }
 
 #endif /* GAME_ITEMHITVOICE_H */

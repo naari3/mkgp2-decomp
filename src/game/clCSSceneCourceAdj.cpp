@@ -18,6 +18,8 @@
 #include "game/InputMgr.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/clInputInterface.h"
+#include "game/SafeDelete.h"
+#include <dolphin/gx/GXManage.h>
 
 /* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
 /* One course of the viewer: its model and scale, and the course map sprite
@@ -32,10 +34,9 @@ struct CourseAdjModelEntry {
     float iconAngle;
 };
 
+void clCSSceneCourceAdj_LoadViewer(const char *, float);
 extern "C" {
-#include <dolphin/gx/GXManage.h>
 
-struct InputManager;
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;
 float g_courseAdjFov;
@@ -46,7 +47,6 @@ int g_adjValueRepeat;
 float g_adjModelX;
 float g_adjModelZ;
 Vec g_adjEyePos;
-void clCSSceneCourceAdj_LoadViewer(const char *, float);
 }
 // The viewer owns this shared course-model and adjustment-step table.
 extern "C" const CourseAdjModelEntry g_adjCourseModels[14] = {
@@ -82,7 +82,7 @@ struct clCSSceneCourceAdj : clSceneInterface {
         g_adjModelZ = g_adjModelX = 0.0f;
     }
 };
-extern "C" clSceneInterface *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
+clSceneInterface *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
 void clCSSceneCourceAdj::Destroy() {
     delete this;
 }
@@ -90,16 +90,10 @@ void clCSSceneCourceAdj::Destroy() {
 /* Replaces the viewed course with resId (none frees it): its scene and
  * model, the camera looking straight down from height scale, turned 90
  * degrees, and its field of view saved. */
-extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
+void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
     GXDrawDone();
-    if (g_adjViewerScene) {
-        delete g_adjViewerScene;
-        g_adjViewerScene = 0;
-    }
-    if (g_adjViewerModel) {
-        delete g_adjViewerModel;
-        g_adjViewerModel = 0;
-    }
+    SAFE_DELETE(g_adjViewerScene);
+    SAFE_DELETE(g_adjViewerModel);
     if (resId) {
         g_adjViewerScene = new clCamera(resId);
         g_adjViewerModel = new clNormal3D(resId, 0);
@@ -128,14 +122,8 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
 
 clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     GXDrawDone();
-    if (g_adjViewerScene) {
-        delete g_adjViewerScene;
-        g_adjViewerScene = 0;
-    }
-    if (g_adjViewerModel) {
-        delete g_adjViewerModel;
-        g_adjViewerModel = 0;
-    }
+    SAFE_DELETE(g_adjViewerScene);
+    SAFE_DELETE(g_adjViewerModel);
     SpriteHandle_ResetAll();
 }
 
@@ -209,7 +197,7 @@ void clCSSceneCourceAdj::Update() {
     if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
         step *= 10.0f;
     }
-    if (0.0f != step) {
+    if (step != 0.0f) {
         switch (g_adjAxis) {
         case 0:
             g_adjModelX += step;
@@ -230,17 +218,15 @@ void clCSSceneCourceAdj::Update() {
     if (!g_adjViewerScene || !g_adjViewerModel) {
         return;
     }
-    {
-        g_adjViewerModel->SetJObjPositionX(g_adjModelX);
-        g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
-        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, 2.0f * g_adjCourseModels[g_adjCourse].iconScale,
-                                    2.0f * g_adjCourseModels[g_adjCourse].iconScale,
-                                    MTXDegToRad(-g_adjCourseModels[g_adjCourse].iconAngle), 0.4f,
-                                    g_adjCourseModels[g_adjCourse].icon, 0);
-        HSD_CObj *camera = g_adjViewerScene->cobj;
-        if (camera) {
-            HSD_CObjSetEyePosition(camera, &g_adjEyePos);
-        }
+    g_adjViewerModel->SetJObjPositionX(g_adjModelX);
+    g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
+    Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, 2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+                                2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+                                MTXDegToRad(-g_adjCourseModels[g_adjCourse].iconAngle), 0.4f,
+                                g_adjCourseModels[g_adjCourse].icon, 0);
+    HSD_CObj *camera = g_adjViewerScene->cobj;
+    if (camera) {
+        HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }
 }
 

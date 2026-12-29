@@ -20,16 +20,14 @@ clStartGo::clStartGo(int layer_, int id_)
       fade2(new clIntCounter) {
     PreloadResource(RES_START_GO);
     scale->Set(GO_SCALE_ONE / 4, GO_SCALE_ONE, 10);
-    {
-        ResCtrl rc;
-        rc.resId = RES_START_GO;
-        rc.Show(sStartCenter.x, sStartCenter.y);
-        sprites[0] = rc.CreateHandle(layer);
-        rc.mode = RESCTRL_TEV_TINT;
-        sprites[1] = rc.CreateHandle(layer);
-        SetVisible(0, 0);
-        SetVisible(1, 0);
-    }
+    ResCtrl rc;
+    rc.resId = RES_START_GO;
+    rc.Show(sStartCenter.x, sStartCenter.y);
+    sprites[0] = rc.CreateHandle(layer);
+    rc.mode = RESCTRL_TEV_TINT;
+    sprites[1] = rc.CreateHandle(layer);
+    SetVisible(0, 0);
+    SetVisible(1, 0);
 }
 
 clStartGo::~clStartGo() {
@@ -38,18 +36,18 @@ clStartGo::~clStartGo() {
     }
 }
 
-extern "C" clCTaskInterface *clStartGo_Create(int layer, int id) { return new clStartGo(layer, id); }
+clCTaskInterface *clStartGo_Create(int layer, int id) { return new clStartGo(layer, id); }
 
-extern "C" void clStartGo_Load(void) { PreloadResource(RES_START_GO); }
+void clStartGo_Load(void) { PreloadResource(RES_START_GO); }
 
-extern "C" void clStartGo_Unload(void) {
+void clStartGo_Unload(void) {
     ReleaseResource(RES_START_GO);
     ReleaseResource(RES_START_GO_GLOW);
 }
 
 /* "GO!": zooms in, flashes (sprite 1, fading over 5 frames), then grows to
  * twice its size while fading out over 15 frames. */
-void clStartGo::Update() {
+void clStartGo::run() {
     switch (state) {
     case STATE_ZOOM_IN: {
         float s = (float)scale->Value();
@@ -112,16 +110,16 @@ clStartNum::~clStartNum() {
     }
 }
 
-extern "C" clCTaskInterface *clStartNum_Create(int kind, int layer, int id) { return new clStartNum(kind, layer, id); }
+clCTaskInterface *clStartNum_Create(int kind, int layer, int id) { return new clStartNum(kind, layer, id); }
 
-extern "C" void clStartNum_Load(void) { PreloadResource(RES_START_NUMBER_0 + 1); }
+void clStartNum_Load(void) { PreloadResource(RES_START_NUMBER_0 + 1); }
 
-extern "C" void clStartNum_Unload(void) { ReleaseResource(RES_START_NUMBER_0 + 1); }
+void clStartNum_Unload(void) { ReleaseResource(RES_START_NUMBER_0 + 1); }
 
 /* A countdown number: two half-transparent copies slide together from both
  * sides, join with a flash (sprite 2), then the number grows to twice its
  * size while fading out over 45 frames. */
-void clStartNum::Update() {
+void clStartNum::run() {
     float cx = sStartCenter.x;
     float cy = sStartCenter.y;
     switch (state) {

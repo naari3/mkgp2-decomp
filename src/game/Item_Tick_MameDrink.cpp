@@ -16,6 +16,7 @@
 #include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
+#include "game/DrawEffectFreeInline.h"
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
 int g_mameDrinkModelIndex = ITEMMODEL_IT_V_04_MAMEDRINK;
 float g_mameDrinkHandYaw = DEG_TO_RAD(160.0f);
@@ -40,9 +41,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale,
-                                          self, ITEMHOLD_FADE_IN);
-    Item_HideInFirstPerson(self, w->driver);
+    self->HoldOnHandJoint(w->driver, g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -54,10 +53,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
         }
     }
     if (w->launch) {
-        if (w->fx) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         self->FreeToPool();
     }
 }

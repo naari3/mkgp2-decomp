@@ -1,6 +1,7 @@
 /* clMnCardRenew (0x80241C1C..0x80242DEC, with its __sinit): the prompt to renew a card that
  * has no plays left, paid with coins or free play, then the write or the
  * eject. The binary names this file "MnCardRenew.cpp". */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
@@ -16,6 +17,11 @@
 #include "game/CardSave_Tick.h"
 #include "game/clCardErrCheck.h"
 #include "game/Sci2CardRW.h"
+#include "game/ChoicePanelInline.h"
+#include "game/shared_param_table.h"
+#include "game/popup_tables.h"
+#include "game/unused_zero.h"
+#include "game/clMnSetting.h"
 
 /* game/MnCardRenew.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
  * card-renew flow it drives. */
@@ -30,16 +36,11 @@ inline bool clMnCardRenew::CreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(slot) == 0) {
         return 1;
     }
     return 0;
 }
-#include "game/ChoicePanelInline.h"
-#include "game/shared_param_table.h"
-#include "game/popup_tables.h"
-#include "game/unused_zero.h"
-#include "game/clMnSetting.h"
 extern "C" {
 unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;
@@ -67,7 +68,7 @@ clMnCardRenew::clMnCardRenew(int mode_, int id) : clMnCardT0Interface(id) {
     CreditHud_SetActiveSlot(slot);
     prompt = new CoinCounter(slot);
     text = new FlowPanel;
-    mark = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3);
+    mark = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3);
     Prompt_PlaceAtBottom(mark);
     mark->Reset();
 }
@@ -97,8 +98,8 @@ clMnCardRenew::~clMnCardRenew() {
  * mode 1, and otherwise the screen finishes. */
 void clMnCardRenew::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    int oldCursor = this->cursor;
-    this->cursor += in->dir;
+    int oldCursor = cursor;
+    cursor += in->dir;
     int cursor = this->cursor;
     if (cursor < 0) {
         this->cursor = 0;
@@ -106,7 +107,7 @@ void clMnCardRenew::Select() {
     if (cursor > 1) {
         this->cursor = 1;
     }
-    Menu_RestartTimerOnCoin(this->coins, timer, 1201);
+    Menu_RestartTimerOnCoin(coins, timer, 1201);
     bool ready = CreditReady();
     if (ready && creditReady != ready && readyShown == 0 && this->cursor > 0) {
         fader->Set(0, 15, 15);
@@ -148,7 +149,7 @@ void clMnCardRenew::Select() {
     if (timer > 0) {
         --timer;
     }
-    clTimerDisp *message = g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
+    clTimerDisp *message = TimerDisp_GetOrCreate();
     message->SetTime((float)timer / 60.0f);
     UiSE_CountdownTick(timer);
     if (oldCursor != this->cursor) {
@@ -171,7 +172,7 @@ void clMnCardRenew::Select() {
             }
         }
         g_cardRenewSaving = 0;
-        clTimerDisp *message = g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
+        clTimerDisp *message = TimerDisp_GetOrCreate();
         message->SetTime(-1.0f);
         mark->FadeOut();
     }
@@ -348,7 +349,7 @@ static void SetProceedLamp(int pressed) {
  * ejects the card. Otherwise the yes / no choice opens and runs Select,
  * ChooseYes or ChooseNo, then Eject or Create, and closes once the panels
  * are gone. */
-void clMnCardRenew::Update() {
+void clMnCardRenew::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == MENUCMD_DECIDE;
     int oldState = state;
@@ -375,16 +376,14 @@ void clMnCardRenew::Update() {
                 text->Close();
                 text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
             }
+        } else if (g_playerData.locTestCard == 0) {
+            slot = CREDIT_SLOT_CARD_RENEW;
+            text->Close();
+            text->SetLayout(FLOWMSG_RENEW_DUE);
         } else {
-            if (g_playerData.locTestCard == 0) {
-                slot = CREDIT_SLOT_CARD_RENEW;
-                text->Close();
-                text->SetLayout(FLOWMSG_RENEW_DUE);
-            } else {
-                slot = CREDIT_SLOT_CARD_REWRITE;
-                text->Close();
-                text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
-            }
+            slot = CREDIT_SLOT_CARD_REWRITE;
+            text->Close();
+            text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
         }
         ItemDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
         CreditMgr_SetActiveSlot(slot);
@@ -437,9 +436,8 @@ void clMnCardRenew::Update() {
     case STATE_START:
         fader->Step();
         if (fader->Done()) {
-            Menu_RestartTimerOnCoin(this->coins, timer, 1201);
-            unsigned char ready = CreditReady();
-            creditReady = ready;
+            Menu_RestartTimerOnCoin(coins, timer, 1201);
+            creditReady = CreditReady();
             state = STATE_MAIN;
             if (!choice) {
                 choice = new ChoicePanel(0, 0, 5);

@@ -24,6 +24,21 @@ enum KartRenderPass {
     KART_RENDER_KART = 4
 };
 
+/* How far the held item's effect is (KartDriver::effectPhase). */
+enum ItemEffectPhase {
+    EFFECTPHASE_WAITING, /* for the animation's frame */
+    EFFECTPHASE_RUNNING,
+    EFFECTPHASE_DONE
+};
+
+/* What the bazooka (KartDriver::ShowCannonAmmo) is loaded with. */
+enum CannonAmmo {
+    CANNONAMMO_BANANA,
+    CANNONAMMO_POISON_BANANA,
+    CANNONAMMO_DASH_MUSHROOM,
+    CANNONAMMO_KILLER
+};
+
 /* A kart and its driver: the models, the item and hit state, the effects
  * and sounds attached to it (KartDriver::InitFull, KartItem.cpp). Members
  * are named as far as some unit reads them; the rest is padding. */
@@ -99,7 +114,6 @@ struct KartDriver {
     /* 0x21C */ unsigned char pad_21C[0x10];
     /* 0x22C */ int a22C;  /* the constructor's fifth argument: every caller passes 0, nothing reads it */
     /* 0x230 */ unsigned char unk230;  /* 1 at Init; nothing else reads it */
-    /* 0x231 */ unsigned char pad_231[0x3];
     /* 0x234 */ int animParam;  /* SetAnimState */
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first */
@@ -121,7 +135,7 @@ struct KartDriver {
     /* 0x2B1 */ unsigned char noItems;
     /* 0x2B2 */ unsigned char noItemsClearPending;
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
-    /* 0x2B4 */ int effectPhase;
+    /* 0x2B4 */ int effectPhase; /* ItemEffectPhase */
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
     /* 0x2BC */ float a2BC;  /* -1 when an item is equipped (KartDriver::EquipItem); nothing reads it */
     /* 0x2C0 */ long currentItemId;
@@ -243,6 +257,10 @@ struct KartDriver {
     int GetParticipantIndex() const { return participantIndex; }
     ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
+    float (*GetJointByIdx(int idx))[4]; /* a KARTJOINT_* joint's matrix, 0 when the kart has none */
+    void SetAnimState(int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
+    int SetWheelTranslateY(int index, float y);
+    int ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut, const float &weight);
     float (*GetKartRootMtx())[4];
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
@@ -275,8 +293,8 @@ struct KartDriver {
     void BlendFromPart(const int &from, const float &blend);
     void StepLoop();
     void StepTransition();
-    /* Members from free functions (tools/helpers/to_member.py). */
     int IsRacer();
+    inline void StopItemSound(); /* KartItem.cpp */
     int EffectsEnabled();
     unsigned char InFirstPersonView();
     unsigned char IsFirstPersonViewer();

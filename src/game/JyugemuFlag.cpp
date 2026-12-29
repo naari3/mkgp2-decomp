@@ -20,11 +20,10 @@ JyugemuFlag::JyugemuFlag(clCamera *scene_) {
         return;
     }
     model = new clNormal3D("jyugemu_flag.dat", 0);
-    clNormal3D *n = model;
-    if (n == 0) {
+    if (model == 0) {
         return;
     }
-    n->SetAnimLoop(0.0f, 0, g_jyugemuFlagAnimSpeed, 0.0f, g_jyugemuFlagAnimEndFrame);
+    model->SetAnimLoop(0.0f, 0, g_jyugemuFlagAnimSpeed, 0.0f, g_jyugemuFlagAnimEndFrame);
     scene = scene_;
     driver = 0;
 }

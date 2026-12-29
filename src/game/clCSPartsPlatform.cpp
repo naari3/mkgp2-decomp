@@ -15,11 +15,8 @@
 #include "game/types/str_fns.h"
 #include "game/DemoKartScene.h"
 #include "game/LObjList.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/miyazakishare/DListUtil.h"
-
 
 #include "game/types/Vec.h"
 
@@ -35,6 +32,7 @@
 #include "game/JObjInline.h"
 #include "game/CSParts.h"
 #include "game/types/clCSPartsPlatform.h"
+#include "game/types/Vec3c.h"
 
 extern "C" {
 const char *g_ceremonyJointNames[6] = {
@@ -70,7 +68,7 @@ int g_podiumPropRefs;
 
 static void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
-    jobj->flags |= 0x03800000;
+    jobj->flags |= JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT;
     HSD_JObjSetMtxDirty(jobj);
 }
 
@@ -305,16 +303,16 @@ void PoseChar::DrawScaled() {
     model->RenderJObjTree(7);
     if ((place == 0 || place == 1) && rightHand) {
         InvWorldScale(rightHand, a);
-        a[0][0] *= 0.7f;
-        a[1][1] *= 0.7f;
-        a[2][2] *= 0.7f;
+        for (int i = 0; i < 3; i++) {
+            a[i][i] *= 0.7f;
+        }
         PSMTXConcat(HSD_JObjGetMtxPtr(rightHand), a, a);
     }
     if ((place == 0 || place == 2) && leftHand) {
         InvWorldScale(leftHand, b);
-        b[0][0] *= 0.7f;
-        b[1][1] *= 0.7f;
-        b[2][2] *= 0.7f;
+        for (int i = 0; i < 3; i++) {
+            b[i][i] *= 0.7f;
+        }
         PSMTXConcat(HSD_JObjGetMtxPtr(leftHand), b, b);
     }
     if (place == 0 && g_podiumTrophyJoint && rightHand) {
@@ -338,8 +336,8 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = 0;
     cam = 0;
     lights = 0;
-    for (int k = 0; k < 6; k++) {
-        chars[k] = 0;
+    for (int i = 0; i < 6; i++) {
+        chars[i] = 0;
     }
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(JOBJ_HIDDEN);
@@ -394,9 +392,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     HSD_JObj *joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
     HSD_JObjGetTranslation(joint, &pos);
     joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
-    rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
+    SetVec(&rot, 0.0f, 0.0f, 0.0f);
     if (place == 0) {
         pos.z += 2.0f;
     }
@@ -446,10 +442,8 @@ void clCSPartsPlatform::Update() {
                 if (c->frame >= 60.0f) {
                     c->frame = 0.0f;
                 }
-            } else {
-                if (c->frame >= 30.0f) {
-                    c->frame = 0.0f;
-                }
+            } else if (c->frame >= 30.0f) {
+                c->frame = 0.0f;
             }
             c->model->SetJObjPositionVec(&c->pos);
             c->model->SetRotationQuat(c->rot.x, c->rot.y, c->rot.z);
@@ -462,38 +456,38 @@ void clCSPartsPlatform::Update() {
         cam->GetInterest(&viewport);
         switch (state) {
         case CAM_WAIT:
-            if (timer >= g_podiumCamPhaseFrames[0]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_WAIT]) {
                 timer = 0;
                 state = CAM_SWEEP;
             }
             break;
         case CAM_SWEEP: {
-            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) +
+            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[CAM_SWEEP])) +
                 0.5f;
             EyeOnArc(p0, p1, p2, eye, t);
-            if (timer >= g_podiumCamPhaseFrames[1]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_SWEEP]) {
                 timer = 0;
                 state = CAM_HOLD;
             }
             break;
         }
         case CAM_WAIT_B:
-            if (timer >= g_podiumCamPhaseFrames[2]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_WAIT_B]) {
                 timer = 0;
                 state = CAM_ARC_B;
             }
             break;
         case CAM_ARC_B: {
-            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
+            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[CAM_ARC_B]) + 0.5f;
             EyeOnArc(p0, p1, p2, eye, t);
-            if (timer >= g_podiumCamPhaseFrames[3]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_ARC_B]) {
                 timer = 0;
                 state = CAM_HOLD;
             }
             break;
         }
         case CAM_HOLD:
-            if (timer >= g_podiumCamPhaseFrames[4]) {
+            if (timer >= g_podiumCamPhaseFrames[CAM_HOLD]) {
                 timer = 0;
                 state = CAM_DONE;
             }

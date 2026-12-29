@@ -5,25 +5,32 @@
  * their .text order.
  */
 #include "game/DegToRad.h"
-#include "game/types/RaceHud_support.h"
+#include "game/ResourceTable.h"
+#include "game/FaceEffect.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/misc3d/Draw2D.h"
+#include "game/types/KartDriver.h"
+#include "game/types/RankSlot.h"
 #include "game/GameIds.h"
-#include "game/types/clResultTask.h"
 #include "game/CSParts.h"
 #include "game/types/clCSKartModel.h"
+#include "game/types/clCSPartsGoal.h"
+#include "game/types/clCSPartsResultRank.h"
+#include "game/clCSResultGP.h"
+void clCSPartsGoal_Load(void);
+void clCSPartsResultRank_Preload(void);
+extern "C" {
+extern const float g_resultGPSlotX[6];
+}
 
 /* clCSPartsGoal: the constructor's EH cleanup deletes through the global
  * operator delete (a class operator delete would make it call a weak one
  * the target does not have). */
-#include "game/types/clCSPartsGoal.h"
-
-#include "game/types/clCSPartsResultRank.h"
-
-#include "game/clCSResultGP.h"
 
 extern const float g_resultGPSlotX[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
 /* Loads the result screen ahead: in versus the name plates of the human
  * players (slots 0..3), then the goal logo and the result rank. */
-extern "C" void clCSResultGP_Load(void) {
+void clCSResultGP_Load(void) {
     if (g_gameMode == GAMEMODE_VS) {
         for (int i = 0; i < 8; i++) {
             KartDriver *k = RaceSlot_GetDriverPtr(i);
@@ -75,7 +82,7 @@ clCSResultGP::~clCSResultGP() {
  * rank number (sp_res_no_s, 0x96B + place) and then shows its face and
  * name. The rank parts (clCSPartsResultRank) and the goal logo are updated
  * after. */
-void clCSResultGP::Update() {
+void clCSResultGP::run() {
     if (goal != 0 && goal->finishState >= 2) {
         goal->Finish();
         goal = 0;
@@ -202,7 +209,7 @@ void clCSResultGP::Update() {
     rank->Update();
     rank->Draw();
     if (goal != 0 && goal->CanUpdate()) {
-        goal->Update();
+        goal->run();
     }
     t += 1.0f;
 }

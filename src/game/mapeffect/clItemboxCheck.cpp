@@ -7,6 +7,7 @@
 #include <dolphin/mtx.h>
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
+#include "game/SafeDelete.h"
 
 clItemboxCheck *g_itemboxCheck;
 
@@ -18,20 +19,17 @@ inline clItemboxCheck::~clItemboxCheck() {
     pts = 0;
 }
 
-extern "C" void clItemboxCheck_Create(const SpawnRow *table) {
+void clItemboxCheck_Create(const SpawnRow *table) {
     if (g_itemboxCheck == 0) {
         g_itemboxCheck = new clItemboxCheck(table);
     }
 }
 
-extern "C" void clItemboxCheck_Destroy(void) {
-    if (g_itemboxCheck) {
-        delete g_itemboxCheck;
-        g_itemboxCheck = 0;
-    }
+void clItemboxCheck_Destroy(void) {
+    SAFE_DELETE(g_itemboxCheck);
 }
 
-extern "C" clItemboxCheck *clItemboxCheck_Get(void) {
+clItemboxCheck *clItemboxCheck_Get(void) {
     return g_itemboxCheck;
 }
 

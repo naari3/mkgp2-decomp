@@ -12,7 +12,6 @@
 #include "game/types/Vec2.h"
 #include "game/types/RaceContextSlot.h"
 #include "libc/wchar.h"
-#include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/types/operator_new.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -76,9 +75,8 @@ void clENo3D::SetPos(const float *p) {
 void clENo3D::Draw() {
     if (enabled) {
         if (kart->itemBus->HasFlag(ITEMFX_INVISIBLE) != 1) {
-            float sc = scale;
-            if (!(sc < 0.5f)) {
-                float s = 1.5300002f * sc;
+            if (!(scale < 0.5f)) {
+                float s = 1.5300002f * scale;
                 float px = kBadgeOffsetX[0] * s + pos.x;
                 float py = pos.y;
                 s *= 0.5f;

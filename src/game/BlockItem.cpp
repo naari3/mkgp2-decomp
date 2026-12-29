@@ -22,7 +22,6 @@
 #include "game/types/Vec.h"
 
 #include "game/Item.h"
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -42,7 +41,7 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
  * or item, else fade). */
-extern "C" void Item_Tick_Block(ItemObject *item) {
+void Item_Tick_Block(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     float matrix[4][4];
     switch (item->state) {
@@ -54,7 +53,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
             item->sprite.Init(ITEMMODEL_IT_L_03_M_BLOCK);
         }
         item->sprite.SetMatrixSourceEnabled(1);
-        context->u00.matrixEnabled = 1;
+        context->matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
             item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
             item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
@@ -62,7 +61,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
             item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
             item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         }
-        Item_StartActiveWithPriority(item, 4);
+        item->StartActiveWithPriority(4);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Block_Active(item, context);
@@ -87,11 +86,11 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
-    if (context->u00.matrixEnabled != 0) {
+    item->Move();
+    if (context->matrixEnabled != 0) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_RotateZXY(matrix, item->rotation);
@@ -104,7 +103,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_ShellPile_Spawn(item, context);
     SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position);
-    Item_Finish(item);
+    item->Finish();
 }
 
 /* In the hand until thrown or discarded; then it homes and reacts to karts,
@@ -122,23 +121,22 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            context->u00.launched = 0;
-            Item_BeginFadeIn(item);
+            context->launched = 0;
+            item->BeginFadeIn();
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(item, context->driver);
+            item->HoldOnHandJoint(context->driver, 0.0f, DEG_TO_RAD(-15.0f), 1.0f);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
                 item->sprite.animated = 1;
                 context->launch = 0;
-                context->u00.launched = 1;
+                context->launched = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
                 ++item->step;
                 item->subStep = 0;
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(item, &context->launch);
+                item->Discard(&context->launch);
                 break;
             }
             break;
@@ -147,7 +145,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     case ITEM_STEP_THROWN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(item);
+            item->HitOnWithShadow();
             context->timers[0] = 900;
             context->timers[1] = 0;
             ++item->subStep;
@@ -156,8 +154,6 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             item->HomingScanAndSteer(&item->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
-            break;
-        default:
             break;
         }
         if (item->kind == ITEM_BLOCK_L) {
@@ -184,26 +180,25 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item),
                                                 item->position, item->velocity);
-                Item_FlyFreeFor(item, &context->timers[1], 5);
+                item->FlyFreeFor(&context->timers[1], 5);
                 break;
             } else {
-                Item_StrikeAndEnd(item, collision, &context->target);
-                Item_React(item, ITEM_REACT_HIT_KART);
+                item->StrikeAndEnd(collision, &context->target);
+                item->React(ITEM_REACT_HIT_KART);
                 return;
             }
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(item, &context->driver, &context->target);
-            Item_React(item, ITEM_REACT_TETHER);
+            item->TetherToKart(context);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        Item_BackOnTrackAfter(item, context->timers[1]);
+        item->BackOnTrackAfter(context->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
-            Item_HitOff(item);
-            Item_KnockUp(item, 0.2f);
-            Item_React(item, ITEM_REACT_ITEM_HIT);
+            item->HitOff();
+            item->KnockUp(0.2f);
+            item->React(ITEM_REACT_ITEM_HIT);
             return;
         }
         if (item->CheckWallCollision(&wallNormal)) {
@@ -216,19 +211,19 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position);
                     item->subStep = ITEM_TOSS_LANDED;
                 }
-                Item_Stop(item);
+                item->Stop();
                 float groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
                 item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, DEG_TO_RAD(5.0f));
                 float lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
                 item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, DEG_TO_RAD(5.0f));
             }
         } else {
-            Item_HitOffAndReact(item, ITEM_REACT_FELL);
+            item->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
         if (item->RemoveHitEntry(context->timers[0])) {
-            Item_HitOff(item);
-            Item_Dispose(item);
+            item->HitOff();
+            item->Dispose();
         }
         break;
     }
@@ -264,7 +259,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
     }
     if (context->timers[0] == 0) {
         if (DecayLifetime(item, 0.05f)) {
-            Item_Finish(item);
+            item->Finish();
             return;
         }
     }
@@ -277,5 +272,5 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
 /* Plain static helpers of Item_Tick_Block, inlined there: defined here,
  * in front of Item_Block_Active, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwner(&context->tether, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

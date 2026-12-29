@@ -1,3 +1,4 @@
+#include "game/Sci2Card_CardFaceTables.h"
 /*
  * 0x80099958..0x80099994: the card printer's tables: the card-face strings
  * (printer escape sequences, 24 entries of 13 bytes) and the 24x24 font
@@ -534,6 +535,7 @@ unsigned char g_printGlyph62[72] = {
     0x91, 0x8F, 0xF1, 0x81, 0x8F, 0xF1, 0xC1, 0xCF, 0xF1, 0xC1, 0xCF, 0xF3,
     0xE1, 0xE3, 0xC7, 0xF1, 0xF8, 0x1F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 };
+
 /* 24x24 one-bit glyphs (three bytes a row) for the card printer; 0 and 63 are
  * unused. */
 unsigned char *g_printGlyphs[64] = {
@@ -546,8 +548,6 @@ unsigned char *g_printGlyphs[64] = {
     g_printGlyph48, g_printGlyph49, g_printGlyph50, g_printGlyph51, g_printGlyph52, g_printGlyph53, g_printGlyph54, g_printGlyph55,
     g_printGlyph56, g_printGlyph57, g_printGlyph58, g_printGlyph59, g_printGlyph60, g_printGlyph61, g_printGlyph62, 0,
 };
-
-#include "game/Sci2Card_CardFaceTables.h"
 
 void *CardPrintJob_GetFontPagePayload(int page)
 {

@@ -1,7 +1,6 @@
 /* clACamera and ChallengeGoalCamera are C++ classes: declare them before
  * the C part names them. */
 #include "game/types/clACamera.h"
-#include "game/Scene3D.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
 #include "game/types/Vec.h"
@@ -12,9 +11,8 @@
 /* Creates the challenge goal camera scene and starts its camera animation. */
 ChallengeGoalCamera::ChallengeGoalCamera() {
     scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
-    clACamera *s = scene;
-    if (s != 0) {
-        s->Start(0.0f, 1.0f);
+    if (scene != 0) {
+        scene->Start(0.0f, 1.0f);
     }
     t = 0.0f;
 }
@@ -42,13 +40,10 @@ void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
     PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
     clACamera *a = scene;
-    {
-        float f = a->frame;
-        float t = this->t;
-        if (!(f < 0.0f) && !(t < 0.0f)) {
-            a->restart = 1;
-            a->frame = t;
-        }
+    float t = this->t;
+    if (!(a->frame < 0.0f) && !(t < 0.0f)) {
+        a->restart = 1;
+        a->frame = t;
     }
     a = scene;
     a->Tick(-1.0f);

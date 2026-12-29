@@ -18,7 +18,6 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
@@ -29,13 +28,13 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* The items that are only an effect and a hit area: the explosions
  * (ITEM_BOMB_EXPLOSION, which hits every kart in its radius for one frame,
  * and ITEM_SMALL_EXPLOSION, a third of its size, which hits nothing), the
  * smoke clouds (Item_Tick_SmokeCloud) and the surprise ball's burst
  * (ITEM_BIKUURI_BALL_HIT, 10 frames). */
-#define EFFECT (w->fx)
 
 /* An explosion (SE_EXPLOSION and its effect): the bomb's (ITEM_BOMB_EXPLOSION,
  * radius 65) hits every kart in reach for one frame; the smaller one (19.5)
@@ -65,24 +64,20 @@ void Item_Tick_Explosion(ItemObject *self) {
                 w->fx->scale = 0.3f;
             }
             if (self->kind == ITEM_BOMB_EXPLOSION) {
-                w->fx->work.flags[0] = 0;
+                w->fx->work.explosion.small = 0;
             } else {
-                w->fx->work.flags[0] = 1;
+                w->fx->work.explosion.small = 1;
             }
         }
-        Vec pos = self->position;
-        SoundMgr_PlaySE_Positional(SE_EXPLOSION, pos);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        SoundMgr_PlaySE_Positional(SE_EXPLOSION, self->position);
+        self->SetState(ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         if (self->kind == ITEM_BOMB_EXPLOSION && w->timers[0] != 0) {
             self->PropagateHitToDriversInRadius(0);
         }
         if (w->timers[0] == 0) {
-            if (w->fx) {
-                w->fx->finished = 1;
-            }
-            w->fx = 0;
+            DrawEffect_FinishAndClear(&w->fx);
             self->FreeToPool();
             return;
         }
@@ -116,28 +111,28 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->hitPriority = 1;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
-        EFFECT = DrawEffect_SpawnDirect(Effect_ItemSmokeSwarm_Update);
-        if (EFFECT) {
-            EFFECT->variant = self->kind;
-            Vec3_Copy(&EFFECT->pos, &self->position);
+        w->fx = DrawEffect_SpawnDirect(Effect_ItemSmokeSwarm_Update);
+        if (w->fx) {
+            w->fx->variant = self->kind;
+            Vec3_Copy(&w->fx->pos, &self->position);
         }
         w->timers[0] = 900;
         self->AddHitEntry();
         Vec3_Scale(0.2f, &self->velocity, &self->velocity);
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
-            w->u14.t = 0.0f;
+            w->t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
         SoundMgr_PlaySE_Positional(SE_ONARA_HIT, self->position);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
-            Float_StepUp(&w->u14.t, 0.02f, 1.0f);
-            if (w->u14.t < 1.0f) {
+            Float_StepUp(&w->t, 0.02f, 1.0f);
+            if (w->t < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->u14.t), &d, &d);
+                Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
                 Vec3_Copy(&w->anchor, &t);
             }
@@ -163,30 +158,30 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 Item_SayDeflected(self, w->driver);
             }
         case ITEMCOLL_HELD:
-            Item_StrikeAndEnd(self, hit, &w->target);
-            Item_ApplyHitImpulse(self);
+            self->StrikeAndEnd(hit, &w->target);
+            self->ApplyHitImpulse();
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-            Item_ReactToKart(self, hit);
+            self->ReactToKart(hit);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_ApplyHitImpulse(self);
+                self->ApplyHitImpulse();
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
-            EFFECT->finished = 1;
-            EFFECT = 0;
+            self->HitOff();
+            w->fx->finished = ITEMSMOKE_END_FREE;
+            w->fx = 0;
             self->FreeToPool();
             return;
         }
@@ -198,27 +193,27 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             case ITEM_REACT_HIT_KART:
             case ITEM_REACT_ITEM_HIT:
             case ITEM_REACT_TIMEOUT:
-                Vec3_Copy(&EFFECT->vel, &self->velocity);
-                EFFECT->work.driver = w->target;
-                EFFECT->finished = 1;
-                EFFECT = 0;
+                Vec3_Copy(&w->fx->vel, &self->velocity);
+                w->fx->work.driver = w->target;
+                w->fx->finished = ITEMSMOKE_END_FREE;
+                w->fx = 0;
                 break;
             case ITEM_REACT_TETHER:
-                EFFECT->work.driver = w->target;
-                EFFECT->finished = 2;
-                EFFECT = 0;
+                w->fx->work.driver = w->target;
+                w->fx->finished = ITEMSMOKE_END_TO_KART;
+                w->fx = 0;
                 self->sprite.alpha = 0.0f;
                 break;
             case ITEM_REACT_PUSHED:
-                EFFECT->work.target = self->hitBy;
-                EFFECT->finished = 3;
-                EFFECT = 0;
+                w->fx->work.target = self->hitBy;
+                w->fx->finished = ITEMSMOKE_END_WITH_ITEM;
+                w->fx = 0;
                 self->sprite.alpha = 0.0f;
                 break;
             }
             self->step++;
         case ITEM_STEP_RUN:
-            if (Item_FadeStep(self, 0.1f)) {
+            if (self->FadeStep(0.1f)) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
                 return;
@@ -230,9 +225,9 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Item_Move(self);
-    if (EFFECT) {
-        Vec3_Copy(&EFFECT->pos, &self->position);
+    self->Move();
+    if (w->fx) {
+        Vec3_Copy(&w->fx->pos, &self->position);
     }
     ItemObject_TickTimers(w->timers);
 }
@@ -254,7 +249,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
             Vec3_Copy(&e->pos, &self->position);
         }
         SoundMgr_PlaySE_Positional(SE_BIKKURI_BALL_BURST, self->position);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
         hit = self->CheckCollision();

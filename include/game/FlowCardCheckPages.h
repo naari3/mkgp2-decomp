@@ -4,15 +4,12 @@
 #include "game/clGame.h"
 #include "game/clFlow.h"
 #include "game/Rumble.h"
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/types/Vec2.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimHandle.h"
 #include "game/types/TextManager.h"
 #include "game/PlayerData.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/clMenuInput.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/InputMgr.h"
@@ -32,22 +29,13 @@
  * still: written into FlowCardCheck.cpp, its inline destructors move under
  * -sym on (tried 12-29). */
 
-
 typedef clInputInterface InputPlayer;
-
-extern "C" {
-struct InputManager;
-}
 
 inline clFlowCCInterface::~clFlowCCInterface() {}
 
 struct SpritePairOwner;
 
 extern "C" const Vec2 g_cardCheckTitlePos;
-extern "C" {
-
-class clRankLog;
-}
 
 class clFlowCCBattle;
 class clFlowCCGP;

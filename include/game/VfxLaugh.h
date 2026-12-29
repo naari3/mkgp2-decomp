@@ -6,11 +6,11 @@
 
 struct DrawEffect;
 
+void Effect_WaraiLine_Update(DrawEffect *self);
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void Effect_WaraiLine_Update(DrawEffect *self);
 
 #ifdef __cplusplus
 }

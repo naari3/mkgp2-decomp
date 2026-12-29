@@ -5,17 +5,16 @@
  * (NetJoinPopup) the player can open while waiting.
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
+#include "game/SpriteAnimIds.h"
 #include "game/clCSSceneNextRaceBT.h"
 #include "game/FlowPanelMsg.h"
 #include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/ResCtrl.h"
-#include "game/ChoicePanelClass.h"
 #include "game/ChoicePanelInline.h"
 #include "game/clMnSetting.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-#include "game/ChoicePanel.h"
 #include "game/types/clButtonLamp.h"
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"
@@ -37,6 +36,7 @@
 #include <dolphin/os/OSTime.h>
 #include "game/clFlow.h"
 #include "game/RankLogInline.h"
+#include "game/SafeDelete.h"
 
 /*
  * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the next versus race scene (vtable
@@ -45,11 +45,10 @@
  * player open a coin popup (NetJoinPopup) while waiting.
  */
 
-
 struct SpriteBox;
 
 extern "C" {
-/* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
+/* The unit's static initializer (__sinit_clCSSceneNextRaceBT_cpp) sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
 }
@@ -128,7 +127,7 @@ NetJoinPopup::NetJoinPopup() {
     ok = 1;
     popup = 0;
     spr = 0;
-    spr = new Sprite(0x12);
+    spr = new Sprite(SPR_ANI_BLUE_PLATE02_START);
     spr->SetPos(320.0f, 250.0f);
     spr->layer = 2;
     ResCtrl rc;
@@ -150,19 +149,10 @@ NetJoinPopup::NetJoinPopup() {
 }
 
 NetJoinPopup::~NetJoinPopup() {
-    if (popup) {
-        delete popup;
-        popup = 0;
-    }
-    if (spr) {
-        delete spr;
-        spr = 0;
-    }
+    SAFE_DELETE(popup);
+    SAFE_DELETE(spr);
     for (int i = 0; i < 3; i++) {
-        if (boxes[i]) {
-            delete boxes[i];
-            boxes[i] = 0;
-        }
+        SAFE_DELETE(boxes[i]);
     }
 }
 
@@ -195,7 +185,7 @@ void NetJoinPopup::Update() {
         break;
     case STATE_CLOSE_PANEL:
         if (popup->Closed() == 1) {
-            spr->SetupAnim(0x11);
+            spr->SetupAnim(SPR_ANI_BLUE_PLATE02_END);
             boxes[0]->SetActive(0);
             boxes[1]->SetActive(0);
             state = STATE_CLOSE;
@@ -254,7 +244,7 @@ void NetJoinPopup::Draw() {
     }
 }
 
-extern "C" clSceneInterface *clCSSceneNextRaceBT_Create(void) { return new clCSSceneNextRaceBT; }
+clSceneInterface *clCSSceneNextRaceBT_Create(void) { return new clCSSceneNextRaceBT; }
 
 void clCSSceneNextRaceBT::Destroy() { delete this; }
 
@@ -297,7 +287,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
         ->SetTexture(GetLangText(
             LANG_WAIT_OTHERS)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);
-    prompt = new SpritePairOwner(0x73, 0x14, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
+    prompt = new SpritePairOwner(SPR_ANI_OK_BUTTON, SPR_ANI_CANSEL_BUTTON, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
     prompt->SetFrontHandlePos(254.0f, 452.0f);
     prompt->SetBackPos(347.0f, 450.0f);
@@ -316,34 +306,13 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
 
 clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    if (popup) {
-        delete popup;
-        popup = 0;
-    }
-    if (prompt) {
-        delete prompt;
-        prompt = 0;
-    }
-    if (text) {
-        delete text;
-        text = 0;
-    }
-    if (panel) {
-        delete panel;
-        panel = 0;
-    }
-    if (box) {
-        delete box;
-        box = 0;
-    }
-    if (waiter) {
-        delete waiter;
-        waiter = 0;
-    }
-    if (list) {
-        delete list;
-        list = 0;
-    }
+    SAFE_DELETE(popup);
+    SAFE_DELETE(prompt);
+    SAFE_DELETE(text);
+    SAFE_DELETE(panel);
+    SAFE_DELETE(box);
+    SAFE_DELETE(waiter);
+    SAFE_DELETE(list);
 }
 
 /* Versus "waiting for the others" screen after a race. Pressing the button
@@ -422,10 +391,7 @@ void clCSSceneNextRaceBT::Update() {
             time = 0.0f;
             state = STATE_WAIT;
             joined = 0;
-            if (popup) {
-                delete popup;
-                popup = 0;
-            }
+            SAFE_DELETE(popup);
             break;
         }
         if (popup->state == NetJoinPopup::STATE_DONE) {
@@ -442,20 +408,14 @@ void clCSSceneNextRaceBT::Update() {
                 time = 0.0f;
                 ButtonLamp_SetMode1(LAMP_ON);
             }
-            if (popup) {
-                delete popup;
-                popup = 0;
-            }
+            SAFE_DELETE(popup);
             break;
         }
         if (t <= 1.5f) {
             time = 0.0f;
             state = STATE_WAIT;
             joined = 0;
-            if (popup) {
-                delete popup;
-                popup = 0;
-            }
+            SAFE_DELETE(popup);
         }
         break;
     case STATE_DECIDED:

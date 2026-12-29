@@ -9,8 +9,9 @@ How sure each entry is:
 
 - **asm**: the instruction that makes the bug was checked in the target
   disassembly (build/GNLJ82/asm), or the effect is decided by control flow
-  alone (a comparison, a loop bound, a call made twice). Not a misreading
-  of ours.
+  alone (a comparison, a loop bound, a call made twice), and where it
+  depends on data, the data was read from the DOL or the disc. Not a
+  misreading of ours.
 - **reading**: the code is certainly what the binary does, but saying it is
   a bug depends on our reading of what a field or value means (a struct
   member's name, a resource's role). A wrong name on our side would change
@@ -78,7 +79,7 @@ last section.
 | `clCSSceneCardBrowse::DrawBasicData` | clCSSceneCardBrowse.cpp | The first ring after a volume change sets its scale and alpha only below 20 frames; on frames 20 to 24 of the 25 it is drawn with uninitialised values (that path skips both writes and passes f29 / f28 as they came in). | asm |
 | `TaPassword_GetRecord` | bitread/TaPassword.cpp | Reads the time from fields 12-17, but TaPassword_Build writes its six digits to fields 11-16; and like the other getters it reads the bits after the shuffle and rotation, so the debug print's values are scrambled. | asm |
 | `MiyazakiConsole_FxPlayerMenu`, `MiyazakiConsole_VoicePlayerMenu` | mapobject/clMiyazaki.cpp | The debug sound players start the pitch at 0x2000 but step it with `(pitch ± 0x40) & 0xff`: the first left or right press drops it to 0xC0 or 0x40 and it can never get back above 0xFF (clrlwi 24 in the target). | asm |
-| `MapDebug_OnFileMenu` | mapobject/clMiyazaki.cpp | The model viewer's "Symbol Select" list leaves out `scene_data`, but the choice is matched against the archive's symbol numbers with it counted: every symbol after `scene_data` shows the one before the chosen one. | reading |
+| `MapDebug_OnFileMenu` | mapobject/clMiyazaki.cpp | The model viewer's "Symbol Select" list leaves out `scene_data`, but the choice is matched against the archive's symbol numbers with it counted: every symbol after `scene_data` shows the one before the chosen one. On the disc (checked 12-29) every archive has `scene_data`; in 1827 of the 1917 root .dat files it is the last public symbol, so nothing changes there, but in the 90 kart files (cart_*.dat) it is the first: each choice shows the symbol before it and the first shows none. | asm |
 | `clCSPartsRanking::Update` | clCSSceneAttract.cpp | The attract ranking page draws the short course's normal-direction record in both its normal and reverse rows (the time and entry are not fetched again for the reverse row); the long course's rows fetch reverse 0 and 1 (three fetches in the target). | asm |
 | `clCSPartsTitle::Update` | clCSSceneAttract.cpp | Computes the fade-in alpha for the first fade frames and then overwrites it at once with 0 (or the fade-out value): the attract title page never fades in, it starts fully shown. | asm |
 | `clItemViewer::Update` | ItemViewer.cpp | Stepping the item number past the last coin model wraps it to 0, and the next check (`item <= 0`) turns 0 back into the last coin: going forward sticks at the last coin and item 0 is never shown. | asm |
@@ -139,13 +140,12 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `NameEntry::Commit` | flowcard/name_entry.hpp | The loop that clears trailing full-width spaces of the default name starts at buf[5], the terminator 0, so it stops at once (the target's unrolled compares start at r1+0x12, buf[5]). The default names have no such spaces, so nothing changes. | asm |
 | `clFlowRoulette::Update` | clFlowRoulette.cpp | The reels' intro height is `160 + 45 * (float)(intro / 8)`: integer division, so they stand still and jump 45 down on frame 8 while the alpha (a float division) fades smoothly; probably meant to slide. | asm |
 | `clCSSceneCardBrowse::Update` | clCSSceneCardBrowse.cpp | Turning to the item page sets `count = selItem = k = 0` and then picks the first unlocked item only `if (selItem < 0)`, which is never true: the cursor always starts on slot 0, locked or not. | asm |
-| `clCSResultChallenge_Load` | clCSResultChallenge.cpp | Skips the score texts for challenges 9 and 6, but the record panel (and the {0, 0} rows of g_challengeScoreTextIds) leave out 1 and 6: there is no challenge 9, and challenge 1 loads text 0 twice. | reading |
+| `clCSResultChallenge_Load` | clCSResultChallenge.cpp | Skips the score texts for challenges 9 and 6, but the record panel (and the {0, 0} rows of g_challengeScoreTextIds) leave out 1 and 6: there is no challenge 9, and challenge 1 loads text 0 twice (`cmpwi 9`/`cmpwi 6` here, `cmpwi 1`/`cmpwi 6` in the record panel). | asm |
 | `DbgMenu_DrawAll` | miyazakiconsole/DbgMenu.cpp | Places a popup at the cursor with `cursor > n - 4` for the scrolled-to-the-end case, where Menu::Draw scrolls from `cursor + 4 >= count`: with the cursor on the fourth line from the end of a long menu the popup is one line too high. | asm |
-| `clMapEffectMR::~clMapEffectMR` | mapeffect/mapeffect.cpp | Also stops SE_AMBIENCE_WC_START, a sound the Mario highway never plays (copied from the WC destructor). | reading |
 | `clMapEffectPC::Update` | mapeffect/mapeffect.cpp | `done = SoundMgr_PlaySE(SE_AMBIENCE_PC); done = 1;`: the result is overwritten, so a refused start is never retried. | asm |
 | `clMapEffectKP::clMapEffectKP` | mapeffect/mapeffect.cpp | Course variant 0 tests the long round and the game mode and does nothing either way; variant 2 adds the trap on both branches of its long-round test. | asm |
 | `clCSPartsNamco::Draw` | clCSSceneAttract.cpp | Ends with `tex.Save()` where the Nintendo logo's copy of the same code calls `tex.Restore()`: the Namco logo leaves its orthographic projection, viewport and scissor in place for whatever draws next (both calls are to Save in the target). | asm |
-| `clStaffrollTask::clStaffrollTask` | resultscene/resultscene.cpp | Preloads the other region's copyright picture (RES_ED_COPYRIGHT in English, RES_ED_COPYRIGHT_E in Japanese, where the "play" and "produced by" pictures follow the region); nothing draws any of the six. | reading |
+| `clStaffrollTask::clStaffrollTask` | resultscene/resultscene.cpp | Preloads the other region's copyright picture (RES_ED_COPYRIGHT in English, RES_ED_COPYRIGHT_E in Japanese, where the "play" and "produced by" pictures follow the region); nothing draws any of the six. Checked 12-29: kResourcePathTable gives ids 856..858 (the `_E` ones) e_sp_ed1.tpl and 2263..2265 sp_ed1.tpl, so the copyright picture comes from the other region's file; each of the six ids appears once in the code (`li` in this constructor) and in no other table entry. | asm |
 | `clMrrItemEffect::Draw` | clMrrDisp2.cpp | Returns 1 on both branches of its end test, so clMrrItem::Draw never frees the finished burst: it stays, invisible at alpha 0, until the item icon goes. | asm |
 | `clMrrFace::DrawItemPanel` | clMrrDisp2.cpp | Calls DrawCaution twice with the same arguments, so the caution mark is drawn and stepped twice a frame. | asm |
 | `clMrrDisp2_Load`, `ReleaseRivalResources` | clMrrDisp2.cpp | The release leaves out RES_CP_FACE_MARIO, the only picture the load adds that it does not release. | asm |

@@ -1,4 +1,5 @@
-#include "mkgp2_names.h"
+/* mkgp2: map melee/SDK names onto the symbol names this repo already uses. */
+#define MTXRotRad PSMTXRotRad
 
 #include "displayfunc.h"
 

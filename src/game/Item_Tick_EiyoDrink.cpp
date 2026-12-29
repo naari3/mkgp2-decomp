@@ -18,6 +18,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
+#include "game/DrawEffectFreeInline.h"
 /* The unit's initialised small data (.sdata 0x806CF428..0x806CF440). */
 int g_eiyoDrinkModelIndex = ITEMMODEL_IT_U_04_DRINK;
 float g_eiyoDrinkHandHeight = 5.0f;
@@ -42,9 +43,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale,
-                                          self, ITEMHOLD_FADE_IN);
-    Item_HideInFirstPerson(self, w->driver);
+    self->HoldOnHandJoint(w->driver, g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -56,10 +55,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
         }
     }
     if (w->launch) {
-        if (w->fx) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
+        DrawEffect_FinishAndClear(&w->fx);
         self->FreeToPool();
     }
 }

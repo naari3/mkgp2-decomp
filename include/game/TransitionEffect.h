@@ -3,9 +3,6 @@
 
 #include "game/types/clScreenEffect.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 /* The screen transitions (clScreenEffect, game/types/clScreenEffect.h). */
 struct clScreenEffect;
 
@@ -22,9 +19,9 @@ enum ScreenEffectKind {
     SCREENFX_ROULETTE = 6  /* the car roulette overlay */
 };
 
+struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 extern "C" {
 
-struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 
 }
 

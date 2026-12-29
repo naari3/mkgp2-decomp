@@ -15,9 +15,9 @@
 #include "game/types/clCSPartsYNWindow.h"
 #include "game/FloatStep.h"
 #include <stdarg.h>
+#include <stdio.h>
 
 extern "C" {
-struct InputManager;
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's
@@ -34,7 +34,6 @@ extern const Vec2 g_ynWindowBurstDirs[2] = {
     { 320.0f - g_ynWindowButtonOffsets[0].x, 262.0f - g_ynWindowButtonOffsets[0].y },
     { 320.0f - g_ynWindowButtonOffsets[1].x, 262.0f - g_ynWindowButtonOffsets[1].y }
 };
-#include <stdio.h>
 class clCSPartsYNWindow;
 
 }
@@ -216,25 +215,24 @@ void clCSPartsYNWindow::Update() {
             s->ox = 0.0f;
             s->oy = 0.0f;
             if (i == cur && s->sel == 15.0f) {
-                float t = modeTimer;
-                if (t < 15.0f) {
-                    float k = (1.0f / 15.0f) * t;
+                if (modeTimer < 15.0f) {
+                    float k = (1.0f / 15.0f) * modeTimer;
                     s->scx = 0.06f * k + 1.0f;
                     s->scy = 0.04f * k + 1.0f;
-                } else if (t < 20.0f) {
-                    float r = 0.2f * (t - 15.0f);
+                } else if (modeTimer < 20.0f) {
+                    float r = 0.2f * (modeTimer - 15.0f);
                     s->scx = 1.06f - 0.02f * r;
                     s->scy = 1.04f + 0.02f * r;
-                } else if (t < 35.0f) {
-                    float k = (1.0f / 15.0f) * (t - 20.0f);
+                } else if (modeTimer < 35.0f) {
+                    float k = (1.0f / 15.0f) * (modeTimer - 20.0f);
                     s->scx = 1.04f - 0.08f * k;
                     s->scy = 1.06f - 0.12f * k;
-                } else if (t < 40.0f) {
-                    float r = 0.2f * (t - 35.0f);
+                } else if (modeTimer < 40.0f) {
+                    float r = 0.2f * (modeTimer - 35.0f);
                     s->scx = 0.96f - 0.02f * r;
                     s->scy = 0.94f + 0.02f * r;
                 } else {
-                    float k = 0.1f * (t - 40.0f);
+                    float k = 0.1f * (modeTimer - 40.0f);
                     s->scx = 0.06f * k + 0.94f;
                     s->scy = 0.04f * k + 0.96f;
                 }
@@ -297,19 +295,18 @@ void clCSPartsYNWindow::Update() {
         for (int i = 0; i < 2; i++) {
             XfSlot *s = &slots[i];
             if (i == cur) {
-                float t = modeTimer;
-                if (t <= 5.0f) {
+                if (modeTimer <= 5.0f) {
                     s->ox = 0.0f;
                     s->oy = 0.0f;
                     s->scx = 1.0f - 0.2f * (0.2f * modeTimer);
                     s->scy = s->scx;
-                } else if (t <= 10.0f) {
+                } else if (modeTimer <= 10.0f) {
                     s->ox = 0.0f;
                     s->oy = 0.0f;
                     s->scx = 0.8f - 0.05f * (0.2f * (modeTimer - 5.0f));
                     s->scy = s->scx;
-                } else if (t <= 25.0f) {
-                    float k = (1.0f / 15.0f) * (t - 10.0f);
+                } else if (modeTimer <= 25.0f) {
+                    float k = (1.0f / 15.0f) * (modeTimer - 10.0f);
                     s->ox = k * g_ynWindowBurstDirs[i].x;
                     s->oy = k * g_ynWindowBurstDirs[i].y;
                     s->scx = 1.75f * k + 0.75f;
@@ -353,10 +350,8 @@ void clCSPartsYNWindow::Update() {
                     s->sel = 15.0f;
                 }
             }
-        } else {
-            if (s->sel > 0.0f) {
-                Float_StepDown(&s->sel, 1.0f, 0.0f);
-            }
+        } else if (s->sel > 0.0f) {
+            Float_StepDown(&s->sel, 1.0f, 0.0f);
         }
         s->ox += g_ynWindowButtonOffsets[i].x;
         s->oy += g_ynWindowButtonOffsets[i].y;
@@ -447,7 +442,7 @@ void clCSPartsYNWindow::Draw() {
                             slots[1].alpha, 0x8cb, 0);
     if (cd && cd->CanUpdate()) {
         cd->SetTimer(timer);
-        cd->Update();
+        cd->run();
     }
     prompts->Update();
     arrow->Update();
@@ -473,10 +468,8 @@ bool clCSPartsYNWindow::IsReady() {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_PLUS)) {
             SetCursor(1);
         }
-    } else {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_MINUS)) {
-            SetCursor(0);
-        }
+    } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_MINUS)) {
+        SetCursor(0);
     }
     return 0;
 }

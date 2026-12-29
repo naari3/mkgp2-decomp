@@ -17,9 +17,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/UV.h"
 #include "game/types/gx_data.h"
-
-struct HSD_JObj;
-
 #include "game/types/VtxDesc.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
@@ -31,6 +28,8 @@ struct HSD_JObj;
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
 #include "dolphin/os/OSCache.h"
+
+struct HSD_JObj;
 
 /* Texture-coordinate wave on one joint of the sea model. */
 struct WaveTex {

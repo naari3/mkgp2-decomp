@@ -44,10 +44,10 @@ struct clJobRunner {
     virtual ~clJobRunner();
 };
 
-extern "C" {
-
 int Scene_Update(struct clJobRunner *scene);
 void Scene_Draw(struct clJobRunner *scene);
+extern "C" {
+
 
 }
 

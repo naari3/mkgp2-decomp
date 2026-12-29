@@ -3,9 +3,9 @@
 
 #include "game/types/KartCond.h"
 
-typedef struct HitCooldownEntry {
+struct HitCooldownEntry {
     KartCond cond;
     int cooldown;
-} HitCooldownEntry;
+};
 
 #endif /* GAME_TYPES_HITCOOLDOWNENTRY_H */

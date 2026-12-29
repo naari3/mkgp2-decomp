@@ -1,9 +1,6 @@
 #ifndef GAME_ITEMTRACKER_H
 #define GAME_ITEMTRACKER_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/Vec.h"
 
 struct ItemObject;

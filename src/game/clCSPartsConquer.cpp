@@ -33,6 +33,7 @@
 
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
 #include "game/CupOrder.h"
+#include "game/SafeDelete.h"
 static const int sUnusedZeros16[16] = {0}; /* nothing reads it */
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},
@@ -44,10 +45,19 @@ static const char *s_trophyFiles[8][2] = {
     {"trpy_KP_A.dat", "trpy_KP_B.dat"},
     {"trpy_SP_A.dat", "trpy_SP_B.dat"},
 };
-static const int s_cupAnim[8] = {0x1529, 0x1521, 0x1527, 0x151B, 0x1519, 0x1523, 0x151F, 0x1525};
+static const int s_cupAnim[8] = {
+    RES_CONQUER_YI, RES_CONQUER_MR, RES_CONQUER_DN, RES_CONQUER_DK, RES_CONQUER_WC, RES_CONQUER_PC,
+    RES_CONQUER_KP, RES_CONQUER_RB
+};
 static const int s_cupParam[8][3] = {
-    {0x1EA2, 0x1EAA, 0x1EB2}, {0x1EA3, 0x1EAB, 0x1EB3}, {0x1EA4, 0x1EAC, 0x1EB4}, {0x1EA5, 0x1EAD, 0x1EB5},
-    {0x1EA6, 0x1EAE, 0x1EB6}, {0x1EA7, 0x1EAF, 0x1EB7}, {0x1EA8, 0x1EB0, 0x1EB8}, {0x1EA9, 0x1EB1, 0x1EB9},
+    { RES_TROPHY_1, RES_TROPHY_2, RES_TROPHY_3 },
+    { RES_TROPHY_1 + 1, RES_TROPHY_2 + 1, RES_TROPHY_3 + 1 },
+    { RES_TROPHY_1 + 2, RES_TROPHY_2 + 2, RES_TROPHY_3 + 2 },
+    { RES_TROPHY_1 + 3, RES_TROPHY_2 + 3, RES_TROPHY_3 + 3 },
+    { RES_TROPHY_1 + 4, RES_TROPHY_2 + 4, RES_TROPHY_3 + 4 },
+    { RES_TROPHY_1 + 5, RES_TROPHY_2 + 5, RES_TROPHY_3 + 5 },
+    { RES_TROPHY_1 + 6, RES_TROPHY_2 + 6, RES_TROPHY_3 + 6 },
+    { RES_TROPHY_1 + 7, RES_TROPHY_2 + 7, RES_TROPHY_3 + 7 },
 };
 
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
@@ -114,10 +124,8 @@ clCSPartsConquer::clCSPartsConquer() {
     anims[0]->SetAnimParamCached(RES_CONQUER_YI, s_cupAnim[slot]);
     anims[3]->sprite->alpha = 0.0f;
     anims[4]->sprite->alpha = 0.0f;
-    {
-        SpriteAnimSample pos;
-        anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
-    }
+    SpriteAnimSample pos;
+    anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
     for (int i = 0; i < 8; i++) {
         if (cleared[i] == 1) {
             anims[1]->SetAnimParamCached(s_cupParam[i][0], s_cupParam[i][frameOn]);
@@ -143,10 +151,7 @@ clCSPartsConquer::~clCSPartsConquer() {
         ReleaseResource(s_cupParam[i][1]);
     }
     for (int j = 0; j < 5; j++) {
-        if (anims[j]) {
-            delete anims[j];
-            anims[j] = 0;
-        }
+        SAFE_DELETE(anims[j]);
     }
 }
 
@@ -185,7 +190,7 @@ void clCSPartsConquer::Update() {
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         anims[3]->sprite->alpha = u;
         anims[4]->sprite->alpha = u;
-        if (22.0f == t) {
+        if (t == 22.0f) {
             state = STATE_SPIN;
             t = 0.0f;
         }
@@ -230,18 +235,15 @@ void clCSPartsConquer::Update() {
         }
         if (t >= 80.0f) {
             for (int i = 0; i < 5; i++) {
-                if (anims[i]) {
-                    delete anims[i];
-                    anims[i] = 0;
-                }
+                SAFE_DELETE(anims[i]);
             }
             state = STATE_DONE;
         }
         break;
     }
     if (!bgmStarted) {
-        if (ClSound_IsActive(SE_FANFARE) == 1) {
-            ClSound_FadeOut(SE_FANFARE, 1);
+        if (clSound::isActive(SE_FANFARE) == 1) {
+            clSound::fadeOut(SE_FANFARE, 1);
         }
         SoundMgr_Play(SE_CONQUER);
         bgmStarted = 1;

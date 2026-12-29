@@ -9,8 +9,6 @@
 #include "game/ItemDisplay.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
-#include "game/ChoicePanelClass.h"
-#include "game/ChoicePanel.h"
 #include "game/types/clButtonLamp.h"
 
 #include "game/types/clMnCardClasses.h"
@@ -31,10 +29,8 @@
 #include "game/clMnSetting.h"
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
-#include "game/TimerDisp.h"
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
-#include "game/ContinueScene.h"
 #include "game/clFlowCourse.h"
 #include "game/PCBCheck.h"
 #include "game/InputMgr.h"
@@ -42,6 +38,7 @@
 #include "game/CreditReady.h"
 #include "game/RankLogInline.h"
 #include "game/types/clMenuInput.h"
+#include "game/SafeDelete.h"
 #include <dolphin/os.h>
 typedef clInputInterface InputPlayer;
 
@@ -55,10 +52,6 @@ extern const int g_battleContinueCountdownFrames = g_countdownFrames;
 
 struct ItemDisplay;
 class clRankLog;
-
-extern "C" {
-struct InputManager;
-}
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.FillScreen();
@@ -104,7 +97,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     clRsContinueTaskBT(int id);
     virtual ~clRsContinueTaskBT();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void Select();
     void Confirm();
@@ -136,21 +129,12 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
 clRsContinueTaskBT::~clRsContinueTaskBT() {
     ButtonLamp_SetMode(LAMP_ON);
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
-    if (detail) {
-        delete detail;
-        detail = 0;
-    }
-    if (waiter) {
-        delete waiter;
-        waiter = 0;
-    }
-    if (counter) {
-        delete counter;
-        counter = 0;
-    }
+    SAFE_DELETE(detail);
+    SAFE_DELETE(waiter);
+    SAFE_DELETE(counter);
 }
 
-extern "C" clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
+clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
 
 void clRsContinueTaskBT::Finish() { delete this; }
 
@@ -159,18 +143,14 @@ void clRsContinueTaskBT::Finish() { delete this; }
  * credit continues and waits for the others (SYNC_NEXT_RACE); no, or the end
  * of the countdown with autoQuit, leaves the link (SYNC_PLAY_END). */
 void clRsContinueTaskBT::Select() {
-    clMenuInput *in;
     bool ready;
-    bool active;
-    int mode;
     int c;
 
     if (confirmed == 1) {
         return;
     }
-    in = teSingleton<clMenuInput>::GetInstance();
-    mode = detail->Choice();
-    active = mode != 0;
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+    bool active = detail->Choice() != 0;
     Menu_MoveYesNo(cursor, in->dir);
     if (timeLeft > 0.5f) {
         c = CreditMgr_GetCoinCount(0);
@@ -235,19 +215,18 @@ void clRsContinueTaskBT::Select() {
     creditReady = ready;
     return;
 
-/* Paid and confirmed: two places jump here, and the block comes once,
- * after the return, as in RsContinue00 (where writing it in place of the
- * goto was tried and moves the block). */
+/* Paid and confirmed.
+ * fakematch (goto): two places jump behind the return, and the block comes
+ * once. natural and tried forms: see clRsContinueTask::Select
+ * (RsContinue00.cpp); none matches here either (12-29). */
 confirmed_:
     cursor = 0;
     detail->Choose(0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
-    {
-        CourseBanner *p = panel.get();
-        if (p->state == CourseBanner::STATE_HIDDEN) {
-            p->state = CourseBanner::STATE_FADE_IN;
-            p->timer = 0;
-        }
+    CourseBanner *p = panel.get();
+    if (p->state == CourseBanner::STATE_HIDDEN) {
+        p->state = CourseBanner::STATE_FADE_IN;
+        p->timer = 0;
     }
     confirmed = 1;
     state = STATE_WAIT_OTHERS;
@@ -279,7 +258,7 @@ void clRsContinueTaskBT::Confirm() {
  * choosing and the host confirms, the next battle goes ahead (as a guest
  * unless this is the host). Note: counter->Update runs twice a frame, in
  * STATE_COIN_COUNT and again below, so its window animates at double speed. */
-void clRsContinueTaskBT::Update() {
+void clRsContinueTaskBT::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);
@@ -392,12 +371,10 @@ void clRsContinueTaskBT::Draw() {
     if (counter) {
         counter->Draw();
     }
-    {
-        CourseBanner *p = panel.get();
-        if (p->state != CourseBanner::STATE_HIDDEN) {
-            p->main.DrawOnce(6);
-            p->labels[0].DrawOnce(6);
-            p->labels[1].DrawOnce(6);
-        }
+    CourseBanner *p = panel.get();
+    if (p->state != CourseBanner::STATE_HIDDEN) {
+        p->main.DrawOnce(6);
+        p->labels[0].DrawOnce(6);
+        p->labels[1].DrawOnce(6);
     }
 }

@@ -20,13 +20,13 @@ clDKFallSound::clDKFallSound(HSD_JObj *root) {
         return;
     }
     HSD_JObj *j;
-    for (j = (root == 0 ? 0 : root->child); j; j = (j == 0 ? 0 : j->next)) {
+    for (j = root == 0 ? 0 : root->child; j; j = (j == 0 ? 0 : j->next)) {
         count++;
     }
     if (count) {
         positions = new Vec[count];
         int i = 0;
-        for (j = (root == 0 ? 0 : root->child); j; j = (j == 0 ? 0 : j->next)) {
+        for (j = root == 0 ? 0 : root->child; j; j = (j == 0 ? 0 : j->next)) {
             if (i >= count) {
                 break;
             }

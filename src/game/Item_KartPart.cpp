@@ -34,14 +34,17 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
+#include "game/DrawEffectFreeInline.h"
 
-/* The part model's base scale; the anim keys below scale it per axis. */
-static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
-
-struct BurstPos {
-    Vec v[6];
+/* The animations of the kart parts' models. */
+enum KartPartAnim {
+    PARTANIM_HELD = 0,
+    PARTANIM_WIND_UP = 1,
+    PARTANIM_FLY = 2
 };
 
+/* The part model's base scale; the anim keys below scale it per axis. */
 struct KartPartScaleKeys {
     float t[12];
     float v[12];
@@ -95,7 +98,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         if (w->fx != 0) {
             w->fx->variant = self->kind;
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_KartPart_HeldThrown(self, w);
         break;
@@ -125,18 +128,12 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
-        if (w->fx2 != 0) {
-            w->fx2->finished = 1;
-        }
-        w->fx2 = 0;
-        Item_Dispose(self);
+        DrawEffect_FinishAndClear(&w->fx);
+        DrawEffect_FinishAndClear(&w->fx2);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     if (w->applyTransform) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
@@ -145,7 +142,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->sprite.SetMatrix(m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
-        if (self->sprite.anim != 1) {
+        if (self->sprite.anim != PARTANIM_WIND_UP) {
             w->frame += 2.0f;
             if (140.0f <= w->frame) {
                 w->frame -= 140.0f;
@@ -153,10 +150,10 @@ void Item_Tick_KartPart(ItemObject *self) {
         } else {
             w->frame = 0.0f;
         }
-        Vec scale = sKartPartBaseScale;
+        float scale[3] = { 1.0f, 1.0f, 1.0f };
         for (int j = 0; j < 3; j++) {
             KartPartScaleKeys *key = &g_kartPartScaleKeys[j];
-            float *out = &(&scale.x)[j];
+            float *out = &scale[j];
             for (int k = 0; k < 11; k++) {
                 if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
                     *out =
@@ -168,7 +165,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
         Mtx_TransposeToMtx44(mA, self->sprite.matrix);
         Matrix4_Identity(mB);
-        Mtx44_Scale_PerAxis(mB, mB, scale.x, scale.y, scale.z);
+        Mtx44_Scale_PerAxis(mB, mB, scale[0], scale[1], scale[2]);
         Matrix4_Multiply(mA, mB, mA);
         self->sprite.SetMatrix(mA);
     }
@@ -211,13 +208,13 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
-            self->sprite.SetAnim(0);
-            Item_BeginFadeIn(self);
+            self->sprite.SetAnim(PARTANIM_HELD);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_ONBORO_HANDLE) {
@@ -225,22 +222,22 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             } else {
                 Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
             }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
                 self->sprite.alpha = 0.0f;
-                Item_SetState(self, ITEM_STATE_DONE);
+                self->SetState(ITEM_STATE_DONE);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;
@@ -249,24 +246,23 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
-            w->u18.groundY = self->position.y - w->u18.groundY;
+            self->HitOnWithShadow();
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
+            w->groundY = self->position.y - w->groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            self->sprite.SetAnim(1);
+            self->sprite.SetAnim(PARTANIM_WIND_UP);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->sprite.SetAnim(2);
+                self->sprite.SetAnim(PARTANIM_FLY);
                 self->subStep++;
             }
             break;
         case ITEM_CHASE_RUN:
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            self->AccelForClass(17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
@@ -280,44 +276,38 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             if (hit == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, w->driver);
             }
-            Item_HitOffKeepTarget(self, &w->target);
-            if (hit == ITEMCOLL_HIT) {
-                w->bounces = 1;
-            } else {
-                w->bounces = 0;
-            }
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->EndHit(&w->target, &w->bounces, hit);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &w->timers[1], 5);
+            self->FlyFreeFor(&w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->TetherToKart(w);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[1]);
+        self->BackOnTrackAfter(w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHit(self);
+            self->HitOff();
+            self->ReactToHit();
             return;
         }
         if (self->CheckWallCollision()) {
-            Item_StopAndReact(self, ITEM_REACT_WALL);
+            self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY) && self->subStep == ITEM_CHASE_RUN) {
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        Item_TimeOutChase(self, w->timers[0]);
+        self->TimeOutChase(w->timers[0]);
         break;
     }
 }
@@ -328,23 +318,23 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
-        Item_BeginFallFade(self, &w->timers[0]);
+        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
+        self->BeginFallFade(&w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
+        if (self->FadeStep(0.05f)) {
             self->sprite.alpha = 0.0f;
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
             return;
         }
     }
-    Item_FallUnlessTimeout(self, -0.1f);
+    self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += (gy - w->u18.groundY);
-        w->u18.groundY = gy;
+        self->position.y += gy - w->groundY;
+        w->groundY = gy;
     }
     self->EaseScale(2.0f);
 }
@@ -353,19 +343,19 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
  * kind, and the pieces' scales. */
 static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w) {
     unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
-    BurstPos pos = { { { 1.5f, 1.5f, 1.5f },
+    Vec pos[6] = { { 1.5f, 1.5f, 1.5f },
                        { 0.3f, 0.2f, 0.3f },
                        { 0.5f, 0.0f, 1.0f },
                        { 1.0f, 1.0f, 1.0f },
                        { 1.0f, 1.0f, 0.0f },
-                       { 0.4f, 0.4f, 0.8f } } };
+                       { 0.4f, 0.4f, 0.8f } };
     int i;
     unsigned char k;
 
     for (i = 0; i < 6; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
-            DrawEffect_ThrowFrom(e, &self->position, 0.6f, -180.0f, 180.0f);
+            e->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.driver = w->target;
@@ -385,12 +375,12 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             } else {
                 e->work.smoke.kind = SMOKE_WHITE;
             }
-            Vec3_Copy(&e->work.offset, &pos.v[k]);
+            Vec3_Copy(&e->work.offset, &pos[k]);
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
-    Item_SetState(self, ITEM_STATE_DONE);
+    self->SetState(ITEM_STATE_DONE);
 }
 
 static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
@@ -422,8 +412,8 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
         break;
     case ITEM_REBOUND_FADE:
         Vec3_Scale(0.9f, &w->offset, &w->offset);
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
         break;
@@ -436,12 +426,12 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w) {
-    Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w) {

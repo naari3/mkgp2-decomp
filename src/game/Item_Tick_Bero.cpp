@@ -16,7 +16,7 @@
 #include "game/ItemTicks.h"
 
 /* Yoshi's tongue (ITEM_BERO, yoshi_bero.dat). It waits on the kart; each use
- * (u00.directHit) plays the tongue animation from the head joint
+ * (used) plays the tongue animation from the head joint
  * (KARTJOINT_HEAD); a kart it catches meanwhile loses its item
  * (KartDriver::CancelItem) as a hit, which sets the user's itemResult. The
  * launch flag frees it. */
@@ -28,18 +28,18 @@ void Item_Tick_Bero(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_YOSHI_BERO);
         self->sprite.animated = 0;
         self->sprite.SetMatrixSourceEnabled(1);
-        w->u00.directHit = 0;
+        w->used = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        if (w->u00.directHit) {
-            Item_StartSpriteAnim(self, 2);
+        if (w->used) {
+            self->StartSpriteAnim(2);
             self->sprite.animated = 1;
-            w->u00.directHit = 0;
+            w->used = 0;
         }
         if (self->sprite.animated) {
-            if (10.0f == self->sprite.frame) {
+            if (self->sprite.frame == 10.0f) {
                 SoundMgr_PlaySE_Positional(SE_BERO, self->position);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
@@ -57,13 +57,13 @@ void Item_Tick_Bero(ItemObject *self) {
             ItemTracker_SetTrackPhase(self, 0);
         }
         if (self->sprite.animated) {
-            Mtx_Copy(self->sprite.matrix, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HEAD));
+            Mtx_Copy(self->sprite.matrix, w->driver->GetJointByIdx(KARTJOINT_HEAD));
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.0f;
         }
         if (w->launch) {
             ItemTracker_ReleaseLock(self);
-            Item_Dispose(self);
+            self->Dispose();
             return;
         }
         break;

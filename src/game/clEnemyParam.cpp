@@ -6,7 +6,6 @@
  */
 #include "game/clEnemyParam.h"
 #include "game/DegToRad.h"
-#include "game/types/size_t.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/operator_new.h"
@@ -3726,14 +3725,14 @@ inline clEnemyParam::clEnemyParam() {
     for (int k = 0; k < 6; k++) itemListIds[k] = -1;
 }
 
-extern "C" clEnemyParam *GetEnemyParam(void) {
+clEnemyParam *GetEnemyParam(void) {
     if (g_clEnemyParam == 0) {
         g_clEnemyParam = new clEnemyParam;
     }
     return g_clEnemyParam;
 }
 
-extern "C" void clEnemyParam_Release(void) {
+void clEnemyParam_Release(void) {
     if (g_clEnemyParam != 0) {
         delete g_clEnemyParam;
     }
@@ -3886,12 +3885,11 @@ void clEnemyParam4Player::Release(void) {
 /* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
  * class and round. */
 static int CourseTuning_Index(void) {
-    int cup = g_cupId;
     int round = g_roundIndex;
-    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
+    if (g_cupId < CUP_MR || g_cupId >= CUP_MR_CHALLENGE) {
         return 0;
     }
-    return (cup - 1) * 0x18 + g_ccClass * 8 + round;
+    return (g_cupId - 1) * 0x18 + g_ccClass * 8 + round;
 }
 
 static const AICourseTuning *CourseTuning_Get(void) {
@@ -3999,7 +3997,7 @@ static unsigned char KartCond_MatchesRace(KartCond c) {
 }
 
 /* How far a kart of this rank keeps to the side of the path (0 if no rule). */
-extern "C" float LateralOffset_GetMagnitude(int rank) {
+float LateralOffset_GetMagnitude(int rank) {
     for (int i = 0; i < g_lateralOffsetCount; i++) {
         if (KartCond_MatchesRace(g_lateralOffsetTable[i].cond)) {
             if (g_lateralOffsetTable[i].rank == -1 || rank == g_lateralOffsetTable[i].rank) {
@@ -4012,7 +4010,7 @@ extern "C" float LateralOffset_GetMagnitude(int rank) {
 
 /* The rival-pattern row for a kart of this rank whose rival (a player's kart
  * or a computer kart) is closer than the row's distance; -1 if none. */
-extern "C" int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance) {
+int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance) {
     int group;
 
     /* Driver ids 0-3 are the players' slots, 6 the computer karts. */
@@ -4041,21 +4039,21 @@ extern "C" int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float dista
     return -1;
 }
 
-extern "C" int RivalPattern_GetAvoidMode(int idx) {
+int RivalPattern_GetAvoidMode(int idx) {
     if (idx < 0) {
         return -1;
     }
     return g_rivalPatterns[idx].avoidMode;
 }
 
-extern "C" int RivalPattern_GetAvoidTimer(int idx) {
+int RivalPattern_GetAvoidTimer(int idx) {
     if (idx < 0) {
         return 0;
     }
     return g_rivalPatterns[idx].avoidTimer;
 }
 
-extern "C" float RivalPattern_GetMagnitude(int idx) {
+float RivalPattern_GetMagnitude(int idx) {
     if (idx < 0) {
         return 0.0f;
     }
@@ -4064,7 +4062,7 @@ extern "C" float RivalPattern_GetMagnitude(int idx) {
 
 /* The start-dash row for this kart, or -1: the first matching row is rolled
  * once against its chance, and a failed roll gives no dash. */
-extern "C" int EnemyStartDash_Pick(int kart) {
+int EnemyStartDash_Pick(int kart) {
     for (int i = 0; i < g_enemyStartDashCount; i++) {
         if (KartCond_Matches(g_enemyStartDashes[i].cond, kart)) {
             if (PseudoRandom_Next() <= g_enemyStartDashes[i].chance) {
@@ -4076,14 +4074,14 @@ extern "C" int EnemyStartDash_Pick(int kart) {
     return -1;
 }
 
-extern "C" int EnemyStartDash_GetFrames(int idx) {
+int EnemyStartDash_GetFrames(int idx) {
     if (idx < 0) {
         return 0;
     }
     return g_enemyStartDashes[idx].frames;
 }
 
-extern "C" float EnemyStartDash_GetSpeed(int idx) {
+float EnemyStartDash_GetSpeed(int idx) {
     if (idx < 0) {
         return 0.0f;
     }
@@ -4122,7 +4120,7 @@ static unsigned char FindBonus(signed char cc, const AILapRule *const table, sig
  * fallback; the other modes in the common table, then the class's. Cups past 9
  * (the challenge cups) use the table of cup - 9; set 0 is used while
  * g_raceCounter is 0. */
-extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
+float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     signed char rank = rankArg;
     signed char laps = lapsArg;
     int variant;
@@ -4139,11 +4137,9 @@ extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int
             int course = cup - 1;
             FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, laps, difference, rank, &bonus);
         }
-    } else {
-        if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
-            int course = cup - 1;
-            FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);
-        }
+    } else if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
+        int course = cup - 1;
+        FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);
     }
     return bonus;
 }
@@ -4151,7 +4147,7 @@ extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int
 /* 0 when a rule forbids this kart to use items now; 1 otherwise. The callers
  * pass the laps left as item (the row's value is one too high, -1 for any)
  * and the waypoint index as value. */
-extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
+unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
     for (int i = 0; i < g_itemSuppressionCount; i++) {
         if (KartCond_Matches(g_itemSuppressionTable[i].cond, kart)) {
             if (g_itemSuppressionTable[i].item == -1 || item == g_itemSuppressionTable[i].item - 1) {
@@ -4167,7 +4163,7 @@ extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) 
 /* A random whole number in the first matching row's range. In a linked game
  * the shared seed of the sync packet is used, so every cabinet gets the same.
  * The kart that asks is passed but not read. */
-extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
+int EnemyParam_RollRandRange(clEnemyThink *self) {
     for (int i = 0; i < g_enemyRandRangeCount; i++) {
         if (KartCond_MatchesRace(g_enemyRandRangeTable[i].cond)) {
             float t = PseudoRandom_Next();
@@ -4183,7 +4179,7 @@ extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
 /* Whether a kart at from can hit to with this item: mode -1 only checks the
  * range (a negative range always hits), mode 0 also needs to within the
  * item's angle ahead of heading, mode 1 within it behind. */
-extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
+unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
     float diff;
 
     if (item < 0 || item > ITEM_COUNT) {
@@ -4216,7 +4212,7 @@ extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float
 }
 
 /* Rolls the first matching row's chance of using an item; 0 if no row. */
-extern "C" unsigned char AI_RollItemUseProbability(int rank) {
+unsigned char AI_RollItemUseProbability(int rank) {
     for (int i = 0; i < g_itemUseProbCount; i++) {
         if (KartCond_MatchesRace(g_itemUseProbTable[i].cond)) {
             if (g_itemUseProbTable[i].rank == -1 || rank == g_itemUseProbTable[i].rank) {
@@ -4231,7 +4227,7 @@ extern "C" unsigned char AI_RollItemUseProbability(int rank) {
 }
 
 /* bonus[row][col] of the first row that matches the kart. */
-extern "C" float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
+float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     for (int i = 0; i < g_distanceSpeedBonusCount; i++) {
         if (KartCond_Matches(g_aiDistanceBonusTable[i].cond, kart)) {
             return g_aiDistanceBonusTable[i].bonus[row][col];
@@ -4241,7 +4237,7 @@ extern "C" float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
 }
 
 /* The row of the bunched-up bonus (clEnemyThinkBox) for this race, or -1. */
-extern "C" int GroupBonusRule_Find(void) {
+int GroupBonusRule_Find(void) {
     for (int i = 0; i < g_groupBonusRuleCount; i++) {
         if (KartCond_MatchesRace(g_groupBonusRules[i].cond)) {
             return i;
@@ -4250,21 +4246,21 @@ extern "C" int GroupBonusRule_Find(void) {
     return -1;
 }
 
-extern "C" float GroupBonusRule_GetRadius(int idx) {
+float GroupBonusRule_GetRadius(int idx) {
     if (idx < 0) {
         return 0.0f;
     }
     return g_groupBonusRules[idx].radius;
 }
 
-extern "C" int GroupBonusRule_GetMinCount(int idx) {
+int GroupBonusRule_GetMinCount(int idx) {
     if (idx < 0) {
         return 0;
     }
     return g_groupBonusRules[idx].minCount;
 }
 
-extern "C" float GroupBonusRule_GetBonus(int idx) {
+float GroupBonusRule_GetBonus(int idx) {
     if (idx < 0) {
         return 0.0f;
     }
@@ -4272,7 +4268,7 @@ extern "C" float GroupBonusRule_GetBonus(int idx) {
 }
 
 /* One of the two path variants of the first row for this rank, at even odds. */
-extern "C" int PathVariant_Select(int rank) {
+int PathVariant_Select(int rank) {
     for (int i = 0; i < g_PathVariantTableCount; i++) {
         if (KartCond_MatchesRace(g_PathVariantTable[i].cond)) {
             if (g_PathVariantTable[i].rank == -1 || rank == g_PathVariantTable[i].rank) {
@@ -4287,7 +4283,7 @@ extern "C" int PathVariant_Select(int rank) {
 }
 
 /* The next path rule after prev (pass -1 to start) for this rank, or -1. */
-extern "C" int PathRule_FindNext(int rank, int prev) {
+int PathRule_FindNext(int rank, int prev) {
     if (g_pathRuleCount <= prev + 1) {
         return -1;
     }
@@ -4301,14 +4297,14 @@ extern "C" int PathRule_FindNext(int rank, int prev) {
     return -1;
 }
 
-extern "C" int PathRule_GetKind(int idx) {
+int PathRule_GetKind(int idx) {
     if (idx < 0) {
         return -1;
     }
     return g_pathRules[idx].variantA;
 }
 
-extern "C" int PathRule_GetPath(int idx) {
+int PathRule_GetPath(int idx) {
     if (idx < 0) {
         return 0;
     }
@@ -4316,7 +4312,7 @@ extern "C" int PathRule_GetPath(int idx) {
 }
 
 /* The least hitTimer (frames) a struck computer kart is given; 0 if no rule. */
-extern "C" int AI_GetHitCooldown(int kart) {
+int AI_GetHitCooldown(int kart) {
     for (int i = 0; i < g_aiHitCooldownCount; i++) {
         if (KartCond_Matches(g_aiHitCooldownTable[i].cond, kart)) {
             return g_aiHitCooldownTable[i].cooldown;

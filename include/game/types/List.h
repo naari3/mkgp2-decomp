@@ -6,9 +6,9 @@
 /* A std::list head: the element count, then the sentinel node (the same
  * shape as ListHead). No code uses it; clCSSceneAttract.cpp only includes
  * it. */
-typedef struct List {
+struct List {
     int size;
     ListNode head;
-} List;
+};
 
 #endif /* GAME_TYPES_LIST_H */

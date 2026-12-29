@@ -26,7 +26,6 @@
 #include "game/types/BananaWork.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemAlias.h"
-#include "game/ItemHitRegistry.h"
 #include "game/clGame.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
@@ -34,17 +33,11 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
+#include "game/DrawEffectFreeInline.h"
 
 extern unsigned char g_bananaTripleModelIndex[6];
-extern const char g_bananaHitJointName[];
 
-/* .rodata 0x8032EFF0..0x8032F440: after the shared speed table, the held
- * banana render offsets. */
-static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-100.0f), DEG_TO_RAD(-100.0f) };
-static const Vec sJumboBananaHeldOffset = { -2.0f, 1.0f, 0.0f };
-static const Vec sJumboBananaHeldRotation = { DEG_TO_RAD(-135.0f), 0.0f, DEG_TO_RAD(-90.0f) };
-const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     ITEMMODEL_IT_A_01_BANANA,
@@ -55,8 +48,6 @@ unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     0
 };
 
-extern "C" {
-
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {
@@ -66,7 +57,6 @@ char g_bananaTripleJointNames[5][3][0x40] = {
     { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
     { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" }
 };
-}
 
 /* Defined below. */
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state);
@@ -124,7 +114,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         if (item->kind == ITEM_GOLD_BANANA) {
             state->chained = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         }
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        item->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_BananaTriple_HeldAndHoming(item, state);
         break;
@@ -152,10 +142,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         break;
     case ITEM_STATE_DONE:
         if (item->kind == ITEM_GOLD_BANANA) {
-            if (state->chained) {
-                state->chained->finished = 1;
-            }
-            state->chained = 0;
+            DrawEffect_FinishAndClear(&state->chained);
         }
         if (item->kind != ITEM_BANANA_HOU_2_HIT && item->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
             item->DecrementCategoryBudget();
@@ -163,7 +150,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         item->FreeToPool();
         return;
     }
-    Item_Move(item);
+    item->Move();
     if (state->applyTransform) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
@@ -173,7 +160,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
     }
     item->sprite.TickAnim();
     if (item->kind == ITEM_GOLD_BANANA) {
-        JointByName_GetWorldPosition(&position, &item->sprite, g_bananaHitJointName);
+        JointByName_GetWorldPosition(&position, &item->sprite, "it_a_01_banana_banana_atari_joint");
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (item->sprite.animated) {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, item->sprite.alpha);
@@ -190,7 +177,7 @@ static void BananaTriple_Fall(ItemObject *self, float g) {
 
 static void BananaTriple_SetIdleAnim(ItemObject *self) {
     if (self->sprite.anim != 4) {
-        Item_StartSpriteAnim(self, 4);
+        self->StartSpriteAnim(4);
     }
 }
 
@@ -223,10 +210,10 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             self->scale = 2.5f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            Item_SetStep(self, ITEM_STEP_THROWN);
+            self->SetStep(ITEM_STEP_THROWN);
             break;
         }
-        Item_NextStep(self);
+        self->NextStep();
         /* fallthrough */
     case ITEM_STEP_HELD:
         switch (self->subStep) {
@@ -239,26 +226,30 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 self->sprite.SetAnim(0);
                 self->sprite.SetSpeed(0.0f);
             }
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.7f);
+                Vec offset = { -1.5f, 2.0f, 0.0f };
+                Vec rotation = { 0.0f, DEG_TO_RAD(-100.0f), DEG_TO_RAD(-100.0f) };
+                self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 1.7f);
             } else {
-                self->HoldInHandEuler(sJumboBananaHeldOffset, sJumboBananaHeldRotation, ITEMHOLD_FADE_IN, 3.5f);
+                Vec offset = { -2.0f, 1.0f, 0.0f };
+                Vec rotation = { DEG_TO_RAD(-135.0f), 0.0f, DEG_TO_RAD(-90.0f) };
+                self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 3.5f);
             }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             }
             break;
@@ -268,19 +259,19 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN, 1);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
-            w->u18.groundY = self->position.y - w->u18.groundY;
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
+            w->groundY = self->position.y - w->groundY;
             w->timers[2] = 0;
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
-                Item_StartSpriteAnim(self, 1);
+                self->StartSpriteAnim(1);
                 w->timers[0] = 300;
                 w->timers[1] = 60;
                 self->subStep = BANANA_SHOT_FLY;
             } else {
-                Item_StartSpriteAnim(self, 4);
+                self->StartSpriteAnim(4);
                 w->timers[0] = 0;
                 w->timers[1] = 0;
                 self->subStep = BANANA_FALL;
@@ -288,8 +279,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             break;
         case BANANA_SHOT_FLY:
             self->HomingScanAndSteer(&self->rotation.y, 0);
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            self->AccelForClass(17.0f, 22.0f);
             if (w->timers[0] == 0) {
                 self->subStep++;
             }
@@ -316,8 +306,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         int result = self->CheckCollision();
         switch (result) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), self->subStep == BANANA_ON_GROUND ? 1 : 0);
+            Item_SayHit(self, w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (result == ITEMCOLL_BLOCKED) {
@@ -333,10 +322,10 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
-                Item_FlyFreeFor(self, &w->timers[2], 5);
+                self->FlyFreeFor(&w->timers[2], 5);
                 break;
             }
-            Item_HitOffKeepTarget(self, &w->target);
+            self->HitOffKeepTarget(&w->target);
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == BANANA_SHOT_FLY) {
                 w->landed = 1;
@@ -348,27 +337,27 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             } else {
                 w->directHit = 0;
             }
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
             BananaTriple_SetIdleAnim(self);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[2]);
+        self->BackOnTrackAfter(w->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             BananaTriple_SetIdleAnim(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_KnockUp(self, 0.1f);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->KnockUp(0.1f);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n)) {
@@ -383,7 +372,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             }
         }
         if (self->subStep == ITEM_STEP_SETUP || self->subStep == BANANA_SHOT_FLY) {
-            result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY);
+            result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->rotation.x = Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity));
             } else {
@@ -407,7 +396,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
                     self->AddHitEntry();
                 }
                 BananaTriple_SetIdleAnim(self);
-                Item_Stop(self);
+                self->Stop();
             }
             float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f,
                                                        self->position.y - groundY);
@@ -417,13 +406,13 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, DEG_TO_RAD(5.0f));
         }
         if (result == ITEMCOLL_NONE) {
-            Item_HitOff(self);
+            self->HitOff();
             BananaTriple_SetIdleAnim(self);
-            Item_React(self, ITEM_REACT_FELL);
+            self->React(ITEM_REACT_FELL);
             return;
         }
         if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
+            self->HitOff();
             chained = w->chained;
             if (chained != 0) {
                 chained->finished = 1;
@@ -444,7 +433,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
+        ItemObject_GetGroundTypeAt(item->position, &state->groundY);
         if (item->mode != ITEM_REACT_TIMEOUT) {
             state->timers[0] = 10;
         } else {
@@ -462,7 +451,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     if (state->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            Item_Finish(item);
+            item->Finish();
             return;
         }
     }
@@ -473,14 +462,14 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     }
     if (item->mode != ITEM_REACT_TIMEOUT) {
         if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-            item->position.y += height - state->u14.groundY;
-            state->u14.groundY = height;
+            item->position.y += height - state->groundY;
+            state->groundY = height;
         }
         item->velocity.y += -0.1f;
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
+            Angle_TurnBackBy(item->rotation.x, 5.0f);
         } else {
-            item->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + item->rotation.x);
+            Angle_TurnBy(item->rotation.x, 5.0f);
         }
     }
 }
@@ -494,21 +483,18 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
     case ITEM_STEP_SETUP:
         if (state->rebound) {
             item->PrepareHitRebound(&state->offset, &state->delta, &state->timers[0]);
-            item->step = ITEM_STEP_RUN;
-            item->subStep = 0;
+            item->SetStep(ITEM_STEP_RUN);
         } else {
             Vec3_Copy(&state->delta, &item->velocity);
-            Item_Stop(item);
+            item->Stop();
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &root);
-            item->step = ITEM_REBOUND_FADE;
-            item->subStep = 0;
+            item->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(item, &state->offset, state->delta);
         if (state->timers[0] == 0) {
-            item->step = ITEM_REBOUND_FADE;
-            item->subStep = 0;
+            item->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_FADE:
@@ -522,7 +508,7 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
             state->delta.z *= 0.5f;
             state->timers[0] = 10;
             if (item->mode == ITEM_REACT_HIT_KART || item->mode == ITEM_REACT_ITEM_HIT) {
-                Item_StartSpriteAnim(item, 6);
+                item->StartSpriteAnim(6);
             }
             item->subStep++;
             break;
@@ -530,14 +516,14 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
             break;
         }
         if (state->timers[0] == 0) {
-            if (Item_FadeStep(item, 0.05f)) {
-                Item_Finish(item);
+            if (item->FadeStep(0.05f)) {
+                item->Finish();
                 return;
             }
         }
         state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(5.0f));
+        Angle_TurnBackBy(item->rotation.x, 5.0f);
         break;
     }
     Vec3_Add_DestFirst(&item->position, &root, &state->offset);
@@ -546,20 +532,20 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
     } else {
         item->EaseScale(8.0f);
     }
-    Item_HideInFirstPerson(item, state->target);
+    item->HideInFirstPerson(state->target);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
-    Item_ReturnToOwner(item, &state->height, &state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwner(&state->height, &state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &state->delta);
+        item->BeginOrbitHitter(&state->delta);
         state->timers[0] = 30;
         item->step++;
         break;
@@ -571,5 +557,5 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state) {
     } else {
         item->EaseScale(8.0f);
     }
-    Item_OrbitThenFinish(item, &state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    item->OrbitThenFinish(&state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

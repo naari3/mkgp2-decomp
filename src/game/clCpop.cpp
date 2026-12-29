@@ -18,15 +18,12 @@
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/SpriteHandle.h"
+#include <dolphin/gx/GXEnum.h>
 
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 
 /* Where the prompt sprites sit: the unit's first .rodata object. */
 static const Vec2 sPromptPos[3] = { { 320.0f, 250.0f }, { 275.0f, 134.0f }, { 387.0f, 240.0f } };
-
-extern "C" {
-#include <dolphin/gx/GXEnum.h>
-}
 
 static int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
 
@@ -42,7 +39,7 @@ struct clCpopFail1 : clCTaskInterface {
     clCpopFail1(int layer_, int id_);
     ~clCpopFail1();
     void Finish();
-    void Update();
+    void run();
     void Draw();
 };
 
@@ -71,7 +68,7 @@ void clCpopFail1::Finish() { delete this; }
 /* Draws the failure word ("MISS" in the rival challenge, "TIME UP!" when
  * card play is available, else "FAILURE!") moving and stretching along its
  * schedules; done when the movement ends. */
-void clCpopFail1::Update() {
+void clCpopFail1::run() {
     ResCtrl rc;
     if (g_cupId == CUP_RB_CHALLENGE) {
         rc.resId = RES_POP_MISS;
@@ -100,7 +97,7 @@ clCpopFail::clCpopFail(int layer_, int id_) : clCTaskInterface(id_), list(new cl
 
 clCpopFail::~clCpopFail() {}
 
-extern "C" void clCpopFail_Preload(void) {
+void clCpopFail_Preload(void) {
     if (g_cupId == CUP_RB_CHALLENGE) {
         PreloadResource(RES_POP_MISS);
     } else if (IsCardPlayAvailable() == 1) {
@@ -110,7 +107,7 @@ extern "C" void clCpopFail_Preload(void) {
     }
 }
 
-void clCpopFail::Update() {
+void clCpopFail::run() {
     if (list->Count() <= 0) {
         finishState = 1;
     }
@@ -139,7 +136,7 @@ clCpopSuccess::~clCpopSuccess() {
     delete[] alpha;
 }
 
-extern "C" void clCpopSuccess_Preload(void) {
+void clCpopSuccess_Preload(void) {
     if (IsCardPlayAvailable() == 1) {
         PreloadResource(RES_POP_FINISH);
     } else {
@@ -191,10 +188,10 @@ void clCpopSuccess::Intro() {
     scale[2].Step();
     if (scale[2].Done()) {
         float v = scale[2].Value();
-        if (1.1f == v) {
+        if (v == 1.1f) {
             alpha[2].Set(255, 127, 6);
             scale[2].Set(1.1f, 1.25f, 6);
-        } else if (1.25f == v) {
+        } else if (v == 1.25f) {
             alpha[2].Set(127, 0, 5);
             scale[2].Set(1.25f, 1.5f, 5);
         }
@@ -202,17 +199,17 @@ void clCpopSuccess::Intro() {
     StepWord();
     if (scale[0].Done()) {
         float v = scale[0].Value();
-        if (0.3f == v) {
+        if (v == 0.3f) {
             scale[0].Set(0.3f, 0.99f, 9);
             scale[1].Set(0.3f, 0.99f, 9);
             alpha[0].Set(0, 255, 9);
-        } else if (0.99f == v) {
+        } else if (v == 0.99f) {
             scale[0].Set(1.0f, 1.08f, 3);
             scale[1].Set(1.0f, 1.08f, 3);
-        } else if (1.08f == v) {
+        } else if (v == 1.08f) {
             scale[0].Set(1.08f, 1.0f, 3);
             scale[1].Set(1.08f, 1.0f, 3);
-        } else if (1.0f == v) {
+        } else if (v == 1.0f) {
             scale[0].Set(1.0f, 1.01f, 79);
             scale[1].Set(1.0f, 1.01f, 79);
             alpha[1].Set(255, 0, 14);
@@ -255,9 +252,9 @@ void clCpopSuccess::Hold() {
     rc.DrawOnce(layer);
     StepWord();
     alpha[2].Step();
-    scale[2].Step();
-    scale[3].Step();
-    scale[4].Step();
+    for (int i = 2; i < 5; i++) {
+        scale[i].Step();
+    }
     if (scale[2].Done()) {
         if (scale[2].Value() == 0.95f) {
             alpha[0].Set(0, 0, 1);
@@ -272,7 +269,7 @@ void clCpopSuccess::Hold() {
     }
 }
 
-void clCpopSuccess::Update() {
+void clCpopSuccess::run() {
     switch (state) {
     case CPOP_INTRO:
         Intro();

@@ -6,14 +6,13 @@
 
 struct clSceneInterface;
 
+struct clSceneInterface *clMnSystem_Create(void);
 extern "C" {
 
-struct clSceneInterface *clMnSystem_Create(void);
 
 }
 
 #include "game/clCSSceneCreators.h"
-#include "game/StrPcbDevice.h"
 #include "game/types/RoundResult.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clMnSystem01.h"
@@ -29,11 +28,11 @@ struct clSceneInterface *clMnSystem_Create(void);
  * globals when it goes away.
  */
 
-extern "C" {
-extern int g_cardMode;
 void CreditHud_Load(void);
 clMnSystem01 *clMnSystem01_Create(void);
 void clRom_DumpListOverlay(void);
+extern "C" {
+extern int g_cardMode;
 }
 
 static inline void CreateInputState() { new clMenuInput; }

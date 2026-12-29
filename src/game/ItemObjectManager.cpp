@@ -9,13 +9,12 @@
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ScopedTimer.h"
-#include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/types/ItemObjectManager.h"
 #include "game/types/operator_new.h"
 #include "game/types/ItemObject.h"
 #include "game/Terrain.h"
-#include "game/ItemGroundProbe.h"
+#include "game/Terrain_FlagsToTypeId.h"
 #include "game/ItemObjectPool.h"
 #include "game/types/ItemClassRow.h"
 #include "game/ItemClassTable.h"
@@ -129,6 +128,7 @@ void ItemObjectManager::TickActiveItems() {
     frame++;
     ItemHitRegistry_PruneStale();
 }
+
 /* The ground type and height under pos, for the shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemObject_GetGroundTypeAt(pos, height);
@@ -167,12 +167,12 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
  * draw callback if it has one, and its ground shadow, smaller and fainter
  * the higher it is (none past 200). */
 void ItemObjectManager::RenderImpl() {
-    ItemObject *slot = slots;
     float scale;
     float alpha;
     float y;
 
-    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++, slot++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+        ItemObject *slot = &slots[i];
         if (!slot->inUse) {
             continue;
         }
@@ -219,7 +219,7 @@ static void ResetSlots(ItemObject *slot) {
     } while (i < 256);
 }
 
-extern "C" void ItemObjectManager_Init() {
+void ItemObjectManager_Init() {
     ResetSlots(g_itemObjectManager.slots);
     g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[FXMODEL_TIP_AURA_W].archive, 1);
     AnimStatePool_ZeroInit();
@@ -227,7 +227,7 @@ extern "C" void ItemObjectManager_Init() {
     ItemHitRegistry_Reset();
 }
 
-extern "C" void ItemObjectManager_Update() {
+void ItemObjectManager_Update() {
     ScopedTimer timer(METRIC_ITEM_EXEC);
     g_itemObjectManager.TickActiveItems();
 }
@@ -240,7 +240,7 @@ inline void ItemObject::DestroySlots() {
     }
 }
 
-extern "C" void ItemObjectManager_Reset() {
+void ItemObjectManager_Reset() {
     g_itemObjectManager.slots->DestroySlots();
     if (g_itemObjectManager.shadowObj != 0) {
         delete g_itemObjectManager.shadowObj;
@@ -249,13 +249,13 @@ extern "C" void ItemObjectManager_Reset() {
     AnimStatePool_FreeAll();
 }
 
-extern "C" void ItemObjectManager_Render()
+void ItemObjectManager_Render()
 {
     ScopedTimer timer(METRIC_ITEM_DRAW);
     g_itemObjectManager.RenderImpl();
 }
 
-extern "C" ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *)) {
+ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
@@ -272,7 +272,7 @@ static ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
 static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
-    if (id == 0x10E || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == 0x10E)) {
+    if (id == ITEM_HONOO_NO_MOTO_HIT_ALIAS || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == ITEM_HONOO_NO_MOTO_HIT_ALIAS)) {
         obj = ItemObject_Create(g_itemClassTable[ITEM_HONOO_NO_MOTO_HIT].tick);
         obj->kind = ITEM_HONOO_NO_MOTO_HIT;
         obj->common.aliased = 1;
@@ -300,9 +300,10 @@ static ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
 }
 
 /* Allocates an item object for an item id, resolving alias ids to their
- * source item first. Id 0x10E (or ITEM_HONOO_NO_MOTO_HIT spawned with arg
- * 0x10E) is forced to a plain ITEM_HONOO_NO_MOTO_HIT item. */
-extern "C" ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
+ * source item first. The alias of ITEM_HONOO_NO_MOTO_HIT (or the item
+ * itself spawned with that alias) is forced to a plain ITEM_HONOO_NO_MOTO_HIT
+ * item. */
+ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
     ItemObject *obj = ItemObject_CreateSpecial(id, aliasKind);
     if (obj) {
         return obj;
@@ -310,11 +311,27 @@ extern "C" ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
     return ItemObject_CreateAliased(id, aliasKind);
 }
 
-extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal) {
-    return ItemGround_QueryType(&position, height, normal);
+/* The type of the ground at position (0: none) and its height. */
+signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal) {
+    unsigned int flags;
+#ifdef __MWERKS__
+    /* sic: the address of the parameter, so the three floats of the normal
+     * land on the stack and the caller's Vec is never filled. */
+    Vec *out = (Vec *)&normal;
+#else
+    Vec unused;
+    Vec *out = &unused;
+    (void)normal;
+#endif
+
+    if (!Terrain_GetGroundHeightWithPenetration(&position, height, out, &flags, 10.0f)) {
+        return 0;
+    }
+    flags = Terrain_ApplyCup2FlagPatch(flags);
+    return (signed char)Terrain_FlagsToTypeId(flags);
 }
 
-extern "C" unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal) {
+unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal) {
     return Terrain_RaycastWall(&from, &to, outPos, outNormal);
 }
 

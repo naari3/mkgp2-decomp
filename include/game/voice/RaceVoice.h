@@ -40,7 +40,7 @@ int RaceVoice_PlaySyncRecvVoice(void);
 int RaceVoice_OnItemUse(int kart, int item);
 void RaceVoice_OnItemMove(void *pos);
 int RaceVoice_OnItemBlocked(struct KartDriver *kart, struct KartDriver *target);
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool childHit = 0);
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool trapHit = 0);
 int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target);
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 
@@ -56,11 +56,6 @@ int RaceVoice_ResetOvertakeCountdown(int idx);
 int RaceVoice_TickOvertakeTimer(int kart);
 int RaceVoice_OnItemHitWall(struct KartDriver *kart);
 
-}
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-extern "C" {
 struct PathManager;
 extern struct PathManager *g_raceRankingPathObject;
 }

@@ -16,6 +16,11 @@ static void FogAdjInfoInit(void);
 HSD_FogInfo hsdFog = { FogInfoInit };
 HSD_ClassInfo hsdFogAdj = { FogAdjInfoInit };
 
+/* HSD_FogAdj::flags: which of the adjustment's own values HSD_FogSet uses
+ * instead of the viewport's centre and width and a matrix of its own. */
+#define FOGADJ_CENTER (1 << 0)
+#define FOGADJ_WIDTH (1 << 1)
+#define FOGADJ_MTX (1 << 2)
 
 u32 HSD_FogAdjGetFlags(HSD_FogAdj* adj);
 
@@ -79,19 +84,19 @@ void HSD_FogSet(HSD_Fog* fog)
 
     adj = HSD_FogGetFogAdj(fog);
     flags = HSD_FogAdjGetFlags(adj);
-    if (adj != NULL && (flags & 7)) {
+    if (adj != NULL && (flags & (FOGADJ_CENTER | FOGADJ_WIDTH | FOGADJ_MTX))) {
         GXGetViewportv(v);
-        if (flags & 1) {
+        if (flags & FOGADJ_CENTER) {
             range = v[0] + v[2] * (HSD_FogAdjGetCenter(adj) + 320) / 640.0F;
         } else {
             range = v[0] + v[2] / 2.0F;
         }
-        if (flags & 2) {
+        if (flags & FOGADJ_WIDTH) {
             width = HSD_FogAdjGetWidth(adj);
         } else {
             width = v[2];
         }
-        if (flags & 4) {
+        if (flags & FOGADJ_MTX) {
             pmtx = HSD_FogAdjGetMtx(adj);
         } else {
             Mtx44 mtx;

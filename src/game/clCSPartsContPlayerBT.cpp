@@ -8,6 +8,7 @@
  * clCSPartsInerface's own table is clCSPartsPedal.cpp's.
  * -inline deferred: the functions are written in reverse address order.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/CSParts.h"
 #include "game/clGame.h"
 
@@ -17,6 +18,7 @@
 #include "game/GameIds.h"
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/SpriteHandle.h"
+#include "game/SafeDelete.h"
 
 /* Images of the icon animation, one of each per slot (+ slot 0..3). The
  * animation keys its two parts by slot 0's images. State 0 is a slot that
@@ -49,7 +51,7 @@ struct SlotIcon {
         if (s == GetDisplayBufferIndex()) {
             isMe = 1;
         }
-        anim = new SpriteAnimHandle(0xC9);
+        anim = new SpriteAnimHandle(SPR_ANI_VSID_PLATE_STANDBY);
         anim->SetAnimParamCached(RES_SLOT_LABEL_0, s + RES_SLOT_LABEL_0);
         anim->sprite->SetLoop(1);
         if (isMe == 1) {
@@ -59,10 +61,7 @@ struct SlotIcon {
         }
     }
     ~SlotIcon() {
-        if (anim != 0) {
-            delete anim;
-            anim = 0;
-        }
+        SAFE_DELETE(anim);
     }
     void SetState(int t);
 };
@@ -159,10 +158,7 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
 
 clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
     for (int i = 0; i < 4; i++) {
-        if (icons[i] != 0) {
-            delete icons[i];
-            icons[i] = 0;
-        }
+        SAFE_DELETE(icons[i]);
     }
     ReleaseResource(RES_VS_STATE_OUT);
     ReleaseResource(RES_VS_STATE_READY);

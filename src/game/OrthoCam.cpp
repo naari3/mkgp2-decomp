@@ -2,7 +2,6 @@
  * (0x8013BA90..0x8013BE98). HSD_CObjSetFrustum takes (cobj, top, bottom,
  * left, right) like HSD_CObjSetOrtho. */
 #include "game/DegToRad.h"
-#include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/HSD_Obj.h"
 #include "game/OrthoCam.h"
@@ -43,7 +42,7 @@ inline CamView::CamView() {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         float nearZ = HSD_CObjGetNear(cobj);
         halfTan = tanf(0.5f * (MTXDegToRad(halfTan)));
-        right = nearZ * (halfTan * aspect);
+        right = halfTan * aspect * nearZ;
         top = nearZ * halfTan;
         left = -right;
         bottom = -top;
@@ -51,7 +50,7 @@ inline CamView::CamView() {
     }
 }
 
-extern "C" int OrthoCam_Acquire() {
+int OrthoCam_Acquire() {
     if (g_orthoCamRefCount == 0) {
         CamView *v = new CamView;
         g_orthoCamView = v;

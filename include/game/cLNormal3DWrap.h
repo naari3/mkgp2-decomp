@@ -3,19 +3,12 @@
 
 #include "game/types/cLNormal3DWrap_Slot.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-struct Mtx34;
-struct Vec;
-
+int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 extern "C" {
 
 struct cLNormal3DWrap_Slot;
 
-int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 
-struct clNormal3DNodeManager;
 }
 
 #endif /* GAME_CLNORMAL3DWRAP_H */

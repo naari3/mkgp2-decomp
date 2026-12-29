@@ -6,7 +6,6 @@ typedef struct PakkunFlowerWork PakkunFlowerWork;
 struct PakkunFlowerWork {
     /* 0x000 */ unsigned char thrown;
     /* 0x001 */ unsigned char hits;
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float pace;
     /* 0x018 */ float tether;
@@ -19,7 +18,6 @@ struct PakkunFlowerWork {
     /* 0x07C */ struct KartDriver *homing;
     /* 0x080 */ unsigned char pad_080[0x10];
     /* 0x090 */ unsigned char spawned;
-    /* 0x091 */ unsigned char pad_091[0x3];
     /* 0x094 */ union PakkunFlowerOwner {  /* common owner word; pakkun flower uses the slot index */
         int slot;
         void *pointer;
@@ -29,7 +27,6 @@ struct PakkunFlowerWork {
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
     /* 0x0F0 */ signed char aliased;  /* ItemWorkCommon::aliased: hits as another kind */
-    /* 0x0F1 */ unsigned char pad_0F1[0x3];
 };
 
 #endif /* GAME_TYPES_PAKKUNFLOWERWORK_H */

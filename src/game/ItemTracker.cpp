@@ -76,27 +76,25 @@ unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
  * RACESLOT_ID_TRACKER for the rest), with phase NONE, so that it is given a
  * target kart. */
 void ItemTracker_AcquireLock(ItemObject *self) {
-    int slot;
-
     if (self == 0) {
         return;
     }
     switch (self->kind) {
     case ITEM_TERESA:
-        self->common.contactSlot =
+        self->common.raceSlot =
             GetRaceContextPtr()->AllocItem(RACESLOT_ID_TERESA, self, self->common.ownerSlot, self->common.driver);
         break;
     default:
-        self->common.contactSlot =
+        self->common.raceSlot =
             GetRaceContextPtr()->AllocItem(RACESLOT_ID_TRACKER, self, self->common.ownerSlot, self->common.driver);
         break;
     }
-    slot = self->common.contactSlot;
+    int slot = self->common.raceSlot;
     if (slot != -1) {
         int phase = RACESLOT_PHASE_NONE;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
-    self->common.contactState = 1;
+    self->common.trackState = ITEMTRACK_OPEN;
 }
 
 /* Frees the item's race slot, if it has one. */
@@ -104,15 +102,15 @@ void ItemTracker_ReleaseLock(ItemObject *self) {
     if (self == 0) {
         return;
     }
-    if (self->common.contactState == 0) {
+    if (self->common.trackState == ITEMTRACK_OFF) {
         return;
     }
-    int slot = self->common.contactSlot;
+    int slot = self->common.raceSlot;
     if (slot != -1) {
         GetRaceContextPtr()->Free(slot);
     }
-    self->common.contactSlot = -1;
-    self->common.contactState = 0;
+    self->common.raceSlot = -1;
+    self->common.trackState = ITEMTRACK_OFF;
 }
 
 /* enable != 0: the slot is open for a target again (phase NONE) and the
@@ -124,10 +122,10 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
     if (self == 0) {
         return;
     }
-    if (self->common.contactState == 0) {
+    if (self->common.trackState == ITEMTRACK_OFF) {
         return;
     }
-    int slot = self->common.contactSlot;
+    int slot = self->common.raceSlot;
     if (slot == -1) {
         return;
     }
@@ -139,9 +137,9 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     if (enable != 0) {
-        self->common.contactState = 1;
+        self->common.trackState = ITEMTRACK_OPEN;
     } else {
-        self->common.contactState = -1;
+        self->common.trackState = ITEMTRACK_LOCKED;
     }
     if (enable != 0) {
         self->common.hitCooldown = 300;
@@ -153,10 +151,10 @@ KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     if (self == 0) {
         return 0;
     }
-    if (self->common.contactState == 0) {
+    if (self->common.trackState == ITEMTRACK_OFF) {
         return 0;
     }
-    int slot = self->common.contactSlot;
+    int slot = self->common.raceSlot;
     if (slot == -1) {
         return 0;
     }

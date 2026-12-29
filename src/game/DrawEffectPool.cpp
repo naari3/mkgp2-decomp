@@ -42,12 +42,12 @@ extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
 
 /* The pool. */
 extern "C" {
-DrawEffect g_drawEffectSlots[0x200];
+DrawEffect g_drawEffectSlots[DRAWEFFECT_SLOTS];
 }
 
 /* Pool start-up: every slot free, a new model manager. */
-extern "C" void VfxSlotMgr_Init() {
-    for (int i = 0; i < 0x200; i++) {
+void VfxSlotMgr_Init() {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         g_drawEffectSlots[i].active = 0;
     }
     g_normal3DWrapMgr = new clNormal3DNodeManager;
@@ -84,11 +84,11 @@ static void UpdateSlots(DrawEffect *slot) {
         }
         ++i;
         ++slot;
-    } while (i < 512);
+    } while (i < DRAWEFFECT_SLOTS);
 }
 
 /* The effect camera and the per-frame slot update. */
-extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
+void VfxSlotMgr_Update(Vec position, Vec target) {
     ScopedTimer timer(METRIC_EFFECT_EXEC);
     Vec eye = position;
     Vec lookAt = target;
@@ -97,8 +97,8 @@ extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
 }
 
 /* Pool shutdown: release every slot, then the model manager. */
-extern "C" void VfxSlotMgr_Shutdown() {
-    for (int i = 0; i < 512; ++i) {
+void VfxSlotMgr_Shutdown() {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; ++i) {
         DrawEffect *slot = &g_drawEffectSlots[i];
         slot->slot.Release();
         slot->active = 0;
@@ -113,7 +113,7 @@ extern "C" void VfxSlotMgr_Shutdown() {
 static void TickDrawEffectPool() {
     Vec view;
 
-    for (int i = 0; i < 0x200; i++) {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active) {
             if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {
                 g_drawEffectSlots[i].inView = 1;
@@ -142,12 +142,36 @@ void DrawEffect_TickAndCull() {
     TickDrawEffectPool();
 }
 
+/* Takes a free entry of the pool and clears it: its index, or -1. */
+static inline int DrawEffect_AllocSlot() {
+    DrawEffect *e;
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
+        if (g_drawEffectSlots[i].active == 0) {
+            e = &g_drawEffectSlots[i];
+            memset(e, 0, sizeof(DrawEffect));
+            e->active = 1;
+            return i;
+        }
+    }
+    return -1;
+}
+
+/* A new effect run by callback, or 0. */
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
-    return DrawEffect_SpawnInline(callback);
+    if (callback == 0) {
+        return 0;
+    }
+    int i = DrawEffect_AllocSlot();
+    if (i < 0) {
+        return 0;
+    }
+    DrawEffect *e = &g_drawEffectSlots[i];
+    e->callback = callback;
+    return e;
 }
 
 DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
+    DrawEffect *e = DrawEffect_SpawnDirect(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
     }
@@ -155,10 +179,7 @@ DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
 }
 
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
-    }
+    DrawEffect *e = DrawEffect_SpawnByType(type);
     if (e != 0) {
         Vec3_Copy(&e->pos, &pos);
     }
@@ -169,10 +190,7 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
  * axis. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
     float m[4][4];
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
-    }
+    DrawEffect *e = DrawEffect_SpawnByType(type);
     if (e != 0) {
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_GetTranslation_ColMajor(&e->pos, m);

@@ -1,8 +1,11 @@
 """Regression tests for operational progress and publication acceptance."""
 import io
+import os
+import sys
 import unittest
 from unittest.mock import patch
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules, also under python3 -I
 from progress_metrics import is_nonmatching, source_metrics
 from verify_publication import verify
 from gen_progress_page import unit_row, timeline_points

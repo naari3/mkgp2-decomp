@@ -14,15 +14,23 @@
 #include "game/clGame.h"
 #include "game/CoinMilestone.h"
 #include "game/FlowScene.h"
-#include "game/types/CoinTimeTable.h"
 #include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/CardReward.h"
 #include "game/Debug.h"
-#include "game/types/RaceHud_support.h"
+#include "game/RaceClock.h"
+#include "game/types/RankSlot.h"
 #include "game/RoundResult.h"
+
+/* One course's coin time attack record. */
+struct CoinTimeEntry {
+    int course;
+    const char *file;
+    int frames;
+    float time;
+};
 
 /* The reward tables and the time trial records (the constant pool of
  * CalcEarnedCoins), defined first: the debug string of CheckCoinMilestones
@@ -31,6 +39,7 @@ extern "C" {
 static const int kCoinGoalBonus[3] = {
     5, 5, 5,
 };
+
 /* By class (150cc after the first 150cc race in the last row), then rank. */
 static const int kPositionGP[4][4] = {
     { 10, 8, 6, 5 },
@@ -52,6 +61,7 @@ static const int kTaTimeBonus150cc[4] = {
 static const int kPerfectBonus[3] = {
     10, 10, 10,
 };
+
 /* By cup, short and long. */
 static const float kParTime[8][2] = {
     { 114.0f, 116.0f }, /* CUP_MR */
@@ -82,46 +92,6 @@ const char *g_coinTicketTexts[10][2] = {
     { "マジシャン", "Special" },
     { "きょうりゅう", "Special" },
 };
-static const CoinTimeTable kTimesFwdShort = {{
-    { { 0, "ta_mr_short.bin", 7128, 117.0f }, { 1, "ta_mr_long.bin", 7192, 118.0f } },
-    { { 6, "ta_dk_short.bin", 6653, 111.0f }, { 6, "ta_dk_long.bin", 6976, 120.0f } },
-    { { 2, "ta_wc_short.bin", 7052, 119.0f }, { 2, "ta_wc_long.bin", 8605, 144.0f } },
-    { { 8, "ta_pc_short.bin", 7793, 127.0f }, { 8, "ta_pc_long.bin", 8983, 150.0f } },
-    { { 4, "ta_kp_short.bin", 7730, 130.0f }, { 4, "ta_kp_long.bin", 7086, 119.0f } },
-    { { 3, "ta_rb_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
-    { { 3, "ta_yi_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
-    { { 3, "ta_rb_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
-}};
-static const CoinTimeTable kTimesFwd = {{
-    { { 0, "ta_mr_short.bin", 7443, 122.1f }, { 1, "ta_mr_long.bin", 7714, 126.5f } },
-    { { 10, "ta_dk_short.bin", 6472, 105.9f }, { 8, "ta_dk_long.bin", 7686, 126.1f } },
-    { { 2, "ta_wc_short.bin", 7847, 128.7f }, { 12, "ta_wc_long.bin", 7876, 129.2f } },
-    { { 8, "ta_pc_short.bin", 7373, 120.8f }, { 9, "ta_pc_long.bin", 8542, 140.3f } },
-    { { 7, "ta_kp_short.bin", 7400, 121.3f }, { 3, "ta_kp_long.bin", 8932, 146.8f } },
-    { { 11, "ta_rb_short.bin", 9052, 148.8f }, { 5, "ta_rb_long.bin", 9548, 154.1f } },
-    { { 4, "ta_yi_short.bin", 7528, 123.4f }, { 2, "ta_yi_long.bin", 8170, 132.0f } },
-    { { 0, "ta_dn_short.bin", 7746, 127.1f }, { 4, "ta_dn_long.bin", 7580, 125.3f } },
-}};
-static const CoinTimeTable kTimesRevShort = {{
-    { { 0, "ta_mr_shortR.bin", 7146, 117.5f }, { 1, "ta_mr_longR.bin", 7316, 118.5f } },
-    { { 6, "ta_dk_shortR.bin", 6748, 112.0f }, { 6, "ta_dk_longR.bin", 7067, 119.5f } },
-    { { 2, "ta_wc_shortR.bin", 7143, 118.5f }, { 2, "ta_wc_longR.bin", 8652, 142.0f } },
-    { { 8, "ta_pc_shortR.bin", 7727, 127.0f }, { 8, "ta_pc_longR.bin", 9021, 152.0f } },
-    { { 4, "ta_kp_shortR.bin", 7880, 130.5f }, { 4, "ta_kp_longR.bin", 7216, 118.5f } },
-    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
-    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
-    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
-}};
-static const CoinTimeTable kTimesRev = {{
-    { { 6, "ta_mr_shortR.bin", 7503, 123.1f }, { 1, "ta_mr_longR.bin", 7627, 125.1f } },
-    { { 7, "ta_dk_shortR.bin", 6487, 106.1f }, { 12, "ta_dk_longR.bin", 7626, 125.1f } },
-    { { 6, "ta_wc_shortR.bin", 7929, 130.1f }, { 5, "ta_wc_longR.bin", 7818, 131.3f } },
-    { { 3, "ta_pc_shortR.bin", 7526, 123.4f }, { 10, "ta_pc_longR.bin", 8630, 141.8f } },
-    { { 10, "ta_kp_shortR.bin", 7372, 120.8f }, { 12, "ta_kp_longR.bin", 8836, 145.2f } },
-    { { 9, "ta_rb_shortR.bin", 9018, 148.2f }, { 7, "ta_rb_longR.bin", 9888, 162.7f } },
-    { { 2, "ta_yi_shortR.bin", 7558, 123.9f }, { 4, "ta_yi_longR.bin", 8199, 134.6f } },
-    { { 11, "ta_dn_shortR.bin", 7708, 126.4f }, { 0, "ta_dn_longR.bin", 7687, 126.1f } },
-}};
 
 /* The bonuses of the last race; -1 = not awarded. */
 int g_coinGoalBonus = -1;
@@ -155,7 +125,6 @@ static int CourseClearIndex(int course, int reverse, int isLong) { return isLong
 } /* extern "C" */
 
 /* The coin ticket and milestone tables and their lookups. */
-/* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
 
 extern "C" {
 void CheckCoinMilestones(PlayerData *playerData, int add);
@@ -210,11 +179,9 @@ int CalcEarnedCoins(void) {
     int cc = g_ccClass;
     g_baseCoins = RoundResult_GetInstance()->coins;
     g_coinGoalBonus = 0;
-    {
-        RoundResult *r = RoundResult_GetInstance();
-        if (r->coins >= r->coinGoal) {
-            g_coinGoalBonus = kCoinGoalBonus[cc];
-        }
+    clRsInfomation *r = RoundResult_GetInstance();
+    if (r->coins >= r->coinGoal) {
+        g_coinGoalBonus = kCoinGoalBonus[cc];
     }
     int rank = 3;
     for (int i = 0; i < 3; i++) {
@@ -222,31 +189,68 @@ int CalcEarnedCoins(void) {
             rank = i;
         }
     }
-    int mode = g_gameMode;
-    if (mode == GAMEMODE_GP) {
+    if (g_gameMode == GAMEMODE_GP) {
         int c = cc;
         if (cc == CCCLASS_150 && g_cc150RaceCount > 0) {
             c = 3;
         }
         g_positionBonus = kPositionGP[c][rank];
-    } else if (mode == GAMEMODE_VS) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         g_positionBonus = kPositionVS[cc][rank];
     }
-    if (mode == GAMEMODE_TA && cc == CCCLASS_100) {
+    if (g_gameMode == GAMEMODE_TA && cc == CCCLASS_100) {
         int k = TimeRank(g_totalRaceTime - kParTime[g_cupId - 1][g_longRoundFlag]);
         if (!g_raceEnded) {
             k = 3;
         }
         g_taTimeBonus = kTaTimeBonus100cc[k];
     }
-    if (mode == GAMEMODE_TA && cc == CCCLASS_150) {
-        CoinTimeTable fwd = kTimesFwd;
-        CoinTimeTable rev = kTimesRev;
+    if (g_gameMode == GAMEMODE_TA && cc == CCCLASS_150) {
+        CoinTimeEntry fwd100[8][2] = {
+            { { 0, "ta_mr_short.bin", 7128, 117.0f }, { 1, "ta_mr_long.bin", 7192, 118.0f } },
+            { { 6, "ta_dk_short.bin", 6653, 111.0f }, { 6, "ta_dk_long.bin", 6976, 120.0f } },
+            { { 2, "ta_wc_short.bin", 7052, 119.0f }, { 2, "ta_wc_long.bin", 8605, 144.0f } },
+            { { 8, "ta_pc_short.bin", 7793, 127.0f }, { 8, "ta_pc_long.bin", 8983, 150.0f } },
+            { { 4, "ta_kp_short.bin", 7730, 130.0f }, { 4, "ta_kp_long.bin", 7086, 119.0f } },
+            { { 3, "ta_rb_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
+            { { 3, "ta_yi_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
+            { { 3, "ta_rb_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
+        };
+        CoinTimeEntry fwd[8][2] = {
+            { { 0, "ta_mr_short.bin", 7443, 122.1f }, { 1, "ta_mr_long.bin", 7714, 126.5f } },
+            { { 10, "ta_dk_short.bin", 6472, 105.9f }, { 8, "ta_dk_long.bin", 7686, 126.1f } },
+            { { 2, "ta_wc_short.bin", 7847, 128.7f }, { 12, "ta_wc_long.bin", 7876, 129.2f } },
+            { { 8, "ta_pc_short.bin", 7373, 120.8f }, { 9, "ta_pc_long.bin", 8542, 140.3f } },
+            { { 7, "ta_kp_short.bin", 7400, 121.3f }, { 3, "ta_kp_long.bin", 8932, 146.8f } },
+            { { 11, "ta_rb_short.bin", 9052, 148.8f }, { 5, "ta_rb_long.bin", 9548, 154.1f } },
+            { { 4, "ta_yi_short.bin", 7528, 123.4f }, { 2, "ta_yi_long.bin", 8170, 132.0f } },
+            { { 0, "ta_dn_short.bin", 7746, 127.1f }, { 4, "ta_dn_long.bin", 7580, 125.3f } },
+        };
+        CoinTimeEntry rev100[8][2] = {
+            { { 0, "ta_mr_shortR.bin", 7146, 117.5f }, { 1, "ta_mr_longR.bin", 7316, 118.5f } },
+            { { 6, "ta_dk_shortR.bin", 6748, 112.0f }, { 6, "ta_dk_longR.bin", 7067, 119.5f } },
+            { { 2, "ta_wc_shortR.bin", 7143, 118.5f }, { 2, "ta_wc_longR.bin", 8652, 142.0f } },
+            { { 8, "ta_pc_shortR.bin", 7727, 127.0f }, { 8, "ta_pc_longR.bin", 9021, 152.0f } },
+            { { 4, "ta_kp_shortR.bin", 7880, 130.5f }, { 4, "ta_kp_longR.bin", 7216, 118.5f } },
+            { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+            { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+            { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+        };
+        CoinTimeEntry rev[8][2] = {
+            { { 6, "ta_mr_shortR.bin", 7503, 123.1f }, { 1, "ta_mr_longR.bin", 7627, 125.1f } },
+            { { 7, "ta_dk_shortR.bin", 6487, 106.1f }, { 12, "ta_dk_longR.bin", 7626, 125.1f } },
+            { { 6, "ta_wc_shortR.bin", 7929, 130.1f }, { 5, "ta_wc_longR.bin", 7818, 131.3f } },
+            { { 3, "ta_pc_shortR.bin", 7526, 123.4f }, { 10, "ta_pc_longR.bin", 8630, 141.8f } },
+            { { 10, "ta_kp_shortR.bin", 7372, 120.8f }, { 12, "ta_kp_longR.bin", 8836, 145.2f } },
+            { { 9, "ta_rb_shortR.bin", 9018, 148.2f }, { 7, "ta_rb_longR.bin", 9888, 162.7f } },
+            { { 2, "ta_yi_shortR.bin", 7558, 123.9f }, { 4, "ta_yi_longR.bin", 8199, 134.6f } },
+            { { 11, "ta_dn_shortR.bin", 7708, 126.4f }, { 0, "ta_dn_longR.bin", 7687, 126.1f } },
+        };
         const CoinTimeEntry *t;
         if (g_reverseRoundFlag == 0) {
-            t = &fwd.t[g_cupId - 1][g_longRoundFlag];
+            t = &fwd[g_cupId - 1][g_longRoundFlag];
         } else {
-            t = &rev.t[g_cupId - 1][g_longRoundFlag];
+            t = &rev[g_cupId - 1][g_longRoundFlag];
         }
         int k = TimeRank(g_totalRaceTime - t->time);
         if (!g_raceEnded) {
@@ -440,7 +444,7 @@ CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(3590, MILESTONE_ITEM, 53),
     CoinMilestone(3630, MILESTONE_ITEM, 54),
     CoinMilestone(3670, MILESTONE_ITEM, 55),
-    CoinMilestone(4000, MILESTONE_VIEW_UNLOCK, 0),
+    CoinMilestone(COINS_VIEW_UNLOCK, MILESTONE_VIEW_UNLOCK, 0),
 };
 int g_coinMilestoneRewards[57];
 } /* extern "C" */

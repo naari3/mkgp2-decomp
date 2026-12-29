@@ -151,7 +151,7 @@ def write(owner, hdr):
         print("%s: nothing to add" % hdr)
         return
     tags = sorted({m.group(1) for d, _ in add.values() for m in re.finditer(r"struct (\w+)", d)})
-    block = ["/* Data of this unit that other units use (tools/data_header.py, from the", " * users' own declarations). */"]
+    block = ["/* Data of this unit that other units use. */"]
     # extern "C": MWCC does not mangle data, other C++ compilers check that
     # every declaration of a name has the same language linkage
     block += ['#ifdef __cplusplus', 'extern "C" {', '#endif']

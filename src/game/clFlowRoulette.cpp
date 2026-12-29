@@ -1,3 +1,29 @@
+#include "game/SpriteAnimIds.h"
+#include "game/ItemDisplay.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/clFlow.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
+#include "game/GameIds.h"
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
+#include "game/PlayerData.h"
+#include "game/types/SpriteAnimSample.h"
+#include "game/types/operator_new.h"
+#include "game/types/SpriteAnimHandle.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/TextManager.h"
+#include "game/types/SpritePairOwner.h"
+#include "game/types/clFlowRoulette.h"
+#include "game/UISeHelpers.h"
+#include "game/clGame.h"
+#include "game/SpriteHandle.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/ItemTables.h"
+#include "game/Rand.h"
+#include "dolphin/os.h"
+#include "game/SafeDelete.h"
 /* clFlowRoulette: the item roulette flow scene (a clFlowProcess). Three slot
    reels spin through weighted item tables; the player (or the timer) stops
    them one after another and the picks are kept for the race.
@@ -11,50 +37,73 @@
    defined below in reverse address order. The weak destructor of
    std::auto_ptr<SpritePairOwner> is emitted right after the constructor, which
    needs it for its exception cleanup. */
-#include "game/ItemDisplay.h"
-#include "game/TextRenderer_Draw.h"
-#include "game/clFlow.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/MenuInputReset.h"
-#include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
-#include "game/Rumble.h"
-#include "game/types/size_t.h"
-#include "game/PlayerData.h"
-#include "game/types/SpriteAnimSample.h"
 
-#include "game/types/operator_new.h"
+/* Reel entries that stand for one of the character's own unlocked items
+ * (its index in unlocked[]). */
+enum RouletteOwnItem {
+    ROULETTE_OWN_ITEM_0 = -4,
+    ROULETTE_OWN_ITEM_1 = -2,
+    ROULETTE_OWN_ITEM_2 = -3,
+    ROULETTE_OWN_ITEM_3 = -5,
+    ROULETTE_OWN_ITEM_4 = -6
+};
 
-#include "game/types/SpriteAnimHandle.h"
-#include "game/types/ResCtrl.h"
-#include "game/types/TextManager.h"
-#include "game/types/SpritePairOwner.h"
-#include "game/types/clFlowRoulette.h"
-#include "game/UISeHelpers.h"
-#include "game/clGame.h"
-#include "game/SpriteHandle.h"
-#include "game/SpriteGroupCreate.h"
-#include "game/ItemTables.h"
-#include "game/Rand.h"
-#include "dolphin/os.h"
-struct WeightedEntry { int id, weight; };
+struct WeightedEntry {
+    int id; /* ItemId or RouletteOwnItem */
+    int weight;
+};
 
 extern "C" {
-/* Weighted item tables of the three reels (id < 0: the character's own
-   unlocked items, resolved through unlocked[]). */
+/* Weighted item tables of the three reels. */
 WeightedEntry g_itemReel0Weights[10] = {
-    {43, 15}, {45, 14}, {93, 0}, {92, 14}, {91, 14},
-    {57, 14}, {113, 12}, {114, 0}, {115, 12}, {58, 5},
+    { ITEM_TERESA, 15 },
+    { ITEM_HARISENBON, 14 },
+    { ITEM_KAKUKAKU_TIYA, 0 },
+    { ITEM_DEKATIBI_TIYA, 14 },
+    { ITEM_ONBORO_HANDLE, 14 },
+    { ITEM_TARAI, 14 },
+    { ITEM_RAI_UN, 12 },
+    { ITEM_YUKI_GUMO, 0 },
+    { ITEM_AMA_GUMO, 12 },
+    { ITEM_GOLD_TARAI, 5 },
 };
 WeightedEntry g_itemReel1Weights[16] = {
-    {60, 9}, {148, 9}, {147, 9}, {149, 9}, {152, 9}, {85, 9}, {108, 9}, {61, 9},
-    {78, 8}, {62, 8}, {-4, 2}, {-6, 2}, {46, 2}, {48, 2}, {49, 2}, {47, 2},
+    { ITEM_ONCHI_SPEAKER, 9 },
+    { ITEM_OJAMA_FRAME, 9 },
+    { ITEM_KAMEN, 9 },
+    { ITEM_USA_MIMI, 9 },
+    { ITEM_GUNYA_GUMMI, 9 },
+    { ITEM_RAKUGAKI_PEN, 9 },
+    { ITEM_BANANA_HOU_2, 9 },
+    { ITEM_MIDORI_KOURA, 9 },
+    { ITEM_TATUMAKI, 8 },
+    { ITEM_BLACK_KOURA, 8 },
+    { ROULETTE_OWN_ITEM_0, 2 },
+    { ROULETTE_OWN_ITEM_4, 2 },
+    { ITEM_JIGEN_BAKUDAN_SMALL, 2 },
+    { ITEM_HANDLE_KIN, 2 },
+    { ITEM_MEMAI_KIN, 2 },
+    { ITEM_JIGEN_BAKUDAN_BIG, 2 },
 };
 WeightedEntry g_itemReel2Weights[18] = {
-    {50, 5}, {70, 5}, {105, 5}, {74, 5}, {64, 9}, {80, 9}, {151, 9}, {150, 9},
-    {-3, 2}, {8, 8}, {-2, 2}, {28, 5}, {25, 5}, {29, 5}, {36, 2}, {153, 5},
-    {44, 5}, {157, 5},
+    { ITEM_BANANA, 5 },
+    { ITEM_GABYOU, 5 },
+    { ITEM_KANNSYAKU_DAMA, 5 },
+    { ITEM_NEBANEBA_OIL, 5 },
+    { ITEM_ENRAKU, 9 },
+    { ITEM_PIE, 9 },
+    { ITEM_BIKURI_HAKO, 9 },
+    { ITEM_NEZUMI_BAKUDAN, 9 },
+    { ROULETTE_OWN_ITEM_2, 2 },
+    { ITEM_DENGEKI_STICK, 8 },
+    { ROULETTE_OWN_ITEM_1, 2 },
+    { ITEM_TOUMEI_KINOKO, 5 },
+    { ITEM_KYODAIKA_KINOKO, 5 },
+    { ITEM_HEAVY_KINOKO, 5 },
+    { ITEM_STAR, 2 },
+    { ITEM_SUPER_STAR, 5 },
+    { ITEM_KLAXON, 5 },
+    { ITEM_PUMP, 5 },
 };
 WeightedEntry *g_itemSelectWeights[3] = {
     g_itemReel0Weights,
@@ -63,30 +112,30 @@ WeightedEntry *g_itemSelectWeights[3] = {
 };
 const int g_itemReelSizes[3] = {10, 16, 18};
 /* Sprite-group descriptors (.sdata 0x806CFE08..0x806CFE1C). */
-int sRouletteSlotLeftId = 415;
-int sRouletteSlotCenterId = 415;
-int sRouletteSlotRightId = 415;
-int sRouletteBottomId = 71;
-int sRouletteResultId = 85;
+int sRouletteSlotLeftId = SPR_TAB_ITEMINFO_CARD;
+int sRouletteSlotCenterId = SPR_TAB_ITEMINFO_CARD;
+int sRouletteSlotRightId = SPR_TAB_ITEMINFO_CARD;
+int sRouletteBottomId = SPR_ANI_GREEN_PLATE01_START;
+int sRouletteResultId = SPR_ANI_ITEMRU_MSG01_LOOP;
 }
 
-/* A reel entry's item: ids -2 to -6 stand for the character's own items
- * (unlocked[1], [2], [0], [3], [4]). */
+/* A reel entry's item. */
 static int resolve_item(int id, const int *unlocked) {
     switch (id) {
-    case -2:
+    case ROULETTE_OWN_ITEM_1:
         return unlocked[1];
-    case -3:
+    case ROULETTE_OWN_ITEM_2:
         return unlocked[2];
-    case -4:
+    case ROULETTE_OWN_ITEM_0:
         return unlocked[0];
-    case -5:
+    case ROULETTE_OWN_ITEM_3:
         return unlocked[3];
-    case -6:
+    case ROULETTE_OWN_ITEM_4:
         return unlocked[4];
     }
     return id;
 }
+
 /* One reel: `selected` is the item it will stop on, `last` the one shown. */
 struct RandomState {
     unsigned char active, pad1[3];
@@ -126,7 +175,7 @@ inline void RandomState::StopRoll() {
 }
 
 clFlowRoulette::clFlowRoulette() :
-    timeLeft(-1.0f), child(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SELECT, -1, 5)) {
+    timeLeft(-1.0f), child(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SELECT, -1, 5)) {
     int i, j, character;
     SetSyncTarget(FLOW_ROULETTE);
     for (i = 0; i < 3; ++i) {
@@ -139,9 +188,9 @@ clFlowRoulette::clFlowRoulette() :
             textures[i][j] = new TextManager;
             textures[i][j]->SetTexture("test");
         }
-        textures[i][1]->advance = -1.0f;
-        textures[i][2]->advance = -1.0f;
-        textures[i][3]->advance = -1.0f;
+        for (int k = 1; k < 4; k++) {
+            textures[i][k]->advance = -1.0f;
+        }
     }
     MenuInput_Enable();
     InitBGM();
@@ -181,11 +230,9 @@ clFlowRoulette::clFlowRoulette() :
     if ((character = g_characterId) < 0 || character >= CHARA_COUNT) {
         character = 0;
     }
-    {
-        PlayerData *pd = &g_playerData;
-        for (i = 0; i < 5; ++i) {
-            unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
-        }
+    PlayerData *pd = &g_playerData;
+    for (i = 0; i < 5; ++i) {
+        unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
     }
     child->SetFrontPos(346.0f, 454.0f);
     child->SetFrontHandlePos(400.0f, 450.0f);
@@ -257,30 +304,21 @@ clFlowRoulette::~clFlowRoulette() {
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
-            if (textures[i][j]) {
-                delete textures[i][j];
-                textures[i][j] = 0;
-            }
+            SAFE_DELETE(textures[i][j]);
         }
     }
     MenuInput_Disable();
-    g_roundItemChoices[0] = selected[0];
-    g_roundItemChoices[1] = selected[1];
-    g_roundItemChoices[2] = selected[2];
+    for (int k = 0; k < 3; k++) {
+        g_roundItemChoices[k] = selected[k];
+    }
     for (int i = 0; i < 5; ++i) {
-        if (groups[i]) {
-            delete groups[i];
-            groups[i] = 0;
-        }
+        SAFE_DELETE(groups[i]);
     }
     for (int i = 0; i < SPRITE_COUNT; ++i) {
         SpriteHandle_Destroy(sprite[i]);
     }
     for (int i = 0; i < 3; ++i) {
-        if (random[i]) {
-            delete random[i];
-            random[i] = 0;
-        }
+        SAFE_DELETE(random[i]);
     }
     SpriteHandle_ResetAll();
 }
@@ -333,16 +371,16 @@ int clFlowRoulette::Update() {
              * srawi 3), so the reels sit at 160 and jump to 205 on frame 8
              * instead of sliding down with the fade */
             float y = 160.0f + 45.0f * (float)(intro / 8);
-            groups[0]->sprite->y = y;
-            groups[1]->sprite->y = y;
-            groups[2]->sprite->y = y;
+            for (int i = 0; i < 3; i++) {
+                groups[i]->sprite->y = y;
+            }
             float alpha = (float)intro / 8.0f;
-            groups[0]->sprite->alpha = alpha;
-            groups[1]->sprite->alpha = alpha;
-            groups[2]->sprite->alpha = alpha;
+            for (int i = 0; i < 3; i++) {
+                groups[i]->sprite->alpha = alpha;
+            }
         }
         if (intro == 16) {
-            groups[3]->Reload(70);
+            groups[3]->Reload(SPR_ANI_GREEN_PLATE01_LOOP);
             groups[3]->sprite->SetLoop(1);
             if (stage == STAGE_SPIN) {
                 SpriteGroup_CreateOrInit(&groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
@@ -386,16 +424,14 @@ int clFlowRoulette::Update() {
 /* Local declaration order drives register allocation. */
 void clFlowRoulette::Draw() {
     int k;
-    TextRenderer *ctx;
-    int i;
 
     for (k = 0; k < 5; k++) {
         if (groups[k]) {
             groups[k]->sprite->Draw();
         }
     }
-    ctx = TextRenderer::GetInstance();
-    for (i = 0; i < 3; i++) {
+    TextRenderer *ctx = TextRenderer::GetInstance();
+    for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 4; j++) {
             ctx->Draw(textures[i][j], 5);
         }
@@ -408,26 +444,23 @@ void clFlowRoulette::Draw() {
 inline void clFlowRoulette::FadeOutRow(int row, int start) {
     unsigned char alpha = (int)(255.0f * (1.0f - (float)(countdown - start) / 10.0f));
     textures[row][0]->color = 0xE0202000 | alpha;
-    textures[row][1]->color = 0xFFFFFF00 | alpha;
-    textures[row][2]->color = 0xFFFFFF00 | alpha;
-    textures[row][3]->color = 0xFFFFFF00 | alpha;
+    for (int i = 1; i < 4; i++) {
+        textures[row][i]->color = 0xFFFFFF00 | alpha;
+    }
 }
 
 /* A row's texts at full colour. */
 inline void clFlowRoulette::ShowRow(int row) {
     textures[row][0]->color = 0xE02020FF;
-    textures[row][1]->color = 0xFFFFFFFF;
-    textures[row][2]->color = 0xFFFFFFFF;
-    textures[row][3]->color = 0xFFFFFFFF;
+    for (int i = 1; i < 4; i++) {
+        textures[row][i]->color = 0xFFFFFFFF;
+    }
 }
 
 inline void clFlowRoulette::StopSlot(int slot) {
     random[slot]->StopRoll();
     CommitSlotAnim(slot, selected[slot]);
 }
-
-
-
 
 /* Stops the reels one by one (button or timeout), fades the labels in, and
  * returns the next scene id (-1 = stay). */
@@ -448,7 +481,7 @@ int clFlowRoulette::Decide() {
         ++stage;
         if (stage == STAGE_PRESSED) {
             if (groups[4]) {
-                groups[4]->Reload(84);
+                groups[4]->Reload(SPR_ANI_ITEMRU_MSG01_END);
                 groups[4]->sprite->layer = 6;
                 groups[4]->sprite->SetLoop(0);
             }
@@ -473,7 +506,7 @@ int clFlowRoulette::Decide() {
         } else if (120.0f == (float)countdown) {
             StopSlot(2);
             ShowRow(1);
-            groups[3]->Reload(69);
+            groups[3]->Reload(SPR_ANI_GREEN_PLATE01_END);
             SpriteHandle_SetCornerAlpha(sprite[0], 0);
         } else if (countdown == 0) {
             SetRumbleOutput(0, 0);
@@ -501,7 +534,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     Sprite *sprite;
     SpriteAnimSample pos;
 
-    groups[slot]->Reload(83);
+    groups[slot]->Reload(SPR_ANI_ITEMINFO_CARD_OK);
     groups[slot]->sprite->Preload();
     groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
     int n = Item_GetOverlayIcon(item);

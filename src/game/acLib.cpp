@@ -2,6 +2,9 @@
 #include "game/acLib.h"
 #include "game/types/struct_copy.h"
 #include "triforce/net_reset_state.h"
+#include "triforce/amsys.h"
+#include "triforce/amjvs.h"
+#include "triforce/amcoin.h"
 #include <dolphin/os.h>
 #include <dolphin/vi.h>
 #include <dolphin/gx/GXManage.h>
@@ -10,7 +13,6 @@ struct MediaConfig {
     int busy;
     unsigned char port0;
     unsigned char port1;
-    char pad06[2];
     int (*onReset)(unsigned int error);
 };
 
@@ -37,24 +39,18 @@ struct MediaRequestSlot {
  * the results through other types than triforce/am*.h gives (AmCoin_PopEvent
  * as a MediaRequest, AmJvs_GetCoins' counters as ints), so the unit keeps
  * its own declarations. */
+int acLibUpdateMedia(void);
+int AcLib_PollBoardCoins(int board, int id);
 extern "C" {
 NetResetState *Net_GetResetState(void);
 void DVDCmd67Sync(void *info, int hot);
-int AmSys_Shutdown(void);
 void DIKey_Restore(void);
 int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
-int AmSys_IsReady(void);
-int AmJvs_Update(void);
-unsigned char AmJvs_GetNodeCount(void);
 MediaRequest *AmCoin_PopEvent(void);
+int AmSys_IsReady(void); /* amsys.c returns u32; acLib tests it signed (cmpwi) */
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
-int AmSys_SaveCoinBackup(void);
-int AmSys_IsStarted(void);
-int AmSys_Update(void);
-int acLibUpdateMedia(void);
-int AcLib_PollBoardCoins(int board, int id);
 
 extern MediaConfig g_mediaConfig;
 extern unsigned int g_coinHistory[8];
@@ -63,12 +59,7 @@ extern MediaRequestSlot g_mediaRequestSlot;
 extern int g_acLibCoinInputDisabled;
 extern int g_coinHistoryPos;
 extern const char *g_acLibVersion;
-int AmSys_Init(int a, int b, int c);
-int AmJvs_InitStep(void);
-int AmCoin_SetChuteModes(unsigned long mode1, unsigned long mode2);
-}
 
-extern "C" {
 /* The banner (the original builds it from __DATE__ and __TIME__). */
 const char *g_acLibVersion = "\nacLib Ver.0.76 Build:Feb  6 2007 22:36:18\n";
 }
@@ -84,12 +75,12 @@ int g_acLibCoinInputDisabled;
 int g_coinHistoryPos;
 }
 
-extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
+void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
 
 /* Starts the AM system and the JVS chain (polling until it is up) and sets
  * the coin chutes by the number of I/O boards: one board, or two with the
  * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
-extern "C" int AcLib_Init(int a, int b, int c) {
+int AcLib_Init(int a, int b, AmOptions *opts) {
     g_acLibCoinInputDisabled = 0;
     for (int i = 0; i < 8; i++) {
         g_coinHistory[i] = 0;
@@ -101,7 +92,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     }
     memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
     g_mediaConfig.busy = a;
-    int ret = AmSys_Init(a, b, c);
+    int ret = AmSys_Init(a, b, opts);
     if (ret != 0) {
         return ret;
     }
@@ -128,7 +119,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     return 0;
 }
 
-extern "C" void AcLib_Shutdown(void) { AmSys_Shutdown(); }
+void AcLib_Shutdown(void) { AmSys_Shutdown(); }
 
 inline void MediaRequest::CopyFrom(const MediaRequest *src) {
     state = src->state;
@@ -145,31 +136,29 @@ static void AcLib_RunMediaRequest(void) {
         }
         g_mediaRequestSlot.req.CopyFrom(req);
     }
-    {
-        MediaRequest *cur = &g_mediaRequestSlot.req;
-        switch (cur->state) {
-        case 1: {
-            int port;
-            if (cur->params.port == 2) {
-                port = g_mediaConfig.port1;
-            } else {
-                port = g_mediaConfig.port0;
-            }
-            if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
-                cur->state = 0;
-            }
-            break;
+    MediaRequest *cur = &g_mediaRequestSlot.req;
+    switch (cur->state) {
+    case 1: {
+        int port;
+        if (cur->params.port == 2) {
+            port = g_mediaConfig.port1;
+        } else {
+            port = g_mediaConfig.port0;
         }
-        case 2:
-            break;
+        if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
+            cur->state = 0;
         }
+        break;
+    }
+    case 2:
+        break;
     }
 }
 
 /* Once a frame: JVS, coin switches of up to two boards, one queued coin
  * request (decrementing a board's coin counter), the coin backup, and the
  * reset check. */
-extern "C" int AcLib_Update(void) {
+int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
         if (g_mediaConfig.busy == 0) {
@@ -209,7 +198,7 @@ static void ReadCoinPulse(unsigned int service, unsigned int *counts, int channe
  * into bits 4 and up. A coin switch that was on for the last 7 samples and
  * is now off counts as one coin, reported to the chute as 8 frames of
  * pulse unless the player's service switch is on. */
-extern "C" int AcLib_PollBoardCoins(int board, int id) {
+int AcLib_PollBoardCoins(int board, int id) {
     int a;
     unsigned char *data;
     unsigned char b;
@@ -236,18 +225,15 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         }
     }
 
-    int prev;
     g_coinHistory[g_coinHistoryPos] = coin;
     if (++g_coinHistoryPos >= 8) {
         g_coinHistoryPos = 0;
     }
     long cur = g_coinHistoryPos;
-    {
-        int t = cur - 1;
-        prev = 7;
-        if (t >= 0) {
-            prev = t;
-        }
+    int t = cur - 1;
+    int prev = 7;
+    if (t >= 0) {
+        prev = t;
     }
     cur -= 2;
     for (int i = 0; i < 32; i++) {
@@ -284,7 +270,7 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
  * onReset hook, then shuts everything down, blacks the screen and resets.
  * Both arms of the kind == 3 test reset the same way; only the DVD command
  * before differs. */
-extern "C" int acLibUpdateMedia(void) {
+int acLibUpdateMedia(void) {
     NetResetState *rs = Net_GetResetState();
     int reset = 0;
     unsigned int error;

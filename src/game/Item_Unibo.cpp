@@ -11,13 +11,14 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
-#include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 #include "game/ItemMotionInline.h"
 #include "game/FloatStep.h"
+#include "game/AngleTurnInline.h"
+#include "game/KartPosition.h"
 
 /* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
  * (Item_Tick_Unibo); a use (ITEM_LAUNCH_RELEASE) spawns three ITEM_UNIBO_HIT
@@ -37,7 +38,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     if (w->launch) {
         if (w->launch == ITEM_LAUNCH_RELEASE) {
             for (int i = 0; i < 3; i++) {
@@ -68,12 +69,12 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         self->sprite.castShadow = 1;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        w->u14.t = 0.0f;
+        w->t = 0.0f;
         {
             /* The starting yaw of each of the three spiny balls. */
             float tbl[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
 
-            w->u18.angle = tbl[self->variant];
+            w->phase = tbl[self->variant];
         }
         w->timers[0] = 600;
         w->timers[1] = 0;
@@ -84,7 +85,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideInFirstPerson(self, w->driver);
+    self->HideInFirstPerson(w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
             w->seCh = SoundMgr_FindFreeSEChannel(SE_UNIBO_LOOP);
@@ -92,7 +93,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
                 SoundMgr_PlaySE_Positional(SE_UNIBO_LOOP, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
+            SoundMgr_SetPos_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
         }
     }
     if (self->CheckCollision() == ITEMCOLL_HIT && w->driver != ItemTracker_GetTargetKart(self)) {
@@ -100,28 +101,28 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
     }
-    Item_BackOnTrackAfter(self, w->timers[1]);
+    self->BackOnTrackAfter(w->timers[1]);
     if (w->timers[3] == 0) {
         if (!w->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
             w->timers[0] = 0;
         }
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.1f)) {
+        if (self->FadeStep(0.1f)) {
             SoundMgr_EndSE(SE_UNIBO_LOOP, w->seCh);
             ItemTracker_ReleaseLock(self);
             self->FreeToPool();
             return;
         }
     }
-    Float_StepUp(&w->u14.t, 0.05f, 1.0f);
-    w->u18.angle = Angle_Wrap(DEG_TO_RAD(-5.0f) + w->u18.angle);
-    Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
-    Vec2_RotateY(&self->position, &self->position, w->u18.angle);
-    Mtx_TransposeToMtx44(m, w->driver->GetKartRootMtx());
+    Float_StepUp(&w->t, 0.05f, 1.0f);
+    Angle_TurnBy(w->phase, -5.0f);
+    Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->t);
+    Vec2_RotateY(&self->position, &self->position, w->phase);
+    KartDriver_ReadMatrix(m, w->driver);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->rotation.y = Angle_Wrap(DEG_TO_RAD(-10.0f) + self->rotation.y);
-    self->scale = 0.8f * w->u14.t;
+    Angle_TurnBy(self->rotation.y, -10.0f);
+    self->scale = 0.8f * w->t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

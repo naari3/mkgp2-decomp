@@ -1,6 +1,7 @@
 /* clFlowTaPlease (0x801CDDC4..0x801CE800): the time attack's panel before
  * the race: the course, its best time and the triple mushroom it gives
  * (ITEM_TRIPLE_KINOKO), with its name and texts. */
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
@@ -21,52 +22,54 @@
 #include "game/speed_curves.h"
 
 static const int taLabels[8][2][2] = {
-    { {0xa94, 0xa95}, {0xa96, 0xa97} }, /* CUP_MR */
-    { {0xa78, 0xa79}, {0xa7a, 0xa7b} }, /* CUP_DK */
-    { {0xa6a, 0xa6b}, {0xa6c, 0xa6d} }, /* CUP_WC */
-    { {0xaa2, 0xaa3}, {0xaa4, 0xaa5} }, /* CUP_PC */
-    { {0xa86, 0xa87}, {0xa88, 0xa89} }, /* CUP_KP */
-    { {0xab0, 0xab1}, {0xab2, 0xab3} }, /* CUP_RB */
-    { {0xacc, 0xacd}, {0xace, 0xacf} }, /* CUP_YI */
-    { {0xac2, 0xac3}, {0xac4, 0xac5} } /* CUP_DN */
+    { {RES_BG_MR_1A, RES_BG_MR_1B}, {RES_BG_MR_2A, RES_BG_MR_2B} }, /* CUP_MR */
+    { {RES_BG_DK_1A, RES_BG_DK_1B}, {RES_BG_DK_2A, RES_BG_DK_2B} }, /* CUP_DK */
+    { {RES_BG_WC_1A, RES_BG_WC_1B}, {RES_BG_WC_2A, RES_BG_WC_2B} }, /* CUP_WC */
+    { {RES_BG_PC_1A, RES_BG_PC_1B}, {RES_BG_PC_2A, RES_BG_PC_2B} }, /* CUP_PC */
+    { {RES_BG_KP_1A, RES_BG_KP_1B}, {RES_BG_KP_2A, RES_BG_KP_2B} }, /* CUP_KP */
+    { {RES_BG_RB_1A, RES_BG_RB_1B}, {RES_BG_RB_2A, RES_BG_RB_2B} }, /* CUP_RB */
+    { {RES_BG_YI_1A, RES_BG_YI_1B}, {RES_BG_YI_2A, RES_BG_YI_2B} }, /* CUP_YI */
+    { {RES_BG_DN_1A, RES_BG_DN_1B}, {RES_BG_DN_2A, RES_BG_DN_2B} } /* CUP_DN */
 };
 static const int taSymbols[8][2] = {
-    {0x1ab6, 0x1ab7}, /* CUP_MR */
-    {0x1aba, 0x1abb}, /* CUP_DK */
-    {0x1ac4, 0x1ac5}, /* CUP_WC */
-    {0x1ac6, 0x1ac7}, /* CUP_PC */
-    {0x1ac8, 0x1ac9}, /* CUP_KP */
-    {0x1aca, 0x1acb}, /* CUP_RB */
-    {0x1ab4, 0x1ab5}, /* CUP_YI */
-    {0x1ab8, 0x1ab9} /* CUP_DN */
+    {RES_TAINFO_COURSE_MR_1, RES_TAINFO_COURSE_MR_2}, /* CUP_MR */
+    {RES_TAINFO_COURSE_DK_1, RES_TAINFO_COURSE_DK_2}, /* CUP_DK */
+    {RES_TAINFO_COURSE_WC_1, RES_TAINFO_COURSE_WC_2}, /* CUP_WC */
+    {RES_TAINFO_COURSE_PC_1, RES_TAINFO_COURSE_PC_2}, /* CUP_PC */
+    {RES_TAINFO_COURSE_KP_1, RES_TAINFO_COURSE_KP_2}, /* CUP_KP */
+    {RES_TAINFO_COURSE_RB_1, RES_TAINFO_COURSE_RB_2}, /* CUP_RB */
+    {RES_TAINFO_COURSE_YI_1, RES_TAINFO_COURSE_YI_2}, /* CUP_YI */
+    {RES_TAINFO_COURSE_DN_1, RES_TAINFO_COURSE_DN_2} /* CUP_DN */
 };
 static const int taRounds[8][2] = {
-    {0x1e5b, 0x1e5d}, /* CUP_MR */
-    {0x1e53, 0x1e55}, /* CUP_DK */
-    {0x1e4f, 0x1e51}, /* CUP_WC */
-    {0x1e5f, 0x1e61}, /* CUP_PC */
-    {0x1e57, 0x1e59}, /* CUP_KP */
-    {0x1e63, 0x1e65}, /* CUP_RB */
-    {0x1e6b, 0x1e6d}, /* CUP_YI */
-    {0x1e67, 0x1e69} /* CUP_DN */
+    {RES_COURSE_MAP_MR_1, RES_COURSE_MAP_MR_2}, /* CUP_MR */
+    {RES_COURSE_MAP_DK_1, RES_COURSE_MAP_DK_2}, /* CUP_DK */
+    {RES_COURSE_MAP_WC_1, RES_COURSE_MAP_WC_2}, /* CUP_WC */
+    {RES_COURSE_MAP_PC_1, RES_COURSE_MAP_PC_2}, /* CUP_PC */
+    {RES_COURSE_MAP_KP_1, RES_COURSE_MAP_KP_2}, /* CUP_KP */
+    {RES_COURSE_MAP_RB_1, RES_COURSE_MAP_RB_2}, /* CUP_RB */
+    {RES_COURSE_MAP_YI_1, RES_COURSE_MAP_YI_2}, /* CUP_YI */
+    {RES_COURSE_MAP_DN_1, RES_COURSE_MAP_DN_2} /* CUP_DN */
 };
+
 /* Shows the two course labels, round number and course symbol of cup's
  * round on the panel. */
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
-    sprite->SetAnimParam(RES_BGIMG_MH_5A, taLabels[cup][round][0]);
-    sprite->SetAnimParam(RES_BGIMG_MH_5B, taLabels[cup][round][1]);
+    sprite->SetAnimParam(RES_BG_MR_5A, taLabels[cup][round][0]);
+    sprite->SetAnimParam(RES_BG_MR_5B, taLabels[cup][round][1]);
     sprite->SetAnimParam(RES_COURSE_MAP_MR_1, taRounds[cup][round]);
     sprite->SetAnimParam(RES_TAINFO_COURSE_YI_1, taSymbols[cup][round]);
 }
+
 inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + RES_TAINFO_DIGIT_0));
 }
 clFlowTaPlease::clFlowTaPlease() :
-    prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
+    prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
     SetSyncTarget(FLOW_TA_PLEASE);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     input->SetEnabled(1);
-    sprite = new Sprite(0x9F, 0);
+    sprite = new Sprite(SPR_ANI_TAINFO_START, 0);
     leaving = 0;
     frames = 0;
     selection = -1;
@@ -126,11 +129,11 @@ clFlowTaPlease::~clFlowTaPlease() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
 }
 
-extern "C" {
 /* The player's kart slot for the time trial. */
 static void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }
+
 /* Sets up the time trial race: the timer on, the player's kart slot, and the
  * character remembered for the card. */
 static void EnterRace(int seed) {
@@ -142,6 +145,7 @@ static void EnterRace(int seed) {
     g_playerData.lastCharacter = g_characterId;
     FlowCoinDisplay_Show(-1);
 }
+
 /* Counts the panel's frames: the lamp lights at frame 100, and from 240 (120
  * with a button pressed) the panel starts to leave. */
 inline void clFlowTaPlease::UpdateFade() {
@@ -156,7 +160,7 @@ inline void clFlowTaPlease::UpdateFade() {
         SetRumbleOutput(0, 0);
     }
 }
-}
+
 /* Keeps the texts on the panel animation's sample points; after 240 frames
  * (120 when a button is pressed) fades out over 30 frames and enters the
  * race (RaceSlot_FillRandomCpus). Returns FLOW_FINISHED from then on,

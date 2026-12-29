@@ -3,7 +3,6 @@
  * coefficient) scale an item effect puts on a kart. Stop also commits the
  * kart's item bus mask again (ClearMask(0) clears no bit). */
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clEffectSpeed.h"
 #include "game/types/clCarObject.h"
@@ -53,7 +52,6 @@ public:
 };
 }
 
-/* 0x80065558 */
 bool clEffectSpeed::ApplySpeedScale(float sec, float value) {
     if (!Start(SPEEDFX_SPEED_SCALE, scale, sec)) {
         return false;
@@ -64,7 +62,6 @@ bool clEffectSpeed::ApplySpeedScale(float sec, float value) {
     return true;
 }
 
-/* 0x80065458 */
 bool clEffectSpeed::ApplyGripScale(float sec, float value) {
     if (!Start(SPEEDFX_GRIP_SCALE, mue, sec)) {
         return false;
@@ -75,7 +72,6 @@ bool clEffectSpeed::ApplyGripScale(float sec, float value) {
     return true;
 }
 
-/* 0x8006533C */
 bool clEffectSpeed::TickTimer() {
     if (mode == SPEEDFX_NONE) {
         return false;
@@ -86,7 +82,6 @@ bool clEffectSpeed::TickTimer() {
     return true;
 }
 
-/* 0x800652D4 */
 void clEffectSpeed::Stop() {
     if (active) {
         active->Reset();

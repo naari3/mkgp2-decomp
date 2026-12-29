@@ -2,6 +2,7 @@
  * The credit counter HUD @ 0x80218B5C..0x80218F40: draw, update, the
  * active slot setter, destructor, constructor and the resource preload.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
@@ -27,9 +28,9 @@ int g_creditHudMode;
 int g_creditHudSlot;
 }
 
-extern "C" void CreditHud_Load(void) { PreloadResource(RES_CREDIT_LABEL); }
+void CreditHud_Load(void) { PreloadResource(RES_CREDIT_LABEL); }
 
-CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E)) {
+CreditHud::CreditHud(int mode) : sprite(new Sprite(SPR_TAB_CREDIT)) {
     sprite->layer = 7;
     sprite->SetPos(560.0f, 453.0f);
     coin10 = sprite->FindParam(RES_CREDIT_DIGIT_0);
@@ -47,7 +48,7 @@ CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E)) {
 
 CreditHud::~CreditHud() { ReleaseResource(RES_CREDIT_LABEL); }
 
-extern "C" void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
+void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
 
 /* The "coins / coins per credit" readout. The price shows 0 when the card
  * action of the active slot (buy, renew, rewrite) is set free in the
@@ -63,14 +64,13 @@ void CreditHud::Update() {
         *per10 = RES_BLANK;
         *per1 = RES_BLANK;
     } else {
-        int slot = g_creditHudSlot;
-        if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
+        if (g_creditHudSlot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
             free = 1;
         }
-        if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCard.renew == 1) {
+        if (g_creditHudSlot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCard.renew == 1) {
             free = 1;
         }
-        if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
+        if (g_creditHudSlot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
             free = 1;
         }
         int coins = CreditMgr_GetCoinCount(0);

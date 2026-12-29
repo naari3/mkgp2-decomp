@@ -3,9 +3,6 @@
 
 #include "game/types/KartDriver.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 /* CoinSystem_Init's kind and Coin::mode: which coin the course shows. Only
  * Mario coins count for the card (g_coinsCollectedBySlot); without a valid
  * card the course gets item coins. */
@@ -15,24 +12,19 @@ enum CoinKind {
     COIN_KIND_MARIO = 2  /* mario_coin.dat */
 };
 
-extern "C" {
-
 void CoinRows_DrawTimed();
 void CoinSystem_RespawnWaitingCoins();
-struct SpawnRow;
 int CoinSystem_Init(const struct SpawnRow *table, int kind);
 void CoinSystem_Shutdown();
 void CoinSystem_TimedUpdate();
-
-}
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
+void CoinRows_CollectAll();
 extern "C" {
+
+struct SpawnRow;
+
 extern unsigned char g_coinChallengeBonusPending[8];
 extern int g_coinsCollectedBySlot[4];
 
-void CoinRows_CollectAll();
 int CoinSystem_RemoveCoins(KartDriver *owner, int n);
 
 }

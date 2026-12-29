@@ -2,12 +2,12 @@
  * add (g_zoneTable), built for the current cup and round. RankLog sets a
  * zone's bit in g_hazardZonesTouched when a kart is inside it at less than
  * half its top speed. */
-#include "game/MathInline.h"
 #include "game/GameIds.h"
 
 #include "game/objtable/ZoneTable.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
+#include "game/SafeDelete.h"
 
 ZoneTable *g_zoneTable;
 
@@ -96,10 +96,7 @@ static const ZoneSrc sRBZones2[1] = {
 inline ZoneTable::~ZoneTable() {
     if (count > 0) {
         for (int i = 0; i < count; i++) {
-            if (items[i] != 0) {
-                delete items[i];
-                items[i] = 0;
-            }
+            SAFE_DELETE(items[i]);
         }
         delete[] items;
     }
@@ -107,20 +104,17 @@ inline ZoneTable::~ZoneTable() {
     count = 0;
 }
 
-extern "C" void ZoneTable_Create(void) {
+void ZoneTable_Create(void) {
     if (g_zoneTable == 0) {
         g_zoneTable = new ZoneTable();
     }
 }
 
-extern "C" void ZoneTable_Destroy(void) {
-    if (g_zoneTable != 0) {
-        delete g_zoneTable;
-        g_zoneTable = 0;
-    }
+void ZoneTable_Destroy(void) {
+    SAFE_DELETE(g_zoneTable);
 }
 
-extern "C" ZoneTable *ZoneTable_Get(void) {
+ZoneTable *ZoneTable_Get(void) {
     return g_zoneTable;
 }
 

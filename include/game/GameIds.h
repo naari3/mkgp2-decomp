@@ -87,7 +87,7 @@ enum KartType {
     KART_ORIGINAL_ENHANCED = 3
 };
 
-/* The joints KartDriver_GetJointByIdx (KartItem.cpp) returns, from the kart
+/* The joints KartDriver::GetJointByIdx (KartItem.cpp) returns, from the kart
  * model (KartDriver::FindModelJoints) and the driver model. */
 enum KartJointIndex {
     KARTJOINT_TIRE_FL = 0,
@@ -172,7 +172,8 @@ enum CommonResource {
      * (tpl2_mini_it_a_00.tpl, the small green shell icon; its texture is
      * not drawn). */
     RES_PLAIN_QUAD = 0x1B8C,
-    /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n. */
+    /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n
+     * (tpl2_JP_DK_CHALLENGE.tpl). */
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
@@ -239,8 +240,25 @@ enum SceneSprite {
      * tpl2_JP_sp_CHARAsel02*.tpl, tpl2_JP_sp_joutyuu.tpl) */
     RES_CCSEL_50CC = 0x1666,
     RES_CCSEL_TA_HINT = 0x166F,          /* "対戦キャンセルボタンを押しながら..." */
-    RES_CHARASEL_MARIO = 0x169B,         /* the face */
-    RES_CHARASEL_FRAME = 0x16A8,
+    /* the faces, in the order of the select */
+    RES_CHARASEL_MARIO = 0x169B,
+    RES_CHARASEL_LUIGI = 0x169C,
+    RES_CHARASEL_PACMAN = 0x169D,
+    RES_CHARASEL_WALUIGI = 0x169E,
+    RES_CHARASEL_PEACH = 0x169F,
+    RES_CHARASEL_YOSHI = 0x16A0,
+    RES_CHARASEL_BLINKY = 0x16A1,
+    RES_CHARASEL_MAMETCH = 0x16A2,
+    RES_CHARASEL_MSPACMAN = 0x16A3,
+    RES_CHARASEL_TOAD = 0x16A4,
+    RES_CHARASEL_WARIO = 0x16A5,
+    RES_CHARASEL_DK = 0x16A6,
+    RES_CHARASEL_BOWSER = 0x16A7,
+    /* the frames behind them */
+    RES_CHARASEL_FRAME_RED = 0x16A8,
+    RES_CHARASEL_FRAME_ORANGE = 0x16A9,
+    RES_CHARASEL_FRAME_GREEN = 0x16AA,
+    RES_CHARASEL_FRAME_BLUE = 0x16AB,
     RES_CHARASEL_EXPERT = 0x16AC,        /* "上級者向き" */
     RES_CHARASEL_STAT_NAMES = 0x16AE,    /* "かそく / おもさ / さいこうそく" */
     RES_CHARASEL_STARS_EMPTY = 0x16AF,
@@ -250,7 +268,7 @@ enum SceneSprite {
     RES_CHARASEL_FRAME_GLOW = 0x1D55,
     /* Coin mileage and prizes (tpl2_*_coin_mileage.tpl,
      * tpl2_JP_sp_next_goods.tpl) */
-    RES_DK_COIN_PLUS = 0x14C9,           /* "+" of the RES_DK_COIN_DIGIT_0 font */
+    RES_DK_COIN_PLUS = 0x14C9,           /* "+" of the RES_COIN_DIGIT_0 font */
     RES_MILEAGE_PLATE = 0x16D1,
     RES_MILEAGE_PLATE_END = 0x16D2,
     RES_MILEAGE_TOTAL_SO_FAR = 0x16D6,   /* "いままでの合計" */
@@ -264,6 +282,10 @@ enum SceneSprite {
      * the signs) */
     RES_ENDING_URA_CUP = 0x179F,         /* "うらカップが選べるようになりました!" */
     RES_ENDING_4000_COINS = 0x17A0,      /* "マリオコインを4,000枚集めると..." */
+    /* tpl2_sp_ed_*cc_01..13.tpl: the ending's pictures of each class, 13 each. */
+    RES_ENDING_100CC_01 = 0x1D7A,
+    RES_ENDING_150CC_01 = 0x1D87,
+    RES_ENDING_50CC_01 = 0x1D94,
     RES_ENDING_FONT_A = 0x1DA1,
     RES_ENDING_FONT_DOT = 0x1DBB,
     RES_ENDING_FONT_LEFT_QUOTE = 0x1DBC, /* written < */
@@ -508,7 +530,7 @@ enum SelKihonSprite {
  * bars and panels whose use the picture does not tell keep raw ids. */
 enum GameSprite {
     /* tpl2_count.tpl: the race start countdown, 1 .. 5. */
-    RES_COUNT_1 = 0xB1E, /* .. 4 = 0xB22 */
+    RES_COUNT_1 = 0xB1E, /* .. 5 = 0xB22 */
     /* tpl2_challenge_pop.tpl, tpl2_*cp_pop.tpl, tpl2_*sprite_itD_pop.tpl:
      * challenge race pop-ups. */
     RES_POP_FINISH = 0xB1A,     /* "FINISH!" */
@@ -601,6 +623,42 @@ enum GameSprite {
     RES_SEL_PIC_WRITING_0 = 0x748,   /* the four frames of a pen writing on a card */
     RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
     RES_SEL_150CC_BAND = 0x8C5,
+    /* sp_res_course_*.tpl: pictures of the courses (g_cupSpriteResources), the
+     * number for the cup (MR, DK, WC, PC, KP, RB). */
+    RES_RESULT_COURSE_1A = 0x938,
+    RES_RESULT_COURSE_1B = 0x939,
+    RES_RESULT_COURSE_1C = 0x93A,
+    RES_RESULT_COURSE_1D = 0x93B,
+    RES_RESULT_COURSE_1E = 0x93C,
+    RES_RESULT_COURSE_1F = 0x93D,
+    RES_RESULT_COURSE_2A = 0x940,
+    RES_RESULT_COURSE_2B = 0x941,
+    RES_RESULT_COURSE_2C = 0x942,
+    RES_RESULT_COURSE_2D = 0x943,
+    RES_RESULT_COURSE_2E = 0x944,
+    RES_RESULT_COURSE_2F = 0x945,
+    RES_RESULT_COURSE_3A = 0x948,
+    RES_RESULT_COURSE_3B = 0x949,
+    RES_RESULT_COURSE_3C = 0x94A,
+    RES_RESULT_COURSE_3D = 0x94B,
+    RES_RESULT_COURSE_3E = 0x94C,
+    RES_RESULT_COURSE_3F = 0x94D,
+    RES_RESULT_COURSE_4A = 0x950,
+    RES_RESULT_COURSE_4B = 0x951,
+    RES_RESULT_COURSE_4C = 0x952,
+    RES_RESULT_COURSE_4D = 0x953,
+    RES_RESULT_COURSE_5A = 0x956,
+    RES_RESULT_COURSE_5B = 0x957,
+    RES_RESULT_COURSE_5C = 0x958,
+    RES_RESULT_COURSE_5D = 0x959,
+    RES_RESULT_COURSE_6A = 0x95C,
+    RES_RESULT_COURSE_6B = 0x95D,
+    RES_RESULT_COURSE_6C = 0x95E,
+    RES_RESULT_COURSE_6D = 0x95F,
+    RES_RESULT_COURSE_6E = 0x960,
+    RES_RESULT_COURSE_6F = 0x961,
+    RES_RESULT_COURSE_6G = 0x962,
+    RES_RESULT_COURSE_6H = 0x963,
     RES_RESULT_SPARKLE = 0x96A,
     /* Versus entry. */
     RES_VS_ENTRY_OPEN = 0x1B4C, /* "対戦エントリー受付中！" */
@@ -609,9 +667,20 @@ enum GameSprite {
     RES_VS_STATE_OUT = 0x157B, /* "不参加" */
     RES_VS_SPINNER = 0x156C,
     /* Kart and item selection. */
-    /* The character name plate; the first frame of an animation with one
-     * frame per character (Mario). */
-    RES_CHARA_NAME = 0x167F,
+    /* tpl2_JP_sp_CHARAname.tpl: the character name plates. */
+    RES_CHARA_NAME_MARIO = 0x167F,
+    RES_CHARA_NAME_LUIGI = 0x1680,
+    RES_CHARA_NAME_PACMAN = 0x1681,
+    RES_CHARA_NAME_WALUIGI = 0x1682,
+    RES_CHARA_NAME_PEACH = 0x1683,
+    RES_CHARA_NAME_YOSHI = 0x1684,
+    RES_CHARA_NAME_BLINKY = 0x1685,
+    RES_CHARA_NAME_MSPACMAN = 0x1686,
+    RES_CHARA_NAME_MAMETCH = 0x1687,
+    RES_CHARA_NAME_TOAD = 0x1688,
+    RES_CHARA_NAME_WARIO = 0x1689,
+    RES_CHARA_NAME_DK = 0x168A,
+    RES_CHARA_NAME_BOWSER = 0x168B,
     RES_ITEMSEL_PANEL = 0x17BB,
     RES_ITEMSEL_OWN_ITEMS = 0x17ED, /* "専用アイテム" */
     RES_ITEMSEL_USE_LAST = 0x192C, /* "前回のアイテムをつかう" */
@@ -686,39 +755,170 @@ enum FlowSprite {
     RES_TITLE_ITEM_SELECT = 0x1AE6, /* "アイテムセレクト" */
     RES_TITLE_ROULETTE = 0x1AE7, /* "使用するアイテムを３つ決めます" */
     /* Cup selection (tpl2_JP_sp_CUPsel01/02.tpl, CUPname_a.tpl). */
-    RES_CUPSEL_BANNER_YOSHI = 0x1744,
+    RES_CUPSEL_BANNER_YI = 0x1744,
     RES_CUPSEL_ROUND_PROGRESS = 0x174C, /* "このカップの進行状況" and the four round stars */
     RES_CUPSEL_BANNER_GLOW = 0x175E,
-    RES_CUPSEL_ICON_YOSHI = 0x1777,
+    RES_CUPSEL_LAUREL_BLUE = 0x175B, /* behind a cup's trophy */
+    RES_CUPSEL_LAUREL_GOLD = 0x175C,
+    RES_CUPSEL_ICON_YI = 0x1777,
     RES_CUPSEL_ICON_GLOW = 0x178B,
-    RES_CUPSEL_NAME_YOSHI = 0x1780, /* "ヨッシーカップ" */
+    RES_CUPSEL_NAME_YI = 0x1780, /* "ヨッシーカップ" */
     RES_CUPSEL_NAME_GLOW = 0x1794,
     RES_CUPNAME_GLOW = 0x1736,
     RES_TROPHY_1 = 0x1EA2, /* tpl2_sp_trophy_01.tpl, blue */
+    RES_TROPHY_1_MR = 0x1EA3, /* each sheet has one per cup */
     RES_TROPHY_2 = 0x1EAA, /* tpl2_sp_trophy_02.tpl, gold */
     RES_TROPHY_3 = 0x1EB2, /* tpl2_sp_trophy_03.tpl, gold and red */
+    RES_TROPHY_3_RB = 0x1EB9,
     RES_TROPHY_GLOW = 0x1EBA,
     /* Course selection (tpl2_JP_sp_COURSEsel_*BG.tpl, ROUNDsel02_MH.tpl). */
     RES_COURSESEL_BG_E = 0x1715, /* COURSEsel_eBG: blue to green checks */
     RES_COURSESEL_BG_E_GLOW = 0x171A,
     RES_COURSESEL_BG_H = 0x171F, /* COURSEsel_hBG: purple checks */
     RES_COURSESEL_BG_H_GLOW = 0x1724,
-    RES_COURSE_THUMB_MARIO_BEACH = 0x19AC,
-    RES_COURSE_THUMB_MARIO_HIGHWAY = 0x19AD,
-    RES_COURSE_NAME_MARIO_BEACH = 0x19AE, /* "マリオビーチ" */
-    RES_COURSE_NAME_MARIO_HIGHWAY = 0x19AF, /* "マリオハイウェイ" */
-    RES_COURSE_MAP_MARIO_BEACH = 0x19B0,
-    RES_COURSE_MAP_MARIO_HIGHWAY = 0x19B1,
+    RES_COURSE_THUMB_MR_1 = 0x19AC,
+    RES_COURSE_THUMB_MR_2 = 0x19AD,
+    RES_COURSE_NAMESEL_MR_2 = 0x19AE, /* "マリオビーチ" */
+    RES_COURSE_NAMESEL_MR_1 = 0x19AF, /* "マリオハイウェイ" */
+    RES_COURSE_MAPSEL_MR_1 = 0x19B0,
+    RES_COURSE_MAPSEL_MR_2 = 0x19B1,
     RES_REVERSE_ICON = 0x1946, /* "逆走" */
     RES_REVERSE_ICON_GLOW = 0x1948,
     /* Round selection (tpl2_JP_sp_ROUNDsel00/01.tpl, cardinfo02.tpl). */
+    RES_CUPSEL_BANNER_MR = 0x1745,
+    RES_CUPSEL_BANNER_DN = 0x1746,
+    RES_CUPSEL_BANNER_DK = 0x1747,
+    RES_CUPSEL_BANNER_WC = 0x1748,
+    RES_CUPSEL_BANNER_PC = 0x1749,
+    RES_CUPSEL_BANNER_KP = 0x174A,
+    RES_CUPSEL_BANNER_RB = 0x174B,
+    RES_CUPSEL_LEVEL_EASY = 0x1758, /* "かんたん" */
+    RES_CUPSEL_LEVEL_NORMAL = 0x1759,
+    RES_CUPSEL_LEVEL_HARD = 0x175A,
+    RES_CUPSEL_ICON_MR = 0x1778,
+    RES_CUPSEL_ICON_DN = 0x1779,
+    RES_CUPSEL_ICON_DK = 0x177A,
+    RES_CUPSEL_ICON_WC = 0x177B,
+    RES_CUPSEL_ICON_PC = 0x177C,
+    RES_CUPSEL_ICON_KP = 0x177D,
+    RES_CUPSEL_ICON_RB = 0x177E,
+    RES_CUPSEL_ICON_RB_LOCKED = 0x177F, /* with a question mark */
+    RES_CUPSEL_NAME_MR = 0x1781,
+    RES_CUPSEL_NAME_DN = 0x1782,
+    RES_CUPSEL_NAME_DK = 0x1783,
+    RES_CUPSEL_NAME_WC = 0x1784,
+    RES_CUPSEL_NAME_PC = 0x1785,
+    RES_CUPSEL_NAME_KP = 0x1786,
+    RES_CUPSEL_NAME_RB = 0x1787,
+    RES_JOU_DIGIT_1 = 0x1843,
+    RES_JOU_RED_DIGIT_0 = 0x184C, /* .. 9 = 0x1855 */
+    RES_ROUND_BANNER_MR = 0x1970,
+    RES_ROUND_BANNER_DN = 0x1971,
+    RES_ROUND_BANNER_DK = 0x1972,
+    RES_ROUND_BANNER_WC = 0x1973,
+    RES_ROUND_BANNER_PC = 0x1974,
+    RES_ROUND_BANNER_KP = 0x1975,
+    RES_ROUND_BANNER_RB = 0x1976,
+    RES_ROUND_MIRROR_1 = 0x1977, /* "ラウンド1" on the mirrored rounds' label */
+    RES_ROUND_MIRROR_2 = 0x1978,
+    RES_ROUND_MIRROR_3 = 0x1979,
+    RES_ROUND_MIRROR_4 = 0x197A,
+    RES_COURSE_THUMB_WC_1 = 0x1988,
+    RES_COURSE_THUMB_WC_2 = 0x1989,
+    RES_COURSE_NAMESEL_WC_1 = 0x198A,
+    RES_COURSE_NAMESEL_WC_2 = 0x198B,
+    RES_COURSE_MAPSEL_WC_1 = 0x198C,
+    RES_COURSE_MAPSEL_WC_2 = 0x198D,
+    RES_COURSE_THUMB_DK_1 = 0x1994,
+    RES_COURSE_THUMB_DK_2 = 0x1995,
+    RES_COURSE_NAMESEL_DK_1 = 0x1996,
+    RES_COURSE_NAMESEL_DK_2 = 0x1997,
+    RES_COURSE_MAPSEL_DK_1 = 0x1998,
+    RES_COURSE_MAPSEL_DK_2 = 0x1999,
+    RES_COURSE_THUMB_KP_1 = 0x19A0,
+    RES_COURSE_THUMB_KP_2 = 0x19A1,
+    RES_COURSE_NAMESEL_KP_1 = 0x19A2,
+    RES_COURSE_NAMESEL_KP_2 = 0x19A3,
+    RES_COURSE_MAPSEL_KP_1 = 0x19A4,
+    RES_COURSE_MAPSEL_KP_2 = 0x19A5,
+    RES_COURSE_THUMB_PC_1 = 0x19B8,
+    RES_COURSE_THUMB_PC_2 = 0x19B9,
+    RES_COURSE_NAMESEL_PC_1 = 0x19BA,
+    RES_COURSE_NAMESEL_PC_2 = 0x19BB,
+    RES_COURSE_MAPSEL_PC_1 = 0x19BC,
+    RES_COURSE_MAPSEL_PC_2 = 0x19BD,
+    RES_COURSE_THUMB_RB_1 = 0x19C4,
+    RES_COURSE_THUMB_RB_2 = 0x19C5,
+    RES_COURSE_NAMESEL_RB_1 = 0x19C6,
+    RES_COURSE_NAMESEL_RB_2 = 0x19C7,
+    RES_COURSE_MAPSEL_RB_1 = 0x19C8,
+    RES_COURSE_MAPSEL_RB_2 = 0x19C9,
+    RES_COURSE_THUMB_DN_2 = 0x19D0,
+    RES_COURSE_THUMB_DN_1 = 0x19D1,
+    RES_COURSE_NAMESEL_DN_1 = 0x19D2,
+    RES_COURSE_NAMESEL_DN_2 = 0x19D3,
+    RES_COURSE_MAPSEL_DN_1 = 0x19D4,
+    RES_COURSE_MAPSEL_DN_2 = 0x19D5,
+    RES_COURSE_THUMB_YI_1 = 0x19DC, /* course select: round picture, map, name */
+    RES_COURSE_THUMB_YI_2 = 0x19DD,
+    RES_COURSE_NAMESEL_YI_1 = 0x19DE,
+    RES_COURSE_NAMESEL_YI_2 = 0x19DF,
+    RES_COURSE_MAPSEL_YI_1 = 0x19E0,
+    RES_COURSE_MAPSEL_YI_2 = 0x19E1,
+    RES_ROUND_CHALLENGE_WC_LOCKED = 0x19EE,
+    RES_ROUND_CHALLENGE_WC_OPEN = 0x19EF,
+    RES_ROUND_CHALLENGE_WC_CLEARED = 0x19F0,
+    RES_ROUND_CHALLENGE_DK_LOCKED = 0x1A00,
+    RES_ROUND_CHALLENGE_DK_OPEN = 0x1A01,
+    RES_ROUND_CHALLENGE_DK_CLEARED = 0x1A02,
+    RES_ROUND_CHALLENGE_KP_LOCKED = 0x1A12,
+    RES_ROUND_CHALLENGE_KP_OPEN = 0x1A13,
+    RES_ROUND_CHALLENGE_KP_CLEARED = 0x1A14,
+    /* A cup's two courses in the round select's tiles. */
+    RES_ROUND_THUMB_WC_1 = 0x19E8,
+    RES_ROUND_THUMB_WC_2 = 0x19E9,
+    RES_ROUND_THUMB_DK_1 = 0x19FA,
+    RES_ROUND_THUMB_DK_2 = 0x19FB,
+    RES_ROUND_THUMB_KP_1 = 0x1A0C,
+    RES_ROUND_THUMB_KP_2 = 0x1A0D,
+    RES_ROUND_THUMB_MR_1 = 0x1A1E,
+    RES_ROUND_THUMB_MR_2 = 0x1A1F,
+    RES_ROUND_THUMB_PC_1 = 0x1A30,
+    RES_ROUND_THUMB_PC_2 = 0x1A31,
+    RES_ROUND_THUMB_RB_1 = 0x1A42,
+    RES_ROUND_THUMB_RB_2 = 0x1A43,
+    RES_ROUND_THUMB_DN_1 = 0x1A55,
+    RES_ROUND_THUMB_DN_2 = 0x1A54,
+    RES_ROUND_THUMB_YI_1 = 0x1A66,
+    RES_ROUND_THUMB_YI_2 = 0x1A67,
+    RES_ROUND_CHALLENGE_MR_LOCKED = 0x1A24, /* "チャレンジゲーム" tile of the round select */
+    RES_ROUND_CHALLENGE_MR_OPEN = 0x1A25,
+    RES_ROUND_CHALLENGE_MR_CLEARED = 0x1A26,
+    RES_ROUND_CHALLENGE_PC_LOCKED = 0x1A36,
+    RES_ROUND_CHALLENGE_PC_OPEN = 0x1A37,
+    RES_ROUND_CHALLENGE_PC_CLEARED = 0x1A38,
+    RES_ROUND_CHALLENGE_RB_LOCKED = 0x1A48,
+    RES_ROUND_CHALLENGE_RB_OPEN = 0x1A49,
+    RES_ROUND_CHALLENGE_RB_CLEARED = 0x1A4A,
+    RES_ROUND_CHALLENGE_DN_LOCKED = 0x1A5A,
+    RES_ROUND_CHALLENGE_DN_OPEN = 0x1A5B,
+    RES_ROUND_CHALLENGE_DN_CLEARED = 0x1A5C,
+    RES_ROUND_CHALLENGE_YI_LOCKED = 0x1A6C,
+    RES_ROUND_CHALLENGE_YI_OPEN = 0x1A6D,
+    RES_ROUND_CHALLENGE_YI_CLEARED = 0x1A6E,
     RES_ROUND_1 = 0x194C, /* "ラウンド1" */
+    RES_ROUND_2 = 0x194D,
+    RES_ROUND_3 = 0x194E,
+    RES_ROUND_4 = 0x194F,
     RES_ROUND_1_SELECTED = 0x1951,
+    RES_ROUND_2_SELECTED = 0x1952,
+    RES_ROUND_3_SELECTED = 0x1953,
+    RES_ROUND_4_SELECTED = 0x1954,
     RES_ROUND_BAR_CYAN = 0x195B,
     RES_ROUND_1_GLOW = 0x195E,
     RES_ROUND_BAR_GLOW = 0x196D,
     RES_ROUND_PANEL = 0x196E,
-    RES_ROUND_BANNER_YOSHI = 0x196F,
+    RES_ROUND_BANNER_YI = 0x196F,
     RES_ROUND_PANEL_GLOW = 0x197B,
     RES_ROUND_BANNER_GLOW = 0x197C,
     RES_CARDINFO_URA_STAR = 0x15F4, /* a star reading "ウラ" */
@@ -730,6 +930,173 @@ enum FlowSprite {
     RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
     RES_CARD_IMG_INSERT_COIN = 0x1CFE, /* same atlas: a gloved hand at a coin slot */
     RES_CARD_IMG_NO_THANKS = 0x1D05,   /* same atlas: Mario turning away, "no" bubble */
+    RES_CARD_IMG_SHOW_CARD = 0x1CFB,   /* Mario holding up a card */
+    RES_CARD_IMG_INSERT_CARD = 0x1CFD, /* a gloved hand at the card slot */
+    RES_CARD_IMG_WRITE = 0x1CFF,       /* a gloved hand writing on a card */
+    RES_CARD_IMG_SORRY = 0x1D00,       /* Mario taking his cap off in apology */
+    RES_CARD_IMG_MARIO_KART = 0x1D01,  /* Mario in his kart */
+    RES_CARD_IMG_CABINET = 0x1D02,     /* Mario playing at the cabinet */
+    RES_CARD_IMG_RENEW = 0x1D03,       /* an old card turning into a new one */
+    RES_CARD_IMG_NEW_CARD = 0x1D04,    /* a sparkling card */
+    RES_CARD_IMG_REFUSED = 0x1D06,     /* a crossed-out card */
+    RES_CARD_IMG_RACE = 0x1D07,        /* Mario ahead of three rivals */
+    RES_CARD_IMG_NO_CARDS = 0x1D09,    /* Mario in apology, thinking of a card */
+    RES_POPUP_YES = 0x1565,            /* tpl2_JP_sp_001.tpl: "はい" */
+    RES_POPUP_NO = 0x1566,             /* "いいえ" */
+    RES_POPUP_FRAME_TALL_ORANGE = 0x1563, /* same atlas, 196x238 */
+    RES_POPUP_FRAME_TALL_BLUE = 0x1564,
+    RES_POPUP_FRAME_ORANGE = 0x1CF5,   /* tpl2_sp_002.tpl, 196x210 */
+    RES_POPUP_FRAME_BLUE = 0x1CF6,
+    RES_MARIO_CARD_MADE = 0x1AEB,      /* "マリオカードを作りました" */
+    RES_TIRE_MARK = 0x1DED,            /* tpl2_sp_ef_tiya.tpl, TireSprite.cpp */
+    RES_TIRE_MARK_ALPHA = 0x1DF3,
+    RES_SYSFONT_24_DIGIT_0 = 0x23E7,   /* the 24-pixel system font's "0"; digit n is at + 2 * n */
+    RES_SYSFONT_24_SPACE = 0x2467,
+    RES_SYSFONT_24_HIRAGANA_A = 0x2469,
+    RES_SYSFONT_24_HIRAGANA_I = 0x246B,
+    RES_SYSFONT_24_HIRAGANA_U = 0x246D,
+    RES_SYSFONT_24_HIRAGANA_E = 0x246F,
+    RES_SYSFONT_SMALL_Z = 0x1F4D,      /* the 16-pixel system font */
+    RES_SYSFONT_SPACE = 0x1F4F,
+    RES_SYSFONT_HIRAGANA_A = 0x1F51,
+    RES_SYSFONT_HIRAGANA_I = 0x1F53,
+    RES_SYSFONT_HIRAGANA_U = 0x1F55,
+    RES_SYSFONT_HIRAGANA_E = 0x1F57,
+    RES_SYSFONT_HIRAGANA_O = 0x1F59,
+    RES_SYSFONT_HIRAGANA_KA = 0x1F5B,
+    RES_SYSFONT_HIRAGANA_KI = 0x1F5D,
+    RES_SYSFONT_HIRAGANA_KU = 0x1F5F,
+    RES_SYSFONT_HIRAGANA_KE = 0x1F61,
+    /* The cups' logos (tpl2_JP_sp_COURSEname01.tpl) */
+    RES_CUP_LOGO_YI = 0x16ED,
+    RES_CUP_LOGO_MR = 0x16EE,
+    RES_CUP_LOGO_DN = 0x16EF,
+    RES_CUP_LOGO_DK = 0x16F0,
+    RES_CUP_LOGO_WC = 0x1705,
+    RES_CUP_LOGO_PC = 0x1706,
+    RES_CUP_LOGO_KP = 0x1707,
+    RES_CUP_LOGO_RB = 0x1708,
+    /* The cups' names in one line, "マリオカップ" (tpl2_JP_sp_CUPname.tpl) */
+    RES_CUP_NAME_YI = 0x1729,
+    RES_CUP_NAME_MR = 0x172A,
+    RES_CUP_NAME_DN = 0x172B,
+    RES_CUP_NAME_DK = 0x172C,
+    RES_CUP_NAME_WC = 0x172D,
+    RES_CUP_NAME_PC = 0x172E,
+    RES_CUP_NAME_KP = 0x172F,
+    RES_CUP_NAME_RB = 0x1730,
+    /* "マリオカップ制覇" and so on (RES_CONQUER_YI above) */
+    RES_CONQUER_WC = 0x1519,
+    RES_CONQUER_DK = 0x151B,
+    RES_CONQUER_KP = 0x151F,
+    RES_CONQUER_MR = 0x1521,
+    RES_CONQUER_PC = 0x1523,
+    RES_CONQUER_RB = 0x1525,
+    RES_CONQUER_DN = 0x1527,
+    /* The courses' names, large and coloured; _1 and _2 are the cup's courses (tpl2_JP_sp_COURSEname01.tpl) */
+    RES_COURSE_NAME_YI_1 = 0x16E5,
+    RES_COURSE_NAME_YI_2 = 0x16E6,
+    RES_COURSE_NAME_MR_1 = 0x16E8,
+    RES_COURSE_NAME_MR_2 = 0x16E7,
+    RES_COURSE_NAME_DN_1 = 0x16E9,
+    RES_COURSE_NAME_DN_2 = 0x16EA,
+    RES_COURSE_NAME_DK_1 = 0x16EB,
+    RES_COURSE_NAME_DK_2 = 0x16EC,
+    RES_COURSE_NAME_WC_1 = 0x16FD,
+    RES_COURSE_NAME_WC_2 = 0x16FE,
+    RES_COURSE_NAME_PC_1 = 0x16FF,
+    RES_COURSE_NAME_PC_2 = 0x1700,
+    RES_COURSE_NAME_KP_1 = 0x1701,
+    RES_COURSE_NAME_KP_2 = 0x1702,
+    RES_COURSE_NAME_RB_1 = 0x1703,
+    RES_COURSE_NAME_RB_2 = 0x1704,
+    /* The courses' names, small and gold (tpl2_JP_sp_stgname02.tpl) */
+    RES_COURSE_LABEL_YI_1 = 0x1A78,
+    RES_COURSE_LABEL_YI_2 = 0x1A79,
+    RES_COURSE_LABEL_MR_1 = 0x1A7A,
+    RES_COURSE_LABEL_MR_2 = 0x1A7B,
+    RES_COURSE_LABEL_DN_1 = 0x1A7C,
+    RES_COURSE_LABEL_DN_2 = 0x1A7D,
+    RES_COURSE_LABEL_DK_1 = 0x1A7E,
+    RES_COURSE_LABEL_DK_2 = 0x1A7F,
+    RES_COURSE_LABEL_WC_1 = 0x1A80,
+    RES_COURSE_LABEL_WC_2 = 0x1A81,
+    RES_COURSE_LABEL_PC_1 = 0x1A82,
+    RES_COURSE_LABEL_PC_2 = 0x1A83,
+    RES_COURSE_LABEL_KP_1 = 0x1A84,
+    RES_COURSE_LABEL_KP_2 = 0x1A85,
+    RES_COURSE_LABEL_RB_1 = 0x1A86,
+    RES_COURSE_LABEL_RB_2 = 0x1A87,
+    /* The cup's logo and the course's name on a bar (tpl2_JP_sp_Tainfo_Cname01.tpl) */
+    RES_TAINFO_COURSE_YI_2 = 0x1AB5,
+    RES_TAINFO_COURSE_MR_1 = 0x1AB6,
+    RES_TAINFO_COURSE_MR_2 = 0x1AB7,
+    RES_TAINFO_COURSE_DN_1 = 0x1AB8,
+    RES_TAINFO_COURSE_DN_2 = 0x1AB9,
+    RES_TAINFO_COURSE_DK_1 = 0x1ABA,
+    RES_TAINFO_COURSE_DK_2 = 0x1ABB,
+    RES_TAINFO_COURSE_WC_1 = 0x1AC4,
+    RES_TAINFO_COURSE_WC_2 = 0x1AC5,
+    RES_TAINFO_COURSE_PC_1 = 0x1AC6,
+    RES_TAINFO_COURSE_PC_2 = 0x1AC7,
+    RES_TAINFO_COURSE_KP_1 = 0x1AC8,
+    RES_TAINFO_COURSE_KP_2 = 0x1AC9,
+    RES_TAINFO_COURSE_RB_1 = 0x1ACA,
+    RES_TAINFO_COURSE_RB_2 = 0x1ACB,
+    /* The courses' maps (as RES_COURSE_MAP_MR_1) */
+    RES_COURSE_MAP_WC_1 = 0x1E4F,
+    RES_COURSE_MAP_WC_2 = 0x1E51,
+    RES_COURSE_MAP_DK_1 = 0x1E53,
+    RES_COURSE_MAP_DK_2 = 0x1E55,
+    RES_COURSE_MAP_KP_1 = 0x1E57,
+    RES_COURSE_MAP_KP_2 = 0x1E59,
+    RES_COURSE_MAP_MR_2 = 0x1E5D,
+    RES_COURSE_MAP_PC_1 = 0x1E5F,
+    RES_COURSE_MAP_PC_2 = 0x1E61,
+    RES_COURSE_MAP_RB_1 = 0x1E63,
+    RES_COURSE_MAP_RB_2 = 0x1E65,
+    RES_COURSE_MAP_DN_1 = 0x1E67,
+    RES_COURSE_MAP_DN_2 = 0x1E69,
+    RES_COURSE_MAP_YI_1 = 0x1E6B,
+    RES_COURSE_MAP_YI_2 = 0x1E6D,
+    /* The challenges' rule sheets (tpl2_JP_CHinfo_*.tpl) */
+    RES_CHALLENGE_RULES_WC = 0x14A3,
+    RES_CHALLENGE_RULES_DK = 0x14A4,
+    RES_CHALLENGE_RULES_KP = 0x14A5,
+    RES_CHALLENGE_RULES_MR = 0x14A6,
+    RES_CHALLENGE_RULES_PC = 0x14A7,
+    RES_CHALLENGE_RULES_RB = 0x14A8,
+    RES_CHALLENGE_RULES_DN = 0x14A9,
+    RES_CHALLENGE_RULES_YI = 0x14AA,
+    /* The items stuck to a player (tpl2_JP_sprite_itD_pop.tpl); _E is the English atlas */
+    RES_ITEM_POP_BOMB_SMALL = 0x1558,
+    RES_ITEM_POP_BOMB_BIG = 0x1559,
+    RES_ITEM_POP_MEMAI_KIN = 0x155A,
+    RES_ITEM_POP_HANDLE_KIN = 0x155B,
+    RES_ITEM_POP_BOMB_SMALL_E = 0xD78,
+    RES_ITEM_POP_BOMB_BIG_E = 0xD79,
+    RES_ITEM_POP_MEMAI_KIN_E = 0xD7A,
+    RES_ITEM_POP_HANDLE_KIN_E = 0xD7B,
+    /* The question or instruction at the top of a selection screen
+     * (sprite_sel_title.tpl). */
+    RES_SEL_SAVE_WHERE = 0x8AA,          /* "どこに記録しますか？" */
+    RES_SEL_SAVE_TIME = 0x8AB,           /* "タイムをマリオカードに記録しますか？" */
+    RES_SEL_ALLOW_JOIN = 0x8AC,          /* "乱入を許可しますか？" */
+    RES_SEL_CONTINUE = 0x8AD,            /* "コンティニューしますか？" */
+    RES_SEL_CHOOSE_CHARACTER = 0x8AF,    /* "キャラクターを選んでください" */
+    RES_SEL_CHOOSE_MODE = 0x8B0,         /* "ゲームモードを選んでください" */
+    RES_SEL_DECIDE_ITEMS = 0x8B1,        /* "使用するアイテムを３つ決めます" */
+    RES_SEL_CHOOSE_ROUND = 0x8B2,        /* "挑戦するラウンドを選んでください" */
+    RES_SEL_CHOOSE_COURSE = 0x8B3,       /* "コースを選んでください" */
+    RES_SEL_WHICH_CUP = 0x8B4,           /* "どのカップに挑戦しますか？" */
+    RES_SEL_WHICH_STAGE = 0x8B5,         /* "どのステージに挑戦しますか？" */
+    RES_SEL_WHICH_STAGE_RACE = 0x8B6,    /* "どのステージでレースしますか？" */
+    RES_SEL_CHECK_CARD = 0x8B7,          /* "マリオカードのデータを確認します" */
+    RES_SEL_RENEW_CARD = 0x8B8,          /* "マリオカードを更新しますか？" */
+    RES_SEL_MAKE_CARD = 0x8B9,           /* "マリオカードを作りますか？" */
+    RES_SEL_HAVE_CARD = 0x8BA,           /* "マリオカードを持っていますか？" */
+    RES_SEL_CHOOSE_ITEM_PACK = 0x8BB,    /* "アイテムパックを選んでください" */
+    RES_SEL_CHOOSE_ITEMS = 0x8BC,        /* "使うアイテムを３つ選んでください" */
     RES_POPUP_BAR = 0x157C,            /* tpl2_JP_sp_001.tpl: green bar behind a popup line */
     RES_CHARASEL_BAR = 0x16AD,         /* tpl2_JP_sp_CHARAsel02.tpl: blue bar (character / kart select) */
     RES_ITEMSEL_BAR = 0x1E3D,          /* tpl2_sp_ITEMsel_add.tpl: dark bar */
@@ -740,8 +1107,6 @@ enum FlowSprite {
     RES_NAMCAM_ALIGN_FACE_E = 0x1A8,
     RES_NAMCAM_FACE_LABEL = 0x50F,     /* namCAM_Face.tpl, 84x24 */
     RES_NAMCAM_FACE_LABEL_E = 0x1A9,
-    RES_NAMCAM_UNAVAILABLE = 0x50D,    /* "ただいまカメラは使えません" */
-    RES_NAMCAM_UNAVAILABLE_E = 0x1A7,
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
     RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
     RES_CARDINFO_CHOICE_FRAME = 0x15D2,
@@ -761,12 +1126,11 @@ enum FlowSprite {
     RES_VS_INFO_BAR_1 = 0x1AF4,        /* the cabinet-1 bar */
     RES_VS_INFO_YOU_1 = 0x1AFD,        /* "YOU" for cabinet 1; the others follow */
     RES_ITEMINFO_RED_LINE = 0x17AE,    /* tpl2_JP_sp_ITEMinfo.tpl: thin red line */
-    RES_BGIMG_MH_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
-    RES_BGIMG_MH_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
+    RES_BG_MR_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
+    RES_BG_MR_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
     RES_NAMCAM_PHOTO_0 = 0x2B00,       /* the name-camera photo of cabinet 1; the others follow */
     RES_VS_WAIT_DIGIT_0 = 0x1B18,      /* tpl2_JP_sp_VSwait.tpl: gold "0" .. "3" */
     RES_VS_WAIT_DIGIT_4 = 0x1EC2,      /* tpl2_sp_VSwait_04.tpl: gold "4", added later */
-    RES_DK_COIN_DIGIT_0 = 0x14BA,      /* tpl2_JP_DK_CHALLENGE.tpl: coin digits 0 .. 9 */
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */
@@ -778,8 +1142,42 @@ enum FlowSprite {
     RES_VS_WAIT_TEXT = 0x1B13, /* "・・・他のプレイヤーを待っています・・・" */
     RES_VS_WAIT_BAR_GLOW = 0x1B14,
     RES_RING_GLOW = 0x1DEC, /* tpl2_sp_ef_ring_add.tpl */
+    /* tpl2_JP_title_coin.tpl, E_title_coin.tpl: the coin banner of the title
+     * and attract screens (CreditMgr_DrawCoinCreditBanner). */
+    RES_TITLE_COIN_START = 0x1B4E,  /* "アクセルペダルを ふんでください" */
+    RES_TITLE_COIN_COINS = 0x1B4F,  /* "コインを" */
+    RES_TITLE_COIN_MORE = 0x1B50,   /* "あと" */
+    RES_TITLE_COIN_INSERT = 0x1B51, /* "枚入れてください" */
+    RES_TITLE_COIN_YEN = 0x1B52,    /* "00円 入れてください" */
+    RES_TITLE_COIN_VERSUS = 0x1B53, /* "人で対戦できます" */
+    RES_TITLE_COIN_DIGIT_0 = 0x1B54,
+    RES_TITLE_COIN_START_E = 0x3B5,  /* "Step on gas pedal to start" */
+    RES_TITLE_COIN_COINS_E = 0x3B6,  /* "coin(s)" */
+    RES_TITLE_COIN_MORE_E = 0x3B7,   /* "more" */
+    RES_TITLE_COIN_INSERT_E = 0x3B8, /* "Please insert" */
+    RES_TITLE_COIN_VERSUS_E = 0x3B9, /* "P Versus Game Available" */
+    RES_TITLE_COIN_DIGIT_0_E = 0x3BA,
     RES_CREDITS = 0x1D62, /* "CREDIT(S)  /" */
-    RES_CHARA_PORTRAIT_MARIO = 0x1D3E /* tpl2_sp_CHARAsel01.tpl */
+    RES_CREDITS_DIGIT_0 = 0x1D63, /* .. 9 = 0x1D6C */
+    RES_CREDITS_DIGIT_1 = 0x1D64,
+    RES_CREDITS_DIGIT_2 = 0x1D65,
+    RES_CREDITS_DIGIT_3 = 0x1D66,
+    RES_CREDITS_FREE_PLAY = 0x1D6D,
+    /* The big portraits: tpl2_sp_CHARAsel01.tpl, the last two in
+     * tpl2_JP_sp_CHARAsel02.tpl. */
+    RES_CHARA_PORTRAIT_MARIO = 0x1D3E,
+    RES_CHARA_PORTRAIT_LUIGI = 0x1D3F,
+    RES_CHARA_PORTRAIT_PACMAN = 0x1D40,
+    RES_CHARA_PORTRAIT_WALUIGI = 0x1D41,
+    RES_CHARA_PORTRAIT_PEACH = 0x1D42,
+    RES_CHARA_PORTRAIT_YOSHI = 0x1D43,
+    RES_CHARA_PORTRAIT_BLINKY = 0x1D44,
+    RES_CHARA_PORTRAIT_MAMETCH = 0x1D45,
+    RES_CHARA_PORTRAIT_MSPACMAN = 0x1D46,
+    RES_CHARA_PORTRAIT_TOAD = 0x1D47,
+    RES_CHARA_PORTRAIT_WARIO = 0x1D48,
+    RES_CHARA_PORTRAIT_DK = 0x1699,
+    RES_CHARA_PORTRAIT_BOWSER = 0x169A,
 };
 
 /* Sprites of the card browser (sprite_card_1.tpl, sprite_sel_4/8.tpl,
@@ -849,6 +1247,8 @@ enum AttractSprite {
     /* tpl2_res_TArank.tpl: the time attack ranking after a run. */
     RES_TARANK_PLACE_1ST = 0x1CDE, /* + row, "1st" to "10th" */
     RES_TARANK_DIGIT_0 = 0x1CE8, /* + Time_GetClockDigit */
+    RES_TARANK_MINUTE_MARK = 0x1CF2,
+    RES_TARANK_SECOND_MARK = 0x1CF3,
     RES_TARANK_HIGHLIGHT = 0x1CF4, /* the gold bar on the new record's row */
     /* tpl2_JP_sprite_card_error.tpl */
     RES_CARD_ERROR_NO_PLAY = 0x1553, /* "ただいまカードを使って遊ぶことはできません" */
@@ -1103,13 +1503,162 @@ enum ItemId {
     ITEM_PUMP = 0x9D,
     ITEM_PUMP_HIT = 0x9E, /* ITEM_PUMP's hit form (g_itemAliasTable) */
     ITEM_NO_EQUIP = 0x9F,
-    /* Up to here the ids go on with other values of the items above
-     * (g_itemAliasTable). The six from here on stand in a card's item slot
-     * for the character's own item (g_variantItemTables). */
-    ITEM_COUNT = 0x115
+    /* Second ids of the items above (g_itemAliasTable): ItemAlias_DestToSource
+     * gives the item an alias stands for. */
+    ITEM_MIDORI_KOURA_ALIAS = 0x9F,
+    ITEM_BANANA_ALIAS,
+    ITEM_TATUMAKI_ALIAS,
+    ITEM_BLACK_KOURA_ALIAS,
+    ITEM_DOKU_BANANA_HOU_2_ALIAS,
+    ITEM_GOLD_KOURA_ALIAS,
+    ITEM_GOLD_BANANA_ALIAS,
+    ITEM_BANANA_HOU_2_ALIAS,
+    ITEM_HIGH_BEAM_ALIAS,
+    ITEM_PIE_ALIAS,
+    ITEM_TARAI_ALIAS,
+    ITEM_ENRAKU_ALIAS,
+    ITEM_GOLD_TARAI_ALIAS,
+    ITEM_TERESA_ALIAS,
+    ITEM_KAKUKAKU_TIYA_ALIAS,
+    ITEM_DEKATIBI_TIYA_ALIAS,
+    ITEM_ONBORO_HANDLE_ALIAS,
+    ITEM_HARISENBON_ALIAS,
+    ITEM_KLAXON_ALIAS,
+    ITEM_GABYOU_ALIAS,
+    ITEM_NEBANEBA_OIL_ALIAS,
+    ITEM_DENGEKI_STICK_ALIAS,
+    ITEM_RAI_UN_ALIAS,
+    ITEM_YUKI_GUMO_ALIAS,
+    ITEM_KANNSYAKU_DAMA_ALIAS,
+    ITEM_AKIKAN_ALIAS,
+    ITEM_JIGEN_BAKUDAN_SMALL_ALIAS,
+    ITEM_JIGEN_BAKUDAN_BIG_ALIAS,
+    ITEM_HANDLE_KIN_ALIAS,
+    ITEM_MEMAI_KIN_ALIAS,
+    ITEM_ITEM_FUUIN_MISILE_ALIAS,
+    ITEM_MAGIC_HAND_ALIAS,
+    ITEM_KINOKO_HOU_2_ALIAS,
+    ITEM_AMA_GUMO_ALIAS,
+    ITEM_USO_ALARM_ALIAS,
+    ITEM_JUMP_FUUIN_MISILE_ALIAS,
+    ITEM_DASH_KINOKO_ALIAS,
+    ITEM_KYUUSYUU_KINOKO_ALIAS,
+    ITEM_TOUMEI_KINOKO_ALIAS,
+    ITEM_NURUNURU_KINOKO_ALIAS,
+    ITEM_KYODAIKA_KINOKO_ALIAS,
+    ITEM_HEAVY_KINOKO_ALIAS,
+    ITEM_SHIELD_ALIAS,
+    ITEM_HANSYA_SHIELD_ALIAS,
+    ITEM_RAKUGAKI_PEN_ALIAS,
+    ITEM_WARAI_BUKURO_ALIAS,
+    ITEM_ONCHI_SPEAKER_ALIAS,
+    ITEM_STAR_ALIAS,
+    ITEM_FIRE_BALL_M_ALIAS,
+    ITEM_FIRE_BALL_L_ALIAS,
+    ITEM_HAMMER_M_ALIAS,
+    ITEM_HAMMER_L_ALIAS,
+    ITEM_BLOCK_M_ALIAS,
+    ITEM_BLOCK_L_ALIAS,
+    ITEM_SPECIAL_COIN_M_ALIAS,
+    ITEM_SPECIAL_COIN_L_ALIAS,
+    ITEM_WANWAN_ALIAS,
+    ITEM_PRINCESS_DRINK_ALIAS,
+    ITEM_PRINCESS_BIRD_ALIAS,
+    ITEM_FRYING_PAN_ALIAS,
+    ITEM_PAKKUN_FLOWER_ALIAS,
+    ITEM_CAKE_ALIAS,
+    ITEM_HEART_ALIAS,
+    ITEM_SHELL_BODY_ALIAS,
+    ITEM_KUPPA_NO_KOURA_ALIAS,
+    ITEM_HONOO_NO_MOTO_ALIAS,
+    ITEM_KILLER_2_ALIAS,
+    ITEM_NIKU_ALIAS,
+    ITEM_DOSSUN_ALIAS,
+    ITEM_WARIO_CAR_ALIAS,
+    ITEM_HANAKUSO_BAKUDAN_ALIAS,
+    ITEM_BIYOYON_PUNCH_ALIAS,
+    ITEM_ONARA_ALIAS,
+    ITEM_NINNIKU_ALIAS,
+    ITEM_BOM_HEI_ALIAS,
+    ITEM_TAMAGO_BODY_ALIAS,
+    ITEM_GOROGOR_TAMAGO_ALIAS,
+    ITEM_HARISEN_ALIAS,
+    ITEM_NAZO_NO_TAMAGO_ALIAS,
+    ITEM_MELON_ALIAS,
+    ITEM_BERO_ALIAS,
+    ITEM_MIRACLE_KINOKO_ALIAS,
+    ITEM_DOKU_KINOKO_ALIAS,
+    ITEM_KINOKO_HAMMER_ALIAS,
+    ITEM_KINOKO_NO_KONA_ALIAS,
+    ITEM_GENKI_KINOKO_ALIAS,
+    ITEM_GENKAKU_KINOKO_ALIAS,
+    ITEM_STAR_BANANA_ALIAS,
+    ITEM_TARU_ALIAS,
+    ITEM_10T_HAMMER_ALIAS,
+    ITEM_JUMBO_BANANA_ALIAS,
+    ITEM_OISII_BANANA_ALIAS,
+    ITEM_CONGA_ALIAS,
+    ITEM_POWER_ESA_ALIAS,
+    ITEM_POOKA_ALIAS,
+    ITEM_PIKOPIKO_HAMMER_ALIAS,
+    ITEM_PIKOPIKO_HAMMER_W_ALIAS,
+    ITEM_RARRY_X_ALIAS,
+    ITEM_FAIRY_ALIAS,
+    ITEM_BOSS_GARAGA_ALIAS,
+    ITEM_MONSTER_SHIELD_ALIAS,
+    ITEM_PETIT_MONSTER_ALIAS,
+    ITEM_MONSTER_HAMMER_ALIAS,
+    ITEM_BIKUURI_BALL_ALIAS,
+    ITEM_MONSTER_ESA_ALIAS,
+    ITEM_REIKONKA_ALIAS,
+    ITEM_TATUMAKI_HIT_ALIAS = 0x109,
+    ITEM_HIGH_BEAM_HIT_ALIAS,
+    ITEM_ENRAKU_HIT_ALIAS,
+    ITEM_NEBANEBA_OIL_HIT_ALIAS,
+    ITEM_PAKKUN_FLOWER_HIT_ALIAS,
+    ITEM_HONOO_NO_MOTO_HIT_ALIAS,
+    ITEM_KILLER_2_HIT_ALIAS,
+    ITEM_ONARA_HIT_ALIAS,
+    ITEM_KINOKO_NO_KONA_HIT_ALIAS,
+    ITEM_RARRY_X_HIT_ALIAS,
+    ITEM_BIKUURI_BALL_HIT_ALIAS,
+    ITEM_BOMB_EXPLOSION_ALIAS,
+    /* The six from here on stand in a card's item slot for the character's own
+     * item (g_variantItemTables). */
+    ITEM_COUNT = 0x115,
+    /* Two or three of an item in one slot (g_multiItemByCount). Only shown
+     * (ItemSelectChildSprite::SetItem): the item class table has no rows for
+     * them. The effect tables use some of the same numbers otherwise. */
+    ITEM_DASH_KINOKO_X2 = 0x116,
+    ITEM_DASH_KINOKO_X3 = 0x117,
+    ITEM_MIDORI_KOURA_X2 = 0x118,
+    ITEM_MIDORI_KOURA_X3 = 0x119,
+    ITEM_TARAI_X2 = 0x11A,
+    ITEM_TARAI_X3 = 0x11B,
+    ITEM_PIE_X2 = 0x11C,
+    ITEM_PIE_X3 = 0x11D,
+    ITEM_BANANA_X2 = 0x11E,
+    ITEM_BANANA_X3 = 0x11F,
+    ITEM_ENRAKU_X2 = 0x120,
+    ITEM_ENRAKU_X3 = 0x121,
+    ITEM_TERESA_X2 = 0x122,
+    ITEM_TERESA_X3 = 0x123,
+    ITEM_GABYOU_X2 = 0x124,
+    ITEM_GABYOU_X3 = 0x125,
+    ITEM_KAKUKAKU_TIYA_X2 = 0x126,
+    ITEM_KAKUKAKU_TIYA_X3 = 0x127,
+    ITEM_HARISENBON_X2 = 0x128,
+    ITEM_HARISENBON_X3 = 0x129,
+    ITEM_RAKUGAKI_PEN_X2 = 0x12A,
+    ITEM_RAKUGAKI_PEN_X3 = 0x12B,
+    ITEM_TATUMAKI_HIT_X2 = 0x12C,
+    ITEM_TATUMAKI_HIT_X3 = 0x12D,
+    ITEM_BLACK_KOURA_X2 = 0x12E,
+    ITEM_BLACK_KOURA_X3 = 0x12F,
+    ITEM_ID_END = 0x130
 };
 
-/* BGM stream ids (ClSound_PlayBgmStream, clStream_*), named after the
+/* BGM stream ids (clSound::playStream, clSound::*Stream), named after the
  * stream files in kBgmDspFilenameTable (clsound/ClSound.cpp), one L/R pair per
  * id. STG1-STG8 are the stages' music; each has a second file whose name
  * ends in "s" (the _S ids). */
@@ -1505,6 +2054,118 @@ enum ItemModelId {
     ITEMMODEL_IT_K_02_RANDOM_HOMING = 0xC8, /* it_k_02_random_homing.dat */
     ITEMMODEL_IT_K_00_RANDOM_FALL = 0xC9, /* it_k_00_random_fall.dat */
     ITEMMODEL_NONE_CA = 0xCA /* no_model */
+};
+
+/* The course pictures behind the course and time attack pages
+ * (tpl2_BGimg_*.tpl): the left 512 pixels (A) and the right 128 (B) of each
+ * picture, by cup; the last pair of a cup is its challenge's. */
+enum CourseBackground {
+    RES_BG_WC_1A = 0xA6A,
+    RES_BG_WC_1B = 0xA6B,
+    RES_BG_WC_2A = 0xA6C,
+    RES_BG_WC_2B = 0xA6D,
+    RES_BG_WC_3A = 0xA6E,
+    RES_BG_WC_3B = 0xA6F,
+    RES_BG_WC_4A = 0xA70,
+    RES_BG_WC_4B = 0xA71,
+    RES_BG_WC_5A = 0xA72,
+    RES_BG_WC_5B = 0xA73,
+    RES_BG_WC_6A = 0xA74,
+    RES_BG_WC_6B = 0xA75,
+    RES_BG_WC_CHALLENGE_A = 0xA76,
+    RES_BG_WC_CHALLENGE_B = 0xA77,
+    RES_BG_DK_1A = 0xA78,
+    RES_BG_DK_1B = 0xA79,
+    RES_BG_DK_2A = 0xA7A,
+    RES_BG_DK_2B = 0xA7B,
+    RES_BG_DK_3A = 0xA7C,
+    RES_BG_DK_3B = 0xA7D,
+    RES_BG_DK_4A = 0xA7E,
+    RES_BG_DK_4B = 0xA7F,
+    RES_BG_DK_5A = 0xA80,
+    RES_BG_DK_5B = 0xA81,
+    RES_BG_DK_6A = 0xA82,
+    RES_BG_DK_6B = 0xA83,
+    RES_BG_DK_CHALLENGE_A = 0xA84,
+    RES_BG_DK_CHALLENGE_B = 0xA85,
+    RES_BG_KP_1A = 0xA86,
+    RES_BG_KP_1B = 0xA87,
+    RES_BG_KP_2A = 0xA88,
+    RES_BG_KP_2B = 0xA89,
+    RES_BG_KP_3A = 0xA8A,
+    RES_BG_KP_3B = 0xA8B,
+    RES_BG_KP_4A = 0xA8C,
+    RES_BG_KP_4B = 0xA8D,
+    RES_BG_KP_5A = 0xA8E,
+    RES_BG_KP_5B = 0xA8F,
+    RES_BG_KP_6A = 0xA90,
+    RES_BG_KP_6B = 0xA91,
+    RES_BG_KP_CHALLENGE_A = 0xA92,
+    RES_BG_KP_CHALLENGE_B = 0xA93,
+    RES_BG_MR_1A = 0xA94,
+    RES_BG_MR_1B = 0xA95,
+    RES_BG_MR_2A = 0xA96,
+    RES_BG_MR_2B = 0xA97,
+    RES_BG_MR_3A = 0xA98,
+    RES_BG_MR_3B = 0xA99,
+    RES_BG_MR_4A = 0xA9A,
+    RES_BG_MR_4B = 0xA9B,
+    RES_BG_MR_6A = 0xA9E,
+    RES_BG_MR_6B = 0xA9F,
+    RES_BG_MR_CHALLENGE_A = 0xAA0,
+    RES_BG_MR_CHALLENGE_B = 0xAA1,
+    RES_BG_PC_1A = 0xAA2,
+    RES_BG_PC_1B = 0xAA3,
+    RES_BG_PC_2A = 0xAA4,
+    RES_BG_PC_2B = 0xAA5,
+    RES_BG_PC_3A = 0xAA6,
+    RES_BG_PC_3B = 0xAA7,
+    RES_BG_PC_4A = 0xAA8,
+    RES_BG_PC_4B = 0xAA9,
+    RES_BG_PC_5A = 0xAAA,
+    RES_BG_PC_5B = 0xAAB,
+    RES_BG_PC_6A = 0xAAC,
+    RES_BG_PC_6B = 0xAAD,
+    RES_BG_PC_CHALLENGE_A = 0xAAE,
+    RES_BG_PC_CHALLENGE_B = 0xAAF,
+    RES_BG_RB_1A = 0xAB0,
+    RES_BG_RB_1B = 0xAB1,
+    RES_BG_RB_2A = 0xAB2,
+    RES_BG_RB_2B = 0xAB3,
+    RES_BG_RB_3A = 0xAB4,
+    RES_BG_RB_3B = 0xAB5,
+    RES_BG_RB_4A = 0xAB6,
+    RES_BG_RB_4B = 0xAB7,
+    RES_BG_RB_5A = 0xAB8,
+    RES_BG_RB_5B = 0xAB9,
+    RES_BG_RB_6A = 0xABA,
+    RES_BG_RB_6B = 0xABB,
+    RES_BG_RB_7A = 0xABC,
+    RES_BG_RB_7B = 0xABD,
+    RES_BG_RB_8A = 0xABE,
+    RES_BG_RB_8B = 0xABF,
+    RES_BG_RB_CHALLENGE_A = 0xAC0,
+    RES_BG_RB_CHALLENGE_B = 0xAC1,
+    RES_BG_DN_1A = 0xAC2,
+    RES_BG_DN_1B = 0xAC3,
+    RES_BG_DN_2A = 0xAC4,
+    RES_BG_DN_2B = 0xAC5,
+    RES_BG_DN_3A = 0xAC6,
+    RES_BG_DN_3B = 0xAC7,
+    RES_BG_DN_4A = 0xAC8,
+    RES_BG_DN_4B = 0xAC9,
+    RES_BG_DN_CHALLENGE_A = 0xACA,
+    RES_BG_DN_CHALLENGE_B = 0xACB,
+    RES_BG_YI_1A = 0xACC,
+    RES_BG_YI_1B = 0xACD,
+    RES_BG_YI_2A = 0xACE,
+    RES_BG_YI_2B = 0xACF,
+    RES_BG_YI_3A = 0xAD0,
+    RES_BG_YI_3B = 0xAD1,
+    RES_BG_YI_4A = 0xAD2,
+    RES_BG_YI_4B = 0xAD3,
+    RES_BG_YI_CHALLENGE_A = 0xAD4,
+    RES_BG_YI_CHALLENGE_B = 0xAD5
 };
 
 #endif

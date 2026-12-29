@@ -20,7 +20,7 @@ struct clRsCardT1 : clMnTaskInterface {
     };
     virtual ~clRsCardT1(); /* key function: the table is in clRsCard.cpp */
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fader;

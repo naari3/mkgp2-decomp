@@ -16,8 +16,6 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/clNormal3D.h"
 #include "game/types/gx_data.h"
-struct HSD_JObj;
-
 #include "game/types/VtxDesc.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
@@ -27,12 +25,11 @@ struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/clRipple.h"
 #include "sysdolphin/baselib/memory.h"
-
-extern "C" {
-/* HSD runtime prototypes: no shared game header declares these. */
 #include <dolphin/os/OSCache.h>
 #include <dolphin/gx/GXGeometry.h>
-}
+struct HSD_JObj;
+
+/* HSD runtime prototypes: no shared game header declares these. */
 
 /* Two joints of the same mesh; their positions are blended into output. */
 struct MorphNode {
@@ -158,6 +155,7 @@ static const RippleJointPair sNightPairs[3] = {
 static float Clamp(float f) {
     return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
 }
+
 static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
     float *out = (float *)dst;
     const float *to = (const float *)a;
@@ -167,16 +165,16 @@ static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
                                             GXDATA_F32(&from[component]));
     }
 }
+
 /* Side side's vertices, blend of the way from the first shape's to the
  * second's. */
 inline void MorphNode::Blend(int side, float blend) {
     for (int i = 0; i < count; i++) {
-        Vec *a = &input[0][indices[0][i]];
-        Vec *b = &input[1][indices[1][i]];
         Vec *dst = &output[side][i];
-        BlendVector(dst, b, a, blend);
+        BlendVector(dst, &input[1][indices[1][i]], &input[0][indices[0][i]], blend);
     }
 }
+
 /* Each side's blend and alpha from its angle: below 90 and from 270
  * degrees the shape follows the sine and fades in twice as fast; from 90
  * to 270 it stays within a fifth of the second shape while it fades out. */

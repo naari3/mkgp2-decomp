@@ -1,5 +1,4 @@
 /* clMnSetting and clMnCardInfo: original deferred card-settings unit. */
-#include "game/types/size_t.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/operator_new.h"
 #include "game/clYokome.h"
@@ -8,6 +7,7 @@
 #include "game/CupRoundTable.h"
 #include "game/types/teSingleton.h"
 #include "libc/wchar.h"
+#include "game/SafeDelete.h"
 typedef unsigned char u8;
 extern "C" { clMnSetting *g_mnSetting; }
 
@@ -38,9 +38,10 @@ extern const float g_handlePromptY = 458.0f;
 extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
 /* The input is not read: the direction comes from the shared input state. */
-extern "C" int MenuInput_GetDir(clInputInterface *input) {
+int MenuInput_GetDir(clInputInterface *input) {
     return teSingleton<clMenuInput>::GetInstance()->dir;
 }
+
 /* Clears the card info and sets its default flags, six entries each (what
  * the arrays a1..f4 hold is not known); with the card reader on, entry 5
  * of a1..a4 is 0 and only column 0 of c1..c4 is set. */
@@ -115,11 +116,13 @@ void clMnCardInfo::Init() {
     }
     chara = 0;
 }
-void clMnCardInfo::IncCardCheckCount() {
+
+void clMnCardInfo::incCardCheckCount() {
     int prev = checkCount;
     checkCount = prev + 1;
     DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, checkCount);
 }
+
 void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy((unsigned short *)dst, (const unsigned short *)name, 5); }
 clMnSetting::~clMnSetting() {
@@ -127,18 +130,15 @@ clMnSetting::~clMnSetting() {
     CupRoundTable::Destroy();
     DebugPrintf("clMnSetting _dt\n");
 }
-extern "C" clMnSetting *clMnSetting_GetInstance(void) {
+clMnSetting *clMnSetting_GetInstance(void) {
     if (g_mnSetting == 0) {
         g_mnSetting = new clMnSetting;
     }
     return g_mnSetting;
 }
 
-extern "C" void clMnSetting_Destroy(void) {
-    if (g_mnSetting) {
-        delete g_mnSetting;
-        g_mnSetting = 0;
-    }
+void clMnSetting_Destroy(void) {
+    SAFE_DELETE(g_mnSetting);
 }
 
 void clMnSetting::SetCup(int value) { cup = value; }

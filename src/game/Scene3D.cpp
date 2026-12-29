@@ -6,10 +6,10 @@
  * class's type-info name is written ahead of them (0x802E96C4, right behind
  * the zero vector), and the string literals follow in the order the functions
  * are generated. */
+#include "game/CObjInline.h"
 #include "game/DegToRad.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
-#include "game/Scene3D.h"
 
 #include "game/types/HSD_CObj.h"
 
@@ -24,19 +24,16 @@
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
 #include "sysdolphin/baselib/lobj.h"
 #include <dolphin/mtx.h>
-
-static Mtx *Scene3D_GetView(clCamera *self) {
-    return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
+inline Mtx *clCamera::GetView() {
+    return !archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(cobj);
 }
 
 inline void clCamera::BuildFrustum() {
     if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
-        float aspect = HSD_CObjGetAspect(cobj);
-        frustum.Build(MTXDegToRad(HSD_CObjGetFov(cobj)), aspect, nearClip, farClip);
+        frustum.Build(MTXDegToRad(HSD_CObjGetFov(cobj)), HSD_CObjGetAspect(cobj), nearClip, farClip);
     } else {
         DebugPrintf("************************************** \n");
         DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");
@@ -93,17 +90,17 @@ void clCamera::Render() {
     HSD_CObjEndCurrent();
 }
 float (*clCamera::GetViewMatrix_Cached())[4] {
-    if (this->archive == 0) {
+    if (archive == 0) {
         return 0;
     }
-    return HSD_CObjGetViewingMtxPtr(this->cobj);
+    return HSD_CObjGetViewingMtxPtr(cobj);
 }
 
 float (*clCamera::GetInvViewMatrix())[4] {
-    if (this->archive == 0) {
+    if (archive == 0) {
         return 0;
     }
-    return HSD_CObjGetInvViewingMtxPtr(this->cobj);
+    return HSD_CObjGetInvViewingMtxPtr(cobj);
 }
 
 int clCamera::GetEyePosition(Vec *output) {
@@ -149,15 +146,13 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
         offsetX = -(13.0f * sinf(radians));
         offsetY = y - 5.0f;
         offsetZ = 13.0f * cosf(radians);
-        {
-            float step = 0.8f;
-            a = 195.0f + angle;
-            if (a >= 360.0f) {
-                a -= 360.0f;
-            }
-            yaw = 180.0f - a;
-            a = angle + step;
+        float step = 0.8f;
+        a = 195.0f + angle;
+        if (a >= 360.0f) {
+            a -= 360.0f;
         }
+        yaw = 180.0f - a;
+        a = angle + step;
         angle = a;
         if (a >= 360.0f) {
             angle -= 360.0f;
@@ -205,9 +200,9 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
             ++pointCount;
         }
     } else {
-        points[0][0] = matrix[3];
-        points[1][1] = matrix[3];
-        points[2][2] = matrix[3];
+        for (int j = 0; j < 3; j++) {
+            points[j][j] = matrix[3];
+        }
     }
     return 1;
 }
@@ -217,12 +212,7 @@ int clCamera::SetViewMatrix(float (*matrix)[4]) {
     if (archive == 0) {
         return 0;
     }
-    HSD_CObj *camera = cobj;
-    if (camera == 0) {
-        __assert("cobj.h", 418, "cobj");
-    }
-    camera->flags |= 0x80000002;
-    PSMTXCopy(matrix, camera->view_mtx);
+    HSD_CObjSetViewMtx(cobj, matrix);
     return 1;
 }
 
@@ -295,7 +285,7 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
 
     GXGetProjectionv(projection);
     GXGetViewportv(viewport);
-    Mtx *matrix = Scene3D_GetView(this);
+    Mtx *matrix = GetView();
     GXProject(x, y, z, *matrix, projection, viewport, outX, outY, outDepth);
     Vec point = { 0.0f, 0.0f, 0.0f };
     Vec transformed;
@@ -303,7 +293,7 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
     point.y = y;
     point.z = z;
     HSD_CObjSetupViewingMtx(cobj);
-    matrix = Scene3D_GetView(this);
+    matrix = GetView();
     PSMTXMultVec(*matrix, &point, &transformed);
     *outZ = transformed.z;
 }
@@ -333,7 +323,7 @@ int clCamera::SetMode(unsigned char value) {
 int g_enabledDisplayMode;
 
 /* Profiler.cpp asks before it writes debug text to a channel. */
-extern "C" unsigned char IsDisplayModeEnabled(int mode) {
+unsigned char IsDisplayModeEnabled(int mode) {
     if (mode == 1) {
         return 1;
     }

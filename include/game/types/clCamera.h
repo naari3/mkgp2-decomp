@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLCAMERA_H
 #define GAME_TYPES_CLCAMERA_H
 
-struct HSDObj;
 struct HSD_CObj;
 #include "game/types/CameraFrustum.h"
 #include "game/types/Scene3DDesc.h"
@@ -37,6 +36,7 @@ struct clCamera {
     void ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y, float z);
     int SetFarClip(float farPlane);
     void BuildFrustum();
+    float (*GetView())[3][4]; /* the viewing Mtx; 0 without an archive (Scene3D.cpp) */
     struct HSD_CObj *cobj; /* 0x04 */
     unsigned char recording; /* 0x08: LinePath_Step records the kart's path into points */
     unsigned char flag9; /* 0x09 */

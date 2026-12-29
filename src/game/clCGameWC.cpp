@@ -7,16 +7,13 @@
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ClRomTable_PurgeAll.h"
-#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/GameIds.h"
-#include "game/SceneFog.h"
 #include "game/RaceSound.h"
 #include "game/clsound/ClSound.h"
 #include "game/HudPartMask.h"
-#include "game/types/LakituStart.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"
@@ -26,18 +23,15 @@
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
 #include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
 #include "game/types/clScreenEffect.h"
 #include "game/clDrawManager.h"
 #include "game/clItemBoxManager.h"
-#include "game/HsdRefInline.h"
-#include "game/TransparentDraw.h"
 #include "game/car.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/TransitionEffect.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/types/Vec.h"
-#include "game/types/RCQuadPtsC.h"
+#include "game/types/Vec2.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/BananaField.h"
 #include "game/KartMovement.h"
@@ -51,7 +45,6 @@
 #include <dolphin/mtx.h>
 #include "game/DrawEffectPool.h"
 #include "game/RaceClock.h"
-#include "game/types/size_t.h"
 #include "game/clGameMain.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -65,82 +58,58 @@
 #include "game/ChallengeInput.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
+#include "game/ChallengeGoalLine.h"
 #include "game/ChallengeSetup.h"
 #include "game/ChallengeFrame.h"
 #include "game/RaceSoundInline.h"
+#include "game/SafeDelete.h"
+#include "game/RaceBeginInline.h"
 
-struct RaceSound; extern RaceSound *g_raceSound;
+struct RaceSound;
+extern RaceSound *g_raceSound;
 
 extern "C" {
 
-extern const RCQuadPtsC g_reverseStartQuad = {
-    { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
+extern const Vec2 g_reverseStartQuad[4] = {
+    {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f}
 };
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
+}
 
-/* Whether p is inside g_reverseStartQuad seen from above (n: the four
- * edge normals). */
-static unsigned char RC_InsideStartQuad(Vec *p, float *n) {
-    float dx = p->x - g_reverseStartQuad.p[1][0];
-    float dz = -(p->z - g_reverseStartQuad.p[1][1]);
-    if (dz * n[0] + dx * n[1] > 0.0f) {
+/* The edges of g_reverseStartQuad, each from its corner to the next. */
+struct RCQuadEdges {
+    Vec2 e[4];
+    RCQuadEdges() {
+        for (int i = 0; i < 3; i++) {
+            e[i].x = g_reverseStartQuad[i + 1].x - g_reverseStartQuad[i].x;
+            e[i].y = g_reverseStartQuad[i + 1].y - g_reverseStartQuad[i].y;
+        }
+        e[3].x = g_reverseStartQuad[0].x - g_reverseStartQuad[3].x;
+        e[3].y = g_reverseStartQuad[0].y - g_reverseStartQuad[3].y;
+    }
+};
+
+/* Whether p is inside g_reverseStartQuad seen from above. */
+static unsigned char RC_InsideStartQuad(Vec *p, const RCQuadEdges &edges) {
+    float dx = p->x - g_reverseStartQuad[1].x;
+    float dz = -(p->z - g_reverseStartQuad[1].y);
+    if (dz * edges.e[0].x + dx * edges.e[0].y > 0.0f) {
         return 0;
     }
-    if (dz * n[2] + dx * n[3] > 0.0f) {
+    if (dz * edges.e[1].x + dx * edges.e[1].y > 0.0f) {
         return 0;
     }
-    dx = p->x - g_reverseStartQuad.p[3][0];
-    dz = -(p->z - g_reverseStartQuad.p[3][1]);
-    if (dz * n[4] + dx * n[5] > 0.0f) {
+    dx = p->x - g_reverseStartQuad[3].x;
+    dz = -(p->z - g_reverseStartQuad[3].y);
+    if (dz * edges.e[2].x + dx * edges.e[2].y > 0.0f) {
         return 0;
     }
-    if (dz * n[6] + dx * n[7] > 0.0f) {
+    if (dz * edges.e[3].x + dx * edges.e[3].y > 0.0f) {
         return 0;
     }
     return 1;
 }
-}
-
-struct RCDirLine {
-    Vec a;
-    Vec b;
-    Vec dir;
-    Vec normal;
-    RCDirLine() {
-        a.x = 150.0f;
-        a.y = 0.0f;
-        a.z = -3100.0f;
-        b.x = -150.0f;
-        b.y = 0.0f;
-        b.z = -3100.0f;
-        PSVECSubtract(&b, &a, &dir);
-        PSVECNormalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
-    }
-};
-
-static int RC_PastGoal(Vec *p, RCDirLine *goal) {
-    Vec v;
-    PSVECSubtract(p, &goal->a, &v);
-    return PSVECDotProduct(&v, &goal->normal) > 0.0f;
-}
-
-struct RCQuadEdges {
-    float e[4][2];
-    RCQuadEdges() {
-        e[0][0] = g_reverseStartQuad.p[1][0] - g_reverseStartQuad.p[0][0];
-        e[0][1] = g_reverseStartQuad.p[1][1] - g_reverseStartQuad.p[0][1];
-        e[1][0] = g_reverseStartQuad.p[2][0] - g_reverseStartQuad.p[1][0];
-        e[1][1] = g_reverseStartQuad.p[2][1] - g_reverseStartQuad.p[1][1];
-        e[2][0] = g_reverseStartQuad.p[3][0] - g_reverseStartQuad.p[2][0];
-        e[2][1] = g_reverseStartQuad.p[3][1] - g_reverseStartQuad.p[2][1];
-        e[3][0] = g_reverseStartQuad.p[0][0] - g_reverseStartQuad.p[3][0];
-        e[3][1] = g_reverseStartQuad.p[0][1] - g_reverseStartQuad.p[3][1];
-    }
-};
 
 /* Builds the challenge: course, light and shadow, the kart (driving
  * backwards) at the start, Lakitu, camera, HUD, the timer, the banana field
@@ -158,9 +127,7 @@ clCGameWC::clCGameWC() {
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
     PreloadRaceEffects();
@@ -174,7 +141,7 @@ clCGameWC::clCGameWC() {
     prevPos.y = 0.0f;
     prevPos.z = 0.0f;
     car->SetReverse(1);
-    dirLine = new RCDirLine;
+    dirLine = new ChallengeGoalLine(150.0f, 0.0f, -3100.0f, -150.0f, 0.0f, -3100.0f);
     edges = new RCQuadEdges;
     RaceSound_Create();
     SetResourceLoadingFlag(1);
@@ -226,7 +193,7 @@ int clCGameWC::Update() {
             accel = 1.0f;
         }
         Mtx44_GetTranslation_RowMajor(&pos, car->GetDriver()->GetKartRootMtx());
-        if (RC_InsideStartQuad(&pos, (float *)edges) == 1) {
+        if (RC_InsideStartQuad(&pos, *edges) == 1) {
             int yaw = car->movement->yaw;
             if (yaw < 0) {
                 yaw = -yaw % 360 - 360;
@@ -256,8 +223,7 @@ int clCGameWC::Update() {
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);
     } else {
-        Challenge_CoastKart(car, 0.5f);
-        goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
+        Challenge_RollPastGoal(car, 0.5f, goalCam, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
     float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
@@ -274,8 +240,7 @@ int clCGameWC::Update() {
     }
     if (finished == 0) {
         Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
-        RCDirLine *goal = dirLine;
-        if (RC_PastGoal(&p, goal)) {
+        if (dirLine->IsPassed(&p)) {
             cleared = 1;
             finished = 1;
             car->GetDriver()->ResetOnGoal();
@@ -287,20 +252,14 @@ int clCGameWC::Update() {
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && finished == 0) {
         if (0.0f <= g_raceTimeRemaining) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                finished = 1;
-                car->GetDriver()->ResetOnTimeout();
-            }
+            Challenge_CountDown(finished, car);
         }
     }
     Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrame == 0) {
-            int t;
-            t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
+            int t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
             CoinTable *tbl = MiniGame_GetCoinTable();
             if (tbl != 0 && cleared == 1) {
@@ -312,16 +271,8 @@ int clCGameWC::Update() {
                 }
             }
             SetChallengeCoins(coins);
-            if (cleared) {
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
-                scene->SetMode(CAMERA_ORBIT);
-            } else {
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
-                scene->SetMode(CAMERA_ORBIT);
-            }
-            SaveResult(coins, cleared);
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
+            ShowTimedResult(hud, scene, cleared);
+            EndRace(coins, cleared);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
@@ -343,8 +294,7 @@ void clCGameWC::Draw() {
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            Challenge_DrawScreenEffects();
+            Challenge_DrawOverCourse(environment);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
@@ -354,10 +304,7 @@ void clCGameWC::Draw() {
 
 /* Frees all of it again and purges the ROM cache. */
 clCGameWC::~clCGameWC() {
-    if (g_raceSound) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     SetPlayerCarObject(0);

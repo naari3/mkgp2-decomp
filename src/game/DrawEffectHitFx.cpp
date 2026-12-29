@@ -13,8 +13,8 @@
 #include "game/types/ItemObject.h"
 #include "game/types/VfxSlot.h"
 #include "game/FloatStep.h"
-
-struct StarJoints { const char *joints[3]; };
+#include "game/AngleTurnInline.h"
+#include "game/RandAngleInline.h"
 
 inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
     for (int index = 0; index < 8; ++index) {
@@ -73,7 +73,6 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         for (i = 0; i < 16; ++i, ordinal += 1.0f) {
             if (group->children[i]) {
                 Vec delta;
-                float alpha;
                 Vec3_Subtract_DestFirst(&delta, &group->children[i]->pos, &self->pos);
                 float magnitude = Vec3_Magnitude(&delta);
                 float limit = 10.0f * ((1.0f + ordinal) * (self->scale * group->ramp.t));
@@ -83,7 +82,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 }
                 group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                 if (self->variant == GLOWTRAIL_MARIO_SPARK || self->variant == GLOWTRAIL_LUIGI_SPARK) {
-                    group->children[i]->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    group->children[i]->slot.SetRotationZ(Rand_Angle(-180.0f, 180.0f));
                 }
                 float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
                 if (1.0f < scale) {
@@ -104,7 +103,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 }
                 group->children[i]->scale = scale * self->scale;
                 group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                alpha = 0.8f * ((16.0f - ordinal) / 16.0f) + 0.2f;
+                float alpha = 0.8f * ((16.0f - ordinal) / 16.0f) + 0.2f;
                 switch (self->variant) {
                 case GLOWTRAIL_MARIO_SPARK:
                     break;
@@ -181,22 +180,22 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
         for (freeIndex = 0; freeIndex < 8; ++freeIndex) {
             if (group->children[freeIndex] == 0) {
                 switch (self->variant) {
-                case 0:
+                case SPARKSPRAY_STARS:
                     group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_StarBurst_Update);
                     break;
-                case 1:
+                case SPARKSPRAY_PLAIN:
                     group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_SparkPlain_Update);
                     break;
                 }
                 if (group->children[freeIndex]) {
                     Vec3_Copy(&group->children[freeIndex]->pos, &self->pos);
-                    group->children[freeIndex]->work.flags[0] = group->flags[0];
+                    group->children[freeIndex]->work.starBurst.star = group->starBurst.star;
                 }
                 switch (self->variant) {
-                case 0:
+                case SPARKSPRAY_STARS:
                     group->timers[0] = 15;
                     break;
-                case 1:
+                case SPARKSPRAY_PLAIN:
                     group->timers[0] = 10;
                     break;
                 }
@@ -226,7 +225,7 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
                 Vec3_Scale(scale, &offset, &child->work.offset);
                 Vec3_Add_DestFirst(&child->pos, &position, &offset);
                 child->pos.y += child->work.twinkle.yOffset;
-                DrawEffect_PlaceSlot(child);
+                child->PlaceSlot();
                 child->slot.alpha = alpha;
                 if (!group->children[i]->finished) {
                     child->slot.visible = 1;
@@ -236,7 +235,22 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
     }
 }
 
-/* One star burst: a sparkle (FXMODEL_KIRA2), or with flags[0] the star
+/* A random direction and distance, 0.8 to 1.2 on each axis, for work.offset. */
+static inline void RandomizeOffset(DrawEffect *self) {
+    Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
+             Rand_RangeFloat(0.8f, 1.2f));
+    if (Rand_RangeIntMax(15) % 2) {
+        self->work.offset.x *= -1.0f;
+    }
+    if (Rand_RangeIntMax(15) % 2) {
+        self->work.offset.y *= -1.0f;
+    }
+    if (Rand_RangeIntMax(15) % 2) {
+        self->work.offset.z *= -1.0f;
+    }
+}
+
+/* One star burst: a sparkle (FXMODEL_KIRA2), or with starBurst.star the star
  * item's star (FXMODEL_MUTEKI, its colour joints picked at random). */
 void Effect_StarBurst_Update(DrawEffect *self) {
     switch (self->state) {
@@ -245,36 +259,26 @@ void Effect_StarBurst_Update(DrawEffect *self) {
     default:
         break;
     case DRAWEFFECT_STATE_SETUP:
-        if (!self->work.flags[0]) {
+        if (!self->work.starBurst.star) {
             self->slot.BindResourceEx(FXMODEL_KIRA2);
         } else {
             self->slot.BindResourceEx(FXMODEL_MUTEKI);
         }
         if ((unsigned char)self->slot.resource == 3) {
-            StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
-                                    "muteki_muteki_y_joint" } };
-            self->slot.ResolveJoint(joints.joints[Rand_RangeIntMax(15) % 3]);
+            const char *joints[3] = { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
+                                    "muteki_muteki_y_joint" };
+            self->slot.ResolveJoint(joints[Rand_RangeIntMax(15) % 3]);
         }
         self->slot.visible = 0;
         self->work.pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
         self->work.pulse.t = 0.0f;
-        Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
-                 Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.x *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.y *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.z *= -1.0f;
-        }
+        RandomizeOffset(self);
         self->work.pulse.yOffset = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
         ++self->state;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
-        self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
+        Angle_TurnBy(self->rot.z, 2.0f);
         self->scale =
             self->work.pulse.size *
             (1.0f - Math_FAbs(sinf(DEG_TO_RAD(180.0f * self->work.pulse.t + 90.0f))));
@@ -300,22 +304,12 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
         self->slot.visible = 0;
         self->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         self->work.twinkle.phase = 0.0f;
-        Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
-                 Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.x *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.y *= -1.0f;
-        }
-        if (Rand_RangeIntMax(15) % 2) {
-            self->work.offset.z *= -1.0f;
-        }
+        RandomizeOffset(self);
         self->work.twinkle.yOffset = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
         self->work.twinkle.yOffset -= 0.1f;
-        self->work.twinkle.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + self->work.twinkle.phase);
+        Angle_TurnBy(self->work.twinkle.phase, 30.0f);
         {
             float oscillation = sinf(self->work.twinkle.phase);
             self->scale = self->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
@@ -353,13 +347,12 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN: {
         self->work.offset.y -= 0.1f;
-        self->work.twinkle.phase = Angle_Wrap(DEG_TO_RAD(30.0f) + self->work.twinkle.phase);
-        float wave = sinf(self->work.twinkle.phase);
-        float pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
+        Angle_TurnBy(self->work.twinkle.phase, 30.0f);
+        float pulse = ((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f;
         self->scale = self->work.twinkle.size * pulse;
         if (self->work.driver) {
             Vec translation;
-            DrawEffect_StandByKart(self, translation);
+            self->StandByKart(translation);
         } else {
             Vec3_Copy(&self->pos, &self->work.offset);
         }
@@ -371,8 +364,8 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         break;
     }
     }
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
-    DrawEffect_PlaceSlotUnturned(self);
+    self->HideInFirstPerson(self->work.driver);
+    self->PlaceSlotUnturned();
 }
 
 /* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
@@ -418,8 +411,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         } else {
             self->work.piece.alpha = 1.0f;
         }
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.piece.spin = DEG_TO_RAD(Rand_RangeFloat(-2.0f, 2.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
         if (self->work.driver) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }
@@ -492,9 +485,9 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->slot.alpha = 0.2f * self->work.piece.alpha;
         break;
     }
-    DrawEffect_PlaceSlot(self);
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }
 
 /* One splash piece of a hit (HitSplashVariant; three times the size with
@@ -542,8 +535,8 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         }
         self->work.hitBurst.life = 1.0f;
         self->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        self->work.hitBurst.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 30;
         if (self->work.driver) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
@@ -580,7 +573,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver) {
-        DrawEffect_MoveWithKart(self, translation, delta);
+        self->MoveWithKart(translation, delta);
     }
     if (self->work.item) {
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
@@ -599,5 +592,5 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
     DrawEffect_TickTimers(self->work.timers);
-    DrawEffect_HideInFirstPerson(self, self->work.driver);
+    self->HideInFirstPerson(self->work.driver);
 }

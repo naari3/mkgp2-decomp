@@ -24,6 +24,7 @@
  */
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
+#include "game/SpriteAnimIds.h"
 #include "game/clCSSceneAccoladeTA.h"
 #include "game/Clamp.h"
 #include "game/speed_curves.h"
@@ -36,7 +37,6 @@
 /* The panel as the class it is: std::vector lists, owning sprite slots and
  * the inline functions of game/ChoicePanelInline.h. */
 struct Sprite;
-struct TextManager;
 #include <memory>
 #include "game/clCSSceneAccoladeTA_types.h"
 #include "game/ChoicePanelInline.h"
@@ -44,14 +44,22 @@ struct TextManager;
 #include "game/misc3d/Draw2D.h"
 /* Shared tables nothing here reads. */
 #include "game/popup_tables.h"
+#include "game/SafeDelete.h"
 /* The cup and course title sprites, the values of CSPartsResultStage.cpp's
  * kStageCupSprites and kStageCourseSprites (normal cups, challenge cups). */
-static const int sCupTitleRes[8] = { 0x16EE, 0x16F0, 0x1705, 0x1706, 0x1707, 0x1708, 0x16ED, 0x16EF };
+static const int sCupTitleRes[8] = {
+    RES_CUP_LOGO_MR, RES_CUP_LOGO_DK, RES_CUP_LOGO_WC, RES_CUP_LOGO_PC, RES_CUP_LOGO_KP, RES_CUP_LOGO_RB,
+    RES_CUP_LOGO_YI, RES_CUP_LOGO_DN
+};
 static const int sCourseTitleRes[2][8][2] = {
-    { { 0x1A7A, 0x1A7B }, { 0x1A7E, 0x1A7F }, { 0x1A80, 0x1A81 }, { 0x1A82, 0x1A83 },
-      { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } },
-    { { 0x1A7A, 0x1A7B }, { 0x1A7E, 0x1A7F }, { 0x1A80, 0x1A81 }, { 0x1A82, 0x1A83 },
-      { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } }
+    { { RES_COURSE_LABEL_MR_1, RES_COURSE_LABEL_MR_2 }, { RES_COURSE_LABEL_DK_1, RES_COURSE_LABEL_DK_2 },
+      { RES_COURSE_LABEL_WC_1, RES_COURSE_LABEL_WC_2 }, { RES_COURSE_LABEL_PC_1, RES_COURSE_LABEL_PC_2 },
+      { RES_COURSE_LABEL_KP_1, RES_COURSE_LABEL_KP_2 }, { RES_COURSE_LABEL_RB_1, RES_COURSE_LABEL_RB_2 },
+      { RES_COURSE_LABEL_YI_1, RES_COURSE_LABEL_YI_2 }, { RES_COURSE_LABEL_DN_1, RES_COURSE_LABEL_DN_2} },
+    { { RES_COURSE_LABEL_MR_1, RES_COURSE_LABEL_MR_2 }, { RES_COURSE_LABEL_DK_1, RES_COURSE_LABEL_DK_2 },
+      { RES_COURSE_LABEL_WC_1, RES_COURSE_LABEL_WC_2 }, { RES_COURSE_LABEL_PC_1, RES_COURSE_LABEL_PC_2 },
+      { RES_COURSE_LABEL_KP_1, RES_COURSE_LABEL_KP_2 }, { RES_COURSE_LABEL_RB_1, RES_COURSE_LABEL_RB_2 },
+      { RES_COURSE_LABEL_YI_1, RES_COURSE_LABEL_YI_2 }, { RES_COURSE_LABEL_DN_1, RES_COURSE_LABEL_DN_2 } }
 };
 static const float s_partX[9] = { 165.0f, 206.0f, 243.0f, 274.0f, 315.0f, 361.0f, 399.0f, 440.0f, 483.0f };
 #include "game/CourseNameAnims.h"
@@ -97,7 +105,7 @@ static void StoreTaRun(PlayerData &card, const TaRun &run) {
     card.kart = run.kart;
 }
 #include "game/CoinContinueInline.h"
-extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
+clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
 void clCSSceneAccoladeTA::Destroy() { delete this; }
 /* The time attack result: course, time, ranking, own record and (above 50cc)
  * the cabinet record, new records pulsing red, and the course record banner
@@ -110,7 +118,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, kCourseNameAnims[g_cupId - 1][g_longRoundFlag]);
     Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME);
     for (int i = 0; i < 9; i++) {
-        if (0.0f == k) {
+        if (k == 0.0f) {
             digits[i]->Start();
         }
         digits[i]->SetPos(s_partX[i], 177.0f);
@@ -171,8 +179,9 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD);
     }
 }
+
 /* The "staff ghost is now available" banner. */
-RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state(0), timer(0), done(0) {
+RecordBanner::RecordBanner() : flash(new Sprite(SPR_ANI_GREEN_PLATE02_START)), glow(0), label(0), state(0), timer(0), done(0) {
 
     rows[0].SetPos(290.0f, 178.0f);
     rows[1].SetPos(290.0f, 209.0f);
@@ -207,6 +216,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
+
 /* Darkens the screen and opens the banner, shows the text for 240 frames (or
  * until the button), then closes; done is set at the end. */
 inline void RecordBanner::Update() {
@@ -218,7 +228,7 @@ inline void RecordBanner::Update() {
             a = 128;
         }
         back->SetAlpha(a);
-        if (!(flash.get())->IsPlaying()) {
+        if (!flash.get()->IsPlaying()) {
             state++;
             glow->SetActive(1);
             label->SetActive(1);
@@ -238,7 +248,7 @@ inline void RecordBanner::Update() {
             timer = 0;
             glow->SetActive(0);
             label->SetActive(0);
-            (flash.get())->SetupAnim(0x48);
+            flash.get()->SetupAnim(SPR_ANI_GREEN_PLATE02_END);
         }
         break;
     case RECORDBANNER_CLOSING: {
@@ -252,7 +262,7 @@ inline void RecordBanner::Update() {
             a = 0;
         }
         back->SetAlpha(a);
-        if (!(flash.get())->IsPlaying()) {
+        if (!flash.get()->IsPlaying()) {
             state++;
             timer = 0;
             done = 1;
@@ -265,7 +275,7 @@ inline void RecordBanner::Update() {
     label->Cull();
     glow->Cull();
     back->Cull();
-    (flash.get())->AdvanceAnim(0.0165f);
+    flash.get()->AdvanceAnim(0.0165f);
     timer++;
 }
 
@@ -356,10 +366,7 @@ void clCSSceneAccoladeTA::Update() {
         DrawResult(1.0f);
         if (timer >= 40.0f) {
             timer = 0.0f;
-            if (banner != 0) {
-                delete banner;
-                banner = 0;
-            }
+            SAFE_DELETE(banner);
             if (rank >= 0 && rank < 10) {
                 if (noRecord == 0) {
                     state = STATE_NAME_ENTRY_START;
@@ -536,6 +543,7 @@ void clCSSceneAccoladeTA::Update() {
     RumbleUpdate();
     reverseMark->Update();
 }
+
 /* The black fade over everything, then (until done) the course picture
  * with a brown band, the skip prompt, the first-clear banner, and the
  * title, coin, entry and record panels during their steps. */
@@ -579,7 +587,7 @@ void clCSSceneAccoladeTA::Draw() {
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
       fade(1.0f), credit(0), record(0), banner(0), title(0), coin(0), entry(0),
-      prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(0x14F, 0)), reverseMark(new ReverseMark) {
+      prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(SPR_TAB_BGIMG, 0)), reverseMark(new ReverseMark) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;
@@ -620,8 +628,8 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     entry = 0;
     course->layer = 0;
     course->SetPos(320.0f, 240.0f);
-    SetCourseAnim(course.get(), RES_BGIMG_MH_5A, 0);
-    SetCourseAnim(course.get(), RES_BGIMG_MH_5B, 1);
+    SetCourseAnim(course.get(), RES_BG_MR_5A, 0);
+    SetCourseAnim(course.get(), RES_BG_MR_5B, 1);
     course->Preload();
     course->alpha = 1.0f;
     reverseMark->sprite->layer = 5;
@@ -632,23 +640,11 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
 }
 clCSSceneAccoladeTA::~clCSSceneAccoladeTA() {
     for (int i = 0; i < 9; i++) {
-        if (digits[i] != 0) {
-            delete digits[i];
-            digits[i] = 0;
-        }
+        SAFE_DELETE(digits[i]);
     }
-    if (credit != 0) {
-        delete credit;
-        credit = 0;
-    }
-    if (record != 0) {
-        delete record;
-        record = 0;
-    }
-    if (banner != 0) {
-        delete banner;
-        banner = 0;
-    }
+    SAFE_DELETE(credit);
+    SAFE_DELETE(record);
+    SAFE_DELETE(banner);
     if (entry) {
         delete entry;
     }

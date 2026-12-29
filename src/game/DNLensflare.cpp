@@ -5,15 +5,13 @@
  * 0x803D08A8..0x803D08F0.
  */
 
-#include "game/types/size_t.h"
 #include "game/KartItem.h"
 #include "game/types/operator_new.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clLensFlare.h"
 #include "game/types/clDNLensflare.h"
 #include "game/clGame.h"
-
-struct KartDriver;
+#include "game/SafeDelete.h"
 
 /* The area where the four flares are not drawn: the x and z maxima, then
  * the minima. */
@@ -34,10 +32,7 @@ clDNLensflare::clDNLensflare() {
 
 clDNLensflare::~clDNLensflare() {
     for (int i = 0; i < 4; i++) {
-        if (flares[i]) {
-            delete flares[i];
-            flares[i] = 0;
-        }
+        SAFE_DELETE(flares[i]);
     }
 }
 

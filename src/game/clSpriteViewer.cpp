@@ -2,6 +2,7 @@
  * One original deferred translation unit (0x801D3A70..0x801D4118): the
  * factory, destructor, Update and Draw, written in reverse address order
  * because -inline deferred emits functions last-to-first. */
+#include "game/SpriteAnimIds.h"
 #include "game/clSpriteViewer.h"
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
@@ -17,7 +18,7 @@ short g_spriteViewerResList[2] = {0, -1};
 
 /* The animation that shows the resource of that list, the last of the
  * 0x1EC that clFlashViewer steps through. */
-enum SpriteViewerAnimation { SPRITE_VIEWER_ANIMATION = 0x1EB };
+enum SpriteViewerAnimation { SPRITE_VIEWER_ANIMATION = SPR_TEST };
 
 /* The number of resource ids the viewer steps through. */
 enum SpriteViewerLimit { SPRITE_VIEWER_RESOURCE_COUNT = 0x2B00 };
@@ -51,7 +52,7 @@ struct clSpriteViewer : clJobRunner {
     }
 };
 
-extern "C" clJobRunner *clSpriteViewer_Create() { return new clSpriteViewer; }
+clJobRunner *clSpriteViewer_Create() { return new clSpriteViewer; }
 
 clSpriteViewer::~clSpriteViewer() { delete sprite; }
 

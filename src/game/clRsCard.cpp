@@ -8,6 +8,7 @@
  *
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/MenuInputReset.h"
 #include "game/GameIds.h"
@@ -77,24 +78,23 @@ struct clRsCard : clSceneInterface {
     virtual void Draw();
     void RewriteOldCard();
     void Result();
+    void SetTimer(int result);
+    void CloseTimerTasks();
     void Name();
     void Select();
     void Initial();
 };
 #include "game/types/clMnCardRenew.h"
 #include "game/clMnBackTask.h"
-#include "game/clMnPopup.h"
 #include "game/PlayStats.h"
 #include "game/types/FlowPanel.h"
 #include "game/CardSession.h"
 #include "game/SpriteHandle.h"
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
-extern "C" {
 
 #include "sysdolphin/baselib/state.h"
 
-}
 /* The result screen's card save: "take your card" if the reader is done,
  * "saving" otherwise; starts the card session and asks for the eject. */
 inline clRsCardT1::clRsCardT1() :
@@ -128,9 +128,11 @@ extern int g_cardMenuStep;
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
     dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }
+
 inline void clMnTaskInterface::ClosePedalTask() {
     dynamic_cast<clMnPedalSprTask *>(this)->Close();
 }
+
 inline void clMnTaskInterface::CloseHandleTask() {
     dynamic_cast<clMnHandleTask *>(this)->Close();
 }
@@ -179,6 +181,7 @@ inline void clRsCardT1::SetError(int error) {
         break;
     }
 }
+
 /* PHASE_PRINT: once the card session ends, takes the first error of the
  * print, the read / write and the eject, or with none moves on to
  * PHASE_WAIT_EJECT when the card is out; a finished read / write is checked
@@ -256,7 +259,7 @@ void clRsCardT1::DrawError() {
  * the card is out, fades the message, then shows the renew notice when no
  * plays are left. PHASE_CLOSE sets finishState and parks in PHASE_ERROR;
  * the task manager finishes the task at its next Draw. */
-void clRsCardT1::Update() {
+void clRsCardT1::run() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     switch (phase) {
     case PHASE_WAIT_START:
@@ -336,7 +339,7 @@ clRsCard::~clRsCard() {
     list->KillAll();
 }
 
-extern "C" clSceneInterface *clRsCard_Create() {
+clSceneInterface *clRsCard_Create() {
     return new clRsCard;
 }
 
@@ -351,7 +354,6 @@ inline void clRsCard::StartPrint() {
     state = STATE_PRINT;
 }
 
-
 /* Picks the first step from the card in the reader: none, the buy offer
  * (or a notice when cards are off or the dispenser is empty); a card of an
  * older version, the rewrite; a card with no plays left, the renew offer
@@ -360,17 +362,15 @@ void clRsCard::Initial() {
     if (!Sci2Card_IsCardInReader()) {
         if (CardRwOff_Get()) {
             state = STATE_NOTICE;
-            int duration = g_cardFadeFrames;
-            fader->Set(0, duration, duration);
+            fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
             message->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         } else if (Sci2Card_IsDispenserEmpty()) {
             state = STATE_NOTICE;
-            int duration = g_cardFadeFrames;
-            fader->Set(0, duration, duration);
+            fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
             message->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
-            this->list->Add(clMnCardT01_Create(TASK_SELECT), 40);
+            list->Add(clMnCardT01_Create(TASK_SELECT), 40);
             ItemDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
             state = STATE_SELECT;
         }
@@ -392,6 +392,27 @@ void clRsCard::Initial() {
     }
 }
 
+/* Closes the prompt's handle and pedal and removes its timer. */
+inline void clRsCard::CloseTimerTasks() {
+    clMnTaskInterface *task = list->Find(TASK_HANDLE);
+    if (task) {
+        task->CloseHandleTask();
+    }
+    list->Kill(TASK_TIMER);
+    task = list->Find(TASK_PEDAL);
+    if (task) {
+        task->ClosePedalTask();
+    }
+}
+
+/* Shows result on the prompt's timer. */
+inline void clRsCard::SetTimer(int result) {
+    clMnTaskInterface *task = list->Find(TASK_TIMER);
+    if (task) {
+        task->SetTaskTimer(result);
+    }
+}
+
 /* While the buy offer runs, follows its cursor and timer; once it closes,
  * goes on to the name entry when the player bought a card, else closes. */
 void clRsCard::Select() {
@@ -399,20 +420,9 @@ void clRsCard::Select() {
     if (task) {
         selection = dynamic_cast<clMnCardT01 *>(task)->cursor;
         int result = dynamic_cast<clMnCardT01 *>(task)->timer;
-        task = list->Find(TASK_TIMER);
-        if (task) {
-            task->SetTaskTimer(result);
-        }
+        SetTimer(result);
     } else {
-        task = list->Find(TASK_HANDLE);
-        if (task) {
-            task->CloseHandleTask();
-        }
-        list->Kill(TASK_TIMER);
-        task = list->Find(TASK_PEDAL);
-        if (task) {
-            task->ClosePedalTask();
-        }
+        CloseTimerTasks();
         list->Kill(TASK_SELECT);
         PlayStats_CountCardPlay(1);
         if (selection == 0) {
@@ -446,20 +456,9 @@ void clRsCard::Result() {
     if (task) {
         selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
         int result = dynamic_cast<clMnCardRenew *>(task)->timer;
-        task = list->Find(TASK_TIMER);
-        if (task) {
-            task->SetTaskTimer(result);
-        }
+        SetTimer(result);
     } else {
-        task = list->Find(TASK_HANDLE);
-        if (task) {
-            task->CloseHandleTask();
-        }
-        list->Kill(TASK_TIMER);
-        task = list->Find(TASK_PEDAL);
-        if (task) {
-            task->ClosePedalTask();
-        }
+        CloseTimerTasks();
         if (selection == 0) {
             StartPrint();
         } else if (g_playerData.cardState == CARDVER_CURRENT) {
@@ -596,7 +595,7 @@ struct clDroppedScene : clSceneInterface {
 };
 clDroppedScene::~clDroppedScene() {}
 clDroppedScene::clDroppedScene() {
-    FadeObj *node = new FadeObj(new Sprite(0x3F), 30);
+    FadeObj *node = new FadeObj(new Sprite(SPR_ANI_DOWN_CURSOL), 30);
     node->tracks[0].Set(0.0f, 1.0f, 0.1f);
     nodes.push_back(node);
 }

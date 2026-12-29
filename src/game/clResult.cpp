@@ -3,7 +3,17 @@
 #include "game/clJobRunner.h"
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
-#include "game/types/clResult.h"
+#include "game/clFlow.h"
+#include "game/GameIds.h"
+#include "game/PlayerData.h"
+#include "game/clYokome.h"
+#include "game/CupRoundTable.h"
+#include "game/SpriteHandle.h"
+#include "game/clRom.h"
+#include "game/types/operator_new.h"
+#include "game/types/clResultType00.h"
+#include "game/types/clResultType02.h"
+#include "game/CardSession.h"
 #include "game/types/clMenuInput.h"
 #include "game/clMnLabel.h"
 #include "game/sprite/Sprite.h"
@@ -16,15 +26,51 @@
 #include "game/bitread/TaPassword.h"
 #include "game/PlayStats.h"
 
-extern "C" clJobRunner *clResult_Create() { return new clResult; }
+extern "C++" {
+}
+
+struct clResult : clJobRunner {
+    virtual int Update();
+    virtual void Draw();
+    virtual ~clResult();
+    int mode;
+    clSceneInterface *scene;
+    CreditHud *display;
+    clResult() {
+        mode = 0;
+        scene = 0;
+        display = new CreditHud(0);
+        CupRoundTable::GetInstance(); CardSession_Reset();
+        g_playerData.SetLastCharacter(g_characterId);
+        g_playerData.SetLastKart(g_kartVariant);
+        RoundResult_GetInstance()->UpdateShowResult();
+        g_continueChosen = 0;
+        g_continueAfterGpClear = 0;
+        g_continueAsBattleGuest = 0;
+        if (g_gameMode == GAMEMODE_GP)
+            mode = 0;
+        else if (g_gameMode == GAMEMODE_TA)
+            mode = 1;
+        else
+            mode = 2;
+        int selected = mode;
+        if (!scene) switch (selected) {
+            case 0: scene = new clResultType00; break;
+            case 1: scene = new clResultType01; break;
+            case 2: scene = new clResultType02; break;
+            }
+    }
+};
+
+clJobRunner *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     CupRoundTable::Destroy();
     JobRunner_Destroy();
     PreviewModel_FreeLists();
     clMnSetting_Destroy();
     clMnLabelManager_Free();
-    clMnPopupManager_Free();
-    clMnYesNoManager_Free();
+    clMnPopupManager::free();
+    clMnYesNoManager::free();
     ItemDisplay_Destroy();
     TimerDisp_Destroy();
     FlashFx_Destroy();
@@ -38,6 +84,7 @@ clResult::~clResult() {
         PlayStats_TickActiveSessionSeconds();
     }
 }
+
 /* Runs the result scene; when it is done, frees the race's sprites and
  * resources and returns 4 if the cup's challenge game follows (g_cupId is
  * moved to it), else 3. -2 while running. */
@@ -67,6 +114,7 @@ int clResult::Update() {
     display->Update();
     return FLOWJUMP_STAY;
 }
+
 void clResult::Draw() {
     if (scene) {
         if (!scene->done) {

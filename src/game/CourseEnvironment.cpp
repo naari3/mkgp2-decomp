@@ -1,4 +1,4 @@
-/* 0x80046960..0x8004893C: CourseEnvironment, a course's scenery: the course
+/* 0x80046960..0x8004893C: clMap, a course's scenery: the course
  * model, its collision archive and scene lights, and the zone objects (map
  * objects by zone), which it loads per course, culls and updates by zone
  * each frame and draws. */
@@ -7,8 +7,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
-struct clNormal3D;
-#include "game/Scene3D.h"
 #include "game/types/clModelMgr.h"
 #include "game/clRom.h"
 #include "game/types/CollisionFile.h"
@@ -21,14 +19,30 @@ struct clNormal3D;
 #include "game/types/Vec.h"
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
+#include "game/SceneFog.h"
+#include "game/clPlaneHitManager.h"
+#include "game/types/operator_new.h"
+#include "game/PathManager.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/types/ISESlot.h"
+#include <dolphin/mtx.h>
+#include "game/TransparentDraw.h"
+#include "game/SceneDrawList.h"
+#include "game/Terrain.h"
+#include "game/Cull_SphereInFrustum.h"
+#include <dolphin/os/OSTime.h>
+#include "game/Debug.h"
+#include "game/ShadowTree.h"
+#include "game/WarpDashMgr.h"
+#include "game/ShadowAreaMgr.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/teSingleton.h"
+struct clNormal3D;
 extern "C" {
-
 
 #include "game/JObjEvalInline.h"
 }
-
-#include "game/SceneFog.h"
-#include "game/types/size_t.h"
 
 struct clMapAnimManager;
 
@@ -39,6 +53,7 @@ enum ZoneObjectKind {
     ZONEOBJ_MODEL = 0, /* a model file of its own (filename), loaded once per name */
     ZONEOBJ_JOINT = 1  /* a joint of the course model (jointName), shown or hidden */
 };
+
 /* CourseZone::kind. */
 enum CourseZoneKind {
     ZONE_END = -1,
@@ -192,6 +207,7 @@ static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_b_2[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
+
 /* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
  * CourseZone tables */
 static ZoneObject g_zoneObjects_YIA_balloon_to_booB_c[] = {
@@ -394,6 +410,7 @@ static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_4[] = {
     { ZONEOBJ_MODEL, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
+
 /* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
  * CourseZone tables */
 static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a[] = {
@@ -446,31 +463,12 @@ static CourseObject g_courseObjects_vs[] = {
     { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
 };
 
-#include "game/clPlaneHitManager.h"
-#include "game/types/operator_new.h"
-#include "game/PCBCheck.h"
-#include "game/PathManager.h"
-#include "game/RaceClock.h"
-#include "game/clGame.h"
-#include "game/KartItem.h"
-#include "game/types/ISESlot.h"
-#include <dolphin/mtx.h>
-#include "game/clGame.h"
-#include "game/TransparentDraw.h"
-#include "game/SceneDrawList.h"
-#include "game/Terrain.h"
-#include "game/Cull_SphereInFrustum.h"
-#include <dolphin/os/OSTime.h>
-#include "game/Debug.h"
-#include "game/ShadowTree.h"
-#include "game/WarpDashMgr.h"
-#include "game/ShadowAreaMgr.h"
+void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 #include "libc/string.h"
 struct FaceSourceGroup;
-clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 struct WarpDashMgr;
 extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
@@ -482,18 +480,13 @@ extern int g_bboxNodeCount, g_bboxEntryCount;
  * folds into one test (docs/thread_tips.md). */
 enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 
-#include "game/types/ScopedTimer.h"
-
-#include "game/types/teSingleton.h"
-
 /* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance).
  * Nothing here reads it; see YamanaScene_Create.cpp for why its slot is this
  * unit's. */
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
-
-CourseEnvironment::CourseEnvironment() {
+clMap::clMap() {
     ZeroInit();
     if (g_cupId >= 0) Load(g_cupId);
 }
@@ -501,7 +494,7 @@ CourseEnvironment::CourseEnvironment() {
 /* Frees the renderers, effects, object managers, models, collision and
  * archive, the course's lights, the plane hits, warp dashes and shadow areas,
  * and the zone models. */
-CourseEnvironment::~CourseEnvironment() {
+clMap::~clMap() {
     Occluder_FreeAll();
     for (int i = 0; i < COURSE_MODELS; ++i) {
         if (renderers[i]) {
@@ -574,7 +567,7 @@ CourseEnvironment::~CourseEnvironment() {
 }
 
 /* Every pointer and joint 0, before Load. */
-void CourseEnvironment::ZeroInit() {
+void clMap::ZeroInit() {
     objects = 0;
     secondaryModel = 0;
     shareRoadJoint = 0;
@@ -611,68 +604,20 @@ static RoundDirection GetRoundDirection() {
     return g_reverseRoundFlag != 0 ? ROUND_REVERSE : ROUND_FORWARD;
 }
 
-static void PrintRendererStatistics(const char *format, CourseEnvironment *self, int (*count)(void *),
+static void PrintRendererStatistics(const char *format, clMap *self, int (*count)(void *),
                                            int elementSize) {
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
-/* Give each object of a zone its slot. An object that an earlier zone has
- * already shares the slot; any other takes the next free one and is loaded.
- * `slot` is Load's own variable: with a local one here, two registers of the
- * search swap. */
-inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot) {
-    for (; object->kind != ZONEOBJ_END; ++object) {
-        for (slot = 0; slot < slotCount; ++slot) {
-            if (object->kind == ZONEOBJ_MODEL) {
-                if (slots[slot].filename && !strcmp(object->filename, slots[slot].filename) &&
-                    !strcmp(object->jointName, slots[slot].jointName)) {
-                    object->slot = slot;
-                    break;
-                }
-            } else if (object->kind == ZONEOBJ_JOINT) {
-                if (!slots[slot].filename && !strcmp(object->jointName, slots[slot].jointName)) {
-                    object->slot = slot;
-                    break;
-                }
-            }
-        }
-        if (slot == slotCount) {
-            CourseZoneSlot *added = &slots[slotCount];
-            if (object->kind == ZONEOBJ_MODEL) {
-                added->filename = object->filename;
-                added->jointName = object->jointName;
-                added->model = new clNormal3D(added->filename, 0);
-                added->joint = models[0]->ResolveJointByName(added->jointName);
-                added->references = 0;
-                if (added->model) {
-                    added->model->SetAnimLoop();
-                }
-            } else {
-                added->filename = 0;
-                added->jointName = object->jointName;
-                added->model = 0;
-                added->joint = models[0]->ResolveJointByName(added->jointName);
-                added->references = 0;
-                if (added->joint) {
-                    models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
-                }
-            }
-            zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
-            object->slot = slotCount;
-            ++slotCount;
-        }
-    }
-}
-
 /* Shows a joint of the course model, if the model has it. */
-inline void CourseEnvironment::ShowJoint(HSD_JObj *joint) {
+inline void clMap::ShowJoint(HSD_JObj *joint) {
     if (joint) {
         models[0]->ShowJObj(joint, JOBJ_HIDDEN);
     }
 }
 
 /* Hides a joint of the course model, if the model has it. */
-inline void CourseEnvironment::HideJoint(HSD_JObj *joint) {
+inline void clMap::HideJoint(HSD_JObj *joint) {
     if (joint) {
         models[0]->HideJObj(joint, JOBJ_HIDDEN);
     }
@@ -682,7 +627,7 @@ inline void CourseEnvironment::HideJoint(HSD_JObj *joint) {
  * collision archive with the scene lights, the course objects (in versus,
  * except on the PAC-MAN and Rainbow courses, the shared versus set) and
  * zone objects, and finds the course's named joints. */
-int CourseEnvironment::Load(int course) {
+int clMap::Load(int course) {
     if (course < 0 || course >= CUP_COUNT) {
         return 0;
     }
@@ -694,21 +639,21 @@ int CourseEnvironment::Load(int course) {
     archive = new clRom(GetCollisionBinFilename());
     lightsOwner = SceneLights_RegisterArchive(archive, SCENELIGHT_LOCAL);
     if (g_cupId == CUP_PC) {
-        this->objects = GetCourseObjectTable();
+        objects = GetCourseObjectTable();
     } else if (g_cupId == CUP_RB) {
-        this->objects = GetCourseObjectTable();
+        objects = GetCourseObjectTable();
     } else if (g_gameMode != GAMEMODE_VS) {
-        this->objects = GetCourseObjectTable();
+        objects = GetCourseObjectTable();
     } else {
-        this->objects = g_courseObjects_vs;
+        objects = g_courseObjects_vs;
     }
-    if (this->objects) {
-        for (int i = 0; this->objects[i].filename; ++i) {
+    if (objects) {
+        for (int i = 0; objects[i].filename; ++i) {
             ProcessSystemTick(0);
-            this->objects[i].model = new clNormal3D(this->objects[i].filename, 0);
-            this->objects[i].joint = models[0]->ResolveJointByName(this->objects[i].jointName);
-            if (this->objects[i].model && g_gameMode != GAMEMODE_VS) {
-                this->objects[i].model->SetAnimLoop();
+            objects[i].model = new clNormal3D(objects[i].filename, 0);
+            objects[i].joint = models[0]->ResolveJointByName(objects[i].jointName);
+            if (objects[i].model && g_gameMode != GAMEMODE_VS) {
+                objects[i].model->SetAnimLoop();
             }
         }
     }
@@ -729,12 +674,10 @@ int CourseEnvironment::Load(int course) {
                 } else {
                     zones = g_courseZones_DN_long_reverse;
                 }
+            } else if (!g_reverseRoundFlag) {
+                zones = g_courseZones_DN_long_vs;
             } else {
-                if (!g_reverseRoundFlag) {
-                    zones = g_courseZones_DN_long_vs;
-                } else {
-                    zones = g_courseZones_DN_long_vs_reverse;
-                }
+                zones = g_courseZones_DN_long_vs_reverse;
             }
         }
         if (g_cupId == CUP_YI) {
@@ -744,23 +687,64 @@ int CourseEnvironment::Load(int course) {
                 } else {
                     zones = g_courseZones_YI_short_reverse;
                 }
+            } else if (!g_reverseRoundFlag) {
+                zones = g_courseZones_YI_long;
             } else {
-                if (!g_reverseRoundFlag) {
-                    zones = g_courseZones_YI_long;
-                } else {
-                    zones = g_courseZones_YI_long_reverse;
-                }
+                zones = g_courseZones_YI_long_reverse;
             }
         }
         if (g_cupId == CUP_YI_CHALLENGE) {
             zones = g_courseZones_YI_short;
         }
         int slotCount = 0;
-        int slot;
         for (int i = 0; zones[i].kind != ZONE_END; ++i) {
             ZoneObject *objects = zones[i].objects;
             if (objects) {
-                LoadZoneObjects(objects, slotCount, slot);
+                /* An object that an earlier zone has already shares its slot;
+                 * any other takes the next free one and is loaded. */
+                for (int j = 0; objects[j].kind != ZONEOBJ_END; ++j) {
+                    ZoneObject *object = &objects[j];
+                    int slot;
+                    for (slot = 0; slot < slotCount; ++slot) {
+                        if (object->kind == ZONEOBJ_MODEL) {
+                            if (slots[slot].filename && !strcmp(object->filename, slots[slot].filename) &&
+                                !strcmp(object->jointName, slots[slot].jointName)) {
+                                object->slot = slot;
+                                break;
+                            }
+                        } else if (object->kind == ZONEOBJ_JOINT) {
+                            if (!slots[slot].filename && !strcmp(object->jointName, slots[slot].jointName)) {
+                                object->slot = slot;
+                                break;
+                            }
+                        }
+                    }
+                    if (slot == slotCount) {
+                        CourseZoneSlot *added = &slots[slotCount];
+                        if (object->kind == ZONEOBJ_MODEL) {
+                            added->filename = object->filename;
+                            added->jointName = object->jointName;
+                            added->model = new clNormal3D(added->filename, 0);
+                            added->joint = models[0]->ResolveJointByName(added->jointName);
+                            added->references = 0;
+                            if (added->model) {
+                                added->model->SetAnimLoop();
+                            }
+                        } else {
+                            added->filename = 0;
+                            added->jointName = object->jointName;
+                            added->model = 0;
+                            added->joint = models[0]->ResolveJointByName(added->jointName);
+                            added->references = 0;
+                            if (added->joint) {
+                                models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
+                            }
+                        }
+                        zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
+                        object->slot = slotCount;
+                        ++slotCount;
+                    }
+                }
             }
         }
     } else {
@@ -904,14 +888,14 @@ int CourseEnvironment::Load(int course) {
     return 1;
 }
 
-HSD_JObj *CourseEnvironment::ResolveJointInSlot0(const char *name) {
+HSD_JObj *clMap::ResolveJointInSlot0(const char *name) {
     if (models[0]) {
         return models[0]->ResolveJointByName(name);
     }
     return 0;
 }
 
-void CourseEnvironment::UpdateAndCullZones_Timed() {
+void clMap::UpdateAndCullZones_Timed() {
     ScopedTimer timer(METRIC_MAP_EXEC);
     UpdateAndCullZones();
 }
@@ -935,19 +919,18 @@ static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float
  * updates visibility, effects and the subsystem, and counts for each zone
  * slot the zones the camera is in that use it (for this lap); slots in use
  * run their models, joint-only slots are shown or hidden. */
-void CourseEnvironment::UpdateAndCullZones() {
-    int i;
+void clMap::UpdateAndCullZones() {
     PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), view);
     view[2][3] = 0.0f;
     view[1][3] = 0.0f;
     view[0][3] = 0.0f;
     GetCourseScene3D()->GetEyePosition(&eye);
-    for (i = 0; i < COURSE_MODELS; ++i) if (models[i]) models[i]->DriveAnimMatrix();
+    for (int i = 0; i < COURSE_MODELS; ++i) if (models[i]) models[i]->DriveAnimMatrix();
     if (secondaryModel) secondaryModel->DriveAnimMatrix();
-    if (g_gameMode != GAMEMODE_VS && this->objects) {
-        for (int j = 0; this->objects[j].filename; ++j) {
-            if (this->objects[j].model) {
-                this->objects[j].model->Exec();
+    if (g_gameMode != GAMEMODE_VS && objects) {
+        for (int j = 0; objects[j].filename; ++j) {
+            if (objects[j].model) {
+                objects[j].model->Exec();
             }
         }
     }
@@ -998,7 +981,7 @@ void CourseEnvironment::UpdateAndCullZones() {
                 }
             }
         }
-        for (i = 0; i < COURSE_ZONE_SLOTS; ++i) {
+        for (int i = 0; i < COURSE_ZONE_SLOTS; ++i) {
             CourseZoneSlot *s = &slots[i];
             if (s->references) {
                 if (s->filename) {
@@ -1017,7 +1000,7 @@ void CourseEnvironment::UpdateAndCullZones() {
     }
 }
 
-void CourseEnvironment::RenderObjects_Timed() {
+void clMap::RenderObjects_Timed() {
     ScopedTimer timer(METRIC_MAP_DRAW);
     RenderObjects();
 }
@@ -1025,7 +1008,7 @@ void CourseEnvironment::RenderObjects_Timed() {
 /* Draws the course model (split around the subsystem's pass 1 where it has
  * the two joints for it, one joint again without fog), the course objects
  * by depth range, the zone slots in use and the effects. */
-void CourseEnvironment::RenderObjects() {
+void clMap::RenderObjects() {
     for (int i = 0; i < COURSE_MODELS; ++i) {
         if (renderers[i]) {
             renderers[i]->Cull();
@@ -1087,14 +1070,14 @@ void CourseEnvironment::RenderObjects() {
     }
 }
 
-void CourseEnvironment::RenderSubsystemPass2_Timed() {
+void clMap::RenderSubsystemPass2_Timed() {
     ScopedTimer timer(METRIC_MAP_EFFECT);
     if (subsystem) {
         subsystem->Draw(2);
     }
 }
 
-void CourseEnvironment::RenderSubsystemPass4_Timed() {
+void clMap::RenderSubsystemPass4_Timed() {
     ScopedTimer timer(METRIC_MAP_EFFECT);
     if (subsystem) subsystem->Draw(4);
 }
@@ -1104,7 +1087,7 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
  * compiler expands the function into itself four levels deep; the accessor
  * has to return the matrix as a `float (*)[4]` (as jobj.h does) and hold no
  * cast, or the register numbers of the outermost level change. */
-void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
+void clMap::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
     if (hi >= 0.0f) {
@@ -1131,6 +1114,6 @@ void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3
  * in front of the "jobj.h" strings, but RenderChainInZRange reaches
  * the strings first. Something generated in front of it used 0.0f; its name
  * and body are not known. */
-extern "C" void ObjectChain_Unused(float *out) {
+void ObjectChain_Unused(float *out) {
     *out = 0.0f;
 }

@@ -8,10 +8,10 @@ enum ItemTargetMode {
     ITEMTARGET_BEHIND = 1
 };
 
-typedef struct ItemTargeting {
+struct ItemTargeting {
     int mode;    /* enum ItemTargetMode */
     float range; /* below 0 with ITEMTARGET_ALL_ROUND: any distance */
     float angle; /* degrees to either side */
-} ItemTargeting;
+};
 
 #endif /* GAME_TYPES_ITEMTARGETING_H */

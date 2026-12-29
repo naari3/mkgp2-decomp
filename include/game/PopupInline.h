@@ -4,7 +4,11 @@
 /* Small accessors of the two-choice popup (ChoicePanel), for its own inline
  * code and for the result scenes. */
 
+#include "game/BootDispatcher.h"
 #include "game/types/PopupInfo.h"
+
+/* The popups by language (resultscene/resultscene_nm1.cpp). */
+extern "C" PopupInfo *g_popupInfoByLang[2];
 
 static inline PopupInfo *PopupInfo_Get(int k) {
     return &g_popupInfoByLang[isEnglishVersion()][k];

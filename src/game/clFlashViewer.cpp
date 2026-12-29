@@ -1,4 +1,5 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
+#include "game/SpriteAnimIds.h"
 #include "game/clFlashViewer.h"
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
@@ -23,13 +24,13 @@ struct clFlashViewer : clJobRunner {
         Frame_SetClearColor(0, 0x8F, 0, 0);
         animation = 0;
         repeat = 0;
-        sprite = new Sprite(0);
+        sprite = new Sprite(SPR_ANI_100CC_NONSEL_END);
         sprite->SetLoop(1);
         sprite->SetPos(320.0f, 240.0f);
     }
 };
 
-extern "C" clJobRunner *clFlashViewer_Create() { return new clFlashViewer; }
+clJobRunner *clFlashViewer_Create() { return new clFlashViewer; }
 
 clFlashViewer::~clFlashViewer() { delete sprite; }
 

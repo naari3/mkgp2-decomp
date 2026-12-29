@@ -18,6 +18,7 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartPosition.h"
 /* This unit's .data, 0x804220C8..0x80422188. */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 
@@ -60,7 +61,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->hitState = ITEMHIT_OFF;
             }
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -116,7 +117,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
-        Item_HideInFirstPerson(self, sub->driver);
+        self->HideInFirstPerson(sub->driver);
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 JointByName_GetMatrix(sub->items[i]->sprite.matrix, &self->sprite,
@@ -142,11 +143,11 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
                                                    self->rotation.y, 5.0f, DEG_TO_RAD(-30.0f));
                 }
             }
-            Item_NextStep(self);
+            self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
             break;
         }
         break;
@@ -202,7 +203,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         break;
     }
 
-    Item_HideInFirstPerson(self, sub->driver);
+    self->HideInFirstPerson(sub->driver);
 
     for (int i = 0; i < TRIPLE_ITEMS; i++) {
         if (sub->items[i] == 0) {
@@ -284,9 +285,9 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         if (i != 0 && sub->items[i - 1] != 0) {
             Vec3_Copy(&tgt, &sub->items[i - 1]->position);
         } else {
-            Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+            KartDriver_ReadMatrix(m, sub->driver);
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
-            { Mtx44_TransformVec3(&tgt, m, tgt); }
+            Mtx44_TransformVec3(&tgt, m, tgt);
         }
 
         Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);
@@ -302,10 +303,8 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             sub->items[i]->velocity.y *= 0.8f;
         }
 
-        {
-            sub->items[i]->sprite.SetTransform(sub->items[i]->position, sub->items[i]->rotation,
-                                               sub->items[i]->scale);
-        }
+        sub->items[i]->sprite.SetTransform(sub->items[i]->position, sub->items[i]->rotation,
+                                           sub->items[i]->scale);
     }
 
     if (sub->timers[1] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN)) {

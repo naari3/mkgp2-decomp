@@ -33,10 +33,18 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
+
+/* The animations of the Pooka's model. */
+enum PookaAnim {
+    POOKAANIM_HELD = 0,
+    POOKAANIM_OPEN = 1,
+    POOKAANIM_ROLL = 2
+};
 
 /* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
  * (speed 5); once its opening animation is done it rolls along for 300
- * frames, swelling up to five times its size (u14.size), slower at 50 cc
+ * frames, swelling up to five times its size (size), slower at 50 cc
  * (Item_Pooka_HeldThrown). On a kart it rides along it and, when the
  * rebound ends, delivers the hit if it struck directly and bursts
  * (Effect_PookaBalloon_Update); an item or a wall burst it too. Pushed,
@@ -58,15 +66,14 @@ void Item_Tick_Pooka(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Vec timeoutGroundProbe;
     Vec timeoutStartProbe;
-    float s;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_S_01_POOKA);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        sub->u14.size = 1.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        sub->size = 1.0f;
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_Pooka_HeldThrown(self, sub);
         break;
@@ -96,12 +103,12 @@ void Item_Tick_Pooka(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    s = 1.0f / sub->u14.size;
+    float s = 1.0f / sub->size;
     self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_tail_chn1_joint", s, s, s);
@@ -117,14 +124,14 @@ static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
-    Float_StepUp(&sub->u14.size, 0.3f, 5.0f);
+    Float_StepUp(&sub->size, 0.3f, 5.0f);
     *k = 0.9f * *k + 0.1f;
-    self->scale = *k * sub->u14.size;
+    self->scale = *k * sub->size;
 }
 
 static void Item_CheckOpenAnim(ItemObject *self) {
     if (self->sprite.state == SPRITE_ANIM_DONE) {
-        Item_StartSpriteAnim(self, 2);
+        self->StartSpriteAnim(POOKAANIM_ROLL);
     }
 }
 
@@ -136,13 +143,13 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
-        sub->u18.scaleRatio = self->scale / sub->u14.size;
+        sub->growRatio = self->scale / sub->size;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
-        if (sub->u00.directHit != 0) {
+        if (sub->directHit != 0) {
             self->DispatchHit(0, &self->position, sub->target);
         }
         Item_Pooka_Burst(self, sub);
@@ -152,7 +159,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    Item_GrowScale(self, sub, &sub->u18.scaleRatio);
+    Item_GrowScale(self, sub, &sub->growRatio);
 }
 
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
@@ -163,7 +170,7 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
         e->work.driver = sub->target;
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position);
-    Item_Finish(self);
+    self->Finish();
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
@@ -172,25 +179,24 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(self, 0);
-            Item_ShowFadingIn(self);
+            self->StartSpriteAnim(POOKAANIM_HELD);
+            self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(165.0f), 1.2f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, sub->driver);
+            self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(165.0f), 1.2f);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
+                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &sub->launch);
+                self->Discard(&sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                 break;
             }
             break;
@@ -199,30 +205,26 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1);
+            self->HitOnWithShadow();
+            self->sprite.SetAnim(POOKAANIM_OPEN);
             self->sprite.SetSpeed(2.0f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY);
-            sub->u18.groundY = self->position.y - sub->u18.groundY;
-            sub->u1C.scaleRatio = self->scale / sub->u14.size;
+            ItemObject_GetGroundTypeAt(self->position, &sub->floorY);
+            sub->floorY = self->position.y - sub->floorY;
+            sub->scaleRatio = self->scale / sub->size;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                Item_StartSpriteAnim(self, 2);
-                self->subStep++;
-            }
+            self->StartAnimAfter(POOKAANIM_ROLL);
             break;
         case ITEM_CHASE_RUN:
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            self->AccelForClass(12.0f, 17.0f);
             RaceVoice_OnItemMove(&self->position);
-            Float_StepUp(&sub->u14.size, 0.3f, 5.0f);
+            Float_StepUp(&sub->size, 0.3f, 5.0f);
             break;
         }
-        sub->u1C.scaleRatio = 0.9f * sub->u1C.scaleRatio + 0.1f;
-        self->scale = sub->u1C.scaleRatio * sub->u14.size;
+        sub->scaleRatio = 0.9f * sub->scaleRatio + 0.1f;
+        self->scale = sub->scaleRatio * sub->size;
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -235,35 +237,35 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);
             }
-            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
-            Item_ReactToKart(self, hit);
+            self->EndHit(&sub->target, &sub->directHit, hit);
+            self->ReactToKart(hit);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            self->FlyFreeFor(&sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[1]);
+        self->BackOnTrackAfter(sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHitStopping(self);
+            self->HitOff();
+            self->ReactToHitStopping();
             return;
         }
         if (self->CheckWallCollision()) {
-            Item_StopAndReact(self, ITEM_REACT_WALL);
+            self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.height) &&
+        if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->flown) &&
             self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        Item_TimeOutChase(self, sub->timers[0]);
+        self->TimeOutChase(sub->timers[0]);
         break;
     }
 }
@@ -274,27 +276,27 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY);
-        Item_BeginFallFade(self, &sub->timers[0]);
-        sub->u1C.scaleRatio = self->scale / sub->u14.size;
+        ItemObject_GetGroundTypeAt(self->position, &sub->floorY);
+        self->BeginFallFade(&sub->timers[0]);
+        sub->scaleRatio = self->scale / sub->size;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
-    Item_FallUnlessTimeout(self, -0.1f);
-    if (sub->u00.directHit != 0) {
+    self->FallUnlessTimeout(-0.1f);
+    if (sub->directHit != 0) {
         if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-            self->position.y += (gy - sub->u18.groundY);
-            sub->u18.groundY = gy;
+            self->position.y += gy - sub->floorY;
+            sub->floorY = gy;
         }
     }
-    Item_GrowScale(self, sub, &sub->u1C.scaleRatio);
+    Item_GrowScale(self, sub, &sub->scaleRatio);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
@@ -302,16 +304,16 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        sub->u18.tether = 0.0f;
-        sub->u1C.scaleRatio = self->scale;
+        self->StopNoShadow();
+        sub->pull = 0.0f;
+        sub->scaleRatio = self->scale;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
-                                    &sub->u18.tether)) {
-        Item_Finish(self);
+    if (Item_AdvanceTetherToJoint13(sub->scaleRatio, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
+                                    &sub->pull)) {
+        self->Finish();
         return;
     }
     Item_CheckOpenAnim(self);
@@ -321,16 +323,16 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        sub->u18.scaleRatio = self->scale / sub->u14.size;
+        self->BeginOrbitHitterFor(&sub->anchor, &sub->timers[0], 30);
+        sub->growRatio = self->scale / sub->size;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
+        self->Finish();
         return;
     }
-    Item_GrowScale(self, sub, &sub->u18.scaleRatio);
+    Item_GrowScale(self, sub, &sub->growRatio);
     Item_CheckOpenAnim(self);
 }

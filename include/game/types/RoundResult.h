@@ -2,7 +2,8 @@
 #define GAME_TYPES_ROUNDRESULT_H
 
 /*
- * RoundResult: what the race just finished leaves for the result, ending and
+ * clRsInfomation (the game's own name and spelling, from the log lines of its
+ * constructor and destructor): what the race just finished leaves for the result, ending and
  * next-race scenes. One instance lives in the static buffer g_roundResultBuffer
  * (0x24 bytes); RoundResult_GetInstance builds it on first use and
  * RoundResult_Destroy clears it (game/RoundResult.cpp).
@@ -10,8 +11,8 @@
  * ROUNDRESULT_IMPL: the constructor, destructor and the buffer's operator
  * new / delete, for game/RoundResult.cpp, which has what they use.
  */
-typedef struct RoundResult RoundResult;
-struct RoundResult {
+typedef struct clRsInfomation clRsInfomation;
+struct clRsInfomation {
     unsigned char rankImproved; /* 0x00 the cup rank went up (PlayerData::Record*Clear) */
     unsigned char firstClear;   /* 0x01 this course was completed for the first time */
     unsigned char hasNext;      /* 0x02 nextCup / nextRound are set */
@@ -19,7 +20,7 @@ struct RoundResult {
     int nextRound;              /* 0x08 */
     unsigned char challengeShown; /* 0x0C the accolade offered the coin challenge;
                                    RaceHudTransition then moves to cup + 8 */
-    unsigned char showResult;   /* 0x0D RoundResult::UpdateShowResult */
+    unsigned char showResult;   /* 0x0D clRsInfomation::UpdateShowResult */
     /* 0x0E, 0x0F: only the constructor writes them (no store in the game
      * reaches them), so clMnSystem's branch for a set flagE (play already
      * confirmed; flagF picks its first state) never runs. */
@@ -32,7 +33,7 @@ struct RoundResult {
     int coinGoal;               /* 0x1C coins placed on the course */
     unsigned char challengeGoal; /* 0x20 NokoNokoChallenge's result; not reset */
 #if defined(__cplusplus) && defined(ROUNDRESULT_IMPL)
-    RoundResult() {
+    clRsInfomation() {
         rankImproved = 0;
         firstClear = 0;
         hasNext = 0;
@@ -48,7 +49,7 @@ struct RoundResult {
         coinGoal = 0;
         DebugPrintf("clRsInfomation : _ct.\n");
     }
-    ~RoundResult() { DebugPrintf("clRsInfomation : _dt.\n"); }
+    ~clRsInfomation() { DebugPrintf("clRsInfomation : _dt.\n"); }
     /* The one instance lives in g_roundResultBuffer. */
     static void *operator new(size_t) { void *p = g_roundResultBuffer; return p; }
     static void operator delete(void *);
@@ -65,11 +66,11 @@ struct RoundResult {
 #endif
 };
 
+void RoundResult_Destroy(void);
+clRsInfomation *RoundResult_GetInstance(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-RoundResult *RoundResult_GetInstance(void);
-void RoundResult_Destroy(void);
 #ifdef __cplusplus
 }
 #endif

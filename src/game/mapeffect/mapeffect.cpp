@@ -11,7 +11,6 @@
  * members) go to their header's .text after this file's, while the exception
  * table keeps generation order. PartsNode's constructor and Append are
  * defined here, so they stay in this file's .text.
- * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
 #include "game/DegToRad.h"
@@ -19,7 +18,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/SceneFog.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
@@ -453,9 +451,6 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     introSe = 0;
     parts = new PartsList();
     if (parts) {
-        clMapEffectParts *a;
-        clMapEffectParts *b;
-
         parts->Add(1, 2, new clLavaSplash());
         parts->Add(2, 2, new clKPSekizou(root->ResolveJointByName("KP_castle_KP_sekizou_null_joint")));
         parts->Add(4, 2, new clKPCandle(root->ResolveJointByName("KP_castle_kp04_candle_joint")));
@@ -487,8 +482,8 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
         } else {
             parts->Add(0, 0, new clReverbCtrl(sReverbKPLong, 4));
         }
-        a = parts->Find(1);
-        b = parts->Find(0x10);
+        clMapEffectParts *a = parts->Find(1);
+        clMapEffectParts *b = parts->Find(0x10);
         if (a && b) {
             ((clKPBubble *)b)->splash = (clLavaSplash *)a;
         }
@@ -497,11 +492,9 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     skydome = root->ResolveJointByName("KP_castle_kp01_skydome_joint");
     skycloud = root->ResolveJointByName("KP_castle_kp03_skycloud_joint");
     zone = NewKPZone();
-    {
-        HSD_JObj *p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
-        for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-            DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j));
-        }
+    HSD_JObj *p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
+    for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
+        DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j));
     }
     SceneFog_Create(0);
     SceneFog_SetType(0 /* GX_FOG_NONE */);
@@ -639,8 +632,6 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
  * Plants and the puffer fish, scrolling textures, the reverb and the
  * volcano's smoke. */
 inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
-    HSD_JObj *j;
-
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -670,7 +661,7 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
         parts->Add(0, 0, new clMoveTex(root, sMoveTexMR));
         parts->Add(0, 0, new clReverbCtrl(sReverbMR, 2));
     }
-    j = root->ResolveJointByName("MR_highway_volcano_joint");
+    HSD_JObj *j = root->ResolveJointByName("MR_highway_volcano_joint");
     if (j) {
         DrawEffect_SpawnWithMatrix(0xB /* DRAWFX_SMOKE_LARGE */, HSD_JObjGetMtxPtr(j));
     }
@@ -1081,7 +1072,7 @@ inline void clMapEffectYI::Draw(int mask) {
 
 inline clReverbCtrl::~clReverbCtrl() {
     if (vol) {
-        ClSound_SetReverb(0);
+        clSound::setReverb(0);
         delete vol;
         vol = 0;
     }
@@ -1092,7 +1083,7 @@ inline void clReverbCtrl::Update() {
         Vec pos;
 
         GetCourseScene3D()->GetEyePosition(&pos);
-        ClSound_SetReverb(vol->Contains(&pos));
+        clSound::setReverb(vol->Contains(&pos));
     }
 }
 
@@ -1256,8 +1247,8 @@ inline void clMapEffectDKC::Update() {
     }
 }
 
-/* zones: the course's ZoneVisibility (CourseEnvironment), passed as an int; the RB and PC effects keep it (zoneVis). */
-extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
+/* zones: the course's ZoneVisibility (clMap), passed as an int; the RB and PC effects keep it (zoneVis). */
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
     if (!root) {
         return 0;
     }

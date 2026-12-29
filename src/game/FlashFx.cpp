@@ -2,18 +2,20 @@
  * sprite chosen by game mode and a ring (FLASH_RING_OPEN once, then
  * FLASH_RING_LOOP looping).
  * Show fades it in, FadeOut fades it out, Hide clears it at once. */
+#include "game/SpriteAnimIds.h"
 #include "game/clGame.h"
 #include "game/types/FlashFx.h"
+#include "game/SafeDelete.h"
 
 /*
  * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
  */
 
 /* The ring's animations: the opening, played once, then the loop. */
-enum { FLASH_RING_OPEN = 0x4B, FLASH_RING_LOOP = 0x4C };
+enum { FLASH_RING_OPEN = SPR_ANI_HBG_001, FLASH_RING_LOOP = SPR_ANI_HBG_002 };
 
 /* The body sprite of each game mode: the unit's .rodata. */
-static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
+static const int sFlashBodyRes[4] = { SPR_TAB_HBG, SPR_TAB_HBG3, SPR_TAB_HBG2, 0 };
 
 inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode])), ring(new Sprite(FLASH_RING_OPEN)) {
     state = 0;
@@ -29,18 +31,15 @@ extern "C" {
 FlashFx *g_flashFx;
 }
 
-extern "C" FlashFx *FlashFx_GetInstance(void) {
+FlashFx *FlashFx_GetInstance(void) {
     if (g_flashFx == 0) {
         g_flashFx = new FlashFx;
     }
     return g_flashFx;
 }
 
-extern "C" void FlashFx_Destroy(void) {
-    if (g_flashFx != 0) {
-        delete g_flashFx;
-        g_flashFx = 0;
-    }
+void FlashFx_Destroy(void) {
+    SAFE_DELETE(g_flashFx);
 }
 
 /* Starts the ring's loop once its opening has played, moves the alpha by
@@ -77,7 +76,7 @@ void FlashFx::Draw() {
 }
 
 void FlashFx::Show() {
-    if (speed > 0.0f || 1.0f == alpha) {
+    if (speed > 0.0f || alpha == 1.0f) {
         return;
     }
     speed = 0.025f;

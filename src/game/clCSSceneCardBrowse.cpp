@@ -1,9 +1,6 @@
 /*
  * clCSSceneCardBrowse (0x80157F1C..0x8015B70C): the card browse scene and
  * its page helpers, written in reverse address order (deferred generation).
- * The factory clCSSceneCardBrowse_Create (0x8015B6D0) comes first: a real
- * new-expression for the DELETEPOINTER extab action; mangled names are
- * bridged in tools/extab_user_renames.json.
  */
 
 #include "game/DegToRad.h"
@@ -13,7 +10,12 @@
 #include "game/types/clMenuInput.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/clCSSceneCardBrowse.h"
+#include "game/PlayerDataProgress.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/clMnTimeSprTask.h"
+#include "game/types/clMnPedalTasks.h"
+#include "game/types/clCSPartsPedal.h"
+#include "game/types/clCSKartModel.h"
 #include "game/types/clInputInterface.h"
 #include "game/clMnBackTask.h"
 #include "game/SpriteHandle.h"
@@ -28,8 +30,84 @@
 #include "game/RankLog.h"
 #include "game/InputButtons.h"
 #include "game/types/teSingleton.h"
+#include "game/speed_curves.h"
+#include "game/shared_param_table.h"
 
-extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
+/* What a cup's line of the grand prix page shows as cleared. */
+enum {
+    CUPDATA_ROUNDS = 0xF,      /* one bit per round */
+    CUPDATA_CHALLENGE = 0x10,
+    CUPDATA_ALL = CUPDATA_ROUNDS | CUPDATA_CHALLENGE
+};
+
+/* The card browse scene: five pages of what the card in the reader holds
+ * (settings, items, grand prix, versus and time attack records); the first
+ * page also sets the card's BGM volume and camera. */
+struct clCSSceneCardBrowse : clSceneInterface {
+    virtual ~clCSSceneCardBrowse();
+    virtual void Destroy();
+    virtual void Update();
+    void ApplyVolume();
+    virtual void Draw();
+    /* state: fade in, browse a page, slide to the next page, leave (sets
+     * the sync target), fade out. */
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_BROWSE = 1,
+        STATE_SLIDE = 2,
+        STATE_LEAVE = 8,
+        STATE_FADE_OUT = 9
+    };
+    /* page / nextPage, after the Draw*Data member each draws. */
+    enum Page {
+        PAGE_BASIC = 0,
+        PAGE_ITEM = 1,
+        PAGE_GRANDPRIX = 2,
+        PAGE_VERSUS = 3,
+        PAGE_TIMEATTACK = 4,
+        PAGE_COUNT = 5
+    };
+    unsigned char active; char pad9[3];
+    int state; float timer;
+    int page;                /* Page */
+    int nextPage;
+    unsigned char brakeHeld, brakePressed; char pad1e[2]; /* brake pedal past 0.7; pressed only on the first frame (toggles the camera) */
+    PlayerData *player;
+    clCSKartModel *driver;
+    int timeout;             /* frames left (1800 = 30 s) */
+    clMnTimeSprTask *timeSpr;   /* the countdown */
+    clMnPedalSprTask *pedalSpr; /* the pedal prompt */
+    clCSPartsPageChange *badge; clCSPartsPedal *prompt; clCSPartsHandle *item, *extraItem;
+    float blink;
+    int character;           /* the driver shown (PlayerData::variant) */
+    bool camera;    /* PlayerData::camera, toggled on page 0 */
+    float volumeNoticeTimer, volumePulseTimer;    /* page 0: volume warning and volume pulse timers */
+    unsigned char volume;    /* PlayerData::volume, 0..4 */
+    float blink2;            /* page 1: the selected item's bounce */
+    int count;               /* page 1: items unlocked */
+    int selItem;             /* page 1: selected item index, -1 for none */
+    int lastItem;            /* PlayerData::lastGetItem */
+    /* page 2 (grand prix): rule bit 0 adds the ura tag, rule 2 and up shows
+     * 150cc in place of the challenge; flags[cup] is CUPDATA_*. Nothing in the scene writes them. */
+    int rule;
+    unsigned char flags[6]; char pad76[2];
+    unsigned short wins, losses;
+    signed char digitsA[3], digitsB[3]; /* wins / losses, hundreds tens ones */
+    int scroll, scrollTimer; /* page 3 */
+    float time[6]; int course[6]; int mode[6]; int reverse[6]; int kind[6]; /* page 4 records
+        * (reverse: the REVERSE label); the ctor clears the first four and
+        * nothing fills them, so the page shows none */
+    clCSSceneCardBrowse();
+    void UpdatePage(int mode);
+    void DrawTimeAttackData(int layer, float x, float y, float alpha);
+    void DrawVersusData(int layer, float x, float y, float alpha);
+    void DrawGrandPrixData(int layer, float x, float y, float alpha);
+    void DrawItemData(int layer, float x, float y, float alpha);
+    void DrawBasicData(int layer, float x, float y, float alpha);
+    void DrawPage(int page, int layer, float x, float y, float alpha);
+};
+
+clSceneInterface *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
 }
 
@@ -37,19 +115,13 @@ extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
 
 typedef clInputInterface InputPlayer;
 
-extern "C" {
-struct InputManager;
 /* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
 class clRankLog;
 
-}
-
 /* The TU .rodata 0x803678D8..0x80367F68: shared curve, color and layout
  * tables, followed by the scene text pool. */
-#include "game/speed_curves.h"
 
 /* RGB colours, three words each. */
-#include "game/shared_param_table.h"
 
 static const float optionPositions[5] = {
     -153.0f, -105.0f, -59.0f, -15.0f, 32.0f,
@@ -232,8 +304,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         volumeNoticeTimer = 60.0f;
         volumePulseTimer = 25.0f;
         i = volume;
-        if (clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::setStreamVolume(BGM_SYS_SLT, clSound::cardVolumeLevel(i));
         }
         break;
     case PAGE_ITEM:
@@ -249,8 +321,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
                 }
             }
         }
-        if (clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
         }
         break;
     case PAGE_VERSUS:
@@ -266,8 +338,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
 clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     SpriteHandle_ResetAll();
     PreviewModel_FreeLists();
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
     }
     if (timeSpr) {
         timeSpr->Finish();
@@ -303,7 +375,6 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     float nameX, rowY;
     OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
-    const float *positions;
     int i;
     if (isEnglishVersion() == 1) {
         Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "1/5");
@@ -360,12 +431,11 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     rowY = 356.0f + y;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, RES_CARD_ROW_BGM_VOLUME);
     rowOrigin.y = 33.0f + rowY;
-    positions = optionPositions;
-    for (i = 0; i < 5; i++, positions++) {
+    for (i = 0; i < 5; i++) {
         if (volume == i) {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + optionPositions[i], rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i);
         } else {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + optionPositions[i], rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i);
         }
     }
     if (volumeNoticeTimer < 60.0f) {
@@ -452,18 +522,16 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0));
                     }
                 }
-            } else {
-                if (player->unlockFlags[idx]) {
-                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                            Item_GetIconSprite(id), 0);
-                    if (special) {
-                        Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
-                                                alpha, RES_CARD_PLUS, 0);
-                    }
-                } else {
-                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                            Item_GetIconSprite(0), 0);
+            } else if (player->unlockFlags[idx]) {
+                Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
+                                        Item_GetIconSprite(id), 0);
+                if (special) {
+                    Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
+                                            alpha, RES_CARD_PLUS, 0);
                 }
+            } else {
+                Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
+                                        Item_GetIconSprite(0), 0);
             }
         }
     }
@@ -509,32 +577,31 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         extraItem->SetPos(599.0f + x, 356.0f + y);
         extraItem->alpha = alpha;
         extraItem->Draw();
-        float t = blink2;
-        if (t < 10.0f) {
-            sx = 0.75f + 0.28f * t / 10.0f;
-            sy = 0.75f + 0.58f * t / 10.0f;
-        } else if (t < 14.0f) {
-            float d = t - 10.0f;
+        if (blink2 < 10.0f) {
+            sx = 0.75f + 0.28f * blink2 / 10.0f;
+            sy = 0.75f + 0.58f * blink2 / 10.0f;
+        } else if (blink2 < 14.0f) {
+            float d = blink2 - 10.0f;
             sx = 0.12f * d / 4.0f + 1.03f;
             sy = 1.33f - 0.3f * d / 4.0f;
-        } else if (t < 18.0f) {
-            float d = t - 14.0f;
+        } else if (blink2 < 18.0f) {
+            float d = blink2 - 14.0f;
             sx = 1.15f - 0.12f * d / 4.0f;
             sy = 0.3f * d / 4.0f + 1.03f;
-        } else if (t < 24.0f) {
-            float d = t - 18.0f;
+        } else if (blink2 < 24.0f) {
+            float d = blink2 - 18.0f;
             sx = 1.03f - 0.28f * d / 6.0f;
             sy = 1.33f - 0.09f * d / 6.0f;
-        } else if (t < 30.0f) {
-            float d = t - 24.0f;
+        } else if (blink2 < 30.0f) {
+            float d = blink2 - 24.0f;
             sx = 0.75f - 0.1f * d / 6.0f;
             sy = 1.24f - 0.09f * d / 6.0f;
-        } else if (t < 42.0f) {
-            float d = t - 30.0f;
+        } else if (blink2 < 42.0f) {
+            float d = blink2 - 30.0f;
             sx = 0.65f + 0.03f * d / 12.0f;
             sy = 1.15f - 0.34f * d / 12.0f;
         } else {
-            float d = t - 42.0f;
+            float d = blink2 - 42.0f;
             sx = 0.68f + 0.12f * d / 3.0f;
             sy = 0.71f + 0.04f * d / 3.0f;
         }
@@ -592,11 +659,11 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
          * pools in source order */
         float colX = 217.0f + x;
         float lineY = 48.0f * i + (162.0f + y);
-        if ((flags[i] & 0x1F) == 0x1F) {
+        if ((flags[i] & CUPDATA_ALL) == CUPDATA_ALL) {
             Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_PINK);
             Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_PINK_END);
         } else {
-            if (i < 5 && (flags[i] & 0xF) != 0xF) {
+            if (i < 5 && (flags[i] & CUPDATA_ROUNDS) != CUPDATA_ROUNDS) {
                 allSet = 0;
             }
             Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_BLUE);
@@ -627,9 +694,9 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
             }
         }
         if (rule < 2) {
-            if ((flags[i] & 0xF) == 0xF) {
+            if ((flags[i] & CUPDATA_ROUNDS) == CUPDATA_ROUNDS) {
                 Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE);
-                if (flags[i] & 0x10) {
+                if (flags[i] & CUPDATA_CHALLENGE) {
                     Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, RES_CARD_CLEAR_STAMP);
                 }
             } else {
@@ -694,9 +761,8 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
             if (row & 1) {
                 id = RES_CARD_WIN_EMPTY_ALT;
             }
-            const int *p = winMilestones;
-            for (int j = 0; j < 17; j++, p++) {
-                if (i + 1 == *p) {
+            for (int j = 0; j < 17; j++) {
+                if (i + 1 == winMilestones[j]) {
                     id--;
                     if ((i + 1) % 10 == 0) {
                         id = i / 10 + RES_CARD_WIN_10;
@@ -783,8 +849,8 @@ inline void clCSSceneCardBrowse::ApplyVolume() {
     volumeNoticeTimer = 0.0f;
     volumePulseTimer = 0.0f;
     unsigned char v = volume;
-    if (clStream_IsPlaying(BGM_SYS_SLT)) {
-        clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
+    if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        clSound::setStreamVolume(BGM_SYS_SLT, clSound::cardVolumeLevel(v));
     }
 }
 
@@ -920,8 +986,8 @@ void clCSSceneCardBrowse::Update() {
                 volumeNoticeTimer = 60.0f;
                 volumePulseTimer = 25.0f;
                 unsigned char v = volume;
-                if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
+                if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+                    clSound::setStreamVolume(BGM_SYS_SLT, clSound::cardVolumeLevel(v));
                 }
                 break;
             }
@@ -940,8 +1006,8 @@ void clCSSceneCardBrowse::Update() {
                         }
                     }
                 }
-                if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+                if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+                    clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
                 }
                 break;
             case PAGE_GRANDPRIX:
@@ -957,8 +1023,8 @@ void clCSSceneCardBrowse::Update() {
     }
     Draw2D_Sprite(0, 500.0f, 105.0f, RES_CARD_PAGE_TABS);
     Draw2D_Sprite(0, 318.0f, 262.0f, RES_CARD_PAGE);
-    timeSpr->Update();
-    pedalSpr->Update();
+    timeSpr->run();
+    pedalSpr->run();
     badge->Update();
     badge->Draw();
     prompt->Update();

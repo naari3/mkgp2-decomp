@@ -1,7 +1,6 @@
 /* clObjCollChecker and CollisionObject, 0x80207E3C..0x80209330: the
  * sphere/box overlap tests, the pair test and the per-frame update of the
  * collision lists, and the collision object setters. */
-#include "game/clObjCollChecker.h"
 #include "game/types/Vec3c.h"
 #include <dolphin/mtx.h>
 #include "game/types/CollisionObject.h"
@@ -23,7 +22,7 @@ static float Sqrt(float x) { return sqrtf(x); }
 /* Makes v unit length (a zero vector stays zero). */
 static void Col_Normalize(Vec *v) {
     float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         float inv = 1.0f / len;
         v->x *= inv;
         v->y *= inv;
@@ -49,17 +48,11 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
     PSMTXRotRad(t, 'y', -rot.y);
     PSMTXConcat(r, t, r);
     PSMTXConcat(s, r, s);
-    row.x = s[0][0];
-    row.y = s[0][1];
-    row.z = s[0][2];
+    SetVec(&row, s[0][0], s[0][1], s[0][2]);
     out->x = PSVECDotProduct(&row, dir);
-    row.x = s[1][0];
-    row.y = s[1][1];
-    row.z = s[1][2];
+    SetVec(&row, s[1][0], s[1][1], s[1][2]);
     out->y = PSVECDotProduct(&row, dir);
-    row.x = s[2][0];
-    row.y = s[2][1];
-    row.z = s[2][2];
+    SetVec(&row, s[2][0], s[2][1], s[2][2]);
     out->z = PSVECDotProduct(&row, dir);
 }
 
@@ -77,9 +70,7 @@ inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
         out->y = 0.0f;
         out->z = 0.0f;
     } else {
-        ext.x = margin;
-        ext.y = margin;
-        ext.z = margin;
+        SetVec(&ext, margin, margin, margin);
         BoxSupport(&ext, dir, out, row);
     }
 }
@@ -142,16 +133,10 @@ CollisionObject::CollisionObject(int type, int ownerId) {
     next = 0;
     this->type = type;
     this->ownerId = ownerId;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
     radius = 0.0f;
-    half.x = 0.0f;
-    half.y = 0.0f;
-    half.z = 0.0f;
-    rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
+    SetVec(&half, 0.0f, 0.0f, 0.0f);
+    SetVec(&rot, 0.0f, 0.0f, 0.0f);
     ClearHit();
 }
 
@@ -159,9 +144,7 @@ CollisionObject::~CollisionObject() {}
 
 void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
     type = COLL_BOX;
-    half.x = hx;
-    half.y = hy;
-    half.z = hz;
+    SetVec(&half, hx, hy, hz);
     this->pos = *pos;
     SetVec(&this->rot, rot->x, rot->y, rot->z);
 }
@@ -169,13 +152,9 @@ void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, 
 /* Makes the object a box of half size (hx, hy, hz) at pos, turned by rot. */
 void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
     type = COLL_BOX;
-    half.x = hx;
-    half.y = hy;
-    half.z = hz;
+    SetVec(&half, hx, hy, hz);
     float x = pos->x, y = pos->y, z = pos->z;
-    this->pos.x = x;
-    this->pos.y = y;
-    this->pos.z = z;
+    SetVec(&this->pos, x, y, z);
     SetVec(&this->rot, rot->x, rot->y, rot->z);
 }
 

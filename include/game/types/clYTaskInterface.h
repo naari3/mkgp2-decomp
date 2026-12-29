@@ -12,12 +12,11 @@
  * game/LogoAnim.cpp, the first user in link order.
  */
 
-#include "game/types/operator_new.h"
 
 struct clYTaskInterface {
     virtual ~clYTaskInterface() {}
     virtual void Finish() = 0;
-    virtual void Update() = 0;
+    virtual void run() = 0;
     virtual void Draw() = 0;
     unsigned int id; /* sort key: clCTaskManager compares it unsigned */
     int wait;
@@ -48,7 +47,7 @@ struct clCTaskInterface : clYTaskInterface {
     clCTaskInterface(int id_) : clYTaskInterface(id_) {}
     virtual ~clCTaskInterface() {}
     virtual void Finish() = 0;
-    virtual void Update() = 0;
+    virtual void run() = 0;
     virtual void Draw() = 0;
 };
 

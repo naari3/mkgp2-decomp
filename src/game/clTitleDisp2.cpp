@@ -59,18 +59,16 @@ clTitleDisp2::clTitleDisp2(int layer_)
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;
     }
-    {
-        char *p = name;
-        int n = 0;
-        while (*p != 0) {
-            if (SJIS_WORD(p) & 0x8000) {
-                p++;
-            }
+    char *p = name;
+    int n = 0;
+    while (*p != 0) {
+        if (SJIS_WORD(p) & 0x8000) {
             p++;
-            n++;
         }
-        count = n + 1;
+        p++;
+        n++;
     }
+    count = n + 1;
     {
         ResCtrl rc;
         rc.resId = RES_CP_TITLE_BAR;
@@ -82,34 +80,29 @@ clTitleDisp2::clTitleDisp2(int layer_)
         }
         sprites[0] = rc.CreateHandle(layer);
     }
-    {
-        ResCtrl rc;
-        const float *ps = &sCharScale[isEnglishVersion()];
-        const float *pw = &sCharWidth[isEnglishVersion()];
-        float w = *pw;
-        float span = 0.5f * (float)(count - 1);
-        float x = (sTitlePos.x - span * w) + 0.5f * w;
-        {
-            TextManager text;
-            int j;
-            text.SetTexture(name);
-            for (i = 1, j = 0; i < count; i++, j++) {
-                rc.Clear();
-                int code = text.glyphs[j];
-                if (code == 0xFFFF) {
-                    break;
-                }
-                float s = *ps;
-                rc.resId = sGlyphTable[code].largeResource;
-                rc.SetScale(s);
-                xs[j] = x;
-                x += *pw;
-                sprites[i] = rc.CreateHandle(layer);
-            }
-            for (j = 0; j < count; j++) {
-                SpriteHandle_Hide(sprites[j]);
-            }
+    ResCtrl rc;
+    const float *ps = &sCharScale[isEnglishVersion()];
+    const float *pw = &sCharWidth[isEnglishVersion()];
+    float w = *pw;
+    float span = 0.5f * (float)(count - 1);
+    float x = (sTitlePos.x - span * w) + 0.5f * w;
+    TextManager text;
+    int j;
+    text.SetTexture(name);
+    for (i = 1, j = 0; i < count; i++, j++) {
+        rc.Clear();
+        int code = text.glyphs[j];
+        if (code == 0xFFFF) {
+            break;
         }
+        rc.resId = sGlyphTable[code].largeResource;
+        rc.SetScale(*ps);
+        xs[j] = x;
+        x += *pw;
+        sprites[i] = rc.CreateHandle(layer);
+    }
+    for (j = 0; j < count; j++) {
+        SpriteHandle_Hide(sprites[j]);
     }
 }
 
@@ -119,10 +112,10 @@ clTitleDisp2::~clTitleDisp2() {
     }
 }
 
-extern "C" clTitleDisp2 *clTitleDisp2_Create(int layer) { return new clTitleDisp2(layer); }
+clTitleDisp2 *clTitleDisp2_Create(int layer) { return new clTitleDisp2(layer); }
 
-extern "C" void clTitleDisp2_Load() { PreloadResource(RES_CP_TITLE_BAR); }
-extern "C" void clTitleDisp2_Unload() { ReleaseResource(RES_CP_TITLE_BAR); }
+void clTitleDisp2_Load() { PreloadResource(RES_CP_TITLE_BAR); }
+void clTitleDisp2_Unload() { ReleaseResource(RES_CP_TITLE_BAR); }
 
 /* The player's title in the race HUD (none when title < 0): slides in during
  * the countdown, pops at "GO", slides out when hideTimer runs out. */
@@ -143,14 +136,11 @@ void clTitleDisp2::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
         if (scale->Done()) {
-            if (1.0f == scale->Value()) {
+            if (scale->Value() == 1.0f) {
                 state = STATE_SHOWN;
             }
         }
@@ -174,8 +164,7 @@ void clTitleDisp2::Update() {
     for (int j = 0; j < count; j++) {
         SpriteHandle_RecomputeCull(sprites[j]);
     }
-    scale->Step();
-    ScaleCounter_ContinuePop(scale);
+    ScaleCounter_StepPop(scale);
 }
 
 void clTitleDisp2::Draw() {}

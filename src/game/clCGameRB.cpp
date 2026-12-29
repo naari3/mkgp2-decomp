@@ -9,7 +9,6 @@
 #include "game/RaceContext.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
-#include "game/Scene3D.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
@@ -17,11 +16,9 @@
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/HudPartMask.h"
-#include "game/types/size_t.h"
 #include "game/types/RRPathFollower.h"
 #include "game/types/KartDriver.h"
 #include "game/MiniGame.h"
-#include "game/SceneFog.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
@@ -36,7 +33,6 @@
 #include "game/DrawEffectPool.h"
 #include "game/car.h"
 #include "game/TransitionEffect.h"
-#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
 #include "game/InputMgr.h"
@@ -44,7 +40,6 @@
 #include "game/CoinMilage.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
 #include "game/RaceClock.h"
 #include "game/types/clInputInterface.h"
 #include "game/ChallengeInput.h"
@@ -75,6 +70,8 @@
 #include "game/ChallengeFrame.h"
 #include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
+#include "game/SafeDelete.h"
+#include "game/RaceBeginInline.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -102,7 +99,6 @@ struct RIRival {
     void Tactics();
 };
 } /* extern "C" */
-
 
 /* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
@@ -584,12 +580,14 @@ struct RRPathRoute {
     const Vec *pts;
     int count;
 };
+
 /* Per lane: the two routes (points, point count) RRPathFollower follows. */
 extern const RRPathRoute g_rivalRoutes[3][2] = {
     { { g_rivalRoute0a, 207 }, { g_rivalRoute0b, 319 } },
     { { g_rivalRoute1a, 191 }, { g_rivalRoute1b, 255 } },
     { { g_rivalRoute2a, 185 }, { g_rivalRoute2b, 228 } },
 };
+
 /* RIRival::Update tuning (.sdata, ahead of the RTTI records) */
 float g_rivalAiSteerGain = 5.0f;
 float g_rivalAiSteerDeadzone = 0.4f;
@@ -687,7 +685,7 @@ clCGameRB::clCGameRB() {
     const RIRivalInfo *course = (const RIRivalInfo *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     SetReverseRoundFlag(0);
-    environment = new CourseEnvironment;
+    environment = new clMap;
     CourseData_GetOrCreate(6, 0, 0);
     lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -717,9 +715,7 @@ clCGameRB::clCGameRB() {
     hud->RegisterOverlay(HUD_UNUSED_17);
     hud->RegisterOverlay(HUD_UNUSED_18);
     hud->RegisterOverlay(HUD_UNUSED_14);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
     PreloadRaceEffects();
@@ -743,10 +739,7 @@ inline RIRival::~RIRival() {
 
 /* Frees everything the constructor made and the race managers. */
 clCGameRB::~clCGameRB() {
-    if (g_raceSound) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     g_objCollChecker = 0;
     delete collision;
@@ -911,28 +904,26 @@ void RIRival::Tactics() {
         accelScale = info->accelFar;
     }
 
-    {
-        f = follower;
-        lane = f->lane;
-        if (dist > 300.0f || dist < -300.0f) {
-            if (laneCooldown == 0) {
-                RR_SetLane(f, 1);
-                laneCooldown = 120;
+    f = follower;
+    lane = f->lane;
+    if (dist > 300.0f || dist < -300.0f) {
+        if (laneCooldown == 0) {
+            RR_SetLane(f, 1);
+            laneCooldown = 120;
+        }
+    } else if (dist > 0.0f) {
+        if (dot > 0.0f && dot < 50.0f) {
+            if (f->lane == 2) {
+                lane = f->lane - 1;
+            } else {
+                lane = f->lane + 1;
             }
-        } else if (dist > 0.0f) {
-            if (dot > 0.0f && dot < 50.0f) {
-                if (f->lane == 2) {
-                    lane = f->lane - 1;
-                } else {
-                    lane = f->lane + 1;
-                }
-            }
-            if (dot < 0.0f && dot > -50.0f) {
-                if (lane == 0) {
-                    lane++;
-                } else {
-                    lane--;
-                }
+        }
+        if (dot < 0.0f && dot > -50.0f) {
+            if (lane == 0) {
+                lane++;
+            } else {
+                lane--;
             }
         }
     }
@@ -1126,8 +1117,7 @@ void RIRival::Update() {
     }
 
     if (holdFrames != 0) {
-        unsigned char started = IsRaceStarted();
-        car->ApplyInput(0.0f, 0.0f, 0.0f, started);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, IsRaceStarted());
     } else {
         car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
@@ -1141,8 +1131,8 @@ void RIRival::Update() {
         }
         follower->seg = 0;
     } else {
-        this->follower->endDist = speed;
-        this->follower->Update(&pos);
+        follower->endDist = speed;
+        follower->Update(&pos);
     }
 }
 
@@ -1156,18 +1146,15 @@ int clCGameRB::Update() {
         active = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    {
-        bool flag;
-        clInputInterface *input = GetInputManager()->GetPlayer(0);
-        if (g_raceEnded != 1) {
-            Challenge_DriveKart(this, input, car, scene);
-        } else {
-            Challenge_CoastKart(car, 0.5f);
-            goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
-        }
+    bool flag;
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
+    if (g_raceEnded != 1) {
+        DriveKart(input, car, scene);
+    } else {
+        Challenge_RollPastGoal(car, 0.5f, goalCamera, scene);
     }
     this->rival->Update();
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     participants->UpdateAll();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
@@ -1186,12 +1173,7 @@ int clCGameRB::Update() {
             finished = 1;
             car->GetDriver()->ResetOnTimeout();
         } else {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                finished = 1;
-                car->GetDriver()->ResetOnTimeout();
-            }
+            Challenge_CountDown(finished, car);
         }
     }
     SprSlot_ClearAll();
@@ -1209,9 +1191,7 @@ int clCGameRB::Update() {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 RaceSound_OnFinish(0);
             }
-            SaveResult(won ? 15 : 0, won);
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
+            EndRace(won ? 15 : 0, won);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
@@ -1236,8 +1216,7 @@ void clCGameRB::Draw() {
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            Challenge_DrawScreenEffects();
+            Challenge_DrawOverCourse(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();

@@ -16,4 +16,14 @@ static inline void Float_StepDown(float *value, float step, float limit)
     if (*value < limit) *value = limit;
 }
 
+/* Moves *value by `step` towards `target` and stops there. */
+static inline void Float_StepTo(float *value, float target, float step)
+{
+    if (*value < target) {
+        Float_StepUp(value, step, target);
+    } else {
+        Float_StepDown(value, step, target);
+    }
+}
+
 #endif /* GAME_FLOATSTEP_H */

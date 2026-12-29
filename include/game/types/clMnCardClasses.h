@@ -7,7 +7,7 @@ extern const int g_cardFadeLength;
 struct clMnCardErr : clMnTaskInterface {
     virtual ~clMnCardErr();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     TextManager *texts;
     clMnCardErr(int);

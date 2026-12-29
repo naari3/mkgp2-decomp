@@ -34,7 +34,7 @@ struct clMnCardT02 : clMnCardT0Interface {
     };
     virtual ~clMnCardT02();
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void Save();
     void Eject();

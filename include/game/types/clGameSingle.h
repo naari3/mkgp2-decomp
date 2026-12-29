@@ -4,8 +4,8 @@
 #include "game/types/clGameWorld.h"
 
 struct LakituStart; struct JyugemuFlag; struct JyugemuReverseFlag;
-struct FinalLapBanner; struct CourseEnvironment; struct clCamera;
-struct clShadow; struct HudManager; struct AISystem; struct clObjCollChecker;
+struct FinalLapBanner; struct clMap; struct clCamera;
+struct clShadow; struct HudManager; struct clEnemyThinkManager; struct clObjCollChecker;
 struct ItemShowcase;
 
 /* The single-player GP race (src/game/clGameSingle.cpp). */
@@ -19,14 +19,14 @@ public:
     JyugemuFlag *jyugemuFlag;
     JyugemuReverseFlag *jyugemuReverse;
     FinalLapBanner *lapBanner;
-    CourseEnvironment *environment;
+    clMap *environment;
     void *unused18;     /* 0x18: never read or written */
     clCamera *scene;
     void *unused20[2];  /* 0x20: never read or written */
     clShadow *camera;
     HudManager *hud;
     void *unused30;     /* 0x30: never read or written */
-    AISystem *ai;
+    clEnemyThinkManager *ai;
     clObjCollChecker *coll;
     ItemShowcase *overlay;
 };

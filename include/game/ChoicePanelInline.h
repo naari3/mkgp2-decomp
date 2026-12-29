@@ -1,6 +1,27 @@
 #ifndef GAME_CHOICEPANELINLINE_H
 #define GAME_CHOICEPANELINLINE_H
 
+/* The yes/no panel of the card, continue and result screens. Its functions
+ * are inline in the original, in a header every user of the panel included:
+ * this header (the class is game/types/ChoicePanel.h). Each
+ * unit generates its own copies behind their first user and the linker keeps
+ * those of game/resultscene/resultscene_nm1.cpp.
+ *
+ * The units that own a panel include the bodies: resultscene_nm1,
+ * clCSSceneAccoladeTA, clFlowCard, clCSSceneNextRaceBT, BattleContinueScene,
+ * ContinueScene, clFlowEntry, clFlowEntryBT, clMnCardT01, CardCreditFlow.
+ * What a unit needs:
+ *   - game/ChoicePanelClass.h as its first include (the class with its
+ *     std::vector lists and TextManager's inline destructor), then
+ *     game/ChoicePanelInline.h behind its own headers;
+ *   - the TexMgr_* setters declared with TextManager * (types/TextManager.h,
+ *     game/TextRenderer_Draw.h);
+ *   - the MSL headers (MslObject in configure.py);
+ *   - the confirm flag of ChoicePanel::Update passed as a bool
+ *     (clMenuInput::Decided()).
+ */
+
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/UISeHelpers.h"
 
@@ -28,14 +49,14 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/BackupData.h"
-#include "game/singleton.h"
 
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[];
-extern PopupInfo *g_popupInfoByLang[2];
 #include "game/types/teSingleton.h"
 class clMenuInput;
+}
 #include "game/BootDispatcher.h"
+extern "C" {
 #include "game/CreditMgr.h"
 
 #include "game/PopupInline.h"
@@ -52,11 +73,9 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     sprites.at(0)->SetPos(ax, ay);
     sprites.at(1)->SetPos(bx, by);
 
-    TextManager *label;
-    float x, y;
-    label = labels.at(0);
-    x = ax + offs[0][0];
-    y = ay + offs[0][1];
+    TextManager *label = labels.at(0);
+    float x = ax + offs[0][0];
+    float y = ay + offs[0][1];
     label->SetPos(x, y);
     label = labels.at(1);
     x = ax + offs[1][0];
@@ -109,8 +128,8 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
         mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherIn);
     sprites.at(1) = new Sprite(
         mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherIn);
-    sprites.at(0)->SetAnimParam(0x23e7, 0x1ecd);
-    sprites.at(1)->SetAnimParam(0x23e7, 0x1ecd);
+    sprites.at(0)->SetAnimParam(RES_SYSFONT_24_DIGIT_0, RES_BLANK);
+    sprites.at(1)->SetAnimParam(RES_SYSFONT_24_DIGIT_0, RES_BLANK);
     for (std::vector<TextManager *>::iterator it = labels.begin(); it != labels.end(); ++it) {
         *it = new TextManager;
         (*it)->SetTexture("");
@@ -215,15 +234,16 @@ inline void ChoicePanel::TickHide() {
 inline void ChoicePanel::RefreshLayout() {
     sprites.at(0)->SetPos(ax, ay);
     sprites.at(1)->SetPos(bx, by);
-    sprites.at(0)->SetAnimParam(0x23e7, 0x1ecd);
-    sprites.at(1)->SetAnimParam(0x23e7, 0x1ecd);
-    sprites.at(0)->SetAnimParam(0x1cfb, PopupInfo_Get(idxA)->pictureA);
-    sprites.at(1)->SetAnimParam(0x1cfb, PopupInfo_Get(idxB)->pictureB);
-    sprites.at(1)->SetAnimParam(0x1565, 0x1566);
-    sprites.at(1)->SetAnimParam(0x1cf5, 0x1cf6);
-    sprites.at(1)->SetAnimParam(0x1563, 0x1564);
+    sprites.at(0)->SetAnimParam(RES_SYSFONT_24_DIGIT_0, RES_BLANK);
+    sprites.at(1)->SetAnimParam(RES_SYSFONT_24_DIGIT_0, RES_BLANK);
+    sprites.at(0)->SetAnimParam(RES_CARD_IMG_SHOW_CARD, PopupInfo_Get(idxA)->pictureA);
+    sprites.at(1)->SetAnimParam(RES_CARD_IMG_SHOW_CARD, PopupInfo_Get(idxB)->pictureB);
+    /* The second option is the "no", in blue. */
+    sprites.at(1)->SetAnimParam(RES_POPUP_YES, RES_POPUP_NO);
+    sprites.at(1)->SetAnimParam(RES_POPUP_FRAME_ORANGE, RES_POPUP_FRAME_BLUE);
+    sprites.at(1)->SetAnimParam(RES_POPUP_FRAME_TALL_ORANGE, RES_POPUP_FRAME_TALL_BLUE);
     if (g_backupData.options.region == REGION_ENG) {
-        sprites.at(0)->SetAnimParam(0x1cfb, 0x1d01);
+        sprites.at(0)->SetAnimParam(RES_CARD_IMG_SHOW_CARD, RES_CARD_IMG_MARIO_KART);
     }
     if (mode == 0) {
         sprites.at(0)->SetScale(1.0f);
@@ -245,9 +265,8 @@ inline void ChoicePanel::RefreshLayout() {
 
 inline void ChoicePanel::UpdateCredits() {
     if (state < STATE_START_CONFIRM && creditOn == 1) {
-        bool unavailable;
         int needed = CreditMgr_GetCoinsNeeded(creditMgr);
-        unavailable = needed <= 0 || CreditMgr_GetCoinsPerCredit(creditMgr) == -1;
+        bool unavailable = needed <= 0 || CreditMgr_GetCoinsPerCredit(creditMgr) == -1;
         if (!unavailable && credits != needed) {
             credits = needed;
             if (!isEnglishVersion()) {
@@ -293,12 +312,10 @@ inline void ChoicePanel::PlaceTexts() {
     labels.at(0)->SetPos((12.0f + joint.x) + offset, 12.0f + joint.y);
     labels.at(0)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
     labels.at(0)->SetAngle(joint.rotation);
-    {
-        unsigned int c = labels.at(0)->color;
-        c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
-        labels.at(0)->color = c;
-    }
-    sprites.at(0)->Sample(0x1ecd, &joint);
+    unsigned int c = labels.at(0)->color;
+    c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
+    labels.at(0)->color = c;
+    sprites.at(0)->Sample(RES_BLANK, &joint);
     labels.at(1)->SetPos(joint.x + offset, joint.y);
     labels.at(1)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
     labels.at(1)->SetAngle(joint.rotation);
@@ -316,7 +333,7 @@ inline void ChoicePanel::PlaceTexts() {
         c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
         labels.at(2)->color = c;
     }
-    sprites.at(1)->Sample(0x1ecd, &joint);
+    sprites.at(1)->Sample(RES_BLANK, &joint);
     labels.at(3)->SetPos(joint.x + offset, joint.y);
     labels.at(3)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
     labels.at(3)->SetAngle(joint.rotation);
@@ -393,7 +410,6 @@ inline void ChoicePanel::Update(int step, bool confirm) {
 /* Draw the control once on a layer . */
 inline void ResCtrl::Draw(int layer) { DrawOnce(layer); }
 inline void ChoicePanel::Draw() {
-    TextRenderer *mgr;
     if (showFrame) {
         ResCtrl r;
         r.mode = 2;
@@ -404,23 +420,23 @@ inline void ChoicePanel::Draw() {
         frame->Draw();
         if (showPrompts) {
             r.Clear();
-            r.resId = 0x1aea;
+            r.resId = RES_SOLO_PLAY_QUESTION;
             r.Show(320.0f, 130.0f);
             r.Draw(4);
             prompt0->Draw();
             r.Clear();
-            r.resId = 0x1875;
+            r.resId = RES_JOU_CAPTION_SELECT;
             r.Show(244.0f, 450.0f);
             r.Draw(4);
             prompt1->Draw();
             r.Clear();
-            r.resId = 0x1874;
+            r.resId = RES_JOU_CAPTION_OK;
             r.Show(400.0f, 450.0f);
             r.Draw(4);
         }
     }
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) (*it)->Draw();
-    mgr = TextRenderer::GetInstance();
+    TextRenderer *mgr = TextRenderer::GetInstance();
     for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) mgr->Draw(*jt, 5);
     cursor->Draw();
 }

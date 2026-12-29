@@ -32,7 +32,7 @@ clCGameDemoDK::clCGameDemoDK() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     driver = 0;
     visual = 0;
@@ -45,12 +45,12 @@ clCGameDemoDK::clCGameDemoDK() {
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
     shells->SetAnimLoop();
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
 /* Frees the scene, kart and shells. */
 clCGameDemoDK::~clCGameDemoDK() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete shells;
@@ -66,10 +66,8 @@ clCGameDemoDK::~clCGameDemoDK() {
 int clCGameDemoDK::Update() {
     if (first) {
         first = 0;
-    } else {
-        if ((time += 1.0f) >= 260.0f) {
-            return SCENE_CHALLENGE;
-        }
+    } else if ((time += 1.0f) >= 260.0f) {
+        return SCENE_CHALLENGE;
     }
     DemoScene_Seek(normal, scene, time);
     shells->SetAnimFrame(time);
@@ -83,7 +81,7 @@ int clCGameDemoDK::Update() {
     Vec d;
     PSVECSubtract(&cur, &prev, &d);
     float dist = PSVECMag(&d);
-    if (0.0f != dist && time > 0.0f) {
+    if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);
@@ -109,7 +107,7 @@ int clCGameDemoDK::Update() {
             }
         }
     }
-    if (100.0f == time) {
+    if (time == 100.0f) {
         driver->UseItem(0, 0);
         driver->usesLeft = -1;
     }

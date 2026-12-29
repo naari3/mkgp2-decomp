@@ -6,7 +6,7 @@
 #define SE_CHANNEL(channel) (((channel) & 0xF) << 27)
 #define SE_CHANNEL_MASK 0x78000000
 
-/* Sound ids (SoundMgr_Play, SoundMgr_PlaySE*, ClSound_*): the rows of
+/* Sound ids (SoundMgr_Play, SoundMgr_PlaySE*, clSound::*): the rows of
  * g_soundDefs (clsound/ClSound.cpp). Neither the DOL nor the disc has their
  * names (the disc's selist00.h names only a test set of eight), so each name
  * says where the game plays the sound, and only ids whose callers all agree
@@ -80,6 +80,7 @@ enum SoundId {
     SE_LAND = 0x57,               /* landing after a hop or jump */
     SE_KART_BUMP = 0x58,          /* kart against kart, with voice 0x11 */
     SE_WALL_HIT = 0x59,           /* with voice 0x11 and the wall-hit cooldown */
+    SE_HAMMER_KART_HIT = 0x5C,    /* the heavy hammers of g_hammerPoses, on a kart */
     SE_MR_WATERMELON_HIT = 0x5D,  /* clCGameMR: the watermelon hits the kart */
     SE_EXPLOSION = 0x60,          /* Item_Tick_Explosion */
     SE_KART_SPIN = 0x61,          /* KartFx_Spin while the kart yaws fast */
@@ -173,6 +174,22 @@ enum SoundId {
     SE_SHIELD_BLOCK = 0xD4,        /* an item blocked by ITEMFX_SHIELD */
     SE_MR_CHALLENGE_LOOP = 0xD5,  /* the MR challenge until its end */
     SE_MR_CHALLENGE_CLEAR = 0xD6, /* the MR challenge cleared */
+    /* The voices of each character begin with the name line
+     * (PlayCharacterNameVoice, kCharVoiceSeBase). */
+    SE_VOICE_MARIO = 0xD7,
+    SE_VOICE_LUIGI = 0xEC,
+    SE_VOICE_WARIO = 0x101,
+    SE_VOICE_PEACH = 0x116,
+    SE_VOICE_BOWSER = 0x12B,
+    SE_VOICE_TOAD = 0x141,
+    SE_VOICE_DK = 0x156,
+    SE_VOICE_YOSHI = 0x16B,
+    SE_VOICE_PACMAN = 0x180,
+    SE_VOICE_MSPACMAN = 0x195,
+    SE_VOICE_BLINKY = 0x1AA,
+    SE_VOICE_BLINKY_E = 0x1BF, /* the name line, English version */
+    SE_VOICE_WALUIGI = 0x1C0,
+    SE_VOICE_MAMETCH = 0x1D5,
     SE_KP_DEFEAT = 0x13B          /* the KP challenge's defeat scene, unless Bowser drives */
 };
 

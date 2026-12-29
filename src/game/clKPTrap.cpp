@@ -19,15 +19,14 @@
 #include "game/JObjInline.h"
 #include "libc/stdio.h"
 #include "game/KartPosition.h"
+#include "game/SafeDelete.h"
+#include "game/speed_curves.h"
 
 extern "C" {
 /* a sysdolphin helper no header in include/ declares */
 int HSD_GetNbBits(unsigned int);
 }
 
-/* Original constant pool. Named arrays precede the compiler RTTI strings;
- * the deferred destructor and constructor supply the following literals. */
-#include "game/speed_curves.h"
 /* Never read: the names of a first version of the trap. The compiler drops the
  * table and leaves the strings. */
 static const char *sOldJointNames[3] = {
@@ -40,9 +39,11 @@ static inline HSD_PObj *GetPObj(HSD_DObj *d) {
     }
     return 0;
 }
+
 static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
     return GetPObj(HSD_JObjGetDObj(j));
 }
+
 /* jobj.h's HSD_JObjGetTranslation with its asserts as statements (JObjInline.h
  * has them as expressions). The test of `translate` keeps the copy in memory. */
 static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
@@ -61,7 +62,7 @@ static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
  * faces it adds when it rises from its "atari" joint, and a Kamek
  * (MapEffectFA) at the wall. A wall missing a joint is skipped. */
 clKPTrap::clKPTrap() {
-    int bit;
+    int i;
     unsigned int mask;
     DebugPrintf(" CreateMapEffect : clKPTrap\n");
     model = 0;
@@ -77,12 +78,10 @@ clKPTrap::clKPTrap() {
         } else {
             mask = 1 << 2 | 1 << 4 | 1 << 8;
         }
+    } else if (g_reverseRoundFlag == 0) {
+        mask = 1 << 1 | 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7;
     } else {
-        if (g_reverseRoundFlag == 0) {
-            mask = 1 << 1 | 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7;
-        } else {
-            mask = 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7 | 1 << 8;
-        }
+        mask = 1 << 3 | 1 << 5 | 1 << 6 | 1 << 7 | 1 << 8;
     }
     count = HSD_GetNbBits(mask);
     if (count == 0) {
@@ -90,28 +89,25 @@ clKPTrap::clKPTrap() {
     }
     int used = 0;
     entries = new GrowEntry[count];
-    /* The clear loop shares `bit` with the bit loop below: only a multi-def
-     * counter keeps `li r29,0; mr r30,r29` for the entry offset
-     * (regalloc_patterns 73). */
-    for (bit = 0; bit < count; bit++) {
-        entries[bit].jobj = 0;
-        entries[bit].faces = 0;
-        entries[bit].faceCount = 0;
-        entries[bit].trigger = 0;
-        entries[bit].state = GROW_WAIT;
-        entries[bit].t = 0.0f;
-        entries[bit].scale = 0.0f;
-        entries[bit].sub = 0;
+    for (i = 0; i < count; i++) {
+        entries[i].jobj = 0;
+        entries[i].faces = 0;
+        entries[i].faceCount = 0;
+        entries[i].trigger = 0;
+        entries[i].state = GROW_WAIT;
+        entries[i].t = 0.0f;
+        entries[i].scale = 0.0f;
+        entries[i].sub = 0;
     }
-    for (bit = 0; bit < 32; bit++) {
-        if (mask & (1 << bit)) {
+    for (i = 0; i < 32; i++) {
+        if (mask & (1 << i)) {
             GrowEntry *e = &entries[used];
             char name[32];
-            sprintf(name, "KP_castle_jkabe_%02d_atari_joint", bit);
+            sprintf(name, "KP_castle_jkabe_%02d_atari_joint", i);
             HSD_JObj *a = model->ResolveJointByName(name);
-            sprintf(name, "KP_castle_jkabe_%02d_hani_joint", bit);
+            sprintf(name, "KP_castle_jkabe_%02d_hani_joint", i);
             HSD_JObj *b = model->ResolveJointByName(name);
-            sprintf(name, "KP_castle_jkabe_%02d_joint", bit);
+            sprintf(name, "KP_castle_jkabe_%02d_joint", i);
             e->jobj = model->ResolveJointByName(name);
             if (!e->jobj || !a || !b) {
                 continue;
@@ -152,14 +148,8 @@ clKPTrap::~clKPTrap() {
                 entries[i].faces = 0;
                 entries[i].faceCount = 0;
             }
-            if (entries[i].trigger) {
-                delete entries[i].trigger;
-                entries[i].trigger = 0;
-            }
-            if (entries[i].sub) {
-                delete entries[i].sub;
-                entries[i].sub = 0;
-            }
+            SAFE_DELETE(entries[i].trigger);
+            SAFE_DELETE(entries[i].sub);
         }
         delete[] entries;
     }

@@ -1,8 +1,6 @@
 #ifndef GAME_CLFLOWITEM_H
 #define GAME_CLFLOWITEM_H
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 struct clTimerDisp;
 extern struct clTimerDisp *g_timerDisp;
@@ -10,8 +8,8 @@ extern struct clTimerDisp *g_timerDisp;
 
 #include "game/types/clFlowProcess.h"
 
-struct ItemGridState
-;struct ItemSelectState;
+struct ItemGridState;
+struct ItemSelectState;
 
 /* clFlowItem::subState. */
 enum ItemFlowStep {

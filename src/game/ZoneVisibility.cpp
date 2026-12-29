@@ -5,14 +5,11 @@
  * in. The constructor picks a joint-name list and a zone list for the
  * current cup and round (the Mario and DK cups have none), resolves the
  * joints, and builds a linked list of zones; each frame the first zone
- * containing the camera decides which joints are visible (Update). Real C++
- * for the inlined zone deletes; mangled names are bridged in
- * tools/extab_user_renames.json.
+ * containing the camera decides which joints are visible (Update).
  */
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 
 #include "game/types/ZoneVolume.h"
@@ -329,14 +326,12 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
                 names = sCityNames;
                 descs = sCityReverseZones;
             }
+        } else if (!g_reverseRoundFlag) {
+            names = sCityNames;
+            descs = sCityLongZones;
         } else {
-            if (!g_reverseRoundFlag) {
-                names = sCityNames;
-                descs = sCityLongZones;
-            } else {
-                names = sCityNames;
-                descs = sCityLongReverseZones;
-            }
+            names = sCityNames;
+            descs = sCityLongReverseZones;
         }
         break;
     case CUP_PC:
@@ -368,14 +363,12 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
                 names = sRoadReverseNames;
                 descs = sRoadReverseZones;
             }
+        } else if (!g_reverseRoundFlag) {
+            names = sRoadLongNames;
+            descs = sRoadLongZones;
         } else {
-            if (!g_reverseRoundFlag) {
-                names = sRoadLongNames;
-                descs = sRoadLongZones;
-            } else {
-                names = sRoadLongReverseNames;
-                descs = sRoadLongReverseZones;
-            }
+            names = sRoadLongReverseNames;
+            descs = sRoadLongReverseZones;
         }
         break;
     case CUP_MR_CHALLENGE:

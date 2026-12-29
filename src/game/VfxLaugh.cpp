@@ -9,13 +9,13 @@
 
 /* The effect's callback: binds ef_warai_line.dat;
  * DrawEffect::WaraiLine_FollowItem moves it. */
-extern "C" void Effect_WaraiLine_Update(DrawEffect *self)
+void Effect_WaraiLine_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_WARAI_LINE);
         self->slot.visible = 1;
-        self->work.flags[0] = 0;
+        self->work.wobble.frame = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -34,20 +34,20 @@ void DrawEffect::WaraiLine_FollowItem(Vec pos, unsigned char visible, float scal
             float angles[3] = { DEG_TO_RAD(-30.0f), 0.0f, 0.0f };
             unsigned char shown[3] = { 1, 1, 0 };
 
-            work.flags[0]++;
-            if (work.flags[0] >= 15) {
-                work.flags[0] = 0;
+            work.wobble.frame++;
+            if (work.wobble.frame >= 15) {
+                work.wobble.frame = 0;
             }
-            signed char k = frames[work.flags[0] / 5];
+            signed char k = frames[work.wobble.frame / 5];
             Vec3_Copy(&this->pos, &pos);
             rot.z = angles[k];
             this->scale = scale;
             slot.alpha = alpha;
             slot.SetPositionFromVec(this->pos);
-            DrawEffect_UpdateSlotRotScale(this);
+            UpdateSlotRotScale();
             slot.visible = shown[k];
         } else {
-            work.flags[0] = 0;
+            work.wobble.frame = 0;
         }
     }
 }

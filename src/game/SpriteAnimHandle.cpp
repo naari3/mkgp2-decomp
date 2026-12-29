@@ -12,6 +12,7 @@
 #include "game/types/BackupData.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
+#include "game/SafeDelete.h"
 
 /* The VS bonus setting: this cabinet's link status, or the saved setting
  * while the link is not ready. */
@@ -48,7 +49,7 @@ unsigned char IsCardPlayAvailable(void) {
     return 1;
 }
 
-extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
+void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
     if (!*self) {
         *self = new Sprite(resource->id);
         (*self)->SetPos(x, y);
@@ -76,10 +77,7 @@ SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {
 
 SpriteAnimHandle::~SpriteAnimHandle() {
     Flush();
-    if (sprite) {
-        delete sprite;
-        sprite = 0;
-    }
+    SAFE_DELETE(sprite);
 }
 
 /* Passes the parameters that changed (up to 50, ending at -1) to the

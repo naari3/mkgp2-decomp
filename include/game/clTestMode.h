@@ -3,9 +3,9 @@
 
 /* Functions of clTestMode.cpp that other units call: the service menu's
  * card-face prints, with the full flow and as a test. */
-extern "C" {
 void Sci2Card_StartFullCardFace(void);
 void Sci2Card_StartTestCardFace(void);
+extern "C" {
 }
 
 #include "game/clJobRunner.h"
@@ -69,6 +69,7 @@ public:
     void DrawItems(int sel);
     void DrawCardDataCheckItems();
     void DrawStandardItems(TestMenuLine *items);
+    void DrawLines(TestMenuLine *lines, int sel); /* TestMenuPage.h */
 
     /* The pages (enum TestPageId), in the file's order; startCursor is
      * always -1. */

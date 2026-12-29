@@ -2,14 +2,13 @@
 #define GAME_CLDRAWMANAGER_H
 
 #include "game/Clamp.h"
+#include "game/Debug.h"
 #include "game/types/teSingleton.h"
 
 /* clDrawManager (RTTI "clDrawManager", a teSingleton<clDrawManager>): the
  * singleton that collects draw callbacks into depth buckets and runs them
  * back to front. Defined in clDrawManager.cpp; teSingleton<clDrawManager>::ms_instance is the instance
  * (DrawManager_GetOrCreate). */
-
-extern "C" void DebugPrintf(const char *fmt, ...);
 
 typedef void (*DrawCallback)(void *);
 
@@ -115,15 +114,12 @@ public:
     }
 };
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct clDrawManager;
-
-extern "C" {
 
 struct clDrawManager *DrawManager_GetOrCreate();
 void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
+extern "C" {
+
 
 }
 

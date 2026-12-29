@@ -34,6 +34,7 @@ enum KPCharaKind {
     KPCHARA_NOKO = 1,  /* Koopa Troopa */
     KPCHARA_MKOOPA = 2 /* Mecha-Koopa */
 };
+
 /* Model, culling radius, height and scale of each kind. */
 static const CoursePropResource sKinds[3] = {
     { "KPC_pata.dat", 20.0f, 20.0f, 1.0f },
@@ -113,12 +114,10 @@ static const CoursePropData **SelectCourseProps() {
         } else {
             return sReverseProps;
         }
+    } else if (!g_reverseRoundFlag) {
+        return sLongProps;
     } else {
-        if (!g_reverseRoundFlag) {
-            return sLongProps;
-        } else {
-            return sLongReverseProps;
-        }
+        return sLongReverseProps;
     }
 }
 
@@ -146,10 +145,8 @@ inline void clKPCharaData_NokoPata::Update() {
         if (near) {
             state = STATE_NOTICE;
             frame = 41.0f;
-        } else {
-            if ((frame += 1.0f) > 40.0f) {
-                frame = 0.0f;
-            }
+        } else if ((frame += 1.0f) > 40.0f) {
+            frame = 0.0f;
         }
         break;
     case STATE_NOTICE:
@@ -162,10 +159,8 @@ inline void clKPCharaData_NokoPata::Update() {
         if (!near) {
             state = STATE_RETURN;
             frame = 101.0f;
-        } else {
-            if ((frame += 1.0f) > 100.0f) {
-                frame = 60.0f;
-            }
+        } else if ((frame += 1.0f) > 100.0f) {
+            frame = 60.0f;
         }
         break;
     case STATE_RETURN:

@@ -26,7 +26,7 @@
 int g_cardMode;
 
 /* The card mode for the next menu: 2 when another round follows, else 1. */
-inline int RoundResult::SelectCardMode() {
+inline int clRsInfomation::SelectCardMode() {
     int mode = 1;
     if (hasNext) {
         mode = 2;
@@ -38,7 +38,7 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
     clButtonLamp::GetInstance();
     clButtonLamp::GetInstance()->SetEnabled(1);
     clMnSetting_GetInstance();
-    RoundResult *cfg = RoundResult_GetInstance();
+    clRsInfomation *cfg = RoundResult_GetInstance();
     if (cfg->flagE == 0) {
         g_cardMode = 0;
         g_playConfirmed = 0;
@@ -58,8 +58,8 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
             if (teSingleton<clMenuInput>::GetInstance() == 0) {
                 CreateInputState();
             }
-            if (!clStream_IsPlaying(BGM_SYS_SLT)) {
-                ClSound_PlayBgm(BGM_SYS_SLT);
+            if (!clSound::isStreamPlaying(BGM_SYS_SLT)) {
+                clSound::playBgm(BGM_SYS_SLT);
             }
         }
     }
@@ -72,18 +72,18 @@ clMnSystem::~clMnSystem() {
     SetReverseRoundFlag(reverse);
     g_courseVariantIdx = variant;
     g_roundIndex = roundIndex;
-    g_roundItemChoices[0] = items[0];
-    g_roundItemChoices[1] = items[1];
-    g_roundItemChoices[2] = items[2];
+    for (int i = 0; i < 3; i++) {
+        g_roundItemChoices[i] = items[i];
+    }
     SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
-    clStream_StopIfPlaying(BGM_SYS_SLT);
+    clSound::stopStreamIfPlaying(BGM_SYS_SLT);
     SpriteHandle_ResetAll();
     clButtonLamp::Destroy();
     teSingleton<clMenuInput>::DeleteInstance();
 }
 
-extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
+clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
 
 void clMnSystem::Destroy() { delete this; }
 
@@ -94,11 +94,10 @@ void clMnSystem::Update() {
         SINGLETON_INSTANCE(teSingleton<clMenuInput>::ms_instance)->ProcessInput();
     }
     if (task == 0) {
-        int st = state;
-        if (st == MNSYSTEM_DONE) {
+        if (state == MNSYSTEM_DONE) {
             done = true;
-        } else if (st != MNSYSTEM_EJECT) {
-            StartTask(st);
+        } else if (state != MNSYSTEM_EJECT) {
+            StartTask(state);
         }
     }
     if (task != 0) {
@@ -191,10 +190,8 @@ void clMnSystem::OnTaskDone(int st) {
             if (clMnSetting_GetInstance()->standalone) {
                 role = 0;
                 SetLocalPcbRole(PCBROLE_NONE);
-                {
-                    clMnSetting *setting = clMnSetting_GetInstance(); /* the scope matters */
-                    setting->role = 0;
-                }
+                clMnSetting *setting = clMnSetting_GetInstance();
+                setting->role = 0;
                 StrPcb_GetInstance()->ForceRunNeutral();
                 StrPcb_GetInstance()->ResetCommandsNeutral(1);
                 state = MNSYSTEM_MENU;
@@ -236,9 +233,9 @@ void clMnSystem::OnTaskDone(int st) {
     }
 }
 
-extern "C" {
 clSceneInterface *clMnSystem01Battle_Create(void);
 clSceneInterface *clMnSystem01Single_Create(void);
+extern "C" {
 }
 
 clMnSystem01::clMnSystem01() : task(0) {
@@ -263,7 +260,7 @@ clMnSystem01::~clMnSystem01() {
     ModelBank_Destroy();
 }
 
-extern "C" clMnSystem01 *clMnSystem01_Create(void) { return new clMnSystem01; }
+clMnSystem01 *clMnSystem01_Create(void) { return new clMnSystem01; }
 
 void clMnSystem01::Destroy() { delete this; }
 
@@ -317,7 +314,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         break;
     }
     fade->Set(255, 0, 15);
-    ClSound_PlayBgm(BGM_SYS_SLT);
+    clSound::playBgm(BGM_SYS_SLT);
     list->AddInitialTask();
     int id = state;
     int mode;
@@ -334,7 +331,7 @@ clMnSystem01Single::~clMnSystem01Single() {
     clMnLabelManager_Free();
 }
 
-extern "C" clSceneInterface *clMnSystem01Single_Create(void) { return new clMnSystem01Single; }
+clSceneInterface *clMnSystem01Single_Create(void) { return new clMnSystem01Single; }
 
 void clMnSystem01Single::Destroy() { delete this; }
 
@@ -479,7 +476,7 @@ clMnSystem01Battle::~clMnSystem01Battle() {
     clMnLabelManager_Free();
 }
 
-extern "C" clSceneInterface *clMnSystem01Battle_Create(void) { return new clMnSystem01Battle; }
+clSceneInterface *clMnSystem01Battle_Create(void) { return new clMnSystem01Battle; }
 
 void clMnSystem01Battle::Destroy() { delete this; }
 
@@ -550,7 +547,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
         if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
-            ClSound_PlayBgm(BGM_SYS_SLT);
+            clSound::playBgm(BGM_SYS_SLT);
             bgmStarted = true;
         }
     }

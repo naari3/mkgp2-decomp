@@ -5,10 +5,10 @@
 
 /* Where one of clKPChara's course characters stands: position, facing and
  * kind (index into sKinds). */
-typedef struct CoursePropData {
+struct CoursePropData {
     Vec position;
     float yaw;
     int kind;
-} CoursePropData;
+};
 
 #endif /* GAME_TYPES_COURSEPROPDATA_H */

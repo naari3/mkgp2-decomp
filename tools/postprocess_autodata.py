@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules, also under python3 -I
 from postprocess_extab_user import find_llvm_objcopy
 
 SECS = (".rodata", ".data", ".sdata", ".sdata2")

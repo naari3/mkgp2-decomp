@@ -2,7 +2,6 @@
  * (RaceContextSlot, types/RaceContextSlot.h): one slot per race kart, ghost or
  * CPU kart and per live item, which items use to find and lock onto a kart. */
 #include "game/types/RaceContextArray.h"
-#include "game/RaceContext.h"
 #include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/Vec.h"
@@ -12,7 +11,6 @@
 #include "game/ItemAlias.h"
 #include <dolphin/mtx.h>
 #include "game/ItemObjectAccess.h"
-#include "game/types/operator_new.h"
 #include "game/PathCursor.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec3c.h"
@@ -249,9 +247,9 @@ void RaceContextArray::PerFrameUpdate() {
         if (slot->IsAlive() == 1) {
             if (slot->srcMtx != 0) {
                 PSMTXCopy(*slot->srcMtx, slot->srcCopy);
-                slot->srcCopy[0][3] = 0.0f;
-                slot->srcCopy[1][3] = 0.0f;
-                slot->srcCopy[2][3] = 0.0f;
+                for (int i = 0; i < 3; i++) {
+                    slot->srcCopy[i][3] = 0.0f;
+                }
                 PSMTXTranspose(slot->srcCopy, slot->mtx);
                 slot->pos.x = (*slot->srcMtx)[0][3];
                 slot->pos.y = (*slot->srcMtx)[1][3];

@@ -23,7 +23,6 @@
 #include "game/speed_curves.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
-#include "game/ItemHitRegistry.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -33,17 +32,32 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemReactInline.h"
+#include "game/KartPosition.h"
+
+/* The animations of the flower's model. */
+enum PakkunAnim {
+    PAKKUNANIM_CLOSED = 0,
+    PAKKUNANIM_IDLE = 1,
+    PAKKUNANIM_BITE = 2,
+    PAKKUNANIM_GROW = 3
+};
 
 /* The pakkun flower tick addresses its joints relative to this table. */
-const PaceKey g_pakkunHandPaceKeys = {
-    { 0.0f, 25.0f, 40.0f, 60.0f },
-    { 1.0f, 0.8f, 1.2f, 1.0f }
-};
 
 /* Defined below. */
 void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work);
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w);
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
+
+/* Lets go of the kart the hand holds and stops its hits. */
+static inline void ReleaseHand(PakkunFlowerWork *w) {
+    if (w->hand != 0) {
+        ItemTracker_ReleaseLock(w->hand);
+    }
+    if (w->hand != 0) {
+        w->hand->hitState = ITEMHIT_OFF;
+    }
+}
 
 /* Per-frame tick of the pakkun flower item. On spawn it allocates its partner
  * object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints between
@@ -80,7 +94,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_PakkunFlower_LaunchAndTickStateMachine(self, w);
         break;
@@ -95,18 +109,18 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         case ITEM_REACT_TETHER:
             switch (self->step) {
             case ITEM_STEP_SETUP:
-                Item_StopNoShadow(self);
+                self->StopNoShadow();
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
                 if (w->hand != 0) {
-                    w->hand->sprite.SetAnim(0);
+                    w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
                 }
                 w->pace = 1.0f;
                 self->step++;
             case ITEM_STEP_RUN:
                 break;
             }
-            Item_PullBackThenFinish(self, &w->tether, w->tetherScale, 0.0f, 0.0f);
+            self->PullBackThenFinish(&w->tether, w->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             PakkunFlower_FadeOut(self, w);
@@ -115,10 +129,10 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         Item_FreeAndClear(&w->hand);
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     if (w->thrown != 0) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
@@ -178,15 +192,15 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->thrown = 0;
             if (w->hand != 0) {
-                w->hand->sprite.SetAnim(0);
+                w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
             }
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, ITEMHOLD_FADE_IN);
@@ -195,7 +209,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
@@ -205,10 +219,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 if (w->hand != 0) {
                     w->hand->rotation.y = DEG_TO_RAD(180.0f) + self->rotation.y;
                 }
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &w->launch);
+                self->Discard(&w->launch);
                 break;
             }
             break;
@@ -242,9 +256,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                     w->hand->hitState = ITEMHIT_OFF;
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-                Item_ApplyHitImpulse(self);
-                Item_Bounce(self, 1.0f, 0.1f);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->ApplyHitImpulse();
+                self->Bounce(1.0f, 0.1f);
+                self->React(ITEM_REACT_ITEM_HIT);
                 break;
             }
             if (self->CheckWallCollision(&n)) {
@@ -254,15 +268,15 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 if (landed != 0) {
                     SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_SMALL);
-                    Item_Stop(self);
-                    Item_NextStep(self);
+                    self->Stop();
+                    self->NextStep();
                 }
             } else {
                 self->hitState = ITEMHIT_OFF;
                 if (w->hand != 0) {
                     w->hand->hitState = ITEMHIT_OFF;
                 }
-                Item_React(self, ITEM_REACT_FELL);
+                self->React(ITEM_REACT_FELL);
             }
             break;
         }
@@ -278,14 +292,17 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             }
             w->timers[0] = 120;
             if (w->hand != 0) {
-                w->hand->sprite.SetAnim(3);
+                w->hand->sprite.SetAnim(PAKKUNANIM_GROW);
             }
             self->subStep++;
             self->mode = 0;
         case PAKKUN_GROW:
             if (w->hand != 0) {
                 float x = w->hand->sprite.frame;
-                PaceKey k = g_pakkunHandPaceKeys;
+                PaceKey k = {
+                    { 0.0f, 25.0f, 40.0f, 60.0f },
+                    { 1.0f, 0.8f, 1.2f, 1.0f }
+                };
                 k.Eval(x, &w->pace);
                 if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;
@@ -295,7 +312,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 w->timers[0] = 900;
                 w->pace = 1.0f;
                 if (w->hand != 0) {
-                    w->hand->sprite.SetAnim(1);
+                    w->hand->sprite.SetAnim(PAKKUNANIM_IDLE);
                 }
                 w->hits = 0;
                 self->subStep++;
@@ -324,14 +341,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_HELD:
-            Item_HitOffKeepTarget(self, &w->target);
-            if (w->hand != 0) {
-                ItemTracker_ReleaseLock(w->hand);
-            }
-            if (w->hand != 0) {
-                w->hand->hitState = ITEMHIT_OFF;
-            }
-            Item_React(self, ITEM_REACT_TETHER);
+            self->HitOffKeepTarget(&w->target);
+            ReleaseHand(w);
+            self->React(ITEM_REACT_TETHER);
             return;
         }
         if (w->hand != 0) {
@@ -354,10 +366,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 break;
             case ITEMCOLL_HELD:
                 w->target = ItemTracker_GetTargetKart(w->hand);
-                Item_HitOff(self);
+                self->HitOff();
                 ItemTracker_ReleaseLock(w->hand);
                 w->hand->hitState = ITEMHIT_OFF;
-                Item_React(self, ITEM_REACT_TETHER);
+                self->React(ITEM_REACT_TETHER);
                 return;
             }
         }
@@ -370,27 +382,17 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             kicked = 1;
         }
         if (kicked) {
-            Item_HitOff(self);
-            if (w->hand != 0) {
-                ItemTracker_ReleaseLock(w->hand);
-            }
-            if (w->hand != 0) {
-                w->hand->hitState = ITEMHIT_OFF;
-            }
+            self->HitOff();
+            ReleaseHand(w);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            Item_ApplyHitImpulse(self);
-            Item_Bounce(self, 1.0f, 0.1f);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->ApplyHitImpulse();
+            self->Bounce(1.0f, 0.1f);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->subStep == PAKKUN_SNAP && self->RemoveHitEntry(w->timers[0])) {
-            Item_HitOff(self);
-            if (w->hand != 0) {
-                ItemTracker_ReleaseLock(w->hand);
-            }
-            if (w->hand != 0) {
-                w->hand->hitState = ITEMHIT_OFF;
-            }
+            self->HitOff();
+            ReleaseHand(w);
             Item_FreeAndClear(&w->hand);
             self->FreeToPool();
         }
@@ -403,9 +405,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_SetFadeDelay(self, &w->timers[0]);
+        self->SetFadeDelay(&w->timers[0]);
         if (w->hand != 0) {
-            w->hand->sprite.SetAnim(0);
+            w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
         }
         w->pace = 1.0f;
         self->step++;
@@ -413,12 +415,12 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
         break;
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
-    Item_FallUnlessTimeout(self, -0.1f);
+    self->FallUnlessTimeout(-0.1f);
     self->EaseScale(4.5f);
 }
 
@@ -428,6 +430,7 @@ enum PakkunFlowerState {
     PAKKUN_PICK = 1,
     PAKKUN_BITE = 2
 };
+
 /* flowerReturn.step in PAKKUN_PICK and in PAKKUN_BITE. */
 enum PakkunPickStep { PAKKUN_PICK_START, PAKKUN_PICK_SEARCH };
 enum PakkunBiteStep { PAKKUN_BITE_START, PAKKUN_BITE_TURN, PAKKUN_BITE_SNAP };
@@ -445,7 +448,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
     }
     switch (hand->flowerReturn.state) {
     case PAKKUN_IDLE:
-        hand->sprite.SetAnim(1);
+        hand->sprite.SetAnim(PAKKUNANIM_IDLE);
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
     case PAKKUN_PICK: {
@@ -464,10 +467,9 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
 
-                    Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
+                    KartDriver_ReadMatrix(m, kart);
                     Mtx44_GetTranslation_ColMajor(&pos, m);
-                    float yaw = Mtx44_GetYawOfPosZ(m);
-                    Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
+                    Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - Mtx44_GetYawOfPosZ(m));
                     float dist = Vec3_HorizontalDistance(&hand->position, &pos);
                     if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
                         hand->common.target = kart;
@@ -496,7 +498,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         case PAKKUN_BITE_TURN:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
             if (dist < 100.0f) {
-                hand->sprite.SetAnim(2);
+                hand->sprite.SetAnim(PAKKUNANIM_BITE);
                 ItemTracker_SetTrackPhase(hand, 1);
                 SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position);
                 hand->flowerReturn.step++;

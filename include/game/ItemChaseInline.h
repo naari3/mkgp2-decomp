@@ -5,7 +5,6 @@
 
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/types/math_fns.h"
 #include "game/DegToRad.h"
 #include "game/Item.h"
 #include "game/ItemMotionInline.h"
@@ -15,7 +14,7 @@
 static inline void Item_ChaseKart(ItemObject *&item, float cap50, float cap)
 {
     item->HomingScanAndSteer(&item->rotation.y, 0);
-    Item_AccelForClass(item, cap50, cap);
+    item->AccelForClass(cap50, cap);
     RaceVoice_OnItemMove(&item->position.x);
 }
 

@@ -12,6 +12,7 @@
  */
 
 #include "game/CardTrack.h"
+#include "game/SafeDelete.h"
 
 /* The singleton pointer opens this file's .sdata2, although the two functions
  * below write it: a mutable member of a const object. ASSUMED: the struct
@@ -280,12 +281,10 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
 unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, unsigned char last,
                                          unsigned char highlight)
 {
-    int len;
-
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    len = strlen(text) + 3;
+    int len = strlen(text) + 3;
     if (len > 0xF6) {
         return 0;
     }
@@ -388,14 +387,13 @@ void Sci2Card::Tick()
     unsigned char enq;
     int r;
 
-    const int state = m_state;
-    if (state == SCI2CARD_IDLE || state == SCI2CARD_HALTED) {
+    if (m_state == SCI2CARD_IDLE || m_state == SCI2CARD_HALTED) {
         return;
     }
     if (m_retry < 0) {
         return;
     }
-    switch (state) {
+    switch (m_state) {
     case SCI2CARD_SEND:
         if (m_sendDelay-- > 0) {
             return;
@@ -452,12 +450,12 @@ void Sci2Card::Tick()
     }
 }
 
-extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
+Sci2Card *Sci2Card_Singleton_Get(void)
 {
     return g_sci2CardInstance.p;
 }
 
-extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
+Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
 {
     if (g_sci2CardInstance.p == 0) {
         g_sci2CardInstance.p = new Sci2Card();
@@ -465,12 +463,9 @@ extern "C" Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
     return g_sci2CardInstance.p;
 }
 
-extern "C" void Sci2Card_Shutdown(void)
+void Sci2Card_Shutdown(void)
 {
-    if (g_sci2CardInstance.p != 0) {
-        delete g_sci2CardInstance.p;
-        g_sci2CardInstance.p = 0;
-    }
+    SAFE_DELETE(g_sci2CardInstance.p);
 }
 
 /*
@@ -480,8 +475,6 @@ extern "C" void Sci2Card_Shutdown(void)
 unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
                                     unsigned char subCmd, unsigned char *data, int dataLen)
 {
-    unsigned char *q;
-
     if (data == 0 && dataLen > 0) {
         return 0;
     }
@@ -495,9 +488,9 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     buf[1] = 6;
     buf[1] += (unsigned char)dataLen;
     buf[2] = subCmd;
-    buf[3] = 0;
-    buf[4] = 0;
-    buf[5] = 0;
+    for (int i = 3; i < 6; i++) {
+        buf[i] = 0;
+    }
     unsigned char *p = buf + 6;
     if (dataLen > 0) {
         memcpy(p, data, dataLen);
@@ -505,7 +498,7 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     }
     *p = SCI2_ETX;
     int len = dataLen + 5;
-    q = buf + 2;
+    unsigned char *q = buf + 2;
     int sum = buf[1];
     for (int i = len; i > 0; i--) {
         sum ^= *q++;
@@ -535,7 +528,6 @@ Sci2Card::Sci2Card()
 
 void Sci2Card::AllocAndOpenSci2()
 {
-    m_port = new Sci2Port(9600, 8, Sci2Port::PARITY_NONE, 1);
-    Sci2Port *port = m_port;
-    port->Open();
+    m_port = new clTriforceSci2Device(9600, 8, clTriforceSci2Device::PARITY_NONE, 1);
+    m_port->Open();
 }

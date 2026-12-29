@@ -7,9 +7,7 @@
 #include "game/clRom.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneFog.h"
-#include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/clNormal3D.h"
@@ -23,20 +21,15 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ItemObjectManager.h"
 #include "game/SceneDrawList.h"
+#include "game/types/SceneLightSlot.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 
 /*
  * Kart demo scenes (0x8020F44C..0x80210A50): a course scene, a kart driver
  * with its tornado effect and some extra models, run for a fixed time with
- * a fade in / fade out.
- *
- *   DemoRoot = clJobRunner
- *     DemoBase (vtable __vt__11clCGameDemo, inline)
+ * a fade in / fade out. The scenes are clCGameDemo classes.
  */
-
-extern "C++" {
-}
 
 /* The course camera: clACamera. */
 #include "game/types/clACamera.h"
@@ -46,23 +39,9 @@ struct DemoDriver : KartDriver {
     DemoDriver(int character, Mtx matrix) : KartDriver(GetDisplayBufferIndex(), character, matrix, 0, 0, 0) {}
 };
 
-struct DemoRoot {
-    DemoRoot();
-    virtual int Update();
-    virtual void Draw();
-    virtual ~DemoRoot();
-};
-
-struct DemoBase : DemoRoot {
-    DemoBase() {}
-    virtual ~DemoBase() {}
-    virtual void _keyB();
-};
-
 class clDrawManager;
 
 extern "C" {
-struct InputManager;
 struct KartVisual;
 }
 
@@ -77,8 +56,8 @@ static inline float DemoClamp(float v, float lo, float hi) {
 }
 
 /* The managers a demo scene starts from: no resource loading in
- * progress, the draw manager, the DMA and sound channels, and empty item
- * and course object managers. */
+ * progress, the draw manager, empty scene light slots, the ROM table's
+ * paths cleared, and empty item object and effect slot managers. */
 static inline void DemoScene_InitManagers(void)
 {
     SetResourceLoadingFlag(0);
@@ -90,7 +69,7 @@ static inline void DemoScene_InitManagers(void)
 }
 
 /* What a demo scene's destructor gives back at the end: the item
- * objects, VFX slots, ROM tables, draw list and draw manager, then any
+ * objects, VFX slots, ROM tables, scene lights and draw manager, then any
  * ROM resources still held. */
 static inline void DemoScene_ReleaseManagers(void)
 {
@@ -134,9 +113,9 @@ static inline void DemoScene_CreateKart(KartDriver *&driver, KartVisual *&visual
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, tires, 0.0f);
 }
 
-/* The start of a demo scene's frame: draw buckets cleared, the
- * transparent list sorted and drawn, the camera's debug lines flushed and
- * the course fog set. The camera goes by address: the scenes read the
+/* The start of a demo scene's frame: draw buckets cleared, the scene
+ * lights nearest the camera made current, the camera's debug lines flushed
+ * and the course fog set. The camera goes by address: the scenes read the
  * member after the two calls. */
 static inline void DemoScene_BeginDraw(clACamera **scene)
 {
@@ -147,15 +126,16 @@ static inline void DemoScene_BeginDraw(clACamera **scene)
 }
 
 /* The end of a demo scene's constructor: no race camera, the Lakitu
- * start not played, the camera made the course scene, the course model
- * put on draw layer 4 (its handle in *drawHandle) and resource loading on.
+ * start not played, the camera made the course scene, the course model's
+ * lights in the scene light slots (their owner id in *lightsOwner) and
+ * resource loading on.
  * The members go by address: the constructors read them after the calls. */
-static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal, int *drawHandle)
+static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal, int *lightsOwner)
 {
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(*scene);
-    *drawHandle = SceneLights_RegisterArchive((*normal)->archive, 4);
+    *lightsOwner = SceneLights_RegisterArchive((*normal)->archive, SCENELIGHT_LOCAL);
     SetResourceLoadingFlag(1);
 }
 

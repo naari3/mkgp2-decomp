@@ -19,7 +19,6 @@ struct OrbitItemWork {
     /* 0x04C */ struct DrawEffect *fx;  /* DrawEffect following the item */
     /* 0x050 */ unsigned char pad_050[0x40];
     /* 0x090 */ signed char active;
-    /* 0x091 */ unsigned char pad_091[0x3];
     /* 0x094 */ void *owner;
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ unsigned char pad_09C[0x4];

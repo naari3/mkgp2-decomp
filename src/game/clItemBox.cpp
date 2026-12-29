@@ -16,7 +16,6 @@
 #include "game/clItemBox.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/GXChannel.h"
 #include "game/Terrain.h"
@@ -30,7 +29,6 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/random.h"
-#include "game/StrPcbDevice.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 
 extern "C" clItemBoxStep g_itemBoxStepTable[4];
@@ -251,14 +249,12 @@ void clItemBox::TransitionToDebris(float hx, float hy, float hz) {
     debris->Burst(&position, hx, hy, hz);
 }
 
-extern "C" {
 clItemBoxStep g_itemBoxStepTable[4] = {
     PMF_OF(&clItemBox::PopOut),
     PMF_OF(&clItemBox::Bobbing),
     PMF_OF(&clItemBox::Debris),
     PMF_OF(&clItemBox::Idle),
 };
-}
 
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
 
@@ -308,7 +304,7 @@ int clItemBox::Debris() {
  * it is set to 1 the first frame, so the box pops out again on the next
  * frame (step 0, timer and scale from 0). */
 int clItemBox::Idle() {
-    timer += (1.0f / 180.0f);
+    timer += 1.0f / 180.0f;
     if (timer < 1.0f) {
         timer = 1.0f;
         return ITEMBOX_GONE;
@@ -325,9 +321,9 @@ BoxParticle::BoxParticle() : age(0.0f) {}
 
 /* Burst with the hit direction given as a vector (DebrisResponder). */
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
-    float bz, by, bx, x, y, dz, dy;
-    dz = direction.z;
-    dy = direction.y;
+    float bz, by, bx, x, y;
+    float dz = direction.z;
+    float dy = direction.y;
     float dx = direction.x;
     active = 1;
     bz = 1.5f * dz;
@@ -366,7 +362,7 @@ unsigned char DebrisResponder::TickDebris() {
     return DebrisBurst_Tick(debris) == 0;
 }
 
-extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
+void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
@@ -374,9 +370,9 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
     m.RotateY(particle->rotation);
     m.RotateX(particle->spin);
     m.SetTranslation(particle->x, particle->y, particle->z);
-    m.v[0] *= particle->scale; m.v[4] *= particle->scale; m.v[8] *= particle->scale;
-    m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
-    m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;
+    for (int i = 0; i < 3; i++) {
+        m.v[i] *= particle->scale; m.v[i + 4] *= particle->scale; m.v[i + 8] *= particle->scale;
+    }
     Mtx4x4_TransposeTo4x3(&m, transform);
     g_itemBoxDebrisChannel->PushTransform(transform);
 }

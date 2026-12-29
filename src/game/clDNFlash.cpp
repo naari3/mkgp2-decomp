@@ -1,7 +1,6 @@
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/types/Vec.h"
@@ -11,6 +10,12 @@
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SafeDelete.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_RenderMode.h"
+#include "game/types/KartDriver.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
 
 /*
  * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
@@ -37,7 +42,7 @@ struct TriggerBox {
 extern "C" {
 extern const Vec g_dnFlashAreaMin[4];
 extern const Vec g_dnFlashAreaMax[4];
-int rand(void);
+int rand(void); /* MSL's <stdlib.h>, which game units are built without */
 }
 
 extern const float g_dnFlashScales[3];
@@ -48,6 +53,7 @@ extern const TriggerBox g_dnFlashTriggerBoxes[4];
 template <class T> T Min(const T &a, const T &b) {
     return a < b ? a : b;
 }
+
 template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 
 /* The cell of a 3x3 grid that p is in (column by x, row by z), -1 outside
@@ -72,11 +78,6 @@ static inline int AreaIndexV(const Vec &p) {
     }
     return ix + iz * 3;
 }
-#include "game/types/HSD_JObj.h"
-#include "game/types/HSD_RenderMode.h"
-#include "game/types/KartDriver.h"
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 extern const float g_dnFlashScales[3] = {9.0f, 11.0f, 7.0f};
 extern const float g_dnFlashAreaX[3] = {2000.0f, 3300.0f, 10000.0f};
 extern const float g_dnFlashAreaZ[3] = {-3700.0f, -5700.0f, -15000.0f};
@@ -215,10 +216,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
 }
 
 clDNFlash::~clDNFlash() {
-    if (fx) {
-        delete fx;
-        fx = 0;
-    }
+    SAFE_DELETE(fx);
     DebugPrintf(" DeleteMapEffect : clDNFlash\n");
 }
 

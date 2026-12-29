@@ -11,7 +11,7 @@ struct CameraFrustum;
  * it is outside the covered zones (0x1C bytes), game/misc3d/RainScreen.cpp.
  * Update places it on the camera's axis and
  * scrolls its texture, Draw draws it, the destructor frees it. */
-typedef struct RainScreen {
+struct RainScreen {
     struct clNormal3D *model;   /* 0x00 */
     Vec pos;                   /* 0x04 */
     float scale;                /* 0x10 */
@@ -21,6 +21,6 @@ typedef struct RainScreen {
     ~RainScreen();
     void Draw();
     void Update(CameraFrustum *frustum, float (*view)[4]);
-} RainScreen;
+};
 
 #endif /* GAME_TYPES_RAINSCREEN_H */

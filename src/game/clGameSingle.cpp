@@ -1,11 +1,9 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/InputButtons.h"
-#include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"
 #include "game/clItemBoxManager.h"
-#include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
@@ -39,7 +37,6 @@
 
 #include "game/types/ItemSelect.h"
 
-
 #include "game/HudManager.h"
 
 #include "game/types/ItemShowcase.h"
@@ -48,10 +45,8 @@
 #include "game/clLineManager.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
-typedef clInputInterface InputPlayer;
 #include "game/speed_curves.h"
 #include "game/RaceSoundInline.h"
-
 #include "game/types/clGameSingle.h"
 #include "game/KartItem.h"
 #include "game/RankLog.h"
@@ -60,33 +55,18 @@ typedef clInputInterface InputPlayer;
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 #include "game/HitMessageOverlay.h"
-
-extern "C" {
+#include "game/clGameSingle.h"
 #include "sysdolphin/baselib/random.h"
-unsigned char g_rendererActivated;
-PathManager *g_pathManager;
-int g_raceEndExitTimer;
-int g_playerKartSlot;
-unsigned char g_lakituDropOrderIssued;
-HSD_LObj *g_raceLight; /* the course light set (GetCourseLightDesc); clShadow takes it too */
-int g_raceRandSeed;
-unsigned char g_fullThrottleHoldFlag;
-unsigned int g_prevFrameTimestampHi;
-unsigned int g_prevFrameTimestampLo;
 #include "game/Backup.h"
-extern int g_vsPeerLap;
 #include "game/RaceClock.h"
-
 #include "game/clGame.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/RaceContext.h"
 #include "game/car.h"
 #include "game/RaceFrame.h"
-#include "game/ItemSelect.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -97,37 +77,42 @@ extern int g_vsPeerLap;
 #include <dolphin/os/OSTime.h>
 #include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
-
 #include "game/types/clScreenEffect.h"
-Vec g_raceCamEye;
-Vec g_raceCamInterest;
 #include "game/clEzTop.h"
-
-#include "game/ItemShowcase.h"
 #include "libc/stdlib.h"
 #include "game/InputMgr.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
-#include "game/clObjCollChecker.h"
-#include "game/LapBanner.h"
-
 #include "game/CoinSystem.h"
-
 #include "game/clDrawManager.h"
-
-#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
-
-#include "game/ClRomTable_PurgeAll.h"
 #include "game/clRom.h"
 #include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/QuantizeInput.h"
-}
-
+#include "game/SafeDelete.h"
 #include "game/HsdRefInline.h"
 #include "game/SceneDrawInline.h"
+typedef clInputInterface InputPlayer;
+
+extern "C" {
+unsigned char g_rendererActivated;
+PathManager *g_pathManager;
+int g_raceEndExitTimer;
+int g_playerKartSlot;
+unsigned char g_lakituDropOrderIssued;
+HSD_LObj *g_raceLight; /* the course light set (GetCourseLightDesc); clShadow takes it too */
+int g_raceRandSeed;
+unsigned char g_fullThrottleHoldFlag;
+unsigned int g_prevFrameTimestampHi;
+unsigned int g_prevFrameTimestampLo;
+extern int g_vsPeerLap;
+
+Vec g_raceCamEye;
+Vec g_raceCamInterest;
+
+}
 
 static int CcClass_Get(void) {
     return g_ccClass;
@@ -187,7 +172,7 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("ObjectWorkInit()", heap);
     VfxSlotMgr_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
-    environment = new CourseEnvironment;
+    environment = new clMap;
     heap = HeapStats_DumpForTag("map", heap);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     heap = HeapStats_DumpForTag("map manager", heap);
@@ -219,11 +204,9 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("player car", heap);
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
-    {
-        float *m = g_carObjects[0]->GetTransformMatrix();
-        g_pathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
-                                        g_carObjects[0]->GetDriver(), &m[12], &m[13], &m[14]);
-    }
+    float *m = g_carObjects[0]->GetTransformMatrix();
+    g_pathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
+                                    g_carObjects[0]->GetDriver(), &m[12], &m[13], &m[14]);
     heap = HeapStats_DumpForTag("center", heap);
     lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot);
     lakitu->SetCountdownHoldFrames(10000);
@@ -234,19 +217,17 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("jugemu camera", heap);
     g_lakituDropOrderIssued = 0;
     ProcessSystemTick("OK jugemu & etc!!");
-    {
-        float x;
-        float y;
-        scene->GetPerspective(&x, &y);
-        x += 10.0f;
-        scene->SetPerspective(x, y);
-    }
+    float x;
+    float y;
+    scene->GetPerspective(&x, &y);
+    x += 10.0f;
+    scene->SetPerspective(x, y);
     scene->SetFarClip(GetCourseFarPlane());
     g_lakituStartAnimDone = 0;
     coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
     g_objCollChecker = coll;
-    ai = new AISystem(g_pathManager, coll, 0);
+    ai = new clEnemyThinkManager(g_pathManager, coll, 0);
     heap = HeapStats_DumpForTag("clEnemyThinkManager", heap);
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;
@@ -337,10 +318,8 @@ clGameSingle::clGameSingle() {
     long long t = OSGetTime();
     g_prevFrameTimestampLo = (unsigned int)t;
     g_prevFrameTimestampHi = (unsigned int)(t >> 32);
-    {
-        int texSize = TEXPalette_GetTotalLoadedSize();
-        DebugPrintf("spr size is %d\n", texSize);
-    }
+    int texSize = TEXPalette_GetTotalLoadedSize();
+    DebugPrintf("spr size is %d\n", texSize);
     ProcessSystemTick("OK live setting");
     g_raceRewardItem = CardReward_GetItem();
     overlay = new ItemShowcase(0x168);
@@ -354,10 +333,7 @@ clGameSingle::~clGameSingle() {
     VoiceSystem_Shutdown();
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
-    if (overlay != 0) {
-        delete overlay;
-        overlay = 0;
-    }
+    SAFE_DELETE(overlay);
     ProcessSystemTick("OK Prize free!");
     delete ai;
     delete coll;
@@ -526,7 +502,7 @@ int clGameSingle::Update() {
         g_rendererActivated = 1;
     }
     g_carObjects[0]->UpdateCamera(scene, 0);
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     g_pathManager->UpdateAll();
     Race_UpdateLakitu(lakitu);
     Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
@@ -557,7 +533,7 @@ int clGameSingle::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     Race_CheckFinalLap(hud);
 
-    if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) {
                 g_carObjects[0]->ToggleFirstPersonView();

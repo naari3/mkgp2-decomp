@@ -1,6 +1,11 @@
 #ifndef GAME_CHALLENGESETUP_H
 #define GAME_CHALLENGESETUP_H
 
+#include "sound/SoundChannels.h"
+#include "game/TransitionEffect.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/clDrawManager.h"
 #include "game/HsdRefInline.h"
 #include "game/HudManager.h"
 #include "game/clGame.h"
@@ -8,6 +13,7 @@
 #include "game/RaceSelection.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/clGameMain.h"
+#include "game/types/RaceContextArray.h"
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"
 #include "game/CourseEnvironment.h"
@@ -19,9 +25,9 @@
 
 /* The course, its lights and the shadow under the karts, then the race
  * itself (RaceGame_StartWithCamera). */
-static inline void ChallengeGame_CreateCourse(CourseEnvironment *&environment, HSD_LObj *&lights, clShadow *&shadow)
+static inline void ChallengeGame_CreateCourse(clMap *&environment, HSD_LObj *&lights, clShadow *&shadow)
 {
-    environment = new CourseEnvironment;
+    environment = new clMap;
     lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
@@ -57,7 +63,7 @@ static inline void ChallengeGame_CreateHud(HudManager **hud)
 }
 
 /* Deletes what ChallengeGame_CreateCourse made. */
-static inline void ChallengeGame_DeleteCourse(CourseEnvironment *&environment, HSD_LObj *&lights, clShadow *&shadow)
+static inline void ChallengeGame_DeleteCourse(clMap *&environment, HSD_LObj *&lights, clShadow *&shadow)
 {
     g_raceCamera = 0;
     if (shadow != 0) {

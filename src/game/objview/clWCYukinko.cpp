@@ -9,16 +9,13 @@
 #include "game/RaceSound.h"
 #include "game/DemoKartScene.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "game/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/operator_new.h"
-struct HSD_DObj;
 #include "game/types/GXChannel.h"
 #include "game/types/clWCYukinko.h"
 #include "game/clGame.h"
@@ -129,11 +126,10 @@ clWCYukinko::~clWCYukinko() {
     SoundMgr_Stop(SE_WC_YUKINKO);
     DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }
-
-static YukinkoParticle *FindFree(Owner *o) {
+inline YukinkoParticle *clWCYukinko::FindFree() {
     for (int i = 0; i < YUKINKO_PARTICLES; i++) {
-        if (-1.0f == o->particles[i].alpha) {
-            return &o->particles[i];
+        if (particles[i].alpha == -1.0f) {
+            return &particles[i];
         }
     }
     return 0;
@@ -142,7 +138,7 @@ static YukinkoParticle *FindFree(Owner *o) {
 /* A particle at joint j's position, moving in j's frame (z forward at 10
  * a frame at first, random x and y drift), at a random size that keeps
  * growing. */
-static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
+inline void clWCYukinko::Spawn(YukinkoParticle *p, HSD_JObj *j) {
     HSD_JObjGetMtxPtr(j);
     Mtx_GetTranslation(&p->pos, j->mtx);
     Mtx_GetAxisX(&p->xAxis, j->mtx);
@@ -150,17 +146,18 @@ static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->zAxis.x = -j->mtx[0][2];
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];
-    p->scale = 1.0f + NextRand48(o->scaleIndex);
-    p->growth = 0.05f * NextRand48(o->scaleIndex) + 0.05f;
+    p->scale = 1.0f + NextRand48(scaleIndex);
+    p->growth = 0.05f * NextRand48(scaleIndex) + 0.05f;
     p->alpha = 1.0f;
-    p->velocity.x = 4.0f * NextRand64(o->velocityIndex) - 2.0f;
-    p->velocity.y = 2.0f * NextRand64(o->velocityIndex) - 1.0f;
+    p->velocity.x = 4.0f * NextRand64(velocityIndex) - 2.0f;
+    p->velocity.y = 2.0f * NextRand64(velocityIndex) - 1.0f;
     p->velocity.z = 10.0f;
 }
+
 /* A live particle moves along its spirit's axes and grows; it slows by 0.2 a
  * frame, fades out below 5 and is freed when it stops. */
 inline void YukinkoParticle::UpdateParticle() {
-    if (-1.0f != alpha) {
+    if (alpha != -1.0f) {
         pos.x += xAxis.x * velocity.x + yAxis.x * velocity.y + zAxis.x * velocity.z;
         pos.y += xAxis.y * velocity.x + yAxis.y * velocity.y + zAxis.y * velocity.z;
         pos.z += xAxis.z * velocity.x + yAxis.z * velocity.y + zAxis.z * velocity.z;
@@ -174,6 +171,7 @@ inline void YukinkoParticle::UpdateParticle() {
         }
     }
 }
+
 /* Scrolls each spirit's texture, and while the camera is within 1500 units
  * blows a particle from its mouth every 2-7 frames. Sound 0x2D loops at the
  * nearest spirit. Then the 60 particles move on. */
@@ -200,9 +198,9 @@ void clWCYukinko::Update() {
                 entry->delay--;
             } else {
                 if (entry->sourceJoint != 0 && distance < 2250000.0f) {
-                    YukinkoParticle *p = FindFree(this);
+                    YukinkoParticle *p = FindFree();
                     if (p != 0) {
-                        Spawn(this, p, entry->sourceJoint);
+                        Spawn(p, entry->sourceJoint);
                     }
                 }
                 entry->delay = (int)(5.0f * NextRand64(delayIndex)) + 2;
@@ -218,16 +216,16 @@ void clWCYukinko::Update() {
 
 /* Draws the live particles in view as camera-facing models of their size and
  * alpha. */
-static void DrawParticles(Owner *o, float (*view)[4], int &i) {
-    GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), RENDER_XLU, 1);
+inline void clWCYukinko::DrawParticles(float (*view)[4], int &i) {
+    GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     Mtx m;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
-        YukinkoParticle *p = &o->particles[i];
-        if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
+        YukinkoParticle *p = &particles[i];
+        if (p->alpha != -1.0f && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);
             Mtx_SetTranslation(m, p->pos);
-            o->model->SetColorAlphaOnly(p->alpha);
+            model->SetColorAlphaOnly(p->alpha);
             ch.PushTransform(m);
         }
     }
@@ -255,6 +253,6 @@ void clWCYukinko::Draw() {
                 items[i].model->RenderJObjTree(7);
             }
         }
-        DrawParticles(this, view, i);
+        DrawParticles(view, i);
     }
 }

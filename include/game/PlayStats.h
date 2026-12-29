@@ -1,9 +1,8 @@
 #ifndef GAME_PLAYSTATS_H
 #define GAME_PLAYSTATS_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+void PlayStats_IncTaBestRecord();
+void PlayStats_IncTaPlay();
 extern "C" {
 
 void PlayStats_CountCardPlay(unsigned char catchUp);
@@ -35,15 +34,11 @@ int PlayStats_PublishStatsBlockShadow();
 
 void PlayStats_LoadOrInitForBoot();
 void PlayStats_ShutdownStub();
-void PlayStats_IncTaBestRecord();
-void PlayStats_IncTaPlay();
 
 }
 
 /* Operator play statistics, 0x26C bytes (g_playStats; saved as
- * BackupData::stats). Members as the
- * PlayStats_Counters, PlayStats_Session and PlayStats_Accumulate units
- * update them; the names follow the test menu BOOKKEEPING pages that show
+ * BackupData::stats). Members as PlayStats.cpp updates them; the names follow the test menu BOOKKEEPING pages that show
  * them (clTestMode.cpp) and the credit kinds CreditMgr_TryConfirmPlay
  * counts. The gaps are not written by any of them.
  *

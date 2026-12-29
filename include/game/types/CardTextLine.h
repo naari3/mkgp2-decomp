@@ -1,8 +1,7 @@
 #ifndef GAME_TYPES_CARDTEXTLINE_H
 #define GAME_TYPES_CARDTEXTLINE_H
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One line of text on a boot check screen: position, format, font and colour. */
 typedef struct CardTextLine CardTextLine;
 struct CardTextLine {
     /* 0x000 */ float x;

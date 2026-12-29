@@ -45,4 +45,4 @@ static inline void Mtx_SetTranslation(float (*m)[4], const Vec &pos) {
     m[2][3] = pos.z;
 }
 
- #endif /* GAME_MTXTRANSLATIONINLINE_H */
+#endif /* GAME_MTXTRANSLATIONINLINE_H */

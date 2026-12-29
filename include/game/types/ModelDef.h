@@ -20,7 +20,7 @@ enum ModelDefFlag {
     MODEL_CULL_HALF_UP = 0x10  /* the same, half of height */
 };
 
-typedef struct ModelDef {
+struct ModelDef {
     const char *name;
     int type;           /* ModelDefType */
     float height;
@@ -28,6 +28,6 @@ typedef struct ModelDef {
     unsigned int flags; /* ModelDefFlag */
     const void *param;
     int mask;           /* 0x18: the ZoneVisibility zones it is drawn in, one bit per zone id */
-} ModelDef;
+};
 
 #endif /* GAME_TYPES_MODELDEF_H */

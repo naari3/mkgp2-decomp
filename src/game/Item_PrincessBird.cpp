@@ -36,6 +36,14 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/KartJointPosition.h"
+
+/* The animations of the princess bird's model. */
+enum BirdAnim {
+    BIRDANIM_TAKE_OFF = 0,
+    BIRDANIM_FLY = 1,
+    BIRDANIM_HELD = 2
+};
 
 /* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat).
  * Held until used, then thrown (speed 5); after its take-off animation it
@@ -60,7 +68,7 @@ void Item_Tick_PrincessBird(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_M_01_PRINCESS_BIRD);
         self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;
@@ -90,10 +98,10 @@ void Item_Tick_PrincessBird(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -107,25 +115,24 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(self, 2);
-            Item_ShowFadingIn(self);
+            self->StartSpriteAnim(BIRDANIM_HELD);
+            self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(-35.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, sub->driver);
+            self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(-35.0f), 1.0f);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
+                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Finish(self);
+                self->Finish();
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
                 break;
             }
             break;
@@ -134,25 +141,21 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
-            Item_StartSpriteAnim(self, 0);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            self->StartSpriteAnim(BIRDANIM_TAKE_OFF);
+            ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+            sub->groundY = self->position.y - sub->groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                Item_StartSpriteAnim(self, 1);
-                self->subStep++;
-            }
+            self->StartAnimAfter(BIRDANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
-            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            self->AccelForClass(17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
@@ -169,44 +172,44 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);
             }
-            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
-            Item_ReactToKart(self, hit);
+            self->EndHit(&sub->target, &sub->directHit, hit);
+            self->ReactToKart(hit);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            self->FlyFreeFor(&sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[1]);
+        self->BackOnTrackAfter(sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_ApplyHitImpulse(self);
-                Item_Bounce(self, 0.0f, 0.2f);
+                self->ApplyHitImpulse();
+                self->Bounce(0.0f, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_HitOffAndReact(self, ITEM_REACT_WALL);
+            self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->groundY) && self->subStep == ITEM_CHASE_RUN) {
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        Item_TimeOutChase(self, sub->timers[0]);
+        self->TimeOutChase(sub->timers[0]);
         break;
     }
 }
@@ -219,14 +222,12 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 1);
+        self->StartSpriteAnim(BIRDANIM_FLY);
         if (sub->target) {
             self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
-            self->step = ITEM_REBOUND_SLIDE;
-            self->subStep = 0;
+            self->SetStep(ITEM_REBOUND_SLIDE);
         } else {
-            self->step = ITEM_REBOUND_FADE;
-            self->subStep = 0;
+            self->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_SLIDE:
@@ -234,12 +235,11 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
         if (sub->timers[0] == 0) {
-            if (sub->u00.directHit) {
+            if (sub->directHit) {
                 self->DispatchHit(0, 0, sub->target);
             }
             Vec3_Copy(&self->velocity, &sub->anchor);
-            self->step = ITEM_REBOUND_FADE;
-            self->subStep = 0;
+            self->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_FADE:
@@ -259,8 +259,8 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         if (sub->timers[0] == 0) {
-            if (Item_FadeStep(self, 0.05f)) {
-                Item_Finish(self);
+            if (self->FadeStep(0.05f)) {
+                self->Finish();
                 return;
             }
         }
@@ -273,19 +273,19 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwnerAnimFirst(self, &sub->u14.tether, &sub->u18.tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->ReturnToOwnerAnimFirst(&sub->tether, &sub->tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 1);
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->StartSpriteAnim(BIRDANIM_FLY);
+        self->BeginOrbitHitterFor(&sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
-    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

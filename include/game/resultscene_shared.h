@@ -8,9 +8,7 @@
 #include "game/types/ConfettiField.h"
 #include "game/clGame.h"
 #include "game/LObjList.h"
-#include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
-
 
 #include "game/Rumble.h"
 
@@ -34,7 +32,6 @@ extern const int kResultKartOrder[13];
 extern const float kResultModelPosA[3];
 extern const float kResultModelPosB[3];
 extern const float kStaffRollColors[3][4];
-extern const unsigned char data_8048FE08_rodata_80368990[0x10];
 extern const int EndingIntroSpriteIds[6];
 extern const PopupAnim g_titlePopupAnims[4];
 
@@ -60,9 +57,7 @@ extern const PopupAnim g_titlePopupAnims[4];
 
 #include "game/types/ChoicePanel.h"
 
-extern "C" {
 #include "game/SpriteHandle.h"
-}
 
 #include "game/singleton/TimerDisp.h"
 
@@ -87,20 +82,18 @@ struct clCSPartsGetTitle : clCTaskInterface {
     };
     clCSPartsGetTitle(int mode, int id);
     virtual void Draw();
-    virtual void Update();
+    virtual void run();
     virtual ~clCSPartsGetTitle();
     virtual void Finish();
     int mode;
     int state;  /* enum State */
     float timer;
     unsigned char flag;
-    char pad1d[3];
     float timer2;
     float scale;
     int resource;
     unsigned char hasTitle;
     bool titleChanged;
-    char pad2e[2];
     int title, rank, character;
     int sprite;
     TextManager *texts[2];
@@ -108,13 +101,15 @@ struct clCSPartsGetTitle : clCTaskInterface {
     SpritePairOwner *prompt;
     ChoicePanel *detail;
     float alpha;
+
+    void SaveTitle();    /* keeps the new title on the card data when it changed */
+    void DeletePrompt();
 };
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
 extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
 
 }
@@ -129,13 +124,11 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
-
-
-extern PopupInfo *g_popupInfoByLang[2];
+}
 #include "game/BootDispatcher.h"
+extern "C" {
 
 #include "game/PopupInline.h"
-
 
 }
 
@@ -172,6 +165,7 @@ struct ResultFlakes {
     ResultStar e[3];
     ResultFlakes();
     void Update();
+    void Spawn();
     ~ResultFlakes() {
         delete a;
         delete b;
@@ -181,38 +175,34 @@ struct ResultFlakes {
 extern "C" {
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
-        if (e->on >= 0) {
-            int j;
-            float sc;
-            for (j = 0; j < 10; j++) {
-                if (e->subs[j].n >= 0) {
-                    float t;
-                    float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
-                    clCSModel *b = p->b;
-                    b->SetScreenPos(e->subs[j].x, e->subs[j].y);
-                    p->b->SetAlpha(t);
-                    p->b->SetScale(ssc, ssc, ssc);
-                    p->b->Draw();
-                }
+    if (e->on >= 0) {
+        for (int j = 0; j < 10; j++) {
+            if (e->subs[j].n >= 0) {
+                float t;
+                float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
+                clCSModel *b = p->b;
+                b->SetScreenPos(e->subs[j].x, e->subs[j].y);
+                p->b->SetAlpha(t);
+                p->b->SetScale(ssc, ssc, ssc);
+                p->b->Draw();
             }
-            sc = 0.05f * e->scale;
-            p->a->SetScreenPos(e->x, e->y);
-            p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
-            p->a->SetScale(sc, sc, sc);
-            p->a->Draw();
         }
+        float sc = 0.05f * e->scale;
+        p->a->SetScreenPos(e->x, e->y);
+        p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
+        p->a->SetScale(sc, sc, sc);
+        p->a->Draw();
+    }
 }
 
 static inline void ResultFlakes_Draw(ResultFlakes *p) {
-    int i;
-    for (i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
+    for (int i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
 }
 
 #include "game/types/clRankLog.h"
 
 #include "game/types/teSingleton.h"
 class clRankLog;
-
 
 #include "game/CreditMgr.h"
 #include "game/types/clMenuInput.h"
@@ -233,19 +223,19 @@ static inline bool RSDetail_Accept(ChoicePanel *d) {
     return RSDetail_Mode(d) == 0;
 }
 
-static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
+inline void clCSPartsGetTitle::SaveTitle() {
     clRankLog *t = teSingleton<clRankLog>::GetInstance();
-    if (s->titleChanged == 1 && t && t->GetTitleResult(&s->title, &s->rank, &s->character) == 1) {
-        g_playerData.title = s->title;
-        g_playerData.titleParam = s->rank;
-        g_playerData.titleName = s->character;
+    if (titleChanged == 1 && t && t->GetTitleResult(&title, &rank, &character) == 1) {
+        g_playerData.title = title;
+        g_playerData.titleParam = rank;
+        g_playerData.titleName = character;
     }
 }
 
-static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
-    if (s->prompt) {
-        delete s->prompt;
-        s->prompt = 0;
+inline void clCSPartsGetTitle::DeletePrompt() {
+    if (prompt) {
+        delete prompt;
+        prompt = 0;
     }
 }
 
@@ -273,16 +263,15 @@ static inline void ResultStar_AdvanceSparkles(ResultStar *entry) {
         }
     }
 }
-
-static inline void ResultFlakes_Spawn(ResultFlakes *p) {
+inline void ResultFlakes::Spawn() {
     for (int i = 0; i < 3; ++i) {
-        if (p->e[i].on < 0) {
-            p->e[i].on = 0;
-            p->e[i].vx = 0.1f * (float)-(rand() % 20 + 40);
-            p->e[i].vy = 0.0f;
-            p->e[i].vz = 0.0f;
-            p->e[i].x = 400.0f + (float)(rand() % 600);
-            p->e[i].y = -20.0f;
+        if (e[i].on < 0) {
+            e[i].on = 0;
+            e[i].vx = 0.1f * (float)-(rand() % 20 + 40);
+            e[i].vy = 0.0f;
+            e[i].vz = 0.0f;
+            e[i].x = 400.0f + (float)(rand() % 600);
+            e[i].y = -20.0f;
             break;
         }
     }
@@ -304,7 +293,6 @@ extern const short g_resultFrameAnimBase[4];
 }
 
 #include "game/types/KartDriver.h"
-#include "game/resultscene/resultscene_nm1.h"
 #include "game/clCSSceneCreators.h"
 #include "game/types/str_fns.h"
 
@@ -337,16 +325,14 @@ struct ResultKartSlot {
 
 static inline void KartSlot_Init2(ResultKartSlot **karts, int i) {
     float t[3][4];
-    ResultKartSlot *k;
     karts[i] = new ResultKartSlot(kResultKartOrder[i]);
     karts[i]->x = 30.0f * (float)i + 70.0f;
-    k = karts[i];
+    ResultKartSlot *k = karts[i];
     PSMTXTrans(t, k->x, -33.0f, -40.0f);
     PSMTXConcat(t, k->m, k->out);
 }
 struct ResultKartSet {
     ResultKartSet() {
-        int i;
         Vec v;
         cam = new clCamera("cone.dat");
         model = new LObjList("cone.dat", 0);
@@ -358,16 +344,15 @@ struct ResultKartSet {
         cam->SetEyePosition(&v);
         v.z = 0.0f;
         cam->SetInterest(&v);
-        for (i = 0; i < 13; i++) {
+        for (int i = 0; i < 13; i++) {
             KartSlot_Init2(karts, i);
             ProcessSystemTick(0);
         }
     }
     ~ResultKartSet() {
-        int i;
         delete cam;
         delete model;
-        for (i = 0; i < 13; i++) delete karts[i];
+        for (int i = 0; i < 13; i++) delete karts[i];
     }
     clCamera *cam;
     LObjList *model;
@@ -375,14 +360,14 @@ struct ResultKartSet {
     unsigned char on;   /* draw the karts */
     unsigned char on2;  /* stop wrapping them round */
 };
+
 static inline void KartSet_Draw(ResultKartSet *k) {
     if (k->on) {
         SetCourseScene3D(k->cam);
         if (k->cam->Ready()) {
-            int i;
             k->model->ApplyForCObj();
             k->cam->DebugFlush();
-            for (i = 0; i < 13; i++) {
+            for (int i = 0; i < 13; i++) {
                 ResultKartSlot *kt = k->karts[i];
                 if (!(kt->x < -70.0f || kt->x > 70.0f)) {
                     kt->driver->RenderTimed(0, 1);
@@ -431,7 +416,6 @@ static inline void Fade_Draw(ResultFade *f) {
 }
 
 inline ResultFlakes::ResultFlakes() {
-    int i;
     stopped = 0;
     timer = 0;
     interval = 0x78;
@@ -443,7 +427,7 @@ inline ResultFlakes::ResultFlakes() {
     b->SetScreenScale(0.0f, 1.0f);
     { const Vec *v = (const Vec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
     b->SetScale(0.035f, 0.035f, 0.035f);
-    for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
+    for (int i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
 
 extern "C" {
@@ -488,13 +472,11 @@ static inline void Slot_Tick(ResultKartSlot *k) {
 }
 
 static inline void KartSet_Update(ResultKartSet *ks) {
-    int i;
     if (ks->on) {
-        for (i = 0; i < 13; i++) {
-            ResultKartSlot *k;
+        for (int i = 0; i < 13; i++) {
             if (ks->on2 == 1 && ks->karts[i]->x >= 70.0f) continue;
             ks->karts[i]->x -= 0.3f;
-            k = ks->karts[i];
+            ResultKartSlot *k = ks->karts[i];
             if (k->x < -70.0f && ks->on2 == 0) {
                 int j = i - 1;
                 if (j < 0) j = 12;

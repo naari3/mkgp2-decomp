@@ -6,6 +6,7 @@
  * Step picks the next sync target.
  */
 
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
@@ -24,14 +25,10 @@
 #include "game/MenuInputReset.h"
 #include "game/InputMgr.h"
 #include "game/PlayStats.h"
+#include "game/PeerDigitAnims.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
-
-#include "game/PeerDigitAnims.h"
-extern "C" {
-struct InputManager;
-}
 
 clFlowFigureBT::clFlowFigureBT() {
     SetSyncTarget(FLOW_FIGURE_BT);
@@ -39,11 +36,11 @@ clFlowFigureBT::clFlowFigureBT() {
     SetLocalPcbRole(role);
     PreloadResource(RES_VS_ENTRY_OPEN);
     PreloadResource(RES_PLATE_BLUE);
-    sprites[0] = new Sprite(0x1E2);
-    sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    background = new Sprite(SPR_TAB_VSWAIT_BG);
+    peerDigit = new Sprite(SPR_TAB_VSWAIT_MSG02, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    openingAnim = new Sprite(SPR_ANI_BLUE_PLATE01_START, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    skipButton = new Sprite(SPR_ANI_CANSEL_BUTTON, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     peerCount = CountPeersInBattleWithRole(role);
     sync = PcbSyncTable_GetMyValue();
@@ -52,7 +49,7 @@ clFlowFigureBT::clFlowFigureBT() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    sprites[1]->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
+    peerDigit->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peerCount]);
     MenuInput_Enable();
 }
 
@@ -62,12 +59,12 @@ clFlowFigureBT::~clFlowFigureBT() {
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(RES_PLATE_BLUE);
-    sprites[1]->SetAnimParam(kPeerDigitAnims[peerCount], RES_VS_WAIT_DIGIT_0);
-    delete sprites[0];
-    delete sprites[1];
-    delete sprites[2];
-    delete sprites[3];
-    delete sprites[4];
+    peerDigit->SetAnimParam(kPeerDigitAnims[peerCount], RES_VS_WAIT_DIGIT_0);
+    delete background;
+    delete peerDigit;
+    delete fade;
+    delete openingAnim;
+    delete skipButton;
     FlowTimer_Set(-1.0f);
 }
 
@@ -80,32 +77,29 @@ int clFlowFigureBT::Update() {
         startTime = now;
         PlaySoundDSP(0x271);
     }
-    if (sprites[0] != 0) {
-        sprites[0]->AdvanceAnim(0.0165f);
+    if (background != 0) {
+        background->AdvanceAnim(0.0165f);
     }
-    if (sprites[3] != 0) {
-        if (!sprites[3]->AdvanceAnim(0.0165f)) {
-            delete sprites[3];
-            sprites[3] = 0;
+    if (openingAnim != 0) {
+        if (!openingAnim->AdvanceAnim(0.0165f)) {
+            delete openingAnim;
+            openingAnim = 0;
         }
     }
-    if (sprites[4] != 0) {
-        sprites[4]->AdvanceAnim(0.0165f);
+    if (skipButton != 0) {
+        skipButton->AdvanceAnim(0.0165f);
     }
     int n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
-        if (sprites[1] != 0) {
-            sprites[1]->SetAnimParam(kPeerDigitAnims[peerCount], kPeerDigitAnims[n]);
+        if (peerDigit != 0) {
+            peerDigit->SetAnimParam(kPeerDigitAnims[peerCount], kPeerDigitAnims[n]);
         }
         peerCount = n;
     }
     sync = PcbSyncTable_GetMyValue();
     FlowTimer_Set(sync);
-    {
-        float s = sync;
-        if (s < 6.0f && sprites[2] != 0) {
-            sprites[2]->SetAnimTime(6.0f - s);
-        }
+    if (sync < 6.0f && fade != 0) {
+        fade->SetAnimTime(6.0f - sync);
     }
     return Step();
 }
@@ -114,11 +108,11 @@ int clFlowFigureBT::Update() {
  * with "entry open" and, when the hint is up, the skip hint),
  * the sprite at (180, 56), and the full-screen fade once sync is under 6. */
 void clFlowFigureBT::Draw() {
-    if (sprites[0] != 0) {
-        sprites[0]->Draw();
+    if (background != 0) {
+        background->Draw();
     }
-    if (sprites[3] != 0) {
-        sprites[3]->Draw();
+    if (openingAnim != 0) {
+        openingAnim->Draw();
     } else {
         SprSlot_Create(RES_PLATE_BLUE, 4);
         SprSlot_SetPos(320.0f, 223.0f);
@@ -126,18 +120,18 @@ void clFlowFigureBT::Draw() {
         SprSlot_Create(RES_VS_ENTRY_OPEN, 4);
         SprSlot_SetPos(320.0f, 226.0f);
         SprSlot_Commit();
-        if (sprites[4] != 0) {
+        if (skipButton != 0) {
             SprSlot_Create(RES_VS_SKIP_ENTRY_HINT, 4);
             SprSlot_SetPos(160.0f, 403.0f);
             SprSlot_Commit();
-            sprites[4]->Draw();
+            skipButton->Draw();
         }
     }
-    if (sprites[1] != 0) {
-        sprites[1]->Draw();
+    if (peerDigit != 0) {
+        peerDigit->Draw();
     }
-    if (sync < 6.0f && sprites[2] != 0) {
-        sprites[2]->Draw();
+    if (sync < 6.0f && fade != 0) {
+        fade->Draw();
     }
 }
 
@@ -150,12 +144,10 @@ inline void clFlowFigureBT::CheckCoins() {
 /* As clFlowFigure::PollJoin, but joining goes to the battle entry with the
  * group's role, and the screen leaves the group when it ends unjoined. */
 int clFlowFigureBT::Step() {
-    InputPlayer *in;
-
     if (state != -1) {
         return state;
     }
-    in = GetInputManager()->GetPlayer(0);
+    InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (in->IsHeld(INPUT_CANCEL)) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }

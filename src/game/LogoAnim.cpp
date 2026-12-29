@@ -25,7 +25,7 @@
  * the game's operator delete. */
 #include "game/types/clCSPartsGoal.h"
 
-extern "C" void clCSPartsGoal_Load(void) {
+void clCSPartsGoal_Load(void) {
     PreloadResource(RES_GOAL);
 }
 
@@ -41,7 +41,7 @@ clCSPartsGoal::~clCSPartsGoal() {}
  * from frame 6, bounces at 15..21 while a white copy fades off, holds to
  * 100, then stretches; over it an added copy flashes out through frame
  * 23, and from 105 two added copies split left and right. */
-void clCSPartsGoal::Update() {
+void clCSPartsGoal::run() {
     float t;
     float a;
     float s;

@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_STOPWATCH_H
 #define GAME_TYPES_STOPWATCH_H
 
+#include "dolphin/os/OSTime.h"
+
 /* A tick stopwatch (C++ only; the includer declares OSGetTick).
  * ElapsedSeconds converts the ticks since Start with the bus clock at
  * 0x800000F8, as OSTicksToMicroseconds / 1e6 does, but reads the clock

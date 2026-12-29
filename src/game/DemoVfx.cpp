@@ -11,7 +11,6 @@
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/Vec.h"
 
 #include "game/clNormal3D.h"
@@ -22,11 +21,9 @@
 #include "game/types/GXChannel.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
-
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MtxTranslationInline.h"
-}
+#include "game/Lerp.h"
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
 DemoVfx::DemoVfx() {
@@ -134,8 +131,8 @@ void DemoVfx::Draw() {
                 float hw = z * tanHalfX;
                 hh = -z * tanHalf;
 
-                pos.x = parts[i].u * (-hw - hw) + hw;
-                pos.y = parts[i].v * (-hh - hh) + hh;
+                pos.x = Lerp(hw, -hw, parts[i].u);
+                pos.y = Lerp(hh, -hh, parts[i].v);
                 pos.z = z;
                 PSMTXMultVec(proj, &pos, &pos);
                 PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);

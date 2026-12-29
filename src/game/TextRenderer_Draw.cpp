@@ -935,7 +935,7 @@ int Glyph_GetNormalResource(unsigned short c) {
 }
 
 /* Releases the normal-font picture of every glyph the text holds and empties it. */
-extern "C" void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
+void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
     TextManager *const self = text;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];
@@ -948,7 +948,7 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(TextManager *text) {
 }
 
 /* The same for the large font. */
-extern "C" void TextDraw_ReleaseLargeGlyphs(TextManager *text) {
+void TextDraw_ReleaseLargeGlyphs(TextManager *text) {
     TextManager *const self = text;
     for (int i = 0; i < 256; ++i) {
         unsigned short id = self->glyphs[i];
@@ -1198,8 +1198,15 @@ unsigned short CardChar_ToSjis(unsigned short c) {
  * space, 0xC000 a new line; full glyphs advance a full cell, narrow ones a
  * narrow cell (a full one in the large font). */
 void TextRenderer::Draw(TextManager *manager, int layer) {
-    /* Text and layer kept together in one local struct: as two plain locals
-     * the register use differs from the target. */
+    /* fakematch (register allocation): text and layer kept together in one
+     * local struct. natural: the parameters themselves, or two locals (12-29:
+     * plain and const, in either order), which use other registers.
+     * Later 12-29 (fable): `const TextManager *text = manager;`, layer as it is
+     * and text->glyphs[i] at every use is 29 lines off, only three registers
+     * swapped (target: text r31, glyph cursor r30, i r29, layer r28); layer
+     * copied to an unsigned int local and text declared after cursorX and px
+     * is 25. Lane 1: the 24 orders of the four declarations, with glyph by
+     * reference or by value, are 54 at best. */
     struct {
         const TextManager *text;
         int layer;
@@ -1242,8 +1249,8 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
         float y = cursorY * draw.text->scaleY;
         float x = cursorX * draw.text->scaleX;
         extraAdvance += draw.text->advance;
-        px = extraAdvance + (draw.text->x + (cosine * x - sine * y));
-        float py = draw.text->y + (sine * x + cosine * y);
+        px = cosine * x - sine * y + draw.text->x + extraAdvance;
+        float py = sine * x + cosine * y + draw.text->y;
         const unsigned short &glyph = draw.text->glyphs[i];
         if (glyph == GLYPH_WIDE_COUNT) {
             cursorX += specialAdvance;

@@ -42,6 +42,17 @@
 #include "game/FloatStep.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
+#include "game/KartPosition.h"
+#include "game/Lerp.h"
+
+/* The animations of the speaker's model. */
+enum OnchiAnim {
+    ONCHIANIM_IDLE = 0,
+    ONCHIANIM_THROWN = 1,
+    ONCHIANIM_SING = 2
+};
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -59,7 +70,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_J_02_ONCHI_SPEAKER);
         item->sprite.flags = SPRITE_OWN_ANIM;
-        Item_StartActiveWithPriority(item, 3);
+        item->StartActiveWithPriority(3);
     case ITEM_STATE_ACTIVE:
         Item_OnchiSpeaker_HeldThrown(item, state);
         break;
@@ -92,10 +103,10 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
+    item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     if (item->sprite.animated) {
@@ -121,26 +132,25 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
     Vec wall;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(item);
+        item->NextStep();
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
-            Item_StartSpriteAnim(item, 0);
-            Item_BeginFadeIn(item);
+            item->StartSpriteAnim(ONCHIANIM_IDLE);
+            item->BeginFadeIn();
             item->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(165.0f), 1.2f, item, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(item, state->driver);
+            item->HoldOnHandJoint(state->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
+                item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(item, &state->launch);
+                item->Discard(&state->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
                 break;
             }
             break;
@@ -149,10 +159,10 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_THROWN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(item);
-            Item_StartSpriteAnim(item, 1);
-            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
-            state->u14.groundY = item->position.y - state->u14.groundY;
+            item->HitOnWithShadow();
+            item->StartSpriteAnim(ONCHIANIM_THROWN);
+            ItemObject_GetGroundTypeAt(item->position, &state->groundY);
+            state->groundY = item->position.y - state->groundY;
             state->timers[0] = 300;
             state->timers[1] = 0;
             item->subStep++;
@@ -161,64 +171,55 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             break;
         }
         item->HomingScanAndSteer(&item->rotation.y, 0);
-        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        item->AccelForClass(17.0f, 22.0f);
         item->EaseScale(3.0f);
         switch (item->CheckCollision()) {
-        case ITEMCOLL_HIT: {
-            short hit = ItemAlias_HitRemapLookup(item->kind);
-            RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit);
-            state->target = ItemTracker_GetTargetKart(item);
-            item->DispatchHit(0, 0, 0);
-            Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
+        case ITEMCOLL_HIT:
+            item->HitKart(state);
             return;
-        }
         case ITEMCOLL_BLOCKED:
             Item_SayBlocked(item, state->driver);
-            Item_HitOffKeepTarget(item, &state->target);
-            Item_PopUp(item, 0.1f);
-            Item_React(item, ITEM_REACT_BLOCKED);
+            item->HitOffKeepTarget(&state->target);
+            item->PopUp(0.1f);
+            item->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(item, state->driver);
             state->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
                                             item->velocity);
-            Item_FlyFreeFor(item, &state->timers[1], 5);
+            item->FlyFreeFor(&state->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(item, &state->driver, &state->target);
-            Item_React(item, ITEM_REACT_TETHER);
+            item->TetherToKart(state);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        Item_BackOnTrackAfter(item, state->timers[1]);
+        item->BackOnTrackAfter(state->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
-            Item_HitOff(item);
+            item->HitOff();
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 PlayImpactSound(item);
-                Item_KnockUp(item, 0.2f);
-                Item_React(item, ITEM_REACT_ITEM_HIT);
+                item->KnockUp(0.2f);
+                item->React(ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(item, ITEM_REACT_PUSHED);
+                item->React(ITEM_REACT_PUSHED);
             }
             return;
         }
         if (item->CheckWallCollision(&wall)) {
-            Item_HitOff(item);
+            item->HitOff();
             BounceSpeaker(item, &wall);
-            Item_React(item, ITEM_REACT_WALL);
+            item->React(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
-            Item_HitOffAndReact(item, ITEM_REACT_FELL);
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->groundY)) {
+            item->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (state->timers[0] == 0) {
-            Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
-        }
+        item->TimeOut(state->timers[0]);
         break;
     }
 }
@@ -232,11 +233,11 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(item, 0);
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.height);
-        Item_BeginFallFade(item, &state->timers[0]);
+        item->StartSpriteAnim(ONCHIANIM_IDLE);
+        ItemObject_GetGroundTypeAt(item->position, &state->height);
+        item->BeginFallFade(&state->timers[0]);
         if (state->target) {
-            Item_HoldToKart(item, state, &initialRoot);
+            item->HoldToKart(state, &initialRoot);
         }
         item->step++;
         break;
@@ -244,40 +245,36 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     if (state->timers[0] == 0) {
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             return;
         }
     }
     item->EaseScale(3.0f);
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_WALL:
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 3.0f);
         break;
     }
     if (state->target == 0) {
-        Item_FallUnlessTimeout(item, -0.1f);
+        item->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-            item->position.y += height - state->u14.height;
-            state->u14.height = height;
+            item->position.y += height - state->height;
+            state->height = height;
         }
     } else {
         state->vel.y += -0.1f;
-        Item_MoveWithKart(item, state, &root);
+        item->MoveWithKart(state, &root);
     }
-}
-
-static float OnchiSpeaker_Blend(float a, float b, float t) {
-    return a * t + b * (1.0f - t);
 }
 
 /* On the kart it hit: moves to (0, 20, 15) in kart space, swaying 60
@@ -291,14 +288,14 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
 
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(item);
+        item->NextStep();
     case ITEM_STEP_RUN: {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(item, 2);
-            Item_StopNoShadow(item);
-            state->u14.t = 0.0f;
-            state->u18.angle = 0.0f;
+            item->StartSpriteAnim(ONCHIANIM_SING);
+            item->StopNoShadow();
+            state->t = 0.0f;
+            state->phase = 0.0f;
             state->timers[0] = 1800;
             state->timers[1] = 10;
             state->timers[2] = 0;
@@ -312,12 +309,12 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_HideInFirstPerson(item, state->target);
+        item->HideInFirstPerson(state->target);
         if (state->timers[0] == 0) {
-            if (Item_FadeStep(item, 0.05f)) {
+            if (item->FadeStep(0.05f)) {
                 item->sprite.animated = 0;
                 DrawEffect_FreeAndClear(&state->effect);
-                Item_SetState(item, ITEM_STATE_DONE);
+                item->SetState(ITEM_STATE_DONE);
                 break;
             }
         } else if (state->timers[2] == 0) {
@@ -329,18 +326,18 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->timers[2] = 10;
         }
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
-        Float_StepUp(&state->u14.t, 0.05f, 1.0f);
-        state->u18.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + state->u18.angle);
-        Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
+        Float_StepUp(&state->t, 0.05f, 1.0f);
+        Angle_TurnBy(state->phase, 2.0f);
+        KartDriver_ReadMatrix(m, state->target);
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };
-        Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->u18.angle));
+        Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->phase));
         Mtx44_TransformVec3(&local, m, local);
         float yaw = Vec3_HorizontalYawTo(&item->position, &root);
-        Vec3_Lerp(&item->position, local, item->position, state->u14.t);
-        item->rotation.x = Angle_Wrap(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
+        Vec3_Lerp(&item->position, local, item->position, state->t);
+        item->rotation.x = Angle_Wrap(BlendTo(0.0f, item->rotation.x, state->t));
         item->rotation.y =
-            Angle_Wrap(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
+            Angle_Wrap(BlendTo(yaw, item->rotation.y, state->t));
         if (state->timers[1] == 0) {
             ItemEffectBus *input = state->target->itemBus;
             if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
@@ -348,7 +345,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             }
             if (input->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FreeAndClear(&state->effect);
-                Item_SetStep(item, ITEM_CLING_KNOCKED_OFF);
+                item->SetStep(ITEM_CLING_KNOCKED_OFF);
             }
         }
         break;
@@ -358,7 +355,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(item, 0);
+            item->StartSpriteAnim(ONCHIANIM_IDLE);
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
             Vec3_Set(&state->vel, 0.0f, 2.0f, 0.0f);
             item->subStep++;
@@ -366,11 +363,11 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (Item_FadeStep(item, 0.05f)) {
-            Item_Finish(item);
+        if (item->FadeStep(0.05f)) {
+            item->Finish();
             break;
         }
-        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
+        Angle_TurnBackBy(item->rotation.x, 10.0f);
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
@@ -383,7 +380,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    Item_ReturnToOwnerStopAnim(item, &state->u14.height, &state->u18.lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwnerStopAnim(&state->height, &state->lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives
@@ -392,8 +389,8 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        Item_StartSpriteAnim(item, 0);
+        item->StopNoShadow();
+        item->StartSpriteAnim(ONCHIANIM_IDLE);
         Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
         state->timers[0] = 30;
         item->step++;
@@ -402,5 +399,5 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     item->EaseScale(3.0f);
-    Item_OrbitThenFinish(item, &state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    item->OrbitThenFinish(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

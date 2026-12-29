@@ -1,9 +1,11 @@
 #include "game/DisplayContext.h"
-extern "C" {
 #include <dolphin/mtx.h>
-
 #include <dolphin/os/OSFont.h>
 #include <dolphin/gx.h>
+#include <dolphin/os.h>
+#include "game/OSAlloc_Game.h"
+#include "game/types/mem_fns.h"
+extern "C" {
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use
  * it); defined here although this file does not read it, the .sbss slot
@@ -13,6 +15,7 @@ DisplayContext *g_displayContext;
 static const unsigned short sDebugColors[] = {
     0x000F, 0x00FF, 0x0F0F, 0x0FFF, 0xF00F, 0xF0FF, 0xFF0F, 0xFFFF, 0x888F
 };
+
 /* Glyph vertices: s16 position, a colour index into sDebugColors, s16
  * texture coordinates. */
 static const GXVtxDescList sDebugVtxDesc[] = {
@@ -25,16 +28,7 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
     {GX_VA_NULL, GX_POS_XYZ, GX_S16, 0}
 };
 
-#include <dolphin/mtx.h>
-
-#include <dolphin/os.h>
-
-#include "game/OSAlloc_Game.h"
-#include "game/types/operator_new.h"
-
 }
-
-#include "game/types/mem_fns.h"
 
 /* The debug text overlay: loads the IPL font (SJIS or ANSI) and allocates the
  * text entry table. Note: current is set up (colour 0xFF, scale 1) and then
@@ -106,7 +100,7 @@ void DisplayContext::Flush()
     Mtx44 projection;
     OSFontHeader *font;
 
-    if (this->count > 0) {
+    if (count > 0) {
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
          * GX enum header there would bring the SDK's libc into every unit
          * that includes it, and some of them build with MSL's. */

@@ -15,7 +15,7 @@ int g_sceneFlowCleanupTag;
 
 /* Set while clCSScenePlayDemo runs its attract race. PathManager then keeps
  * re-ranking karts that have already reached the goal. */
-extern "C" void SceneFlow_SetPlayDemoActive(unsigned char flag) {
+void SceneFlow_SetPlayDemoActive(unsigned char flag) {
     g_playDemoActive = flag;
 }
 
@@ -33,6 +33,6 @@ void SceneFlow_SetCleanupTag(int tag) {
     g_sceneFlowCleanupTag = tag;
 }
 
-extern "C" int SceneFlow_DefaultGetZero(int unused) {
+int SceneFlow_DefaultGetZero(int unused) {
     return 0;
 }

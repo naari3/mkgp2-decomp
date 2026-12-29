@@ -1,14 +1,11 @@
 #ifndef GAME_CLCRSDISP_H
 #define GAME_CLCRSDISP_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct clCrsDisp;
 
+clCrsDisp *clCrsDisp_Create(int unused, int layer);
 extern "C" {
 
-clCrsDisp *clCrsDisp_Create(int unused, int layer);
 
 }
 
@@ -22,7 +19,6 @@ clCrsDisp *clCrsDisp_Create(int unused, int layer);
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/math_fns.h"
 
 /*
  * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base
@@ -32,15 +28,12 @@ clCrsDisp *clCrsDisp_Create(int unused, int layer);
  * own-kart marker and [3..10] the other karts in path order.
  */
 
-extern "C" {
-}
-
 struct PathManager;
 
+void SpriteHandle_GetResourceSize(int id, float *x, float *y);
 extern "C" {
 extern const Vec2 g_crsDispPosByMode[3];
 extern const MapInfo kCourseMapInfo[][3];
-void SpriteHandle_GetResourceSize(int id, float *x, float *y);
 }
 
 static inline int CupIndex() {

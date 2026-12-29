@@ -2,14 +2,11 @@
  * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
 #include "game/clDrawManager.h"
 #include "game/types/clCamera.h"
-#include "game/types/size_t.h"
-#include "game/Scene3D.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/ScopedTimer.h"
 
 #include "game/Debug.h"
-#include "game/StrPcbDevice.h"
 #include "game/clGame.h"
 
 inline void DrawBucket::Dispatch() {
@@ -94,7 +91,7 @@ void clDrawManager::SetMaxClipZ(float z) {
 void clDrawManager::Dispatch() {
     int i = bucketCount;
     while (i-- > 0) {
-        (&buckets[i])->Dispatch();
+        buckets[i].Dispatch();
     }
 }
 
@@ -102,9 +99,9 @@ void clDrawManager::ResetBuckets() {
     Reset();
 }
 
-extern "C" void clDrawMan_EndFrame_NoOp(clDrawManager *) {}
+void clDrawMan_EndFrame_NoOp(clDrawManager *) {}
 
-extern "C" clDrawManager *DrawManager_GetOrCreate()
+clDrawManager *DrawManager_GetOrCreate()
 {
     if (!teSingleton<clDrawManager>::GetInstance()) new DrawManager;
     return teSingleton<clDrawManager>::GetInstance();

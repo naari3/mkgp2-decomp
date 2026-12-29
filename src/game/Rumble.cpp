@@ -8,6 +8,7 @@
 #include "game/types/clButtonLamp.h"
 #include "game/Rumble.h"
 #include "game/types/operator_new.h"
+#include "game/SafeDelete.h"
 
 extern "C" {
 RumbleState *g_rumble;
@@ -78,11 +79,8 @@ int InitRumbleController(int useJvs) {
     return 0;
 }
 
-extern "C" void DestroyRumbleController(void) {
-    if (g_rumble) {
-        delete g_rumble;
-        g_rumble = 0;
-    }
+void DestroyRumbleController(void) {
+    SAFE_DELETE(g_rumble);
 }
 
 /* One frame of each channel's pattern (flash once, blink every 10 or 4
@@ -123,7 +121,7 @@ void RumbleState::Tick() {
     Apply();
 }
 
-extern "C" void RumbleUpdate(void) {
+void RumbleUpdate(void) {
     if (g_rumble) {
         g_rumble->Tick();
     }

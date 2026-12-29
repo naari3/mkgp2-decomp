@@ -2,7 +2,6 @@
 #define MIYAZAKICONSOLE_H
 
 #include "libc/string.h"
-#include "game/types/operator_new.h"
 
 extern "C" {
 /* miyazakiconsole.cpp: printf-style text at a console cell */

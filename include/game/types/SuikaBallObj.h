@@ -19,7 +19,6 @@ struct SuikaBallObj {
     /* 0x054 */ Vec spinAxis;
     /* 0x060 */ unsigned char hit;
     /* 0x061 */ unsigned char goal;  /* past the goal line: ground drag from now on */
-    /* 0x062 */ unsigned char pad_062[0x2];
     /* 0x064 */ float inner;        /* side hit zones, in radii (UpdatePhysics) */
     /* 0x068 */ float outer;
     /* 0x06C */ float restitution;

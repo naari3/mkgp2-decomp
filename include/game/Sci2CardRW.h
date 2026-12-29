@@ -1,8 +1,6 @@
 #ifndef GAME_SCI2CARDRW_H
 #define GAME_SCI2CARDRW_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 /* The card commands are polled each frame: the *_state_machine, *_PollState
  * and Wait* functions return 0 while the command runs and 1 once it is over,
  * its result then in Sci2Card_GetJobResult (a CardRwResult). The
@@ -60,11 +58,6 @@ unsigned char Sci2Card_PrintCardFace_PollState(void);
 void Sci2Card_SetDispenserEmpty(void);
 unsigned char Sci2Card_PrintCardFace_StartFlow(int mode, bool header, unsigned char testPrint);
 
-}
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-extern "C" {
 extern int g_cardCmdRetriesLeft;
 extern int g_cardJobResult;
 extern unsigned char g_cardDispenserEmpty;

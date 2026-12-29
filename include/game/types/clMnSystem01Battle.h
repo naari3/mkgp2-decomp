@@ -8,7 +8,6 @@
 #include "game/types/MenuFactoryId.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clMnLabel.h"
-#include "game/types/operator_new.h"
 
 extern "C++" {
 #include <memory>
@@ -21,8 +20,8 @@ extern "C++" {
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
 #include "game/types/clSceneInterface.h"
 
-extern "C" {
 clMnTaskInterface *clMnBackTask_Create(int id);
+extern "C" {
 struct clSceneInterface;
 }
 

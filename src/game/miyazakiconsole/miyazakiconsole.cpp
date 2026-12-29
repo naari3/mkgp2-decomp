@@ -2,7 +2,6 @@
  * Miyazaki's debug console, a character grid that DbgMenu prints into and
  * that is flushed to the overlay text each frame. */
 
-#include "game/types/va_list.h"
 #include "game/Sci2Card.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
@@ -59,8 +58,7 @@ void DbgConsole_Flush(void) {
     }
 }
 
-/* Writes n characters at column x of row, clipped to the grid. It never moves
- * on in s, so the row gets n copies of the first character. */
+/* Writes the first n characters of s at column x of row, clipped to the grid. */
 static void Console_PutRow(char *row, int x, const char *s, int n) {
     int i;
     const char *p = s;

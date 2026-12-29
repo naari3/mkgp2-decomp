@@ -8,10 +8,9 @@
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
-#include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
-#include "game/ChoicePanel.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clInputInterface.h"
@@ -32,8 +31,6 @@
 #include "game/PeerDigitAnims.h"
 extern "C" {
 
-struct InputManager;
-
 unsigned char PCBComm_ConfirmHostLobby();
 }
 
@@ -46,8 +43,8 @@ clFlowEntry::clFlowEntry() {
     choice = 0;
     timeLeft = PcbSyncTable_GetMyValue();
     peers = CountPeersWithRole(1);
-    sprite = new Sprite(0x1E5, 1, 0.0f, 0.0f);
-    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprite = new Sprite(SPR_TAB_VSWAIT_STD, 1, 0.0f, 0.0f);
+    fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     takeCard = 1;
     sprite->SetAnimParam(RES_VS_WAIT_DIGIT_0, kPeerDigitAnims[peers]);
@@ -92,8 +89,8 @@ int clFlowEntry::Update() {
         if (sprite) sprite->SetAnimParam(kPeerDigitAnims[this->peers], kPeerDigitAnims[peers]);
         this->peers = peers;
     }
-    this->timeLeft = PcbSyncTable_GetMyValue();
-    FlowTimer_Set(this->timeLeft);
+    timeLeft = PcbSyncTable_GetMyValue();
+    FlowTimer_Set(timeLeft);
     float timeLeft = this->timeLeft;
     if (timeLeft < 6.0f && fade) fade->SetAnimTime(6.0f - timeLeft);
     if (sprite) sprite->AdvanceAnim(0.0165f);
@@ -149,6 +146,7 @@ int clFlowEntry::Update() {
     }
     return -1;
 }
+
 void clFlowEntry::Draw() {
     if (sprite) sprite->Draw();
     if (timeLeft < 6.0f && fade) fade->Draw();
@@ -165,8 +163,7 @@ int clFlowEntry::Poll() {
         return next;
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    int peers = CountPeersWithRole(1);
-    if (PcbSync_CountJoinedPcbsAdvancedKarts() <= peers) {
+    if (PcbSync_CountJoinedPcbsAdvancedKarts() <= CountPeersWithRole(1)) {
         done = 1;
     } else if (PcbSyncTable_GetMyValue() <= 0.0f) {
         done = 1;

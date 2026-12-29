@@ -15,36 +15,29 @@
  * for up to two seconds (or until the button is pressed) and fades out.
  */
 
-#include "game/types/size_t.h"
 #include "game/types/ResCtrl.h"
-extern "C++" {
 #include "game/types/operator_new.h"
-}
-
+#include "game/SafeDelete.h"
 #include "game/types/clMenuInput.h"
-
 #include "game/sprite/Sprite.h"
-
 #include "game/types/SpritePairOwner.h"
-
 #include "game/types/RoundResult.h"
-
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"
 #include "game/SpriteHandle.h"
+#include "game/types/clSceneInterface.h"
+#include "game/GameIds.h"
+extern "C++" {
+}
+
+void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y); /* SpriteAnimHandle.cpp; no header declares it yet */
 extern "C" {
-void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
 }
 
 static inline void DeleteSprite(Sprite *&s) {
-    if (s) {
-        delete s;
-        s = 0;
-    }
+    SAFE_DELETE(s);
 }
-
-#include "game/types/clSceneInterface.h"
 
 struct clCSSceneGetRace : clSceneInterface {
     /* state: Update's steps; a scene with nothing to show starts at
@@ -68,12 +61,10 @@ struct clCSSceneGetRace : clSceneInterface {
     void Update();
     void Draw();
 };
-#include "game/types/ResCtrl.h"
-#include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
-extern "C" clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
+clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
 
 void clCSSceneGetRace::Destroy() { delete this; }
 
@@ -113,10 +104,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
 clCSSceneGetRace::~clCSSceneGetRace() {
     DestroyRumbleController();
     SpriteHandle_Destroy(fade);
-    if (obj) {
-        delete obj;
-        obj = 0;
-    }
+    SAFE_DELETE(obj);
     for (int i = 0; i < 1; i++) {
         DeleteSprite(spr[i]);
     }

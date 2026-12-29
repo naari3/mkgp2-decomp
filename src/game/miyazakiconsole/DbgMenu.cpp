@@ -8,6 +8,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/InputButtons.h"
 #include "game/InputMgr.h"
+#include "game/SafeDelete.h"
 
 struct TextBuffer { char text[256]; void Clear() { text[0]=0; } };
 
@@ -26,7 +27,7 @@ int g_dbgMenuY;
 
 /* Opens a menu called name on top of the current one (as the root when none
  * is open). */
-extern "C" Menu *DbgMenu_Push(const char *name) {
+Menu *DbgMenu_Push(const char *name) {
     Menu *m = new Menu(name);
     if (g_dbgMenuRoot != 0) {
         g_dbgMenuTop->child = m;
@@ -41,11 +42,8 @@ extern "C" Menu *DbgMenu_Push(const char *name) {
 
 /* Closes the popup and the top menu, going back to its parent; at the
  * root it frees the whole menu. */
-extern "C" void DbgMenu_Pop(void) {
-    if (g_dbgMenuPopup != 0) {
-        delete g_dbgMenuPopup;
-        g_dbgMenuPopup = 0;
-    }
+void DbgMenu_Pop(void) {
+    SAFE_DELETE(g_dbgMenuPopup);
     if (g_dbgMenuTop != g_dbgMenuRoot) {
         g_dbgMenuTop = g_dbgMenuTop->parent;
         delete g_dbgMenuTop->child;
@@ -59,11 +57,8 @@ extern "C" void DbgMenu_Pop(void) {
 }
 
 /* Closes the popup and frees every open menu. */
-extern "C" void DbgMenu_CloseAll(void) {
-    if (g_dbgMenuPopup != 0) {
-        delete g_dbgMenuPopup;
-        g_dbgMenuPopup = 0;
-    }
+void DbgMenu_CloseAll(void) {
+    SAFE_DELETE(g_dbgMenuPopup);
     if (g_dbgMenuRoot != 0) {
         g_dbgMenuRoot->DeleteChildren();
         delete g_dbgMenuRoot;
@@ -77,7 +72,7 @@ extern "C" void DbgMenu_CloseAll(void) {
  * (DBGMENU_MSG_POPUP), cancel just closes it, and nothing else runs that
  * frame. Otherwise a key goes to the top menu's callback (DBGMENU_MSG_KEY),
  * and that callback then gets DBGMENU_MSG_UPDATE. */
-extern "C" void DbgMenu_Update(void) {
+void DbgMenu_Update(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
@@ -91,9 +86,8 @@ extern "C" void DbgMenu_Update(void) {
                 unsigned int sel = g_dbgMenuPopup->cursor;
                 delete g_dbgMenuPopup;
                 g_dbgMenuPopup = 0;
-                Menu *m = g_dbgMenuTop;
-                if (m->callback != 0) {
-                    m->callback(DBGMENU_MSG_POPUP, m->user, m->cursor, 1, sel);
+                if (g_dbgMenuTop->callback != 0) {
+                    g_dbgMenuTop->callback(DBGMENU_MSG_POPUP, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, sel);
                 }
                 break;
             }
@@ -106,17 +100,16 @@ extern "C" void DbgMenu_Update(void) {
         }
         unsigned int key = g_dbgMenuTop->ReadInput();
         if (key != 0) {
-            Menu *m = g_dbgMenuTop;
-            if (m->callback != 0) {
-                m->callback(DBGMENU_MSG_KEY, m->user, m->cursor, 1, key);
+            if (g_dbgMenuTop->callback != 0) {
+                g_dbgMenuTop->callback(DBGMENU_MSG_KEY, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, key);
             }
         }
     }
-    Menu *m = g_dbgMenuTop;
-    if (m->callback != 0) {
-        m->callback(DBGMENU_MSG_UPDATE, m->user, m->cursor, 1, 0);
+    if (g_dbgMenuTop->callback != 0) {
+        g_dbgMenuTop->callback(DBGMENU_MSG_UPDATE, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, 0);
     }
 }
+
 void Menu::CursorUp() {
     if (cursor != 0) {
         cursor--;
@@ -223,7 +216,7 @@ unsigned int Menu::ReadInput() {
 
 /* Draws the top menu (dimmed under a popup) and the popup, beside the
  * cursor line or at the top, then lets each open menu's callback draw. */
-extern "C" void DbgMenu_DrawAll(void) {
+void DbgMenu_DrawAll(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
@@ -276,17 +269,16 @@ static void DrawBorderFrame(int x, int y, int lines) {
                 } else {
                     strncat(buf.text, "-", 1);
                 }
+            } else if (col == 0 || col == 34) {
+                strncat(buf.text, "|", 1);
             } else {
-                if (col == 0 || col == 34) {
-                    strncat(buf.text, "|", 1);
-                } else {
-                    strncat(buf.text, " ", 1);
-                }
+                strncat(buf.text, " ", 1);
             }
         } while (++col < 35);
         DbgConsole_Printf(x, y + row, buf.text);
     }
 }
+
 /* Draws the menu in a frame: the title, [cursor/count] and up to nine
  * items, scrolled to keep the cursor in the middle, with a > on the cursor
  * (blinking when dim). */
@@ -333,14 +325,11 @@ void Menu::Draw(int x, int y, unsigned char dim) {
 
 /* Replaces the popup with a new one called name, placed at the cursor when
  * atCursor; 0 when no menu is open. */
-extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
+Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
     if (g_dbgMenuRoot == 0) {
         return 0;
     }
-    if (g_dbgMenuPopup != 0) {
-        delete g_dbgMenuPopup;
-        g_dbgMenuPopup = 0;
-    }
+    SAFE_DELETE(g_dbgMenuPopup);
     g_dbgMenuPopup = new Menu(name);
     g_dbgMenuPopupAtCursor = atCursor;
     return g_dbgMenuPopup;

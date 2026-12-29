@@ -5,6 +5,7 @@
  * coins), with the pump models it stands on (ObjTrio / ObjPair and their
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
@@ -18,14 +19,9 @@
 #include "game/types/RoundResult.h"
 #include "game/ColorPack.h"
 
-#include "game/types/size_t.h"
-
 #include "game/types/clCSModel.h"
 
-
-
 #include "game/types/clYTaskInterface.h"
-
 
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
@@ -47,12 +43,29 @@
 #include "game/CardReward.h"
 #include "game/clFlow.h"
 #include "game/ItemPoseInline.h"
-extern "C" {
-struct InputManager;
-/* the C++ runtime's array destructor helper (no header on the game units' path) */
 #include "sysdolphin/baselib/state.h"
+#include "game/SafeDelete.h"
+#include "game/sprite/Sprite.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/RankSlot.h"
+#include "game/types/Vec.h"
+#include "game/shared_param_table.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
+#include "game/types/clCSSceneGetTitle.h"
+#include "game/types/TextManager.h"
+#include "game/types/clCSPartsPlatform.h"
+#include "game/types/clCSPartsResultStage.h"
+#include "game/types/clCSPartsWindowArrow.h"
+#include "game/types/ConfettiField.h"
+#include "game/types/clCSPartsChallenge.h"
+#include "game/types/clCSPartsConquer.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+#include "game/types/ItemHolders.h"
+extern "C" {
+/* the C++ runtime's array destructor helper (no header on the game units' path) */
 extern const char *g_accoladeWinnerText[4];
-
 
 }
 
@@ -74,8 +87,7 @@ struct ObjTrio {
         }
     }
     ~ObjTrio() {
-        int i;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             delete objs[i];
         }
     }
@@ -86,41 +98,27 @@ struct ObjPair {
     clCSModel *objs[2];
     ObjPair();
     void SetAlpha(float a) {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             objs[i]->SetAlpha(a);
         }
     }
     void Apply() {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             PreviewModel_Queue(objs[i], layer);
         }
     }
     ~ObjPair() {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             delete objs[i];
         }
     }
 };
-
-#include "game/sprite/Sprite.h"
-
-#include "game/types/clInputInterface.h"
-
-#include "game/types/RankSlot.h"
-
-#include "game/types/Vec.h"
 
 /* .rodata 0x80362D90..0x80363D30 */
 struct RankVec2 {
     float x, y;
 };
 
-#include "game/shared_param_table.h"
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 /* rank board layout per kart count (13) and slot (6) */
 extern "C" const RankVec2 sRankPortraitPos[13][6] = {
     {{320.0f, 92.0f}, {208.0f, 116.0f}, {423.0f, 132.0f}, {64.0f, 181.0f}, {508.0f, 180.0f}, {590.0f, 196.0f}},
@@ -182,6 +180,7 @@ extern "C" const RankVec2 sRankNameOnlyPos[13][6] = {
     {{296.0f, 94.0f}, {184.0f, 126.0f}, {399.0f, 142.0f}, {40.0f, 191.0f}, {484.0f, 198.0f}, {566.0f, 222.0f}},
     {{296.0f, 124.0f}, {184.0f, 148.0f}, {399.0f, 164.0f}, {40.0f, 213.0f}, {484.0f, 212.0f}, {566.0f, 236.0f}},
 };
+
 /* the three pump models' placement (ObjTrio) */
 static const Vec sPumpTrioPos[3] = {
     {2.28f, -2.6f, -8.0f},
@@ -204,10 +203,10 @@ static const Vec sUnusedPumpPairVec = {0.0f, 0.0f, 0.0f};
 static const Vec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
  * cast also places its RTTI names before the prize text pool. */
-#include "game/types/clCSSceneGetTitle.h"
 static clCSSceneGetTitle *GetTitleScene() {
     return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
+
 /* "Winner <name> got a prize !" and its Japanese form. */
 extern "C" const char *g_accoladeWinnerText[4] = {
     "Winner ",
@@ -217,16 +216,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 };
 
 /* 0x230-byte text drawer. */
-#include "game/types/TextManager.h"
-
-#include "game/types/clCSPartsPlatform.h"
-#include "game/types/clCSPartsResultStage.h"
-#include "game/types/clCSPartsWindowArrow.h"
-#include "game/types/ConfettiField.h"
-#include "game/types/clCSPartsChallenge.h"
-#include "game/types/clCSPartsConquer.h"
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
 
 inline void GtSetPos(clCSModel *o, const Vec &p, float k) {
     o->SetPos(p.x * k, p.y * k, p.z * k);
@@ -274,19 +263,6 @@ inline ObjPair::ObjPair() {
  * constructor reaches sPumpPair* and "it_w_09_pump.dat" through this
  * file's section anchor (docs/regalloc_patterns.md §13). */
 
-#include "game/types/ItemHolders.h"
-
-/* Three-model holder ctor body: one preview model per slot, placed from
- * this area's pooled layout tables (positions, rotations in degrees, scales).
- * The three table entries are named as references at the top of the loop
- * body, in the tables' order (scale, position, rotation): the compiler
- * then makes its three table cursors before the one over `parts`, which is
- * the target's register order (tables r31..r29, parts r28). With the
- * references declared after the `new`, in another order, or with the
- * tables indexed where they are used, the cursors are numbered by first
- * use and the registers are permuted (12-25; until then this was
- * written with a hand-walked cursor). */
-
 class clCSSceneAccolade : public clSceneInterface {
 public:
     /* Update's steps: fade in with the fanfare, the result stage and the
@@ -331,36 +307,33 @@ public:
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ unsigned char updated;
     /* 0x021 */ unsigned char fanfareOn;
-    /* 0x022 */ unsigned char pad_022[0x2];
     /* 0x024 */ int state;  /* enum State */
     /* 0x028 */ float t;
     unsigned char pad2C;
     unsigned char service;  /* service mode on (CardRwAvailable_Get, value != 1) */
-    unsigned char pad2E[2];
     int kart;
     /* 0x034 */ unsigned char winnerIsLocal;
-    /* 0x035 */ unsigned char pad_035[0x3];
     /* 0x038 */ int item;
     /* 0x03C */ clCSModel *itemModel;
     /* 0x040 */ unsigned char cupCleared;
-    /* 0x041 */ unsigned char pad_041[0x3];
     /* 0x044 */ clCSPartsChallenge *coinPanel;
     int clearedCupLabel;
     /* 0x04C */ unsigned char titleEarned;
-    /* 0x04D */ unsigned char pad_04D[0x3];
     /* 0x050 */ clCSPartsConquer *titlePanel;
     /* 0x054 */ clCSSceneGetTitle *titleScene;
     /* 0x058 */ unsigned char titleSceneStarted;
-    /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ float titleFade;
     float portraitAlpha;
     /* 0x064 */ Sprite *itemFader;      /* the item name sprite */
     /* 0x068 */ ObjTrio *itemTrio;
     /* 0x06C */ ObjPair *pumpPair;
     /* 0x070 */ unsigned char titleChanged;
-    /* 0x071 */ unsigned char pad_071[0x3];
 };
 
+/* Three preview models placed from this unit's tables (positions, rotations in
+ * degrees, scales). The entries are named as references in the tables' order:
+ * the compiler then makes the three table cursors before the one over
+ * `parts`, as the target has them. */
 TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     this->layer = layer;
     for (int i = 0; i < 3; i++) {
@@ -381,6 +354,7 @@ TripleHolder::~TripleHolder() {
         delete parts[i];
     }
 }
+
 void TripleHolder::Update() {
 }
 void TripleHolder::Queue() {
@@ -388,6 +362,7 @@ void TripleHolder::Queue() {
         PreviewModel_Queue(parts[i], layer);
     }
 }
+
 void TripleHolder::SetAlpha(float a) {
     for (int i = 0; i < 3; i++) {
         parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
@@ -411,6 +386,7 @@ PairHolder::~PairHolder() {
         delete parts[i];
     }
 }
+
 void PairHolder::Update() {
 }
 void PairHolder::Queue() {
@@ -418,18 +394,20 @@ void PairHolder::Queue() {
         PreviewModel_Queue(parts[i], layer);
     }
 }
+
 void PairHolder::SetAlpha(float t) {
     for (int i = 0; i < 2; i++) {
         parts[i]->SetAlpha(t);
     }
 }
-extern "C" clSceneInterface *clCSSceneAccolade_Create(void) {
+clSceneInterface *clCSSceneAccolade_Create(void) {
     return new clCSSceneAccolade();
 }
+
 void clCSSceneAccolade::Destroy() {
     delete this;
 }
-clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
+clCSSceneAccolade::clCSSceneAccolade() {
     PreviewModel_InitLists();
     InitRumbleController(1);
     platform = new clCSPartsPlatform(1);
@@ -535,7 +513,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
     if (cupCleared) {
         coinPanel = new clCSPartsChallenge;
-        RoundResult *info = RoundResult_GetInstance();
+        clRsInfomation *info = RoundResult_GetInstance();
         info->challengeShown = 1;
     }
     if (item != 0 && winnerIsLocal == 1) {
@@ -556,16 +534,16 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     itemFader = 0;
     if (item != 0) {
         if (winnerIsLocal == 1) {
-            itemFader = new Sprite(0x40);
+            itemFader = new Sprite(SPR_ANI_EF_RESA_PRIZEICON);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
-            itemFader = new Sprite(0x41);
+            itemFader = new Sprite(SPR_ANI_EF_RESA_PRIZEINFO_BASE);
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
         itemFader->SetLoop(1);
     }
-    clStream_StopIfPlaying(BGM_SYS_SLT);
+    clSound::stopStreamIfPlaying(BGM_SYS_SLT);
     if (titleEarned == 1) {
         titlePanel = new clCSPartsConquer;
         titlePanel->SetLayer(0);
@@ -586,40 +564,37 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
 }
 clCSSceneAccolade::~clCSSceneAccolade() {
-        PreviewModel_FreeLists();
-        if (itemFader != 0) {
-            delete itemFader;
-            itemFader = 0;
-        }
-        delete platform;
-        delete resultStage;
-        delete windowArrow;
-        delete confetti;
-        delete prompt;
-        if (itemTrio != 0) {
-            delete itemTrio;
-        }
-        if (pumpPair != 0) {
-            delete pumpPair;
-        }
-        if (itemModel != 0) {
-            delete itemModel;
-        }
-        if (coinPanel != 0) {
-            delete coinPanel;
-        }
-        if (titlePanel != 0) {
-            delete titlePanel;
-        }
-        if (titleScene != 0) {
-            titleScene->Destroy();
-        }
-        DestroyRumbleController();
-        SpriteHandle_ResetAll();
-        ResEntry_ReleaseAll();
-        clRom_PurgeAll();
-
+    PreviewModel_FreeLists();
+    SAFE_DELETE(itemFader);
+    delete platform;
+    delete resultStage;
+    delete windowArrow;
+    delete confetti;
+    delete prompt;
+    if (itemTrio != 0) {
+        delete itemTrio;
+    }
+    if (pumpPair != 0) {
+        delete pumpPair;
+    }
+    if (itemModel != 0) {
+        delete itemModel;
+    }
+    if (coinPanel != 0) {
+        delete coinPanel;
+    }
+    if (titlePanel != 0) {
+        delete titlePanel;
+    }
+    if (titleScene != 0) {
+        titleScene->Destroy();
+    }
+    DestroyRumbleController();
+    SpriteHandle_ResetAll();
+    ResEntry_ReleaseAll();
+    clRom_PurgeAll();
 }
+
 /* The new-item panel for a winner at this cabinet: the item's class plate,
  * icon, name in its class colour, three description lines and its 3D model,
  * all at alpha. */
@@ -665,6 +640,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     itemFader->alpha = alpha;
 }
+
 /* The prize panel when the winner is not at this cabinet: the item's icon
  * and name, and "<winner> got the prize" with the winner's entered name or,
  * without one, the character's. */
@@ -723,6 +699,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     }
     itemFader->alpha = alpha;
 }
+
 inline void clCSSceneAccolade::RunBothScenes() {
     resultStage->Update();
     resultStage->Draw();
@@ -942,7 +919,7 @@ void clCSSceneAccolade::Update() {
         break;
     case STATE_FADE_OUT:
         if (fanfareOn != 0) {
-            ClSound_FadeOut(SE_FANFARE, 5);
+            clSound::fadeOut(SE_FANFARE, 5);
             fanfareOn = 0;
         }
         resultStage->Update();
@@ -966,8 +943,8 @@ void clCSSceneAccolade::Update() {
         itemFader->AdvanceAnim(0.0165f);
     }
     if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
-        !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
-        ClSound_PlayBgm(BGM_SYS_SLT);
+        !clSound::isActive(SE_FANFARE) && !clSound::isStreamPlaying(BGM_SYS_SLT)) {
+        clSound::playBgm(BGM_SYS_SLT);
     }
     RumbleUpdate();
     t += 1.0f;
@@ -975,6 +952,7 @@ void clCSSceneAccolade::Update() {
         updated = 1;
     }
 }
+
 /* After the podium, fades in the photo, nameplate and emblem of each
  * placed racer beside the podium. */
 void clCSSceneAccolade::Draw()
@@ -1024,7 +1002,7 @@ void clCSSceneAccolade::Draw()
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + RES_AWARD_RANK_RING_0);
                 } else {
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, RES_AWARD_RANK_RING_GLOW);
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + (RES_AWARD_PLACE_4TH - 3));
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, RES_AWARD_PLACE_4TH - 3 + i);
                 }
                 const RankVec2 *q = &sRankNamePos[kart][i];
                 Draw2D_WTextF0Alpha(0, q->x, q->y, portraitAlpha, slot->name);

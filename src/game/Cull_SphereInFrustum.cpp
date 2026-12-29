@@ -1,9 +1,8 @@
 /*
  * 0x801375D8..0x80138CE4: frustum and occluder culling of spheres.
  * Scene3D builds the frustum and calls Cull_BeginFrame each frame;
- * CourseEnvironment collects the course's occluders and frees them.
+ * clMap collects the course's occluders and frees them.
  */
-#include "game/types/size_t.h"
 #include "game/Cull_SphereInFrustum.h"
 
 #include "game/types/Vec.h"
@@ -14,11 +13,11 @@
 #include "game/types/operator_new.h"
 #include "game/JObjNav.h"
 #include <dolphin/mtx.h>
-#include "game/PathCursor.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/math_fns.h"
 #include "game/DObjNav.h"
 #include "game/PObjNav.h"
+#include "game/types/Vec3c.h"
 struct OccluderShape {
     Vec pts[4];
     float zmax;
@@ -49,35 +48,27 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
 
 }
 
-/* Bounds vector of the occluder setup: an array-backed vec, so whole-vector
- * copies are word copies (lwz/stw) like the target. */
-struct OccVec {
-    float v[3];
-    void OccVecMax(Vec *p);
-    void OccVecMin(Vec *p);
-};
-
-inline void OccVec::OccVecMax(Vec *p) {
-    if (p->x > v[0]) {
-        v[0] = p->x;
+static inline void Vec_Max(Vec *v, const Vec *p) {
+    if (p->x > v->x) {
+        v->x = p->x;
     }
-    if (p->y > v[1]) {
-        v[1] = p->y;
+    if (p->y > v->y) {
+        v->y = p->y;
     }
-    if (p->z > v[2]) {
-        v[2] = p->z;
+    if (p->z > v->z) {
+        v->z = p->z;
     }
 }
 
-inline void OccVec::OccVecMin(Vec *p) {
-    if (p->x < v[0]) {
-        v[0] = p->x;
+static inline void Vec_Min(Vec *v, const Vec *p) {
+    if (p->x < v->x) {
+        v->x = p->x;
     }
-    if (p->y < v[1]) {
-        v[1] = p->y;
+    if (p->y < v->y) {
+        v->y = p->y;
     }
-    if (p->z < v[2]) {
-        v[2] = p->z;
+    if (p->z < v->z) {
+        v->z = p->z;
     }
 }
 
@@ -86,27 +77,25 @@ inline void OccVec::OccVecMin(Vec *p) {
 Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     next = 0;
     activeNext = 0;
-    center.x = 0.0f;
-    center.y = 0.0f;
-    center.z = 0.0f;
+    SetVec(&center, 0.0f, 0.0f, 0.0f);
     radius = 0.0f;
     shape.pts[0] = *a;
     shape.pts[1] = *b;
     shape.pts[2] = *c;
     shape.pts[3] = *d;
-    OccVec mx = *(const OccVec *)a;
-    OccVec mn = mx;
-    mx.OccVecMax(b);
-    mn.OccVecMin(b);
-    mx.OccVecMax(c);
-    mn.OccVecMin(c);
-    mx.OccVecMax(d);
-    mn.OccVecMin(d);
-    center.x = 0.5f * (mx.v[0] + mn.v[0]);
-    center.y = 0.5f * (mx.v[1] + mn.v[1]);
-    center.z = 0.5f * (mx.v[2] + mn.v[2]);
-    PSVECSubtract((Vec *)&mx, &center, (Vec *)&mx);
-    radius = PSVECMag((Vec *)&mx);
+    Vec mx = *a;
+    Vec mn = mx;
+    Vec_Max(&mx, b);
+    Vec_Min(&mn, b);
+    Vec_Max(&mx, c);
+    Vec_Min(&mn, c);
+    Vec_Max(&mx, d);
+    Vec_Min(&mn, d);
+    center.x = 0.5f * (mx.x + mn.x);
+    center.y = 0.5f * (mx.y + mn.y);
+    center.z = 0.5f * (mx.z + mn.z);
+    PSVECSubtract(&mx, &center, &mx);
+    radius = PSVECMag(&mx);
 }
 
 /* The plane through a, b, c: unit normal (b - a) x (c - a), and d so that
@@ -115,12 +104,8 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
     Vec e1;
     Vec e2;
     Vec n;
-    e1.x = b->x - a->x;
-    e1.y = b->y - a->y;
-    e1.z = b->z - a->z;
-    e2.x = c->x - a->x;
-    e2.y = c->y - a->y;
-    e2.z = c->z - a->z;
+    SetVec(&e1, b->x - a->x, b->y - a->y, b->z - a->z);
+    SetVec(&e2, c->x - a->x, c->y - a->y, c->z - a->z);
     PSVECCrossProduct(&e1, &e2, &n);
     PSVECNormalize(&n, &n);
     x = n.x;
@@ -130,15 +115,11 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
 }
 
 static inline void MirrorY(Vec &mirrored, Vec &corner) {
-    mirrored.x = corner.x;
-    mirrored.y = -corner.y;
-    mirrored.z = corner.z;
+    SetVec(&mirrored, corner.x, -corner.y, corner.z);
 }
 
 static inline void MirrorX(Vec &mirrored, Vec &corner) {
-    mirrored.x = -corner.x;
-    mirrored.y = corner.y;
-    mirrored.z = corner.z;
+    SetVec(&mirrored, -corner.x, corner.y, corner.z);
 }
 
 /* The view-space frustum of a camera with vertical field of view fovy
@@ -152,17 +133,11 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
         farZ = -zfar;
         float tanHalfFovY = tanf(0.5f * fovy);
         float tanHalfFovX = tanHalfFovY * aspect;
-        origin.x = 0.0f;
-        origin.y = 0.0f;
-        origin.z = 0.0f;
-        farCorner.x = farZ * tanHalfFovX;
-        farCorner.y = -farZ * tanHalfFovY;
-        farCorner.z = farZ;
+        SetVec(&origin, 0.0f, 0.0f, 0.0f);
+        SetVec(&farCorner, farZ * tanHalfFovX, -farZ * tanHalfFovY, farZ);
         MirrorY(mirroredCorner, farCorner);
         right.MakePlane(&origin, &farCorner, &mirroredCorner);
-        farCorner.x = -farZ * tanHalfFovX;
-        farCorner.y = farZ * tanHalfFovY;
-        farCorner.z = farZ;
+        SetVec(&farCorner, -farZ * tanHalfFovX, farZ * tanHalfFovY, farZ);
         MirrorY(mirroredCorner, farCorner);
         left.MakePlane(&origin, &farCorner, &mirroredCorner);
         farCorner.x = -farZ * tanHalfFovX;
@@ -170,9 +145,7 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
         farCorner.z = farZ;
         MirrorX(mirroredCorner, farCorner);
         bottom.MakePlane(&origin, &farCorner, &mirroredCorner);
-        farCorner.x = farZ * tanHalfFovX;
-        farCorner.y = farZ * tanHalfFovY;
-        farCorner.z = farZ;
+        SetVec(&farCorner, farZ * tanHalfFovX, farZ * tanHalfFovY, farZ);
         MirrorX(mirroredCorner, farCorner);
         top.MakePlane(&origin, &farCorner, &mirroredCorner);
     }
@@ -180,7 +153,7 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
 
 /* Adds an occluder for every quad of the model tree under root (not
  * descending into instances) to g_occluders. */
-extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
+void Occluder_CollectFromJObj(HSD_JObj *root)
 {
     Vec quad[4];
 
@@ -227,7 +200,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
     }
 }
 
-extern "C" void Occluder_FreeAll()
+void Occluder_FreeAll()
 {
     Occluder *p = g_occluders;
     while (p) {
@@ -269,9 +242,7 @@ unsigned char OccluderShape::ProjectToView() {
         zmax = v3.z;
     }
     Vec origin;
-    origin.x = 0.0f;
-    origin.y = 0.0f;
-    origin.z = 0.0f;
+    SetVec(&origin, 0.0f, 0.0f, 0.0f);
     planes[0].MakePlane(&v0, &v1, &v2);
     if (planes[0].d > 0.0f) {
         planes[1].MakePlane(&origin, &v0, &v1);
@@ -322,7 +293,7 @@ static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float rad
 
 /* This frame's view matrix and frustum, and the list of occluders in view
  * that can hide something (g_activeOccluders). */
-extern "C" void Cull_BeginFrame(float (*viewMtx)[4], CameraFrustum *frustum)
+void Cull_BeginFrame(float (*viewMtx)[4], CameraFrustum *frustum)
 {
     Occluder *o;
     g_cullViewMtx = viewMtx;
@@ -414,7 +385,7 @@ static unsigned char SphereInViewFrustumGlobal(Vec *center, float radius) {
 /* Inside the frustum and behind no active occluder; the occluders test
  * the view-space centre SphereInViewFrustumGlobal leaves in
  * g_cullViewCenter. */
-extern "C" unsigned char Cull_SphereVisible(Vec *center, float radius)
+unsigned char Cull_SphereVisible(Vec *center, float radius)
 {
     if (!SphereInViewFrustumGlobal(center, radius)) {
         return 0;
@@ -430,7 +401,7 @@ extern "C" unsigned char Cull_SphereVisible(Vec *center, float radius)
 /* 1 when the sphere (center, radius) touches the view frustum and no active
  * occluder hides it; out (g_cullViewCenter when 0) gets its view-space
  * centre. */
-extern "C" unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radius)
+unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radius)
 {
     if (out == 0) {
         out = &g_cullViewCenter;
@@ -446,7 +417,7 @@ extern "C" unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radiu
     return 1;
 }
 
-extern "C" unsigned char Cull_SphereInFrustum(Vec *p, float r)
+unsigned char Cull_SphereInFrustum(Vec *p, float r)
 {
     return SphereInViewFrustumGlobal(p, r);
 }

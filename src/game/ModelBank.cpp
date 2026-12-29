@@ -3,7 +3,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
-#include "game/mapobject/mapobject.h"
 #include "game/types/ObjEntry.h"
 #include "sysdolphin/baselib/aobj.h"
 #include "game/types/ItemModelSet.h"
@@ -12,6 +11,8 @@
 #include "game/Debug.h"
 #include "game/BootDispatcher.h"
 #include "game/ItemUnlockGrid.h"
+#include "game/HideJointInline.h"
+#include "game/SafeDelete.h"
 
 static const char *const characterNames[CHARA_COUNT] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
 static const char *const demoModels[CHARA_COUNT] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
@@ -20,14 +21,13 @@ static const char *const selectModels[CHARA_COUNT] = {"select_mario.dat", "selec
 struct ItemModelSet;
 extern "C" {
 ItemModelSet *g_itemModelSet;
-ModelBank *g_modelBank;
+clCharSelTank *g_modelBank;
 }
-extern "C" ModelBank *g_modelBank;
+extern "C" clCharSelTank *g_modelBank;
 
 /* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
  * models (item id, count) of the item boxes, ending with { -1, -1 }: three
  * sets for the service mode and three for normal play. --- */
-extern "C" {
 unsigned int g_itemIdToIndexTable[328] = {
     0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
     0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF,
@@ -71,7 +71,6 @@ unsigned int g_itemIdToIndexTable[328] = {
     0x13D, 0x13E, 0x13F, 0x140, 0x141, 0x142, 0x143, 0x144,
     0x145, 0x18, 0x1B, 0x7C, 0x7D, 0x7E, 0x7F, 0x0
 };
-}
 static ObjEntry sServiceModels0[] = { { 57, 18 }, { 43, 18 }, { 45, 16 }, { 93, 16 }, { 92, 16 }, { 91, 16 }, { -1, -1 } };
 static ObjEntry sServiceModels1[] = { { 50, 25 }, { 70, 25 }, { 74, 25 }, { 80, 25 }, { -1, -1 } };
 static ObjEntry sServiceModels2[] = { { 8, 20 }, { 61, 35 }, { 78, 35 }, { 46, 10 }, { -1, -1 } };
@@ -133,35 +132,29 @@ inline ItemModelSet::ItemModelSet() {
             }
         }
         extra[i] = new clNormal3D("./item_box.dat", 1);
-        extra[i]->HideJObj(extra[i]->ResolveJointByName("item_box_hahen_null1_joint"), JOBJ_HIDDEN);
+        Model_HideJoint(extra[i], "item_box_hahen_null1_joint");
     }
     DebugPrintf("Create item model...\n");
 }
 
-extern "C" ItemModelSet *ItemModelSet_GetInstance() {
+ItemModelSet *ItemModelSet_GetInstance() {
     if (!g_itemModelSet) {
         g_itemModelSet = new ItemModelSet;
     }
     return g_itemModelSet;
 }
 
-extern "C" void ItemModelSet_Destroy(void) {
-    if (g_itemModelSet != 0) {
-        delete g_itemModelSet;
-        g_itemModelSet = 0;
-    }
+void ItemModelSet_Destroy(void) {
+    SAFE_DELETE(g_itemModelSet);
 }
 
 inline ModelPair::~ModelPair() {
     for (int i = 0; i < 2; i++) {
-        if (models[i]) {
-            delete models[i];
-            models[i] = 0;
-        }
+        SAFE_DELETE(models[i]);
     }
 }
 
-inline ModelBank::~ModelBank() {
+inline clCharSelTank::~clCharSelTank() {
     ModelPair *p;
 
     for (int i = 12; i >= 0; i--) {
@@ -202,23 +195,20 @@ inline ModelPair::ModelPair(int n) : id(n) {
     }
 }
 
-inline ModelBank::ModelBank() {
+inline clCharSelTank::clCharSelTank() {
     DebugPrintf("clCharSelTank _ct\n");
     for (int i = 0; i < CHARA_COUNT; i++) {
         pairs[i] = new ModelPair(i);
     }
 }
 
-extern "C" ModelBank *ModelBank_GetInstance() {
+clCharSelTank *ModelBank_GetInstance() {
     if (!g_modelBank) {
-        g_modelBank = new ModelBank;
+        g_modelBank = new clCharSelTank;
     }
     return g_modelBank;
 }
 
-extern "C" void ModelBank_Destroy(void) {
-    if (g_modelBank) {
-        delete g_modelBank;
-        g_modelBank = 0;
-    }
+void ModelBank_Destroy(void) {
+    SAFE_DELETE(g_modelBank);
 }

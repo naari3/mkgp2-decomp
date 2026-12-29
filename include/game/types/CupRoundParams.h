@@ -5,11 +5,11 @@
  * cup's two courses, its variant and whether it runs reversed, the values
  * clEzTop passes to SetCourseParams (longRound, variant, reverse). h is
  * never read. */
-typedef struct CupRoundParams {
+struct CupRoundParams {
     short course;
     short variant;
     short reverse;
     short h;
-} CupRoundParams;
+};
 
 #endif /* GAME_TYPES_CUPROUNDPARAMS_H */

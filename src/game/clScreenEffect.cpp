@@ -15,7 +15,6 @@
 #include "game/DegToRad.h"
 #include "game/TransitionEffect.h"
 #include "game/types/clCamera.h"
-#include "game/types/size_t.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/clScreenEffect.h"
@@ -37,7 +36,7 @@ inline clScreenEffect *clScreenEffect::Create() {
 }
 
 /* BootDispatcher.cpp; its header stays free of the GX types. */
-extern "C" GXTexObj *BackupBuffer_InitAsTexture();
+GXTexObj *BackupBuffer_InitAsTexture();
 
 /* GX setup shared by the screen-space effects. */
 static void ScreenProjection(Mtx44 projection) {
@@ -46,6 +45,7 @@ static void ScreenProjection(Mtx44 projection) {
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
 }
+
 /* One look-at camera per effect. Each helper has its own eye, up and target
  * initializers: the compiler makes a function's initializer templates when
  * it reads the function, so the eighteen vectors at .rodata 0x80311CA0 stand
@@ -60,6 +60,7 @@ static void IrisCamera(Mtx view, double angle) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
+
 static void FadeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
@@ -70,6 +71,7 @@ static void FadeCamera(Mtx view) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
+
 static void ShakeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
@@ -80,6 +82,7 @@ static void ShakeCamera(Mtx view) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
+
 static void FlashCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
@@ -89,6 +92,7 @@ static void FlashCamera(Mtx view, double angle) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
+
 static void RouletteQuadCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
@@ -98,6 +102,7 @@ static void RouletteQuadCamera(Mtx view, double angle) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
+
 static void RouletteOverlayCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
@@ -108,6 +113,7 @@ static void RouletteOverlayCamera(Mtx view) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
+
 static void ScreenVertexFormat(bool textured) {
     GXClearVtxDesc();
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
@@ -119,6 +125,7 @@ static void ScreenVertexFormat(bool textured) {
         GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     }
 }
+
 static void RestoreScreenChannel() {
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
 }
@@ -134,6 +141,7 @@ static void ScreenFlatMaterial(GXBlendFactor dst) {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
 }
+
 static void ScreenTexturedMaterial() {
     GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
     GXSetNumTexGens(1);
@@ -143,6 +151,7 @@ static void ScreenTexturedMaterial() {
     GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 }
+
 /* One 640x480 quad of colour (r, g, b, a) over the screen. */
 static void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -159,6 +168,7 @@ static void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned char b, un
     GXPosition2f32(x0, y1);
     GXColor4u8(r, g, b, a);
 }
+
 /* Four textured quads that frame a 140x60 hole in the middle of the screen
  * (bright at the edges, faint at the hole), shifted by (ox, oy). */
 static void ScreenTableQuad(float ox, float oy) {
@@ -181,6 +191,7 @@ static void ScreenTableQuad(float ox, float oy) {
         ++v;
     }
 }
+
 static void ScreenFlashSetup() {
     Mtx44 projection3;
     Mtx view3;
@@ -507,7 +518,7 @@ void clScreenEffect::RenderPass(int pass) {
     }
 }
 
-extern "C" clScreenEffect *TransitionEffect_GetOrCreate()
+clScreenEffect *TransitionEffect_GetOrCreate()
 {
     return clScreenEffect::Create();
 }

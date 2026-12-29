@@ -10,6 +10,18 @@
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
 #include "game/types/math_fns.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/OrthoCam.h"
+#include "game/PreviewLight.h"
+#include <dolphin/gx/GXEnum.h>
+#include "sysdolphin/baselib/displayfunc.h"
+#include "sysdolphin/baselib/cobj.h"
+#include <dolphin/mtx.h>
+#include "game/objview/PartRender.h"
+#include "game/types/operator_new.h"
+#include "game/types/ConfettiField.h"
+#include <dolphin/gx/GXStruct.h>
+#include <dolphin/gx/GXVert.h>
 
 extern "C" {
 /* Piece colours, r, g, b, a (read as one word through ConfettiColor). */
@@ -17,17 +29,9 @@ const unsigned int kConfettiColors[6] = {
     TEXT_WORD(0xFF, 0xFF, 0xFF, 0xBF), TEXT_WORD(0xFF, 0, 0, 0xBF), TEXT_WORD(0, 0xFF, 0, 0xBF),
     TEXT_WORD(0, 0, 0xFF, 0xBF), TEXT_WORD(0xFF, 0xFF, 0, 0xBF), TEXT_WORD(0xFF, 0, 0xFF, 0xBF)
 };
-#include "game/miyazakishare/DListUtil.h"
-#include "game/OrthoCam.h"
-#include "game/PreviewLight.h"
 
-/* sysdolphin state function: only another unit's private header declares it */
-#include "game/GXChannelPrivate.h"
-#include "sysdolphin/baselib/displayfunc.h"
-#include "sysdolphin/baselib/cobj.h"
-#include <dolphin/mtx.h>
-#include "game/objview/PartRender.h"
-#include "game/types/operator_new.h"
+/* sysdolphin/baselib/state.c; state.h does not declare it. */
+extern "C" void HSD_StateSetCullMode(GXCullMode mode);
 }
 
 struct Confetti {
@@ -37,17 +41,10 @@ struct Confetti {
     int color;
 };
 
-#include "game/types/ConfettiField.h"
-
-#include <dolphin/gx/GXStruct.h>
-
 union ConfettiColor {
     unsigned int rgba;
     GXColor c;
 };
-
-#include <dolphin/gx/GXVert.h>
-#include <dolphin/gx/GXEnum.h>
 
 /* Pieces in the pieces array. */
 enum { CONFETTI_PIECES = 72 };
@@ -85,7 +82,6 @@ void ConfettiField::Update() {
     Mtx rot;
     Vec v;
     Vec up;
-    float tx;
     float z;
     float y;
     float lo;
@@ -102,7 +98,7 @@ void ConfettiField::Update() {
     if (timer != 0) {
         timer--;
     }
-    tx = t * aspect;
+    float tx = t * aspect;
     for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
             float bottom = t * pieces[i].mtx[2][3];
@@ -127,7 +123,7 @@ void ConfettiField::Update() {
             v.x = pieces[i].mtx[0][1];
             v.y = pieces[i].mtx[1][1];
             v.z = pieces[i].mtx[2][1];
-            pieces[i].mtx[0][3] -= swaySpeed * (d * PSVECDotProduct(&v, &up));
+            pieces[i].mtx[0][3] -= d * PSVECDotProduct(&v, &up) * swaySpeed;
             if (pieces[i].mtx[1][3] < bottom - size) {
                 pieces[i].active = 0;
             }

@@ -1,19 +1,13 @@
 #ifndef GAME_TYPES_CLMNPEDALTASKS_H
 #define GAME_TYPES_CLMNPEDALTASKS_H
 
-#include "game/FlowCountdown.h"
 #include "game/clMnBackTask.h"
 #include "game/FlowScene.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/GameIds.h"
 #include "game/SpriteHandle.h"
 #include "game/clFloatCntScheduler.h"
 
 /* Pedal banner and its font sprites; shared legacy countdown views remain available. */
-
-struct LObjList;
-
-struct clCamera;
 
 struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
@@ -54,7 +48,7 @@ struct clMnPedalFontRight {
         PreloadResource(RES_SEL_CAPTION_OK);
         PreloadResource(RES_SEL_CAPTION_SKIP);
         PreloadResource(RES_SEL_CAPTION_DONE);
-        scale.get()->Set(0.8f, 0.7f, 0xA);
+        scale->Set(0.8f, 0.7f, 0xA);
         fade->Set(0xCC, 0xCC, 0xA);
     }
     void SetPos(float px, float py) {
@@ -87,7 +81,7 @@ struct clMnPedalFontLeft {
         PreloadResource(RES_SEL_CAPTION_CANCEL);
         PreloadResource(RES_SEL_CAPTION_BACK);
         PreloadResource(RES_SEL_CAPTION_ERASE);
-        scale.get()->Set(0.8f, 0.8f, 0x46);
+        scale->Set(0.8f, 0.8f, 0x46);
         fade->Set(0xCC, 0xCC, 0x46);
     }
     void SetPos(float px, float py) {
@@ -124,7 +118,7 @@ struct clMnPedalSprTask : clMnTaskInterface {
     ~clMnPedalSprTask();
     void Close();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -154,12 +148,12 @@ struct clMnHandleTask : clMnTaskInterface {
     ~clMnHandleTask();
     void Close();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
-extern "C" {
 clMnHandleTask *clMnHandleTask_Create(int layer, int id);
+extern "C" {
 }
 
 #endif

@@ -1,9 +1,8 @@
 /* clCGameDemoWC: the intro demo of the reverse-run challenge (clCGameWC).
  * The kart rides the demo map's player joint for 270 frames among the
  * cherry blossoms (clWCBlossom), playing the hand poses of
- * g_demoWCEventActions at g_demoWCEventFrames (0: hands down, 1 and 2: the
- * two wall-hit animations); INPUT_CANCEL skips it. This unit also
- * emits the weak copy of clACamera's destructor. */
+ * g_demoWCEventActions at g_demoWCEventFrames (DemoWCAction); INPUT_CANCEL
+ * skips it. This unit also emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
 #include "game/clJobRunner.h"
 #include "game/types/InputManager.h"
@@ -19,8 +18,16 @@ extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
 }
-float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
-int g_demoWCEventActions[6] = {0,2,0,1,2,0};
+/* What the driver does at each frame of g_demoWCEventFrames; a negative frame
+ * ends the list. */
+enum DemoWCAction {
+    DEMOWC_HANDS_DOWN,
+    DEMOWC_SURPRISE_B,
+    DEMOWC_SURPRISE_A
+};
+float g_demoWCEventFrames[6] = { 0.0f, 30.0f, 120.0f, 130.0f, 220.0f, -1.0f };
+int g_demoWCEventActions[6] = { DEMOWC_HANDS_DOWN, DEMOWC_SURPRISE_A, DEMOWC_HANDS_DOWN,
+                                DEMOWC_SURPRISE_B, DEMOWC_SURPRISE_A, DEMOWC_HANDS_DOWN };
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
 /* Loads the challenge map with its camera, the blossoms and the player's
@@ -29,7 +36,7 @@ clCGameDemoWC::clCGameDemoWC() {
     first = 1;
     frame = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     driver = 0;
     visual = 0;
@@ -40,7 +47,7 @@ clCGameDemoWC::clCGameDemoWC() {
     joint = normal->ResolveJointByName(g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
 inline void clACamera::SetSceneFrame(float frame) {
@@ -55,10 +62,8 @@ int clCGameDemoWC::Update() {
     HSD_JObj *joint;
     if (first) {
         first = 0;
-    } else {
-        if (270.0f <= (frame += 1.0f)) {
-            return SCENE_CHALLENGE;
-        }
+    } else if (270.0f <= (frame += 1.0f)) {
+        return SCENE_CHALLENGE;
     }
     normal->SetAnimFrame(frame);
     normal->Exec();
@@ -76,19 +81,19 @@ int clCGameDemoWC::Update() {
     if (0.0f <= g_demoWCEventFrames[event] && g_demoWCEventFrames[event] <= frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[event]) {
-        case 0:
+        case DEMOWC_HANDS_DOWN:
             driver->ResetHoldPose();
             break;
-        case 1:
+        case DEMOWC_SURPRISE_B:
             driver->SurpriseB();
             break;
-        case 2:
+        case DEMOWC_SURPRISE_A:
             driver->SurpriseA();
             break;
         }
         event++;
     }
-    this->driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
+    driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
     visual->Tick(GetDisplayBufferIndex());
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
@@ -109,7 +114,7 @@ void clCGameDemoWC::Draw() {
 }
 
 clCGameDemoWC::~clCGameDemoWC() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete blossom;
@@ -121,11 +126,11 @@ clCGameDemoWC::~clCGameDemoWC() {
 /* Empty debug hooks (called from clEzMenu with arguments); the original
  * bodies were compiled out. Last in the file, so -inline deferred emits
  * them first, at 0x800ADDA0. */
-extern "C" void DebugHook_SetPhase(int phase) {
+void DebugHook_SetPhase(int phase) {
 }
 
-extern "C" void DebugHook_Flush() {
+void DebugHook_Flush() {
 }
 
-extern "C" void DebugHook_EzMenuDone(struct clEzMenu *) {
+void DebugHook_EzMenuDone(struct clEzMenu *) {
 }

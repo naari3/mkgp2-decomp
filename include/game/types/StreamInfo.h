@@ -10,7 +10,6 @@ struct StreamInfo {
     /* 0x004 */ unsigned int byteLength;
     /* 0x008 */ unsigned int frequency;
     /* 0x00C */ unsigned short loop;
-    /* 0x00E */ unsigned char pad_00E[0x2];
     /* 0x010 */ unsigned int loopStart;
     /* 0x014 */ unsigned int loopEnd;
     /* 0x018 */ unsigned char pad_018[0x4];

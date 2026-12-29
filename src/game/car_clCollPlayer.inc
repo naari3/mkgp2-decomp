@@ -75,4 +75,5 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
         i++;
     }
 }
+
 inline clCollPlayer::~clCollPlayer() {}

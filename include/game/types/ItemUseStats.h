@@ -10,7 +10,7 @@
 
 struct KartDriver;
 
-typedef struct ItemUseStats {
+struct ItemUseStats {
     struct KartDriver *owner;
     int selfUse; /* ITEMCAT_POWERUP, _FOOD, _KART_GEAR, _BURST, _DASH */
     int hammer;  /* ITEMCAT_HAMMER */
@@ -32,68 +32,6 @@ typedef struct ItemUseStats {
     int GetCountThrown();
     void DecrementForItem(int itemId);
     void RegisterUse();
-
-    inline void DecrementCategory(int category)
-    {
-        switch (category) {
-        case ITEMCAT_HAMMER:
-            hammer--;
-            break;
-        case ITEMCAT_POWERUP:
-        case ITEMCAT_FOOD:
-        case ITEMCAT_KART_GEAR:
-        case ITEMCAT_BURST:
-        case ITEMCAT_DASH:
-            selfUse--;
-            break;
-        case ITEMCAT_THROW:
-        case ITEMCAT_PIE:
-        case 8:
-            thrown--;
-            break;
-        case ITEMCAT_DROP:
-        case ITEMCAT_CANNON:
-            dropped--;
-            break;
-        }
-        if (selfUse < 0) {
-            selfUse = 0;
-        }
-        if (hammer < 0) {
-            hammer = 0;
-        }
-        if (thrown < 0) {
-            thrown = 0;
-        }
-        if (dropped < 0) {
-            dropped = 0;
-        }
-    }
-
-    inline void IncrementCategory(int category)
-    {
-        switch (category) {
-        case ITEMCAT_HAMMER:
-            hammer++;
-            break;
-        case ITEMCAT_POWERUP:
-        case ITEMCAT_FOOD:
-        case ITEMCAT_KART_GEAR:
-        case ITEMCAT_BURST:
-        case ITEMCAT_DASH:
-            selfUse++;
-            break;
-        case ITEMCAT_THROW:
-        case ITEMCAT_PIE:
-        case 8:
-            thrown++;
-            break;
-        case ITEMCAT_DROP:
-        case ITEMCAT_CANNON:
-            dropped++;
-            break;
-        }
-    }
-} ItemUseStats;
+};
 
 #endif /* GAME_TYPES_ITEMUSESTATS_H */

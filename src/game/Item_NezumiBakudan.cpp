@@ -18,11 +18,11 @@
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 
-#include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -30,25 +30,22 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
+#include "game/DrawEffectFreeInline.h"
 
-extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
+void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
 
 /* Leaves a small explosion where the item is. */
 static void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
-    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
-    if (o) {
-        Vec3_Copy(&o->position, &self->position);
-        o->common.SetUserFrom(*sub);
-    }
+    self->LeaveItem(ITEM_SMALL_EXPLOSION, *sub);
 }
 
 /* The mouse bomb's tick: in the hand, then dropped and circling on the
  * ground; a kart that runs into it sets off a small explosion there. */
 void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
-    ItemObject *o;
     Vec wp;
 
     switch (self->state) {
@@ -56,7 +53,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_W_03_NEZUMI);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -65,17 +62,16 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
                 self->sprite.SetAnim(0);
-                Item_BeginFadeIn(self);
+                self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(120.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-                Item_HideInFirstPerson(self, sub->driver);
+                self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(120.0f), 1.0f);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
-                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
+                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
                     break;
                 case ITEM_LAUNCH_DISCARD:
-                    Item_Discard(self, &sub->launch);
+                    self->Discard(&sub->launch);
                     break;
                 }
                 break;
@@ -90,30 +86,27 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
             SpawnSmallExplosion(self, sub);
-            Item_Finish(self);
+            self->Finish();
             break;
         case ITEM_REACT_ITEM_HIT:
             SpawnSmallExplosion(self, sub);
-            Item_Finish(self);
+            self->Finish();
             break;
         case ITEM_REACT_PUSHED:
             Item_NezumiBakudan_OrbitBack(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
             SpawnSmallExplosion(self, sub);
-            Item_Finish(self);
+            self->Finish();
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx) {
-            sub->fx->finished = 1;
-        }
-        sub->fx = 0;
-        Item_Dispose(self);
+        DrawEffect_FinishAndClear(&sub->fx);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (sub->fx) {
@@ -141,7 +134,7 @@ static void PullToRadius(Vec *p, Vec *c, float d, float r) {
  * blocked); a reflector shield turns it around. A two-child effect follows
  * it and goes with it. The hit call's last parameter is a bool, so the int
  * ternary argument is normalised (neg/or/srwi) at the call. */
-extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
+void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;
     Vec normal;
@@ -150,7 +143,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         self->sprite.SetAnim(3);
         w->fx = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
         w->timers[0] = 900;
@@ -168,15 +161,15 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        w->yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + w->yaw);
-        w->wobble = Angle_Wrap(DEG_TO_RAD(3.0f) + w->wobble);
+        Angle_TurnBy(w->yaw, 6.0f);
+        Angle_TurnBy(w->wobble, 3.0f);
         self->rotation.y = DEG_TO_RAD(20.0f) * sinf(w->wobble) + w->yaw;
         self->velocity.x = 3.0f * sinf(self->rotation.y);
         self->velocity.z = 3.0f * cosf(self->rotation.y);
         dist = Vec3_HorizontalDistance(&self->position, &w->anchor);
         if (100.0f < dist) {
             PullToRadius(&self->position, &w->anchor, dist, 100.0f);
-            w->yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + w->yaw);
+            Angle_TurnBy(w->yaw, 90.0f);
         }
         break;
     }
@@ -185,8 +178,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, w->driver);
@@ -194,11 +186,11 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
         }
-        Item_StopAndReact(self, ITEM_REACT_HIT_KART);
+        self->StopAndReact(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, w->driver);
-        w->yaw = Angle_Wrap(DEG_TO_RAD(180.0f) + w->yaw);
+        Angle_TurnBy(w->yaw, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;
@@ -206,14 +198,14 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, w->timers[1]);
+    self->BackOnTrackAfter(w->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOffAndStop(self);
-        Item_ReactToHit(self);
+        self->HitOffAndStop();
+        self->ReactToHit();
         return;
     }
     if (self->CheckWallCollision(&normal, &pos)) {
-        w->yaw = Angle_Wrap(DEG_TO_RAD(10.0f) + w->yaw);
+        Angle_TurnBy(w->yaw, 10.0f);
         self->position.x = pos.x;
         self->position.z = pos.z;
     }
@@ -221,16 +213,13 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->velocity.y = 0.0f;
     }
     if (self->RemoveHitEntry(w->timers[0])) {
-        Item_HitOffAndStop(self);
-        if (w->fx != 0) {
-            w->fx->finished = 1;
-        }
-        w->fx = 0;
-        Item_Dispose(self);
+        self->HitOffAndStop();
+        DrawEffect_FinishAndClear(&w->fx);
+        self->Dispose();
     }
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

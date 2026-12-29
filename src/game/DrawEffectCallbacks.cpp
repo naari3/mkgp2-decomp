@@ -15,6 +15,8 @@
 #include "game/Item.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCallbacks.h"
+#include "game/AngleTurnInline.h"
+#include "game/RandAngleInline.h"
 
 /* The dust colours of road, sand and mud ground (TerrainType 1..3); they
  * share the TU's data-section base register. */
@@ -38,7 +40,7 @@ static void TransformVelocity(Vec *v, float m[4][4]) {
 /* The flash of an item hitting a wall (Item_BounceOffWall): a
  * Effect_ShellHit_Update effect of size `kind` (0: none) facing away
  * from the wall normal `dir`, only within 500 of the camera; vel is unused. */
-extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
+void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
     if (kind != 0) {
         if (!(500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos))) {
@@ -142,13 +144,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case HITFX_SMALL:
-                yaw = Angle_Wrap(DEG_TO_RAD(180.0f) + yaw);
+                Angle_TurnBy(yaw, 180.0f);
                 break;
             case HITFX_MEDIUM:
-                yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw);
+                Angle_TurnBy(yaw, 90.0f);
                 break;
             case HITFX_LARGE:
-                yaw = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw);
+                Angle_TurnBy(yaw, 45.0f);
                 break;
             }
         }
@@ -183,13 +185,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case HITFX_SMALL:
-                yaw2 = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw2);
+                Angle_TurnBy(yaw2, 90.0f);
                 break;
             case HITFX_MEDIUM:
-                yaw2 = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw2);
+                Angle_TurnBy(yaw2, 45.0f);
                 break;
             case HITFX_LARGE:
-                yaw2 = Angle_Wrap(DEG_TO_RAD(45.0f) + yaw2);
+                Angle_TurnBy(yaw2, 45.0f);
                 break;
             }
         }
@@ -227,8 +229,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
     Vec3_Magnitude(&vel);
-    int type = ground;
-    switch (type) {
+    switch (ground) {
     case TERRAIN_ROAD:
         break;
     case TERRAIN_SAND:
@@ -249,7 +250,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
                 e->work.smoke.size = SMOKE_NORMAL;
                 break;
             }
-            switch (type) {
+            switch (ground) {
             case TERRAIN_SAND:
                 e->work.smoke.shade = SMOKE_THIN;
                 break;
@@ -257,7 +258,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
                 e->work.smoke.shade = SMOKE_HALF;
                 break;
             }
-            switch (type) {
+            switch (ground) {
             case TERRAIN_SAND:
                 Vec3_Copy(&e->work.offset, &g_groundTintSand);
                 break;
@@ -281,7 +282,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, &vel);
             Vec3_Scale(0.9f, &e->vel, &e->vel);
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, Rand_Angle(-10.0f, 10.0f));
             e->vel.y += 1.5f;
             e->work.impact.strength = kind;
             e->work.impact.ground = ground;
@@ -293,7 +294,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
 /* The dust or splash of an item landing at `at` (within 500 of the camera):
  * a smoke ring on road, sand and mud, four drops on water and mud
  * splashes, by the ground under it. */
-extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
+void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 {
     Vec pos;
     DrawEffect *e;
@@ -314,7 +315,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
-            e->work.flags[0] = ground;
+            e->work.spray.ground = ground;
             e->work.target = owner;
         }
         break;
@@ -326,7 +327,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
                 s->work.target = owner;
-                s->work.flags[0] = ground;
+                s->work.spray.ground = ground;
             }
         }
         break;
@@ -376,11 +377,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
-            if (Rand_RangeIntMax(16) % 2) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-            }
+            self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         } else if (Rand_RangeIntMax(16) % 4) {
             self->slot.BindResourceEx(FXMODEL_DORO_S);
         } else {
@@ -432,8 +429,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
-    self->slot.SetScaleUniform(self->scale);
+    self->PlaceSlotUnturned();
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
@@ -485,24 +481,41 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_OUT:
         if (self->work.timers[0] == 0) {
-            if (DrawEffect_FadeStep(self, 1.0f / self->work.scaledFade.fadeFrames)) {
-                DrawEffect_HideAndFree(self);
+            if (self->FadeStep(1.0f / self->work.scaledFade.fadeFrames)) {
+                self->HideAndFree();
                 return;
             }
         }
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        { self->slot.SetPositionFromVec(self->pos); }
-        self->slot.SetScaleUniform(self->scale);
+        self->PlaceSlotUnturned();
         break;
     }
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* A puff or drop behind an item: starts full grown at a random place under the
+ * item. */
+static inline void ItemSpray_Start(DrawEffect *self)
+{
+    self->work.scaled.grow = 1.0f;
+    self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
+    self->work.offset.y = -5.0f;
+    self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+}
+
+/* Keeps it at that place while the item flies on. */
+static inline void ItemSpray_Place(DrawEffect *self)
+{
+    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
+    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->PlaceSlotUnturned();
+}
+
 /* Coloured dust puff (FXMODEL_SMOKE_NORMAL_W) trailing a tracked item at a
  * random offset. The colour comes from the ground's TerrainType in
- * work.flags[0]; it grows and fades once the item stops homing or its
+ * work.spray.ground; it grows and fades once the item stops homing or its
  * 5..10-frame timer runs out. */
 void Effect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
@@ -512,7 +525,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
             return;
         }
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
-        switch (self->work.flags[0]) {
+        switch (self->work.spray.ground) {
         case TERRAIN_ROAD:
             Vec3_Copy(&self->slot.color, &g_groundTintRoad);
             break;
@@ -526,10 +539,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->work.scaled.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
-        self->work.scaled.grow = 1.0f;
-        self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
-        self->work.offset.y = -5.0f;
-        self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+        ItemSpray_Start(self);
         self->work.timers[0] = Rand_RangeInt(5, 10);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -539,20 +549,17 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
     if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
         self->work.scaled.grow += 0.1f;
-        if (DrawEffect_FadeStep(self, 0.1f)) {
-            DrawEffect_HideAndFree(self);
+        if (self->FadeStep(0.1f)) {
+            self->HideAndFree();
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
-    self->slot.SetScaleUniform(self->scale);
+    ItemSpray_Place(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
- * TERRAIN_WATER_SPLASH ground, work.flags[0]) trailing a tracked item at a
+ * TERRAIN_WATER_SPLASH ground, work.spray.ground) trailing a tracked item at a
  * random offset; it fades once the item stops homing or its 10..40-frame
  * timer runs out. */
 void Effect_MudOrWater_Update(DrawEffect *self) {
@@ -562,7 +569,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)(unsigned char)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(15) < 10) {
                 self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
             } else {
@@ -574,20 +581,17 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         self->slot.visible = 1;
-        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
         }
-        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->work.scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
         } else {
             self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         }
-        self->work.scaled.grow = 1.0f;
-        self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
-        self->work.offset.y = -5.0f;
-        self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+        ItemSpray_Start(self);
         self->work.timers[0] = Rand_RangeInt(10, 40);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -596,15 +600,12 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
 
     if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
-        if (DrawEffect_FadeStep(self, 0.2f)) {
-            DrawEffect_HideAndFree(self);
+        if (self->FadeStep(0.2f)) {
+            self->HideAndFree();
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { self->slot.SetPositionFromVec(self->pos); }
-    self->slot.SetScaleUniform(self->scale);
+    ItemSpray_Place(self);
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }

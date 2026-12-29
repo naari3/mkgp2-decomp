@@ -6,10 +6,10 @@
 
 struct clSceneInterface;
 
-extern "C" {
-
 struct clSceneInterface *clRsContinueTA_Create(void);
 struct clSceneInterface *clRsContinueBT_Create(void);
+extern "C" {
+
 
 }
 

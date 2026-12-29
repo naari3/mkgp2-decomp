@@ -56,11 +56,11 @@ enum MetricId {
     METRIC_SLOT_COUNT = 48
 };
 
-typedef struct MetricSlot {
+struct MetricSlot {
     float value;
     MetricSlot() : value(0.0f) {}
     ~MetricSlot() {}
-} MetricSlot;
+};
 
 extern "C" {
 extern MetricSlot g_metricsTable[METRIC_SLOT_COUNT];

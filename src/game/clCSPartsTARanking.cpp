@@ -5,11 +5,11 @@
  * order and the compiler emits the RTTI, vtables and base lists of all five
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/sjis_word.h"
-#include "game/types/size_t.h"
 
 #include "game/types/clMenuNode.h"
 #include "game/types/ReverseMark.h"
@@ -26,11 +26,13 @@
 #include "game/RankLog.h"
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
-typedef nsMenuUtil::clMenuNode PanelItem;
-typedef nsMenuUtil::clSpriteNode PanelIcon;
 #include <string.h>
 #include <vector>
 #include <memory>
+#include "game/CourseNameAnims.h"
+#include "game/types/TaEntry.h"
+typedef nsMenuUtil::clMenuNode PanelItem;
+typedef nsMenuUtil::clSpriteNode PanelIcon;
 typedef std::vector<PanelItem *> EntryVec;
 struct clCSPartsTARanking;
 
@@ -42,14 +44,21 @@ class clRankLog;
 
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 
-#include "game/CourseNameAnims.h"
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
 extern const short g_taRankingColumnNodes[38] = {
-    0x1CDE, 0x1D23, 0x2467, 0x2469, 0x246B, 0x246D, 0x246F,
-    0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
-    0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
-    0x1CE8, 0x1CE9, 0x1CEA, 0x1CF3, 0x1CEB, 0x1CEC, 0x1CF2, 0x1CED, 0x1CEE,
+    RES_TARANK_PLACE_1ST, RES_HEAD_MARIO,
+    RES_SYSFONT_24_SPACE, RES_SYSFONT_24_HIRAGANA_A, RES_SYSFONT_24_HIRAGANA_I, RES_SYSFONT_24_HIRAGANA_U,
+    RES_SYSFONT_24_HIRAGANA_E,
+    RES_SYSFONT_SMALL_Z, RES_SYSFONT_SPACE, RES_SYSFONT_HIRAGANA_A, RES_SYSFONT_HIRAGANA_I,
+    RES_SYSFONT_HIRAGANA_U, RES_SYSFONT_HIRAGANA_E, RES_SYSFONT_HIRAGANA_O, RES_SYSFONT_HIRAGANA_KA,
+    RES_SYSFONT_HIRAGANA_KI, RES_SYSFONT_HIRAGANA_KU, RES_SYSFONT_HIRAGANA_KE,
+    RES_SYSFONT_SMALL_Z, RES_SYSFONT_SPACE, RES_SYSFONT_HIRAGANA_A, RES_SYSFONT_HIRAGANA_I,
+    RES_SYSFONT_HIRAGANA_U, RES_SYSFONT_HIRAGANA_E, RES_SYSFONT_HIRAGANA_O, RES_SYSFONT_HIRAGANA_KA,
+    RES_SYSFONT_HIRAGANA_KI, RES_SYSFONT_HIRAGANA_KU, RES_SYSFONT_HIRAGANA_KE,
+    RES_TARANK_DIGIT_0, RES_TARANK_DIGIT_0 + 1, RES_TARANK_DIGIT_0 + 2, RES_TARANK_SECOND_MARK,
+    RES_TARANK_DIGIT_0 + 3, RES_TARANK_DIGIT_0 + 4, RES_TARANK_MINUTE_MARK, RES_TARANK_DIGIT_0 + 5,
+    RES_TARANK_DIGIT_0 + 6,
 };
 extern const float kTaRankingSlideX[2][3] = {
     {960.0f, 320.0f, -320.0f},
@@ -106,7 +115,6 @@ static void PanelItem_Tick(PanelItem *p) {
 }
 
 /* time attack record row (TaRecord_GetEntry_Current) */
-#include "game/types/TaEntry.h"
 
 using namespace std;
 
@@ -123,7 +131,7 @@ enum {
 
 clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
-    Sprite *s = new Sprite(0x1c5, 0);
+    Sprite *s = new Sprite(SPR_TAB_TARANK_SET, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -139,7 +147,7 @@ clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f),
 
 clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
-    Sprite *s = new Sprite(0x1c5, 0);
+    Sprite *s = new Sprite(SPR_TAB_TARANK_SET, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -248,7 +256,7 @@ void clCSPartsTARanking::Show() {
     item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
     vec.push_back(item);
 
-    Sprite *sprite = new Sprite(0x74);
+    Sprite *sprite = new Sprite(SPR_ANI_PEDAL_A);
     sprite->SetPos(286.0f, 454.0f);
     sprite->SetLoop(1);
     item = new PanelItem(sprite, 0x2d);

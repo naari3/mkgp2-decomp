@@ -6,13 +6,17 @@
 #include "game/types/clFlowProcess.h"
 #include "game/types/CourseBanner.h"
 
+/* The reverse mark that fades in while CANCEL is held (8 frames). */
 struct CoursePulse {
     Sprite *sprite;
-    unsigned char active, flag;
-    char pad06[2];
+    unsigned char active, fadingOut;
     int timer;
     CoursePulse();
     ~CoursePulse() { delete sprite; }
+    /* flow_course.cpp */
+    inline void FadeIn();
+    inline void FadeOut();
+    inline float GetAlpha();
 };
 
 struct CourseIcon {
@@ -82,9 +86,13 @@ struct clFlowCourse : clFlowProcess {
     void SetCourse(int index);
 private:
     void TickDecision();  /* the selecting state's countdown, inlined into Update */
+    void UpdateRemoteIcons(float &pageX);
+    inline void UpdatePreview(int track);
+    inline void UpdateArrows(const struct ArrowLayout *arrows);
+    inline void SetupExitSprites();
 };
 
-extern "C" int FlowCourse_GetCup(int);
+int FlowCourse_GetCup(int);
 
 typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(Sprite) == 0x30 ? 1 : -1];
 typedef char CourseIconSizeCheck[sizeof(CourseIcon) == 0x60 ? 1 : -1];

@@ -6,6 +6,11 @@ defined in source, with a type, so another compiler can lay it out for another
 byte order. About 688 KB of `.rodata`/`.data`/`.sdata`/`.sdata2` had no C
 definition.
 
+State 2026-12-29: no data-only unit is left. Every range has moved into the
+unit that owns it (the last, DrawEffectKartFx's pool, with an ASSUMED dropped
+function); `src/game/autodata` holds only an empty align4.txt. The tool and the
+steps below stay for a range that might need them again.
+
 ## What the tool does
 
 `python3 tools/autodata.py gen --all` turns each unowned run of a data section

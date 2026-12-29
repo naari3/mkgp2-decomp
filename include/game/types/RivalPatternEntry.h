@@ -18,7 +18,7 @@ enum RivalAvoidMode {
     RIVAL_PATH_AWAY = 3     /* change to the nearest path on the other side */
 };
 
-typedef struct RivalPatternEntry {
+struct RivalPatternEntry {
     KartCond cond;
     int rank;           /* the kart's race position, -1: any */
     float maxDistance;
@@ -26,6 +26,6 @@ typedef struct RivalPatternEntry {
     int avoidMode;      /* RivalAvoidMode */
     int avoidTimer;
     float magnitude;
-} RivalPatternEntry;
+};
 
 #endif /* GAME_TYPES_RIVALPATTERNENTRY_H */

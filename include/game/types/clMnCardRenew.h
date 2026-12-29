@@ -51,7 +51,7 @@ struct clMnCardRenew : clMnCardT0Interface {
     clMnCardRenew(int mode, int id);
     virtual ~clMnCardRenew();
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void Create();
     void Eject();

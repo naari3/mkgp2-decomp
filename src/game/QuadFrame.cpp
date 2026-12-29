@@ -36,7 +36,7 @@ struct QuadVector {
     QuadVector &Normalize();
 };
 
-extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
+void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
                                          QuadVector *d, float *out, float *height);
 
 /* ASSUMED: a function the linker dropped, behind the ones that survive.
@@ -44,7 +44,7 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
  * destructor's exception table comes last, so what asked for it was generated
  * last: a function with a Vec3c alive over a call. Its name and body are not
  * known. */
-extern "C" void QuadFrame_UnusedVector(float *frame) {
+void QuadFrame_UnusedVector(float *frame) {
     Vec3c side;
     PSVECCrossProduct((Vec *)&frame[3], (Vec *)&frame[6], &side);
     *(Vec *)frame = side;
@@ -84,7 +84,7 @@ inline QuadVector &QuadVector::Normalize() {
  * pair, with a and c on one side and b and d on the other. Writes the side
  * axis (from the a-c edge towards the b-d edge) to out[0..2], the forward
  * axis (back towards front) to out[6..8], and the corners' mean height. */
-extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
+void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
                                          QuadVector *d, float *out, float *height) {
     const QuadVector &ab = midpoint(a, b, 0.5f);
     const QuadVector &cd = midpoint(c, d, 0.5f);
@@ -112,7 +112,7 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
 }
 
 /* The four corners packed as one array of 12 floats. */
-extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float *height) {
+void QuadFrame_FromPackedCorners(float *corners, float *frame, float *height) {
     QuadFrame_FromCornerPtrs((QuadVector *)corners, (QuadVector *)(corners + 3), (QuadVector *)(corners + 6),
                              (QuadVector *)(corners + 9), frame, height);
 }
@@ -121,7 +121,7 @@ extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float 
  * and 1.0f, but the code that survives uses 0.5f first (the midpoints) and
  * 1.0f only after the square root's constants. Something generated in front
  * used 0.0f and then 1.0f; its name and body are not known. */
-extern "C" void QuadFrame_Unused(float *frame) {
+void QuadFrame_Unused(float *frame) {
     frame[1] = 0.0f;
     frame[0] = 1.0f;
 }

@@ -62,12 +62,11 @@ unsigned int GlobalTimer_IsRunning() {
 
 /* Take a free buffer: mark it busy, clear it and return it; *out_size gets
  * its size, or 0 when all six are in use. */
-extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
+void *TCPConn_AllocTxBuffer(int *out_size)
 {
-    MediaBuffer *buf = g_mediaBuffers;
 
-    for (int i = 0; i < MEDIA_BUFFERS; buf++, i++) {
-        if (buf->busy == 0 && buf->data != 0) {
+    for (int i = 0; i < MEDIA_BUFFERS; i++) {
+        if (g_mediaBuffers[i].busy == 0 && g_mediaBuffers[i].data != 0) {
             g_mediaBuffers[i].busy = 1;
             if (out_size) {
                 *out_size = 0xA000;
@@ -92,7 +91,7 @@ int TCPConn_FreeTxBuffer(void *buffer) {
     return 0;
 }
 
-extern "C" int TCPConn_GetChannelDest(int channel, int index)
+int TCPConn_GetChannelDest(int channel, int index)
 {
     if (channel <= 0 || channel >= 5) {
         return 0;
@@ -108,7 +107,7 @@ const char *PcbConnStateIdToName(int state) {
     return g_pcbConnStateNames[state];
 }
 
-extern "C" int TCPConn_LogError(int result, unsigned int socket, const char *context) {
+int TCPConn_LogError(int result, unsigned int socket, const char *context) {
     if (result <= 0 && result == -1) {
         return acGetLastError(socket);
     }

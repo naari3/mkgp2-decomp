@@ -3,9 +3,9 @@
 
 #include "game/types/Vec.h"
 
-typedef struct FlashPoint {
+struct FlashPoint {
     Vec pos;
     unsigned char used;
-} FlashPoint;
+};
 
 #endif /* GAME_TYPES_FLASHPOINT_H */

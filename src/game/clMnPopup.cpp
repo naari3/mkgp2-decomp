@@ -10,13 +10,13 @@
 #include "game/GameIds.h"
 #include "game/clMnPopupText.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
 #include "game/types/MsgPopupState.h"
 #include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
+#include "game/SafeDelete.h"
 #include <list>
 
 extern "C" {
@@ -68,7 +68,7 @@ public:
         delete[] ctrls;
     }
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void UpdatePicture();
     void LayoutTexts(float s, int &line);
@@ -79,7 +79,7 @@ class clMnPopupCoin : public clMnPopup {
 public:
     clMnPopupCoin(int msg, int layer_, int id) : clMnPopup(msg, layer_, id) {}
     virtual ~clMnPopupCoin();
-    virtual void Update();
+    virtual void run();
 };
 
 MsgPopupState g_popupState = { -1, -1 };
@@ -113,8 +113,8 @@ inline void clMnPopup::LayoutTexts(float s, int &line) {
     float ox = -200.0f * s;
     for (line = 0; line < 4; cursor.Next(), ++line) {
         float yy = s * (-40.0f + (float)cursor.dy);
-        (cursor.Get(texts))->SetPos(x + ox, y + yy);
-        (cursor.Get(texts))->SetScale(ts, ts);
+        cursor.Get(texts)->SetPos(x + ox, y + yy);
+        cursor.Get(texts)->SetScale(ts, ts);
     }
 }
 
@@ -122,7 +122,7 @@ inline void clMnPopup::LayoutTexts(float s, int &line) {
 
 /* ---- functions, highest address first (-inline deferred) ---- */
 /* clMnPopupManager::load() */
-extern "C" void clMnPopupManager_Load(int layer) {
+void clMnPopupManager::load(int layer) {
     DebugPrintf("clMnPopupManager::load()\n");
     if (g_popupTasks == 0) {
         g_popupTasks = new clMnTaskManager;
@@ -133,13 +133,10 @@ extern "C" void clMnPopupManager_Load(int layer) {
 }
 
 /* clMnPopupManager::free() */
-extern "C" void clMnPopupManager_Free(void) {
+void clMnPopupManager::free(void) {
     g_popupState.cur = -1;
     g_popupState.pending = -1;
-    if (g_popupTasks) {
-        delete g_popupTasks;
-        g_popupTasks = 0;
-    }
+    SAFE_DELETE(g_popupTasks);
     g_popupLayer = 0;
     ReleaseResource(RES_SEL3_SHADOW);
     ReleaseResource(RES_SEL3_WINDOW_WIDE);
@@ -148,7 +145,7 @@ extern "C" void clMnPopupManager_Free(void) {
 
 /* Opens message popup msg (POPUP_*). With one already open the message waits
  * (one only); 0 when that place is taken too. */
-extern "C" int MsgPopup_Open(int msg) {
+int MsgPopup_Open(int msg) {
     if (g_popupTasks == 0) {
         return 0;
     }
@@ -181,7 +178,7 @@ extern "C" int MsgPopup_Open(int msg) {
 }
 
 /* Plays the closing animation of the open popup. */
-extern "C" int MsgPopup_Close(void) {
+int MsgPopup_Close(void) {
     if (g_popupTasks == 0) {
         return 0;
     }
@@ -200,7 +197,7 @@ extern "C" int MsgPopup_Close(void) {
 }
 
 /* Asks the open popup (task 0) to close; 0 when there is none. */
-extern "C" int MsgPopup_Finish(void) {
+int MsgPopup_Finish(void) {
     if (g_popupTasks == 0) {
         return 0;
     }
@@ -215,7 +212,7 @@ extern "C" int MsgPopup_Finish(void) {
 /* The state is read through a const pointer: by name the compiler folds the
  * early `li -1; blr` exit into the other return (docs/thread_tips.md, "A
  * const pointer local"). */
-extern "C" int MsgPopup_GetCurrent(void) {
+int MsgPopup_GetCurrent(void) {
     if (g_popupTasks == 0) {
         return -1;
     }
@@ -224,7 +221,7 @@ extern "C" int MsgPopup_GetCurrent(void) {
 }
 
 /* Once a frame: a waiting message first closes the open popup, then opens. */
-extern "C" void clMnPopupManager_Update(void) {
+void clMnPopupManager::update(void) {
     clMnTaskInterface *t = g_popupTasks->FindTask(0);
     if (t == 0) {
         g_popupState.cur = -1;
@@ -243,7 +240,7 @@ extern "C" void clMnPopupManager_Update(void) {
     }
 }
 
-extern "C" void clMnPopupManager_Draw(void) {
+void clMnPopupManager::draw(void) {
     if (g_popupTasks) {
         g_popupTasks->Draw();
     }
@@ -289,14 +286,13 @@ void clMnPopup::UpdatePicture() {
     } else {
         /* POPUP_SAVING: the picture is a four-frame animation */
         int res;
-        int c = counter;
-        if (c >= 0 && c < 12) {
+        if (counter >= 0 && counter < 12) {
             res = RES_SEL_PIC_WRITING_0;
-        } else if (c >= 12 && c < 24) {
+        } else if (counter >= 12 && counter < 24) {
             res = RES_SEL_PIC_WRITING_0 + 1;
-        } else if (c >= 24 && c < 36) {
+        } else if (counter >= 24 && counter < 36) {
             res = RES_SEL_PIC_WRITING_0 + 2;
-        } else if (c >= 36 && c < 48) {
+        } else if (counter >= 36 && counter < 48) {
             res = RES_SEL_PIC_WRITING_0 + 3;
         } else {
             res = RES_SEL_PIC_WRITING_0 + 1;
@@ -312,7 +308,7 @@ void clMnPopup::UpdatePicture() {
 }
 
 /* The popup pops open (overshoot and back), stays, and pops shut, then fades. */
-void clMnPopup::Update() {
+void clMnPopup::run() {
     int line;
     switch (state) {
     case STATE_INIT:
@@ -325,7 +321,7 @@ void clMnPopup::Update() {
         break;
     case STATE_OPEN:
         if (scaleX->Done()) {
-            if (2.0f == scaleX->Value()) {
+            if (scaleX->Value() == 2.0f) {
                 scaleX->Set(2.0f, 1.8f, 5);
                 scaleY->Set(0.63f, 0.57f, 5);
                 scale->Set(1.1f, 1.0f, 5);
@@ -338,7 +334,7 @@ void clMnPopup::Update() {
         break;
     case STATE_CLOSE:
         if (scaleX->Done()) {
-            if (2.0f == scaleX->Value()) {
+            if (scaleX->Value() == 2.0f) {
                 scaleX->Set(2.0f, 0.11f, 10);
                 scaleY->Set(0.63f, 0.35f, 10);
                 scale->Set(1.1f, 0.4f, 10);
@@ -365,11 +361,9 @@ void clMnPopup::Update() {
     ctrls[0].SetColor(fade->Value());
     float off = 10.0f * s;
     ctrls[1].SetScaleXY(sx, sy);
-    {
-        float px = x + off;
-        float py = y + off;
-        ctrls[1].Show(px, py);
-    }
+    float px = x + off;
+    float py = y + off;
+    ctrls[1].Show(px, py);
     ctrls[2].SetScale(s);
     {
         float px = x;
@@ -388,8 +382,7 @@ void clMnPopup::Update() {
  * frame, the window, the picture if any and the four text lines. */
 void clMnPopup::Draw() {
     if (state < STATE_FINISH) {
-        int msg = msgId;
-        if (msg != POPUP_CARD_OUT && msg != POPUP_TAKE_CARD) {
+        if (msgId != POPUP_CARD_OUT && msgId != POPUP_TAKE_CARD) {
             ctrls[0].DrawOnce(layer);
         }
         if (state < STATE_FADE_OUT) {
@@ -405,9 +398,9 @@ void clMnPopup::Draw() {
     }
 }
 
-void clMnPopupCoin::Update() {
+void clMnPopupCoin::run() {
     texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.options.coin != 0), 1), g_popupCoinValue);
-    clMnPopup::Update();
+    clMnPopup::run();
 }
 
 clMnPopupCoin::~clMnPopupCoin() {

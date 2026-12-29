@@ -6,7 +6,6 @@
 typedef struct MediaBuffer MediaBuffer;
 struct MediaBuffer {
     /* 0x000 */ unsigned char busy;
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ void *data;
 };
 

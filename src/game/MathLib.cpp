@@ -21,6 +21,7 @@
 #include "game/Rand.h"
 
 #include <dolphin/mtx.h>
+#include "game/Lerp.h"
 
 static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
@@ -77,24 +78,15 @@ static void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[0][1] = in[0][1];
     out[0][2] = in[0][2];
     out[0][3] = in[0][3];
-    out[1][0] = in[1][0];
-    out[1][1] = in[1][1];
-    out[1][2] = in[1][2];
-    out[1][3] = in[1][3];
-    out[2][0] = in[2][0];
-    out[2][1] = in[2][1];
-    out[2][2] = in[2][2];
-    out[2][3] = in[2][3];
-    out[3][0] = in[3][0];
-    out[3][1] = in[3][1];
-    out[3][2] = in[3][2];
-    out[3][3] = in[3][3];
-}
-
-/* Note the order: t = 1 gives a and t = 0 gives b. The Vec3, Mtx44 and Mtx
- * lerps below weigh their arguments the same way. */
-static float Lerp1(float a, float b, float t) {
-    return a * t + b * (1.0f - t);
+    for (int i = 0; i < 4; i++) {
+        out[1][i] = in[1][i];
+    }
+    for (int i = 0; i < 4; i++) {
+        out[2][i] = in[2][i];
+    }
+    for (int i = 0; i < 4; i++) {
+        out[3][i] = in[3][i];
+    }
 }
 
 /* Uniform random float in [0, max]: Rand15 / 32767 can reach 1. */
@@ -243,9 +235,9 @@ void Vec3_NormalizeOrForward(Vec *dst, Vec *src) {
 
 /* first x t + second x (1 - t), per component (Lerp1). */
 void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
-    float x = Lerp1(first.x, second.x, t);
-    float y = Lerp1(first.y, second.y, t);
-    float z = Lerp1(first.z, second.z, t);
+    float x = BlendTo(first.x, second.x, t);
+    float y = BlendTo(first.y, second.y, t);
+    float z = BlendTo(first.z, second.z, t);
     Vec3_Set(out, x, y, z);
 }
 
@@ -258,9 +250,9 @@ void Matrix4_Copy(float dst[4][4], float src[4][4]) {
 
 void Matrix4_Identity(Mtx44 matrix) {
     matrix[0][0] = 1.0f;
-    matrix[0][1] = 0.0f;
-    matrix[0][2] = 0.0f;
-    matrix[0][3] = 0.0f;
+    for (int i = 1; i < 4; i++) {
+        matrix[0][i] = 0.0f;
+    }
     matrix[1][0] = 0.0f;
     matrix[1][1] = 1.0f;
     matrix[1][2] = 0.0f;
@@ -269,9 +261,9 @@ void Matrix4_Identity(Mtx44 matrix) {
     matrix[2][1] = 0.0f;
     matrix[2][2] = 1.0f;
     matrix[2][3] = 0.0f;
-    matrix[3][0] = 0.0f;
-    matrix[3][1] = 0.0f;
-    matrix[3][2] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        matrix[3][i] = 0.0f;
+    }
     matrix[3][3] = 1.0f;
 }
 
@@ -291,18 +283,15 @@ void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right) {
     out[0][1] = result[0][1];
     out[0][2] = result[0][2];
     out[0][3] = result[0][3];
-    out[1][0] = result[1][0];
-    out[1][1] = result[1][1];
-    out[1][2] = result[1][2];
-    out[1][3] = result[1][3];
-    out[2][0] = result[2][0];
-    out[2][1] = result[2][1];
-    out[2][2] = result[2][2];
-    out[2][3] = result[2][3];
-    out[3][0] = result[3][0];
-    out[3][1] = result[3][1];
-    out[3][2] = result[3][2];
-    out[3][3] = result[3][3];
+    for (int i = 0; i < 4; i++) {
+        out[1][i] = result[1][i];
+    }
+    for (int i = 0; i < 4; i++) {
+        out[2][i] = result[2][i];
+    }
+    for (int i = 0; i < 4; i++) {
+        out[3][i] = result[3][i];
+    }
 }
 
 void Matrix4_PreMultiplyRotX(float angle, Mtx44 destination, Mtx44 source) {
@@ -348,22 +337,18 @@ void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t) {
 
 /* dst = src with its columns 0, 1 and 2 scaled by sx, sy and sz. */
 void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz) {
-    dst[0][0] = sx * src[0][0];
-    dst[1][0] = sx * src[1][0];
-    dst[2][0] = sx * src[2][0];
-    dst[3][0] = sx * src[3][0];
-    dst[0][1] = sy * src[0][1];
-    dst[1][1] = sy * src[1][1];
-    dst[2][1] = sy * src[2][1];
-    dst[3][1] = sy * src[3][1];
-    dst[0][2] = sz * src[0][2];
-    dst[1][2] = sz * src[1][2];
-    dst[2][2] = sz * src[2][2];
-    dst[3][2] = sz * src[3][2];
-    dst[0][3] = src[0][3];
-    dst[1][3] = src[1][3];
-    dst[2][3] = src[2][3];
-    dst[3][3] = src[3][3];
+    for (int i = 0; i < 4; i++) {
+        dst[i][0] = sx * src[i][0];
+    }
+    for (int i = 0; i < 4; i++) {
+        dst[i][1] = sy * src[i][1];
+    }
+    for (int i = 0; i < 4; i++) {
+        dst[i][2] = sz * src[i][2];
+    }
+    for (int i = 0; i < 4; i++) {
+        dst[i][3] = src[i][3];
+    }
 }
 
 void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
@@ -390,7 +375,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
                 swp = k;
             }
         }
-        if (0.0f == max) {
+        if (max == 0.0f) {
             return;
         }
         if (swp != i) {
@@ -639,33 +624,19 @@ void Vec3_ReflectKeepLength(Vec *out, Vec dir, Vec normal) {
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     PSMTX44Identity(dst);
-    dst[0][0] = src[0][0];
-    dst[0][1] = src[1][0];
-    dst[0][2] = src[2][0];
-    dst[1][0] = src[0][1];
-    dst[1][1] = src[1][1];
-    dst[1][2] = src[2][1];
-    dst[2][0] = src[0][2];
-    dst[2][1] = src[1][2];
-    dst[2][2] = src[2][2];
-    dst[3][0] = src[0][3];
-    dst[3][1] = src[1][3];
-    dst[3][2] = src[2][3];
+    for (int i = 0; i < 4; i++) {
+        dst[i][0] = src[0][i];
+        dst[i][1] = src[1][i];
+        dst[i][2] = src[2][i];
+    }
 }
 
 /* The 3x4 transpose of src's top three columns (the inverse of
  * Mtx_TransposeToMtx44). */
 void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {
-    dst[0][0] = src[0][0];
-    dst[1][0] = src[0][1];
-    dst[2][0] = src[0][2];
-    dst[0][1] = src[1][0];
-    dst[1][1] = src[1][1];
-    dst[2][1] = src[1][2];
-    dst[0][2] = src[2][0];
-    dst[1][2] = src[2][1];
-    dst[2][2] = src[2][2];
-    dst[0][3] = src[3][0];
-    dst[1][3] = src[3][1];
-    dst[2][3] = src[3][2];
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            dst[j][i] = src[i][j];
+        }
+    }
 }

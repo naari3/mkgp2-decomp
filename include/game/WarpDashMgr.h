@@ -33,13 +33,10 @@ struct WarpDashMgr {
     void GetDashYaw(int zone, float *yaw);
 };
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
 extern "C" {
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
-WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
 
 }
 

@@ -3,9 +3,7 @@
  * destructor, constructor, SetEnable). */
 #include "game/DegToRad.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
-#include "game/MathInline.h"
 #include "game/types/Vec.h"
 
 #include "game/KartItem.h"
@@ -67,11 +65,9 @@ int JyugemuReverseFlag::Tick() {
                 phase = 0.0f;
             }
         }
-    } else {
-        if (phase < 1.0f) {
-            if ((phase += 0.012f) > 1.0f) {
-                phase = 1.0f;
-            }
+    } else if (phase < 1.0f) {
+        if ((phase += 0.012f) > 1.0f) {
+            phase = 1.0f;
         }
     }
     float bob = 40.0f * sinf(phase);

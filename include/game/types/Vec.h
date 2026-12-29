@@ -5,11 +5,11 @@
  * so a unit can include both. */
 #ifndef VEC_DEFINED
 #define VEC_DEFINED
-typedef struct Vec {
+struct Vec {
     float x;
     float y;
     float z;
-} Vec;
+};
 #endif
 
 #endif /* GAME_TYPES_VEC_H */

@@ -11,7 +11,6 @@
  * right after it, which gives the original's name/vtable/code interleaving
  * one page at a time (docs/notes/rtti_classes.md, "the test-mode scene").
  */
-#include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clRankLog.h"
@@ -20,7 +19,6 @@
 #include "game/GameIds.h"
 #include "game/TestMenuPage.h"
 #include "game/PlayerData.h"
-#include "game/types/size_t.h"
 
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
@@ -47,19 +45,17 @@
 #include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
 #include "game/ItemPoseInline.h"
+#include "game/SafeDelete.h"
+#include "game/types/clCSPartsInerface.h"
+#include <dolphin/gx/GXManage.h>
+#include "game/Backup.h"
 extern "C" {
 class clRankLog;
-/* Backup.cpp takes the four entries as unsigned char; with that prototype
- * this call would truncate g_characterId, which the target does not. */
-int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 }
 struct clCSModel;
 
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
-#include "game/types/clCSPartsInerface.h"
-
-#include <dolphin/gx/GXManage.h>
 
 /* Sprite/sound id viewer (scene 3). */
 /* Auto-repeat count of the test pages: counts up while the accelerator is
@@ -91,7 +87,7 @@ public:
     clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; layer = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
-    virtual void Update() {
+    virtual void run() {
         if (quit == 1) { finishState = 1; return; }
         TickPedalRepeat(&repeat);
         int step = 0;
@@ -131,7 +127,7 @@ public:
     }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); SpriteHandle_ResetAll(); }
-    virtual void Update() {
+    virtual void run() {
         TickPedalRepeat(&repeat);
         unsigned char changed = 0;
         int step = 0;
@@ -174,10 +170,7 @@ public:
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {
-            if (preview) {
-                delete preview;
-                preview = 0;
-            }
+            SAFE_DELETE(preview);
         }
         if (!preview) {
             g_playerData.lastCharacter = character;
@@ -228,7 +221,7 @@ public:
         DebugPrintf("};\n");
         delete[] table;
     }
-    virtual void Update() {
+    virtual void run() {
         int next;
         int tier;
         int overlay;
@@ -256,7 +249,7 @@ public:
         if (next != item) {
             GXDrawDone();
             PreviewModel_ClearLists();
-            if (model) { delete model; model = 0; }
+            SAFE_DELETE(model);
             if (next >= ITEM_COUNT) item = 1;
             else if (next <= 0) item = ITEM_COUNT - 1;
             else item = next;
@@ -348,7 +341,7 @@ public:
     clCSPartsRankTest() : clCTaskInterface(0) { quit = 0; layer = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
-    virtual void Update() {
+    virtual void run() {
         if (quit == 1) {
             finishState = 1;
             return;
@@ -406,7 +399,7 @@ public:
             delete model;
         }
     }
-    virtual void Update() {
+    virtual void run() {
         if (model) {
             model->Update();
             model->Draw();
@@ -448,7 +441,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
+clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 
@@ -550,7 +543,7 @@ void clCSSceneTest::Update() {
             return;
         }
         if (panel->CanUpdate()) {
-            panel->Update();
+            panel->run();
         }
     } else {
         if (panel == 0) {
@@ -562,7 +555,7 @@ void clCSSceneTest::Update() {
             return;
         }
         if (panel->CanUpdate()) {
-            panel->Update();
+            panel->run();
         }
     }
 }

@@ -1,9 +1,7 @@
 #ifndef GAME_RAND_H
 #define GAME_RAND_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 extern "C" {
 
 int Rand15();
@@ -11,7 +9,6 @@ void Rand_SetSeedDebug(unsigned int seed);
 
 void ReplayRandCursor_Reset();
 int ReplayRandCursor_Advance(void *items, int count, int unused);
-unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 
 }
 

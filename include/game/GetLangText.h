@@ -90,9 +90,9 @@ enum LangTextId {
     LANG_CALL_ATTENDANT = 0x99     /* 係員を呼んでください。 */
 };
 
+const char *GetLangText(unsigned int id, int lang = -1);
 extern "C" {
 
-const char *GetLangText(unsigned int id, int lang = -1);
 
 }
 

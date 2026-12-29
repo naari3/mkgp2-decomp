@@ -5,6 +5,9 @@
  * and the attract scene's demo race) share in their frame. In their own
  * header so that only their users carry the inlines. */
 
+#include "game/RaceSound.h"
+#include "game/clGameMain.h"
+#include "game/RaceClock.h"
 #include "game/JyugemuFlag.h"
 #include "game/JyugemuReverseFlag.h"
 #include "game/types/FinalLapBanner.h"
@@ -23,7 +26,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/PreloadEffectResources.h"
-#include "game/Scene3D.h"
 #include "game/SceneDrawList.h"
 #include "game/types/clCamera.h"
 #include "game/clLineManager.h"
@@ -51,7 +53,7 @@ static inline void Race_DrawHomingMarkers()
 
 /* The coins, the item boxes and everything collected for the transparent
  * passes, then the screen effects' quads over it. */
-static inline void Race_DrawCoinsAndTransparent(CourseEnvironment *&environment)
+static inline void Race_DrawCoinsAndTransparent(clMap *&environment)
 {
     CoinRows_DrawTimed();
     teSingleton<clItemBoxManager>::GetInstance()->Draw();
@@ -90,7 +92,7 @@ static inline void Race_FreePlayerAndCoins()
 
 /* Lakitu's flag and wrong-way sign, the lap banner and the course's objects. */
 static inline void Race_DrawCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
-                                   CourseEnvironment *&environment)
+                                   clMap *&environment)
 {
     flag->Render();
     reverseFlag->Render();
@@ -101,7 +103,7 @@ static inline void Race_DrawCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reve
 
 /* The same, moved on by a frame. */
 static inline void Race_UpdateCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
-                                     CourseEnvironment *&environment)
+                                     clMap *&environment)
 {
     flag->Tick();
     reverseFlag->Tick();
@@ -177,7 +179,8 @@ static inline void Race_CheckFinalLap(HudManager *&hud) {
     }
 }
 
-/* The kart's speed, the times, the place and the coins on the HUD. */
+/* The lap, the time left, the kart's speed, the lap times and the place on
+ * the HUD. */
 static inline void Race_ShowStatus(HudManager *&hud, clCarObject *&car) {
     hud->SetCurrentLap(g_currentLap);
     hud->SetTimeLeft(g_raceTimeRemaining);
@@ -230,10 +233,11 @@ static inline void Race_FreeShadowLight(HSD_LObj *&light) {
     }
 }
 
-/* The player's kart is over the line: it drives on by itself, its item
- * roulette stops, and the place and times go into the ranking table. */
+/* The player's kart is over the line: nothing hits it any more
+ * (clCarObject::OnGoal) and it drives on by itself, its item roulette
+ * stops, and the place and times go into the ranking table. */
 static inline void Race_FinishKart(int player, const int &slot) {
-    g_carObjects[player]->OnFallOff();
+    g_carObjects[player]->OnGoal();
     g_carObjects[player]->SetIsPlayer(0);
     g_itemSelects[player]->Reset(0);
     g_finalRacePosition = g_playerRenderObj->rank;

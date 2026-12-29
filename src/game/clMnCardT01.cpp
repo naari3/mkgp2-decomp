@@ -4,7 +4,6 @@
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
-#include "game/ChoicePanelClass.h"
 #include "game/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
 #include "game/PlayerData.h"
@@ -17,7 +16,6 @@
 #include "game/clCardErrCheck.h"
 #include "game/CreditMgr.h"
 #include "game/clMnPopup.h"
-#include "game/ContinueScene.h"
 #include "game/UISeHelpers.h"
 #include "game/types/FlowPanel.h"
 #include "game/CreditReady.h"
@@ -60,9 +58,9 @@ clMnCardT01::clMnCardT01(int id) :
     cursor = 0;
     state = STATE_OPEN;
     texts = new TextManager[3];
-    texts[0].font = 1;
-    texts[1].font = 1;
-    texts[2].font = 1;
+    for (int i = 0; i < 3; i++) {
+        texts[i].font = 1;
+    }
     texts[0].SetPos(116.0f, 92.0f);
     texts[1].SetPos(116.0f, 116.0f);
     texts[2].SetPos(116.0f, 140.0f);
@@ -71,9 +69,9 @@ clMnCardT01::clMnCardT01(int id) :
     texts[1].SetTexture(g_noCardWarningText[jp][1]);
     texts[2].SetTexture(g_noCardWarningText[jp][2]);
     if (jp == 1) {
-        texts[0].advance = -2.0f;
-        texts[1].advance = -2.0f;
-        texts[2].advance = -2.0f;
+        for (int i = 0; i < 3; i++) {
+            texts[i].advance = -2.0f;
+        }
     }
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);
@@ -97,7 +95,7 @@ clMnCardT01::~clMnCardT01() {
     ButtonLamp_SetMode(LAMP_OFF);
 }
 
-extern "C" clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id); }
+clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id); }
 
 void clMnCardT01::Finish() {
     delete this;
@@ -110,11 +108,8 @@ void clMnCardT01::Finish() {
  * counter and waits. Proceed on don't buy finishes. When the timer runs
  * out the cursor moves to don't buy and the screen finishes. */
 void clMnCardT01::Select() {
-    clMenuInput *input;
-    unsigned char creditReady;
-    input = teSingleton<clMenuInput>::GetInstance();
-    int result = detail->Choice();
-    bool ready = result == 0;
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+    bool ready = detail->Choice() == 0;
     int old = cursor;
     cursor += input->dir;
     int selection = cursor;
@@ -129,7 +124,7 @@ void clMnCardT01::Select() {
         timer = g_cardMenuRetryTimeouts[1] + 1;
     }
     this->coins = coins;
-    creditReady = CardCreditReady();
+    unsigned char creditReady = CardCreditReady();
     if (creditReady && this->creditReady != creditReady && !readyShown && cursor > 0) {
         fader->Set(0, 15, 15);
         readyShown = 1;
@@ -180,6 +175,11 @@ void clMnCardT01::Select() {
     }
     this->creditReady = creditReady;
     return;
+/* Paid: write the card.
+ * fakematch (goto): the choice jumps behind the return. natural and tried
+ * forms: see clRsContinueTask::Select (RsContinue00.cpp); none matches here
+ * either (12-29). Lane 1, later 12-29: the block in place with a return is
+ * 129 off. */
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
@@ -222,7 +222,7 @@ void clMnCardT01::ChooseNo() {
 /* The decide button flickers the lamp for 10 frames. Opens the choice,
  * then follows the coins and the yes / no until the card is bought and
  * written or the player leaves. */
-void clMnCardT01::Update() {
+void clMnCardT01::run() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == MENUCMD_DECIDE) {
         lightTimer = 10;
@@ -250,8 +250,7 @@ void clMnCardT01::Update() {
                 timer = g_cardMenuRetryTimeouts[1] + 1;
             }
             this->coins = coins;
-            unsigned char ready = CardCreditReady();
-            creditReady = ready;
+            creditReady = CardCreditReady();
             state = STATE_MAIN;
         }
         break;

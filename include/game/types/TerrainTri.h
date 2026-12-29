@@ -5,7 +5,7 @@
 
 /* One course collision triangle (0x6C bytes): its XZ bounds, corners, edge
  * normals, which edges are walls and its plane. */
-typedef struct TerrainTri {
+struct TerrainTri {
     float minX;
     float minZ;
     float maxX;
@@ -18,6 +18,6 @@ typedef struct TerrainTri {
     int EdgeSide(int e, float x, float z);
     int OutsideEdges(float x, float z);
     float PlaneSide(float x, float y, float z);
-} TerrainTri;
+};
 
 #endif /* GAME_TYPES_TERRAINTRI_H */

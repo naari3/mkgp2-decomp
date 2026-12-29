@@ -1,9 +1,6 @@
 #ifndef GAME_INCLUDE_SYSDOLPHIN_BASELIB_LOBJ_H
 #define GAME_INCLUDE_SYSDOLPHIN_BASELIB_LOBJ_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct HSD_LObj;
 
 #ifdef __cplusplus

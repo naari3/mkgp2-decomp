@@ -1,56 +1,60 @@
 /* 0x8015F0FC..0x801622C8: the get-title scene (clCSSceneGetTitle) and the
  * choice panel's functions (game/resultscene_gettitle_panel.h). */
 #include <vector>
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
-struct Sprite;
-struct TextManager;
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
 #include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/SpriteAnimHandle.h"
+#include "game/SafeDelete.h"
+struct TextManager;
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[4] = {
-    {137, 135, 134, 136, 106, 436, 105},
-    {141, 139, 138, 140, 108, 437, 107},
-    {145, 143, 142, 144, 110, 438, 109},
-    {149, 147, 146, 148, 112, 439, 111},
+    { SPR_ANI_SEL_CARD00_START, SPR_ANI_SEL_CARD00_LOOP, SPR_ANI_SEL_CARD00_END, SPR_ANI_SEL_CARD00_OK,
+      SPR_ANI_NONSEL_CARD00_START, SPR_TAB_NONSEL_CARD00_LOOP, SPR_ANI_NONSEL_CARD00_END },
+    { SPR_ANI_SEL_CARD01_START, SPR_ANI_SEL_CARD01_LOOP, SPR_ANI_SEL_CARD01_END, SPR_ANI_SEL_CARD01_OK,
+      SPR_ANI_NONSEL_CARD01_START, SPR_TAB_NONSEL_CARD01_LOOP, SPR_ANI_NONSEL_CARD01_END },
+    { SPR_ANI_SEL_CARD02_START, SPR_ANI_SEL_CARD02_LOOP, SPR_ANI_SEL_CARD02_END, SPR_ANI_SEL_CARD02_OK,
+      SPR_ANI_NONSEL_CARD02_START, SPR_TAB_NONSEL_CARD02_LOOP, SPR_ANI_NONSEL_CARD02_END },
+    { SPR_ANI_SEL_CARD03_START, SPR_ANI_SEL_CARD03_LOOP, SPR_ANI_SEL_CARD03_END, SPR_ANI_SEL_CARD03_OK,
+      SPR_ANI_NONSEL_CARD03_START, SPR_TAB_NONSEL_CARD03_LOOP, SPR_ANI_NONSEL_CARD03_END },
 };
 extern const PopupInfo g_popupInfoJP[12] = {
-    {0, 0x1CFB, " ", " ", 0, 0x1D05, " ", " "},
-    {2, 0x1CFD, "カードを", "入れてください", 1, 0x1D05, "持っていない", " "},
-    {2, 0x1CFE, "コインを%d枚", "入れてください", 1, 0x1D05, "作らない", " "},
-    {2, 0x1CFE, "%d00円", "入れてください", 1, 0x1D05, "作らない", " "},
-    {1, 0x1CFB, "作る", " ", 1, 0x1D05, "作らない", " "},
-    {1, 0x1D03, "更新する", " ", 1, 0x1D05, "更新しない", " "},
-    {1, 0x1D03, "書きかえる", " ", 1, 0x1D05, "書きかえない", " "},
-    {2, 0x1D02, "コンティニュー", "する", 2, 0x1D05, "コンティニュー", "しない"},
-    {1, 0x1D02, "対戦する", " ", 1, 0x1D05, "対戦しない", " "},
-    {0, 0x1D01, " ", " ", 0, 0x1D07, " ", " "},
-    {1, 0x1D03, "書きかえる", " ", 1, 0x1D05, "書きかえない", " "},
-    {1, 0x1CFF, "記録する", " ", 1, 0x1D05, "記録しない", " "},
+    {0, RES_CARD_IMG_SHOW_CARD, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {2, RES_CARD_IMG_INSERT_CARD, "カードを", "入れてください", 1, RES_CARD_IMG_NO_THANKS, "持っていない", " "},
+    {2, RES_CARD_IMG_INSERT_COIN, "コインを%d枚", "入れてください", 1, RES_CARD_IMG_NO_THANKS, "作らない", " "},
+    {2, RES_CARD_IMG_INSERT_COIN, "%d00円", "入れてください", 1, RES_CARD_IMG_NO_THANKS, "作らない", " "},
+    {1, RES_CARD_IMG_SHOW_CARD, "作る", " ", 1, RES_CARD_IMG_NO_THANKS, "作らない", " "},
+    {1, RES_CARD_IMG_RENEW, "更新する", " ", 1, RES_CARD_IMG_NO_THANKS, "更新しない", " "},
+    {1, RES_CARD_IMG_RENEW, "書きかえる", " ", 1, RES_CARD_IMG_NO_THANKS, "書きかえない", " "},
+    {2, RES_CARD_IMG_CABINET, "コンティニュー", "する", 2, RES_CARD_IMG_NO_THANKS, "コンティニュー", "しない"},
+    {1, RES_CARD_IMG_CABINET, "対戦する", " ", 1, RES_CARD_IMG_NO_THANKS, "対戦しない", " "},
+    {0, RES_CARD_IMG_MARIO_KART, " ", " ", 0, RES_CARD_IMG_RACE, " ", " "},
+    {1, RES_CARD_IMG_RENEW, "書きかえる", " ", 1, RES_CARD_IMG_NO_THANKS, "書きかえない", " "},
+    {1, RES_CARD_IMG_WRITE, "記録する", " ", 1, RES_CARD_IMG_NO_THANKS, "記録しない", " "},
 };
 extern const PopupInfo g_popupInfoEN[12] = {
-    {0, 0x1CFB, " ", " ", 0, 0x1D05, " ", " "},
-    {2, 0x1CFD, "Please", "insert card", 0, 0x1D05, " ", " "},
-    {2, 0x1CFE, "Please insert", "%d coin(s)", 0, 0x1D05, " ", " "},
-    {2, 0x1CFE, "Please insert", "%d coin(s)", 0, 0x1D05, " ", " "},
-    {0, 0x1CFB, " ", " ", 0, 0x1D05, " ", " "},
-    {0, 0x1D03, " ", " ", 0, 0x1D05, " ", " "},
-    {0, 0x1D03, " ", " ", 0, 0x1D05, " ", " "},
-    {0, 0x1D02, " ", " ", 0, 0x1D05, " ", " "},
-    {0, 0x1D02, " ", " ", 0, 0x1D05, " ", " "},
-    {0, 0x1D01, " ", " ", 0, 0x1D07, " ", " "},
-    {0, 0x1D03, " ", " ", 0, 0x1D05, " ", " "},
-    {0, 0x1CFF, " ", " ", 0, 0x1D05, " ", " "},
+    {0, RES_CARD_IMG_SHOW_CARD, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {2, RES_CARD_IMG_INSERT_CARD, "Please", "insert card", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {2, RES_CARD_IMG_INSERT_COIN, "Please insert", "%d coin(s)", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {2, RES_CARD_IMG_INSERT_COIN, "Please insert", "%d coin(s)", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_SHOW_CARD, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_RENEW, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_RENEW, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_CABINET, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_CABINET, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_MARIO_KART, " ", " ", 0, RES_CARD_IMG_RACE, " ", " "},
+    {0, RES_CARD_IMG_RENEW, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
+    {0, RES_CARD_IMG_WRITE, " ", " ", 0, RES_CARD_IMG_NO_THANKS, " ", " "},
 };
 }
 /* .sdata: the popup texts by language (Japanese first). */
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
 
-extern "C" {
 unsigned char has_title_changed(void) {
     int title;
     int titleName;
@@ -64,7 +68,6 @@ unsigned char has_title_changed(void) {
 
 clSceneInterface *clCSSceneGetTitle_Create(void) {
     return new clCSSceneGetTitle;
-}
 }
 
 void clCSSceneGetTitle::Destroy() {
@@ -81,7 +84,7 @@ void clCSSceneGetTitle::Update() {
     if (!started) {
         started = 1;
     }
-    sub->Update();
+    sub->run();
     if (sub->state == clCSPartsGetTitle::STATE_DONE) {
         done = 1;
     }
@@ -120,9 +123,9 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     InitRumbleController(1);
     PreloadResource(RES_TITLE_NEW_TITLE_WON);
     PreloadResource(RES_TITLE_REPLACE_TITLE);
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        anims[i] = 0;
+    }
     SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, -26.0f, 45.0f);
@@ -158,7 +161,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);
-    prompt = new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5);
+    prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 5);
     prompt->SetFrontPos(286.0f, 454.0f);
     prompt->SetFrontHandlePos(345.0f, 450.0f);
     prompt->SetFrontHandleActive(0);
@@ -173,16 +176,10 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
         delete detail;
     }
     for (i = 0; i < 3; i++) {
-        if (anims[i]) {
-            delete anims[i];
-            anims[i] = 0;
-        }
+        SAFE_DELETE(anims[i]);
     }
     for (i = 0; i < 2; i++) {
-        if (texts[i]) {
-            delete texts[i];
-            texts[i] = 0;
-        }
+        SAFE_DELETE(texts[i]);
     }
     SpriteHandle_Destroy(sprite);
     SetRumbleOutput(0, 0);
@@ -200,7 +197,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
  * title it fades out and saves; with one it moves the panel up, asks
  * "replace the title?" with a 10 second countdown (time out keeps the
  * old one), saves the answer and fades out. */
-void clCSPartsGetTitle::Update() {
+void clCSPartsGetTitle::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = RSInput_Pressed(in);
     if (pressed == 1) {
@@ -208,18 +205,18 @@ void clCSPartsGetTitle::Update() {
     }
     switch (state) {
     case STATE_OPEN:
-        if (0.0f == timer) {
+        if (timer == 0.0f) {
             prompt->SetFrontHandleActive(1);
         }
         {
             float a = timer / 15.0f;
             anims[1]->sprite->alpha = a;
-            texts[0]->color = (0xFFFFFF00 | (unsigned char)((int)(255.0f * a)));
+            texts[0]->color = 0xFFFFFF00 | (unsigned char)((int)(255.0f * a));
         }
         if (timer >= 15.0f) {
-            anims[2]->Reload(0x1dd);
+            anims[2]->Reload(SPR_TAB_TITLE_FONT_LOOP);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
-            anims[0]->Reload(0x1c1);
+            anims[0]->Reload(SPR_TAB_SGPLATE);
             anims[1]->sprite->alpha = 1.0f;
             texts[0]->color = 0xFFFFFFFF;
             state = STATE_RUMBLE;
@@ -233,14 +230,14 @@ void clCSPartsGetTitle::Update() {
         break;
     case STATE_SHOWN:
         if (timer >= 300.0f || pressed) {
-            RSSub_DeletePrompt(this);
+            DeletePrompt();
             if (hasTitle) {
                 state = STATE_ASK_IN;
                 SpriteHandle_SetCornerAlpha(sprite, 0);
                 SpriteHandle_SetActiveFlag(sprite, 1);
-                anims[2]->Reload(0xc7);
+                anims[2]->Reload(SPR_ANI_TITLE_FONT_END);
                 anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
-                prompt = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
+                prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
                 Prompt_PlaceAtBottom(prompt);
             } else {
                 state = STATE_FADE_OUT;
@@ -259,7 +256,7 @@ void clCSPartsGetTitle::Update() {
         titleChanged = 1;
         state = STATE_DONE;
         timer = 0.0f;
-        RSSub_SaveTitle(this);
+        SaveTitle();
         break;
     case STATE_ASK_IN:
         if (timer <= 10.0f) {
@@ -267,8 +264,8 @@ void clCSPartsGetTitle::Update() {
             anims[0]->sprite->y = y;
             anims[1]->sprite->y = y;
         }
-        if (15.0f == timer) {
-            anims[2]->Reload(0xc8);
+        if (timer == 15.0f) {
+            anims[2]->Reload(SPR_ANI_TITLE_FONT_START);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
         }
         if (timer >= 20.0f) {
@@ -279,7 +276,7 @@ void clCSPartsGetTitle::Update() {
         if (timer >= 30.0f) {
             state = STATE_ASK;
             timer = 0.0f;
-            anims[2]->Reload(0x1dd);
+            anims[2]->Reload(SPR_TAB_TITLE_FONT_LOOP);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
             detail = new ChoicePanel(0, 1, 0);
             detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
@@ -302,7 +299,7 @@ void clCSPartsGetTitle::Update() {
             state = STATE_ASK_CLOSE;
             timer = 0.0f;
             scale = -1.0f;
-            RSSub_SaveTitle(this);
+            SaveTitle();
         }
         break;
     case STATE_ASK_CLOSE:
@@ -318,7 +315,7 @@ void clCSPartsGetTitle::Update() {
             state = STATE_DONE;
             timer = 0.0f;
             g_flashFx->Hide();
-            RSSub_DeletePrompt(this);
+            DeletePrompt();
             scale = -1.0f;
         }
         break;
@@ -372,8 +369,8 @@ void clCSPartsGetTitle::Draw() {
         anims[0]->sprite->Sample(0x23e5, &pos);
         texts[0]->SetPos(pos.x, 12.0f + pos.y);
         TextRenderer *mgr = TextRenderer::GetInstance();
-        for (int j = 0; j < 2; j++) {
-            mgr->Draw(texts[j], 6);
+        for (int i = 0; i < 2; i++) {
+            mgr->Draw(texts[i], 6);
         }
     }
     if (detail) {

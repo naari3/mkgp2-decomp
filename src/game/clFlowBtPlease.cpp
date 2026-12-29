@@ -12,26 +12,18 @@
  * keeps the earlier units' copies and zero-fills these
  * (docs/notes/rtti_classes.md, "clFlowBtPlease").
  */
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/GameIds.h"
-#include "game/Scene3D.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/PlayerData.h"
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
-
-extern "C++" {
+#include "game/types/Vec3c.h"
 #include <memory>
-}
-struct RankingPlacement {
-    float x, y, z, start, field10, field14, rx, ry;
-    float RankingPlacementY() const;
-    float RankingPlacementZ() const;
-};
 #include "game/types/pcb_link.h"
-#include "game/types/size_t.h"
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
@@ -50,14 +42,22 @@ struct RankingPlacement {
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include <list>
+#include "game/KartItem.h"
+#include "game/Lerp.h"
+#include "game/speed_curves.h"
+
+extern "C++" {
+}
+struct RankingPlacement {
+    float x, y, z, start, field10, field14, rx, ry;
+    float RankingPlacementY() const;
+    float RankingPlacementZ() const;
+};
 struct Sprite;
 
-extern "C" {
 class clRankLog;
 
 /* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
-#include "game/KartItem.h"
-}
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */
@@ -69,6 +69,7 @@ public:
                   clCamera *scene_, LObjList *lights_);
     virtual void Update();
     virtual void Draw();
+    void UpdateTransform();
     const RankingPlacement *placement;
     std::auto_ptr<Sprite> back, front, mark;
     std::auto_ptr<KartDriver> driver;
@@ -88,7 +89,6 @@ public:
 }
 
 /* Ranking curve samples, character names, panel placements and animation IDs. */
-#include "game/speed_curves.h"
 /* Character names for the ranking board, katakana and full-width roman, by
  * character; RankingCharacterName shows the katakana row when
  * isEnglishVersion() returns 0. */
@@ -112,17 +112,24 @@ static const RankingPlacement rankingPlacements[4] = {
     { 14.5f, -10.0f, 3.0f, 48.5f, -10.0f, 3.0f, 10.0f, -40.0f },
 };
 static const short rankingScreenParams[4][3] = {
-    { 6896, 6900, 3108 },
-    { 6897, 6901, 3109 },
-    { 6898, 6902, 3110 },
-    { 6899, 6903, 3111 },
+    { RES_VS_INFO_PANEL, RES_VS_INFO_BAR_1, RES_CP_FACE_FRAME_RED },
+    { RES_VS_INFO_PANEL + 1, RES_VS_INFO_BAR_1 + 1, RES_CP_FACE_FRAME_YELLOW },
+    { RES_VS_INFO_PANEL + 2, RES_VS_INFO_BAR_1 + 2, RES_CP_FACE_FRAME_GREEN },
+    { RES_VS_INFO_PANEL + 3, RES_VS_INFO_BAR_1 + 3, RES_CP_FACE_FRAME_BLUE },
 };
+
 /* `const` on the result is needed: it decides the registers of the
  * clPlayerPlate constructor. */
 static inline const short RankingScreenAnim(int screen, int index) {
     return rankingScreenParams[screen][index];
 }
-static const short rankingLabels[24] = { 3122, 3123, 3132, 3126, 3134, 3131, 3133, 3127, 3124, 3130, 3128, 3125, 3129, 0, 3135, 3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144 };
+static const short rankingHeadwear[24] = {
+    RES_CP_MARIO_CAP, RES_CP_CAP_LUIGI, RES_CP_CAP_WARIO, RES_CP_CAP_PEACH, RES_CP_CAP_BOWSER,
+    RES_CP_CAP_TOAD, RES_CP_CAP_DK, RES_CP_CAP_YOSHI, RES_CP_CAP_PACMAN, RES_CP_CAP_MSPACMAN,
+    RES_CP_CAP_BLINKY, RES_CP_CAP_WALUIGI, RES_CP_CAP_MAMETCH, 0, RES_CP_WIG_COLOURFUL, RES_CP_WIG_COWBOY,
+    RES_CP_WIG_CLEOPATRA, RES_CP_WIG_PIRATE, RES_CP_WIG_CAT, RES_CP_WIG_PROFESSOR, RES_CP_WIG_SAMURAI,
+    RES_CP_WIG_DINOSAUR, RES_CP_WIG_BEAR, RES_CP_WIG_HATTER
+};
 static const short rankingResources[15] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
@@ -130,8 +137,12 @@ static const short rankingResources[15] = {
     RES_CP_FACE_ROBO_WHITE
 };
 
-/* By cup and round length: [(cup - 1) * 2 + long round]. Indexing it as
- * [8][2] instead changes the code. */
+/* By cup and round length: [(cup - 1) * 2 + long round].
+ * fakematch (flat index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]`
+ * on a [8][2] table, which changes the code (24 lines; 8 at best through an
+ * inline that takes the row first; about 110 forms, 12-29). The target
+ * adds the round to twice the cup before it scales by the entry's size, as
+ * Course_GetRecordCursorX does with its flat table of 17. */
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */
@@ -149,6 +160,7 @@ static inline const char *RankingCharacterName(int character) {
     }
     return characterNamesRoman[character];
 }
+
 static inline int RankingNameOffset(void) {
     if (isEnglishVersion() == 0) {
         return 12;
@@ -162,23 +174,23 @@ inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
 /* Moves the plate's kart model along x from `from` to `to` and builds its
  * matrix: scale 0.45, the placement's x and y rotations, then the position. */
-static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
+inline void nsFlowBtPlease::clPlayerPlate::UpdateTransform() {
     Mtx scale, rotate, translate;
-    self->value = self->from * (1.0f - self->time) + self->to * self->time;
-    self->time += self->speed;
-    if (self->time > 1.0f) {
-        self->time = 1.0f;
+    value = Blend(from, to, time);
+    time += speed;
+    if (time > 1.0f) {
+        time = 1.0f;
     }
     PSMTXScale(scale, 0.45f, 0.45f, 0.45f);
-    PSMTXTrans(translate, self->value, self->placement->RankingPlacementY(), self->placement->RankingPlacementZ());
-    PSMTXIdentity(self->matrix);
-    PSMTXConcat(scale, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'x', MTXDegToRad(self->placement->rx));
-    PSMTXConcat(rotate, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'y', MTXDegToRad(self->placement->ry));
-    PSMTXConcat(rotate, self->matrix, self->matrix);
-    PSMTXConcat(translate, self->matrix, self->matrix);
-    self->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
+    PSMTXTrans(translate, value, placement->RankingPlacementY(), placement->RankingPlacementZ());
+    PSMTXIdentity(matrix);
+    PSMTXConcat(scale, matrix, matrix);
+    PSMTXRotRad(rotate, 'x', MTXDegToRad(placement->rx));
+    PSMTXConcat(rotate, matrix, matrix);
+    PSMTXRotRad(rotate, 'y', MTXDegToRad(placement->ry));
+    PSMTXConcat(rotate, matrix, matrix);
+    PSMTXConcat(translate, matrix, matrix);
+    driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
@@ -251,7 +263,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
     back->AdvanceAnim(0.0165f);
     front->AdvanceAnim(0.0165f);
     mark->AdvanceAnim(0.0165f);
-    UpdateRankingTransform(this);
+    UpdateTransform();
 }
 
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
@@ -259,8 +271,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
-      back(new Sprite(0x1E1)), front(new Sprite(0x1E0)),
-      mark(new Sprite(0xCA)),
+      back(new Sprite(SPR_TAB_VSINFO_PLATE)), front(new Sprite(SPR_TAB_VSINFO_NAMES)),
+      mark(new Sprite(SPR_ANI_VSWAIT_ADD)),
       driver(new KartDriver(6, character, matrix, 0, 0, originalKart == 1 ? KART_ORIGINAL : KART_NORMAL)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     noPhoto = 0;
@@ -290,8 +302,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
     front->Sample(RES_SYSFONT_DIGIT_0 + 10, &pos);
-    int dx = RankingNameOffset();
-    labelPos[2][0] = pos.x + dx;
+    labelPos[2][0] = pos.x + RankingNameOffset();
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 10, RES_BLANK);
@@ -311,7 +322,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
     } else if (label == 0) {
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
-        labelA = rankingLabels[character];
+        labelA = rankingHeadwear[character];
     } else {
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
         labelA = FaceEffect_GetEmblemId(label - 1);
@@ -340,7 +351,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     speed = 1.0f / frames;
     time = 0.0f;
     value = initial;
-    UpdateRankingTransform(this);
+    UpdateTransform();
 }
 
 /* The versus "please wait" screen: course backdrop and title, mirror mark for
@@ -354,28 +365,24 @@ clFlowBtPlease::clFlowBtPlease() {
     timer = 0;
     phase = PHASE_WAIT_SYNC;
     Vec pos;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 50.0f;
+    SetVec(&pos, 0.0f, 0.0f, 50.0f);
     world->SetEyePosition(&pos);
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
     world->SetInterest(&pos);
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
     state = -1;
-    Sprite *sprite = new Sprite(0x14F);
+    Sprite *sprite = new Sprite(SPR_TAB_BGIMG);
     bool longRound = g_longRoundFlag != 0;
-    sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, longRound, 0));
-    sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, longRound, 1));
+    sprite->SetAnimParam(RES_BG_MR_5A, Course_GetBgImage(g_cupId, longRound, 0));
+    sprite->SetAnimParam(RES_BG_MR_5B, Course_GetBgImage(g_cupId, longRound, 1));
     sprite->SetPos(320.0f, 240.0f);
     sprite->layer = 0;
     list.push_back(new nsMenuUtil::clMenuNode(sprite, 0));
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
         Sprite *mirror =
-            new Sprite(0x9E, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
         entry->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);

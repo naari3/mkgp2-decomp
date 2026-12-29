@@ -1,6 +1,6 @@
-/* 0x800AB17C..0x800AB958: the speedometer of the race HUD: the needle and the
- * digits, the frame's place, and the speed shown (raw or scaled, by the
- * operator's speed setting, g_tachUnit). */
+/* 0x800AB17C..0x800AB958: the speedometer of the race HUD: the panel,
+ * the unit ("KM" or "MPH", by the operator's speed setting, g_tachUnit) and
+ * the speed's digits. */
 #include "game/Tachometer.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -8,13 +8,12 @@
 #include "game/types/ResCtrl.h"
 #include "game/SpriteHandle.h"
 
-/* .sdata: the speed the needle's full scale stands for, and the reference
- * speed the game sets (also the digit scale). */
+/* .sdata: the most speed shown, and the sprites' scale. */
 float g_tachometer_maxDisplaySpeed = 1.0f;
 float g_tachometer_scale = 1.0f;
 
 unsigned char g_tachometer_isInitialized;
-unsigned char g_tachUnit; /* 1 = raw speed, else scaled (Backup speedKmh) */
+unsigned char g_tachUnit; /* 1: km/h, 0: mph (Backup speedKmh) */
 int g_tachometer_ccOffset;
 unsigned int g_tachometer_coinTier;
 unsigned int g_tachometer_coinCount;
@@ -22,13 +21,22 @@ float g_tachometer_offsetX;
 float g_tachometer_offsetY;
 float g_tachometer_displaySpeed;
 float g_tachometer_slideX;
-unsigned int g_tachSprites[6];
+/* The sprites in g_tachSprites. */
+enum TachSprite { TACHSPR_UNIT, TACHSPR_PANEL, TACHSPR_ONES, TACHSPR_TENS, TACHSPR_HUNDREDS, TACHSPR_COUNT };
+unsigned int g_tachSprites[TACHSPR_COUNT + 1];
 
 struct TachGlyphPos { int id; float x; float y; };
-/* Tachometer sprite resources, one pair per glyph indexed by g_tachUnit (the
- * digit glyphs by [glyph][unit]). Init and Destroy index the body from row 0,
- * the needle from row 2 and the digit plate from row 28. */
-int g_tachGlyphRes[38][2] = {
+/* Rows of g_tachGlyphRes. The others belong to a meter that nothing draws:
+ * a small bar (1), the meter's segments (3 .. 26) and a seven-segment digit
+ * (27). */
+enum TachGlyph {
+    TACHGLYPH_PANEL = 0,
+    TACHGLYPH_UNIT = 2,     /* "MPH" / "KM" */
+    TACHGLYPH_DIGIT_0 = 28, /* digit n is + n */
+    TACHGLYPH_COUNT = 38
+};
+/* The speedometer's sprite resources by [glyph][g_tachUnit]. */
+int g_tachGlyphRes[TACHGLYPH_COUNT][2] = {
     {0xbcb, 0xbcb},
     {0x9f0, 0x9ca},
     {0xbba, 0xb68},
@@ -118,7 +126,7 @@ void Tach_PlaceFrame();
 
 /* The three ResCtrl locals have an empty inline dtor (__dt__7ResCtrlFv),
  * which gives the extab its destroy-local actions. */
-extern "C" int Tachometer_Init()
+int Tachometer_Init()
 {
     if (g_tachometer_isInitialized == 1) {
         return 0;
@@ -135,29 +143,29 @@ extern "C" int Tachometer_Init()
     g_tachometer_slideX = 0.0f;
     g_tachometer_scale = 1.0f;
     Tachometer_UpdateDisplaySpeed(0.0f, -1.0f);
-    PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
-    int *needle = g_tachGlyphRes[2];
-    PreloadResource(needle[g_tachUnit]);
-    int *digit = g_tachGlyphRes[28];
+    PreloadResource(g_tachGlyphRes[TACHGLYPH_PANEL][g_tachUnit]);
+    int *unit = g_tachGlyphRes[TACHGLYPH_UNIT];
+    PreloadResource(unit[g_tachUnit]);
+    int *digit = g_tachGlyphRes[TACHGLYPH_DIGIT_0];
     PreloadResource(digit[g_tachUnit]);
     {
         ResCtrl rc;
-        rc.resId = g_tachGlyphRes[0][g_tachUnit];
-        g_tachSprites[1] = (unsigned int)rc.CreateHandle(4);
+        rc.resId = g_tachGlyphRes[TACHGLYPH_PANEL][g_tachUnit];
+        g_tachSprites[TACHSPR_PANEL] = (unsigned int)rc.CreateHandle(4);
     }
     {
         ResCtrl rc;
-        rc.resId = needle[g_tachUnit];
-        g_tachSprites[0] = (unsigned int)rc.CreateHandle(4);
+        rc.resId = unit[g_tachUnit];
+        g_tachSprites[TACHSPR_UNIT] = (unsigned int)rc.CreateHandle(4);
     }
     {
         ResCtrl rc;
         rc.resId = digit[g_tachUnit];
-        for (int i = 2; i < 5; i++) {
+        for (int i = TACHSPR_ONES; i < TACHSPR_COUNT; i++) {
             g_tachSprites[i] = (unsigned int)rc.CreateHandle(4);
         }
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < TACHSPR_COUNT; i++) {
         SpriteHandle_SetActiveFlag(g_tachSprites[i], 0);
         SpriteHandle_RecomputeCull(g_tachSprites[i]);
     }
@@ -168,24 +176,24 @@ int Tachometer_Destroy() {
     if (!g_tachometer_isInitialized) {
         return 0;
     }
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < TACHSPR_COUNT; i++) {
         SpriteHandle_Destroy(g_tachSprites[i]);
     }
-    ReleaseResource(g_tachGlyphRes[0][g_tachUnit]);
-    ReleaseResource(g_tachGlyphRes[2][g_tachUnit]);
-    ReleaseResource(g_tachGlyphRes[28][g_tachUnit]);
+    ReleaseResource(g_tachGlyphRes[TACHGLYPH_PANEL][g_tachUnit]);
+    ReleaseResource(g_tachGlyphRes[TACHGLYPH_UNIT][g_tachUnit]);
+    ReleaseResource(g_tachGlyphRes[TACHGLYPH_DIGIT_0][g_tachUnit]);
     g_tachometer_isInitialized = 0;
     return 1;
 }
 
 static int Tach_GlyphRes(int glyph) {
-    if (glyph < 0 || glyph >= 38) {
+    if (glyph < 0 || glyph >= TACHGLYPH_COUNT) {
         return 0;
     }
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
-/* The speed's three digits and the frame, placed and scaled (not in VS). */
+/* The speed's three digits, the unit and the panel, placed and scaled (not in VS). */
 int Tachometer_RenderDigits() {
     float onesY;
     float onesX;
@@ -200,24 +208,24 @@ int Tachometer_RenderDigits() {
 
         onesX = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
         onesY = g_tachometer_offsetY + s_tachPos[2].y;
-        SpriteLayer_SetResource(g_tachSprites[2], Tach_GlyphRes(s_tachGlyph[speed % 10]));
-        SpriteHandle_SetPos(g_tachSprites[2], onesX, onesY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[2], 1);
+        SpriteLayer_SetResource(g_tachSprites[TACHSPR_ONES], Tach_GlyphRes(s_tachGlyph[speed % 10]));
+        SpriteHandle_SetPos(g_tachSprites[TACHSPR_ONES], onesX, onesY);
+        SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_ONES], 1);
 
         tensX = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
         float tensY = g_tachometer_offsetY + s_tachPos[1].y;
-        SpriteLayer_SetResource(g_tachSprites[3], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
-        SpriteHandle_SetPos(g_tachSprites[3], tensX, tensY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[3], 1);
+        SpriteLayer_SetResource(g_tachSprites[TACHSPR_TENS], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
+        SpriteHandle_SetPos(g_tachSprites[TACHSPR_TENS], tensX, tensY);
+        SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_TENS], 1);
 
         hundredsX = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
         float hundredsY = g_tachometer_offsetY + s_tachPos[0].y;
-        SpriteLayer_SetResource(g_tachSprites[4], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
-        SpriteHandle_SetPos(g_tachSprites[4], hundredsX, hundredsY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
+        SpriteLayer_SetResource(g_tachSprites[TACHSPR_HUNDREDS], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
+        SpriteHandle_SetPos(g_tachSprites[TACHSPR_HUNDREDS], hundredsX, hundredsY);
+        SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_HUNDREDS], 1);
 
         Tach_PlaceFrame();
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < TACHSPR_COUNT; i++) {
             SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_scale, g_tachometer_scale);
             SpriteHandle_RecomputeCull(g_tachSprites[i]);
         }
@@ -265,14 +273,14 @@ int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
     return 1;
 }
 
-/* The needle and the dial. */
+/* The unit and the panel. */
 void Tach_PlaceFrame() {
-    SpriteHandle_SetPos(g_tachSprites[0], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
+    SpriteHandle_SetPos(g_tachSprites[TACHSPR_UNIT], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
                         443.0f + g_tachometer_offsetY);
-    SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
-    SpriteHandle_SetPos(g_tachSprites[1], 559.0f + g_tachometer_offsetX - g_tachometer_slideX,
+    SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_UNIT], 1);
+    SpriteHandle_SetPos(g_tachSprites[TACHSPR_PANEL], 559.0f + g_tachometer_offsetX - g_tachometer_slideX,
                         427.0f + g_tachometer_offsetY);
-    SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
+    SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_PANEL], 1);
 }
 
 /* Two steps of Tachometer_RenderDigits as ordinary functions, which it

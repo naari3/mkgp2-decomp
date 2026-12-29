@@ -10,12 +10,11 @@
 typedef struct CloudItemWork CloudItemWork;
 struct CloudItemWork {
     /* 0x000 */ unsigned char seLoop;  /* keep the cloud's SE playing */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float grow;  /* 0 -> 1 while it appears */
         float tether;  /* pulled back to the kart */
-    } u14;
+    };
     /* 0x018 */ float tetherScale;
     /* 0x01C */ unsigned char pad_01C[0x14];
     /* 0x030 */ int seCh;

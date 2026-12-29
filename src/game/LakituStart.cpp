@@ -7,7 +7,6 @@
 #include "game/SoundIds.h"
 #include "game/types/clCamera.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 #include "game/types/LakituStart.h"
@@ -16,10 +15,9 @@
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/math_fns.h"
-#include "game/types/size_t.h"
-#include "game/mapobject/mapobject.h"
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
+#include "game/HideJointInline.h"
 
 extern "C" {
 
@@ -37,6 +35,7 @@ const char *g_lakituCountdownJointNames[6] = {
     "jugem_start_red_1_joint", "jugem_start_red_2_joint", "jugem_start_red_3_joint",
     "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
 };
+
 /* The lap the other player is on. ASSUMED to be this unit's: its .sbss slot
  * lies between PathManager's and PathCursor's, where the only units are this
  * one and KartItem.cpp, and only this one handles the linked cabinet. */
@@ -89,7 +88,7 @@ inline void LakituStart::ShowCountdownJoint(int i) {
 
 inline void LakituStart::HideCountdown() {
     for (unsigned i = 0; i < 6; ++i) {
-        model->HideJObj(model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
+        Model_HideJoint(model, g_lakituCountdownJointNames[i]);
     }
 }
 
@@ -124,7 +123,7 @@ unsigned char LakituStart::UpdateCountdown() {
         float height = g_lakituStartOffsetY + y;
         result.x = dx * offset.z + (-dir.z * offset.x + eye.x);
         HSD_JObjSetTranslateX(model->GetRootJObj(), result.x);
-        result.y = height + (dir.y * offset.z + (dy * offset.x + eye.y));
+        result.y = dir.y * offset.z + (dy * offset.x + eye.y) + height;
         HSD_JObjSetTranslateY(model->GetRootJObj(), result.y);
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
         HSD_JObjSetTranslateZ(model->GetRootJObj(), result.z);
@@ -133,7 +132,7 @@ unsigned char LakituStart::UpdateCountdown() {
         HSD_JObjSetRotationY(model->GetRootJObj(), rotation.y);
     }
     frame = model->GetAnimFrame();
-    if (0.0f == released && frame >= g_lakituStartReleaseFrame) {
+    if (released == 0.0f && frame >= g_lakituStartReleaseFrame) {
         released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
@@ -174,16 +173,14 @@ unsigned char LakituStart::UpdateCountdown() {
             ShowCountdownJoint(2);
             SoundMgr_PlaySE(SE_COUNTDOWN);
         }
-    } else {
-        if (phase < LAKITU_PHASE_GO) {
-            phase = LAKITU_PHASE_GO;
-            HideCountdown();
-            g_countdownPhase = 0;
-            ShowCountdownJoint(3);
-            ShowCountdownJoint(4);
-            ShowCountdownJoint(5);
-            SoundMgr_PlaySE(SE_COUNTDOWN_GO);
-        }
+    } else if (phase < LAKITU_PHASE_GO) {
+        phase = LAKITU_PHASE_GO;
+        HideCountdown();
+        g_countdownPhase = 0;
+        ShowCountdownJoint(3);
+        ShowCountdownJoint(4);
+        ShowCountdownJoint(5);
+        SoundMgr_PlaySE(SE_COUNTDOWN_GO);
     }
     model->Exec();
     model->DriveAnimMatrix();

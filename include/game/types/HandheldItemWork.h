@@ -10,12 +10,11 @@
 typedef struct HandheldItemWork HandheldItemWork;
 struct HandheldItemWork {
     /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float angle;
         float speed;
-    } u14;
+    };
     /* 0x018 */ float angleStart;
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec offset;  /* position in the kart's frame */

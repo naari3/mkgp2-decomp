@@ -5,6 +5,7 @@
  * so the functions are in reverse address order; the ==== markers give each
  * function's address.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
@@ -14,21 +15,48 @@
 #include "game/clsound/ClSound.h"
 #include "game/PlayerData.h"
 #include "game/types/clButtonLamp.h"
-/* Made from 18 units by tools/merge_tus.py (they held .text
- * 0x801B7EF8..0x801BA034). */
-/* ==== .bss pool: countdown sprites, used through the section anchor by FlowTimer_UpdateDigits and __ct__6clFlowFv ==== */
-/* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/MenuMode.h"
+#include "game/ItemSelectChildSprite.h"
+#include "game/types/clFlowTitle.h"
+#include "game/types/clFlowEntry.h"
+#include "game/types/clFlowFigure.h"
+#include "game/types/clFlowEntryBT.h"
+#include "game/types/clFlowFigureBT.h"
+#include "game/types/clFlowCard.h"
+#include "game/types/clFlowClass.h"
+#include "game/types/clFlowChara.h"
+#include "game/types/clFlowKart.h"
+#include "game/types/clFlowNamcam.h"
+#include "game/types/clFlowCup.h"
+#include "game/types/clFlowRound.h"
+#include "game/clFlowCourse.h"
+#include "game/types/clFlowRoulette.h"
+#include "game/clFlowItem.h"
+#include "game/types/clFlowGpPlease.h"
+#include "game/types/clFlowTaPlease.h"
+#include "game/types/clFlowBtPlease.h"
+#include "game/types/CupCourseEntry.h"
+#include "game/types/CourseSelectEntry.h"
+#include "game/CupRoundTable.h"
+#include "game/SpriteHandle.h"
+#include "game/clRom.h"
+#include "game/BootDispatcher.h"
+#include "game/PCBCheck.h"
+#include "game/PlayerDataCard.h"
+#include "game/SpriteBrowser.h"
+#include "game/CardSession.h"
+#include "game/CreditMgr.h"
+#include <dolphin/gx/GXManage.h>
 extern "C" {
+/* .bss: the countdown's sprites and their digits' anim params. */
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
 short *g_flowTimerDigitParams[5];
-}
-extern "C" {
+
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
-int g_flowBannerState = -1;
-#include "game/types/CupCourseEntry.h"
-#include "game/types/CourseSelectEntry.h"
+int g_flowBannerState = FLOWBANNER_NONE;
 CupCourseEntry g_cupCourseEntries[9][8] = {
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 1, 0, 1 }, { 0, 0, 0 }, { 1, 0, 0 } },
     { { 0, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 1, 2, 0 }, { 0, 0, 1 }, { 1, 1, 1 }, { 0, 2, 0 }, { 1, 2, 0 } },
@@ -42,22 +70,22 @@ CupCourseEntry g_cupCourseEntries[9][8] = {
 };
 
 CourseSelectEntry g_courseSelectEntries[16] = {
-    { CUP_YI, 0, 0, 0x1B4F, 0x1B4F, 0x1729 },
-    { CUP_YI, 1, 0, 0x1B4F, 0x1B4F, 0x1729 },
-    { CUP_MR, 0, 0, 0x1B4F, 0x1B4F, 0x172A },
-    { CUP_MR, 1, 0, 0x1B4F, 0x1B4F, 0x172A },
-    { CUP_DN, 0, 0, 0x1B4F, 0x1B4F, 0x172B },
-    { CUP_DN, 1, 0, 0x1B4F, 0x1B4F, 0x172B },
-    { CUP_DK, 0, 0, 0x1B4F, 0x1B4F, 0x172C },
-    { CUP_DK, 1, 0, 0x1B4F, 0x1B4F, 0x172C },
-    { CUP_WC, 0, 0, 0x1B4F, 0x1B4F, 0x172D },
-    { CUP_WC, 1, 0, 0x1B4F, 0x1B4F, 0x172D },
-    { CUP_PC, 0, 0, 0x1B4F, 0x1B4F, 0x172E },
-    { CUP_PC, 1, 0, 0x1B4F, 0x1B4F, 0x172E },
-    { CUP_KP, 0, 0, 0x1B4F, 0x1B4F, 0x172F },
-    { CUP_KP, 1, 0, 0x1B4F, 0x1B4F, 0x172F },
-    { CUP_RB, 0, 0, 0x1B4F, 0x1B4F, 0x1730 },
-    { CUP_RB, 1, 0, 0x1B4F, 0x1B4F, 0x1730 }
+    { CUP_YI, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_YI },
+    { CUP_YI, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_YI },
+    { CUP_MR, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_MR },
+    { CUP_MR, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_MR },
+    { CUP_DN, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_DN },
+    { CUP_DN, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_DN },
+    { CUP_DK, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_DK },
+    { CUP_DK, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_DK },
+    { CUP_WC, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_WC },
+    { CUP_WC, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_WC },
+    { CUP_PC, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_PC },
+    { CUP_PC, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_PC },
+    { CUP_KP, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_KP },
+    { CUP_KP, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_KP },
+    { CUP_RB, 0, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_RB },
+    { CUP_RB, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_RB }
 };
 
 #include "game/clJobRunner.h"
@@ -76,14 +104,13 @@ public:
 
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
-extern "C" struct clJobRunner *clFlow_Create(void) {
+} /* extern "C" */
+struct clJobRunner *clFlow_Create(void) {
     return new clFlow;
 }
-
 extern "C" {
 
-extern CourseSelectEntry g_courseSelectEntries[];
-extern CupCourseEntry g_cupCourseEntries[][8];
+extern "C" {
 
 /* The course entry of round (-1: the current one) of the current cup;
  * an unknown cup counts as the first. */
@@ -129,39 +156,39 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 
 }
 
-/* ==== clFlow::clFlow (0x801B9928) ==== */
-#include "game/types/operator_new.h"
-#include "game/types/MenuMode.h"
-#include "game/ItemSelectChildSprite.h"
-extern "C"{
-#include "game/CupRoundTable.h"
-/* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
-#include "game/SpriteHandle.h"
-#include "game/clRom.h"
-}
-/* The flow scenes (each defined in its own unit), seen here only to be
- * created; the constructors are in those units. */
-#include "game/types/clFlowTitle.h"
-#include "game/types/clFlowEntry.h"
-#include "game/types/clFlowFigure.h"
-#include "game/types/clFlowEntryBT.h"
-#include "game/types/clFlowFigureBT.h"
-#include "game/types/clFlowCard.h"
-#include "game/types/clFlowClass.h"
-#include "game/types/clFlowChara.h"
-#include "game/types/clFlowKart.h"
-#include "game/types/clFlowNamcam.h"
-#include "game/types/clFlowCup.h"
-#include "game/types/clFlowRound.h"
-#include "game/clFlowCourse.h"
-#include "game/types/clFlowRoulette.h"
-#include "game/clFlowItem.h"
-#include "game/types/clFlowGpPlease.h"
-#include "game/types/clFlowTaPlease.h"
-#include "game/types/clFlowBtPlease.h"
+void FlowCoinDisplay_Show(int);
+extern "C" {
+/* g_flowGuideState: the guide bar at the top. */
+enum FlowGuideState {
+    GUIDE_OPENING = 0,
+    GUIDE_SHOWN = 1,
+    GUIDE_CLOSING = 2
+};
 
-extern "C"{
-extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
+/* g_flowCaptionState: the plate of the character, cup and round screens. */
+enum FlowCaptionState {
+    CAPTION_OPENING = 0,
+    CAPTION_SHOWN = 1,
+    CAPTION_DECIDED = 2, /* moves on: grows to the next screen's plate */
+    CAPTION_WAITING = 3, /* until FlowCaption_Exit */
+    CAPTION_CLOSING = 4
+};
+
+/* g_flowTimerDigitStyle: the countdown's sprite, -1 for none. */
+enum FlowTimerDigitStyle {
+    TIMER_TWO_DIGITS = 0,
+    TIMER_ONE_DIGIT = 1,
+    TIMER_RED_DIGIT = 2 /* below 6 */
+};
+
+/* g_flowTimerRingStyle: the ring's sprite, -1 for none. */
+enum FlowTimerRingStyle {
+    RING_START = 0,
+    RING_LOOP = 1,
+    RING_LAST5_START = 2,
+    RING_LAST5_LOOP = 3
+};
+
 /* The flow's zero data (.sbss 0x806D17F0..0x806D1860), in address order;
  * the continue flags are read by the continue scenes and the HUD. */
 unsigned char g_continueChosen;
@@ -201,22 +228,26 @@ unsigned char g_screenFadeIn;
 unsigned char g_screenFadeOut;
 float g_screenFadeY;
 signed char g_screenFadeLevel;
-extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear, g_flowActive, g_flowBgmStarted;
-extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
-extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
-extern unsigned char g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut;
-extern signed char g_screenFadeLevel;
-extern signed char g_flowCaptionState;
-extern Sprite *g_flowCoinSprite;
-extern float g_screenFadeY, g_flowHintAlpha;
-extern signed char g_flowHintVariant;
-extern signed char g_flowHintFade;
-extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
-#include "game/BootDispatcher.h"
-#include "game/PCBCheck.h"
 int FlowTimer_Set(float);
-#include "game/PlayerDataCard.h"
-void FlowCoinDisplay_Show(int);
+}
+
+/* Puts the coins inserted and the coins a credit costs on the coin display;
+ * a cost of one digit stands in the tens place. */
+static inline void ShowCoinCounts(int coinTens, int coinUnits, int costTens, int costUnits) {
+    if (coinTens != 0) {
+        *g_flowCoinTensDigit = RES_CREDITS_DIGIT_0 + coinTens;
+        *g_flowCoinUnitsDigit = RES_CREDITS_DIGIT_0 + coinUnits;
+    } else {
+        *g_flowCoinTensDigit = -1;
+        *g_flowCoinUnitsDigit = RES_CREDITS_DIGIT_0 + coinUnits;
+    }
+    if (costTens != 0) {
+        *g_flowCostTensDigit = RES_CREDITS_DIGIT_0 + costTens;
+        *g_flowCostUnitsDigit = RES_CREDITS_DIGIT_0 + costUnits;
+    } else {
+        *g_flowCostTensDigit = RES_CREDITS_DIGIT_0 + costUnits;
+        *g_flowCostUnitsDigit = -1;
+    }
 }
 
 clFlow::clFlow() {
@@ -241,15 +272,15 @@ clFlow::clFlow() {
     finished = 0;
     g_flowActive = 1;
     g_flowBgmStarted = 0;
-    g_flowBannerState = -1;
+    g_flowBannerState = FLOWBANNER_NONE;
     g_flowBgSprite = 0;
     g_flowBannerSprite = 0;
     g_flowGuideSprite = 0;
     g_flowGuideMsgId = 0;
-    g_flowGuideState = 0;
+    g_flowGuideState = GUIDE_OPENING;
     g_flowCaptionSprite = 0;
     g_flowCaptionTimer = 0;
-    g_flowCaptionState = 0;
+    g_flowCaptionState = CAPTION_OPENING;
     g_flowCaptionAlt = 0;
     g_flowCoinSprite = 0;
     g_screenFadeIn = 0;
@@ -257,24 +288,24 @@ clFlow::clFlow() {
     g_screenFadeY = 0.0f;
     g_screenFadeLevel = 0;
     FlowTimer_Set(-1.0f);
-    g_flowTimerDigitSprites[0] = new Sprite(0xA2, 1, 0);
-    g_flowTimerDigitSprites[1] = new Sprite(0xA1, 1, 0);
-    g_flowTimerDigitSprites[2] = new Sprite(0xA0, 1, 0);
-    g_flowTimerDigitParams[0] = g_flowTimerDigitSprites[0]->FindParam(0x1842);
-    g_flowTimerDigitParams[1] = g_flowTimerDigitSprites[0]->FindParam(0x1843);
-    g_flowTimerDigitParams[2] = g_flowTimerDigitSprites[1]->FindParam(0x1842);
-    g_flowTimerDigitParams[4] = g_flowTimerDigitSprites[2]->FindParam(0x184C);
-    g_flowTimerRingSprites[0] = new Sprite(0xA6, 1, 0);
-    g_flowTimerRingSprites[1] = new Sprite(0xA5, 1, 0);
-    g_flowTimerRingSprites[2] = new Sprite(0xA4, 1, 0);
-    g_flowTimerRingSprites[3] = new Sprite(0xA3, 1, 0);
+    g_flowTimerDigitSprites[TIMER_TWO_DIGITS] = new Sprite(SPR_ANI_TIMER_NUMBER_XX, 1, 0);
+    g_flowTimerDigitSprites[TIMER_ONE_DIGIT] = new Sprite(SPR_ANI_TIMER_NUMBER_X, 1, 0);
+    g_flowTimerDigitSprites[TIMER_RED_DIGIT] = new Sprite(SPR_ANI_TIMER_NUMBER_LAST, 1, 0);
+    g_flowTimerDigitParams[0] = g_flowTimerDigitSprites[TIMER_TWO_DIGITS]->FindParam(RES_JOU_DIGIT_0);
+    g_flowTimerDigitParams[1] = g_flowTimerDigitSprites[TIMER_TWO_DIGITS]->FindParam(RES_JOU_DIGIT_1);
+    g_flowTimerDigitParams[2] = g_flowTimerDigitSprites[TIMER_ONE_DIGIT]->FindParam(RES_JOU_DIGIT_0);
+    g_flowTimerDigitParams[4] = g_flowTimerDigitSprites[TIMER_RED_DIGIT]->FindParam(RES_JOU_RED_DIGIT_0);
+    g_flowTimerRingSprites[RING_START] = new Sprite(SPR_ANI_TIMER_RING_START, 1, 0);
+    g_flowTimerRingSprites[RING_LOOP] = new Sprite(SPR_ANI_TIMER_RING_LOOP, 1, 0);
+    g_flowTimerRingSprites[RING_LAST5_START] = new Sprite(SPR_ANI_TIMER_RING_LAST5_START, 1, 0);
+    g_flowTimerRingSprites[RING_LAST5_LOOP] = new Sprite(SPR_ANI_TIMER_RING_LAST5_LOOP, 1, 0);
     {
         int i;
         for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
         for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
     }
-    g_flowHintSpriteA = new Sprite(0x74, 1, 346.0f, 454.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    g_flowHintSpriteB = new Sprite(0x4A, 1, 192.0f, 450.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    g_flowHintSpriteA = new Sprite(SPR_ANI_PEDAL_A, 1, 346.0f, 454.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    g_flowHintSpriteB = new Sprite(SPR_ANI_HANDLE_ROT, 1, 192.0f, 450.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     g_flowHintAlpha = 0.0f;
     g_flowHintFade = 0;
     g_flowHintVariant = 9;
@@ -313,10 +344,6 @@ clFlow::clFlow() {
 }
 
 /* ==== clFlow::~clFlow (0x801B9740) ==== */
-extern "C"{
-extern Sprite *g_flowTimerDigitSprites[3];
-extern Sprite *g_flowTimerRingSprites[4];
-}
 clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_CANCEL);
     ReleaseResource(RES_JOU_CAPTION_CANCEL_WIDE);
@@ -327,10 +354,10 @@ clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_OK);
     ReleaseResource(RES_JOU_CAPTION_SELECT);
     if (g_flowBgmStarted) {
-        if (clStream_IsPlaying(BGM_SYS_SLT)) {
-            clStream_stop(BGM_SYS_SLT);
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::stopStream(BGM_SYS_SLT);
         }
-        clStream_StopAll();
+        clSound::stopAllStreams();
         g_flowBgmStarted = 0;
     }
     FlowCoinDisplay_Show(-1);
@@ -340,7 +367,7 @@ clFlow::~clFlow() {
     delete g_flowGuideSprite;
     delete g_flowCaptionSprite;
     g_flowCoinSprite = 0;
-    g_flowBannerState = -1;
+    g_flowBannerState = FLOWBANNER_NONE;
     g_flowBgSprite = 0;
     g_flowBannerSprite = 0;
     g_flowGuideSprite = 0;
@@ -365,20 +392,8 @@ clFlow::~clFlow() {
 }
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
-extern "C"{
-extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
-#include "game/SpriteBrowser.h"
-}
-extern "C"{
-/* types/CoinInput.h defines it inline; the flow calls it out of line */
-#include "game/CardSession.h"
-#include <dolphin/gx/GXManage.h>
-
+extern "C" {
 int FlowTimer_UpdateDigits();
-#include "game/CreditMgr.h"
-extern int g_flowCaptionKind, g_flowCoinPlayer;
-extern short g_flowCaptionParam;
-extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 }
 
 /* One frame of the menu flow: coin input, the card session and the button
@@ -466,58 +481,56 @@ int clFlow::Update() {
         default: break;
         }
     }
-    if (g_flowBannerState != -1) {
+    if (g_flowBannerState != FLOWBANNER_NONE) {
         if (g_flowBgSprite) g_flowBgSprite->AdvanceAnim(0.0165f);
         if (g_flowBannerSprite) {
-            if (g_flowBannerState == 0) {
+            if (g_flowBannerState == FLOWBANNER_OPENING) {
                 if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
-                    g_flowBannerSprite->SetupAnim(0x4C, 1, 0);
+                    g_flowBannerSprite->SetupAnim(SPR_ANI_HBG_002, 1, 0);
                     g_flowBannerSprite->SetLoop(1);
                     ++g_flowBannerState;
                 }
-            } else if (g_flowBannerState == 1)
+            } else if (g_flowBannerState == FLOWBANNER_SHOWN)
                 g_flowBannerSprite->AdvanceAnim(0.0165f);
         }
     }
     if (g_flowGuideSprite) {
         unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
-        if (g_flowGuideState == 0 && !active) {
-            g_flowGuideSprite->SetupAnim(0x1DD, 0, 0);
-            g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
+        if (g_flowGuideState == GUIDE_OPENING && !active) {
+            g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
+            g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, g_flowGuideMsgId);
             g_flowGuideSprite->Preload();
-            Sprite *sprite = g_flowGuideSprite;
-            sprite->SetPos(-26.0f, 45.0f);
+            g_flowGuideSprite->SetPos(-26.0f, 45.0f);
             g_flowGuideSprite->SetLoop(1);
             ++g_flowGuideState;
         }
-        if (g_flowGuideState == 2 && !active) {
+        if (g_flowGuideState == GUIDE_CLOSING && !active) {
             delete g_flowGuideSprite;
             g_flowGuideSprite = 0;
-            g_flowGuideState = 0;
+            g_flowGuideState = GUIDE_OPENING;
         }
     }
     if (g_flowCaptionSprite) {
         unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
-        if (g_flowCaptionState == 0 && !active) {
+        if (g_flowCaptionState == CAPTION_OPENING && !active) {
             if (g_flowCaptionKind == FLOW_CHARA) {
-                g_flowCaptionSprite->SetupAnim(0x167, 1, 0);
+                g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 1, 0);
                 g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
             }
             if (g_flowCaptionKind == FLOW_CUP) {
                 if (g_flowCaptionAlt)
-                    g_flowCaptionSprite->SetupAnim(0x18E, 1, 0);
+                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
                 else
-                    g_flowCaptionSprite->SetupAnim(0x184, 1, 0);
+                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
             }
             g_flowCaptionSprite->SetLoop(1);
             ++g_flowCaptionState;
         }
-        if (g_flowCaptionState == 2) {
+        if (g_flowCaptionState == CAPTION_DECIDED) {
             ++g_flowCaptionTimer;
             if (g_flowCaptionKind == FLOW_CHARA && !active) {
-                g_flowCaptionSprite->SetupAnim(0x150, 1, 0);
-                Sprite *sprite = g_flowCaptionSprite;
-                sprite->SetPos(320.0f, 265.0f);
+                g_flowCaptionSprite->SetupAnim(SPR_TAB_BLUE_PLATE_03, 1, 0);
+                g_flowCaptionSprite->SetPos(320.0f, 265.0f);
                 g_flowCaptionSprite->SetLoop(1);
             }
             if (g_flowCaptionKind == FLOW_CUP) {
@@ -535,11 +548,11 @@ int clFlow::Update() {
                 if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
             }
         }
-        if (g_flowCaptionState == 4 && !active) {
+        if (g_flowCaptionState == CAPTION_CLOSING && !active) {
             delete g_flowCaptionSprite;
             g_flowCaptionSprite = 0;
             g_flowCaptionTimer = 0;
-            g_flowCaptionState = 0;
+            g_flowCaptionState = CAPTION_OPENING;
         }
     }
     FlowTimer_UpdateDigits();
@@ -551,20 +564,7 @@ int clFlow::Update() {
         int costTens = cost / 10;
         int costUnits = cost % 10;
         if (cost != -1) {
-            if (coinTens != 0) {
-                *g_flowCoinTensDigit = 0x1D63 + coinTens;
-                *g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
-            } else {
-                *g_flowCoinTensDigit = -1;
-                *g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
-            }
-            if (costTens != 0) {
-                *g_flowCostTensDigit = 0x1D63 + costTens;
-                *g_flowCostUnitsDigit = 0x1D63 + costUnits;
-            } else {
-                *g_flowCostTensDigit = 0x1D63 + costUnits;
-                *g_flowCostUnitsDigit = -1;
-            }
+            ShowCoinCounts(coinTens, coinUnits, costTens, costUnits);
         }
     }
     if (g_flowHintFade > 0) {
@@ -649,32 +649,32 @@ void clFlow::Draw() {
 }
 
 /* ==== SetupBgSprites (0x801B8A80) ==== */
-extern "C" int SetupBgSprites(unsigned char enable) {
-    if (g_flowBannerState >= 0 && enable == 1) {
+int SetupBgSprites(unsigned char enable) {
+    if (g_flowBannerState >= FLOWBANNER_OPENING && enable == 1) {
         return 0;
     }
-    if (g_flowBannerState == -1 && enable == 0) {
+    if (g_flowBannerState == FLOWBANNER_NONE && enable == 0) {
         return 0;
     }
     if (enable) {
-        g_flowBannerState = 0;
+        g_flowBannerState = FLOWBANNER_OPENING;
         switch (g_gameMode) {
         case GAMEMODE_TA:
-            g_flowBgSprite = new Sprite(0x199, 1, 0);
+            g_flowBgSprite = new Sprite(SPR_TAB_HBG3, 1, 0);
             break;
         case GAMEMODE_VS:
-            g_flowBgSprite = new Sprite(0x198, 1, 0);
+            g_flowBgSprite = new Sprite(SPR_TAB_HBG2, 1, 0);
             break;
         case GAMEMODE_GP:
         default:
-            g_flowBgSprite = new Sprite(0x197, 1, 0);
+            g_flowBgSprite = new Sprite(SPR_TAB_HBG, 1, 0);
             break;
         }
-        g_flowBannerSprite = new Sprite(0x4B, 1, 0);
+        g_flowBannerSprite = new Sprite(SPR_ANI_HBG_001, 1, 0);
     } else {
         delete g_flowBgSprite;
         delete g_flowBannerSprite;
-        g_flowBannerState = -1;
+        g_flowBannerState = FLOWBANNER_NONE;
         g_flowBgSprite = 0;
         g_flowBannerSprite = 0;
     }
@@ -692,18 +692,18 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
         return 0;
     }
     if (flag) {
-        sprite->SetupAnim(0x1E2, 1, 0);
+        sprite->SetupAnim(SPR_TAB_VSWAIT_BG, 1, 0);
     } else {
         switch (g_gameMode) {
         case GAMEMODE_TA:
-            g_flowBgSprite->SetupAnim(0x199, 1, 0);
+            g_flowBgSprite->SetupAnim(SPR_TAB_HBG3, 1, 0);
             break;
         case GAMEMODE_VS:
-            g_flowBgSprite->SetupAnim(0x198, 1, 0);
+            g_flowBgSprite->SetupAnim(SPR_TAB_HBG2, 1, 0);
             break;
         case GAMEMODE_GP:
         default:
-            g_flowBgSprite->SetupAnim(0x197, 1, 0);
+            g_flowBgSprite->SetupAnim(SPR_TAB_HBG, 1, 0);
             break;
         }
     }
@@ -712,35 +712,33 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
 } /* extern "C" */
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
-extern "C" int FlowGuide_Open(int value) {
+int FlowGuide_Open(int value) {
     if (!g_flowActive) {
         return 0;
     }
     delete g_flowGuideSprite;
     g_flowGuideMsgId = value;
-    g_flowGuideSprite = new Sprite(0xC8, 0, 0);
+    g_flowGuideSprite = new Sprite(SPR_ANI_TITLE_FONT_START, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, value);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-    g_flowGuideState = 0;
+    g_flowGuideState = GUIDE_OPENING;
     return 1;
 }
 
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
 extern "C" {
-#include "game/types/operator_new.h"
 /* Changes the open guide bar's text to title line value (the loop
  * animation); 0 when the bar is not open. */
 int FlowGuide_SetText(int value) {
-    struct Sprite *sprite = g_flowGuideSprite;
-    if (sprite == 0) {
+    if (g_flowGuideSprite == 0) {
         return 0;
     }
-    if (g_flowGuideState != 1) {
+    if (g_flowGuideState != GUIDE_SHOWN) {
         return 0;
     }
     g_flowGuideMsgId = value;
-    sprite->SetupAnim(0x1DD, 0, 0);
+    g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)value);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
@@ -753,19 +751,18 @@ int FlowGuide_SetText(int value) {
 extern "C" {
 /* Starts the open guide bar's closing animation with its text (state 2). */
 int FlowGuide_Close(void) {
-    struct Sprite *sprite = g_flowGuideSprite;
-    if (sprite == 0) {
+    if (g_flowGuideSprite == 0) {
         return 0;
     }
-    if (g_flowGuideState != 1) {
+    if (g_flowGuideState != GUIDE_SHOWN) {
         return 0;
     }
-    sprite->SetupAnim(0xC7, 0, 0);
-    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
+    g_flowGuideSprite->SetupAnim(SPR_ANI_TITLE_FONT_END, 0, 0);
+    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, g_flowGuideMsgId);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
     g_flowGuideSprite->SetLoop(0);
-    g_flowGuideState = 2;
+    g_flowGuideState = GUIDE_CLOSING;
     return 1;
 }
 
@@ -774,14 +771,20 @@ unsigned char FlowGuide_IsActive(void) {
     if (g_flowGuideSprite != 0) {
         return 1;
     }
-    return g_flowGuideState != 0;
+    return g_flowGuideState != GUIDE_OPENING;
 }
 } /* extern "C" */
 
 /* ==== FlowCaption_Open (0x801B85DC) ==== */
-extern "C"{
-int FlowCaption_Open(int kind, unsigned char alt, short param);
+/* The plate behind the rounds or cups, of the normal or the ura page. */
+static inline void OpenCupPlate(unsigned char alt) {
+    if (alt) {
+        g_flowCaptionSprite = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 0);
+    } else {
+        g_flowCaptionSprite = new Sprite(SPR_TAB_CUPSEL_OBG, 1, 0);
+    }
 }
+
 /* Opens the caption of a flow screen: kind is the flow (FLOW_ROUND,
  * FLOW_CHARA or FLOW_CUP), alt picks the ura version of the round and cup
  * captions, and param is the character portrait. The round caption opens
@@ -795,32 +798,23 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
     g_flowCaptionAlt = alt;
     g_flowCaptionParam = param;
     if (kind == FLOW_ROUND) {
-        if (alt) {
-            g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
-        } else {
-            g_flowCaptionSprite = new Sprite(0x184, 1, 0);
-        }
+        OpenCupPlate(alt);
         g_flowCaptionSprite->SetPos(320.0f, 210.0f);
         g_flowCaptionSprite->SetScaleY(0.0f);
         g_flowCaptionSprite->SetLoop(1);
-        g_flowCaptionState = 2;
+        g_flowCaptionState = CAPTION_DECIDED;
         return 1;
     }
     if (kind == FLOW_CHARA) {
-        Sprite *s = new Sprite(0x1C, 1, 0);
-        g_flowCaptionSprite = s;
-        s->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, param);
+        g_flowCaptionSprite = new Sprite(SPR_ANI_CHARASEL_BASE_START, 1, 0);
+        g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, param);
         g_flowCaptionSprite->SetPos(320.0f, 348.0f);
     }
     if (kind == FLOW_CUP) {
-        if (alt) {
-            g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
-        } else {
-            g_flowCaptionSprite = new Sprite(0x184, 1, 0);
-        }
+        OpenCupPlate(alt);
         g_flowCaptionSprite->SetPos(320.0f, 191.0f);
     }
-    g_flowCaptionState = 0;
+    g_flowCaptionState = CAPTION_OPENING;
     return 1;
 }
 
@@ -829,17 +823,16 @@ extern "C" {
 /* Closes the open caption (state 2); the character caption first shows
  * portrait value in its decide animation. */
 int FlowCaption_Decide(short value) {
-    Sprite *sprite = g_flowCaptionSprite;
-    if (sprite == 0) {
+    if (g_flowCaptionSprite == 0) {
         return 0;
     }
-    if (g_flowCaptionState != 1) {
+    if (g_flowCaptionState != CAPTION_SHOWN) {
         return 0;
     }
     g_flowCaptionTimer = 0;
-    g_flowCaptionState = 2;
+    g_flowCaptionState = CAPTION_DECIDED;
     if (g_flowCaptionKind == FLOW_CHARA) {
-        sprite->SetupAnim(0x1A, 0, 0);
+        g_flowCaptionSprite->SetupAnim(SPR_ANI_CHARASEL_BASE_CHANGE, 0, 0);
         g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
         g_flowCaptionSprite->Preload();
     }
@@ -848,14 +841,13 @@ int FlowCaption_Decide(short value) {
 
 /* ==== FlowCaption_SetValue (0x801B84B4) ==== */
 int FlowCaption_SetValue(short value) {
-    Sprite *sprite = g_flowCaptionSprite;
-    if (sprite == 0) {
+    if (g_flowCaptionSprite == 0) {
         return 0;
     }
-    if (g_flowCaptionState != 1) {
+    if (g_flowCaptionState != CAPTION_SHOWN) {
         return 0;
     }
-    sprite->SetupAnim(0x167, 0, 0);
+    g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 0, 0);
     g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
     g_flowCaptionSprite->Preload();
     g_flowCaptionSprite->SetLoop(1);
@@ -864,36 +856,34 @@ int FlowCaption_SetValue(short value) {
 
 /* ==== FlowCaption_Exit (0x801B8434) ==== */
 int FlowCaption_Exit(void) {
-    Sprite *sprite = g_flowCaptionSprite;
-    if (sprite == 0) {
+    if (g_flowCaptionSprite == 0) {
         return 0;
     }
-    if (g_flowCaptionState != 3) {
+    if (g_flowCaptionState != CAPTION_WAITING) {
         return 0;
     }
     if (g_flowCaptionAlt) {
-        sprite->SetupAnim(0x39, 1, 0);
+        g_flowCaptionSprite->SetupAnim(SPR_ANI_CUPSEL_UBG_END, 1, 0);
     } else {
-        sprite->SetupAnim(0x37, 1, 0);
+        g_flowCaptionSprite->SetupAnim(SPR_ANI_CUPSEL_OBG_END, 1, 0);
     }
-    g_flowCaptionState = 4;
+    g_flowCaptionState = CAPTION_CLOSING;
     return 1;
 }
 
 /* ==== FlowCaption_Close (0x801B8398) ==== */
 int FlowCaption_Close(short value) {
-    Sprite *sprite = g_flowCaptionSprite;
-    if (sprite == 0) {
+    if (g_flowCaptionSprite == 0) {
         return 0;
     }
-    if (g_flowCaptionState <= 1) {
-        sprite->SetupAnim(0x1B, 0, 0);
+    if (g_flowCaptionState <= CAPTION_SHOWN) {
+        g_flowCaptionSprite->SetupAnim(SPR_ANI_CHARASEL_BASE_END, 0, 0);
         g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
         g_flowCaptionSprite->Preload();
     } else {
-        sprite->SetupAnim(0x13, 1, 0);
+        g_flowCaptionSprite->SetupAnim(SPR_ANI_BLUE_PLATE_03_END, 1, 0);
     }
-    g_flowCaptionState = 4;
+    g_flowCaptionState = CAPTION_CLOSING;
     return 1;
 }
 
@@ -903,17 +893,14 @@ int InitBGM(void) {
     if (g_flowBgmStarted != 0) {
         return 0;
     }
-    clStream_StopAll();
-    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
-    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    clSound::stopAllStreams();
+    clSound::playStream(BGM_SYS_SLT, 0);
+    clSound::setStreamVolume(BGM_SYS_SLT, clSound::getBgmVolume());
     g_flowBgmStarted = 1;
     return 1;
 }
 
 /* ==== FlowTimer_Set (0x801B8154) ==== */
-extern signed char g_flowTimerBeepsLeft, g_flowTimerSecond;
-extern float g_flowTimerShown, g_flowTimerValue;
-
 /* Sets the menu countdown (below 100; negative hides it). From 6 seconds
  * down it beeps once as each whole second is crossed, six beeps in all,
  * re-armed whenever the time is above 7 or hidden. */
@@ -975,15 +962,15 @@ int FlowTimer_UpdateDigits(void) {
     if (g_flowTimerShown != g_flowTimerValue) {
         digit = (int)g_flowTimerValue;
         if ((float)digit >= 10.0f) {
-            g_flowTimerDigitStyle = 0;
-            *g_flowTimerDigitParams[1] = 0x1842 + digit / 10;
-            *g_flowTimerDigitParams[0] = 0x1842 + digit % 10;
+            g_flowTimerDigitStyle = TIMER_TWO_DIGITS;
+            *g_flowTimerDigitParams[1] = RES_JOU_DIGIT_0 + digit / 10;
+            *g_flowTimerDigitParams[0] = RES_JOU_DIGIT_0 + digit % 10;
         } else if ((float)digit >= 6.0f) {
-            g_flowTimerDigitStyle = 1;
-            *g_flowTimerDigitParams[2] = 0x1842 + digit % 10;
+            g_flowTimerDigitStyle = TIMER_ONE_DIGIT;
+            *g_flowTimerDigitParams[2] = RES_JOU_DIGIT_0 + digit % 10;
         } else {
-            g_flowTimerDigitStyle = 2;
-            *g_flowTimerDigitParams[4] = 0x184C + digit % 10;
+            g_flowTimerDigitStyle = TIMER_RED_DIGIT;
+            *g_flowTimerDigitParams[4] = RES_JOU_RED_DIGIT_0 + digit % 10;
         }
         phase = modf(g_flowTimerValue, &integral);
         if ((signed char)integral != g_flowTimerSecond) {
@@ -992,14 +979,14 @@ int FlowTimer_UpdateDigits(void) {
                  * shown, never below, so ring 0 is never used
                  * (original_bugs.md). */
                 if (g_flowTimerSecond < -1)
-                    g_flowTimerRingStyle = 0;
+                    g_flowTimerRingStyle = RING_START;
                 else
-                    g_flowTimerRingStyle = 1;
+                    g_flowTimerRingStyle = RING_LOOP;
             } else {
                 if (g_flowTimerSecond >= 6)
-                    g_flowTimerRingStyle = 2;
+                    g_flowTimerRingStyle = RING_LAST5_START;
                 else
-                    g_flowTimerRingStyle = 3;
+                    g_flowTimerRingStyle = RING_LAST5_LOOP;
             }
             g_flowTimerSecond = (signed char)integral;
         }
@@ -1013,8 +1000,7 @@ int FlowTimer_UpdateDigits(void) {
 
 } /* extern "C" */
 
-
-extern "C" void FlowCoinDisplay_Show(int player) {
+void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;
     if (player != -1) {
@@ -1025,31 +1011,18 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         int coinsUnits = coins % 10;
         int costTens = cost / 10;
         int costUnits = cost % 10;
-        g_flowCoinSprite = new Sprite(0x17E, 1, 0);
-        g_flowCoinTensDigit = g_flowCoinSprite->FindParam(0x1D63);
-        g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
-        g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
-        g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
+        g_flowCoinSprite = new Sprite(SPR_TAB_CREDIT, 1, 0);
+        g_flowCoinTensDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_0);
+        g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_1);
+        g_flowCostTensDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_2);
+        g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_3);
         g_flowCoinSprite->SetPos(560.0f, 453.0f);
         g_flowCoinSprite->SetLoop(1);
         g_flowCoinSprite->layer = 7;
         if (cost != -1) {
-            if (coinsTens != 0) {
-                *g_flowCoinTensDigit = coinsTens + 0x1D63;
-                *g_flowCoinUnitsDigit = coinsUnits + 0x1D63;
-            } else {
-                *g_flowCoinTensDigit = -1;
-                *g_flowCoinUnitsDigit = coinsUnits + 0x1D63;
-            }
-            if (costTens != 0) {
-                *g_flowCostTensDigit = costTens + 0x1D63;
-                *g_flowCostUnitsDigit = costUnits + 0x1D63;
-            } else {
-                *g_flowCostTensDigit = costUnits + 0x1D63;
-                *g_flowCostUnitsDigit = -1;
-            }
+            ShowCoinCounts(coinsTens, coinsUnits, costTens, costUnits);
         } else {
-            g_flowCoinSprite->SetAnimParam(RES_CREDITS, 0x1D6D);
+            g_flowCoinSprite->SetAnimParam(RES_CREDITS, RES_CREDITS_FREE_PLAY);
             *g_flowCoinTensDigit = -1;
             *g_flowCoinUnitsDigit = -1;
             *g_flowCostTensDigit = -1;
@@ -1091,48 +1064,48 @@ void PlayCharacterNameVoice(unsigned int chara) {
 
     switch (chara) {
     case CHARA_LUIGI:
-        id = 0xEC;
+        id = SE_VOICE_LUIGI;
         break;
     case CHARA_WARIO:
-        id = 0x101;
+        id = SE_VOICE_WARIO;
         break;
     case CHARA_PEACH:
-        id = 0x116;
+        id = SE_VOICE_PEACH;
         break;
     case CHARA_BOWSER:
-        id = 0x12B;
+        id = SE_VOICE_BOWSER;
         break;
     case CHARA_TOAD:
-        id = 0x141;
+        id = SE_VOICE_TOAD;
         break;
     case CHARA_DK:
-        id = 0x156;
+        id = SE_VOICE_DK;
         break;
     case CHARA_YOSHI:
-        id = 0x16B;
+        id = SE_VOICE_YOSHI;
         break;
     case CHARA_PACMAN:
-        id = 0x180;
+        id = SE_VOICE_PACMAN;
         break;
     case CHARA_MSPACMAN:
-        id = 0x195;
+        id = SE_VOICE_MSPACMAN;
         break;
     case CHARA_BLINKY:
         if (isEnglishVersion() == 0) {
-            id = 0x1AA;
+            id = SE_VOICE_BLINKY;
         } else {
-            id = 0x1BF;
+            id = SE_VOICE_BLINKY_E;
         }
         break;
     case CHARA_WALUIGI:
-        id = 0x1C0;
+        id = SE_VOICE_WALUIGI;
         break;
     case CHARA_MAMETCH:
-        id = 0x1D5;
+        id = SE_VOICE_MAMETCH;
         break;
     case CHARA_MARIO:
     default:
-        id = 0xD7;
+        id = SE_VOICE_MARIO;
         break;
     }
     SoundMgr_Play(id);

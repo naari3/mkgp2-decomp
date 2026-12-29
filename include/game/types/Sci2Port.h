@@ -2,7 +2,8 @@
 #define GAME_TYPES_SCI2PORT_H
 #include "game/types/bitfields.h"
 
-class Sci2Port {
+/* The game's own name (its open() log line). */
+class clTriforceSci2Device {
 public:
     enum { PARITY_NONE, PARITY_EVEN, PARITY_ODD };
 
@@ -11,7 +12,7 @@ public:
      * the settings are arguments with a setter each is a guess: the
      * constructor's size estimate has to be above 411 for AllocAndOpenSci2
      * to stay a call under automatic inlining. */
-    inline Sci2Port(int baud, int dataBits, int parity, int stopBits)
+    inline clTriforceSci2Device(int baud, int dataBits, int parity, int stopBits)
     {
         memset(this, 0, 6);
         SetParity(parity);
@@ -129,7 +130,7 @@ public:
         }
     }
 
-    inline ~Sci2Port()
+    inline ~clTriforceSci2Device()
     {
         if (m_open == 1) {
             Close();

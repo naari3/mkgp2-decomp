@@ -10,7 +10,6 @@
 #include "game/mapeffect/clItemboxCheck.h"
 #include "game/clItemBox.h"
 #include "game/types/SpawnRow.h"
-#include "game/types/size_t.h"
 #include "game/types/ScopedTimer.h"
 #include "game/types/Vec3c.h"
 #include <list>
@@ -22,7 +21,7 @@
  * unit is its first user in link order, so its .sbss holds it. */
 template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
 
-extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)
+clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)
 {
     if (teSingleton<clItemBoxManager>::GetInstance() == 0) {
         new clItemBoxManager(table);

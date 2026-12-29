@@ -40,7 +40,7 @@ struct ItemObject {
     /* 0x004 */ void (*tick)(ItemObject *self);
     /* 0x008 */ int kind;  /* ItemId */
     /* 0x00C */ int released;
-    /* 0x010 */ int variant;
+    /* 0x010 */ int variant;  /* which look or which of a set (each item's own enum), or ItemOrigin */
     /* 0x014 */ SpriteSlot sprite;
     /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot::RegisterDraw */
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
@@ -88,14 +88,13 @@ struct ItemObject {
     float ProbeForward();
     float ProbeLateral();
     void DestroySlots();
-    /* Members from free functions (tools/helpers/to_member.py). */
     void EaseScale(float scalar);
     int CheckWallCollision(Vec *outNormal = 0, Vec *outHitPosition = 0);
     void HomingScanAndSteer(float *yaw, int scanEnabled);
     int AdvanceFallingDrop(float clearance, int *landed, float *outGroundY);
     void AccelClampVelocity(float maxSpeed, float increment);
     int OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY);
-    void PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state);
+    void PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *slideTimer);
     void HoldInHand(Vec offset, Vec rotation, int mode, float baseScale);
     void HoldInHandEuler(Vec offset, Vec euler, int mode, float scale);
     void HoldOnItemSetHand(ItemObject *attachment, int mode, float height, float yaw, float scale);
@@ -114,6 +113,89 @@ struct ItemObject {
     unsigned char RemoveHitEntry(int unused, int *outTotal = 0);
     void ApplyEffectToTarget(KartDriver *target, int collision);
     void FreeToPool();
+
+    /* The steps the item ticks share, inline in the headers named. */
+    /* game/ItemDispose.h */
+    void Dispose();
+    /* game/ItemFinish.h */
+    void Finish();
+    bool FadeStep(float step);
+    void FadeOut(float step);
+    void Discard(signed char *launch);
+    /* game/ItemLeaveInline.h */
+    template <class Work> void LeaveItem(int id, const Work &work);
+    template <class Work> void LeaveHit(int id, const Work &work);
+    template <class Work> void LeaveMovingHit(int id, const Work &work);
+    /* game/ItemHitInline.h */
+    void HitOn();
+    void HitOff();
+    void HitOnWithShadow();
+    void HitOffAndStop();
+    void HitOffAndReact(int mode);
+    void StopAndReact(int reaction);
+    void TimeOutChase(unsigned int &timer);
+    void TimeOut(unsigned int &timer);
+    template <class Work> void HitKart(Work *&work);
+    template <class Work> void EndKartHit(Work *&work, int hit);
+    template <class Work> void TetherToKart(Work *&work);
+    template <class Work> void StopRolling(Work *&work, int reaction);
+    void ReactToHit();
+    void ReactToHitStopping();
+    void HitOffKeepTarget(struct KartDriver **target);
+    void ReportHitKeepTarget(struct KartDriver **driver, struct KartDriver **target);
+    void EndHit(struct KartDriver **target, unsigned char *directHit, int hit);
+    void StrikeAndEnd(int hit, struct KartDriver **target, signed char kind = 0, Vec *pos = 0);
+    /* game/ItemKartHoldInline.h */
+    void HoldToKart(ItemWorkCommon *work, Vec *root);
+    void MoveWithKart(ItemWorkCommon *work, Vec *root);
+    /* game/ItemLaunchInline.h */
+    void DetachAndLaunch(float distance, float bend, const Vec *origin);
+    void Throw(signed char *launch, float distance, float bend, const Vec *origin);
+    /* game/ItemMotionInline.h */
+    void Stop();
+    void Move();
+    void ApplyHitImpulse();
+    void Bounce(float up, float keep);
+    void SlowAndThrowUp(float keep, float up);
+    void PopUp(float keep);
+    void FaceVelocityOffTrack();
+    void FlyFreeFor(unsigned int *timer, unsigned int frames);
+    void BackOnTrackAfter(unsigned int timer);
+    void KnockUp(float keep);
+    void AccelForClass(float cap50, float cap);
+    /* game/ItemOrbitInline.h */
+    void StopNoShadow();
+    void BeginOrbitHitter(Vec *anchor);
+    void BeginOrbitHitterFor(Vec *anchor, unsigned int *timer, unsigned int frames);
+    void BeginReturnToOwner(float *tether, float *tetherScale);
+    /* game/ItemReactInline.h */
+    void OrbitThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY);
+    void PullBackThenFinish(float *tether, float tetherScale, float spinX, float spinY);
+    void OrbitHitter(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY);
+    void ReturnToOwner(float *tether, float *tetherScale, float spinX, float spinY);
+    void ReturnToOwnerAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
+    void ReturnToOwnerAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY);
+    void ReturnToOwnerStopAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
+    void DropAndFade(float *height, float scale, float targetHeight);
+    /* game/ItemSpriteAnim.h */
+    void StartSpriteAnim(int anim);
+    void StartAnimAfter(int anim);
+    /* game/ItemSpriteInline.h */
+    void BeginFadeIn();
+    void ShowFadingIn();
+    void HideInFirstPerson(struct KartDriver *kart);
+    void HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale);
+    /* game/ItemStateInline.h */
+    void SetState(int state);
+    void React(int mode);
+    void ReactToKart(int hit);
+    void SetFadeDelay(unsigned int *timer);
+    void BeginFallFade(unsigned int *timer);
+    void FallUnlessTimeout(float gravity);
+    void NextStep();
+    void SetStep(int step);
+    void StartActive();
+    void StartActiveWithPriority(int priority);
 };
 
 /* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite
@@ -140,7 +222,7 @@ enum ItemCollisionResult {
 };
 
 /* ItemObject::mode in ITEM_STATE_REACT: what the item reacts to, set with
- * Item_React by the item's own active tick. The same value means the same
+ * ItemObject::React by the item's own active tick. The same value means the same
  * cause in every item; what each item does then is its own. */
 enum ItemReaction {
     ITEM_REACT_HIT_KART = 0, /* ITEMCOLL_HIT, often ITEMCOLL_BLOCKED too */
@@ -152,6 +234,13 @@ enum ItemReaction {
     ITEM_REACT_WALL = 7,     /* hit a wall with no bounces left */
     ITEM_REACT_LANDED = 8,   /* a dropped item came to rest on the ground */
     ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
+};
+
+/* ItemObject::variant of the items that can also start without a hand: the
+ * shells, the pie, the washtub and the Boo. */
+enum ItemOrigin {
+    ITEMORIGIN_HAND,
+    ITEMORIGIN_LOOSE /* put straight on the road, already full size */
 };
 
 /* How the functions that put an item in its driver's hand bring it in. */

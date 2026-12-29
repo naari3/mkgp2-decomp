@@ -4,10 +4,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-struct Mtx34;
 struct Vec;
 
 struct DrawEffect;

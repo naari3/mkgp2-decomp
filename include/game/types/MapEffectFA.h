@@ -25,7 +25,6 @@ struct MapEffectFA {
     Vec position;
     float radius;
     unsigned char active, released;
-    char pad12[2];
     int state;  /* enum State */
     float timer, phase, alpha, yaw;
     unsigned char soundPlayed;

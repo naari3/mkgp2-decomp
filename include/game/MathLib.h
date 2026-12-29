@@ -2,10 +2,6 @@
 #define GAME_MATHLIB_H
 
 #include "game/types/Vec.h"
-#include "game/types/Matrix.h"
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 extern "C" {
 
@@ -81,10 +77,6 @@ static inline void Matrix4_RotateZXY(float matrix[4][4], const Vec &rotation) {
     Matrix4_PreMultiplyRotY(rotation.y, matrix, matrix);
 }
 #endif
-
-struct EulerAngles;
-struct MgrVec;
-struct Mtx34;
 
 extern "C" {
 

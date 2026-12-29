@@ -19,10 +19,10 @@ struct clItemboxCheck {
     int FindWithinRadiusXZ(const Vec *pos);
 };
 
-extern "C" {
 clItemboxCheck *clItemboxCheck_Get(void);
 void clItemboxCheck_Destroy(void);
 void clItemboxCheck_Create(const SpawnRow *table);
+extern "C" {
 }
 
 #endif /* GAME_MAPEFFECT_CLITEMBOXCHECK_H */

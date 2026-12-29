@@ -144,6 +144,7 @@ inline void clWater::DrawAll() {
 static const WaterJointParams sPuddleJoints[1] = {
     { 0, 0.0f, -0.01f },
 };
+
 /* DK Jungle river surface, ripples and waterfalls */
 static const WaterJointParams sJungleJoints[10] = {
     { "DK_jungle_chika_joint", 0.0f, 0.002f },
@@ -163,6 +164,7 @@ static const WaterModelParams sPuddle[1] = {
 static const WaterModelParams sJungle[1] = {
     { "DKA_waterfall.dat", sJungleJoints, 10 },
 };
+
 /* Dino Dino Jungle ripples */
 static const WaterJointParams sDinoJoints[1] = {
     { 0, 0.0f, -0.004f },
@@ -170,6 +172,7 @@ static const WaterJointParams sDinoJoints[1] = {
 static const WaterModelParams sDino[1] = {
     { "ef_st_dino_sazanami.dat", sDinoJoints, 1 },
 };
+
 /* The area where cup 8's water is hidden. */
 struct WaterHideBounds {
     float minX;

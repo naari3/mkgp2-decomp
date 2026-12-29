@@ -22,7 +22,6 @@ struct KartBoost {
         level = 0;
     }
     /* 0x000 */ unsigned char isPlayer;  /* also shakes the camera */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ struct KartMovement *kart;
     /* 0x008 */ struct KartVisual *body;
     /* 0x00C */ struct clPlayCamera *camera;  /* the kart's play camera (boost zoom, height offset) */

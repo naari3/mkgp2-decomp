@@ -23,9 +23,10 @@ struct _HSD_ObjAllocData; /* initialize.h names it in a prototype before objallo
 #include <dolphin/os.h>
 #include <dolphin/vi.h>
 
-/* Triforce disk-ID setup (GCAInitDiskID). */
-extern void DI_InitMediaBoardCommands(s32);
-extern s32 AmBoot_ReadDiskID(void);
+/* Triforce disk-ID setup (GCAInitDiskID): src/triforce/dvdlow.c and
+ * amboot.c, whose headers do not declare them. */
+extern void DI_InitMediaBoardCommands(u32 seed);
+extern BOOL AmBoot_ReadDiskID(void);
 
 static void HSD_DVDInit(void);
 static void HSD_GXInit(void);
@@ -302,6 +303,11 @@ HSD_RenderPass HSD_GetCurrentRenderPass(void)
     return current_render_pass;
 }
 
+/* HSD_RequestInvalidate flags (pobj.c and tobj.c define the ones they use):
+ * the caches HSD_StartRender invalidates before the next pass. */
+#define HSD_CACHE_VTX 1
+#define HSD_CACHE_TEX 2
+
 void HSD_StartRender(HSD_RenderPass pass)
 {
     GXRenderModeObj* rmode = HSD_VIGetRenderMode();
@@ -313,10 +319,10 @@ void HSD_StartRender(HSD_RenderPass pass)
     }
     GXSetFieldMode(rmode->field_rendering, rmode->xfbHeight < rmode->viHeight);
     if (invalidate_flags) {
-        if (invalidate_flags & 1) {
+        if (invalidate_flags & HSD_CACHE_VTX) {
             GXInvalidateVtxCache();
         }
-        if (invalidate_flags & 2) {
+        if (invalidate_flags & HSD_CACHE_TEX) {
             GXInvalidateTexAll();
         }
         invalidate_flags = 0;

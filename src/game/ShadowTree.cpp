@@ -18,24 +18,24 @@
 #include "game/types/ShadowCaster.h"
 #include "game/JObjNav.h"
 #include "game/JObjInline.h"
-
-extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/DObjNav.h"
+
+extern "C" {
 
 /* This file's own counters and functions, defined below; the clone and
  * free walks call each other and the counters before their definitions. */
 extern int g_shadowJObjCount, g_shadowDObjCount;
 extern void ShadowTree_Free(HSD_JObj *j, unsigned char keep);
 extern void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root);
-static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020) result = 0; else result = 1; return result; }
+static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & (JOBJ_PTCL | JOBJ_SPLINE)) result = 0; else result = 1; return result; }
 static inline void ShadowSetupMatrix(HSD_JObj *j) {
     if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
 
-#include "game/miyazakishare/DListUtil.h"
-
-/* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
+/* Live counts of the objects ShadowTree_CloneJoint allocates; clMap
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
 int g_shadowJObjCount;
 int g_shadowDObjCount;
@@ -75,9 +75,6 @@ struct Proxy {
     }
 };
 
-#include "game/DObjNav.h"
-
-extern "C" {
 /* Copies joint src into the newly allocated dst under parent, then its
  * children and (unless root) its siblings the same way. Each copy gets its own
  * display objects sharing src's materials and polygons, except that a joint
@@ -88,18 +85,14 @@ void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsig
         return;
     }
     dst->parent = parent;
-    dst->flags = src->flags | 0x40;
+    dst->flags = src->flags | JOBJ_MTX_DIRTY;
     if (!root) {
         dst->rotate.x = src->rotate.x;
         dst->rotate.y = src->rotate.y;
         dst->rotate.z = src->rotate.z;
         dst->rotate.w = src->rotate.w;
-        dst->scale.x = src->scale.x;
-        dst->scale.y = src->scale.y;
-        dst->scale.z = src->scale.z;
-        dst->translate.x = src->translate.x;
-        dst->translate.y = src->translate.y;
-        dst->translate.z = src->translate.z;
+        dst->scale = src->scale;
+        dst->translate = src->translate;
     }
     if (ShadowHasDObj(src)) {
         HSD_DObj *p = HSD_JObjGetDObj(src);
@@ -177,7 +170,6 @@ void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
         }
     }
 }
-}
 
 Proxy::~Proxy() {
     if (orig) {
@@ -212,13 +204,11 @@ int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
     if (proxy) {
         CollectProxies();
     }
-    {
-        Vec min = { 0.0f, 0.0f, 0.0f };
-        Vec max = { 0.0f, 0.0f, 0.0f };
+    Vec min = { 0.0f, 0.0f, 0.0f };
+    Vec max = { 0.0f, 0.0f, 0.0f };
 
-        if (JObjTree_GetBounds(this->root, &min, &max)) {
-            sub.SetBounds(&min, &max);
-        }
+    if (JObjTree_GetBounds(this->root, &min, &max)) {
+        sub.SetBounds(&min, &max);
     }
     InsertDObjs();
     return 1;
@@ -350,12 +340,10 @@ void Caster::Cull() {
     sub.Visible();
 }
 
-extern "C" {
 int ShadowTree_GetJObjCount(void *renderer) {
     return g_shadowJObjCount;
 }
 
 int ShadowTree_GetDObjCount(void *renderer) {
     return g_shadowDObjCount;
-}
 }

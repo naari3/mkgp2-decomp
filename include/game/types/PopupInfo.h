@@ -5,7 +5,7 @@
  * lines (PopupInfo::linesA / linesB), for the button the cursor is on and for
  * the other one: how it comes in, its loop while the choice is open, and how it
  * goes out. */
-typedef struct {
+struct PopupAnim {
     int chosenIn;
     int chosenLoop;
     int chosenOut;    /* after the decision, once the other one has gone */
@@ -13,11 +13,11 @@ typedef struct {
     int otherIn;
     int otherLoop;
     int otherOut;
-} PopupAnim;
+};
 
 /* One yes/no popup: for each of the two buttons, how many text lines it has,
  * its picture, and the two lines. */
-typedef struct {
+struct PopupInfo {
     int linesA;
     int pictureA; /* the resource shown for 0x1CFB */
     const char *textA;
@@ -26,6 +26,6 @@ typedef struct {
     int pictureB;
     const char *textC;
     const char *textD;
-} PopupInfo;
+};
 
 #endif

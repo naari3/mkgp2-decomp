@@ -15,12 +15,14 @@
 #include "game/types/SpriteSlot.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
 
 /* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
  * mushroom powder. Held over the kart's item-set effect, then tossed
@@ -45,8 +47,8 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_Q_03_KINOKO_POWDER);
-        Item_StartSpriteAnim(self, 8);
-        Item_StartActiveWithPriority(self, 2);
+        self->StartSpriteAnim(8);
+        self->StartActiveWithPriority(2);
     case ITEM_STATE_ACTIVE:
         Item_KinokoNoKona_HeldThrown(self, w);
         break;
@@ -79,10 +81,10 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
@@ -97,14 +99,14 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
             sub->child = ItemObject_AllocItemSetEffect();
             self->sprite.SetSpeed(0.0f);
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
@@ -112,7 +114,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (g != 0) {
                 self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);
             }
-            Item_HideInFirstPerson(self, sub->driver);
+            self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
@@ -121,12 +123,12 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->sprite.SetSpeed(1.0f);
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 sub->launch = 0;
                 Item_FreeAndClear(&sub->child);
-                Item_Finish(self);
+                self->Finish();
                 break;
             }
             break;
@@ -135,7 +137,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             sub->timers[0] = 10;
             sub->timers[1] = 0;
             self->subStep++;
@@ -144,7 +146,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->velocity.y += -0.1f;
         self->HomingScanAndSteer(&self->rotation.y, 1);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 5.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -157,45 +159,42 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HIT) {
                 self->DispatchHit(0, &self->position, 0);
             }
-            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
+            self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            self->FlyFreeFor(&sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, ITEM_REACT_TETHER);
+            self->TetherToKart(sub);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[1]);
+        self->BackOnTrackAfter(sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHit(self);
+            self->HitOff();
+            self->ReactToHit();
             return;
         }
         if (self->CheckWallCollision()) {
-            Item_StopAndReact(self, ITEM_REACT_WALL);
+            self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed) {
-                Item_StopAndReact(self, ITEM_REACT_LANDED);
+                self->StopAndReact(ITEM_REACT_LANDED);
                 return;
             }
         } else {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(sub->timers[0]);
         break;
     }
 }
@@ -210,40 +209,33 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
+    Angle_TurnBy(self->rotation.x, 5.0f);
     self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
-        Item_FadeOut(self, 0.05f);
+        self->FadeOut(0.05f);
     }
 }
 
 /* Lets out its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and
  * fades. */
 static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) {
-    ItemObject *p;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT);
-        if (p != 0) {
-            p->common.SetAliasFrom(*w);
-            Vec3_Copy(&p->position, &self->position);
-            Vec3_Copy(&p->velocity, &self->velocity);
-            p->common.SetUserFrom(*w);
-        }
+        self->LeaveMovingHit(ITEM_KINOKO_NO_KONA_HIT, *w);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    Item_FadeOut(self, 0.1f);
+    self->FadeOut(0.1f);
 }
 
 static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w) {
-    Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&w->tether, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
-    Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -104,6 +104,7 @@ enum CardErrorNo {
     CARDERRNO_PRINTER = 54, /* CARDRW_ERR_PRINTER */
     CARDERRNO_SYSTEM = 55   /* CARDRW_ERR_SYSTEM */
 };
+
 /* Sci2Card_ClassifyStatusToCode: the boot check's reading of the reader
  * status, CARDERRNO_* - 50 (the row of g_printerErrorLabels, plus one). */
 enum PrinterStatusCode {

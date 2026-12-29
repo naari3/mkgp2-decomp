@@ -28,7 +28,7 @@
 #define POBJ_HIDDEN (1 << 11)
 
 /* memory.c: the heap's is_in_heap callback */
-s32 HSD_MemCallback4(void* ptr);
+s32 HSD_MemIsInHeap(void* ptr);
 
 static void PObjInfoInit(void);
 
@@ -1324,11 +1324,11 @@ static void PObjAmnesia(HSD_ClassInfo* info)
         default_class = NULL;
     }
     if (info == HSD_CLASS_INFO(&hsdPObj)) {
-        if (HSD_MemCallback4(vertex_buffer)) {
+        if (HSD_MemIsInHeap(vertex_buffer)) {
             vertex_buffer = NULL;
             vertex_buffer_size = 0;
         }
-        if (HSD_MemCallback4(normal_buffer)) {
+        if (HSD_MemIsInHeap(normal_buffer)) {
             normal_buffer = NULL;
             normal_buffer_size = 0;
         }

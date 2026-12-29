@@ -8,7 +8,7 @@
  * the task that follows. The static initializer of g_continueTimerStart is
  * the last function of the file. The scene's table is written ahead of the
  * functions (its key function is the last one read) and the task's behind
- * them, which is why the jump table of clRsContinueTask::Update lies
+ * them, which is why the jump table of clRsContinueTask::run lies
  * between the two in .data.
  */
 #include "game/ContinueScene.h"
@@ -34,6 +34,13 @@
 #include "game/clMnSetting.h"
 #include "game/RankLogInline.h"
 #include "game/CreditMgr.h"
+#include "game/BattleContinueScene.h"
+#include "game/clFlow.h"
+#include "game/CardSession.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/PCBCheck.h"
+#include "game/types/clRankLog.h"
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
@@ -122,7 +129,7 @@ clRsContinueTask::~clRsContinueTask() {
     }
 }
 
-extern "C" clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsContinueTask(id); }
+clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsContinueTask(id); }
 
 void clRsContinueTask::Finish() { delete this; }
 
@@ -130,13 +137,12 @@ void clRsContinueTask::Finish() { delete this; }
  * when a coin goes in. Yes with credit plays on; yes without credit shows the
  * coin count (and the first time gives the countdown once more); no closes.
  * When the countdown ends on yes the play is confirmed, on no it closes. In GP
- * a continue makes this round the next one (RoundResult::SetNext) while the
+ * a continue makes this round the next one (clRsInfomation::SetNext) while the
  * card has not reached the cup's last round (the URA rounds count once
  * unlocked). */
 void clRsContinueTask::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    int mode = detail->Choice();
-    bool active = mode != 0;
+    bool active = detail->Choice() != 0;
 
     Menu_MoveYesNo(cursor, in->dir);
     Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
@@ -189,34 +195,39 @@ void clRsContinueTask::Select() {
     creditReady = ready;
     return;
 
-/* Paid and confirmed. Kept after the return with a goto: written in place
- * of the goto, the block moves and main.dol no longer matches (tried 12-28). */
+/* Paid and confirmed.
+ * fakematch (goto): the choice jumps behind the return.
+ * natural: this block in place of the goto. 12-29: that, and the block in an
+ * inline member called there, put it in the middle of the function; a done
+ * flag, or the choice in an inline bool member with the block behind its
+ * call, keeps the flag in a register. `do { ... break; } while (0)` gives the
+ * same code as the goto. Lane 1, later 12-29: the block in place with a
+ * return gives the same instruction list in which four branches have other
+ * targets, and main.dol differs; the decide branch as
+ * `cursor != 0 / !ready / TryConfirmPlay` with the block last is 10 off. */
 confirmed:
     detail->Close();
     g_continueChosen = 1;
-    {
-        RoundResult *res = RoundResult_GetInstance();
-        if (g_gameMode == GAMEMODE_GP) {
-            int cup = g_cupId;
-            bool clear = 0;
-            DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
-            if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
-                unsigned char all = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
-                int m = ROUND_INDEX_LAST_NORMAL;
-                if (all == 1) {
-                    m = ROUND_INDEX_LAST;
-                }
-                if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
-                    clear = 1;
-                }
+    clRsInfomation *res = RoundResult_GetInstance();
+    if (g_gameMode == GAMEMODE_GP) {
+        int cup = g_cupId;
+        bool clear = 0;
+        DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
+        if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
+            unsigned char all = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
+            int m = ROUND_INDEX_LAST_NORMAL;
+            if (all == 1) {
+                m = ROUND_INDEX_LAST;
             }
-            if (clear == 1 && !g_continueAfterGpClear) {
-                int round = g_roundIndex;
-                res->SetNext(cup, round);
+            if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
+                clear = 1;
             }
-        } else if (g_gameMode == GAMEMODE_VS) {
-            g_continueAsBattleGuest = 1;
         }
+        if (clear == 1 && !g_continueAfterGpClear) {
+            res->SetNext(cup, g_roundIndex);
+        }
+    } else if (g_gameMode == GAMEMODE_VS) {
+        g_continueAsBattleGuest = 1;
     }
     state = STATE_CLOSE;
     RankLog_FinishRound();
@@ -244,7 +255,7 @@ void clRsContinueTask::Confirm() {
 }
 
 /* The continue screen's states; the start button lamp flickers while held. */
-void clRsContinueTask::Update() {
+void clRsContinueTask::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);
@@ -259,7 +270,7 @@ void clRsContinueTask::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
-            Menu_RestartTimerOnCoin(this->coins, timer, g_continueTimerStart + 1);
+            Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
             creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();
@@ -282,7 +293,7 @@ void clRsContinueTask::Update() {
     case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
         prompt->FadeOut();
-        this->detail->Close();
+        detail->Close();
         state = STATE_FINISH;
         ItemDisplay_GetOrCreate()->Hide();
         break;
@@ -297,11 +308,11 @@ void clRsContinueTask::Update() {
     }
     list->Update();
     prompt->Tick();
-    if (this->detail) {
+    if (detail) {
         if (state == STATE_COIN_COUNT) {
-            this->detail->Update(0, 0);
+            detail->Update(0, 0);
         } else {
-            this->detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
+            detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();
@@ -326,19 +337,11 @@ struct clRsContinue00 : clSceneInterface {
     std::auto_ptr<clMnTaskManager> list;
     int result;
     unsigned char missing;
-    unsigned char align11[3];
     clRsContinue00();
 };
 
 struct ItemDisplay;
 class clRankLog;
-#include "game/BattleContinueScene.h"
-#include "game/clFlow.h"
-#include "game/CardSession.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/PCBCheck.h"
-#include "game/types/clRankLog.h"
 extern "C" {
 #include "sysdolphin/baselib/state.h"
 }
@@ -354,7 +357,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
         PCBComm_PromoteToClientConfirmed();
         list->Add(clRsContinueTaskBT_Create(0), 0x28);
     } else {
-        list.get()->Add(clRsContinueTask_Create(0), 0x28);
+        list->Add(clRsContinueTask_Create(0), 0x28);
     }
 }
 
@@ -363,7 +366,7 @@ clRsContinue00::~clRsContinue00() {
     ItemDisplay_GetOrCreate()->Hide();
 }
 
-extern "C" clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
+clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 
 /* Follows the continue task's cursor into result until the task is gone, then

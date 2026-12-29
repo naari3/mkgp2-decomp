@@ -1,6 +1,5 @@
 /* Sprite slots (types/SpriteSlot.h), 0x800D6568..0x800D748C: an item or
  * effect model with its animation, scale and draw flags. */
-#include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/MathLib.h"
 #include "game/clNormal3D.h"
@@ -18,6 +17,7 @@
 #include "game/clDrawManager.h"
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SafeDelete.h"
 
 /* The animation row the slot plays. */
 inline SpriteAnimEntry *SpriteSlot::GetAnim() {
@@ -30,13 +30,13 @@ inline float SpriteSlot::GetFrame() {
     return e->start + frame;
 }
 
-/* Opaque, full size, playing the first animation from its start. */
+/* Opaque, in the model's own colours, playing the first animation from its start. */
 inline void SpriteSlot::StartFirstAnim() {
     ClearAnimSpeed();
     speed = 1.0f;
     animated = 1;
     alpha = 1.0f;
-    Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
+    Vec3_Set(&color, 1.0f, 1.0f, 1.0f);
     SetAnim(0);
 }
 
@@ -126,7 +126,7 @@ void SpriteSlot::RegisterDraw() {
     if (alpha <= 0.0f) {
         return;
     }
-    this->object->SetColorRGBA(0, r, g, b, alpha);
+    this->object->SetColorRGBA(0, color.x, color.y, color.z, alpha);
     this->object->TranslateAndMul(translate_dx, translate_dy, 0);
     object = this->object;
     object->GetJObjPositionVec(&pos);
@@ -139,10 +139,7 @@ void SpriteSlot::RegisterDraw() {
 
 /* Destroy a sprite slot's object. */
 void SpriteSlot::Destroy() {
-    if (object != 0) {
-        delete object;
-        object = 0;
-    }
+    SAFE_DELETE(object);
 }
 
 /* ASSUMED: the counterpart of SetRotationQuat; only its inline copies are

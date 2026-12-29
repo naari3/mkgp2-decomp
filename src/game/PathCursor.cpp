@@ -3,7 +3,6 @@
 #include "game/clLineManager.h"
 #include "game/PathCursor.h"
 #include "game/types/teSingleton.h"
-#include "game/types/operator_new.h"
 static float PathCursor_Sqrt(float x);
 
 /* Start the cursor on the path with the given key. */
@@ -42,7 +41,7 @@ inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
     if (points == 0) {
         return -1.0f;
     }
-    Waypoint *p = &points[PathCursor_Wrap(this, step)];
+    Waypoint *p = &points[Wrap(step)];
     return p->WaypointDistance(x, y, z);
 }
 
@@ -83,8 +82,8 @@ inline float PathCursor::ProjectAlongSegment(int step, float x, float z) {
     if (points == 0) {
         return -1.0f;
     }
-    int point = PathCursor_Wrap(this, step);
-    int prev = PathCursor_Wrap(this, step - 1);
+    int point = Wrap(step);
+    int prev = Wrap(step - 1);
     dir.x = points[prev].x - points[point].x;
     dir.y = 0.0f;
     dir.z = points[prev].z - points[point].z;
@@ -128,7 +127,7 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
     for (; step <= to; step++) {
         dist = ProjectAlongSegment(step, x, z);
         if (dist >= 0.0f) {
-            best = PathCursor_Wrap(this, step);
+            best = Wrap(step);
             break;
         }
     }
@@ -183,7 +182,7 @@ int PathCursor::GetCurrentIndex() {
 }
 
 int PathCursor::AdvanceIndex(int delta) {
-    return PathCursor_Wrap(this, delta);
+    return Wrap(delta);
 }
 
 int PathCursor::HasPathLoaded() {

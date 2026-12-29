@@ -12,8 +12,6 @@
  * callees and cleanup destructors pending, and they are flushed in reverse
  * order of reference (docs/notes/rtti_classes.md).
  */
-#include "game/types/size_t.h"
-#include "game/MathInline.h"
 #include "game/types/SpecialFaceSource.h"
 /* This unit holds the linked copy of Vec3c's empty constructor (0x8007C5DC):
  * under -sym on it and the vector's destructor follow the unit's own
@@ -49,7 +47,7 @@ struct FaceRaySegment {
 };
 struct FaceRayBounds { float minZ, maxZ, minX, maxX; };
 
-extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
+void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (!mesh) new clPlaneHitManager(src, extra);
 }
@@ -117,7 +115,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     b.z -= source.vertices[0].z;
     float ax = a.x * normalX, ay = a.y * normalY, az = a.z * normalZ;
     float bx = b.x * normalX, by = b.y * normalY, bz = b.z * normalZ;
-    float da = az + (ax + ay), db = bz + (bx + by);
+    float da = ax + ay + az, db = bx + by + bz;
     if (da > 0.0f && db > 0.0f) {
         return 0;
     }
@@ -149,11 +147,8 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float nx = planeNormal.x;
     ny = planeNormal.y;
     float nz = planeNormal.z;
-    float dx = direction.x;
-    float dy = direction.y;
-    float dz = direction.z;
-    float xx = nx * dx, yy = ny * dy, zz = nz * dz;
-    float denom = zz + (xx + yy);
+    float xx = nx * direction.x, yy = ny * direction.y, zz = nz * direction.z;
+    float denom = xx + yy + zz;
     float reciprocal = denom;
     if (denom != 0.0f) {
         reciprocal = 1.0f / denom;
@@ -163,7 +158,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float planeX = nx * origin.x;
     float planeY = ny * origin.y;
     float planeZ = nz * origin.z;
-    reciprocal *= -(planeZ + (planeX + planeY) - distance);
+    reciprocal *= -(planeX + planeY + planeZ - distance);
     Vec3c offset;
     float offsetY = ray->delta.y;
     float offsetX = ray->delta.x;
@@ -217,15 +212,14 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     ray.delta.z -= ((Vec *)from)->z;
 
     float minX, minZ;
-    float maxZ = endZ;
-    SortBounds(startZ, minZ, maxZ);
+    SortBounds(startZ, minZ, endZ);
     float firstX = ray.End(0).x;
     float maxX = ray.End(1).x;
     SortBounds(firstX, minX, maxX);
 
     FaceRayBounds bounds;
     bounds.minZ = minZ;
-    bounds.maxZ = maxZ;
+    bounds.maxZ = endZ;
     bounds.minX = minX;
     bounds.maxX = maxX;
     SpecialFaceNative **p = faces.begin();

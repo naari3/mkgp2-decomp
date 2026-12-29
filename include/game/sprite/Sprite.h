@@ -12,7 +12,6 @@ struct SpriteAnimSample;
  * C sprite code calls the same object SpriteAnim (game/types/SpriteAnim.h). */
 struct Sprite {
     /* 0x00 */ unsigned char loop;  /* the animation restarts at its end */
-    /* 0x01 */ unsigned char pad01[0x3];
     /* 0x04 */ int layer;           /* Draw2D layer; 4 after loading */
     /* 0x08 */ float time;
     /* 0x0C */ float x;
@@ -29,6 +28,7 @@ struct Sprite {
     Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
     ~Sprite();
     void SetPos(float px, float py) { x = px; y = py; }
+    void SetX(float px) { x = px; }
     void SetScale(float s) { scaleX = s; scaleY = s; }
     void SetScale(float sx, float sy) { scaleX = sx; scaleY = sy; }
     void SetLayer(int l) { layer = l; }
@@ -55,7 +55,6 @@ struct Sprite {
     int Release();
     int Preload();
     unsigned char Load(int id, unsigned char preload, short *params);
-    void SetX(float x);
 };
 
 extern "C" {

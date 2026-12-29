@@ -5,9 +5,9 @@
 
 struct clMnCardT00;
 
+struct clMnCardT00 *clMnCardT00_Create(int id);
 extern "C" {
 
-struct clMnCardT00 *clMnCardT00_Create(int id);
 
 }
 
@@ -46,7 +46,7 @@ struct clMnCardT00 : clMnCardT0Interface {
         state = STATE_OPEN; subState = READ_WAIT; timer = g_cardMenuTimeouts[0] + 1;
     }
     virtual ~clMnCardT00();
-    virtual void Finish(); virtual void Update(); virtual void Draw();
+    virtual void Finish(); virtual void run(); virtual void Draw();
     void ReadCard(); void InsertCard();
     int resumeState, retries; unsigned char reading; char pad31[3]; int flash;
 };

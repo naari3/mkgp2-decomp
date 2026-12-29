@@ -33,7 +33,9 @@ public:
     Sprite* sprites[13];       /* 0x014 */
     Sprite* leftArrow;         /* 0x048 */
     Sprite* rightArrow;        /* 0x04C */
-    Sprite* stats[3];          /* 0x050 */
+    Sprite* accelBar;          /* 0x050 */
+    Sprite* weightBar;         /* 0x054 */
+    Sprite* topSpeedBar;       /* 0x058 */
     Sprite* header;            /* 0x05C */
     int result;                     /* 0x060 */
     unsigned char complete;         /* 0x064 */

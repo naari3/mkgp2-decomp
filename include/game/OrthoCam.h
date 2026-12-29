@@ -1,9 +1,6 @@
 #ifndef GAME_ORTHOCAM_H
 #define GAME_ORTHOCAM_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct HSD_CObj;
 struct CamView {
     unsigned char active;
@@ -22,9 +19,9 @@ struct CamView {
     unsigned char Begin();
 };
 
+int OrthoCam_Acquire();
 extern "C" {
 
-int OrthoCam_Acquire();
 CamView *OrthoCam_GetView();
 void OrthoCam_Release();
 

@@ -3,11 +3,9 @@
 
 #include "dolphin/dvd.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct Archive;
 
+int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, long length, long offset, int stage);
 extern "C" {
 
 int DVDLoad_GetFileLength(const char *path);
@@ -24,7 +22,6 @@ void TevStageHook_End(void);
 float DVDLoad_GetLastReadSec(void);
 float DVDLoad_GetMaxReadSec(void);
 
-int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, long length, long offset, int stage);
 }
 
 #endif /* GAME_DVDLOAD_H */

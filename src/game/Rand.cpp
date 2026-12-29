@@ -24,7 +24,7 @@ int ReplayRandCursor_Advance(void *items, int count, int unused) {
     return result;
 }
 
-extern "C" unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
+unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
     unsigned char prev = g_randSeedDebugEnable;
 
     if (enable != prev) {

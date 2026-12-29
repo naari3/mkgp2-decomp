@@ -6,13 +6,21 @@
 
 #include "game/types/ItemObject.h"
 
-struct SpriteSlot;
-
 /* Start sprite animation `anim` from its first frame, at scale 1. */
-static inline void Item_StartSpriteAnim(ItemObject *item, int anim)
+inline void ItemObject::StartSpriteAnim(int anim)
 {
-    item->sprite.SetAnim(anim);
-    item->sprite.SetSpeed(1.0f);
+    sprite.SetAnim(anim);
+    sprite.SetSpeed(1.0f);
+}
+
+/* Once the running animation has played to its end, start `anim` and go to
+ * the next sub-step. */
+inline void ItemObject::StartAnimAfter(int anim)
+{
+    if (sprite.state == SPRITE_ANIM_DONE) {
+        StartSpriteAnim(anim);
+        subStep++;
+    }
 }
 
 #endif /* GAME_ITEMSPRITEANIM_H */

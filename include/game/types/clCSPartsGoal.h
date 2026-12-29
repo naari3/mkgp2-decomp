@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLCSPARTSGOAL_H
 #define GAME_TYPES_CLCSPARTSGOAL_H
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 extern "C++" {
@@ -17,7 +16,7 @@ struct clCSPartsGoal : clCTaskInterface {
     float t;
     virtual void Finish() { delete this; }
     virtual ~clCSPartsGoal();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     clCSPartsGoal(int layer, int id);
 };

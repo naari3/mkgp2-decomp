@@ -14,22 +14,37 @@
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
 #include "game/CreditMgr.h"
-#include "game/types/NameDelimiterPair.h"
+#include "game/types/MaskedNameWord.h"
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 #include "game/types/Vec.h"
 #include "game/TaDemoCamera.h"
 #include "game/types/CourseObject.h"
+#include "game/types/CharacterData.h"
+#include "game/types/CourseData.h"
+#include "game/types/RankEntry.h"
+#include "game/types/RankSlot.h"
+#include "game/types/RaceContextSlot.h"
+#include "game/bitread/TaPassword.h"
+#include "game/types/RaceContextArray.h"
+#include "game/PlayerData.h"
+#include "game/types/teSingleton.h"
+#include "game/ItemAlias.h"
+#include "game/RankLog.h"
+#include "game/types/mem_fns.h"
+#include "game/types/BackupData.h"
+#include "game/types/clRankLog.h"
+#include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
+#include "game/TCPConn.h"
+#include "game/PCBCheck.h"
+#include "game/ItemSelectAllowed.h"
+#include "libc/stdlib.h"
+#include "game/Debug.h"
+#include "game/types/namecode_str.h"
 extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
-
-/* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
-/* The original TU owned the race/course data .data block
- * (0x80401118..0x8040DE94); GetCourseFarPlane touches five of its per-cup
- * tables, so the compiler addresses them off the pooled section base. The
- * data below is emitted from the target in order (pointers kept as
- * relocations). */
 
 extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
@@ -441,23 +456,22 @@ const char *mametch_handle_dat[49] = {
     "mametch_hit_thunder.dat", 0, 0, 0,
     0,
 };
-#include "game/types/CharacterData.h"
 CharacterData g_characterDataTable[15] = {
-    { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "WARIO    ", "wario_hyouji.dat", "wario_bone_a.dat", "wario_bone_b.dat", "lod_wario.dat", "mirror_wario.dat", wario_handle_dat, 40.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "PEACH    ", "peach_hyouji.dat", "peach_bone_a.dat", "peach_bone_b.dat", "lod_peach.dat", "mirror_peach.dat", peach_handle_dat, 60.0f, 1, { 0, 0, 0 }, 50.0f, 0 },
-    { "KOOPA    ", "koopa_hyouji.dat", "koopa_bone_a.dat", "koopa_bone_b.dat", "lod_koopa.dat", "mirror_koopa.dat", koopa_handle_dat, 30.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { "KINOPIO  ", "kinopio_hyouji.dat", "kinopio_bone_a.dat", "kinopio_bone_b.dat", "lod_kinopio.dat", "mirror_kinopio.dat", kinopio_handle_dat, 60.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
-    { "DONKEY   ", "donkey_hyouji.dat", "donkey_bone_a.dat", "donkey_bone_b.dat", "lod_donkey.dat", "mirror_donkey.dat", donkey_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { "YOSHI    ", "yoshi_hyouji.dat", "yoshi_bone_a.dat", "yoshi_bone_b.dat", "lod_yoshi.dat", "mirror_yoshi.dat", yoshi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "PACMAN   ", "pacman_hyouji.dat", "pacman_bone_a.dat", "pacman_bone_b.dat", "lod_pacman.dat", "mirror_pacman.dat", pacman_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { "MS PACMAN", "mspacman_hyouji.dat", "mspacman_bone_a.dat", "mspacman_bone_b.dat", "lod_mspacman.dat", "mirror_mspacman.dat", mspacman_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { "MONSTER  ", "monster_hyouji.dat", "monster_bone_a.dat", "monster_bone_b.dat", "lod_monster.dat", "mirror_monster.dat", monster_handle_dat, 60.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { "WALUIGI  ", "waluigi_hyouji.dat", "waluigi_bone_a.dat", "waluigi_bone_b.dat", "lod_waluigi.dat", "mirror_waluigi.dat", waluigi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { "MAMETH   ", "mametch_hyouji.dat", "mametch_bone_a.dat", "mametch_bone_b.dat", "lod_mametch.dat", "mirror_mametch.dat", mametch_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
-    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 }
+    { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, 50.0f, 0 },
+    { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, 50.0f, 0 },
+    { "WARIO    ", "wario_hyouji.dat", "wario_bone_a.dat", "wario_bone_b.dat", "lod_wario.dat", "mirror_wario.dat", wario_handle_dat, 40.0f, 0, 50.0f, 0 },
+    { "PEACH    ", "peach_hyouji.dat", "peach_bone_a.dat", "peach_bone_b.dat", "lod_peach.dat", "mirror_peach.dat", peach_handle_dat, 60.0f, 1, 50.0f, 0 },
+    { "KOOPA    ", "koopa_hyouji.dat", "koopa_bone_a.dat", "koopa_bone_b.dat", "lod_koopa.dat", "mirror_koopa.dat", koopa_handle_dat, 30.0f, 0, 60.0f, 0 },
+    { "KINOPIO  ", "kinopio_hyouji.dat", "kinopio_bone_a.dat", "kinopio_bone_b.dat", "lod_kinopio.dat", "mirror_kinopio.dat", kinopio_handle_dat, 60.0f, 0, 30.0f, 0 },
+    { "DONKEY   ", "donkey_hyouji.dat", "donkey_bone_a.dat", "donkey_bone_b.dat", "lod_donkey.dat", "mirror_donkey.dat", donkey_handle_dat, 40.0f, 0, 40.0f, 0 },
+    { "YOSHI    ", "yoshi_hyouji.dat", "yoshi_bone_a.dat", "yoshi_bone_b.dat", "lod_yoshi.dat", "mirror_yoshi.dat", yoshi_handle_dat, 60.0f, 0, 50.0f, 0 },
+    { "PACMAN   ", "pacman_hyouji.dat", "pacman_bone_a.dat", "pacman_bone_b.dat", "lod_pacman.dat", "mirror_pacman.dat", pacman_handle_dat, 60.0f, 0, 50.0f, 0 },
+    { "MS PACMAN", "mspacman_hyouji.dat", "mspacman_bone_a.dat", "mspacman_bone_b.dat", "lod_mspacman.dat", "mirror_mspacman.dat", mspacman_handle_dat, 40.0f, 0, 40.0f, 0 },
+    { "MONSTER  ", "monster_hyouji.dat", "monster_bone_a.dat", "monster_bone_b.dat", "lod_monster.dat", "mirror_monster.dat", monster_handle_dat, 60.0f, 0, 40.0f, 0 },
+    { "WALUIGI  ", "waluigi_hyouji.dat", "waluigi_bone_a.dat", "waluigi_bone_b.dat", "lod_waluigi.dat", "mirror_waluigi.dat", waluigi_handle_dat, 60.0f, 0, 60.0f, 0 },
+    { "MAMETH   ", "mametch_hyouji.dat", "mametch_bone_a.dat", "mametch_bone_b.dat", "lod_mametch.dat", "mirror_mametch.dat", mametch_handle_dat, 60.0f, 0, 60.0f, 0 },
+    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, 30.0f, 0 },
+    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, 30.0f, 0 }
 };
 SpawnRow g_mrHighwayShortItemBoxes[20] = {
     { -52.8986f, 0.0f, -114.6492f, 1 },
@@ -3290,6 +3304,7 @@ const char *g_kpCastleChallengeJointNames[18] = {
     "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
     "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
 };
+
 /* The test course's objects. No course row names them (nothing in the game
  * reads this table), so the symbol table had them inside the joint names. */
 CourseObject g_testCourseObjects[10] = {
@@ -3304,7 +3319,6 @@ CourseObject g_testCourseObjects[10] = {
     { 1, { 0 }, 100.0f, -1200.0f, 0, 0, "test_course_coconut.dat", "test_course_coconut_joint" },
     { 0 },
 };
-#include "game/types/CourseData.h"
 
 CourseData g_courseParamTable[17][2] = {
     {
@@ -4292,20 +4306,9 @@ struct TaBookend g_taDemoCameraBookends[17][2] = {  /* [cup][round] */
      {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
 };
 
-/* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
- * accessors, course table getters, SetCourseParams, the player-data
- * wrappers, the cold reset, the RaceContext class (ctor / dtor / singleton)
- * and the static constructor of the driver array.
- * One TU: it owns the .bss pool 0x805AC600..0x805D2AA8, and
- * RaceFlow_ResetState_FullColdInit / the clGame constructor reach several
- * pool objects off one section anchor (`addi r5, r30, 0x6348`), which MWCC
- * only does in the unit that defines them. Merged from 14 over-split files;
- * each part keeps its own local views of the pool behind #define/#undef
- * renames (tools/extab_user_renames.json maps X_pN back to X). */
-
-#include "game/types/RankEntry.h"
-#include "game/types/RankSlot.h"
-#include "game/types/RaceContextSlot.h"
+/* The race context: race, rank and kart slot accessors, the course table
+ * getters, SetCourseParams, the player data wrappers, the cold reset and the
+ * RaceContext class. */
 
 /* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
 typedef struct LatestResult {
@@ -4326,7 +4329,6 @@ typedef struct RaceKartSlot {
 } RaceKartSlot;
 
 }
-#include "game/bitread/TaPassword.h"
 extern "C" {
 /* The karts of a race. */
 enum { RACE_KART_SLOTS = 8 };
@@ -4378,8 +4380,6 @@ int g_rankSlotCount; /* 806D12D8 */
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
  * initializer constructs it and registers it for destruction. */
-#include "game/types/RaceContextArray.h"
-#include "game/PlayerData.h"
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
@@ -4391,7 +4391,6 @@ unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide)
 RankSlot g_rankSlots[8];
 }
 /* clGame: the race context singleton. */
-#include "game/types/teSingleton.h"
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
 inline void RankEntry::Clear(int position) {
@@ -4402,9 +4401,7 @@ inline void RankEntry::Clear(int position) {
 }
 
 static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
-extern "C" {
 /* Lazily created race context singleton. */
-}
 
 /* Generated here, after clGame_GetOrCreate, in the original (the
  * compiler alone would put it after the constructor); see
@@ -4417,7 +4414,7 @@ unsigned char g_gameOverReturned; /* 806D12E2 */
 unsigned char g_allCupsComplete[3]; /* 806D12E4 */
 }
 
-extern "C" clGame *clGame_GetOrCreate(void)
+clGame *clGame_GetOrCreate(void)
 {
     clGame *instance = teSingleton<clGame>::GetInstance();
     if (instance == 0) {
@@ -4426,10 +4423,6 @@ extern "C" clGame *clGame_GetOrCreate(void)
     return teSingleton<clGame>::GetInstance();
 }
 
-#include "game/ItemAlias.h"
-#include "game/RankLog.h"
-#include "game/types/mem_fns.h"
-#include "game/types/BackupData.h"
 extern "C" {
 extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 }
@@ -4487,22 +4480,17 @@ clGame::clGame() {
     g_attractKind13Seen = 0;
     g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
-    g_allCupsComplete[0] = 0;
-    g_allCupsComplete[1] = 0;
-    g_allCupsComplete[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        g_allCupsComplete[i] = 0;
+    }
 }
 
 /* The title tracker singleton; only its virtual destructor is used here. */
-#include "game/types/clRankLog.h"
 
 clGame::~clGame()
 {
     teSingleton<clRankLog>::DeleteInstance();
 }
-#include "game/BootDispatcher.h"
-#include "game/SpriteHandle.h"
-#include "game/TCPConn.h"
-#include "game/PCBCheck.h"
 extern "C" {
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
@@ -4514,7 +4502,6 @@ extern "C" {
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-
 void ProcessSystemTick(const char *msg) {
     Frame_Begin();
     SpriteHandlePool_GC();
@@ -4525,7 +4512,6 @@ void ProcessSystemTick(const char *msg) {
     Frame_UpdatePerFrameState();
 }
 
-#include "game/ItemSelectAllowed.h"
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
@@ -4580,9 +4566,9 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
     g_firstPersonView = 0;
-    g_allCupsComplete[0] = 0;
-    g_allCupsComplete[1] = 0;
-    g_allCupsComplete[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        g_allCupsComplete[i] = 0;
+    }
 }
 
 void PlayerData_ResetForFlow(void)
@@ -4590,7 +4576,6 @@ void PlayerData_ResetForFlow(void)
     memset(&g_playerData, 0, 0x1DC);
     g_playerData.Reset(1);
 }
-
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 {
@@ -4666,7 +4651,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     return ApplyCourse(cup, longRound, variant, reverse);
 }
 
-/* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 
 typedef unsigned short NameCode;
 typedef unsigned char NameBool;
@@ -5757,6 +5741,7 @@ const char *g_debugDaytimeLabels[4] = {
     "NIGHT",
     "MIDNIGHT",
 };
+
 /* Never read; the rest of its strings, if it had more, were of eight characters
  * or less, which the compiler drops with the table. */
 static const char *sDebugModeLabels[1] = { "FREE RUN" };
@@ -5817,8 +5802,6 @@ static const NameCharacterSets sCharacterSets[10] = {
     { sLower, LETTER_CODES, sSymbols, 24 },
 };
 
-/* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
-/* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
@@ -5886,6 +5869,7 @@ int g_itemTripleTable[49][3] = {
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
+
 /* Race/course data accessors (0x8009BDC0..0x8009CBFC): display buffers,
  * race result ranking, the per-course data table (g_courseParamTable, indexed
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
@@ -6339,7 +6323,7 @@ int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
     int i;
 
     for (i = 0; i < 5; i++) {
-        if (0.0f == g_raceResultRankEntries[round][i].time || time <= g_raceResultRankEntries[round][i].time) {
+        if (g_raceResultRankEntries[round][i].time == 0.0f || time <= g_raceResultRankEntries[round][i].time) {
             break;
         }
     }
@@ -6394,8 +6378,6 @@ void *GetDisplayContext(int i)
     }
     return g_displayContextBanks + (i << 15);
 }
-
-#include "libc/stdlib.h"
 
 static void KartSlot_Set(int i, int driver, int chr)
 {
@@ -6464,11 +6446,9 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
     if (name == 0) {
         p->name[0] = 0;
     } else {
-        p->name[0] = name->v[0];
-        p->name[1] = name->v[1];
-        p->name[2] = name->v[2];
-        p->name[3] = name->v[3];
-        p->name[4] = name->v[4];
+        for (int i = 0; i < 5; i++) {
+            p->name[i] = name->v[i];
+        }
         p->name[5] = 0;
     }
     return slot;
@@ -6570,6 +6550,7 @@ float GetCourseFarPlane(void)
     }
     return 65535.0f;
 }
+
 /* The time attack demo camera's eye and target for the current course. */
 /* The time attack demo camera's bookend pair of the current course. */
 TaBookend *TaMode_GetDemoCameraBookend(void)
@@ -6583,22 +6564,11 @@ TaBookend *TaMode_GetDemoCameraBookend(void)
     return &g_taDemoCameraBookends[g_cupId][g_longRoundFlag];
 }
 
-/* ==== card-name check ==== */
-/* NameCheck: card-name filter (0x80099994..0x8009B98C), merged from
- * NameCheck_CardName.c + NameCheck_ScanBanned.c.
- *
- * Both functions address their tables through this TU's .rodata section
- * anchor (0x80318270, +0x10000 for offsets past 32K), so the TU owns the whole
- * pool 0x80318270..0x80320960; the tables and strings the code reads are
- * static objects, everything referenced from other TUs keeps its global name.
- * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
- */
+/* The card name filter (NameCheck_*). */
 
-#include "game/Debug.h"
-
-#include "game/types/namecode_str.h"
-/* The bracket pairs and the separators the banned-word scan looks for. */
-NameDelimiterPair g_nameDelimiterPairs[12] = {
+/* First and last letters of short banned words, as somebody hides them: with
+ * signs written over the letters in between. */
+MaskedNameWord g_maskedNameWords[12] = {
     { "え", "ち" },
     { "お", "こ" },
     { "ち", "こ" },
@@ -6612,13 +6582,16 @@ NameDelimiterPair g_nameDelimiterPairs[12] = {
     { "ＳＨ", "Ｔ" },
     { "ｓｈ", "ｔ" }
 };
-const char *g_bannedNameWords[5] = {
+
+/* The signs that hide a letter. */
+const char *g_nameMaskSigns[5] = {
     "＊",
     "×",
     "◇",
     "０",
     "Ｏ"
 };
+
 /* The marks counted in front of a bracketed part: full-width "*", "@" and
  * the multiplication sign. */
 static const NameCode sNameMarks[4] = {
@@ -6658,6 +6631,7 @@ static int extract_one(const NameCode *buf, NameCode *out, int position,
     }
     return cursor;
 }
+
 static int extract_two(const NameCode *buf, NameCode *out, int position,
                              const NameCode *a, int na, const NameCode *b, int nb)
 {
@@ -6739,7 +6713,8 @@ static void PrintParts(NameCode (*parts)[NAME_CHARS]) {
 /* 1 when the name (up to NAME_CHARS Shift-JIS characters) gives one of
  * the 1067 banned words (sBannedWords) in any of the ways tried: as it
  * is, with the characters of one class taken out (sCharacterSets), the
- * text between a delimiter pair (g_nameDelimiterPairs), around a full-width
+ * first and last letter of a word with letters hidden by signs
+ * (g_maskedNameWords), around a full-width
  * "Ｓ" or "ＳＳ", without its symbols, and every run of its characters. */
 NameBool NameCheck_ScanBannedWords(NameCode *name)
 {
@@ -6782,17 +6757,17 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         if ((int)group >= 11) { boundary_set = sLower; boundary_count = LETTER_CODES; }
         else if ((int)group >= 10) { boundary_set = sUpper; boundary_count = LETTER_CODES; }
         else if ((int)group >= 5) { boundary_set = sKatakana; boundary_count = KANA_CODES; }
-        next = find_code(buf, g_nameDelimiterPairs[group].open);
+        next = find_code(buf, g_maskedNameWords[group].first);
         open = next;
         if (next) {
             while (next) {
-                next = find_code(open + 1, g_nameDelimiterPairs[group].open);
+                next = find_code(open + 1, g_maskedNameWords[group].first);
                 if (next) open = next;
             }
             DebugPrintf("checkHaed\n");
             if (open != buf && contains_at(open - 1, boundary_set, boundary_count) == 1) break;
             DebugPrintf("checkBack\n");
-            close = find_code(open, g_nameDelimiterPairs[group].close);
+            close = find_code(open, g_maskedNameWords[group].last);
             if (close) {
                 /* The original guard tests byte-address + 1, then reads a code unit. */
                 if ((char *)close + 1 && contains_at(close + 1, boundary_set, boundary_count) == 1) break;
@@ -6811,7 +6786,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 if (invalid == 1) break;
                 for (NameCode *p = open + 1; *p != *close; p++) {
                     for (int j = 0; (unsigned int)j < 5; j++) {
-                        if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
+                        if (NAMECODE_STRNCMP(p, g_nameMaskSigns[j], 2) == 0) return 1;
                     }
                 }
                 break;
@@ -6821,7 +6796,6 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     open = (NameCode *)NAMECODE_STRSTR(buf, "Ｓ");
     if (open) {
         NameCode *p;
-        const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
@@ -6848,10 +6822,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (prefix_found == 1) { set = sLower; bcount = LETTER_CODES; }
             found = 0;
             if (open + 1) {
-                q = set;
                 for (int i = 0; i < bcount; i++) {
-                    if (open[1] == *q) { found = 1; break; }
-                    q++;
+                    if (open[1] == set[i]) { found = 1; break; }
                 }
             }
             if (!found) return 1;
@@ -6861,13 +6833,11 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     DebugPrintf("SS: %s\n", open);
     if (open) {
         NameCode *p;
-        int count;
-        const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
         int bcount;
-        count = 0;
+        int count = 0;
         NameBool prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
@@ -6890,10 +6860,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (prefix_found == 1) { set = sLower; bcount = LETTER_CODES; }
             found = 0;
             if (open + 2) {
-                q = set;
                 for (int i = 0; i < bcount; i++) {
-                    if (open[2] == *q) { found = 1; break; }
-                    q++;
+                    if (open[2] == set[i]) { found = 1; break; }
                 }
             }
             if (!found) return 1;
@@ -6949,6 +6917,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     CHECK_PARTS(0);
     return 0;
 }
+
 /* 1 when a card name is refused: with its leading and trailing full-width
  * spaces cut, it is banned as typed, with its katakana read as hiragana, or
  * with its lower-case letters read as capitals. A name longer than

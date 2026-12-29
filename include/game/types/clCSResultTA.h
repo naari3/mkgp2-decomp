@@ -48,7 +48,7 @@ public:
     virtual void Draw();
     virtual ~clCSResultTA();
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     void DrawRank(float alpha);
 };
 

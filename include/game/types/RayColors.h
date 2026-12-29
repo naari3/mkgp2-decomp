@@ -3,8 +3,8 @@
 
 #include "game/types/Vec.h"
 
-typedef struct RayColors {
+struct RayColors {
     Vec entries[2];
-} RayColors;
+};
 
 #endif /* GAME_TYPES_RAYCOLORS_H */

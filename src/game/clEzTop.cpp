@@ -31,7 +31,6 @@
 #include "game/TestMenuPage.h"
 #include "game/ItemClassTable.h"
 #include "game/InputJumpMode.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/CreditHud.h"
@@ -104,7 +103,7 @@ unsigned char g_ezTopUseMenuSystem = 1;
 int g_ezTopDefaultItems[3] = {114, 115, 115};
 }
 
-extern "C" clJobRunner *clEzTop_Create() {
+clJobRunner *clEzTop_Create() {
     if (g_ezTopFirstCreate == 1) {
         g_ezTopUseMenuSystem = 0;
         g_ezTopFirstCreate = 0;
@@ -128,9 +127,9 @@ clEzTop::~clEzTop() {
     RaceSlot_SetItemSlotByte(slot, 1, item);
     item = g_ezTopDefaultItems[2];
     RaceSlot_SetItemSlotByte(slot, 2, item);
-    g_roundItemChoices[0] = g_ezTopDefaultItems[0];
-    g_roundItemChoices[1] = g_ezTopDefaultItems[1];
-    g_roundItemChoices[2] = g_ezTopDefaultItems[2];
+    for (int i = 0; i < 3; i++) {
+        g_roundItemChoices[i] = g_ezTopDefaultItems[i];
+    }
     g_gameMode = mode;
     g_roundIndex = roundIndex;
     g_raceTimerOn = timerOn != 0;
@@ -174,9 +173,9 @@ int clEzTop::Update() {
             randomItem = scene->randomItem;
             role = scene->role;
             itemChoiceMode = scene->itemChoiceMode;
-            g_ezTopDefaultItems[0] = scene->items[0];
-            g_ezTopDefaultItems[1] = scene->items[1];
-            g_ezTopDefaultItems[2] = scene->items[2];
+            for (int i = 0; i < 3; i++) {
+                g_ezTopDefaultItems[i] = scene->items[i];
+            }
             mode = scene->mode;
             roundIndex = scene->roundIndex;
             timerOn = scene->timerOn;
@@ -254,9 +253,9 @@ clEzTop::clEzTop() {
         scene->randomItem = randomItem;
         scene->role = role;
         scene->itemChoiceMode = itemChoiceMode;
-        scene->items[0] = g_ezTopDefaultItems[0];
-        scene->items[1] = g_ezTopDefaultItems[1];
-        scene->items[2] = g_ezTopDefaultItems[2];
+        for (int i = 0; i < 3; i++) {
+            scene->items[i] = g_ezTopDefaultItems[i];
+        }
         scene->kart = kart;
         scene->enemyLevel = enemyLevel;
     }
@@ -362,6 +361,7 @@ inline void clEzTopForText::StepItem(int &item) {
         }
     }
 }
+
 /* Decide changes the setting of the row under the cursor (each wraps around;
  * the round row also takes the course of that round of the cup in grand
  * prix); up and down, or service, move the cursor while decide is not held;

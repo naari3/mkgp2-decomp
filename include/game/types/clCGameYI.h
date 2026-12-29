@@ -3,13 +3,13 @@
 
 #include "game/types/clCGame.h"
 
-struct clCarObject; struct ChallengeGoalCamera; struct CoinIcons; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct LakituStart; struct clCamera; struct clShadow;
+struct clCarObject; struct ChallengeGoalCamera; struct CoinIcons; struct clMap; struct HSD_LObj; struct HudManager; struct LakituStart; struct clCamera; struct clShadow;
 
 /* The YI coin challenge (src/game/clCGameYI.cpp). */
 struct clCGameYI : clCGame {
     /* 0x08 */ struct clCarObject *car;
     /* 0x0C */ LakituStart *lakitu;
-    /* 0x10 */ CourseEnvironment *env;
+    /* 0x10 */ clMap *env;
     /* 0x14 */ clCamera *scene;
     /* 0x18 */ ChallengeGoalCamera *goalCam;
     /* 0x1C */ clShadow *shadow;

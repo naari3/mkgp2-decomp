@@ -3,16 +3,13 @@
  * world position (a sun joint): draw, update, destructor and two
  * constructors. Update turns the flare toward the anchor's screen position
  * and fades it in while the anchor is on screen and not covered (its ZProbe
- * reads the far plane there) and out otherwise. Real C++ ctors for their EH
- * actions. Deferred generation emits the definitions in reverse source order;
- * the compiler owns the vtable and RTTI. Mangled names are bridged in
- * tools/extab_user_renames.json.
+ * reads the far plane there) and out otherwise. Deferred
+ * generation emits the definitions in reverse source order.
  */
 
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/types/math_fns.h"
@@ -30,6 +27,8 @@
 
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
 #include "sysdolphin/baselib/dobj.h"
+#include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
 
 #include <dolphin/mtx.h>
 extern "C" {
@@ -38,6 +37,9 @@ extern "C" {
 extern GXRenderModeObj HSD_VIData;
 }
 
+/* dobj.h's two accessors, as functions of this unit: the target keeps them
+ * out of line here (0x801869C8, 0x801869E0), so DObjNav.h's expanded
+ * inlines do not fit (with them the constructor differs). */
 static HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
     return dobj ? dobj->mobj : 0;
 }
@@ -77,19 +79,11 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     }
     dobjCount = 0;
     alpha = 0xFF;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    edge.x = 0.0f;
-    edge.y = 0.0f;
-    edge.z = 0.0f;
-    edgeNeg.x = 0.0f;
-    edgeNeg.y = 0.0f;
-    edgeNeg.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
+    SetVec(&edge, 0.0f, 0.0f, 0.0f);
+    SetVec(&edgeNeg, 0.0f, 0.0f, 0.0f);
     probe.active = 0;
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
+    SetVec(&pos, x, y, z);
     this->scale = scale;
     this->spread = spread;
     SetScreenSize();
@@ -104,15 +98,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     }
     dobjCount = 0;
     alpha = 0xFF;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    edge.x = 0.0f;
-    edge.y = 0.0f;
-    edge.z = 0.0f;
-    edgeNeg.x = 0.0f;
-    edgeNeg.y = 0.0f;
-    edgeNeg.z = 0.0f;
+    SetVec(&pos, 0.0f, 0.0f, 0.0f);
+    SetVec(&edge, 0.0f, 0.0f, 0.0f);
+    SetVec(&edgeNeg, 0.0f, 0.0f, 0.0f);
     probe.active = 0;
     this->scale = scale;
     this->spread = spread;
@@ -134,10 +122,7 @@ void clLensFlare::SetScreenSize() {
 }
 
 clLensFlare::~clLensFlare() {
-    if (model) {
-        delete model;
-        model = 0;
-    }
+    SAFE_DELETE(model);
     DebugPrintf(" DeleteMapEffect : clLensFlare\n");
 }
 
@@ -234,7 +219,7 @@ void clLensFlare::Draw() {
                 }
                 model->SetJObjPositionXYZ(edgeNeg.x * t + edge.x, edgeNeg.y * t + edge.y,
                                           edgeNeg.z * t + edge.z);
-                t = scale * (0.01f * (1.5f * ((float)i / (float)dobjCount) + 1.0f));
+                t = 0.01f * (1.5f * ((float)i / (float)dobjCount) + 1.0f) * scale;
                 model->SetJObjScaleXYZ(t, t, t);
                 model->RenderJObjTree(7);
             }

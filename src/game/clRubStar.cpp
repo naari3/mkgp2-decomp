@@ -35,9 +35,9 @@
 #include "game/types/clRubStar.h"
 
 #include "libc/wchar.h"
+#include "game/SafeDelete.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
-extern "C" {
 const char *g_alertPanelKanaNames[13] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
     "クッパ", "キノピオ", "ドンキー", "ヨッシー",
@@ -50,7 +50,6 @@ const char *g_alertPanelRomanNames[13] = {
     "ＹＯＳＨＩ", "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ",
     "ＷＡＬＵ", "ＭＡＭＥ"
 };
-}
 
 static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, -10.0f }, { 44.0f, -10.0f } };
 static const Vec2 sBase = { 320.0f, 118.0f };
@@ -75,15 +74,9 @@ clRubStar::clRubStar()
 
 clRubStar::~clRubStar() {
     for (int i = 0; i < 2; i++) {
-        if (sprites[i]) {
-            delete sprites[i];
-            sprites[i] = 0;
-        }
+        SAFE_DELETE(sprites[i]);
     }
-    if (text) {
-        delete text;
-        text = 0;
-    }
+    SAFE_DELETE(text);
 }
 
 /* The "super star" alert is put on hold while the player carries a
@@ -144,17 +137,15 @@ void clRubStar::Update() {
     if (timer != 0) {
         timer--;
     }
-    {
-        unsigned char alpha = 255.0f * fader->Value();
-        for (int i = 0; i < 2; i++) {
-            sprites[i]->SetAlpha(alpha);
-            sprites[i]->SetActive(vis);
-            sprites[i]->Cull();
-        }
-        text->color = 0xFFFFFF00 | (alpha & 0xFF);
-        if (vis == 1) {
-            TextRenderer::GetInstance()->Draw(text, 4);
-        }
+    unsigned char alpha = 255.0f * fader->Value();
+    for (int i = 0; i < 2; i++) {
+        sprites[i]->SetAlpha(alpha);
+        sprites[i]->SetActive(vis);
+        sprites[i]->Cull();
+    }
+    text->color = 0xFFFFFF00 | (alpha & 0xFF);
+    if (vis == 1) {
+        TextRenderer::GetInstance()->Draw(text, 4);
     }
 }
 
@@ -183,7 +174,6 @@ void clRubStar::Refresh() {
         }
     } else if (hold != 1 && kart != k) {
         int slot;
-        const char *tex;
         kart = k;
         active = 1;
         hold = 0;
@@ -196,10 +186,8 @@ void clRubStar::Refresh() {
                 local = 1;
             }
         }
-        {
-            int chr = kart->chara;
-            tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
-        }
+        int chr = kart->chara;
+        const char *tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         unsigned short name[6] = {0xFFFF, 0, 0, 0, 0, 0};
         if (local) {
             PcbLinkSlot *p = PcbSlot_GetByIndex(slot);

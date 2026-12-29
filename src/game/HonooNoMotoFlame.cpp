@@ -23,23 +23,23 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.modelIndex = ITEMMODEL_NONE_9B;
-        w->u14.t = 0.0f;
+        w->t = 0.0f;
         w->timers[0] = 1800;
         w->fx = DrawEffect_SpawnDirect(Effect_FlameTip_Init);
         if (w->fx != 0) {
             w->fx->work.driver = w->driver;
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE: {
         float m[4][4];
         float m34[3][4];
 
-        Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, KARTJOINT_FIRE));
+        Mtx_TransposeToMtx44(m, w->driver->GetJointByIdx(KARTJOINT_FIRE));
         Matrix4_Copy(w->mtx, m);
-        Float_StepUp(&w->u14.t, 0.05f, 1.0f);
-        self->scale = 5.0f * (4.0f * (9.0f * w->u14.t));
+        Float_StepUp(&w->t, 0.05f, 1.0f);
+        self->scale = 5.0f * (4.0f * (9.0f * w->t));
         Vec3_Set(&self->position, 0.0f, 0.0f, 75.0f);
-        Vec3_Scale(w->u14.t, &self->position, &self->position);
+        Vec3_Scale(w->t, &self->position, &self->position);
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         Mtx_TransposeFromMtx44(m34, w->mtx);
@@ -49,7 +49,7 @@ void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
             w->timers[0] = 0;
         }
         if (w->timers[0] == 0) {
-            Item_SetState(self, ITEM_STATE_DONE);
+            self->SetState(ITEM_STATE_DONE);
         }
         break;
     }

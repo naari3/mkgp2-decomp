@@ -5,10 +5,8 @@
  * three deletes. */
 #include "game/clPlaneHitManager.h"
 #include "game/clRom.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
-
 
 #include "game/types/SpecialFaceSource.h"
 #include "game/DVDLoad.h"
@@ -28,7 +26,7 @@ unsigned char g_resourceLoadingFlag;
 
 /* Hands every course collision triangle with attribute bit 31 to the
  * plane hit manager as a face; returns how many (-1 without the manager). */
-extern "C" int Collision_RegisterSpecialFaces()
+int Collision_RegisterSpecialFaces()
 {
     if (teSingleton<clPlaneHitManager>::GetInstance() == 0) {
         return -1;
@@ -81,7 +79,7 @@ static clRom *FileLoader_Find(const char *name) {
 /* The archive at `name`: the loaded one with one more reference, or a new
  * load (0 if it fails). While the resource loading flag is set a new load
  * takes an extra reference, so those archives stay until clRom_PurgeAll. */
-extern "C" clRom *FileLoader_Open(const char *name)
+clRom *FileLoader_Open(const char *name)
 {
     clRom *p = FileLoader_Find(name);
 
@@ -110,7 +108,7 @@ void clRom::Release() {
 }
 
 /* Deletes every loaded archive, whatever its references; returns how many. */
-extern "C" int clRom_PurgeAll()
+int clRom_PurgeAll()
 {
     int count = 0;
     clRom* cursor = g_romListHead;
@@ -123,12 +121,12 @@ extern "C" int clRom_PurgeAll()
     return count;
 }
 
-extern "C" void SetResourceLoadingFlag(unsigned char flag) {
+void SetResourceLoadingFlag(unsigned char flag) {
     g_resourceLoadingFlag = flag;
 }
 
 /* Debug overlay: one line per loaded archive (references and path). */
-extern "C" void clRom_DumpListOverlay()
+void clRom_DumpListOverlay()
 {
     int index = 0;
     clRom *node = g_romListHead;
@@ -141,7 +139,7 @@ extern "C" void clRom_DumpListOverlay()
 }
 
 /* Reads a whole disc file into a new buffer (size rounded up to 32). */
-extern "C" void *DVDFile_LoadSync(const char *path) {
+void *DVDFile_LoadSync(const char *path) {
     int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
     void *buf = new char[size];
 

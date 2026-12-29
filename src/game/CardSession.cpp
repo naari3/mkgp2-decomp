@@ -21,7 +21,7 @@ int g_cardSessionEjectError;
 }
 
 /* Queues the results print once per session; 0 when it was already queued. */
-extern "C" int CardSession_PrintResults(void) {
+int CardSession_PrintResults(void) {
     if (g_cardSessionResultsQueued == 1) {
         return 0;
     }
@@ -35,7 +35,7 @@ extern "C" int CardSession_PrintResults(void) {
 
 /* Starts a session when a card is in: a current-format card with plays
  * left, or any card with force set. */
-extern "C" void CardSession_Start(unsigned char force) {
+void CardSession_Start(unsigned char force) {
     if (Sci2Card_IsCardInReader()) {
         if (force || (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS &&
                       g_playerData.cardState == CARDVER_CURRENT)) {
@@ -45,7 +45,7 @@ extern "C" void CardSession_Start(unsigned char force) {
 }
 
 /* Asks for the eject at the end of the session; only with a card in. */
-extern "C" void CardSession_RequestEject(void) {
+void CardSession_RequestEject(void) {
     if (Sci2Card_IsCardInReader()) {
         g_cardSessionEjectRequested = 1;
     }
@@ -56,7 +56,7 @@ extern "C" void CardSession_RequestEject(void) {
  * result in g_cardSessionRwError; then, once CardSession_RequestEject asked
  * for it, ejects the card (result in g_cardSessionEjectError) and ends the
  * session. */
-extern "C" void CardSession_Step(void) {
+void CardSession_Step(void) {
     if (g_cardSessionActive && g_cardSessionFinished != 1) {
         if (!g_cardSessionRwStarted) {
             if (card_rw_kick_state_machine()) {
@@ -80,29 +80,29 @@ extern "C" void CardSession_Step(void) {
     }
 }
 
-extern "C" unsigned char CardSession_IsRwStarted(void) {
+unsigned char CardSession_IsRwStarted(void) {
     return g_cardSessionRwStarted;
 }
 
-extern "C" unsigned char CardSession_IsRwDone(void) {
+unsigned char CardSession_IsRwDone(void) {
     return g_cardSessionRwDone;
 }
 
-extern "C" unsigned char CardSession_IsFinished(void) {
+unsigned char CardSession_IsFinished(void) {
     return g_cardSessionFinished;
 }
 
-extern "C" int CardSession_GetRwError(void) {
+int CardSession_GetRwError(void) {
     return g_cardSessionRwError;
 }
 
-extern "C" int CardSession_GetEjectError(void) {
+int CardSession_GetEjectError(void) {
     return g_cardSessionEjectError;
 }
 
 /* Forgets the card session: no results queued, nothing read, written or
  * ejected, both results pending, and no longer waiting for a card. */
-extern "C" void CardSession_Reset(void) {
+void CardSession_Reset(void) {
     g_cardSessionResultsQueued = 0;
     g_cardSessionActive = 0;
     g_cardSessionRwDone = 0;

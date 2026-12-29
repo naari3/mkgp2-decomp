@@ -5,19 +5,17 @@
  * entry (NameEntry) for a new card, and
  * the pages of what the card holds (clFlowCardCheck) before the flow goes
  * on. */
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
  * (game/ChoicePanelInline.h). */
-#include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
-#include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include <new>
 #include <vector>
 #include <memory>
@@ -32,9 +30,7 @@
 
 #include "game/types/operator_new.h"
 
-
 #include "game/types/ResCtrl.h"
-
 
 #if defined(__MWERKS__) || __cplusplus < 201103L
 typedef std::auto_ptr<Sprite> OwnedSprite;
@@ -54,7 +50,6 @@ struct FlowPanel;
 struct ChoicePanel;
 
 struct TextManager;
-#include <memory>
 #include "game/types/ChoicePanel.h"
 
 #include "game/types/FlowPanel.h"
@@ -63,7 +58,6 @@ struct TextManager;
 
 #include "game/types/clTimerDisp.h"
 
-extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/clFlowItem.h"
 
@@ -71,14 +65,9 @@ extern "C" {
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
 
-#include "game/ContinueScene.h"
-#include "game/TimerDisp.h"
-
 #include "game/clGame.h"
-#include "game/PlayStats.h"
 
 #include "game/Sci2CardRW.h"
-}
 
 #include "game/flowcard/menu_input.hpp"
 
@@ -169,9 +158,7 @@ struct CardRenew {
     }
 };
 
-extern "C" {
 #include "game/CardSave_Tick.h"
-}
 
 /* Shows the error of the card reader's last job (the eject jams and unknown
  * failures as a system error). False when the job succeeded. */
@@ -246,10 +233,7 @@ struct NewCardBuy {
     }
 };
 
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
-}
 
 /* 0x30: card insert / read step (main flow +0x0C). */
 struct CardRead {
@@ -314,12 +298,10 @@ struct CardRead {
     }
 };
 
-extern "C" {
 #include "game/Sci2Card.h"
 
 #include "game/clRom.h"
 #include "game/SpriteGroupCreate.h"
-}
 
 struct NameEntry;
 
@@ -352,22 +334,20 @@ struct SpritePair {
     OwnedSprite a;
     OwnedSprite b;
     unsigned char show;
-    SpritePair() : a(new Sprite(0x4A)), b(new Sprite(0x74)) {
+    SpritePair() : a(new Sprite(SPR_ANI_HANDLE_ROT)), b(new Sprite(SPR_ANI_PEDAL_A)) {
         Sprite *s = a.get();
         s->SetPos(193.0f, 450.0f);
-        (a.get())->SetLoop(1);
+        a.get()->SetLoop(1);
         s = b.get();
         s->SetPos(346.0f, 454.0f);
-        (b.get())->SetLoop(1);
+        b.get()->SetLoop(1);
     }
     void Advance() {
-        (a.get())->AdvanceAnim(0.0165f);
-        (b.get())->AdvanceAnim(0.0165f);
+        a.get()->AdvanceAnim(0.0165f);
+        b.get()->AdvanceAnim(0.0165f);
     }
 };
 
-class clFlowCCInterface;
-struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"
 #include "game/BootDispatcher.h"
 
@@ -551,8 +531,8 @@ int clFlowCard::Update() {
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.get();
     if (pair->show) {
-        (pair->a.get())->Draw();
-        (pair->b.get())->Draw();
+        pair->a.get()->Draw();
+        pair->b.get()->Draw();
         ShowLabels(g_flowCardPromptLabels, 2, 5);
     }
     if (state == STATE_READ) {

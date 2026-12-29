@@ -5,15 +5,12 @@
  * defines them (game/DrawEffectPool.h holds the pool and its inline
  * allocator). */
 
-struct DrawEffect;
 #include "game/types/Vec.h"
+#include "game/DrawEffectPool.h"
 
+void VfxSlotMgr_Update(Vec position, Vec target);
 extern "C" {
 
-void VfxSlotMgr_Init(void);
-void DrawEffect_TickAndCull(void);
-void VfxSlotMgr_Shutdown(void);
-void VfxSlotMgr_Update(Vec position, Vec target);
 
 }
 

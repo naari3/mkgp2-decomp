@@ -1,8 +1,6 @@
 #ifndef GAME_CREDITHUD_H
 #define GAME_CREDITHUD_H
 
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/sprite/Sprite.h"
 
 #include <memory>
@@ -29,9 +27,6 @@ struct CreditHud {
     void Draw();
     void Update();
 };
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 struct CreditHud;
 

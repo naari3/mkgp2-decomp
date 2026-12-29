@@ -8,19 +8,28 @@
 #include "game/ItemAlias.h"
 #include "game/PlayerData.h"
 #include "game/BootDispatcher.h"
-extern "C" {
 #include "src/game/ItemAliasSprite_tables.inc"
+extern "C" {
 } /* extern "C" */
 
 /* The ids the lookups below take, and the descriptor (the last) that the
  * ids outside them get. */
 enum { ITEM_LOOKUP_COUNT = 0x147, ITEM_DESC_UNKNOWN = 0x146 };
 
-/*
- * The same lookup for the icon sprite. outAliasByte, when given, receives the
- * alias flag byte that ItemAlias_DestToSource writes (0 for item id 0).
- */
-extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
+/* The row of an item in the descriptor, name and description tables, through
+ * its alias source (ItemAlias_DestToSource); unknown ids have the last. */
+static inline int ItemDesc_Row(int id) {
+    signed char aliased;
+
+    if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
+        return ITEM_DESC_UNKNOWN;
+    }
+    return g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliased)];
+}
+
+/* An item's icon sprite. outAliasByte, when given, receives the alias flag
+ * that ItemAlias_DestToSource writes (0 for item id 0). */
+int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
     signed char aliasScratch;
 
@@ -39,54 +48,23 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     return g_itemDescriptors[descriptorIndex].spriteId;
 }
 
-/* The same lookup for the item's resource. */
-extern "C" int Item_GetResourceId(int itemDestId) {
-    unsigned int descriptorIndex;
-    signed char aliasScratch;
-
-    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
-        descriptorIndex = ITEM_DESC_UNKNOWN;
-    } else {
-        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
-    }
-    return g_itemDescriptors[descriptorIndex].resourceId;
+/* An item's resource. */
+int Item_GetResourceId(int itemDestId) {
+    return g_itemDescriptors[ItemDesc_Row(itemDestId)].resourceId;
 }
 
-/* The same lookup for the item's tier. */
-extern "C" int Item_GetTier(int itemDestId) {
-    unsigned int descriptorIndex;
-    signed char aliasScratch;
-
-    if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
-        descriptorIndex = ITEM_DESC_UNKNOWN;
-    } else {
-        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
-    }
-    return g_itemDescriptors[descriptorIndex].tier;
+/* An item's tier. */
+int Item_GetTier(int itemDestId) {
+    return g_itemDescriptors[ItemDesc_Row(itemDestId)].tier;
 }
 
-/*
- * Item descriptor fields, looked up by item id. An id outside 0..0x146 reads
- * the last row (0x146); other ids are first mapped from alias to source item
- * (ItemAlias_DestToSource), then through g_itemIdToIndexTable to a row.
- */
-extern "C" unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
-    unsigned int descriptorIndex;
-    signed char aliasScratch;
-
-    if (((int)itemDestId < 0) || ((int)itemDestId >= ITEM_LOOKUP_COUNT)) {
-        descriptorIndex = ITEM_DESC_UNKNOWN;
-    } else {
-        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
-    }
-    return g_itemDescriptors[descriptorIndex].overlayIcon;
+/* The icon drawn over an item's own. */
+unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
+    return g_itemDescriptors[ItemDesc_Row(itemDestId)].overlayIcon;
 }
 
 /* The item's name in the board's language (no alias mapping here). */
-extern "C" const char *Item_GetLocalizedName(int id) {
+const char *Item_GetLocalizedName(int id) {
     int index;
     if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
         index = ITEM_DESC_UNKNOWN;
@@ -100,19 +78,9 @@ extern "C" const char *Item_GetLocalizedName(int id) {
     }
 }
 
-/* The row of an item in the description tables; unknown ids have the last. */
-static inline int ItemDesc_Row(int id) {
-    signed char aliasScratch;
-
-    if (id < 0 || id >= ITEM_LOOKUP_COUNT) {
-        return ITEM_DESC_UNKNOWN;
-    }
-    return g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
-}
-
 /* An item's short description (three lines; the item screens and
  * ItemInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
-extern "C" const char *Item_GetShortDescription(int id, int variant) {
+const char *Item_GetShortDescription(int id, int variant) {
     int index = ItemDesc_Row(id);
 
     if (variant < 0 || variant > 2) {
@@ -126,8 +94,8 @@ extern "C" const char *Item_GetShortDescription(int id, int variant) {
 }
 
 /* An item's description (three lines), in Japanese while
- * isEnglishVersion() is 0. Unknown ids show row 0x146. */
-extern "C" const char *Item_GetDescription(int id, int variant) {
+ * isEnglishVersion() is 0. Unknown ids show the last row. */
+const char *Item_GetDescription(int id, int variant) {
     int index = ItemDesc_Row(id);
 
     if (variant < 0 || variant > 2) {
@@ -143,7 +111,7 @@ extern "C" const char *Item_GetDescription(int id, int variant) {
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. The C one is what the item models (clCSModel) are loaded
  * from. */
-extern "C" char *ItemRes_GetModelPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
+char *ItemRes_GetModelPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
 
 const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
@@ -159,7 +127,7 @@ unsigned char ItemUnlock_Contains(int id) {
     return id == g_itemUnlockGrid[0][0];
 }
 
-extern "C" int ItemUnlock_Get(int row, int column) { return g_itemUnlockGrid[row][column]; }
+int ItemUnlock_Get(int row, int column) { return g_itemUnlockGrid[row][column]; }
 
 /* The column of item id in the unlock grid (13 rows of 6), 0 if absent. */
 int ItemUnlock_FindColumn(int id) {
@@ -173,7 +141,7 @@ int ItemUnlock_FindColumn(int id) {
     return 0;
 }
 
-/* Find a table row by the player-resolved ID. The special ID 0x24 has no row. */
+/* Find a table row by the player-resolved ID. ITEM_STAR has no row. */
 int ItemUnlockGrid_FindRow(int id) {
     if (id == ITEM_STAR) {
         return -1;
@@ -189,8 +157,8 @@ int ItemUnlockGrid_FindRow(int id) {
     return -1;
 }
 
-/* Bounds-checked: the signed flag byte 1 of the item class (0..0x115), 0
- * otherwise. */
+/* Bounds-checked: the signed flag byte 1 of the item class, 0 for an
+ * id outside the class table. */
 int Item_GetCategory(int idx) {
     if (idx < 0 || ITEM_COUNT < idx) {
         return 0;
@@ -199,7 +167,7 @@ int Item_GetCategory(int idx) {
 }
 
 /* The icon sprite of item, through its alias source; alias gets the alias
- * flag (0 for item 0). Ids outside 0-0x146 give the last descriptor's icon. */
+ * flag (0 for item 0). Unknown ids give the last descriptor's icon. */
 static int ResolveItem(int item, signed char *alias) {
     if (alias) {
         *alias = 0;
@@ -259,13 +227,18 @@ void ItemAliasSprite::SetItem(int item) {
     }
 }
 
+/* Gives one of the two sprites its picture, place, scale and colour (RGBA). */
+static inline void PlaceIcon(int &handle, int resource, float &x, float &y, float &scaleX, float &scaleY, unsigned int &rgba) {
+    SpriteLayer_SetResource(handle, resource);
+    SpriteHandle_SetPos(handle, x, y);
+    SpriteHandle_SetScale(handle, scaleX, scaleY);
+    unsigned int color = rgba;
+    SpriteHandle_SetRGB(handle, color >> 24, (color >> 16) & 255, (color >> 8) & 255);
+    SpriteHandle_SetCornerAlpha(handle, color & 255);
+}
+
 inline void ItemAliasSprite::DrawPrimary() {
-    SpriteLayer_SetResource(handles[0], resource);
-    SpriteHandle_SetPos(handles[0], x, y);
-    SpriteHandle_SetScale(handles[0], scaleX, scaleY);
-    unsigned int color = this->color;
-    SpriteHandle_SetRGB(handles[0], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-    SpriteHandle_SetCornerAlpha(handles[0], color & 255);
+    PlaceIcon(handles[0], resource, x, y, scaleX, scaleY, color);
     SpriteHandle_SetActiveFlag(handles[0], active);
     SpriteHandle_RecomputeCull(handles[0]);
 }
@@ -274,7 +247,6 @@ inline void ItemAliasSprite::DrawPrimary() {
  * of the yellow coin digits) in style 1. */
 void ItemAliasSprite::Draw() {
     DrawPrimary();
-    unsigned int color;
     unsigned char show = 0;
     if (alias) {
         int resource;
@@ -289,12 +261,7 @@ void ItemAliasSprite::Draw() {
             x = 19.0f * scaleX + this->x;
             y = -13.0f * scaleY + this->y;
         }
-        SpriteLayer_SetResource(handles[1], resource);
-        SpriteHandle_SetPos(handles[1], x, y);
-        SpriteHandle_SetScale(handles[1], scaleX, scaleY);
-        color = this->color;
-        SpriteHandle_SetRGB(handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-        SpriteHandle_SetCornerAlpha(handles[1], color & 255);
+        PlaceIcon(handles[1], resource, x, y, scaleX, scaleY, this->color);
     }
     unsigned char on = 0;
     if (active && show) {

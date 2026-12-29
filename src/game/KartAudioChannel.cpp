@@ -3,11 +3,9 @@
  * stand at its top, in .rodata order. */
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
-#include "game/types/SoundSource.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
 #include "game/BootDispatcher.h"
-#include "game/StrPcbDevice.h"
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/TerrainFlags.h"
 #include "game/ItemAlias.h"
@@ -19,6 +17,23 @@
 
 #include "game/Debug.h"
 
+/* One frame of a level that moves by `step` towards its target. */
+static inline void StepTowards(float &value, const float &target, float step) {
+    if (value != target) {
+        if (value > target) {
+            value -= step;
+            if (value < target) {
+                value = target;
+            }
+        } else {
+            value += step;
+            if (value > target) {
+                value = target;
+            }
+        }
+    }
+}
+
 /* Surface sound of a ground type; the list ends with ground 0. */
 typedef struct SurfaceSE {
     unsigned int ground;  /* TerrainFlag */
@@ -26,21 +41,21 @@ typedef struct SurfaceSE {
 } SurfaceSE;
 
 /* .rodata 0x802EDC70..0x802EDD54 */
-/* per-character voice base */
+/* The first voice of each character. */
 const int kCharVoiceSeBase[CHARA_COUNT] = {
-    0xD7, /* CHARA_MARIO */
-    0xEC, /* CHARA_LUIGI */
-    0x101, /* CHARA_WARIO */
-    0x116, /* CHARA_PEACH */
-    0x12B, /* CHARA_BOWSER */
-    0x141, /* CHARA_TOAD */
-    0x156, /* CHARA_DK */
-    0x16B, /* CHARA_YOSHI */
-    0x180, /* CHARA_PACMAN */
-    0x195, /* CHARA_MSPACMAN */
-    0x1AA, /* CHARA_BLINKY */
-    0x1C0, /* CHARA_WALUIGI */
-    0x1D5 /* CHARA_MAMETCH */
+    SE_VOICE_MARIO, /* CHARA_MARIO */
+    SE_VOICE_LUIGI, /* CHARA_LUIGI */
+    SE_VOICE_WARIO, /* CHARA_WARIO */
+    SE_VOICE_PEACH, /* CHARA_PEACH */
+    SE_VOICE_BOWSER, /* CHARA_BOWSER */
+    SE_VOICE_TOAD, /* CHARA_TOAD */
+    SE_VOICE_DK, /* CHARA_DK */
+    SE_VOICE_YOSHI, /* CHARA_YOSHI */
+    SE_VOICE_PACMAN, /* CHARA_PACMAN */
+    SE_VOICE_MSPACMAN, /* CHARA_MSPACMAN */
+    SE_VOICE_BLINKY, /* CHARA_BLINKY */
+    SE_VOICE_WALUIGI, /* CHARA_WALUIGI */
+    SE_VOICE_MAMETCH /* CHARA_MAMETCH */
 };
 
 /* The ids past ITEM_NO_EQUIP have no names yet. */
@@ -75,9 +90,7 @@ static int GetSourceItemId(int itemId) {
  * SetPrimaryItemVisual and ItemEffectBus::ApplyItemConfirm): the power-up
  * loop for the own kart, or the item's start sound. */
 void KartAudioChannel::PlayItemConfirmSE(int itemId) {
-    int srcId = GetSourceItemId(itemId);
-
-    switch (srcId) {
+    switch (GetSourceItemId(itemId)) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
@@ -164,9 +177,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
  * StopSEByItemId and PlayHitConfirmSE compile to comparison trees,
  * PlayItemConfirmSE to a jump table (jumptable_803F9968 in .data). */
 void KartAudioChannel::StopSEByItemId(int itemId) {
-    int srcId = GetSourceItemId(itemId);
-
-    switch (srcId) {
+    switch (GetSourceItemId(itemId)) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
@@ -206,10 +217,9 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
 
 /* Six item ids have no voice line. */
 unsigned char KartAudioChannel::IsVoicedItem(int id) {
-    const int *p = kUnvoicedItems;
 
-    for (int i = 0; i < 6; i++, p++) {
-        if (id == *p) {
+    for (int i = 0; i < 6; i++) {
+        if (id == kUnvoicedItems[i]) {
             return 0;
         }
     }
@@ -222,7 +232,6 @@ unsigned char KartAudioChannel::IsVoicedItem(int id) {
 void KartAudioChannel::PlayTireSE(int kind)
 {
     unsigned int id;
-    SoundSource *src;
 
     switch (kind) {
     case TIRESE_GROW:
@@ -312,8 +321,8 @@ void KartAudioChannel::PlayItemHitVoice(int itemId) {
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
     case ITEM_JUMBO_BANANA:
-    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
-     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), not ITEM_*_X2 here;
+     * car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x121:
         PlayVoice(CHARAVOICE_SLIP);
         break;
@@ -350,7 +359,6 @@ void KartAudioChannel::PlayItemHitVoice(int itemId) {
  * the kart when the channel has a source and is not muted). */
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
-    SoundSource *src;
 
     if (enabled == 0) {
         return;
@@ -385,9 +393,8 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
         SoundMgr_Stop(surfaceSE | SE_CHANNEL(channel));
     }
     surfaceSE = kSurfaceSeTable[idx].se;
-    int se = surfaceSE;
-    if (se >= 0) {
-        PlaySE(se);
+    if (surfaceSE >= 0) {
+        PlaySE(surfaceSE);
     }
 }
 
@@ -428,7 +435,7 @@ void KartAudioChannel::SetEngineVolume(float volume) {
 void KartAudioChannel::PlaySE(unsigned int mask) {
     SoundMgr_PlaySE(mask | SE_CHANNEL(channel));
     if (muted == 0) {
-        float *mtx = (float *)source;
+        float *mtx = source;
         if (mtx != 0) {
             Vec pos = { 0.0f, 0.0f, 0.0f };
             pos.x = mtx[3];
@@ -442,7 +449,7 @@ void KartAudioChannel::PlaySE(unsigned int mask) {
 /* Moves a looping SE with the kart, the player's own included. */
 inline void KartAudioChannel::FollowSource(unsigned int se) {
     if (source != 0) {
-        float *mtx = (float *)source;
+        float *mtx = source;
         Vec pos = { 0.0f, 0.0f, 0.0f };
         pos.x = mtx[3];
         pos.y = mtx[7];
@@ -465,19 +472,7 @@ void KartAudioChannel::Update()
         }
     }
 
-    if (loopLevel != loopTarget) {
-        if (loopLevel > loopTarget) {
-            loopLevel -= 0.1f;
-            if (loopLevel < loopTarget) {
-                loopLevel = loopTarget;
-            }
-        } else {
-            loopLevel += 0.1f;
-            if (loopLevel > loopTarget) {
-                loopLevel = loopTarget;
-            }
-        }
-    }
+    StepTowards(loopLevel, loopTarget, 0.1f);
     if (loopLevel <= 0.0f) {
         loopTarget = 0.0f;
         loopLevel = 0.0f;
@@ -516,19 +511,7 @@ void KartAudioChannel::Update()
         }
     }
 
-    if (engineLevel != engineTarget) {
-        if (engineLevel > engineTarget) {
-            engineLevel -= 0.1f;
-            if (engineLevel < engineTarget) {
-                engineLevel = engineTarget;
-            }
-        } else {
-            engineLevel += 0.1f;
-            if (engineLevel > engineTarget) {
-                engineLevel = engineTarget;
-            }
-        }
-    }
+    StepTowards(engineLevel, engineTarget, 0.1f);
     if (engineLevel <= 0.0f) {
         engineTarget = 0.0f;
         engineLevel = 0.0f;
@@ -568,7 +551,7 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
     muted = player;
     voicesOn = enabled;
     channel = slot;
-    source = (SoundSource *)mtx;
+    source = mtx;
     loopTarget = 0.0f;
     loopLevel = 0.0f;
     loopPlaying = 0;

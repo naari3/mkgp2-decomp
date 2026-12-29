@@ -6,7 +6,6 @@
 #include "game/Clamp.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
@@ -82,12 +81,13 @@ clWCBlossom::~clWCBlossom() {
 
 inline BlossomPetal *clWCBlossom::FindFreeParticle() {
     for (BlossomPetal *p = particles; p < particles + BLOSSOM_PETALS; p++) {
-        if (-1.0f == p->age) {
+        if (p->age == -1.0f) {
             return p;
         }
     }
     return 0;
 }
+
 inline float clWCBlossom::PositionRandom(float scale, float base) {
     if (positionRandom >= 64) {
         positionRandom = 0;
@@ -169,7 +169,7 @@ void clWCBlossom::Update() {
         }
     }
     for (BlossomPetal *p = particles; p < particles + BLOSSOM_PETALS; p++) {
-        if (-1.0f != p->age) {
+        if (p->age != -1.0f) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
             p->position.x += p->sway * LUT_Sin12Bit(p->phase);
@@ -190,9 +190,7 @@ void clWCBlossom::Update() {
 
 typedef struct HSD_DObj HSD_DObj;
 
-extern "C" {
 struct clNormal3D;
-}
 
 /* Draws each live petal in view at 0.6 size, turned by its Z, X and Y
  * angles, with its own alpha. */
@@ -202,7 +200,7 @@ void clWCBlossom::Draw() {
     Mtx m;
 
     for (BlossomPetal *e = particles; e < particles + BLOSSOM_PETALS; e++) {
-        if (-1.0f != e->age && Cull_SphereVisible(&e->position, 6.0f)) {
+        if (e->age != -1.0f && Cull_SphereVisible(&e->position, 6.0f)) {
             PSMTXScale(m, 0.6f, 0.6f, 0.6f);
             PSMTXRotRad(rot, 'Z', e->rotation.z);
             PSMTXConcat(m, rot, m);

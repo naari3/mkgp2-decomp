@@ -9,25 +9,23 @@
 
 struct Vec;
 
-extern "C" {
-
 void NokoNoko_Init(float speed);
 void NokoNoko_Shutdown(void);
 void NokoNoko_UpdateAll(void);
 void NokoNoko_Render(void);
 void NokoNoko_StopAllAlive(void);
 int NokoNoko_CountDefeated(void);
-/* The position of the live NokoNoko nearest to pos goes to out; 0 when
- * none is left (or pos or out is null). */
 unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out);
 unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius);
+extern "C" {
+
+/* The position of the live NokoNoko nearest to pos goes to out; 0 when
+ * none is left (or pos or out is null). */
 
 }
 
 #include "game/types/Vec.h"
 
-/* Merged from 7 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct NokoNoko NokoNoko;
 /* The walking Koopa Troopas on the course (nokonoko/NokoNoko.cpp). */
 struct NokoNoko {

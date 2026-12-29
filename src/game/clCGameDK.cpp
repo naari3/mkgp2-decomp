@@ -3,17 +3,14 @@
 
 #include "game/Clamp.h"
 #include "game/GameIds.h"
-#include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/SoundIds.h"
 #include "game/clItemBoxManager.h"
-#include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/nokonoko/NokoNoko.h"
-#include "game/types/size_t.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/ChallengeGoalCamera.h"
@@ -22,12 +19,9 @@
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
 
-#include "game/HsdRefInline.h"
-
 #include "game/types/clCGame.h"
 #include "game/types/clCGameDK.h"
 #include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
 #include "game/RaceClock.h"
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
@@ -71,11 +65,9 @@
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
-#include "game/types/ShotVec.h"
 #include "game/MiniGame.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
-#include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
@@ -83,9 +75,20 @@
 #include "game/MtxTranslationInline.h"
 #include "game/SceneDrawInline.h"
 #include "game/ChallengeFrame.h"
-struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
+#include "game/CGameCoin.hpp"
+#include "game/RaceBeginInline.h"
+struct LakituStart;
+struct clMap;
+struct clCamera;
+struct ChallengeGoalCamera;
+struct clShadow;
+struct HudManager;
+struct IconSet;
+struct clWater;
+struct clCGameDKCoin;
 
-struct RaceSound; extern RaceSound *g_raceSound;
+struct RaceSound;
+extern RaceSound *g_raceSound;
 
 #pragma section R ".extab_user"
 
@@ -98,33 +101,47 @@ struct IconPos { float x, y; };
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no
  * code in this file reads the array. */
 static const int sUnusedIds[10] = {
-    0x14BA, 0x14BB, 0x14BC, 0x14BD, 0x14BE, 0x14BF, 0x14C0, 0x14C1, 0x14C2, 0x14C3
+    RES_COIN_DIGIT_0, RES_COIN_DIGIT_0 + 1, RES_COIN_DIGIT_0 + 2, RES_COIN_DIGIT_0 + 3, RES_COIN_DIGIT_0 + 4,
+    RES_COIN_DIGIT_0 + 5, RES_COIN_DIGIT_0 + 6, RES_COIN_DIGIT_0 + 7, RES_COIN_DIGIT_0 + 8, RES_COIN_DIGIT_0 + 9
 };
-static const IconPos s_iconPos[8] = {
+/* The counter of shells kicked: the plate, a shell, "x", the count, "/" and
+ * the number to reach. */
+enum CounterIcon {
+    ICON_PLATE,
+    ICON_SHELL,
+    ICON_TIMES,
+    ICON_TENS,
+    ICON_ONES,
+    ICON_SLASH,
+    ICON_GOAL_TENS,
+    ICON_GOAL_ONES,
+    ICON_COUNT
+};
+static const IconPos s_iconPos[ICON_COUNT] = {
     { 520.0f, 421.25f }, { 450.0f, 419.25f }, { 485.0f, 421.25f }, { 515.0f, 419.25f },
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },
 };
 
 struct IconSet {
-    ResCtrl icons[8];
+    ResCtrl icons[ICON_COUNT];
     unsigned char exiting;
     float slide;
     IconSet(int count, const IconPos *pos) {
         PreloadResource(RES_CH_COUNTER_PLATE);
         PreloadResource(RES_CH_COUNTER_SLASH);
         PreloadResource(RES_COIN_DIGIT_0);
-        icons[0].resId = RES_CH_COUNTER_PLATE;
-        icons[1].resId = RES_CH_COUNTER_NOKONOKO;
-        icons[2].resId = RES_CH_COUNTER_TIMES;
-        icons[3].resId = RES_BLANK;
-        icons[4].resId = RES_COIN_DIGIT_0;
-        icons[5].resId = RES_CH_COUNTER_SLASH;
-        icons[6].resId = count / 10 + RES_COIN_DIGIT_0;
-        icons[7].resId = count % 10 + RES_COIN_DIGIT_0;
-        icons[5].SetScale(0.8f);
-        icons[6].SetScale(0.6f);
-        icons[7].SetScale(0.6f);
-        for (int i = 0; i < 8; i++) {
+        icons[ICON_PLATE].resId = RES_CH_COUNTER_PLATE;
+        icons[ICON_SHELL].resId = RES_CH_COUNTER_NOKONOKO;
+        icons[ICON_TIMES].resId = RES_CH_COUNTER_TIMES;
+        icons[ICON_TENS].resId = RES_BLANK;
+        icons[ICON_ONES].resId = RES_COIN_DIGIT_0;
+        icons[ICON_SLASH].resId = RES_CH_COUNTER_SLASH;
+        icons[ICON_GOAL_TENS].resId = count / 10 + RES_COIN_DIGIT_0;
+        icons[ICON_GOAL_ONES].resId = count % 10 + RES_COIN_DIGIT_0;
+        icons[ICON_SLASH].SetScale(0.8f);
+        icons[ICON_GOAL_TENS].SetScale(0.6f);
+        icons[ICON_GOAL_ONES].SetScale(0.6f);
+        for (int i = 0; i < ICON_COUNT; i++) {
             icons[i].Show(pos[i].x, pos[i].y);
         }
         exiting = 0;
@@ -151,12 +168,12 @@ inline void IconSet::SetCounter(int shown) {
     }
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
-    icons[3].Clear();
-    icons[4].Clear();
-    icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
-    icons[4].resId = ones + RES_COIN_DIGIT_0;
-    icons[3].Show(s_iconPos[3].x, s_iconPos[3].y);
-    icons[4].Show(s_iconPos[4].x, s_iconPos[4].y);
+    icons[ICON_TENS].Clear();
+    icons[ICON_ONES].Clear();
+    icons[ICON_TENS].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
+    icons[ICON_ONES].resId = ones + RES_COIN_DIGIT_0;
+    icons[ICON_TENS].Show(s_iconPos[ICON_TENS].x, s_iconPos[ICON_TENS].y);
+    icons[ICON_ONES].Show(s_iconPos[ICON_ONES].x, s_iconPos[ICON_ONES].y);
 }
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
@@ -166,11 +183,11 @@ inline void IconSet::UpdateIcons() {
             return;
         }
         slide += 0.1f;
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < ICON_COUNT; i++) {
             icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y);
         }
     }
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < ICON_COUNT; i++) {
         icons[i].DrawOnce(0);
     }
 }
@@ -181,46 +198,6 @@ static bool NkShouldHoldBrake(float accel, float brake) {
         holding = true;
     }
     return holding;
-}
-
-inline void ShotVec::Zero() {
-    x = y = z = 0.0f;
-}
-
-#define CGAMECOIN_DK
-#include "game/CGameCoin.hpp"
-
-inline int clCGameCoinBase::FindFreeShot() {
-    int idx = 0;
-    for (int i = 0; i < 6; i++) {
-        if (shots[i].active == 0) {
-            idx = i;
-            break;
-        }
-    }
-    return idx;
-}
-
-/* Throws a coin from pos with velocity dir, when card play is on. */
-inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
-    if (IsCardPlayAvailable()) {
-        DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
-        if (SoundMgr_IsActive(SE_COIN) == 1) {
-            SoundMgr_Stop(SE_COIN);
-        }
-        SoundMgr_PlaySE(SE_COIN);
-        int i = FindFreeShot();
-        shots[i].active = 1;
-        shots[i].timer = 0;
-        shots[i].alpha = 0.0f;
-        shots[i].rot = 0.0f;
-        shots[i].pos.x = pos->x;
-        shots[i].pos.y = pos->y;
-        shots[i].pos.z = pos->z;
-        shots[i].vel.x = dir->x;
-        shots[i].vel.z = dir->z;
-        shots[i].vel.y = dir->y;
-    }
 }
 
 /* When the kart at pos knocks out a Koopa Troopa within radius, throws a
@@ -235,15 +212,13 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
         dir.x = 0.42f * (0.4f * vel.x + dir.x);
         dir.z = 0.42f * (0.4f * vel.z + dir.z);
         dir.y = 2.0f;
-        clCGameCoinBase *shots = this->shots;
-        shots->FireShot(&hit, &dir);
+        clCGameDKCoin *coins = shots;
+        coins->FireShot(&hit, &dir);
     }
 }
 
 /* Constructor of the Noko Noko challenge mode, the same minigame-ctor shape
- * as clCGameDN::clCGameDN. The TU owns .rodata 0x803561E8..0x80356708, so the
- * icon table and the model file names are addressed off one pool base (r30).
- * Mangled names are mapped in tools/extab_user_renames.json. */
+ * as clCGameDN::clCGameDN. */
 clCGameDK::clCGameDK() {
     float x, z;
 
@@ -258,9 +233,7 @@ clCGameDK::clCGameDK() {
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
     water = new clWater;
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     active = 0;
     won = 0;
     endDelay = 0;
@@ -349,16 +322,14 @@ int clCGameDK::Update() {
     Vec target;
     CheckHit(&pos, 12.0f, hit, dir, vel);
 
-    {
-        ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
-        ItemObject *obj = slot != 0 ? slot->item : 0;
-        if (obj != 0 && obj->sprite.object != 0) {
-            HSD_JObj *joint = obj->sprite.object->ResolveJointByName("item_center_joint");
-            if (joint != 0) {
-                HSD_JObjSetupMatrix(joint);
-                Mtx_GetTranslation(&pos, joint->mtx);
-                CheckHit(&pos, 8.0f, hit, dir, vel);
-            }
+    ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
+    ItemObject *obj = slot != 0 ? slot->item : 0;
+    if (obj != 0 && obj->sprite.object != 0) {
+        HSD_JObj *joint = obj->sprite.object->ResolveJointByName("item_center_joint");
+        if (joint != 0) {
+            HSD_JObjSetupMatrix(joint);
+            Mtx_GetTranslation(&pos, joint->mtx);
+            CheckHit(&pos, 8.0f, hit, dir, vel);
         }
     }
 
@@ -472,8 +443,7 @@ void clCGameDK::Draw() {
         water->Draw();
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
-        environment->RenderSubsystemPass4_Timed();
-        Challenge_DrawScreenEffects();
+        Challenge_DrawOverCourse(environment);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();

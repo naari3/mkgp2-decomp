@@ -3,22 +3,23 @@
 
 #include "game/ItemEffectFlags.h"
 
+/* ItemEffectBus::actionMode while ITEMFX_PUNCTURE is set: the flat rear tyre. */
+enum PunctureSide { PUNCTURE_BOTH, PUNCTURE_LEFT, PUNCTURE_RIGHT };
+
 struct ItemEffectBus {
     struct KartDriver *driver;
     unsigned char bonkPending;
-    unsigned char pad05[3];
     struct KartDriver *nextTarget; /* 0x08: the kart a held item (2E..31) moves on to; clEnemyThink::Collide stores the kart that pushed it */
     unsigned int pad0C;
     ItemEffectMask mask;
     ItemEffectMask snapshot;
     unsigned char positionPending;
-    unsigned char pad21[3];
     float timer24;
     float slipYawRate;     /* yaw turned per frame by a slip or spin (horn, attract demo, hit posture, traps); above 4 degrees the skid effect shows */
-    int actionMode;
+    int actionMode;        /* PunctureSide; the other items pass one too, nothing reads it */
     float position[3];
     float bonkPosition[3];
-    float timer48;
+    float lean;       /* how far the kart leans, in radians (KartVisual); nothing reads it */
     int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while ITEMFX_KIN_STUCK is set (KartVisual) */
     int struckFrames;
     ItemEffectBus(struct KartDriver *driver);
@@ -42,14 +43,14 @@ struct ItemEffectBus {
         bonkPosition[0] = o.bonkPosition[0];
         bonkPosition[1] = o.bonkPosition[1];
         bonkPosition[2] = o.bonkPosition[2];
-        timer48 = o.timer48;
+        lean = o.lean;
         heldItemType = o.heldItemType;
         struckFrames = o.struckFrames;
     }
     ~ItemEffectBus();
 
     void Commit(ItemEffectMask mask);
-    void ClearByTable8(unsigned int flags);
+    void ClearGroups(unsigned int flags);
     void RegisterBonkPosition(float x, float y, float z);
     void ApplyItemEventClear(unsigned int event);
     void ApplyItemEventSet(unsigned int event, int mode);

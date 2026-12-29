@@ -1,6 +1,5 @@
 /* clMnTaskInterface's tables leave Finish/Update/Draw pure (null slots). */
 #include "game/FlowScene.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/types/clMnTaskManager.h"
 
 /*
@@ -10,7 +9,6 @@
  * clMnPopup.cpp end. Built with -inline deferred like clMnPopup.cpp: the
  * functions are written highest address first.
  */
-
 
 clMnTaskInterface::clMnTaskInterface(int id_) : clYTaskInterface(id_) {}
 
@@ -32,7 +30,7 @@ void clMnTaskManager::Update() {
     while (it != tasks.end()) {
         clMnTaskInterface *t = *it;
         if (t->CanUpdate()) {
-            t->Update();
+            t->run();
         }
         ++it;
     }

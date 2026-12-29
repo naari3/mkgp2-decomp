@@ -8,12 +8,7 @@
  * virtuals are generated after every create function, last scene first, and
  * the class data comes out in reverse. */
 
-#include "game/types/clSceneInterface.h"
-
-#include "game/types/clMenuInput.h"
-
 #include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/types/FlowDispatcher.h"
 #include "game/SceneCreators.h"
 #include "game/main.h"
@@ -25,11 +20,7 @@
 #include "game/RaceHudTransition.h"
 #include "game/clSpriteViewer.h"
 #include "game/clYokome.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-extern "C" {
 #include "dolphin/demo/DEMOPuts.h"
-}
 
 /* The scene table main() hands to FlowDispatcher_Create: each entry is a
  * scene's constructor, its name in the debug scene list and its flags. */

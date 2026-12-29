@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/clJobRunner.h"
-#include "game/types/size_t.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameMR.h"
 #include "game/types/clCGameDK.h"
@@ -150,6 +149,7 @@ const int g_mgCoinDK[6] = {
     1,
     1
 };
+
 /* The KP rows are read through g_miniGameCoinTables as CoinTable::byCount. */
 const int g_mgCoinKP_cc0h0[4] = {
     3, 6, 9, 15
@@ -325,6 +325,7 @@ const void *g_miniGameCardCourseData[8][3][2] = {
         { &g_mgCardDN[4], &g_mgCardDN[5] }
     }
 };
+
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
  * reached through g_miniGameCoinTables. The four groups A-D hold six copies
  * each of the same thresholds. */
@@ -436,6 +437,7 @@ const void *g_miniGameCourseData[8][3][2] = {
         { &g_mgCourseDN[4], &g_mgCourseDN[5] },
     },
 };
+
 /* The course row of the mini-game tables for the current cup (ura cups
  * 9.. share the rows of cups 1..). */
 static int course_index() {
@@ -465,7 +467,7 @@ int clCGame::Update() {}
 
 /* The challenge time limit by cup, class and ura course, from the card
  * table when playing with a card. 0 when any of them is unknown. */
-extern "C" int MiniGame_GetTimerValue() {
+int MiniGame_GetTimerValue() {
     int cup = CupIndex();
     int ura = IsUraCourseFromSubMode();
     int cc = g_ccClass;
@@ -480,15 +482,14 @@ extern "C" int MiniGame_GetTimerValue() {
 
 /* The distance the jump-distance game (clCGameDN) must reach; the table
  * lookup is gone in this build, so it is always 0. */
-extern "C" int MiniGame_GetTargetDistance() {
-    int cup = CupIndex();
-    if (cup < 0 || IsUraCourseFromSubMode() < 0) {
+int MiniGame_GetTargetDistance() {
+    if (CupIndex() < 0 || IsUraCourseFromSubMode() < 0) {
         return 0;
     }
     return 0;
 }
 
-extern "C" int IsUraCourseFromSubMode() {
+int IsUraCourseFromSubMode() {
     return g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
 }
 
@@ -525,12 +526,11 @@ clCGame::~clCGame() {
     SetCourseScene3D(0);
 }
 
-extern "C" {
 /* The mini-game's course data for the course, class and half, from the card
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
-    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
+    int half = IsUraCourseFromSubMode();
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -545,7 +545,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
+    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL;
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -553,22 +553,20 @@ union CoinTable *MiniGame_GetCoinTable() {
     }
     return (union CoinTable *)g_miniGameCoinTables[course][cc][half];
 }
-}
 
 /* The static initializer saves r14..r31 with stmw. The step tables are const
  * objects on purpose: stores into a non-const table get a scheduling edge
  * from the stmw and the prologue comes out in another order
  * (docs/regalloc_patterns.md section 121). */
 
+/* card2.cpp; no header declares it */
+extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
+
 /* The challenge helpers at the start of the file's .text
  * (0x80122BB0..0x80122E80), written last because of -inline deferred: the
  * result handlers, the scene transition and the brake-hold timer every
  * mini-game uses. The timer's literals (.sdata2 0x806D6E40..0x806D6E4C)
  * follow the four end markers above, which puts the timer in this file. */
-
-/* card2.cpp; no header declares it */
-extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
-
 int clCGame::TransitionToResult() {
     SetSyncTarget(SYNC_PLAY_END);
     return SCENE_RESULT;
@@ -579,6 +577,7 @@ static int CupIndexOf(int cup) {
     ToCupRankColumn(cup);
     return cup;
 }
+
 /* The same index, taken from where the cup is stored. The pointer is const
  * itself, which keeps this read apart from the caller's own reads of the
  * cup. */
@@ -591,11 +590,13 @@ static int CupIndexAt(const int *const cup) {
     }
     return idx;
 }
+
 static void CheckCard(int round, int cc, int cup) {
     if (cup >= 0 && round >= 0 && cc >= 0) {
         IsCardPlayAvailable();
     }
 }
+
 /* Records the challenge's result on the card: a cleared challenge marks the
  * cup cleared, returning 1 when it already was, and checks the card; a
  * failed one records the attempt. Also tells the round result whether the
@@ -603,7 +604,7 @@ static void CheckCard(int round, int cc, int cup) {
 int clCGame::CalcResultText(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
-    int afterFinal = g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
+    int afterFinal = IsUraCourseFromSubMode();
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
             if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, afterFinal) == 1) {
@@ -614,12 +615,12 @@ int clCGame::CalcResultText(unsigned char goal, int text) {
         PlayStats_OnMissionResult_Stub();
         CheckCard(g_roundIndex > ROUND_INDEX_LAST_NORMAL, g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
-            Empty_NokoNokoHook((int)hook, 0, text);
+            hook->NokoNokoHook(0, text);
         }
     } else {
         PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 0);
         if (hook != 0) {
-            Empty_NokoNokoHook((int)hook, -1, text);
+            hook->NokoNokoHook(-1, text);
         }
     }
     RoundResult_GetInstance()->challengeGoal = goal;
@@ -646,7 +647,7 @@ const int g_miniGameResultSounds[CHARA_COUNT][2] = {
 static void PlayFinishSounds(int character, int won) {
     RaceSound_OnFinish(won);
     if (g_cupId == CUP_RB_CHALLENGE) {
-        ClSound_StopGroup(g_characterId + 9);
+        clSound::stopGroup(g_characterId + 9);
     }
     SoundMgr_PlaySE(g_miniGameResultSounds[character][won ? 0 : 1]);
 }

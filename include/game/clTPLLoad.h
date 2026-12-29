@@ -1,21 +1,11 @@
 #ifndef GAME_CLTPLLOAD_H
 #define GAME_CLTPLLOAD_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-extern "C" {
-
 void OverlayView_Setup(unsigned int mode);
-
-}
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+void G2DSprite_GetWrapSize(float *, float *);
 extern "C" {
 
-void G2DSprite_GetWrapSize(float *, float *);
+
 
 }
 

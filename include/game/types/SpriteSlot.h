@@ -30,22 +30,16 @@ struct SpriteAnimEntry;
 struct SpriteSlot {
     /* 0x000 */ unsigned char flags;  /* SpriteSlotFlag */
     /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitBillboard, 1 = SpriteSlot::Init; never read */
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct clNormal3D *object;  /* the model */
     /* 0x008 */ unsigned char modelIndex;  /* row of g_itemDescriptorTable */
     /* 0x009 */ signed char anim;
     /* 0x00A */ signed char state;  /* SpriteAnimState */
-    /* 0x00B */ unsigned char pad_00B[0x1];
     /* 0x00C */ float frame;
     /* 0x010 */ float speed;
     /* 0x014 */ signed char animated;
-    /* 0x015 */ unsigned char pad_015[0x3];
     /* 0x018 */ float alpha;
-    /* 0x01C */ float r;
-    /* 0x020 */ float g;
-    /* 0x024 */ float b;
+    /* 0x01C */ Vec color;  /* red, green, blue; 1 is the model's own */
     /* 0x028 */ signed char castShadow;  /* item objects: draw the ground shadow */
-    /* 0x029 */ unsigned char pad_029[0x3];
     /* 0x02C */ float translate_dx;
     /* 0x030 */ float translate_dy;
     /* 0x034 */ float matrix[3][4];  /* SpriteSlot::SetMatrixSourceEnabled */

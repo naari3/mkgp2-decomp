@@ -6,8 +6,6 @@
 #include "game/InputButtons.h"
 #include "game/types/clMenu.h"
 
-#include "game/types/operator_new.h"
-
 #include "game/types/clInputInterface.h"
 
 #include "game/Profiler.h"
@@ -38,10 +36,8 @@ clMenu::~clMenu() {}
 /* Blinks the cursor and moves it over the visible rows (wrapping); returns
  * the cursor row when one is picked, else FLOWJUMP_STAY. */
 int clMenu::Update() {
-    unsigned char decide;
-
     int dir = 0;
-    decide = 0;
+    unsigned char decide = 0;
     blink++;
     blink &= 0x1F;
     clInputInterface *p = GetInputManager()->GetPlayer(0);

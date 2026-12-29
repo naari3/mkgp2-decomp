@@ -4,16 +4,15 @@
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/objview/PartRender.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/clWCSnow.h"
 #include <dolphin/mtx.h>
 #include "game/clNormal3D.h"
+#include "game/Lerp.h"
 
 /* Flakes in the particles array. */
 enum { SNOW_PARTICLES = 50 };
@@ -50,6 +49,7 @@ clWCSnow::~clWCSnow() {
     delete[] particles;
     DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
+
 inline SnowParticle *clWCSnow::FindFree() {
     for (int i = 0; i < SNOW_PARTICLES; i++) {
         if (particles[i].active == 0) {
@@ -58,24 +58,28 @@ inline SnowParticle *clWCSnow::FindFree() {
     }
     return 0;
 }
+
 inline float clWCSnow::RandomX(float lo, float hi) {
     if (randomX >= 64) {
         randomX = 0;
     }
     return (hi - lo) * g_randTable64[randomX++] + lo;
 }
+
 inline float clWCSnow::RandomY(float lo, float hi) {
     if (randomY >= 48) {
         randomY = 0;
     }
     return (hi - lo) * g_randTable48[randomY++] + lo;
 }
+
 inline float clWCSnow::RandomDelay(float lo, float hi) {
     if (randomDelay >= 64) {
         randomDelay = 0;
     }
     return (hi - lo) * g_randTable64[randomDelay++] + lo;
 }
+
 inline float clWCSnow::RandomParam(float lo, float hi) {
     if (randomParam >= 48) {
         randomParam = 0;
@@ -218,6 +222,7 @@ void clWCSnow::Update() {
         }
     }
 }
+
 /* Draws each live snowflake: its x and y (0..1 across the screen) and
  * depth give a point in the view frustum, which the inverse view matrix
  * puts in the world; the flake is drawn there at a tenth of the model's
@@ -241,11 +246,11 @@ void clWCSnow::Draw() {
         Mtx m;
         for (i = 0; i < SNOW_PARTICLES; i++) {
             p = &particles[i];
-            if (p->active != 0 && 0.0f != p->alpha) {
+            if (p->active != 0 && p->alpha != 0.0f) {
                 float y = -p->depth * height;
                 float x = p->depth * width;
-                pos.x = p->x * (-x - x) + x;
-                pos.y = p->y * (-y - y) + y;
+                pos.x = Lerp(x, -x, p->x);
+                pos.y = Lerp(y, -y, p->y);
                 pos.z = p->depth;
                 PSMTXMultVec(view, &pos, &pos);
                 PSMTXScale(m, 0.1f, 0.1f, 0.1f);

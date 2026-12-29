@@ -36,7 +36,7 @@ struct PlayCamShake {
     Vec GetOffset() const;
 };
 
-/* clPlayCamera::holdMode (PlayCamera_SetHoldMode): what the race camera
+/* clPlayCamera::holdMode (clPlayCamera::SetHoldMode): what the race camera
  * looks at while an item holds the kart. */
 enum PlayCamHold {
     CAMHOLD_FOLLOW = 0,     /* the normal chase camera */

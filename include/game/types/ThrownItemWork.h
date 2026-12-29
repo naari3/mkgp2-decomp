@@ -12,13 +12,12 @@ typedef struct ThrownItemWork ThrownItemWork;
 struct ThrownItemWork {
     /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */
     /* 0x001 */ unsigned char bounces;         /* bounces left; nonzero = hits on rebound */
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float frame;  /* animation / pulse frame */
     /* 0x018 */ union {
         float groundY;
         float tether;
-    } u18;
+    };
     /* 0x01C */ float tetherScale;
     /* 0x020 */ unsigned char pad_020[0x14];
     /* 0x034 */ Vec anchor;  /* launch point; rebound direction */

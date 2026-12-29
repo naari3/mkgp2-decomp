@@ -67,15 +67,18 @@ inline unsigned char nsWakeup::clSteerChecker::Ready() {
     if (result == 2 || result == 3) return 1;
     return 0;
 }
+
 inline void nsWakeup::clSteerChecker::Init() {
     state = 1; step = PMF_OF_AS(CardStep, &clSteerChecker::StepStatus);
     result = 1; counter = 0;
     StrPcb_GetInstance()->BeginTimedNeutral();
 }
+
 inline int nsWakeup::clSteerChecker::Tick() {
     ++counter;
     return PMF_CALL(this, step)();
 }
+
 inline void nsWakeup::clSteerChecker::After() {
 }
 inline void nsWakeup::clSteerChecker::Draw() {

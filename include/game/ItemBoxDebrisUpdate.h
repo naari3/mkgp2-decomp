@@ -28,14 +28,11 @@ static inline unsigned char DebrisParticle_Tick(DebrisParticle *p)
 
 static inline unsigned char DebrisBurst_Tick(DebrisBurst *self)
 {
-    int alive;
-    int i;
-
     if (self->active == 0) {
         return 0;
     }
-    alive = 0;
-    for (i = 0; i < DEBRIS_PIECES; i++) {
+    int alive = 0;
+    for (int i = 0; i < DEBRIS_PIECES; i++) {
         if (DebrisParticle_Tick(&self->particles[i]) == 1) {
             alive++;
         }

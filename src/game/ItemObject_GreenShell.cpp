@@ -35,6 +35,9 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
+#include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
 
 /* Defined below. */
 extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
@@ -71,7 +74,7 @@ void Item_Tick_Shell(ItemObject *self) {
         if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_GreenShell_Held(self, w);
         break;
@@ -109,10 +112,10 @@ void Item_Tick_Shell(ItemObject *self) {
         }
         w->eff = 0;
         w->spark = 0;
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     if (w->eff != 0) {
         Vec3_Copy(&w->eff->pos, &self->position);
         w->eff->scale = 0.7f * self->scale;
@@ -136,7 +139,7 @@ inline void GreenShellWork::StopRollSE() {
 
 static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
-    w->phase = Angle_Wrap(DEG_TO_RAD(30.0f) + w->phase);
+    Angle_TurnBy(w->phase, 30.0f);
     self->rotation.x = DEG_TO_RAD(45.0f) * sinf(w->phase);
     self->EaseScale(1.75f);
 }
@@ -151,44 +154,44 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->variant != 0) {
+        if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                                            g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 1;
-            Item_SetStep(self, ITEM_STEP_THROWN);
+            self->SetStep(ITEM_STEP_THROWN);
             break;
         }
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
             w->setEffect = ItemObject_AllocItemSetEffect();
-            Item_BeginFadeIn(self);
+            self->BeginFadeIn();
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnItemSetHand(w->setEffect, ITEMHOLD_FADE_IN, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
-            Item_HideInFirstPerson(self, w->driver);
+            self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&w->setEffect);
-                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
                 Item_FreeAndClear(&w->setEffect);
-                Item_Finish(self);
+                self->Finish();
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
+                KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
                 break;
             }
             break;
@@ -197,7 +200,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->groundY = self->position.y - w->groundY;
             if (self->kind != ITEM_BLACK_KOURA) {
@@ -239,8 +242,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        self->AccelForClass(17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
         Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
         GreenShell_Spin(self, w);
@@ -252,14 +254,9 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             if (hit == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, w->driver);
             }
-            Item_HitOffKeepTarget(self, &w->target);
-            if (hit == ITEMCOLL_HIT) {
-                w->bounces = 1;
-            } else {
-                w->bounces = 0;
-            }
+            self->EndHit(&w->target, &w->bounces, hit);
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_HIT_KART);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, w->driver);
@@ -269,25 +266,25 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             w->timers[1] = 5;
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
+            self->ReportHitKeepTarget(&w->driver, &w->target);
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, w->timers[1]);
+        self->BackOnTrackAfter(w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
+            self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_KnockUp(self, 0.1f);
+                self->KnockUp(0.1f);
                 w->StopRollSE();
-                Item_React(self, ITEM_REACT_ITEM_HIT);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
             w->StopRollSE();
-            Item_React(self, ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
         if (self->CheckWallCollision(&n)) {
@@ -297,23 +294,19 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             if (w->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             } else {
-                Item_HitOff(self);
+                self->HitOff();
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0, HITFX_NONE);
                 w->StopRollSE();
-                Item_React(self, ITEM_REACT_WALL);
+                self->React(ITEM_REACT_WALL);
                 return;
             }
         }
         if (!self->AdvanceProjectileGravity(&w->groundY, 7.0f, 1.0f, -0.2f)) {
-            Item_HitOff(self);
-            w->StopRollSE();
-            Item_React(self, ITEM_REACT_FELL);
+            self->StopRolling(w, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOff(self);
-            w->StopRollSE();
-            Item_React(self, ITEM_REACT_TIMEOUT);
+            self->StopRolling(w, ITEM_REACT_TIMEOUT);
             return;
         }
         SoundMgr_LoopSE(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
@@ -329,18 +322,18 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-        Item_BeginFallFade(self, &w->timers[0]);
+        self->BeginFallFade(&w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
-        if (Item_FadeStep(self, 0.05f)) {
-            Item_Finish(self);
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
-    Item_FallUnlessTimeout(self, -0.2f);
+    self->FallUnlessTimeout(-0.2f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += gy - w->groundY;
         w->groundY = gy;
@@ -365,8 +358,8 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
-                Vec2_RotateX(&v, &v, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-                Vec2_RotateY(&v, &v, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                Vec2_RotateX(&v, &v, Rand_Angle(-90.0f, -30.0f));
+                Vec2_RotateY(&v, &v, Rand_Angle(-180.0f, 180.0f));
                 Vec3_Scale(0.2f, &s, &self->velocity);
                 Vec3_Lerp(&e->vel, v, s, 0.5f);
                 e->scale = 0.4f * self->scale;
@@ -386,7 +379,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
         }
         break;
     }
-    Item_Finish(self);
+    self->Finish();
 }
 
 /* Bounces off the kart it struck; when the rebound ends the hit lands
@@ -417,12 +410,12 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
-    Item_ReturnToOwner(self, &w->groundY, &w->spin, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&w->groundY, &w->spin, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
-    Item_OrbitHitter(self, &w->launchPos, &w->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&w->launchPos, &w->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w) {

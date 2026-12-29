@@ -6,17 +6,15 @@
 #include "game/types/Vec.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/types/clEnemyItemDegu.h"
 #include "game/clNormal3D.h"
 #include "game/AIItemSlot.h"
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
+#include <dolphin/mtx.h>
 extern "C" {
 int g_deguItemIndex;
-#include <dolphin/mtx.h>
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 /* Starts empty and finds the race slot that the kart owns. */
@@ -38,7 +36,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
         }
     }
 }
-extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex = 0; }
+void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex = 0; }
 
 /* Once a frame after the start: tries to use the held item; once used and
  * the kart can take a new one, the item slot is free again and the target

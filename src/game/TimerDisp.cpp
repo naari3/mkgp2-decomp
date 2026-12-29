@@ -4,13 +4,13 @@
  * card / continue screens.
  */
 
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
-#include "game/TimerDisp.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/clTimerDisp.h"
+#include "game/SafeDelete.h"
 
 /* The digit images (n is TIMER_DIGIT_0 + n); the digit animations name their
  * digit parameters after the image they start with. From 5 seconds down
@@ -31,27 +31,23 @@ clTimerDisp::clTimerDisp() {
     visible = 1;
     x = 584.0f;
     y = 56.0f;
-    rings[0] = new Sprite(0xA6);
-    rings[1] = new Sprite(0xA5);
-    rings[2] = new Sprite(0xA4);
-    rings[3] = new Sprite(0xA3);
-    digitSpr[0] = new Sprite(0xA2);
-    digitSpr[1] = new Sprite(0xA1);
-    digitSpr[2] = new Sprite(0xA0);
+    rings[0] = new Sprite(SPR_ANI_TIMER_RING_START);
+    rings[1] = new Sprite(SPR_ANI_TIMER_RING_LOOP);
+    rings[2] = new Sprite(SPR_ANI_TIMER_RING_LAST5_START);
+    rings[3] = new Sprite(SPR_ANI_TIMER_RING_LAST5_LOOP);
+    digitSpr[0] = new Sprite(SPR_ANI_TIMER_NUMBER_XX);
+    digitSpr[1] = new Sprite(SPR_ANI_TIMER_NUMBER_X);
+    digitSpr[2] = new Sprite(SPR_ANI_TIMER_NUMBER_LAST);
     rings[1]->SetLoop(1);
     rings[3]->SetLoop(1);
     for (int i = 0; i < 4; i++) {
         rings[i]->SetPos(x, y);
     }
-    digitSpr[0]->SetPos(x, 8.0f + y);
-    digits[0][0] = 0;
-    digits[0][1] = 0;
-    digitSpr[1]->SetPos(x, 8.0f + y);
-    digits[1][0] = 0;
-    digits[1][1] = 0;
-    digitSpr[2]->SetPos(x, 8.0f + y);
-    digits[2][0] = 0;
-    digits[2][1] = 0;
+    for (int i = 0; i < 3; i++) {
+        digitSpr[i]->SetPos(x, 8.0f + y);
+        digits[i][0] = 0;
+        digits[i][1] = 0;
+    }
     digits[0][0] = digitSpr[0]->FindParam(TIMER_DIGIT_0);
     digits[0][1] = digitSpr[0]->FindParam(TIMER_DIGIT_0 + 1);
     digits[1][0] = digitSpr[1]->FindParam(TIMER_DIGIT_0);
@@ -61,16 +57,10 @@ clTimerDisp::clTimerDisp() {
 clTimerDisp::~clTimerDisp() {
     int i;
     for (i = 0; i < 4; i++) {
-        if (rings[i]) {
-            delete rings[i];
-            rings[i] = 0;
-        }
+        SAFE_DELETE(rings[i]);
     }
     for (i = 0; i < 3; i++) {
-        if (digitSpr[i]) {
-            delete digitSpr[i];
-            digitSpr[i] = 0;
-        }
+        SAFE_DELETE(digitSpr[i]);
     }
 }
 

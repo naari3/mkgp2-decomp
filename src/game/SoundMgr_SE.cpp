@@ -74,9 +74,9 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     SoundMgr_SetSurround(se, pan_z);
 }
 
-/* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
- * 0xBF are "no sound". */
-void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
+/* Moves a playing SE id, tagged with a channel number in bits 27..30, to
+ * `pos`. Ids 0 and 0xBF are "no sound". */
+void SoundMgr_SetPos_WithChannel(unsigned int id, Vec pos, int channel) {
     if (id != 0 && id != 0xbf) {
         if (channel > 0) {
             id |= SE_CHANNEL(channel);

@@ -1,6 +1,5 @@
 /* ChallengeDemo_Create: creates the challenge demo scene for the current
  * challenge cup (cups 9..16). */
-#include "game/types/size_t.h"
 #include "game/GameIds.h"
 
 #include "game/types/operator_new.h"
@@ -21,7 +20,7 @@
 #include "game/ChallengeDemo_Create.h"
 
 /* The demo scene of this challenge cup, or 0 for another cup. */
-extern "C" clJobRunner *ChallengeDemo_Create()
+clJobRunner *ChallengeDemo_Create()
 {
     PlayStats_OnMissionSceneInit_Stub();
     switch (g_cupId) {

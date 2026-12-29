@@ -41,46 +41,46 @@ inline void CardRenew::TickChoice() {
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (this->credit->done == 1) {
-        this->panel->Update(dir, press);
-        this->timeLeft -= 1.0f / 60.0f;
-        if (this->timeLeft < 0.0f) {
-            this->timeLeft = 0.0f;
+    if (credit->done == 1) {
+        panel->Update(dir, press);
+        timeLeft -= 1.0f / 60.0f;
+        if (timeLeft < 0.0f) {
+            timeLeft = 0.0f;
         }
     } else {
-        this->panel->Update(0, 0);
+        panel->Update(0, 0);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (this->coins != coins) {
-        this->timeLeft = 20.0f;
+        timeLeft = 20.0f;
     }
     this->coins = coins;
-    if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
-        this->panel->Choose(1, 1);
+    if (panel->Choice() == 1 || timeLeft <= 0.0f) {
+        panel->Choose(1, 1);
         SetRumbleOutput(0, 0);
-        this->msg->autoClose = 0;
-        if (this->rewrite == 1) {
-            this->state = CardRenew::STATE_REWRITE;
-            this->msg->SetLayout(FLOWMSG_SAVING);
+        msg->autoClose = 0;
+        if (rewrite == 1) {
+            state = CardRenew::STATE_REWRITE;
+            msg->SetLayout(FLOWMSG_SAVING);
         } else {
             PlayerData_ResetForFlow();
-            this->state = CardRenew::STATE_EJECT;
+            state = CardRenew::STATE_EJECT;
             card_eject_init();
-            this->msg->SetLayout(FLOWMSG_TAKE_CARD);
+            msg->SetLayout(FLOWMSG_TAKE_CARD);
         }
-    } else if (this->panel->Choice() == 0) {
+    } else if (panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_RENEW) > 0) {
-            this->credit->Show();
-            this->panel->state = ChoicePanel::STATE_CHOOSING;
+            credit->Show();
+            panel->state = ChoicePanel::STATE_CHOOSING;
             if (GetInput()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
         } else {
-            this->state = CardRenew::STATE_CREATE;
-            this->timeLeft = -1.0f;
+            state = CardRenew::STATE_CREATE;
+            timeLeft = -1.0f;
             card_save_trigger(1);
-            this->msg->SetLayout(FLOWMSG_RENEWED);
-            this->msg->autoClose = 0;
+            msg->SetLayout(FLOWMSG_RENEWED);
+            msg->autoClose = 0;
             SetRumbleOutput(0, 0);
         }
     }
@@ -96,34 +96,34 @@ inline void CardRenew::TickCreate() {
             DebugPrintf("flow_card_renew - create - ERR_PRINT\n");
             break;
         case CARDRW_CARD_EMPTY:
-            this->SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
+            SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+            SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_OK:
             DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
             Finish();
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_RENEW);
-            this->state = CardRenew::STATE_CLOSE;
+            state = CardRenew::STATE_CLOSE;
             break;
         }
     } else if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
-        if (this->msg->layout != FLOWMSG_TAKE_OLD_CARD) {
-            this->msg->Close();
-            this->msg->SetLayout(FLOWMSG_TAKE_OLD_CARD);
-            this->msg->autoClose = 0;
+        if (msg->layout != FLOWMSG_TAKE_OLD_CARD) {
+            msg->Close();
+            msg->SetLayout(FLOWMSG_TAKE_OLD_CARD);
+            msg->autoClose = 0;
         }
     } else if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
-        if (this->msg->state != FlowPanel::STATE_CLOSED) {
-            this->msg->Close();
+        if (msg->state != FlowPanel::STATE_CLOSED) {
+            msg->Close();
         }
     }
 }
@@ -132,37 +132,37 @@ inline void CardRenew::TickRewrite() {
     switch (CardCmd_GetSubStep()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
-        if (this->msg->layout != FLOWMSG_SAVING) {
-            this->msg->Close();
-            this->msg->SetLayout(FLOWMSG_SAVING);
+        if (msg->layout != FLOWMSG_SAVING) {
+            msg->Close();
+            msg->SetLayout(FLOWMSG_SAVING);
         }
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
-        if (this->msg->layout != FLOWMSG_TAKE_CARD) {
-            this->msg->Close();
-            this->msg->SetLayout(FLOWMSG_TAKE_CARD);
+        if (msg->layout != FLOWMSG_TAKE_CARD) {
+            msg->Close();
+            msg->SetLayout(FLOWMSG_TAKE_CARD);
         }
         break;
     }
-    if (this->kicked == 0) {
+    if (kicked == 0) {
         if (!card_rw_kick_state_machine()) {
             return;
         }
-        this->kicked = 1;
+        kicked = 1;
     }
     if (card_rw_state_machine()) {
         if (!RWError()) {
             PlayerData_ResetForFlow();
             Finish();
-            this->state = CardRenew::STATE_CLOSE;
+            state = CardRenew::STATE_CLOSE;
         }
     }
 }
 
 inline void CardRenew::Finish() {
-    this->panel->Close();
-    this->msg->Close();
+    panel->Close();
+    msg->Close();
     FlowGuide_Close();
 }
 
@@ -177,28 +177,28 @@ inline void CardRenew::TickEject() {
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+            SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_OK:
             DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");
             Finish();
-            this->state = CardRenew::STATE_CLOSE;
+            state = CardRenew::STATE_CLOSE;
             break;
         }
     }
 }
 
 inline void CardRenew::Update() {
-    switch (this->state) {
+    switch (state) {
     case CardRenew::STATE_OPEN:
-        if (this->panel->IsOpen() == 1) {
-            this->state = CardRenew::STATE_CHOICE;
+        if (panel->IsOpen() == 1) {
+            state = CardRenew::STATE_CHOICE;
             SetRumbleOutput(0, 1);
         }
         break;
@@ -215,25 +215,25 @@ inline void CardRenew::Update() {
         TickEject();
         break;
     case CardRenew::STATE_CLOSE:
-        if (this->noticeOnly != 0 || (this->credit->done != 0 && this->panel->state == ChoicePanel::STATE_CLOSED)) {
-            if (this->msg->state == FlowPanel::STATE_CLOSED) {
-                this->state = CardRenew::STATE_DONE;
+        if (noticeOnly != 0 || (credit->done != 0 && panel->state == ChoicePanel::STATE_CLOSED)) {
+            if (msg->state == FlowPanel::STATE_CLOSED) {
+                state = CardRenew::STATE_DONE;
             }
         }
         break;
     case CardRenew::STATE_DONE:
         break;
     case CardRenew::STATE_NOTICE:
-        if (this->msg->state == FlowPanel::STATE_CLOSED) {
+        if (msg->state == FlowPanel::STATE_CLOSED) {
             PlayerData_ResetForFlow();
-            this->msg->autoClose = 0;
-            if (this->rewrite == 1) {
-                this->state = CardRenew::STATE_REWRITE;
+            msg->autoClose = 0;
+            if (rewrite == 1) {
+                state = CardRenew::STATE_REWRITE;
                 card_rw_kick_state_machine();
             } else {
-                this->state = CardRenew::STATE_EJECT;
+                state = CardRenew::STATE_EJECT;
                 card_eject_init();
-                this->msg->SetLayout(FLOWMSG_TAKE_CARD);
+                msg->SetLayout(FLOWMSG_TAKE_CARD);
             }
         }
         break;
@@ -241,14 +241,14 @@ inline void CardRenew::Update() {
         g_flowHintFade = -1;
         return;
     }
-    this->msg->Update(GetInput()->held == 1);
-    if (this->noticeOnly == 0) {
-        if (this->state != CardRenew::STATE_CHOICE) {
-            this->panel->Update(0, 0);
+    msg->Update(GetInput()->held == 1);
+    if (noticeOnly == 0) {
+        if (state != CardRenew::STATE_CHOICE) {
+            panel->Update(0, 0);
         }
-        this->credit->Update();
+        credit->Update();
     }
-    FlowTimer_Set(this->timeLeft);
+    FlowTimer_Set(timeLeft);
 }
 
 inline CardRenew::~CardRenew() {
@@ -258,14 +258,14 @@ inline CardRenew::~CardRenew() {
 }
 
 inline void CardRenew::Draw() {
-    if (this->state == CardRenew::STATE_ERROR) {
-        DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
+    if (state == CardRenew::STATE_ERROR) {
+        DRAW_CARD_ERROR(errTex, errCode, errCode != 0)
     } else {
-        if (this->noticeOnly == 0) {
-            this->panel->Draw();
+        if (noticeOnly == 0) {
+            panel->Draw();
         }
-        this->msg->Draw();
-        this->credit->Draw();
+        msg->Draw();
+        credit->Draw();
     }
 }
 

@@ -791,7 +791,6 @@ int AssignAlphaKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
     return -1;
 }
 
-extern GXTevAlphaArg alpha_reg_args[4];
 
 static int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 {

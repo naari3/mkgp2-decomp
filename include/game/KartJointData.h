@@ -1,8 +1,6 @@
 #ifndef GAME_KARTJOINTDATA_H
 #define GAME_KARTJOINTDATA_H
 
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
 extern const char *chara_mario_hand_fin_joint[];
 extern const char *chara_mario_hand_goo_joint[];

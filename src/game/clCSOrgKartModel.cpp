@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "game/clNormal3D.h"
@@ -22,14 +21,9 @@
 #include "game/PreviewLight.h"
 #include "game/clGame.h"
 #include "game/types/str_fns.h"
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-}
-
 #include "game/JObjInline.h"
-#define CLCSORGKARTMODEL_IMPL
 #include "game/types/clCSOrgKartModel.h"
-
 #include "game/KartPreviewAnims.h"
 
 static const char *drivers[CHARA_COUNT] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
@@ -43,6 +37,18 @@ inline void clCSOrgKartModel::PlaceTire(HSD_JObj *&tire, const char *name) {
 
 inline void clCSOrgKartModel::HideTire(const char *joint) {
     HSD_JObjSetFlagsAll(tires->ResolveJointByName(joint), JOBJ_HIDDEN);
+}
+
+inline void clCSOrgKartModel::DrawPony() {
+    if (pony != 0) {
+        HSD_JObj *j = ponyJoint;
+        if (j != 0) {
+            HSD_JObjSetupMatrix(j);
+            pony->SetAnimBinding(j->mtx);
+            pony->DriveAnimMatrix();
+            pony->RenderJObjTree(7);
+        }
+    }
 }
 
 /* A kart for the select screens, optionally with its driver (and Peach's
@@ -88,32 +94,31 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
             break;
         }
         sprintf(buf, "chara_%s_hand_goo_joint", drivers[character]);
-        handJoints[0] = driver->ResolveJointByName(buf);
+        handGooJoint = driver->ResolveJointByName(buf);
         sprintf(buf, "chara_%s_hand_pa_joint", drivers[character]);
-        handJoints[1] = driver->ResolveJointByName(buf);
+        handPaJoint = driver->ResolveJointByName(buf);
         sprintf(buf, "chara_%s_hand_fin_joint", drivers[character]);
-        handJoints[2] = driver->ResolveJointByName(buf);
-        HSD_JObjSetFlags(handJoints[1], JOBJ_HIDDEN);
-        HSD_JObjSetFlags(handJoints[2], JOBJ_HIDDEN);
+        handFinJoint = driver->ResolveJointByName(buf);
+        HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
     }
     if (variant >= 2) {
         tires = new clNormal3D(tireFiles[character_], flag);
     } else {
         tires = new clNormal3D("cart_tire.dat", flag);
     }
-    tireJoints[0] = tires->ResolveJointByName("cart_tireset_fl_joint");
-    tireJoints[1] = tires->ResolveJointByName("cart_tireset_fr_joint");
-    tireJoints[2] = tires->ResolveJointByName("cart_tireset_rl_joint");
-    tireJoints[3] = tires->ResolveJointByName("cart_tireset_rr_joint");
-    Vec t;
+    tireJointFL = tires->ResolveJointByName("cart_tireset_fl_joint");
+    tireJointFR = tires->ResolveJointByName("cart_tireset_fr_joint");
+    tireJointRL = tires->ResolveJointByName("cart_tireset_rl_joint");
+    tireJointRR = tires->ResolveJointByName("cart_tireset_rr_joint");
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
-    PlaceTire(tireJoints[0], buf);
+    PlaceTire(tireJointFL, buf);
     sprintf(buf, "%s_cart_tire_fr_joint", drivers[character]);
-    PlaceTire(tireJoints[1], buf);
+    PlaceTire(tireJointFR, buf);
     sprintf(buf, "%s_cart_tire_rl_joint", drivers[character]);
-    PlaceTire(tireJoints[2], buf);
+    PlaceTire(tireJointRL, buf);
     sprintf(buf, "%s_cart_tire_rr_joint", drivers[character]);
-    PlaceTire(tireJoints[3], buf);
+    PlaceTire(tireJointRR, buf);
     HideTire("cart_big_tire_fl_joint");
     HideTire("cart_big_tire_fr_joint");
     HideTire("cart_big_tire_rl_joint");

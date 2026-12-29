@@ -7,6 +7,9 @@
 
 struct ItemObject;
 
+void Item_Tick_JigenBakudan(struct ItemObject *item);
+void Item_Tick_Pie(struct ItemObject *item);
+void Item_Tick_Block(struct ItemObject *item);
 extern "C" {
 
 void Item_Tick_BananaTriple(struct ItemObject *item);
@@ -15,9 +18,6 @@ void Item_Tick_HighBeam(struct ItemObject *self);
 void Item_Tick_Bomb(struct ItemObject *item);
 void Item_Tick_PakkunFlower(struct ItemObject *self);
 void Item_Tick_Egg(struct ItemObject *self);
-void Item_Tick_JigenBakudan(struct ItemObject *item);
-void Item_Tick_Pie(struct ItemObject *item);
-void Item_Tick_Block(struct ItemObject *item);
 void Item_Tick_GabyouTriple(struct ItemObject *self);
 void Item_Tick_HandOver(struct ItemObject *self);
 void Item_Tick_HeartCompound(struct ItemObject *self);

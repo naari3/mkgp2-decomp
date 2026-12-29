@@ -5,7 +5,6 @@
 #include "game/PlayerDataCard.h"
 #include "game/types/clRankLog.h"
 #include "game/ItemDisplay.h"
-#include "game/ChoicePanel.h"
 #include "game/FlowScene.h"
 #include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
@@ -51,7 +50,7 @@ struct ContinueScene : clMnCardT0Interface {
     ContinueScene(int id);
     ~ContinueScene();
     virtual void _key4();
-    void Update();
+    void run();
     void Confirm();
     void Cancel();
 };
@@ -74,13 +73,12 @@ struct clRsContinueTask : clMnCardT0Interface {
     };
     virtual ~clRsContinueTask();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     int retries;
     int coins;
     unsigned char creditReady;
     unsigned char started;
-    unsigned char align32[2];
     CoinCounter *counter;
     ChoicePanel *detail;
     std::auto_ptr<SpritePairOwner> prompt;

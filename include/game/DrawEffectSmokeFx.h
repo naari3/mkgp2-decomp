@@ -3,23 +3,13 @@
 
 #include "game/types/DrawEffect.h"
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct DrawEffect;
-struct Vec;
 
 extern "C" {
 
 void Effect_Kakukaku_SpawnChildren(DrawEffect *);
 
 void Effect_RakugakiInk_Update(DrawEffect *);
-
-}
-
-struct Mtx34;
-
-extern "C" {
 
 void Effect_OilPool_Update(DrawEffect *self);
 void Effect_Kira2_Update(DrawEffect *self);

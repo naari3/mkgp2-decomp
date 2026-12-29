@@ -14,7 +14,7 @@ struct HandOverWork {
     /* 0x014 */ union {
         float angle;  /* waiting: sway angle */
         float t;      /* passing over: progress, 0..1 */
-    } u14;
+    };
     /* 0x018 */ float blend;  /* waiting: blend into the sway, 0..1 */
     /* 0x01C */ unsigned char pad_01C[0x8];
     /* 0x024 */ int takerState;  /* the taker item's state when it was reached */

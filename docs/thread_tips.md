@@ -78,9 +78,6 @@ matches over 51 fns, the wins came from diagnosis + a hand rewrite):
 Helper scripts in tools/helpers/ (run from the repo root; see tools/README.md):
 - `b.sh` full configure+build, prints SHA-1 result and matched function counts
 - `runs.py LO HI` list runs of still-unsplit (auto_*) functions in an address range, with sizes and EH-action flags
-- `asmr.py LO HI` print target asm for every function in a range
-- `mksplit.py TU LO HI` print the splits.txt block incl. extab/extabindex ranges
-- `addtu.py TU LO HI [Matching|NonMatching] ['extra_cflags=[...]']` insert splits block + configure.py Object line in address order
 - `fd.py game/Foo FnName` diff my compiled function vs target (labels normalized)
 - `try.py src/game/Foo.c game/Foo FnName < variants` try source variants (blocks separated by `====`, first block = text to replace)
 - `rep.py Unit` per-function fuzzy % from report.json
@@ -120,7 +117,7 @@ If an inline function (e.g. an inline base dtor) gets a weak out-of-line copy in
 ## MusyX (0x80298988..0x802BD07C) tools (group 8)
 - Source: `git clone --depth 1 https://github.com/AxioDL/musyx.git` (older version than upstream: some functions need adapting).
 - Flags: GC/1.3.2 + game cflags_base, `-DMUSY_TARGET=1`, `-i <musyx>/include -i <musyx>/src/musyx/runtime -i include/libc` (NOT include/MSL_C: sqrt clash).
-- `tools/helpers/`: `cmp.py` (compile + per-function compare vs main.dol; `MKROOT` env = repo root, outputs to /home/claude/work/out), `mxc.sh file.c [-D...]` (cmp with musyx flags; set MUSYX=clone path), `mxident.py obj.o [lo hi]` (for every function in obj, list same-size target functions whose masked bytes match), `seqmap.py obj.o 0xSTART` (pair obj functions in order with target functions from START to spot size drift).
+- `tools/helpers/cmp.py` (compile + per-function compare vs main.dol; `MKROOT` env overrides the repo root, outputs to build/cmp). `mxc.sh`, `mxident.py` and `seqmap.py` were removed 2026-12-29 (git history).
 - cmp.py expects build/tools/wibo, build/compilers and build/binutils from the normal setup.
 
 ## Group 7 (finished 2026-10-25)
@@ -248,7 +245,7 @@ Remaining in range (not done, why), as of PR #247:
 - Upstream 2.0.2 sources mostly match as-is. Unused functions can stay in the file: MWLD dead-strips them.
 - A file with several static arrays (snd_midictrl, hw_aramdma) must OWN its .bss/.sbss/.data: with `extern` arrays each one gets its own lis/addi and the function grows (one `...bss.0` base register in the original). Derive ranges from `nm -n -S obj` sizes + the target symbol of the first variable.
 - `-fp_contract off` per object for snd_math, hardware, reverb (fmadds/fnmsub otherwise).
-- Tail-call-only tiny functions (hwInitStream, hwFrameDone, salStartAi...) are byte-identical duplicates: name them by source order, not by mxident.
+- Tail-call-only tiny functions (hwInitStream, hwFrameDone, salStartAi...) are byte-identical duplicates: name them by source order, not by byte-matching against the target.
 - (SDK sweep, 2026-10-25, later) Matched: __ppc_eabi_init (GC/1.0 + `#pragma peephole off` gives the odd `b;b;b`), OSExec (dolsdk2004 verbatim), fn_8026031C = DEMOPuts (`-char signed`), Pad.c (__PADDisableRecalibration only), Gecko_ExceptionPPC (PR #249: pikmin2 source, GC/2.6 `-RTTI on -str nopool`, weak std::exception copies renamed to game's __dt__Q23std9exceptionFv/fn_80038E1C/lbl_803F5710, `extab_padding=b"\x02\x55"` for uninitialized catch(...) padding; `dtk extab clean` wipes any patch you make in postprocess, so padding must come from extab_padding). Also: postprocess_extab_user.py only looks up `.c`/`.cpp` keys, so a `.cp` TU never gets its renames.
 - Still open: MWRTTI __dynamic_cast (__dynamic_cast, + bad_cast dtor/what __dt__Q23std8bad_castFv/fn_80271600, TU 0x80271340..0x8027160C, rodata 0x803F1C78..0x803F1CC8, sdata 0x806D0B68..0x806D0B78, data 0x804F47A8..0x804F47C8). Draft at docs/wip/notes/MWRTTI.draft.cpp is structurally identical; only 2 register swaps left (rtti r11<->r12, base offset r12<->r31). Local declaration order matters a lot here (d_offset before bases, a `name` local): brute-forcing decl permutations got it from 187 to 48 diff lines.
 
@@ -261,7 +258,7 @@ Remaining in range (not done, why), as of PR #247:
 - Sci2Card_Tick (separate NonMatching TU): it was 98.9% while it sat inside the pool-owning TU. Strings addressed from a pool base only get the shared `r31` base when the pool is defined in the same TU.
 - (G3) Item tick leaf TUs (0x80107xxx..0x8011Dxxx, `game/fn_XXXX.c`, `-Cpp_exceptions on`): sdata2 (r2) floats as `extern const float` (non-const blocks load hoisting); sdata (r13) as plain `extern float`. If a const is held in f31 across a call or loads are scheduled differently, use float literals (postprocess_sdata2 renames them back) — fixed 4 more fns. A C switch's jumptable: add `.data start:jt end:jt+4*n` to the leaf's split; if jt%8==4 also add the TU to DATA_ALIGN4_TUS. Case order in source = order of case bodies by address (duplicated bodies aren't merged, e.g. `case 0,4,6,9,5,7,8`).
 - (G3) `lbz; cmpwi r0,1` (no extsb) = `*(char *)(p + off) == 1`; `lbz; extsb; cmpwi` = `(signed char)`; `cmplwi` = unsigned char.
-- (NonMatching r1-3, PR #255) `tools/helpers/lit.py src/game/Foo.c game/Foo FnName [k]` (needs fd.py beside it; fd.py writes to /tmp/claude-0/d) tries every subset (up to k) of `lbl_806Dxxxx` float uses in one function as literals (value read from the DOL) and keeps a 0-diff result. It fixed 17 of 88 FPR-allocation residuals in one unattended run (effects/KartFx ticks). Run it first on any NonMatching that only differs in FPR numbers. decomp-permuter (C only) works with notes' mkperm-style compile.sh but is slow (~1 it/s) and its score is misleading here.
+- (NonMatching r1-3, PR #255) `tools/helpers/lit.py src/game/Foo.c game/Foo FnName [k]` (needs fd.py beside it; fd.py writes to build/fd) tries every subset (up to k) of `lbl_806Dxxxx` float uses in one function as literals (value read from the DOL) and keeps a 0-diff result. It fixed 17 of 88 FPR-allocation residuals in one unattended run (effects/KartFx ticks). Run it first on any NonMatching that only differs in FPR numbers. decomp-permuter (C only) works with notes' mkperm-style compile.sh but is slow (~1 it/s) and its score is misleading here.
 
 ## MusyX part 1 + THP (0x80298988..0x802A36F0): seq/synth DONE (PR #232), THP 20/26 (PR #251)
 - seq.c/synth.c: upstream 2.0.2 with per-object `-fp_contract off`. seq.c SetTickDelta needs `(float)fmod(...)`/`(float)floor(...)` and an explicit `double fmod(double,double);` prototype.
@@ -941,6 +938,10 @@ trees take about 10 GB with `--keep`.
   function at the end of the source that the linker dead-stripped). Writing
   one to place them would be an invented function, so 0x806D51BC..0x806D53E0
   stays in autodata and postprocess_sdata2 names the literals.
+  12-29 (lane 1): done as in QuadFrame and ISESlot: an ASSUMED dropped
+  function `KartFx_Unused` at the end of the file stores the eight in that
+  order, the unit owns 0x806D51A0..0x806D53E0, and both autodata files and
+  the 129 imports are gone (main.dol unchanged).
 - Literal versus named constant, what changed when the pool came home:
   `x != 0.0f` loads the literal first where the target loads x first: write
   `if (x)` (and `if (!x)` for `== 0.0f`); a double local compared with a
@@ -1097,7 +1098,7 @@ trees take about 10 GB with `--keep`.
 
 - This replaces the "three units" notes above (the `-inline deferred` paragraph, the mobjclass paragraph and "Draw utility TU ... now three units"): DebugDrawMObj.c, MObjBuffer.cpp, DListUtil.c, objview/DObjGetNext.c and objview/DObjGetMObj.c are ONE unit with no `inline_depth` pragma and no renames.
 - How far a recursive function expands into itself is not only `inline_depth`: the inliner also weighs the statements of the chain it expands, and it counts statements that leave no code. Measured with JObjTree_SetAdjustColorAlpha's shape (tree walker -> per-DObj loop -> leaf): a leaf of up to 6 plain call statements gives 4 fully expanded levels, 8 gives 3, 30 stops the leaf being inlined at all; `;` alone is not counted, but an expression statement such as `x;` or `((void)0);` is. Three `((void)0);` anywhere in the JObjTree_SetMObjBuffers chain (walker, JObj_SetMObjBuffers, MObj_SetBuffer) turn its default expansion into the target's, with the sister walkers untouched.
-- `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll (now `BBox::Hide`).c (one assertion each in BBox_HideEntries (now `BBox::HideList`) and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
+- (Superseded 12-29: one `return` per null check gives the same, see "five places that carried invented compiled-out assertions".) `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll (now `BBox::Hide`).c (one assertion each in BBox_HideEntries (now `BBox::HideList`) and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
 - KartItem.c (12-04): its unit flag `-inline noauto` is gone; the only function the default inliner pulled in was ItemHandler_Star (into RenderObj_ItemStateMachine). Four compiled-out assertions in ItemHandler_Star keep it out of line; three are not enough.
 - `-inline noauto` survey (12-04): EffectSteering.c and clMnTaskInterface.cpp build identically without it (flag dropped). Still needed: BBox.c (BBox_Insert (now `BBox::Insert`) inlines BBox_EnsureChild (now `BBox::EnsureChild`) and the BBox ctor; BBox_Clear (now `BBox::Clear`) inlines DeleteOuter twice but no longer ~BBox / BBox_FreeEntries (now `BBox::FreeEntries`), so the expansion depth changes too), clFlowEntryBT.cpp (clFlowEntryBT_Update (now `clFlowEntryBT::Update`) inlines Step; Step needs ten compiled-out assertions to stay out of line, nine are not enough, so the flag stays), clCSScenePlayDemo.cpp (DemoRace_Tick (now `DemoRace::Tick`): same calls, one load offset differs; not found yet).
 - `#pragma auto_inline off` sweep (12-04): Item_OjamaFrame.c (one assertion in OrbitKart), StarItem.c (one in Item_SpawnHitBurstParticles), ItemEffectBus.c (four in Commit, three are not enough) and StrPcbDevice.c (one in StrPcb_InputTick) lost the pragma. StrPcbDevice.o now also emits a weak `~Stopwatch` copy that the linker drops (main.dol unchanged). clGame.c builds identically with plain `-inline deferred` (was `deferred,noauto`). Kept, with what was measured: AnimState.c (without the pragma the in-class PoolAnimState constructor is no longer inlined into AnimStatePool_Alloc; assertions in AnimState_Init and an explicit `inline` do not change that), ShadowCaster.cpp (needs 32 assertions in each of four functions), clFlowItem.cpp RefillChoice_MoveCursor (now `RefillChoice::MoveCursor`) (8 assertions), clInputJAMMA.cpp / clPCGrass.cpp / clFlowCourseBanner.h `dont_inline` (no assertion count up to 8 restores the caller; clPCGrass needs 32).
@@ -12081,6 +12082,17 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
+- Named by the game's log lines but no member functions (lane 3, 12-29):
+  `Frame_PostDraw_BackupBuffer` ("clLibrary::backupBuffer ..."),
+  `Terrain_GetGroundHeight` ("clItemBox::setup::clGroundColl::chkPoint ...")
+  and `SceneLights_Init` (heap tag "clLightManager::init()"). None takes an
+  object: the callers load nothing into r3 (the matched C has no argument for
+  it), and the bodies read separately placed globals (g_backupBufferTexture /
+  g_backupBufferCopyEnabled, g_collisionData, the g_sceneLights* group),
+  not fields of one `this`. The binary cannot tell a static member function
+  from a free one (no vtable, RTTI or mangled name survives), so the class
+  name in the text is all there is; they stay free until something else
+  shows the class.
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
   callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
   rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
@@ -12144,6 +12156,21 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   CarBodyDamage's ItemEffect_BossGrab / _TornadoLift / ItemEffectImpact_TryArm
   / ItemStateSlotC_TryArm are still free: car.cpp passes float * and void *
   views (orientation rows, the grab argument) where they take FxMatrix / int.
+- Class names in the logs (lane 1, 12-29). clMnYesNoManager and
+  clMnPopupManager are classes of static members now (load/free/update/draw;
+  the logs print "clMnYesNoManager::load()" and so on, and the functions take
+  no object, only the unit's globals). The YesNo_* and MsgPopup_* calls stay
+  free: no log names them. clSprManager stays free: its one trace is the
+  caller's message "clSprManager::SetTexture Error!!" in EnmyFaceEffect.cpp
+  after Resource_LoadTexUV fails, and it is not clear whether the class is
+  ResCtrl (the handle pool, already a class) or a static wrapper around
+  Resource_LoadTexUV, so the name would be a guess.
+  clRanklog in the log is clRankLog (the RTTI name); its two empty hooks
+  that took the singleton as an int became members.
+  clSound and clStream are classes of static members (12-29): the
+  "clStream::stop( %d ) is failed" lines print the slot handle that
+  ClStream_Stop took, so clStream is ClStream.cpp; ClSound.cpp's wrappers by
+  BGM id are clSound::stopStream and the like.
 
 - Checked 12-28 (lane 2, tools/helpers/free_fn_census.py): card_pack and
   card_unpack (card2.cpp): the mkgp2-pc port's own C code calls them by
@@ -13859,7 +13886,9 @@ forward declared drops the `li r4,1`; include its header.
 
 ### Remapping a unit's @N keys
 
-`extab_renumber.py` says RISKY when a source change moved MWCC's `@N` numbers
+(12-29: the tools/helpers/remap scripts below were deleted in 23061bb2a,
+when the build began to name strings, tables and literals itself; the steps
+are kept as the record.) `extab_renumber.py` says RISKY when a source change moved MWCC's `@N` numbers
 and a data key now points at another object. The numbers are not in main.dol;
 only the keys in `tools/extab_user_renames.json` need to follow. From the repo
 root: copy the json, run `sh tools/helpers/remap/rawall.sh src/game/X.cpp`,
@@ -14853,7 +14882,21 @@ still unknown.
 `ppc_unroll_factor_limit 16`, `ppc_unroll_speculative on`, `opt_unroll_count 8`
 or `opt_unroll_instr_count 200`. So a run of the same call with rising indices
 in the target was written out in the source (or came from a macro); it is not
-an unrolled loop. This holds for the places marked "fakematch (unrolled)".
+an unrolled loop. This holds for the places marked "fakematch (unrolled)",
+which keep the mark all the same until a natural form matches (naari3,
+2026-12-29, docs/matching_rules.md).
+
+Look first whether the array is one at all. Where every use names a fixed
+index and the elements do different jobs (a title, two arrows, three stat
+bars), they were separate members, and then the calls written out are the
+natural form: clFlowChara, clFlowKart, clFlowFigure, clFlowFigureBT and
+clMRAirShip (12-29). A `for (i < 3) p[i] = 0;` in the constructor is no proof
+of an array: three assignments give the same code.
+
+Other marks that went the same day: a search that ends in a goto matched as
+`while (true) { if (found) break; if (++i >= n) return 0; }` (CurveEval.h),
+and an address that had to be computed as an integer as `e = &entries[++k];`
+instead of `k++; e = &entries[k];` (AnimState::Step).
 
 ## A small function that is called where it should be expanded (2026-12-28)
 
@@ -14907,12 +14950,71 @@ destructor of an owner) are dropped.
 clNormal3D turned with its joint walkers as members (BlendOrCopy,
 CopyTransform) and BlendQuatLerp reading the two sides of each axis into
 locals before it blends them: that passes the 30 statements.
-Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
-(`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
-DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
-DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain),
-ItemEffectBus::Commit (4), KartDriver::TickKlaxon (5), BBox::Hide and
-HideList, MObj_SetBuffer and its two callers, ResourceSlot::Load (2).
+Leftovers of the first matching pass, tried everywhere 12-29 with
+`tools/helpers/try_rewrites.py` (it keeps a rewrite only where the whole
+object stays the same): bare blocks (about 200 gone), a variable declared at
+the top and first set further down (140 joined; where one refuses, moving all
+of its block does not match either, so it really stood at the top), `else { if`
+(94), a second pointer walking next to a counter (15), a temporary read once
+in the next line (90 gone, 97 needed). Run a rule again on a file after
+rewriting it: one clean-up often frees another. `(a < b) ? 1 : 0` and
+`if (a < b) return 1; return 0;` never match as `a < b`: the original wrote
+them out.
+A constant that is a digit off is usually a product: 0.017453289 is
+`DEG_TO_RAD(1)`, 0.010471974 `DEG_TO_RAD(0.6f)`, 0.2617993298918009
+`DEG_TO_RAD(15.0)`, 0.006283186 `0.001f * MTXDegToRad(360.0f)`, 1.8199999
+`0.7f * 2.6f`. A step per frame is often a range over a number of frames that
+the same code names: 0.060000002 is `0.6f / 10.0f` (the alpha was raised to
+0.6), 0.015000001 `0.3f / 20.0f`, 1.3000001 `78.0f * (1.0f / 60.0f)` (78 frames
+of animation; `78.0f / 60.0f` rounds differently). Still open, because several
+products fit: 1.8000001, 0.072000004, 0.42000002, 0.59999996, 0.78999996.
+`t * (b - a) + a` is `Lerp(a, b, t)` of game/Lerp.h, whose ends are references;
+`a * (1.0f - t) + b * t` is `Blend`, whose ends are values. Two constants
+subtracted in a formula, `-hw - hw`, were the sign of such a call. A list of
+arguments may match only when all of them are calls (clCSSceneAttract, nine).
+Refused: EggItem's 3.0 to 3.2, Item_Kumo's 1.0 to 1.4, clEnemyRunInterface's
+0.1 to 0.7, csAnim's position, and the local lerps of clCSPartsConquer,
+clCSPartsMsgWindow, clEnemyHitPosture and Item_WaraiBukuro.
+Outside the effects and items `x += step; if (x > limit) x = limit;` is not
+`Float_StepUp` (18 places refused: that one tests `limit < x`), so those files
+wrote it out.
+The item's matrix (identity, scale, RotateZXY, translate, sprite.SetMatrix) is
+written out in 8 items: as an inline the Vec that Mtx44_Translate takes by
+value gets another stack slot in 5 of them. The same goes for the ground
+height (GetGroundTypeAt, then position.y minus it: 27 files, pointer or
+reference) and Item_Move with SetTransform (36 files).
+A helper compared by object needs the old object removed first: a file that
+does not compile keeps it and looks identical.
+Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
+target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
+short of staying a call), Select (23, estimate 210), the clRsCard constructor
+(23, estimate 385) and Name (7, estimate 388 through StartPrint and the
+clRsCardT1 constructor); Result, RewriteOldCard and CheckErrors stay calls by
+themselves. In address order without `deferred` all the code is right too, but
+the class names and tables then come in the wrong order, so it is deferred.
+DVDLoad's wait and record steps are now inline helpers that the reads and the
+two outside functions share. With `-inline deferred` and the file reversed the
+reads could call the outside functions themselves, and everything but
+DVDLoad_OpenAllocReadRelocSync matches (it then expands DVDLoad_ReadFileTimed,
+which is 9 to 12 statements short of staying a call).
+Solved 12-29: clFlowCourseBanner.h (`dont_inline`; its two labels are set in a
+loop, `for (i < 2) labels[i].SetColor(color)`: a loop the compiler unrolls
+counts for more than the same calls written one by one, with identical code),
+and five places that carried invented compiled-out assertions
+(`((void)0);`) for the missing weight. All five fit with ordinary statements,
+so the assertions are gone; try these before inventing any:
+- one `if (x == 0) return;` per check instead of `if (a != 0 && b != 0) {`
+  (JObjTree_SetMObjBuffers, JObj_SetMObjBuffers, MObj_SetBuffer);
+- the object in a local before its field is changed:
+  `FlagObject *dobj = l->dobj; dobj->flags |= 1;` (BBox::HideList);
+- the tested value in a local: `TEXDescriptor *entry = ...; if (entry->clut)`
+  and `int buffer = id - 0x2B00;` (ResourceSlot::Load),
+  `int before = HasFlag(X); if (!before)` (ItemEffectBus::Commit),
+  `int left = usesLeft - 1; usesLeft = left; if (left == ...)`
+  (KartDriver::TickKlaxon, with KartDriver_StopItemSound as an inline);
+- a loop over a small array instead of one call per element
+  (CourseBanner::Update).
+Compile the unit alone and compare the object: a dozen forms take a minute.
 
 ## No `__rlwimi` in game code any more (2026-12-28)
 
@@ -15785,7 +15887,11 @@ at a time and then all together. What is left as a private helper:
 - When only a field of an object is needed, pass the object, not the field's address: `Item_SmokeBurst(ItemObject *&item, ..., ItemWorkCommon *&work)` fits where `(Vec *from, KartDriver *&driver)` keeps an extra register alive across the loop.
 - When an inlined body differs only in which of two float registers holds what (f30/f31 swapped), declare the locals in the other order; `Challenge_DriveKart` needs `float brake;` before `float accel;`.
 - **By-value `Vec` steps can come out after all when the inline is split in two** (12-29 09:15Z): the copies of the arguments are laid out by inlining depth, so an inline whose second call sits in an inline of its own puts them in the target's order. `SoundMgr_LoopSE` (its else branch calls `SoundMgr_MoveSE`) fits 11 of 15 places where every flat form was 6 stack offsets off. How the copies are laid out: those of calls written in the function itself go from the top of the area down in code order (and the last parameter of one call below the one before it); those of an inline's own calls go under them, upwards. A single call with two `Vec` arguments (`Item_ComputeYawRelativeApproach`, 31 files) therefore cannot be in an inline of any depth, and the 4 refusing LoopSE places have other copies in the caller that lie as if all of it were written out: the original probably had these steps written out or in a macro, and the inline is only our shorter way to write them.
-- An inline that passes a `Vec` by value moves that copy's place in the caller's frame, so steps with `SoundMgr_PlaySE_Positional`, `SpriteSlot::SetTransform` or `ItemObject_GetGroundTypeAt` do not come out as shared inlines (checked on 80 sites): they were written out.
+- An inline that passes a `Vec` by value moves that copy's place in the caller's frame, so steps with `SoundMgr_PlaySE_Positional`, `SpriteSlot::SetTransform` or `ItemObject_GetGroundTypeAt` do not come out as shared inlines (checked on 80 sites): they were written out. `Item_Move` with `SetTransform` (37 places) and the height above the ground (26 places) refuse for the same reason (12-29).
+- **Statements written out for each element are usually a loop** (12-29): `tools/helpers/reroll_loops.py try` turned 108 of 178 runs of three or more (`text[0]->font = 1; text[1]->...`) back into loops with identical code; MWCC unrolls a short loop completely. A loop also counts for more in the inliner's estimate, which was all that CourseBanner::Update lacked. Loops over `new`, `delete` and calls with several arguments mostly refuse.
+- **When an inline fits most places and a macro all of them, it was a macro** (12-29): `if (p) { delete p; p = 0; }` stood 161 times in 64 files. As a template inline 28 places change the code (all 15 of csSceneCoinMilage), as a macro none: `SAFE_DELETE` (game/SafeDelete.h).
+- **A loop whose body repeats per row** (12-29): matrix copies and transposes match as `for (i) for (j)` (KartDriver::GetJointMatrixTransposed) or as one loop with a line per column (Mtx_TransposeToMtx44, where the nested form changes the functions that inline it). Joining two loops over the same range never worked (30 pairs).
+- **Try a sweep on all files at once** (12-29): `fast_sweep()` and `fast_sites()` in `tools/helpers/sweep_inline.py` build once and compare each object's disassembly with the one from before, so 40 files take about 10 s instead of several minutes. `Angle_TurnBy`, `KartDriver_GetJointPosition`, `KartDriver_ReadMatrix`, `Model_HideJoint` and `Rand_Angle` (about 250 places) went in this way. In `Angle_TurnBy(float &angle, float degrees)` the angle must be a reference and the degrees a plain value; with `const float &degrees` 41 of 42 files refuse.
 - Two more steps that stay written out: `for (...) SpriteHandle_Destroy(handles[i])` (13 of 13 places refuse a helper that takes the array, 12-29) and `if (ch >= 0) SoundMgr_PlaySE_Positional(...)` (15 of 15). The interrupt-safe `vsprintf` in the text printers calls `OSDisableInterrupts` before `va_start`, so it cannot have been a function.
 - Default arguments compile like the written ones. Where nearly every call ends in the same "nothing special" value (`0` for an output nobody wants, `-1` for the current language), `tools/helpers/default_args.py HEADER FUNCTION VALUE...` puts the default in the declaration and drops it at the calls; without arguments it lists candidates. The defaults are our reading, not something the binary shows.
 - **A block written out in several places is usually one inline function**
@@ -15878,3 +15984,146 @@ came back this way, each written out under its own name in every file before.
 table stood. A table that the unit does not use is still emitted when the unit's
 .data is pooled, so give each table its own header. `static const` goes to
 .rodata, `static` alone to .data: the target's section says which it was.
+
+## Vertex writes: SDK inlines one value at a time (12-29)
+
+Writes straight to 0xCC008000 are nearly always an SDK inline from
+dolphin/gx/GXVert.h. When `GXPosition3f32(x, y, z)` loads all values before the
+first store and the target goes load, store, load, store, the source sent the
+values one by one: `GXTexCoord1f32(u); GXTexCoord1f32(v);` or
+`GXParam1f32(x);` per value. That matched TireSprite, DbgMenu and
+EnmyFaceEffect. Two more things that looked like "the inline changes the code":
+- the argument's type: `unsigned int` passed to `GXColor1u32(u32)` is a
+  conversion and moves other instructions; declare the colour as `u32`
+  (EnmyFaceEffect DrawPoly);
+- the callers' locals: clEzNamCam2 matched with `GXPosition2s16` once `y` was
+  an `int` like its neighbours, not a `short`.
+A by-value getter shows the same way: car.cpp keeps the two terrain words in
+stack slots of their own because the source is
+`const unsigned int &terrainL = movement->GetTerrainL();`, a reference to the
+function's result. Reading the member there never matched.
+G2DLoad's quads are the same clue for a class: `float corners[4][2]` read by
+`float X(int i) const` and `Y(i)`; naming the array elements, x0..y3 members,
+references or a Send(i) method all differ. ItemSelectChildSprite's
+"(y, x) and copies" was one `GetPosition(part, x, y, float &outX, float &outY)`
+that all four users call. So when registers or the order of loads will not
+come right, try the read through a by-value getter before anything else.
+MapAnim's nine written-out SeekTrack calls became nine named tracks with a
+getter each (`tracks->GetTranslateX()`); reading the member there swapped two
+registers, which had spoken for an array.
+Tables with a short and a long entry per course are flat: CollisionFile's
+names are `const char *names[]` read by `Name(count * 2)`, not a struct of two
+names or `[14][2]`. clFlowBtPlease's `rankingMirrorX[16]` looks the same but
+keeps its mark: a likeness to another table is not a match (naari3, 12-29).
+`tools/helpers/form_variants.py` compiles 50 forms in 2 s to try such things.
+More shared steps that fit every place (12-29): `DrawEffect_FinishAndClear`
+(27 of 27), `SoundMgr_Restart` (9 of 9, only with `== 1` in its test),
+`RaceGame_BeginWithCamera` (10 of 10, the scene as `clCamera *&`) and the
+struct `ChallengeGoalLine` of clCGameWC and clCGamePC (clCGameMR's sets its
+points by value and differs). Refused: `SetTransform(position, rotation, scale)`
+in 35 forms with by-value and by-reference getters, the race clock's count
+down as a function that returns whether it ran out, the clock digits of
+Draw2D_Time*, and the tambourine steps of KartItem.cpp.
+
+## Headers that compile on their own (12-29 15:11Z)
+
+`python3 -I tools/helpers/header_alone.py [REGEX]` compiles every header of
+`include/game` by itself (10 s) and names the ones that need something
+included first. A new shared header should not appear in it: include what its
+inline functions use rather than asking each unit to declare it. The notes
+"declared by each unit because the declarations differ" in `RaceGameSetup.h`
+and `RaceGameTeardown.h` were out of date; the units use the owner's headers
+now, so those two include them.
+
+## Named constants that are a local's initializer list (12-29 16:15Z, fakematch thread)
+
+Most file-scope constants with one user were local variables with an initializer
+list. Signs, each of which held for 20 files or more:
+
+- A struct that wraps one array (`struct RingColor { float value[3]; };`) and is
+  only used to copy a constant into a local. Write `float color[3] = { ... };`.
+  29 of 32 such structs could go; the ones left are copied as a whole.
+- `T x = s_table;`, then `x` changed or indexed. Write the list at `x`.
+- Two constants passed by value side by side (`HoldInHand(sHeldOffset,
+  sHeldRotation, ...)`). Write two locals. **Convert all constants of the unit
+  together**: a literal list is placed in .rodata when its function is compiled,
+  a named constant when it is read by the parser, so converting one of a pair
+  swaps them and looks like a failure. ItemObject_Tick.cpp's pulse table, which
+  gave 36 different lines alone, matched once the three constants behind it
+  were locals too, and a name used in a function further down is the same case.
+- Constants between them that nothing reads are locals of the same function that
+  it does not use.
+- `(&v.x)[i]` on a `Vec` that is only read by index: it was a `float v[3]`. As
+  a member (`(&p0)[k]`) it was an array member.
+
+Strings in `static const char sName[] = "..."` behave the same way, but five of
+six tries came out in another order: there the names have to stay.
+
+Messages nothing prints are evidence of dropped functions: ClSound.cpp keeps
+"clStream::setSpeed" and "clStream::setPan", and ClStream's update handles two
+flags nothing set. Writing both functions explained the .rodata struct that had
+stood in for them.
+
+Three zero floats at the start of .rodata, or behind sSpeedCurves, are
+`game/unused_zero.h`, also when a unit had them under another name.
+
+Helpers for a clean-up that must not change the code (all build each edit in a
+temporary directory and keep it only when the object is the same):
+`tools/helpers/local_initializers.py` (lists the constants that match as
+locals), `drop_aliases.py` (locals that only copy another variable; 150 went on
+12-29), `simplify.py` (redundant casts, `this->`; read its pointer-cast
+changes, a host compiler may need them), `space_operators.py`,
+`gather_includes.py`, `header_alone.py`.
+
+`ItemEffectTable`'s constructor in car.cpp: about 60 forms with constructor
+parameters or an initializer list tried; the nearest swaps r5 and r7. The three
+locals stay.
+
+A helper that replaces repeated blocks can fail only because the function that
+uses it becomes small enough to be inlined into its own caller (the size
+estimate drops). Try the helper in some of the functions before giving it up:
+clFlowCourse's `StartRow` fits in SetRowState and not in AdvanceRow.
+
+When comparing trial builds with branch targets stripped, 0 differences does
+not prove a match: `switch (nextScene)` in clFlowCup::Update differs only in
+one branch's target. Compare the raw listing too, or build main.dol.
+
+## Which repeated blocks take a helper (12-29)
+
+`python3 -I tools/helpers/repeated_lines.py 6 40 "clCGame"` lists statement
+runs written out more than once. What decided whether a helper fits:
+
+- If the trial differs only in stack offsets, the block was written out in the
+  original: a function's own locals are laid out downwards in declaration
+  order, the locals of inlined functions upwards. The kart turn of the
+  clCGameDemo* scenes and clCGameDN::TryJump are such blocks.
+- A member called on an array element loads the element once
+  (`work.children[1]->FadeOut(0.1f)`); a target that loads it again for each
+  step has the steps written out.
+- Parameters mostly have to be references (`clCarObject *&car`), and a flag
+  passed by reference needs its real type (`unsigned char &finished`).
+- A sprite handle of an array goes in as `int &handle`: the target loads it
+  again for every SpriteHandle_ call. ItemAliasSprite's two icons and
+  ItemSelectChildSprite's overlay were given up with `int handle` (24 to 108
+  lines off) and match with every parameter a reference. Try all of them as
+  references before giving a helper up.
+- `{ int i; for (i = 0; ...` as a block of its own is `for (int i = 0; ...`
+  (19 in DrawEffectKartFx).
+- `fade by a step, then Free and return` does not fit as one function
+  returning bool or int (DrawEffect*, 14 to 43 lines off); `if (FadeStep(x))`
+  with the two statements after it does.
+- `this->state = x; step = 0;` in the draw effects is `GoTo(x)`; every place
+  with this order fits.
+- Before writing a new helper, `python3 -I tools/helpers/inline_calls.py
+  <file regex>` tries the bodies of the inline functions that exist already
+  and prints where the call matches (`--apply` writes those).
+- The compiler inlines plain functions of the same file too, also ones
+  defined further down. So a long switch or block that repeats the body of a
+  target function is a call to it (three 13-character switches were
+  `KartDriver::GetBoostFxSizeFactor`), and an inline helper that a one-line
+  target function only wraps is usually that function's own body. `--own`
+  tries the first; it found about 60 places on 12-29.
+- A call that takes a Vec by value never moves into a helper in the item
+  ticks: its copy lands elsewhere in the frame. That rules out wrappers for
+  `Item_ComputeYawRelativeApproach` (33 files tried) and for the height above
+  the ground after `ItemObject_GetGroundTypeAt` (25 files tried).

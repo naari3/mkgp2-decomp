@@ -4,8 +4,7 @@
  * The TU owns the three .bss arrays, so the loop addresses them from one pooled base.
  * Built as C++: C++ lays out the uninitialized arrays in definition order (C uses first-use order). */
 #include "game/DisplayBuffer.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/types/TEXHeader.h"
+#include "game/texPalette.h"
 #include "game/clGame.h"
 extern "C" {
 TEXPalette g_displayBufferEntries[4];
@@ -15,9 +14,8 @@ TEXHeader g_displayBufferStates[4];
 
 /* Wraps each of the 4 screens' 128x128 RGB565 buffers (GetDisplayContext)
  * in a one-texture TPL so they can be drawn like any other texture. */
-extern "C" void DisplayBuffers_Reset(void) {
-    TEXHeader *header;
-    header = g_displayBufferStates;
+void DisplayBuffers_Reset(void) {
+    TEXHeader *header = g_displayBufferStates;
     TEXDescriptor *descriptor = g_displayBufferLinks;
     TEXPalette *palette = g_displayBufferEntries;
     for (int i = 0; i <= 3; i++) {
@@ -46,7 +44,7 @@ extern "C" void DisplayBuffers_Reset(void) {
 }
 
 /* Out of range [0, 3]: the current display buffer. */
-extern "C" TEXPalette *DisplayBuffer_GetByIndex(int idx) {
+TEXPalette *DisplayBuffer_GetByIndex(int idx) {
     if (idx < 0 || idx > 3) {
         idx = GetDisplayBufferIndex();
     }

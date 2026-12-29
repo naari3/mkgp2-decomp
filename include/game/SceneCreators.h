@@ -10,20 +10,20 @@
 struct clJobRunner;
 clJobRunner *clMiyazaki_Create();
 
-extern "C" {
-
 struct clJobRunner *clEzTop_Create(void);
 struct clJobRunner *clLiveTest_Create(void);
 struct clJobRunner *clMiyoshi_Create(void);
 struct clJobRunner *clHidaka_Create(void);
-struct clJobRunner *GameMode_Ending_Ctor(void);
-struct clJobRunner *GameMode_DispatchSceneInit(void);
-struct clJobRunner *GameMode_StageSelect_Ctor(void);
-struct clJobRunner *GameMode_Title_Ctor(void);
 struct clJobRunner *OpenFullServiceMenu(void);
 struct clJobRunner *VolumeCalibration_Ctor(void);
 struct clJobRunner *VSModeIntro_Ctor(void);
 struct clJobRunner *YamanaScene_Create(void);
+struct clJobRunner *GameMode_DispatchSceneInit(void);
+extern "C" {
+
+struct clJobRunner *GameMode_Ending_Ctor(void);
+struct clJobRunner *GameMode_StageSelect_Ctor(void);
+struct clJobRunner *GameMode_Title_Ctor(void);
 
 }
 

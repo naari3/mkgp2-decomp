@@ -25,7 +25,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/clCGameDemo.h"
 #include "game/types/clCGameDemoKP.h"
-#include "game/StrPcbDevice.h"
 #include "game/JObjInline.h"
 #include "game/types/math_fns.h"
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
@@ -33,24 +32,6 @@
 #include "game/speed_curves.h"
 #include "game/DemoSceneInline.h"
 #include "sysdolphin/baselib/jobj.h"
-
-/* Deleting dispatch slot shared by scene and draw-manager objects. */
-struct DemoMode {
-    void *vtable;
-    unsigned char first;
-    unsigned char pad[3];
-    float frame;
-    clACamera *camera;
-    int owner;
-    clNormal3D *world, *extra, *effect;
-    HSD_JObj *joint;
-    HSD_JObj *joints[5];
-    KartDriver *driver;
-    KartVisual *visual;
-    Mtx matrix;
-    HSD_JObj *anchor;
-    void *vfx;
-};
 
 /* The model file and the camera path joint. */
 const char *g_demoKPDatName = "challenge_demo_KP.dat";
@@ -69,7 +50,7 @@ clCGameDemoKP::clCGameDemoKP() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     extra = 0;
     joint = 0;
@@ -116,14 +97,14 @@ clCGameDemoKP::clCGameDemoKP() {
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    drawHandle = SceneLights_RegisterArchive(normal->archive, SCENELIGHT_LOCAL);
+    lightsOwner = SceneLights_RegisterArchive(normal->archive, SCENELIGHT_LOCAL);
     vfx = new DemoVfx;
     SetResourceLoadingFlag(1);
 }
 
 /* Frees the scene, Bowser, the effects and the kart. */
 clCGameDemoKP::~clCGameDemoKP() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete extra;
@@ -149,7 +130,7 @@ int clCGameDemoKP::Update() {
             return SCENE_CHALLENGE;
         }
     }
-    if (75.0f == time) {
+    if (time == 75.0f) {
         SoundMgr_Play(SE_HEAVY_LAND);
     }
     DemoScene_Seek(normal, scene, time);
@@ -229,7 +210,7 @@ int clCGameDemoKP::Update() {
     Vec d;
     PSVECSubtract(&cur, &prev, &d);
     float dist = PSVECMag(&d);
-    if (0.0f != dist && time > 0.0f) {
+    if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);
@@ -265,8 +246,6 @@ void clCGameDemoKP::Draw() {
         effect->RenderJObjTree(7);
         vfx->Draw();
         DrawManager_FlushFrame();
-        DemoScene_DrawFade(&this->scene, time, 380.0f);
-        scene->Render();
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        DemoScene_EndDraw(scene, time, 380.0f);
     }
 }

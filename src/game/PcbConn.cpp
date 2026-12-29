@@ -28,7 +28,7 @@ TCPConn::~TCPConn()
 }
 
 /* Sets up a connection to cabinet `channel` once: an accepted socket
- * (socket >= 0, ACTIVE) or none yet (OPEN, to connect to port 5000 + 8 at
+ * (socket >= 0, ACTIVE) or none yet (OPEN, to connect to port 5008 at
  * the cabinet's address); mode is TCPCONN_SEND or receive. */
 void TCPConn::Init(int channel, int socket, int mode)
 {
@@ -50,14 +50,14 @@ void TCPConn::Init(int channel, int socket, int mode)
     ioBuffer = (void *)TCPConn_GetChannelDest(channel, mode);
     sendPending = 0;
     recvPending = 0;
-    portCycle = 8;
+    portCycle = PCB_PORT_LAST;
     closeCount = 0;
     cycleEnabled = 1;
     active = 1;
     ResetTransfer();
     memset(&address, 0, sizeof(address));
     address.family = AC_AF_INET;
-    address.port = 5000 + portCycle;
+    address.port = PCB_PORT_BASE + portCycle;
     address.addr = PcbIdToIp_GetCached(this->channel);
 }
 
@@ -92,7 +92,6 @@ unsigned char TCPConn::Poll(unsigned char tick)
     case PCBCONN_CONNECT:
         if (PollConnect() == 1) return 1;
         break;
-    default: break;
     }
     return 0;
 }
@@ -353,8 +352,8 @@ unsigned char TCPConn::PollClose()
         if (retry < 4) return 0;
     }
     if (cycleEnabled != 0) {
-        if (--portCycle < 0) portCycle = 8;
-        address.port = 5000 + portCycle;
+        if (--portCycle < 0) portCycle = PCB_PORT_LAST;
+        address.port = PCB_PORT_BASE + portCycle;
     }
     cycleEnabled = 1;
     socket = -1;

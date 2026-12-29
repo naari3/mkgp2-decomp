@@ -13,8 +13,6 @@
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 
-
-
 #include "game/types/clYTaskInterface.h"
 
 #include "game/GetLangText.h"
@@ -24,48 +22,43 @@
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
-#include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
 #include "game/clCSResultChallenge.h"
 #include "game/types/TextManager.h"
 #include "game/types/HudResSet.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/clResultTask.h"
 #include "game/types/clCSModel.h"
 #include "game/types/ConfettiField.h"
 #include "game/clCpop.h"
 #include "game/BootDispatcher.h"
-
-struct HudResSet;
-
-extern "C" {
-struct InputManager;
 #include <stdlib.h>
 #include <string.h>
+#include "game/types/ResCtrl.h"
+#include "game/types/ResTrio.h"
+#include "game/unused_zero.h"
 
-}
+struct HudResSet;
 
 /* The record panel's sprite set, as real classes: the constructor
  * (the HudResSet constructor) builds the member arrays itself and its exception table
  * names their destructors (game/types/HudResSet.h). */
-#include "game/types/ResCtrl.h"
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
 inline void ResCtrl::FillColors(unsigned int c) {
-    for (int j = 0; j < 4; j++) {
-        colors[j] = c;
+    for (int i = 0; i < 4; i++) {
+        colors[i] = c;
     }
 }
 
 /* ResTrio's destructor is this file's: its copy lies at the end of the main
  * .text, behind the HudResSet constructor that needs it. */
-#include "game/types/ResTrio.h"
 inline ResTrio::~ResTrio() {}
 
 static clCTaskInterface *CreateCpopSuccess(int layer) {
     return new clCpopSuccess(layer, 0);
 }
+
 static clCTaskInterface *CreateCpopFail(int layer) {
     return new clCpopFail(layer, 0);
 }
@@ -77,7 +70,6 @@ struct ScoreTextIds {
 };
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
-#include "game/unused_zero.h"
 static const Vec sRecordModelPos = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0},
@@ -90,7 +82,10 @@ extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {LANG_SCORE_DISTANCE, LANG_UNIT_METERS},
 };
 static const short sRecordDigitTex[10] = {
-    0x23E7, 0x23E9, 0x23EB, 0x23ED, 0x23EF, 0x23F1, 0x23F3, 0x23F5, 0x23F7, 0x23F9,
+    RES_SYSFONT_24_DIGIT_0, RES_SYSFONT_24_DIGIT_0 + 2, RES_SYSFONT_24_DIGIT_0 + 4,
+    RES_SYSFONT_24_DIGIT_0 + 6, RES_SYSFONT_24_DIGIT_0 + 8, RES_SYSFONT_24_DIGIT_0 + 10,
+    RES_SYSFONT_24_DIGIT_0 + 12, RES_SYSFONT_24_DIGIT_0 + 14, RES_SYSFONT_24_DIGIT_0 + 16,
+    RES_SYSFONT_24_DIGIT_0 + 18
 };
 
 /* The unit defers code generation (-inline deferred, -sym on): the functions
@@ -103,6 +98,7 @@ static const short sRecordDigitTex[10] = {
 static unsigned int HudColor_SetAlpha(unsigned int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
+
 static int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
@@ -159,9 +155,9 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     tail.res[0].Show(156.5f, 360.0f);
     tail.res[1].Show(412.5f, 360.0f);
     tail.res[2].Show(576.0f, 360.0f);
-    tail.res[0].SetScaleXY(1.0f, 0.0f);
-    tail.res[1].SetScaleXY(1.0f, 0.0f);
-    tail.res[2].SetScaleXY(1.0f, 0.0f);
+    for (int j = 0; j < 3; j++) {
+        tail.res[j].SetScaleXY(1.0f, 0.0f);
+    }
     res[0].resId = RES_MILEAGE_COIN;
     res[0].Show(535.0f, 380.0f);
     short v = coins / 10 + RES_COIN_DIGIT_0;
@@ -299,11 +295,11 @@ clCSResultChallenge::~clCSResultChallenge() {
  * challenge when active), the record panel, then the wait to leave; no
  * card play goes straight to the wait. Turns the coin, moves the sparks up
  * and runs the confetti. */
-void clCSResultChallenge::Update() {
+void clCSResultChallenge::run() {
     switch (state) {
     case STATE_COUNT:
         if (counter->CanUpdate() == 1) {
-            counter->Update();
+            counter->run();
         }
         if (counter->finishState >= 2) {
             t = 0.0f;
@@ -454,7 +450,7 @@ inline void HudResSet::AnimExtra() {
 /* The same for the result line, with its sound; at 90 the panel is finished.
  * */
 inline void HudResSet::AnimResult() {
-    if (1 == timer) {
+    if (timer == 1) {
         SoundMgr_Play(SE_MARIO_COIN);
     }
     if (timer < 20) {
@@ -543,7 +539,7 @@ void clCSResultChallenge::TickHud() {
 }
 
 /* Loads the record panel's sprites and texts ahead. */
-extern "C" void clCSResultChallenge_Load(void) {
+void clCSResultChallenge_Load(void) {
     PreloadResource(RES_MILEAGE_COIN);
     PreloadResource(RES_COIN_DIGIT_0);
     PreloadResource(RES_MILEAGE_PLATE);

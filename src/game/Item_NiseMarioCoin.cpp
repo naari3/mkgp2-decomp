@@ -16,9 +16,9 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 
-#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -27,7 +27,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 
-extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
+void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub);
@@ -38,12 +38,11 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
  * dropper); pushed it circles back, at its time-out it fades. */
 void Item_Tick_NiseMarioCoin(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
-    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_U_03_COIN);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartActiveWithPriority(3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -58,20 +57,12 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.SetUserFrom(*sub);
-            }
-            Item_Finish(self);
+            self->LeaveItem(ITEM_BOMB_EXPLOSION, *sub);
+            self->Finish();
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.SetUserFrom(*sub);
-            }
-            Item_Finish(self);
+            self->LeaveItem(ITEM_BOMB_EXPLOSION, *sub);
+            self->Finish();
             break;
         case ITEM_REACT_PUSHED:
             Item_NiseMarioCoin_OrbitBack(self, sub);
@@ -82,12 +73,30 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
+}
+
+inline void BobItemWork::StepPhase() {
+    phase += 1.0f / 240.0f;
+    if (1.0f <= phase) {
+        phase = 0.0f;
+    }
+}
+
+/* Sways the coin side to side at `phase` of the cycle. */
+static inline void Sway(ItemObject *self, float phase) {
+    self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * phase));
+    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
+        self->rotation.y += DEG_TO_RAD(360.0f);
+    }
+    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
+        self->rotation.y -= DEG_TO_RAD(360.0f);
+    }
 }
 
 /* In the hand, swaying, until dropped behind the kart or discarded. */
@@ -97,7 +106,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_ShowFadingIn(self);
+        self->ShowFadingIn();
         sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -118,18 +127,18 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         Matrix4_PreMultiplyRotY(self->rotation.y, rotMtx, rotMtx);
         Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
         self->sprite.SetMatrix(spriteMtx);
-        Item_HideInFirstPerson(self, sub->driver);
+        self->HideInFirstPerson(sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
             sub->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-            Item_NextStep(self);
+            self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
-            Item_Finish(self);
+            self->Finish();
             break;
         }
         break;
@@ -145,16 +154,15 @@ inline float BobItemWork::Bob() {
  * side to side every 240, until the item-hit registry drops it. A kart that
  * touches it is hit (or blocked). The hit call's last parameter is a bool,
  * so the int ternary argument is normalised (neg/or/srwi) at the call. */
-extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
+void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
     Vec normal;
     Vec pos;
-    int hit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
+        self->HitOnWithShadow();
         w->timers[0] = 900;
         w->timers[1] = 0;
         w->timers[2] = 10;
@@ -173,11 +181,10 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     }
     self->velocity.y = -1.0f;
     self->EaseScale(0.8f);
-    hit = self->CheckCollision();
+    int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             Item_SayBlocked(self, w->driver);
@@ -185,7 +192,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
         }
-        Item_StopAndReact(self, ITEM_REACT_HIT_KART);
+        self->StopAndReact(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, w->driver);
@@ -196,10 +203,10 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    Item_BackOnTrackAfter(self, w->timers[1]);
+    self->BackOnTrackAfter(w->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOffAndStop(self);
-        Item_ReactToHit(self);
+        self->HitOffAndStop();
+        self->ReactToHit();
         return;
     }
     if (self->CheckWallCollision(&normal, &pos)) {
@@ -212,47 +219,26 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
     }
-    w->phase += 1.0f / 240.0f;
-    if (1.0f <= w->phase) {
-        w->phase = 0.0f;
-    }
+    w->StepPhase();
     self->position.y += w->Bob();
-    self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * w->phase));
-    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
-        self->rotation.y += DEG_TO_RAD(360.0f);
-    }
-    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
-        self->rotation.y -= DEG_TO_RAD(360.0f);
-    }
+    Sway(self, w->phase);
     if (self->RemoveHitEntry(w->timers[0])) {
-        Item_HitOffAndStop(self);
-        Item_Dispose(self);
+        self->HitOffAndStop();
+        self->Dispose();
     }
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.8f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 0.8f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(0.8f);
-    float s = sinf(DEG_TO_RAD(720.0f * sub->phase));
-    self->position.y -= (5.0f * s + 5.0f);
-    sub->phase += 1.0f / 240.0f;
-    if (1.0f <= sub->phase) {
-        sub->phase = 0.0f;
-    }
-    s = sinf(DEG_TO_RAD(720.0f * sub->phase));
-    self->position.y += (5.0f * s + 5.0f);
-    s = sinf(DEG_TO_RAD(360.0f * sub->phase));
-    self->rotation.y += 0.2f * s;
-    if (self->rotation.y < DEG_TO_RAD(360.0f)) {
-        self->rotation.y += DEG_TO_RAD(360.0f);
-    }
-    if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
-        self->rotation.y -= DEG_TO_RAD(360.0f);
-    }
-    Item_FadeOut(self, 0.1f);
+    self->position.y -= sub->Bob();
+    sub->StepPhase();
+    self->position.y += sub->Bob();
+    Sway(self, sub->phase);
+    self->FadeOut(0.1f);
 }

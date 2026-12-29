@@ -8,11 +8,11 @@
 
 struct StrPcb;
 
-extern "C" {
-
 StrPcb *StrPcb_GetInstance();
 void StrPcb_Shutdown();
 void StrPcb_EnsureInstance();
+extern "C" {
+
 
 }
 

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLENEMYTHINK_H
 #define GAME_TYPES_CLENEMYTHINK_H
 
-#include "game/types/EnemyKartParts.h"
+#include "game/types/HitPostureMgr.h"
 #include "game/types/DriveBehavior.h"
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
@@ -86,6 +86,7 @@ public:
 
 public:
     unsigned int GetItemType() const;
+    class clEnemyItemDegu *ItemDegu() const; /* the item object, always a clEnemyItemDegu */
     unsigned int GetWaypointIndex() const;
     void ResetEffects(int effectItem);
     void StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id);

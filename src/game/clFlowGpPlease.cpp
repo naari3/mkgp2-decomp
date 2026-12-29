@@ -11,30 +11,25 @@
  * "clFlowGpPlease").
  */
 #include <list>
+#include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
 #include "game/clFlowCourse.h"
-#include "game/FlowCardCheckScene.h"
-
-extern "C" {
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/CardReward.h"
-}
-
 #include "game/FlowGpPleaseNodes.h"
 #include "game/types/ItemInfoPanel.h"
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/types/clFlowGpPlease.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->SetAlpha(tracks[0].value);
     holder->Draw();
 }
-
-#include "game/types/clFlowGpPlease.h"
 
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(FLOW_GP_PLEASE);
@@ -43,15 +38,15 @@ clFlowGpPlease::clFlowGpPlease() {
     next = -1;
     SetupBgSprites(0);
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    Sprite *sprite = new Sprite(0x14f, 0);
+    Sprite *sprite = new Sprite(SPR_TAB_BGIMG, 0);
     sprite->SetPos(320.0f, 240.0f);
-    sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, g_roundIndex, 0));
-    sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, g_roundIndex, 1));
+    sprite->SetAnimParam(RES_BG_MR_5A, Course_GetBgImage(g_cupId, g_roundIndex, 0));
+    sprite->SetAnimParam(RES_BG_MR_5B, Course_GetBgImage(g_cupId, g_roundIndex, 1));
     sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);
-    sprite = new Sprite(0x193);
+    sprite = new Sprite(SPR_TAB_GPINFO_BG);
     sprite->SetPos(320.0f, 384.0f);
     panel = new nsMenuUtil::clMenuNode(sprite, 10);
     FadeNodeIn(panel);
@@ -63,12 +58,12 @@ clFlowGpPlease::clFlowGpPlease() {
         (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.get())->SetLayer(6);
         list.push_back(panel);
     }
-    sprite = new Sprite(0x195);
+    sprite = new Sprite(SPR_TAB_GPINFO_ROUND);
     sprite->SetPos(320.0f, 150.0f);
     sprite->SetAnimParam(RES_ROUND_DIGIT_1, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
-    sprite = new Sprite(0x194);
+    sprite = new Sprite(SPR_TAB_GPINFO_MSGLINE);
     sprite->SetPos(320.0f, 280.0f);
     sprite->SetScale(1.05f, 1.0f);
     panel = new nsMenuUtil::clMenuNode(sprite, 20);

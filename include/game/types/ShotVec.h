@@ -3,11 +3,9 @@
 
 #include "game/types/Vec.h"
 
-/* A coin shot's position or velocity (clCGameCoinBase.h). Zero() loads the
- * owning unit's own 0.0f constant, so each unit defines it (inline) right
- * after including this header. */
+/* A coin shot's position or velocity (clCGameCoinBase.h). */
 struct ShotVec : Vec {
-    inline void Zero();
+    void Zero() { x = y = z = 0.0f; }
 };
 
 #endif /* GAME_TYPES_SHOTVEC_H */

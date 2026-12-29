@@ -37,6 +37,7 @@
 #include "game/DrawEffectPool.h"
 #include <dolphin/mtx.h>
 #include "game/DrawEffectSlotInline.h"
+#include "game/KartPosition.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 /* Defined below. */
@@ -68,32 +69,31 @@ void Item_Tick_HighBeam(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_B_01_HIGH_BEAM);
         self->sprite.SetMatrixSourceEnabled(1);
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
             self->sprite.alpha = 0.0f;
             self->step++;
         case ITEM_STEP_HELD:
-            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(135.0f), 1.2f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, self->common.driver);
+            self->HoldOnHandJoint(self->common.driver, 2.0f, DEG_TO_RAD(135.0f), 1.2f);
             switch (self->common.launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 self->common.launch = 0;
                 self->sprite.alpha = 1.0f;
-                Item_NextStep(self);
+                self->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 self->common.launch = 0;
-                Item_Finish(self);
+                self->Finish();
                 break;
             }
             break;
         case ITEM_STEP_THROWN:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->common.u14.tether = 0.0f;
+                self->common.tether = 0.0f;
                 if (self->common.aliased) {
                     self->common.timers[0] = 900;
                 } else {
@@ -102,9 +102,9 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position);
                 self->subStep++;
             case HIGHBEAM_MOUNT:
-                self->common.u14.tether += 0.1f;
-                if (1.0f < self->common.u14.tether) {
-                    self->common.u14.tether = 1.0f;
+                self->common.tether += 0.1f;
+                if (1.0f < self->common.tether) {
+                    self->common.tether = 1.0f;
                     self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
                     if (self->common.child != 0) {
                         self->common.child->common.SetAliased(self->common.aliased);
@@ -128,11 +128,11 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 }
                 break;
             case HIGHBEAM_FADE:
-                Item_FadeOut(self, 0.1f);
+                self->FadeOut(0.1f);
                 break;
             }
-            Item_HideInFirstPerson(self, self->common.driver);
-            Mtx_TransposeToMtx44(root, self->common.driver->GetKartRootMtx());
+            self->HideInFirstPerson(self->common.driver);
+            KartDriver_ReadMatrix(root, self->common.driver);
             Matrix4_Identity(local);
             Matrix4_PreMultiplyRotX(DEG_TO_RAD(5.0f), local, local);
             Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
@@ -141,7 +141,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             Mtx44_Scale_Uniform(1.5f, local, local);
             Matrix4_Multiply(m, local, m);
             Mtx_TransposeFromMtx44(m34, m);
-            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
+            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
             Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
@@ -151,7 +151,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
     ItemObject_TickTimers(self->common.timers);
@@ -202,6 +202,22 @@ static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
+/* Scales the light on the wall, where the beam reaches it at reach of dist,
+ * and fades it with the distance. */
+static inline void SetGlow(DrawEffect *e, ItemObject *self, float dist, float reach) {
+    if (e->scale < 0.2f) {
+        e->scale = 0.2f;
+    }
+    if (1.0f < e->scale) {
+        e->scale = 1.0f;
+    }
+    e->scale *= 0.2f * self->scale;
+    e->slot.alpha = (dist - reach) / dist;
+    if (1.0f < e->slot.alpha) {
+        e->slot.alpha = 1.0f;
+    }
+}
+
 /* Places the high beam's light (ITEM_HIGH_BEAM_HIT). It hits drivers in two
  * growing radii around the beam matrix, then four effects are laid out along
  * the beam's reach: the flash at the centre, a wall splash where a wall cuts
@@ -250,7 +266,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
         e->scale = HighBeam_Scale(self);
         e->slot.visible = 1;
-        DrawEffect_HideInFirstPerson(e, w->driver);
+        e->HideInFirstPerson(w->driver);
         e->slot.TickAnim(1);
     }
 
@@ -274,17 +290,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Vec3_Copy(&e->pos, &hit);
             e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
             e->scale = reach / dist;
-            if (e->scale < 0.2f) {
-                e->scale = 0.2f;
-            }
-            if (1.0f < e->scale) {
-                e->scale = 1.0f;
-            }
-            e->scale *= 0.2f * self->scale;
-            e->slot.alpha = (dist - reach) / dist;
-            if (1.0f < e->slot.alpha) {
-                e->slot.alpha = 1.0f;
-            }
+            SetGlow(e, self, dist, reach);
             stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
                          DEG_TO_RAD(90.0f)) +
                  1.0f;
@@ -318,18 +324,8 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
                 e->pos.y += 2.0f;
                 e->scale = reachRatio * (heightLimit - height) / heightLimit;
-                if (e->scale < 0.2f) {
-                    e->scale = 0.2f;
-                }
-                if (1.0f < e->scale) {
-                    e->scale = 1.0f;
-                }
-                e->scale *= 0.2f * self->scale;
-                e->slot.alpha = (dist - reach) / dist;
-                if (1.0f < e->slot.alpha) {
-                    e->slot.alpha = 1.0f;
-                }
-                stretchZ = 3.0 * ((0.2617993298918009 -
+                SetGlow(e, self, dist, reach);
+                stretchZ = 3.0 * ((DEG_TO_RAD(15.0) -
                              Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             DEG_TO_RAD(15.0f)) +
                      1.0;
@@ -380,7 +376,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     if (1.0f < e->slot.alpha) {
                         e->slot.alpha = 1.0f;
                     }
-                    float stretchZ = 3.0 * ((0.2617993298918009 -
+                    float stretchZ = 3.0 * ((DEG_TO_RAD(15.0) -
                                        Math_FAbs(Angle_Wrap(self->rotation.x - e->rot.x))) /
                                       DEG_TO_RAD(15.0f)) +
                                1.0;
@@ -428,11 +424,11 @@ void Item_Tick_Onara(ItemObject *self) {
             ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT);
             if (cloud != 0) {
                 cloud->common.SetAliasFrom(self->common);
-                Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
+                KartDriver_ReadMatrix(m, self->common.driver);
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
                 cloud->common.SetUserFrom(self->common);
             }
-            Item_Dispose(self);
+            self->Dispose();
             return;
         }
         break;

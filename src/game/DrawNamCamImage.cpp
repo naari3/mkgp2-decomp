@@ -3,13 +3,14 @@
 #include "game/DegToRad.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/DrawNamCamImage.h"
 
 /* Crops and scales a NamCam image: the (left, top)-(right, bottom) part of
  * src (width x height, format) is drawn over the whole of an outWidth x
  * outHeight viewport (a quad at z = -1 that just fills the 90-degree view)
  * and the frame is copied to dst in outFormat. clFlowNamcam and clEzNamCam2
  * call it for the photo. */
-extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
+void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
                                 GXTexFmt format, unsigned short left, unsigned short top,
                                 unsigned short right, unsigned short bottom, unsigned short outWidth,
                                 unsigned short outHeight, GXTexFmt outFormat) {
@@ -55,19 +56,17 @@ extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsi
     PSMTXScale(model, 1.0f, 1.0f, 1.0f);
     GXLoadPosMtxImm(model, GX_PNMTX0);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        float negX = -x;
-        float z = -1.0f;
-        float negY = -y;
-        GXPosition3f32(negX, y, z);
-        GXTexCoord2f32(s0, t0);
-        GXPosition3f32(x, y, z);
-        GXTexCoord2f32(s1, t0);
-        GXPosition3f32(x, negY, z);
-        GXTexCoord2f32(s1, t1);
-        GXPosition3f32(negX, negY, z);
-        GXTexCoord2f32(s0, t1);
-    }
+    float negX = -x;
+    float z = -1.0f;
+    float negY = -y;
+    GXPosition3f32(negX, y, z);
+    GXTexCoord2f32(s0, t0);
+    GXPosition3f32(x, y, z);
+    GXTexCoord2f32(s1, t0);
+    GXPosition3f32(x, negY, z);
+    GXTexCoord2f32(s1, t1);
+    GXPosition3f32(negX, negY, z);
+    GXTexCoord2f32(s0, t1);
     GXDrawDone();
     GXSetTexCopySrc(0, 0, outWidth, outHeight);
     GXSetTexCopyDst(outWidth, outHeight, outFormat, 0);

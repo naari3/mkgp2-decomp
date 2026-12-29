@@ -2,6 +2,7 @@
  * that lists g_dbgSceneEntries, and the test scenes clHidaka_test00..13 it
  * starts. The compiler emits every class's vtable and RTTI. */
 
+#include "game/SpriteAnimIds.h"
 #include "game/clItemBoxManager.h"
 #include "game/DegToRad.h"
 #include "game/PreviewModel.h"
@@ -12,13 +13,11 @@
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
-#include "game/Scene3D.h"
 #include "game/SpriteHandle.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/types/clCSModel.h"
 #include "game/types/clInputInterface.h"
@@ -29,12 +28,11 @@
 #include "game/types/DbgPaletteSet.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/ScrollEntry.h"
-#include "game/types/JointTable.h"
+#include "game/types/JointEntry.h"
 #include "game/types/Vec.h"
 #include "game/types/DbgParticle.h"
-#include "game/types/WGPipe.h"
 #include "game/types/ItemShowcase.h"
-#include "game/types/TEXHeader.h"
+#include "game/texPalette.h"
 #include "game/types/clCamera.h"
 #include "game/types/KartModelFiles.h"
 #include "game/CourseEnvironment.h"
@@ -45,11 +43,9 @@
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
-#include "game/texPalette.h"
 #include "game/CardReward.h"
 #include "game/types/stCSItemData.h"
 #include "game/CourseTables.h"
-#include "game/ItemShowcase.h"
 #include "game/types/AnimEntry.h"
 #include "dolphin/gx/GXPixel.h"
 #include "dolphin/gx/GXCull.h"
@@ -58,12 +54,16 @@
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/gx/GXLighting.h"
 #include "dolphin/gx/GXGeometry.h"
+#include "dolphin/gx/GXVert.h"
 #include "game/types/teSingleton.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/HSD_JObj.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ItemPoseInline.h"
+#include "game/AngleTurnInline.h"
+#include "game/SafeDelete.h"
 #include <dolphin/gx/GXEnum.h>
+#include "game/TlutNames.h"
 typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
@@ -94,7 +94,6 @@ int g_sprMng2TestResStopCount = 13;
 float g_dbgParticleResScale[2] = { 0.0f, 1.0f };
 int g_scrollListCount = 6;
 }
-#include "game/TlutNames.h"
 void *g_dbgLoadedTlut[16] = {
     0,
     0,
@@ -117,15 +116,16 @@ int g_sprMng2TestResStops[13] = {
     5305, 144, 239, 333, 423, 7885, 9189, 1014,
     5047, 5049, 1267, 7052, 5041
 };
+
 /* key frames 0 and 29, then loop (-2) */
 int g_dbgParticleResKeys[3] = {
     0, 29, -2
 };
 AnimEntry g_dbgParticleResTree[4] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_dbgParticleResKeys },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_dbgParticleResScale },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_dbgParticleResScale },
-    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, &g_dbgParticleResKeys },
+    { ANIMTRACK_SCALE_X, &g_dbgParticleResScale },
+    { ANIMTRACK_SCALE_Y, &g_dbgParticleResScale },
+    { ANIMTRACK_END, 0 }
 };
 ScrollEntry g_scrollListEntries[6] = {
     { 2621, 63.899994f, 239.5f, 0.0f },
@@ -150,10 +150,6 @@ extern char g_dbgParticleUsed[500];
 extern PaletteSet g_dbgAkabeiPalette[4];
 extern PaletteSet g_dbgJoutyuuPalette[4];
 }
-
-/* The vertex writes below go to the FIFO by hand: GXPosition2f32 and the
- * other GXVert.h inlines in their place change the code. */
-#define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
  * objects as byte arrays (LoadPaletteSet steps byte offsets), so these take
@@ -256,7 +252,7 @@ public:
     Vec a;
     Vec b;
     Vec c;
-    CourseEnvironment *env;
+    clMap *env;
     clCamera *scene;
     clNormal3D *obj;
 public:
@@ -384,9 +380,9 @@ public:
 public:
     clHidaka_test09() {
         for (int k = 0; k < 4; k++) s[k] = 0;
-        s[0] = new Sprite(0x13D);
+        s[0] = new Sprite(SPR_JP_AT_NAMCAM_MSG);
         SetSpritePosition(0, 320.0f, 240.0f);
-        s[1] = new Sprite(0x10B);
+        s[1] = new Sprite(SPR_E_AT_NAMCAM_MSG);
         SetSpritePosition(1, 320.0f, 240.0f);
     }
 };
@@ -399,7 +395,7 @@ public:
     Sprite *s[1];
 public:
     clHidaka_test11() {
-        s[0] = new Sprite(0x138);
+        s[0] = new Sprite(SPR_JP_AT_ANIM_C27_TITLE);
         s[0]->layer = 0;
         s[0]->SeekEnd();
     }
@@ -413,7 +409,7 @@ static void SetupRaceDefaults() {
     g_longRoundFlag = 0;
     SetReverseRoundFlag(0);
     g_courseVariantIdx = 0;
-    g_roundIndex = 0;
+    g_roundIndex = ROUND_INDEX_FIRST;
     CardReward_Pick(1, 0);
 }
 
@@ -593,16 +589,13 @@ static void ResetParticlePool() {
 }
 
 static void Vtx(float *p, float *t) {
-    GXFIFO.f32 = p[0];
-    GXFIFO.f32 = p[1];
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.f32 = t[0];
-    GXFIFO.f32 = t[1];
-    GXFIFO.f32 = t[0];
-    GXFIFO.f32 = t[1];
+    GXParam1f32(p[0]);
+    GXParam1f32(p[1]);
+    GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+    GXTexCoord1f32(t[0]);
+    GXTexCoord1f32(t[1]);
+    GXTexCoord1f32(t[0]);
+    GXTexCoord1f32(t[1]);
 }
 
 static void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
@@ -617,13 +610,13 @@ inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
     if (0.1f < yawP || 0.1f < yawN) {
-        yaw = Angle_Wrap(DEG_TO_RAD(yawP) + yaw);
-        yaw = Angle_Wrap(yaw - DEG_TO_RAD(yawN));
+        Angle_TurnBy(yaw, yawP);
+        Angle_TurnBackBy(yaw, yawN);
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
-        pitch = Angle_Wrap(DEG_TO_RAD(pitchP) + pitch);
-        pitch = Angle_Wrap(pitch - DEG_TO_RAD(pitchN));
+        Angle_TurnBy(pitch, pitchP);
+        Angle_TurnBackBy(pitch, pitchN);
         changed = 1;
     }
     return changed;
@@ -639,14 +632,9 @@ inline int clHidaka_test02::Zoom(int changed) {
 }
 
 static void QuadVtx(float x, float y, float u, float v) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.u8 = 0xFF;
-    GXFIFO.f32 = u;
-    GXFIFO.f32 = v;
+    GXPosition2f32(x, y);
+    GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+    GXTexCoord2f32(u, v);
 }
 
 extern "C" {
@@ -694,14 +682,12 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     x = r->x;
     y = r->y;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    {
-        float zero = 0.0f;
-        float one = 1.0f;
-        QuadVtx(x, y, zero, zero);
-        QuadVtx(x + w, y, one, zero);
-        QuadVtx(x + w, y + h, one, one);
-        QuadVtx(x, y + h, zero, one);
-    }
+    float zero = 0.0f;
+    float one = 1.0f;
+    QuadVtx(x, y, zero, zero);
+    QuadVtx(x + w, y, one, zero);
+    QuadVtx(x + w, y + h, one, one);
+    QuadVtx(x, y + h, zero, one);
 }
 
 Particle::Particle() : anim(0) {
@@ -712,7 +698,7 @@ Particle::Particle() : anim(0) {
 /* Preload what a resource script names. A script is an array of tagged
  * records ending with type 0xD: type 0 counts the ids of a list ending with
  * -1 or -2, type 1 preloads that many ids, type 0xC runs a nested script. */
-extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
+void DbgScene_PreloadResourceTree(ResNode *tree)
 {
     int j;
 
@@ -752,7 +738,7 @@ unsigned char clHidaka_test00::Update() {
     }
     int prev = g_dbgSprMng2TestResId;
     if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(INPUT_DECIDE))) {
-        if (++g_dbgSprMng2TestResId >= 0x2B00) {
+        if (++g_dbgSprMng2TestResId >= RES_NAMCAM_PHOTO_0) {
             g_dbgSprMng2TestResId = 0;
         }
     } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(INPUT_DECIDE))) {
@@ -942,8 +928,6 @@ void clHidaka_test02::PollInput() {
  * direction and time-of-day rows, inc/dec change the row; `quit` goes on to
  * the viewer. */
 void clHidaka_test02::SelectStage() {
-    int row;
-
     if (next) {
         sel = (sel + 1) % 4;
     }
@@ -978,7 +962,7 @@ void clHidaka_test02::SelectStage() {
             break;
         }
     }
-    row = 0;
+    int row = 0;
     OverlayText(2, 0, row++, "[select]");
     OverlayText(2, 0, sel + 1, ">>");
     switch (cup) {
@@ -1057,7 +1041,7 @@ void clHidaka_test02::UpdateCamera() {
         g_longRoundFlag = lr;
         SetReverseRoundFlag(rev);
         g_courseVariantIdx = variant;
-        env = new CourseEnvironment;
+        env = new clMap;
         scene = new clCamera(GetKartModelNameEntry(0)->full);
         GetStartPosition(0, &pos.x, &pos.y, &pos.z);
         pos.y += 20.0f;
@@ -1393,7 +1377,7 @@ unsigned char clHidaka_test08::Update() {
         return 1;
     }
     if (!view) {
-        JointTable t = { { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
+        JointEntry t[0x22] = { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
                            { "movie cut0", ATTRACTPAGE_SALES2, 0 },
                            { "movie cut1", ATTRACTPAGE_SALES2, 1 },
                            { "movie cut2", ATTRACTPAGE_SALES2, 2 },
@@ -1423,7 +1407,7 @@ unsigned char clHidaka_test08::Update() {
                            { "play 08 short", ATTRACTPAGE_PLAYDEMO, 1 },
                            { "play 07 long", ATTRACTPAGE_PLAYDEMO, 2 },
                            { "play 08 long", ATTRACTPAGE_PLAYDEMO, 3 },
-                           { "how to play", ATTRACTPAGE_EXPLAIN, 0 } } };
+                           { "how to play", ATTRACTPAGE_EXPLAIN, 0 } };
 
         if (pad->IsPressed(INPUT_BUTTON2)) {
             sel++;
@@ -1435,9 +1419,9 @@ unsigned char clHidaka_test08::Update() {
             sel++;
         }
         sel = (sel + 0x22) % 0x22;
-        OverlayText(2, 0, 0, "%s", t.e[sel].name);
+        OverlayText(2, 0, 0, "%s", t[sel].name);
         if (pad->IsPressed(INPUT_DECIDE)) {
-            view = new clCSSceneAttract(t.e[sel].a, (void *)t.e[sel].b);
+            view = new clCSSceneAttract(t[sel].a, (void *)t[sel].b);
         }
     } else if (view->UpdatePage()) {
         delete view;
@@ -1586,10 +1570,7 @@ void clHidaka_test13::Draw() {
 }
 
 clHidaka_test13::~clHidaka_test13() {
-    if (obj != 0) {
-        delete obj;
-        obj = 0;
-    }
+    SAFE_DELETE(obj);
 }
 
 unsigned char clHidaka_test99::Update() {
@@ -1600,77 +1581,77 @@ void clHidaka_test99::Draw() {}
 
 clHidaka_test99::~clHidaka_test99() {}
 
-extern "C" clHidaka_base *clHidaka_test13_Create()
+clHidaka_base *clHidaka_test13_Create()
 {
     return new clHidaka_test13;
 }
 
-extern "C" clHidaka_base *clHidaka_test12_Create()
+clHidaka_base *clHidaka_test12_Create()
 {
     return new clHidaka_test12;
 }
 
-extern "C" clHidaka_base *clHidaka_test11_Create()
+clHidaka_base *clHidaka_test11_Create()
 {
     return new clHidaka_test11;
 }
 
-extern "C" clHidaka_base *clHidaka_test10_Create()
+clHidaka_base *clHidaka_test10_Create()
 {
     return new clHidaka_test10;
 }
 
-extern "C" clHidaka_base *clHidaka_test09_Create()
+clHidaka_base *clHidaka_test09_Create()
 {
     return new clHidaka_test09;
 }
 
-extern "C" clHidaka_base *clHidaka_test08_Create()
+clHidaka_base *clHidaka_test08_Create()
 {
     return new clHidaka_test08;
 }
 
-extern "C" clHidaka_base *clHidaka_test07_Create()
+clHidaka_base *clHidaka_test07_Create()
 {
     return new clHidaka_test07;
 }
 
-extern "C" clHidaka_base *clHidaka_test06_Create()
+clHidaka_base *clHidaka_test06_Create()
 {
     return new clHidaka_test06;
 }
 
-extern "C" clHidaka_base *clHidaka_test05_Create()
+clHidaka_base *clHidaka_test05_Create()
 {
     return new clHidaka_test05;
 }
 
-extern "C" clHidaka_base *clHidaka_test04_Create()
+clHidaka_base *clHidaka_test04_Create()
 {
     return new clHidaka_test04;
 }
 
-extern "C" clHidaka_base *clHidaka_test03_Create()
+clHidaka_base *clHidaka_test03_Create()
 {
     return new clHidaka_test03;
 }
 
-extern "C" clHidaka_base *clHidaka_test02_Create()
+clHidaka_base *clHidaka_test02_Create()
 {
     return new clHidaka_test02;
 }
 
-extern "C" clHidaka_base *clHidaka_test01_Create()
+clHidaka_base *clHidaka_test01_Create()
 {
     return new clHidaka_test01;
 }
 
-extern "C" clHidaka_base *clHidaka_test00_Create()
+clHidaka_base *clHidaka_test00_Create()
 {
     return new clHidaka_test00;
 }
 
-extern "C" clJobRunner *clHidaka_Create()
+clJobRunner *clHidaka_Create()
 {
     return new clHidaka;
 }

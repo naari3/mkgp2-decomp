@@ -14,7 +14,6 @@ struct BananaField {
     /* 0x004 */ struct Banana *items;
     /* 0x008 */ int count;
     /* 0x00C */ unsigned char hit;  /* a banana was hit this frame */
-    /* 0x00D */ unsigned char pad_00D[0x3];
     BananaField(int course);
     void Render();
     void CheckCollision(float (*kart)[4], struct Vec *delta);

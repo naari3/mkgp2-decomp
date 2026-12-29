@@ -3,9 +3,9 @@
 
 #include "game/types/ModelDef.h"
 
-typedef struct ModelEntry {
+struct ModelEntry {
     const char *desc;
     const ModelDef *defs;
-} ModelEntry;
+};
 
 #endif /* GAME_TYPES_MODELENTRY_H */

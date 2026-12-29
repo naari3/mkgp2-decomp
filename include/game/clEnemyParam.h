@@ -40,27 +40,19 @@ struct clEnemyParam4Player {
     static clEnemyParam4Player *Get(void);
 };
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct KartTuningEntry;
 struct GPSpeedParams;
 typedef struct clEnemyParam clEnemyParam;
 
+clEnemyParam *GetEnemyParam(void);
+void clEnemyParam_Release(void);
 extern "C" {
 
 /* The parameter object is a singleton; these read the tables and ignore it. */
-clEnemyParam *GetEnemyParam(void);
-void clEnemyParam_Release(void);
 
 }
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 class clEnemyThink;
-
-extern "C" {
 
 float AI_CalcDistanceSpeedBonus(int, int, int);
 float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -85,12 +77,9 @@ int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
-
-}
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
 extern "C" {
+
+
 extern int g_aiLapBonusSet;
 extern const float kAIKartSpeedScales[8]; /* the eight karts' speed scales (AI_CalcLapSpeedBonus_pool.h) */
 }

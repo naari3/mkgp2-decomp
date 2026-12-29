@@ -9,12 +9,10 @@
  * 0x806DA6B0..0x806DA710, .bss 0x80679698..0x806796F0), compiled with -inline deferred: the definitions
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
 #include "game/clTPLLoad.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-#include "game/types/TEXHeader.h"
-#include "game/types/TEXDescriptor.h"
-#include "game/types/GXStateSaver.h"
 #include "game/texPalette.h"
+#include "game/types/GXStateSaver.h"
+#include "game/types/Vec3c.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 
@@ -124,7 +122,7 @@ float g_overlayViewMtx[3][4];
 /* Sets up the 640x480 screen-space view for 2D overlays: an orthographic
  * projection (depth 100-1000, or the thin 300-301 when mode's low byte is
  * set) looking down +z from z = -300 with y going down the screen. */
-extern "C" void OverlayView_Setup(unsigned int mode) {
+void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
     GXSetCullMode(GX_CULL_BACK);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
@@ -144,29 +142,21 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     g_overlayView.width = 640;
     g_overlayView.height = 480;
     GXSetScissor(0, 0, 640, 480);
-    {
-        float dx;
-        float cosine;
-        OverlayRotation rotation(320.0f, 240.0f, 0.0f, -1.0f);
-        dx = ((640 - g_overlayView.width) >> 1) - g_overlayView.x;
-        float dy = ((480 - g_overlayView.height) >> 1) - g_overlayView.y;
-        Vec target;
-        Vec up;
-        Vec eye;
-        g_overlayRotation = rotation;
-        up.x = 0.0f;
-        up.y = -1.0f;
-        up.z = 0.0f;
-        float sine = g_overlayRotation.values[2];
-        cosine = g_overlayRotation.values[3];
-        eye.x = 320.0f - sine * dy - cosine * dx;
-        eye.y = 240.0f + sine * dx - cosine * dy;
-        eye.z = -300.0f;
-        target.x = eye.x;
-        target.y = eye.y;
-        target.z = 0.0f;
-        C_MTXLookAt(g_overlayViewMtx, &eye, &up, &target);
-    }
+    float dx;
+    float cosine;
+    OverlayRotation rotation(320.0f, 240.0f, 0.0f, -1.0f);
+    dx = ((640 - g_overlayView.width) >> 1) - g_overlayView.x;
+    float dy = ((480 - g_overlayView.height) >> 1) - g_overlayView.y;
+    Vec target;
+    Vec up;
+    Vec eye;
+    g_overlayRotation = rotation;
+    SetVec(&up, 0.0f, -1.0f, 0.0f);
+    float sine = g_overlayRotation.values[2];
+    cosine = g_overlayRotation.values[3];
+    SetVec(&eye, 320.0f - sine * dy - cosine * dx, 240.0f + sine * dx - cosine * dy, -300.0f);
+    SetVec(&target, eye.x, eye.y, 0.0f);
+    C_MTXLookAt(g_overlayViewMtx, &eye, &up, &target);
     GXLoadPosMtxImm(g_overlayViewMtx, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
 }
@@ -178,13 +168,13 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
  * the linker removed. (Also unexplained: the unsigned conversion constant
  * comes before the constructor's 0.5 in the pool, so the unit cannot own its
  * pool yet.) */
-extern "C" void G2DSprite_GetWrapSize(float *w, float *h) {
+void G2DSprite_GetWrapSize(float *w, float *h) {
     *w = 2048.0f;
     *h = 1024.0f;
 }
 
 /* The screen-size twin of G2DSprite_GetWrapSize: no caller, the linker drops it. */
-extern "C" void G2DSprite_GetScreenSize(float *w, float *h) {
+void G2DSprite_GetScreenSize(float *w, float *h) {
     *w = 640.0f;
     *h = 480.0f;
 }

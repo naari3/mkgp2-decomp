@@ -11,7 +11,6 @@
 #include "game/types/clCarObject.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/clJobRunner.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"
@@ -113,15 +112,15 @@ ItemSelect *g_itemSelects[CAR_SLOTS];
 int g_carPathIds[CAR_SLOTS];
 }
 
-extern "C" HSD_LightDesc *GetCourseLightDesc() {
+HSD_LightDesc *GetCourseLightDesc() {
     return &g_courseLightDesc;
 }
 
-extern "C" Waypoint *CourseData_GetDefaultPathKey_Safe() {
+Waypoint *CourseData_GetDefaultPathKey_Safe() {
     return teSingleton<clLineManager>::GetInstance()->GetDefaultPathKey();
 }
 
-extern "C" void RaceScene_ClearPlayerSlotPointers() {
+void RaceScene_ClearPlayerSlotPointers() {
     for (int i = 0; i < CAR_SLOTS; i++) {
         g_carObjects[i] = 0;
         g_itemSelects[i] = 0;
@@ -129,7 +128,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers() {
     }
 }
 
-extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
+clCarObject *GetPlayerCarBySlot(int slot) {
     if (slot < 0 || slot >= 4) {
         return 0;
     }
@@ -138,7 +137,7 @@ extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
 
 /* The driver of the kart in race slot kartSlot, and its path manager entry
  * (-1 and 0 if no car has that slot). */
-extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
+KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
     for (int i = 0; i < CAR_SLOTS; i++) {
         if (g_carObjects[i] != 0) {
             KartDriver *render = g_carObjects[i]->GetDriver();
@@ -161,9 +160,7 @@ extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
  * (9..16) starts its demo (ChallengeDemo_Create); otherwise it starts the
  * title tracker's race counters and creates clGameMain, whose constructor
  * picks clGameBattle, clGameTimeAttack or clGameSingle for the game mode. */
-extern "C" clJobRunner *GameMode_DispatchSceneInit() {
-    clRankLog *rec;
-
+clJobRunner *GameMode_DispatchSceneInit() {
     RoundResult_Destroy();
     RoundResult_GetInstance();
     switch (g_cupId) {
@@ -177,7 +174,7 @@ extern "C" clJobRunner *GameMode_DispatchSceneInit() {
     case CUP_DN_CHALLENGE:
         return ChallengeDemo_Create();
     }
-    rec = teSingleton<clRankLog>::GetInstance();
+    clRankLog *rec = teSingleton<clRankLog>::GetInstance();
     if (rec != 0) {
         rec->initStartRace();
         rec->RefreshDerivedStats();

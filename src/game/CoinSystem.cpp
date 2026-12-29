@@ -28,7 +28,6 @@
 #include "game/types/RoundResult.h"
 #include "game/clGame.h"
 #include "game/types/operator_new.h"
-#include "game/types/size_t.h"
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 
@@ -41,6 +40,8 @@
 #include "game/types/teSingleton.h"
 #include "game/unused_zero.h"
 #include "game/KartPosition.h"
+#include "game/SoundOnceInline.h"
+void CoinRows_Draw();
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -52,7 +53,6 @@ int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
 /* Defined below. */
-void CoinRows_Draw();
 }
 
 unsigned char g_coinChallengeBonusPending[8];
@@ -68,7 +68,7 @@ void CoinSystem_UpdateAll();
  * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
  * delete cleanups. Every failure jumps to one shared Shutdown-and-return
  * tail (written out at each exit instead, main.dol no longer matches). */
-extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
+int CoinSystem_Init(const SpawnRow *table, int kind)
 {
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
@@ -117,7 +117,7 @@ extern "C" int CoinSystem_Init(const SpawnRow *table, int kind)
     g_coinSparkAngleIdx = 0;
     g_coinSparkYIdx = 0;
     {
-        RoundResult *progress = RoundResult_GetInstance();
+        clRsInfomation *progress = RoundResult_GetInstance();
         progress->coinGoal = 0;
         progress->coins = 0;
         int count = g_coinRowCount;
@@ -130,7 +130,7 @@ fail:
 }
 
 /* Frees the models and the coin rows. */
-extern "C" void CoinSystem_Shutdown()
+void CoinSystem_Shutdown()
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
     if (g_marioCoinModel) delete g_marioCoinModel;
@@ -194,7 +194,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
 }
 
 /* CoinSystem_UpdateAll under the coin timer (METRIC_COIN). */
-extern "C" void CoinSystem_TimedUpdate()
+void CoinSystem_TimedUpdate()
 {
     ScopedTimer t(METRIC_COIN);
     CoinSystem_UpdateAll();
@@ -211,7 +211,7 @@ inline void Coin::WrapSpin() {
 }
 
 inline void Coin::StartHoming() {
-    if (0.0f == timer) {
+    if (timer == 0.0f) {
         scale = 1.0f;
         timer = 0.1f;
         rot = 0.0f;
@@ -231,7 +231,6 @@ void CoinSystem_UpdateAll() {
     Vec dir;
     Vec eye;
     Vec at;
-    int i;
     Coin *c;
     Vec d10;
     float k;
@@ -245,7 +244,7 @@ void CoinSystem_UpdateAll() {
         return;
     }
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart == 0 || kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) {
             continue;
@@ -318,7 +317,7 @@ void CoinSystem_UpdateAll() {
             }
             break;
         case COIN_COLLECT:
-            if (0.0f == c->timer) {
+            if (c->timer == 0.0f) {
                 if (c->mode == COIN_KIND_MARIO) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
                     if (c->owner->localPlayer == 1 && !g_raceEnded) {
@@ -334,15 +333,9 @@ void CoinSystem_UpdateAll() {
                 }
                 if (c->owner->localPlayer == 1) {
                     if (c->mode == COIN_KIND_MARIO) {
-                        if (SoundMgr_IsActive(SE_MARIO_COIN) == 1) {
-                            SoundMgr_Stop(SE_MARIO_COIN);
-                        }
-                        SoundMgr_PlaySE(SE_MARIO_COIN);
+                        SoundMgr_Restart(SE_MARIO_COIN);
                     } else {
-                        if (SoundMgr_IsActive(SE_COIN) == 1) {
-                            SoundMgr_Stop(SE_COIN);
-                        }
-                        SoundMgr_PlaySE(SE_COIN);
+                        SoundMgr_Restart(SE_COIN);
                     }
                 }
             }
@@ -351,7 +344,7 @@ void CoinSystem_UpdateAll() {
             c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[1][3]);
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             c->scale = 1.0f - b;
-            for (i = 0; i < COIN_SPARKS; i++) {
+            for (int i = 0; i < COIN_SPARKS; i++) {
                 if (c->sparks[i].life >= 0.0f) {
                     c->sparks[i].offset.y -= 2.0f;
                     if ((c->sparks[i].life += 1.0f) > 10.0f) {
@@ -360,7 +353,7 @@ void CoinSystem_UpdateAll() {
                 }
             }
             if (((int)c->timer & 3) == 0) {
-                for (i = 0; i < COIN_SPARKS; i++) {
+                for (int i = 0; i < COIN_SPARKS; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
                         c->sparks[i].offset.x =
@@ -368,12 +361,8 @@ void CoinSystem_UpdateAll() {
                         c->sparks[i].offset.y = 10.0f * g_randTable48[g_coinSparkYIdx];
                         c->sparks[i].offset.z =
                             5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
-                        if (++g_coinSparkAngleIdx >= 64) {
-                            g_coinSparkAngleIdx = 0;
-                        }
-                        if (++g_coinSparkYIdx >= 48) {
-                            g_coinSparkYIdx = 0;
-                        }
+                        StepRand64(g_coinSparkAngleIdx);
+                        StepRand48(g_coinSparkYIdx);
                         break;
                     }
                 }
@@ -417,9 +406,7 @@ void CoinSystem_UpdateAll() {
                 c->rot = DEG_TO_RAD(90.0f) * g_randTable48[g_coinSparkYIdx] - DEG_TO_RAD(45.0f);
                 c->scale = 0.0f;
                 c->state = (c->state == COIN_DROP_WAIT_2) ? COIN_DROP_2 : COIN_DROP;
-                if (++g_coinSparkYIdx >= 48) {
-                    g_coinSparkYIdx = 0;
-                }
+                StepRand48(g_coinSparkYIdx);
             }
             break;
         case COIN_DROP:
@@ -438,7 +425,7 @@ void CoinSystem_UpdateAll() {
             }
             PSMTXRotRad(m, 'Y', DEG_TO_RAD(180.0f) + c->rot);
             PSMTXMultVec(m, &dir, &dir);
-            PSVECScale(&dir, &dir, t * (50.0f * c->owner->GetVelocityMagnitude()));
+            PSVECScale(&dir, &dir, 50.0f * c->owner->GetVelocityMagnitude() * t);
             PSVECAdd(&c->cur, &dir, &c->cur);
             float s = LUT_Sin12Bit(180.0f * t);
             dir.x = c->owner->GetKartRootMtx()[0][1];
@@ -496,7 +483,7 @@ inline void Coin::StartCollect() {
 }
 
 /* CoinRows_Draw under the coin timer (METRIC_COIN). */
-extern "C" void CoinRows_DrawTimed()
+void CoinRows_DrawTimed()
 {
     ScopedTimer t(METRIC_COIN);
     CoinRows_Draw();
@@ -506,7 +493,7 @@ extern "C" void CoinRows_DrawTimed()
  * spin and position, then the item coins, the Mario coins (two parts) and
  * the sparks of coins being collected are drawn, each model in one batch,
  * faded by the coin's scale. */
-extern "C" void CoinRows_Draw()
+void CoinRows_Draw()
 {
     if (g_coinRowCount == 0) {
         return;
@@ -592,7 +579,7 @@ extern "C" void CoinRows_Draw()
     }
 }
 
-extern "C" void CoinRows_CollectAll()
+void CoinRows_CollectAll()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
@@ -603,7 +590,7 @@ extern "C" void CoinRows_CollectAll()
     }
 }
 
-extern "C" void CoinSystem_RespawnWaitingCoins()
+void CoinSystem_RespawnWaitingCoins()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT) {

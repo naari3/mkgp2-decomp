@@ -7,13 +7,16 @@
 #include "game/FlowCountdown.h"
 #include "game/GameIds.h"
 #include "game/clMnLabel.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/SafeDelete.h"
 extern "C" const unsigned int kMnLabelResIds[22] = {
-    0x8A9, 0x8A9, 0x8AA, 0x8AB, 0x8AC, 0x8AD, 0x8AE, 0x8AF, 0x8B0, 0x8B1, 0x8B2,
-    0x8B3, 0x8B4, 0x8B5, 0x8B6, 0x8B7, 0x8B8, 0x8B9, 0x8BA, 0x8BB, 0x8BC, 0x1ADB
+    RES_SEL_NEXT_ROUND_QUESTION, RES_SEL_NEXT_ROUND_QUESTION, RES_SEL_SAVE_WHERE, RES_SEL_SAVE_TIME,
+    RES_SEL_ALLOW_JOIN, RES_SEL_CONTINUE, RES_TITLE_ENTER_NAME, RES_SEL_CHOOSE_CHARACTER, RES_SEL_CHOOSE_MODE,
+    RES_SEL_DECIDE_ITEMS, RES_SEL_CHOOSE_ROUND, RES_SEL_CHOOSE_COURSE, RES_SEL_WHICH_CUP, RES_SEL_WHICH_STAGE,
+    RES_SEL_WHICH_STAGE_RACE, RES_SEL_CHECK_CARD, RES_SEL_RENEW_CARD, RES_SEL_MAKE_CARD, RES_SEL_HAVE_CARD,
+    RES_SEL_CHOOSE_ITEM_PACK, RES_SEL_CHOOSE_ITEMS, RES_TITLE_MARIO_COIN
 };
 extern "C" {
 clMnTaskManager *g_labelTasks;
@@ -34,7 +37,7 @@ struct clMnLabel : clMnTaskInterface {
     clMnLabel(int cur_, int layer_, int id);
     ~clMnLabel();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -42,7 +45,7 @@ static void HoldOne(clFloatCounter *c);
 static void HoldZero(clFloatCounter *c);
 static void DimBackground(clFloatCounter *c);
 
-extern "C" void clMnLabelManager_Load(int layer) {
+void clMnLabelManager_Load(int layer) {
     if (g_labelTasks == 0) {
         g_labelTasks = new clMnTaskManager;
     }
@@ -52,18 +55,15 @@ extern "C" void clMnLabelManager_Load(int layer) {
     PreloadResource(RES_SEL_NEXT_ROUND_QUESTION);
 }
 
-extern "C" void clMnLabelManager_Free(void) {
-    if (g_labelTasks) {
-        delete g_labelTasks;
-        g_labelTasks = 0;
-    }
+void clMnLabelManager_Free(void) {
+    SAFE_DELETE(g_labelTasks);
     g_labelLayer = 0;
     ReleaseResource(RES_SEL_MARIO_KART_GLOW);
     ReleaseResource(RES_SEL_SPARKLE);
     ReleaseResource(RES_SEL_NEXT_ROUND_QUESTION);
 }
 
-extern "C" int clMnLabel_Add(int cur) {
+int clMnLabel_Add(int cur) {
     if (g_labelTasks == 0) {
         return 0;
     }
@@ -75,7 +75,7 @@ extern "C" int clMnLabel_Add(int cur) {
 /* Switches the title to label sel, sliding the old one out. The range
  * check tests the old label, not sel (original_bugs.md); every caller
  * passes a valid label. */
-extern "C" int clMnLabel_Select(int sel) {
+int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;
     }
@@ -99,13 +99,13 @@ extern "C" int clMnLabel_Select(int sel) {
     return 0;
 }
 
-extern "C" void clMnLabelManager_Update(void) {
+void clMnLabelManager_Update(void) {
     if (g_labelTasks) {
         g_labelTasks->Update();
     }
 }
 
-extern "C" void clMnLabelManager_Draw(void) {
+void clMnLabelManager_Draw(void) {
     if (g_labelTasks) {
         g_labelTasks->Draw();
     }
@@ -120,7 +120,7 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
     }
     bg = new clFloatCounter[2];
     bg->Set(320.0f, -320.0f, 480);
-    (bg + 1)->Set(960.0f, 320.0f, 480);
+    bg[1].Set(960.0f, 320.0f, 480);
     DimBackground(fade.get());
     HoldZero(slideOut.get());
     HoldZero(slideIn.get());
@@ -145,7 +145,7 @@ static void DimBackground(clFloatCounter *c) { c->Set(1.0f, 0.6f, 60); }
  * out to the left (in steps, with a squash) while the new one slides in
  * from the right; the first label (kMnLabelResIds[0]) is drawn yellow.
  * Note: the slide in jumps from -20 straight to -2 for its last step. */
-void clMnLabel::Update() {
+void clMnLabel::run() {
     ResCtrl ctrl;
     int col = -1; /* white; the first label is drawn yellow */
     if (cur == 0) {
@@ -184,27 +184,27 @@ void clMnLabel::Update() {
     scale->Step();
     if (slideOut->Done()) {
         float v = slideOut->Value();
-        if (50.0f == v) {
+        if (v == 50.0f) {
             slideOut->Set(50.0f, -117.0f, 6);
             scale->Set(0.94f, 1.0f, 6);
-        } else if (-117.0f == v) {
+        } else if (v == -117.0f) {
             slideOut->Set(-117.0f, -309.0f, 4);
             HoldOne(scale.get());
-        } else if (-309.0f == v) {
+        } else if (v == -309.0f) {
             slideOut->Set(-309.0f, -640.0f, 3);
-        } else if (-640.0f == v) {
+        } else if (v == -640.0f) {
             slideOut->Set(-640.0f, -641.0f, 10);
-        } else if (-641.0f == v) {
+        } else if (v == -641.0f) {
             HoldZero(slideOut.get());
         }
     }
     if (slideIn->Done()) {
         float v = slideIn->Value();
-        if (640.0f == v) {
+        if (v == 640.0f) {
             slideIn->Set(640.0f, -20.0f, 15);
-        } else if (-20.0f == v) {
+        } else if (v == -20.0f) {
             slideIn->Set(-2.0f, 0.1f, 5);
-        } else if (0.1f == v) {
+        } else if (v == 0.1f) {
             HoldZero(slideIn.get());
             prev = cur;
         }

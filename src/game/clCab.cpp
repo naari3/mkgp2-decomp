@@ -50,8 +50,8 @@ struct clCab : clJobRunner {
         steerRange.min = 0x7A3F;
         steerRange.max = 0x7A41;
         unused0C = 1;
-        int brake = g_jvsOperatorBits[6];
-        accel = g_jvsOperatorBits[5];
+        int brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE];
+        accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL];
         pedalRange[0].min = accel;
         pedalRange[0].max = accel;
         pedalRange[1].min = brake;
@@ -62,7 +62,7 @@ struct clCab : clJobRunner {
     virtual ~clCab();
 };
 
-extern "C" clJobRunner *VolumeCalibration_Ctor()
+clJobRunner *VolumeCalibration_Ctor()
 {
     return new clCab;
 }
@@ -83,8 +83,8 @@ clCab::~clCab() {
  * the position data the steering board sent; INPUT_UP lights its blue and
  * red lamps. Returns FLOWJUMP_MENU on DECIDE or CANCEL, else FLOWJUMP_STAY. */
 int clCab::Update() {
-    int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };
-    int wheel = g_jvsOperatorBits[4];
+    int pedals[2] = { g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL], g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] };
+    int wheel = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING];
 
     steer = wheel;
     steerRange.Track(wheel);

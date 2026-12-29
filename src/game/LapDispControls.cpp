@@ -23,7 +23,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
         totalLaps = 9;
     }
     slide->Set(-220.0f, 0.0f, 7);
-    scale->Set(1.0f, 1.2f, 4);
+    ScaleCounter_StartPop(scale);
     ResCtrl res;
     res.Clear();
     res.resId = RES_CP_LAP;
@@ -39,7 +39,7 @@ clLapDisp::~clLapDisp() {
         SpriteHandle_Destroy(sprites[i]);
     }
 }
-extern "C" clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
+clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
 /* Shows the lap (clamped between minLap and the total), changing the
  * picture only when it changes. */
 void clLapDisp::SetCurrentLap(int currentLap) {
@@ -55,6 +55,7 @@ void clLapDisp::SetCurrentLap(int currentLap) {
         SpriteLayer_SetResource(sprites[1], this->currentLap + RES_CP_LAP);
     }
 }
+
 /* Shows the lap total, clamped to 1..9. */
 void clLapDisp::SetTotalLaps(int totalLaps) {
     int clamped = totalLaps;
@@ -67,6 +68,7 @@ void clLapDisp::SetTotalLaps(int totalLaps) {
     this->totalLaps = clamped;
     SpriteLayer_SetResource(sprites[2], this->totalLaps + RES_CP_LAP_TOTAL_0);
 }
+
 /* The lap counter: slides in during the countdown, pops at "GO", slides out
  * when hideTimer runs out. Positions are only refreshed while it moves. */
 void clLapDisp::Update() {
@@ -85,7 +87,7 @@ void clLapDisp::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            scale->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(scale);
         }
         break;
     case STATE_POP_GROW:
@@ -132,11 +134,13 @@ void clLapDisp::Update() {
         SpriteHandle_Show(sprites[i]);
     }
 }
+
 void clLapDisp::Draw() {
     if (state == STATE_HIDDEN) {
         return;
     }
 }
+
 void clLapDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
         hideTimer = delay + 1;

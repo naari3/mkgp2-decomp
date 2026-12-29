@@ -4,19 +4,17 @@
  * functions that pick a player's emblem / name plate resources.
  * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
 #include "game/types/PcbLinkSlot.h"
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-
 
 #include "game/types/Vec.h"
 #include <dolphin/mtx.h>
@@ -25,7 +23,6 @@
 #include "game/types/ResCtrl.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/KartVariantBindings.h"
 #include "game/sprite/Sprite.h"
 #include "game/clNormal3D.h"
 #include "game/types/clYTaskInterface.h"
@@ -44,6 +41,9 @@
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
 #include "game/unused_zero.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SafeDelete.h"
+#include "game/NamcamWigs.h"
+#include "game/SoundOnceInline.h"
 static const int kCpuNameRes[30] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
@@ -69,7 +69,9 @@ static const int kNameRes[13] = {
     RES_CP_CAP_WALUIGI, /* CHARA_WALUIGI */
     RES_CP_CAP_MAMETCH /* CHARA_MAMETCH */
 };
-static const int kPhotoRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
+static const int kPhotoRes[4] = {
+    RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
+};
 static const int kEmblemRes[4] = {
     RES_CP_FACE_FRAME_RED, RES_CP_FACE_FRAME_YELLOW, RES_CP_FACE_FRAME_GREEN, RES_CP_FACE_FRAME_BLUE
 };
@@ -77,16 +79,17 @@ static const int kModeRes[10] = {
     RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI,
     RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
-/* Nothing reads this table. Element type read off the values (all floats):
- * pairs; pairs 19-27 are pairs 10-18 with x negated. */
-const float FaceEffect_rodata_803DB4B8[56] = {
-    1.0f, 4.0f, 0.5f, 6.5f, 0.0f, 0.0f, 0.0f, 0.0f,
-    12.5f, 8.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 4.0f, 24.0f, 2.0f,
-    32.0f, 6.0f, 10.0f, 6.0f, 18.0f, 12.0f, 28.0f, 24.0f,
-    20.0f, 4.0f, 32.0f, 7.0f, 41.0f, 14.0f, -10.0f, 4.0f,
-    -24.0f, 2.0f, -32.0f, 6.0f, -10.0f, 6.0f, -18.0f, 12.0f,
-    -28.0f, 24.0f, -20.0f, 4.0f, -32.0f, 7.0f, -41.0f, 14.0f
+
+/* Nothing reads this table. Element type read off the values: entries
+ * 19-27 are entries 10-18 with x negated. */
+const Vec2 FaceEffect_rodata_803DB4B8[28] = {
+    { 1.0f, 4.0f }, { 0.5f, 6.5f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+    { 12.5f, 8.5f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+    { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 10.0f, 4.0f }, { 24.0f, 2.0f },
+    { 32.0f, 6.0f }, { 10.0f, 6.0f }, { 18.0f, 12.0f }, { 28.0f, 24.0f },
+    { 20.0f, 4.0f }, { 32.0f, 7.0f }, { 41.0f, 14.0f }, { -10.0f, 4.0f },
+    { -24.0f, 2.0f }, { -32.0f, 6.0f }, { -10.0f, 6.0f }, { -18.0f, 12.0f },
+    { -28.0f, 24.0f }, { -20.0f, 4.0f }, { -32.0f, 7.0f }, { -41.0f, 14.0f }
 };
 
 static const Vec2 kIconOffset[13] = {
@@ -129,42 +132,42 @@ public:
     clFaceNamidaITask(int id) : clCTaskInterface(id), fade(new clIntCounter), slide(new clFloatCounter) {}
     virtual ~clFaceNamidaITask() {}
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 class clFaceNTears : public clFaceNamidaITask {
 public:
     clFaceNTears(int id) : clFaceNamidaITask(id) {}
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 class clFaceNLeftEye : public clFaceNamidaITask {
 public:
     clFaceNLeftEye(int id) : clFaceNamidaITask(id) {}
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 class clFaceNRightEye : public clFaceNamidaITask {
 public:
     clFaceNRightEye(int id) : clFaceNamidaITask(id) {}
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 void clFaceNamidaITask::Finish() {}
-void clFaceNamidaITask::Update() {}
+void clFaceNamidaITask::run() {}
 void clFaceNamidaITask::Draw() {}
 
-void clFaceNTears::Update() {}
+void clFaceNTears::run() {}
 void clFaceNTears::Draw() {}
 
-void clFaceNLeftEye::Update() {}
+void clFaceNLeftEye::run() {}
 void clFaceNLeftEye::Draw() {}
 
-void clFaceNRightEye::Update() {}
+void clFaceNRightEye::run() {}
 void clFaceNRightEye::Draw() {}
 
 enum { FACE_TEARS, FACE_LEFT_EYE, FACE_RIGHT_EYE };
@@ -186,8 +189,6 @@ struct RankKey {
     int type;
     int value;
 };
-
-#include "game/NamcamWigs.h"
 
 static RankKey sRankKeys[26] = {
     {1, 0}, {4, sRankKeys[2].value},
@@ -384,8 +385,8 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     model = new clNormal3D("it_v_02_pencil.dat", 0);
     model->SetJObjFlagsAll(JOBJ_BILLBOARD);
     model->SetJObjScaleXYZ(0.05f, 0.05f, 0.05f);
-    sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);
+    sprL = new Sprite(SPR_ANI_NAMCAM_EF_CRY, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprR = new Sprite(SPR_ANI_NAMCAM_EF_CRY, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);
     sprL->layer = prio;
     sprR->layer = prio;
 }
@@ -395,18 +396,9 @@ clFaceEffect::~clFaceEffect() {
     ReleaseResource(RES_CP_SWIRL);
     ReleaseResource(RES_CP_SPLASH);
     ReleaseResource(RES_CP_DROP);
-    if (model) {
-        delete model;
-        model = 0;
-    }
-    if (sprL) {
-        delete sprL;
-        sprL = 0;
-    }
-    if (sprR) {
-        delete sprR;
-        sprR = 0;
-    }
+    SAFE_DELETE(model);
+    SAFE_DELETE(sprL);
+    SAFE_DELETE(sprR);
 }
 
 /* The mark of an item effect on another kart's face (scribble, nose, beard,
@@ -465,10 +457,9 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
 /* The face panel's frame: this cabinet's player gets the animated item
  * effects (UpdateSpecial), other karts the sprites and a still mark. */
 void clFaceEffect::Update(unsigned char draw) {
-    KartDriver *k = kart;
-    float px = scale * kIconOffset[k->chara].x + x;
-    float py = scale * kIconOffset[k->chara].y + y;
-    if (k->localPlayer == 1) {
+    float px = scale * kIconOffset[kart->chara].x + x;
+    float py = scale * kIconOffset[kart->chara].y + y;
+    if (kart->localPlayer == 1) {
         UpdateSpecial(draw, px, py);
     } else {
         UpdateSprites(draw, px, py);
@@ -518,10 +509,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             glowSpeed = 0.1f;
         }
         if (mode == FACEMARK_PEN || mode == FACEMARK_PEN_ALT) {
-            if (SoundMgr_IsActive(SE_FACE_PEN) == 1) {
-                SoundMgr_Stop(SE_FACE_PEN);
-            }
-            SoundMgr_PlaySE(SE_FACE_PEN);
+            SoundMgr_Restart(SE_FACE_PEN);
         }
         break;
     case STATE_GLOW_IN:
@@ -558,10 +546,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
                 penRot = 200.0f;
                 penStep = PEN_SCRIBBLE;
                 counter = 0;
-                if (SoundMgr_IsActive(SE_FACE_PEN) == 1) {
-                    SoundMgr_Stop(SE_FACE_PEN);
-                }
-                SoundMgr_PlaySE(SE_FACE_PEN);
+                SoundMgr_Restart(SE_FACE_PEN);
             }
             break;
         case PEN_SCRIBBLE:
@@ -676,9 +661,8 @@ void clFaceEffect::Hide() { state = STATE_RESET; }
 
 /* Whether no mark is coming or going (reset, idle or shown). */
 bool clFaceEffect::IsIdle() {
-    int s = state;
     bool r = false;
-    if (s == STATE_RESET || s == STATE_IDLE || s == STATE_SHOWN) {
+    if (state == STATE_RESET || state == STATE_IDLE || state == STATE_SHOWN) {
         r = true;
     }
     return r;

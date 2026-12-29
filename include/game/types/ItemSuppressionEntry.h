@@ -3,11 +3,11 @@
 
 #include "game/types/KartCond.h"
 
-typedef struct ItemSuppressionEntry {
+struct ItemSuppressionEntry {
     KartCond cond;
     int item;
     int minValue;
     int maxValue;
-} ItemSuppressionEntry;
+};
 
 #endif /* GAME_TYPES_ITEMSUPPRESSIONENTRY_H */

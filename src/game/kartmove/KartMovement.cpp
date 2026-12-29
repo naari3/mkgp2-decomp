@@ -23,8 +23,9 @@
 #include "game/types/Vec.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/clGame.h"
+#include "game/QuadFrame.h"
+#include "game/types/Mtx34Orthonormalize.h"
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
  * time instead of four; the other functions come out the same. Any value
@@ -75,15 +76,10 @@ typedef unsigned char u8;
 
 } /* extern "C" */
 
-
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
-#include "game/QuadFrame.h"
-
 extern SuspParam g_suspParams[2];
-
-#include "game/types/Mtx34Orthonormalize.h"
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
  * The exception tables are shared across this span. */
@@ -213,9 +209,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     yawThresholdExceeded = 0;
     if (hitTimer > 0) --hitTimer;
     if (wheelGrounded[0] == 0) wheelsOff = 1;
-    if (wheelGrounded[1] == 0) ++wheelsOff;
-    if (wheelGrounded[2] == 0) ++wheelsOff;
-    if (wheelGrounded[3] == 0) ++wheelsOff;
+    for (int i = 1; i < 4; i++) {
+        if (wheelGrounded[i] == 0) ++wheelsOff;
+    }
     if (wheelsOff == 4) airborne = 1;
     else {
         if (airborne == 1) landed = 1;
@@ -279,8 +275,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     float response = this->response;
     previousSpeed = drag * previousSpeed;
     force += response * previousSpeed;
-    float targetSpeed = desiredVelocity.Length();
-    if (this->velocity.Length() > targetSpeed) force *= 0.3f;
+    if (this->velocity.Length() > desiredVelocity.Length()) force *= 0.3f;
     float limit = gripScale * (gripLimit + boostGrip);
     float targetResponse, targetDamping;
     if (force > limit) {
@@ -418,11 +413,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             } else {
                 float offset = config->yawOffset;
                 float gain = config->yawGain;
-                float turnMagnitude = fabsf(turn);
-                yawCorrection *= YawScale(gain, offset, turnMagnitude);
+                yawCorrection *= YawScale(gain, offset, fabsf(turn));
                 yaw -= yawCorrection;
             }
-        } else if (0.0f == steerTurn) {
+        } else if (steerTurn == 0.0f) {
             yawCorrection *= config->yawStraightGain;
             yaw += yawCorrection;
         }
@@ -432,17 +426,15 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     scaled.Scale(1.0f / 60.0f);
     if (active == 1) { speedCurve.brake = 4.0f*(1.0f-grip); speedCurve.accelScale = 1.0f; }
     else { speedCurve.brake = 0.0f; speedCurve.accelScale = 3.0f; }
-    {
-        Vec3c velocity = this->velocity;
-        velocity.y = 0.0f;
-        velocity.Normalize();
-        Vec3c forward(orientation.m[2][0], orientation.m[2][1], orientation.m[2][2]);
-        forward.y = 0.0f;
-        forward.Normalize();
-        float speed = this->velocity.Length();
-        float factor = Saturate<float>(ScaleOffset(1.0f + velocity.Dot(forward), 0.5f, 0.3f), 0.5f, 1.0f);
-        speedCurve.UpdateSpeedCap((float)(3.6*(speed*factor)));
-    }
+    Vec3c velocity = this->velocity;
+    velocity.y = 0.0f;
+    velocity.Normalize();
+    Vec3c forward(orientation.m[2][0], orientation.m[2][1], orientation.m[2][2]);
+    forward.y = 0.0f;
+    forward.Normalize();
+    float speed = this->velocity.Length();
+    float factor = Saturate<float>(ScaleOffset(1.0f + velocity.Dot(forward), 0.5f, 0.3f), 0.5f, 1.0f);
+    speedCurve.UpdateSpeedCap((float)(3.6*(speed*factor)));
     }
     currentSpeed = CalcSpeedWithCoinBonus(0);
     {
@@ -526,11 +518,10 @@ void KartMovement::ApplyYaw() {
     Quatc q;
     target.Cross(direction);
     float angle = Sum(target);
-    if (0.0f != angle) {
+    if (angle != 0.0f) {
         float half = 0.5f * angle;
         float scale = LUTTrig_SinRad(half) / angle;
-        float cosHalf = LUTTrig_CosRad(half);
-        SetQuat(q, target.x * scale, target.y * scale, target.z * scale, cosHalf);
+        SetQuat(q, target.x * scale, target.y * scale, target.z * scale, LUTTrig_CosRad(half));
         Matrix44 rotation;
         rotation.Identity();
         rotation.SetRotation(q);
@@ -548,9 +539,9 @@ void KartMovement::ApplyYaw() {
 static void TransformCorner(Vec *dst, const Matrix44 *m, const Vec *v) {
     float z, y, x;
     x = v->x; y = v->y; z = v->z;
-    dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
-    dst->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
-    dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
+    dst->x = z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]) + m->m[3][0];
+    dst->y = z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]) + m->m[3][1];
+    dst->z = z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]) + m->m[3][2];
 }
 
 /* Reads the ground under the kart (terrain traction and slip, the kart slows
@@ -636,8 +627,7 @@ void KartMovement::UpdateGroundContact() {
         fallVelocity.y += 1.0f;
         if (fallVelocity.y > 0.0f) fallVelocity.y = 0.0f;
     }
-    float len = groundNormal.Length();
-    if (len > 0.0f) {
+    if (groundNormal.Length() > 0.0f) {
         groundNormal.Normalize();
     } else {
         float x, y;
@@ -695,15 +685,11 @@ void KartMovement::OrientFromCorners() {
     c[3] = elems[2];
     QuadFrame_FromPackedCorners(&c[0].x, &axes[0].x, &h);
     posXYZ.y = h;
-    orientation.m[0][0] = axes[0].x;
-    orientation.m[0][1] = axes[0].y;
-    orientation.m[0][2] = axes[0].z;
-    orientation.m[1][0] = axes[1].x;
-    orientation.m[1][1] = axes[1].y;
-    orientation.m[1][2] = axes[1].z;
-    orientation.m[2][0] = axes[2].x;
-    orientation.m[2][1] = axes[2].y;
-    orientation.m[2][2] = axes[2].z;
+    for (int i = 0; i < 3; i++) {
+        orientation.m[i][0] = axes[i].x;
+        orientation.m[i][1] = axes[i].y;
+        orientation.m[i][2] = axes[i].z;
+    }
     orientation.m[3][1] = h;
     Mtx34_Orthonormalize(orientation.m);
 }
@@ -783,9 +769,9 @@ void KartMovement::CollisionUpdate() {
                  * TransformCorner, any quotient kept by fabsf (240 pairs tried)
                  * gives 8 lines, all register numbers. */
                 float slope = fabsf(vx / vz);
-                velocity.x = identity.v[12] + (vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]));
-                velocity.y = identity.v[13] + (vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]));
-                velocity.z = identity.v[14] + (vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]));
+                velocity.x = vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]) + identity.v[12];
+                velocity.y = vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]) + identity.v[13];
+                velocity.z = vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]) + identity.v[14];
                 float groundHeight;
                 if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
                     float height = groundHeight - cp->y;
@@ -793,9 +779,9 @@ void KartMovement::CollisionUpdate() {
                         speedCurve.SetProgress(0.7f*speedCurve.progress);
                         int count = 0;
                         if (wheelGrounded[0] == 1) count = 1;
-                        if (wheelGrounded[1] == 1) ++count;
-                        if (wheelGrounded[2] == 1) ++count;
-                        if (wheelGrounded[3] == 1) ++count;
+                        for (int i = 1; i < 4; i++) {
+                            if (wheelGrounded[i] == 1) ++count;
+                        }
                         if (count > 1 && !(liftVelocity.y > 0.0f)) {
                             liftVelocity.y = 12.5f * (1.0f-orientation.v[5]) + 18.75f;
                             supportNormal.Set(orientation.v[4],orientation.v[5],orientation.v[6]);
@@ -875,9 +861,9 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     position.x = orientation.m[3][0];
     position.y = 50.0f + orientation.m[3][1];
     position.z = orientation.m[3][2];
-    orientation.m[3][0] = 0.0f;
-    orientation.m[3][1] = 0.0f;
-    orientation.m[3][2] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        orientation.m[3][i] = 0.0f;
+    }
     orientation *= rotation;
     orientation.m[3][0] = position.x;
     orientation.m[3][1] = position.y;
@@ -890,17 +876,10 @@ unsigned char KartMovement::TryJump(float f) {
     float zero;
 
     int n = 0;
-    if (wheelGrounded[0] == 1) {
-        n++;
-    }
-    if (wheelGrounded[1] == 1) {
-        n++;
-    }
-    if (wheelGrounded[2] == 1) {
-        n++;
-    }
-    if (wheelGrounded[3] == 1) {
-        n++;
+    for (int i = 0; i < 4; i++) {
+        if (wheelGrounded[i] == 1) {
+            n++;
+        }
     }
     if (n <= 1 || liftVelocity.y > (zero = 0.0f)) {
         return 0;

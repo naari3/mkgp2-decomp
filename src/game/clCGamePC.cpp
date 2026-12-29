@@ -8,24 +8,19 @@
 #include "game/DrawManagerFrame.h"
 #include "game/clItemBoxManager.h"
 #include "game/ClRomTable_PurgeAll.h"
-#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-#include "game/HudPartMask.h"
-#include "game/types/size_t.h"
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 #include "game/car.h"
 #include "game/TransitionEffect.h"
-#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/speed_curves.h"
-#include "game/SceneFog.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
@@ -42,11 +37,9 @@
 #include "game/MiniGame.h"
 #include "game/types/CoinTable.h"
 #include "game/CoinMilage.h"
-#include "game/PathCursor.h"
 #include <dolphin/mtx.h>
 #include "game/types/mem_fns.h"
 #include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
 #include "game/types/teSingleton.h"
 #include "game/RaceClock.h"
 #include "game/SceneDrawInline.h"
@@ -63,24 +56,25 @@
 #include "game/types/KartDriver.h"
 #include "game/RaceGameSetup.h"
 #include "game/MtxTranslationInline.h"
+#include "game/ChallengeGoalLine.h"
 #include "game/ChallengeSetup.h"
-#include "game/MathInline.h"
 #include "game/types/Vec.h"
-#include "game/HsdRefInline.h"
 #include "game/ChallengeFrame.h"
 #include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/SafeDelete.h"
+#include "game/RaceBeginInline.h"
 
-typedef struct BiribiriObstacle {
+struct BiribiriObstacle {
     Vec a, b, center, direction;
     float phase;
     unsigned char hit;
     unsigned char pad[3];
-} BiribiriObstacle;
+};
 /* The course's electric (biribiri) obstacles. */
 enum { BIRIBIRI_OBSTACLES = 9 };
-typedef struct BiribiriObstacles {
+struct BiribiriObstacles {
     clNormal3D *model[7];
     BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     unsigned char CheckHit(Vec *pos);
@@ -88,7 +82,7 @@ typedef struct BiribiriObstacles {
 
     void Update();
     ~BiribiriObstacles();
-} BiribiriObstacles;
+};
 
 extern "C" {
 float g_biribiriGlowYOffset = -20.0f;
@@ -181,28 +175,6 @@ Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
 }
 
-/* The finish line: two end points, their direction and its normal. */
-struct BLGoalLine {
-    Vec a;
-    Vec b;
-    Vec dir;
-    Vec normal;
-    BLGoalLine() {
-        a.x = 6249.4f;
-        a.y = 0.0f;
-        a.z = -8690.3f;
-        b.x = 6249.4f;
-        b.y = 0.0f;
-        b.z = -8983.7f;
-        PSVECSubtract(&b, &a, &dir);
-        PSVECNormalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
-    }
-    unsigned char CheckGoal(Vec *pos);
-};
-
 extern "C" {
 extern const char *g_biribiriObjFiles[];
 }
@@ -282,14 +254,12 @@ clCGamePC::clCGamePC() {
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
     PreloadRaceEffects();
     obstacles = (BiribiriObstacles *)new BLObstacles;
-    goal = new BLGoalLine;
+    goal = new ChallengeGoalLine(6249.4f, 0.0f, -8690.3f, 6249.4f, 0.0f, -8983.7f);
     RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
@@ -303,10 +273,7 @@ inline BiribiriObstacles::~BiribiriObstacles() {
 /* Frees all of it again (the car through its virtual destructor) and purges
  * the ROM cache. */
 clCGamePC::~clCGamePC() {
-    if (g_raceSound) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     SetPlayerCarObject(0);
@@ -339,13 +306,6 @@ inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     return 0;
 }
 
-inline unsigned char BLGoalLine::CheckGoal(Vec *pos) {
-    Vec d;
-
-    PSVECSubtract(pos, &a, &d);
-    return PSVECDotProduct(&d, &normal) > 0.0f;
-}
-
 /* One frame: drives the kart (slowed to half speed after the end), counts
  * the time down, zaps the kart as by ITEM_DENGEKI_STICK when it touches a
  * bar, and at the goal or when time runs out pays the coins for the time
@@ -357,10 +317,9 @@ int clCGamePC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        Challenge_DriveKart(this, input, car, scene);
+        DriveKart(input, car, scene);
     } else {
-        Challenge_CoastKart(car, 0.5f);
-        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
+        Challenge_RollPastGoal(car, 0.5f, goalCamera, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
     obstacles->Update();
@@ -377,7 +336,7 @@ int clCGamePC::Update() {
             car->HandleObstacleHit(
                 &info);
         }
-        if (goal->CheckGoal(&pos)) {
+        if (goal->IsPassed(&pos)) {
             success = 1;
             finished = 1;
             car->CancelEffects();
@@ -401,8 +360,7 @@ int clCGamePC::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultTimer == 0) {
-            int time;
-            time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
+            int time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             int coins = 0;
             CoinTable *ranks = MiniGame_GetCoinTable();
             if (ranks != 0 && success == 1) {
@@ -414,16 +372,8 @@ int clCGamePC::Update() {
                 }
             }
             SetChallengeCoins(coins);
-            if (success) {
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
-                scene->SetMode(CAMERA_ORBIT);
-            } else {
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
-                scene->SetMode(CAMERA_ORBIT);
-            }
-            SaveResult(coins, success);
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
+            ShowTimedResult(hud, scene, success);
+            EndRace(coins, success);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
@@ -481,8 +431,7 @@ void clCGamePC::Draw() {
         environment->RenderSubsystemPass2_Timed();
         obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();
-        environment->RenderSubsystemPass4_Timed();
-        Challenge_DrawScreenEffects();
+        Challenge_DrawOverCourse(environment);
         scene->Render();
     }
     Challenge_DrawHudAndFade(hud);

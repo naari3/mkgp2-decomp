@@ -36,9 +36,9 @@ public:
 
 class clItemBoxManager;
 
+struct clItemBoxManager *clItemBoxManager_GetOrCreate(const struct SpawnRow *table);
 extern "C" {
 
-struct clItemBoxManager *clItemBoxManager_GetOrCreate(const struct SpawnRow *table);
 
 }
 

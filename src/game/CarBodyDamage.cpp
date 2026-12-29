@@ -28,12 +28,10 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
-#include "game/MathInline.h"
 #include "game/types/Vec3c.h"
 #include "game/types/CarDamageActions.h"
 #include "game/types/clDamageAction.h"
 
-#include "game/StrPcbDevice.h"
 #include "game/car.h"
 #include "game/types/math_fns.h"
 
@@ -133,7 +131,6 @@ inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float 
     owner->kart->SetPosition(&p);
 }
 
-/* 0x80055640 */
 inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (timer <= 0) {
         start.v[13] -= 0.85f;
@@ -143,7 +140,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     float angle = 0.0f;
     int r = timer % 60;
     if (r > 0) {
-        angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
+        angle = (float)DEG_TO_RAD_D(360.0f * ((float)r / 60.0f));
     }
     float amp = 45.0f * sinf(MTXDegToRad(180.0f) * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
@@ -185,7 +182,6 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
     }
 }
 
-/* 0x80054C00 */
 inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     t = Saturate<float>(0.05f + t, 0.0f, 1.0f);
     if (timer <= 0) {
@@ -221,7 +217,6 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
 /* Defined here, after the tornado functions: the initializer templates of
  * its two Vec locals come after theirs in .rodata. */
 
-/* 0x80055C08 */
 inline bool nsCarBodyDamage::clDamage::Tick() {
     if (timer <= 0) {
         return false;
@@ -240,7 +235,6 @@ inline bool nsCarBodyDamage::clDamage::Tick() {
     return true;
 }
 
-/* 0x80055558 */
 inline bool nsCarBodyDamage::clTornadoDamage::Tick() {
     if (count < 3) {
         Work();
@@ -259,7 +253,6 @@ inline bool nsCarBodyDamage::clTornadoDamage::Tick() {
     return true;
 }
 
-/* 0x80055148 */
 inline bool nsCarBodyDamage::clFlyDamage::Tick() {
     if (timer <= 0) {
         owner->kart->SetMaxFallSpeed(25.0f);
@@ -282,7 +275,6 @@ inline bool nsCarBodyDamage::clFlyDamage::Tick() {
     return true;
 }
 
-/* 0x800550D0 */
 inline bool nsCarBodyDamage::clSlipDamage::Tick() {
     if (timer <= 0) {
         return false;
@@ -294,7 +286,6 @@ inline bool nsCarBodyDamage::clSlipDamage::Tick() {
     return true;
 }
 
-/* 0x80054B74 */
 bool nsCarBodyDamage::clTractorBeamDamage::Tick() {
     Work();
     if (timer <= 0 && count++ > 3) {
@@ -303,7 +294,6 @@ bool nsCarBodyDamage::clTractorBeamDamage::Tick() {
     return true;
 }
 
-/* 0x800549A4 */
 CarDamageActions::CarDamageActions(clCarObject *car) :
     kart(car), impact(new nsCarBodyDamage::clDamage(this)), tornado(new nsCarBodyDamage::clTornadoDamage(this)),
     fly(new nsCarBodyDamage::clFlyDamage(this)), slip(new nsCarBodyDamage::clSlipDamage(this)),
@@ -311,22 +301,16 @@ CarDamageActions::CarDamageActions(clCarObject *car) :
     active = 0;
 }
 
-/* 0x80054948 */
 nsCarBodyDamage::clTractorBeamDamage::~clTractorBeamDamage() {}
 
-/* 0x800548EC */
 nsCarBodyDamage::clSlipDamage::~clSlipDamage() {}
 
-/* 0x80054890 */
 nsCarBodyDamage::clFlyDamage::~clFlyDamage() {}
 
-/* 0x80054834 */
 nsCarBodyDamage::clTornadoDamage::~clTornadoDamage() {}
 
-/* 0x800547D8 */
 nsCarBodyDamage::clDamage::~clDamage() {}
 
-/* 0x80054660 */
 CarDamageActions::~CarDamageActions() {}
 
 /* Reset the impact effect state. */
@@ -346,7 +330,7 @@ static void Project(Vec3c &n, const Vec3c &v) {
     float x = n.x * v.x;
     float y = n.y * v.y;
     float z = n.z * v.z;
-    float dot = z + (x + y);
+    float dot = x + y + z;
     n.Scale(dot);
 }
 
@@ -412,7 +396,7 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     if (active != 0) {
         return 0;
     }
-    active = this->slip.get();
+    active = slip.get();
     nsCarBodyDamage::clSlipDamage *slip = this->slip.get();
     slip->Init();
     slip->vel = *velocity;
@@ -489,8 +473,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     Vec3c axis;
     SetVec(&axis, v.x, v.y, v.z);
     CrossVec(&axis, &up, &axis);
-    float length2 = axis.Dot(axis);
-    if (length2 > 0.0f) {
+    if (axis.Dot(axis) > 0.0f) {
         axis.Normalize();
         spin = axis;
     } else {

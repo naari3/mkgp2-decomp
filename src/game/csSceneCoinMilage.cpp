@@ -14,6 +14,7 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is in the menu rows' header's .text, hence last.
  */
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/sprite/Sprite.h"
@@ -25,7 +26,6 @@
 #include "game/PlayerData.h"
 #include <memory>
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 #include "game/types/clMenuInput.h"
@@ -33,29 +33,13 @@
 #include "game/types/ResCtrl.h"
 
 #include "game/ItemPoseInline.h"
-
-extern "C++" {
-#include <memory>
-}
-
+#include "game/SafeDelete.h"
 #include "game/types/TextManager.h"
-
-
 #include "game/types/clCSModel.h"
 #include "game/types/SpriteAnimSample.h"
-
 #include "game/types/clCSOrgKartModel.h"
-
-struct KartPose {
-    float x, y;
-    float rot[3];
-    float scale;
-};
-
 #include "game/CoinMilestone.h"
-
 #include "game/ItemDisplay.h"
-
 #include "game/types/teSingleton.h"
 #include "game/types/FlashFx.h"
 #include "game/types/math_fns.h"
@@ -73,16 +57,28 @@ struct KartPose {
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CoinMilage.h"
-extern "C" {
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include "libc/stdlib.h"
 #include "libc/string.h"
-
-}
-
-/* Coin mileage display poses and diagnostic resource pool. */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
+#include "game/types/clMenuNode.h"
+#include "game/types/clSceneInterface.h"
+#include "game/PCBCheck.h"
+#include "game/BootDispatcher.h"
+#include "game/PreviewModel.h"
+
+extern "C++" {
+}
+
+struct KartPose {
+    float x, y;
+    float rot[3];
+    float scale;
+};
+
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
+
+/* Coin mileage display poses and diagnostic resource pool. */
 static const float kOrigin[3] = {
     0.0f, 0.0f, 0.0f,
 };
@@ -104,6 +100,7 @@ static const KartPose kKartPoses[13] = {
     {322.0f, 284.0f, {29.0f, -30.0f, -14.0f}, 0.0125f},
     {347.0f, 273.0f, {25.0f, -34.0f, -12.0f}, 0.015f},
 };
+
 /* The mileage font: digits 0..9 are RES_MILEAGE_DIGIT_0 + n. The two
  * animations also key their digit slots by these ids. */
 enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
@@ -112,7 +109,6 @@ static unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
 
-#include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 
 typedef nsMenuUtil::clFilterNode FilterNode;
@@ -130,7 +126,6 @@ struct clGetCoinLine : FadeObj {
     int timer;
     int flashTimer;
     unsigned char flash;
-    unsigned char pad4E5[3]; /* tail padding, named so a derived class cannot use it */
     void Update();
     clGetCoinLine(const char *label, int n, float y, clCSModel *m);
     void Layout(float y);
@@ -256,19 +251,10 @@ struct ItemWnd {
     ItemWnd();
     ~ItemWnd() {
         for (int i = 0; i < 3; i++) {
-            if (spr[i] != 0) {
-                delete spr[i];
-                spr[i] = 0;
-            }
+            SAFE_DELETE(spr[i]);
         }
-        if (itemModel) {
-            delete itemModel;
-            itemModel = 0;
-        }
-        if (kartModel) {
-            delete kartModel;
-            kartModel = 0;
-        }
+        SAFE_DELETE(itemModel);
+        SAFE_DELETE(kartModel);
     }
     void LoadItem();
     void LoadKart();
@@ -281,10 +267,7 @@ struct ItemWnd {
     void ShowTicket();
     void ShowKart();
     void SetTextAlpha(unsigned int c) {
-        digits[0].SetColor(c);
-        digits[1].SetColor(c);
-        digits[2].SetColor(c);
-        digits[3].SetColor(c);
+        for (int i = 0; i < 4; i++) digits[i].SetColor(c);
     }
     void Draw() {
         /* one counter for all three loops: its later ranges are split-off
@@ -330,10 +313,7 @@ struct NextWnd {
     NextWnd();
     ~NextWnd() {
         for (int i = 0; i < 2; i++) {
-            if (spr[i] != 0) {
-                delete spr[i];
-                spr[i] = 0;
-            }
+            SAFE_DELETE(spr[i]);
         }
     }
     void SetDigits() {
@@ -376,8 +356,6 @@ struct MilageCoin {
     float vrot;
     unsigned char bounced;
 };
-
-#include "game/types/clSceneInterface.h"
 
 struct clCSSceneCoinMilage : clSceneInterface {
     /* state: the step Update runs */
@@ -459,10 +437,6 @@ struct clCSSceneCoinMilage : clSceneInterface {
     }
 };
 
-#include "game/PCBCheck.h"
-#include "game/BootDispatcher.h"
-#include "game/PreviewModel.h"
-
 inline void ItemWnd::SetTicketText(const char *name) {
     texts[0].SetTexture(GetLangText(LANG_GOT_FRAME), name);
 }
@@ -481,7 +455,7 @@ struct clSceneInterface;
 /* The total panel: its sprite, the caption (a picture in Japanese, text in
  * English), the coin mark and the five digits with their glow. */
 void clGetCoinSum::Draw() {
-    (spr.get())->Draw();
+    spr.get()->Draw();
     if (isEnglishVersion() == 0) {
         r[0].DrawOnce(1);
     } else {
@@ -493,6 +467,7 @@ void clGetCoinSum::Draw() {
         glow[i].DrawOnce(1);
     }
 }
+
 /* Places the total's digits right to left (leading zeros blank) and, while
  * flashing, makes their glow rise from frame 20 to 40 and fall by 60; the
  * flash ends at frame 110. */
@@ -548,6 +523,7 @@ void clGetCoinSum::Layout() {
         }
     }
 }
+
 /* Moves the caption, coin mark, digits and sprite with the slide tracks. */
 void clGetCoinSum::Update() {
     float x = tracks[3].value;
@@ -560,7 +536,7 @@ void clGetCoinSum::Update() {
     r[1].Show(215.0f + x, 8.5f + y);
     Layout();
     spr->SetPos(tracks[3].value, tracks[4].value);
-    (spr.get())->AdvanceAnim(0.0165f);
+    spr.get()->AdvanceAnim(0.0165f);
     if (timer < 240) {
         timer++;
     }
@@ -572,6 +548,7 @@ void clCoinPerfect::Draw() {
         r[i].DrawOnce(1);
     }
 }
+
 void clCoinPerfect::Update() {
     int a = (int)(255.0f * tracks[0].value);
     text.color = PackColor(0xE0, 0x20, 0x20, a);
@@ -592,7 +569,7 @@ void clGetSumLine::Draw() {
     } else {
         bar->SetPos(x - 20.0f, y - 30.0f);
     }
-    (bar.get())->Draw();
+    bar.get()->Draw();
     if (isEnglishVersion() == 0) {
         label.Show(43.0f + x, y - 1.0f);
     } else {
@@ -607,7 +584,7 @@ void clGetCoinLine::Draw() {
     float x = tracks[3].value;
     float y = tracks[4].value;
     spr->SetPos(x, y);
-    (spr.get())->Draw();
+    spr.get()->Draw();
     SpriteHandle_DrawSingleLayer(1);
     if (model != 0) {
         model->SetScreenPos(x - 285.0f, 23.0f + y);
@@ -629,6 +606,7 @@ void clGetCoinLine::Draw() {
     text.SetPos(x - 230.0f, y - 2.0f);
     mgr->Draw(&text, 1);
 }
+
 /* Spins the coin 3 degrees a frame; the digits fade in at frame 70 with a
  * sound. */
 void clGetCoinLine::Update() {
@@ -636,7 +614,7 @@ void clGetCoinLine::Update() {
     if (rot >= 360.0f) {
         rot -= 360.0f;
     }
-    (spr.get())->AdvanceAnim(0.0165f);
+    spr.get()->AdvanceAnim(0.0165f);
     if (timer < 80) {
         timer++;
     }
@@ -652,7 +630,7 @@ ItemWnd::ItemWnd()
     spr[0] = 0;
     spr[1] = 0;
     spr[2] = 0;
-    spr[0] = new Sprite(0x192);
+    spr[0] = new Sprite(SPR_TAB_GOODS_WINDOW);
     spr[0]->SetPos(320.0f, 260.0f);
     spr[0]->layer = 4;
     spr[0]->alpha = 0.0f;
@@ -678,8 +656,8 @@ ItemWnd::ItemWnd()
 NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
     spr[1] = 0;
-    spr[0] = new Sprite(0x12);
-    spr[1] = new Sprite(0x149);
+    spr[0] = new Sprite(SPR_ANI_BLUE_PLATE02_START);
+    spr[1] = new Sprite(SPR_SP_NEXT_GOODS);
     spr[0]->alpha = 0.0f;
     spr[1]->alpha = 0.0f;
     spr[0]->layer = 4;
@@ -806,12 +784,14 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
-extern "C" clSceneInterface *clCSSceneCoinMilage_Create(void) {
+clSceneInterface *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;
 }
+
 void clCSSceneCoinMilage::Destroy() {
     delete this;
 }
+
 /* The window's headline: what was won, with the characters the item is for. */
 inline void ItemWnd::SetGotItemText() {
     char buf[0x40] = "";
@@ -868,11 +848,8 @@ void ItemWnd::Open() {
             sub = 0;
             timer = 0;
             state = STATE_SHOW;
-            if (spr[2] != 0) {
-                delete spr[2];
-                spr[2] = 0;
-            }
-            spr[2] = new Sprite(0x14A);
+            SAFE_DELETE(spr[2]);
+            spr[2] = new Sprite(SPR_SP_RARE_GOODS);
             spr[2]->SetPos(320.0f, 240.0f);
             spr[2]->layer = 5;
             spr[2]->alpha = 0.0f;
@@ -920,10 +897,12 @@ void ItemWnd::Open() {
     }
     }
 }
+
 /* The colour with its alpha byte replaced. */
 static unsigned int WithAlpha(unsigned int color, int alpha) {
     return (color & 0xFFFFFF00u) | (alpha & 0xFF);
 }
+
 /* An unlocked item: its picture, model, name and description fade in over
  * 15 frames, stay 200 frames (or until decide), fade out over 10. */
 void ItemWnd::ShowItem() {
@@ -936,11 +915,8 @@ void ItemWnd::ShowItem() {
         short ra = a >= 0 ? a + RES_ITEMINFO_PANEL_RED : -1;
         short rb = b >= 0 ? b + RES_ITEM_OVERLAY_0 : -1;
         ItemClass_GetColor(a);
-        if (spr[1] != 0) {
-            delete spr[1];
-            spr[1] = 0;
-        }
-        spr[1] = new Sprite(0x19F);
+        SAFE_DELETE(spr[1]);
+        spr[1] = new Sprite(SPR_TAB_ITEMINFO_CARD);
         spr[1]->SetPos(386.0f, 256.0f);
         spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
         spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
@@ -966,9 +942,9 @@ void ItemWnd::ShowItem() {
         spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
         spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
         texts[3].color = 0xE0202000;
-        texts[4].color = 0xFFFFFF00;
-        texts[5].color = 0xFFFFFF00;
-        texts[6].color = 0xFFFFFF00;
+        for (int i = 4; i < 7; i++) {
+            texts[i].color = 0xFFFFFF00;
+        }
         label.Clear();
         label.resId = RES_COIN_PRIZE_ITEM;
         label.Show(200.0f, 260.0f);
@@ -989,9 +965,9 @@ void ItemWnd::ShowItem() {
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
         labelColor = (labelColor & 0xFFFFFF00u) | (unsigned char)a;
         textColor = WithAlpha(textColor, a);
-        texts[4].color = textColor;
-        texts[5].color = textColor;
-        texts[6].color = textColor;
+        for (int i = 4; i < 7; i++) {
+            texts[i].color = textColor;
+        }
         SetItemLabels(labelColor);
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
@@ -1019,19 +995,16 @@ void ItemWnd::ShowItem() {
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
         labelColor = (labelColor & 0xFFFFFF00u) | (unsigned char)a;
         textColor = WithAlpha(textColor, a);
-        texts[4].color = textColor;
-        texts[5].color = textColor;
-        texts[6].color = textColor;
+        for (int j = 4; j < 7; j++) {
+            texts[j].color = textColor;
+        }
         SetItemLabels(labelColor);
         if (timer >= 10) {
             label.resId = -1;
             sub = 0;
             timer = 0;
             state = STATE_CLOSE;
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
             texts[0].SetTexture("");
             texts[1].SetTexture("");
             texts[2].SetTexture("");
@@ -1045,16 +1018,14 @@ void ItemWnd::ShowItem() {
         PreviewModel_Queue(itemModel, 5);
     }
 }
+
 /* A ticket milestone, shown like ShowItem. */
 void ItemWnd::ShowTicket() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
-        if (spr[1] != 0) {
-            delete spr[1];
-            spr[1] = 0;
-        }
-        spr[1] = new Sprite(0x1B3);
+        SAFE_DELETE(spr[1]);
+        spr[1] = new Sprite(SPR_TAB_NAMCAM_ORI);
         spr[1]->SetPos(320.0f, 258.0f);
         spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
         spr[1]->layer = 5;
@@ -1096,10 +1067,7 @@ void ItemWnd::ShowTicket() {
             state = STATE_CLOSE;
             sub = 0;
             timer = 0;
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
             SetTextAlpha(0xFFFFFF00);
             texts[0].SetTexture("");
             texts[1].SetTexture("");
@@ -1109,16 +1077,14 @@ void ItemWnd::ShowTicket() {
     }
     }
 }
+
 /* An original kart or a kart tune: the kart fades in, then the "tuned"
  * label (a tuned kart darkens to 0.6), stays and fades out. */
 void ItemWnd::ShowKart() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (sub) {
     case KARTSHOW_SETUP: {
-        if (spr[1] != 0) {
-            delete spr[1];
-            spr[1] = 0;
-        }
+        SAFE_DELETE(spr[1]);
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param));
         if (entry->type == MILESTONE_ORIGINAL_KART) {
@@ -1129,11 +1095,8 @@ void ItemWnd::ShowKart() {
             texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1), name);
             texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2));
             label.resId = RES_COIN_PRIZE_TUNE;
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
-            spr[1] = new Sprite(0x21);
+            SAFE_DELETE(spr[1]);
+            spr[1] = new Sprite(SPR_ANI_COIN_PRIZE_POWER);
             spr[1]->SetPos(320.0f, 260.0f);
             spr[1]->layer = 6;
             spr[1]->alpha = 1.0f;
@@ -1209,10 +1172,7 @@ void ItemWnd::ShowKart() {
             texts[0].SetTexture("");
             texts[1].SetTexture("");
             texts[2].SetTexture("");
-            if (spr[1] != 0) {
-                delete spr[1];
-                spr[1] = 0;
-            }
+            SAFE_DELETE(spr[1]);
         }
         break;
     }
@@ -1221,6 +1181,7 @@ void ItemWnd::ShowKart() {
         PreviewModel_Queue(kartModel, 5);
     }
 }
+
 /* A viewer unlock: the label and two lines, shown like ShowItem. */
 void ItemWnd::ShowViewUnlock() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
@@ -1273,6 +1234,7 @@ void ItemWnd::ShowViewUnlock() {
     }
     }
 }
+
 /* Opens, shows the milestone by its type, then shrinks the window over 20
  * frames. */
 void ItemWnd::Update() {
@@ -1304,15 +1266,12 @@ void ItemWnd::Update() {
         case CLOSE_START:
             sub++;
             timer = 0;
-            if (spr[2] != 0) {
-                delete spr[2];
-                spr[2] = 0;
-            }
+            SAFE_DELETE(spr[2]);
             break;
         case CLOSE_SHRINK: {
             float f = 1.0f - timer / 20.0f;
             float a = 144.0f * (f * f);
-            fade.SetColor((unsigned char)(int)a);
+            fade.SetColor((unsigned char)a);
             spr[0]->alpha = f;
             float c = 1.0f - cosf(MTXDegToRad((90.0f * f)));
             c *= c;
@@ -1335,6 +1294,7 @@ void ItemWnd::Update() {
         }
     }
 }
+
 /* Fades the coins-to-go count in over 10 frames and holds it until frame
  * 250 (decide skips there); the fade-out is never seen (original_bugs.md),
  * and at 260 the closing animation starts. */
@@ -1356,12 +1316,13 @@ void NextWnd::Count() {
     if (timer >= 260) {
         state = STATE_OUTRO;
         timer = 0;
-        spr[0]->SetupAnim(0x11);
+        spr[0]->SetupAnim(SPR_ANI_BLUE_PLATE02_END);
         spr[1]->alpha = 0.0f;
         label.SetColor(0xFFFFFF00);
         SetDigitColor(0xFFFFFF00);
     }
 }
+
 /* Dims the screen, plays the opening, counts, plays the closing, undims. */
 void NextWnd::Update() {
     switch (state) {
@@ -1373,7 +1334,7 @@ void NextWnd::Update() {
         if (timer >= 10) {
             state = STATE_INTRO;
             timer = 0;
-            spr[0]->SetupAnim(0x12);
+            spr[0]->SetupAnim(SPR_ANI_BLUE_PLATE02_START);
             spr[0]->alpha = 1.0f;
         }
         break;
@@ -1415,6 +1376,7 @@ void NextWnd::Update() {
         }
     }
 }
+
 void CoinMilage_FadeIn(FadeTrack *track);
 /* Waits for the coin roulette, then the coin rain, the lines, the total,
  * the unlocked milestones and the coins to the next one; in versus waits
@@ -1485,6 +1447,7 @@ void clCSSceneCoinMilage::Update() {
     }
     RumbleUpdate();
 }
+
 /* The window of the current step, the lines and, during the rain, the
  * falling coins. */
 void clCSSceneCoinMilage::Draw() {
@@ -1509,6 +1472,7 @@ void clCSSceneCoinMilage::Draw() {
         }
     }
 }
+
 /* Drops 30 coins two or three frames apart; they fall, bounce once at the
  * bottom edge and leave the screen. Decide, or the last coin leaving, ends
  * the rain. */
@@ -1555,7 +1519,7 @@ void clCSSceneCoinMilage::StateCoins() {
         end = 1;
     }
     if (end == 1) {
-        ClSound_FadeOut(SE_MILEAGE_COINS, 1);
+        clSound::fadeOut(SE_MILEAGE_COINS, 1);
         timer = 0;
         sub = 0;
         wait = 0;
@@ -1564,6 +1528,7 @@ void clCSSceneCoinMilage::StateCoins() {
         model->SetRotation(0.0f, 0.0f, 0.0f);
     }
 }
+
 /* The flash after Bump: the digits grow and shrink, the count takes
  * the added coins at the peak; a becomes the alpha of the glow. */
 inline void clGetCoinLine::Flash(int &a) {
@@ -1597,6 +1562,7 @@ inline void clGetCoinLine::Flash(int &a) {
         flash = 0;
     }
 }
+
 /* Places the three digits (leading zeros blank), fading in from frame 70,
  * with the flash when bumped. */
 void clGetCoinLine::Layout(float y) {
@@ -1627,7 +1593,7 @@ void clGetCoinLine::Layout(float y) {
     }
 }
 clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
-    : value(n), add(0), model(m), rot(0.0f), spr(new Sprite(0x13E)) {
+    : value(n), add(0), model(m), rot(0.0f), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_BAR)) {
     timer = 0;
     flashTimer = 0;
     flash = 0;
@@ -1642,7 +1608,7 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     Layout(y);
 }
 clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
-    : clGetCoinLine("", n, y, 0), perfect(p), bar(new Sprite(0x140)) {
+    : clGetCoinLine("", n, y, 0), perfect(p), bar(new Sprite(SPR_JP_SP_COIN_MILEAGE_LINE)) {
     bar->SetPos(640.0f, 269.5f);
     bar->layer = 1;
     label.Clear();
@@ -1653,6 +1619,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
         label.Show(377.0f, 284.0f);
     }
 }
+
 /* Adds the lines one by one: the coins received, the perfect bonus (added
  * into the first line), the two bonuses and the total; decide adds every
  * missing line at once and goes to the total. */
@@ -1778,7 +1745,7 @@ void clCSSceneCoinMilage::StateLines() {
         state = STATE_SUM;
     }
 }
-clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F)) {
+clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_BASE)) {
     flash = 0;
     done = 0;
     timer = 0;
@@ -1800,6 +1767,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F)) {
         glow[i].resId = RES_BLANK;
     }
 }
+
 /* Shows the mileage total and counts it up from the old mileage, faster
  * as it goes (decide jumps to the end), then flashes it. */
 void clCSSceneCoinMilage::StateSum() {
@@ -1853,13 +1821,11 @@ void clCSSceneCoinMilage::StateSum() {
     }
     sum->value = counter;
 }
+
 /* Loads the item's model and the textures of its name and description. */
 inline void ItemWnd::LoadItem() {
     stCSItemData *pose = Item_GetDisplayXform(itemId);
-    if (itemModel) {
-        delete itemModel;
-        itemModel = 0;
-    }
+    SAFE_DELETE(itemModel);
     Item_ShowModel(itemModel, itemId, pose, 200.0f, 262.0f, 0.02f);
     TextManager tmp;
     tmp.font = 0;
@@ -1872,19 +1838,18 @@ inline void ItemWnd::LoadItem() {
     tmp.SetTexture(Item_GetDescription(itemId, 2));
     TexMgr_Apply(&tmp);
 }
+
 /* Loads the character's kart in the pose of kKartPoses, invisible. */
 inline void ItemWnd::LoadKart() {
     int k = CoinMilestone_GetChara(entry->param);
-    if (kartModel) {
-        delete kartModel;
-        kartModel = 0;
-    }
+    SAFE_DELETE(kartModel);
     kartModel = new clCSOrgKartModel(k, 2, 0, 1);
     kartModel->SetViewOffset(kKartPoses[k].x, kKartPoses[k].y);
     kartModel->SetRotation(MTXDegToRad(kKartPoses[k].rot[0]), MTXDegToRad(kKartPoses[k].rot[1]), MTXDegToRad(kKartPoses[k].rot[2]));
     kartModel->SetScale(kKartPoses[k].scale, kKartPoses[k].scale, kKartPoses[k].scale);
     kartModel->SetAlpha(0.0f);
 }
+
 /* Opens the window on milestone e (n coins); an item milestone takes the
  * next unlocked item and gives up if there is none. */
 void ItemWnd::Setup(int n, CoinMilestone *e) {
@@ -1907,6 +1872,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
         }
     }
 }
+
 /* Shows each milestone from itemIndex up to the new mileage, one window at
  * a time; then the next milestone's count, or the end if none is left. */
 void clCSSceneCoinMilage::StateItems() {
@@ -1941,6 +1907,7 @@ void clCSSceneCoinMilage::StateItems() {
         }
     }
 }
+
 /* Starts the window with n coins to go (two or three digits). */
 void NextWnd::Start(int n) {
     if (n > 0) {
@@ -1973,6 +1940,7 @@ void NextWnd::Start(int n) {
         }
     }
 }
+
 /* Finds the next milestone (an item one only if the character can still
  * get an item) and shows the coins to it; then ends the scene. */
 void clCSSceneCoinMilage::StateNext() {

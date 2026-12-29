@@ -11,8 +11,7 @@
 #include "game/Debug.h"
 #include "dolphin/os.h"
 #include "libc/stdio.h"
-#include "game/types/va_list.h"
-extern "C" unsigned char IsDisplayModeEnabled(int mode); /* Scene3D.cpp */
+unsigned char IsDisplayModeEnabled(int mode); /* Scene3D.cpp */
 
 extern "C" {
 extern char g_debugTextBuffer[0x2010];

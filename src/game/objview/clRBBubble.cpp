@@ -12,20 +12,12 @@
 #include "game/SoundIds.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/HSD_DObj.h"
-
 
 #include "game/types/Vec.h"
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
-struct HSD_JObj;
-struct HSD_MObj;
-struct HSD_CObj;
-
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/GXChannel.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -39,11 +31,10 @@ struct HSD_CObj;
 #include "game/types/clRBBubble.h"
 #include "game/JObjNav.h"
 #include "sysdolphin/baselib/dobj.h"
-
-extern "C" {
 #include "sysdolphin/baselib/mobj.h"
 #include "game/SoundOnceInline.h"
-}
+struct HSD_JObj;
+struct HSD_CObj;
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.
  * A particle's type is its size (the model and parameter row); a free
@@ -152,6 +143,7 @@ inline BubbleParticle *clRBBubble::FreeParticle() {
     }
     return 0;
 }
+
 /* Each live bubble rises at its speed and sways from side to side; it fades
  * out between its type's fade start and end ages, then is freed. */
 inline void clRBBubble::UpdateParticles() {
@@ -174,6 +166,7 @@ inline void clRBBubble::UpdateParticles() {
         }
     }
 }
+
 /* Each vent within 1500 units of the camera releases a bubble of a random
  * size every 10 frames, then rests 60 frames after 15. Its speed, scale
  * and sway vary by up to 10 percent from the size's. Sound 0x38 plays
@@ -210,14 +203,10 @@ void clRBBubble::Update() {
         if (!p) {
             continue;
         }
-        if (++rand64 >= 64) {
-            rand64 = 0;
-        }
+        StepRand64(rand64);
         float r = 0.2f * g_randTable64[rand64] - 0.1f;
         p->pos = pos;
-        if (++rand48 >= 48) {
-            rand48 = 0;
-        }
+        StepRand48(rand48);
         p->type = (int)(3.0f * g_randTable48[rand48]);
         p->age = 0.0f;
         p->scale = r * scale[p->type] + scale[p->type];
@@ -254,9 +243,9 @@ void clRBBubble::Draw() {
         return;
     }
     PSMTXCopy(HSD_CObjGetInvViewingMtxPtr(cobj), inv);
-    inv[0][3] = 0.0f;
-    inv[1][3] = 0.0f;
-    inv[2][3] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        inv[i][3] = 0.0f;
+    }
     for (int i = 0; i < BUBBLE_SIZES; i++) {
         GXChannel ch(models[i]->GetRootJObj(), HSD_JObjGetDObj(models[i]->GetRootJObj()), RENDER_XLU, 1);
         for (int j = 0; j < BUBBLE_PARTICLES; j++) {

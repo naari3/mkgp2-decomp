@@ -52,7 +52,7 @@ typedef struct HSD_JObj HSD_JObj;
 /* The class record every joint points at (sysdolphin's HSD_JObjInfo, 0x54
  * bytes): the object class record, then the joint methods; `animate` is the
  * callback HSD_AObjInterpretAnim runs for each animated joint. */
-typedef struct HSD_JObjInfo {
+struct HSD_JObjInfo {
     /* 0x000 */ HSD_ClassInfo parent;
     /* 0x03C */ int (*load)(struct HSD_JObj *jobj, void *desc);
     /* 0x040 */ void (*make_mtx)(struct HSD_JObj *jobj);
@@ -60,7 +60,7 @@ typedef struct HSD_JObjInfo {
     /* 0x048 */ void (*disp)(struct HSD_JObj *jobj, float (*vmtx)[4], float (*pmtx)[4], int trsp_mask, unsigned int rendermode);
     /* 0x04C */ void (*release_child)(struct HSD_JObj *jobj);
     /* 0x050 */ void (*animate)(void);
-} HSD_JObjInfo;
+};
 
 struct HSD_JObj {
     /* 0x000 */ HSD_JObjInfo *class_info;

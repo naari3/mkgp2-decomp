@@ -2,7 +2,6 @@
 #define GAME_CLMRRFACE_H
 
 #include "game/types/VObject.h"
-#include "game/clEnemyParam.h"
 #include "game/GameIds.h"
 #include "game/types/clFaceEffect.h"
 #include "game/types/PathEntry.h"
@@ -10,7 +9,6 @@
 #include "game/KartItem.h"
 #include "game/FaceEffect.h"
 
-struct PathManager;
 struct clMrrFace {
     virtual ~clMrrFace();
     KartDriver *render;
@@ -26,6 +24,7 @@ struct clMrrFace {
     clMrrFace(KartDriver *, int);
     void DrawItemPanel();
     void DrawCaution(float x, float y, float scale);
+    void DrawPanelMark(unsigned char enabled, float x, float y, float scale);
     void DrawPanelItem(float x, float y, float scale);
 };
 struct RivalPosition { float x, y, z; };

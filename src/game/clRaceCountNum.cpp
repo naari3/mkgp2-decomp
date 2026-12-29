@@ -9,7 +9,9 @@
 extern "C" {
 /* The sprite resource of each kind (1..5); the constructor turns any other
  * kind into 1, so entry 0 is never read. */
-extern const int kRaceCountNumResIds[6] = {RES_COUNT_1, RES_COUNT_1, 0xB1F, 0xB20, 0xB21, 0xB22};
+extern const int kRaceCountNumResIds[6] = {
+    RES_COUNT_1, RES_COUNT_1, RES_COUNT_1 + 1, RES_COUNT_1 + 2, RES_COUNT_1 + 3, RES_COUNT_1 + 4
+};
 }
 
 struct clRaceCountNum : clCTaskInterface {
@@ -28,19 +30,19 @@ struct clRaceCountNum : clCTaskInterface {
     }
     ~clRaceCountNum();
     void Finish();
-    void Update();
+    void run();
     void Draw();
 };
 
 clRaceCountNum::~clRaceCountNum() {}
 
-extern "C" clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id) {
+clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id) {
     return new clRaceCountNum(kind, layer, id);
 }
 
 void clRaceCountNum::Finish() { delete this; }
 
-extern "C" void clRaceCountNum_Load(void) {
+void clRaceCountNum_Load(void) {
     PreloadResource(RES_COUNT_1);
     PreloadResource(RES_COUNT_1 + 1);
     PreloadResource(RES_COUNT_1 + 2);
@@ -48,7 +50,7 @@ extern "C" void clRaceCountNum_Load(void) {
     PreloadResource(RES_COUNT_1 + 4);
 }
 
-extern "C" void clRaceCountNum_Unload(void) {
+void clRaceCountNum_Unload(void) {
     ReleaseResource(RES_COUNT_1);
     ReleaseResource(RES_COUNT_1 + 1);
     ReleaseResource(RES_COUNT_1 + 2);
@@ -58,7 +60,7 @@ extern "C" void clRaceCountNum_Unload(void) {
 
 /* One countdown number: settles from 1.1 to 1.0, holds 20 frames, shrinks,
  * then grows to 1.5 while it fades out; finishState is set at the end. */
-void clRaceCountNum::Update() {
+void clRaceCountNum::run() {
     ResCtrl rc;
     unsigned int c = alpha->Value() | 0xFFFFFF00;
     float s = scale->Value();
@@ -71,13 +73,13 @@ void clRaceCountNum::Update() {
     scale->Step();
     if (scale->Done()) {
         float v = scale->Value();
-        if (1.1f == v) {
+        if (v == 1.1f) {
             scale->Set(1.1f, 1.0f, 5);
-        } else if (1.0f == v) {
+        } else if (v == 1.0f) {
             scale->Set(1.0f, 0.99f, 20);
-        } else if (0.99f == v) {
+        } else if (v == 0.99f) {
             scale->Set(0.99f, 0.85f, 5);
-        } else if (0.85f == v) {
+        } else if (v == 0.85f) {
             alpha->Set(0xFF, 0, 15);
             scale->Set(0.85f, 1.5f, 15);
         } else {

@@ -1,3 +1,2 @@
 # autodata units whose section starts at a 4-byte (not 8-byte) boundary;
 # tools/postprocess_autodata.py pins their section alignment.
-game/autodata/sdata2_806D51BC

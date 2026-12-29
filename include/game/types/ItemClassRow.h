@@ -17,18 +17,16 @@ enum ItemTargetPick {
 };
 
 /* One row of g_itemClassTable per item id. */
-typedef struct ItemClassRow {
+struct ItemClassRow {
     void (*tick)(struct ItemObject *);
     unsigned char selectable; /* 1 for items a kart can hold; the debug item
                                 * picker (clEzTop) skips rows with 0 */
     signed char category;  /* -1 for the final item class; read by the voice lines, rank log and homing */
     signed char canThrowBackward;
-    signed char throwType;
+    signed char gripped;    /* 0: carried on the open hand (HOLDPOSE_PA) */
     signed char targetPick; /* enum ItemTargetPick */
-    unsigned char pad9[3];
     const char *name;
     unsigned char effect;  /* DrawEffectType of its hit flash; only the DRAWFX_HIT_FLASH_* values spawn one */
-    unsigned char pad11[3];
-} ItemClassRow;
+};
 
 #endif /* GAME_TYPES_ITEMCLASSROW_H */

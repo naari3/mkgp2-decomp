@@ -17,8 +17,6 @@
 #include "game/PathData.h"
 #include "game/KartItem.h"
 
-#include <game/PathCursor.h>
-
 static inline void FollowerLocate(PathCursor *cursor, Vec *position)
 {
     cursor->SetIndex(cursor->FindNearest(0, position->x, position->y, position->z, 400.0f));

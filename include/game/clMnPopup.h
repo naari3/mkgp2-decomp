@@ -1,9 +1,6 @@
 #ifndef GAME_CLMNPOPUP_H
 #define GAME_CLMNPOPUP_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/clMnPopupText.h"
 
 /* The messages MsgPopup_Open shows: indexes into g_popupTextJp /
@@ -42,25 +39,23 @@ enum PopupMsg {
     POPUP_INSERT_N_YEN = 29         /* "%d00 yen" */
 };
 
-extern "C" {
-
 int MsgPopup_GetCurrent(void);
 int MsgPopup_Close(void);
 int MsgPopup_Finish(void);
-void clMnPopupManager_Free(void);
-void clMnPopupManager_Draw(void);
-void clMnPopupManager_Update(void);
 int MsgPopup_Open(int id);
-
-}
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
-void clMnPopupManager_Load(int);
 
 }
+
+/* The popup service's task list (clMnPopup.cpp); the log names load and
+ * free ("clMnPopupManager::load()"). */
+class clMnPopupManager {
+public:
+    static void load(int layer);
+    static void free(void);
+    static void update(void);
+    static void draw(void);
+};
 
 #endif /* GAME_CLMNPOPUP_H */

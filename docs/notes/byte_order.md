@@ -5,6 +5,14 @@ straight over the bytes it reads from disc, so every multi-byte field of
 those structs has to be swapped once, after the read and before the game
 looks inside. Two headers carry this; both leave the MWCC objects unchanged.
 
+Note (2026-12-29): the hooks are no longer in this repository. They live
+in naari3/mkgp2-pc (`port/compat/include/game/types/port_hooks.h` and the
+patches in `port/patches/`). The site file names below are those of
+November; many of those units have since been joined into others or
+renamed (`docs/notes/function_renames.md`, and `python3 -I
+tools/dead_refs.py docs/notes/byte_order.md` lists the names that no longer
+exist).
+
 ## The load hook
 
 `include/game/types/port_hooks.h`
@@ -24,7 +32,7 @@ When you rewrite a loader, keep the hook line where it is.
 
 | kind | name | site | what `pointer` is | types the game lays over it |
 |---|---|---|---|---|
-| 1 | `PORT_DATA_TPL` | `src/game/TEXLoadPalette.cpp`, before `RelocatePalette(*out)` | whole .tpl file, inflated | `TEXPalette` (`include/game/types/TEXPalette.h`), `TEXDescriptor` (`include/game/types/TEXDescriptor.h`), then the SDK `TEXHeader` / `CLUTHeader` they point to. Offsets are from the file start. Image data: only the 16-bit formats (RGB565, RGB5A3, IA8, CI14) and palettes hold multi-byte values, and GX takes them big-endian, so leave them unless the renderer wants otherwise |
+| 1 | `PORT_DATA_TPL` | `src/game/TEXLoadPalette.cpp`, before `RelocatePalette(*out)` | whole .tpl file, inflated | `TEXPalette`, then the `TEXDescriptor`, `TEXHeader` and `CLUTHeader` they point to (all in `include/game/texPalette.h`). Offsets are from the file start. Image data: only the 16-bit formats (RGB565, RGB5A3, IA8, CI14) and palettes hold multi-byte values, and GX takes them big-endian, so leave them unless the renderer wants otherwise |
 | 2 | `PORT_DATA_ARCHIVE_HEADER` | `src/game/DVDLoad_OpenAllocReadRelocSync.c`, after the first read | the first 0x20 bytes of an HSD archive (.dat) | `ArchiveHeader` in that file (the sysdolphin archive header; `src/sysdolphin/baselib/archive.c` reads the same fields): `file_size`, `data_size`, `nb_reloc`, `nb_public`, `nb_extern`, all u32. The game sizes the following reads from these, so this part has its own hook |
 | 3 | `PORT_DATA_ARCHIVE` | same file, before `ArchiveRelocate(archive)` | the `Archive` (header already native; `data`, `reloc_info`, `public_info`, `extern_info`, `symbols` point at the blocks just read); `size` = `data_size` | `reloc_info`: `nb_reloc` u32 offsets into `data`, each naming a u32 offset to relocate. `public_info` / `extern_info`: pairs `{u32 offset; u32 symbol}`. `symbols`: characters. `data`: the HSD object graph; see below |
 | 4 | `PORT_DATA_PATH_TABLE` | `src/game/clLineManager.cpp`, `LoadFileData` | whole file | u32 offsets from the file start, ended by 0; each leads to a `Waypoint` list (`include/game/PathCursor.h`: `int flag; float x, y, z;`) ended by an entry with `flag < 0` |

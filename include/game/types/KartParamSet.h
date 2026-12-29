@@ -8,7 +8,7 @@
  * (normal/gold, original, original enhanced), see GetKartParamBlock. The
  * names come from what KartMovement.cpp's physics step does with them; the
  * unk members are read nowhere in the game. */
-typedef struct KartParamSet {
+struct KartParamSet {
     float unused00;                        /* 0x00 */
     float gripDamping;                  /* 0x04: damping target while the tyres hold */
     float slideDamping;                 /* 0x08: damping target while the kart slides */
@@ -42,6 +42,6 @@ typedef struct KartParamSet {
     Vec box[8];                       /* 0x90: (+-6, 0, +-8) twice */
     const SpeedTable *speedCurves;  /* 0xF0 */
     int numSpeedCurves;                 /* 0xF4: always 7 */
-} KartParamSet;
+};
 
 #endif

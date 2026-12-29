@@ -13,7 +13,6 @@ typedef struct LauncherItemWork LauncherItemWork;
 struct LauncherItemWork {
     /* 0x000 */ unsigned char swingRight;  /* swing direction */
     /* 0x001 */ unsigned char fire;        /* spawn the projectile this frame */
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ unsigned int timers[4];    /* [0] life, [1] aim delay, [2] status check delay */
     /* 0x014 */ float swing;  /* yaw offset of the barrel */
     /* 0x018 */ float mount;  /* blend from the hand to the kart mount, 0..1 */

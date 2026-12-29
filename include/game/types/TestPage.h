@@ -6,23 +6,15 @@
 
 #include "game/types/BackupData.h"
 
-struct CardCreateState;
-
 /* One step of a card reader/writer sequence; returns 1 when done. */
 typedef unsigned char (*CardRWStepFn)(void);
 
-/* A named step of a card reader/writer test sequence. */
-struct CardRWStep {
-    CardRWStepFn run;
-    const char *name;
-};
-
 /* Menu text table entry, in 14x24 character cells; ends at text == 0. */
-typedef struct TestMenuLine {
+struct TestMenuLine {
     int x;
     int y;
     const char *text;
-} TestMenuLine;
+};
 
 /* The phase UI_PageDispatcher passes to a page. */
 enum TestPhase {
@@ -68,7 +60,5 @@ enum TestPageId {
     TESTPAGE_BOOK_CHARACTER = 31,
     TESTPAGE_NONE = 32             /* handled, draws nothing */
 };
-
-
 
 #endif /* GAME_TYPES_TESTPAGE_H */

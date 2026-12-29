@@ -24,9 +24,9 @@
 #include <dolphin/mtx.h>
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
-#include "game/types/size_t.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/KartPosition.h"
+#include "game/types/clDKBirdB.h"
 
 /* DKBirdMarker::state: a bird waits until a local kart comes near its
  * trigger point, flies its arc once, and waits again only after the kart
@@ -54,16 +54,15 @@ static const MarkerPath sPaths[3] = {
 
 /* The flock of birds on the DK course: three markers that fly along a curve
  * when a kart comes close. */
-#include "game/types/clDKBirdB.h"
 
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D(sModelName, 0);
     model->SetAnimLoop();
     markers = new DKBirdMarker[3];
-    markers[0].state = DKBIRD_WAIT;
-    markers[1].state = DKBIRD_WAIT;
-    markers[2].state = DKBIRD_WAIT;
+    for (int i = 0; i < 3; i++) {
+        markers[i].state = DKBIRD_WAIT;
+    }
 }
 
 clDKBirdB::~clDKBirdB() {

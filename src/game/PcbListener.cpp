@@ -23,7 +23,7 @@ PcbListener::PcbListener() {
     addressSize = 16;
     memset(&address, 0, sizeof(address));
     address.family = AC_AF_INET;
-    address.port = 5000 + portCycle;
+    address.port = PCB_PORT_BASE + portCycle;
     address.addr = 0;
     if (g_backupData.listenSocket != -1) {
         socket = g_backupData.listenSocket;
@@ -133,10 +133,10 @@ unsigned char PcbListener::CloseSocket() {
             return 0;
         }
     }
-    if (++portCycle > 8) {
+    if (++portCycle > PCB_PORT_LAST) {
         portCycle = 0;
     }
-    address.port = 5000 + portCycle;
+    address.port = PCB_PORT_BASE + portCycle;
     socket = -1;
     state = PCBCONN_OPEN;
     pending = 0;

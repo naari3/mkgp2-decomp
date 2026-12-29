@@ -1,12 +1,9 @@
 #ifndef GAME_CLCSRESULTGP_H
 #define GAME_CLCSRESULTGP_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+void clCSResultGP_Load(void);
 extern "C" {
 
-void clCSResultGP_Load(void);
 
 }
 
@@ -48,7 +45,7 @@ public:
     clCSResultGP(int layer, int id);
     virtual ~clCSResultGP();
     virtual void Finish() { delete this; }
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
     void DrawModels();
 };

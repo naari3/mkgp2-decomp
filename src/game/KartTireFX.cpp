@@ -11,9 +11,7 @@
  * parse order. That is what puts the three local {1, 1, 1} scale
  * initializers first in .rodata (SetStage, SetLeftStage, SetRightStage),
  * then the ResolveJoints strings, and the inline assert string last. */
-#include "game/types/size_t.h"
 #include "game/GameIds.h"
-
 
 #include "game/types/Vec.h"
 
@@ -26,7 +24,7 @@
 
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
-extern "C" {
+#include "game/types/Vec3c.h"
 /* Wheel scale per CharacterId on the shared cart_tire.dat (Mametchi's are
  * smaller); a character's own tire set is not scaled. */
 float g_kartTireScaleByCharacter[CHARA_COUNT] = {
@@ -44,7 +42,6 @@ float g_kartTireScaleByCharacter[CHARA_COUNT] = {
     1.0f, /* CHARA_WALUIGI */
     0.75f /* CHARA_MAMETCH */
 };
-}
 
 KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {
@@ -59,13 +56,9 @@ KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj 
     src[3] = srcRR;
     /* Never true; the target keeps both compares. */
     if (characterId < 0 && characterId >= CHARA_COUNT) {
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        SetVec(&scale, 1.0f, 1.0f, 1.0f);
     } else if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        SetVec(&scale, 1.0f, 1.0f, 1.0f);
     } else {
         scale.x = g_kartTireScaleByCharacter[characterId];
         scale.y = g_kartTireScaleByCharacter[characterId];
@@ -120,22 +113,28 @@ int KartTireFX::ApplyAndRender() {
     model->RenderJObjTree(7);
     return 1;
 }
+
 void KartTireFX::SetFrontSpin(float value) {
     frontSpin = value;
 }
+
 void KartTireFX::SetRearSpin(float value) {
     rearSpin = value;
 }
+
 void KartTireFX::AddSpin(float delta) {
     AddFrontSpin(delta);
     AddRearSpin(delta);
 }
+
 void KartTireFX::AddFrontSpin(float delta) {
     frontSpin += delta;
 }
+
 void KartTireFX::AddRearSpin(float delta) {
     rearSpin += delta;
 }
+
 /* The tire stage of all four wheels (SetLeftStage / SetRightStage: one
  * side): the normal tires get the kart's tire scale, the others scale 1. */
 void KartTireFX::SetStage(int stage) {
@@ -170,6 +169,7 @@ void KartTireFX::SetStage(int stage) {
         }
     }
 }
+
 /* The stage of the left wheels only (a puncture; see SetStage). */
 void KartTireFX::SetLeftStage(int stage) {
     leftStage = stage;
@@ -190,6 +190,7 @@ void KartTireFX::SetLeftStage(int stage) {
         }
     }
 }
+
 /* The stage of the right wheels only (see SetStage). */
 void KartTireFX::SetRightStage(int stage) {
     rightStage = stage;
@@ -210,6 +211,7 @@ void KartTireFX::SetRightStage(int stage) {
         }
     }
 }
+
 /* Loads the character's own tire set for an original kart, else
  * cart_tire.dat, and finds every stage's tire and grid joints, the tire
  * sets and the rotating joints (1; 0 when the model did not load). */
@@ -268,6 +270,7 @@ unsigned char KartTireFX::ResolveJoints(int characterId, int kartType) {
     snowTireRR = model->ResolveJointByName("cart_snow_tire_rr_joint");
     return 1;
 }
+
 /* Shows or hides a part, when the kart model has it. */
 inline void KartTireFX::ShowPart(HSD_JObj *part)
 {

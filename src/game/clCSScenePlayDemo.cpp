@@ -23,6 +23,9 @@
 #include "game/SceneDrawInline.h"
 #include "game/RaceFrame.h"
 #include "game/RaceShadow.h"
+#include "game/types/clCSScenePlayDemo.h"
+#include "game/RaceSoundInline.h"
+#include "game/types/RaceParams.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -38,6 +41,7 @@ static void FillDemoItemList() {
     mode = g_gameMode;
     GetEnemyParam()->FillItemListIds(mode, cup, round);
 }
+
 static int *GetDemoItemList() {
     int mode, cup;
     int round = g_roundIndex;
@@ -51,14 +55,10 @@ static int *GetDemoItemList() {
  * addresses. The class names in .rodata show it: the first class generated
  * (clCSPartsPlayDemo) writes its names ahead of the code's strings, the next
  * one (clCSScenePlayDemo) behind them. */
-#include "game/types/clCSScenePlayDemo.h"
-#include "game/RaceSoundInline.h"
 
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
-
-#include "game/types/RaceParams.h"
 
 /* Laps, time limit and lap bonus of the attract scene's demo races:
  * [cup - 1][cc class][round] (round: short, long). */
@@ -106,14 +106,13 @@ static RaceParams kRaceParamsDemo[8][3][2] = {
 };
 
 DemoRace::DemoRace(int demo, int record) {
-    int index = demo;
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
     EnemyItemDegu_ResetItemCycle();
     ReplayRandCursor_Reset();
     ProcessSystemTick(0);
     unsigned long *oldSeed = HSD_RandSeedPtr;
-    HSD_RandSeedPtr = (unsigned long *)this;
+    HSD_RandSeedPtr = &randSeed;
     seed = (unsigned int)oldSeed;
     srand(1);
     Rand_SetSeedDebug(1);
@@ -122,14 +121,14 @@ DemoRace::DemoRace(int demo, int record) {
     SetTimerModeEnabled(1);
     g_gameMode = GAMEMODE_GP;
     g_ccClass = CCCLASS_50;
-    g_cupId = demoEntries[index].cup;
-    g_longRoundFlag = demoEntries[index].round;
-    SetReverseRoundFlag(demoEntries[index].reverse);
-    g_courseVariantIdx = demoEntries[index].variant;
+    g_cupId = demoEntries[demo].cup;
+    g_longRoundFlag = demoEntries[demo].round;
+    SetReverseRoundFlag(demoEntries[demo].reverse);
+    g_courseVariantIdx = demoEntries[demo].variant;
     g_roundIndex = ROUND_INDEX_FIRST;
-    g_roundItemChoices[0] = 0x3d;
-    g_roundItemChoices[1] = 0x2b;
-    g_roundItemChoices[2] = 0x32;
+    g_roundItemChoices[0] = ITEM_MIDORI_KOURA;
+    g_roundItemChoices[1] = ITEM_TERESA;
+    g_roundItemChoices[2] = ITEM_BANANA;
     recording = record;
     ProcessSystemTick(0);
     DebugPrintf("PLAYDEMO    logsize:%d\n", 43200);
@@ -137,7 +136,7 @@ DemoRace::DemoRace(int demo, int record) {
     memset(inputs, 0, 43200);
     if (!recording) {
         DVDFileInfo file;
-        if (DVDOpen(demoEntries[index].file, &file)) {
+        if (DVDOpen(demoEntries[demo].file, &file)) {
             int size = file.length;
             DebugPrintf("PLAYDEMO    logfilesize:%d\n", size);
             if (size > 0) {
@@ -161,9 +160,9 @@ DemoRace::DemoRace(int demo, int record) {
     inputIndex = 0;
     ProcessSystemTick(0);
     RaceSlot_ResetAll();
-    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[index].character, 5);
-    RaceSlot_InitSlot(sequence, 0, demoEntries[index].character, 1, 0);
-    g_characterId = (CharacterId)demoEntries[index].character;
+    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[demo].character, 5);
+    RaceSlot_InitSlot(sequence, 0, demoEntries[demo].character, 1, 0);
+    g_characterId = (CharacterId)demoEntries[demo].character;
     HSD_FObjForceLinearInterp(1);
     g_itemChoiceMode = 1;
     SetLocalPcbRole(PCBROLE_NONE);
@@ -182,7 +181,7 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     VfxSlotMgr_Init();
     ProcessSystemTick(0);
-    environment = new CourseEnvironment;
+    environment = new clMap;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     Race_CreateShadow(lights, shadow, 512);
@@ -226,14 +225,14 @@ DemoRace::DemoRace(int demo, int record) {
     collision = new clObjCollChecker;
     g_objCollChecker = collision;
     ProcessSystemTick(0);
-    ai = new AISystem(paths, collision, 0);
+    ai = new clEnemyThinkManager(paths, collision, 0);
     ProcessSystemTick(0);
     g_sceneTransitionTimer = -1;
     for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;
     RaceSlot_GetDriverPtr(slot)->SetLocalPlayer();
     ItemSelect *select = new ItemSelect(slot, 0);
     g_itemSelects[0] = select;
-    (g_carObjects[0])->itemSelect = select;
+    g_carObjects[0]->itemSelect = select;
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
@@ -324,7 +323,7 @@ unsigned char DemoRace::Tick() {
     collision->Update();
     if (!ready) ready = 1;
     g_carObjects[0]->UpdateCamera(scene, 0);
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     paths->UpdateAll();
     lakitu->UpdateCountdown();
     Race_UpdateCourse(flag, reverseFlag, banner, environment);
@@ -333,9 +332,8 @@ unsigned char DemoRace::Tick() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_raceTimerOn == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
-        float raceTime = g_raceTimeRemaining;
-        if (raceTime > 0.0f) {
-            g_raceTimeRemaining -= (1.0f / 60.0f);
+        if (g_raceTimeRemaining > 0.0f) {
+            g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 if (time > 60.0f) time = 60.0f;
@@ -344,7 +342,7 @@ unsigned char DemoRace::Tick() {
     }
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
-    if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             Race_FinishKart(0, slot);
             scene->SetMode(CAMERA_ORBIT);
@@ -470,7 +468,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
+clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
     return new clCSScenePlayDemo(demo, record);
 }
 
@@ -491,19 +489,22 @@ void clCSScenePlayDemo::Draw() {
     if (!done && loader) loader->Draw();
 }
 
-extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo) {
+clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo) {
     return new clCSPartsPlayDemo(demo);
 }
+
 void clCSPartsPlayDemo::Release() { delete this; }
 unsigned char clCSPartsPlayDemo::IsDone() { return done; }
 clCSPartsPlayDemo::~clCSPartsPlayDemo() {
     if (loader) delete loader;
 }
+
 void clCSPartsPlayDemo::Update() {
     if (!done && loader) {
         if (loader->Tick() == 1) done = 1;
     }
 }
+
 void clCSPartsPlayDemo::Draw() {
     if (!done && loader) loader->Draw();
 }

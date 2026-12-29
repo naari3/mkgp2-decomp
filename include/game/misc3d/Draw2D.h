@@ -10,19 +10,9 @@ enum Draw2DFlag {
     DRAW2D_TINT = 2 /* RESCTRL_TEV_TINT */
 };
 
-extern "C" {
-
-/* Sprites from the sprite manager, by sprite id. */
 void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags = 0);
-void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsigned int flags = 0);
-void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags = 0);
 void Draw2D_SpriteRotated(int layer, float x, float y, float rotation, int id, unsigned int flags = 0);
 void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, unsigned int flags = 0);
-void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags = 0);
-void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, int id, unsigned int flags);
-void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy, float rotation, float alpha, int id, unsigned int flags);
-
-/* printf-style text in font 0 or font 1; the W forms take 16-bit text. */
 void Draw2D_TextF0(int layer, float x, float y, const char *fmt, ...);
 void Draw2D_TextF0Alpha(int layer, float x, float y, float alpha, const char *fmt, ...);
 void Draw2D_TextF0RGBA(int layer, float x, float y, float red, float green, float blue, float alpha, const char *fmt, ...);
@@ -47,6 +37,16 @@ void Draw2D_WTextF1RGBA(int layer, float x, float y, float red, float green, flo
 void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, float sy, const unsigned short *fmt, ...);
 void Draw2D_WTextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const unsigned short *fmt, ...);
 void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const unsigned short *fmt, ...);
+extern "C" {
+
+/* Sprites from the sprite manager, by sprite id. */
+void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsigned int flags = 0);
+void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags = 0);
+void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags = 0);
+void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, int id, unsigned int flags);
+void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy, float rotation, float alpha, int id, unsigned int flags);
+
+/* printf-style text in font 0 or font 1; the W forms take 16-bit text. */
 
 /* Race times as clock digits, M'SS"mmm with Shift-JIS quote marks. flags 1
  * prints two minute digits; flags 2 too, but a full-width space for a tens

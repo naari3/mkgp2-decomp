@@ -7,10 +7,10 @@
 
 #include "game/types/ItemObject.h"
 
-static inline void Item_Dispose(ItemObject *item)
+inline void ItemObject::Dispose()
 {
-    item->DecrementCategoryBudget();
-    item->FreeToPool();
+    DecrementCategoryBudget();
+    FreeToPool();
 }
 
 #endif /* GAME_ITEMDISPOSE_H */

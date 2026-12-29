@@ -2,7 +2,6 @@
  * takes in a card while a yes/no lets the player stop, then the card read; an
  * unreadable or unusable card gets its message and is ejected, and the read
  * is tried again. */
-#include "game/types/size_t.h"
 #include "game/PlayerData.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/clButtonLamp.h"
@@ -17,13 +16,10 @@
 #include "game/Sci2CardRW.h"
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
-extern "C" {
-struct InputManager;
-}
 
 clMnCardT00::~clMnCardT00() {}
 
-extern "C" clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id); }
+clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id); }
 
 void clMnCardT00::Finish() {
     delete this;
@@ -105,8 +101,10 @@ void clMnCardT00::ReadCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int step = subState;
     /* Per error: the popup for the first tries, then the one after three. */
-    int popups[8] = { POPUP_TRY_OTHER_CARD_C, POPUP_NO_CARD_C, POPUP_TRY_OTHER_CARD_D, POPUP_NO_CARD_D,
-                      POPUP_CHECK_CARD_SIDE,  POPUP_NO_CARD_A, POPUP_TRY_OTHER_CARD_B, POPUP_NO_CARD_B };
+    int popups[4][2] = { { POPUP_TRY_OTHER_CARD_C, POPUP_NO_CARD_C },
+                         { POPUP_TRY_OTHER_CARD_D, POPUP_NO_CARD_D },
+                         { POPUP_CHECK_CARD_SIDE, POPUP_NO_CARD_A },
+                         { POPUP_TRY_OTHER_CARD_B, POPUP_NO_CARD_B } };
     int popup;
     int sel;
 
@@ -131,7 +129,7 @@ void clMnCardT00::ReadCard() {
         sel = -1;
         switch (CardErr_CheckRead(Sci2Card_GetJobResult())) {
         case CARDACT_NONE:
-            clMnSetting_GetInstance()->IncCardCheckCount();
+            clMnSetting_GetInstance()->incCardCheckCount();
             clMnSetting_GetInstance()->Reset();
             subState = READ_OK;
             DebugPrintf("card read ok *************\n");
@@ -162,10 +160,10 @@ void clMnCardT00::ReadCard() {
         if (sel == -1) {
             break;
         }
-        clMnSetting_GetInstance()->IncCardCheckCount();
-        popup = popups[sel * 2];
+        clMnSetting_GetInstance()->incCardCheckCount();
+        popup = popups[sel][0];
         if (clMnSetting_GetInstance()->checkCount >= 3) {
-            popup = popups[sel * 2 + 1];
+            popup = popups[sel][1];
         }
         PlayerData_ResetForFlow();
         clMnSetting_GetInstance()->Reset();
@@ -241,7 +239,7 @@ void clMnCardT00::ReadCard() {
  * read, a failed insert is cancelled and, with no card in the reader, ends
  * as "no". A link or device error ends the task. The countdown stops while
  * reading and never runs out during a card command. */
-void clMnCardT00::Update() {
+void clMnCardT00::run() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
     if (state != STATE_START_READ && state != STATE_READ) {

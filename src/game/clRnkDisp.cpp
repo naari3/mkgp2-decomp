@@ -41,7 +41,7 @@ clRnkDisp::~clRnkDisp() {
         SpriteHandle_Destroy(sprites[i]);
     }
 }
-extern "C" clRnkDisp *clRnkDisp_Create(int layer) { return new clRnkDisp(layer); }
+clRnkDisp *clRnkDisp_Create(int layer) { return new clRnkDisp(layer); }
 /* Sets the place (clamped to 0..7), popping the number when it changes. */
 void clRnkDisp::SetPosition(int newPosition) {
     int p = newPosition;
@@ -52,10 +52,11 @@ void clRnkDisp::SetPosition(int newPosition) {
         p = 0;
     }
     if (position != p) {
-        scale->Set(1.0f, 1.2f, 4);
+        ScaleCounter_StartPop(scale);
     }
     position = p;
 }
+
 /* The race position: slides in during the countdown and pops at "GO" and on
  * every change of place (with a flash on sprite 1). At the end it spins once
  * while growing to 1.5, shrinks to 0.95 and is hidden. Bug: the last step
@@ -77,13 +78,10 @@ void clRnkDisp::Update() {
         }
         break;
     case STATE_READY:
-        if (g_countdownPhase <= 2) {
-            scale->Set(1.0f, 1.2f, 4);
-            state = STATE_POP;
-        }
+        HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
-        if (scale->Done() && 1.0f == scale->Value()) {
+        if (scale->Done() && scale->Value() == 1.0f) {
             state = STATE_SHOWN;
         }
         break;
@@ -172,6 +170,7 @@ void clRnkDisp::Draw() {
         return;
     }
 }
+
 void clRnkDisp::Start(int delay) {
     if (state < STATE_SPIN_OUT) {
         hideTimer = 1;

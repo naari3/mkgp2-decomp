@@ -36,6 +36,7 @@
 #include "game/types/ItemClassColor.h"
 #include "game/GetLangText.h"
 #include "game/SpriteHandle.h"
+#include "game/types/clCSPartsYNWindow.h"
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 
@@ -45,14 +46,11 @@ class clRankLog;
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
-#include "game/types/clCSPartsYNWindow.h"
-
-struct clCSPartsYNWindowNR;
-static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
 
 struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int coinsNeeded;
     unsigned char creditReady, expired, multiple, changed, confirmed;
+    unsigned char IsCreditReady() const;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
         coinsNeeded = CreditMgr_GetCoinsNeeded(1);
@@ -71,7 +69,8 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
      * natural: `return Finish();` with the closing code in bool Finish().
      * 12-27: a done flag, or the timer branch in a helper that returns whether
      * to close, keeps the flag in a register (1 to 7 instructions more);
-     * `do { ... break; } while (0)` gives the same code as the goto. */
+     * `do { ... break; } while (0)` gives the same code as the goto.
+     * clRsContinueTaskBT::Select has the same goto. */
     /* Returns 1 once the choice is made. A press on yes with coins still
      * missing only restarts the 1200-frame timer; with the coins in, it
      * confirms the play (g_continueChosen) and tells the rank log
@@ -85,7 +84,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         changed = 1;
         SetTimer(1200);
     }
-    unsigned char creditReady = IsCreditReady(this);
+    unsigned char creditReady = IsCreditReady();
     int state = 0;
     unsigned char pressed = 0;
     if (teSingleton<clMenuInput>::GetInstance()) state = teSingleton<clMenuInput>::GetInstance()->dir;
@@ -158,24 +157,20 @@ finish:
                 DrawText(0, "%d00円", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
                 DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             }
+        } else if (changed) {
+            DrawText(0, "コインをあと%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+            DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         } else {
-            if (changed) {
-                DrawText(0, "コインをあと%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
-                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            } else {
-                DrawText(0, "コインを%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
-                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            }
+            DrawText(0, "コインを%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+            DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        }
+    } else if (isEnglishVersion() == 1) {
+        if (coinsNeeded < 0) {
+            DrawText(0, "Step on gas pedal", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            DrawText(0, "　　　　　　to start", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         }
     } else {
-        if (isEnglishVersion() == 1) {
-            if (coinsNeeded < 0) {
-                DrawText(0, "Step on gas pedal", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-                DrawText(0, "　　　　　　to start", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            }
-        } else {
-            DrawText(0, GetLangText(LANG_CHALLENGE_YES), -45.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-        }
+        DrawText(0, GetLangText(LANG_CHALLENGE_YES), -45.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     }
     DrawSprite(1, RES_SEL_PIC_WALK_AWAY, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     DrawText(1, GetLangText(LANG_CHALLENGE_NO), -57.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -184,8 +179,8 @@ finish:
 
 /* coinsNeeded is the coins still missing (CreditMgr_GetCoinsNeeded): 0 or less
  * means the next race can be paid for. */
-static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel) {
-    return panel->coinsNeeded <= 0;
+inline unsigned char clCSPartsYNWindowNR::IsCreditReady() const {
+    return coinsNeeded <= 0;
 }
 
 struct clCSSceneNextRace : clSceneInterface {
@@ -193,6 +188,7 @@ struct clCSSceneNextRace : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
+    void DrawInfo(float alpha);
     clCSPartsYNWindow *panel;
     int padC;
     unsigned char active;
@@ -202,13 +198,13 @@ struct clCSSceneNextRace : clSceneInterface {
     int phase;
     float timer;
     unsigned char cardRw;  /* card reader usable: without it no reward item is picked or shown */
-    int cup, round;  /* the next race (RoundResult) */
+    int cup, round;  /* the next race (clRsInfomation) */
     int course, variant;  /* from CupRoundTable; -1 without the table */
     int item;
     clCSSceneNextRace();
 };
 
-extern "C" clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
+clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 /* The next race screen: the cup and round from the round result, their
  * course and variant, and the card's prize item for them (none without
  * the card reader). */
@@ -257,25 +253,25 @@ clCSSceneNextRace::~clCSSceneNextRace() {
 /* The next race's course picture and its round and course names; with a card,
  * the item the winner gets (its icon, a plus for the special items from 159,
  * and its name in its class colour). */
-static void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
-    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant));
-    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1),
-                       Course_GetName(s->cup, s->course, -1));
-    if (s->cardRw && s->item != 0) {
-        int special = (s->item >= ITEM_NO_EQUIP) ? 1 : 0;
-        int descriptor = Item_GetTier(s->item);
-        Item_GetOverlayIcon(s->item);
+inline void clCSSceneNextRace::DrawInfo(float alpha) {
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(cup, course, variant));
+    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(round, -1),
+                       Course_GetName(cup, course, -1));
+    if (cardRw && item != 0) {
+        int special = (item >= ITEM_NO_EQUIP) ? 1 : 0;
+        int descriptor = Item_GetTier(item);
+        Item_GetOverlayIcon(item);
         ItemClassColor *color = ItemClass_GetColor(descriptor);
-        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item));
+        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(item));
         if (special) {
             Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, RES_CARD_PLUS);
         }
         Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetLangText(LANG_WINNERS_PRIZE));
         if (color) {
             Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha,
-                              Item_GetLocalizedName(s->item));
+                              Item_GetLocalizedName(item));
         } else {
-            Draw2D_TextF0Alpha(0, 332.0f, 141.0f, alpha, Item_GetLocalizedName(s->item));
+            Draw2D_TextF0Alpha(0, 332.0f, 141.0f, alpha, Item_GetLocalizedName(item));
         }
     }
 }
@@ -303,7 +299,7 @@ void clCSSceneNextRace::Update() {
         break;
     case PHASE_INFO_IN: {
         t = timer / 30.0f;
-        DrawNextRaceInfo(this, t);
+        DrawInfo(t);
     }
         Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
@@ -316,7 +312,7 @@ void clCSSceneNextRace::Update() {
         }
         break;
     case PHASE_ASK: {
-        DrawNextRaceInfo(this, 1.0f);
+        DrawInfo(1.0f);
     }
         Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (panel) {
@@ -332,7 +328,7 @@ void clCSSceneNextRace::Update() {
         break;
     case PHASE_LEAVE: {
         t = timer / 30.0f;
-        DrawNextRaceInfo(this, 1.0f - t);
+        DrawInfo(1.0f - t);
         Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION);
         if (timer >= 30.0f) {
             phase = PHASE_DONE;

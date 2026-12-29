@@ -1,5 +1,4 @@
 /* Course path-table constructor; memory-table and file loading paths. */
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 #include "game/Debug.h"
@@ -34,7 +33,7 @@ static const CoursePathSource pathSources[9][2][2] = {
  {{{0,0},{0,0}},{{0,0},{0,0}}},
  {{{0,0},{0,0}},{{0,0},{0,0}}},
 };
-extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
+void *CourseData_GetOrCreate(int first, int second, int third) {
     DebugPrintf("create line manager\n");
     if (teSingleton<clLineManager>::GetInstance() == 0) {
         new clLineManager(first, second, third);

@@ -5,7 +5,6 @@
  */
 #include "game/clCSSceneChangeSingle.h"
 #include "game/FlowPanelMsg.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
@@ -14,6 +13,7 @@
 #include "game/clGame.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
+#include "game/SafeDelete.h"
 
 struct clCSSceneChangeSingle : clSceneInterface {
     /* state: shows one FlowPanel message, then is done */
@@ -36,7 +36,7 @@ struct clCSSceneChangeSingle : clSceneInterface {
     void Draw();
 };
 
-extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) { return new clCSSceneChangeSingle; }
+clSceneInterface *clCSSceneChangeSingle_Create(void) { return new clCSSceneChangeSingle; }
 /* Starts with the intro and its panel, the menu input on again. */
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     state = STATE_INTRO;
@@ -51,10 +51,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
 void clCSSceneChangeSingle::Destroy() { delete this; }
 
 clCSSceneChangeSingle::~clCSSceneChangeSingle() {
-    if (panel) {
-        delete panel;
-        panel = 0;
-    }
+    SAFE_DELETE(panel);
     MenuInput_Disable();
 }
 

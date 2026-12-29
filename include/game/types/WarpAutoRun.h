@@ -15,7 +15,7 @@ enum WarpAutoRunState {
     WARPRUN_ENDED = 2
 };
 
-typedef struct clWarpAutoRun {
+struct clWarpAutoRun {
     clWarpAutoRun(bool);
     ~clWarpAutoRun();
     int ProcessAutoRun(float x, float y, float z, float yaw);
@@ -30,6 +30,6 @@ typedef struct clWarpAutoRun {
     float yawTarget;     /* 0x10 */
     Vec3c vel;           /* 0x14 */
     unsigned char mgrId; /* 0x20 */
-} clWarpAutoRun;
+};
 
 #endif

@@ -48,6 +48,7 @@ static const int g_keyboardPageTargets[4][3] = {
     { 0, 1, 3 },
     { 0, 1, 2 }
 };
+
 /* The five groups of the button row: three keyboard pages, back and end. */
 static const KeyGroup g_keyboardDefaultGroups[5] = {
     { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
@@ -70,6 +71,7 @@ struct KeyTable {
     const unsigned short *chars;
     const unsigned short *marks[2];
 };
+
 /* The page tables are filled from these pointers at start-up, by the unit's
  * static initializer. */
 static const unsigned short *const g_flowCardKeysHiraganaPtr = (const unsigned short *)g_flowCardKeysHiragana;

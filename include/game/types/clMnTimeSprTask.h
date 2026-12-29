@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLMNTIMESPRTASK_H
 #define GAME_TYPES_CLMNTIMESPRTASK_H
 #include "game/FlowCountdown.h"
-#include "game/types/clMnTaskInterface.h"
 /* One of the fifteen blinking timer dots (vtable __vt__17clMnTimeLightsSpr). */
 /* clMnTimeLightsSpr::active: one countdown light's blink. */
 enum TimeLightStep {
@@ -32,12 +31,12 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
             index = idx;
         }
         PreloadResource(kCountdownLightResIds[index]);
-        scale.get()->Set(1.0f, 1.0f, 1);
+        scale->Set(1.0f, 1.0f, 1);
         fade->Set(0, 0, 1);
     }
     ~clMnTimeLightsSpr();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
@@ -64,17 +63,20 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         for (i = 0, res = kCountdownDigitResIds; i < 10; i++, res++) {
             PreloadResource(*res);
         }
-        scale.get()->Set(1.0f, 1.2f, 0x1E);
+        scale->Set(1.0f, 1.2f, 0x1E);
         fade->Set(0xFF, 0, 0x3C);
     }
     ~clMnTimeNumSpr();
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 
 /* clMnTimeSprTask host (vtable __vt__15clMnTimeSprTask). */
 struct clMnTimeSprTask : clMnTaskInterface {
+    /* Ids in list: the lights count from 0, the numbers from here by the
+     * second they show. */
+    enum { TASK_SECONDS = 10000 };
     std::auto_ptr<clMnTaskManager> list;
     int layer;
     float x;
@@ -87,7 +89,7 @@ struct clMnTimeSprTask : clMnTaskInterface {
     void SetPos(float x, float y);
     void SetTimer(int timer);
     virtual void Finish();
-    virtual void Update();
+    virtual void run();
     virtual void Draw();
 };
 

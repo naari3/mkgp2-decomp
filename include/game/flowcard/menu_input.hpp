@@ -8,7 +8,6 @@
 #include "game/singleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/clTimerDisp.h"
-#include "game/ColorPack.h"
 
 static inline clMenuInput *GetInput() {
     clMenuInput *p = teSingleton<clMenuInput>::ms_instance;
@@ -21,6 +20,7 @@ static inline int InputDir() {
     int d = GetInput()->dir;
     return d;
 }
+
 static inline int InputHeld() {
     int h = GetInput()->held;
     return h;

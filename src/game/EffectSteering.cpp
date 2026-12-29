@@ -15,7 +15,6 @@
  * owner's constructor. Built with -sym on, the holders' destructors sit in
  * <memory>'s .text after this file's functions. */
 #include "game/Clamp.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clCarObject.h"
 #include "game/StrPcbDevice.h"
@@ -75,6 +74,7 @@ struct ESRing {
         }
     }
 };
+
 /* A call to MSL's abs (arith.c), not libc/stdlib.h's inline __abs. */
 extern "C" int abs(int v);
 
@@ -159,7 +159,6 @@ struct clActionShake : clAction {
     }
     virtual void Step() {
         if (!counter.Tick()) {
-            int period = this->period;
             counter.Restart(period);
             amp = -amp;
         }
@@ -185,16 +184,15 @@ struct clActionSplit : clAction {
         timer = 0;
     }
     virtual void Step() {
-        clEffectSteering *s = owner;
-        float speed = s->owner->steerInput;
+        float speed = owner->owner->steerInput;
         int t = 1000.0f * speed;
 
         if (t != 0) {
             int q = 1000 / steps;
             int n = t / q;
-            s->steer = (float)(n * q) / 1000.0f;
+            owner->steer = (float)(n * q) / 1000.0f;
         } else {
-            s->steer = 0.0f;
+            owner->steer = 0.0f;
         }
         if (SetValue(Clamp<int>(speed * steps, -steps, steps)) == 1) {
             timer = 2;
@@ -309,17 +307,17 @@ clEffectSteering::clEffectSteering(clCarObject *p, unsigned char m) :
 }
 
 clEffectSteering::~clEffectSteering() {
-    if (inputMode != ESINPUT_NONE) {
+    if (HasContent()) {
         input->Reset();
     }
 }
 
-/* clEffectSteering::InitStandard ("initStandard" in the game's own error
+/* clEffectSteering::initStandard ("initStandard" in the game's own error
    message), inlined into every Init* below: restart the frame counter if
    it has run out, then pick the input for the mode. */
-inline unsigned char clEffectSteering::InitStandard(ESInputMode mode,
+inline unsigned char clEffectSteering::initStandard(ESInputMode mode,
                                                         float duration) {
-    if (inputMode != ESINPUT_NONE) {
+    if (HasContent()) {
         input->Reset();
     }
     inputMode = mode;
@@ -360,7 +358,7 @@ inline unsigned char clEffectSteering::InitStandard(ESInputMode mode,
 /* The Init* each start one steering effect for duration seconds. Lock:
  * holds the wheel at value. */
 int clEffectSteering::InitForLock(float duration, float value) {
-    if (!InitStandard(ESINPUT_LOCK, duration)) {
+    if (!initStandard(ESINPUT_LOCK, duration)) {
         return 0;
     }
     clActionLock *input = lock.get();
@@ -371,7 +369,7 @@ int clEffectSteering::InitForLock(float duration, float value) {
 
 /* Vibrate at amplitude value for input_duration seconds. */
 int clEffectSteering::InitForVibrate(float duration, float value, float input_duration) {
-    if (!InitStandard(ESINPUT_VIBRATE, duration)) {
+    if (!initStandard(ESINPUT_VIBRATE, duration)) {
         return 0;
     }
     clActionVibrate *input = vibrate.get();
@@ -385,7 +383,7 @@ int clEffectSteering::InitForVibrate(float duration, float value, float input_du
 
 /* Vibrate at amplitude value with no time of its own. */
 int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
-    if (!InitStandard(ESINPUT_VIBRATE_UNTIMED, duration)) {
+    if (!initStandard(ESINPUT_VIBRATE_UNTIMED, duration)) {
         return 0;
     }
     clActionVibrate *input = vibrate.get();
@@ -404,7 +402,7 @@ int clEffectSteering::InitForViscosity_Uniform(float duration, float value, floa
  * force out. */
 int clEffectSteering::InitForViscosity(float duration, float value, float lo, float hi, float vel,
                                        float out) {
-    if (!InitStandard(ESINPUT_VISCOSITY, duration)) {
+    if (!initStandard(ESINPUT_VISCOSITY, duration)) {
         return 0;
     }
     clActionViscosity *input = viscosity.get();
@@ -423,7 +421,7 @@ void clEffectSteering::SetInputViscosityTarget(float value) {
 /* The steering in value steps a side, with a jolt at each new step (force
  * 0.7, damper 1). */
 int clEffectSteering::InitForSplit(int value, float duration) {
-    if (!InitStandard(ESINPUT_SPLIT, duration)) {
+    if (!initStandard(ESINPUT_SPLIT, duration)) {
         return 0;
     }
     clActionSplit *input = split.get();
@@ -438,7 +436,7 @@ int clEffectSteering::InitForSplit(int value, float duration) {
  * seconds (the first time after cycle), with force final_value. */
 int clEffectSteering::InitForShake(float duration, float value, float cycle, float final_value) {
     clActionShake *shake;
-    if (!InitStandard(ESINPUT_SHAKE, duration)) {
+    if (!initStandard(ESINPUT_SHAKE, duration)) {
         return 0;
     }
     shake = this->shake.get();
@@ -452,7 +450,7 @@ int clEffectSteering::InitForShake(float duration, float value, float cycle, flo
 
 /* Scales the steering by value. */
 int clEffectSteering::InitForScale(float duration, float value) {
-    if (!InitStandard(ESINPUT_SCALE, duration)) {
+    if (!initStandard(ESINPUT_SCALE, duration)) {
         return 0;
     }
     scale->scale = value;
@@ -461,7 +459,7 @@ int clEffectSteering::InitForScale(float duration, float value) {
 
 /* Delays the steering by sample_count frames (at most 12). */
 int clEffectSteering::InitForDelay(int sample_count, float duration) {
-    if (!InitStandard(ESINPUT_DELAY, duration)) {
+    if (!initStandard(ESINPUT_DELAY, duration)) {
         return 0;
     }
     clActionDelay *input = delay.get();

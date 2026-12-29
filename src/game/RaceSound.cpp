@@ -23,10 +23,8 @@
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 #include "game/KartItem.h"
-#include "game/StrPcbDevice.h"
 #include "game/clGame.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
 #include "game/KartPosition.h"
@@ -72,7 +70,7 @@ enum RaceSoundBgmRequest {
 
 RaceSound::RaceSound(unsigned char kind) {
     this->kind = kind;
-    volume = ClSound_CardVolumeLevel(-1);
+    volume = clSound::cardVolumeLevel(-1);
     switch (g_cupId) {
     case CUP_MR:
         bgm = kBgmIdList_Cup1;
@@ -126,19 +124,19 @@ RaceSound::RaceSound(unsigned char kind) {
 }
 
 RaceSound::~RaceSound() {
-    ClSound_Stop(SE_KART_ENGINE | SE_CHANNEL(8));
-    ClSound_Stop(SE_KART_GRIP | SE_CHANNEL(8));
+    clSound::stop(SE_KART_ENGINE | SE_CHANNEL(8));
+    clSound::stop(SE_KART_GRIP | SE_CHANNEL(8));
     if (bgm) {
         StopBgm(0);
         StopBgm(1);
     }
     bgm = 0;
-    ClSound_FadeOutGroup(2, 5);
-    ClSound_FadeOutGroup(3, 5);
-    ClSound_FadeOutGroup(4, 5);
-    ClSound_FadeOutGroup(5, 5);
-    ClSound_FadeOutGroup(6, 5);
-    ClSound_FadeOutGroup(7, 5);
+    clSound::fadeOutGroup(2, 5);
+    clSound::fadeOutGroup(3, 5);
+    clSound::fadeOutGroup(4, 5);
+    clSound::fadeOutGroup(5, 5);
+    clSound::fadeOutGroup(6, 5);
+    clSound::fadeOutGroup(7, 5);
 }
 
 void RaceSound_StartRace(void) {
@@ -210,21 +208,21 @@ unsigned char SoundMgr_FadeOut(unsigned int id, unsigned char step) {
     if (g_raceSound == 0) {
         return 0;
     }
-    return ClSound_FadeOut(id, step);
+    return clSound::fadeOut(id, step);
 }
 
 unsigned char SoundMgr_Stop(unsigned int id) {
     if (g_raceSound == 0) {
         return 0;
     }
-    return ClSound_Stop(id);
+    return clSound::stop(id);
 }
 
 unsigned char SoundMgr_IsActive(unsigned int id) {
     if (g_raceSound == 0) {
         return 0;
     }
-    return ClSound_IsActive(id);
+    return clSound::isActive(id);
 }
 
 unsigned char SoundMgr_IsReady(unsigned int id) {
@@ -234,7 +232,7 @@ unsigned char SoundMgr_IsReady(unsigned int id) {
     if (g_raceSound->muted) {
         return 0;
     }
-    return ClSound_IsReady(id);
+    return clSound::isReady(id);
 }
 
 unsigned char SoundMgr_SetPosXYZ(unsigned int id, float x, float y, float z) {
@@ -244,7 +242,7 @@ unsigned char SoundMgr_SetPosXYZ(unsigned int id, float x, float y, float z) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetPosXYZ(id, x, y, z);
+    return clSound::setPosXYZ(id, x, y, z);
 }
 
 unsigned char SoundMgr_SetPos(unsigned int id, const Vec *pos) {
@@ -254,7 +252,7 @@ unsigned char SoundMgr_SetPos(unsigned int id, const Vec *pos) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetPos(id, pos);
+    return clSound::setPos(id, pos);
 }
 
 unsigned char SoundMgr_SetPosNearest(unsigned int id, const Vec *points, int count) {
@@ -264,7 +262,7 @@ unsigned char SoundMgr_SetPosNearest(unsigned int id, const Vec *points, int cou
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetPosNearest(id, points, count);
+    return clSound::setPosNearest(id, points, count);
 }
 
 unsigned char SoundMgr_SetVolumeScale(unsigned int id, float scale) {
@@ -274,7 +272,7 @@ unsigned char SoundMgr_SetVolumeScale(unsigned int id, float scale) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetVolumeScale(id, scale);
+    return clSound::setVolumeScale(id, scale);
 }
 
 unsigned char SoundMgr_SetVolume(unsigned int id, unsigned char volume) {
@@ -284,7 +282,7 @@ unsigned char SoundMgr_SetVolume(unsigned int id, unsigned char volume) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetVolume(id, volume);
+    return clSound::setVolume(id, volume);
 }
 
 unsigned char SoundMgr_SetPan(unsigned int id, unsigned char pan) {
@@ -294,7 +292,7 @@ unsigned char SoundMgr_SetPan(unsigned int id, unsigned char pan) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetPan(id, pan);
+    return clSound::setPan(id, pan);
 }
 
 unsigned char SoundMgr_SetSurround(unsigned int id, unsigned char surround) {
@@ -304,7 +302,7 @@ unsigned char SoundMgr_SetSurround(unsigned int id, unsigned char surround) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetSurround(id, surround);
+    return clSound::setSurround(id, surround);
 }
 
 unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
@@ -314,7 +312,7 @@ unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
     if (g_raceSound->muted) {
         return 1;
     }
-    return ClSound_SetPitch(id, pitch);
+    return clSound::setPitch(id, pitch);
 }
 
 unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume,
@@ -322,7 +320,7 @@ unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsign
     if (g_raceSound == 0) {
         return 0;
     }
-    return ClSound_Calc3DParams(id, position, volume, pan, surround);
+    return clSound::calc3DParams(id, position, volume, pan, surround);
 }
 
 /* Takes a race event (RSCMD_*): the start, stop, lap, final lap and finish
@@ -362,10 +360,8 @@ void RaceSound::Command(unsigned int cmd, int on) {
     case RSCMD_REVERSE_WARNING:
         if (on != 0) {
             SoundMgr_PlaySE(SE_REVERSE_WARNING);
-        } else {
-            if (g_raceSound != 0) {
-                ClSound_Stop(SE_REVERSE_WARNING);
-            }
+        } else if (g_raceSound != 0) {
+            clSound::stop(SE_REVERSE_WARNING);
         }
         break;
     case RSCMD_SPEAKER_LOOP:
@@ -398,20 +394,20 @@ void RaceSound::Command(unsigned int cmd, int on) {
 /* Update's BGM steps: stop, fade out, or set the (ducked) volume of BGM
  * stream i while it plays. */
 void RaceSound::StopBgm(int i) {
-    if (clStream_IsPlaying(bgm[i])) {
-        clStream_stop(bgm[i]);
+    if (clSound::isStreamPlaying(bgm[i])) {
+        clSound::stopStream(bgm[i]);
     }
 }
 
 void RaceSound::FadeBgm(int i) {
-    if (clStream_IsPlaying(bgm[i])) {
-        clStream_fade(bgm[i], 1);
+    if (clSound::isStreamPlaying(bgm[i])) {
+        clSound::fadeStream(bgm[i], 1);
     }
 }
 
 void RaceSound::UpdateBgmVolume(int i) {
-    if (clStream_IsPlaying(bgm[i])) {
-        clStream_setVolume(bgm[i], (float)volume * duck);
+    if (clSound::isStreamPlaying(bgm[i])) {
+        clSound::setStreamVolume(bgm[i], (float)volume * duck);
     }
 }
 
@@ -514,7 +510,7 @@ void RaceSound::Update() {
                 }
                 if (SoundMgr_IsActive(SE_SPEAKER_LOOP)) {
                     SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * speakerLoopFade);
-                    if (0.0f == speakerLoopFade) {
+                    if (speakerLoopFade == 0.0f) {
                         SoundMgr_Stop(SE_SPEAKER_LOOP);
                     }
                 }
@@ -549,7 +545,7 @@ void RaceSound::Update() {
                 SoundMgr_SetVolume(SE_CONGA_LOOP, 127.0f * loopBFFade);
             }
             duck =
-                1.0f - Saturate<float>(loopBFFade + (speakerLoopFade + powerUpLoopFade), 0.0f, 1.0f);
+                1.0f - Saturate<float>(speakerLoopFade + powerUpLoopFade + loopBFFade, 0.0f, 1.0f);
         }
         if (old != duck) {
             UpdateBgmVolume(0);
@@ -566,8 +562,8 @@ void RaceSound::Update() {
         case RSBGM_START:
             StopBgm(0);
             if (kind) {
-                if (ClSound_PlayBgmStream(bgm[0])) {
-                    clStream_setVolume(bgm[0], (float)volume * duck);
+                if (clSound::playStream(bgm[0])) {
+                    clSound::setStreamVolume(bgm[0], (float)volume * duck);
                     EndMode();
                 }
             } else {
@@ -583,8 +579,8 @@ void RaceSound::Update() {
             switch (phase) {
             case 0:
                 if (kind) {
-                    if (ClSound_PlayBgmStream(bgm[1])) {
-                        clStream_setVolume(bgm[1], (float)volume * duck);
+                    if (clSound::playStream(bgm[1])) {
+                        clSound::setStreamVolume(bgm[1], (float)volume * duck);
                         phase++;
                     }
                 } else {
@@ -605,16 +601,14 @@ void RaceSound::Update() {
                     if ((unsigned char)SoundMgr_Play(SE_GOAL_WIN)) {
                         phase++;
                     }
-                } else {
-                    if ((unsigned char)SoundMgr_Play(SE_GOAL_LOSE)) {
-                        phase++;
-                    }
+                } else if ((unsigned char)SoundMgr_Play(SE_GOAL_LOSE)) {
+                    phase++;
                 }
                 muted = 1;
-                ClSound_FadeOutGroup(4, 2);
-                ClSound_FadeOutGroup(5, 2);
-                ClSound_FadeOutGroup(6, 2);
-                ClSound_FadeOutGroup(7, 2);
+                clSound::fadeOutGroup(4, 2);
+                clSound::fadeOutGroup(5, 2);
+                clSound::fadeOutGroup(6, 2);
+                clSound::fadeOutGroup(7, 2);
                 break;
             case 1:
                 FadeBgm(0);

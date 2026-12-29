@@ -6,7 +6,6 @@
 #include "game/SoundIds.h"
 #include "game/HomingMarker.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec.h"
@@ -22,6 +21,9 @@
 #include "game/KartItem.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/SafeDelete.h"
+#include "game/types/Vec3c.h"
+#include "game/Lerp.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -71,9 +73,7 @@ struct SharedEffect {
     }
 
     ~SharedEffect() {
-        int i;
-
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             if (objs[i]) {
                 delete objs[i];
             }
@@ -123,9 +123,7 @@ extern const Vec2f kWobbleAmplitude[];
 }
 
 inline void HomingReticle::SetPos(float x, float y, float z) {
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
+    SetVec(&pos, x, y, z);
 }
 
 /* Off, with no rings on; the first reticle makes the shared effect, which
@@ -159,12 +157,8 @@ HomingMarker::HomingMarker(KartDriver *driver) {
     reticle = new HomingReticle();
     this->driver = driver;
     kart = 0;
-    target.x = 0.0f;
-    target.y = 0.0f;
-    target.z = 0.0f;
-    cur.x = 0.0f;
-    cur.y = 0.0f;
-    cur.z = 0.0f;
+    SetVec(&target, 0.0f, 0.0f, 0.0f);
+    SetVec(&cur, 0.0f, 0.0f, 0.0f);
     wobble = 0;
     phase = 0.0f;
     blend = 0.0f;
@@ -176,8 +170,6 @@ HomingMarker::~HomingMarker() {
     SoundMgr_Stop(SE_HOMING_LOCKED);
 }
 
-/* Real C++ for the inlined deletes; mangled names are bridged in
- * tools/extab_user_renames.json. */
 inline void HomingReticle::SetActive(unsigned char on) {
     if (active != on) {
         active = on;
@@ -257,9 +249,7 @@ void HomingMarker::Update() {
     int state = reticle->id;
     switch (state) {
     case HomingReticle::PHASE_APPEAR:
-        cur.x = 320.0f;
-        cur.y = 220.0f;
-        cur.z = 0.0f;
+        SetVec(&cur, 320.0f, 220.0f, 0.0f);
         break;
     case HomingReticle::PHASE_SEARCH:
         if (kart) {
@@ -281,9 +271,7 @@ void HomingMarker::Update() {
                 cur.y += (220.0f - cur.y) * blend;
                 cur.z += -cur.z * blend;
             } else {
-                cur.x = 320.0f;
-                cur.y = 220.0f;
-                cur.z = 0.0f;
+                SetVec(&cur, 320.0f, 220.0f, 0.0f);
             }
             if ((phase += 1.0f) >= 60.0f) {
                 phase = 0.0f;
@@ -317,20 +305,13 @@ void HomingMarker::Draw() {
 
 EffectHandle::EffectHandle() {
     reticle = new HomingReticle();
-    anchor.x = 0.0f;
-    anchor.y = 0.0f;
-    anchor.z = 0.0f;
-    cur.x = 0.0f;
-    cur.y = 0.0f;
-    cur.z = 0.0f;
+    SetVec(&anchor, 0.0f, 0.0f, 0.0f);
+    SetVec(&cur, 0.0f, 0.0f, 0.0f);
     blend = 0.0f;
 }
 
 EffectHandle::~EffectHandle() {
-    if (reticle) {
-        delete reticle;
-        reticle = 0;
-    }
+    SAFE_DELETE(reticle);
 }
 
 /* Shows the reticle (from its appear phase) unless it is already up, fully
@@ -361,21 +342,15 @@ void EffectHandle::SetPosition(Vec *pos) {
     }
 }
 
-/* Homing-target marker animation. */
-static float Interpolate(const float &from, const float &to, float t) {
-    return t * (to - from) + from;
-}
-
 static float Approach(float from, float to, float t) {
     float delta = to - from;
     return delta * t + from;
 }
 
 inline void HomingReticleLayer::SetColor(const float *rgba) {
-    color[0] = rgba[0];
-    color[1] = rgba[1];
-    color[2] = rgba[2];
-    color[3] = rgba[3];
+    for (int i = 0; i < 4; i++) {
+        color[i] = rgba[i];
+    }
 }
 
 inline void HomingReticleLayer::ApproachSize(float size, float t) {
@@ -413,21 +388,21 @@ inline void HomingReticleLayer::SetRGBA(float scale, float rotation, const float
 inline void HomingReticleLayer::Fade(float scale, float rotation, const float *rgb, float t) {
     ApproachSize(scale, t);
     rot = rotation;
-    color[0] = Interpolate(color[0], rgb[0], t);
-    color[1] = Interpolate(color[1], rgb[1], t);
-    color[2] = Interpolate(color[2], rgb[2], t);
+    for (int i = 0; i < 3; i++) {
+        color[i] = Lerp(color[i], rgb[i], t);
+    }
     color[3] += -color[3] * t;
 }
 
 /* Turns the layer on with the colour t of the way from a to b. */
 inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
                                     float alpha) {
-    float blue = Interpolate(a[2], b[2], t);
-    float green = Interpolate(a[1], b[1], t);
+    float blue = Lerp(a[2], b[2], t);
+    float green = Lerp(a[1], b[1], t);
     on = 1;
     sx = sy = scale;
     rot = rotation;
-    color[0] = Interpolate(a[0], b[0], t);
+    color[0] = Lerp(a[0], b[0], t);
     color[1] = green;
     color[2] = blue;
     color[3] = alpha;
@@ -437,9 +412,9 @@ inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, con
 inline void HomingReticleLayer::Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
     ApproachSize(scale, t);
     rot = rotation;
-    color[0] = Interpolate(color[0], rgb[0], t);
-    color[1] = Interpolate(color[1], rgb[1], t);
-    color[2] = Interpolate(color[2], rgb[2], t);
+    for (int i = 0; i < 3; i++) {
+        color[i] = Lerp(color[i], rgb[i], t);
+    }
     color[3] = Approach(color[3], alpha, t);
 }
 
@@ -468,7 +443,7 @@ void HomingReticle::Update() {
     }
     switch (id) {
     case PHASE_APPEAR: {
-        if (this->t < 10.0f) {
+        if (t < 10.0f) {
             float t = Clamp(this->t / 10.0f);
             subs[0].Set(32.0f * t, 0.0f, kColorCyan, t);
             subs[1].Set(-74.0f * t + 116.0f, 0.0f, kColorCyan, 1.0f);
@@ -481,28 +456,28 @@ void HomingReticle::Update() {
         }
         subs[3].on = 0;
         subs[4].on = 0;
-        if (++this->t >= 15.0f) {
-            this->t = 0.0f;
+        if (++t >= 15.0f) {
+            t = 0.0f;
             id = PHASE_SEARCH;
         }
         break;
     }
     case PHASE_SEARCH: {
-        subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(this->t));
+        subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(t));
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
-        subs[2].on = 0;
-        subs[3].on = 0;
-        subs[4].on = 0;
-        if (++this->t >= 30.0f) {
+        for (int i = 2; i < 5; i++) {
+            subs[i].on = 0;
+        }
+        if (++t >= 30.0f) {
             if (active) {
                 id = PHASE_LOCKING;
             }
-            this->t = 0.0f;
+            t = 0.0f;
         }
         break;
     }
     case PHASE_LOCKING: {
-        if (this->t < 15.0f) {
+        if (t < 15.0f) {
             float t = WrapRange<float>(this->t, 0.0f, 10.0f);
             if (t >= 5.0f) {
                 t = 1.0f - (t - 5.0f) / 5.0f;
@@ -515,18 +490,16 @@ void HomingReticle::Update() {
         } else {
             float t = Clamp((this->t - 15.0f) / 10.0f);
             subs[0].SetInterpolated(54.0f * t + 32.0f, 0.0f, kColorCyan, kColorWhite, t, 1.0f);
-            {
-                float alpha = Clamp(2.0f * (t - 0.5f));
-                subs[1].SetInterpolated(78.0f * t + 42.0f, 0.0f, kColorCyan, kColorRed, t, alpha);
-            }
+            float alpha = Clamp(2.0f * (t - 0.5f));
+            subs[1].SetInterpolated(78.0f * t + 42.0f, 0.0f, kColorCyan, kColorRed, t, alpha);
             subs[2].on = 0;
         }
-        if (this->t >= 13.0f) {
+        if (t >= 13.0f) {
             float t = Clamp((this->t - 13.0f) / 17.0f);
             subs[3].SetRGBA(-244.0f * t + 300.0f, MTXDegToRad(45.0f) * (1.0f - t), kColorRed);
             subs[3].color[3] = Clamp((this->t - 13.0f) / 7.0f);
         }
-        if (this->t >= 2.0f) {
+        if (t >= 2.0f) {
             float t = 1.0f - Clamp((this->t - 2.0f) / 20.0f);
             if (t > 0.0f) {
                 subs[4].Set(800.0f * t, MTXDegToRad(45.0f) * t, kColorRed, t);
@@ -534,9 +507,9 @@ void HomingReticle::Update() {
                 subs[4].on = 0;
             }
         }
-        if (++this->t >= 30.0f) {
+        if (++t >= 30.0f) {
             id = PHASE_LOCKED;
-            this->t = 0.0f;
+            t = 0.0f;
         }
         break;
     }

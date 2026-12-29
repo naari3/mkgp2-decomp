@@ -7,17 +7,16 @@
 #include "game/PathCursor.h"
 #include "game/types/PathEntry.h"
 #include "game/KartItem.h"
-extern "C" {
 #include "game/PCBCheck.h"
 #include "game/RaceClock.h"
 #include "game/clGame.h"
-#include "game/KartItem.h"
 #include "game/types/ISESlot.h"
+#include "game/MathInline.h"
+#include "MSL_C/arith.h"
+extern "C" {
 
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
-
-
 
 static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
     return cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance);
@@ -27,10 +26,6 @@ static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int t
 
 /* One sixtieth of a second: the time a frame adds to a lap. */
 #define FRAME_TIME (1.0f / 60.0f)
-
-#include "game/MathInline.h"
-
-#include "MSL_C/arith.h"
 
 }
 
@@ -259,12 +254,10 @@ int PathManager::UpdateAll()
                 } else {
                     if (RANGE(18,23)) node = FindNode(cursor, e, 23,-1,2); else NORMAL();
                 }
+            } else if (g_reverseRoundFlag == 0) {
+                if (RANGE(152,157)) node = FindNode(cursor, e, 157,-1,2); else NORMAL();
             } else {
-                if (g_reverseRoundFlag == 0) {
-                    if (RANGE(152,157)) node = FindNode(cursor, e, 157,-1,2); else NORMAL();
-                } else {
-                    if (RANGE(20,24)) node = FindNode(cursor, e, 24,-1,2); else NORMAL();
-                }
+                if (RANGE(20,24)) node = FindNode(cursor, e, 24,-1,2); else NORMAL();
             }
         } else NORMAL();
         if (node >= 0) {
@@ -287,7 +280,7 @@ int PathManager::UpdateAll()
             if (e->lap < 10 && cursor.GetTotalCount()-10 < e->maxNode && e->maxNode < cursor.GetTotalCount()-5)
                 e->crossedEnd = 1;
         }
-        if (0.0f == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
+        if (g_raceTimeRemaining == 0.0f || e->node < 0 || e->lap >= 10) continue;
         unsigned char crossed = 0;
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
             if (e->lap != (signed char)CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
@@ -303,7 +296,7 @@ int PathManager::UpdateAll()
                 e->totalTime += e->lapTimes[e->lap];
                 if (e == own) g_currentLapTime = e->lapTimes[e->lap];
                 if (e->lap+1 < 10) e->lapTimes[e->lap+1] = FRAME_TIME*(1.0f-t);
-                if (0.0f == e->bestLap || e->lapTimes[e->lap] < e->bestLap) {
+                if (e->bestLap == 0.0f || e->lapTimes[e->lap] < e->bestLap) {
                     e->bestLap = e->lapTimes[e->lap];
                     if (e->item) e->item->PlayBestLapVoice();
                 }
@@ -314,7 +307,7 @@ int PathManager::UpdateAll()
                     if (e->kart->rank == 0) e->kart->ResetOnGoal();
                     else e->kart->ResetOnTimeout();
                     if (e->item && !e->kart->localPlayer) {
-                        e->item->OnFallOff();
+                        e->item->OnGoal();
                         e->item->SetIsPlayer(0);
                         e->item->PlayGoalVoice(e->rank);
                     }
@@ -458,8 +451,6 @@ PathEntry *PathManager::GetEntry(int kartIndex)
  * reached (wrapping round the course), or 0 with no path or a bad index. */
 Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 {
-    int iv;
-
     if (cursor.HasPathLoaded() == 0) {
         return 0;
     }
@@ -469,7 +460,7 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
     if (kartIndex >= PATH_KARTS) {
         return 0;
     }
-    iv = entries[kartIndex].maxNode + offsetDelta;
+    int iv = entries[kartIndex].maxNode + offsetDelta;
     if (offsetDelta >= 0) {
         for (;;) {
             if (iv < cursor.GetTotalCount()) break;
@@ -487,8 +478,6 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 /* The waypoint offsetDelta steps from the kart's current one, wrapping round
  * the path; 0 without a path or for a bad index. */
 Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
-    int iv;
-
     if (cursor.HasPathLoaded() == 0) {
         return 0;
     }
@@ -498,7 +487,7 @@ Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
     if (kartIndex >= PATH_KARTS) {
         return 0;
     }
-    iv = entries[kartIndex].node + offsetDelta;
+    int iv = entries[kartIndex].node + offsetDelta;
     if (offsetDelta >= 0) {
         for (;;) {
             if (iv < cursor.GetTotalCount()) break;
@@ -528,7 +517,7 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
         return 0;
     }
     float denom = abx * cdy - cdx * aby;
-    if (0.0f == denom) {
+    if (denom == 0.0f) {
         return 0;
     }
     float acx = ax - cx;

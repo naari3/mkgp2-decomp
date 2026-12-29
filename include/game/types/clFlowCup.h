@@ -15,11 +15,16 @@ struct CupSlot {
     Sprite *sprite;
 };
 
-/* The two sprites of a round marker; roundState picks one (0 nextMark,
- * 1 openMark, -1 neither). */
-struct CupPair {
-    Sprite *nextMark; /* the round to unlock next */
-    Sprite *openMark; /* an unlocked round */
+/* roundState: what a round's marker shows; picks one of its sprites. */
+enum RoundMarkState {
+    ROUND_MARK_HIDDEN = -1, /* locked: no marker */
+    ROUND_MARK_NEXT = 0,    /* the round to unlock next */
+    ROUND_MARK_OPEN = 1     /* an unlocked round */
+};
+
+/* The sprites of a round marker, by RoundMarkState. */
+struct RoundMark {
+    Sprite *sprites[2];
 };
 
 /* g_cupIconIds: icon label/sub anim params and the icon position. */
@@ -50,23 +55,23 @@ public:
     Sprite *pageBack;     /* page back: anim 0x185, 0x18F on page 1 (names from the anims) */
     Sprite *message;
     CupSlot slots[9];
-    Sprite *banner;       /* the cup banner (g_cupBannerIds); state 0 intro, 1 shown, 2 leaving */
-    int bannerState;
+    Sprite *banner;       /* the cup banner (g_cupBannerIds) */
+    int bannerState;      /* FlowBannerState */
     int unlockedRounds;   /* rounds open on this page (RefreshUnlocks) */
     int bannerSel;
     unsigned char showPageBack; /* pageBack created (frame 40 of the intro) */
-    int roundState[4];    /* per round: 1 open, 0 next to open, -1 locked; picks pairs[i]'s mark */
+    int roundState[4];    /* RoundMarkState per round */
     float timeLeft;
-    CupPair pairs[4];
+    RoundMark marks[4];
     Sprite *pageTitle;    /* anim 0x184, 0x18E on page 1 */
     Sprite *pageCaption;  /* anim 0x1DD, 0x1C7 on page 1 */
-    short *labelParam;    /* anim params of `message` (0x175B / 0x1EA3) */
+    short *labelParam;    /* anim params of `message`: the laurel and the trophy */
     short *valueParam;
     Sprite *arrowLeft;
     Sprite *arrowRight;
     unsigned char showArrowLeft;
     unsigned char showArrowRight;
-    float pairAlpha;
+    float markAlpha;
     /* mode: the cup page shown; the second needs every cup cleared in 3rd or better. */
     enum Page { PAGE_FIRST, PAGE_SECOND };
     unsigned char mode;
@@ -87,7 +92,7 @@ public:
     unsigned char TickSlot(int index);
     void RefreshUnlocks(int round);
     void DrawSide();
-    void SetPairAlpha(float a);
+    void SetMarkAlpha(float a);
     void ShowCupBanner(int sel);
     void UpdateSides();
     int GetRound();

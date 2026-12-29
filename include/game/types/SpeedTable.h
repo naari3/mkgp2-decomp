@@ -2,10 +2,10 @@
 #define GAME_TYPES_SPEEDTABLE_H
 
 /* One point of a speed curve. */
-typedef struct SpeedPt {
+struct SpeedPt {
     float key;
     float speed;
-} SpeedPt;
+};
 
 /* One speed curve of a kart (KartParamSets.cpp, KartParamSet.speedCurves). */
 typedef struct SpeedTable SpeedTable;

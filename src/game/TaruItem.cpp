@@ -32,9 +32,8 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-
-static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
+#include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
@@ -56,8 +55,8 @@ void Item_Tick_Taru(ItemObject *item) {
         item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
         item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled(1);
-        state->u00.matrixEnabled = 1;
-        Item_StartActiveWithPriority(item, 4);
+        state->matrixEnabled = 1;
+        item->StartActiveWithPriority(4);
     case ITEM_STATE_ACTIVE:
         Item_Taru_HeldAndHoming(item, state);
         break;
@@ -89,11 +88,11 @@ void Item_Tick_Taru(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(item);
+        item->Dispose();
         return;
     }
-    Item_Move(item);
-    if (state->u00.matrixEnabled) {
+    item->Move();
+    if (state->matrixEnabled) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
@@ -130,55 +129,57 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step = (unsigned char)self->step + 1;
-        self->subStep = 0;
+        self->NextStep();
         /* fallthrough */
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            sub->u00.directHit = 0;
-            Item_BeginFadeIn(self);
-            self->subStep = self->subStep + 1;
+            sub->launched = 0;
+            self->BeginFadeIn();
+            self->subStep += 1;
             /* fallthrough */
-        case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 2.5f);
-            Item_HideInFirstPerson(self, sub->driver);
+        case ITEM_STEP_RUN: {
+            Vec offset = { 1.0f, 1.5f, 0.0f };
+            Vec rotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
+            self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 2.5f);
+        }
+            self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                sub->u00.directHit = 1;
+                sub->launched = 1;
                 Item_InitLaunchFromKart(5.0f, DEG_TO_RAD(-10.0f), self, &sub->anchor);
-                self->step = self->step + 1;
+                self->step += 1;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
-                Item_Discard(self, &sub->launch);
+                self->Discard(&sub->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
+            KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
             break;
         }
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             sub->timers[0] = 600;
             sub->timers[2] = 0;
             sub->timers[1] = 0;
-            sub->directHit = 0;
+            sub->reboundHit = 0;
             sub->bounces = 8;
             sub->rollSeCh = -1;
-            self->subStep = self->subStep + 1;
+            self->subStep += 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.2f;
-        Item_AccelForClass(self, 12.0f, 17.0f);
+        self->AccelForClass(12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+        Angle_TurnBy(self->rotation.x, 15.0f);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
         self->EaseScale(5.0f);
@@ -191,36 +192,31 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             if (collision == ITEMCOLL_BLOCKED) {
                 Item_SayBlocked(self, sub->driver);
             }
-            Item_HitOffKeepTarget(self, &sub->target);
+            self->HitOffKeepTarget(&sub->target);
             sub->StopBarrelRollSE();
-            if (collision == ITEMCOLL_HIT) {
-                sub->directHit = 1;
-            } else {
-                sub->directHit = 0;
-            }
-            Item_React(self, ITEM_REACT_HIT_KART);
+            Item_NoteDirectHit(&sub->reboundHit, collision);
+            self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[2], 5);
+            self->FlyFreeFor(&sub->timers[2], 5);
             break;
         case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
+            self->ReportHitKeepTarget(&sub->driver, &sub->target);
             sub->StopBarrelRollSE();
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[2]);
+        self->BackOnTrackAfter(sub->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            self->HitOffAndStop();
             sub->StopBarrelRollSE();
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision(&wallResult) != 0) {
@@ -230,10 +226,9 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             if (sub->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, HITFX_LARGE);
             } else {
-                Item_HitOff(self);
-                Item_Stop(self);
+                self->HitOffAndStop();
                 sub->StopBarrelRollSE();
-                Item_React(self, ITEM_REACT_WALL);
+                self->React(ITEM_REACT_WALL);
                 return;
             }
         }
@@ -243,12 +238,12 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
                     sub->timers[1] = 3;
                 }
-                if (sub->directHit != 0) {
+                if (sub->reboundHit != 0) {
                     self->velocity.y *= -0.2f;
                 } else {
                     self->velocity.y *= -0.3f;
                 }
-                sub->directHit = 1;
+                sub->reboundHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
                 if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
@@ -265,17 +260,17 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->StopBarrelRollSE();
             }
         } else {
-            Item_HitOff(self);
+            self->HitOff();
             sub->StopBarrelRollSE();
-            Item_React(self, ITEM_REACT_FELL);
+            self->React(ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] != 0) {
             return;
         }
-        Item_HitOff(self);
+        self->HitOff();
         sub->StopBarrelRollSE();
-        Item_React(self, ITEM_REACT_TIMEOUT);
+        self->React(ITEM_REACT_TIMEOUT);
         return;
     }
 }
@@ -313,9 +308,8 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
 
     self->velocity.y += -0.2f;
-    self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+    self->AccelForClass(12.0f, 17.0f);
+    Angle_TurnBy(self->rotation.x, 15.0f);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
     if (self->CheckWallCollision(&normal)) {
@@ -349,7 +343,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     if (state->timers[0] == 0) {
-        if (state->directHit) {
+        if (state->reboundHit) {
             item->DispatchHit(0, 0, state->target);
         }
         TaruItem_Shatter(item, state);
@@ -357,18 +351,18 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
         item->EaseScale(5.0f);
-        item->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + item->rotation.x);
+        Angle_TurnBy(item->rotation.x, 15.0f);
     }
 }
 
 /* Plain static helpers of Item_Tick_Taru, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->ReturnToOwner(&state->tether, &state->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     Item_ShellPile_Spawn(item, state);
     SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position);
-    Item_Finish(item);
+    item->Finish();
 }

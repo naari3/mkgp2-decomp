@@ -11,13 +11,9 @@
 #include "game/misc3d/Backup_Region.h"
 #include "game/bitread/TaPassword.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/ChoicePanel.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/size_t.h"
-#include "game/singleton.h"
 #include "game/types/operator_new.h"
-#include "game/types/clMenuInput.h"
 #include "game/types/ResCtrl.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/TextManager.h"
@@ -69,7 +65,6 @@ struct SpriteBox;
 struct NameEntry;
 
 /* The time attack record, laid out like PlayerData raceTime..kart. */
-#include <memory>
 struct TaRun {
     int time;
     unsigned char cup;

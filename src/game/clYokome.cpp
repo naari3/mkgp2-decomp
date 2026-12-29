@@ -24,10 +24,9 @@
 #include "game/clMnSystem.h"
 #include "game/types/JobEntry.h"
 #include "game/clJobRunner.h"
-
-extern "C" {
-struct InputManager;
-}
+#include "game/ItemViewer.h"
+#include "game/speed_curves.h"
+#include <dolphin/os.h>
 
 /* ---- job runner singleton ---- */
 
@@ -40,12 +39,10 @@ JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
 /* ---- clJobRunner debug mode ---- */
 
 /* The scenes the mode select menu starts. */
-#include "game/ItemViewer.h"
 
 /* .rodata 0x803C2840, the first object of this unit: the speed table every
  * includer of the shared header carries. Nothing here reads it; Draw
  * addresses its strings and the job table from the start of the section. */
-#include "game/speed_curves.h"
 
 /* JobEntry::type, by the names in g_yokomeJobs. */
 enum YokomeJob {
@@ -84,8 +81,6 @@ static const JobEntry g_yokomeJobs[14] = {
     { YOKOME_NEW_SPRITE, "New sprite test." },
     { YOKOME_OLD_SPRITE, "Old sprite sample." }
 };
-
-#include <dolphin/os.h>
 
 class clYokome : public clJobRunner {
 public:
@@ -130,7 +125,7 @@ static clSceneInterface *CreateJob(int type) {
     }
 }
 
-extern "C" clJobRunner *clYokome_Create(void) { return new clYokome; }
+clJobRunner *clYokome_Create(void) { return new clYokome; }
 
 clYokome::~clYokome() {}
 
@@ -168,7 +163,6 @@ int clYokome::Update() {
 /* Lists the 14 jobs with a cursor while none runs, otherwise draws the
  * running one; then the time Update and Draw took, in microseconds. */
 void clYokome::Draw() {
-    const JobEntry *e;
     int i;
     char buf[0x40];
 
@@ -176,8 +170,8 @@ void clYokome::Draw() {
     if (task == 0) {
         OverlayText(1, 3, 5, "Select ID Number %d", sel);
         OverlayText(1, 3, sel + 7, ">");
-        for (i = 0, e = g_yokomeJobs; i < 14; i++, e++) {
-            sprintf(buf, "%2d. %s", i, e->name);
+        for (i = 0; i < 14; i++) {
+            sprintf(buf, "%2d. %s", i, g_yokomeJobs[i].name);
             OverlayText(1, 5, i + 7, buf);
         }
     } else if (!task->done) {
@@ -192,14 +186,14 @@ void clYokome::Draw() {
     OverlayText_SetColor(7);
 }
 
-extern "C" JobRunner *JobRunner_GetInstance(void) {
+JobRunner *JobRunner_GetInstance(void) {
     if (g_jobRunner == 0) {
         g_jobRunner = &g_jobRunnerStorage;
     }
     return g_jobRunner;
 }
 
-extern "C" void JobRunner_Destroy(void) {
+void JobRunner_Destroy(void) {
     if (g_jobRunner != 0) {
         if (g_jobRunner != 0) {
             memset(&g_jobRunnerStorage, 0, sizeof(JobRunner));

@@ -1,11 +1,16 @@
 #ifndef GAME_RACEGAMESETUP_H
 #define GAME_RACEGAMESETUP_H
 
+#include "sound/SoundChannels.h"
+#include "game/TransitionEffect.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemObjectManager.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/clDrawManager.h"
+
 /* A step of the setup the race and challenge game scenes (clCGame*)
- * repeat. In its own header so that only its users carry it.
- *
- * The functions this calls are declared by each unit before it includes
- * this header (their declarations differ between units). */
+ * repeat. In its own header so that only its users carry it. */
 
 /* The start of a game scene's constructor: the draw manager, DMA
  * channels, screen transition, sound channels and the item and course

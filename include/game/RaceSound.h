@@ -38,21 +38,15 @@ unsigned char SoundMgr_SetSurround(unsigned int id, unsigned char surround);
 unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch);
 unsigned char SoundMgr_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
-}
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-extern "C" {
 extern struct RaceSound *g_raceSound;
 }
 
 /* The race BGM and kart-sound controller g_raceSound (0x1B4 bytes,
  * game/RaceSound.cpp). The constructor fills it, Update runs it
  * once a frame, Command takes the scene's commands. */
-typedef struct RaceSound {
+struct RaceSound {
     /* 0x000 */ unsigned char kind;     /* 0 = no BGM */
-    /* 0x001 */ unsigned char volume;   /* ClSound_CardVolumeLevel */
-    /* 0x002 */ unsigned char pad_002[0x2];
+    /* 0x001 */ unsigned char volume;   /* clSound::cardVolumeLevel */
     /* 0x004 */ const int *bgm;         /* the cup's two stream ids */
     /* 0x008 */ int mode;
     /* 0x00C */ int phase;
@@ -74,6 +68,6 @@ typedef struct RaceSound {
     void FadeBgm(int i);
     void UpdateBgmVolume(int i);
     void EndMode();
-} RaceSound;
+};
 
 #endif /* GAME_RACESOUND_H */

@@ -1,9 +1,6 @@
 #ifndef GAME_ITEMSELECTALLOWED_H
 #define GAME_ITEMSELECTALLOWED_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 extern "C" {
 
 unsigned char IsItemSelectAllowed(void);
@@ -22,11 +19,12 @@ unsigned char IsItemSelectAllowed(void);
  * calls it IsItemSelect): every fourth round, the Koopa cup, and the first
  * round of the RB cup. */
 static inline unsigned char IsItemSelectRound(void) {
-    if (g_roundIndex == 3 || g_roundIndex == 7) return 1;
+    if (g_roundIndex == ROUND_INDEX_LAST_NORMAL || g_roundIndex == ROUND_INDEX_LAST) return 1;
     if (g_cupId == CUP_KP) return 1;
-    if (g_cupId == CUP_RB && (g_roundIndex == 0 || g_roundIndex == 4)) return 1;
+    if (g_cupId == CUP_RB && (g_roundIndex == ROUND_INDEX_FIRST || g_roundIndex == ROUND_INDEX_URA_FIRST)) return 1;
     return 0;
 }
+
 static inline int SelectRoundItem(const int (*table)[4][3], int cup, int round, int slot) {
     int item, replacement, c, r;
     if (cup < CUP_MR || cup > CUP_DN) return ITEM_MIDORI_KOURA;

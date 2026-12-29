@@ -17,18 +17,16 @@
 
 /* ---- decimal digit helpers ---- */
 
-extern "C" {
 const unsigned int kYokomeDigitLimits[7] = {
     0x36EE80, 0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA
 };
 const unsigned int kYokomeDigitUnits[7] = {
     0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA, 0x1
 };
-}
 
 /* Digit pos of time (seconds) shown as mm:ss.mmm, from the tens of minutes
  * (0) to the thousandths (6). An hour or more shows 59:59.999. */
-extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
+unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
 
@@ -55,7 +53,7 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
 
 /* Decimal digit pos of value (0 the ones, up to 3), 0 for any other pos;
  * written with shifts and subtraction instead of multiply and divide. */
-extern "C" int Fraction_GetDigit(int value, int pos) {
+int Fraction_GetDigit(int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
         unsigned int p = 10;
@@ -93,15 +91,14 @@ void clIntCounter::Set(int f, int t, short d) {
  * rate is 16.16 fixed point). */
 int clIntCounter::Value() {
     short n = duration;
-    short t = frame;
     int result;
 
-    if (t <= 0) {
+    if (frame <= 0) {
         result = range.from;
-    } else if (t >= n) {
+    } else if (frame >= n) {
         result = range.to;
     } else {
-        int value = range.rate * t;
+        int value = range.rate * frame;
         int step = value >> 16;
         value = step + range.from;
         result = value;
@@ -119,15 +116,14 @@ void clFloatCounter::Set(float f, float t, short d) {
 
 /* As clIntCounter::Value; the rate is kept times 8. */
 float clFloatCounter::Value() const {
-    int t = frame;
     int n = duration;
     float value;
-    if ((short)t <= 0) {
+    if ((short)frame <= 0) {
         value = range.from;
-    } else if (t >= n) {
+    } else if (frame >= n) {
         value = range.to;
     } else {
-        float step = range.rate * t;
+        float step = range.rate * frame;
         step = range.from + 0.125f * step;
         value = step;
     }

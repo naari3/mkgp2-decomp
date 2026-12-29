@@ -1,10 +1,28 @@
 #include <list>
+#include "game/GameIds.h"
 #include "game/Debug.h"
 #include <dolphin/gx.h>
 #include "game/clItemBoxManager.h"
 #include "game/SpriteHandle.h"
 #include "game/Swap.h"
 #include "game/DisplayBuffer.h"
+#include "game/TlutNames.h"
+#include <dolphin/gx/GXStruct.h>
+#include "game/texPalette.h"
+#include "game/types/ResourceSlot.h"
+#include "game/ResourceTable.h"
+#include "game/types/operator_new.h"
+#include "game/types/SpriteNode.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/AccumTimer.h"
+#include "game/types/SavedGXState.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/types/Vec.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/G2DSprite.h"
+#include <dolphin/mtx.h>
+#include "game/LUT_Trig.h"
+#include <dolphin/gx/GXGet.h>
 extern "C" {
 /* Sprite handles, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
@@ -13,30 +31,16 @@ extern "C" {
  * the file is C; the parts that need classes are C++ regions. */
 /* This unit's .data, 0x804221C8..0x80422208. */
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
-#include "game/TlutNames.h"
-#include <dolphin/gx/GXStruct.h>
-#include "game/types/TEXHeader.h"
-#include "game/types/TEXDescriptor.h"
-
-#include "game/types/ResourceSlot.h"
-
-#include "game/ResourceTable.h"
-#include "game/texPalette.h"
 
 extern ResourceSlot g_spriteResSlots[600];
 
 /* ---- resource slots ---- */
 #pragma push
 
-#include "game/types/CLUTHeader.h"
-
-#include "game/types/TEXPalette.h"
-
-#include "game/types/operator_new.h"
 /*
  * 0x8011DC20..0x8011DF98: ResourceSlot, a loaded texture palette (TPL) with
  * one GXTexObj per texture, a GXTlutObj per CI texture and the TLUT slot it
- * was assigned. Ids from 0x2B00 up name display buffers instead of files.
+ * was assigned. Ids from RES_NAMCAM_PHOTO_0 up name display buffers instead of files.
  */
 extern unsigned char g_spriteCachedPosMode;
 extern unsigned char g_spriteCachedTevMode;
@@ -49,13 +53,6 @@ extern signed char g_nextTlutName;
  * this function into itself's levels and calls the stub out of line where the
  * depth runs out. */
 
-/* ASSUMED: two compiled-out assertions. Nothing of them is left in the code,
- * but the inliner counts the empty statements, and with them this function is
- * too heavy for PreloadResource (below) to inline: the target calls it out of
- * line at all four of PreloadResource's self-inlined levels. Two or more
- * anywhere in the function give that; what was asserted is not recoverable
- * (docs/thread_tips.md, "Sprite handle TU"). */
-#define RESSLOT_ASSERT(cond) ((void)0)
 #pragma pop
 
 /*
@@ -66,9 +63,6 @@ extern signed char g_nextTlutName;
  * under the frame profiler.
  */
 
-/* .bss just ahead of this unit's section (docs/open_work.md,
- * g_spriteProfileTimes) */
-extern float g_spriteProfileTimes[];
 }
 
 extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this file */
@@ -76,10 +70,6 @@ extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this fi
 extern "C" {
 extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 }
-
-#include "game/types/SpriteNode.h"
-
-#include "game/types/size_t.h"
 
 /* The ends of a chain of nodes. */
 struct SpriteChain {
@@ -160,42 +150,24 @@ signed char g_nextTlutName;
 SpriteList *g_spriteList;
 }
 
-#include "game/types/ScopedTimer.h"
-#include "game/types/AccumTimer.h"
-
-struct SpriteUVTable {
-    int idx[4][4][2];
-};
-
-#include "game/types/SavedGXState.h"
-
+void SpriteHandle_Begin2D(unsigned char posMode);
 extern "C" {
 /* Defined below. */
-void SpriteHandle_Begin2D(unsigned char posMode);
-#include "sysdolphin/baselib/state.h"
 extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
 }
 
-#include "game/types/Vec.h"
-
-#include "game/types/ResCtrl.h"
-#include "game/types/G2DSprite.h"
-
-#include <dolphin/mtx.h>
-#include "game/LUT_Trig.h"
+void SpriteHandle_DrawLayer(int type);
+signed char ResourceTable_GetFlagsByte(int id);
 extern "C" {
 /* ---- handle API ---- */
 /*
  * 0x8011EB1C..0x801223E8: sprite handles (creation, per-handle setters,
  * resource preload and pool GC) and the ResCtrl resource list.
  */
-void SpriteHandle_DrawLayer(int type);
-#include <dolphin/gx/GXGet.h>
 extern unsigned int g_spriteCachedTexSlots[];
 extern int g_spriteResRefCounts[600];
 /* The definition returns unsigned char; declared as such the unit's code
  * changes. */
-signed char ResourceTable_GetFlagsByte(int id);
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 }
 struct SpriteListHolder {
@@ -204,6 +176,7 @@ struct SpriteListHolder {
 };
 std::list<int> g_spriteLists[8];
 SpriteListHolder g_spriteListHolder;
+void SpriteHandle_DrawAllLayers(void);
 extern "C" {
 unsigned int g_spriteCachedTexSlots[0x10];
 SavedGXState g_spriteSavedGXState;
@@ -212,7 +185,6 @@ int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 /* Defined below; not in game/SpriteHandle.h. */
-void SpriteHandle_DrawAllLayers(void);
 extern "C" int SpriteResId_Resolve(int x);
 
 }
@@ -223,8 +195,7 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
 /* ---- handle pool drawing ---- */
 
 /* ASSUMED: a debug print nothing calls (the linker drops it); only its two
- * format strings are left in the target, after the table, kept by "active:"
- * renames in tools/extab_user_renames.json. */
+ * format strings are left in the target, after the table. */
 static void SpriteHandle_DebugReport(int id, float x, float y, float rot, int line, const char *file)
 {
     OSReport("id:%d, pos:%f,%f rot:%f", id, x, y, rot);
@@ -264,33 +235,8 @@ void SpriteLists_Add(int k, int v) {
     g_spriteLists[k].push_back(v);
 }
 
-/* The defaults: no resource, at (0, 0) with scale 1, alpha blending and
- * white corners. */
-inline void ResCtrl::Reset() {
-    resId = -1;
-    chainId = -1;
-    mode = 0;
-    textMode = 0;
-    flag = 1;
-    z = 0.0f;
-    y = 0.0f;
-    x = 0.0f;
-    height = 1.0f;
-    width = 1.0f;
-    rotation = 0.0f;
-    scaleY = 1.0f;
-    scaleX = 1.0f;
-    flipY = 0;
-    flipX = 0;
-    blendMode = GX_BM_BLEND;
-    blendSrc = GX_BL_SRCALPHA;
-    blendDst = GX_BL_INVSRCALPHA;
-    blendOp = GX_LO_SET;
-    memset(colors, -1, 0x10);
-}
-
 ResCtrl::ResCtrl() {
-    Reset();
+    Clear();
 }
 
 /* Unlinks node n from the live list and puts it on the free list. */
@@ -311,8 +257,29 @@ inline void SpriteList::Clear() {
     }
 }
 
+/* The defaults: no resource, at (0, 0) with scale 1, alpha blending and
+ * white corners. */
 void ResCtrl::Clear() {
-    Reset();
+    resId = -1;
+    chainId = -1;
+    mode = 0;
+    textMode = 0;
+    flag = 1;
+    z = 0.0f;
+    y = 0.0f;
+    x = 0.0f;
+    height = 1.0f;
+    width = 1.0f;
+    rotation = 0.0f;
+    scaleY = 1.0f;
+    scaleX = 1.0f;
+    flipY = 0;
+    flipX = 0;
+    blendMode = GX_BM_BLEND;
+    blendSrc = GX_BL_SRCALPHA;
+    blendDst = GX_BL_INVSRCALPHA;
+    blendOp = GX_LO_SET;
+    memset(colors, -1, sizeof(colors));
 }
 
 static void SortPair(float &a, float &b) {
@@ -325,18 +292,16 @@ static void SortPair(float &a, float &b) {
  * rectangle) touches the 640x480 screen. */
 unsigned char ResCtrl::IsOnScreen() {
     float sx;
-    float sy;
-    float minX;
     float hh;
     float x;
     float y;
 
-    int id = 0x1B8C;
+    int id = RES_PLAIN_QUAD;
     if (mode != RESCTRL_TEV_COLOR) {
         id = resId;
     }
     sx = scaleX;
-    sy = scaleY;
+    float sy = scaleY;
     float w = width;
     float h = height;
     if (resId != 2) {
@@ -344,7 +309,7 @@ unsigned char ResCtrl::IsOnScreen() {
     }
     x = this->x;
     y = this->y;
-    minX = x;
+    float minX = x;
     float maxX = x;
     float minY = y;
     float maxY = y;
@@ -397,8 +362,8 @@ void SpriteHandle::UpdateCorners() {
     if (scaleY < 0.0f) {
         uvFlip |= 2;
     }
-    float w = sx * (texW * (float)__fabs(scaleX));
-    float h = sy * (texH * (float)__fabs(scaleY));
+    float w = texW * (float)__fabs(scaleX) * sx;
+    float h = texH * (float)__fabs(scaleY) * sy;
     float sn = LUTTrig_SinRad(rot);
     float cs = LUTTrig_CosRad(rot);
     if (kind == 9) {
@@ -443,14 +408,14 @@ void SpriteHandle::UpdateCorners() {
     }
 }
 
-extern "C" void SpriteHandle_InitSystem(void) {
+void SpriteHandle_InitSystem(void) {
     g_spriteList = new SpriteList(500);
     SpriteHandle_ResetAll();
     g_nextTlutName = 0;
     DisplayBuffers_Reset();
 }
 
-extern "C" void SpriteHandle_ResetAll(void) {
+void SpriteHandle_ResetAll(void) {
     ScopedTimer timer(METRIC_SPRITE);
     ResEntry_ReleaseAll();
     g_spriteList->Clear();
@@ -458,7 +423,7 @@ extern "C" void SpriteHandle_ResetAll(void) {
 
 /* After a frame: frees the handles that are not kept and marks the kept
  * ones drawable again. */
-extern "C" void SpriteHandlePool_GC(void) {
+void SpriteHandlePool_GC(void) {
     SpriteNode *n = g_spriteList->live.head;
     while (n != 0) {
         SpriteNode *next = n->next;
@@ -475,7 +440,7 @@ extern "C" void SpriteHandlePool_GC(void) {
 /* Loads the texture file of resource id (and of its chain) into a free
  * slot of g_spriteResSlots, or counts one more user of the slot that has
  * it. Returns 0 when it cannot. */
-extern "C" unsigned char PreloadResource(int id) {
+unsigned char PreloadResource(int id) {
     int a = SpriteResId_Resolve(id);
     if (!IsValidResourceId(a)) {
         return 0;
@@ -512,16 +477,15 @@ extern "C" unsigned char PreloadResource(int id) {
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
  */
-extern "C" int ReleaseResource(int id) {
+int ReleaseResource(int id) {
     int a = SpriteResId_Resolve(id);
     int n = ResourceTable_GetChainNextId(a);
     if (n != -1) {
         ReleaseResource(n);
     }
     int key = ResourceTable_GetGroupKey(SpriteResId_Resolve(a));
-    ResourceSlot *e = g_spriteResSlots;
-    for (int i = 0; i < 600; e++, i++) {
-        if (key == e->group) {
+    for (int i = 0; i < 600; i++) {
+        if (key == g_spriteResSlots[i].group) {
             g_spriteResRefCounts[i]--;
             if (g_spriteResRefCounts[i] == 0) {
                 g_spriteResSlots[i].Release();
@@ -532,14 +496,14 @@ extern "C" int ReleaseResource(int id) {
     return 0;
 }
 
-extern "C" void ResEntry_ReleaseAll(void) {
+void ResEntry_ReleaseAll(void) {
     for (int i = 0; i < 600; i++) {
         g_spriteResSlots[i].Release();
         g_spriteResRefCounts[i] = 0;
     }
 }
 
-extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
+void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
         *y = 0.0f;
         *x = 0.0f;
@@ -587,12 +551,12 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     if (!keep && !IsOnScreen()) {
         return 0;
     }
-    int id = this->resId;
+    int id = resId;
     int resId = id;
     int baseId = id;
     if (mode == RESCTRL_TEV_COLOR) {
-        resId = 0x1B8C; /* RES_PLAIN_QUAD (GameIds.h) */
-        baseId = 0x1B8C;
+        resId = RES_PLAIN_QUAD;
+        baseId = RES_PLAIN_QUAD;
     }
     if (!IsValidResourceId(baseId)) {
         return 0;
@@ -651,9 +615,9 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     }
     h->hasUV = 0;
     h->uv[0] = 1.0f;
-    h->uv[1] = 0.0f;
-    h->uv[2] = 0.0f;
-    h->uv[3] = 0.0f;
+    for (int i = 1; i < 4; i++) {
+        h->uv[i] = 0.0f;
+    }
     h->uv[4] = 1.0f;
     h->uv[5] = 0.0f;
     if (blendMode == 1) {
@@ -730,10 +694,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 if (flipY) {
                     Swap(uv[0][1], uv[1][1]);
                 }
-                h->uv2[0][0] = uv[0][0];
-                h->uv2[0][1] = uv[0][1];
-                h->uv2[1][0] = uv[1][0];
-                h->uv2[1][1] = uv[1][1];
+                for (int i = 0; i < 2; i++) {
+                    h->uv2[i][0] = uv[i][0];
+                    h->uv2[i][1] = uv[i][1];
+                }
             }
         }
     }
@@ -757,11 +721,11 @@ int ResCtrl::CreateHandle(int layer) {
 
 /* Two identical wrappers of SpriteHandle_DrawAllLayers: the scenes call
  * this one, the viewers, the test mode and clFlow the next. */
-extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
+void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
 
-extern "C" void SpriteHandle_DrawAllLayersThunk1(void) {
+void SpriteHandle_DrawAllLayersThunk1(void) {
     SpriteHandle_DrawAllLayers();
 }
 
@@ -778,7 +742,7 @@ static void SpriteHandle_End2D(void) {
     HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
-extern "C" void SpriteHandle_DrawSingleLayer(int type) {
+void SpriteHandle_DrawSingleLayer(int type) {
     int t = type;
     if (type < 0 || type >= 8) {
         t = 0;
@@ -789,7 +753,7 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
 }
 
 /* Draws the layers whose bits are set in mask, in one 2D pass. */
-extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
+void SpriteHandle_DrawLayerMask(unsigned int mask) {
     if (mask == 0) {
         return;
     }
@@ -804,14 +768,14 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
 
 /* Empty in the game; the scene destructors call it before they reset the
  * sprite handles. */
-extern "C" void SpriteHandle_TeardownHook(void) {
+void SpriteHandle_TeardownHook(void) {
 }
 
 static SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
 }
 
-extern "C" void SpriteHandle_SetPos(int h, float x, float y) {
+void SpriteHandle_SetPos(int h, float x, float y) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->x != x || s->y != y) {
@@ -822,7 +786,7 @@ extern "C" void SpriteHandle_SetPos(int h, float x, float y) {
     }
 }
 
-extern "C" void SpriteHandle_SetRot(int h, float r) {
+void SpriteHandle_SetRot(int h, float r) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->rot != r) {
@@ -832,7 +796,7 @@ extern "C" void SpriteHandle_SetRot(int h, float r) {
     }
 }
 
-extern "C" void SpriteHandle_SetScale(int h, float x, float y) {
+void SpriteHandle_SetScale(int h, float x, float y) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->scaleX != x || s->scaleY != y) {
@@ -843,7 +807,7 @@ extern "C" void SpriteHandle_SetScale(int h, float x, float y) {
     }
 }
 
-extern "C" void SpriteHandle_SetUV(int h, float *uv) {
+void SpriteHandle_SetUV(int h, float *uv) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->hasUV = 1;
@@ -854,7 +818,7 @@ extern "C" void SpriteHandle_SetUV(int h, float *uv) {
     }
 }
 
-extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
+void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         for (int i = 0; i < 4; i++) {
@@ -863,7 +827,7 @@ extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, uns
     }
 }
 
-extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
+void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         for (int i = 0; i < 4; i++) {
@@ -874,7 +838,7 @@ extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
 
 /* Changes handle h's texture to resource id, keeping its place, and
  * recomputes its corners and UVs. */
-extern "C" void SpriteLayer_SetResource(int h, int id) {
+void SpriteLayer_SetResource(int h, int id) {
     if (h != 0) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
         if (s->tevMode != RESCTRL_TEV_COLOR && s->resId != id && IsValidResourceId(id)) {
@@ -966,13 +930,13 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
     }
 }
 
-extern "C" void SpriteHandle_SetActiveFlag(int h, unsigned char on) {
+void SpriteHandle_SetActiveFlag(int h, unsigned char on) {
     if (h != 0) {
         GetHandle(h)->hasCallback = on;
     }
 }
 
-extern "C" void SpriteHandle_RecomputeCull(int h) {
+void SpriteHandle_RecomputeCull(int h) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->dirty) {
@@ -1021,7 +985,7 @@ void SpriteHandle::UpdateCull() {
     }
 }
 
-extern "C" void SpriteHandle_Destroy(int h) {
+void SpriteHandle_Destroy(int h) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->keep = 0;
@@ -1032,7 +996,7 @@ extern "C" void SpriteHandle_Destroy(int h) {
 /* Saves the GX state and sets up the 2D pass: a 640x480 orthographic
  * projection, no culling, alpha test; posMode 1 also depth-tests the
  * sprites' z. */
-extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
+void SpriteHandle_Begin2D(unsigned char posMode) {
     float proj[4][4];
     float view[3][4];
     Vec pos;
@@ -1088,7 +1052,7 @@ extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
     g_spriteCachedTexSlots[15] = 0;
 }
 
-extern "C" void SpriteHandle_DrawAllLayers(void) {
+void SpriteHandle_DrawAllLayers(void) {
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
     for (int i = 0; i < 8; i++) {
         SpriteHandle_DrawLayer(i);
@@ -1097,7 +1061,7 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
 }
 
 /* Draws every live handle on layer type. */
-extern "C" void SpriteHandle_DrawLayer(int type) {
+void SpriteHandle_DrawLayer(int type) {
     AccumTimer accum(1);
     ScopedTimer timer(METRIC_SPRITE);
     SpriteNode *next;
@@ -1121,7 +1085,7 @@ void SpriteHandle::DrawDefault() {
     int useTex2 = 0;
     int modeChanged = 0;
     int tevChanged = 0;
-    SpriteUVTable tbl = { { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } } };
+    int tbl[4][4][2] = { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } };
     GXTexCoordID coord;
     GXTexMapID map;
 
@@ -1267,10 +1231,10 @@ void SpriteHandle::DrawDefault() {
             GXColor1u32(color[i]);
         }
         if (useTex) {
-            GXTexCoord2f32(texUV[tbl.idx[uvFlip][i][0]][0], texUV[tbl.idx[uvFlip][i][1]][1]);
+            GXTexCoord2f32(texUV[tbl[uvFlip][i][0]][0], texUV[tbl[uvFlip][i][1]][1]);
         }
         if (useTex2) {
-            GXTexCoord2f32(uv2[tbl.idx[uvFlip][i][0]][0], uv2[tbl.idx[uvFlip][i][1]][1]);
+            GXTexCoord2f32(uv2[tbl[uvFlip][i][0]][0], uv2[tbl[uvFlip][i][1]][1]);
         }
     }
 }
@@ -1309,21 +1273,22 @@ ResourceSlot::ResourceSlot() {
     tlutNames = 0;
 }
 
-/* Loads resource id's texture palette (ids from 0x2B00 are display
+/* Loads resource id's texture palette (ids from RES_NAMCAM_PHOTO_0 up are display
  * buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones, for
- * each texture in it. */
+ * each texture in it. The two locals (buffer, entry) count in the inliner's
+ * estimate: without one of them PreloadResource inlines this function, which
+ * the target calls (docs/thread_tips.md, "Sprite handle TU"). */
 unsigned char ResourceSlot::Load(int id) {
-    RESSLOT_ASSERT(this);
-    RESSLOT_ASSERT(id >= 0);
     int group = ResourceTable_GetGroupKey(id);
-    if (id < 0x2B00) {
+    if (id < RES_NAMCAM_PHOTO_0) {
         const char *path = ResourceTable_GetFilePathPtr(id);
         if (!path) {
             return 0;
         }
         TEXLoadPalette_Retry(&palette, path);
     } else {
-        palette = DisplayBuffer_GetByIndex(id - 0x2B00);
+        int buffer = id - RES_NAMCAM_PHOTO_0;
+        palette = DisplayBuffer_GetByIndex(buffer);
     }
     if (!palette) {
         return 0;
@@ -1335,7 +1300,8 @@ unsigned char ResourceSlot::Load(int id) {
     tlutObjs = new GXTlutObj[count];
     tlutNames = new unsigned char[count];
     for (int i = 0; i < count; i++) {
-        if (TEXGetPaletteEntry(palette, i)->clut) {
+        TEXDescriptor *entry = TEXGetPaletteEntry(palette, i);
+        if (entry->clut) {
             tlutNames[i] = g_nextTlutName;
             g_nextTlutName++;
             if (g_nextTlutName >= 0x10) {
@@ -1387,7 +1353,7 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
 /* Releases the slot's palette (not a display buffer's) and its texture
  * objects and empties it. */
 void ResourceSlot::Release() {
-    if (palette && SpriteResId_Resolve(id) < 0x2B00) {
+    if (palette && SpriteResId_Resolve(id) < RES_NAMCAM_PHOTO_0) {
         TEXReleasePalette(&palette);
     }
     delete[] texObjs;

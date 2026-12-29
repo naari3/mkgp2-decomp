@@ -5,14 +5,13 @@
 
 struct clCSPartsPlayDemo;
 
+struct clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo);
 extern "C" {
 
 /* demo: index into demoEntries (clCSScenePlayDemo.cpp) */
-struct clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo);
 
 }
 
-#include "game/types/size_t.h"
 #include "game/types/clCSSceneAttract.h"
 #include "game/types/DemoRace.h"
 struct clCSPartsPlayDemo : clCSSceneAttract::clTaskInterface {

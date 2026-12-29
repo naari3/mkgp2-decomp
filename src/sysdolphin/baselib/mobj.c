@@ -10,7 +10,12 @@
 #include "texp.h"
 #include <dolphin/gx/GXEnum.h>
 
-#include "mobj_private.h"
+void MObjUpdateFunc(void*, enum_t, HSD_ObjData*);
+int MObjLoad(HSD_MObj*, HSD_MObjDesc*);
+HSD_TExp* MObjMakeTExp(HSD_MObj*, HSD_TObj*, HSD_TExp**);
+void MObjSetupTev(HSD_MObj*, HSD_TObj*, u32);
+void MObjRelease(HSD_Class*);
+void MObjAmnesia(HSD_ClassInfo*);
 
 void (*tev_stage_callback)(int);
 int mobj_override_enable;
@@ -217,9 +222,8 @@ int MObjLoad(HSD_MObj* mobj, HSD_MObjDesc* desc)
 void HSD_MObjSetDefaultClass(HSD_MObjInfo* info)
 {
     if (info) {
-        if (!hsdIsDescendantOf(HSD_CLASS_INFO(info), HSD_CLASS_INFO(&hsdMObj))) {
-            __assert("mobj.c", 367, "hsdIsDescendantOf(info, &hsdMObj)");
-        }
+        HSD_ASSERTMSG(367, hsdIsDescendantOf(HSD_CLASS_INFO(info), HSD_CLASS_INFO(&hsdMObj)),
+                      "hsdIsDescendantOf(info, &hsdMObj)");
     }
     default_class = HSD_CLASS_INFO(info);
 }
@@ -241,9 +245,7 @@ HSD_MObj* HSD_MObjLoadDesc(HSD_MObjDesc* mobjdesc)
             mobj = HSD_MObjAlloc();
         } else {
             mobj = hsdNew(info);
-            if (!mobj) {
-                __assert("mobj.c", 406, "mobj");
-            }
+            HSD_ASSERT(406, mobj);
         }
 
         HSD_MOBJ_METHOD(mobj)->load(mobj, mobjdesc);
@@ -271,9 +273,7 @@ HSD_TExp* MObjMakeTExp(HSD_MObj* mobj, HSD_TObj* tobj_top, HSD_TExp** list)
 
     u32 diffuse_src, alpha_src;
 
-    if (!list) {
-        __assert("mobj.c", 428, "list");
-    }
+    HSD_ASSERT(428, list);
     *list = NULL;
     for (tobj = tobj_top; tobj != NULL; tobj = tobj->next) {
         if (tobj_coord(tobj) == TEX_COORD_TOON) {

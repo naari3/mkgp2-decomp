@@ -21,7 +21,10 @@ enum TerrainFlag {
     TERRAINF_SLOWDOWN = 0x100000,
     TERRAINF_SLIP = 0x200000,
     TERRAINF_SLOWDOWN2 = 0x400000,
-    TERRAINF_SLIP2 = 0x800000
+    TERRAINF_SLIP2 = 0x800000,
+
+    /* the four bits that slow a wheel or make it slip */
+    TERRAINF_HANDLING = TERRAINF_SLOWDOWN | TERRAINF_SLIP | TERRAINF_SLOWDOWN2 | TERRAINF_SLIP2
 };
 
 /* The terrain type Terrain_FlagsToTypeId picks from the flags

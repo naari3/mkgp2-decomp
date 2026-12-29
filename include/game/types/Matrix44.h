@@ -32,11 +32,6 @@ struct Quatc {
 
 /* A 4x4 float matrix (row major). KartMovement reads it as m[row][col],
  * CoinSystem walks it as v[16]. */
-#ifdef __cplusplus
-static inline void AccumulateProduct(float &value, float right, float left) {
-    value += left * right;
-}
-#endif
 typedef struct Matrix44 Matrix44;
 struct Matrix44 {
     union {

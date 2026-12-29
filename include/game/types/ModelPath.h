@@ -3,10 +3,10 @@
 
 #include "game/types/Vec.h"
 
-typedef struct ModelPath {
+struct ModelPath {
     const Vec *points;
     int count;
     float speed;
-} ModelPath;
+};
 
 #endif /* GAME_TYPES_MODELPATH_H */

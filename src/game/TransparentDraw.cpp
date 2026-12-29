@@ -19,20 +19,17 @@
 #include "game/TransparentDraw.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
-#include "game/Scene3D.h"
 #include "game/types/SceneLightEntry.h"
 #include "game/types/SceneLightSlot.h"
-#include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
+#include "sysdolphin/baselib/lobj.h"
 extern "C" {
 /* slot table row (0x14 bytes) */
 
 extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */
 extern HSD_LObj *g_sceneLightsHead;      /* .sbss: head of the current light chain */
 extern SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];  /* .bss: slot table */
-
-#include "sysdolphin/baselib/lobj.h"
 
 /* The handle release mirrors the canonical HSD ref_DEC / hsdDelete inlines
  * (object.h / class.h). */
@@ -71,13 +68,11 @@ int SceneLights_SelectNearest() {
 
     g_sceneLightsHead = 0;
 
-    {
-        for (int n = 0; n < SCENE_LIGHT_SLOTS; n++) {
-            if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == SCENELIGHT_AMBIENT) {
-                g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
-                chain = g_sceneLightsHead;
-                break;
-            }
+    for (int n = 0; n < SCENE_LIGHT_SLOTS; n++) {
+        if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == SCENELIGHT_AMBIENT) {
+            g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
+            chain = g_sceneLightsHead;
+            break;
         }
     }
 
@@ -108,23 +103,21 @@ int SceneLights_SelectNearest() {
         }
     }
 
-    {
-        for (int k = 0; k < SCENE_LIGHT_SLOTS - 1; k++) {
-            SceneLightSlot *a = &g_sceneLightSlots[k];
-            if (a->rank != -1) {
-                if (a->state == SCENELIGHT_LOCAL_2 || a->state == SCENELIGHT_LOCAL_3 || a->state == SCENELIGHT_LOCAL) {
-                    for (int j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
-                        if (g_sceneLightSlots[j].rank != -1) {
-                            if (a->dist > g_sceneLightSlots[j].dist) {
-                                a->rank++;
-                            } else {
-                                g_sceneLightSlots[j].rank++;
-                            }
+    for (int k = 0; k < SCENE_LIGHT_SLOTS - 1; k++) {
+        SceneLightSlot *a = &g_sceneLightSlots[k];
+        if (a->rank != -1) {
+            if (a->state == SCENELIGHT_LOCAL_2 || a->state == SCENELIGHT_LOCAL_3 || a->state == SCENELIGHT_LOCAL) {
+                for (int j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
+                    if (g_sceneLightSlots[j].rank != -1) {
+                        if (a->dist > g_sceneLightSlots[j].dist) {
+                            a->rank++;
+                        } else {
+                            g_sceneLightSlots[j].rank++;
                         }
                     }
-                } else {
-                    a->rank = -1;
                 }
+            } else {
+                a->rank = -1;
             }
         }
     }
@@ -137,19 +130,17 @@ int SceneLights_SelectNearest() {
         }
     }
 
-    {
-        int count = 1;
-        for (int order = 0; order < 7; order++) {
-            if (order >= count) {
+    int count = 1;
+    for (int order = 0; order < 7; order++) {
+        if (order >= count) {
+            break;
+        }
+        for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
+            if (g_sceneLightSlots[i].owner != -1 && order == g_sceneLightSlots[i].rank) {
+                count++;
+                chain->next = g_sceneLightSlots[i].entry->handle;
+                chain = g_sceneLightSlots[i].entry->handle;
                 break;
-            }
-            for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
-                if (g_sceneLightSlots[i].owner != -1 && order == g_sceneLightSlots[i].rank) {
-                    count++;
-                    chain->next = g_sceneLightSlots[i].entry->handle;
-                    chain = g_sceneLightSlots[i].entry->handle;
-                    break;
-                }
             }
         }
     }
@@ -166,9 +157,9 @@ SceneLightEntry::SceneLightEntry() {
     desc.next = 0;
     desc.flags = 0xD;
     desc.attnflags = 0;
-    desc.color[0] = 0x7F;
-    desc.color[1] = 0x7F;
-    desc.color[2] = 0x7F;
+    for (int i = 0; i < 3; i++) {
+        desc.color[i] = 0x7F;
+    }
     desc.color[3] = 0;
     desc.position = 0;
     desc.interest = 0;
@@ -195,16 +186,16 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     this->desc.next = 0;
     this->desc.flags = desc->flags;
     this->desc.attnflags = desc->attnflags;
-    for (int k = 0; k < 4; k++) {
-        this->desc.color[k] = desc->color[k];
+    for (int i = 0; i < 4; i++) {
+        this->desc.color[i] = desc->color[i];
     }
 
     if (desc->position != 0) {
         this->desc.position = &position;
         position.class_name = 0;
-        position.pos[0] = desc->position->pos[0];
-        position.pos[1] = desc->position->pos[1];
-        position.pos[2] = desc->position->pos[2];
+        for (int i = 0; i < 3; i++) {
+            position.pos[i] = desc->position->pos[i];
+        }
         position.robjdesc = 0;
     } else {
         this->desc.position = 0;
@@ -213,9 +204,9 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     if (desc->interest != 0) {
         this->desc.interest = &interest;
         interest.class_name = 0;
-        interest.pos[0] = desc->interest->pos[0];
-        interest.pos[1] = desc->interest->pos[1];
-        interest.pos[2] = desc->interest->pos[2];
+        for (int i = 0; i < 3; i++) {
+            interest.pos[i] = desc->interest->pos[i];
+        }
         interest.robjdesc = 0;
     } else {
         this->desc.interest = 0;

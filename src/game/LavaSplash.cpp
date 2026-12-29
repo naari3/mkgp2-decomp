@@ -1,10 +1,7 @@
 /*
  * 0x80170EE0..0x80171754: clLavaSplash, a set of 30 lava splash bursts of 10
  * sparks each: draw, update (each burst scales in, holds and fades by its timer
- * while sparks fall), spawn, destructor and constructor. The TU owns
- * .rodata 0x8036E728..0x8036E840 (class names and resource names), which
- * CW addresses through one hoisted base. Real C++ ctor for its EH actions;
- * mangled names are bridged in tools/extab_user_renames.json.
+ * while sparks fall), spawn, destructor and constructor.
  */
 
 #include "game/DegToRad.h"
@@ -13,7 +10,6 @@
 #include "game/types/math_fns.h"
 
 #include "game/clNormal3D.h"
-
 
 #include "game/types/GXChannel.h"
 
@@ -25,14 +21,13 @@
 #include "game/Debug.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "libc/stdio.h"
+#include <dolphin/mtx.h>
+#include "sysdolphin/baselib/jobj.h"
+#include "game/MtxTranslationInline.h"
+#include "game/types/Vec3c.h"
 
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-#include <dolphin/mtx.h>
-extern "C" {
-#include "sysdolphin/baselib/jobj.h"
-#include "game/MtxTranslationInline.h"
-}
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
  * creates them and the linker drops their code and tables; what stays is
@@ -108,9 +103,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
         if (!bursts[i].active) {
             bursts[i].t = 0.0f;
             bursts[i].size = size;
-            bursts[i].pos.x = x;
-            bursts[i].pos.y = y;
-            bursts[i].pos.z = z;
+            SetVec(&bursts[i].pos, x, y, z);
             for (int j = 0; j < 10; j++) {
                 float angle = MTXDegToRad(360.0f) * g_randTable64[randIdx];
                 randIdx++;
@@ -120,9 +113,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
                 bursts[i].sparks[j].vel.x = size * sinf(angle);
                 bursts[i].sparks[j].vel.z = size * cosf(angle);
                 bursts[i].sparks[j].vel.y = size * (1.5f + g_randTable64[randIdx]);
-                bursts[i].sparks[j].pos.x = x;
-                bursts[i].sparks[j].pos.y = y;
-                bursts[i].sparks[j].pos.z = z;
+                SetVec(&bursts[i].sparks[j].pos, x, y, z);
                 bursts[i].sparks[j].scale = 0.1f * size;
                 bursts[i].sparks[j].gravity = 0.2f * size;
             }
@@ -199,16 +190,14 @@ void clLavaSplash::Draw() {
             fluidOut->RenderJObjTree(7);
         }
     }
-    {
-        GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
+    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);
 
-        for (b = bursts; b <= &bursts[29]; b++) {
-            if (b->visible) {
-                for (int j = 0; j < 10; j++) {
-                    PSMTXScale(m, b->sparks[j].scale, b->sparks[j].scale, b->sparks[j].scale);
-                    Mtx_SetTranslation(m, b->sparks[j].pos);
-                    ch.PushTransform(m);
-                }
+    for (b = bursts; b <= &bursts[29]; b++) {
+        if (b->visible) {
+            for (int j = 0; j < 10; j++) {
+                PSMTXScale(m, b->sparks[j].scale, b->sparks[j].scale, b->sparks[j].scale);
+                Mtx_SetTranslation(m, b->sparks[j].pos);
+                ch.PushTransform(m);
             }
         }
     }

@@ -5,6 +5,7 @@
  * (Course_GetChallengeText), each waiting for the pedal. Built with -RTTI on
  * -inline deferred: the unit emits the base list, vtable, names and records
  * of the class. */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
@@ -29,6 +30,7 @@
 #include "game/types/clCSPartsChallenge.h"
 #include "game/BootDispatcher.h"
 #include "game/InputButtons.h"
+#include "game/SafeDelete.h"
 extern "C" {
 /* This unit's .rodata, 0x80360498..0x803604F8. */
 extern const int g_resultCupModelRes[8][2] = {
@@ -42,14 +44,14 @@ extern const int g_resultCupModelRes[8][2] = {
     { 2762, 2763 } /* CUP_DN */
 };
 extern const int g_resultCupSpriteRes[8] = {
-    5286, /* CUP_MR */
-    5284, /* CUP_DK */
-    5283, /* CUP_WC */
-    5287, /* CUP_PC */
-    5285, /* CUP_KP */
-    5288, /* CUP_RB */
-    5290, /* CUP_YI */
-    5289 /* CUP_DN */
+    RES_CHALLENGE_RULES_MR, /* CUP_MR */
+    RES_CHALLENGE_RULES_DK, /* CUP_DK */
+    RES_CHALLENGE_RULES_WC, /* CUP_WC */
+    RES_CHALLENGE_RULES_PC, /* CUP_PC */
+    RES_CHALLENGE_RULES_KP, /* CUP_KP */
+    RES_CHALLENGE_RULES_RB, /* CUP_RB */
+    RES_CHALLENGE_RULES_YI, /* CUP_YI */
+    RES_CHALLENGE_RULES_DN /* CUP_DN */
 };
 } /* extern "C" */
 
@@ -73,9 +75,9 @@ clCSPartsChallenge::clCSPartsChallenge() {
     cup = g_cupId;
     pedal = 0;
     obj = 5;
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        anims[i] = 0;
+    }
     int idx = cup - 1;
     PreloadResource(g_resultCupSpriteRes[idx]);
     PreloadResource(g_resultCupModelRes[idx][0]);
@@ -90,17 +92,15 @@ clCSPartsChallenge::clCSPartsChallenge() {
     sprite = 0;
     PreloadResource(RES_AWARD_BANNER);
     PreloadResource(RES_INVITE_LETTER);
-    {
-        TextManager tm;
-        tm.SetTexture(GetLangText(LANG_INVITE_CLEARED), Cup_GetName(cup, -1));
-        TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_FROM));
-        TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_LETTER));
-        TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED));
-        TexMgr_Apply(&tm);
-    }
+    TextManager tm;
+    tm.SetTexture(GetLangText(LANG_INVITE_CLEARED), Cup_GetName(cup, -1));
+    TexMgr_Apply(&tm);
+    tm.SetTexture(GetLangText(LANG_INVITE_FROM));
+    TexMgr_Apply(&tm);
+    tm.SetTexture(GetLangText(LANG_INVITE_LETTER));
+    TexMgr_Apply(&tm);
+    tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED));
+    TexMgr_Apply(&tm);
 }
 
 /* Closes the pedal prompt, frees the sprite groups and gives back the
@@ -110,10 +110,7 @@ clCSPartsChallenge::~clCSPartsChallenge() {
         pedal->Finish();
     }
     for (int i = 0; i < 3; i++) {
-        if (anims[i]) {
-            delete anims[i];
-            anims[i] = 0;
-        }
+        SAFE_DELETE(anims[i]);
     }
     SpriteHandle_Destroy(sprite);
     int idx = cup - 1;
@@ -159,8 +156,8 @@ void clCSPartsChallenge::Update() {
             pressed = 1;
         }
     }
-    if (!ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
-        ClSound_PlayBgm(BGM_CHA_SYS);
+    if (!clSound::isActive(SE_FANFARE) && !clSound::isStreamPlaying(BGM_CHA_SYS) && state <= CHALLENGE_CARD_WAIT) {
+        clSound::playBgm(BGM_CHA_SYS);
     }
     switch (state) {
     case CHALLENGE_TITLE_IN:
@@ -172,8 +169,8 @@ void clCSPartsChallenge::Update() {
         }
         break;
     case CHALLENGE_TITLE_WAIT:
-        if (0.0f == stateTimer) {
-            anims[0]->Reload(444);
+        if (stateTimer == 0.0f) {
+            anims[0]->Reload(SPR_TAB_RES_MSG_TOCH);
             OpenPedal();
         }
         if ((stateTimer += 1.0f) > 300.0f || pressed) {
@@ -197,8 +194,8 @@ void clCSPartsChallenge::Update() {
             SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(SE_CHALLENGE_RESULT_BURST);
             int idx = cup - 1;
-            anims[1]->SetAnimParamCached(RES_BGIMG_MH_5A, g_resultCupModelRes[idx][0]);
-            anims[1]->SetAnimParamCached(RES_BGIMG_MH_5B, g_resultCupModelRes[idx][1]);
+            anims[1]->SetAnimParamCached(RES_BG_MR_5A, g_resultCupModelRes[idx][0]);
+            anims[1]->SetAnimParamCached(RES_BG_MR_5B, g_resultCupModelRes[idx][1]);
         }
         break;
     case CHALLENGE_FROM_BLACK:
@@ -222,7 +219,7 @@ void clCSPartsChallenge::Update() {
             OpenPedal();
         }
         if ((stateTimer += 1.0f) > 600.0f || pressed) {
-            clStream_fade(BGM_CHA_SYS, 5);
+            clSound::fadeStream(BGM_CHA_SYS, 5);
             if (pedal) {
                 pedal->Close();
             }
@@ -337,7 +334,6 @@ static inline void PlaceThreeLines(TextManager &line0, TextManager &line1, TextM
 /* The cup's challenge card and its rule lines (the time limit or the count
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
-    TextRenderer *ctx;
     int count;
     float limit;
 
@@ -420,7 +416,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         }
         PlaceThreeLines(line0, line1, line2, scale);
     }
-    ctx = TextRenderer::GetInstance();
+    TextRenderer *ctx = TextRenderer::GetInstance();
     line0.SetAlign(1);
     line0.SetScale(scale, scale);
     line0.color = (alpha & 0xFF) | 0xFFFFFF00;

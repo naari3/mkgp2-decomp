@@ -4,6 +4,14 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
+/* The item's slot in the race context, through which karts and the lock-on
+ * screen see it (ItemTracker.cpp). */
+enum ItemTrackState {
+    ITEMTRACK_LOCKED = -1, /* keeps the kart it has and catches no other */
+    ITEMTRACK_OFF = 0,     /* no slot */
+    ITEMTRACK_OPEN = 1     /* catches the kart that comes into its reach */
+};
+
 /* The item work area (ItemObject::work) as the generic item code and the
  * item kinds without a work type of their own use it. Every kind keeps the
  * shared slots (timers, contact, owner/driver/target, launch, alias) at
@@ -14,50 +22,52 @@ typedef struct ItemWorkCommon ItemWorkCommon;
 struct ItemWorkCommon {
     /* 0x000 */ union {
         unsigned char directHit;  /* hits again when the rebound ends */
-        unsigned char count;
-        unsigned char pattern;
-        unsigned char kind;  /* shell pile piece: kind of the item it broke from */
-        unsigned char attached;  /* Gabyou: stuck to the kart it hit */
-        unsigned char launched;
-        unsigned char impactReady;
-        unsigned char matrixEnabled;
-        unsigned char flag;
-    } u00;
-    /* 0x001 */ unsigned char directHit;  /* kinds that keep 0x00 for something else */
+        unsigned char attached;   /* time bomb, handle and dizzy germs: stuck to the kart */
+        unsigned char launched;   /* thrown, no longer in the hand */
+        unsigned char used;       /* the item button was pressed */
+        unsigned char count;      /* Tarai: falls left */
+        unsigned char screens;    /* Rarry X: smoke screens laid */
+        unsigned char wallHitsLeft;  /* egg: walls it bounces off before it breaks */
+        unsigned char contents;   /* Nazo no Tamago: what the egg holds */
+        unsigned char blinking;   /* Petit Monster: which pair of eyes shows */
+        unsigned char kind;       /* shell pile piece: kind of the item it broke from */
+        unsigned char matrixEnabled;  /* the tick hands the sprite its matrix */
+    };
+    /* 0x001 */ unsigned char reboundHit;  /* directHit of the kinds that keep 0x00 for something else */
     /* 0x002 */ unsigned char bounces;  /* wall bounces left */
     /* 0x003 */ unsigned char pad_003;
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
-        float f;
         float groundY;  /* thrown or dropped: height above the ground */
         float tether;   /* returning to the owner: progress */
         float t;        /* blend, 0..1 */
         float angle;
         float spin;     /* shell pile piece: tumble speed */
         float height;   /* rising or falling: offset added to the position */
-        float size;     /* Pooka: grows to 5; the scale is size times the ratio in u18 or u1C */
+        float size;     /* Pooka: grows to 5; the scale is size times growRatio or scaleRatio */
         float vy;       /* flying off after a hit: vertical speed */
-    } u14;
+        float frame;    /* the sprite animation's frame when it was set */
+    };
     /* 0x018 */ union {
-        float f;
         float tetherScale;
-        float tether;
-        float angle;
+        float phase;    /* swing, sway or turn angle */
+        float heading;  /* shell pile piece: the way it flew off */
         float lift;     /* hop over the kart hit: height */
-        float spin;     /* spinning down: turn per frame */
-        float step;     /* blend step per frame (for u14.t) */
-        float groundY;  /* height above the ground */
-        float height;   /* Item_AdvanceProjectileSimple: current height */
-        float scaleRatio;  /* scale relative to the size in u14 */
-        float animSpeed;   /* speed passed to the effect's animation, 0..1 */
-    } u18;
+        float turnRate; /* spinning down: turn per frame */
+        float step;     /* blend step per frame (for t) */
+        float turnBlend;  /* Wanwan: turn to the probed heading, 0..1 */
+        float animSpeed;  /* speed passed to the effect's animation, 0..1 */
+        /* Pooka, which keeps its size in 0x14 */
+        float floorY;      /* height of the ground below it */
+        float flown;       /* Item_AdvanceProjectileSimple: current height */
+        float pull;        /* returning to the owner: progress */
+        float growRatio;   /* scale relative to size */
+    };
     /* 0x01C */ union {
-        float f;
-        float tetherScale;
-        float scaleRatio;  /* scale relative to the size in u14 */
+        float scaleRatio;  /* Pooka: scale relative to size */
         float speed;
         float gravity;  /* that hop: vertical speed */
-    } u1C;
+    };
     /* 0x020 */ union {
         float gain;    /* tracked homing: steering gain */
         float wobble;  /* swing phase (TaraiItem) */
@@ -83,8 +93,8 @@ struct ItemWorkCommon {
         int counter;  /* cleared when the Onchi Speaker is deflected */
     };
     /* 0x080 */ unsigned char pad_080[0x4];
-    /* 0x084 */ int contactSlot;          /* race-context slot of the kart touched, -1 = none */
-    /* 0x088 */ signed char contactState;  /* 0 = no contact */
+    /* 0x084 */ int raceSlot;          /* the item's slot in the race context, -1 = none */
+    /* 0x088 */ signed char trackState;  /* ItemTrackState */
     /* 0x089 */ unsigned char pad_089[0x3];
     /* 0x08C */ unsigned int hitCooldown;
     /* 0x090 */ signed char active;

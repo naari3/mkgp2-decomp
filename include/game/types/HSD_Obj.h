@@ -10,7 +10,6 @@ typedef struct HSD_Obj HSD_Obj;
 struct HSD_Obj {
     /* 0x000 */ HSD_ClassInfo *klass;
     /* 0x004 */ unsigned short ref;
-    /* 0x006 */ unsigned char pad_006[0x2];
 };
 
 #endif /* GAME_TYPES_HSD_OBJ_H */

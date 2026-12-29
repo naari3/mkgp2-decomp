@@ -4,7 +4,6 @@
 #include "game/SoundIds.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/StrPcb.h"
-#include "game/ItemSelect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -18,22 +17,21 @@
 
 extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per
- * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. The
- * 2- and 3-piece ids lie past the item class table and have no names yet. */
+ * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. */
 int g_multiItemByCount[13][3] = {
-    { ITEM_MIDORI_KOURA, 280, 281 },
-    { ITEM_BANANA, 286, 287 },
-    { ITEM_DASH_KINOKO, 278, 279 },
-    { ITEM_PIE, 284, 285 },
-    { ITEM_TARAI, 282, 283 },
-    { ITEM_ENRAKU, 288, 289 },
-    { ITEM_TERESA, 290, 291 },
-    { ITEM_GABYOU, 292, 293 },
-    { ITEM_KAKUKAKU_TIYA, 294, 295 },
-    { ITEM_HARISENBON, 296, 297 },
-    { ITEM_RAKUGAKI_PEN, 298, 299 },
-    { ITEM_TATUMAKI_HIT, 300, 301 }, /* 0x4F: the hit form, where the other rows hold the item itself */
-    { ITEM_BLACK_KOURA, 302, 303 }
+    { ITEM_MIDORI_KOURA, ITEM_MIDORI_KOURA_X2, ITEM_MIDORI_KOURA_X3 },
+    { ITEM_BANANA, ITEM_BANANA_X2, ITEM_BANANA_X3 },
+    { ITEM_DASH_KINOKO, ITEM_DASH_KINOKO_X2, ITEM_DASH_KINOKO_X3 },
+    { ITEM_PIE, ITEM_PIE_X2, ITEM_PIE_X3 },
+    { ITEM_TARAI, ITEM_TARAI_X2, ITEM_TARAI_X3 },
+    { ITEM_ENRAKU, ITEM_ENRAKU_X2, ITEM_ENRAKU_X3 },
+    { ITEM_TERESA, ITEM_TERESA_X2, ITEM_TERESA_X3 },
+    { ITEM_GABYOU, ITEM_GABYOU_X2, ITEM_GABYOU_X3 },
+    { ITEM_KAKUKAKU_TIYA, ITEM_KAKUKAKU_TIYA_X2, ITEM_KAKUKAKU_TIYA_X3 },
+    { ITEM_HARISENBON, ITEM_HARISENBON_X2, ITEM_HARISENBON_X3 },
+    { ITEM_RAKUGAKI_PEN, ITEM_RAKUGAKI_PEN_X2, ITEM_RAKUGAKI_PEN_X3 },
+    { ITEM_TATUMAKI_HIT, ITEM_TATUMAKI_HIT_X2, ITEM_TATUMAKI_HIT_X3 }, /* 0x4F: the hit form, where the other rows hold the item itself */
+    { ITEM_BLACK_KOURA, ITEM_BLACK_KOURA_X2, ITEM_BLACK_KOURA_X3 }
 };
 } /* extern "C" */
 
@@ -305,11 +303,11 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             spinning = 0;
         }
         if (--timer == 0) {
-            this->slot = lastSlot;
+            slot = lastSlot;
             if (usesLeft == ITEMSELECT_USES_PENDING) {
-                usesLeft = UsesOf(slots[this->slot].itemId);
+                usesLeft = UsesOf(slots[slot].itemId);
             }
-            if (kart->EquipItem(slots[this->slot].itemId) == 1) {
+            if (kart->EquipItem(slots[slot].itemId) == 1) {
                 cooldown = 0;
                 if (isPlayer == 1) {
                     ClearLights();
@@ -324,7 +322,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             if (hud) {
                 hud->OnItemDecided();
-                hud->SetItem(MultiItemIcon(slots[this->slot].itemId, usesLeft), 0);
+                hud->SetItem(MultiItemIcon(slots[slot].itemId, usesLeft), 0);
             }
             if (isPlayer && this->active) {
                 SoundMgr_Stop(SE_ROULETTE_SPIN);
@@ -340,11 +338,11 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
         }
     } else {
         result = -1;
-        if (car->IsJumping() != 1 && this->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
-            if (UseItem(car, this->slot, value) == 1) {
+        if (car->IsJumping() != 1 && slot >= 0 && Input_IsItemButtonPressed(buttons)) {
+            if (UseItem(car, slot, value) == 1) {
                 usesLeft--;
                 if (usesLeft <= 0) {
-                    this->slot = -1;
+                    slot = -1;
                     if (hud) {
                         hud->SetItem(-1, 0);
                     }
@@ -398,7 +396,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
     }
     lastSlot = slot;
     result = -1;
-    timer = 0x78;
+    timer = 120;
     if (hud != 0) {
         hud->OnRouletteStart();
     }
@@ -417,7 +415,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
 unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
     if (IsBusy(kart) == 1) {
         if (queue == 1 && queuedItem == -1) {
-            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == 0xef) {
+            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == ITEM_BERO_ALIAS) {
                 queuedItem = item;
             }
         }
@@ -441,7 +439,7 @@ unsigned char ItemSelect::CancelItem(KartDriver *kart) {
         hud->SetItem(-1, 0);
     }
     kart->ResetHoldPose();
-    cooldown = 0x1e;
+    cooldown = 30;
     visible = 1;
     return 1;
 }

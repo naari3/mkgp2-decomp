@@ -11,8 +11,8 @@
 #include "game/RaceClock.h"
 #include "game/types/clCDispInterface.h"
 #include "game/SpriteShowInline.h"
+#include "game/CounterPop.h"
 
-extern "C" {
 /* Each digit starts where the one before it ends, so the x offsets after the
  * first are computed at startup (the static initializer). */
 Vec2 g_recDigitOffsets[3][10] = {
@@ -53,6 +53,7 @@ Vec2 g_recDigitOffsets[3][10] = {
         { 16.8f + g_recDigitOffsets[2][8].x, 4.0f }
     }
 };
+
 /* Where the panels stand: in the other modes, and in time attack. The lap
  * lines from the fourth on are 18 below the one before. */
 const RecPanelPositions g_recDigitPanelPositions[2] = {
@@ -89,7 +90,6 @@ const DigitPosition g_raceDigitPositions[2][4] = {
     { { 62.0f, 146.0f }, { 62.0f, 99.0f }, { 80.0f, 155.0f }, { 80.0f, 107.0f } },
     { { 62.0f, 106.0f }, { 75.0f, 30.0f }, { 80.0f, 115.0f }, { 105.0f, 50.0f } }
 };
-}
 
 DigitPanel::DigitPanel(int layer_)
     : layer(layer_), state(STATE_WAIT), variant(0), slide(new clFloatCounter), reveal(new clIntCounter) {
@@ -154,7 +154,7 @@ void DigitPanel::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            slide->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(slide);
         }
         break;
     case STATE_POP_GROW:
@@ -195,7 +195,7 @@ void DigitPanel::Update() {
     default:
         return;
     }
-    DigitMap map = {{0, 1, -1, 2, 3, -1, -1, 4, 5, 6}};
+    int map[10] = {0, 1, -1, 2, 3, -1, -1, 4, 5, 6};
     int style = 0;
     if (g_gameMode == GAMEMODE_TA) {
         style = 1;
@@ -207,20 +207,18 @@ void DigitPanel::Update() {
     for (int i = 1; i < 10; i++) {
         float size = scale;
         if (style == 2) {
-            if (map.digits[i] >= 0) {
-                resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_TA_DIGIT_0;
+            if (map[i] >= 0) {
+                resource = RecTime_GetDigit(map[i], number) + RES_CP_REC_TA_DIGIT_0;
             } else {
                 resource = RES_CP_REC_TA_SEPARATOR;
             }
             if (i >= 5) {
                 size *= 0.7f;
             }
+        } else if (map[i] >= 0) {
+            resource = RecTime_GetDigit(map[i], number) + RES_CP_REC_DIGIT_0;
         } else {
-            if (map.digits[i] >= 0) {
-                resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_DIGIT_0;
-            } else {
-                resource = RES_CP_REC_SEPARATOR;
-            }
+            resource = RES_CP_REC_SEPARATOR;
         }
         float value = tweens[i].Value();
         SpriteHandle_SetPos(sprites[i], position.x + g_recDigitOffsets[style][i].x - value,
@@ -296,7 +294,7 @@ clRecDisp::~clRecDisp() {
     lapTimes.clear();
 }
 
-extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
+clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
 /* Sets the running time of lap (clamped to 0-599.999); a new lap is pushed
  * to the front of lapTimes and gets its own panel (up to 5). */
@@ -338,18 +336,19 @@ inline void DigitPanel::BeginHide() {
         reveal->Set(10, 0, 20);
     }
 }
+
 /* Shows the four sprites at the variant's places, slid left by offset. */
 inline void clRecDisp::ShowHudSprites(int variant) {
     for (int renderIndex = 0; renderIndex < 4; renderIndex++) {
         float x;
-        float y;
-        y = g_raceDigitPositions[variant][renderIndex].y;
+        float y = g_raceDigitPositions[variant][renderIndex].y;
         x = g_raceDigitPositions[variant][renderIndex].x - offset;
         SpriteHandle_SetScale(sprites[renderIndex], scale, scale);
         SpriteHandle_SetActiveFlag(sprites[renderIndex], 1);
         SpriteHandle_SetPos(sprites[renderIndex], x, y);
     }
 }
+
 /* The race time panel: the total of lapTimes and a panel per lap. Panel i
  * shows the i-th newest time, so the top row is always the current lap.
  * Note: STATE_HIDDEN does not return, so the four label sprites are made
@@ -373,7 +372,7 @@ void clRecDisp::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            slide->Set(1.0f, 1.2f, 4);
+            ScaleCounter_StartPop(slide);
         }
         break;
     case STATE_POP_GROW:
@@ -474,6 +473,7 @@ void clRecDisp::Draw() {
         return;
     }
 }
+
 void clRecDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
         hideTimer = delay + 1;

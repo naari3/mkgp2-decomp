@@ -26,6 +26,7 @@
 #include "game/clInputJAMMA.h"
 #include "game/types/mem_fns.h"
 #include "game/speed_curves.h"
+#include "game/PlayStats.h"
 extern "C" {
 
 /* The speed table of the shared header opens this file's .rodata
@@ -71,7 +72,6 @@ BackupConfig g_backupReadDesc;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
-#include "game/PlayStats.h"
 } /* extern "C" */
 
 extern "C" int Backup_LoadFromMemoryOrInit(void);
@@ -125,10 +125,10 @@ void Backup_Shutdown(void)
 void FrameUpdate(void)
 {
     if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
-        const unsigned short *const bits = g_jvsOperatorBits;
+        const JvsOperatorInput *const input = &g_jvsOperatorInput;
         BackupData *const data = &g_backupData;
-        data->accelCalib = bits[5];
-        data->brakeCalib = bits[6];
+        data->accelCalib = input->analog[JVS_ANALOG_ACCEL];
+        data->brakeCalib = input->analog[JVS_ANALOG_BRAKE];
         Backup_PublishShadowCopy_Inline();
     }
     if (g_bootCountdownFrames > 0) --g_bootCountdownFrames;
@@ -226,7 +226,6 @@ void Backup_ClearAll(void)
 int Backup_ClearHiScores(void)
 {
     int course;
-    int j;
 
     if (g_backupAvailable == 0) {
         return 0;
@@ -236,7 +235,7 @@ int Backup_ClearHiScores(void)
     }
     for (int i = 0; i < 2; i++) {
         for (course = 0; course < 9; course++) {
-            for (j = 0; j < 2; j++) {
+            for (int j = 0; j < 2; j++) {
                 for (int k = 0; k < 2; k++) {
                     HiScoreName *names = g_backupData.names[i][course][j][k];
                     float *times = g_backupData.times[i][course][j][k];
@@ -249,9 +248,9 @@ int Backup_ClearHiScores(void)
                                 rec->name[c] = g_defaultHiScoreNames[course][c];
                             }
                             rec->kart = sDefaultHiScoreKarts[course];
-                            rec->extra[0] = 0;
-                            rec->extra[1] = 0;
-                            rec->extra[2] = 0;
+                            for (int n = 0; n < 3; n++) {
+                                rec->extra[n] = 0;
+                            }
                         }
                     }
                 }
@@ -281,10 +280,9 @@ int Backup_ClearBookkeeping(void)
 
 /* Inserts a finished time into the
  * current course's best-time list and, for a top-10 time, its name record. */
-extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time)
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time)
 {
-    int cc = g_ccClass;
-    int cls = cc - 1;
+    int cls = g_ccClass - 1;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
@@ -293,7 +291,7 @@ extern "C" int TaRecord_InsertResult(wchar *name, unsigned char title, unsigned 
     float *times;
 
     g_taLastInsertedRank = -1;
-    if (cc == CCCLASS_50) return -1;
+    if (g_ccClass == CCCLASS_50) return -1;
     if (cls < 0 || cls >= 2) return -1;
     if (cup < 0 || cup >= CUP_MR_CHALLENGE) return -1;
     if (longRound < 0 || longRound >= 2) return -1;
@@ -339,11 +337,10 @@ int TaRecord_GetLastInsertedRank(void) {
 }
 
 float TaRecord_GetTime_Current(int index) {
-    int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    return TaRecord_GetTime_Indexed(index, cc, cup, longRound, reverse);
+    return TaRecord_GetTime_Indexed(index, g_ccClass, cup, longRound, reverse);
 }
 
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) {
@@ -357,11 +354,10 @@ float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int re
 }
 
 TaEntry *TaRecord_GetEntry_Current(int index) {
-    int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    return TaRecord_GetEntry_Indexed(index, cc, cup, longRound, reverse);
+    return TaRecord_GetEntry_Indexed(index, g_ccClass, cup, longRound, reverse);
 }
 
 TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
@@ -390,7 +386,7 @@ static unsigned int CalendarSeconds(const OSCalendarTime *time)
         + time->hour * 3600 + time->min * 60 + time->sec;
 }
 
-extern "C" unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold)
+unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold)
 {
     OSCalendarTime boot;
     OSCalendarTime now;

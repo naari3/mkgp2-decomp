@@ -22,17 +22,12 @@
 #include "game/CoinSystem.h"
 #include "game/DrawEffectPool.h"
 #include "game/clLineManager.h"
-#include "game/voice/RaceVoice.h"
 #include "game/clGameMain.h"
-#include "game/LapBanner.h"
 #include "game/types/ISESlot.h"
 #include "game/car.h"
 #include "game/BootDispatcher.h"
-#include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
-#include "game/Scene3D.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/RaceParams.h"
 #include "game/CourseEnvironment.h"
@@ -52,6 +47,45 @@
 #include "sysdolphin/baselib/lobj.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/RaceShadow.h"
+#include "game/clGameSingle.h"
+#include "game/types/LakituStart.h"
+#include "game/types/KartDriver.h"
+#include "game/RaceSelection.h"
+#include "game/RaceSoundInline.h"
+#include "game/clEzTop.h"
+#include "game/PlayStats.h"
+#include "game/PlayerData.h"
+#include "game/ItemObjectManager.h"
+#include "game/RankLog.h"
+#include "game/RaceSound.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/Vec.h"
+#include "game/RaceClock.h"
+#include "game/InputMgr.h"
+#include "game/QuantizeInput.h"
+#include "game/TaDemoCamera.h"
+#include <dolphin/mtx.h>
+#include "game/types/clCarObject.h"
+#include "game/types/clScreenEffect.h"
+#include "game/Tachometer.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
+#include "game/types/clYTaskManager.h"
+#include "game/HudPartMask.h"
+#include "game/types/clCamera.h"
+#include "game/KartItem.h"
+#include "game/types/ItemObject.h"
+#include "game/clDrawManager.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/SceneDrawInline.h"
+#include "game/speed_curves.h"
+#include "game/DrawManagerFrame.h"
+#include "game/RaceFrame.h"
+#include "game/RaceParamsTa.h"
+#include "game/RaceBeginInline.h"
 
 extern "C++" {
 }
@@ -60,22 +94,10 @@ extern "C++" {
 
 extern "C" {
 
-extern int g_raceRandSeed;
 extern int g_vsPeerLap;
-extern int g_playerKartSlot;
-extern HSD_LObj *g_raceLight;
-extern PathManager *g_pathManager;
-extern unsigned char g_lakituDropOrderIssued;
-extern int g_raceEndExitTimer;
-extern unsigned char g_rendererActivated;
-extern unsigned char g_fullThrottleHoldFlag;
-extern unsigned int g_prevFrameTimestampLo;
-extern unsigned int g_prevFrameTimestampHi;
 
-struct SpawnRow;
 struct KartDriver;
 
-long long OSGetTime(void);
 }
 
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
@@ -92,33 +114,10 @@ extern ItemSelectChildSprite *g_taItemIcon;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 }
-#include "game/types/LakituStart.h"
-#include "game/types/KartDriver.h"
-#include "game/HudManager.h"
-#include "game/RaceSelection.h"
-#include "game/RaceSoundInline.h"
-#include "game/clEzTop.h"
-#include "game/PlayStats.h"
-#include "game/PlayerData.h"
-#include "game/ItemObjectManager.h"
-#include "game/RankLog.h"
-#include "game/RaceSound.h"
-#include "game/clsound/ClSound.h"
-#include "game/types/Vec.h"
-#include "game/RaceClock.h"
-#include "game/InputMgr.h"
-#include "game/CalcSoundDirection.h"
-#include "game/TransitionEffect.h"
-#include "game/QuantizeInput.h"
-#include "game/TaDemoCamera.h"
-#include <dolphin/mtx.h>
 
-extern "C" {
 class clScreenEffect;
 
 struct InputManager;
-long long OSGetTime(void);
-}
 
 class clRankLog;
 
@@ -138,47 +137,8 @@ extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 
 }
-#include "game/types/clCarObject.h"
-#include "game/types/clScreenEffect.h"
-#include "game/clGameMain.h"
-#include "game/ItemShowcase.h"
-#include "game/Tachometer.h"
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectPoolFns.h"
-#include "game/ClRomTable_PurgeAll.h"
-#include "game/types/clCSPlayDemoDeleteView.h"
-#include "game/CalcSoundDirection.h"
-#include "game/SceneDrawList.h"
-#include "game/clRom.h"
-#include "game/types/operator_new.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
-#include "game/HsdRefInline.h"
-#include "game/types/clYTaskManager.h"
-#include "game/HudPartMask.h"
-#include "game/SceneFog.h"
-#include "game/types/clCamera.h"
-#include "game/types/clGameTimeAttack.h"
-#include "game/ItemSelectChildSprite.h"
-#include "game/KartItem.h"
-#include "game/types/ISESlot.h"
-#include "game/types/ItemObject.h"
-#include "game/clDrawManager.h"
-#include "game/TransparentDraw.h"
-#include "game/clGame.h"
-#include "game/car.h"
-#include "game/LapBanner.h"
-#include "game/CoinSystem.h"
-#include "game/TransitionEffect.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/SceneDrawInline.h"
-#include "game/speed_curves.h"
-#include "game/Scene3D.h"
-#include "game/DrawManagerFrame.h"
-#include "game/RaceFrame.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -201,7 +161,6 @@ struct TaGhostFrame {
     float steer, accel, brake;
     signed char started, item, coins, pad;
 };
-#include "game/RaceParamsTa.h"
 extern "C" TaRecord taFirstRecords[16] = {
     { 0, "ta_mr_short.bin", 7128, 117.0f },
     { 1, "ta_mr_long.bin", 7192, 118.0f },
@@ -276,13 +235,6 @@ int g_taKartSlot;
 int g_taBoostItemsLeft;
 int g_taItemUseCooldown;
 ItemSelectChildSprite *g_taItemIcon; /* the dash mushrooms left, drawn as the item slot */
-/* Icons past the item ids (ItemAliasSprite::SetItem draws ids above 0x115
- * from its own sprite table): shown with three and with two dash mushrooms
- * left; with one left the slot shows ITEM_DASH_KINOKO. */
-enum TaItemIcon {
-    TA_ICON_DASH_KINOKO_2 = 0x116,
-    TA_ICON_DASH_KINOKO_3 = 0x117
-};
 unsigned char g_taAutoAccel;
 unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
@@ -323,7 +275,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
-    environment = new CourseEnvironment;
+    environment = new clMap;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     Race_CreateShadow(g_taShadowLight, camera, 0x200);
     ProcessSystemTick("OK shadow!");
@@ -340,13 +292,11 @@ clGameTimeAttack::clGameTimeAttack() {
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
-    {
     float *matrix = g_carObjects[0]->GetTransformMatrix();
-    g_taPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
-    }
+    g_taPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
+                                      g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     int cup = g_cupId - 1;
-    int round = g_longRoundFlag;
-    int index = round + cup * 4 + g_reverseRoundFlag * 2;
+    int index = g_longRoundFlag + cup * 4 + g_reverseRoundFlag * 2;
     if (g_ccClass == CCCLASS_150) {
         if ((&g_playerData.completed[1][0][0])[index] == 1) g_taGhostEnabled = 1;
         else g_taGhostEnabled = 0;
@@ -397,9 +347,7 @@ clGameTimeAttack::clGameTimeAttack() {
     hud->RegisterOverlay(HUD_NAME);
     ProcessSystemTick("OK sprite cdisp()");
     g_sceneTransitionTimer = -1;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    g_raceEnded = 0;
+    RaceGame_BeginWithCamera(scene);
     finishFrames = 0;
     demoCamera = 0;
     g_bestLapTime = 0.0f;
@@ -422,7 +370,7 @@ clGameTimeAttack::clGameTimeAttack() {
     PreloadItemResources(ITEM_DASH_KINOKO);
     g_carObjects[0]->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     g_taItemIcon = new ItemSelectChildSprite(0);
-    if (g_taItemIcon) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_3, 0);
+    if (g_taItemIcon) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X3, 0);
     StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
     StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
@@ -544,16 +492,16 @@ int clGameTimeAttack::Update()
         steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
         if (IsRaceStarted() == 1 && g_taBoostItemsLeft > 0) {
-            KartDriver *render = (g_carObjects[0])->GetDriver();
+            KartDriver *render = g_carObjects[0]->GetDriver();
             if (render->GetCurrentItemId() != -1) {
-                if (!(g_carObjects[0])->IsInWarpZone()) {
+                if (!g_carObjects[0]->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && render->UseItem(0, 0)) {
                         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
                         if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
-                        (g_carObjects[0])->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
+                        g_carObjects[0]->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taItemIcon) {
-                            if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(TA_ICON_DASH_KINOKO_2, 0);
+                            if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X2, 0);
                             if (g_taBoostItemsLeft == 1) g_taItemIcon->SetItem(ITEM_DASH_KINOKO, 0);
                             if (g_taBoostItemsLeft == 0) g_taItemIcon->SetItem(-1, 0);
                         }
@@ -563,11 +511,11 @@ int clGameTimeAttack::Update()
             } else render->EquipItem(ITEM_DASH_KINOKO);
         }
     } else {
-        steer = AutoDrive_CalcInput((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
+        steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), g_taPathManager, &accel, 0);
         brake = 0.0f;
         started = 1;
     }
-    (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
+    g_carObjects[0]->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000)
         g_carObjects[0]->ToggleFirstPersonView();
@@ -583,30 +531,30 @@ int clGameTimeAttack::Update()
             coins = g_taGhostCursor[g_taGhostFrame].coins;
             ++g_taGhostFrame;
             if (g_taGhostCar && g_taGhostItemUses > 0) {
-                KartDriver *render = (g_taGhostCar)->GetDriver();
+                KartDriver *render = g_taGhostCar->GetDriver();
                 if (render->GetCurrentItemId() != -1) {
                     if (item == 1) {
                         render->UseItem(0, 0);
-                        (g_taGhostCar)->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
+                        g_taGhostCar->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taGhostItemUses;
                     }
                 } else render->EquipItem(ITEM_DASH_KINOKO);
             }
         } else if (g_taGhostCar) {
-            steer = AutoDrive_CalcInput((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
+            steer = AutoDrive_CalcInput(g_taGhostCar->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
             brake = 0.0f;
             started = IsRaceStarted();
         }
         if (g_taGhostCar) {
             if (IsRaceStarted() == 1) {
-                ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
-                if (!(g_taGhostCar)->GetDriver()->goalReached)
+                ItemEffectBus *bus = g_taGhostCar->GetDriver()->itemBus;
+                if (!g_taGhostCar->GetDriver()->goalReached)
                     bus->ClearMask(ITEMFX_INVISIBLE);
                 else bus->OrMask(ITEMFX_INVISIBLE);
             }
-            (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
+            g_taGhostCar->ApplyInput(steer, accel, brake, started != 0);
             g_taGhostCar->FrameUpdate(0);
-            ((g_taGhostCar)->GetDriver())->coins += coins;
+            g_taGhostCar->GetDriver()->coins += coins;
         }
     }
     if (g_taItemUseCooldown != 0) {
@@ -638,14 +586,14 @@ int clGameTimeAttack::Update()
         }
         camera = g_raceCamera;
         camera->SetViewport(
-            (g_carObjects[0])->GetTransformMatrix()[12],
-            (g_carObjects[0])->GetTransformMatrix()[13],
-            (g_carObjects[0])->GetTransformMatrix()[14],
-            (g_carObjects[0])->GetTransformMatrix()[8],
-            (g_carObjects[0])->GetTransformMatrix()[9],
-            (g_carObjects[0])->GetTransformMatrix()[10]);
+            g_carObjects[0]->GetTransformMatrix()[12],
+            g_carObjects[0]->GetTransformMatrix()[13],
+            g_carObjects[0]->GetTransformMatrix()[14],
+            g_carObjects[0]->GetTransformMatrix()[8],
+            g_carObjects[0]->GetTransformMatrix()[9],
+            g_carObjects[0]->GetTransformMatrix()[10]);
     } else g_carObjects[0]->UpdateCamera(scene, 0);
-    ClSound_UpdateListenerFromCourseCamera();
+    clSound::updateListenerFromCourseCamera();
     g_taPathManager->UpdateAll();
     lakitu->UpdateCountdown();
     Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
@@ -664,13 +612,13 @@ int clGameTimeAttack::Update()
     }
     Tachometer_RenderDigits();
     Race_ShowStatus(hud, g_carObjects[0]);
-    hud->SetCoinCount((g_carObjects[0])->GetDriver()->coins);
+    hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     Race_CheckFinalLap(hud);
-    if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
-            (g_carObjects[0])->OnFallOff();
+            g_carObjects[0]->OnGoal();
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;

@@ -4,14 +4,14 @@
 #include "game/types/clCGame.h"
 #include "game/types/Vec.h"
 
-struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct LakituStart; struct BananaField; struct RCDirLine; struct RCQuadEdges; struct clCamera; struct clShadow;
+struct ChallengeGoalCamera; struct clMap; struct HSD_LObj; struct HudManager; struct LakituStart; struct BananaField; struct ChallengeGoalLine; struct RCQuadEdges; struct clCamera; struct clShadow;
 
 /* The WC reverse-run challenge (src/game/clCGameWC.cpp). */
 struct clCGameWC : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameWC();
-    CourseEnvironment *environment;
+    clMap *environment;
     clShadow *shadow;
     HSD_LObj *lights;
     struct clCarObject *car;
@@ -19,7 +19,7 @@ struct clCGameWC : clCGame {
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
     HudManager *hud;
-    RCDirLine *dirLine;
+    ChallengeGoalLine *dirLine;
     RCQuadEdges *edges;
     BananaField *banana;
     Vec prevPos;          /* the kart's position last frame: the banana check sweeps from it */

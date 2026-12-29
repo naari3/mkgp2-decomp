@@ -12,12 +12,12 @@
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/SpriteSlot.h"
-#include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemLeaveInline.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -39,13 +39,8 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 /* The ball bursts: its cloud takes over the alias, place and owner, and
  * the ball is done. */
 static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT);
-    if (o) {
-        o->common.SetAliasFrom(*sub);
-        Vec3_Copy(&o->position, &self->position);
-        o->common.SetUserFrom(*sub);
-    }
-    Item_Finish(self);
+    self->LeaveHit(ITEM_BIKUURI_BALL_HIT, *sub);
+    self->Finish();
 }
 
 /* The surprise ball's tick: held and thrown, then its reaction (circle back
@@ -56,8 +51,8 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_T_03_SURPRISE_BALL);
-        Item_StartSpriteAnim(self, 3);
-        Item_StartActiveWithPriority(self, 3);
+        self->StartSpriteAnim(3);
+        self->StartActiveWithPriority(3);
     case ITEM_STATE_ACTIVE:
         Item_BikuuriBall_HeldThrown(self, sub);
         break;
@@ -87,10 +82,10 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Item_Dispose(self);
+        self->Dispose();
         return;
     }
-    Item_Move(self);
+    self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
@@ -103,21 +98,20 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        self->NextStep();
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_ShowFadingIn(self);
+            self->ShowFadingIn();
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-            Item_HideInFirstPerson(self, sub->driver);
+            self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(165.0f), 1.0f);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                Item_Throw(self, &sub->launch, 1.0f, DEG_TO_RAD(-2.0f), 0);
+                self->Throw(&sub->launch, 1.0f, DEG_TO_RAD(-2.0f), 0);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                Item_Finish(self);
+                self->Finish();
                 break;
             }
             break;
@@ -126,7 +120,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
+            self->HitOnWithShadow();
             sub->timers[0] = 60;
             sub->timers[1] = 0;
             self->subStep++;
@@ -148,13 +142,13 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (collision == ITEMCOLL_HELD) {
                 Item_SayHeld(self, sub->driver);
             }
-            Item_StrikeAndEnd(self, collision, &sub->target);
+            self->StrikeAndEnd(collision, &sub->target);
             if (collision != ITEMCOLL_HELD) {
-                Item_Stop(self);
-                Item_React(self, ITEM_REACT_HIT_KART);
+                self->Stop();
+                self->React(ITEM_REACT_HIT_KART);
                 return;
             }
-            Item_React(self, ITEM_REACT_TETHER);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);
@@ -168,25 +162,23 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        Item_BackOnTrackAfter(self, sub->timers[1]);
+        self->BackOnTrackAfter(sub->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_ReactToHitStopping(self);
+            self->HitOff();
+            self->ReactToHitStopping();
             return;
         }
         if (self->CheckWallCollision() != 0) {
-            Item_Stop(self);
-            Item_HitOffAndReact(self, ITEM_REACT_WALL);
+            self->Stop();
+            self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
-            Item_Stop(self);
-            Item_HitOffAndReact(self, ITEM_REACT_LANDED);
+            self->Stop();
+            self->HitOffAndReact(ITEM_REACT_LANDED);
             return;
         }
-        if (sub->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        self->TimeOut(sub->timers[0]);
         break;
     }
 }
@@ -194,10 +186,10 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->ReturnToOwner(&sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&sub->anchor, &sub->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

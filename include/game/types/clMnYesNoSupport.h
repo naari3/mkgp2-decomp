@@ -1,10 +1,7 @@
 #ifndef GAME_CLMNYESNO_SUPPORT_H
 #define GAME_CLMNYESNO_SUPPORT_H
 
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/types/TextManager.h"
 #include "game/BootDispatcher.h"
 #include "game/types/clMnTaskManager.h"

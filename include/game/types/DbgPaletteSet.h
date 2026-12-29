@@ -2,11 +2,11 @@
 #define GAME_TYPES_DBGPALETTESET_H
 
 /* A .tpl loaded by the debug menu, with the texture objects of its entries.
- * Used by DbgMenu.cpp and DbgScene_InitAnimSlotArray.cpp. */
-#include "game/types/TEXPalette.h"
+ * Used by DbgMenu.cpp. */
+#include "game/texPalette.h"
 struct ResCtrl;
 
-typedef struct PaletteSet {
+struct PaletteSet {
     TEXPalette *pal;
     int count;
     unsigned char *rgb;
@@ -15,6 +15,6 @@ typedef struct PaletteSet {
     void NextColor();
 
     void DrawTexturedQuad(ResCtrl *r, int idx);
-} PaletteSet;
+};
 
 #endif /* GAME_TYPES_DBGPALETTESET_H */
