@@ -119,6 +119,7 @@ struct KartMovement {
     void SetPosition(Vec *pos, unsigned char flag);
     float GetWheelDrop(int i);
     void SetTravelProgress(float p);
+    void LeaveGround();
     unsigned char TryJump(float f);
     void SyncPrevMatrices();
     void ClearVelocity()

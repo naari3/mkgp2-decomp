@@ -722,6 +722,13 @@ static void RemoveNormal(Vec& v, const Vec& n) {
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
 }
 
+inline void KartMovement::LeaveGround() {
+    RemoveNormal(velocity, supportNormal);
+    fallVelocity.Set(0.0f, 0.0f, 0.0f);
+    supportPoint = posXYZ;
+    jumping = 1;
+}
+
 /* Pushes the kart out of the walls: first the path from last frame's
  * position, then each corner of its box, up to 16 times. A front corner turns
  * the kart off the wall, bounces and slows it (a short wall at speed launches
@@ -800,10 +807,7 @@ void KartMovement::CollisionUpdate() {
                         if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
                             this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
                             this->supportNormal.Set(this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
-                            RemoveNormal(this->velocity, this->supportNormal);
-                            this->fallVelocity.Set(0.0f, 0.0f, 0.0f);
-                            this->supportPoint = this->posXYZ;
-                            this->jumping = 1;
+                            LeaveGround();
                         }
                     }
                 }
@@ -911,10 +915,7 @@ unsigned char KartMovement::TryJump(float f) {
     }
     liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
     SetVec(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
-    RemoveNormal(velocity, supportNormal);
-    fallVelocity.Set(0.0f, 0.0f, 0.0f);
-    supportPoint = posXYZ;
-    jumping = 1;
+    LeaveGround();
     return 1;
 }
 
