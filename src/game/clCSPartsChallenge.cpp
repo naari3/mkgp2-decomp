@@ -140,6 +140,11 @@ inline void clCSPartsChallenge::OpenPedal() {
     pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
+inline void clCSPartsChallenge::NextState() {
+    state++;
+    stateTimer = 0.0f;
+}
+
 /* The steps: the banner and letter fade in (15 frames) and wait for the
  * pedal (up to 300), the screen goes black (15), stays black (30) while the
  * challenge card is set up (sound 0x1A), clears (15), the card fades in
@@ -169,8 +174,7 @@ void clCSPartsChallenge::Update() {
         done = (int)(128.0f * u);
         anims[2]->sprite->alpha = u;
         if ((stateTimer += 1.0f) > 15.0f) {
-            state++;
-            stateTimer = 0.0f;
+            NextState();
         }
         break;
     case CHALLENGE_TITLE_WAIT:
@@ -182,14 +186,12 @@ void clCSPartsChallenge::Update() {
             if (pedal) {
                 pedal->Close();
             }
-            state++;
-            stateTimer = 0.0f;
+            NextState();
         }
         break;
     case CHALLENGE_TO_BLACK:
         if ((stateTimer += 1.0f) > 15.0f) {
-            state++;
-            stateTimer = 0.0f;
+            NextState();
             anims[0]->Flush();
             anims[2]->Flush();
         }
@@ -197,8 +199,7 @@ void clCSPartsChallenge::Update() {
     case CHALLENGE_BLACK:
         if ((stateTimer += 1.0f) > 30.0f) {
             done = 0;
-            state++;
-            stateTimer = 0.0f;
+            NextState();
             SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(0x1A);
             int idx = cup - 1;
@@ -208,8 +209,7 @@ void clCSPartsChallenge::Update() {
         break;
     case CHALLENGE_FROM_BLACK:
         if ((stateTimer += 1.0f) > 15.0f) {
-            state++;
-            stateTimer = 0.0f;
+            NextState();
             SpriteHandle_SetScale(sprite, 1.1f, 1.1f);
             SpriteHandle_SetCornerAlpha(sprite, 0);
             SpriteHandle_SetActiveFlag(sprite, 1);
@@ -220,8 +220,7 @@ void clCSPartsChallenge::Update() {
         SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
         SpriteHandle_SetCornerAlpha(sprite, 255.0f * u);
         if ((stateTimer += 1.0f) > 15.0f) {
-            state++;
-            stateTimer = 0.0f;
+            NextState();
         }
         break;
     case CHALLENGE_CARD_WAIT:
@@ -233,8 +232,7 @@ void clCSPartsChallenge::Update() {
             if (pedal) {
                 pedal->Close();
             }
-            state++;
-            stateTimer = 0.0f;
+            NextState();
             finished = 1;
         }
         break;

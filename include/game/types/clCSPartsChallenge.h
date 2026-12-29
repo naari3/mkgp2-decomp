@@ -33,6 +33,7 @@ public:
 
     clCSPartsChallenge();
     virtual ~clCSPartsChallenge();
+    void NextState();
     virtual void Update();
     virtual void Draw();
     virtual void Render();
