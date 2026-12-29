@@ -156,14 +156,13 @@ their own line or above their block); every mark is its own reason.
 6. **Data a source still names by address.** restoration.py counts 171
    unnamed symbols that sources reach by name; nearly all are compiler-made
    (pool constants, strings) and go with their pool. Recount 12-29 11:10Z
-   (lane 1): src/game and include/game spell 10 objects with an address
+   (lane 1): src/game and include/game spell 9 objects with an address
    name, each with its reason beside it: no reader
    (clEnemyThink_bss_806D1910/1914, FaceEffect_rodata_803DB4B8,
    ItemViewer_rodata_803F1208, clMapAnimManager_LoadGroup_rodata_803E5D38,
    Sci2Card_bss_805AC5F0, SetCourseParams_data_806CF10C, written only),
    the zero Vec and two strings ClSound_SetPosXYZ reads as one object
-   (ClSound_SetPosXYZ_rodata_8037CEC4), resultscene_shared.h's
-   data_8048FE08_rodata_80368990, and a name in a comment
+   (ClSound_SetPosXYZ_rodata_8037CEC4), and a name in a comment
    (clCSSceneGetRace_data_804EDF08). No `fn_` is left outside comments that
    name a former file. `docs/notes/data_to_name.tsv` is the 12-24 list and
    out of date. No name is guessed: an object gets one only when its

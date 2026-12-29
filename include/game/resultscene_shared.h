@@ -34,7 +34,6 @@ extern const int kResultKartOrder[13];
 extern const float kResultModelPosA[3];
 extern const float kResultModelPosB[3];
 extern const float kStaffRollColors[3][4];
-extern const unsigned char data_8048FE08_rodata_80368990[0x10];
 extern const int EndingIntroSpriteIds[6];
 extern const PopupAnim g_titlePopupAnims[4];
 
