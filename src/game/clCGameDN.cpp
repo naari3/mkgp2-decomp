@@ -316,8 +316,7 @@ clCGameDN::clCGameDN() {
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     last.x = last.y = last.z = 0.0f;
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     const float *course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
@@ -327,9 +326,7 @@ clCGameDN::clCGameDN() {
     grid = new LandingGrid("mario_coin.dat", "k_kira13.dat", &s_markerPos, s_gridX, s_gridY);
     coinIdx = 0;
     coinCount = 0;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
     InitRumbleController(0);
     SetRumbleOutput(0, 1);

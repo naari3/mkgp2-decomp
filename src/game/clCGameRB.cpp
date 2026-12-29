@@ -80,6 +80,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ChallengeFrame.h"
+#include "game/RaceSoundInline.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -730,15 +731,12 @@ clCGameRB::clCGameRB() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     PreloadItemResources(ITEM_BANANA);
     PreloadItemResources(ITEM_MIDORI_KOURA);
     PreloadItemResources(ITEM_BLACK_KOURA);
     PreloadItemResources(ITEM_BANANA_HOU_2);
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

@@ -349,9 +349,7 @@ clGameSingle::clGameSingle() {
     }
     ProcessSystemTick("OK TIME setting!");
     AutoDrivePath_Load();
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
     switch (g_cupId) {

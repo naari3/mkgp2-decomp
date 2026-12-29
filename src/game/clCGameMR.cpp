@@ -363,8 +363,7 @@ clCGameMR::clCGameMR() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     active = 0;
     finished = 0;
     goalReached = 0;
@@ -403,9 +402,7 @@ clCGameMR::clCGameMR() {
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
     checkpoints = new GoalLineSet(g_suikaBallCheckpoints);
     coins = 0;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

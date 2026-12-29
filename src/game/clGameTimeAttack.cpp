@@ -361,7 +361,7 @@ clGameTimeAttack::clGameTimeAttack() {
     hud->SetTotalLaps(g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
     AutoDrivePath_Load();
-    if (!g_raceSound) g_raceSound = new RaceSound(1);
+    RaceSound_Create();
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
     PreloadItemResources(ITEM_DASH_KINOKO);
@@ -383,8 +383,7 @@ clGameTimeAttack::clGameTimeAttack() {
     case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
     case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     }
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     ProcessSystemTick("OK effect load");
     g_taAutoAccel = 0;
     long long timestamp = OSGetTime();

@@ -72,6 +72,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeSetup.h"
 #include "game/ChallengeFrame.h"
+#include "game/RaceSoundInline.h"
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -175,8 +176,7 @@ clCGameWC::clCGameWC() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     started = 0;
     finished = 0;
     cleared = 0;
@@ -189,9 +189,7 @@ clCGameWC::clCGameWC() {
     car->SetReverse(1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

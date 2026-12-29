@@ -842,8 +842,7 @@ clCGameKP::clCGameKP() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_KP);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     course = (KPCourseData *)MiniGame_GetCourseData();
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;
@@ -859,9 +858,7 @@ clCGameKP::clCGameKP() {
     skydome = env->ResolveJointInSlot0("KP_castle_kp01_skydome_joint");
     skycloud = env->ResolveJointInSlot0("KP_castle_kp03_skycloud_joint");
     particles = new clCGameKPCoin("mario_coin.dat", "k_kira13.dat");
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
     MenuInput_CreateNeutral();

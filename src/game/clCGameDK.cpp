@@ -284,8 +284,7 @@ clCGameDK::clCGameDK() {
     resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_DK);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     const DKCourseData *course = (const DKCourseData *)MiniGame_GetCourseData();
     count = 15;
     float speed = 1.0f;
@@ -296,9 +295,7 @@ clCGameDK::clCGameDK() {
     NokoNoko_Init(speed);
     icons = new IconSet(count, s_iconPos);
     shots = new clCGameDKCoin("mario_coin.dat", "k_kira13.dat");
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

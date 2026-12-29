@@ -426,7 +426,7 @@ clCGameYI::clCGameYI() {
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
-    PreloadEffectResources(FXSET_KART); PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     targetCoins=(int)*(const float *)MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);

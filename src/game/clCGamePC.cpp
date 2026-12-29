@@ -74,6 +74,7 @@
 #include "game/types/Vec.h"
 #include "game/HsdRefInline.h"
 #include "game/ChallengeFrame.h"
+#include "game/RaceSoundInline.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;
@@ -302,13 +303,10 @@ clCGamePC::clCGamePC() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new BLGoalLine;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

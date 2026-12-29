@@ -113,6 +113,7 @@
 #include "sysdolphin/baselib/random.h"
 #include "game/DrawManagerFrame.h"
 #include "game/RaceFrame.h"
+#include "game/RaceSoundInline.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -413,7 +414,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
     AutoDrivePath_Load();
-    if (!g_raceSound) g_raceSound = new RaceSound(1);
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
     g_battleRouletteCounter = 0;

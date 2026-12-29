@@ -4,8 +4,18 @@
 #include "game/types/RaceSound.h"
 #include "game/RaceSound.h"
 
-/* The end of a race's sounds. In its own header so that only its users
- * carry the inline. */
+/* The race's sounds, in their own header so that only their users carry the
+ * inlines. */
+
+/* Creates them, unless they are there already. */
+static inline void RaceSound_Create()
+{
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
+    }
+}
+
+/* The end of them. */
 static inline void RaceSound_Destroy()
 {
     if (g_raceSound != 0) {

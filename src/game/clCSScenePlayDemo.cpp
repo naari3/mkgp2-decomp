@@ -297,8 +297,7 @@ DemoRace::DemoRace(int demo, int record) {
     case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     }
     ProcessSystemTick(0);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     ProcessSystemTick(0);
     for (int i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char id = g_itemSelects[0]->GetSlotItemId(i);

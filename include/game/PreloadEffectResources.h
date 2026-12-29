@@ -48,4 +48,11 @@ void PreloadEffectResources(int set); /* set: EffectPreloadSet */
 
 }
 
+/* The effects every race needs. */
+static inline void PreloadRaceEffects()
+{
+    PreloadEffectResources(FXSET_KART);
+    PreloadEffectResources(FXSET_ITEM_HIT);
+}
+
 #endif /* GAME_PRELOADEFFECTRESOURCES_H */
