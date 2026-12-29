@@ -1,4 +1,5 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
+#include "game/types/Vec2.h"
 #include "game/ItemEffectFlags.h"
 #include "game/RaceSound.h"
 #include "game/types/clCarObject.h"
@@ -11,8 +12,8 @@
 #include "game/speed_curves.h"
 
 /* The child layout tables, behind the shared curves in .rodata. */
-extern const float childOrigins[4][2] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
-extern const float childEffectPositions[2][2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
+extern const Vec2 childOrigins[4] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
+extern const Vec2 childEffectPositions[2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
 extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
 inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
@@ -274,9 +275,9 @@ inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
     float sy = effect->scale * effect->fade->Value();
     float shift = effect->scale * (1.0f - effect->fade->Value());
     for (int i = 0; i < 2; ++i) {
-        SpriteHandle_SetPos(effect->handles[i], effect->scale * childEffectPositions[i][0] + effect->x,
-                            shift * childEffectPositions[i][1] +
-                                (effect->scale * childEffectPositions[i][1] + effect->y));
+        SpriteHandle_SetPos(effect->handles[i], effect->scale * childEffectPositions[i].x + effect->x,
+                            shift * childEffectPositions[i].y +
+                                (effect->scale * childEffectPositions[i].y + effect->y));
         SpriteHandle_SetScale(effect->handles[i], sx, sy);
         SpriteHandle_SetActiveFlag(effect->handles[i], active);
         SpriteHandle_RecomputeCull(effect->handles[i]);
@@ -346,24 +347,24 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     scale = this->scale;
     x = this->x;
     scale += fade->Value();
-    item->SetItemPos(y + (childOffsets[3] + childOrigins[variant][1]), x + (childOffsets[2] + childOrigins[variant][0]));
+    item->SetItemPos(y + (childOffsets[3] + childOrigins[variant].y), x + (childOffsets[2] + childOrigins[variant].x));
     item->SetItemScale(scale);
     item->color = color;
     item->active = active;
     if (active) {
         item->Draw();
     }
-    effect->SetPos(y + (childOffsets[1] + childOrigins[variant][1]),
-                   x + (childOffsets[0] + childOrigins[variant][0]));
+    effect->SetPos(y + (childOffsets[1] + childOrigins[variant].y),
+                   x + (childOffsets[0] + childOrigins[variant].x));
     effect->scale = scale;
     DrawEffect(active);
-    SpriteHandle_SetPos(handle, x + (childOffsets[0] + childOrigins[variant][0]),
-                        y + (childOffsets[1] + childOrigins[variant][1]));
+    SpriteHandle_SetPos(handle, x + (childOffsets[0] + childOrigins[variant].x),
+                        y + (childOffsets[1] + childOrigins[variant].y));
     SpriteHandle_SetScale(handle, scale, scale);
     SpriteHandle_SetActiveFlag(handle, active);
     SpriteHandle_RecomputeCull(handle);
-    overlay->SetPos(y + (childOffsets[1] + childOrigins[variant][1]),
-                    x + (childOffsets[0] + childOrigins[variant][0]));
+    overlay->SetPos(y + (childOffsets[1] + childOrigins[variant].y),
+                    x + (childOffsets[0] + childOrigins[variant].x));
     overlay->scale = scale;
     DrawOverlay(active);
 }

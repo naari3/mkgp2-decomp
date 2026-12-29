@@ -4,6 +4,7 @@
  * 0x8039B990..0x8039BF88 and the RTTI .sdata. The constructor addresses
  * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
+#include "game/types/Vec2.h"
 #include "game/InputButtons.h"
 #include "game/clFlow.h"
 #include "game/InputMgr.h"
@@ -80,7 +81,7 @@ struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
 #include "game/types/clInputInterface.h"
 /* .rodata 8039B990..8039BF3C: the shared curves, then the tables below. */
 #include "game/speed_curves.h"
-static const float iconOffsets[4][2] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
+static const Vec2 iconOffsets[4] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
 static const short animIds[8] = { 6511, 6512, 6513, 6514, 6515, 6516, 6517, 6518 };
 static const ArrowLayout courseArrows[16] = {
         { 0.0f, 0.0f, 0.0f, 145.0f, 185.0f, -50.0f },
@@ -402,7 +403,7 @@ static inline CourseLayout *PeerCourse(const PcbLinkSlot *slot, int *out) {
 }
 
 static inline float ShowPeerIcon(CourseIcon &icon, const CourseLayout &row, float x) {
-    icon.ctrl.Show(x + iconOffsets[icon.index][0], row.y + iconOffsets[icon.index][1], 1.0f);
+    icon.ctrl.Show(x + iconOffsets[icon.index].x, row.y + iconOffsets[icon.index].y, 1.0f);
     return 1.0f;
 }
 void UpdateRemoteIcons(clFlowCourse *self, float &pageX);

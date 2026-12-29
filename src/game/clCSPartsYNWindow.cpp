@@ -2,6 +2,7 @@
  * 0x8014640C..0x801477BC: clCSPartsYNWindow, the yes/no (continue) window.
  * -inline deferred: the functions are written in reverse address order.
  */
+#include "game/types/Vec2.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/GameIds.h"
 #include "game/types/InputPlayer.h"
@@ -22,7 +23,7 @@ struct InputManager;
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's
  * static initializer fills it. */
-extern const float g_ynWindowButtonOffsets[2][2] = {
+extern const Vec2 g_ynWindowButtonOffsets[2] = {
     { 178.0f, 306.0f },
     { 478.0f, 306.0f }
 };
@@ -30,9 +31,9 @@ extern const float kYNWindowButtonTint[2][4] = {
     { 1.0f, 1.0f, 1.0f, 1.0f },
     { 0.5f, 0.5f, 1.0f, 1.0f }
 };
-extern const float g_ynWindowBurstDirs[2][2] = {
-    { 320.0f - g_ynWindowButtonOffsets[0][0], 262.0f - g_ynWindowButtonOffsets[0][1] },
-    { 320.0f - g_ynWindowButtonOffsets[1][0], 262.0f - g_ynWindowButtonOffsets[1][1] }
+extern const Vec2 g_ynWindowBurstDirs[2] = {
+    { 320.0f - g_ynWindowButtonOffsets[0].x, 262.0f - g_ynWindowButtonOffsets[0].y },
+    { 320.0f - g_ynWindowButtonOffsets[1].x, 262.0f - g_ynWindowButtonOffsets[1].y }
 };
 #include <stdio.h>
 class clCSPartsYNWindow;
@@ -301,8 +302,8 @@ void clCSPartsYNWindow::Update() {
                     s->scy = s->scx;
                 } else if (t <= 25.0f) {
                     float k = 0.06666667f * (t - 10.0f);
-                    s->ox = k * g_ynWindowBurstDirs[i][0];
-                    s->oy = k * g_ynWindowBurstDirs[i][1];
+                    s->ox = k * g_ynWindowBurstDirs[i].x;
+                    s->oy = k * g_ynWindowBurstDirs[i].y;
                     s->scx = 1.75f * k + 0.75f;
                     s->scy = s->scx;
                 }
@@ -352,8 +353,8 @@ void clCSPartsYNWindow::Update() {
                 }
             }
         }
-        s->ox += g_ynWindowButtonOffsets[i][0];
-        s->oy += g_ynWindowButtonOffsets[i][1];
+        s->ox += g_ynWindowButtonOffsets[i].x;
+        s->oy += g_ynWindowButtonOffsets[i].y;
         float k;
         if (s->sel < 5.0f) {
             k = 0.75f - 0.08f * (0.2f * s->sel);

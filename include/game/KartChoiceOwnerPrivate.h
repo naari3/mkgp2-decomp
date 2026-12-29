@@ -1,6 +1,7 @@
 #ifndef GAME_KARTCHOICEOWNERPRIVATE_H
 #define GAME_KARTCHOICEOWNERPRIVATE_H
 
+#include "game/types/Vec2.h"
 #include "game/ResourceTable.h"
 #include "game/FlowScene.h"
 #include "game/types/clFaceEffect.h"
@@ -28,7 +29,7 @@ public:
     void HideFaceRank();
 };
 extern "C" {
-extern const float g_faceRankHudPos[2][2];
+extern const Vec2 g_faceRankHudPos[2];
 /* The face-rank code passes the corner alpha and the active flag as ints;
  * SpriteHandle.h gives these forms only under its macros, which the
  * includers of this header do not all set. */

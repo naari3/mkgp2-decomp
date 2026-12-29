@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLCRSDISP_H
 #define GAME_TYPES_CLCRSDISP_H
 
+#include "game/types/Vec2.h"
 #include "game/types/clCDispInterface.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
@@ -27,7 +28,7 @@ double cos(double x);
 struct PathManager;
 
 extern "C" {
-extern const float g_crsDispPosByMode[3][2];
+extern const Vec2 g_crsDispPosByMode[3];
 extern const MapInfo kCourseMapInfo[][3];
 void SpriteHandle_GetResourceSize(int id, float *x, float *y);
 }
@@ -82,8 +83,8 @@ struct clCrsDisp : clCDispInterface {
         } else if (g_gameMode == GAMEMODE_VS) {
             m = 2;
         }
-        x = g_crsDispPosByMode[m][0];
-        y = g_crsDispPosByMode[m][1];
+        x = g_crsDispPosByMode[m].x;
+        y = g_crsDispPosByMode[m].y;
         rotation = 0.0f;
         float w, h;
         SpriteHandle_GetResourceSize(resId, &w, &h);

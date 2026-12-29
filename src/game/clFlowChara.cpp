@@ -5,6 +5,7 @@
  * no card, or the card asks for a photo), the cup select (Grand Prix) or the
  * course select. .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4;
  * the functions reach both through shared pool bases. */
+#include "game/types/Vec2.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
@@ -135,7 +136,7 @@ FrameParam g_charaFrameParams[13] = {
     { 0x16A7, 0x16A8, 0x168B, 0, 0, 40.0f, 492.0f, 204.0f },
 };
 
-float g_charaArrowPos[13][2] = {
+Vec2 g_charaArrowPos[13] = {
     { 82.0f, 135.0f }, { 146.0f, 135.0f }, { 210.0f, 135.0f }, { 274.0f, 135.0f },
     { 338.0f, 135.0f }, { 402.0f, 135.0f }, { 466.0f, 135.0f }, { 115.0f, 203.0f },
     { 179.0f, 203.0f }, { 243.0f, 203.0f }, { 314.0f, 203.0f }, { 378.0f, 203.0f },
@@ -205,16 +206,16 @@ clFlowChara::clFlowChara() {
     }
     if (leftArrow != 0) {
         Sprite *spr = leftArrow;
-        float x = g_charaArrowPos[selection][0];
-        float y = g_charaArrowPos[selection][1];
+        float x = g_charaArrowPos[selection].x;
+        float y = g_charaArrowPos[selection].y;
 
         spr->SetPos(x, y);
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
         Sprite *spr = rightArrow;
-        float x = 100.0f + g_charaArrowPos[selection][0];
-        float y = g_charaArrowPos[selection][1];
+        float x = 100.0f + g_charaArrowPos[selection].x;
+        float y = g_charaArrowPos[selection].y;
 
         spr->SetPos(x, y);
         rightArrow->layer = 5;
@@ -438,12 +439,12 @@ int clFlowChara::Update() {
                 FlowCaption_SetValue(captions[this->selection]);
                 PlaySelectChangeSE();
                 if (this->leftArrow) {
-                    this->leftArrow->SetPos(g_charaArrowPos[this->selection][0],
-                                            g_charaArrowPos[this->selection][1]);
+                    this->leftArrow->SetPos(g_charaArrowPos[this->selection].x,
+                                            g_charaArrowPos[this->selection].y);
                 }
                 if (this->rightArrow) {
-                    this->rightArrow->SetPos(100.0f + g_charaArrowPos[this->selection][0],
-                                             g_charaArrowPos[this->selection][1]);
+                    this->rightArrow->SetPos(100.0f + g_charaArrowPos[this->selection].x,
+                                             g_charaArrowPos[this->selection].y);
                 }
             }
         }
