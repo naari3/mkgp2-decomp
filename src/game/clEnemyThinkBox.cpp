@@ -186,8 +186,7 @@ static void InitializeSlot(int i, int flag) {
             g_aiPairRecords[i].kartId = ctrl->GetPathId();
             g_aiPairRecords[i].driver = ctrl->GetDriver();
             if (g_gameMode == GAMEMODE_GP) {
-                KartTuningEntry *tuning = GetSlotTuning(i);
-                if (tuning->avoidMode == 1)
+                if (GetSlotTuning(i)->avoidMode == 1)
                     ctrl->SetAvoidance(0);
                 else
                     ctrl->SetAvoidance(1);
@@ -637,8 +636,7 @@ inline float clEnemyThink::LapBonus(int kart) {
     int lap;
     int rank = GetDriver()->rank;
     lap = GetDriver()->lap;
-    int difference = GetWaypointIndex();
-    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
+    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, GetWaypointIndex(), rank);
 }
 inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kart) {
     int rank = ctrl->GetDriver()->rank;
@@ -938,8 +936,7 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
                 Vec to;
                 float ny = n[1][3];
                 float nz = n[2][3];
-                float nx = n[0][3];
-                to.x = nx;
+                to.x = n[0][3];
                 to.y = ny;
                 to.z = nz;
                 float distance = PSVECSquareDistance(&to, &from);

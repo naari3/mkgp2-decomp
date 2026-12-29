@@ -190,8 +190,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
     self->velocity.y = -1.0f;
     self->EaseScale(1.0f);
-    int collision = self->CheckCollision();
-    switch (collision) {
+    switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
         if (self->subStep == ITEM_DROPPED_SETTLED) {
             lastHit = 1;

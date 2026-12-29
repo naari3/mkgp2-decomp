@@ -436,8 +436,7 @@ void clMnCardRenew::Update() {
         fader->Step();
         if (fader->Done()) {
             Menu_RestartTimerOnCoin(this->coins, timer, 1201);
-            unsigned char ready = CreditReady();
-            creditReady = ready;
+            creditReady = CreditReady();
             state = STATE_MAIN;
             if (!choice) {
                 choice = new ChoicePanel(0, 0, 5);

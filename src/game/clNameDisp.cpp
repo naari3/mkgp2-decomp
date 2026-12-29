@@ -240,8 +240,7 @@ void clNameDisp::Update() {
             slide->Set(0.0f, 220.0f, 7);
         }
     }
-    float value = slide->Value();
-    text->SetPos(g_nameDispTextPos[index].x - value, g_nameDispTextPos[index].y);
+    text->SetPos(g_nameDispTextPos[index].x - slide->Value(), g_nameDispTextPos[index].y);
     float scale = pop->Value();
     text->SetScale(scale, scale);
     context->Draw(text, layer);

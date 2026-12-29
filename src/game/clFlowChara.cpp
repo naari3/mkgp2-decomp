@@ -197,17 +197,13 @@ clFlowChara::clFlowChara() {
     if (leftArrow != 0) {
         Sprite *spr = leftArrow;
         float x = g_charaArrowPos[selection].x;
-        float y = g_charaArrowPos[selection].y;
-
-        spr->SetPos(x, y);
+        spr->SetPos(x, g_charaArrowPos[selection].y);
         leftArrow->layer = 5;
     }
     if (rightArrow != 0) {
         Sprite *spr = rightArrow;
         float x = 100.0f + g_charaArrowPos[selection].x;
-        float y = g_charaArrowPos[selection].y;
-
-        spr->SetPos(x, y);
+        spr->SetPos(x, g_charaArrowPos[selection].y);
         rightArrow->layer = 5;
     }
     int mileage = GetCoinMilage(&g_playerData);
@@ -588,13 +584,11 @@ int clFlowChara::Update() {
             normals[selection]->DriveAnimMatrix();
         }
         if (alternateNormals[selection] && joint) {
-            MtxPtr matrix = HSD_JObjGetMtxPtr(joint);
-            alternateNormals[selection]->SetAnimBinding(matrix);
+            alternateNormals[selection]->SetAnimBinding(HSD_JObjGetMtxPtr(joint));
             alternateNormals[selection]->Exec();
             alternateNormals[selection]->DriveAnimMatrix();
         } else if (models[selection] && joint) {
-            MtxPtr matrix = HSD_JObjGetMtxPtr(joint);
-            models[selection]->kartMtx = matrix;
+            models[selection]->kartMtx = HSD_JObjGetMtxPtr(joint);
             models[selection]->Update();
         }
     }
@@ -841,6 +835,5 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     }
     texMgr->SetTexture(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS));
     texMgr->SetPos(100.0f, 389.0f);
-    float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
-    texMgr->advance = spacing;
+    texMgr->advance = isEnglishVersion() == 0 ? -2.0f : -2.5f;
 }

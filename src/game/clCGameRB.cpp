@@ -1122,8 +1122,7 @@ void RIRival::Update() {
     }
 
     if (holdFrames != 0) {
-        unsigned char started = IsRaceStarted();
-        car->ApplyInput(0.0f, 0.0f, 0.0f, started);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, IsRaceStarted());
     } else {
         car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }

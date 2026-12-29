@@ -209,8 +209,7 @@ int clFlowEntryBT::Step() {
             dialog = 0;
         }
     } else {
-        OSTime now = OSGetTime();
-        if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
+        if (OSTicksToMilliseconds(OSGetTime() - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
             if (g_localPcbRole != PCBROLE_NONE) {
                 g_gameMode = GAMEMODE_VS;
                 SetTimerModeEnabled(1);

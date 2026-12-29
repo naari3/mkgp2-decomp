@@ -481,8 +481,7 @@ extern "C" int MiniGame_GetTimerValue() {
 /* The distance the jump-distance game (clCGameDN) must reach; the table
  * lookup is gone in this build, so it is always 0. */
 extern "C" int MiniGame_GetTargetDistance() {
-    int cup = CupIndex();
-    if (cup < 0 || IsUraCourseFromSubMode() < 0) {
+    if (CupIndex() < 0 || IsUraCourseFromSubMode() < 0) {
         return 0;
     }
     return 0;

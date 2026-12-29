@@ -14907,6 +14907,16 @@ destructor of an owner) are dropped.
 clNormal3D turned with its joint walkers as members (BlendOrCopy,
 CopyTransform) and BlendQuatLerp reading the two sides of each axis into
 locals before it blends them: that passes the 30 statements.
+Leftovers of the first matching pass, tried everywhere 12-29 with
+`tools/helpers/try_rewrites.py` (it keeps a rewrite only where the whole
+object stays the same): bare blocks (about 200 gone), a variable declared at
+the top and first set further down (140 joined; where one refuses, moving all
+of its block does not match either, so it really stood at the top), `else { if`
+(94), a second pointer walking next to a counter (15), a temporary read once
+in the next line (90 gone, 97 needed). Run a rule again on a file after
+rewriting it: one clean-up often frees another. `(a < b) ? 1 : 0` and
+`if (a < b) return 1; return 0;` never match as `a < b`: the original wrote
+them out.
 Not solved: clRsCard (noauto). With `-inline deferred` alone four calls of the
 target are expanded (12-29, tools/inltrace.py): DrawError (29 statements, two
 short of staying a call), Select (23, estimate 210), the clRsCard constructor

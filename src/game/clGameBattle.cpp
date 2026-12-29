@@ -315,8 +315,7 @@ void VSMode_Init(void* self_)
             if (i == g_vsMyPcb) g_itemSelects[i] = new ItemSelect(slot, 1);
             else g_itemSelects[i] = new ItemSelect(slot, 0);
             g_carObjects[i]->itemSelect = g_itemSelects[i];
-            ItemSelect* select = g_itemSelects[i];
-            g_carObjects[i]->GetDriver()->itemSelect = select;
+            g_carObjects[i]->GetDriver()->itemSelect = g_itemSelects[i];
             if (g_itemChoiceMode == ITEMCHOICE_THREE) {
                 g_itemSelects[i]->AddSlotItem(peer->info.items[0]);
                 g_itemSelects[i]->AddSlotItem(peer->info.items[1]);
@@ -882,8 +881,7 @@ int clGameBattle::Update()
                 render->gapToNext = -1;
                 for (int j = 0; j < CAR_SLOTS; j++) {
                     if (g_carObjects[j] != 0) {
-                        int gap = g_vsPathManager->CompareKartProgress(g_carPathIds[i], g_carPathIds[j]);
-                        g_carObjects[j]->GetDriver()->gapToLeader = gap;
+                        g_carObjects[j]->GetDriver()->gapToLeader = g_vsPathManager->CompareKartProgress(g_carPathIds[i], g_carPathIds[j]);
                     }
                 }
             } else {
@@ -986,8 +984,7 @@ int clGameBattle::Update()
         /* host: publish each kart's next roulette value */
         for (int i = 0; i < CAR_SLOTS; i++) {
             if (g_carObjects[i] != 0) {
-                unsigned short next = g_itemSelects[i]->slot + 1;
-                RingBuffer_GetKartSlot(i)->rouletteSlot = next;
+                RingBuffer_GetKartSlot(i)->rouletteSlot = g_itemSelects[i]->slot + 1;
             }
         }
     }

@@ -305,8 +305,7 @@ struct clMnCard : clSceneInterface {
         list->Add(new clMnCardT0, 0);
         clMnTaskInterface *task = seq->Find(0);
         if (task) {
-            int n = step;
-            dynamic_cast<clMnCardT0 *>(task)->result = n;
+            dynamic_cast<clMnCardT0 *>(task)->result = step;
         }
     }
 };

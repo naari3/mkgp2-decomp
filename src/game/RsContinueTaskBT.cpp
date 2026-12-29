@@ -158,8 +158,7 @@ void clRsContinueTaskBT::Select() {
         return;
     }
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    int mode = detail->Choice();
-    bool active = mode != 0;
+    bool active = detail->Choice() != 0;
     Menu_MoveYesNo(cursor, in->dir);
     if (timeLeft > 0.5f) {
         c = CreditMgr_GetCoinCount(0);

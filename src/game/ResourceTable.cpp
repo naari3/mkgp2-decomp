@@ -15916,8 +15916,7 @@ const char *ResourceTable_GetFilePathPtr(int id) {
     if (id < RES_MAIN_COUNT) {
         ResourceTableEntry *entry = ResourceTable_Find(id);
         if (entry != 0) {
-            short pathIndex = entry->pathIndex;
-            return kResourcePathTable[pathIndex];
+            return kResourcePathTable[entry->pathIndex];
         }
         return 0;
     }
@@ -15926,8 +15925,7 @@ const char *ResourceTable_GetFilePathPtr(int id) {
 
 const char *ResourceTable_GetName(int id) {
     if (id < RES_MAIN_COUNT) {
-        ResourceTableEntry *entry = ResourceTable_Find(id);
-        if (entry != 0) {
+        if (ResourceTable_Find(id) != 0) {
             return g_resTableExtName;
         }
         return 0;

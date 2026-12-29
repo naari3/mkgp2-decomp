@@ -2477,8 +2477,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (active) {
         /* The magnitude is kept in a named local: that also keeps the
          * comparison the way round the target has it. */
-        float magnitude = Math_FAbs(bus->slipYawRate);
-        if (magnitude && !fx->spin) {
+        if (Math_FAbs(bus->slipYawRate) && !fx->spin) {
             fx->spin = DrawEffect_SpawnDirect(KartFx_Spin_Update);
             if (fx->spin) fx->spin->work.driver = fx->kart;
         }
@@ -2936,9 +2935,7 @@ void KartFx_Star_Update(DrawEffect *self) {
         payload->timers[0] = 120;
     if (payload->timers[0]) self->slot.alpha = 1.0f;
     else {
-        float current = self->slot.alpha;
-        float faded = current - 0.05f;
-        self->slot.alpha = faded;
+        self->slot.alpha -= 0.05f;
         if (self->slot.alpha < 0.0f) self->slot.alpha = 0.0f;
     }
     if (self->slot.alpha) {

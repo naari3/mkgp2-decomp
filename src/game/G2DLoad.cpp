@@ -443,11 +443,9 @@ inline void clSprite::SetMixFormat() {
     }
     GXSetVtxDescv(mixDescS56);
     if (depth) {
-        const GXVtxAttrFmtList *table = mixDepthS56;
-        GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
+        GXSetVtxAttrFmtv(GX_VTXFMT0, &mixDepthS56[offset]);
     } else {
-        const GXVtxAttrFmtList *table = mixFlatS56;
-        GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
+        GXSetVtxAttrFmtv(GX_VTXFMT0, &mixFlatS56[offset]);
     }
 }
 /* Loads the sprite's texture (and its palette) into texture map 7 unless it

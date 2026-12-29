@@ -273,8 +273,7 @@ int clCGameWC::Update() {
     }
     if (finished == 0) {
         Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
-        RCDirLine *goal = dirLine;
-        if (RC_PastGoal(&p, goal)) {
+        if (RC_PastGoal(&p, dirLine)) {
             cleared = 1;
             finished = 1;
             car->GetDriver()->ResetOnGoal();

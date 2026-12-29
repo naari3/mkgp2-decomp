@@ -335,8 +335,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     }
     int cup = g_cupId - 1;
-    int round = g_longRoundFlag;
-    int index = round + cup * 4 + g_reverseRoundFlag * 2;
+    int index = g_longRoundFlag + cup * 4 + g_reverseRoundFlag * 2;
     if (g_ccClass == CCCLASS_150) {
         if ((&g_playerData.completed[1][0][0])[index] == 1) g_taGhostEnabled = 1;
         else g_taGhostEnabled = 0;

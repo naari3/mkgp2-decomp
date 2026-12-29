@@ -467,8 +467,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
 
                     KartDriver_ReadMatrix(m, kart);
                     Mtx44_GetTranslation_ColMajor(&pos, m);
-                    float yaw = Mtx44_GetYawOfPosZ(m);
-                    Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
+                    Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - Mtx44_GetYawOfPosZ(m));
                     float dist = Vec3_HorizontalDistance(&hand->position, &pos);
                     if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
                         hand->common.target = kart;

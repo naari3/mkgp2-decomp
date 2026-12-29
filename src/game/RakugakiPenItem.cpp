@@ -149,8 +149,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
             Item_HitOnWithShadow(item);
-            Vec groundPos = item->position;
-            ItemObject_GetGroundTypeAt(groundPos, &work->u14.groundY);
+            ItemObject_GetGroundTypeAt(item->position, &work->u14.groundY);
             work->u14.groundY = item->position.y - work->u14.groundY;
             item->sprite.SetAnim(1);
             item->sprite.SetSpeed(2.0f);
@@ -265,8 +264,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     float ground;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
-        Vec initialPosition = item->position;
-        ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY);
+        ItemObject_GetGroundTypeAt(item->position, &work->u14.groundY);
         Item_BeginFallFade(item, &work->timers[0]);
         if (work->target != 0) {
             Item_HoldToKart(item, work, &initialRoot);
@@ -285,8 +283,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     }
     if (work->target == 0) {
         Item_FallUnlessTimeout(item, -0.1f);
-        Vec groundPosition = item->position;
-        if (ItemObject_GetGroundTypeAt(groundPosition, &ground)) {
+        if (ItemObject_GetGroundTypeAt(item->position, &ground)) {
             item->position.y += ground - work->u14.groundY;
             work->u14.groundY = ground;
         }
@@ -344,8 +341,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         case ITEM_STEP_SETUP: {
             Item_Stop(item);
             Mtx44_Inverse_GaussJordan(inverse, joint);
-            Vec initialPosition = item->position;
-            Mtx44_TransformVec3(&work->anchor, inverse, initialPosition);
+            Mtx44_TransformVec3(&work->anchor, inverse, item->position);
             Vec3_Copy(&work->vel, &work->anchor);
             work->u14.t = 0.0f;
             work->u18.step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / DEG_TO_RAD(10.0f));
@@ -396,8 +392,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             }
             break;
         }
-        Vec localPosition = work->anchor;
-        Mtx44_TransformVec3(&item->position, joint, localPosition);
+        Mtx44_TransformVec3(&item->position, joint, work->anchor);
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =

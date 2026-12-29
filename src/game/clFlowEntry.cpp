@@ -165,8 +165,7 @@ int clFlowEntry::Poll() {
         return next;
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    int peers = CountPeersWithRole(1);
-    if (PcbSync_CountJoinedPcbsAdvancedKarts() <= peers) {
+    if (PcbSync_CountJoinedPcbsAdvancedKarts() <= CountPeersWithRole(1)) {
         done = 1;
     } else if (PcbSyncTable_GetMyValue() <= 0.0f) {
         done = 1;

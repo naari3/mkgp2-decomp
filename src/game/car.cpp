@@ -693,11 +693,9 @@ inline void ItemSecondaryLane::TickTimeout() {
     if (itemId >= 0) {
         unsigned char expired = 0;
         blend -= 1.0f / 60.0f;
-        int id = itemId;
-        switch (id) {
+        switch (itemId) {
         case ITEM_BANANA_TRAIN: {
-            unsigned char hit = owner->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN_DONE);
-            if (hit == 1) {
+            if (owner->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN_DONE) == 1) {
                 expired = 1;
             }
             break;

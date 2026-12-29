@@ -355,8 +355,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: {
         self->work.offset.y -= 0.1f;
         Angle_TurnBy(self->work.twinkle.phase, 30.0f);
-        float wave = sinf(self->work.twinkle.phase);
-        float pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
+        float pulse = ((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f;
         self->scale = self->work.twinkle.size * pulse;
         if (self->work.driver) {
             Vec translation;

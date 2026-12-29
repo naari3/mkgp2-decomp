@@ -489,8 +489,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     Vec3c axis;
     SetVec(&axis, v.x, v.y, v.z);
     CrossVec(&axis, &up, &axis);
-    float length2 = axis.Dot(axis);
-    if (length2 > 0.0f) {
+    if (axis.Dot(axis) > 0.0f) {
         axis.Normalize();
         spin = axis;
     } else {

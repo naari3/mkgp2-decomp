@@ -714,8 +714,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
         SubtractFrom(delta, previous);
-        float length = delta.Length();
-        if (length) {
+        if (delta.Length()) {
             PushAlong(position, delta, startDashSpeed);
             --startDashFrames;
             visual->SetDashFx(1);
@@ -724,8 +723,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
     } else if (0.0f < startDashSpeed) {
         Vec3c delta(position.x, position.y, position.z);
         SubtractFrom(delta, previous);
-        float length = delta.Length();
-        if (length) {
+        if (delta.Length()) {
             PushAlong(position, delta, startDashSpeed);
             startDashSpeed *= 0.8f;
             if (startDashSpeed < 0.1f) startDashSpeed = 0.0f;

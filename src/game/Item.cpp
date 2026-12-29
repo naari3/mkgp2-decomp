@@ -1132,8 +1132,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
             Vec position = { 0.0f, 5.0f, 0.0f };
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_Distance(&this->position, &position) < radius) {
-                int classification = ClassifyHit(driver);
-                switch (classification) {
+                switch (ClassifyHit(driver)) {
                 case ITEMCOLL_HIT:
                     DispatchHit(0, &position, driver);
                     break;
@@ -1165,8 +1164,7 @@ void ItemObject::PropagateHitToAllDrivers(KartDriver *excluded)
             if (excluded != 0 && excluded == driver) {
                 continue;
             }
-            int classification = ClassifyHit(driver);
-            switch (classification) {
+            switch (ClassifyHit(driver)) {
             case ITEMCOLL_HIT:
                 DispatchHit(0, &position, driver);
                 break;
@@ -1244,8 +1242,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Vec jointPosition;
 
     if (this == 0) return;
-    float characterScale = Item_HeldScaleForChara(common.driver->chara);
-    float scale = baseScale * characterScale;
+    float scale = baseScale * Item_HeldScaleForChara(common.driver->chara);
     switch (mode) {
     case ITEMHOLD_AS_IS: this->scale = scale; break;
     case ITEMHOLD_FADE_IN:
@@ -1292,8 +1289,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
         FadeIn(0.1f);
         break;
     }
-    float characterScale = Item_HeldScaleForChara(common.driver->chara);
-    this->scale = scale * characterScale;
+    this->scale = scale * Item_HeldScaleForChara(common.driver->chara);
     sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }

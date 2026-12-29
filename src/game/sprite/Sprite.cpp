@@ -586,8 +586,7 @@ static float SpriteAnim_RotateY(float x, float y, float angle) {
 static double SpriteAnim_Magnitude(float scale) { return __fabs(scale); }
 
 static float SpriteAnim_ScaleTranslate(float value, float scale, float translation) {
-    double magnitude = SpriteAnim_Magnitude(scale);
-    return value * (float)magnitude + translation;
+    return value * (float)SpriteAnim_Magnitude(scale) + translation;
 }
 
 /* Finds, at the animation's current time, the first layer (lowest layer

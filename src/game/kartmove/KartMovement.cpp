@@ -279,8 +279,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     float response = this->response;
     previousSpeed = drag * previousSpeed;
     force += response * previousSpeed;
-    float targetSpeed = desiredVelocity.Length();
-    if (this->velocity.Length() > targetSpeed) force *= 0.3f;
+    if (this->velocity.Length() > desiredVelocity.Length()) force *= 0.3f;
     float limit = gripScale * (gripLimit + boostGrip);
     float targetResponse, targetDamping;
     if (force > limit) {
@@ -418,8 +417,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             } else {
                 float offset = config->yawOffset;
                 float gain = config->yawGain;
-                float turnMagnitude = fabsf(turn);
-                yawCorrection *= YawScale(gain, offset, turnMagnitude);
+                yawCorrection *= YawScale(gain, offset, fabsf(turn));
                 yaw -= yawCorrection;
             }
         } else if (0.0f == steerTurn) {
@@ -527,8 +525,7 @@ void KartMovement::ApplyYaw() {
     if (0.0f != angle) {
         float half = 0.5f * angle;
         float scale = LUTTrig_SinRad(half) / angle;
-        float cosHalf = LUTTrig_CosRad(half);
-        SetQuat(q, target.x * scale, target.y * scale, target.z * scale, cosHalf);
+        SetQuat(q, target.x * scale, target.y * scale, target.z * scale, LUTTrig_CosRad(half));
         Matrix44 rotation;
         rotation.Identity();
         rotation.SetRotation(q);
@@ -634,8 +631,7 @@ void KartMovement::UpdateGroundContact() {
         fallVelocity.y += 1.0f;
         if (fallVelocity.y > 0.0f) fallVelocity.y = 0.0f;
     }
-    float len = groundNormal.Length();
-    if (len > 0.0f) {
+    if (groundNormal.Length() > 0.0f) {
         groundNormal.Normalize();
     } else {
         float x, y;

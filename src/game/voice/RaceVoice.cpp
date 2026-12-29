@@ -2680,8 +2680,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
         }
     }
     if (priority != -1) {
-        short voice = RaceVoice_NameOfSlot(selectedEntry);
-        VoiceQueue_Push(voice, priority, 1, 1);
+        VoiceQueue_Push(RaceVoice_NameOfSlot(selectedEntry), priority, 1, 1);
         if ((g_voiceTickCounter & 1) == 0) {
             VoiceQueue_Push(VOICE_LIVE_Z085, priority, 1, 1);
         } else {
@@ -3230,11 +3229,9 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     g_goalFanfarePlayerIndex = g_voiceTopParticipantEntry;
     g_goalTriggerPlayerIndex = g_voiceLeaderEntry;
     g_goalFanfarePlayerId = g_raceEntryArray[g_voiceTopParticipantEntry].rank;
-    OSTime time = OSGetTime();
-    g_goalFanfarePhaseTime = time;
+    g_goalFanfarePhaseTime = OSGetTime();
     {
-        OSTime time = OSGetTime();
-        g_goalCloseCallTime = time;
+        g_goalCloseCallTime = OSGetTime();
     }
     for (int rankIndex = 0; rankIndex < 8; rankIndex++) {
         g_voiceRankEntries[rankIndex] = RaceVoice_FindEntryByPlayer(rankIndex);
@@ -4166,13 +4163,11 @@ unsigned char RaceVoice_TickLeaderCall(void) {
     if (g_voiceLeaderEntry == -1) {
         return 0;
     }
-    int mode = g_gameMode;
-    if (mode == 0) {
+    if (g_gameMode == 0) {
         if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
             return 0;
         }
-        float remaining = VoiceQueue_GetRemainingSeconds();
-        if (remaining < 3.0f) {
+        if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
             switch (g_raceEntryArray[g_voiceTopParticipantEntry].rank) {
             case 0:
                 other = RaceVoice_FindEntryByPlayer(1);

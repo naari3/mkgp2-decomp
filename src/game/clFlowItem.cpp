@@ -502,8 +502,7 @@ void RefillChoice::Update() {
         if (groups[i]) {
             Sprite *sprite = groups[i]->sprite;
             float y = ys[row];
-            float x = xs[column];
-            sprite->SetPos(x, y);
+            sprite->SetPos(xs[column], y);
             groups[i]->sprite->AdvanceAnim(0.0165f);
         }
     }

@@ -290,8 +290,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
     front->Sample(RES_SYSFONT_DIGIT_0 + 10, &pos);
-    int dx = RankingNameOffset();
-    labelPos[2][0] = pos.x + dx;
+    labelPos[2][0] = pos.x + RankingNameOffset();
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 10, RES_BLANK);

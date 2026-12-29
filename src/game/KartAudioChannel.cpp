@@ -75,9 +75,7 @@ static int GetSourceItemId(int itemId) {
  * SetPrimaryItemVisual and ItemEffectBus::ApplyItemConfirm): the power-up
  * loop for the own kart, or the item's start sound. */
 void KartAudioChannel::PlayItemConfirmSE(int itemId) {
-    int srcId = GetSourceItemId(itemId);
-
-    switch (srcId) {
+    switch (GetSourceItemId(itemId)) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
@@ -164,9 +162,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
  * StopSEByItemId and PlayHitConfirmSE compile to comparison trees,
  * PlayItemConfirmSE to a jump table (jumptable_803F9968 in .data). */
 void KartAudioChannel::StopSEByItemId(int itemId) {
-    int srcId = GetSourceItemId(itemId);
-
-    switch (srcId) {
+    switch (GetSourceItemId(itemId)) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:

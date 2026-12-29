@@ -76,8 +76,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
     }
     if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
     float height;
-    Vec pos = item->position;
-    if (ItemObject_GetGroundTypeAt(pos, &height)) {
+    if (ItemObject_GetGroundTypeAt(item->position, &height)) {
         item->position.y += height - state->u14.groundY;
         state->u14.groundY = height;
     }
@@ -211,8 +210,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         if (item->hitState == ITEMHIT_HIT) {
             item->hitState = ITEMHIT_OFF;
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                Vec pos = item->position;
-                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, pos);
+                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, item->position);
                 Item_KnockUp(item, 0.1f);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
             } else {

@@ -379,8 +379,7 @@ void clEnemyHitTornado::Update() {
         float f = (float)(e - 90) / 15.0f;
         float a = MTXDegToRad(90.0f);
         a *= f;
-        float c = cosf(a);
-        MoveTo(0.0f, 50.0f * c, 0.0f);
+        MoveTo(0.0f, 50.0f * cosf(a), 0.0f);
         if (e >= 105) {
             phase = TORNADO_GROW;
             MoveTo(0.0f, 0.0f, 0.0f);

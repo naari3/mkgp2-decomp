@@ -168,7 +168,6 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         float inv = 1.0f / Vec3_Magnitude(&delta);
         Vec3_Scale(0.1f * inv, &delta, &delta);
         Vec3_Add_DestFirst(&delta, &self->pos, &delta);
-        Vec attractor = delta;
-        self->slot.SetPositionFromVec(attractor);
+        self->slot.SetPositionFromVec(delta);
     }
 }

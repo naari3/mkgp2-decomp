@@ -111,8 +111,7 @@ void clMnCardT01::Finish() {
  * out the cursor moves to don't buy and the screen finishes. */
 void clMnCardT01::Select() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    int result = detail->Choice();
-    bool ready = result == 0;
+    bool ready = detail->Choice() == 0;
     int old = cursor;
     cursor += input->dir;
     int selection = cursor;
@@ -248,8 +247,7 @@ void clMnCardT01::Update() {
                 timer = g_cardMenuRetryTimeouts[1] + 1;
             }
             this->coins = coins;
-            unsigned char ready = CardCreditReady();
-            creditReady = ready;
+            creditReady = CardCreditReady();
             state = STATE_MAIN;
         }
         break;

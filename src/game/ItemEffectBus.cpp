@@ -593,8 +593,7 @@ ItemEffectBus::~ItemEffectBus() {}
  * the target calls. */
 void ItemEffectBus::Commit(ItemEffectMask mask) {
     if (mask & ITEMFX_OIL) {
-        int before = HasFlag(ITEMFX_OIL);
-        if (!before) {
+        if (!HasFlag(ITEMFX_OIL)) {
             driver->SetTireStage(TIRE_STAGE_OIL);
         }
     } else if (mask & ITEMFX_PUNCTURE) {

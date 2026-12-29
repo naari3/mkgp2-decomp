@@ -135,8 +135,7 @@ void clRsContinueTask::Finish() { delete this; }
  * unlocked). */
 void clRsContinueTask::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    int mode = detail->Choice();
-    bool active = mode != 0;
+    bool active = detail->Choice() != 0;
 
     Menu_MoveYesNo(cursor, in->dir);
     Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
@@ -210,8 +209,7 @@ confirmed:
             }
         }
         if (clear == 1 && !g_continueAfterGpClear) {
-            int round = g_roundIndex;
-            res->SetNext(cup, round);
+            res->SetNext(cup, g_roundIndex);
         }
     } else if (g_gameMode == GAMEMODE_VS) {
         g_continueAsBattleGuest = 1;

@@ -70,8 +70,7 @@ void Item_Tick_Explosion(ItemObject *self) {
                 w->fx->work.flags[0] = 1;
             }
         }
-        Vec pos = self->position;
-        SoundMgr_PlaySE_Positional(SE_EXPLOSION, pos);
+        SoundMgr_PlaySE_Positional(SE_EXPLOSION, self->position);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:

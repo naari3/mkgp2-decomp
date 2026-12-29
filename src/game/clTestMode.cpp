@@ -1391,8 +1391,7 @@ clTestMode::clTestMode(int pageId_)
     }
     SpriteSystem_EnsureInit();
     SpriteSystem_Begin();
-    Sprite *spr = new Sprite(0x1AE, 1, 320.0f, 137.0f);
-    g_testModeSprite = spr;
+    g_testModeSprite = new Sprite(0x1AE, 1, 320.0f, 137.0f);
 }
 clTestMode::~clTestMode()
 {
@@ -2545,8 +2544,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
                 next = TESTPAGE_TOP;
             else {
                 step = 0;
-                int selected = cursor;
-                next = selected + TESTPAGE_CARDRW_CLEANING;
+                next = cursor + TESTPAGE_CARDRW_CLEANING;
                 UI_PageDispatcher(TESTPHASE_ENTER);
             }
         }
@@ -2691,8 +2689,7 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
         ResetCardTest();
-        BackupData *backup = data;
-        keptCard = backup->card;
+        keptCard = data->card;
     }
     if (phase == TESTPHASE_INPUT) {
         if (step == RWSTEP_MENU) {
@@ -2877,8 +2874,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
         ResetCardTest();
-        BackupData *backup = data;
-        keptCard = backup->card;
+        keptCard = data->card;
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);

@@ -248,14 +248,12 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
 
 void ItemSelectChildSprite::OnRouletteStart() {
     countdown = 10;
-    float value = fade->Value();
-    fade->Set(value, 0.8f, 5);
+    fade->Set(fade->Value(), 0.8f, 5);
 }
 
 void ItemSelectChildSprite::OnItemDecided() {
     countdown = 30;
-    float value = fade->Value();
-    fade->Set(value, 0.0f, 10);
+    fade->Set(fade->Value(), 0.0f, 10);
 }
 
 /* Expanded inside ItemSelectChildSprite::Update; the stand-alone copy is emitted

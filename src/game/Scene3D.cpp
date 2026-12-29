@@ -35,8 +35,7 @@ static Mtx *Scene3D_GetView(clCamera *self) {
 
 inline void clCamera::BuildFrustum() {
     if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
-        float aspect = HSD_CObjGetAspect(cobj);
-        frustum.Build(MTXDegToRad(HSD_CObjGetFov(cobj)), aspect, nearClip, farClip);
+        frustum.Build(MTXDegToRad(HSD_CObjGetFov(cobj)), HSD_CObjGetAspect(cobj), nearClip, farClip);
     } else {
         DebugPrintf("************************************** \n");
         DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");

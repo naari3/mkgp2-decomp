@@ -17,6 +17,9 @@ Rules:
     compound  `x = x + y;` becomes `x += y;`.
     index   a pointer that steps through an array next to a counter
             (`for (i = 0; i < 4; i++, p++) p->x`) becomes `array[i].x`.
+    temp    `T v = e; x = v;` becomes `x = e;`.
+    once    `T v = a->b; f(v);` becomes `f(a->b);` (v used nowhere else; only a
+            path or a call with at most one plain argument).
 
 `(a < b) ? 1 : 0` to `a < b` and `if (a < b) return 1; return 0;` to
 `return a < b;` were tried the same way (12-29): none of 33 places match.
@@ -283,10 +286,39 @@ def index(text):
     return found
 
 
+def temp(m):
+    """T v = e; x = v; where nothing after it reads v."""
+    if m[1] != m[5] or m[2].strip() in NOT_A_TYPE or re.search(r'^\{', m[4]):
+        return None
+    lines = m.string[m.end():].split('\n')
+    rest = '\n'.join(lines[1:block_end([' ' * len(m[1]) + 'x'] + lines[1:], 0, len(m[1])) if len(lines) > 1 else 0])
+    if re.search(r'\b%s\b' % m[3], rest) or re.search(r'\b%s\b' % m[3], m[6]):
+        return None
+    return m[1] + m[6] + m[4] + ';'
+
+
+def once(m):
+    """T v = path or plain call; and one use of v in the next line, none later."""
+    if m[1] != m[5] or m[2].strip() in NOT_A_TYPE:
+        return None
+    word = re.compile(r'\b%s\b' % m[3])
+    lines = m.string[m.end():].split('\n')
+    rest = '\n'.join(lines[1:block_end([m[1] + 'x'] + lines[1:], 0, len(m[1]))])
+    new = m[1] + word.sub(lambda _: m[4], m[6])
+    if len(word.findall(m[6])) != 1 or word.search(rest) or len(new) > 110:
+        return None
+    if re.match(r'(for|while|do)\b', m[6]) or re.search(r'"[^"]*\b%s\b[^"]*"' % m[3], m[6]):
+        return None
+    return new
+
+
 RULES = {
     'blocks': blocks, 'decls': decls, 'fors': fors, 'elseif': elseif,
     'compound': by_pattern(r'^(\s*)([\w.>\[\]-]+) = \2 ([-+*/|&^]) ([^;\n]+);', compound),
     'index': index,
+    'temp': by_pattern(r'^( *)((?:const |unsigned |signed |struct )*[A-Za-z_][\w:]*(?: ?\*+| ))\s*(?:const )?(\w+) = ([^;]+);\s*\n( *)([^;\n{}]* = |return )\3;', temp),
+    'once': by_pattern(r'^( *)((?:const |unsigned |signed |struct )*[A-Za-z_][\w:]*(?: ?\*+| ))\s*(?:const )?(\w+) = '
+                       r'((?:[\w:]|->|\.|\[\w+\])+(?:\([\w>.-]*\))?);\s*\n( *)([^\n]*)$', once),
 }
 
 
