@@ -1150,6 +1150,13 @@ inline unsigned char KartDriver::IsHidden() {
     return !itemBus->HasFlag(ITEMFX_INVISIBLE) ? 0 : 1;
 }
 
+/* Draws one of the coarser models in the kart's place. */
+static inline void DrawLod(clNormal3D *&lod, float (*source)[4]) {
+    lod->BindMatrixSource(source);
+    lod->DriveAnimMatrix();
+    lod->RenderJObjTree(7);
+}
+
 /* Draws the parts of the kart `mode` names (KART_RENDER_*): nothing beyond
  * 1600 units or outside the view, the middle and far models from 200 and
  * 280 units on once the race runs, then the driver with the held accessory,
@@ -1185,15 +1192,11 @@ int KartDriver::Render(int mode, int context) {
         }
     } else if (lodFar != 0 && dist >= 78400.0f) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            lodFar->BindMatrixSource(matrixSource);
-            lodFar->DriveAnimMatrix();
-            lodFar->RenderJObjTree(7);
+            DrawLod(lodFar, matrixSource);
         }
     } else if (lodMid != 0 && dist >= 40000.0f) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            lodMid->BindMatrixSource(matrixSource);
-            lodMid->DriveAnimMatrix();
-            lodMid->RenderJObjTree(7);
+            DrawLod(lodMid, matrixSource);
         }
     } else {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {

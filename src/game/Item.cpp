@@ -1080,8 +1080,10 @@ void ItemObject::KnockOffStuckOnTarget(KartDriver *target) {
 }
 
 /* A call of its own: with driver->GetItemCollision() in the two loops below
- * their registers differ (121 lines). They do nothing on ITEMCOLL_DEFLECTED
- * and ITEMCOLL_NO_HIT. */
+ * their registers differ (121 lines). GetItemCollision as a free function
+ * taking a const KartDriver * fits the loops without this, but not
+ * CheckCollision. They do nothing on ITEMCOLL_DEFLECTED and
+ * ITEMCOLL_NO_HIT. */
 static int ClassifyHit(const KartDriver *kart)
 {
     return kart->GetItemCollision();
