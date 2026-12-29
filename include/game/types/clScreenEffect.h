@@ -11,8 +11,10 @@ extern "C++" {
 }
 
 /* The owned types derive from the plain ones in TransitionEffectPrivate.h
- * (tried 12-28: one class each with the constructor in it; RenderPass then
- * loses the registers its base pointers have, 30 words). The shake and the
+ * (tried 12-28 and 12-29: one class each with the constructor in it, with
+ * or without its empty destructor, and RenderPass reading the members
+ * through the auto_ptr instead of a local, in every combination; RenderPass
+ * then loses the registers its base pointers have). The shake and the
  * roulette have no plain part. */
 struct TransitionFadeInit : TransitionFade {
     TransitionFadeInit() { delay = 0.0f; remaining = 0.0f; }
