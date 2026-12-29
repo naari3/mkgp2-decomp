@@ -67,9 +67,7 @@ static inline IDEntry* IDEntryAlloc(void)
     IDEntry* entry;
 
     entry = HSD_ObjAlloc(HSD_IDGetAllocData());
-    if (!entry) {
-        __assert("id.c", 67, "entry");
-    }
+    HSD_ASSERT(67, entry);
     memset(entry, 0, sizeof(IDEntry));
 
     return entry;

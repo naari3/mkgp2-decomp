@@ -303,6 +303,11 @@ HSD_RenderPass HSD_GetCurrentRenderPass(void)
     return current_render_pass;
 }
 
+/* HSD_RequestInvalidate flags (pobj.c and tobj.c define the ones they use):
+ * the caches HSD_StartRender invalidates before the next pass. */
+#define HSD_CACHE_VTX 1
+#define HSD_CACHE_TEX 2
+
 void HSD_StartRender(HSD_RenderPass pass)
 {
     GXRenderModeObj* rmode = HSD_VIGetRenderMode();
@@ -314,10 +319,10 @@ void HSD_StartRender(HSD_RenderPass pass)
     }
     GXSetFieldMode(rmode->field_rendering, rmode->xfbHeight < rmode->viHeight);
     if (invalidate_flags) {
-        if (invalidate_flags & 1) {
+        if (invalidate_flags & HSD_CACHE_VTX) {
             GXInvalidateVtxCache();
         }
-        if (invalidate_flags & 2) {
+        if (invalidate_flags & HSD_CACHE_TEX) {
             GXInvalidateTexAll();
         }
         invalidate_flags = 0;

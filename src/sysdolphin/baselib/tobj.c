@@ -43,18 +43,11 @@ void HSD_TObjSetReflectionOffset(f32 a, f32 b)
     tobj_reflection_offset_on = 1;
 }
 
-#define FLT_EPSILON 1.00000001335e-10F
-
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 void HSD_TObjClearReflectionOffset(void)
 {
     tobj_reflection_offset_on = 0;
     tobj_reflection_offset_v = tobj_reflection_offset_u = 0.0F;
 }
-
-#define FLT_EPSILON 1.00000001335e-10F
 
 void HSD_TObjRemoveAnim(HSD_TObj* tobj)
 {
@@ -164,9 +157,18 @@ void HSD_TObjReqAnimAll(HSD_TObj* tobj, f32 startframe)
     HSD_TObjReqAnimAllByFlags(tobj, startframe, TOBJ_ANIM);
 }
 
-#define FLT_EPSILON 1.00000001335e-10F
-
-#include "tobj_private.h"
+void TObjInfoInit(void);
+void TObjUpdateFunc(void*, enum_t, HSD_ObjData*);
+int TObjLoad(HSD_TObj*, HSD_TObjDesc*);
+void MakeTextureMtx(HSD_TObj*);
+void TObjMakeTExp(HSD_TObj*, u32, u32, HSD_TExp**, HSD_TExp**, HSD_TExp**);
+#define default_class tobj_default_class
+void HSD_RequestInvalidate(int);
+#define HSD_CACHE_TEX 2 /* initialize.c: GXInvalidateTexAll at the next render */
+int TObjInit(HSD_Class*);
+void TObjRelease(HSD_Class*);
+void TObjAmnesia(HSD_ClassInfo*);
+void MakeColorGenTExp(u32, HSD_TObj*, HSD_TExp**, HSD_TExp**, HSD_TExp**, int);
 HSD_TObjInfo hsdTObj = { TObjInfoInit };
 
 static inline f32 TObjClamp(f32 x, f32 lo, f32 hi)
@@ -179,7 +181,6 @@ static inline f32 TObjClamp(f32 x, f32 lo, f32 hi)
     }
     return x;
 }
-extern void* tobj_uv_mtx;
 void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 {
     HSD_TObj* tobj = obj;
@@ -300,10 +301,6 @@ void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
     }
 }
 
-#undef FLT_EPSILON
-
-#define FLT_EPSILON 1.00000001335e-10F
-
 void HSD_TObjAnim(HSD_TObj* tobj)
 {
     if (tobj == NULL) {
@@ -351,7 +348,7 @@ int TObjLoad(HSD_TObj* tobj, HSD_TObjDesc* td)
     tobj->flags |= TEX_MTX_DIRTY;
     tobj->tlut_no = (u8) -1;
     tobj->tev = HSD_TObjTevLoadDesc(td->tev);
-    HSD_RequestInvalidate(2);
+    HSD_RequestInvalidate(HSD_CACHE_TEX);
 
     return 0;
 }
@@ -413,10 +410,6 @@ HSD_TObj* _HSD_TObjGetCurrentByType(HSD_TObj* from, u32 mapping)
     return NULL;
 }
 
-#undef FLT_EPSILON
-
-#define FLT_EPSILON 1.00000001335e-10F
-
 static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 {
     switch (id) {
@@ -442,13 +435,7 @@ static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
     return 0;
 }
 
-#undef FLT_EPSILON
 #undef HSD_Panic
-
-#define FLT_EPSILON 1.00000001335e-10F
-
-
-extern GXTexCoordID pos_texgen_coord;
 
 void MakeTextureMtx(HSD_TObj* tobj)
 {
@@ -664,10 +651,6 @@ void HSD_TObjSetupTextureCoordGen(HSD_TObj* tobj)
         }
     }
 }
-
-#undef FLT_EPSILON
-
-#define FLT_EPSILON 1.00000001335e-10F
 
 static void TObjSetupTevModulateShadow(HSD_TObj* shadow)
 {
@@ -1032,10 +1015,6 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
     }
 }
 
-#undef FLT_EPSILON
-
-#define FLT_EPSILON 1.00000001335e-10F
-
 static inline u32 SetupTexMapID2PTTexMtx(GXTexMapID id)
 {
     switch (id) {
@@ -1272,10 +1251,6 @@ s32 HSD_TObjAssignResources(HSD_TObj* tobj_top)
     return (int) texcoord_no;
 }
 
-#undef FLT_EPSILON
-
-#define FLT_EPSILON 1.00000001335e-10F
-
 static HSD_TexLODDesc default_lod = {
     GX_LIN_MIP_LIN, 0.0F, GX_FALSE, GX_FALSE, GX_ANISO_1,
 };
@@ -1397,10 +1372,6 @@ void HSD_TObjSetup(HSD_TObj* tobj)
         GXLoadTexObj(&texobj, tobj->id);
     }
 }
-
-#undef FLT_EPSILON
-
-#define FLT_EPSILON 1.00000001335e-10F
 
 u32 HSD_TGTex2Index(GXTexGenSrc tgtex)
 {
@@ -1737,10 +1708,7 @@ void HSD_ImageDescCopyFromEFB(HSD_ImageDesc* idesc, u16 origx, u16 origy,
     }
 }
 
-#undef FLT_EPSILON
 #undef HSD_Panic
-
-#define FLT_EPSILON 1.00000001335e-10F
 
 int TObjInit(HSD_Class* o)
 {
@@ -1781,13 +1749,9 @@ void TObjAmnesia(HSD_ClassInfo* info)
     HSD_PARENT_INFO(&hsdTObj)->amnesia(info);
 }
 
-#undef FLT_EPSILON
-
 /* This TU uses the original contiguous data pool as its address base.
  * hsdTObj itself remains defined with the canonical HSD_TObjInfo type in
  * its owning TU; the local byte-array view also reaches the nearby strings. */
-
-#define FLT_EPSILON 1.00000001335e-10F
 
 void TObjInfoInit(void)
 {
@@ -1803,6 +1767,4 @@ void TObjInfoInit(void)
     HSD_TOBJ_INFO(&hsdTObj)->make_mtx = MakeTextureMtx;
     HSD_TOBJ_INFO(&hsdTObj)->update = TObjUpdateFunc;
 }
-
-#undef FLT_EPSILON
 
