@@ -202,7 +202,7 @@ agreed yet.
 |---|---|---|
 | `#include` after code (merged units) | 786 in 120 files | lane 3 |
 | functions defined `extern "C"` in C++ files | 482 in 155 | open: the PC port calls some by C name |
-| padding written as members (`pad09[3]`) | 378 in 139; 131 removed 12-29, the 17 small ones left sit before a byte or short, the rest are unknown bytes (none is read or written by name) | lane 1 |
+| padding written as members (`pad09[3]`) | 378 in 139; 131 removed 12-29, 243 left: see "Unknown bytes" below (`tools/pad_evidence.py`) | lane 1 |
 | `typedef struct X {} X;` in C++ | 251 in 184 | lane 3 (headers), lane 1 (.cpp) |
 | free function called with `this` (TestPage_DrawItems(this, ..)) | 244 in 46 | lane 1; asm thread in its files |
 | sprite/resource ids as hex in `new Sprite(0x24, ..)` | 178 in 41 | asm thread (image numbers) |
@@ -249,6 +249,46 @@ the enum has the name (clTestMode `pageCursor = 7` beside `TOPLINE_*`),
 sibling helpers with two prefixes in one file (`Item_RakugakiPen_*` and
 `RakugakiPenItem_*`), fixed loop bounds that are an array's size
 (`for (i = 0; i < 18; ..)` over `slots[18]`).
+
+
+### Unknown bytes (padding members), lane 1, 12-29
+
+`python3 -I tools/pad_evidence.py [--casts]` lists every pad member left in
+src/game and include/game with its struct, offset and size, the lines that use
+its offset next to a pointer cast or `+ 0x`, and (with `--casts`, clang AST)
+every pointer cast to or from a struct that has pads. The game matches byte
+for byte, so code that reaches a pad in the original is in our source: by
+name (none), by a raw offset, through a cast to another view, or by a
+whole-struct copy or clear (memset, memcpy, struct assignment), which says
+nothing about the bytes.
+
+Reached, and now real members (12-29): KartAudioChannel's `SoundSource` was
+the kart's 3x4 matrix (`float *source`, the type is gone); PcbSyncSnapshot
+0x11 is `signed char unwritten[4]` (read per cabinet by clGameBattle and
+clEzNamCam2, written by no code) and its `position` and `randomCharacter`
+are signed; DemoRace 0x00 is `randSeed` (HSD_RandSeedPtr points there);
+MObjView's pads were its HSD_MObj base.
+
+The 243 left, none reached by any code (as of main 12-29 20:30):
+- 11 alignment bytes before a char or short: needed.
+- 141 in the fable thread's types: the item work views over ItemObject's
+  work area (`*Work.h`, ItemWorkCommon, ItemObject, ItemModelTables),
+  DrawEffect / KartFxState / TireSprite and the other item effect rows. A
+  gap in one item's view is bytes that item does not use; another view of
+  the same area may name them. One raw-offset view: DrawEffectKartFx.cpp
+  casts `(unsigned char *)self + 0xD0` to a ShieldChildCursor inside
+  DrawEffectWork's pad_C8.
+- 35 in data laid out by a file, the card, the link or a table (Archive,
+  CLUTHeader, StreamInfo, TerrainGrid, LegacyCardData, PcbBroadcast,
+  PcbLinkInfo, StrPcb, TCPConn, VoiceClip, ResourceTableEntry, PlayStats,
+  ...): bytes of the record that the game never reads.
+- 56 in game objects (KartDriver 0x1FC-0x338, PathManager, clTestMode,
+  clMnSetting, Sprite, ...): never touched after the constructor's clear,
+  if any.
+- Views worth knowing: VfxSlot shares SpriteSlot's layout (its pad_009 and
+  pad_028 are SpriteSlot's `anim` and `castShadow`, which VfxSlot does not
+  use); MenuEntry is FlowEntry seen byte-wise (`pad8` is the first byte of
+  FlowEntry::flags).
 
 ## Object rewrites after the compiler (lane 2, 12-28)
 
