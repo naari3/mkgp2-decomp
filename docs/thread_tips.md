@@ -16084,3 +16084,23 @@ clFlowCourse's `StartRow` fits in SetRowState and not in AdvanceRow.
 When comparing trial builds with branch targets stripped, 0 differences does
 not prove a match: `switch (nextScene)` in clFlowCup::Update differs only in
 one branch's target. Compare the raw listing too, or build main.dol.
+
+## Which repeated blocks take a helper (12-29)
+
+`python3 -I tools/helpers/repeated_lines.py 6 40 "clCGame"` lists statement
+runs written out more than once. What decided whether a helper fits:
+
+- If the trial differs only in stack offsets, the block was written out in the
+  original: a function's own locals are laid out downwards in declaration
+  order, the locals of inlined functions upwards. The kart turn of the
+  clCGameDemo* scenes and clCGameDN::TryJump are such blocks.
+- A member called on an array element loads the element once
+  (`work.children[1]->FadeOut(0.1f)`); a target that loads it again for each
+  step has the steps written out.
+- Parameters mostly have to be references (`clCarObject *&car`), and a flag
+  passed by reference needs its real type (`unsigned char &finished`).
+- `fade by a step, then Free and return` does not fit as one function
+  returning bool or int (DrawEffect*, 14 to 43 lines off); `if (FadeStep(x))`
+  with the two statements after it does.
+- `this->state = x; step = 0;` in the draw effects is `GoTo(x)`; every place
+  with this order fits.
