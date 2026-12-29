@@ -202,7 +202,7 @@ agreed yet.
 |---|---|---|
 | `#include` after code (merged units) | 786 in 120 files | lane 3 |
 | functions defined `extern "C"` in C++ files | 482 in 155 | open: the PC port calls some by C name |
-| padding written as members (`pad09[3]`) | 378 in 139 | lane 1 |
+| padding written as members (`pad09[3]`) | 378 in 139; 131 removed 12-29, the 17 small ones left sit before a byte or short, the rest are unknown bytes (none is read or written by name) | lane 1 |
 | `typedef struct X {} X;` in C++ | 251 in 184 | lane 3 (headers), lane 1 (.cpp) |
 | free function called with `this` (TestPage_DrawItems(this, ..)) | 244 in 46 | lane 1; asm thread in its files |
 | sprite/resource ids as hex in `new Sprite(0x24, ..)` | 178 in 41 | asm thread (image numbers) |
@@ -227,6 +227,22 @@ CourseEnvironment's zone lists, sDebugModeLabels) hold strings the image
 has; `FLOW_X + 1` is each flow step's second sync wait, which has no name
 of its own yet; DrawText(this, ..) in clMiyoshiCardCreate is the
 DisplayContext text API, an out-of-line function with many callers.
+
+Second sample (lane 1, 12-29 19:10Z; 60 other functions of 0x40 bytes or
+more). Most of what it showed is in the table already (raw ids, prefixed
+module globals, extern "C"); new kinds, now counted too:
+
+| kind | count | owner |
+|---|---|---|
+| names carrying an offset (`fader70`, `vectorB4`, `timer48`) | about 330 in 44 files (a lead: some are plain numbers) | lane 1 |
+| an enum variable compared with a bare number (`options.region == 2`) | 34 in 11 | lane 1 |
+| a bare number with the enum name in a comment (`= 1; /* GX_BM_BLEND */`) | 22 in 3 | kept: Draw2D.cpp and clMenuNode.h cannot include GXEnum.h (its types clash with MSL's `std::FILE`) |
+
+Not counted: frame counts and fades written in hex (`Set(2.6f, 2.4f, 0xF)`,
+`fader->Set(0, 0x1E, 0x1E)`), state names numbered instead of named
+(`STATE_DONE_6`), and negative ids with no name (`reaction = -2`,
+`case -2:` for the own-item slots). The second sample found fewer new
+kinds than the first and no large one, so a third sample is not planned.
 
 Seen in the sample but not counted by a script: a raw number assigned where
 the enum has the name (clTestMode `pageCursor = 7` beside `TOPLINE_*`),

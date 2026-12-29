@@ -52,6 +52,12 @@ KINDS = {
                   r'^[ \t]*\{[ \t]*[^{};\n]+;[ \t]*\}[ \t]*$', re.M),
     'raw_sprite': ('sprite and resource ids written as hex numbers (new Sprite(0x24, ...))',
                    r'\bnew\s+(?:Sprite|SpritePairOwner|clCSPartsResultTimeNum)\s*\(\s*0x[0-9A-Fa-f]+', 0),
+    'offset_in_name': ('names that carry a hex offset (fader70, timer1C): what the member holds is not said',
+                       r'\b(?!(?:pad|unk|unused|field|gap|sdata|lbl|fn|data|bss|rodata|sbss|clears|ratio|cl[A-Z])\w*)(?!cl[A-Z])[a-z][a-zA-Z]*[a-z](?:[0-9][0-9A-F]{1,2}|[A-F][0-9][0-9A-F]?)\b', 0),
+    'enum_literal': ('a variable with an enum compared with or set to a bare number (region == 2)',
+                     r'\b(?:region|g_gameMode|g_ccClass|g_cupId|g_characterId|g_roundIndex|gameMode|ccClass)\s*(?:[=!<>]=|[<>]|=(?!=))\s*-?\d+\b', 0),
+    'enum_in_comment': ('a bare number with the enum name in a comment beside it (= 1; /* GX_BM_BLEND */)',
+                        r'=\s*-?(?:0x)?[0-9A-Fa-f]+;\s*/\*\s*[A-Z][A-Z0-9]*_[A-Z0-9_]+\b', 0),
     'cast_handle': ('a handle cast to unsigned int when stored ((unsigned int)rc.CreateHandle(...))',
                     r'\(unsigned int\)\s*\w+(?:\.|->)CreateHandle\w*\(', 0),
 }
@@ -98,6 +104,10 @@ def census(path):
     text = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', text)
     out = {}
     for k, (_, rx, fl) in KINDS.items():
+        if k == 'enum_in_comment':
+            out[k] = [(raw.count('\n', 0, m.start()) + 1, m.group(0).strip()[:80])
+                      for m in re.finditer(rx, raw, fl)]
+            continue
         if k == 'extern_c_def' and not path.endswith('.cpp'):
             out[k] = []
             continue
