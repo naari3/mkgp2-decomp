@@ -194,7 +194,7 @@ their own line or above their block); every mark is its own reason.
 From reading 60 functions picked at random across src/game (spread over
 the address range and sizes), then counting each kind over src/game and
 include/game with `python3 -I tools/oddity_census.py` (and `--clang` for
-clang's warnings, PC port flags). Counts on 12-29 17:40Z; a count is a lead,
+clang's warnings, PC port flags). Counts on 12-29 17:05Z; a count is a lead,
 some hits are what the original had. Proposed owners in brackets, not
 agreed yet.
 
