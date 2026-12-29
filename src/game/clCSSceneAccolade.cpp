@@ -623,6 +623,9 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         clRom_PurgeAll();
 
 }
+/* The new-item panel for a winner at this cabinet: the item's class plate,
+ * icon, name in its class colour, three description lines and its 3D model,
+ * all at alpha. */
 void clCSSceneAccolade::DrawItem(float alpha) {
     int item = this->item;
     int tier = Item_GetTier(item);
@@ -665,6 +668,9 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     itemFader->alpha = alpha;
 }
+/* The prize panel when the winner is not at this cabinet: the item's icon
+ * and name, and "<winner> got the prize" with the winner's entered name or,
+ * without one, the character's. */
 void clCSSceneAccolade::DrawPrize(float alpha) {
     int item = this->item;
     ItemClassColor *col = ItemClass_GetColor(Item_GetTier(item));
@@ -727,6 +733,12 @@ inline void clCSSceneAccolade::RunBothScenes() {
     titleScene->Draw();
 }
 
+/* The accolade sequence: fanfare and fade in (30 frames), the podium, 120
+ * frames of results, then in turn the prize panel (up to 240, or a pedal or
+ * item press), a new title, the coin panel and the title change scene,
+ * skipping the parts not earned, and a 30-frame fade out. The title music
+ * starts once the fanfare ends if only the title changed.
+ * STATE_TITLE_SCENE_HOLD is never entered. */
 void clCSSceneAccolade::Update() {
     if (done != 0) {
         return;
@@ -967,6 +979,8 @@ void clCSSceneAccolade::Update() {
         updated = 1;
     }
 }
+/* After the podium, fades in the photo, nameplate and emblem of each
+ * placed racer beside the podium. */
 void clCSSceneAccolade::Draw()
 {
     if (done) {
