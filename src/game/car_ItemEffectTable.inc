@@ -452,12 +452,9 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
 
     bus = this->owner->driver->GetItemBus();
     fx = this->owner->visual.get();
-    {
-        unsigned long long fl = bus->mask;
-        if (Flags_Test(fl, ITEMFX_RAI_UN) == 1 && Flags_Test(fl, ITEMFX_THUNDER_SHOCK) == 1) {
-            if (this->Apply(0x118, 0, -1) == 0) {
-                fx->SetSecondaryItemVisual(0x118, 1);
-            }
+    if (bus->HasFlag(ITEMFX_RAI_UN) == 1 && bus->HasFlag(ITEMFX_THUNDER_SHOCK) == 1) {
+        if (this->Apply(0x118, 0, -1) == 0) {
+            fx->SetSecondaryItemVisual(0x118, 1);
         }
     }
     if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {

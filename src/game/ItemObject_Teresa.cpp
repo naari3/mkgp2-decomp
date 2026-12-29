@@ -299,7 +299,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         if (st->HasFlag(ITEMFX_ITEM_STRUCK)) {
             Teresa_Burst(self, sub);
             return;
-        } else if (!(st->mask & 2ULL)) {
+        } else if (!st->HasFlag(ITEMFX_TERESA)) {
             sub->timers[0] = 0;
         }
     }

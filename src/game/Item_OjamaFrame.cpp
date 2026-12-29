@@ -264,7 +264,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->timers[2] == 0) {
-        if (!(sub->target->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+        if (!sub->target->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
             sub->timers[0] = 0;
         }
     }

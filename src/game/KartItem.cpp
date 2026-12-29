@@ -1082,7 +1082,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         if (seSlots[i]->IsActive() == 1) seSlots[i]->FrameUpdate();
     }
     if (shadow) {
-        if (!(itemBus->mask & ITEMFX_INVISIBLE) &&
+        if (!itemBus->HasFlag(ITEMFX_INVISIBLE) &&
             (!localPlayer || !g_firstPersonView)) {
             shadow->BindMatrixSource(matrixSource, 0);
         } else {

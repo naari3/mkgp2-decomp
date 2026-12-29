@@ -308,17 +308,6 @@ struct ProjFxEntry {
 
 struct KartDriver;
 
-static unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
-    unsigned char result;
-
-    if ((flags & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
-
 struct clCarObject;
 /* defined further down in this unit */
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -976,7 +965,6 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     float keySpeed;
     float ratio;
     float trainBonus;
-    unsigned char bananaTrain;
 
     if (stateBlock->damage->IsActive() == 1) {
         camera->StepSimple(lineCam, worldObj);
@@ -986,12 +974,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         ItemEffectBus *bus = driver->itemBus;
         trainBonus = 0.0f;
-        if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
-            bananaTrain = 0;
-        } else {
-            bananaTrain = 1;
-        }
-        if (bananaTrain == 1) {
+        if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
         clPlayCamera *cam = camera.get();
@@ -1316,7 +1299,6 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
 void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     float outA;
     float outB;
-    unsigned char b;
 
     ItemEffectBus *bus = driver->itemBus;
     if (fellOff == 1) {
@@ -1354,13 +1336,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     } else {
         bus->ClearMask(ITEMFX_RANK_LOST);
     }
-    /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
-    if ((bus->mask & ITEMFX_JUMP_FUUIN) == 0) {
-        b = 0;
-    } else {
-        b = 1;
-    }
-    if (b == 1) {
+    if (bus->HasFlag(ITEMFX_JUMP_FUUIN) == 1) {
         input->SetCooldown(2);
     }
     if (boost->IsActive() == 0) {
@@ -1421,7 +1397,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     if (movement->hit == 1) {
         if (wallHitCooldown <= 0) {
-            if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+            if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
                 Vec3c v_pos = CarObject_GetWallPoint(movement.get());
                 audio->PlayVoice(CHARAVOICE_BUMP);
                 audio->PlaySE(SE_WALL_HIT);
@@ -1434,16 +1410,8 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 }
                 driver->itemBus->RegisterBonkPosition(v_pos.x, v_pos.y, v_pos.z);
             }
-            {
-                unsigned char b;
-                if ((driver->itemBus->mask & ITEMFX_HEAVY_KINOKO) == 0) {
-                    b = 0;
-                } else {
-                    b = 1;
-                }
-                if (b == 1) {
-                    audio->PlaySE(SE_HEAVY_KINOKO);
-                }
+            if (driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
+                audio->PlaySE(SE_HEAVY_KINOKO);
             }
         }
         wallHitCooldown = 0x1e;
@@ -1612,13 +1580,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             mode = TIRESE_SHRINK;
         }
     }
-    unsigned char b = 0;
-    if ((driver->itemBus->mask & (ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE)) == 0) {
-        b = 0;
-    } else {
-        b = 1;
-    }
-    if (b == 1) {
+    if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE) == 1) {
         mode = TIRESE_BROKEN;
     }
     if (mode == TIRESE_NONE) {
@@ -1756,7 +1718,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
         }
     }
     d.Scale(-(1.0f / len));
-    if (!(driver->GetItemBus()->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
+    if (!driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
         d.Scale(0.2f * len);
         movement->AddImpactClamped(d);
         len = 16.0f - len;
@@ -2006,7 +1968,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             }
         }
         float (*rm)[4] = victim->GetKartRootMtx();
-        if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+        if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
             Matrix44 mtx;
             mtx.Set(movement->orientation);
             {
@@ -2024,7 +1986,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         unsigned char fresh = 0;
         if (bus->nextTarget == 0) {
-            if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+            if (!driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) {
                 audio->PlaySE(SE_KART_BUMP);
                 audio->PlayVoice(CHARAVOICE_BUMP);
                 RaceVoice_SetRivalPair(driver.get(), victim);
@@ -2050,7 +2012,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             return 1;
         }
         drv2 = driver.get();
-        unsigned char invincible = Flags_Test(drv2->itemBus->mask, ITEMFX_INVINCIBLE);
+        unsigned char invincible = drv2->itemBus->HasFlag(ITEMFX_INVINCIBLE);
         unsigned char victimInvincible = victim->itemBus->HasFlag(ITEMFX_INVINCIBLE);
         unsigned char heavy = driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);
         unsigned char victimHeavy = victim->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);

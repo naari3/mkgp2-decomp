@@ -447,7 +447,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                 bus->ClearMask(ITEMFX_JUMP_FUUIN);
                 w->timers[0] = 0;
             }
-            if (!(bus->mask & ITEMFX_JUMP_FUUIN)) {
+            if (!bus->HasFlag(ITEMFX_JUMP_FUUIN)) {
                 w->timers[0] = 0;
             }
         }

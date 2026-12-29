@@ -2172,11 +2172,11 @@ void KartFx_Shield_Update(DrawEffect *self) {
     float factor;
     float scale;
     ItemEffectBus *motion=self->work.driver->itemBus;
-    if (self->variant==0 && (motion->mask & ITEMFX_SHIELD)!=0) active=1;
-    if (self->variant==0 && (motion->mask & ITEMFX_HANSYA_SHIELD)!=0) active=0;
-    if (self->variant!=0 && (motion->mask & ITEMFX_HANSYA_SHIELD)!=0) active=1;
+    if (self->variant==0 && motion->HasFlag(ITEMFX_SHIELD)) active=1;
+    if (self->variant==0 && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active=0;
+    if (self->variant!=0 && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active=1;
     ending=0;
-    if ((motion->mask & ITEMFX_HIT_BLOCKED)!=0) ending=1;
+    if (motion->HasFlag(ITEMFX_HIT_BLOCKED)) ending=1;
     switch(self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant==0) self->slot.BindResourceEx(FXMODEL_SIELD_CUP, 0);
@@ -4095,14 +4095,14 @@ void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int act
     DrawEffect *e;
 
     if (active) {
-        if (bus->HasFlag(0x4000ULL) || (bus->mask & 0x8000ULL)) {
+        if (bus->HasFlag(0x4000ULL) || bus->HasFlag(0x8000ULL)) {
             e = DrawEffect_SpawnDirect(Effect_ChangeSmoke_Update);
             if (e != 0) {
                 e->work.driver = fx->kart;
             }
         }
     }
-    if (active && (bus->mask & ITEMFX_INVINCIBLE) && fx->mutekiCooldown == 0) {
+    if (active && bus->HasFlag(ITEMFX_INVINCIBLE) && fx->mutekiCooldown == 0) {
         for (int i = 0; i < 2; i++) {
             if (i != 0) {
                 e = DrawEffect_SpawnDirect(Effect_MutekiStarVfxA_Update);
@@ -4118,26 +4118,26 @@ void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int act
     if (fx->mutekiCooldown != 0) {
         fx->mutekiCooldown--;
     }
-    if (active && (bus->mask & ITEMFX_REFRESH)) {
+    if (active && bus->HasFlag(ITEMFX_REFRESH)) {
         e = DrawEffect_SpawnDirect(Effect_RefreshSpawner_Update);
         if (e != 0) {
             e->work.driver = fx->kart;
         }
     }
-    if ((bus->mask & ITEMFX_MAGNET) && fx->kyuusyuu == 0) {
+    if (bus->HasFlag(ITEMFX_MAGNET) && fx->kyuusyuu == 0) {
         fx->kyuusyuu = DrawEffect_SpawnDirect(KartFx_Kyuusyuu_Update);
         if (fx->kyuusyuu != 0) {
             fx->kyuusyuu->work.driver = fx->kart;
         }
     }
-    if ((bus->mask & ITEMFX_SHIELD) && fx->shield == 0) {
+    if (bus->HasFlag(ITEMFX_SHIELD) && fx->shield == 0) {
         fx->shield = DrawEffect_SpawnDirect(KartFx_Shield_Update);
         if (fx->shield != 0) {
             fx->shield->work.driver = fx->kart;
             fx->shield->work.children[0] = this;
         }
     }
-    if ((bus->mask & ITEMFX_HANSYA_SHIELD) && fx->reflectShield == 0) {
+    if (bus->HasFlag(ITEMFX_HANSYA_SHIELD) && fx->reflectShield == 0) {
         fx->reflectShield = DrawEffect_SpawnDirect(KartFx_Shield_Update);
         if (fx->reflectShield != 0) {
             fx->reflectShield->variant = 1;

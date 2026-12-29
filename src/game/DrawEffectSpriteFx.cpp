@@ -983,10 +983,10 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->victim->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
+    if (c->skipDelay == 0 && c->victim->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         c->timer = 0;
     }
-    if (c->holdDelay == 0 && !(c->victim->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+    if (c->holdDelay == 0 && !c->victim->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
         c->timer = 0;
     }
 

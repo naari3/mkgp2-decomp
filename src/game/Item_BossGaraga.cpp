@@ -276,16 +276,6 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(3.0f);
 }
 
-static unsigned char Kart_IsSpinning(KartDriver *kart) {
-    unsigned char result;
-    if ((kart->itemBus->mask & ITEMFX_SPIN) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
-
 /* The sub steps of the capture (0 is ITEM_STEP_SETUP). */
 enum GaragaCaptureSubStep {
     GARAGA_RISE = 1, /* moves 25 above the kart until it spins */
@@ -325,7 +315,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
             }
-            if (1.0f == sub->u14.t && Kart_IsSpinning(sub->target) == 1) {
+            if (1.0f == sub->u14.t && sub->target->itemBus->HasFlag(ITEMFX_SPIN) == 1) {
                 self->subStep++;
             }
             if (!sub->target->itemBus->HasFlag(ITEMFX_BOSS_GARAGA)) {
@@ -361,7 +351,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         }
-        if (!Kart_IsSpinning(sub->target)) {
+        if (!sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
             Mtx44_GetTranslation_RowMajor(&hoverTarget, sub->target->GetKartRootMtx());
             hoverTarget.y += 25.0f;
             Vec3_Copy(&sub->anchor, &hoverTarget);
@@ -376,7 +366,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         self->EaseScale(sub->target->GetItemSizeFactor());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
-            if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
+            if (!fl->HasFlag(ITEMFX_BOSS_GARAGA)) {
                 sub->timers[0] = 0;
             }
             if (fl->HasFlag(ITEMFX_ITEM_STRUCK)) {

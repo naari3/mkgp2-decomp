@@ -219,14 +219,8 @@ void clEFacePolyEffect::Start(int item) {
         type = TYPE_WOBBLE;
         break;
     }
-    unsigned char hit;
     ItemEffectBus ks = *owner->itemBus;
-    if ((ks.mask & 4) == 0) {
-        hit = 0;
-    } else {
-        hit = 1;
-    }
-    if (hit == 1) {
+    if (ks.HasFlag(4) == 1) {
         UpdSquash();
     }
     switch (item) {
@@ -601,7 +595,7 @@ void clEFacePolyEffect::UpdSquash() {
             rot.z -= 360.0f;
         }
         ItemEffectBus ks = *owner->itemBus;
-        if ((ks.mask & 4) == 0 && rot.z <= 8.0f) {
+        if (!ks.HasFlag(4) && rot.z <= 8.0f) {
             Clear();
         }
         return;

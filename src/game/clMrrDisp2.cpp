@@ -34,10 +34,6 @@ inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,
     self->mark->scale=scale;
     self->mark->Update(enabled);
 }
-inline unsigned char PanelSuppressed(KartDriver *k) {
-    if ((k->itemBus->mask & ITEMFX_INVISIBLE)==0) return 0;
-    return 1;
-}
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
@@ -413,7 +409,7 @@ void clMrrFace::DrawItemPanel() {
     unsigned char visible = saved;
     float x = this->x, y = this->y, scale = this->scale;
     float itemX, px, itemY, py, size;
-    if (PanelSuppressed(render) == 1) {
+    if (render->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
         active = 0;
         visible = 0;
     }
@@ -474,7 +470,7 @@ void clMrrFace::DrawItemPanel() {
     itemX = g_itemPanelFacePartOffsets[8] * scale + x;
     itemY = g_itemPanelFacePartOffsets[9] * scale + y;
     DrawPanelItem(itemX, itemY, scale);
-    if (PanelSuppressed(render) == 1) {
+    if (render->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
         active = saved;
     }
 }

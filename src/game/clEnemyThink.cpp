@@ -504,7 +504,7 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
         return 0;
     }
     ItemEffectBus *status = other->itemBus;
-    if (driver->GetItemBus()->HasFlag(0x80) == 1) {
+    if (driver->GetItemBus()->HasFlag(ITEMFX_REIKONKA) == 1) {
         return 0;
     }
     if (status->HasFlag(ITEMFX_REIKONKA) == 1) {
