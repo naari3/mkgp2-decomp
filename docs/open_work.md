@@ -234,8 +234,8 @@ module globals, extern "C"); new kinds, now counted too:
 
 | kind | count | owner |
 |---|---|---|
-| names carrying an offset (`fader70`, `vectorB4`, `timer48`) | about 330 in 44 files (a lead: some are plain numbers) | lane 1 |
-| an enum variable compared with a bare number (`options.region == 2`) | 34 in 11 | lane 1 |
+| names carrying an offset (`fader70`, `vectorB4`, `timer48`) | 89 names left (263 uses), from about 110: clMnSelYes `fader70/74/78` are `glowAlpha/glowScaleX/glowScaleY`, clEnemyRunInterface `vectorA8/B4` `spinLift/spinFall`, ItemEffectBus `timer48` `lean`, and their `reserved`/`pad`/`align` bytes went (with ClSoundDef's two). About 60 of the rest are not offsets: ids, bits or sizes (`sPile77` item 77, `kSprKeys10` course 10, `kFlag08`, `bit20`, `coin10`, `rand64` index into a 64-entry table). Members kept as they are, no use to name them by: written but never read (RankSlot `flag18`-`value24`, clMnSetting `flag195/196`, KartVisual `flagD0/D1/F8`, RaceContextSlot `word88/8C`, CourseSelectEntry `resource0C`-`14`, ItemEffectBus `timer24`), never used (clCarObject `probe58`, clEnemyRunInterface `vector12C`), unknown bytes (CourseEnvironment `reserved0C`), needed padding (ClSoundDef `reserved11`). Fable thread's files: ItemObject `cap50`, KartFxState `effect88`, clCGameCoinBase `rnd48/64` | lane 1 |
+| an enum variable compared with a bare number (`options.region == 2`) | 34 in 11; 5 now use GameIds.h names (ItemSelectAllowed, playcamera, RaceVoice, clMnBackTask). Kept: `g_cupId < 0` / `>= 0` (21, a sign test, no "no cup" name), `ccClass != -1` and `gameMode == -1` (4, "not set", unnamed), `g_cupId = 0` in clCSSceneEnding (a reset, not the test stage). Lane 2's card2.cpp / clFlowRound.cpp (`region == 1/2`, `g_roundIndex >= 4`) and DbgMenu (`g_roundIndex = 0`) told to their owners | lane 1 |
 | a bare number with the enum name in a comment (`= 1; /* GX_BM_BLEND */`) | 22 in 3 | kept: Draw2D.cpp and clMenuNode.h cannot include GXEnum.h (its types clash with MSL's `std::FILE`) |
 
 Not counted: frame counts and fades written in hex (`Set(2.6f, 2.4f, 0xF)`,
