@@ -355,13 +355,13 @@ int clFlowCCDate::Update() {
             if (camera == 0) {
                 camera = 1;
                 changed = 1;
-                grp[2]->Reload(0x166);
-                grp[3]->Reload(0x163);
+                grp[2]->Reload(358);
+                grp[3]->Reload(355);
             } else {
                 camera = 0;
                 changed = 1;
-                grp[2]->Reload(0x165);
-                grp[3]->Reload(0x164);
+                grp[2]->Reload(357);
+                grp[3]->Reload(356);
             }
         }
         if (changed) {
@@ -471,7 +471,7 @@ void clFlowCCDate::OnHidden() {
 void clFlowCCDate::Unused14() {}
 
 clFlowCCItem::clFlowCCItem() :
-    cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(0x1E1D), first(0),
+    cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
     indicator(0) {
     PlayerData *pd = &g_playerData;
     for (int k = 0; k < 7; k++) {
@@ -728,7 +728,7 @@ void clFlowCCItem::Unused14() {}
 
 clFlowCCCharaItem::clFlowCCCharaItem(int which) :
     which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1),
-    resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(0x1E1D) {
+    resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0) {
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 11; i++) {
         grp[i] = 0;
@@ -984,8 +984,8 @@ void clFlowCCCharaItem::Select(int delta) {
         grp[9]->sprite->SetPos(x, y);
         grp[10]->sprite->SetPos(x, y);
         if (oldGroup != cursorGroup) {
-            grp[oldGroup + 2]->Reload(0x15E);
-            grp[cursorGroup + 2]->Reload(0x15F);
+            grp[oldGroup + 2]->Reload(350);
+            grp[cursorGroup + 2]->Reload(351);
             SetPageCharaGroup(oldGroup);
             SetPageCharaGroup(cursorGroup);
         }

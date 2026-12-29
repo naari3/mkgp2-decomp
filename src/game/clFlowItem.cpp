@@ -453,7 +453,7 @@ void RefillChoice::Update() {
     if (selected) {
         if (++timer == 15) {
             horizontal = 1;
-            groups[1]->Reload(0x51);
+            groups[1]->Reload(81);
             groups[1]->sprite->SetLoop(1);
             groups[1]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, count + RES_ITEMSEL_SLOT_1);
             resource = RES_ITEM_TILE_MIDORI_KOURA;
@@ -499,8 +499,8 @@ void RefillChoice::Update() {
         }
     }
     if (groups[0] && (horizontal != 0 || vertical != 0)) {
-        if (row > 2) groups[0]->Reload(0x1a4);
-        else groups[0]->Reload(0x1a3);
+        if (row > 2) groups[0]->Reload(420);
+        else groups[0]->Reload(419);
         phase = 0;
         groups[0]->sprite->alpha = 0.0f;
         for (int k = 0; k < 4; k++) text[k]->color = 0xffffff00;
@@ -625,8 +625,8 @@ void ItemGridState::Update() {
             if (selected > 1) selected = 1;
             if (previous != selected) UiSE_SelectChange();
             int other = (~selected) & 1;
-            groups[selected + 1]->Reload(0x1a8);
-            groups[other + 1]->Reload(0x1a7);
+            groups[selected + 1]->Reload(424);
+            groups[other + 1]->Reload(423);
             (groups[selected + 1]->sprite)->SetScale(1.0f);
             (groups[other + 1]->sprite)->SetScale(0.8f);
             PresentationParams();
@@ -648,7 +648,7 @@ void ItemGridState::Update() {
         }
         if (input->held == MENUCMD_DECIDE || automatic == 1) {
             UiSE_Decide2();
-            groups[selected + 1]->Reload(0x59);
+            groups[selected + 1]->Reload(89);
             if (selected == 1) PresentationParams();
             timer = 0;
             phase = ItemGridState::PHASE_CLOSE;
@@ -664,7 +664,7 @@ void ItemGridState::Update() {
             SetTextAlpha(alpha);
         }
         if (timer == 15) {
-            groups[0]->Reload(0x48);
+            groups[0]->Reload(72);
             PresentationParams();
             SpriteHandle_SetActiveFlag(handle, 0);
         }
