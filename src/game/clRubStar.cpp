@@ -16,7 +16,6 @@
 /* The counters' destructors are inline here: the unit writes weak tables
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
-#include "game/types/bitfields.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 

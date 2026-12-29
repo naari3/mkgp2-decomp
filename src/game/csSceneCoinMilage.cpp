@@ -462,7 +462,6 @@ struct clCSSceneCoinMilage : clSceneInterface {
     }
 };
 
-#include "game/singleton.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
 #include "game/PreviewModel.h"

@@ -14,7 +14,6 @@
  * SetPos's, which this order does not give (docs/thread_tips.md). */
 #include "game/FlowPanelMsg.h"
 #include "game/GameIds.h"
-#include "game/sprite/Sprite.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"

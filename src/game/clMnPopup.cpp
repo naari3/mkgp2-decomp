@@ -15,7 +15,6 @@
 #include "game/types/MsgPopupState.h"
 #include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
-#include "game/clFloatCntScheduler.h"
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
 #include <list>

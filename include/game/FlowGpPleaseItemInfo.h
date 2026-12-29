@@ -2,6 +2,8 @@
 #define GAME_FLOWGPPLEASEITEMINFO_H
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
+#include "game/types/clMenuNode.h"
+#include "game/types/ItemInfoPanel.h"
 }
 /* A menu row of clFlowGpPlease that shows one item's info panel at (x, 370). */
 namespace nsFlowGpPlease {

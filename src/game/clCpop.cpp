@@ -7,7 +7,6 @@
  */
 #include "game/types/Vec2.h"
 #include "game/clCpop.h"
-#include "game/CoinMilestone.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"

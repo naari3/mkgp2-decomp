@@ -13,7 +13,6 @@
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/singleton.h"
 #include "game/types/PlayerData.h"
 
 /* .rodata 0x8039AA40..0x8039B1F4: the speed curve copy, then the tables below. */
@@ -32,7 +31,6 @@
 #include "game/SpriteHandle.h"
 #include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
-#include "game/types/clFlowProcess.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/TextManager.h"
 #include "game/types/clCamera.h"
@@ -44,8 +42,6 @@
 #include "game/types/HSD_JObj.h"
 #include "game/clRom.h"
 #include "game/types/mtx_fns.h"
-#include "sysdolphin/baselib/debug.h"
-#include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 #include "game/types/teSingleton.h"
 static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };

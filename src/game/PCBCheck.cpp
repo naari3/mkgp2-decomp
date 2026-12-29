@@ -16,7 +16,6 @@
 #include "game/types/CourseSelectEntry.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
-#include "game/types/bitfields.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/CommRing.h"

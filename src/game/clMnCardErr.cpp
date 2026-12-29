@@ -9,7 +9,6 @@
 #include "game/types/clMnCardClasses.h"
 #include "game/CardRwResult.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/PlayerData.h"
 
 extern "C" {
 int g_cardErrorCode;

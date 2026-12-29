@@ -11,17 +11,12 @@
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/GameIds.h"
-#include "game/PreviewModel.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/PlayerData.h"
 
-#include "game/types/LapSlot.h"
 
-#include "game/types/LapCtrl.h"
 
 #include "game/types/clYTaskInterface.h"
 
-#include "game/types/Spark.h"
 #include "game/GetLangText.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
@@ -36,7 +31,6 @@
 #include "game/types/TextManager.h"
 #include "game/types/HudResSet.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/RankSlot.h"
 #include "game/types/clResultTask.h"
 #include "game/types/clCSModel.h"
 #include "game/types/ConfettiField.h"

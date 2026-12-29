@@ -34,13 +34,11 @@
 #include "game/StrPcbDevice.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Backup_Region.h"
-#include "game/HomingMarker.h"
 #include "game/clFlow.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 #include <list>
 #include "game/singleton.h"
@@ -160,7 +158,6 @@ class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
 #include "game/types/BackupData.h"
 #include "game/Profiler.h"
-#include "game/clTestMode.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
@@ -172,12 +169,10 @@ clCSSceneAttract *g_attractScene;
 #include "game/Scene3D.h"
 #include "game/MathLib.h"
 #include "game/shadow.h"
-#include "sysdolphin/baselib/debug.h"
 #include "game/PreviewModel.h"
 struct clRom;
 #include "game/clGameMain.h"
 #include "game/CourseTables.h"
-#include "game/clTPLLoad.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/CoinSystem.h"
 #include "game/types/clCSModel.h"
@@ -1027,7 +1022,6 @@ static AttractScriptEntry g_attractScriptNoCard[46] = {
 };
 
 #include "game/types/ListNode.h"
-#include "game/types/ListIter.h"
 
 extern "C" {
 #include "game/clCSPartsPlayDemo.h"
