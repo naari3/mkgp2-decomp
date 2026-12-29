@@ -317,7 +317,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         case ITEMCOLL_DEFLECTED:
-            if (self->CheckCollision() == 3) {
+            if (self->CheckCollision() == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             ItemTracker_SetTrackPhase(self, 1);

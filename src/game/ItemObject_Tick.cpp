@@ -229,7 +229,7 @@ void Item_Tick_Hammer(ItemObject *self) {
         break;
     }
 
-    if (self->CheckCollision() == 1) {
+    if (self->CheckCollision() == ITEMCOLL_HIT) {
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
