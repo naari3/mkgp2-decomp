@@ -347,9 +347,9 @@ void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     self->Free();
 }
 
-/* Screen-space text sprite (model 0x91, it_w_04_effect.dat) that rises from
- * the screen centre while growing, then is freed once it leaves the top of
- * the 640x480 view. Speed and growth come from the tunable globals in .sdata.
+/* Screen-space text sprite (ITEMMODEL_IT_W_04_EFFECT) that rises from the
+ * screen centre while growing, then is freed once it leaves the top of the
+ * 640x480 view. Speed and growth come from the tunable globals in .sdata.
  * Screen coords are unprojected through the course scene's cached projection
  * matrix. */
 void Item_RisingTextSprite_Update(ItemObject *self) {
@@ -865,10 +865,10 @@ void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDrive
 }
 
 /* What ITEM_OJAMA_FRAME puts on the screen of the kart it hits
- * (Item_OjamaFrame spawns it; model 0x8D, it_w_01_ojama.dat). Three carrots
- * wander around the screen, bouncing off its edges, while the horn SE loops;
- * once the timer runs out they leave the screen and the effect frees itself.
- * Picks the character voice lines on its first frame. */
+ * (Item_OjamaFrame spawns it; ITEMMODEL_IT_W_01_OJAMA). Three carrots wander
+ * around the screen, bouncing off its edges, while the horn SE loops; once
+ * the timer runs out they leave the screen and the effect frees itself. Picks
+ * the character voice lines on its first frame. */
 void Item_OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
 
@@ -1389,9 +1389,9 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* A car of the banana train (model 0x96, it_k_03_triple_banana_model.dat)
- * thrown off when the train hits a kart (Item_Tick_BananaTrain), launched in
- * a random direction from the kart. It follows the kart's movement, spins,
+/* A car of the banana train (ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96) thrown
+ * off when the train hits a kart (Item_Tick_BananaTrain), launched in a
+ * random direction from the kart. It follows the kart's movement, spins,
  * sinks slowly and fades out after 10 frames. */
 void Item_BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
