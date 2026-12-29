@@ -29,6 +29,7 @@ struct Sprite {
     Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
     ~Sprite();
     void SetPos(float px, float py) { x = px; y = py; }
+    void SetX(float px) { x = px; }
     void SetScale(float s) { scaleX = s; scaleY = s; }
     void SetScale(float sx, float sy) { scaleX = sx; scaleY = sy; }
     void SetLayer(int l) { layer = l; }
@@ -55,7 +56,6 @@ struct Sprite {
     int Release();
     int Preload();
     unsigned char Load(int id, unsigned char preload, short *params);
-    void SetX(float x);
 };
 
 extern "C" {

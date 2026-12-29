@@ -114,10 +114,6 @@ inline void clFlowCup::ShowCupBanner(int sel) {
     }
 }
 
-inline void Sprite::SetX(float x) {
-    this->x = x;
-}
-
 static void TurnArrow(Sprite *&arrow, float deg);
 
 /* Refreshes the cup's rounds and puts the page arrows beside the cursor:
