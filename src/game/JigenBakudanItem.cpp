@@ -36,15 +36,8 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 
-extern "C" {
-
-extern "C" {
-
-/* The held, launch, homing and attached-effect phases. */
-}
-}
-
 /* Defined below. */
+extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
@@ -68,11 +61,6 @@ static void EaseToKindScale(ItemObject *item)
     case ITEM_MEMAI_KIN: item->EaseScale(0.6f); break;
     }
 }
-
-/* Defined below. */
-extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
-
-/* ---- orbit, tether and hit ---- */
 
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
 extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
