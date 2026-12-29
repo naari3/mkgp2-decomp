@@ -38,9 +38,13 @@ unsigned char g_goldShellShardResIds[6] = {
     FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5, 0
 };
 
-/* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU)
- * and two rings (FXMODEL_9SYU_RING) that DrawEffect::Kyuusyuu_FollowItem
- * places each frame; frees them when finished. */
+/* `work.children` of the magnet's rings and of the star item's: the rings
+ * first, then this part. */
+enum { KYUUSYUU_WIND = 4, MUTEKI_SPRAY = 2 };
+
+/* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU),
+ * two rings (FXMODEL_9SYU_RING) and the wind (FXMODEL_9SYU_WIND) that
+ * DrawEffect::Kyuusyuu_FollowItem places each frame; frees them when finished. */
 void Effect_Kyuusyuu_Init(DrawEffect *self) {
     int i, j;
     DrawEffectWork *group = &self->work;
@@ -75,11 +79,11 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
             }
         }
         if (self->variant) {
-            group->children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (group->children[4]) {
-                group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND);
-                group->children[4]->slot.SetUVScroll(0.0f, -(1.0f / 30.0f));
-                group->children[4]->slot.visible = 0;
+            group->children[KYUUSYUU_WIND] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (group->children[KYUUSYUU_WIND]) {
+                group->children[KYUUSYUU_WIND]->slot.BindResourceEx(FXMODEL_9SYU_WIND);
+                group->children[KYUUSYUU_WIND]->slot.SetUVScroll(0.0f, -(1.0f / 30.0f));
+                group->children[KYUUSYUU_WIND]->slot.visible = 0;
                 group->kyuusyuu.spin = 0.0f;
             }
         }
@@ -96,7 +100,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
             }
         }
         if (self->variant) {
-            DrawEffect_FreeAndClear(&group->children[4]);
+            DrawEffect_FreeAndClear(&group->children[KYUUSYUU_WIND]);
         }
         self->Free();
     }
@@ -161,7 +165,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
             }
         }
         if (variant) {
-            child = group->children[4];
+            child = group->children[KYUUSYUU_WIND];
             if (child) {
                 Vec delta;
                 Vec3_Copy(&child->pos, &position);
@@ -368,10 +372,10 @@ void Effect_MutekiRings_Init(DrawEffect *self) {
                 group->children[i]->slot.visible = 0;
             }
         }
-        group->children[2] = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        if (group->children[2]) {
-            Vec3_Copy(&group->children[2]->pos, &self->pos);
-            group->children[2]->variant = 1;
+        group->children[MUTEKI_SPRAY] = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        if (group->children[MUTEKI_SPRAY]) {
+            Vec3_Copy(&group->children[MUTEKI_SPRAY]->pos, &self->pos);
+            group->children[MUTEKI_SPRAY]->variant = 1;
         }
         ++self->state;
         break;
@@ -401,7 +405,7 @@ void DrawEffect::MutekiRings_FollowItem(Vec position, float scale, float alpha) 
                 group->children[i]->slot.visible = 1;
             }
         }
-        group->children[2]->SparkSpray_PlaceChildren(position, scale, alpha);
+        group->children[MUTEKI_SPRAY]->SparkSpray_PlaceChildren(position, scale, alpha);
     }
 }
 
