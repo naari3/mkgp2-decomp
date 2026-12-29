@@ -1252,7 +1252,7 @@ void clEFacePoly::DrawPoly() {
         int i, j, quad;
         TransformQuads(draw, sQuadNormal, world, i, j);
         if (!Resource_LoadTexUV(photoRes, rect)) {
-            DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 0x5e2);
+            DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 1506);
             HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
             return;
         }
