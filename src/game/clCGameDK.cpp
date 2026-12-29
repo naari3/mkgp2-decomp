@@ -472,9 +472,7 @@ int clCGameDK::Update() {
             resultFrames++;
         }
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 

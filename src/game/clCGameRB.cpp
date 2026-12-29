@@ -1234,9 +1234,7 @@ int clCGameRB::Update() {
         resultFrames++;
     }
     teSingleton<clItemBoxManager>::GetInstance()->Update();
-    if (g_raceSound) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 

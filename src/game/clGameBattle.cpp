@@ -1075,9 +1075,7 @@ int clGameBattle::Update()
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */
         for (int i = 0; i < CAR_SLOTS; i++) {

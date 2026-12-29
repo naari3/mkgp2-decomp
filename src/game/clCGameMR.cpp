@@ -597,9 +597,7 @@ int clCGameMR::Update() {
         }
         state++;
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
 

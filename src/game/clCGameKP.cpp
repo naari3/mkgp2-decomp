@@ -1570,9 +1570,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, at);
     }
-    if (g_raceSound != 0) {
-        g_raceSound->Update();
-    }
+    RaceSound_UpdateFrame();
     RumbleUpdate();
     return FLOWJUMP_STAY;
 }

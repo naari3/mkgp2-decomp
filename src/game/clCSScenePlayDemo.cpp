@@ -52,6 +52,7 @@ static int *GetDemoItemList() {
  * (clCSPartsPlayDemo) writes its names ahead of the code's strings, the next
  * one (clCSScenePlayDemo) behind them. */
 #include "game/types/clCSScenePlayDemo.h"
+#include "game/RaceSoundInline.h"
 
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
@@ -418,7 +419,7 @@ unsigned char DemoRace::Tick() {
     }
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
-    if (g_raceSound) g_raceSound->Update();
+    RaceSound_UpdateFrame();
     if (time > 0.0f) time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;

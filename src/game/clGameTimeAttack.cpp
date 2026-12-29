@@ -689,7 +689,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
-    if (g_raceSound) g_raceSound->Update();
+    RaceSound_UpdateFrame();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) return SCENE_GAME;
     return FLOWJUMP_STAY;
 }
