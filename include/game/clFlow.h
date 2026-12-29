@@ -15,7 +15,6 @@ struct clJobRunner *clFlow_Create(void);
 int SetupBgSprites(unsigned char enable);
 int FlowGuide_Open(int value);
 void FlowCoinDisplay_Show(int player);
-extern "C" {
 
 struct CupCourseEntry *CupCourse_GetRoundEntry(int round);
 struct CourseSelectEntry *GetCourseSelectEntry(int idx);
@@ -51,6 +50,5 @@ extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueChosen;
 extern signed char g_flowHintFade;
 extern signed char g_flowHintVariant;
-}
 
 #endif /* GAME_CLFLOW_H */

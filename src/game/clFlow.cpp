@@ -807,7 +807,6 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
 }
 
 /* ==== FlowCaption_Decide (0x801B8540) ==== */
-extern "C" {
 /* Closes the open caption (state 2); the character caption first shows
  * portrait value in its decide animation. */
 int FlowCaption_Decide(short value) {
@@ -936,7 +935,7 @@ int FlowTimer_Set(float value) {
 /* ==== FlowTimer_UpdateDigits (0x801B7EF8) ==== */
 /* not <math.h>: MWCC takes it, but the host build's <math.h> then rejects
  * the modf call below (tried) */
-extern double modf(double, double *);
+extern "C" double modf(double, double *);
 
 /* Shows the countdown: two digits from 10 up, one big digit from 6 to 9
  * and the red digits below 6, with a ring that turns once a second (its
@@ -985,8 +984,6 @@ int FlowTimer_UpdateDigits(void) {
     }
     return 1;
 }
-
-} /* extern "C" */
 
 void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
