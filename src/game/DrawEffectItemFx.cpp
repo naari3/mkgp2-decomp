@@ -655,7 +655,7 @@ void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
  * kart's motion, and shrinks away once its 10-frame hold runs out. */
 void Effect_RallyXSmoke_Update(DrawEffect *self) {
     float inv[4][4];
-    /* Local aggregate initializers supply the copied direction and joint tables. */
+    /* The direction and joint tables are initialised local arrays. */
     Vec dirs[4] = {
         { 0.126f, 0.20099998f, 0.0f },
         { -0.182f, 0.20099998f, 0.0f },

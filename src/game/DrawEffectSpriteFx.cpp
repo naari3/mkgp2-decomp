@@ -768,7 +768,8 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
         Vec p;
         float uv1[2][2];
 
-        /* 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or) instead of oris/ori. */
+        /* A 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or)
+         * instead of oris/ori. */
         int color = (int)(__cvt_fp2unsigned(255.0f * self->slot.alpha) | 0xFFFFFFFFFFFFFF00LL);
         Mtx_TransposeToMtx44(m, self->slot.mtx);
         *(RibbonPts *)pts = sRibbonPts;

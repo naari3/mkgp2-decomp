@@ -227,9 +227,9 @@ struct BossKoopa {
  * effect, model, flight state and the zone it must stay in. */
 struct BlackShell {
     /* state: what the shell is doing. It drops in from above, lands by the
-     * kart, is picked up (fading in while the player's kart holds it), rolls when
-     * thrown, and fades out after a hit or off the ground; a fireball hit
-     * while held drops it. */
+     * kart, is picked up (fading in while the player's kart holds it), rolls
+     * when thrown, and fades out after a hit or off the ground; a fireball
+     * hit while held drops it. */
     enum State {
         SHELL_NONE, SHELL_DROPPING, SHELL_LANDED, SHELL_HELD,
         SHELL_ROLLING, SHELL_FADING, SHELL_DROPPED

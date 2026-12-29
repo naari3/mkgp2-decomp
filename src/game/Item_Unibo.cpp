@@ -69,7 +69,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 1);
         w->u14.t = 0.0f;
         {
-            /* Starting yaw of each of the three spiny balls: 0, 120 and 240 degrees. */
+            /* The starting yaw of each of the three spiny balls. */
             float tbl[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
 
             w->u18.angle = tbl[self->variant];

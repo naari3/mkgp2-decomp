@@ -135,7 +135,8 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Vec avoidProbe;
             Vec avoidHit;
             Vec avoidNormal;
-            /* How far ahead each probe reaches, and to which side (in units of 45 degrees). */
+            /* How far ahead each probe reaches, and to which side (in units
+             * of 45 degrees). */
             Float3 probeDistances = { { 15.0f, 15.0f, 50.0f } };
             Float3 turnFactors = { { 0.0f, 1.0f, -1.0f } };
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,

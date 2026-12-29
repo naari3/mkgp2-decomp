@@ -93,7 +93,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
                                                                               1);
                     break;
                 case 1:
-                    /* the target really addresses slot 0 here and slot 1 in case 2 */
+                    /* slot 0 here and slot 1 in case 2, as in the target */
                     sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
                                                                               1);
                     sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
