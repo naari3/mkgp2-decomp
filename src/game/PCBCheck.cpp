@@ -63,10 +63,6 @@ struct PcbBlockMessage {
     unsigned char data[0x200];
 };
 
-/* Message 6: a packed player card. */
-
-struct CardPointers { CardRow *row[LINK_PCBS]; };
-
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
 extern "C" {
@@ -1056,11 +1052,11 @@ static void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
 }
 
 static void SelectRoleCards(PcbLinkSlot *peer, CardRow *card,
-                                   CardPointers *cards, int role)
+                                   CardRow **cards, int role)
 {
     for (int i = 0; i < LINK_PCBS; ++i, ++peer, ++card) {
-        if (peer->hdr.bytes.head.role == role) cards->row[i] = card;
-        else cards->row[i] = 0;
+        if (peer->hdr.bytes.head.role == role) cards[i] = card;
+        else cards[i] = 0;
     }
 }
 
@@ -1123,13 +1119,13 @@ int PCBComm_ComputeSyncState(void)
         out->choice.bytes.reverse = winner;
     }
     if ((int)out->scene == FLOW_COURSE_BT + 1 && out->commonItem == -1) {
-        CardPointers cards = { 0, 0, 0, 0 };
+        CardRow *cards[LINK_PCBS] = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
         firstPeer = g_pcbLinkSlots;
         PcbLinkSlot *peer = firstPeer;
         int role = g_localPcbRole;
-        SelectRoleCards(peer, g_pcbCardSnapshots, &cards, role);
-        out->commonItem = CardSnapshot_ResolveCommonItems(cards.row);
+        SelectRoleCards(peer, g_pcbCardSnapshots, cards, role);
+        out->commonItem = CardSnapshot_ResolveCommonItems(cards);
         int positionCount = 0;
         for (int i = 0; i < LINK_PCBS; ++i) usedPositions[i] = 0;
         for (; positionCount < LINK_PCBS - CountPeersWithRole(-1); ++positionCount)

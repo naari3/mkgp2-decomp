@@ -413,7 +413,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
-    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, MTXDegToRad(180.0f))), 5.0f), 0.0f);
+    trans.SetTranslation(0.0f, Scaled(sinf(DegToRad(180.0f) * ((float)(20 - timer) / 20.0f)), 5.0f), 0.0f);
 }
 
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {

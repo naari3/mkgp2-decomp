@@ -321,10 +321,6 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
 
 }
 
-struct TextPanelIds {
-    int id[4];
-};
-
 #include "game/types/SpawnRow.h"
 struct DemoPhase {
     float time;
@@ -3687,12 +3683,12 @@ void clCSPartsSales2::LoadModeModel(int mode) {
     }
 }
 clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
-    TextPanelIds ids = {{ 316, 314, 218, 217 }};
+    int ids[4] = { 316, 314, 218, 217 };
 
     SpriteHandle_ResetAll();
     done = 0;
     sprite = 0;
-    sprite = new Sprite(ids.id[which]);
+    sprite = new Sprite(ids[which]);
     if (sprite != 0) {
         sprite->layer = 7;
     }

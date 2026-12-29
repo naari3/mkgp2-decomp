@@ -23,7 +23,6 @@
  * file is built with read-only strings (-rostr). */
 #include "game/speed_curves.h"
 #include "game/types/Vec.h"
-#include "game/types/Float3.h"
 #include "game/RaceContext.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectPool.h"
@@ -140,12 +139,12 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Vec avoidNormal;
             /* How far ahead each probe reaches, and to which side (in units
              * of 45 degrees). */
-            Float3 probeDistances = { { 15.0f, 15.0f, 50.0f } };
-            Float3 turnFactors = { { 0.0f, 1.0f, -1.0f } };
+            float probeDistances[3] = { 15.0f, 15.0f, 50.0f };
+            float turnFactors[3] = { 0.0f, 1.0f, -1.0f };
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,
-                probeDistances.value[index]);
+                probeDistances[index]);
             Vec2_RotateY(&avoidProbe, &avoidProbe, Angle_Wrap(
-                DEG_TO_RAD(45.0f * turnFactors.value[index]) + currentYaw));
+                DEG_TO_RAD(45.0f * turnFactors[index]) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
             if (ItemObject_RaycastWall(*origin, avoidProbe,
                 &avoidHit, &avoidNormal) != 0) {

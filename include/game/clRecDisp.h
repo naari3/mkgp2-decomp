@@ -13,7 +13,6 @@ clRecDisp *clRecDisp_Create(int mode, int layer);
 #include "game/types/Vec2.h"
 #include "game/FlowScene.h"
 #include "game/types/DigitPosition.h"
-#include "game/types/DigitMap.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 

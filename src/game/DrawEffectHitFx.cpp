@@ -16,8 +16,6 @@
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
 
-struct StarJoints { const char *joints[3]; };
-
 inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
     for (int index = 0; index < 8; ++index) {
         DrawEffect_FreeAndClear(&group->children[index]);
@@ -252,9 +250,9 @@ void Effect_StarBurst_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_MUTEKI);
         }
         if ((unsigned char)self->slot.resource == 3) {
-            StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
-                                    "muteki_muteki_y_joint" } };
-            self->slot.ResolveJoint(joints.joints[Rand_RangeIntMax(15) % 3]);
+            const char *joints[3] = { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
+                                    "muteki_muteki_y_joint" };
+            self->slot.ResolveJoint(joints[Rand_RangeIntMax(15) % 3]);
         }
         self->slot.visible = 0;
         self->work.pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);

@@ -27,7 +27,7 @@
 #include "game/types/DbgPaletteSet.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/ScrollEntry.h"
-#include "game/types/JointTable.h"
+#include "game/types/JointEntry.h"
 #include "game/types/Vec.h"
 #include "game/types/DbgParticle.h"
 #include "game/types/ItemShowcase.h"
@@ -1376,7 +1376,7 @@ unsigned char clHidaka_test08::Update() {
         return 1;
     }
     if (!view) {
-        JointTable t = { { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
+        JointEntry t[0x22] = { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
                            { "movie cut0", ATTRACTPAGE_SALES2, 0 },
                            { "movie cut1", ATTRACTPAGE_SALES2, 1 },
                            { "movie cut2", ATTRACTPAGE_SALES2, 2 },
@@ -1406,7 +1406,7 @@ unsigned char clHidaka_test08::Update() {
                            { "play 08 short", ATTRACTPAGE_PLAYDEMO, 1 },
                            { "play 07 long", ATTRACTPAGE_PLAYDEMO, 2 },
                            { "play 08 long", ATTRACTPAGE_PLAYDEMO, 3 },
-                           { "how to play", ATTRACTPAGE_EXPLAIN, 0 } } };
+                           { "how to play", ATTRACTPAGE_EXPLAIN, 0 } };
 
         if (pad->IsPressed(INPUT_BUTTON2)) {
             sel++;
@@ -1418,9 +1418,9 @@ unsigned char clHidaka_test08::Update() {
             sel++;
         }
         sel = (sel + 0x22) % 0x22;
-        OverlayText(2, 0, 0, "%s", t.e[sel].name);
+        OverlayText(2, 0, 0, "%s", t[sel].name);
         if (pad->IsPressed(INPUT_DECIDE)) {
-            view = new clCSSceneAttract(t.e[sel].a, (void *)t.e[sel].b);
+            view = new clCSSceneAttract(t[sel].a, (void *)t[sel].b);
         }
     } else if (view->UpdatePage()) {
         delete view;

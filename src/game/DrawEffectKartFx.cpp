@@ -19,7 +19,6 @@
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/types/PhaseTable.h"
 #include "game/types/ChargePlacement.h"
 #include "game/types/RayColors.h"
 #include "game/types/FlameCurve.h"
@@ -248,8 +247,6 @@ static inline int Decay(float *value, float step) {
     return 0;
 }
 
-typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
-
 typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
 
 /* The driver's character for the per-character trail, drift spark and
@@ -363,10 +360,6 @@ inline void DrawEffect::ChainLink(DrawEffect *prev)
         slot.mtx[2][1] = prev->slot.mtx[2][2];
     }
 }
-
-typedef struct RingColor { float value[3]; } RingColor;
-
-typedef struct RingOrder { int value[8]; } RingOrder;
 
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
@@ -750,15 +743,15 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
             angles[6] = Angle_Wrap(DEG_TO_RAD(205.0f));
             angles[7] = Angle_Wrap(DEG_TO_RAD(250.0f));
             {
-            RingColor color = { 0.5f, 1.0f, 1.6f };
-            RingOrder order = { 1, 1 };
+            float color[3] = { 0.5f, 1.0f, 1.6f };
+            int order[8] = { 1, 1 };
             { int i; for (i = 0; i < 2; ++i) {
                 int a = Rand_RangeInt(0, 2);
                 int b = a + Rand_RangeInt(1, 2);
                 if (b >= 3) b -= 3;
-                order.value[i * 3 + 2] = a;
-                order.value[i * 3 + 3] = b;
-                order.value[i * 3 + 4] = 3 - a - b;
+                order[i * 3 + 2] = a;
+                order[i * 3 + 3] = b;
+                order[i * 3 + 4] = 3 - a - b;
             } }
             { int i; for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmoke_Update);
@@ -767,7 +760,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
                     effect->work.driver = fx->kart;
                     effect->work.driftRing.yaw = angles[i];
                     effect->work.driftRing.strength = strength;
-                    effect->work.driftRing.size = color.value[order.value[i]];
+                    effect->work.driftRing.size = color[order[i]];
                     effect->work.flags[0] = i >= 2;
                 }
             } }
@@ -2592,16 +2585,16 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
     if (fx->landDelay) --fx->landDelay;
     if (active) {
-        DispatchFlames flames = {0, 0};
+        unsigned char flames[2] = { 0, 0 };
         if (bus->HasFlag(ITEMFX_PUNCTURE)) {
             switch (bus->actionMode) {
-            case 0: flames.side[0] = 1; flames.side[1] = 1; break;
-            case 1: flames.side[0] = 1; break;
-            case 2: flames.side[1] = 1; break;
+            case 0: flames[0] = 1; flames[1] = 1; break;
+            case 1: flames[0] = 1; break;
+            case 2: flames[1] = 1; break;
             }
         }
         { int i; for (i = 0; i < 2; ++i) {
-            if (fx->boostPrevious[i] == 0 && flames.side[i] != 0) {
+            if (fx->boostPrevious[i] == 0 && flames[i] != 0) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TireCrash_Update);
                 if (effect) {
                     effect->work.driver = fx->kart;
@@ -2609,8 +2602,8 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
                 }
             }
         } }
-        fx->boostPrevious[0] = flames.side[0];
-        fx->boostPrevious[1] = flames.side[1];
+        fx->boostPrevious[0] = flames[0];
+        fx->boostPrevious[1] = flames[1];
     }
     if (active && bus->HasFlag(ITEMFX_DIZZY) && !fx->dizzyStars) {
         fx->dizzyStars = DrawEffect_SpawnDirect(KartFx_Star_Update);
@@ -3624,8 +3617,8 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
             } else {
                 KartDriver_GetJointPosition(&wheel, d->driver, KARTJOINT_TIRE_RR);
             }
-            PhaseTable offs = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) } };
-            float k = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs.v[i]))) / 2.0f) + 0.2f;
+            float offs[4] = { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) };
+            float k = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
                 d->children[i]->Kakukaku_FollowItem(wheel, 0.9f, self->slot.alpha * k);
             } else {

@@ -13,7 +13,6 @@
 #include "game/types/math_fns.h"
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
-#include "game/types/Quad.h"
 #include <dolphin/mtx.h>
 #include "game/Terrain.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -530,40 +529,40 @@ void NokoNoko::Update() {
             model = NOKO_MODEL_NONE;
         }
     }
-    Quad from = { 0 };
-    from.v[0].x = 8.5f + x0;
-    from.v[0].y = y0;
-    from.v[0].z = z0;
-    from.v[1].x = x0 - 8.5f;
-    from.v[1].y = y0;
-    from.v[1].z = z0;
-    from.v[2].x = x0;
-    from.v[2].y = y0;
-    from.v[2].z = 8.5f + z0;
-    from.v[3].x = x0;
-    from.v[3].y = y0;
-    from.v[3].z = z0 - 8.5f;
-    Quad to = { 0 };
-    to.v[0].x = 8.5f + pos.x;
-    to.v[0].y = pos.y;
-    to.v[0].z = pos.z;
-    to.v[1].x = pos.x - 8.5f;
-    to.v[1].y = pos.y;
-    to.v[1].z = pos.z;
-    to.v[2].x = pos.x;
-    to.v[2].y = pos.y;
-    to.v[2].z = 8.5f + pos.z;
-    to.v[3].x = pos.x;
-    to.v[3].y = pos.y;
-    to.v[3].z = pos.z - 8.5f;
+    Vec from[4] = { 0 };
+    from[0].x = 8.5f + x0;
+    from[0].y = y0;
+    from[0].z = z0;
+    from[1].x = x0 - 8.5f;
+    from[1].y = y0;
+    from[1].z = z0;
+    from[2].x = x0;
+    from[2].y = y0;
+    from[2].z = 8.5f + z0;
+    from[3].x = x0;
+    from[3].y = y0;
+    from[3].z = z0 - 8.5f;
+    Vec to[4] = { 0 };
+    to[0].x = 8.5f + pos.x;
+    to[0].y = pos.y;
+    to[0].z = pos.z;
+    to[1].x = pos.x - 8.5f;
+    to[1].y = pos.y;
+    to[1].z = pos.z;
+    to[2].x = pos.x;
+    to[2].y = pos.y;
+    to[2].z = 8.5f + pos.z;
+    to[3].x = pos.x;
+    to[3].y = pos.y;
+    to[3].z = pos.z - 8.5f;
     unsigned char hitWall = 0;
     for (i = 0; i < 4; i++) {
-        if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
-            PSVECSubtract(&fwd, &to.v[i], &d);
+        if (Terrain_RaycastWall(&from[i], &to[i], &fwd, &normal)) {
+            PSVECSubtract(&fwd, &to[i], &d);
             d.y = 0.0f;
             PSVECAdd(&pos, &d, &pos);
             for (int j = i; j < 4; j++) {
-                PSVECAdd(&to.v[j], &d, &to.v[j]);
+                PSVECAdd(&to[j], &d, &to[j]);
             }
             hitWall = 1;
         }

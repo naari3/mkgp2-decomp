@@ -27,8 +27,6 @@ extern "C" {
 int HSD_GetNbBits(unsigned int);
 }
 
-/* Original constant pool. Named arrays precede the compiler RTTI strings;
- * the deferred destructor and constructor supply the following literals. */
 /* Never read: the names of a first version of the trap. The compiler drops the
  * table and leaves the strings. */
 static const char *sOldJointNames[3] = {

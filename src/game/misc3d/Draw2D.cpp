@@ -2,7 +2,6 @@
  * fill, sprites and printf-style text. */
 #include "game/misc3d/Draw2D.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/Buf256.h"
 #include "game/types/TextManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowScene.h"
@@ -184,295 +183,290 @@ static void DrawPlaced(TextManager &tex, int font, int layer, float x, float y, 
 extern "C" void Draw2D_TextF0(int layer, float x, float y, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_TextF0Scaled(int layer, float x, float y, float sx, float sy, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 0, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_TextF0Alpha(int layer, float x, float y, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF0RGBA(int layer, float x, float y, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF0ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 0, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF0ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 0, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF1(int layer, float x, float y, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_TextF1Scaled(int layer, float x, float y, float sx, float sy, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 1, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_TextF1Alpha(int layer, float x, float y, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF1RGBA(int layer, float x, float y, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 1, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_TextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
-    Buf256 buf = {0};
+    char buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vsprintf(buf.c, fmt, args);
+    vsprintf(buf, fmt, args);
     va_end(args);
-    tex.SetTexture(buf.c);
+    tex.SetTexture(buf);
     DrawPlaced(tex, 1, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF0(int layer, float x, float y, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_WTextF0Scaled(int layer, float x, float y, float sx, float sy, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 0, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF0RGBA(int layer, float x, float y, float red, float green, float blue, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF0ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 0, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF0ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 0, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF1(int layer, float x, float y, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, float sy, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 1, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_WTextF1Alpha(int layer, float x, float y, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF1RGBA(int layer, float x, float y, float red, float green, float blue, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 1, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
 extern "C" void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
-    WBuf256 buf = {0};
+    unsigned short buf[0x100] = { 0 };
 
     va_start(args, fmt);
-    vswprintf(buf.c, 0x100, fmt, args);
+    vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    tex.SetTextureW(buf.c);
+    tex.SetTextureW(buf);
     DrawPlaced(tex, 1, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
-
-/* The digits of a time, thousandths first, tens of minutes last. */
-struct TimeDigits {
-    int d[7];
-};
 
 extern "C" {
 /* ASSUMED: the clock helpers the linker dropped. Their digit templates sit in
@@ -484,8 +478,8 @@ extern "C" {
  * zero, so the clock reads 01'23"456. flags 1 shows two minute digits,
  * flags 2 two with a space for a leading zero, otherwise one. */
 void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -512,8 +506,8 @@ void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) 
 
 /* Draw2D_TimeF0 with alpha. */
 void Draw2D_TimeF0Alpha(int layer, unsigned int flags, float x, float y, float alpha, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -541,8 +535,8 @@ void Draw2D_TimeF0Alpha(int layer, unsigned int flags, float x, float y, float a
 /* Draw2D_TimeF0 in colour. */
 void Draw2D_TimeF0RGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                        float alpha, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -569,8 +563,8 @@ void Draw2D_TimeF0RGBA(int layer, unsigned int flags, float x, float y, float re
 
 /* Draw2D_TimeF0 scaled. */
 void Draw2D_TimeF0Scaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -597,8 +591,8 @@ void Draw2D_TimeF0Scaled(int layer, unsigned int flags, float x, float y, float 
 
 /* Draw2D_TimeF0 in font 1. */
 void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -625,8 +619,8 @@ void Draw2D_Time(int layer, unsigned int flags, float x, float y, float time) {
 
 /* Draw2D_TimeF0 in font 1 with alpha. */
 void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alpha, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -654,8 +648,8 @@ void Draw2D_TimeAlpha(int layer, unsigned int flags, float x, float y, float alp
 /* Draw2D_TimeF0 in font 1 in colour. */
 void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red, float green, float blue,
                      float alpha, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);
@@ -682,8 +676,8 @@ void Draw2D_TimeRGBA(int layer, unsigned int flags, float x, float y, float red,
 
 /* Draw2D_TimeF0 in font 1, scaled. */
 void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx, float sy, float time) {
-    TimeDigits init = { 0 };
-    int *digits = init.d;
+    int init[7] = { 0 };
+    int *digits = init;
     digits[0] = Time_GetClockDigit(0, time);
     digits[1] = Time_GetClockDigit(1, time);
     digits[2] = Time_GetClockDigit(2, time);

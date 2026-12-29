@@ -194,7 +194,7 @@ void DigitPanel::Update() {
     default:
         return;
     }
-    DigitMap map = {{0, 1, -1, 2, 3, -1, -1, 4, 5, 6}};
+    int map[10] = {0, 1, -1, 2, 3, -1, -1, 4, 5, 6};
     int style = 0;
     if (g_gameMode == GAMEMODE_TA) {
         style = 1;
@@ -206,16 +206,16 @@ void DigitPanel::Update() {
     for (int i = 1; i < 10; i++) {
         float size = scale;
         if (style == 2) {
-            if (map.digits[i] >= 0) {
-                resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_TA_DIGIT_0;
+            if (map[i] >= 0) {
+                resource = RecTime_GetDigit(map[i], number) + RES_CP_REC_TA_DIGIT_0;
             } else {
                 resource = RES_CP_REC_TA_SEPARATOR;
             }
             if (i >= 5) {
                 size *= 0.7f;
             }
-        } else if (map.digits[i] >= 0) {
-            resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_DIGIT_0;
+        } else if (map[i] >= 0) {
+            resource = RecTime_GetDigit(map[i], number) + RES_CP_REC_DIGIT_0;
         } else {
             resource = RES_CP_REC_SEPARATOR;
         }

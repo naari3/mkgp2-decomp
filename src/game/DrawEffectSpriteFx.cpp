@@ -561,11 +561,8 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
 /* Called by the magnet item each frame: copies the item's matrix, takes
  * the item's alpha for the pieces, puts the ring at the item and advances
  * the master phase, the sin phase and the three staggered arm phases.
- *
- * The master phase is advanced with `++`: written `+= 1.0f` the 1.0 and
- * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
- * be worked around with `#pragma opt_common_subs off`.
- */
+ * The master phase is advanced with `++`: `+= 1.0f` swaps the registers of
+ * the 1.0 and the wrap test's 90.0. */
 void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     if (this != 0) {
         Mtx_TransposeToMtx44((float(*)[4])ring.mtx, itemMtx);

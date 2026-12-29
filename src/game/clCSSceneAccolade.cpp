@@ -262,17 +262,6 @@ inline ObjPair::ObjPair() {
  * constructor reaches sPumpPair* and "it_w_09_pump.dat" through this
  * file's section anchor (docs/regalloc_patterns.md §13). */
 
-/* Three-model holder ctor body: one preview model per slot, placed from
- * this area's pooled layout tables (positions, rotations in degrees, scales).
- * The three table entries are named as references at the top of the loop
- * body, in the tables' order (scale, position, rotation): the compiler
- * then makes its three table cursors before the one over `parts`, which is
- * the target's register order (tables r31..r29, parts r28). With the
- * references declared after the `new`, in another order, or with the
- * tables indexed where they are used, the cursors are numbered by first
- * use and the registers are permuted (12-25; until then this was
- * written with a hand-walked cursor). */
-
 class clCSSceneAccolade : public clSceneInterface {
 public:
     /* Update's steps: fade in with the fanfare, the result stage and the
@@ -347,6 +336,10 @@ public:
     /* 0x071 */ unsigned char pad_071[0x3];
 };
 
+/* Three preview models placed from this unit's tables (positions, rotations in
+ * degrees, scales). The entries are named as references in the tables' order:
+ * the compiler then makes the three table cursors before the one over
+ * `parts`, as the target has them. */
 TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     this->layer = layer;
     for (int i = 0; i < 3; i++) {

@@ -149,10 +149,6 @@ signed char g_nextTlutName;
 SpriteList *g_spriteList;
 }
 
-struct SpriteUVTable {
-    int idx[4][4][2];
-};
-
 extern "C" {
 /* Defined below. */
 void SpriteHandle_Begin2D(unsigned char posMode);
@@ -1092,7 +1088,7 @@ void SpriteHandle::DrawDefault() {
     int useTex2 = 0;
     int modeChanged = 0;
     int tevChanged = 0;
-    SpriteUVTable tbl = { { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } } };
+    int tbl[4][4][2] = { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } };
     GXTexCoordID coord;
     GXTexMapID map;
 
@@ -1238,10 +1234,10 @@ void SpriteHandle::DrawDefault() {
             GXColor1u32(color[i]);
         }
         if (useTex) {
-            GXTexCoord2f32(texUV[tbl.idx[uvFlip][i][0]][0], texUV[tbl.idx[uvFlip][i][1]][1]);
+            GXTexCoord2f32(texUV[tbl[uvFlip][i][0]][0], texUV[tbl[uvFlip][i][1]][1]);
         }
         if (useTex2) {
-            GXTexCoord2f32(uv2[tbl.idx[uvFlip][i][0]][0], uv2[tbl.idx[uvFlip][i][1]][1]);
+            GXTexCoord2f32(uv2[tbl[uvFlip][i][0]][0], uv2[tbl[uvFlip][i][1]][1]);
         }
     }
 }

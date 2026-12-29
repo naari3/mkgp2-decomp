@@ -8,9 +8,6 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/SoundIds.h"
-#include "game/types/SmokeVec.h"
-#include "game/types/RingVec.h"
-#include "game/types/ChildOffsets.h"
 #include "game/types/DustCurve.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
@@ -169,11 +166,11 @@ void Effect_StarRing_Update(DrawEffect *self) {
     for (i = 0; i < 3; ++i) {
         DrawEffect *child = group->children[i];
         if (child) {
-            SmokeVec angles = { { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) } };
-            SmokeVec tilts = { { DEG_TO_RAD(-20.0f), 0.0f, DEG_TO_RAD(20.0f) } };
+            float angles[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
+            float tilts[3] = { DEG_TO_RAD(-20.0f), 0.0f, DEG_TO_RAD(20.0f) };
             Vec3_Set(&child->pos, 0.0f, 0.0f, 5.0f);
-            Vec2_RotateY(&group->children[i]->pos, &group->children[i]->pos, group->turn.yaw + angles.v[i]);
-            Vec2_RotateX(&group->children[i]->pos, &group->children[i]->pos, tilts.v[i]);
+            Vec2_RotateY(&group->children[i]->pos, &group->children[i]->pos, group->turn.yaw + angles[i]);
+            Vec2_RotateX(&group->children[i]->pos, &group->children[i]->pos, tilts[i]);
             Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, &group->children[i]->pos);
             group->children[i]->pos.y += 8.0f;
             group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
@@ -300,8 +297,8 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     DrawEffect *child;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
-    RingVec scales = { { 0.8f, 0.6f, 0.4f } };
-    RingVec offsets = { { 0.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(50.0f) } };
+    float scales[3] = { 0.8f, 0.6f, 0.4f };
+    float offsets[3] = { 0.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(50.0f) };
     float signs[2] = { -1.0f, 1.0f };
     DrawEffectWork *ring = &work;
     Vec3_Copy(&pos, &translation);
@@ -314,12 +311,12 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
             switch (ring->flags[0]) {
             case 0:
                 orientation = Angle_Wrap(
-                    (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + rot.y);
+                    (ring->turn.yaw - offsets[i % 3]) * (tilt = signs[i / 3]) + rot.y);
                 tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
                 break;
             case 1:
                 orientation = Angle_Wrap(
-                    (DEG_TO_RAD(90.0f) * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
+                    (DEG_TO_RAD(90.0f) * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets[i % 3]);
                 tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
                 break;
             }
@@ -333,7 +330,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
             Vec3_Copy(&child->work.origin, &childPos);
             Vec3_Add_DestFirst(&childPos, &pos, &childPos);
             Vec3_Copy(&ring->children[i]->pos, &childPos);
-            ring->children[i]->scale = 1.1f * (this->scale * scales.value[i % 3]);
+            ring->children[i]->scale = 1.1f * (this->scale * scales[i % 3]);
             ring->children[i]->slot.alpha = slot.alpha;
             DrawEffect_PlaceSlotUnturned(ring->children[i]);
             ring->children[i]->slot.visible = 1;
@@ -770,11 +767,11 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                     lineFactor = 10.0f;
                     break;
                 }
-                ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
+                float offs[3] = { -1.0f, -1.0f, -1.0f };
                 Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
                 len = Vec3_Magnitude(&dir);
                 len = 1.0f / len;
-                Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
+                Vec3_Scale(ChildLineScale(len, offs[i], CH->scale, lineFactor), &dir, &dir);
                 Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
                 if (i != 0) {
                     float phase = CH->work.ramp.t;

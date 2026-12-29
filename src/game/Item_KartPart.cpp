@@ -38,11 +38,6 @@
 #include "game/DrawEffectFreeInline.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
-
-struct BurstPos {
-    Vec v[6];
-};
-
 struct KartPartScaleKeys {
     float t[12];
     float v[12];
@@ -348,12 +343,12 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
  * kind, and the pieces' scales. */
 static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w) {
     unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
-    BurstPos pos = { { { 1.5f, 1.5f, 1.5f },
+    Vec pos[6] = { { 1.5f, 1.5f, 1.5f },
                        { 0.3f, 0.2f, 0.3f },
                        { 0.5f, 0.0f, 1.0f },
                        { 1.0f, 1.0f, 1.0f },
                        { 1.0f, 1.0f, 0.0f },
-                       { 0.4f, 0.4f, 0.8f } } };
+                       { 0.4f, 0.4f, 0.8f } };
     int i;
     unsigned char k;
 
@@ -380,7 +375,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             } else {
                 e->work.smoke.kind = SMOKE_WHITE;
             }
-            Vec3_Copy(&e->work.offset, &pos.v[k]);
+            Vec3_Copy(&e->work.offset, &pos[k]);
             e->work.smoke.shade = SMOKE_FULL;
         }
     }

@@ -21,7 +21,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
-#include "game/types/FloatTriple.h"
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/SpriteSlot.h"
@@ -116,11 +115,11 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                         Work(c)->owner = sub->owner;
                         Work(c)->driver = sub->driver;
                         /* launch yaw and speed of each shell */
-                        FloatTriple angles = { { DEG_TO_RAD(5.0f), DEG_TO_RAD(30.0f), DEG_TO_RAD(-30.0f) } };
-                        FloatTriple speeds = { { 0.0f, DEG_TO_RAD(-5.0f), DEG_TO_RAD(-15.0f) } };
+                        float angles[3] = { DEG_TO_RAD(5.0f), DEG_TO_RAD(30.0f), DEG_TO_RAD(-30.0f) };
+                        float speeds[3] = { 0.0f, DEG_TO_RAD(-5.0f), DEG_TO_RAD(-15.0f) };
 
-                        Item_InitLaunchFromKart(1.0f, speeds.v[self->variant], c, 0);
-                        Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
+                        Item_InitLaunchFromKart(1.0f, speeds[self->variant], c, 0);
+                        Vec2_RotateY(&c->velocity, &c->velocity, angles[c->variant]);
                     }
                 }
             }

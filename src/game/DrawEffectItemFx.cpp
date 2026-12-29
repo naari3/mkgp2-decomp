@@ -10,7 +10,6 @@
 #include "game/DrawEffectSlotInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
-#include "game/types/PeriodTable.h"
 
 #include "game/DrawEffectPool.h"
 #include "game/types/ItemObject.h"
@@ -76,9 +75,6 @@ static void updateChild(BazookaBlastCurve *curve, DrawEffectWork *group, DrawEff
         DrawEffect_PlaceSlotUnturned(group->children[i]);
     }
 }
-
-/* The four smoke joints of the RarryX block; the effect's variant picks one. */
-struct RalyXSmokeJoints { const char *name[4]; };
 
 inline int DrawEffect::AnimDone() {
     return slot.state;
@@ -499,10 +495,10 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.orb.size = 8.0f * Rand_RangeFloat(0.7f, 1.3f);
             self->work.orb.grow = 0.3f;
             {
-                PeriodTable periods = { { 30.0f, 45.0f, 60.0f, 75.0f } };
+                float periods[4] = { 30.0f, 45.0f, 60.0f, 75.0f };
                 if (self->work.flags[2] == 0) {
                     self->work.orb.rate =
-                        1.0f / (periods.v[self->work.flags[0]] + Rand_RangeFloat(-10.0f, 10.0f));
+                        1.0f / (periods[self->work.flags[0]] + Rand_RangeFloat(-10.0f, 10.0f));
                 } else {
                     self->work.orb.rate = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
                 }
@@ -652,12 +648,12 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         { 0.196f, -0.20100003f, 0.0f },
     };
     Vec v;
-    RalyXSmokeJoints joints = { {
+    const char *joints[4] = {
         "raly_x_smoke__T_T_2_1_joint",
         "raly_x_smoke__T_T_1_1_joint",
         "raly_x_smoke__T_T_4_joint",
         "raly_x_smoke__T_T_3_joint",
-    } };
+    };
     Vec cur;
     Vec delta;
     Vec pos;
@@ -665,7 +661,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_BLOCK);
-        self->slot.ResolveJoint(joints.name[self->variant]);
+        self->slot.ResolveJoint(joints[self->variant]);
         Vec3_Scale(self->scale, &self->work.offset, &dirs[self->variant]);
         Vec3_Copy(&self->work.origin, &self->pos);
         Vec3_Scale(10.0f, &self->vel, &dirs[self->variant]);

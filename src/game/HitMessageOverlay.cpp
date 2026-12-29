@@ -18,7 +18,6 @@
 #include "game/HitMessageOverlay.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
-#include "game/types/PhotoResTable.h"
 
 #include "game/types/KartDriver.h"
 #include "game/types/RaceContextSlot.h"
@@ -240,12 +239,12 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
         SoundMgr_PlaySE(g_hitCharaSE[src->chara]);
     }
     int nameRes = -1;
-    PhotoResTable photos = { { 11008, 11009, 11010, 11011 } };
+    int photos[4] = { 11008, 11009, 11010, 11011 };
     int set = src->slot;
     if (g_gameMode == GAMEMODE_GP) {
         if (set != RACESLOT_CPU_KART && g_namCamPhotoTaken == 1) {
             nameRes = FaceEffect_GetNameRes(set, src->chara, 1);
-            g_hitMessagePhotoRes = photos.res[set];
+            g_hitMessagePhotoRes = photos[set];
             g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);
             g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
         } else {

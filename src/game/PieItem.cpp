@@ -35,7 +35,7 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
-struct PieReturnTable { float value[11]; };
+
 extern "C" {
 
 /* The flight / lock-on state machine. Vec value arguments use the native
@@ -437,9 +437,9 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     }
     case ITEM_STEP_RUN: break;
     }
-    PieReturnTable radius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
+    float radius[11] = { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f };
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
-        radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
+        radius[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {
         if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
