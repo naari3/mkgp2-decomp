@@ -5,7 +5,7 @@
 #include "game/DegToRad.h"
 #include "game/GameIds.h"
 #include "game/types/clMapAnim.h"
-extern "C" const unsigned int clMapAnimManager_LoadGroup_rodata_803E5D38[3] = { 0x00000000, 0x00000000, 0x00000000 };
+#include "game/unused_zero.h"
 extern "C" const TrackSet kTrk_None = {0, 0, 0, 0, 0, 0, 0, 0, 0};
 extern "C" const TrackKey kTrk_YIA_booB_a_boo_tx[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
 extern "C" const TrackKey kTrk_YIA_booB_a_boo_ty[6] = { { 0, 0, 0.0f }, { 60, 0, 62.72f }, { 120, 0, 0.0f }, { 180, 0, 62.72f }, { 240, 0, 0.52f }, { -1, 0, 0.0f } };

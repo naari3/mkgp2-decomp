@@ -330,9 +330,9 @@ struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; str
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */
 
-/* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the
- * target reads the seven floats after it. */
-extern "C" const float g_kpUnreadFloats[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
+#include "game/unused_zero.h"
+/* Nothing in the target reads these. */
+static const float s_unreadFloats[4] = { 60.0f, 200.0f, 70.0f, 70.0f };
 static const ZoneSrc s_shellPathData = {
     { { -78.0f, 0.0f, -198.0f }, { 54.0f, 0.0f, -198.0f }, { 305.0f, 0.0f, 325.0f }, { -267.0f, 0.0f, 318.0f } },
     4, 0.0f, 0.0f,

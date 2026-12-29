@@ -16016,3 +16016,45 @@ inline functions use rather than asking each unit to declare it. The notes
 "declared by each unit because the declarations differ" in `RaceGameSetup.h`
 and `RaceGameTeardown.h` were out of date; the units use the owner's headers
 now, so those two include them.
+
+## Named constants that are a local's initializer list (12-29 16:15Z, fakematch thread)
+
+Most file-scope constants with one user were local variables with an initializer
+list. Signs, each of which held for 20 files or more:
+
+- A struct that wraps one array (`struct RingColor { float value[3]; };`) and is
+  only used to copy a constant into a local. Write `float color[3] = { ... };`.
+  29 of 32 such structs could go; the ones left are copied as a whole.
+- `T x = s_table;`, then `x` changed or indexed. Write the list at `x`.
+- Two constants passed by value side by side (`HoldInHand(sHeldOffset,
+  sHeldRotation, ...)`). Write two locals. **Convert all constants of the unit
+  together**: a literal list is placed in .rodata when its function is compiled,
+  a named constant when it is read by the parser, so converting one of a pair
+  swaps them and looks like a failure. ItemObject_Tick.cpp's pulse table, which
+  gave 36 different lines alone, matched once the three constants behind it
+  were locals too, and a name used in a function further down is the same case.
+- Constants between them that nothing reads are locals of the same function that
+  it does not use.
+- `(&v.x)[i]` on a `Vec` that is only read by index: it was a `float v[3]`. As
+  a member (`(&p0)[k]`) it was an array member.
+
+Strings in `static const char sName[] = "..."` behave the same way, but five of
+six tries came out in another order: there the names have to stay.
+
+Messages nothing prints are evidence of dropped functions: ClSound.cpp keeps
+"clStream::setSpeed" and "clStream::setPan", and ClStream's update handles two
+flags nothing set. Writing both functions explained the .rodata struct that had
+stood in for them.
+
+Three zero floats at the start of .rodata, or behind sSpeedCurves, are
+`game/unused_zero.h`, also when a unit had them under another name.
+
+Helpers for a clean-up that must not change the code (all build each edit in a
+temporary directory and keep it only when the object is the same):
+`tools/helpers/simplify.py` (redundant casts, `this->`; read its pointer-cast
+changes, a host compiler may need them), `space_operators.py`,
+`gather_includes.py`, `header_alone.py`.
+
+`ItemEffectTable`'s constructor in car.cpp: about 60 forms with constructor
+parameters or an initializer list tried; the nearest swaps r5 and r7. The three
+locals stay.

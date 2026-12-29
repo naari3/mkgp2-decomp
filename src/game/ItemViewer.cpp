@@ -40,8 +40,7 @@ float g_itemViewerColorB = 0.0f;
 }
 #pragma pop
 
-/* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
-extern "C" const char ItemViewer_rodata_803F1208[12] = { 0 };
+#include "game/unused_zero.h"
 
 /* The two coin models after the ITEM_NO_EQUIP item models. */
 extern "C" const ViewerEntry g_itemViewerEntries[2] = {
