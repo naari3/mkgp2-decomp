@@ -91,7 +91,7 @@ clMnCardT0::~clMnCardT0() {
  * inlined into Update, which the target calls. */
 void clMnCardT0::Start() {
     if (CardRwOff_Get()) {
-        fade->Set(0, 0x78, 0x78);
+        fade->Set(0, 120, 120);
         MsgPopup_Open(POPUP_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         return;
@@ -113,23 +113,23 @@ void clMnCardT0::Start() {
     }
     {
         clMnTaskManager *const tasks = seq.get();
-        tasks->Add(clMnPedalSprTask_Create(PEDALS_OK, 0, TASK_PEDAL), 0x32);
+        tasks->Add(clMnPedalSprTask_Create(PEDALS_OK, 0, TASK_PEDAL), 50);
     }
     {
         clMnTaskManager *const tasks = seq.get();
-        tasks->Add(clMnHandleTask_Create(0, TASK_HANDLE), 0x32);
+        tasks->Add(clMnHandleTask_Create(0, TASK_HANDLE), 50);
     }
     if (mode == GAMEMODE_VS) {
         clMnTaskManager *const tasks = seq.get();
-        tasks->Add(clMnCardT00_Create(TASK_READ), 0x28);
+        tasks->Add(clMnCardT00_Create(TASK_READ), 40);
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         clMnTaskManager *tasks = seq.get();
-        tasks->Add(new clMnCardT02(0, TASK_RENEW), 0x28);
+        tasks->Add(new clMnCardT02(0, TASK_RENEW), 40);
     } else {
         clMnTaskManager *const tasks = seq.get();
-        tasks->Add(clMnCardT00_Create(TASK_READ), 0x28);
+        tasks->Add(clMnCardT00_Create(TASK_READ), 40);
     }
-    fade->Set(0, 0x3C, 0x3C);
+    fade->Set(0, 60, 60);
     state = STATE_FADE_IN;
 }
 
@@ -178,7 +178,7 @@ void clMnCardT0::Advance() {
                 } else {
                     clMnTaskManager *list = seq.get();
                     list->Add(new clMnCardT02(0, TASK_RENEW), 0);
-                    clMnLabel_Select(0x10);
+                    clMnLabel_Select(MNLABEL_RENEW_CARD);
                     state = STATE_RENEW;
                 }
             } else {
@@ -187,13 +187,13 @@ void clMnCardT0::Advance() {
         } else if (mode == GAMEMODE_VS) {
             state = STATE_CLOSE;
         } else if (Sci2Card_IsDispenserEmpty()) {
-            fade->Set(0, 0x78, 0x78);
+            fade->Set(0, 120, 120);
             MsgPopup_Open(POPUP_NO_NEW_CARDS);
             state = STATE_NOTICE;
         } else {
             seq.get()->Add(clMnCardT01_Create(TASK_SAVE), 0);
             state = STATE_SAVE;
-            clMnLabel_Select(0x11);
+            clMnLabel_Select(MNLABEL_MAKE_CARD);
         }
     }
 }
@@ -229,10 +229,10 @@ void clMnCardT0::Update() {
             fade->Set(0, 0, 1);
             if (seq->Find(TASK_RENEW)) {
                 state = STATE_RENEW;
-                clMnLabel_Select(0x10);
+                clMnLabel_Select(MNLABEL_RENEW_CARD);
             } else {
                 state = STATE_READ;
-                clMnLabel_Select(0x12);
+                clMnLabel_Select(MNLABEL_HAVE_CARD);
             }
         }
         break;

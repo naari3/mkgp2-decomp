@@ -172,7 +172,7 @@ void clMnCardT00::ReadCard() {
         PlayerData_ResetForFlow();
         clMnSetting_GetInstance()->Reset();
         MsgPopup_Open(popup);
-        fader->Set(0, 0x78, 0x78);
+        fader->Set(0, 120, 120);
         subState = READ_SHOW_ERROR;
         break;
     case READ_SHOW_ERROR:
@@ -190,7 +190,7 @@ void clMnCardT00::ReadCard() {
         }
         switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
         case CARDACT_NONE:
-            fader->Set(0, 0x78, 0x78);
+            fader->Set(0, 120, 120);
             subState = READ_TAKE_CARD;
             break;
         case CARDACT_ERROR_LINK:
