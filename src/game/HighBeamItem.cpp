@@ -427,12 +427,10 @@ void Item_Tick_Onara(ItemObject *self) {
         if (self->common.timers[0] == 0) {
             ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
             if (cloud != 0) {
-                cloud->common.SetAliased(self->common.aliased);
-                cloud->common.aliasKind = self->common.aliasKind;
+                cloud->common.SetAliasFrom(self->common);
                 Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
-                cloud->common.owner = self->common.owner;
-                cloud->common.driver = self->common.driver;
+                cloud->common.SetUserFrom(self->common);
             }
             Item_Dispose(self);
             return;

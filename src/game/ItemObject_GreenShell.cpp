@@ -392,8 +392,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
                 o->common.aliasKind = w->aliasKind;
             }
             Vec3_Copy(&o->position, &self->position);
-            o->common.owner = w->owner;
-            o->common.driver = w->driver;
+            o->common.SetUserFrom(*w);
         }
         break;
     }

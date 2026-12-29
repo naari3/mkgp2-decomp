@@ -84,15 +84,13 @@ void Item_Tick_RarryX(ItemObject *self) {
                 if (w->timers[0] == 0) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
-                        o->common.SetAliased(w->aliased);
-                        o->common.aliasKind = w->aliasKind;
+                        o->common.SetAliasFrom(*w);
                         Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_L));
                         Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_R));
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
                         o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
-                        o->common.owner = w->owner;
-                        o->common.driver = w->driver;
+                        o->common.SetUserFrom(*w);
                     }
                     w->u00.directHit++;
                     if (w->u00.directHit >= 3) {

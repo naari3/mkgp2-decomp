@@ -126,13 +126,11 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
             ItemObject *shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
             if (shot != 0) {
-                shot->common.SetAliased(sub->common.aliased);
-                shot->common.aliasKind = sub->common.aliasKind;
+                shot->common.SetAliasFrom(sub->common);
                 Mtx44_GetTranslation_RowMajor(&shot->position,
                                               KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
                 Vec3_Copy(&shot->common.dir, &sub->common.dir);
-                shot->common.owner = sub->common.owner;
-                shot->common.driver = sub->common.driver;
+                shot->common.SetUserFrom(sub->common);
                 Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);
             }
         }

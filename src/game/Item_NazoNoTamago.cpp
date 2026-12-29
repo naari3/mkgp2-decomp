@@ -63,19 +63,16 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             if (e != 0) {
                 e->variant = 1;
                 Vec3_Copy(&e->position, &self->position);
-                e->common.owner = sub->owner;
-                e->common.driver = sub->driver;
+                e->common.SetUserFrom(*sub);
                 e->common.target = sub->target;
             }
             break;
         case 2:
             e = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (e != 0) {
-                e->common.SetAliased(sub->aliased);
-                e->common.aliasKind = sub->aliasKind;
+                e->common.SetAliasFrom(*sub);
                 Vec3_Copy(&e->position, &self->position);
-                e->common.owner = sub->owner;
-                e->common.driver = sub->driver;
+                e->common.SetUserFrom(*sub);
             }
             break;
         }

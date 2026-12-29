@@ -103,10 +103,8 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
-                        o->common.SetAliased(w->aliased);
-                        o->common.aliasKind = w->aliasKind;
-                        o->common.owner = w->owner;
-                        o->common.driver = w->driver;
+                        o->common.SetAliasFrom(*w);
+                        o->common.SetUserFrom(*w);
                         Vec3_Copy(&o->common.dir, &w->dir);
                     }
                 }

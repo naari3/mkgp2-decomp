@@ -384,8 +384,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
-            it->common.owner = sub->owner;
-            it->common.driver = sub->driver;
+            it->common.SetUserFrom(*sub);
             it->common.homing = sub->target;
         }
         if (self->sprite.animated) {

@@ -50,8 +50,7 @@ static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
     ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
     if (spawn) {
         Vec3_Copy(&spawn->position, &item->position);
-        spawn->common.owner = context->owner;
-        spawn->common.driver = context->driver;
+        spawn->common.SetUserFrom(*context);
     }
 }
 
@@ -599,11 +598,9 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
     case ITEM_JIGEN_BAKUDAN_BIG: {
         ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
         if (spawn) {
-            spawn->common.SetAliased(context->aliased);
-            spawn->common.aliasKind = context->aliasKind;
+            spawn->common.SetAliasFrom(*context);
             Vec3_Copy(&spawn->position, &item->position);
-            spawn->common.owner = context->owner;
-            spawn->common.driver = context->driver;
+            spawn->common.SetUserFrom(*context);
         }
         break;
     }

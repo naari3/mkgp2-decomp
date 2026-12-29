@@ -44,8 +44,7 @@ void Item_Tick_Unibo(ItemObject *self) {
                 ItemObject *o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
                 if (o) {
                     o->variant = i;
-                    o->common.owner = w->owner;
-                    o->common.driver = w->driver;
+                    o->common.SetUserFrom(*w);
                 }
             }
         }
