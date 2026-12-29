@@ -31,6 +31,13 @@ extern int OSRestoreInterrupts(int);
 
 extern "C" int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s);
 
+static void ResetStream(int i) {
+    g_ClStreams[i].state = CLSTREAM_IDLE;
+    g_ClStreams[i].info = 0;
+    g_ClStreams[i].handle = -1;
+    g_ClStreams[i].base = 0;
+}
+
 /* Its MusyX stream calls are declared in game/clsound_s25_private.h:
  * musyx/musyx.h needs the MSL C headers (math.h, stdint.h), which this
  * unit builds without.
@@ -40,10 +47,7 @@ extern "C" void ClStream_Init(void) {
     int i;
     if (g_ClStream_Initialized) return;
     for (i = 0; i < 5; i++) {
-        g_ClStreams[i].state = CLSTREAM_IDLE;
-        g_ClStreams[i].info = 0;
-        g_ClStreams[i].handle = -1;
-        g_ClStreams[i].base = 0;
+        ResetStream(i);
     }
     g_clStreamReadBuffer = (unsigned char *)OSAllocFromHeap(__OSCurrHeap, 0x35c0);
     if (g_clStreamReadBuffer == 0) goto fail;
@@ -92,10 +96,7 @@ extern "C" void ClStream_Shutdown(void) {
         sndStreamFree(g_ClStreams[i].handle);
         OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].info);
         OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].base);
-        g_ClStreams[i].state = CLSTREAM_IDLE;
-        g_ClStreams[i].info = 0;
-        g_ClStreams[i].handle = -1;
-        g_ClStreams[i].base = 0;
+        ResetStream(i);
     }
     g_ClStream_Initialized = 0;
 }
