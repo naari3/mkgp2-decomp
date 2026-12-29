@@ -71,6 +71,7 @@ last section.
 | `clFlowCourse::Update` | flow_course.cpp | STATE_VS_SHOW_PICK tests the local `selection > 8` to decide whether the agreed row starts from the second page. Course 8 is on the second page, so a cabinet whose own choice was course 8 (page already scrolled) starts the chosen row 640 pixels to the right of where it was drawn (the target compares this+0x8, selection, with 8 and branches on ble; UpdateRemoteIcons tests `selection >= 8` for the same page). | asm |
 | `clFlowRound::CreateTile` | clFlowRound.cpp | Flips the selected tile's 10-pixel (chosen: 15) offset for `j == 2 \|\| j == 4`, but the tiles are 0-3, so only tile 2 is flipped: tiles 0 and 2, both in the upper row (y 200), move in opposite directions (the target compares j with 2 and then with 4). | asm |
 | `clFlowClass::TickConfirm` | clFlowClass.cpp | Passes the flags selectedSpecial (cursor on 150 cc) and indicatorStarted (set from frame 10 of a solo game) to SpriteHandle_Destroy as if they were handles, so with either set it clears keep and hasCallback of sprite handle 1, which belongs to whatever sprite took the first pool entry. | asm |
+| `OldCardRewrite::EjectFailed` | flowcard/old_card_rewrite.hpp | An empty dispenser during the eject sets the error text but not errCode, and the constructor never sets errCode (it stores +0x21 and +0x2C, not +0x24), so the error screen's "E" line shows whatever the allocation held, if not 0. CardRenew and NewCardBuy start errCode at 0. | asm |
 
 ## Reads and writes outside an array
 
