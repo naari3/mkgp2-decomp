@@ -108,10 +108,10 @@ clFlowClass::~clFlowClass() {
          * to first, one by one.
          * not matching: for (int i = 2; i >= 0; i--) delete this->sprites[i];
          * (12-27, lane 2: the destructor's code changes). */
-    delete this->sprites[2];
-    delete this->sprites[1];
-    delete this->sprites[0];
-    delete this->indicator;
+    delete sprites[2];
+    delete sprites[1];
+    delete sprites[0];
+    delete indicator;
     SpriteSystem_ReleaseResources();
     if (g_gameMode == GAMEMODE_VS) {
         g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.cc;

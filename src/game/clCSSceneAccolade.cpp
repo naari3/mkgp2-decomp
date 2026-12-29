@@ -599,32 +599,32 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
 }
 clCSSceneAccolade::~clCSSceneAccolade() {
         PreviewModel_FreeLists();
-        if (this->itemFader != 0) {
-            delete this->itemFader;
-            this->itemFader = 0;
+        if (itemFader != 0) {
+            delete itemFader;
+            itemFader = 0;
         }
-        delete this->platform;
-        delete this->resultStage;
-        delete this->windowArrow;
-        delete this->confetti;
-        delete this->prompt;
-        if (this->itemTrio != 0) {
-            delete this->itemTrio;
+        delete platform;
+        delete resultStage;
+        delete windowArrow;
+        delete confetti;
+        delete prompt;
+        if (itemTrio != 0) {
+            delete itemTrio;
         }
-        if (this->pumpPair != 0) {
-            delete this->pumpPair;
+        if (pumpPair != 0) {
+            delete pumpPair;
         }
-        if (this->itemModel != 0) {
-            delete this->itemModel;
+        if (itemModel != 0) {
+            delete itemModel;
         }
-        if (this->coinPanel != 0) {
-            delete this->coinPanel;
+        if (coinPanel != 0) {
+            delete coinPanel;
         }
-        if (this->titlePanel != 0) {
-            delete this->titlePanel;
+        if (titlePanel != 0) {
+            delete titlePanel;
         }
-        if (this->titleScene != 0) {
-            this->titleScene->Destroy();
+        if (titleScene != 0) {
+            titleScene->Destroy();
         }
         DestroyRumbleController();
         SpriteHandle_ResetAll();

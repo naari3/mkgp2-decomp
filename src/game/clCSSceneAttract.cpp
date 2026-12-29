@@ -2943,7 +2943,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         this->mode = mode;
     }
     scriptIdx = 0;
-    this->cardOn = card;
+    cardOn = card;
     cardSlot = -1;
     env = 0;
     camera = 0;
@@ -3423,46 +3423,46 @@ void clCSPartsSales2::Release() {
     delete this;
 }
 clCSPartsSales2::~clCSPartsSales2() {
-    if (this->coin != 0) {
-        delete this->coin;
+    if (coin != 0) {
+        delete coin;
     }
     PreviewModel_FreeLists();
-    if (this->cardOn && this->cardSlot != -1 && clStream_IsPlaying(this->cardSlot)) {
-        clStream_stop(this->cardSlot);
+    if (cardOn && cardSlot != -1 && clStream_IsPlaying(cardSlot)) {
+        clStream_stop(cardSlot);
     }
-    if (this->env != 0) {
-        delete this->env;
+    if (env != 0) {
+        delete env;
     }
     g_raceCamera = 0;
     Frame_SetHook(0, 0);
-    if (this->camera != 0) {
-        delete this->camera;
+    if (camera != 0) {
+        delete camera;
     }
-    if (this->lights != 0) {
-        HsdRef_Unref(this->lights);
+    if (lights != 0) {
+        HsdRef_Unref(lights);
     }
     for (int i = 0; i < 21; i++) {
-        if (this->objs[i] != 0) {
-            delete this->objs[i];
+        if (objs[i] != 0) {
+            delete objs[i];
         }
-        if (this->lists[i] != 0) {
-            delete this->lists[i];
+        if (lists[i] != 0) {
+            delete lists[i];
         }
-        if (this->models[i] != 0) {
-            delete this->models[i];
+        if (models[i] != 0) {
+            delete models[i];
         }
     }
     for (int i = 0; i < 11; i++) {
-        if (this->drivers[i] != 0) {
-            delete this->drivers[i];
+        if (drivers[i] != 0) {
+            delete drivers[i];
         }
-        if (this->effects[i] != 0) {
-            delete this->effects[i];
+        if (effects[i] != 0) {
+            delete effects[i];
         }
     }
     for (int i = 0; i < 48; i++) {
-        if (this->sprites[i] != 0) {
-            delete this->sprites[i];
+        if (sprites[i] != 0) {
+            delete sprites[i];
         }
     }
     SetCourseScene3D(0);

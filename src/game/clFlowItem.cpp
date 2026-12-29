@@ -559,26 +559,26 @@ void RefillChoice::MoveCursor(int step) {
 ItemGridState::ItemGridState() {
     int row;
     int col;
-    this->selected=0;
-    this->phase=PHASE_IDLE;
-    this->done=0;
-    this->automatic=0;
-    this->groups[0]=0; this->groups[1]=0; this->groups[2]=0;
-    this->groups[3]=0; this->groups[4]=0; this->groups[5]=0; this->groups[6]=0;
+    selected=0;
+    phase=PHASE_IDLE;
+    done=0;
+    automatic=0;
+    groups[0]=0; groups[1]=0; groups[2]=0;
+    groups[3]=0; groups[4]=0; groups[5]=0; groups[6]=0;
     PreloadResource(RES_PLATE_GREEN); PreloadResource(RES_ITEMSEL_USE_LAST);
     ResCtrl resource;
     resource.resId=RES_PLATE_GREEN;
     resource.flag=1;
     resource.x=320.0f; resource.y=150.0f; resource.z=1.0f;
-    this->handle=resource.CreateHandle(6);
-    SpriteHandle_SetActiveFlag(this->handle,0);
-    SpriteHandle_RecomputeCull(this->handle);
+    handle=resource.CreateHandle(6);
+    SpriteHandle_SetActiveFlag(handle,0);
+    SpriteHandle_RecomputeCull(handle);
 
     for (row=0;row<3;++row) {
         for (col=0;col<4;++col) {
-            this->texts[row][col]=new TextManager;
-            this->texts[row][col]->SetTexture("");
-            this->texts[row][col]->advance=-1.0f;
+            texts[row][col]=new TextManager;
+            texts[row][col]->SetTexture("");
+            texts[row][col]->advance=-1.0f;
         }
     }
 
@@ -991,51 +991,51 @@ void ItemSelectState::FillRemainingSlots() {
 /* The new-expressions carry the DELETEPOINTER guards, the ResCtrl local the
  * DESTROYLOCAL region, the ctor body the DESTROYBASE region. */
 clFlowItem::clFlowItem() {
-    this->frameCounter = 0;
-    this->subState = ITEMFLOW_BEGIN;
-    this->timeLeft = -1.0f;
-    this->nextSceneId = -1;
-    this->itemGrid = 0;
-    this->itemSelection = 0;
-    this->bgSpr[0] = 0;
-    this->bgSpr[1] = 0;
-    this->itemSelection = new ItemSelectState;
-    this->itemGrid = new ItemGridState;
+    frameCounter = 0;
+    subState = ITEMFLOW_BEGIN;
+    timeLeft = -1.0f;
+    nextSceneId = -1;
+    itemGrid = 0;
+    itemSelection = 0;
+    bgSpr[0] = 0;
+    bgSpr[1] = 0;
+    itemSelection = new ItemSelectState;
+    itemGrid = new ItemGridState;
     SetSyncTarget(FLOW_ITEM + 1);
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);
-    SpriteGroup_CreateOrInit(&this->bgSpr[1], &sFlowItemBg1Id, 1, 193.0f, 450.0f);
-    SpriteGroup_CreateOrInit(&this->bgSpr[0], &sFlowItemBg0Id, 1, 346.0f, 454.0f);
-    this->bgSpr[1]->sprite->layer = 6;
-    this->bgSpr[0]->sprite->layer = 6;
+    SpriteGroup_CreateOrInit(&bgSpr[1], &sFlowItemBg1Id, 1, 193.0f, 450.0f);
+    SpriteGroup_CreateOrInit(&bgSpr[0], &sFlowItemBg0Id, 1, 346.0f, 454.0f);
+    bgSpr[1]->sprite->layer = 6;
+    bgSpr[0]->sprite->layer = 6;
     {
         ResCtrl desc;
         desc.resId = RES_JOU_CAPTION_SELECT;
         desc.Show(244.0f, 450.0f, 1.0f);
-        this->hudSpr[1] = desc.CreateHandle(6);
+        hudSpr[1] = desc.CreateHandle(6);
         desc.Clear();
         desc.resId = RES_JOU_CAPTION_OK;
         desc.Show(400.0f, 450.0f, 1.0f);
-        this->hudSpr[0] = desc.CreateHandle(6);
+        hudSpr[0] = desc.CreateHandle(6);
         desc.Clear();
         desc.mode = 2;
         desc.SetSize(640.0f, 480.0f);
         desc.Show(320.0f, 240.0f, 1.0f);
         for (int k = 0; k < 4; k++) desc.colors[k] = 0;
-        this->hudSpr[2] = desc.CreateHandle(5);
-        SpriteHandle_SetActiveFlag(this->hudSpr[2], 0);
-        SpriteHandle_RecomputeCull(this->hudSpr[2]);
+        hudSpr[2] = desc.CreateHandle(5);
+        SpriteHandle_SetActiveFlag(hudSpr[2], 0);
+        SpriteHandle_RecomputeCull(hudSpr[2]);
         desc.Clear();
         desc.mode = 2;
         desc.SetSize(640.0f, 480.0f);
         desc.Show(320.0f, 240.0f, 1.0f);
         for (int k = 0; k < 4; k++) desc.colors[k] = 0;
-        this->hudSpr[3] = desc.CreateHandle(7);
-        SpriteHandle_SetActiveFlag(this->hudSpr[3], 0);
-        SpriteHandle_RecomputeCull(this->hudSpr[3]);
+        hudSpr[3] = desc.CreateHandle(7);
+        SpriteHandle_SetActiveFlag(hudSpr[3], 0);
+        SpriteHandle_RecomputeCull(hudSpr[3]);
         TimerDisp_GetOrCreate();
         TimerDisp_GetOrCreate()->prio = 6;
         ItemDisplay_GetOrCreate();
@@ -1054,21 +1054,21 @@ clFlowItem::~clFlowItem() {
     TimerDisp_Destroy();
     ItemDisplay_Destroy();
     for (int i = 0; i < 2; i++) {
-        if (this->bgSpr[i]) {
-            delete this->bgSpr[i];
-            this->bgSpr[i] = 0;
+        if (bgSpr[i]) {
+            delete bgSpr[i];
+            bgSpr[i] = 0;
         }
     }
-    if (this->itemSelection) {
-        delete this->itemSelection;
-        this->itemSelection = 0;
+    if (itemSelection) {
+        delete itemSelection;
+        itemSelection = 0;
     }
-    if (this->itemGrid) {
-        delete this->itemGrid;
-        this->itemGrid = 0;
+    if (itemGrid) {
+        delete itemGrid;
+        itemGrid = 0;
     }
     for (int i = 0; i < 4; i++) {
-        SpriteHandle_Destroy(this->hudSpr[i]);
+        SpriteHandle_Destroy(hudSpr[i]);
     }
     SpriteHandle_ResetAll();
 }

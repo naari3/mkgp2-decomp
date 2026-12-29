@@ -11,13 +11,13 @@
 clResultType01::clResultType01() {
     CalcEarnedCoins();
     if (g_raceEnded == 1) {
-        this->state = RESULT_ACCOLADE;
+        state = RESULT_ACCOLADE;
     } else if (has_title_changed() == 1) {
-        this->state = RESULT_GET_TITLE;
+        state = RESULT_GET_TITLE;
     } else {
-        this->state = RESULT_COIN_MILAGE;
+        state = RESULT_COIN_MILAGE;
     }
-    Enter(this->state);
+    Enter(state);
 }
 clResultType01::~clResultType01() {}
 void clResultType01::Enter(unsigned int state) {

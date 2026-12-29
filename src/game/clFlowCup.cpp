@@ -268,7 +268,7 @@ clFlowCup::clFlowCup() {
     message = new Sprite(0x1DE, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = message->FindParam(0x175B);
     valueParam = message->FindParam(0x1EA3);
-    this->RefreshUnlocks(cursor);
+    RefreshUnlocks(cursor);
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
         icons[k]->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[k].label);
@@ -306,23 +306,23 @@ clFlowCup::~clFlowCup() {
     FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupNames[0].id1);
     ReleaseResource(g_cupNames[0].id0);
-    delete this->arrowLeft;
-    delete this->arrowRight;
-    delete this->pageBack;
-    delete this->pageTitle;
-    delete this->pageCaption;
-    delete this->message;
-    delete this->music;
-    delete this->switchBack;
-    delete this->switchTitle;
-    delete this->switchCaption;
+    delete arrowLeft;
+    delete arrowRight;
+    delete pageBack;
+    delete pageTitle;
+    delete pageCaption;
+    delete message;
+    delete music;
+    delete switchBack;
+    delete switchTitle;
+    delete switchCaption;
     for (i = 0; i < 9; i++) {
-        delete this->slots[i].sprite;
-        delete this->icons[i];
+        delete slots[i].sprite;
+        delete icons[i];
     }
     for (j = 0; j < 4; j++) {
-        delete this->pairs[j].nextMark;
-        delete this->pairs[j].openMark;
+        delete pairs[j].nextMark;
+        delete pairs[j].openMark;
     }
     SpriteSystem_ReleaseResources();
 }

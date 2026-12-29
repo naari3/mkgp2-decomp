@@ -377,19 +377,19 @@ NokoNoko::NokoNoko(Vec *pos) {
 
     this->next = 0;
     this->pos = *pos;
-    this->model2 = NOKO_MODEL_NONE;
-    this->blend = 0.0f;
-    this->frame2 = 0.0f;
+    model2 = NOKO_MODEL_NONE;
+    blend = 0.0f;
+    frame2 = 0.0f;
     if (g_nokonokoRandIndex >= 0x40) {
         g_nokonokoRandIndex = 0;
     }
     {
         float r = g_randTable64[g_nokonokoRandIndex++];
-        this->kindTable = 3.0f * r;
+        kindTable = 3.0f * r;
     }
-    this->kindIndex = 0;
+    kindIndex = 0;
     StartStep();
-    this->frame = 0.0f;
+    frame = 0.0f;
     for (i = 0; i < 21; i++) {
         PSVECSubtract(kNokoNokoPath, &this->pos, &d);
         float dist = PSVECSquareMag(&d);
@@ -414,7 +414,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     rel.y = 0.0f;
     rel.z = nearest.z - this->pos.z;
     PSVECNormalize(&rel, &rel);
-    this->yaw = atan2f(rel.x, rel.z);
+    yaw = atan2f(rel.x, rel.z);
     if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0)) {
         this->pos.y = h;
     }
