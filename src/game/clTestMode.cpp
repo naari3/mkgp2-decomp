@@ -1101,7 +1101,8 @@ extern "C"{
 extern unsigned int AmJvs_GetBaseStatus(void);
 }
 
-/* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */
+/* clTestMode: the service menu (TEST button), RTTI "clTestMode :
+ * clJobRunner". */
 
 /* ==== functions, in reverse address order ====
  * The file is compiled with -inline deferred: the functions are emitted last
@@ -2409,7 +2410,8 @@ void clTestMode::LeaveCardTest(int line) {
     CardRW_TestTopMenu_Page(0, line);
 }
 
-/* Card test: runs the reader's cleaning with a cleaning card (g_cleaningTestSteps). */
+/* Card test: runs the reader's cleaning with a cleaning card
+ * (g_cleaningTestSteps). */
 int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2667,7 +2669,8 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Card test: reads a card and says whether it is a game card, a special card or no longer valid (g_cardCheckSteps). */
+/* Card test: reads a card and says whether it is a game card, a special card
+ * or no longer valid (g_cardCheckSteps). */
 int clTestMode::CardDataCheck_UI(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2785,7 +2788,8 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
     return 1;
 }
 
-/* Card test: reads a card, writes its data back and prints its face again (g_cardTransferSteps). */
+/* Card test: reads a card, writes its data back and prints its face again
+ * (g_cardTransferSteps). */
 int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3203,7 +3207,8 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Card test: reads a card, ejects it, and writes its data to a newly dispensed card (g_renewSteps). */
+/* Card test: reads a card, ejects it, and writes its data to a newly
+ * dispensed card (g_renewSteps). */
 int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3424,7 +3429,8 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Test mode: whether buying and renewing a card are free (freeCard.buy, freeCard.renew). */
+/* Test mode: whether buying and renewing a card are free (freeCard.buy,
+ * freeCard.renew). */
 int clTestMode::CardCostSetting_Page(int phase, int startCursor)
 {
     BackupData *cs;
@@ -3585,10 +3591,10 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
     return 1;
 }
 
-/* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST on NEXT goes to the card
- * page, on EXIT to the top menu; the other bookkeeping pages follow in turn
- * (card, Grand Prix, versus, time trial, staff ghost, character, then back
- * here). */
+/* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST
+ * on NEXT goes to the card page, on EXIT to the top menu; the other
+ * bookkeeping pages follow in turn (card, Grand Prix, versus, time trial,
+ * staff ghost, character, then back here). */
 int clTestMode::OperationTime_Page(int phase, int startCursor)
 {
     unsigned int play;
@@ -3750,7 +3756,8 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
 }
 extern "C" {
 
-/* Bookkeeping: versus plays and their share by course (see OperationTime_Page). */
+/* Bookkeeping: versus plays and their share by course (see
+ * OperationTime_Page). */
 int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) cursor = 0;
@@ -3835,7 +3842,8 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
 }
 }
 
-/* Bookkeeping: time trial plays and their share by course (see OperationTime_Page). */
+/* Bookkeeping: time trial plays and their share by course (see
+ * OperationTime_Page). */
 int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
 {
     if (phase == TESTPHASE_ENTER) cursor = 0;

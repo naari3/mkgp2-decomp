@@ -1,7 +1,7 @@
-/* car.cpp: clCarObject, one kart of a race.
- * The functions stand in reverse: the unit is built with -inline deferred,
- * which generates them from the last to the first, so the image has them the
- * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
+/* car.cpp: clCarObject, one kart of a race. The functions stand in reverse:
+ * the unit is built with -inline deferred, which generates them from the last
+ * to the first, so the image has them the other way round
+ * (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/DegToRad.h"
 #include "game/Kmh.h"
 #include "game/SoundIds.h"
@@ -87,7 +87,8 @@ signed char g_coinVoiceAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (its debug overlay is the one shown) */
 class clScreenEffect;
 /* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
- * order holds it, behind its own globals (see thread_tips, singleton pointers) */
+ * order holds it, behind its own globals (see thread_tips, singleton
+ * pointers) */
 class clRankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinVoiceOffsets[2] = { 7, 8 };
@@ -229,7 +230,8 @@ struct ItemRemapEntry {
     int values[3];                     /* 0xc */
 };
 
-/* vtable slot 13 (offset 0x34) dispatch fn used by ItemEffectTable::SelectAndDispatch */
+/* vtable slot 13 (offset 0x34) dispatch fn used by
+ * ItemEffectTable::SelectAndDispatch */
 typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
 
 /* 58-entry x 0x64 item effect descriptor table (.rodata sItemEffectDescs) */
@@ -241,7 +243,8 @@ typedef void (*ItemEffectApplyFn)(const ItemEffectDesc *desc, clCarObject *owner
                                   void *steering, void *speedEffect, ItemObject *itemObj,
                                   unsigned char kind, int isPrimary);
 
-/* ItemEffectDesc::steerKind: the clEffectSteering::InitFor* call a lane makes. */
+/* ItemEffectDesc::steerKind: the clEffectSteering::InitFor* call a lane
+ * makes. */
 enum ItemSteerKind {
     ITEMSTEER_NONE = 0,
     ITEMSTEER_LOCK = 1,
@@ -334,7 +337,8 @@ static const float sBoostVisualBlend[8] = {
 };
 /* Initial values of the half-extent / centre vectors in
  * RunCollisionSweep__12clCollPlayerFv (kart A, then kart B). They are four
- * separate objects: the function addresses them from the pooled .rodata base. */
+ * separate objects: the function addresses them from the pooled .rodata
+ * base. */
 static const Vec sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepCentreA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
@@ -466,7 +470,8 @@ static const TornadoItem sTornadoItems[1] = {
 static const BossGrabItem sBossGrabItems[1] = {
     {ITEM_BOSS_GARAGA, 60, -1, -1},
 };
-/* The items ItemSecondaryLane::Handle (car_ItemEffectTable.inc) takes on (321 and 322 have no names yet). */
+/* The items ItemSecondaryLane::Handle (car_ItemEffectTable.inc) takes on (321
+ * and 322 have no names yet). */
 static const int sHandledEffectItems[38] = {
     ITEM_DASH_KINOKO, ITEM_STAR, ITEM_PRINCESS_DRINK, ITEM_SHELL_BODY, ITEM_WARIO_CAR, ITEM_TAMAGO_BODY, ITEM_MIRACLE_KINOKO, ITEM_STAR_BANANA,
     ITEM_POWER_ESA, ITEM_MONSTER_SHIELD, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU, ITEM_NINNIKU, ITEM_MELON,
@@ -501,7 +506,8 @@ inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
 
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
     owner(o), active(act), itemId(-1), blend(0.0f) {}
-/* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
+/* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in
+ * clEnemyThink.cpp). */
 /* The karts of a race, for the kart-kart collision sweep. */
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
@@ -614,7 +620,8 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_ItemEffectTable.inc"
 #include "src/game/car_ItemStateBlock.inc"
 #include "src/game/car_WallPoint.inc"
-/* Respond (the item box hit) reflects unless the lane runs one of four items. */
+/* Respond (the item box hit) reflects unless the lane runs one of four
+ * items. */
 inline unsigned char ItemSecondaryLane::IsReflectLane() const {
     for (int i = 0; i < 4; i++) {
         if (itemId == (int)sNoReflectItems[i]) {
@@ -1071,10 +1078,10 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
 
 /* The player's kart gives the steering wheel back its idle force, damper and
  * no vibration (unless keepWheelState); the last kart deletes clCollPlayer. */
-/* ~clCarObject: the members' std::auto_ptr owners and the two bases are destroyed
- * by the compiler after the body; `delete` of the CollisionObject probes calls
- * their destructor directly, since MWCC destructors test `this` themselves.
- * The owned classes' deleting destructors are renamed in
+/* ~clCarObject: the members' std::auto_ptr owners and the two bases are
+ * destroyed by the compiler after the body; `delete` of the CollisionObject
+ * probes calls their destructor directly, since MWCC destructors test `this`
+ * themselves. The owned classes' deleting destructors are renamed in
  * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
 clCarObject::~clCarObject() {
     g_playerCarObject = 0;
@@ -1854,7 +1861,8 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     return 1;
 }
 
-/* The character's voice line 9, when the roulette decides its item (ItemSelect). */
+/* The character's voice line 9, when the roulette decides its item
+ * (ItemSelect). */
 void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
     audio->PlayVoice(0x9);
 }

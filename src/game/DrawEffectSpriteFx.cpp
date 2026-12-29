@@ -303,9 +303,10 @@ void Effect_ParticleBurst_Update(DrawEffect *self);
 void Item_RisingTextSprite_Update(ItemObject *self);
 void Effect_DebrisArray_DrawCb(DrawEffect *self);
 
-/* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
- * where the box breaks, at its position and velocity. A DebrisResponder owns
- * and moves the pieces; the effect is freed when they are done. */
+/* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako
+ * spawns it where the box breaks, at its position and velocity. A
+ * DebrisResponder owns and moves the pieces; the effect is freed when they
+ * are done. */
 extern "C" void Effect_DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -396,8 +397,8 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-/* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out of the
- * screen centre, half of them a little later and behind, falling until
+/* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
+ * of the screen centre, half of them a little later and behind, falling until
  * they leave the screen. */
 void Effect_ParticleBurst_Update(DrawEffect *self) {
     float edge;
@@ -727,8 +728,9 @@ void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners (back
- * then front), the corner signs, two zeroed scratch rows and the uv corners. */
+/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners
+ * (back then front), the corner signs, two zeroed scratch rows and the uv
+ * corners. */
 static const RibbonPts sRibbonPts = {{
     {-1.61452f, 1.54501f, 0.28736f},
     {1.58029f, 1.54501f, 0.28736f},
@@ -1549,11 +1551,11 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
-/* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll (DRAWFX_TOON_SMOKE):
- * waits its delay, then grows, drifts from its start to its end point and
- * fades. Its per-pop tables are file statics, read from the first static
- * object of .rodata (the speed table) with addi+lwzx. The pop number is the
- * effect's variant and its countdown timers[0]. */
+/* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
+ * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
+ * its end point and fades. Its per-pop tables are file statics, read from the
+ * first static object of .rodata (the speed table) with addi+lwzx. The pop
+ * number is the effect's variant and its countdown timers[0]. */
 void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1636,10 +1638,10 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the
- * 68-frame fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two frames ahead and
- * releasing the previous one, then fades in a full-screen overlay after
- * frame 110 and tears both sprites down after frame 190. */
+/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the 68-frame
+ * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
+ * frames ahead and releasing the previous one, then fades in a full-screen
+ * overlay after frame 110 and tears both sprites down after frame 190. */
 extern "C" void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {

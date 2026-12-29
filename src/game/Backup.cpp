@@ -1,8 +1,9 @@
-/* The backup record (g_backupData, published as g_backupShadowCopy)
- * @ 0x80073F6C..0x80076370: the PCB id to IP address table lookups, factory
- * defaults, publishing, the card capture stamp, the time attack records, the clear commands of the test mode, the
- * operation clock, the opening-hours gate, the per-frame delayed write, the
- * shutdown commit and the boot-time load. */
+/* The backup record (g_backupData, published as g_backupShadowCopy),
+ * 0x80073F6C..0x80076370: the PCB id to IP address table lookups, factory
+ * defaults, publishing, the card capture stamp, the time attack records, the
+ * clear commands of the test mode, the operation clock, the opening-hours
+ * gate, the per-frame delayed write, the shutdown commit and the boot-time
+ * load. */
 
 #include "dolphin/os.h"
 #include "libc/wchar.h"

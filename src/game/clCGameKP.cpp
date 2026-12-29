@@ -219,8 +219,8 @@ struct BossKoopa {
     void UpdateAnim();
 };
 
-/* The black shell the player's kart throws at Koopa: its homing target effect, model, flight state and
- * the zone it must stay in. */
+/* The black shell the player's kart throws at Koopa: its homing target
+ * effect, model, flight state and the zone it must stay in. */
 struct BlackShell {
     /* state: what the shell is doing. It drops in from above, lands by the
      * kart, is picked up (fading in while the player's kart holds it), rolls when
@@ -348,7 +348,8 @@ struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; str
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */
 
-/* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the target reads the seven floats after it. */
+/* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the
+ * target reads the seven floats after it. */
 extern "C" const float g_kpUnreadFloats[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
 static const ZoneSrc s_shellPathData = {
     { { -78.0f, 0.0f, -198.0f }, { 54.0f, 0.0f, -198.0f }, { 305.0f, 0.0f, 325.0f }, { -267.0f, 0.0f, 318.0f } },

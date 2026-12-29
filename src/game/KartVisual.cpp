@@ -37,7 +37,8 @@ enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
 /* Callers stand in front of their callees in this file. */
 void KartVisual_RenderCallback(void *e);
 
-/* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
+/* counts the second visuals set (heavy mushroom, invisibility); nothing reads
+ * it */
 extern unsigned int g_kartVisualSecondaryCount;
 
 /* The pointers are const themselves, like C++ references: with plain float *
@@ -815,7 +816,8 @@ void KartVisual::Tick(int display) {
     }
 }
 
-/* Queues KartVisual_RenderCallback at the effect's joint position unless the race is seen from this kart's driver seat. */
+/* Queues KartVisual_RenderCallback at the effect's joint position unless the
+ * race is seen from this kart's driver seat. */
 void KartVisual::SubmitRender() {
     Vec pos;
 

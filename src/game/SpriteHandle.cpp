@@ -76,7 +76,8 @@ extern signed char g_nextTlutName;
  * under the frame profiler.
  */
 
-/* .bss just ahead of this unit's section (docs/open_work.md, g_spriteProfileTimes) */
+/* .bss just ahead of this unit's section (docs/open_work.md,
+ * g_spriteProfileTimes) */
 extern float g_spriteProfileTimes[];
 }
 

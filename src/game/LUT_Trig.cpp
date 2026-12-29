@@ -4115,7 +4115,8 @@ static int AngleToIndex(float angle, float scale) {
     return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
 }
 
-/* The table holds half a period; the upper half of the index range is mirrored. */
+/* The table holds half a period; the upper half of the index range is
+ * mirrored. */
 static float ReadTable(unsigned int idx) {
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;

@@ -35,8 +35,8 @@ unsigned char g_goldShellShardResIds[6] = {
 };
 
 /* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU)
- * and two rings (FXMODEL_9SYU_RING) that DrawEffect::Kyuusyuu_FollowItem places each
- * frame; frees them when finished. */
+ * and two rings (FXMODEL_9SYU_RING) that DrawEffect::Kyuusyuu_FollowItem
+ * places each frame; frees them when finished. */
 void Effect_Kyuusyuu_Init(DrawEffect *self) {
     int i, j;
     DrawEffectWork *group = &self->work;

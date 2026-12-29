@@ -98,8 +98,9 @@ int g_cardFaceMode = CARDFACE_FULL;
  * card of a renewal. */
 const char *g_cardFaceUsedMark[2] = { "使用済", "[used]" };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
-/* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so they precede the switch tables, and after the
- * retry title, whose strings come first in .sdata2. */
+/* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so
+ * they precede the switch tables, and after the retry title, whose strings
+ * come first in .sdata2. */
 extern const char *g_cardFaceDigitGlyphs[10] = {
 "０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
 };

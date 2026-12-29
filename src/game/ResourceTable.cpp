@@ -4826,7 +4826,8 @@ const char *const g_namcamPhotoNames[4] = {
     "namcam_photo4"
 };
 /* --- owned .data 0x80422208..0x8048DAA8 (tools/own_data.py) --- */
-/* One sprite/texture resource record (stride 0x28). Field meanings from the accessors below. */
+/* One sprite/texture resource record (stride 0x28). Field meanings from the
+ * accessors below. */
 struct ResourceTableEntry {
     short id;                /* 0x00 */
     short pad02;            /* 0x02 always 0 */

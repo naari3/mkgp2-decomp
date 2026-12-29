@@ -269,7 +269,8 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
     return 1;
 }
 
-/* No depth test, vertex colours: the state every full-screen effect starts with. */
+/* No depth test, vertex colours: the state every full-screen effect starts
+ * with. */
 static void ScreenDrawState() {
     GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
     GXSetZCompLoc(GX_FALSE);

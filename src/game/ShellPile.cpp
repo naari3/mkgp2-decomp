@@ -23,7 +23,8 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/ShellPile.h"
 
-/* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
+/* How each shell-type item breaks into pieces (.data
+ * 0x8041EEC0..0x80420808). */
 /* ITEM_TARU */
 static ShellPilePieceDef sPieces37[18] = {
     { "item_hahen_taru_futa_joint", { -1.85f, 0.0f, 0.0f }, 0.0f },

@@ -719,7 +719,8 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
-/* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner drives it. */
+/* Binds FXMODEL_FIRE_KILLER with its own matrix and hides it; the owner
+ * drives it. */
 void Effect_KillerFire_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -759,7 +760,8 @@ void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
     }
 }
 
-/* Binds FXMODEL_RAINY or FXMODEL_IT_SNOW by variant and hides it; the owner drives it. */
+/* Binds FXMODEL_RAINY or FXMODEL_IT_SNOW by variant and hides it; the owner
+ * drives it. */
 void Effect_RainOrSnow_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1011,7 +1013,8 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and fades. */
+/* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and
+ * fades. */
 void Effect_ExplosionRing_Update(DrawEffect *self) {
     float matrix[4][4];
     switch (self->state) {
@@ -1294,8 +1297,8 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
-/* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of joint 15;
- * it stretches upwards and fades. */
+/* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of
+ * joint 15; it stretches upwards and fades. */
 void Effect_BombRing_Update(DrawEffect *self) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());

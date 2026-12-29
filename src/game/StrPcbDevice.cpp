@@ -44,9 +44,9 @@ const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 #include "triforce/jvsboot.h"
 /* The class part: constructor, destructor and accessors. */
 } /* extern "C" */
-/* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530):
- * the StrPcb constructor addresses them all from one base register, which MWCC only
- * does for data defined in the same TU. */
+/* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530): the
+ * StrPcb constructor addresses them all from one base register, which MWCC
+ * only does for data defined in the same TU. */
 extern "C" {
 u8 g_strPcbUartTxBuf[0x200]; /* AmUart_Open0: the send buffer */
 u8 g_strPcbUartRxBuf[0x200]; /* AmUart_Open0: the receive ring (jvsio ring 0) */

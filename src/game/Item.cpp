@@ -1,8 +1,8 @@
 /* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
  * collision with karts and the hit dispatch (ItemObject::CheckCollision,
- * ItemObject::DispatchHit), the held item's size and attach transform per character,
- * ground probes, launch and flight steps, wall bounces, hits spread to the
- * karts around, and the hit registry (ItemHitRegistry_*). */
+ * ItemObject::DispatchHit), the held item's size and attach transform per
+ * character, ground probes, launch and flight steps, wall bounces, hits
+ * spread to the karts around, and the hit registry (ItemHitRegistry_*). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
@@ -550,7 +550,8 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 }
 
 /* ==== per-character getters (0x800dc784..0x800dca70, last one first) ==== */
-/* The character as an index into per-character tables (an unknown id gives 0). */
+/* The character as an index into per-character tables (an unknown id gives
+ * 0). */
 int KartDriver::GetCharaIndex() const
 {
     switch (chara) {
@@ -693,7 +694,8 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 }
 
 /* ==== KartDriver::IsFirstPersonViewer (0x800dc638) ==== */
-/* KartDriver::InFirstPersonView written out (a call to it builds other code). */
+/* KartDriver::InFirstPersonView written out (a call to it builds other
+ * code). */
 unsigned char KartDriver::IsFirstPersonViewer()
 {
     int active;
@@ -767,12 +769,12 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     return e;
 }
 
-/* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's
- * hand joint (KARTJOINT_HAND), raised and scaled for the character, with its animation held in
- * step with the kart's (frame 10 waits until the kart's animation comes
- * round); dst gets its "gabyou_motion_EX_center_joint" matrix, where the
- * held item sits. Without an item, dst is the raised, scaled joint
- * transform itself. */
+/* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's hand
+ * joint (KARTJOINT_HAND), raised and scaled for the character, with its
+ * animation held in step with the kart's (frame 10 waits until the kart's
+ * animation comes round); dst gets its "gabyou_motion_EX_center_joint"
+ * matrix, where the held item sits. Without an item, dst is the raised,
+ * scaled joint transform itself. */
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
@@ -1196,9 +1198,10 @@ inline void ItemObject::FadeIn(float rate) {
     if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
-/* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)): scaled by scale and
- * the character's hand scale, raised by height (scaled) plus the
- * character's hand height, turned by yaw. Mode 1 also fades it in. */
+/* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
+ * scaled by scale and the character's hand scale, raised by height (scaled)
+ * plus the character's hand height, turned by yaw. Mode 1 also fades it
+ * in. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
@@ -1237,9 +1240,9 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 }
 
 /* ==== ItemObject::HoldInHand (0x800da890) ==== */
-/* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset and turned by
- * rotation, scaled by baseScale and the character's hand scale. Mode 1
- * fades it in, mode 2 grows it to full size over ten frames. */
+/* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset
+ * and turned by rotation, scaled by baseScale and the character's hand scale.
+ * Mode 1 fades it in, mode 2 grows it to full size over ten frames. */
 void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
 {
     Mtx44 root;
@@ -1377,9 +1380,9 @@ float matrix[4][4], float inverse[4][4]) {
     Mtx44_TransformVec3(&this->position, matrix, localPosition);
 }
 
-/* Starts an item thrown from its driver's kart: turned along its
- * direction, its velocity bent to land distance ahead (plus how far the
- * hand, hand joint (KARTJOINT_HAND), is in front of origin), its position kept clear of the
+/* Starts an item thrown from its driver's kart: turned along its direction,
+ * its velocity bent to land distance ahead (plus how far the hand, hand joint
+ * (KARTJOINT_HAND), is in front of origin), its position kept clear of the
  * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
@@ -1435,7 +1438,8 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
     }
 }
 
-/* ==== homing (0x800d9d74), with the inline functions at the top of the file ==== */
+/* ==== homing (0x800d9d74), with the inline functions at the top of the file
+ * ==== */
 void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
 {
     float currentYaw;
@@ -1686,10 +1690,11 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
     return 0;
 }
 
-/* Pulls the item into teresa joint (KARTJOINT_TERESA) of the kart common.target, *progress
- * rising by 0.02 a frame: it moves that part of the way, shrinks from
- * tetherScale and spins by spinX / spinY. At the end the kart is given the
- * item (its hit alias) and the result is 1, as it is with no item. */
+/* Pulls the item into teresa joint (KARTJOINT_TERESA) of the kart
+ * common.target, *progress rising by 0.02 a frame: it moves that part of the
+ * way, shrinks from tetherScale and spins by spinX / spinY. At the end the
+ * kart is given the item (its hit alias) and the result is 1, as it is with
+ * no item. */
 int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *item, float *progress)
 {
     Vec jointPosition;

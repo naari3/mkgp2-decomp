@@ -34,7 +34,8 @@ static float ChildLineScale(float inverseLength, float offset, float childScale,
     return factor * offset;
 }
 
-/* per child: three times, three scales, three alphas (as Effect_BazookaBlast_Update's) */
+/* per child: three times, three scales, three alphas (as
+ * Effect_BazookaBlast_Update's) */
 DustCurve g_dustBurstCurves[4] = {
     { { 0.0f, 2.0f, 5.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f } },

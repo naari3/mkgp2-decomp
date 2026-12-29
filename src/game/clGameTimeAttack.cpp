@@ -1,8 +1,9 @@
 /* clGameTimeAttack (time-attack mode scene): one TU, 0x800A2B90..0x800A4578.
  * Built with -inline deferred, so functions are written in reverse address
- * order (constructor, destructor, Update, Draw). Deferred codegen runs the class action
- * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
- * the vtable through the .data section anchor (target: anchor+0x658). */
+ * order (constructor, destructor, Update, Draw). Deferred codegen runs the
+ * class action (vtable + RTTI base list) before the ctor is generated, so the
+ * ctor reaches the vtable through the .data section anchor (target:
+ * anchor+0x658). */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"

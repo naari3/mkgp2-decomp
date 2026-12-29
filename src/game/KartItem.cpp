@@ -115,8 +115,9 @@ static const char *sSpShadowFiles[CHARA_COUNT] = {
     "waluigi_sp_shadow.dat",
     "mametch_sp_shadow.dat"
 };
-/* Each character's handlebar and its three tambourine parts, which take
- * the place of parts 0, 5, 10 and 15 in the WC challenge (KartDriver::InitFull). */
+/* Each character's handlebar and its three tambourine parts, which take the
+ * place of parts 0, 5, 10 and 15 in the WC challenge
+ * (KartDriver::InitFull). */
 static const char *sHandleFiles[CHARA_COUNT][4] = {
     "mario_b_handle.dat",
     "mario_b_tamb_cen.dat",
@@ -794,7 +795,8 @@ void KartDriver::FindModelJoints(int characterId) {
     teresa = model->ResolveJointByName(mario_cart_teresa_null_joint[characterId]);
 }
 
-/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
+/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak
+ * destructor per unit) */
 int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     ScopedTimer timer(METRIC_KART_EXEC);
     return ItemStateMachine(input, steering, spin);
@@ -2247,8 +2249,8 @@ int KartDriver::TickHonooNoMoto() {
     return 1;
 }
 
-/* The conga drum (ITEM_CONGA): steps the beat
- * of the held item effect and clears the item once the stun has run its course. */
+/* The conga drum (ITEM_CONGA): steps the beat of the held item effect and
+ * clears the item once the stun has run its course. */
 int KartDriver::TickConga() {
     int slot = currentISESlot;
 

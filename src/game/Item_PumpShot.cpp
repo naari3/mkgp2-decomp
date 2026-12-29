@@ -222,7 +222,8 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     Mtx_TransposeFromMtx44(slot.mtx, m);
 }
 
-/* Steps the two joint-scale animations and applies them to the item's joints. */
+/* Steps the two joint-scale animations and applies them to the item's
+ * joints. */
 static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
     a->SetSpeed(0.0f);
     b->SetSpeed(0.0f);

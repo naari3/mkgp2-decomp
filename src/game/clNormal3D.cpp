@@ -37,7 +37,8 @@ void EulerToQuat(Vec *, Quat *);
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"
 
-/* The quaternion calls are declared here: mtx_fns.h has none, and the SDK's take its Quaternion, not game/types/Quat.h's Quat. */
+/* The quaternion calls are declared here: mtx_fns.h has none, and the SDK's
+ * take its Quaternion, not game/types/Quat.h's Quat. */
 extern void PSQUATAdd(const Quat *p, const Quat *q, Quat *r);
 extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
 extern float PSQUATDotProduct(const Quat *p, const Quat *q);
@@ -78,8 +79,8 @@ int lGetJObjList(HSD_JObj* jobj, HSD_JObj** table, int index)
 }
 
 /* The flag is an unsigned char all the way down: callers pass their byte
- * unconverted (KPPlayerKart, clCSOrgKartModel, clNormal3DNodeManager::AcquireSlot)
- * and Load tests its low byte. */
+ * unconverted (KPPlayerKart, clCSOrgKartModel,
+ * clNormal3DNodeManager::AcquireSlot) and Load tests its low byte. */
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
 
     archive    = 0;

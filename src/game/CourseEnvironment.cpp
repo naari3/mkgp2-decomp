@@ -192,7 +192,8 @@ static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_b_2[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
-/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and CourseZone tables */
+/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
+ * CourseZone tables */
 static ZoneObject g_zoneObjects_YIA_balloon_to_booB_c[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_MODEL, -1, -1, "YIA_circus_b.dat", "YI_land_YIA_anime_joint" },
@@ -393,7 +394,8 @@ static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_4[] = {
     { ZONEOBJ_MODEL, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
 };
-/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and CourseZone tables */
+/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and
+ * CourseZone tables */
 static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a[] = {
     { ZONEOBJ_MODEL, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { ZONEOBJ_MODEL, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
@@ -481,8 +483,9 @@ enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 
 #include "game/types/teSingleton.h"
 
-/* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance). Nothing here reads it; see
- * YamanaScene_Create.cpp for why its slot is this unit's. */
+/* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance).
+ * Nothing here reads it; see YamanaScene_Create.cpp for why its slot is this
+ * unit's. */
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
@@ -910,7 +913,8 @@ void CourseEnvironment::UpdateAndCullZones_Timed() {
     UpdateAndCullZones();
 }
 
-/* The byte result keeps the same conditional islands as the inline geometry test. */
+/* The byte result keeps the same conditional islands as the inline geometry
+ * test. */
 static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
     if ((bx - ax) * (z - az) - (bz - az) * (x - ax) > 0.0f) {
         return 0;

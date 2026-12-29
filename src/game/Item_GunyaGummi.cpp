@@ -135,7 +135,8 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
 }
 
 /* Item held in the driver's hand: spawn its scaling anim state, follow the
- * hand joint while held, and either launch it (phase 1) or drop it (phase 2). */
+ * hand joint while held, and either launch it (phase 1) or drop it (phase
+ * 2). */
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44 scale;
     Mtx44 m;

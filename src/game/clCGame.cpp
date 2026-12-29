@@ -562,11 +562,11 @@ union CoinTable *MiniGame_GetCoinTable() {
  * from the stmw and the prologue comes out in another order
  * (docs/regalloc_patterns.md section 121). */
 
-/* The challenge helpers at the start of the file's .text (0x80122BB0..0x80122E80),
- * written last because of -inline deferred: the result handlers, the scene
- * transition and the brake-hold timer every mini-game uses. The timer's
- * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
- * above, which puts the timer in this file. */
+/* The challenge helpers at the start of the file's .text
+ * (0x80122BB0..0x80122E80), written last because of -inline deferred: the
+ * result handlers, the scene transition and the brake-hold timer every
+ * mini-game uses. The timer's literals (.sdata2 0x806D6E40..0x806D6E4C)
+ * follow the four end markers above, which puts the timer in this file. */
 
 /* card2.cpp; no header declares it */
 extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
@@ -582,7 +582,8 @@ static int CupIndexOf(int cup) {
     return cup;
 }
 /* The same index, taken from where the cup is stored. The pointer is const
- * itself, which keeps this read apart from the caller's own reads of the cup. */
+ * itself, which keeps this read apart from the caller's own reads of the
+ * cup. */
 static int CupIndexAt(const int *const cup) {
     int idx = *cup;
     if (idx >= 9) {

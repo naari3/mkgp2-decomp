@@ -1666,8 +1666,8 @@ extern "C" clJobRunner *clHidaka_Create()
 }
 
 /* The debug menu: buttons 0x40 / 0x80 move the cursor back / forward over
- * g_dbgSceneEntries, button 1 starts that scene, INPUT_CANCEL leaves; while a scene
- * runs it is updated until it returns 1. */
+ * g_dbgSceneEntries, button 1 starts that scene, INPUT_CANCEL leaves; while a
+ * scene runs it is updated until it returns 1. */
 int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);

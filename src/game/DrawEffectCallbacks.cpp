@@ -440,9 +440,9 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     }
 }
 
-/* Water ring (FXMODEL_PLATE_WATERRING) that waits 3 frames, then drifts with its
- * velocity while growing; the fade length (10/20/40 frames) and size depend
- * on the strength in work.flags[0]. */
+/* Water ring (FXMODEL_PLATE_WATERRING) that waits 3 frames, then drifts with
+ * its velocity while growing; the fade length (10/20/40 frames) and size
+ * depend on the strength in work.flags[0]. */
 void Effect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

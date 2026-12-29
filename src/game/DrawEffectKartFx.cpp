@@ -342,7 +342,8 @@ inline void DrawEffect::ChainBuildMatrix(float m[4][4])
     }
 }
 
-/* Puts the piece's two edge points, half a width to either side, into columns 2 and 3. */
+/* Puts the piece's two edge points, half a width to either side, into columns
+ * 2 and 3. */
 inline void DrawEffect::ChainUpdateEnds()
 {
     Vec v;
@@ -398,9 +399,9 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-/* DrawEffect::DispatchDashFx: the flame tip, grain and bazooka blast
- * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
- */
+/* DrawEffect::DispatchDashFx: the flame tip, grain and bazooka blast effects
+ * of the kart effect controller (KartFxState). The timer only enables the
+ * star variant; a zero timer does not clear it. */
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -1585,8 +1586,9 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
-/* Mud (FXMODEL_DORO_L/_S) or, for the type-4 variant, water drops (FXMODEL_TIP_WATER1/2)
- * thrown from a wheel joint. They burst out, slow down, drop and fade. */
+/* Mud (FXMODEL_DORO_L/_S) or, for the type-4 variant, water drops
+ * (FXMODEL_TIP_WATER1/2) thrown from a wheel joint. They burst out, slow
+ * down, drop and fade. */
 void KartFx_MudOrWaterTip_Update(DrawEffect *self)
 {
     float root[4][4];
