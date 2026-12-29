@@ -38,6 +38,9 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
 /* One sprite pool entry (g_SpriteHandlePool; SpriteHandle.cpp draws and
  * sets them up). */
 typedef struct SpriteHandle SpriteHandle;
+enum {
+    SPRITE_LAYERS = 8 /* SpriteHandle::type; drawn in this order */
+};
 enum SpriteFlip {
     SPRITE_FLIP_X = 1,
     SPRITE_FLIP_Y = 2
@@ -45,7 +48,7 @@ enum SpriteFlip {
 
 struct SpriteHandle {
     /* 0x000 */ signed char active;
-    /* 0x004 */ int type;
+    /* 0x004 */ int type;  /* its layer, 0..SPRITE_LAYERS - 1 */
     /* 0x008 */ int next;
     /* 0x00C */ unsigned char keep;
     /* 0x00D */ unsigned char released;

@@ -152,7 +152,7 @@ static void SpriteHandle_DebugReport(int id, float x, float y, float rot, int li
 }
 
 void SpriteLists_Clear(void) {
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < SPRITE_LAYERS; i++) {
         g_spriteLists[i].clear();
     }
     for (int i = 0; i < 16; i++) {
@@ -701,7 +701,7 @@ static void SpriteHandle_End2D(void) {
 
 void SpriteHandle_DrawSingleLayer(int type) {
     int t = type;
-    if (type < 0 || type >= 8) {
+    if (type < 0 || type >= SPRITE_LAYERS) {
         t = 0;
     }
     SpriteHandle_Begin2D(g_spriteCachedDepthTest);
@@ -715,7 +715,7 @@ void SpriteHandle_DrawLayerMask(unsigned int mask) {
         return;
     }
     SpriteHandle_Begin2D(g_spriteCachedDepthTest);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < SPRITE_LAYERS; i++) {
         if (mask & (1 << i)) {
             SpriteHandle_DrawLayer(i);
         }
@@ -985,7 +985,7 @@ void SpriteHandle_Begin2D(unsigned char depthTest) {
 
 void SpriteHandle_DrawAllLayers(void) {
     SpriteHandle_Begin2D(g_spriteCachedDepthTest);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < SPRITE_LAYERS; i++) {
         SpriteHandle_DrawLayer(i);
     }
     SpriteHandle_End2D();
