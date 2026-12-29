@@ -496,7 +496,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                      Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->work.origin, &self->work.origin);
@@ -516,7 +516,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.timers[0] = 90;
             self->work.flags[2] = 1;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         switch (self->finished) {
@@ -550,9 +550,9 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         self->work.orb.alpha -= 0.05f;
@@ -567,7 +567,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     case 3:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             self->work.orbAbsorb.t = 0.0f;
             self->work.orbAbsorb.startScale = self->scale;
@@ -576,7 +576,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                 self->work.flags[1] = 0;
             }
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         self->work.orbAbsorb.t += 0.04f;
@@ -600,11 +600,11 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     case 4:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
             self->work.timers[0] = 30;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||

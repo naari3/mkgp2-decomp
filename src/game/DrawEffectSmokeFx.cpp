@@ -508,11 +508,11 @@ void Effect_Kira2_Update(DrawEffect *self) {
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->slot.visible = 0;
             self->work.timers[0] = Rand_RangeIntMax(120);
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         if (self->work.timers[0] == 0) {
@@ -522,7 +522,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
             self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
@@ -533,7 +533,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
             }
             self->work.pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         { self->slot.SetPositionFromVec(self->pos); }
@@ -609,11 +609,11 @@ void Effect_OilPool_Update(DrawEffect *self) {
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->work.splash.t = 0.0f;
             self->work.splash.startScale = self->scale;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             break;
         }
         self->work.splash.t += 0.06f;

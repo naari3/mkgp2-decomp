@@ -446,10 +446,10 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             self->work.timers[0] = 3;
             self->step++;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             if (self->work.timers[0] == 0) {
                 self->state++;
             }
