@@ -1,6 +1,8 @@
 /* DrawEffect callbacks, 0x800CABEC..0x800CC1DC: what the karts' wheels throw
  * up (smoke rings, mud and water), trail dots, the item hit bursts and the
- * shell hit. */
+ * shell hit. One unit: DrawEffect_ItemHitBurst_Spawn reaches the ground
+ * tints (.data 0x8041A4D0) through one pooled base, which CW only does for
+ * objects its own unit defines. */
 #include "game/TerrainFlags.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
@@ -23,19 +25,15 @@ Vec g_groundTintSand = { 1.0f, 1.0f, 0.9f };
 Vec g_groundTintMud = { 0.65f, 0.55f, 0.25f };
 
 /* Defined below. */
-extern void Effect_MudOrWater_Update(DrawEffect *self);
+void Effect_MudOrWater_Update(DrawEffect *self);
+void Effect_ShellHit_Update(DrawEffect *self);
+void Effect_KartSmokeRing_Update(DrawEffect *self);
+void Effect_WaterRingTimed_Update(DrawEffect *self);
+void Effect_MudOrWaterTier_Update(DrawEffect *self);
 
 static void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
-
-/* Defined below. */
-extern void Effect_ShellHit_Update(DrawEffect *self);
-
-void Effect_KartSmokeRing_Update(DrawEffect *self);
-void Effect_WaterRingTimed_Update(DrawEffect *self);
-void Effect_MudOrWaterTier_Update(DrawEffect *self);
-extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
 /* The flash of an item hitting a wall (Item_BounceOffWall): a
  * Effect_ShellHit_Update effect of size `kind` (0: none) facing away
@@ -54,17 +52,11 @@ extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind
     }
 }
 
-/* DrawEffect impact/ring effects TU (0x800CAE78..0x800CC130): dust ring,
- * timed smoke ring, spark tiers, hit flash and the item-hit spawners. One TU:
- * DrawEffect_ItemHitBurst_Spawn reaches the tint table .data 0x8041A4D0
- * through one pooled base, which CW only does for objects its own TU defines. */
-
 /* Debris burst when an item hits the ground near the camera. Ground types
  * 1..3 throw explosion pieces tinted per ground type; types 4..5 throw spark
  * tiers, and type 4 also leaves a timed smoke ring. `strength` (1..3) sets
  * the piece count and the angular spread. Pieces fan out on the local ground
  * slope. */
-
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     float m[4][4];
     Vec p;
@@ -377,10 +369,10 @@ void Effect_ShellHit_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* Free-flying spark (resource 0x13/0x14, or 0x84/0x85 on TERRAIN_WATER_SPLASH
- * ground, its TerrainType in work.flags[1]) that sinks and drifts with its
- * velocity; size and lifetime (5/15/35 frames) follow the strength in
- * work.flags[0], TERRAIN_MUD_SPLASH pieces are half size. */
+/* Free-flying spark (FXMODEL_DORO_L/_S, or FXMODEL_TIP_WATER1/2 on
+ * TERRAIN_WATER_SPLASH ground, its TerrainType in work.flags[1]) that sinks
+ * and drifts with its velocity; size and lifetime (5/15/35 frames) follow the
+ * strength in work.flags[0], TERRAIN_MUD_SPLASH pieces are half size. */
 
 void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     switch (self->state) {
@@ -449,7 +441,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     }
 }
 
-/* Water ring (resource 0x86) that waits 3 frames, then drifts with its
+/* Water ring (FXMODEL_PLATE_WATERRING) that waits 3 frames, then drifts with its
  * velocity while growing; the fade length (10/20/40 frames) and size depend
  * on the strength in work.flags[0]. */
 
@@ -565,7 +557,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Mud (resource 0x13/0x14 [doro_l/_s.dat]) or water (0x84/0x85, on
+/* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
  * TERRAIN_WATER_SPLASH ground, work.flags[0]) trailing a tracked item at a
  * random offset; it fades once the item stops homing or its 10..40-frame
  * timer runs out. */
