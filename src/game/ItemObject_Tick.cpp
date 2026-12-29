@@ -1493,7 +1493,7 @@ void Item_Tick_Conga(ItemObject *self) {
         self->subStep = CONGA_FADE_IN;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case CONGA_IN_HAND:
+        case CONGA_IN_HAND: {
             switch (self->subStep) {
             case CONGA_FADE_IN:
                 self->FadeIn(0.1f);
@@ -1526,6 +1526,7 @@ void Item_Tick_Conga(ItemObject *self) {
             Vec rotations = { 0.0f, DEG_TO_RAD(150.0f), 0.0f };
             self->HoldInHand(offset, rotations, ITEMHOLD_AS_IS, 1.4f);
             break;
+        }
         case CONGA_BEAT:
             switch (self->subStep) {
             case CONGA_FADE_IN:

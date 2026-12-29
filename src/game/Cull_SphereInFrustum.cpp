@@ -48,8 +48,6 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
 
 }
 
-/* Bounds vector of the occluder setup: an array-backed vec, so whole-vector
- * copies are word copies (lwz/stw) like the target. */
 static inline void Vec_Max(Vec *v, const Vec *p) {
     if (p->x > v->x) {
         v->x = p->x;
