@@ -33,7 +33,6 @@
 #include "sysdolphin/baselib/fobj.h"
 #include "game/types/CoinTable.h"
 #include "game/CupRankInline.h"
-extern "C" {
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
 
@@ -448,8 +447,6 @@ static int course_index() {
         course--;
     }
     return course;
-}
-
 }
 
 static int CupIndex() {

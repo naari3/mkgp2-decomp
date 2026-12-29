@@ -38,8 +38,6 @@ struct CupName {
     float xEn;
 };
 
-extern "C" {
-
 inline void clFlowCup::DrawSide() {
     if (arrowLeft != 0 && showArrowLeft != 0) {
         arrowLeft->Draw();
@@ -161,8 +159,6 @@ inline int clFlowCup::GetRound() {
         round = 4;
     }
     return round;
-}
-
 }
 
 clFlowCup::clFlowCup() {
