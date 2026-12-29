@@ -602,9 +602,8 @@ static inline void SoundMenuDraw() {
     }
 }
 
-/* ---- MiyazakiConsole_OpenVoicePlayer: voice player menu (was miyazakiconsole/fn_8017EFFC.cpp) ---- */
-
-/* ---- MiyazakiConsole_FxPlayerMenu: FX player menu (was miyazakiconsole/fn_8017F1E8.cpp) ---- */
+/* ---- The effect and voice players (were miyazakiconsole/fn_8017F1E8.cpp
+ * and fn_8017EFFC.cpp) ---- */
 /* Defined next to the effect player's handler: "ID:%03d" sits in the pool
  * between the voice player's strings and the menu callback's. */
 inline void Menu::AddFxIdItem(char *title,unsigned int id) {
