@@ -475,16 +475,10 @@ void RefillChoice::Update() {
             if (phase == 40) {
                 PlayerData *player = ChoicePlayerData();
                 SpriteAnimSample pos;
-                // `group` (named, low vreg) and the named row/column locals are pushed
-                // before `player` in the first simplify sweep, so `player` is coloured
-                // after AdvanceRow's `resource` and resource keeps r28.
                 PlaceText(groups[0], 0x1ecd, text[0], pos);
-                SpriteAnimHandle *group = groups[0];
-                PlaceText(group, 0x1ecf, text[1], pos);
-                group = groups[0];
-                PlaceText(group, 0x1ed1, text[2], pos);
-                group = groups[0];
-                PlaceText(group, 0x1ed3, text[3], pos);
+                PlaceText(groups[0], 0x1ecf, text[1], pos);
+                PlaceText(groups[0], 0x1ed1, text[2], pos);
+                PlaceText(groups[0], 0x1ed3, text[3], pos);
                 int row = this->row;
                 int column = this->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row));
