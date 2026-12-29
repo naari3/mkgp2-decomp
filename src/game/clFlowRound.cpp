@@ -270,7 +270,7 @@ clFlowRound::clFlowRound() {
     PreloadResource(RES_ROUND_PANEL);
     PreloadResource(RES_ROUND_PANEL_GLOW);
     first = true;
-    mode = g_roundIndex >= 4;
+    mode = g_roundIndex >= ROUND_INDEX_URA_FIRST;
     unlocked = 0;
     base = mode == ROUNDS_URA ? 4 : 0;
     for (i = 0; i < 4; i++) {
@@ -313,7 +313,7 @@ clFlowRound::clFlowRound() {
         }
     }
     level = 0;
-    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
         level = 1;
     }
     if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == ROUNDS_URA ? 1 : 0)) {
@@ -322,7 +322,7 @@ clFlowRound::clFlowRound() {
     cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
     cupPanel.Show(1212.0f, 187.0f, 1.0f);
     cupPanel.SetColor(-1);
-    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? 7 : 3) == 1) {
+    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
         challengeMsg = new Sprite(SPR_ANI_ROUNDSEL_MSG_CHOK, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     guide = new Sprite(SPR_TAB_TITLE_FONT_LOOP, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);

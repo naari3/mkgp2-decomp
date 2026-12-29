@@ -47,7 +47,7 @@ struct KartFxState {
     /* 0x081 */ unsigned char previousDashFx;
     /* 0x082 */ unsigned char mutekiCooldown;
     /* 0x084 */ DrawEffect *kyuusyuu;
-    /* 0x088 */ DrawEffect *effect88;  /* released with the others; no spawner seen yet */
+    /* 0x088 */ DrawEffect *unusedEffect;  /* released with the others; no spawner seen yet */
     /* 0x08C */ DrawEffect *shield;        /* KartFx_Shield_Update variant 0, while ITEMFX_SHIELD */
     /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while ITEMFX_HANSYA_SHIELD */
     /* 0x094 */ unsigned char smokeCooldown;

@@ -4465,7 +4465,7 @@ void DrawEffect::ReleaseCallbackResources()
     KartFx_Release(&fx->itemSeal, 1);
     KartFx_Release(&fx->onchiSound, 1);
     KartFx_Release(&fx->kyuusyuu, 1);
-    KartFx_Release(&fx->effect88, 1);
+    KartFx_Release(&fx->unusedEffect, 1);
     KartFx_Release(&fx->shield, 1);
     KartFx_Release(&fx->reflectShield, 1);
     fx->ReleaseTrailGroup();

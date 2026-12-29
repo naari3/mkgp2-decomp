@@ -886,7 +886,7 @@ void clFlowCup::RefreshUnlocks(int) {
     }
     if (message) {
         /* Gold from the page's last round on, with the gold trophy. */
-        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? 3 : 7) == 1) {
+        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
             *labelParam = RES_CUPSEL_LAUREL_GOLD;
             *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
         } else {

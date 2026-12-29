@@ -409,7 +409,7 @@ static void SetupRaceDefaults() {
     g_longRoundFlag = 0;
     SetReverseRoundFlag(0);
     g_courseVariantIdx = 0;
-    g_roundIndex = 0;
+    g_roundIndex = ROUND_INDEX_FIRST;
     CardReward_Pick(1, 0);
 }
 
