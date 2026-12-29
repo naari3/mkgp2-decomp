@@ -1415,9 +1415,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
     Vec3_ReflectKeepLength(&item->velocity, item->velocity, normal);
-    item->velocity.y = verticalVelocity;
-    item->velocity.x *= horizontalScale;
-    item->velocity.z *= horizontalScale;
+    item->Bounce(verticalVelocity, horizontalScale);
     float wallYaw = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&normal));
     float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
     if (DEG_TO_RAD(60.0f) < Math_FAbs(yawDifference)) {

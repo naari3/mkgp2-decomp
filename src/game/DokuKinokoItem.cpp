@@ -130,7 +130,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetMatrixSourceEnabled(1);
             sub->child = ItemObject_AllocItemSetEffect();
             self->BeginFadeIn();
-            self->subStep += 1;
+            self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN:
             self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 0.5f, DEG_TO_RAD(165.0f), 1.0f);
@@ -142,7 +142,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
                 self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
-                self->step += 1;
+                self->step++;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
@@ -275,7 +275,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
-        self->step += 1;
+        self->step++;
         break;
     case ITEM_STEP_RUN:
         break;
@@ -319,7 +319,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
-        self->step += 1;
+        self->step++;
         /* fallthrough */
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
@@ -338,7 +338,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
             sub->anchor.x *= 0.2f;
             sub->anchor.z *= 0.2f;
             sub->timers[0] = 10;
-            self->subStep += 1;
+            self->subStep++;
             break;
         case ITEM_STEP_RUN:
             break;

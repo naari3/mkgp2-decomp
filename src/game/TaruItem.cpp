@@ -136,7 +136,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             sub->launched = 0;
             self->BeginFadeIn();
-            self->subStep += 1;
+            self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN: {
             Vec offset = { 1.0f, 1.5f, 0.0f };
@@ -150,7 +150,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->launch = 0;
                 sub->launched = 1;
                 Item_InitLaunchFromKart(5.0f, DEG_TO_RAD(-10.0f), self, &sub->anchor);
-                self->step += 1;
+                self->step++;
                 self->subStep = 0;
                 return;
             case ITEM_LAUNCH_DISCARD:
@@ -171,7 +171,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->reboundHit = 0;
             sub->bounces = 8;
             sub->rollSeCh = -1;
-            self->subStep += 1;
+            self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;

@@ -381,7 +381,7 @@ void JumpGauge::Update(clCarObject *car) {
             car->GetDriver()->SetTimeStep(1.0f);
             car->GetDriver()->SetSpeed(div * car->GetDriver()->GetSpeed());
             if (car->GetDriver()->ponytail != 0) {
-                (car->GetDriver()->ponytail)->SetAnimSpeed(1.0f);
+                car->GetDriver()->ponytail->SetAnimSpeed(1.0f);
             }
             return;
         }
@@ -413,7 +413,7 @@ void JumpGauge::Update(clCarObject *car) {
             spin = step * (car->GetVisual()->GetSpinAngle() - h);
             car->GetDriver()->AddSway(lift);
             if (car->GetDriver()->ponytail != 0) {
-                (car->GetDriver()->ponytail)->SetAnimSpeed(step);
+                car->GetDriver()->ponytail->SetAnimSpeed(step);
             }
         }
         car->GetDriver()->AddSway(lift);

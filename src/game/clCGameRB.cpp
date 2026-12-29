@@ -627,7 +627,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
         car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
-    (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
+    car->GetDriver()->itemBus->OrMask(ITEMFX_UNHITTABLE);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(&pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);
     raceSlot = 0;
@@ -1129,7 +1129,7 @@ void RIRival::Update() {
         car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     car->FrameUpdate(0);
-    (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
+    car->GetDriver()->itemBus->OrMask(ITEMFX_UNHITTABLE);
     Mtx_GetTranslation(&pos, mtx);
     if (WarpDashMgr_GetInstance(0)->FindWarpZone(pos.x, pos.y, pos.z) != -1) {
         follower->NextRoute();

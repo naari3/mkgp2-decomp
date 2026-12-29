@@ -1464,12 +1464,12 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     }
     self->velocity.y += -0.1f;
     self->Move();
-    self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
-    self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));
-    self->rotation.z = Angle_Wrap(self->rotation.z + (w->vel.z));
+    self->rotation.x = Angle_Wrap(self->rotation.x + w->vel.x);
+    self->rotation.y = Angle_Wrap(self->rotation.y + w->vel.y);
+    self->rotation.z = Angle_Wrap(self->rotation.z + w->vel.z);
     float m[4][4];
     Matrix4_Identity(m);
-    Mtx44_Translate(m, m, *(&w->anchor));
+    Mtx44_Translate(m, m, w->anchor);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
