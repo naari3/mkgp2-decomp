@@ -29,7 +29,6 @@ const char *const g_printerErrorLabels[6][2][2] = {
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 #include "game/CardRwResult.h"
-#include "game/types/Sci2Card.h"
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isEnglishVersion][line] */
 

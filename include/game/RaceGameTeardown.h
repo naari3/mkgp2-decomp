@@ -8,7 +8,7 @@
  * this header (their declarations differ between units, int or void
  * returns, unsigned char or int arguments, and do not overload). */
 
-#include "game/types/clItemBoxManager.h"
+#include "game/clItemBoxManager.h"
 #include "game/types/clScreenEffect.h"
 
 /* The first half of a game scene's teardown: items, effects, course

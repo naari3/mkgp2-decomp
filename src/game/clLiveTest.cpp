@@ -11,9 +11,8 @@
 #include "game/InputButtons.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/InputManager.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 
-#include "game/types/DisplayContext.h"
 #include "game/DisplayContext.h"
 #include "game/BootDispatcher.h"
 #include "game/speed_curves.h"

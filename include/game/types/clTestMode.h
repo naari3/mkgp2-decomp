@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLTESTMODE_H
 #define GAME_TYPES_CLTESTMODE_H
 
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/TestPage.h"
 
 struct BackupData;

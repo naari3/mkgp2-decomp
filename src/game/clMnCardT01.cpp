@@ -9,7 +9,7 @@
 #include "game/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/ChoicePanelInline.h"
 #include "game/clMnSetting.h"

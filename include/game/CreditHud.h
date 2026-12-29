@@ -3,7 +3,7 @@
 
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 
 #include <memory>
 

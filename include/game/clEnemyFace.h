@@ -6,7 +6,7 @@
 
 struct clEnemyFace;
 #include "game/types/KartDriver.h"
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 
 clEnemyFace *EnemyFace_Create(PathManager *path, int prio);
 void EnemyFace_Preload();

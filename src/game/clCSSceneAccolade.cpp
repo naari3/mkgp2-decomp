@@ -105,7 +105,7 @@ struct ObjPair {
     }
 };
 
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 
 #include "game/types/clInputInterface.h"
 

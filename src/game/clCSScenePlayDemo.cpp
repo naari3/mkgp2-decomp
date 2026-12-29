@@ -1,8 +1,8 @@
 #include "game/Clamp.h"
 #include "game/InputButtons.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/clEnemyParam.h"
-#include "game/types/clDrawManager.h"
+#include "game/clEnemyParam.h"
+#include "game/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
 /* clCSScenePlayDemo (0x801634C4..0x8016504C): the attract play demo, a

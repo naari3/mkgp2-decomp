@@ -20,7 +20,6 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/GXChannel.h"
-#include "game/types/clNormal3D.h"
 #include "game/Terrain.h"
 #include "game/ItemBoxDebrisUpdate.h"
 #include "game/types/DebrisResponder.h"

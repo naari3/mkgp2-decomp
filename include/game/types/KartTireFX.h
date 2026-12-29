@@ -5,7 +5,7 @@
  * joints of each gear stage. */
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 /* Which tire the wheels of one side show (KartTireFX::SetLeftStage,
  * SetRightStage, SetStage; ItemEffectBus::Commit picks it from

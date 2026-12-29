@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCGAME_H
 #define GAME_TYPES_CLCGAME_H
 
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 
 /* Base of the mini-games (clCGameDN, clCGameKP, clCGameRB, ...). Its
  * destructor is the key function and Update and Draw are empty; all three

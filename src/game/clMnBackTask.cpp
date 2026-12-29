@@ -13,7 +13,6 @@
 #include "game/GameIds.h"
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
-#include "game/types/clNormal3D.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/LObjList.h"

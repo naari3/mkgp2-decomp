@@ -5,12 +5,11 @@
 #include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"
 #include "game/clItemBoxManager.h"
-#include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -19,12 +18,12 @@
 #include "game/types/LakituStart.h"
 #include "game/RaceParamsGp.h"
 
-#include "game/types/CourseEnvironment.h"
+#include "game/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
 
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 
 #include "game/types/clCamera.h"
 
@@ -108,7 +107,6 @@ Vec g_raceCamInterest;
 
 #include "game/ItemShowcase.h"
 #include "libc/stdlib.h"
-#include "game/PathManager.h"
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
 #include "game/types/ISESlot.h"
@@ -116,13 +114,11 @@ Vec g_raceCamInterest;
 #include "game/clObjCollChecker.h"
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
-#include "game/CourseEnvironment.h"
 
 #include "game/CoinSystem.h"
 
-#include "game/types/clDrawManager.h"
-
 #include "game/clDrawManager.h"
+
 #include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
 

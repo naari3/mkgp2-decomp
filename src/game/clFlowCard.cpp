@@ -35,7 +35,6 @@
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/Sprite.h"
 
 #if defined(__MWERKS__) || __cplusplus < 201103L
 typedef std::auto_ptr<Sprite> OwnedSprite;

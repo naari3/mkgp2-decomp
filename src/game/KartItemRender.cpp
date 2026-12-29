@@ -9,7 +9,7 @@
 #include <dolphin/gx/GXStruct.h>
 #include "game/types/operator_new.h"
 #include "game/types/KartVisual.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/DVDLoad.h"
 #include "sysdolphin/baselib/mobj.h"
 #include "game/GameIds.h"

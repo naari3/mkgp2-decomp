@@ -14,13 +14,11 @@
  */
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/size_t.h"
-#include "game/types/PreviewLight.h"
+#include "game/PreviewLight.h"
 /* Declarations both parts use, in the one form that fits both. */
 #include "game/OrthoCam.h"
 #include "game/clNormal3D.h"
-#include "game/PreviewLight.h"
 
-#include "game/types/clNormal3D.h"
 
 #include "game/types/operator_new.h"
 

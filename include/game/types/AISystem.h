@@ -2,7 +2,7 @@
 #define GAME_TYPES_AISYSTEM_H
 
 #include "game/types/clObjCollChecker.h"
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 extern "C++" {
 #include <memory>
 }

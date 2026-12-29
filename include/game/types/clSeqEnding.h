@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLSEQENDING_H
 
 #include "game/GameIds.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/clSceneInterface.h"

@@ -26,7 +26,6 @@
 #include "game/Scene3D.h"
 #include "game/SceneDrawList.h"
 #include "game/types/clCamera.h"
-#include "game/types/clItemBoxManager.h"
 #include "game/types/clLineManager.h"
 #include "game/types/clRankLog.h"
 #include "game/types/clScreenEffect.h"

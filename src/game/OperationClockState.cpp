@@ -1,13 +1,12 @@
 /* Time of day in seconds from the RTC: DailyClock_GetCurrentSeconds for
  * PlayStats' session times (its argument is not read), and the operation
- * clock (game/types/OperationClockState.h), which times a play from
+ * clock (game/OperationClockState.h), which times a play from
  * StartTick to CommitDelta and counts on past midnight. */
 
 #include <dolphin/os/OSTime.h>
 #include "dolphin/os.h"
 
 
-#include "game/types/OperationClockState.h"
 #include "game/OperationClockState.h"
 
 void OperationClockState::Reset() {

@@ -28,7 +28,6 @@
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/clNormal3D.h"
 #include "game/types/GXChannel.h"
 #include "game/types/clMapAnimManager.h"
 #include "game/types/FirePuff.h"

@@ -35,7 +35,6 @@
 #include "game/types/operator_new.h"
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
-#include "game/types/Sprite.h"
 #include "game/types/NamCamCapture.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clFlowNamcam.h"

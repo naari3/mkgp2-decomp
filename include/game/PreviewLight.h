@@ -2,7 +2,17 @@
 #define GAME_PREVIEWLIGHT_H
 
 /* The preview light set's functions (game/PreviewLight.cpp). */
-#include "game/types/PreviewLight.h"
+/* The preview light set (PreviewLight.cpp): an HSD LObj and
+ * whether it is the current light list. */
+typedef struct PreviewLight {
+    unsigned char active;
+    void *lobj; /* HSD_LObj list: ambient, then the directional light */
+    PreviewLight();
+    void Free();
+
+    void Deactivate();
+    int Apply();
+} PreviewLight;
 
 extern "C" {
 

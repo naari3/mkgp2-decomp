@@ -25,7 +25,6 @@
 #include "game/types/clFlowKart.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
-#include "game/types/Sprite.h"
 #include "game/types/ResCtrl.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 extern "C" {

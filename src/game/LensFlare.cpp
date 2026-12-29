@@ -21,10 +21,9 @@
 
 #include "game/types/HSD_DObj.h"
 #include "game/types/CameraFrustum.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/clLensFlare.h"
 #include "game/Debug.h"
-#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"

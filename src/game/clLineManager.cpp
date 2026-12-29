@@ -6,7 +6,6 @@
 #include "game/PathCursor.h"
 #include "game/DVDLoad.h"
 #include "game/types/teSingleton.h"
-#include "game/types/PathCursor.h"
 #include "game/clLineManager.h"
 #include "game/types/clLineManager.h"
 struct CoursePathSource { const void *data; unsigned long size; };

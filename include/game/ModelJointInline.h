@@ -4,7 +4,7 @@
 /* A model put at a joint of another one. In its own header so that only its
  * users carry the inlines. */
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 
 /* Moves the model to the joint's place. */

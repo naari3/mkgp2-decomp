@@ -16,7 +16,7 @@
 #include "triforce/amcoin.h"
 #include "triforce/coin_config.h"
 #include "game/types/HiScoreName.h"
-#include "game/types/OperationClockState.h"
+#include "game/OperationClockState.h"
 #include "game/types/PcbIpEntry.h"
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"

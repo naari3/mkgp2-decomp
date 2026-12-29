@@ -1,6 +1,6 @@
 /* Frees the global model bank and every model pair it holds. */
 #include "game/ModelBank.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/ModelBank.h"
 #include "game/GameIds.h"
@@ -11,7 +11,6 @@
 #include "game/types/operator_new.h"
 #include "game/speed_curves.h"
 #include "game/Debug.h"
-#include "game/clNormal3D.h"
 #include "game/BootDispatcher.h"
 #include "game/ItemUnlockGrid.h"
 

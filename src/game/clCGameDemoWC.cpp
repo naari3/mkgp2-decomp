@@ -5,7 +5,7 @@
  * two wall-hit animations); INPUT_CANCEL skips it. This unit also
  * emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"

@@ -17,7 +17,6 @@
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/Sprite.h"
 
 struct SprFlag {
     Sprite *spr;

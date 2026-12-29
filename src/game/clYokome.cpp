@@ -23,7 +23,7 @@
 #include "game/types/clResultType00.h"
 #include "game/clMnSystem.h"
 #include "game/types/JobEntry.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 
 extern "C" {
 struct InputManager;

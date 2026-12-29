@@ -3,7 +3,6 @@
 
 #include "game/types/size_t.h"
 
-#include "game/types/PreviewLight.h"
 #include "game/PreviewLight.h"
 
 #include "game/types/operator_new.h"

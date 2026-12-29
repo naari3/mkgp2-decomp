@@ -12,11 +12,10 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/KartDriver.h"
 #include "game/types/KartVisual.h"
 #include "game/clGame.h"
-#include "game/types/clDrawManager.h"
 #include "game/types/teSingleton.h"
 #include "game/types/InputPlayer.h"
 #include "game/DrawEffectPoolFns.h"

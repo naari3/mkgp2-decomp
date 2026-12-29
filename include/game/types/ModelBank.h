@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_MODELBANK_H
 #define GAME_TYPES_MODELBANK_H
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 /* The character-select model bank ("clCharSelTank" in its logs): one pair
  * of models (demo and select) per character. ModelBank_GetInstance builds

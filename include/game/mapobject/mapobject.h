@@ -7,7 +7,7 @@
 #include <dolphin/mtx.h>
 #include "game/types/ModelPath.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/types/clModelGroup.h"
 

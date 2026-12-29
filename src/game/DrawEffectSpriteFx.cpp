@@ -30,7 +30,6 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/AnimState.h"
 #include "game/types/KartDriver.h"
 #include "game/types/TwinYaws.h"
 #include "game/types/PlayerData.h"

@@ -14,7 +14,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/GameIds.h"
 #include "game/types/clMapEffectParts.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/gx_data.h"
 struct HSD_JObj;
 
@@ -24,7 +24,6 @@ struct HSD_JObj;
 #include "game/types/Vec.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/clNormal3D.h"
 #include "game/clGame.h"
 #include "game/types/clRipple.h"
 #include "sysdolphin/baselib/memory.h"

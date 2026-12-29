@@ -36,11 +36,10 @@
 #include "game/types/Vec.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/PathEntry.h"
-#include "game/types/PathCursor.h"
+#include "game/PathCursor.h"
 #include <stddef.h>
 #include "game/types/math_fns.h"
 
-#include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
 #include "game/types/RivalPatternEntry.h"
@@ -62,7 +61,6 @@
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
  * different views. */
-#include "game/PathCursor.h"
 #include "game/MathInline.h"
 #include "game/DegToRad.h"
 extern "C" {
@@ -557,7 +555,6 @@ void clEnemyRunInterface::GroundedMovement() {
 /* 0x801EE7F0..0x801EECD8 */
 #include "game/PathManager.h"
 #include <dolphin/mtx.h>
-#include "game/types/PathManager.h"
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
     int id;

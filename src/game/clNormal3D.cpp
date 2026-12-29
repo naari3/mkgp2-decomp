@@ -4,8 +4,8 @@
  * order only when every function below is compiled together. */
 #include "game/types/HSD_JObj.h"
 #include "game/types/AnimRow.h"
-#include "game/types/clNormal3D.h"
-#include "game/types/clRom.h"
+#include "game/clNormal3D.h"
+#include "game/clRom.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_MObj.h"
@@ -13,7 +13,6 @@
 #include "game/types/ScopedTimer.h"
 #include "game/types/size_t.h"
 #include "game/types/Vec.h"
-#include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 #include <dolphin/gx/GXManage.h>
 #include <dolphin/mtx.h>

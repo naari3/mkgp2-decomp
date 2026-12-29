@@ -6,7 +6,7 @@
  * and Waluigi's faces, the giant pencil, the masks). */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 struct clNormal3D;
 
 class clFaceEffect {

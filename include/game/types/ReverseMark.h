@@ -4,7 +4,7 @@
 /* The mark the time attack screens show on a reverse round (the ranking
  * panel, the "please" page and the result scene): a sprite that fades in
  * over 8 frames, or fades out and turns off. */
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 
 struct ReverseMark {
     enum Fade {

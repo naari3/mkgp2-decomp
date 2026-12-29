@@ -7,12 +7,11 @@
 #include "game/SoundIds.h"
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/Vec.h"
 #include "game/clGame.h"
 #include "game/Debug.h"
-#include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/JObjInline.h"
 #include "game/types/clKPSekizou.h"

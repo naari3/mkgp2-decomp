@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLRESULT_H
 
 #include "game/clFlow.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"

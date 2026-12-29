@@ -1,6 +1,6 @@
 #ifndef BOOT_DISPATCHER_CLASSES_H
 #define BOOT_DISPATCHER_CLASSES_H
-#include "game/types/DisplayContext.h"
+#include "game/DisplayContext.h"
 #include "game/types/Stopwatch.h"
 /* The helper class of BootDispatcher.cpp. It lives in a header because the
  * file is built with -sym on: the exception table of its destructor then

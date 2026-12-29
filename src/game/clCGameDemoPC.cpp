@@ -5,7 +5,7 @@
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/DemoKartScene.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"

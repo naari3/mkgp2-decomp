@@ -4,9 +4,9 @@
  * so clMrrItem (the later addresses) comes first. */
 #include "game/clMrrDisp2.h"
 #include "game/DegToRad.h"
-#include "game/types/PathManager.h"
-#include "game/types/clEnemyParam.h"
-#include "game/types/PathCursor.h"
+#include "game/PathManager.h"
+#include "game/clEnemyParam.h"
+#include "game/PathCursor.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clMrrItem.h"
 #include "game/types/clCarObject.h"

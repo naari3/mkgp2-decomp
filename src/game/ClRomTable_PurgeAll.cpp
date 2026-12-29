@@ -4,7 +4,7 @@
 
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/ClRomEntry.h"
-#include "game/types/clRom.h"
+#include "game/clRom.h"
 
 #include "libc/string.h"
 extern "C" {

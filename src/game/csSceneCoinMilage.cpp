@@ -32,7 +32,6 @@
 
 #include "game/types/ResCtrl.h"
 
-#include "game/types/Sprite.h"
 #include "game/ItemPoseInline.h"
 
 extern "C++" {

@@ -12,7 +12,7 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 
 #include "game/types/GXChannel.h"
@@ -21,7 +21,6 @@
 
 #include "game/types/clLavaSplash.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Cull_SphereInFrustum.h"

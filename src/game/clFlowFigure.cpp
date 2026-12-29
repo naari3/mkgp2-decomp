@@ -8,7 +8,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include <dolphin/os/OSTime.h>
-#include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/types/clFlowFigure.h"

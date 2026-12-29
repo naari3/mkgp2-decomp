@@ -7,7 +7,7 @@
 #include "game/SceneFog.h"
 #include "game/TransparentDraw.h"
 #include "game/types/clCamera.h"
-#include "game/types/clDrawManager.h"
+#include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
 
 /* Draw the sorted transparent list, flush the camera's debug lines and set

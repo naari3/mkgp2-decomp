@@ -14,7 +14,6 @@
 
 #include "game/cLNormal3DWrap.h"
 #include "game/ItemModelTables.h"
-#include "game/types/clNormal3D.h"
 #include "game/clNormal3D.h"
 #include "game/types/size_t.h"
 #include "game/types/clNormal3DNodeManager.h"

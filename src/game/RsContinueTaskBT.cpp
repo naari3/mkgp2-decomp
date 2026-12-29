@@ -16,7 +16,7 @@
 #include "game/types/clMnCardClasses.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/CoinCounter.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/clTimerDisp.h"
 #include "game/types/clCSPartsContPlayerBT.h"

@@ -9,7 +9,7 @@
 
 #include "game/InputButtons.h"
 #include "game/types/InputPlayer.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/StrPcbDevice.h"
 
 #include "game/Profiler.h"

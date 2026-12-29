@@ -11,11 +11,10 @@
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 #include "game/types/LakituStart.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include <dolphin/mtx.h>
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
-#include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
 #include "game/types/size_t.h"
 #include "game/mapobject/mapobject.h"

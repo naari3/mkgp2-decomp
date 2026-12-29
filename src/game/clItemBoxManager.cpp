@@ -13,7 +13,6 @@
 #include "game/types/size_t.h"
 #include "game/clItemBox.h"
 #include "game/types/ScopedTimer.h"
-#include "game/types/clItemBoxManager.h"
 #include "game/types/Vec3c.h"
 #include <list>
 

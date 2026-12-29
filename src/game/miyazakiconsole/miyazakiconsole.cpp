@@ -3,7 +3,7 @@
  * that is flushed to the overlay text each frame. */
 
 #include "game/types/va_list.h"
-#include "game/types/Sci2Card.h"
+#include "game/Sci2Card.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
 #include "sysdolphin/baselib/memory.h"

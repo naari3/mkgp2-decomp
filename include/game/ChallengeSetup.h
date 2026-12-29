@@ -10,7 +10,7 @@
 #include "game/clGameMain.h"
 #include "game/types/clCamera.h"
 #include "game/types/clShadow.h"
-#include "game/types/CourseEnvironment.h"
+#include "game/CourseEnvironment.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/LakituStart.h"
 #include "sysdolphin/baselib/lobj.h"

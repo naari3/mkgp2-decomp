@@ -23,7 +23,7 @@
  * row index (or -1 / -4) to switch to.
  */
 #include "game/types/FlowEntry.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 
 typedef struct FlowDispatcher FlowDispatcher;
 /* FlowDispatcher::overlay, the debug overlay page. */

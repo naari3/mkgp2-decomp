@@ -12,7 +12,7 @@ struct InputManager;
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"

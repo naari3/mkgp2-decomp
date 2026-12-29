@@ -9,7 +9,6 @@
 #include "game/types/size_t.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
-#include "game/types/clEnemyParam.h"
 #include "game/types/operator_new.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/types/KartCond.h"

@@ -4,7 +4,6 @@
 #include "game/types/LObjList.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
-#include "game/types/clRom.h"
 #include "game/types/operator_new.h"
 #include "sysdolphin/baselib/archive.h"
 extern "C" {

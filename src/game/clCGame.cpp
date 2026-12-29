@@ -10,7 +10,7 @@
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/size_t.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameMR.h"

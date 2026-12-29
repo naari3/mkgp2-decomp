@@ -16,7 +16,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/ChoicePanel.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/clFlowEntry.h"
 #include "game/ChoicePanelInline.h"
 #include "game/Sci2CardRW.h"

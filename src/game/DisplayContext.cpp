@@ -1,5 +1,4 @@
 #include "game/DisplayContext.h"
-#include "game/types/DisplayContext.h"
 extern "C" {
 #include <dolphin/mtx.h>
 

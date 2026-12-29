@@ -29,7 +29,6 @@
 #include "game/ItemSelectState.h"
 #include "game/SpriteAnimTraversal.h"
 #include "game/types/operator_new.h"
-#include "game/types/Sprite.h"
 #include "game/types/SpriteAnimHandle.h"
 #include "game/types/RefillChoice.h"
 #include "game/types/ResCtrl.h"

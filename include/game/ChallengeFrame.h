@@ -5,7 +5,7 @@
  * own header so that only their users carry the inlines. */
 
 #include "game/HudManager.h"
-#include "game/types/CourseEnvironment.h"
+#include "game/CourseEnvironment.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
 #include "game/HudPartMask.h"
@@ -15,7 +15,6 @@
 #include "game/SceneDrawInline.h"
 #include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
-#include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/teSingleton.h"
 #include "sysdolphin/baselib/state.h"

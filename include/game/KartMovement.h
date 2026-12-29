@@ -13,7 +13,7 @@
 
 #include "game/types/KartParamSet.h"
 #include "game/types/Matrix44.h"
-#include "game/types/SpeedCurve.h"
+#include "game/kartmove/SpeedCurve.h"
 #include "game/types/Vec3c.h"
 
 struct KartAudioChannel;

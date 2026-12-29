@@ -3,7 +3,7 @@
  * challenge object model (MH_challenge_obj.dat).
  */
 #include "game/DemoKartScene.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"

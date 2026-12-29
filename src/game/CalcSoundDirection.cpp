@@ -7,7 +7,7 @@
 #include "game/DegToRad.h"
 #include "game/types/PathEntry.h"
 
-#include "game/types/PathCursor.h"
+#include "game/PathCursor.h"
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"

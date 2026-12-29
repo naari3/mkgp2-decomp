@@ -25,13 +25,12 @@
 
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 #include "game/types/clCamera.h"
 
 #include "game/types/LObjList.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/clNormal3D.h"
 #include "game/LUT_Trig.h"
 #include <dolphin/mtx.h>
 #include "game/JObjInline.h"

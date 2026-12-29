@@ -17,9 +17,8 @@
 
 #include "game/types/MarkerPath.h"
 #include "game/types/KartDriver.h"
-#include "game/types/clNormal3D.h"
-#include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
+#include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>

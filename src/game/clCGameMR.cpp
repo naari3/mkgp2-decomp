@@ -23,7 +23,7 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-#include "game/types/clItemBoxManager.h"
+#include "game/clItemBoxManager.h"
 
 
 #include "game/types/Quat.h"
@@ -51,7 +51,6 @@
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-#include "game/types/clDrawManager.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 #include "game/InputMgr.h"
@@ -72,7 +71,6 @@
 #include "sound/SoundChannels.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Terrain.h"
@@ -81,12 +79,10 @@
 #include "game/unused_zero.h"
 #include "game/HsdRefInline.h"
 #include "game/types/KartDriver.h"
-#include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/RaceSelection.h"
 #include "game/types/clCamera.h"
 #include "game/types/RaceSound.h"
-#include "game/types/clNormal3D.h"
 #include "game/types/ShotVec.h"
 #include "game/types/clSea.h"
 #include "game/types/clRipple.h"

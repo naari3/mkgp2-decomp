@@ -19,7 +19,6 @@
 #include "game/types/TPLHolder.h"
 #include "game/G2DLoad.h"
 #include "game/clGame.h"
-#include "game/types/HomingMarker.h"
 #include "game/KartItem.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"

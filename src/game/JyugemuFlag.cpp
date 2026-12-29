@@ -3,12 +3,11 @@
  * destructor, constructor). */
 #include "game/DegToRad.h"
 #include "game/JyugemuFlag.h"
-#include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 
 #include "game/KartItem.h"
 #include "game/types/clCamera.h"
 #include "game/types/JyugemuFlag.h"
-#include "game/clNormal3D.h"
 #include "game/JObjInline.h"
 extern "C" {
 float g_jyugemuFlagAnimSpeed = 1.0f;

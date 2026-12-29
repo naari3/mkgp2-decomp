@@ -19,7 +19,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
 #include "game/types/ResCtrl.h"
-#include "game/types/Sprite.h"
+#include "game/sprite/Sprite.h"
 #include "game/types/TextManager.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/TextRow.h"

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLMENU_H
 #define GAME_TYPES_CLMENU_H
 
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 
 /* One row of the debug sequence menu: the same table the flow dispatcher
  * runs (FlowEntry), seen with the flag that hides a row. */

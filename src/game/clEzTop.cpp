@@ -27,7 +27,7 @@
 #include "game/clMnSystem.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PlayerData.h"
-#include "game/types/clJobRunner.h"
+#include "game/clJobRunner.h"
 #include "game/TestMenuPage.h"
 #include "game/ItemClassTable.h"
 #include "game/InputJumpMode.h"

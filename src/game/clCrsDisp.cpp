@@ -4,7 +4,7 @@
 #include "game/types/clCrsDisp.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
-#include "game/types/PathManager.h"
+#include "game/PathManager.h"
 #include "game/types/math_fns.h"
 #include "game/CounterPop.h"
 #include "game/SpriteShowInline.h"
