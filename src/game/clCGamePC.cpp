@@ -317,7 +317,7 @@ int clCGamePC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        Challenge_DriveKart(this, input, car, scene);
+        DriveKart(input, car, scene);
     } else {
         Challenge_CoastKart(car, 0.5f);
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
@@ -373,8 +373,8 @@ int clCGamePC::Update() {
                 }
             }
             SetChallengeCoins(coins);
-            Challenge_ShowTimedResult(this, hud, scene, success);
-            Challenge_EndRace(this, coins, success);
+            ShowTimedResult(hud, scene, success);
+            EndRace(coins, success);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }

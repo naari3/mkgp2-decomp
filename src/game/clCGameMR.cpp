@@ -526,7 +526,7 @@ int clCGameMR::Update() {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);
             }
-            Challenge_EndRace(this, coins, goalReached);
+            EndRace(coins, goalReached);
         } else if (state > 0 && hud->ResultOverlayDone()) {
             return TransitionToResult();
         }

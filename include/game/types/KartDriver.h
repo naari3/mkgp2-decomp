@@ -280,6 +280,7 @@ struct KartDriver {
     void StepLoop();
     void StepTransition();
     int IsRacer();
+    inline void StopItemSound(); /* KartItem.cpp */
     int EffectsEnabled();
     unsigned char InFirstPersonView();
     unsigned char IsFirstPersonViewer();

@@ -1149,7 +1149,7 @@ int clCGameRB::Update() {
     bool flag;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        Challenge_DriveKart(this, input, car, scene);
+        DriveKart(input, car, scene);
     } else {
         Challenge_CoastKart(car, 0.5f);
         goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
@@ -1197,7 +1197,7 @@ int clCGameRB::Update() {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 RaceSound_OnFinish(0);
             }
-            Challenge_EndRace(this, won ? 15 : 0, won);
+            EndRace(won ? 15 : 0, won);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }

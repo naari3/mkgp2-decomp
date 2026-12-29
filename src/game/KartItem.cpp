@@ -58,8 +58,8 @@
 
 extern "C" {
 /* Stops the sound of the item in the kart's current sound slot. */
-static inline void KartDriver_StopItemSound(KartDriver *driver) {
-    driver->seSlots[driver->currentISESlot]->StopEffect(0, 1);
+inline void KartDriver::StopItemSound() {
+    seSlots[currentISESlot]->StopEffect(0, 1);
 }
 
 /* KartDriver::usesLeft while the klaxon is held and silent. */
@@ -2231,7 +2231,7 @@ int KartDriver::TickHammerAttack() {
             scale = stageLength;
         }
         animFrame = 20.0f * scale + dt;
-        KartDriver_StopItemSound(this);
+        StopItemSound();
     }
     stageTimer += dt;
     if (stageTimer >= 13.0f && stageArmed == 1) {
@@ -2300,7 +2300,7 @@ int KartDriver::TickBiyoyonPunch() {
             scale = stageLength;
         }
         animFrame = 20.0f * scale + 10.0f + dt;
-        KartDriver_StopItemSound(this);
+        StopItemSound();
     }
     TickStage(16.0f, 19.0f);
     return 1;
@@ -2322,7 +2322,7 @@ int KartDriver::TickBeroAttack() {
             scale = stageLength;
         }
         animFrame = 30.0f * scale + dt;
-        KartDriver_StopItemSound(this);
+        StopItemSound();
     }
     TickStage(26.0f, 29.0f);
     return 1;
@@ -2346,7 +2346,7 @@ int KartDriver::TickKlaxon(int buttons) {
         int left = usesLeft - 1;
         usesLeft = left;
         if (left == KLAXON_SE_STOPPED) {
-            KartDriver_StopItemSound(this);
+            StopItemSound();
         }
     }
     if ((klaxonTime -= 1.0f) < 0.0f) {

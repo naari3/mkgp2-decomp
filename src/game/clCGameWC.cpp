@@ -276,8 +276,8 @@ int clCGameWC::Update() {
                 }
             }
             SetChallengeCoins(coins);
-            Challenge_ShowTimedResult(this, hud, scene, cleared);
-            Challenge_EndRace(this, coins, cleared);
+            ShowTimedResult(hud, scene, cleared);
+            EndRace(coins, cleared);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }

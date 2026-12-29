@@ -18,6 +18,11 @@ struct clCGame : clJobRunner {
     void SaveResult(int coins, unsigned int won);
     int CalcResultText(unsigned char goal, int text);
     int TransitionToResult();
+    /* Inline steps some of the challenges share (game/ChallengeDrive.h,
+     * game/ChallengeFrame.h). */
+    inline void DriveKart(struct clInputInterface *input, struct clCarObject *&car, struct clCamera *&scene);
+    inline void ShowTimedResult(struct HudManager *&hud, struct clCamera *&scene, unsigned char cleared);
+    inline void EndRace(int coins, unsigned int won);
 };
 
 #endif /* GAME_TYPES_CLCGAME_H */

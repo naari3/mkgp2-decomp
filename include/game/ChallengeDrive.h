@@ -22,7 +22,7 @@ static inline bool Challenge_HoldsBrake(float accel, float brake)
 }
 
 /* The player drives the kart, and the camera follows it. */
-static inline void Challenge_DriveKart(clCGame *game, clInputInterface *input, clCarObject *&car, clCamera *&scene)
+inline void clCGame::DriveKart(clInputInterface *input, clCarObject *&car, clCamera *&scene)
 {
     float brake;
     float accel;
@@ -32,7 +32,7 @@ static inline void Challenge_DriveKart(clCGame *game, clInputInterface *input, c
         accel = 0.8f;
     }
     brake = input->GetBrake();
-    if (game->HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
+    if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
         accel = 1.0f;
     }
     car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());

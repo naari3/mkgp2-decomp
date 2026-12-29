@@ -465,7 +465,7 @@ int clCGameYI::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
         input = GetInputManager()->GetPlayer(0);
-        Challenge_DriveKart(this, input, car, scene);
+        DriveKart(input, car, scene);
     } else {
         Challenge_CoastKart(car, 0.2f);
         if (endDelay > 0) car->UpdateCamera(scene, 0);
