@@ -300,6 +300,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     Vec hoverTarget;
     Vec kartPos;
     Vec carriedKartPos;
+    float faceWeight;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -367,7 +368,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
-        float faceWeight = sub->u14.t;
+        faceWeight = sub->u14.t;
         self->rotation.y = self->rotation.y * (1.0f - faceWeight) +
                            faceWeight * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
         Item_EaseScale(self, sub->target->GetItemSizeFactor());

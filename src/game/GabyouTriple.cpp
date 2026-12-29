@@ -226,11 +226,15 @@ enum GabyouSubStep {
 void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     float groundY;
+    float slope;
     float dpitch;
     float dpitchL;
     Vec wallNormal;
     Vec sum;
+    float peak;
+    float angle;
     float rise;
+    float pitch;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -327,10 +331,10 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
                     sub->timers[1] = 3;
                 }
-                float slope = 1.6666666f;
+                slope = 1.6666666f;
                 slope = sinf(atanf(slope));
-                float peak = 3.0f * slope;
-                float angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
+                peak = 3.0f * slope;
+                angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
                 if (angle < 1.570796f) {
                     rise = 3.0f * angle / 1.570796f;
                 } else if (angle < 2.356194f) {
@@ -340,7 +344,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 }
                 rise *= self->scale;
                 self->position.y = groundY + rise;
-                float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
+                pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
                 if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);
