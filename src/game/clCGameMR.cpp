@@ -109,41 +109,46 @@ Vec g_suikaCamInterest;
 }
 
 /* .rodata pool 0x80357008..0x80357B00, defined before its first use */
+/* A coin's joint in the model and in the set model. */
+struct JointPair {
+    const char *model;
+    const char *set;
+};
 struct JointSetDesc {
     const char *model;
     const char *setModel;
-    const char *const *joints;
+    const JointPair *joints;
     int count;
 };
-extern "C" const char *const g_kinopioJointNames[20] = {
-    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint",
-    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint",
-    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint",
-    "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b1_joint",
-    "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b2_joint",
-    "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b3_joint",
-    "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c1_joint",
-    "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c2_joint",
-    "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint",
-    "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint",
+extern "C" const JointPair g_kinopioJointNames[10] = {
+    { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint" },
+    { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint" },
+    { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint" },
+    { "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b1_joint" },
+    { "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b2_joint" },
+    { "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b3_joint" },
+    { "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c1_joint" },
+    { "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c2_joint" },
+    { "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint" },
+    { "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint" },
 };
-extern "C" const char *const g_monteJointNames[12] = {
-    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint",
-    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint",
-    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint",
-    "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b1_joint",
-    "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint",
-    "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint",
+extern "C" const JointPair g_monteJointNames[6] = {
+    { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint" },
+    { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint" },
+    { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint" },
+    { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b1_joint" },
+    { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint" },
+    { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint" },
 };
-extern "C" const char *const g_poihanaJointNames[16] = {
-    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint",
-    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint",
-    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint",
-    "MH_challenge_poihana_b_joint", "MH_challenge_poihana_set_b1_joint",
-    "MH_challenge_poihana_c_joint", "MH_challenge_poihana_set_c1_joint",
-    "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d1_joint",
-    "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint",
-    "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint",
+extern "C" const JointPair g_poihanaJointNames[8] = {
+    { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint" },
+    { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint" },
+    { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint" },
+    { "MH_challenge_poihana_b_joint", "MH_challenge_poihana_set_b1_joint" },
+    { "MH_challenge_poihana_c_joint", "MH_challenge_poihana_set_c1_joint" },
+    { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d1_joint" },
+    { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint" },
+    { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint" },
 };
 static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", g_kinopioJointNames, 10 },
@@ -336,8 +341,8 @@ clCGameMR::clCGameMR() {
         s->bufA = new HSD_JObj *[s->count];
         s->bufB = new HSD_JObj *[s->count];
         for (int j = 0; j < s->count; j++) {
-            s->bufA[j] = s->objA->ResolveJointByName(s_jointSets[i].joints[j * 2]);
-            s->bufB[j] = s->objB->ResolveJointByName(s_jointSets[i].joints[j * 2 + 1]);
+            s->bufA[j] = s->objA->ResolveJointByName(s_jointSets[i].joints[j].model);
+            s->bufB[j] = s->objB->ResolveJointByName(s_jointSets[i].joints[j].set);
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");

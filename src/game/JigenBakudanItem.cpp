@@ -515,8 +515,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             if ((item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) && context->timers[0] < 300) {
                 unsigned int interval = (context->timers[0] / 60) * 3 + 3;
                 if (context->timers[0] % interval < 2)
-                    Vec3_Set((Vec *)&item->sprite.r, 2.0f, 1.0f, 1.0f);
-                else Vec3_Set((Vec *)&item->sprite.r, 1.0f, 1.0f, 1.0f);
+                    Vec3_Set(&item->sprite.color, 2.0f, 1.0f, 1.0f);
+                else Vec3_Set(&item->sprite.color, 1.0f, 1.0f, 1.0f);
             }
             break;
         }
@@ -526,10 +526,10 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
     }
 }
 
-static void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
+static void BeginImpact(ItemObject *item, ItemWorkCommon *context, float brightness)
 {
     context->timers[0] = 0;
-    Vec3_Set((Vec *)&item->sprite.r, scale, scale, scale);
+    Vec3_Set(&item->sprite.color, brightness, brightness, brightness);
 }
 
 /* Impact state of the four kinds: falls (off the kart it rode, if any)
@@ -553,7 +553,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
             Vec3_Set(&context->vel, 0.0f, 2.0f, 0.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position);
         }
-        InitializeImpactScale(item, context, 1.0f);
+        BeginImpact(item, context, 1.0f);
         ++item->step;
         break;
     case ITEM_STEP_RUN:

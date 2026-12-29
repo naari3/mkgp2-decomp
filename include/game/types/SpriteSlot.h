@@ -41,9 +41,7 @@ struct SpriteSlot {
     /* 0x014 */ signed char animated;
     /* 0x015 */ unsigned char pad_015[0x3];
     /* 0x018 */ float alpha;
-    /* 0x01C */ float r;
-    /* 0x020 */ float g;
-    /* 0x024 */ float b;
+    /* 0x01C */ Vec color;  /* red, green, blue; 1 is the model's own */
     /* 0x028 */ signed char castShadow;  /* item objects: draw the ground shadow */
     /* 0x029 */ unsigned char pad_029[0x3];
     /* 0x02C */ float translate_dx;

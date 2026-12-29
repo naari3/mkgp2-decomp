@@ -889,16 +889,14 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
             corners[corner].y = 0.0f;
         }
     }
-    float packed[12];
+    Vec packed[4];
     float frame[9];
     float groundHeight;
     for (int i = 0; i < 4; ++i) {
         int order = i ^ 1;
-        packed[i * 3] = corners[order].x;
-        packed[i * 3 + 1] = corners[order].y;
-        packed[i * 3 + 2] = corners[order].z;
+        packed[i] = corners[order];
     }
-    QuadFrame_FromPackedCorners(packed, frame, &groundHeight);
+    QuadFrame_FromPackedCorners(&packed[0].x, frame, &groundHeight);
     for (int j = 0; j < 3; j++) {
         orientation->m[0][j] = frame[j];
     }

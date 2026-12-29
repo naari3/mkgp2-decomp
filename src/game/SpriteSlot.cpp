@@ -30,13 +30,13 @@ inline float SpriteSlot::GetFrame() {
     return e->start + frame;
 }
 
-/* Opaque, full size, playing the first animation from its start. */
+/* Opaque, in the model's own colours, playing the first animation from its start. */
 inline void SpriteSlot::StartFirstAnim() {
     ClearAnimSpeed();
     speed = 1.0f;
     animated = 1;
     alpha = 1.0f;
-    Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
+    Vec3_Set(&color, 1.0f, 1.0f, 1.0f);
     SetAnim(0);
 }
 
@@ -126,7 +126,7 @@ void SpriteSlot::RegisterDraw() {
     if (alpha <= 0.0f) {
         return;
     }
-    this->object->SetColorRGBA(0, r, g, b, alpha);
+    this->object->SetColorRGBA(0, color.x, color.y, color.z, alpha);
     this->object->TranslateAndMul(translate_dx, translate_dy, 0);
     object = this->object;
     object->GetJObjPositionVec(&pos);
