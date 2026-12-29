@@ -510,9 +510,9 @@ void HitPostureMgr::Update() {
             ClearItem();
         }
     }
-    push[0] = 0.0f;
-    push[1] = 0.0f;
-    push[2] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        push[i] = 0.0f;
+    }
 }
 
 Matrix44 *HitPostureMgr::GetRotMatrix() { return &rot; }

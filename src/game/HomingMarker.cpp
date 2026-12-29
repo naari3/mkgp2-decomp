@@ -436,9 +436,9 @@ inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, con
 inline void HomingReticleLayer::Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
     ApproachSize(scale, t);
     rot = rotation;
-    color[0] = Interpolate(color[0], rgb[0], t);
-    color[1] = Interpolate(color[1], rgb[1], t);
-    color[2] = Interpolate(color[2], rgb[2], t);
+    for (int i = 0; i < 3; i++) {
+        color[i] = Interpolate(color[i], rgb[i], t);
+    }
     color[3] = Approach(color[3], alpha, t);
 }
 

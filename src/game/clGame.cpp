@@ -4580,9 +4580,9 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
     g_firstPersonView = 0;
-    g_allCupsComplete[0] = 0;
-    g_allCupsComplete[1] = 0;
-    g_allCupsComplete[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        g_allCupsComplete[i] = 0;
+    }
 }
 
 void PlayerData_ResetForFlow(void)

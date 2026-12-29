@@ -146,9 +146,9 @@ unsigned char TerrainStepper::StepAndResolve()
         samples[index].x = from->x;
         samples[index].y = samples[prev].y;
         samples[index].z = from->z;
-        delta[0] = 0.0f;
-        delta[1] = 0.0f;
-        delta[2] = 0.0f;
+        for (int j = 0; j < 3; j++) {
+            delta[j] = 0.0f;
+        }
         hit = FindTriangleAtPosition(samples[index].x,
                                              samples[index].y,
                                              samples[index].z);
