@@ -18,9 +18,6 @@ void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int layer);
 
-}
-
-extern "C" {
 struct clMnTaskManager;
 extern int g_labelLayer;
 extern struct clMnTaskManager *g_labelTasks;

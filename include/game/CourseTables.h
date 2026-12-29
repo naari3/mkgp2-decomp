@@ -14,9 +14,6 @@ const char *Course_GetChallengeText(int course, int line, int lang = -1);
 ItemClassColor *ItemClass_GetColor(int id);
 struct stCSItemData *Item_GetDisplayXform(int item);
 
-}
-
-extern "C" {
 extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
 const char *Course_GetName(int cup, int round, int lang);

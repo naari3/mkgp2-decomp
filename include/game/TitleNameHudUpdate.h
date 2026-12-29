@@ -8,10 +8,6 @@ extern "C" {
 clTitleDisp2 *clTitleDisp2_Create(int layer);
 void clTitleDisp2_Load(void);
 
-}
-
-extern "C" {
-
 void clTitleDisp2_Unload(void);
 
 }

@@ -8,9 +8,6 @@
 
 extern "C" {
 void DisplayBuffers_Reset(void);
-}
-
-extern "C" {
 
 TEXPalette *DisplayBuffer_GetByIndex(int index);
 

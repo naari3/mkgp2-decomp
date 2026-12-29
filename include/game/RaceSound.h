@@ -38,9 +38,6 @@ unsigned char SoundMgr_SetSurround(unsigned int id, unsigned char surround);
 unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch);
 unsigned char SoundMgr_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
-}
-
-extern "C" {
 extern struct RaceSound *g_raceSound;
 }
 

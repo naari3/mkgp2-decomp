@@ -26,9 +26,6 @@ int isEnglishVersion(void);
 unsigned char ServiceButton_Handler(void);
 unsigned char BootDeviceCheck_Get(void);
 
-}
-
-extern "C" {
 extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);
 void DebugLog_LvIdMsg(int lv, int id, const char *msg);

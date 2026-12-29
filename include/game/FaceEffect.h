@@ -13,10 +13,6 @@ unsigned char FaceEffect_GetRes(int *outPhoto, int *outName, int *outEmblem, int
 unsigned char FaceEffect_GetSlotRes(int *outPhoto, int *outName, int *outEmblem, int slot, int chara);
 unsigned char FaceEffect_IsEmblemId__Fi(int id);
 
-}
-
-extern "C" {
-
 short FaceEffect_GetEmblemId(int);
 unsigned char FaceEffect_IsSlotActive(int);
 

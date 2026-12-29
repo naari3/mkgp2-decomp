@@ -255,7 +255,6 @@ inline int PlayerData::Resolve(int idx) {
 #include "game/PlayerDataProgress.h"
 #include "game/RoundResult.h"
 
-
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
 
@@ -1044,7 +1043,6 @@ static const char *const sCupRankTags[3][8] = {
 
 }
 
-
 /* ---- 0x801D5C88..0x801D5D68 (was PlayerData_IsUraUnlocked.cpp) ---- */
 /* 1 when every cup of one cc class has cupRank 4 or more, that is, its fourth
  * round (round 3) cleared, which opens the class's reverse (URA) rounds:
@@ -1075,7 +1073,6 @@ bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
 #include "game/CardTrack.h"
 #include "game/GameIds.h"
 
-
 #include "game/TextRenderer_Draw.h"
 extern "C" {
 #include "game/Debug.h"
@@ -1086,7 +1083,6 @@ class clRankLog;
 #include "game/types/teSingleton.h"
 #include "game/clGame.h"
 }
-
 
 /* Whether round 3 of every cup but Rainbow Road is cleared in class cc. */
 inline unsigned char PlayerData::AllCupsCleared(int cc) {
@@ -1108,9 +1104,7 @@ inline unsigned char PlayerData::AllCupsCleared(int cc) {
 #include "game/types/LegacyCardData.h"
 extern "C" {
 #include "util/bitpack.h"
-}
 
-extern "C" {
 int PlayerData_ReadCardVersion(void *self, unsigned char *raw);
 unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 #include "game/CardSaveData_Parser.h"
@@ -1139,9 +1133,7 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
     }
     return 0;
 }
-}
 
-extern "C" {
 /* Whether the cup's rank in class cc opens round (0..3, the ura rounds
  * 4..7): the rank must be above the round, the ura ones counting one more
  * for the cleared cup between them (CUPRANK_CLEARED). */
@@ -1164,23 +1156,13 @@ unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int rou
     return 0;
 }
 
-}
-
-extern "C" {
 unsigned char PlayerData::RoundIsUnlocked(int round) {
     return PlayerData_HasReachedRound(this, g_ccClass, g_cupId, round);
 }
 
-}
-
-extern "C" {
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     return PlayerData_HasReachedRound(p, g_ccClass, g_cupId, g_roundIndex >= 4 ? 7 : 3);
 }
-
-}
-
-extern "C" {
 
 /* Whether the cup's last round (the ura one with ura) is open in 150cc:
  * PlayerData_HasReachedRound for round 3 or 7 written out. */
@@ -1203,9 +1185,6 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     }
     return 0;
 }
-}
-
-extern "C" {
 
 /* The cup's rank in class cc (a challenge CupId counts as its cup); 0 for
  * a class or cup out of range. */
@@ -1219,18 +1198,12 @@ int PlayerData::GetCupRank(int cc, int cup) {
     ToCupRankColumn(cup);
     return cupRank[cc][cup];
 }
-}
 
-extern "C" {
 void PlayerData::IncStreak() {
     if (++streak > 31) {
         streak = 31;
     }
 }
-
-}
-
-extern "C" {
 
 int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;
@@ -1655,7 +1628,6 @@ extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char
     }
     return 1;
 }
-
 
 /* ---- 0x801D4118..0x801D43C4 (was PlayerData_FromLegacyCard.cpp) ---- */
 /* 0x801D4118..0x801D43C4: convert a version 0/1 card record (a Mario Kart

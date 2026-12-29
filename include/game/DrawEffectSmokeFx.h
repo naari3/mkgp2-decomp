@@ -11,10 +11,6 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *);
 
 void Effect_RakugakiInk_Update(DrawEffect *);
 
-}
-
-extern "C" {
-
 void Effect_OilPool_Update(DrawEffect *self);
 void Effect_Kira2_Update(DrawEffect *self);
 void Effect_PeachFeather_Update(DrawEffect *self);

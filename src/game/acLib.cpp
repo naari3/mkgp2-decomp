@@ -60,9 +60,7 @@ extern MediaRequestSlot g_mediaRequestSlot;
 extern int g_acLibCoinInputDisabled;
 extern int g_coinHistoryPos;
 extern const char *g_acLibVersion;
-}
 
-extern "C" {
 /* The banner (the original builds it from __DATE__ and __TIME__). */
 const char *g_acLibVersion = "\nacLib Ver.0.76 Build:Feb  6 2007 22:36:18\n";
 }

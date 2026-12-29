@@ -58,9 +58,6 @@ unsigned char Sci2Card_PrintCardFace_PollState(void);
 void Sci2Card_SetDispenserEmpty(void);
 unsigned char Sci2Card_PrintCardFace_StartFlow(int mode, bool header, unsigned char testPrint);
 
-}
-
-extern "C" {
 extern int g_cardCmdRetriesLeft;
 extern int g_cardJobResult;
 extern unsigned char g_cardDispenserEmpty;

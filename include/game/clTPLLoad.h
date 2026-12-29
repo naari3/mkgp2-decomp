@@ -5,10 +5,6 @@ extern "C" {
 
 void OverlayView_Setup(unsigned int mode);
 
-}
-
-extern "C" {
-
 void G2DSprite_GetWrapSize(float *, float *);
 
 }

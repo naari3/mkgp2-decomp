@@ -45,8 +45,7 @@ void HSD_JObjSetCurrent(HSD_JObj *jobj);
 void HSD_MObjSetCurrent(HSD_MObj *mobj);
 void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
 void HSD_StateSetCullMode(GXCullMode mode);
-}
-extern "C" {
+
 /* Heap the texture palettes are loaded into (texPalette.cpp is its only
  * user), -1 = the current heap. Defined here: it lies in .sdata right behind
  * the unit in front of this file and ahead of every later unit's. */

@@ -15,10 +15,6 @@ void AIItemSlot_SetItemUse(int idx, int v);
 void AIItemSlot_ResetAll(void);
 void AIItemSlot_UpdateAll(void);
 
-}
-
-extern "C" {
-
 int AI_GetLapBonusSet(void);
 void AI_SetLapBonusSet(int variant);
 

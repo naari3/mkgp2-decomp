@@ -8,9 +8,7 @@ extern "C" {
 
 float PseudoRandom_Next(void);
 int PseudoRandom_NextIndex(void);
-}
 
-extern "C" {
 struct PathManager;
 extern struct PathManager *g_pathSystem;
 extern AIItemSlot g_aiItemSlots[8];     /* one per kart: the item the AI holds and aims */

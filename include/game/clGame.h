@@ -66,9 +66,6 @@ void SetSyncTarget(int);
 int SetTimerModeEnabled(int v);
 int RaceSlot_FillRandomCpus(int, int, int);
 
-}
-
-extern "C" {
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_cardHasUra;
@@ -138,9 +135,6 @@ extern int g_courseObjectLap;
 extern struct clCamera *g_courseScene3D;
 extern unsigned char g_lakituDropStarted;
 extern int g_battleRouletteCounter;
-}
-
-extern "C" {
 
 int BattleRoulette_TickAndGetCounter(void);
 const char *DebugOverlay_GetCupLabel(int i);
@@ -152,10 +146,6 @@ const char *GetCourseAutoDrivePath(void);
 void PlayerData_ApplyItemUnlockById(int id);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);
 struct RankEntry *RaceResult_GetRankEntry(int i);
-
-}
-
-extern "C" {
 
 const char *CourseVariantTableLookup(void);
 const char *GetCollisionBinFilename(void);

@@ -39,9 +39,6 @@ int SyncSlot_ApplyCourseChoice(void);
 struct PcbSyncSnapshot *SyncSlot_GetHostSend(void);
 struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
-}
-
-extern "C" {
 extern unsigned int g_pcbCreditChanged;
 extern unsigned char g_pcbLinkError;
 

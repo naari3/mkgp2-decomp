@@ -56,9 +56,6 @@ int RaceVoice_ResetOvertakeCountdown(int idx);
 int RaceVoice_TickOvertakeTimer(int kart);
 int RaceVoice_OnItemHitWall(struct KartDriver *kart);
 
-}
-
-extern "C" {
 struct PathManager;
 extern struct PathManager *g_raceRankingPathObject;
 }

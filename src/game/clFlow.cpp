@@ -23,8 +23,7 @@ extern "C" {
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
 short *g_flowTimerDigitParams[5];
-}
-extern "C" {
+
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
 int g_flowBannerState = -1;
 #include "game/types/CupCourseEntry.h"
@@ -1012,7 +1011,6 @@ int FlowTimer_UpdateDigits(void) {
 }
 
 } /* extern "C" */
-
 
 extern "C" void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;

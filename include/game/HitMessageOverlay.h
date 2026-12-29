@@ -3,9 +3,6 @@
 
 extern "C" {
 extern unsigned char g_hitMessageEnabled;
-}
-
-extern "C" {
 
 int HitMessageOverlay_Show(struct KartDriver *src, struct KartDriver *dst, unsigned char playSe);
 int HitMessageOverlay_Init();

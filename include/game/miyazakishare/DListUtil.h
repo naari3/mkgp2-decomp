@@ -93,9 +93,6 @@ void DebugDraw_Line(struct Vec *p0, struct Vec *p1, unsigned char r, unsigned ch
 void DebugDraw_Point(struct Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
-}
-
-extern "C" {
 extern float g_randTable48[];
 extern float g_randTable64[64];
 }

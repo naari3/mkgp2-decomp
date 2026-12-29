@@ -80,9 +80,6 @@ int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
 
-}
-
-extern "C" {
 extern int g_aiLapBonusSet;
 extern const float kAIKartSpeedScales[8]; /* the eight karts' speed scales (AI_CalcLapSpeedBonus_pool.h) */
 }

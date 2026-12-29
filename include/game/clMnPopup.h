@@ -49,10 +49,6 @@ void clMnPopupManager_Draw(void);
 void clMnPopupManager_Update(void);
 int MsgPopup_Open(int id);
 
-}
-
-extern "C" {
-
 void clMnPopupManager_Load(int);
 
 }

@@ -8,10 +8,6 @@ extern "C" {
 int SceneLights_SelectNearest();
 int SceneLights_RemoveByOwner(int owner);
 
-}
-
-extern "C" {
-
 int SceneLights_RemoveByOwner(int owner);
 
 }

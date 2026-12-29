@@ -13,10 +13,6 @@ struct CoinMilestone *CoinMilestone_Get(int index); /* 0 outside 0..92 */
 int GetChallengeCoins(void);
 void SetChallengeCoins(int coins);
 
-}
-
-extern "C" {
-
 void AddChallengeCoins(void);
 void CheckEarnedCoinMilestones(PlayerData *pd);
 int CoinMilestone_GetChara(int id);

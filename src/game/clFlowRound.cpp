@@ -17,7 +17,6 @@
 
 #include "game/types/ResCtrl.h"
 
-
 struct SprFlag {
     Sprite *spr;
     unsigned char visible;
@@ -107,9 +106,7 @@ const RoundArrow kRoundArrows[4] = {
     { 0.0f, 0.0f, 0.0f, 144.0f, 204.0f, -40.0f }, { 124.0f, 195.0f, 150.0f, 260.0f, 195.0f, 40.0f },
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };
-}
 
-extern "C" {
 static inline void DrawSprite(Sprite *spr) {
     if (spr != 0) {
         spr->Draw();
@@ -123,7 +120,6 @@ extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 }
-
 
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text

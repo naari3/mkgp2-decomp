@@ -52,10 +52,6 @@ int MiniGame_GetTargetDistance(void);
 int MiniGame_GetTimerValue(void);
 union CoinTable *MiniGame_GetCoinTable(void);
 
-}
-
-extern "C" {
-
 struct clJobRunner;
 struct clJobRunner *MiniGame_CreateByCupId(void);
 

@@ -12,14 +12,8 @@ void UiSE_PanelOpen(void);
 void UiSE_SelectChange(void);
 void UI_StopRouletteSpinSE(void);
 
-}
-
-extern "C" {
 extern const int g_cardMenuTimeouts[];
 extern const int g_cardMenuRetryTimeouts[];
-}
-
-extern "C" {
 
 void UI_PlayRouletteSpinSE(void);
 void UI_PlayRouletteStopSE(int);

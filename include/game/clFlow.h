@@ -46,9 +46,6 @@ void PlayCharacterNameVoice(unsigned int chara);
 void StartScreenFade(float duration);
 void EndScreenFade(unsigned char reset);
 
-}
-
-extern "C" {
 extern unsigned char g_continueAfterGpClear;
 extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueChosen;

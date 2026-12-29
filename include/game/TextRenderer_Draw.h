@@ -18,10 +18,6 @@ extern "C" {
 
 void TexMgr_Apply(struct TextManager *mgr);
 
-}
-
-extern "C" {
-
 void CardName_ReleaseTexture(void);
 void TextDraw_ReleaseLargeGlyphs(struct TextManager *text);
 void TextDraw_ReleaseNormalGlyphs(struct TextManager *text);

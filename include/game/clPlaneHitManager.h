@@ -9,9 +9,6 @@ extern "C" {
 
 void clPlaneHitManager_Create(FaceSourceGroup *src, int extra);
 
-}
-
-extern "C" {
 class clPlaneHitManager;
 }
 

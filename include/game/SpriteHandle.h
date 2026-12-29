@@ -26,10 +26,6 @@ void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char 
 void SpriteHandle_SetScale(int h, float x, float y);
 void SpriteLayer_SetResource(int h, int id);
 
-}
-
-extern "C" {
-
 void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
 void SpriteHandle_SetRot(int h, float r);
