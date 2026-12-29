@@ -3,6 +3,9 @@
 
 #include "game/ItemEffectFlags.h"
 
+/* ItemEffectBus::actionMode while ITEMFX_PUNCTURE is set: the flat rear tyre. */
+enum PunctureSide { PUNCTURE_BOTH, PUNCTURE_LEFT, PUNCTURE_RIGHT };
+
 struct ItemEffectBus {
     struct KartDriver *driver;
     unsigned char bonkPending;
@@ -15,7 +18,7 @@ struct ItemEffectBus {
     unsigned char pad21[3];
     float timer24;
     float slipYawRate;     /* yaw turned per frame by a slip or spin (horn, attract demo, hit posture, traps); above 4 degrees the skid effect shows */
-    int actionMode;
+    int actionMode;        /* PunctureSide; the other items pass one too, nothing reads it */
     float position[3];
     float bonkPosition[3];
     float timer48;

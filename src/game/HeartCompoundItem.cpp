@@ -70,7 +70,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         if (sub->fx != 0) {
-            sub->fx->finished = 2;
+            sub->fx->finished = HEARTS_END_FREE;
         }
         sub->fx = 0;
         sub->driver->noItems = 0;

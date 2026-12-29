@@ -1294,7 +1294,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
         }
         self->state++;
     }
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (c->tireMark.place == 0) {
             if (6.0f < Vec3_Distance(&pos, &c->offset)) {
                 for (i = 4; i >= 1; i--) {
@@ -1376,7 +1376,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
             }
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if (self->FadeStep(0.01f)) {
             self->Free();
             return;
@@ -1619,14 +1619,14 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         self->work.spark.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     }
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
             Vec3_Scale(5.0f, &self->vel, &self->vel);
             self->work.timers[0] = 5;
             self->state++;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->vel.y -= 0.07f;
         } else {
@@ -2581,9 +2581,9 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
         unsigned char flames[2] = { 0, 0 };
         if (bus->HasFlag(ITEMFX_PUNCTURE)) {
             switch (bus->actionMode) {
-            case 0: flames[0] = 1; flames[1] = 1; break;
-            case 1: flames[0] = 1; break;
-            case 2: flames[1] = 1; break;
+            case PUNCTURE_BOTH: flames[0] = 1; flames[1] = 1; break;
+            case PUNCTURE_LEFT: flames[0] = 1; break;
+            case PUNCTURE_RIGHT: flames[1] = 1; break;
             }
         }
         { int i; for (i = 0; i < 2; ++i) {
@@ -2802,12 +2802,12 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
         ++self->state;
         break;
     }
-    case 1: {
+    case DRAWEFFECT_STATE_RUN: {
         self->work.scaled.grow += 0.4f;
         if (1.0f < self->work.scaled.grow) { self->work.scaled.grow = 1.0f; ++self->state; }
         break;
     }
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.scaled.grow -= 0.4f;
         if (self->work.scaled.grow < 0.0f) {
             self->slot.visible = 1;
@@ -3198,7 +3198,7 @@ void KartFx_KlaxonNote_Update(DrawEffect *self) {
         }
         break;
     }
-    case 2: {
+    case DRAWEFFECT_STATE_OUT: {
         self->scale -= 0.065f;
         if (self->scale < 0.0f) {
             self->Free();

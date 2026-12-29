@@ -166,7 +166,7 @@ extern const RoundArrow kRoundArrows[4] = {
  * SetTileState and UpdateTile share. The names are ours. */
 
 inline void clFlowRound::SetTitle(int idx) {
-    if (title != 0 && titleState == 1) {
+    if (title != 0 && titleState == FLOWBANNER_SHOWN) {
         titleIndex = idx;
         title->SetupAnim(SPR_TAB_ROUNDINFO_BASE, 0, 0);
         title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
@@ -293,7 +293,7 @@ clFlowRound::clFlowRound() {
     challengeMsg = 0;
     modeFlag = 0;
     title = 0;
-    titleState = 0;
+    titleState = FLOWBANNER_OPENING;
     timerOn = 0;
     timeLeft = 20.0f;
     cupBannerAlpha = 0.0f;
@@ -502,8 +502,8 @@ int clFlowRound::Update() {
             guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
             SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
-            if (title != 0 && titleState == 1) {
-                titleState = 2;
+            if (title != 0 && titleState == FLOWBANNER_SHOWN) {
+                titleState = FLOWBANNER_CLOSING;
                 title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
                 title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
                 title->Preload();
@@ -558,11 +558,11 @@ int clFlowRound::Update() {
         UpdateTile(j);
     }
     if (title != 0 && title->AdvanceAnim(0.0165f) == 0) {
-        if (titleState == 0) {
+        if (titleState == FLOWBANNER_OPENING) {
             titleState++;
             SetTitle(titleIndex);
         }
-        if (titleState == 2) {
+        if (titleState == FLOWBANNER_CLOSING) {
             delete title;
             title = 0;
             titleState++;
@@ -788,7 +788,7 @@ void clFlowRound::UpdateTile(int j) {
 
 void clFlowRound::CreateTitle() {
     if (title == 0) {
-        titleState = 0;
+        titleState = FLOWBANNER_OPENING;
         titleIndex = 0;
         title = new Sprite(SPR_ANI_ROUNDINFO_BASE_START, 0, 0);
         title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);

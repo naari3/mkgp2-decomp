@@ -38,7 +38,7 @@ struct clFlowRound : clFlowProcess {
     Sprite *roundLine;     /* tab_ROUNDsel_line.bin at (275, 211), deleted once a round is chosen */
     RoundSlot slots[4];
     int nextScene;
-    int titleState;
+    int titleState;         /* FlowBannerState, of title */
     int titleIndex;
     Sprite *title;          /* the round title (s_roundTitle) */
     unsigned char timerOn;

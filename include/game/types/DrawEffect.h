@@ -311,4 +311,20 @@ enum DrawEffectStatePhase {
     DRAWEFFECT_STATE_END = 3 /* over: freed, or left idle */
 };
 
+/* What an owner writes in DrawEffect::finished to end an effect that can end
+ * in more than one way; for the rest any value but 0 ends it. */
+enum ItemSmokeEnd {        /* Effect_ItemSmokeSwarm_Update and its puffs */
+    ITEMSMOKE_END_FREE = 1,
+    ITEMSMOKE_END_TO_KART = 2,   /* drawn into the kart `driver` */
+    ITEMSMOKE_END_WITH_ITEM = 3  /* carried off by the item */
+};
+enum HeartCompoundEnd {    /* Effect_HeartCompound_Update */
+    HEARTS_END_RELEASE = 1, /* the hearts go on to the kart by themselves */
+    HEARTS_END_FREE = 2
+};
+enum OilPoolEnd {          /* Effect_OilPool_Update */
+    OILPOOL_END_SHRINK = 1,
+    OILPOOL_END_FADE = 2
+};
+
 #endif /* GAME_TYPES_DRAWEFFECT_H */

@@ -512,13 +512,13 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             break;
         }
         switch (self->finished) {
-        case 1:
+        case ITEMSMOKE_END_FREE:
             self->Free();
             return;
-        case 2:
+        case ITEMSMOKE_END_TO_KART:
             self->GoTo(ITEMSMOKE_TO_KART);
             break;
-        case 3:
+        case ITEMSMOKE_END_WITH_ITEM:
             self->GoTo(ITEMSMOKE_WITH_ITEM);
             break;
         }

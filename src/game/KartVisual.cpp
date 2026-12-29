@@ -708,7 +708,7 @@ void KartVisual::Tick(int display) {
     float add = 0.0f;
     st = driver->itemBus;
     if (st->HasFlag(ITEMFX_PUNCTURE) == 1) {
-        if (st->actionMode == 1) {
+        if (st->actionMode == PUNCTURE_LEFT) {
             add = -10.0f;
         } else {
             add = 10.0f;

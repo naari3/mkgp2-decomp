@@ -166,7 +166,7 @@ KartDriver *ItemObject::GetContactKart()
     if (this == 0) {
         return 0;
     }
-    if (common.contactState == 0) {
+    if (common.contactState == ITEMTRACK_OFF) {
         return 0;
     }
     int slot = common.contactSlot;
@@ -182,7 +182,7 @@ int ItemObject::IsContactActive()
     if (this == 0) {
         return 0;
     }
-    if (common.contactState == 0) {
+    if (common.contactState == ITEMTRACK_OFF) {
         return 0;
     }
     int slot = common.contactSlot;
@@ -195,7 +195,7 @@ int ItemObject::IsContactActive()
     }
     GetRaceContextPtr()->GetIfAlive(slot)->scale = r;
     if (GetRaceContextPtr()->GetIfAlive(common.contactSlot)->phase == RACESLOT_PHASE_LOCKED) {
-        if (common.contactState == 1) {
+        if (common.contactState == ITEMTRACK_OPEN) {
             return 1;
         }
         return 0;

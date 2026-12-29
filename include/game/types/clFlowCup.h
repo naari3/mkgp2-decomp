@@ -55,8 +55,8 @@ public:
     Sprite *pageBack;     /* page back: anim 0x185, 0x18F on page 1 (names from the anims) */
     Sprite *message;
     CupSlot slots[9];
-    Sprite *banner;       /* the cup banner (g_cupBannerIds); state 0 intro, 1 shown, 2 leaving */
-    int bannerState;
+    Sprite *banner;       /* the cup banner (g_cupBannerIds) */
+    int bannerState;      /* FlowBannerState */
     int unlockedRounds;   /* rounds open on this page (RefreshUnlocks) */
     int bannerSel;
     unsigned char showPageBack; /* pageBack created (frame 40 of the intro) */

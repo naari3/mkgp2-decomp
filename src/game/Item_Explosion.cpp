@@ -180,7 +180,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         }
         if (self->RemoveHitEntry(w->timers[0])) {
             self->HitOff();
-            w->fx->finished = 1;
+            w->fx->finished = ITEMSMOKE_END_FREE;
             w->fx = 0;
             self->FreeToPool();
             return;
@@ -195,18 +195,18 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             case ITEM_REACT_TIMEOUT:
                 Vec3_Copy(&w->fx->vel, &self->velocity);
                 w->fx->work.driver = w->target;
-                w->fx->finished = 1;
+                w->fx->finished = ITEMSMOKE_END_FREE;
                 w->fx = 0;
                 break;
             case ITEM_REACT_TETHER:
                 w->fx->work.driver = w->target;
-                w->fx->finished = 2;
+                w->fx->finished = ITEMSMOKE_END_TO_KART;
                 w->fx = 0;
                 self->sprite.alpha = 0.0f;
                 break;
             case ITEM_REACT_PUSHED:
                 w->fx->work.target = self->hitBy;
-                w->fx->finished = 3;
+                w->fx->finished = ITEMSMOKE_END_WITH_ITEM;
                 w->fx = 0;
                 self->sprite.alpha = 0.0f;
                 break;

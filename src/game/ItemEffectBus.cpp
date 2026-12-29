@@ -176,8 +176,7 @@ int ItemEffectBus::MarkItemStruck(int id) {
 
 /* The item `event` hit the kart (HitPostureMgr, the attract demo): clears
  * ITEMFX_MEMAI_KIN, ITEMFX_HANDLE_KIN and ITEMFX_THUNDER_SHOCK and sets the
- * item's flag; mode is kept in actionMode (1: a puncture takes the left
- * tyre). */
+ * item's flag; mode is kept in actionMode (PunctureSide). */
 void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     ItemEffectMask add = 0;
     actionMode = mode;
@@ -594,7 +593,7 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
     } else if (mask & ITEMFX_PUNCTURE) {
         int before = HasFlag(ITEMFX_PUNCTURE);
         if (!before) {
-            if (actionMode == 1) {
+            if (actionMode == PUNCTURE_LEFT) {
                 driver->SetLeftTireStage(TIRE_STAGE_PUNK);
             } else {
                 driver->SetRightTireStage(TIRE_STAGE_PUNK);

@@ -105,7 +105,7 @@ inline void clFlowCup::SetMarkAlpha(float a) {
 }
 
 inline void clFlowCup::ShowCupBanner(int sel) {
-    if (banner != 0 && bannerState == 1) {
+    if (banner != 0 && bannerState == FLOWBANNER_SHOWN) {
         bannerSel = sel;
         banner->SetupAnim(SPR_TAB_CUPSEL_INFOBASE, 0, 0);
         banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[bannerSel]);
@@ -203,7 +203,7 @@ clFlowCup::clFlowCup() {
     timer = 0;
     pageBack = 0;
     banner = 0;
-    bannerState = 0;
+    bannerState = FLOWBANNER_OPENING;
     message = 0;
     unlockedRounds = 0;
     showPageBack = 0;
@@ -503,8 +503,8 @@ int clFlowCup::Update() {
         if (timer == 60) {
             SetTileState(cursor, TILE_LEAVE);
             FlowGuide_Close();
-            if (banner != 0 && bannerState == 1) {
-                bannerState = 2;
+            if (banner != 0 && bannerState == FLOWBANNER_SHOWN) {
+                bannerState = FLOWBANNER_CLOSING;
                 banner->SetupAnim(SPR_ANI_CUPSEL_INFOBASE_END, 0, 0);
                 banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[bannerSel]);
                 banner->Preload();
@@ -593,11 +593,11 @@ int clFlowCup::Update() {
         TickSlot(i);
     }
     if (banner != 0 && banner->AdvanceAnim(0.0165f) == 0) {
-        if (bannerState == 0) {
+        if (bannerState == FLOWBANNER_OPENING) {
             bannerState++;
             ShowCupBanner(bannerSel);
         }
-        if (bannerState == 2) {
+        if (bannerState == FLOWBANNER_CLOSING) {
             delete banner;
             banner = 0;
             bannerState++;
@@ -901,7 +901,7 @@ void clFlowCup::RefreshUnlocks(int) {
 /* Generated first (see StopTimer): their constants open the pool. */
 void clFlowCup::CreateBanner() {
     if (banner == 0) {
-        bannerState = 0;
+        bannerState = FLOWBANNER_OPENING;
         bannerSel = 0;
         banner = new Sprite(SPR_ANI_CUPSEL_INFOBASE_START, 0, 0);
         banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[0]);

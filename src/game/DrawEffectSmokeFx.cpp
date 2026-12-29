@@ -226,7 +226,7 @@ void Effect_HeartCompound_Update(DrawEffect *self) {
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
         switch (self->finished) {
-        case 1:
+        case HEARTS_END_RELEASE:
             for (i = 0; i < 6; ++i) {
                 if (group->children[i]) {
                     group->children[i]->work.driver = group->driver;
@@ -236,7 +236,7 @@ void Effect_HeartCompound_Update(DrawEffect *self) {
             }
             self->Free();
             break;
-        case 2:
+        case HEARTS_END_FREE:
             for (i = 0; i < 6; ++i) {
                 DrawEffect_FreeAndClear(&group->children[i]);
             }
@@ -548,7 +548,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* How Effect_OilPool_Update goes away, by the item's `finished`. */
+/* Effect_OilPool_Update's last states: how it goes away (OilPoolEnd). */
 enum { OILPOOL_SHRINK = 2, OILPOOL_FADE = 3 };
 
 /* A ground-aligned oil pool (FXMODEL_OIL_BASE). It pops in with a sine
@@ -587,10 +587,10 @@ void Effect_OilPool_Update(DrawEffect *self) {
             dirty = 1;
         }
         switch (self->finished) {
-        case 1:
+        case OILPOOL_END_SHRINK:
             self->GoTo(OILPOOL_SHRINK);
             break;
-        case 2:
+        case OILPOOL_END_FADE:
             self->GoTo(OILPOOL_FADE);
             break;
         }
