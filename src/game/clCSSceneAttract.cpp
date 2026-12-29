@@ -1421,7 +1421,7 @@ public:
         duration = arg;
         on = 0;
         coinsNeeded = CreditMgr_GetCoinsNeeded(0);
-        if (lang == 0) {
+        if (lang == REGION_JPN) {
             sprite = new Sprite(0x138, 1, 0);
         } else {
             sprite = new Sprite(0x107, 1, 0);
@@ -2367,32 +2367,32 @@ inline void clCSPartsRanking::Update() {
     int idL = -1;
     int idR = -1;
     switch (cup) {
-    case 1:
+    case CUP_MR:
         sx = 244.0f;
         idL = RES_CREDITS;
         idR = RES_CREDITS;
         break;
-    case 2:
+    case CUP_DK:
         sx = 244.0f;
         idL = RES_CREDITS;
         idR = RES_CREDITS;
         break;
-    case 3:
+    case CUP_WC:
         sx = 276.0f;
         idL = RES_CREDITS;
         idR = RES_CREDITS;
         break;
-    case 4:
+    case CUP_PC:
         sx = 256.0f;
         idL = RES_CREDITS;
         idR = RES_CREDITS;
         break;
-    case 5:
+    case CUP_KP:
         sx = 260.0f;
         idL = RES_CREDITS;
         idR = RES_CREDITS;
         break;
-    case 6:
+    case CUP_RB:
         sx = 296.0f;
         idL = RES_CREDITS;
         idR = RES_CREDITS;
@@ -2769,11 +2769,11 @@ inline void clCSPartsSales::Update() {
     if (t >= 1715.0f) {
         float a = Saturate<float>((t - 1715.0f) / 5.0f, 0.0f, 1.0f);
         switch (variant) {
-        case 1:
+        case REGION_ENG_A:
             Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x55, 0);
             Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x56, 0);
             break;
-        case 2:
+        case REGION_ENG:
             Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E, 0);
             Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP_E, 0);
             break;
@@ -2958,7 +2958,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     switch (Backup_GetRegion()) {
-    case 1:
+    case REGION_ENG_A:
         if (IsCardPlayAvailable() == 1) {
             script = g_attractScriptExport;
             scriptCount = 0x33;
@@ -2967,7 +2967,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
             scriptCount = 0x2E;
         }
         break;
-    case 2:
+    case REGION_ENG:
         script = g_attractScriptNoCard;
         scriptCount = 0x2E;
         break;
@@ -3761,7 +3761,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     if (banner != 0) {
         banner->SetPos(320.0f, 137.0f);
     }
-    if (Backup_GetRegion() == 0) {
+    if (Backup_GetRegion() == REGION_JPN) {
         ticker = new Sprite(0x13D, 1, 0);
         width = 450.0f;
     } else {

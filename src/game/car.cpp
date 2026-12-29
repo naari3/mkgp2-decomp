@@ -110,6 +110,14 @@ struct ItemEffectCall {
     int duration;
 };
 
+/* What became of an item that struck the kart (ItemStateBlock::TryStart,
+ * ItemEffectTable::Apply). */
+enum ItemApplyResult {
+    ITEMAPPLY_STARTED = 0,
+    ITEMAPPLY_NOT_HERE = 1, /* not in these tables (TryStart: go on to the next), or handed on as another item */
+    ITEMAPPLY_NO_HIT = 2    /* the kart is held, guarded or immune, or the item only boosted it */
+};
+
 /* The kart's item state: the running item category effect (ItemEffect_*). */
 struct ItemStateBlock {
     clCarObject *owner;
@@ -750,13 +758,13 @@ inline void clCarObject::StartItemHit(ItemEffectBus *bus) {
 
 inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     switch (result) {
-    case 0:
+    case ITEMAPPLY_STARTED:
         StartItemHit(bus);
         secondary->Clear();
         break;
-    case 1:
+    case ITEMAPPLY_NOT_HERE:
         break;
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         break;
     }
 }
@@ -1914,9 +1922,9 @@ int clCarObject::HandleObstacleHit(
         return 0;
     }
     switch (stateBlock->TryStart(id, &copy)) {
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         return 0;
-    case 0:
+    case ITEMAPPLY_STARTED:
         effectTable->Clear();
         hopping = 0;
         eventMode = effectTable->GetEventMode();
@@ -1981,9 +1989,9 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         stats->OnHit(kartSlot);
     }
     switch (stateBlock->TryStart(id, itemObj)) {
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         return 0;
-    case 0:
+    case ITEMAPPLY_STARTED:
         effectTable->Clear();
         hopping = 0;
         secondary->Clear();
@@ -1999,9 +2007,9 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         break;
     }
     switch (effectTable->Apply(id, itemObj, -1)) {
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         return 0;
-    case 0:
+    case ITEMAPPLY_STARTED:
         hopping = 0;
         id2 = effectTable->GetEffectItemId();
         secondary->Clear();

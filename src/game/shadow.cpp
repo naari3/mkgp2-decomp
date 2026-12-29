@@ -72,7 +72,7 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
         DebugPrintf("LOBJ_POINT or SPOT\n");
         break;
     default:
-        __assert(__FILE__, 0x28, "0");
+        HSD_ASSERT(0x28, 0);
         break;
     }
     HSD_ShadowSetSize(m_shadow, m_width, m_height);

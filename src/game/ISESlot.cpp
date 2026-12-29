@@ -59,7 +59,7 @@ int ISESlot::Init(KartDriver *owner, int kartSlot, int ownerSlot, int type) {
     releaseRequested = 0;
     releaseMode = 5;
     active = 1;
-    subState = 0;
+    subState = ISESLOT_WAITING;
     return 1;
 }
 
@@ -123,10 +123,10 @@ int ISESlot::FrameUpdate() {
         return 0;
     }
     switch (subState) {
-    case 0:
+    case ISESLOT_WAITING:
         TimedRemapAndSpawn();
         break;
-    case 1:
+    case ISESLOT_HELD:
         if (releaseRequested != 0) {
             timer = 0.0f;
             if (typeId == ITEM_HONOO_NO_MOTO) {

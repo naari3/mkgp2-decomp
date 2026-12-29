@@ -177,7 +177,7 @@ inline int ItemEffectTable::SelectAndDispatch(int itemId, ItemObject *itemObj, i
         msg.position.y = pos[1];
         msg.position.z = pos[2];
         o->ApplyIncomingItem(&msg, -1);
-        return 1;
+        return ITEMAPPLY_NOT_HERE;
     }
     return ApplyTableEffect(sel, itemObj, duration);
 }
@@ -191,20 +191,20 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
     if (owner->stateBlock->damage->IsActive() == 0 &&
         hitGuardFrames <= 0 && itemId == ITEM_DASH_KINOKO) {
         owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
-        return 2;
+        return ITEMAPPLY_NO_HIT;
     }
     desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
             if (owner->stateBlock->damage->IsActive() == 1 ||
                 hitGuardFrames > 0) {
-                return 2;
+                return ITEMAPPLY_NO_HIT;
             }
             return OnHit(desc, itemId, itemObj, duration);
         }
         desc++;
     }
-    return 1;
+    return ITEMAPPLY_NOT_HERE;
 }
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
@@ -234,7 +234,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
         this->hitGuardFrames = desc->hitGuardFrames;
     }
     this->effectItemId = itemId;
-    return 0;
+    return ITEMAPPLY_STARTED;
 }
 
 static void ApplyDescImpact(clCarObject *owner, const ItemEffectDesc *desc, ItemObject *itemObj) {
