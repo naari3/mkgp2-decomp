@@ -40,6 +40,7 @@
 #include "game/InputMgr.h"
 #include "game/singleton/TimerDisp.h"
 #include "game/CreditReady.h"
+#include "game/RankLogInline.h"
 #include <dolphin/os.h>
 typedef clInputInterface InputPlayer;
 
@@ -226,12 +227,7 @@ void clRsContinueTaskBT::Select() {
             SetSyncTarget(SYNC_PLAY_END);
             state = STATE_CLOSE;
             cursor = 1;
-            {
-                clRankLog *log = teSingleton<clRankLog>::GetInstance();
-                if (log) {
-                    log->ResetRaceStagingState();
-                }
-            }
+            RankLog_DropRace();
         }
     }
     if (autoQuit && timeLeft <= 0.0f) {
@@ -243,12 +239,7 @@ void clRsContinueTaskBT::Select() {
         detail->Update(0, 0);
         detail->Close();
         state = STATE_CLOSE;
-        {
-            clRankLog *log = teSingleton<clRankLog>::GetInstance();
-            if (log) {
-                log->ResetRaceStagingState();
-            }
-        }
+        RankLog_DropRace();
     }
     creditReady = ready;
     return;
@@ -343,13 +334,7 @@ void clRsContinueTaskBT::Update() {
                     g_continueAsBattleGuest = g_localPcbRole != PCBROLE_NONE;
                     state = STATE_DECIDED;
                     waitStart = OSGetTime();
-                    {
-                        clRankLog *log = teSingleton<clRankLog>::GetInstance();
-                        if (log) {
-                            log->OnRoundComplete();
-                            log->ResetRaceStagingState();
-                        }
-                    }
+                    RankLog_FinishRound();
                 }
             }
         }

@@ -32,6 +32,7 @@
 #include "game/popup_tables.h"
 
 #include "game/clMnSetting.h"
+#include "game/RankLogInline.h"
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
@@ -179,12 +180,7 @@ void clRsContinueTask::Select() {
         } else {
             g_continueChosen = 0;
             state = STATE_CLOSE;
-            {
-                clRankLog *log = teSingleton<clRankLog>::GetInstance();
-                if (log) {
-                    log->ResetRaceStagingState();
-                }
-            }
+            RankLog_DropRace();
         }
     }
     if (timer <= 0) {
@@ -196,12 +192,7 @@ void clRsContinueTask::Select() {
             state = STATE_CLOSE;
             detail->Close();
         }
-        {
-            clRankLog *log = teSingleton<clRankLog>::GetInstance();
-            if (log) {
-                log->ResetRaceStagingState();
-            }
-        }
+        RankLog_DropRace();
     }
     creditReady = ready;
     return;
@@ -236,13 +227,7 @@ confirmed:
         }
     }
     state = STATE_CLOSE;
-    {
-        clRankLog *log = teSingleton<clRankLog>::GetInstance();
-        if (log) {
-            log->OnRoundComplete();
-            log->ResetRaceStagingState();
-        }
-    }
+    RankLog_FinishRound();
     ItemDisplay_GetOrCreate()->Hide();
 }
 
