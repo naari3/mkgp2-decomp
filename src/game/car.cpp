@@ -1770,7 +1770,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
             } else {
                 strength = 0.6f;
             }
-            StrPcb_GetInstance()->StartPulse(strength, 0xc);
+            StrPcb_GetInstance()->StartPulse(strength, 12);
         }
     }
     d.Scale(-(1.0f / len));
@@ -2229,7 +2229,7 @@ void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
 /* The wheel shakes when the kart is hit. */
 void clCarObject::ShakeWheel() {
     if (isPlayer != 0) {
-        StrPcb_GetInstance()->StartShake(0xc, 2, -1.0f);
+        StrPcb_GetInstance()->StartShake(12, 2, -1.0f);
     }
 }
 
