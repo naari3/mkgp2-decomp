@@ -739,6 +739,13 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     slot->spr->SetScale(scale, scale);
 }
 
+/* Takes the tile off the screen. */
+inline void RoundSlot::Free() {
+    delete spr;
+    state = TILE_NONE;
+    spr = 0;
+}
+
 /* Steps a tile: APPEAR slides it in from the right over 12 frames, CHOSEN
  * goes on to the raised loop, DISMISS and LEAVE free it at the end. */
 void clFlowRound::UpdateTile(int j) {
@@ -762,9 +769,7 @@ void clFlowRound::UpdateTile(int j) {
             break;
         case TILE_DISMISS:
         case TILE_LEAVE:
-            delete slot->spr;
-            slot->state = TILE_NONE;
-            slot->spr = 0;
+            slot->Free();
             break;
         }
     }

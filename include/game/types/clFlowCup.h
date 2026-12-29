@@ -13,6 +13,7 @@ struct CupSlot {
     int phase;
     int ticks;
     Sprite *sprite;
+    void Free();
 };
 
 /* roundState: what a round's marker shows; picks one of its sprites. */

@@ -249,6 +249,8 @@ struct BlackShell {
     void Arm(const float *target);
     void Draw();
     void EndFlight();
+    void Drop();
+    unsigned char IsHeld();
     unsigned char IsFlying();
     unsigned char IsReady();
     void Launch();
@@ -413,6 +415,12 @@ inline unsigned char BlackShell::IsReady() {
     return 0;
 }
 
+inline unsigned char BlackShell::IsHeld() {
+    if (state == BlackShell::SHELL_HELD) {
+        return 1;
+    }
+    return 0;
+}
 inline unsigned char BlackShell::IsFlying() {
     if (state == BlackShell::SHELL_ROLLING) {
         return 1;
@@ -1140,6 +1148,15 @@ static inline void StopKoopa(BossKoopa *koopa) {
     }
 }
 
+/* Knocked out of the kart's hands. */
+inline void BlackShell::Drop() {
+    if (state == SHELL_HELD) {
+        state = SHELL_DROPPED;
+        t = 0.0f;
+        effect->Reset();
+    }
+}
+
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
  * The kart stays in front of Bowser in one of five lanes: left and right on
  * the menu input hop it to the next lane, and an input pattern the command
@@ -1155,7 +1172,6 @@ static inline void StopKoopa(BossKoopa *koopa) {
  * FLOWJUMP_STAY. */
 int clCGameKP::Update() {
     ItemEffectBus *bus;
-    BlackShell *ss;
     Vec pos;
     Vec side;
     Vec fwd;
@@ -1360,20 +1376,13 @@ int clCGameKP::Update() {
         fb = koopa->fireball;
         hitFlame = fb->HitsPlayer(pos);
         if (hitFlame) {
-            ss = blackShell;
-            if (ss->state == BlackShell::SHELL_HELD && course->loseShellOnHit) {
+            if (blackShell->IsHeld() && course->loseShellOnHit) {
                 StopRumble();
-                ss = blackShell;
-                if (ss->state == BlackShell::SHELL_HELD) {
-                    ss->state = BlackShell::SHELL_DROPPED;
-                    ss->t = 0.0f;
-                    ss->effect->Reset();
-                }
+                blackShell->Drop();
                 playerKart->AnimDropShell();
             }
-            ss = blackShell;
-            if (ss->IsFlying()) {
-                ss->EndFlight();
+            if (blackShell->IsFlying()) {
+                blackShell->EndFlight();
             }
             driver->itemBus->ApplyItemEventSet(ITEM_FIRE_BALL_M, 1);
             visual->SetSecondaryItemVisual(ITEM_FIRE_BALL_M, 1);
@@ -1382,13 +1391,10 @@ int clCGameKP::Update() {
             hitT = 0.0f;
         }
         if (hitT >= 0.0f) {
-            float hitT = this->hitT;
-            hitT += 1.0f;
-            this->hitT = hitT;
-            if (hitT > 60.0f) {
+            if ((hitT += 1.0f) > 60.0f) {
                 driver->itemBus->ApplyItemEventClear(ITEM_FIRE_BALL_M);
                 visual->ClearItemVisual(ITEM_FIRE_BALL_M);
-                this->hitT = -1.0f;
+                hitT = -1.0f;
             }
         }
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);

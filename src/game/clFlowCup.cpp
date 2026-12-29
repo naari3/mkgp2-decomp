@@ -767,6 +767,13 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
     return start + delta * (float)ticks / 12.0f;
 }
 
+/* Takes the tile off the screen. */
+inline void CupSlot::Free() {
+    delete sprite;
+    state = TILE_NONE;
+    sprite = 0;
+}
+
 /* Steps a cup tile: APPEAR goes on to the idle loop, DISMISS frees it,
  * CHOSEN raises it and then moves it to the middle (320, 260) over 12
  * frames, LEAVE slides it off to the left over 12. */
@@ -785,9 +792,7 @@ unsigned char clFlowCup::TickSlot(int index) {
         slot->sprite->SetLoop(1);
         break;
     case TILE_DISMISS:
-        delete slot->sprite;
-        slot->state = TILE_NONE;
-        slot->sprite = 0;
+        slot->Free();
         return 0;
     case TILE_CHOSEN:
         if (slot->phase == 0) {
@@ -810,9 +815,7 @@ unsigned char clFlowCup::TickSlot(int index) {
         slot->ticks++;
         slot->sprite->SetPos(320.0f - 640.0f * (float)slot->ticks / 12.0f, 260.0f);
         if (slot->ticks >= 12) {
-            delete slot->sprite;
-            slot->state = TILE_NONE;
-            slot->sprite = 0;
+            slot->Free();
         }
         return 0;
     case TILE_UNSELECTED:
