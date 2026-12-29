@@ -360,11 +360,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Mtx44_Translate(r, r, self->position);
     Mtx_TransposeFromMtx44(self->sprite.matrix, r);
 
-    /* The target tests both pointers as integers and loads them again below. */
-    if (self->sprite.anim == 1 && *(unsigned int *)&sub->animA != 0 && *(unsigned int *)&sub->animB != 0) {
-        AnimState *a = sub->animA;
-        AnimState *b = sub->animB;
-
+    if (self->sprite.anim == 1 && sub->animA && sub->animB) {
+        AnimState *const a = sub->animA;
+        AnimState *const b = sub->animB;
         ScaleJointsByAnim(self, a, b);
     }
 
