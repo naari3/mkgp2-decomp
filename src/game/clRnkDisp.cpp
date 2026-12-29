@@ -134,7 +134,7 @@ void clRnkDisp::Update() {
     unsigned char active = 0;
     resource = position + RES_RANK_0;
     if (resource) {
-        SpriteHandle_SetCornerAlpha(sprites[1], (unsigned char)alpha->Value());
+        SpriteHandle_SetCornerAlpha(sprites[1], alpha->Value());
         float x = sRankPos[0] - offset;
         float y = sRankPos[1];
         active = 1;

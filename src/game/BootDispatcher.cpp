@@ -288,9 +288,9 @@ void BootDispatcher(unsigned char *serviceMode)
     StrPcb_GetInstance()->SetPositionTarget(calibration->posCalib);
     StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
     clSound::initSoundSystem();
-    clSound::setSystemVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
-    clSound::setGameVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
-    clSound::setAttractVolume((unsigned char)((g_backupData.sound.attractVolume << 7) / 15));
+    clSound::setSystemVolume((g_backupData.sound.volume << 7) / 15);
+    clSound::setGameVolume((g_backupData.sound.volume << 7) / 15);
+    clSound::setAttractVolume((g_backupData.sound.attractVolume << 7) / 15);
     clStream::setBus0Volume(g_backupData.sound.soundMode);
     clStream::setBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);

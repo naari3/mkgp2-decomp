@@ -874,10 +874,10 @@ int clMap::Load(int course) {
     DebugPrintf("ExtendInstance\n");
     PrintRendererStatistics("  HSD_JObj    :%d(%dbyte)\n", this, ShadowTree_GetJObjCount, 0x88);
     PrintRendererStatistics("  HSD_DObj    :%d(%dbyte)\n", this, ShadowTree_GetDObjCount, 0x18);
-    WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD,
+    WarpDashMgr_GetOrCreate(g_cupId, !g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD,
                             0);
     if (g_gameMode == GAMEMODE_TA) {
-        WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag,
+        WarpDashMgr_GetOrCreate(g_cupId, !g_longRoundFlag,
                                 GetRoundDirection() != ROUND_FORWARD, 1);
     }
     ProcessSystemTick(0);

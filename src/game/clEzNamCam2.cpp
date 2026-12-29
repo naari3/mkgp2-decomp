@@ -537,7 +537,7 @@ inline void clEzNamCam2::CopyCapture() {
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             capture->buffers->pixels, 320, 240, GX_TF_RGBA8,
-            (unsigned short)((int)left - offsetX),
+            ((int)left - offsetX),
             (unsigned short)((int)top - offsetY),
             (unsigned short)((int)right - offsetX),
             (unsigned short)((int)bottom - offsetY), 128, 128, GX_TF_RGB565);

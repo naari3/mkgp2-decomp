@@ -230,7 +230,7 @@ void clEzMenu::DrawTitle() { DrawFirstSprites(); }
 void clEzMenu::TickTitleToSelect() {
     unsigned char v = fade->Value();
     SetColorRange(0, 6, WithAlpha(0xFFFFFF00, v));
-    SetAlphaRange(12, 19, (unsigned char)(255 - v));
+    SetAlphaRange(12, 19, (255 - v));
     fade->Step();
     if (fade->Done()) {
         SetColorRange(0, 6, 0xFFFFFF00);
@@ -320,7 +320,7 @@ void clEzMenu::TickSelectToOption() {
 void clEzMenu::TickOptionToSelect() {
     unsigned char v = fade->Value();
     SetColorRange(12, 19, WithAlpha(0xFFFFFF00, v));
-    SetAlphaRange(19, 26, (unsigned char)(255 - v));
+    SetAlphaRange(19, 26, (255 - v));
     fade->Step();
     if (fade->Done()) {
         SetColorRange(12, 26, 0xFFFFFFFF);
