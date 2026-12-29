@@ -23,10 +23,12 @@ Rules:
     order   `a + (b + c)` becomes `b + c + a`, `a * (b * c)` `b * c * a`: the
             compiler takes the bracket first either way (a leading number
             stays in front: `2.0f * (a * b)`).
+    copy    `d.x = s.x; d.y = s.y; d.z = s.z;` becomes `d = s;`.
     flip    `0.0f < x` becomes `x > 0.0f`.
 
 `(a < b) ? 1 : 0` to `a < b` and `if (a < b) return 1; return 0;` to
-`return a < b;` were tried the same way (12-29): none of 33 places match.
+`return a < b;` were tried the same way (12-29): none of 33 places match,
+and none of 15 of `Vec v; v.x = a; v.y = b; v.z = c;` as `Vec v = { a, b, c };`.
 
 `try` rewrites one place per file in each round, builds once, compares the
 whole object (code, data, exception tables) with the one from before and puts
@@ -349,6 +351,17 @@ def order(text):
     return found
 
 
+XYZ = r'( *)([\w.>\[\]-]+)\.x = ([^;\n=]+);\n\1\2\.y = ([^;\n=]+);\n\1\2\.z = ([^;\n=]+);'
+
+
+def copy(m):
+    """d.x = s.x; d.y = s.y; d.z = s.z; as d = s;"""
+    src = re.match(r'(.*?)(->|\.)x$', m[3])
+    if not src or m[4] != m[3][:-1] + 'y' or m[5] != m[3][:-1] + 'z':
+        return None
+    return '%s%s = %s%s;' % (m[1], m[2], '*' if src[2] == '->' else '', src[1])
+
+
 MIRROR = {'<': '>', '>': '<', '<=': '>=', '>=': '<=', '==': '==', '!=': '!='}
 
 
@@ -357,6 +370,7 @@ RULES = {
     'compound': by_pattern(r'^(\s*)([\w.>\[\]-]+) = \2 ([-+*/|&^]) ([^;\n]+);', compound),
     'flip': by_pattern(r'(\(|&& |\|\| )(-?\d[\w.]*) ([<>]=?|[=!]=) (%s)(?=\)| &&| \|\|)' % TERM,
                        lambda m: m[1] + m[4] + ' ' + MIRROR[m[3]] + ' ' + m[2]),
+    'copy': by_pattern('^' + XYZ, copy),
     'index': index, 'order': order,
     'temp': by_pattern(r'^( *)((?:const |unsigned |signed |struct )*[A-Za-z_][\w:]*(?: ?\*+| ))\s*(?:const )?(\w+) = ([^;]+);\s*\n( *)([^;\n{}]* = |return )\3;', temp),
     'once': by_pattern(r'^( *)((?:const |unsigned |signed |struct )*[A-Za-z_][\w:]*(?: ?\*+| ))\s*(?:const )?(\w+) = '

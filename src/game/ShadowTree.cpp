@@ -94,12 +94,8 @@ void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsig
         dst->rotate.y = src->rotate.y;
         dst->rotate.z = src->rotate.z;
         dst->rotate.w = src->rotate.w;
-        dst->scale.x = src->scale.x;
-        dst->scale.y = src->scale.y;
-        dst->scale.z = src->scale.z;
-        dst->translate.x = src->translate.x;
-        dst->translate.y = src->translate.y;
-        dst->translate.z = src->translate.z;
+        dst->scale = src->scale;
+        dst->translate = src->translate;
     }
     if (ShadowHasDObj(src)) {
         HSD_DObj *p = HSD_JObjGetDObj(src);

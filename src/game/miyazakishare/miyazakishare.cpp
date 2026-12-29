@@ -758,9 +758,7 @@ static unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsig
 /* Drops the oldest of the strip's last three corners. */
 static void ShiftWindow__DList_WorldQuads(Vec *pos) {
     for (int i = 0; i < 2; ++i) {
-        pos[i].x = pos[i + 1].x;
-        pos[i].y = pos[i + 1].y;
-        pos[i].z = pos[i + 1].z;
+        pos[i] = pos[i + 1];
     }
 }
 #include "game/JObjInline.h"
