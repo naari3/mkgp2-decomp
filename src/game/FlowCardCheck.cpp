@@ -195,6 +195,8 @@ inline void clFlowCCCharaItem::SetPageCharaGroup(int index) {
     group->SetCharaGroupFrame(which, index);
 }
 
+/* The cards of a character group: 30, or 26 when the group has no sixth
+ * character. */
 static int CharaCardCount(int which) {
     int max = 30;
     if (kCharaGroups[which][5] == -1) {

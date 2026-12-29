@@ -256,6 +256,7 @@ void clFRnkDisp::Start(int delay) {
 /* Keep the bus test and the reaction check in the same inline operation. */
 #include "game/ItemEffectBusPrivate.h"
 
+/* Whether an item struck the kart and set a reaction. */
 inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
     unsigned char changed = HasFlag(ITEMFX_ITEM_STRUCK);
     if (changed) {

@@ -76,7 +76,9 @@ inline void clCSSceneAccoladeTA::MakeDigits(int &res) {
     }
 }
 
-static void StripNameSpaces(unsigned short *buf) {
+/* Clears the name entry's empty-place marks (0x8162 '｜') in the five
+ * characters. */
+static void ClearEmptyMarks(unsigned short *buf) {
     for (int i = 0; i < 5; buf++, i++) {
         if (*buf == 0x8162) {
             *buf = 0;
@@ -380,7 +382,7 @@ void clCSSceneAccoladeTA::Update() {
             unsigned short buf[5];
             CopyCardWide(buf, entry->name.c + 1, 5);
             unsigned short *p = buf;
-            StripNameSpaces(p);
+            ClearEmptyMarks(p);
             name.c[0] = *p;
             for (int k = 1; k < 5; k++) name.c[k] = buf[k];
             delete entry;

@@ -26,6 +26,7 @@
 
 int g_cardMode;
 
+/* The card mode for the next menu: 2 when another round follows, else 1. */
 inline int RoundResult::SelectCardMode() {
     int mode = 1;
     if (hasNext) {
