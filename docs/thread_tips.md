@@ -1097,7 +1097,7 @@ trees take about 10 GB with `--keep`.
 
 - This replaces the "three units" notes above (the `-inline deferred` paragraph, the mobjclass paragraph and "Draw utility TU ... now three units"): DebugDrawMObj.c, MObjBuffer.cpp, DListUtil.c, objview/DObjGetNext.c and objview/DObjGetMObj.c are ONE unit with no `inline_depth` pragma and no renames.
 - How far a recursive function expands into itself is not only `inline_depth`: the inliner also weighs the statements of the chain it expands, and it counts statements that leave no code. Measured with JObjTree_SetAdjustColorAlpha's shape (tree walker -> per-DObj loop -> leaf): a leaf of up to 6 plain call statements gives 4 fully expanded levels, 8 gives 3, 30 stops the leaf being inlined at all; `;` alone is not counted, but an expression statement such as `x;` or `((void)0);` is. Three `((void)0);` anywhere in the JObjTree_SetMObjBuffers chain (walker, JObj_SetMObjBuffers, MObj_SetBuffer) turn its default expansion into the target's, with the sister walkers untouched.
-- `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll (now `BBox::Hide`).c (one assertion each in BBox_HideEntries (now `BBox::HideList`) and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
+- (Superseded 12-29: one `return` per null check gives the same, see "five places that carried invented compiled-out assertions".) `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll (now `BBox::Hide`).c (one assertion each in BBox_HideEntries (now `BBox::HideList`) and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
 - KartItem.c (12-04): its unit flag `-inline noauto` is gone; the only function the default inliner pulled in was ItemHandler_Star (into RenderObj_ItemStateMachine). Four compiled-out assertions in ItemHandler_Star keep it out of line; three are not enough.
 - `-inline noauto` survey (12-04): EffectSteering.c and clMnTaskInterface.cpp build identically without it (flag dropped). Still needed: BBox.c (BBox_Insert (now `BBox::Insert`) inlines BBox_EnsureChild (now `BBox::EnsureChild`) and the BBox ctor; BBox_Clear (now `BBox::Clear`) inlines DeleteOuter twice but no longer ~BBox / BBox_FreeEntries (now `BBox::FreeEntries`), so the expansion depth changes too), clFlowEntryBT.cpp (clFlowEntryBT_Update (now `clFlowEntryBT::Update`) inlines Step; Step needs ten compiled-out assertions to stay out of line, nine are not enough, so the flag stays), clCSScenePlayDemo.cpp (DemoRace_Tick (now `DemoRace::Tick`): same calls, one load offset differs; not found yet).
 - `#pragma auto_inline off` sweep (12-04): Item_OjamaFrame.c (one assertion in OrbitKart), StarItem.c (one in Item_SpawnHitBurstParticles), ItemEffectBus.c (four in Commit, three are not enough) and StrPcbDevice.c (one in StrPcb_InputTick) lost the pragma. StrPcbDevice.o now also emits a weak `~Stopwatch` copy that the linker drops (main.dol unchanged). clGame.c builds identically with plain `-inline deferred` (was `deferred,noauto`). Kept, with what was measured: AnimState.c (without the pragma the in-class PoolAnimState constructor is no longer inlined into AnimStatePool_Alloc; assertions in AnimState_Init and an explicit `inline` do not change that), ShadowCaster.cpp (needs 32 assertions in each of four functions), clFlowItem.cpp RefillChoice_MoveCursor (now `RefillChoice::MoveCursor`) (8 assertions), clInputJAMMA.cpp / clPCGrass.cpp / clFlowCourseBanner.h `dont_inline` (no assertion count up to 8 restores the caller; clPCGrass needs 32).
@@ -14913,8 +14913,21 @@ Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
 more than the same calls written one by one, with identical code),
 DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
 DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain),
-ItemEffectBus::Commit (4), KartDriver::TickKlaxon (5), BBox::Hide and
-HideList, MObj_SetBuffer and its two callers, ResourceSlot::Load (2).
+and until 12-29 five places that carried invented compiled-out assertions
+(`((void)0);`) for the missing weight. All five fit with ordinary statements,
+so the assertions are gone; try these before inventing any:
+- one `if (x == 0) return;` per check instead of `if (a != 0 && b != 0) {`
+  (JObjTree_SetMObjBuffers, JObj_SetMObjBuffers, MObj_SetBuffer);
+- the object in a local before its field is changed:
+  `FlagObject *dobj = l->dobj; dobj->flags |= 1;` (BBox::HideList);
+- the tested value in a local: `TEXDescriptor *entry = ...; if (entry->clut)`
+  and `int buffer = id - 0x2B00;` (ResourceSlot::Load),
+  `int before = HasFlag(X); if (!before)` (ItemEffectBus::Commit),
+  `int left = usesLeft - 1; usesLeft = left; if (left == ...)`
+  (KartDriver::TickKlaxon, with KartDriver_StopItemSound as an inline);
+- a loop over a small array instead of one call per element
+  (CourseBanner::Update).
+Compile the unit alone and compare the object: a dozen forms take a minute.
 
 ## No `__rlwimi` in game code any more (2026-12-28)
 
