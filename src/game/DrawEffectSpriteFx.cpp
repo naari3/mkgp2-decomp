@@ -275,7 +275,7 @@ struct BurstParticle {
 };
 
 /* Defined below. */
-void Effect_ParticleBurst_Draw(DrawEffect *self);
+void Effect_ParticleBurst_Draw(void *arg);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
@@ -287,14 +287,14 @@ float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 /* Defined below. */
-void Effect_DebrisArray_DrawForward(DrawEffect *);
+void Effect_DebrisArray_DrawForward(void *arg);
 void PompInkDrip_Render(void *arg);
 void PompInkDrip_AddDraw(void *arg);
 void Effect_PompSquash_Update(DrawEffect *self);
 void Effect_InkTip_Update(DrawEffect *self);
-void Item_OjamaScreen_Render(ItemObject *self);
+void Item_OjamaScreen_Render(void *arg);
 void Item_OjamaScreen_AddDraw(void *arg);
-void Effect_OjamaFrameBoard_Draw(DrawEffect *self);
+void Effect_OjamaFrameBoard_Draw(void *arg);
 void Effect_OjamaFrameBoard_DrawCb(void *arg);
 void Effect_ParticleBurst_DrawCb(void *arg);
 void Effect_ParticleBurst_Update(DrawEffect *self);
@@ -329,11 +329,12 @@ void Effect_DebrisArray_Update(DrawEffect *self)
 
 void Effect_DebrisArray_DrawCb(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_DebrisArray_DrawForward, self, self->pos.x,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_DebrisArray_DrawForward, self, self->pos.x,
                                            self->pos.y, self->pos.z, 0.0f);
 }
 
-void Effect_DebrisArray_DrawForward(DrawEffect *self) {
+void Effect_DebrisArray_DrawForward(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     self->work.responder->Rebind();
 }
 
@@ -480,12 +481,13 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
 void Effect_ParticleBurst_DrawCb(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((DrawCallback)Effect_ParticleBurst_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(Effect_ParticleBurst_Draw,
                                                                      arg, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws the burst's pieces as coloured, turning quads in screen space. */
-void Effect_ParticleBurst_Draw(DrawEffect *self) {
+void Effect_ParticleBurst_Draw(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     float m[4][4];
     float m34[3][4];
     float x;
@@ -533,7 +535,7 @@ void Effect_ParticleBurst_Draw(DrawEffect *self) {
 /* The rotating ring (ef_magnet_glow/_ring.dat) that follows the magnet item
  * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
  * work area is a MagnetRingWork (DrawEffect::ring). */
-void Effect_MagnetRing_Draw(DrawEffect *self);
+void Effect_MagnetRing_Draw(void *arg);
 void Effect_MagnetRing_DrawCb(void *arg);
 
 /* The ring's per-frame callback. On the first frame it spawns the two
@@ -608,14 +610,15 @@ void Effect_MagnetRing_DrawCb(void *arg) {
     float mag = Vec3_Magnitude(&toCamera);
     Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
 /* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
  * arms, two mirrored pieces each, scaled by their phases, on the ring's
  * matrix. Its callee-saved GPRs follow the declaration order (fx, i, slot ->
  * r30, r29, r28), and m must be declared before xf for the stack layout. */
-void Effect_MagnetRing_Draw(DrawEffect *self) {
+void Effect_MagnetRing_Draw(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     float m[4][4];
     float xf[3][4];
     MagnetRingWork *fx;
@@ -716,7 +719,7 @@ void Effect_OjamaFrameBoard_DrawCb(void *arg) {
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)Effect_OjamaFrameBoard_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_OjamaFrameBoard_Draw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
@@ -728,7 +731,8 @@ void Effect_OjamaFrameBoard_DrawCb(void *arg) {
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
+void Effect_OjamaFrameBoard_Draw(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     if (SpriteFx_SetupGX()) {
         float m[4][4];
         unsigned int color = 0xFFFFFF00 | (unsigned int)(255.0f * self->slot.alpha);
@@ -996,7 +1000,7 @@ void Item_OjamaScreen_AddDraw(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (DrawCallback)Item_OjamaScreen_Render, arg, p.x, p.y, p.z, 0.0f);
+        Item_OjamaScreen_Render, arg, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
@@ -1004,7 +1008,8 @@ void Item_OjamaScreen_AddDraw(void *arg) {
  * the thrower's two sprites (names[]) are drawn as quads through each
  * carrot's matrix. Its tables are initialized locals, whose templates the
  * compiler reads from the first static object of .rodata. */
-void Item_OjamaScreen_Render(ItemObject *self) {
+void Item_OjamaScreen_Render(void *arg) {
+    ItemObject *self = (ItemObject *)arg;
     int i;
     int k;
     Carrots *carrots = (Carrots *)self->work;

@@ -376,7 +376,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
  * of the kart effect controller (KartFxState). The timer only enables the
  * star variant; a zero timer does not clear it. */
 
-void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
+void EffectVfx_KartChild_SetRotQuatAndRender(void *arg);
 
 /* Queues the slot for sorted drawing at its position unless it is masked
  * (flag 2) or invisible. */
@@ -387,7 +387,7 @@ inline void VfxSlot::RenderIfUnmasked() {
         if (alpha <= 0.0f) return;
         slot->GetPosition(&position.x);
         clDrawManager *manager = teSingleton<clDrawManager>::GetInstance();
-        manager->AddSorted_DepthRange((DrawCallback)EffectVfx_KartChild_SetRotQuatAndRender,
+        manager->AddSorted_DepthRange(EffectVfx_KartChild_SetRotQuatAndRender,
                                        this, position.x, position.y, position.z, 0.0f);
         break;
     }
@@ -396,8 +396,9 @@ inline void VfxSlot::RenderIfUnmasked() {
 
 void EffectVfx_KartChildAttached_RenderHook(void *arg);
 
-void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
+void EffectVfx_KartChild_SetRotQuatAndRender(void *arg)
 {
+    VfxSlot *self = (VfxSlot *)arg;
     cLNormal3DWrap_Slot *slot = self->slot;
     slot->SetColor(self->color.x, self->color.y, self->color.z, self->alpha);
     slot->Render();
