@@ -201,9 +201,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
     rc.Clear();
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f);
+    rc.FillScreen();
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
@@ -540,9 +538,7 @@ void clCSSceneAccoladeTA::Draw() {
     {
         ResCtrl bg;
         unsigned int c = 255.0f * fade;
-        bg.mode = RESCTRL_TEV_COLOR;
-        bg.SetSize(640.0f, 480.0f);
-        bg.Show(320.0f, 240.0f);
+        bg.FillScreen();
         bg.SetColor(c);
         bg.DrawOnce(7);
     }
@@ -551,9 +547,7 @@ void clCSSceneAccoladeTA::Draw() {
         {
             ResCtrl band;
             unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course->alpha));
-            band.mode = RESCTRL_TEV_COLOR;
-            band.SetSize(640.0f, 480.0f);
-            band.Show(320.0f, 240.0f);
+            band.FillScreen();
             band.SetColor(c2);
             band.DrawOnce(0);
         }

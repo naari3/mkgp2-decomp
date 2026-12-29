@@ -513,9 +513,7 @@ inline void clMnTaskManager::AddCountdown(int id, int number) {
 /* The blue checked frame round the camera picture. */
 static void NamCamDrawBorders() {
     ResCtrl rc;
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f);
+    rc.FillScreen();
     rc.SetColor(0x1BFFFF);
     rc.DrawOnce(0);
     const Vec2 *a = kNamCamBorderA;
@@ -996,9 +994,7 @@ void clEzNamCam2::Update() {
     ResCtrl overlay;
     unsigned int color = this->color | (unsigned char)fade->Value();
     overlay.Clear();
-    overlay.mode = RESCTRL_TEV_COLOR;
-    overlay.SetSize(640.0f, 480.0f);
-    overlay.Show(320.0f, 240.0f);
+    overlay.FillScreen();
     overlay.SetColor(color);
     overlay.DrawOnce(7);
 }

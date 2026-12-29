@@ -649,9 +649,7 @@ ItemWnd::ItemWnd()
     spr[0]->layer = 4;
     spr[0]->alpha = 0.0f;
     label.resId = RES_BLANK;
-    fade.mode = RESCTRL_TEV_COLOR;
-    fade.SetSize(640.0f, 480.0f);
-    fade.Show(320.0f, 240.0f);
+    fade.FillScreen();
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
         texts[i].advance = -3.0f;

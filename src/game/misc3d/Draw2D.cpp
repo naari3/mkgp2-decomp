@@ -711,9 +711,7 @@ void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx
 /* Covers the whole screen with one colour (0 to 1 a channel), for fades. */
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha) {
     ResCtrl r;
-    r.mode = RESCTRL_TEV_COLOR;
-    r.SetSize(640.0f, 480.0f);
-    r.Show(320.0f, 240.0f);
+    r.FillScreen();
     r.SetColor(((unsigned char)(255.0f * red) << 24) |
                ((unsigned char)(255.0f * green) << 16) |
                ((unsigned char)(255.0f * blue) << 8) |

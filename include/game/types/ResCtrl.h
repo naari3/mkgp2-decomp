@@ -59,6 +59,12 @@ struct ResCtrl {
         colors[2] = c;
         colors[3] = c;
     }
+    /* A plain quad over the whole screen, for fades. */
+    void FillScreen() {
+        mode = RESCTRL_TEV_COLOR;
+        SetSize(640.0f, 480.0f);
+        Show(320.0f, 240.0f);
+    }
     void SetPos(float px, float py, float pz) {
         x = px;
         y = py;

@@ -41,9 +41,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     sprite = new Sprite(0x147);
     sprite->SetPos(0.0f, 0.0f);
     ResCtrl res;
-    res.mode = RESCTRL_TEV_COLOR;
-    res.SetSize(640.0f, 480.0f);
-    res.Show(320.0f, 240.0f);
+    res.FillScreen();
     res.SetColor(0);
     fade = res.CreateHandle(5);
     SpriteHandle_Hide(fade);

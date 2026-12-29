@@ -356,9 +356,7 @@ void clCSResultChallenge::Update() {
 void clCSResultChallenge::Draw() {
     ResCtrl rc;
     rc.SetColor(glow);
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f);
+    rc.FillScreen();
     rc.DrawOnce(layer);
     SpriteHandle_DrawSingleLayer(layer);
     if (state == STATE_COUNT && counter->CanDraw() == 1) {

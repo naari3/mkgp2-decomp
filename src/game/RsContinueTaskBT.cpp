@@ -60,9 +60,7 @@ struct InputManager;
 }
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
-    main.mode = RESCTRL_TEV_COLOR;
-    main.SetSize(640.0f, 480.0f);
-    main.Show(320.0f, 240.0f);
+    main.FillScreen();
     labels[0].resId = RES_VS_WAIT_BAR;
     labels[0].Show(320.0f, 240.0f);
     labels[1].resId = RES_VS_WAIT_TEXT;

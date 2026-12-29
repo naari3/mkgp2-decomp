@@ -408,9 +408,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
 static inline void DrawFade(std::auto_ptr<clIntCounter> &fade) {
     ResCtrl ctrl;
     unsigned char a = fade->Value();
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f);
+    ctrl.FillScreen();
     ctrl.SetColor(a);
     ctrl.DrawOnce(7);
     fade->Step();

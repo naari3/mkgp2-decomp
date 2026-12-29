@@ -91,9 +91,7 @@ void clRsContinue::Update() {
     }
     ResCtrl ctrl;
     unsigned char color = fader->Value();
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f);
+    ctrl.FillScreen();
     ctrl.SetColor(color);
     ctrl.DrawOnce(7);
     fader->Step();

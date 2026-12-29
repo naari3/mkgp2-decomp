@@ -223,9 +223,7 @@ void FlowPanel::Draw() {
 
     if (showBg == 1) {
         ResCtrl rc;
-        rc.mode = RESCTRL_TEV_COLOR;
-        rc.SetSize(640.0f, 480.0f);
-        rc.Show(320.0f, 240.0f);
+        rc.FillScreen();
         unsigned int color = (unsigned char)alpha;
         for (int k = 0; k < 4; k++) {
             rc.colors[k] = color;

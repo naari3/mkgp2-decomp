@@ -546,9 +546,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
     backdrop.colors[2] = 0;
     backdrop.colors[0] = 0xff;
     backdrop.colors[3] = 0xff;
-    fadeQuad.mode = RESCTRL_TEV_COLOR;
-    fadeQuad.SetSize(640.0f, 480.0f);
-    fadeQuad.Show(320.0f, 240.0f);
+    fadeQuad.FillScreen();
     fadeQuad.SetColor(0);
     for (int i = 0; i < 13; i++) {
         PreloadResource(g_resultFrameAnimBase[half] + i);
@@ -602,13 +600,9 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     platform = new clCSPartsPlatform(0);
     platform->Spawn(0, g_characterId);
     sprite = new Sprite(EndingIntroSpriteIds[i]);
-    dim.mode = RESCTRL_TEV_COLOR;
-    dim.SetSize(640.0f, 480.0f);
-    dim.Show(320.0f, 240.0f);
+    dim.FillScreen();
     dim.SetColor(0);
-    fade.mode = RESCTRL_TEV_COLOR;
-    fade.SetSize(640.0f, 480.0f);
-    fade.Show(320.0f, 240.0f);
+    fade.FillScreen();
     fade.SetColor(0xff);
 }
 /* Run the tasks of the ending one after another (see types/clCSSceneEnding.h). */

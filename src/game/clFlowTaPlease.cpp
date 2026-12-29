@@ -199,9 +199,7 @@ void clFlowTaPlease::Draw() {
     }
     if (leaving == 1) {
         ResCtrl ctrl;
-        ctrl.mode = RESCTRL_TEV_COLOR;
-        ctrl.SetSize(640.0f, 480.0f);
-        ctrl.Show(320.0f, 240.0f);
+        ctrl.FillScreen();
         ctrl.SetColor((unsigned char)(255.0f * FadeRatio()));
         ctrl.DrawOnce(7);
     }
