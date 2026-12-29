@@ -429,8 +429,15 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     self->EaseScale(4.5f);
 }
 
-/* Pakkun flower homing state machine. State 1 picks the nearest racer within
- * 300 units, state 2 turns toward it (5 deg/frame) until within 100 units or
+/* PakkunFlowerReturnState::state. */
+enum PakkunFlowerState {
+    PAKKUN_IDLE = 0,
+    PAKKUN_PICK = 1,
+    PAKKUN_BITE = 2
+};
+
+/* Pakkun flower homing state machine. PICK takes the nearest racer within
+ * 300 units, BITE turns toward it (5 deg/frame) until within 100 units or
  * 30 frames, then swings back (10 deg/frame) until the tracker reports the
  * return. */
 void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork *work) {
@@ -441,11 +448,11 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         return;
     }
     switch (hand->flowerReturn.state) {
-    case 0:
+    case PAKKUN_IDLE:
         hand->sprite.SetAnim(1, 0.0f);
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
-    case 1: {
+    case PAKKUN_PICK: {
         switch (hand->flowerReturn.step) {
         case 0:
             hand->common.target = 0;
@@ -454,7 +461,9 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
-                    (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
+                    (slot->type == RACESLOT_KART_FIRST || slot->type == RACESLOT_KART_FIRST + 1 ||
+                     slot->type == RACESLOT_KART_FIRST + 2 || slot->type == RACESLOT_KART_LAST ||
+                     slot->type == RACESLOT_CPU_KART)) {
                     float m[4][4];
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
@@ -478,7 +487,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         }
         break;
     }
-    case 2: {
+    case PAKKUN_BITE: {
         Vec target;
 
         Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
@@ -496,7 +505,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                 SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position, 0);
                 hand->flowerReturn.step++;
             } else if (300.0f < dist || hand->common.timers[0] == 0) {
-                hand->flowerReturn.state = 1;
+                hand->flowerReturn.state = PAKKUN_PICK;
                 hand->flowerReturn.step = 0;
             }
             break;
@@ -504,7 +513,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(10.0f));
             if (hand->sprite.state == SPRITE_ANIM_DONE) {
                 ItemTracker_SetTrackPhase(hand, 0);
-                hand->flowerReturn.state = 0;
+                hand->flowerReturn.state = PAKKUN_IDLE;
             }
             break;
         }
