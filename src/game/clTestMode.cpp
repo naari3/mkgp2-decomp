@@ -1338,6 +1338,14 @@ void clTestMode::NextItemButtonColor() {
     } else
         cs->panel.itemButtonBlue = 1;
 }
+
+inline void clTestMode::SaveGameSettings() {
+    CameraOff_Set(data->options.camera == 0 ? 1 : 0);
+    Backup_PublishShadowCopy_Inline();
+    PcbIdToIpAndModify(0);
+    next = TESTPAGE_TOP;
+}
+
 extern "C" {
 
 /* The game settings page of region 0 (JPN). */
@@ -1383,10 +1391,7 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
             if (cursor == 7) {
                 CardRwAvailable_Set(data->options.cardRwAvailable);
                 CardRwOff_Set(data->options.cardRw == 0 ? 1 : 0);
-                CameraOff_Set(data->options.camera == 0 ? 1 : 0);
-                Backup_PublishShadowCopy_Inline();
-                PcbIdToIpAndModify(0);
-                next = TESTPAGE_TOP;
+                SaveGameSettings();
             }
         }
     }
@@ -1465,10 +1470,7 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
             if (cursor == 8) {
                 CardRwAvailable_Set(data->options.cardRwAvailable);
                 CardRwOff_Set(data->options.cardRw == 0 ? 1 : 0);
-                CameraOff_Set(data->options.camera == 0 ? 1 : 0);
-                Backup_PublishShadowCopy_Inline();
-                PcbIdToIpAndModify(0);
-                next = TESTPAGE_TOP;
+                SaveGameSettings();
             }
         }
     }
@@ -1547,10 +1549,7 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
                 NextItemButtonColor();
             }
             if (cursor == 6) {
-                CameraOff_Set(data->options.camera == 0 ? 1 : 0);
-                Backup_PublishShadowCopy_Inline();
-                PcbIdToIpAndModify(0);
-                next = TESTPAGE_TOP;
+                SaveGameSettings();
             }
         }
     }

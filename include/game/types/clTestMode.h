@@ -114,6 +114,7 @@ public:
     void StartCardTest(CardFlowStep *steps);
     void ResetCardTest();
     void DrawBlinking(int y, const char *message);
+    void SaveGameSettings();
     void DrawCardError(const char *code, const char *message);
     void LeaveCardTest(int line);
     void DrawSteeringPower(int y);
