@@ -460,7 +460,5 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(1.5f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f)) != 0) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

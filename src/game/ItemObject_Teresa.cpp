@@ -336,9 +336,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.0f, DEG_TO_RAD(15.0f)) != 0) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], 0.0f, DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into six smoke puffs from the centre joint with SE_ITEM_BURST and

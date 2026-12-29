@@ -747,7 +747,5 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     } else {
         self->EaseScale(1.5f);
     }
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

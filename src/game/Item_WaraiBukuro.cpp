@@ -527,7 +527,5 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&w->offset, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &w->offset, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

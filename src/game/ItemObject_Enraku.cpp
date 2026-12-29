@@ -25,6 +25,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemReactInline.h"
 
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
@@ -275,9 +276,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self, &w->tether)) {
-        Item_Finish(self);
-    }
+    Item_PullBackThenFinish(self, &w->tether, w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -291,7 +290,5 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
         break;
     }
     self->EaseScale(2.0f);
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

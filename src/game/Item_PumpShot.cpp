@@ -568,9 +568,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(3.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* On a wall: five ink blots flung back from it and an ink mark on the

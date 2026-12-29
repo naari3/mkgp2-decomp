@@ -406,9 +406,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         default:
             break;
         }
-        if (Item_AdvanceTetherToJoint13(state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), item, &state->u14.t)) {
-            Item_Finish(item);
-        }
+        Item_PullBackThenFinish(item, &state->u14.t, state->u18.lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
         break;
     }
 }

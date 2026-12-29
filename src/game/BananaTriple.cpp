@@ -570,7 +570,5 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state) {
     } else {
         item->EaseScale(8.0f);
     }
-    if (item->OrbitAnchorKart(&state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(item);
-    }
+    Item_OrbitThenFinish(item, &state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -405,7 +405,5 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     item->EaseScale(3.0f);
-    if (item->OrbitAnchorKart(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(item);
-    }
+    Item_OrbitThenFinish(item, &state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

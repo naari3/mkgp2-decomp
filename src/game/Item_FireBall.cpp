@@ -428,9 +428,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
         break;
     }
     self->EaseScale(1.2f);
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up

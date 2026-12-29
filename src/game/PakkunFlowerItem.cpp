@@ -32,6 +32,7 @@
 #include "game/ItemAlias.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/ItemReactInline.h"
 
 /* The pakkun flower tick addresses its joints relative to this table. */
 const PaceKey g_pakkunHandPaceKeys = {
@@ -105,9 +106,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             case ITEM_STEP_RUN:
                 break;
             }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
-                Item_Finish(self);
-            }
+            Item_PullBackThenFinish(self, &w->tether, w->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             PakkunFlower_FadeOut(self, w);

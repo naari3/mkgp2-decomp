@@ -510,7 +510,5 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&sub->u34.anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f)) != 0) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->u34.anchor, sub->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }

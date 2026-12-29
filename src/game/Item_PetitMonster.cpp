@@ -310,7 +310,5 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(5.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[1], 0.0f, DEG_TO_RAD(20.0f))) {
-        Item_Finish(self);
-    }
+    Item_OrbitThenFinish(self, &sub->anchor, sub->timers[1], 0.0f, DEG_TO_RAD(20.0f));
 }
