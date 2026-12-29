@@ -87,7 +87,7 @@ their own line or above their block); every mark is its own reason.
 | Kind | Count | Without a reason | Below 0x80140000 | 0x80140000-0x801D0000 | 0x801D0000 and up | Shared game headers | Outside src/game | Most in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | fn_ / lbl_ address names that need a name | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
-| lbl_ names of compiler-made data (no name in the original) | 111 | 0 | 0 | 0 | 110 | 0 | 1 | clDNStartDino.cpp 110, amnet_priv.h 1 |
+| lbl_ names of compiler-made data (no name in the original) | 1 | 0 | 0 | 0 | 0 | 0 | 1 | amnet_priv.h 1 |
 | unk / field_ members | 14 | 0 | 1 | 0 | 0 | 10 | 3 | KartTuningEntry.h 4, autodata.h 3, amsys.h 2 |
 | decompiler-made names (param_1, var_r31, ...) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 | reads and writes by byte offset | 54 | 0 | 0 | 0 | 0 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9 |
@@ -139,11 +139,11 @@ their own line or above their block); every mark is its own reason.
    function the link dropped. One unreferenced function storing 2.0f, 0.0f,
    1.0f, 0.1f, 5.0f, 3.0f, 0.2f, 0.05f last in the file makes main.dol
    identical (lane 1, 12-28), but the body is a guess, so it is not added.
-4. **clDNStartDino's 110 compiler-made names**: its .sdata2 is its own since
-   12-28, but its constants are still declared as named objects
-   (`lbl_806DB508` and on): written as literals, Hinoko::Spawn and MoveEmber
-   change registers (the comment at the top of the file). They go when the
-   literal form keeps the code.
+4. **clDNStartDino's two named constants** (12-29; the other 25 are plain
+   literals again and the `lbl_` names are gone): 0.5 (kEmberRandCenter) and
+   0.7 (kEmberRandSpan) are objects defined behind their readers, because
+   Hinoko::Spawn changes registers when it reads them as literals. They go
+   when the literal form keeps the code.
 5. **Zero data no source defines**: `python3 -I tools/zero_data_survey.py`
    lists 8 ranges (12-29). Game ones: .bss 0x80657208 (g_spriteProfileTimes,
    SpriteHandle.cpp reads it), .sbss 0x806D0FC8..0x806D0FE0 (the boot text
