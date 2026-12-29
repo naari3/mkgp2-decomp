@@ -63,7 +63,7 @@ void CoinCounter::Show() {
     param.text[1] = "コインを入れてください";
     param.text[2] = "";
     param.align = 0;
-    param.iconMode = 0;
+    param.iconMode = FLOWPANEL_ICON_SIDES;
     window->Open(&param);
 }
 

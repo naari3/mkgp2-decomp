@@ -211,16 +211,22 @@ static inline void KartFx_Release(DrawEffect **effect, int finished)
     *effect = 0;
 }
 
+/* DrawEffect::finished of the tyre mark effects. */
+enum TireMarkEnd {
+    TIREMARK_DETACH = 1, /* the ground changed: leave the last piece behind */
+    TIREMARK_FADE = 2
+};
+
 /* Releases the tyre mark slots as three pairs: each slot of the
  * flat tireMark array with the one two slots on. */
 inline void KartFxState::ReleaseTrailGroup() {
     for (int i = 0; i < 3; i++) {
         DrawEffect **pair = &tireMark[0][i];
         if (pair[0] != 0) {
-            pair[0]->finished = 2;
+            pair[0]->finished = TIREMARK_FADE;
         }
         if (pair[2] != 0) {
-            pair[2]->finished = 2;
+            pair[2]->finished = TIREMARK_FADE;
         }
         pair[0] = 0;
         pair[2] = 0;
@@ -1041,8 +1047,8 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
                 }
             } else if (fx->tireMark[kind][side]) {
                 if (fx->terrain[side] != kinds[kind])
-                    fx->tireMark[kind][side]->finished = 1;
-                else fx->tireMark[kind][side]->finished = 2;
+                    fx->tireMark[kind][side]->finished = TIREMARK_DETACH;
+                else fx->tireMark[kind][side]->finished = TIREMARK_FADE;
                 fx->tireMark[kind][side] = 0;
             }
         } }
@@ -1382,7 +1388,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
             c->children[0]->ChainLink(self);
             Vec3_Copy(&self->slot.fixedPos, &pos);
         }
-        if (self->finished == 1) {
+        if (self->finished == TIREMARK_DETACH) {
             if (c->flags[0] == 0) {
                 for (i = 0; i < 5; i++) {
                     if (c->children[i] != 0) {
@@ -1394,7 +1400,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
             self->state++;
             return;
         }
-        if (self->finished == 2) {
+        if (self->finished == TIREMARK_FADE) {
             self->slot.alpha -= 0.02f;
             for (i = 0; i < 5; i++) {
                 if (c->children[i] != 0) {

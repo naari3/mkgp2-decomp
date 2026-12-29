@@ -4,13 +4,21 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
+/* HarisenbonWork::phase until it is bound to a kart. */
+enum HarisenbonPhase {
+    HARISENBON_PHASE_THROWN = 0,
+    HARISENBON_PHASE_LUNGING = 1,
+    HARISENBON_PHASE_FALLING = 2,
+    HARISENBON_PHASE_PLANTED = 3
+};
+
 /* Work area (ItemObject::work) of the harisenbon, ITEM_HARISENBON
  * (Item_Tick_Harisenbon): thrown, it lunges at a kart,
  * falls and plants itself, or clamps onto the kart it hit and orbits. */
 typedef struct HarisenbonWork HarisenbonWork;
 struct HarisenbonWork {
-    /* 0x000 */ unsigned char phase;  /* 0 thrown, 1 lunging, 2 falling, 3 planted;
-                                       * once bound: hit the kart again on fade-out */
+    /* 0x000 */ unsigned char phase;  /* enum HarisenbonPhase; once bound: 1 to hit
+                                       * the kart again on fade-out */
     /* 0x001 */ unsigned char rebound;  /* bound with a hit rebound */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ unsigned int timers[4];
