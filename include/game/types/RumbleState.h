@@ -11,6 +11,7 @@ struct RumbleState {
     /* 0x008 */ unsigned int mode[2];
     /* 0x010 */ int duration[2];
     /* 0x018 */ int timer[2];
+    inline RumbleState(int useJvs);
     ~RumbleState();
     static void operator delete(void *p);
     void Apply();
