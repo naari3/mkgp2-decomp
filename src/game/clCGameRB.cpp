@@ -1043,6 +1043,14 @@ void RRPathFollower::Update(const Vec *pos) {
     Follow(pts, count - 1, pos, &rel);
 }
 
+/* Goes over to the lane's other route, from its start. */
+inline void RRPathFollower::NextRoute() {
+    if (++route >= 2) {
+        route = 0;
+    }
+    seg = 0;
+}
+
 /* Steers the rival toward its aim point, eases off in sharp turns, hops
  * into a drift above speed 80, drives the kart and moves the follower on
  * (to the next route after a warp zone). */
@@ -1125,11 +1133,7 @@ void RIRival::Update() {
     (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
     Mtx_GetTranslation(&pos, mtx);
     if (WarpDashMgr_GetInstance(0)->FindWarpZone(pos.x, pos.y, pos.z) != -1) {
-        RRPathFollower *follower = this->follower;
-        if (++follower->route >= 2) {
-            follower->route = 0;
-        }
-        follower->seg = 0;
+        follower->NextRoute();
     } else {
         follower->endDist = speed;
         follower->Update(&pos);

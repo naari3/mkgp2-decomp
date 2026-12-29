@@ -197,6 +197,22 @@ inline void clFlowCourse::SetupExitSprites() {
     }
 }
 
+/* Shows the banner if it is hidden. */
+inline void CourseBanner::FadeIn() {
+    if (state == STATE_HIDDEN) {
+        state = STATE_FADE_IN;
+        timer = 0;
+    }
+}
+
+/* Takes the banner away if it is shown or coming in. */
+inline void CourseBanner::FadeOut() {
+    if (state == STATE_FADE_IN || state == STATE_SHOWN) {
+        state = STATE_FADE_OUT;
+        timer = 0;
+    }
+}
+
 inline CoursePulse::CoursePulse() {
     active = 0;
     fadingOut = 0;
@@ -558,11 +574,7 @@ int clFlowCourse::Update() {
             pageHintB = 0;
             timer = 0;
             if (g_gameMode == GAMEMODE_VS) {
-                CourseBanner *banner = this->banner;
-                if (banner->state == CourseBanner::STATE_HIDDEN) {
-                    banner->state = CourseBanner::STATE_FADE_IN;
-                    banner->timer = 0;
-                }
+                banner->FadeIn();
                 advance = 1;
             } else {
                 state = STATE_DECIDED;
@@ -583,16 +595,11 @@ int clFlowCourse::Update() {
             } else {
                 nextFlow = FLOW_ROULETTE;
             }
-            CourseBanner *banner = this->banner;
-            if (banner->state == CourseBanner::STATE_FADE_IN || banner->state == CourseBanner::STATE_SHOWN) {
-                banner->state = CourseBanner::STATE_FADE_OUT;
-                banner->timer = 0;
-            }
+            banner->FadeOut();
         }
         if (nextFlow != -1) {
             selected = PCB_CHOICE_TRACK(SyncSlot_GetRecv()->choice.value);
             reverse = SyncSlot_GetRecv()->choice.bytes.reverse;
-            CoursePulse *pulse = this->pulse;
             if (pulse) {
                 if (reverse == 0) {
                     pulse->FadeOut();
