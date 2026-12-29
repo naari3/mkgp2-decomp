@@ -432,39 +432,39 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
     fx->previousDashFx = fx->dashFx;
     if (fx->timer != 0) --fx->timer;
     if (active && fx->dashFx) {
-        { int i; for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFire_Update);
             if (effect) {
                 effect->variant = (unsigned char)i;
                 effect->work.driver = fx->kart;
                 if (fx->timer) effect->work.tipFire.strong = 1;
             }
-        } }
+        }
     }
     if (g_gameMode == GAMEMODE_VS && fx->kart->localPlayer == 0) return;
     if (active && edge) {
-        { int variant; for (variant = 0; variant < 2; ++variant) {
+        for (int variant = 0; variant < 2; ++variant) {
             if (variant != 0 && fx->kart->effectsEnabled == 0) continue;
-            { int side; for (side = 0; side < 2; ++side) {
-                { int count; for (count = 0; count < 8; ++count) {
+            for (int side = 0; side < 2; ++side) {
+                for (int count = 0; count < 8; ++count) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Tubu_Update);
                     if (effect) {
                         effect->variant = (unsigned char)side;
                         effect->work.driver = fx->kart;
                         effect->work.grain.towardCamera = variant;
                     }
-                } }
-            } }
-        } }
+                }
+            }
+        }
     }
     if (active && edge) {
-        { int i; for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BazookaBlast_Update);
             if (effect) {
                 effect->variant = (unsigned char)i;
                 effect->work.driver = fx->kart;
             }
-        } }
+        }
     }
 }
 
@@ -746,15 +746,15 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
             {
             float color[3] = { 0.5f, 1.0f, 1.6f };
             int order[8] = { 1, 1 };
-            { int i; for (i = 0; i < 2; ++i) {
+            for (int i = 0; i < 2; ++i) {
                 int a = Rand_RangeInt(0, 2);
                 int b = a + Rand_RangeInt(1, 2);
                 if (b >= 3) b -= 3;
                 order[i * 3 + 2] = a;
                 order[i * 3 + 3] = b;
                 order[i * 3 + 4] = 3 - a - b;
-            } }
-            { int i; for (i = 0; i < 8; ++i) {
+            }
+            for (int i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmoke_Update);
                 if (effect) {
                     effect->variant = (unsigned char)kind;
@@ -764,21 +764,21 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
                     effect->work.driftRing.size = color[order[i]];
                     effect->work.landSmoke.outer = i >= 2;
                 }
-            } }
+            }
             }
         }
         break;
     case TERRAIN_WATER_SPLASH:
         if (active) {
             float angle = 0.0f;
-            { int i; for (i = 0; i < 24; ++i) {
+            for (int i = 0; i < 24; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterTip_Update);
                 if (effect) {
                     effect->work.driver = fx->kart;
                     effect->work.turn.yaw = angle;
                 }
                 Angle_TurnBy(angle, 15.0f);
-            } }
+            }
         }
         if (g_cupId != CUP_DN && active) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRing_Update);
@@ -976,7 +976,7 @@ void KartFx_WaterRing_Update(DrawEffect *self)
  * (KartFxState::terrain). */
 void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
-        { int i; for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             StatePair kinds = { { TERRAIN_MUD, TERRAIN_SAND } };
             if (fx->terrain[0] == kinds.value[i] &&
                 fx->terrain[1] == kinds.value[i] &&
@@ -991,11 +991,11 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
                 }
                 fx->smokeCooldown = 6;
             }
-        } }
+        }
     }
     if (fx->smokeCooldown) --fx->smokeCooldown;
-    { int kind; for (kind = 0; kind < 3; ++kind) {
-        { int side; for (side = 0; side < 2; ++side) {
+    for (int kind = 0; kind < 3; ++kind) {
+        for (int side = 0; side < 2; ++side) {
             signed char kinds[3] = { TERRAIN_ROAD, TERRAIN_MUD, TERRAIN_SAND };
             if (fx->terrain[side] == kinds[kind] &&
                 fx->kart->effectsEnabled &&
@@ -1016,8 +1016,8 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
                 else fx->tireMark[kind][side]->finished = TIREMARK_FADE;
                 fx->tireMark[kind][side] = 0;
             }
-        } }
-    } }
+        }
+    }
     if (active && fx->terrain[0] == TERRAIN_WATER_SPLASH && fx->terrain[1] == TERRAIN_WATER_SPLASH && !fx->sideWater) {
         fx->sideWater = DrawEffect_SpawnDirect(KartFx_SideWaterPair_Update);
         if (fx->sideWater) {
@@ -1040,8 +1040,8 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
             state.value[0] = TERRAIN_WATER_SPLASH;
             state.value[1] = TERRAIN_WATER_SPLASH;
         }
-        { int kind; for (kind = 0; kind < 2; ++kind) {
-            { int side; for (side = 0; side < 2; ++side) {
+        for (int kind = 0; kind < 2; ++kind) {
+            for (int side = 0; side < 2; ++side) {
                 StatePair kinds = { { TERRAIN_WATER_SPLASH, TERRAIN_MUD_SPLASH } };
                 if (state.value[side] == kinds.value[kind] && 2.0f <= fx->speed) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudOrWaterTip_Update);
@@ -1053,11 +1053,11 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
                         if (kind == 0 && Rand_RangeIntMax(15) % 2 != 0) effect->work.spray.fromTire = 1;
                     }
                 }
-            } }
-        } }
+            }
+        }
     }
     if (active) {
-        { int side; for (side = 0; side < 2; ++side) {
+        for (int side = 0; side < 2; ++side) {
             if (fx->terrain[side] == TERRAIN_MUD_SPLASH && 2.0f <= fx->speed && !fx->mudCooldown) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Mud_Update);
                 if (effect) {
@@ -1066,7 +1066,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
                 }
                 fx->mudCooldown = 3;
             }
-        } }
+        }
     }
     if (fx->mudCooldown) --fx->mudCooldown;
     if (active && fx->terrain[0] == TERRAIN_GRASS && fx->terrain[1] == TERRAIN_GRASS && !fx->grassAhead) {
@@ -1112,14 +1112,14 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
         if (fx->exhaustGrowth < 0.0) fx->exhaustGrowth = 0.0f;
     }
     if (active && fx->exhaustGrowth) {
-        { int side; for (side = 0; side < 2; ++side) {
+        for (int side = 0; side < 2; ++side) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftBlur_Update);
             if (effect) {
                 effect->variant = (unsigned char)side;
                 effect->work.driver = fx->kart;
                 effect->work.ray.strength = fx->exhaustGrowth;
             }
-        } }
+        }
     }
 }
 
@@ -2586,7 +2586,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
             case PUNCTURE_RIGHT: flames[1] = 1; break;
             }
         }
-        { int i; for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             if (fx->boostPrevious[i] == 0 && flames[i] != 0) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TireCrash_Update);
                 if (effect) {
@@ -2594,7 +2594,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
                     effect->variant = i;
                 }
             }
-        } }
+        }
         fx->boostPrevious[0] = flames[0];
         fx->boostPrevious[1] = flames[1];
     }
@@ -2643,14 +2643,14 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
     if (active && bus->HasFlag(ITEMFX_OIL) &&
         2.0f <= fx->speed && fx->wheelDelay == 0) {
-        { int i; for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_OilSplash_Update);
             if (effect) {
                 effect->variant = (unsigned char)i;
                 effect->work.driver = fx->kart;
             }
             fx->wheelDelay = 3;
-        } }
+        }
     }
     if (fx->wheelDelay) --fx->wheelDelay;
     if (bus->HasFlag(ITEMFX_MEMAI_KIN) && !fx->guruSwirl) {
@@ -3070,14 +3070,14 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
         self->slot.visible = 0;
         if (self->work.driver->effectsEnabled == 0) {
             float yaw = Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx());
-            { int i; for (i = 0; i < 4; ++i) {
+            for (int i = 0; i < 4; ++i) {
                 DrawEffect *spark = DrawEffect_SpawnDirect(KartFx_KlaxonWaveNote_Update);
                 if (spark) {
                     spark->work.driver = self->work.driver;
                     spark->rot.y = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw);
                 }
                 Angle_TurnBy(yaw, 90.0f);
-            } }
+            }
         }
         DrawEffect *ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSpark_Update);
         if (ray) ray->work.driver = self->work.driver;
@@ -3245,13 +3245,13 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
  * driver and ends. */
 void KartFx_CreamSpawner_Update(DrawEffect *self)
 {
-    { int i; for (i = 0; i < 7; ++i) {
+    for (int i = 0; i < 7; ++i) {
         DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_Cream_Update);
         if (piece) {
             piece->variant = (unsigned char)i;
             piece->work.driver = self->work.driver;
         }
-    } }
+    }
     self->Free();
 }
 
