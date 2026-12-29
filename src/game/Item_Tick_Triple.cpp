@@ -85,7 +85,7 @@ void Item_Tick_Triple(ItemObject *self) {
                 ItemObject_SetLaunch(w->child, ITEM_LAUNCH_DISCARD);
                 w->child = 0;
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }

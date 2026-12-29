@@ -19,8 +19,8 @@ static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int 
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(item, scale);
-    if (Item_OrbitAnchorKart(item, anchor, *timer, spinX, spinY)) {
+    item->EaseScale(scale);
+    if (item->OrbitAnchorKart(anchor, *timer, spinX, spinY)) {
         Item_Finish(item);
     }
 }
@@ -101,7 +101,7 @@ static inline void Item_DropAndFade(ItemObject *item, float *height, float scale
         *height = item->position.y - *height;
         item->step++;
     case ITEM_STEP_RUN:
-        Item_EaseScale(item, scale);
+        item->EaseScale(scale);
         Item_AdvanceProjectileSimple(targetHeight, 1.0f, item, height);
         Item_FadeOut(item, 0.1f);
         break;

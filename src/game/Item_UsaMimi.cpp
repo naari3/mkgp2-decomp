@@ -131,11 +131,11 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_EaseScale(self, 2.0f);
-    collision = ItemCollision_Check(self);
+    self->EaseScale(2.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -178,7 +178,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.1f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -211,12 +211,12 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
-                ItemHit_Dispatch(self, 0, &self->position, sub->target);
+                self->DispatchHit(0, &self->position, sub->target);
                 ItemObject *ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
                 ears->common.target = sub->target;
             }
@@ -249,7 +249,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* The steps of the rabbit ears' drop (0 is ITEM_STEP_SETUP). */
@@ -304,7 +304,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

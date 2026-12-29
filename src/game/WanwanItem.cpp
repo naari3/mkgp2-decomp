@@ -220,13 +220,13 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             break;
         }
         Fall(self);
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, 0.087266445f);
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
-        Item_EaseScale(self, 1.5f);
+        self->EaseScale(1.5f);
         if (self->sprite.anim == 1 && self->sprite.state == 1) {
             Item_StartSpriteAnim(self, 2);
         }
@@ -235,7 +235,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->timers[3] = 30;
         }
         if (work->homing != 0) {
-            Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+            self->HomingScanAndSteer(&self->rotation.y, 0);
             work->u14.angle = self->rotation.y;
         } else if (self->subStep == WANWAN_RUN_STEER) {
             if (work->timers[1] == 0) {
@@ -288,7 +288,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 work->u18.f = 0.0f;
             }
         }
-        int hit = ItemCollision_Check(self);
+        int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
@@ -299,7 +299,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
             if (work->homing == ItemTracker_GetTargetKart(self)) {
@@ -346,7 +346,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->mode = ITEM_REACT_ITEM_HIT;
             return;
         }
-        if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
+        if (self->CheckWallCollision(&wallNormal, 0) != 0) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, 3);
             if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -362,7 +362,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->mode = ITEM_REACT_WALL;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, (-3.0f), &landed, 0) != 0) {
+        if (self->AdvanceFallingDrop((-3.0f), &landed, 0) != 0) {
             if (landed != 0) {
                 SoundMgr_PlaySE_Positional(0xad, self->position, 0);
                 SoundMgr_PlaySE_Positional(0xb5, self->position, 0);
@@ -391,7 +391,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
 }
 
 static void Slow(ItemObject *self) {
-    Item_EaseScale(self, 1.5f);
+    self->EaseScale(1.5f);
 }
 
 static float TipForward(float x) {

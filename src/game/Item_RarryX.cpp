@@ -59,7 +59,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 0.8f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, 2, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -156,7 +156,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         self->sprite.InitBillboard(ITEMMODEL_SMOKE_POLY);
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
@@ -169,8 +169,8 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -184,7 +184,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -204,10 +204,10 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             } else {
                 Item_React(self, ITEM_REACT_PUSHED);
             }
-        } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+        } else if (self->RemoveHitEntry(w->timers[0], 0)) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     case ITEM_STATE_REACT:
@@ -230,7 +230,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);

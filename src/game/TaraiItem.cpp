@@ -78,7 +78,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
         }
     }
     if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x);
-    Item_EaseScale(item, 3.0f);
+    item->EaseScale(3.0f);
 }
 
 /* The tub's (and gold tub's) frame: TickActive while it is active; on a
@@ -158,12 +158,12 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             Item_ShowFadingIn(item);
             item->subStep++;
         case ITEM_STEP_RUN: {
-            if (Kart_IsFirstPersonViewer(state->driver)) item->sprite.animated = 0;
+            if (state->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                Item_HoldInHandEuler(item, bind, sBindRotation, 1, 3.0f);
+                item->HoldInHandEuler(bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -197,14 +197,14 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         default:
             break;
         }
-        Item_HomingScanAndSteer(item, 0, 0);
-        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        item->HomingScanAndSteer(0, 0);
+        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->position);
         item->rotation.y = Angle_Wrap(0.34906578f + item->rotation.y);
         state->u18.lift = Angle_Wrap(0.5235987f + state->u18.lift);
         item->rotation.x = 0.26179934f * sinf(state->u18.lift);
-        Item_EaseScale(item, 3.0f);
+        item->EaseScale(3.0f);
         {
             state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
                 Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
@@ -227,7 +227,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Vec wall;
-        if (Item_CheckWallCollision(item, &wall, 0)) {
+        if (item->CheckWallCollision(&wall, 0)) {
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
             item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
@@ -275,7 +275,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
     Vec root, joint;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-    if (Kart_IsFirstPersonViewer(state->target)) item->sprite.animated = 0;
+    if (state->target->IsFirstPersonViewer()) item->sprite.animated = 0;
     else item->sprite.animated = 1;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -324,11 +324,11 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         }
         if (state->u18.lift <= 0.0f) {
             int effect = state->target->GetItemCollision();
-            KartItem_ApplyEffectToTarget(item, state->target, effect);
+            item->ApplyEffectToTarget(state->target, effect);
             switch (effect) {
             case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
-                ItemHit_Dispatch(item, 0, &item->position, state->target);
+                item->DispatchHit(0, &item->position, state->target);
                 {
                     SoundMgr_PlaySE_Positional(0x85, item->position, 0);
                 }
@@ -367,7 +367,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 return;
             }
         }
-        Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
+        item->EaseScale(3.0f * state->target->GetItemSizeFactor());
         break;
     case TARAI_RETREAT:
         switch (item->subStep) {
@@ -390,7 +390,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = Angle_Wrap(0.05235986411571503f + item->rotation.x);
-        Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
+        item->EaseScale(3.0f * state->target->GetItemSizeFactor());
         break;
     case TARAI_TETHER:
         switch (item->subStep) {

@@ -16,7 +16,6 @@ void ItemObjectManager_Update();
 ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal);
 ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind);
-void ItemObject_FreeToPool(ItemObject *item);
 
 }
 

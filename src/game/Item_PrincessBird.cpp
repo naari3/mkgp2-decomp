@@ -147,13 +147,13 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case ITEM_CHASE_RUN:
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -198,7 +198,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAE, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
@@ -225,7 +225,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
         if (sub->target) {
-            Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+            self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
             self->step = ITEM_REBOUND_SLIDE;
             self->subStep = 0;
         } else {
@@ -239,7 +239,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
-                ItemHit_Dispatch(self, 0, 0, sub->target);
+                self->DispatchHit(0, 0, sub->target);
             }
             Vec3_Copy(&self->velocity, &sub->anchor);
             self->step = ITEM_REBOUND_FADE;
@@ -271,7 +271,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += 0.1f;
         break;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
@@ -290,8 +290,8 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+    self->EaseScale(2.0f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

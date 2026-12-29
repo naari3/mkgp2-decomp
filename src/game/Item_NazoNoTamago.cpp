@@ -51,7 +51,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
     if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        self->DispatchHit(0, &self->position, sub->target);
         switch (sub->u00.directHit) {
         case 0:
             self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
@@ -181,19 +181,19 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             sub->timers[0] = 900;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
         }
 
-        Item_EaseScale(self, 3.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(3.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT: {
             short alias;
@@ -251,11 +251,11 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (Item_CheckWallCollision(self, &n, 0)) {
+            if (self->CheckWallCollision(&n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
-            if (Item_AdvanceFallingDrop(self, 4.0f, &landed, 0)) {
+            if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
@@ -266,7 +266,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
+        if (self->RemoveHitEntry(sub->timers[0], 0)) {
             Item_HitOff(self);
             Item_Dispose(self);
         }
@@ -295,7 +295,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     if (self->mode == ITEM_REACT_FELL) {
         self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
     }
-    Item_EaseScale(self, 3.0f);
+    self->EaseScale(3.0f);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the

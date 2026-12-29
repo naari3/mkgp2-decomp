@@ -88,6 +88,32 @@ struct ItemObject {
     float ProbeForward();
     float ProbeLateral();
     void DestroySlots();
+    /* Members from free functions (tools/helpers/to_member.py). */
+    void EaseScale(float scalar);
+    int CheckWallCollision(Vec *outNormal, Vec *outHitPosition);
+    void HomingScanAndSteer(float *yaw, int scanEnabled);
+    int AdvanceFallingDrop(float clearance, int *landed, float *outGroundY);
+    void AccelClampVelocity(float maxSpeed, float increment);
+    int OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY);
+    void PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int *state);
+    void HoldInHand(Vec offset, Vec rotation, int mode, float baseScale);
+    void HoldInHandEuler(Vec offset, Vec euler, int mode, float scale);
+    void HoldOnItemSetHand(ItemObject *attachment, int mode, float height, float yaw, float scale);
+    int AdvanceTrackedHomingState(Vec *velocity, float step);
+    int AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity);
+    void PropagateHitToAllDrivers(KartDriver *excluded);
+    void PropagateHitToDriversInRadius(KartDriver *excluded);
+    void SpawnGroundExplosionAndFX();
+    void KnockOffStuckOnTarget(KartDriver *target);
+    void DecrementCategoryBudget();
+    int CheckCollision();
+    int IsContactActive();
+    void DispatchHit(signed char kind, Vec *pos, KartDriver *kart);
+    KartDriver *GetContactKart();
+    int AddHitEntry();
+    unsigned char RemoveHitEntry(int unused, int *outTotal);
+    void ApplyEffectToTarget(KartDriver *target, int collision);
+    void FreeToPool();
 };
 
 /* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite

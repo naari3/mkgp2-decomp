@@ -197,16 +197,16 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_EaseScale(self, 1.0f);
-        switch (ItemCollision_Check(self)) {
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        self->EaseScale(1.0f);
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
-            ItemHit_Dispatch(self, 0, &self->position, 0);
+            self->DispatchHit(0, &self->position, 0);
             Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
@@ -246,7 +246,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
             Item_React(self, ITEM_REACT_WALL);
@@ -515,7 +515,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     }
-    Item_EaseScale(self, 0.8f * w->target->GetItemSizeFactor());
+    self->EaseScale(0.8f * w->target->GetItemSizeFactor());
     Item_HideInFirstPerson(self, w->target);
 }
 
@@ -536,8 +536,8 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
+    self->EaseScale(1.0f);
+    if (self->OrbitAnchorKart(&w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

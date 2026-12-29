@@ -165,7 +165,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         w->timers[2] = 10;
         w->phase = 0.0f;
         self->subStep++;
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
     case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             self->velocity.x = 0.0f;
@@ -177,8 +177,8 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         break;
     }
     self->velocity.y = -1.0f;
-    Item_EaseScale(self, 0.8f);
-    hit = ItemCollision_Check(self);
+    self->EaseScale(0.8f);
+    hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -188,7 +188,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         }
         if (hit == ITEMCOLL_HIT) {
-            ItemHit_Dispatch(self, 0, &self->position, 0);
+            self->DispatchHit(0, &self->position, 0);
         }
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_HIT_KART);
@@ -214,11 +214,11 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &normal, &pos)) {
+    if (self->CheckWallCollision(&normal, &pos)) {
         self->position.x = pos.x;
         self->position.z = pos.z;
     }
-    Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
+    self->AdvanceFallingDrop(0.0f, 0, &groundY);
     self->position.y -= w->Bob();
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
@@ -236,7 +236,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if (6.283184f <= self->rotation.y) {
         self->rotation.y -= 6.283184f;
     }
-    if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+    if (self->RemoveHitEntry(w->timers[0], 0)) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
     }
@@ -249,7 +249,7 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
 
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
-    Item_EaseScale(self, 0.8f);
+    self->EaseScale(0.8f);
     float s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y -= (5.0f * s + 5.0f);
     sub->phase += 0.004166667f;

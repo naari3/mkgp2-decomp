@@ -190,7 +190,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
             for (i = 1; i < 4; i++) {
                 DrawEffect_FreeAndClear(&work->fx[i]);
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }
@@ -237,11 +237,11 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor());
-    Item_PropagateHitToDriversInRadius(self, w->driver);
+    self->PropagateHitToDriversInRadius(w->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 15.0f * HighBeam_Scale(self);
-    Item_PropagateHitToDriversInRadius(self, w->driver);
+    self->PropagateHitToDriversInRadius(w->driver);
 
     DrawEffect *e = w->fx[0];
     if (e != 0) {

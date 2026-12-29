@@ -142,7 +142,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 2.5f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 2.5f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -182,8 +182,8 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-        Item_EaseScale(self, 5.0f);
-        collision = ItemCollision_Check(self);
+        self->EaseScale(5.0f);
+        collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -227,7 +227,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult, 0) != 0) {
             if (sub->bounces != 0) {
                 sub->bounces--;
             }
@@ -241,7 +241,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) != 0) {
+        if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
@@ -324,15 +324,15 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
 
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+    self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-    Item_EaseScale(self, 5.0f);
-    if (Item_CheckWallCollision(self, &normal, 0)) {
+    self->EaseScale(5.0f);
+    if (self->CheckWallCollision(&normal, 0)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
     }
-    if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) && landed != 0) {
+    if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) && landed != 0) {
         self->velocity.y *= -0.2f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
@@ -353,7 +353,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);
+        item->PrepareHitRebound(&state->vel, &state->anchor, &state->timers[0]);
         item->step++;
         break;
     case ITEM_STEP_RUN:
@@ -361,13 +361,13 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     }
     if (state->timers[0] == 0) {
         if (state->directHit) {
-            ItemHit_Dispatch(item, 0, 0, state->target);
+            item->DispatchHit(0, 0, state->target);
         }
         TaruItem_Shatter(item, state);
     } else {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
-        Item_EaseScale(item, 5.0f);
+        item->EaseScale(5.0f);
         item->rotation.x = Angle_Wrap(0.26179934f + item->rotation.x);
     }
 }

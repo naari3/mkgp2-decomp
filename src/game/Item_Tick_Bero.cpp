@@ -47,8 +47,8 @@ void Item_Tick_Bero(ItemObject *self) {
                 self->sprite.animated = 0;
             }
         }
-        if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
-            ItemHit_Dispatch(self, 0, 0, 0);
+        if (self->CheckCollision() == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
+            self->DispatchHit(0, 0, 0);
             ItemTracker_GetTargetKart(self)->CancelItem();
             w->driver->itemResult = 1;
         }

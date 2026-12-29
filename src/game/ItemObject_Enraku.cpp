@@ -105,9 +105,9 @@ void Item_Tick_Enraku(ItemObject *self) {
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude(&d), &d, &d);
         if (self->sprite.animated) {
-            Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, self->sprite.alpha);
+            w->eff->SmokeCloud_DriveSubslots(jp, d, self->sprite.alpha);
         } else {
-            Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, 0.0f);
+            w->eff->SmokeCloud_DriveSubslots(jp, d, 0.0f);
         }
     }
     ItemObject_TickTimers(w->timers);
@@ -135,7 +135,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 1.2f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -162,10 +162,10 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             break;
         }
         self->velocity.y += -0.1f;
-        Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+        self->HomingScanAndSteer(&self->rotation.y, 1);
         self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -175,7 +175,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
+                self->DispatchHit(0, &self->position, 0);
             }
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
@@ -206,12 +206,12 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0)) {
+        if (self->CheckWallCollision(0, 0)) {
             Item_HitOffAndStop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
+        if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed != 0) {
                 Item_HitOffAndStop(self);
                 Item_React(self, ITEM_REACT_LANDED);
@@ -240,7 +240,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     }
     self->velocity.y += -0.1f;
     self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
     }
@@ -299,8 +299,8 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    self->EaseScale(2.0f);
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

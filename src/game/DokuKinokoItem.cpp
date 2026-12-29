@@ -91,9 +91,9 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         if (self->kind != ITEM_KINOKO_HOU_2_HIT) {
-            ItemObject_DecrementCategoryBudget(self);
+            self->DecrementCategoryBudget();
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -111,7 +111,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->kind == ITEM_KINOKO_HOU_2_HIT) {
-            Item_SpawnGroundExplosionAndFX(self);
+            self->SpawnGroundExplosionAndFX();
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
@@ -130,7 +130,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            Item_HoldOnItemSetHand(self, sub->child, 1, 0.5f, 2.8797927f, 1.0f);
+            self->HoldOnItemSetHand(sub->child, 1, 0.5f, 2.8797927f, 1.0f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -173,11 +173,11 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             RaceVoice_OnItemMove(&self->position.x);
             break;
         case ITEM_GENKAKU_KINOKO:
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             Item_AccelForClass(self, 12.0f, 17.0f);
             break;
         case ITEM_KINOKO_HOU_2_HIT:
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity);
             scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
             if (sub->homing != 0) {
@@ -194,8 +194,8 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             Vec3_ScaleXZ(&self->velocity, &self->velocity, scaleF);
             break;
         }
-        Item_EaseScale(self, 2.0f);
-        int collision = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        int collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -239,7 +239,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         Vec wallResult;
-        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult, 0) != 0) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -313,7 +313,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
         break;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
@@ -324,7 +324,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         self->step = self->step + 1;
         /* fallthrough */
     case ITEM_REBOUND_SLIDE:
@@ -337,7 +337,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (sub->u00.directHit != 0) {
-                ItemHit_Dispatch(self, 0, &self->position, sub->target);
+                self->DispatchHit(0, &self->position, sub->target);
             }
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             sub->anchor.y = 2.0f;
@@ -361,7 +361,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
     Item_HideInFirstPerson(self, sub->target);
 }
 

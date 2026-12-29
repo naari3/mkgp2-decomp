@@ -72,14 +72,14 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &w->offset, &w->anchor, &w->timers[0]);
+        self->PrepareHitRebound(&w->offset, &w->anchor, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
         if (w->bounces) {
-            ItemHit_Dispatch(self, 0, 0, w->target);
+            self->DispatchHit(0, 0, w->target);
         }
         Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
         Item_Finish(self);
@@ -87,7 +87,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
     Mtx44_GetTranslation_RowMajor(&tp, w->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &tp, &w->offset);
-    Item_EaseScale(self, 1.2f);
+    self->EaseScale(1.2f);
 }
 
 /* A fire ball (billboard fireball_mario / fireball_luigi.dat): held and
@@ -253,7 +253,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
@@ -264,8 +264,8 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             }
             break;
         }
-        Item_EaseScale(self, 1.2f);
-        int hit = ItemCollision_Check(self);
+        self->EaseScale(1.2f);
+        int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -312,7 +312,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             return;
         }
         if (self->subStep == FIREBALL_BOUNCE) {
-            if (Item_CheckWallCollision(self, &n, 0)) {
+            if (self->CheckWallCollision(&n, 0)) {
                 Item_BounceOffWall(1.0f, 0.0f, self, n, 0, 0);
                 self->rotation.y = Vec3_ToYaw(&n);
                 if (w->bounces != 0) {
@@ -336,7 +336,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 }
             }
             self->position.y -= self->velocity.y;
-            if (Item_AdvanceFallingDrop(self, 0.6f, &landed, &gy)) {
+            if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
                 self->position.y += self->velocity.y;
                 self->position.y += gy - w->u18.groundY;
                 w->u18.groundY = gy;
@@ -387,7 +387,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
         }
     }
     self->position.y -= self->velocity.y;
-    if (Item_AdvanceFallingDrop(self, 0.6f, &landed, &gy)) {
+    if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
         self->position.y += self->velocity.y;
         self->position.y += gy - w->u18.groundY;
         w->u18.groundY = gy;
@@ -399,7 +399,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
         self->position.y += self->velocity.y;
     }
     self->velocity.y += -0.5f;
-    Item_EaseScale(self, 1.2f);
+    self->EaseScale(1.2f);
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
@@ -418,8 +418,8 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.2f);
-    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    self->EaseScale(1.2f);
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

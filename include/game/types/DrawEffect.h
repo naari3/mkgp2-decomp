@@ -10,6 +10,8 @@ struct AnimState;
 struct ItemObject;
 struct DebrisResponder;
 struct BurstParticle;
+struct KartFxState;
+struct ItemEffectBus;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
@@ -102,6 +104,24 @@ struct DrawEffect {
     int GetDoneFlag();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
+    /* Members from free functions (tools/helpers/to_member.py). */
+    void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
+    void GlowTrail_FollowItem(Vec position, float scale, float intensity);
+    void SparkSpray_PlaceChildren(Vec position, float scale, float alpha);
+    void OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha);
+    void RainOrSnow_FollowItem(Vec position, float scale, float alpha);
+    void ThunderUp_FollowItem(Vec pos, float scale, float alpha);
+    void TipSparkPair_FollowItem(Vec position, float scale, float alpha);
+    void SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha);
+    void Kakukaku_FollowItem(Vec pos, float scale, float alpha);
+    void ChainBuildMatrix(float m[4][4]);
+    void ChainUpdateEnds();
+    void ChainLink(DrawEffect *prev);
+    void DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active);
+    void DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int active);
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

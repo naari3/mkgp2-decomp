@@ -124,7 +124,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);
-            if (Kart_IsFirstPersonViewer(sub->driver)) {
+            if (sub->driver->IsFirstPersonViewer()) {
                 self->sprite.flags |= 2;
             } else {
                 self->sprite.flags &= ~2;
@@ -162,20 +162,20 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             }
             break;
         case ITEM_CHASE_RUN:
-            Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
+            self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
                                     (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
 
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_EaseScale(self, 1.0f);
-        switch (ItemCollision_Check(self)) {
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        self->EaseScale(1.0f);
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             alias = ItemAlias_HitRemapLookup(self->kind);
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
@@ -210,7 +210,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             }
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0) != 0) {
+        if (self->CheckWallCollision(0, 0) != 0) {
             Item_HitOffAndStop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
@@ -236,7 +236,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
     Vec3_Scale(0.9f, &self->velocity, &self->velocity);
     if (sub->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
@@ -290,7 +290,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(sub->target)) {
+    if (sub->target->IsFirstPersonViewer()) {
         self->sprite.flags |= 2;
     } else {
         self->sprite.flags &= ~2;
@@ -323,7 +323,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);
     }
-    Item_EaseScale(self, 0.6f * sub->target->GetItemSizeFactor());
+    self->EaseScale(0.6f * sub->target->GetItemSizeFactor());
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
@@ -344,8 +344,8 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.26179934f) != 0) {
+    self->EaseScale(1.0f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.0f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

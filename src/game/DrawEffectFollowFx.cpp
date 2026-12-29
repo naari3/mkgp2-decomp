@@ -415,7 +415,7 @@ void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale
                 }
             }
         }
-        Effect_SparkSpray_PlaceChildren(group->children[2], position, scale, alpha);
+        group->children[2]->SparkSpray_PlaceChildren(position, scale, alpha);
     }
 }
 

@@ -554,7 +554,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 ||
+    if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
         self->work.scaled.grow += 0.1f;
         self->slot.alpha -= 0.1f;
@@ -613,7 +613,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 ||
+    if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
         self->slot.alpha -= 0.2f;
         if (self->slot.alpha < 0.0f) {

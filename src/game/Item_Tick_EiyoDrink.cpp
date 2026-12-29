@@ -58,6 +58,6 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
             w->fx->finished = 1;
         }
         w->fx = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
     }
 }

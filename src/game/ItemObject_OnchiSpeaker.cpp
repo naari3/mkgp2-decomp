@@ -96,9 +96,9 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     if (item->sprite.animated) {
-        Effect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
+        state->effect->OnchiSoundWave_FollowItem(item->position, item->scale, item->sprite.alpha);
     } else {
-        Effect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
+        state->effect->OnchiSoundWave_FollowItem(item->position, item->scale, 0.0f);
     }
     ItemObject_TickTimers(state->timers);
 }
@@ -157,16 +157,16 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_HomingScanAndSteer(item, &item->rotation.y, 0);
-        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        item->HomingScanAndSteer(&item->rotation.y, 0);
+        item->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-        Item_EaseScale(item, 3.0f);
-        switch (ItemCollision_Check(item)) {
+        item->EaseScale(3.0f);
+        switch (item->CheckCollision()) {
         case ITEMCOLL_HIT: {
             short hit = ItemAlias_HitRemapLookup(item->kind);
             RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);
-            ItemHit_Dispatch(item, 0, 0, 0);
+            item->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
         }
@@ -205,7 +205,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             }
             return;
         }
-        if (Item_CheckWallCollision(item, &wall, 0)) {
+        if (item->CheckWallCollision(&wall, 0)) {
             Item_HitOff(item);
             BounceSpeaker(item, &wall);
             Item_React(item, ITEM_REACT_WALL);
@@ -254,7 +254,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
             return;
         }
     }
-    Item_EaseScale(item, 3.0f);
+    item->EaseScale(3.0f);
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
         item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
@@ -337,7 +337,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             }
             state->timers[2] = 10;
         }
-        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
+        item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         state->u14.t += 0.05f;
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
@@ -383,7 +383,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             break;
         }
         item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
-        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
+        item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
         Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
@@ -413,8 +413,8 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(item, 3.0f);
-    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+    item->EaseScale(3.0f);
+    if (item->OrbitAnchorKart(&state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(item);
     }
 }

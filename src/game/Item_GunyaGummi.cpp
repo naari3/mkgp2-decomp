@@ -204,11 +204,11 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_EaseScale(self, 2.0f);
-    collision = ItemCollision_Check(self);
+    self->EaseScale(2.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -250,7 +250,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.05f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -286,7 +286,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
     self->velocity.y += -0.1f;
     {
         self->scale /= (0.2f * sinf(w->u14.groundY) + 1.0f);
@@ -296,7 +296,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         self->scale *= (0.1f * sinf(w->u14.groundY) + 1.0f);
     }
 
-    int hit = ItemCollision_Check(self);
+    int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_NONE:
         break;
@@ -323,7 +323,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     if (w->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if (Item_CheckWallCollision(self, &n, 0)) {
+    if (self->CheckWallCollision(&n, 0)) {
         Item_BounceOffWall(0.05f, 2.0f, self, n, 0xCB, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
     }
@@ -349,12 +349,12 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->offset, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->offset, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
             if (sub->directHit) {
-                ItemHit_Dispatch(self, 0, &self->position, sub->target);
+                self->DispatchHit(0, &self->position, sub->target);
             }
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             for (int i = 0; i < 3; i++) {
@@ -385,7 +385,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     }
     Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
     Item_HideInFirstPerson(self, sub->target);
 }
 
@@ -446,7 +446,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);

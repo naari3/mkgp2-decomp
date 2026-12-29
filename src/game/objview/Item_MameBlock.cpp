@@ -107,7 +107,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HoldInHand(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
+    self->HoldInHand(g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
     Item_HideInFirstPerson(self, state->driver);
     switch (state->launch) {
     case ITEM_LAUNCH_RELEASE:
@@ -155,8 +155,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     }
     step = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
     maxSpeed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, maxSpeed, step);
-    Item_EaseScale(self, 2.0f);
+    self->AccelClampVelocity(maxSpeed, step);
+    self->EaseScale(2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,
                                                          Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
     if (state->target != 0) {
@@ -185,7 +185,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         self->mode = ITEM_REACT_PUSHED;
         return;
     }
-    if (Item_CheckWallCollision(self, &wall, 0)) {
+    if (self->CheckWallCollision(&wall, 0)) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
@@ -268,12 +268,12 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
         if (state->u18.lift <= 0.0f) {
             int result = state->target->GetItemCollision();
-            KartItem_ApplyEffectToTarget(self, state->target, result);
+            self->ApplyEffectToTarget(state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:
                 alias = ItemAlias_HitRemapLookup(self->kind);
                 RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
-                ItemHit_Dispatch(self, 0, &self->position, state->target);
+                self->DispatchHit(0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                 if (effect != 0) {
@@ -336,7 +336,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         Vec3_Add_DestFirst(&self->position, &root, &state->anchor);
         break;
     }
-    Item_EaseScale(self, 5.0f);
+    self->EaseScale(5.0f);
     Item_HideInFirstPerson(self, state->target);
 }
 
@@ -348,7 +348,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
         self->step++;
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
-        Item_EaseScale(self, 2.0f);
+        self->EaseScale(2.0f);
         if (state->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
@@ -371,8 +371,8 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+    self->EaseScale(2.0f);
+    if (self->OrbitAnchorKart(&state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = ITEM_STEP_SETUP;
@@ -391,7 +391,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
         state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
-        Item_EaseScale(self, 2.0f);
+        self->EaseScale(2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
         {
             self->sprite.alpha -= 0.1f;

@@ -108,23 +108,23 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
  * its Effect_OnchiSoundWave_Update effect: places it between the item and
  * the camera, scales it and fades it in. */
-void Effect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha) {
+void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha) {
     Vec delta;
     Vec pos;
 
-    if (self != 0) {
+    if (this != 0) {
         Vec3_Subtract_DestFirst(&delta, &origin, &g_drawEffectCamera.eye);
         Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude(&delta))), &delta, &delta);
-        Vec3_Add_DestFirst(&self->pos, &origin, &delta);
-        self->scale = 1.5f * speed;
-        self->work.fade.level += 0.02f;
-        if (1.0f < self->work.fade.level) {
-            self->work.fade.level = 1.0f;
+        Vec3_Add_DestFirst(&this->pos, &origin, &delta);
+        scale = 1.5f * speed;
+        work.fade.level += 0.02f;
+        if (1.0f < work.fade.level) {
+            work.fade.level = 1.0f;
         }
-        self->slot.alpha = alpha * self->work.fade.level;
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
-        self->slot.visible = 1;
+        slot.alpha = alpha * work.fade.level;
+        slot.SetPositionFromVec(this->pos);
+        slot.SetScaleUniform(scale);
+        slot.visible = 1;
     }
 }
 
@@ -611,7 +611,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_RUN:
             break;
         }
-        if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 ||
+        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
             self->work.timers[0] == 0) {
             self->work.orb.alpha -= 0.05f;
             if (self->work.orb.alpha < 0.0f) {
@@ -787,25 +787,25 @@ void Effect_RainOrSnow_Init(DrawEffect *self) {
 
 /* Called by the cloud item each frame for its Effect_RainOrSnow_Init
  * effect: fade, position, scale and visibility. */
-void Effect_RainOrSnow_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
-    if (self != 0) {
-        if (self->work.flags[0] != 0) {
-            self->work.fade.level += 0.05f;
-            if (1.0f < self->work.fade.level) {
-                self->work.fade.level = 1.0f;
+void DrawEffect::RainOrSnow_FollowItem(Vec position, float scale, float alpha) {
+    if (this != 0) {
+        if (work.flags[0] != 0) {
+            work.fade.level += 0.05f;
+            if (1.0f < work.fade.level) {
+                work.fade.level = 1.0f;
             }
         } else {
-            self->work.fade.level -= 0.1f;
-            if (self->work.fade.level < 0.0f) {
-                self->work.fade.level = 0.0f;
+            work.fade.level -= 0.1f;
+            if (work.fade.level < 0.0f) {
+                work.fade.level = 0.0f;
             }
         }
-        Vec3_Copy(&self->pos, &position);
-        self->slot.SetPositionFromVec(self->pos);
-        self->scale = scale;
-        self->slot.SetScaleVec3(2.0f * self->scale, 2.2f * self->scale, self->scale);
-        self->slot.alpha = self->work.fade.level * alpha;
-        self->slot.visible = 1;
+        Vec3_Copy(&pos, &position);
+        slot.SetPositionFromVec(pos);
+        this->scale = scale;
+        slot.SetScaleVec3(2.0f * this->scale, 2.2f * this->scale, this->scale);
+        slot.alpha = work.fade.level * alpha;
+        slot.visible = 1;
     }
 }
 
@@ -825,24 +825,24 @@ void Effect_ThunderUp_Init(DrawEffect *self) {
 /* Called by the cloud item (Item_Kumo.cpp) each frame: moves its
  * Effect_ThunderUp_Init effect to the item, restarting the animation, and
  * scales and fades it. */
-void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
-    if (self != 0) {
-        if (self->work.flags[1] && !self->work.flags[0]) {
-            self->slot.SetAnimFrame(0.0f);
-            self->slot.visible = 1;
-            self->work.flags[1] = 0;
+void DrawEffect::ThunderUp_FollowItem(Vec pos, float scale, float alpha) {
+    if (this != 0) {
+        if (work.flags[1] && !work.flags[0]) {
+            slot.SetAnimFrame(0.0f);
+            slot.visible = 1;
+            work.flags[1] = 0;
         }
-        if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
-            self->slot.visible = 0;
+        if ((signed char)slot.state == SPRITE_ANIM_DONE) {
+            slot.visible = 0;
         }
-        if (self->work.flags[0]) {
-            self->slot.visible = 0;
+        if (work.flags[0]) {
+            slot.visible = 0;
         }
-        Vec3_Copy(&self->pos, &pos);
-        self->slot.SetPositionFromVec(self->pos);
-        self->scale = 0.7f * scale;
-        self->slot.SetScaleUniform(self->scale);
-        self->slot.alpha = alpha;
+        Vec3_Copy(&this->pos, &pos);
+        slot.SetPositionFromVec(this->pos);
+        this->scale = 0.7f * scale;
+        slot.SetScaleUniform(this->scale);
+        slot.alpha = alpha;
     }
 }
 
@@ -1188,10 +1188,10 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
  * JigenBakudanItem) each frame for their Effect_TipSparkPair_Update
  * effect: moves the two orbiting children and keeps their positional
  * sound. */
-void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
-    if (self != 0) {
-        DrawEffectWork *group = &self->work;
-        Vec3_Copy(&self->pos, &position);
+void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha) {
+    if (this != 0) {
+        DrawEffectWork *group = &work;
+        Vec3_Copy(&pos, &position);
         group->turn.yaw = Angle_Wrap(0.26179934f + group->turn.yaw);
         float childScale = 0.2f * scale;
         for (int i = 0; i < 2; i++) {
@@ -1223,10 +1223,10 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
         if (group->flags[0] < 0) {
             group->flags[0] = SoundMgr_FindFreeSEChannel(0xBA);
             if (group->flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(0xBA, self->pos, group->flags[0]);
+                SoundMgr_PlaySE_Positional(0xBA, pos, group->flags[0]);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(0xBA, self->pos, group->flags[0]);
+            SoundMgr_PlaySE_WithChannel(0xBA, pos, group->flags[0]);
         }
     }
 }

@@ -56,6 +56,6 @@ void Item_Tick_MameDrink(ItemObject *self) {
             w->fx->finished = 1;
         }
         w->fx = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
     }
 }

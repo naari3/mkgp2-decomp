@@ -847,7 +847,7 @@ void KartVisual::Tick(int display) {
 void KartVisual::SubmitRender() {
     Vec pos;
 
-    if (Kart_IsFirstPersonViewer(this->driver) == 0 && this->renderFrames > 0) {
+    if (this->driver->IsFirstPersonViewer() == 0 && this->renderFrames > 0) {
         this->model->GetJObjPositionVec(&pos);
         teSingleton<clDrawManager>::GetInstance()
             ->AddSorted(KartVisual_RenderCallback, this->model, pos.x, pos.y, pos.z, 30.0f);

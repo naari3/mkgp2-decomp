@@ -8,7 +8,7 @@
 
 #include "game/types/DrawEffect.h"
 
-struct KartDriver;
+#include "game/types/KartDriver.h"
 
 /* Copy the effect's roll and uniform scale into its slot. */
 static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)
@@ -21,7 +21,7 @@ static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)
  * first-person view), show it otherwise. */
 static inline void DrawEffect_HideInFirstPerson(DrawEffect *e, struct KartDriver *kart)
 {
-    if (Kart_IsFirstPersonViewer(kart)) e->slot.visible = 0;
+    if (kart->IsFirstPersonViewer()) e->slot.visible = 0;
     else e->slot.visible = 1;
 }
 

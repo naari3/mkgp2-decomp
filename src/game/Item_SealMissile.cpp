@@ -130,9 +130,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_HoldInHandEuler(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
+                self->HoldInHandEuler(sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
-                Item_HoldInHandEuler(self, sRenderOffset, sRenderRotation, 1, 1.4f);
+                self->HoldInHandEuler(sRenderOffset, sRenderRotation, 1, 1.4f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -166,24 +166,24 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             }
             break;
         case ITEM_CHASE_RUN:
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+        self->HomingScanAndSteer(&self->rotation.y, 0);
         self->rotation.x = Vec3_ToPitch(&self->velocity);
         if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            Item_EaseScale(self, 2.0f);
+            self->EaseScale(2.0f);
         } else {
-            Item_EaseScale(self, 1.5f);
+            self->EaseScale(1.5f);
         }
-        switch (ItemCollision_Check(self)) {
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
             w->target = ItemTracker_GetTargetKart(self);
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             Item_HitOff(self);
             Item_PopUp(self, 0.2f);
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -225,7 +225,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             Item_HitOff(self);
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0xAA, 2);
@@ -311,9 +311,9 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-        Item_EaseScale(self, 2.0f);
+        self->EaseScale(2.0f);
     } else {
-        Item_EaseScale(self, 1.5f);
+        self->EaseScale(1.5f);
     }
 }
 
@@ -499,7 +499,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         }
         break;
     }
-    Item_EaseScale(self, 2.0f * w->target->GetItemSizeFactor());
+    self->EaseScale(2.0f * w->target->GetItemSizeFactor());
 }
 
 /* The cans on the kart they hit: drawn onto the clamp point, then held
@@ -736,7 +736,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         break;
     }
-    Item_EaseScale(self, 0.8f * w->target->GetItemSizeFactor());
+    self->EaseScale(0.8f * w->target->GetItemSizeFactor());
 }
 
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w) {
@@ -755,11 +755,11 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-        Item_EaseScale(self, 2.0f);
+        self->EaseScale(2.0f);
     } else {
-        Item_EaseScale(self, 1.5f);
+        self->EaseScale(1.5f);
     }
-    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

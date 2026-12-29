@@ -6,9 +6,8 @@
 
 #include "game/types/ItemObject.h"
 
-struct KartDriver;
+#include "game/types/KartDriver.h"
 extern "C" {
-unsigned char Kart_IsFirstPersonViewer(struct KartDriver *object);
 }
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */
@@ -29,7 +28,7 @@ static inline void Item_ShowFadingIn(ItemObject *item)
  * first-person view), show it otherwise. */
 static inline void Item_HideInFirstPerson(ItemObject *item, struct KartDriver *kart)
 {
-    if (Kart_IsFirstPersonViewer(kart) != 0) {
+    if (kart->IsFirstPersonViewer() != 0) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;

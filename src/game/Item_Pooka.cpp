@@ -135,7 +135,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         sub->u18.scaleRatio = self->scale / sub->u14.size;
         self->step++;
     case ITEM_STEP_RUN:
@@ -143,7 +143,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (sub->timers[0] == 0) {
         if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            self->DispatchHit(0, &self->position, sub->target);
         }
         Item_Pooka_Burst(self, sub);
         return;
@@ -215,7 +215,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         case ITEM_CHASE_RUN:
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             sub->u14.size += 0.3f;
@@ -226,7 +226,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->u1C.scaleRatio = 0.9f * sub->u1C.scaleRatio + 0.1f;
         self->scale = sub->u1C.scaleRatio * sub->u14.size;
-        int hit = ItemCollision_Check(self);
+        int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -266,7 +266,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0)) {
+        if (self->CheckWallCollision(0, 0)) {
             Item_HitOffAndStop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
@@ -347,7 +347,7 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
         return;
     }

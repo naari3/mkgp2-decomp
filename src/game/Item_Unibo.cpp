@@ -47,7 +47,7 @@ void Item_Tick_Unibo(ItemObject *self) {
                 }
             }
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
     } else {
         Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
     }
@@ -94,8 +94,8 @@ void Item_Tick_UniboAttached(ItemObject *self) {
             SoundMgr_PlaySE_WithChannel(0xCC, self->position, w->seCh);
         }
     }
-    if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
-        ItemHit_Dispatch(self, 0, 0, 0);
+    if (self->CheckCollision() == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
+        self->DispatchHit(0, 0, 0);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
     }
@@ -114,7 +114,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
                 w->seCh = -1;
             }
             ItemTracker_ReleaseLock(self);
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
     }

@@ -144,27 +144,27 @@ void Item_Tick_Kumo(ItemObject *self) {
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
-                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+                sub->fx->ThunderUp_FollowItem(jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, 0.0f);
+                sub->fx->ThunderUp_FollowItem(jp, self->scale, 0.0f);
             }
             break;
         case ITEM_YUKI_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+                sub->fx->RainOrSnow_FollowItem(jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
+                sub->fx->RainOrSnow_FollowItem(jp, self->scale, 0.0f);
             }
             break;
         case ITEM_AMA_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+                sub->fx->RainOrSnow_FollowItem(jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
+                sub->fx->RainOrSnow_FollowItem(jp, self->scale, 0.0f);
             }
             break;
         }
@@ -226,9 +226,9 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             RaceVoice_OnItemMove(&self->position);
             break;
         }
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_EaseScale(self, 3.0f);
-        hit = ItemCollision_Check(self);
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        self->EaseScale(3.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -242,7 +242,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             if (hit == ITEMCOLL_HIT) {
@@ -277,7 +277,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0)) {
+        if (self->CheckWallCollision(0, 0)) {
             Item_HitOffAndStop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
@@ -321,7 +321,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
         self->position.y += (gy - sub->u14.grow);
         sub->u14.grow = gy;
     }
-    Item_EaseScale(self, 3.0f);
+    self->EaseScale(3.0f);
 }
 
 /* The value of the four-point curve c at x, linear between the points and
@@ -490,7 +490,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y =
         Angle_Wrap(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
-    Item_EaseScale(self, 1.2f * sub->target->GetItemSizeFactor());
+    self->EaseScale(1.2f * sub->target->GetItemSizeFactor());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);
     }
@@ -591,8 +591,8 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
+    self->EaseScale(3.0f);
+    if (self->OrbitAnchorKart(&sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

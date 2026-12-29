@@ -261,6 +261,11 @@ struct KartDriver {
     void BlendRoots(struct HSD_JObj *to);
     void StepLoop();
     void StepTransition();
+    /* Members from free functions (tools/helpers/to_member.py). */
+    int IsRacer();
+    int EffectsEnabled();
+    unsigned char InFirstPersonView();
+    unsigned char IsFirstPersonViewer();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

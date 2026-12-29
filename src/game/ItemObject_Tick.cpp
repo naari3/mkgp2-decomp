@@ -150,7 +150,7 @@ void Item_Tick_AwaitInitThenFree(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         if (self->common.launch) {
             self->common.launch = 0;
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }
@@ -230,11 +230,11 @@ void Item_Tick_Hammer(ItemObject *self) {
         break;
     }
 
-    if (ItemCollision_Check(self) == 1) {
+    if (self->CheckCollision() == 1) {
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position, 0);
         }
     }
@@ -475,7 +475,7 @@ void Item_Tick_Food(ItemObject *self) {
         rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
         rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
-        Item_HoldInHand(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
+        self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideInFirstPerson(self, w->driver);
@@ -817,7 +817,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
-    Item_HoldInHand(self, g_kartGearPoses[self->variant].ofs, rot, 0,
+    self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, 0,
                                    g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
@@ -961,7 +961,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
-        Item_HoldInHand(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
+        self->HoldInHand(ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1110,7 +1110,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
-    if (Kart_IsFirstPersonViewer(work->driver)) {
+    if (work->driver->IsFirstPersonViewer()) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -1378,7 +1378,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         } else {
             if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
-                ItemObject_FreeToPool(self);
+                self->FreeToPool();
                 return;
             }
         }
@@ -1423,7 +1423,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         self->sprite.SetAnim(1, 0.0f);
         self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
-        Item_PropagateHitToAllDrivers(self, sub->driver);
+        self->PropagateHitToAllDrivers(sub->driver);
         self->step++;
     case USOALARM_RING:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -1548,7 +1548,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            Item_HoldInHand(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {
@@ -1564,7 +1564,7 @@ void Item_Tick_Conga(ItemObject *self) {
                     ((HornWork *)hit.work)->aliased = w->aliased;
                     Vec3_Copy(&hit.position, &self->position);
                     hit.scale = 200.0f;
-                    Item_PropagateHitToDriversInRadius(&hit, w->driver);
+                    hit.PropagateHitToDriversInRadius(w->driver);
                     w->timers[0] = 30;
                 }
                 if (w->launch) {

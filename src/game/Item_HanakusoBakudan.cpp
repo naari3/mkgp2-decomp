@@ -125,7 +125,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         self->velocity.y += -0.05f;
-        collision = ItemCollision_Check(self);
+        collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -139,7 +139,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (collision == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             if (collision != ITEMCOLL_HELD) {
@@ -172,12 +172,12 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0) != 0) {
+        if (self->CheckWallCollision(0, 0) != 0) {
             Item_Stop(self);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
+        if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed) {
                 Item_Stop(self);
                 Item_HitOffAndReact(self, ITEM_REACT_LANDED);
@@ -225,7 +225,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.y += -0.1f;
         }
     } else {
-        if (Kart_IsFirstPersonViewer(sub->target)) {
+        if (sub->target->IsFirstPersonViewer()) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
@@ -233,7 +233,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
     }
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
 }
 
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {

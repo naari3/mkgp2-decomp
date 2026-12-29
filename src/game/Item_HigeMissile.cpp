@@ -132,7 +132,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -142,7 +142,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
         if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            self->DispatchHit(0, &self->position, sub->target);
         }
         Item_Explode(self, sub);
     }
@@ -160,7 +160,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HoldOnItemSetHand(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
+    self->HoldOnItemSetHand(sub->child, 1, 1.0f, 2.6179934f, 1.5f);
     Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
@@ -213,9 +213,9 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    Item_EaseScale(self, 2.0f);
-    collision = ItemCollision_Check(self);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
+    self->EaseScale(2.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -252,7 +252,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, 0, 0) != 0) {
+    if (self->CheckWallCollision(0, 0) != 0) {
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_WALL);
         return;
@@ -292,7 +292,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* Bursts into smoke with sound 0x87 and is gone. */

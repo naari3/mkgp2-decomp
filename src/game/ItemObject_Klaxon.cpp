@@ -92,7 +92,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
         return;
     }
 
-    Item_HoldInHandEuler(self, sHornOffset, sHornRotation, 0, 1.3f);
+    self->HoldInHandEuler(sHornOffset, sHornRotation, 0, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
         Item_StartSpriteAnim(self, 1);
@@ -102,7 +102,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
         ((HornWork *)hit.work)->driver = w->driver;
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
-        Item_PropagateHitToDriversInRadius(&hit, w->driver);
+        hit.PropagateHitToDriversInRadius(w->driver);
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);

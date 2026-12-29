@@ -70,7 +70,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->position.y += (gy - sub->u18.tetherScale);
         sub->u18.tetherScale = gy;
     }
-    Item_EaseScale(self, 0.6f);
+    self->EaseScale(0.6f);
 }
 
 /* The missile's states: held and thrown at its target; it rebounds off the
@@ -162,12 +162,12 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        Item_EaseScale(self, 0.6f);
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(0.6f);
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -210,7 +210,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
@@ -234,13 +234,13 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
-                ItemHit_Dispatch(self, 0, &self->position, sub->target);
+                self->DispatchHit(0, &self->position, sub->target);
             }
             Vec pos = self->position;
             SoundMgr_PlaySE_Positional(0x9A, pos, 0);
@@ -271,7 +271,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    Item_EaseScale(self, 0.6f);
+    self->EaseScale(0.6f);
     Item_HideInFirstPerson(self, sub->target);
 }
 

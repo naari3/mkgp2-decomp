@@ -114,7 +114,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[2] = 10;
         sub->seCh = -1;
         self->subStep++;
-        ItemHitRegistry_AddEntry(self);
+        self->AddHitEntry();
     case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             sub->u14.angle = 0.0f;
@@ -145,7 +145,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->velocity.y += -0.1f;
-    Item_EaseScale(self, 2.4f);
+    self->EaseScale(2.4f);
     if (sub->seCh < 0) {
         sub->seCh = SoundMgr_FindFreeSEChannel(0xD2);
         if (sub->seCh >= 0) {
@@ -154,7 +154,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     } else {
         SoundMgr_PlaySE_WithChannel(0xD2, self->position, sub->seCh);
     }
-    int collision = ItemCollision_Check(self);
+    int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -165,7 +165,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (collision == ITEMCOLL_HIT) {
             ItemTracker_GetTargetKart(self)->CancelItem();
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
         }
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
@@ -184,15 +184,15 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
+    if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
         sub->u14.angle = Angle_Wrap(0.17453289f + sub->u14.angle);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }
-    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
+    if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
-    if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
+    if (self->RemoveHitEntry(sub->timers[0], 0)) {
         if (sub->seCh >= 0) {
             SoundMgr_StopSE_OrSpecial(0xD2, sub->seCh);
             sub->seCh = -1;
@@ -204,8 +204,8 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
 
 static void Item_Bagubaguti_Fade(ItemObject *self) {
     int landed;
-    Item_EaseScale(self, 2.4f);
-    if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
+    self->EaseScale(2.4f);
+    if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
     Item_FadeOut(self, 0.1f);

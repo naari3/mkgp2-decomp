@@ -67,7 +67,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
     if (self->mode == ITEM_REACT_TIMEOUT) {
         return;
     }
@@ -143,7 +143,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         for (i = 0; i < 2; i++) {
-            ItemObject_FreeToPool(sub->children[i]);
+            sub->children[i]->FreeToPool();
             sub->children[i] = 0;
         }
         Item_Dispose(self);
@@ -274,9 +274,9 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 }
                 break;
             }
-            Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+            self->HomingScanAndSteer(&self->rotation.y, 0);
             if (sub->phase == 1) {
-                Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
+                self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
                                         (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
                 RaceVoice_OnItemMove(&self->position);
             }
@@ -302,7 +302,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             case 0:
                 sub->timers[0] = 900;
                 sub->phase = 3;
-                ItemHitRegistry_AddEntry(self);
+                self->AddHitEntry();
                 sub->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
                 if (sub->smoke != 0) {
                     Vec3_Copy(&sub->smoke->pos, &self->position);
@@ -317,8 +317,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             break;
         }
 
-        Item_EaseScale(self, 1.0f);
-        int res = ItemCollision_Check(self);
+        self->EaseScale(1.0f);
+        int res = self->CheckCollision();
         switch (res) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -386,7 +386,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             return;
         }
-        if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
+        if (sub->phase != 3 && self->CheckWallCollision(&normal, 0) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
             if (sub->phase == 0 || sub->phase == 1) {
                 self->subStep = HARISENBON_FALL;
@@ -398,7 +398,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if (sub->phase == 0 || sub->phase == 1) {
                 res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u18.height);
             } else {
-                res = Item_AdvanceFallingDrop(self, 0.0f, &landed, 0);
+                res = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
                     Vec vel = self->velocity;
                     DrawEffect_ItemHitBurst_Spawn(self->position, vel, 2);
@@ -419,7 +419,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
         }
         if (sub->phase == 3) {
-            if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
+            if (self->RemoveHitEntry(sub->timers[0], 0)) {
                 Item_HitOff(self);
                 if (sub->smoke != 0) {
                     sub->smoke->finished = 1;
@@ -445,7 +445,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     switch (self->step) {
     case HARISENBON_BOUND_START:
         if (w->rebound) {
-            Item_PrepareHitRebound(self, &w->offset, &w->u34.vel, &w->timers[0]);
+            self->PrepareHitRebound(&w->offset, &w->u34.vel, &w->timers[0]);
             self->step = HARISENBON_BOUND_REBOUND;
             self->subStep = 0;
         } else {
@@ -468,7 +468,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (w->phase) {
-                ItemHit_Dispatch(self, 0, &self->position, w->target);
+                self->DispatchHit(0, &self->position, w->target);
             }
             w->u34.vel.y = 2.0f;
             w->u34.vel.x *= 0.02f;
@@ -490,7 +490,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
-    Item_EaseScale(self, 1.0f);
+    self->EaseScale(1.0f);
     Item_HideInFirstPerson(self, w->target);
 }
 
@@ -512,8 +512,8 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
+    self->EaseScale(1.0f);
+    if (self->OrbitAnchorKart(&sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

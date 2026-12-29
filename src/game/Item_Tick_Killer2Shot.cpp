@@ -76,7 +76,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         DrawEffect_FreeAndClear(&sub->fx);
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -95,14 +95,14 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
         if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            self->DispatchHit(0, &self->position, sub->target);
         }
         Item_Killer2Shot_Shatter(self, sub);
     } else {
@@ -136,7 +136,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = ITEMHIT_OFF;
         self->sprite.castShadow = 1;
-        Item_SpawnGroundExplosionAndFX(self);
+        self->SpawnGroundExplosionAndFX();
         speed = (g_ccClass == CCCLASS_50) ? 30.0f : 40.0f;
         mag = 1.0f / Vec3_Magnitude(&self->velocity);
         Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
@@ -153,7 +153,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->rotation.x = Vec3_ToPitch(&self->velocity);
-    collision = ItemCollision_Check(self);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -195,7 +195,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_ITEM_HIT);
         return;
     }
-    if (Item_CheckWallCollision(self, 0, 0) != 0) {
+    if (self->CheckWallCollision(0, 0) != 0) {
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_WALL);
         return;

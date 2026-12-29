@@ -55,7 +55,7 @@ void Item_Tick_Magnet(ItemObject *self) {
             if (w->fx) {
                 w->fx->finished = 1;
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }

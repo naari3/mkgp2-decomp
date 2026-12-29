@@ -122,9 +122,9 @@ void Item_Tick_Shell(ItemObject *self) {
     }
     if (w->spark != 0) {
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, self->sprite.alpha);
+            w->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, 0.0f);
+            w->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, 0.0f);
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
@@ -144,7 +144,7 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
     w->phase = Angle_Wrap(0.5235987f + w->phase);
     self->rotation.x = 0.785398f * sinf(w->phase);
-    Item_EaseScale(self, 1.75f);
+    self->EaseScale(1.75f);
 }
 
 /* Item_GreenShell_Held: held and flying states of the thrown shells
@@ -176,7 +176,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldOnItemSetHand(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
+            self->HoldOnItemSetHand(w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -245,7 +245,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         w->spin += 0.034906577f;
@@ -253,7 +253,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             w->spin = 1.0471973f;
         }
         GreenShell_Spin(self, w);
-        int hit = ItemCollision_Check(self);
+        int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -302,7 +302,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             if (w->bounces != 0) {
                 w->bounces--;
             }
@@ -316,7 +316,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 return;
             }
         }
-        if (!Item_AdvanceProjectileGravity(self, &w->groundY, 7.0f, 1.0f, -0.2f)) {
+        if (!self->AdvanceProjectileGravity(&w->groundY, 7.0f, 1.0f, -0.2f)) {
             Item_HitOff(self);
             w->StopRollSE();
             Item_React(self, ITEM_REACT_FELL);
@@ -421,14 +421,14 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &w->rebound, &w->launchPos, &w->timers[0]);
+        self->PrepareHitRebound(&w->rebound, &w->launchPos, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
         if (w->bounces != 0) {
-            ItemHit_Dispatch(self, 0, &self->position, w->target);
+            self->DispatchHit(0, &self->position, w->target);
         }
         GreenShell_Shatter(self, w, 1);
         return;

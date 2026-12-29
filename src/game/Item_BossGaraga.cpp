@@ -120,7 +120,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->scale = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 1.6f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, 2, 1.6f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -150,12 +150,12 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
-        Item_EaseScale(self, 3.0f);
-        switch (ItemCollision_Check(self)) {
+        self->EaseScale(3.0f);
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
@@ -195,7 +195,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &wallNormal, 0)) {
+        if (self->CheckWallCollision(&wallNormal, 0)) {
             Item_BounceOffWall(0.1f, 1.0f, self, wallNormal, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
@@ -271,7 +271,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.17453289f + self->rotation.x);
         break;
     }
-    Item_EaseScale(self, 3.0f);
+    self->EaseScale(3.0f);
 }
 
 static unsigned char Kart_IsSpinning(KartDriver *kart) {
@@ -371,7 +371,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         faceWeight = sub->u14.t;
         self->rotation.y = self->rotation.y * (1.0f - faceWeight) +
                            faceWeight * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
-        Item_EaseScale(self, sub->target->GetItemSizeFactor());
+        self->EaseScale(sub->target->GetItemSizeFactor());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
             if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {

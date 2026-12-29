@@ -88,7 +88,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        Item_HoldOnItemSetHand(self, w->child, 1, -0.5f, 0.0f, 0.8f);
+        self->HoldOnItemSetHand(w->child, 1, -0.5f, 0.0f, 0.8f);
         if (w->child) {
             self->sprite.SetAnim(1, w->child->sprite.frame);
         }
@@ -112,7 +112,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
             Item_FreeAndClear(&w->child);
             w->launch = 0;
             self->sprite.animated = 0;
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
         break;
@@ -163,9 +163,9 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         if (self->variant == 0) {
-            ItemObject_DecrementCategoryBudget(self);
+            self->DecrementCategoryBudget();
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -213,19 +213,19 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOnWithShadow(self);
             sub->timers[0] = 900;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
         }
 
-        Item_EaseScale(self, 2.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(2.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -247,7 +247,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             Item_ComputeBiasedTargetPos(&self->position, self->position, sub->target);
@@ -277,7 +277,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (Item_CheckWallCollision(self, &n, 0)) {
+            if (self->CheckWallCollision(&n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0, 0);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
@@ -301,12 +301,12 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
+        if (self->RemoveHitEntry(sub->timers[0], 0)) {
             Item_HitOff(self);
             if (self->variant == 0) {
-                ItemObject_DecrementCategoryBudget(self);
+                self->DecrementCategoryBudget();
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
     }
 }
@@ -329,7 +329,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
     if (self->mode != ITEM_REACT_TIMEOUT) {
         self->velocity.y += -0.1f;
     }
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {

@@ -273,9 +273,9 @@ extern "C" ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
-extern "C" void ItemObject_FreeToPool(ItemObject *item) {
-    if (item != 0) {
-        ItemPool_Release(item);
+void ItemObject::FreeToPool() {
+    if (this != 0) {
+        ItemPool_Release(this);
     }
 }
 

@@ -133,7 +133,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
             }
         }
         for (i = 0; i < TORNADO_CHILDREN; i++) {
-            ItemObject_FreeToPool(sub->tornado.children[i]);
+            sub->tornado.children[i]->FreeToPool();
             sub->tornado.children[i] = 0;
         }
         Item_Dispose(self);
@@ -242,14 +242,14 @@ void Item_Tornado_Flight(ItemObject *self) {
     case ITEM_STATE_DONE:
 
         for (i = 0; i < TORNADO_CHILDREN; i++) {
-            ItemObject_FreeToPool(sub->tornado.children[i]);
+            sub->tornado.children[i]->FreeToPool();
             sub->tornado.children[i] = 0;
         }
         if (sub->common.rollSeCh >= 0) {
             SoundMgr_StopSE_OrSpecial(0x82, sub->common.rollSeCh);
             sub->common.rollSeCh = -1;
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
 
@@ -342,8 +342,8 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             self->velocity.y += (-0.6f);
             break;
         case TORNADO_ON_GROUND:
-            Item_EaseScale(self, 1.0f);
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+            self->EaseScale(1.0f);
+            self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
@@ -352,11 +352,11 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         if (1.0f < self->sprite.alpha) {
             self->sprite.alpha = 1.0f;
         }
-        switch (ItemCollision_Check(self)) {
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             child = ItemObject_AllocFromPool(Item_Tornado_HomingChildTick);
             if (child != 0) {
                 ((TornadoFlightWork *)&child->common)->tornado.children[0] = self;
@@ -396,7 +396,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             self->mode = ITEM_REACT_ITEM_HIT;
             return;
         }
-        if (Item_CheckWallCollision(self, 0, 0) != 0) {
+        if (self->CheckWallCollision(0, 0) != 0) {
             Item_HitOff(self);
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
@@ -404,7 +404,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             self->mode = ITEM_REACT_WALL;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY) != 0) {
+        if (self->AdvanceFallingDrop(0.0f, &landed, &groundY) != 0) {
             if (landed != 0 || self->subStep == TORNADO_ON_GROUND) {
                 self->position.y = groundY;
                 self->velocity.y = 0.0f;
@@ -451,7 +451,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
             break;
         }
         Vec3_Scale(0.9f, &self->velocity, &self->velocity);
-        if (Item_AdvanceFallingDrop(self, 0.0f, 0, 0) != 0) {
+        if (self->AdvanceFallingDrop(0.0f, 0, 0) != 0) {
             self->velocity.y += -0.6f;
         } else {
             self->velocity.y = 0.0f;
@@ -527,7 +527,7 @@ void Item_Tornado_HomingChildTick(ItemObject *self) {
         work->tornado.finished = 1;
     }
     Vec3_Copy(&prev, &self->common.anchor);
-    if (Item_AdvanceTrackedHomingState(work->tornado.children[0], &self->common.anchor, 1.0f) != 0) {
+    if (work->tornado.children[0]->AdvanceTrackedHomingState(&self->common.anchor, 1.0f) != 0) {
         work->tornado.finished = 1;
     }
     Vec3_Subtract_DestFirst(&moved, &self->common.anchor, &prev);
@@ -537,6 +537,6 @@ void Item_Tornado_HomingChildTick(ItemObject *self) {
     Tornado_SetBusPosition(ctrl->position, sum.x, sum.y, sum.z);
     Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
     if (work->tornado.finished != 0) {
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
     }
 }

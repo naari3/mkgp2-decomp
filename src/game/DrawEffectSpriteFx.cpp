@@ -381,7 +381,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
             self->scale = g_risingTextMaxScale;
         }
         if (720.0f < self->position.y) {
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
         break;
@@ -1001,7 +1001,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         if (c->names[1] != -1) {
             ReleaseResource(c->names[1]);
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
 
@@ -1141,7 +1141,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     Item_HideInFirstPerson(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
 
@@ -1414,7 +1414,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
 
     if ((w->timers[0]) == 0) {
         if (Item_FadeStep(self, 0.1f)) {
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
     }
@@ -1449,8 +1449,8 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        ItemObject_FreeToPool(self);
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        self->FreeToPool();
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
@@ -1514,7 +1514,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     }
 
     if ((w->timers[0]) == 0) {
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     self->velocity.y += (-0.1f);

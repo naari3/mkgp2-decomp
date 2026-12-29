@@ -268,7 +268,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     self->velocity.y -= 0.01f * w->u14.spin;
     if (w->timers[0] == 0) {
         if (Item_FadeStep(self, 0.05f)) {
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
             return;
         }
     }

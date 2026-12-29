@@ -46,9 +46,9 @@ void Item_Tick_HandOver(ItemObject *self) {
         break;
     case ITEM_STATE_REACT:
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
+        self->DecrementCategoryBudget();
         sub->driver->noItems = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
@@ -196,7 +196,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                 if (1.0f < sub->u14.angle) {
                     sub->u14.angle = 1.0f;
                     sub->takerState = sub->target->CancelItem();
-                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
+                    self->DispatchHit(0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(0xB1, self->position, 0);
                     self->subStep++;
                     self->mode = 0;

@@ -139,25 +139,25 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
 }
 
 /* Sets the trail's variant and colour (Item_KartPart, after spawning it). */
-extern "C" void Effect_GlowTrail_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z)
+void DrawEffect::GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z)
 {
-    if (self != 0) {
-        self->variant = variant;
-        Vec3_Set(&self->slot.color, x, y, z);
+    if (this != 0) {
+        this->variant = variant;
+        Vec3_Set(&slot.color, x, y, z);
     }
 }
 
 /* Called by Item_KartPart each frame: places the trail and sets its size
  * and opacity; hidden at zero opacity. */
-extern "C" void Effect_GlowTrail_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity) {
-    if (effect != 0) {
-        Vec3_Copy(&effect->pos, &position);
-        effect->scale = scale;
-        effect->slot.alpha = intensity;
+void DrawEffect::GlowTrail_FollowItem(Vec position, float scale, float intensity) {
+    if (this != 0) {
+        Vec3_Copy(&pos, &position);
+        this->scale = scale;
+        slot.alpha = intensity;
         if (0.0f < intensity) {
-            effect->slot.visible = 1;
+            slot.visible = 1;
         } else {
-            effect->slot.visible = 0;
+            slot.visible = 0;
         }
     }
 }
@@ -218,13 +218,13 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
 }
 
 /* Moves the spray to position with scale and alpha. */
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha) {
-    if (effect) {
+void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha) {
+    if (this) {
         DrawEffect *child;
-        Vec3_Copy(&effect->pos, &position);
-        effect->scale = scale;
-        DrawEffectWork *group = &effect->work;
-        effect->slot.alpha = alpha;
+        Vec3_Copy(&pos, &position);
+        this->scale = scale;
+        DrawEffectWork *group = &work;
+        slot.alpha = alpha;
         {
             for (int i = 0; i < 8; ++i) {
                 child = group->children[i];
@@ -603,7 +603,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         Vec3_Copy(&self->work.offset, &translation);
     }
     if (self->work.item) {
-        if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset,
+        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
                                            self->work.hitBurst.homing) == 1) {
             self->work.timers[0] = 0;
         }

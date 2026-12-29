@@ -142,12 +142,12 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             break;
         }
         self->velocity.y += -0.2f;
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+        self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
-        Item_EaseScale(self, 8.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(8.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -157,7 +157,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
             break;
@@ -186,7 +186,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
+        if (self->CheckWallCollision(&n, 0)) {
             if (w->bounces != 0) {
                 w->bounces--;
             }
@@ -199,7 +199,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 return;
             }
         }
-        if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy)) {
+        if (self->AdvanceFallingDrop(2.5f, &landed, &gy)) {
             if (landed != 0) {
                 if (w->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
@@ -263,14 +263,14 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         }
     }
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+    self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
-    Item_EaseScale(self, 8.0f);
-    if (Item_CheckWallCollision(self, &n, 0)) {
+    self->EaseScale(8.0f);
+    if (self->CheckWallCollision(&n, 0)) {
         Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
     }
-    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
+    if (self->AdvanceFallingDrop(2.5f, &landed, &gy) && landed != 0) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);

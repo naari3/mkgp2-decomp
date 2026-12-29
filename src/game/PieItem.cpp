@@ -138,14 +138,14 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_HoldOnItemSetHand(item,context->child,1,0.0f,0.0f,0.9f);
-            if(Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
+            item->HoldOnItemSetHand(context->child,1,0.0f,0.0f,0.9f);
+            if(context->driver->IsFirstPersonViewer()) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
             case ITEM_LAUNCH_RELEASE:
                 item->sprite.animated=1;
                 context->launch=0;
                 item->sprite.SetMatrixSourceEnabled(0);
-                ItemObject_FreeToPool(context->child);
+                context->child->FreeToPool();
                 context->child=0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);
                 ++item->step;
@@ -153,7 +153,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 break;
             case ITEM_LAUNCH_DISCARD:
                 context->launch=0;
-                ItemObject_FreeToPool(context->child);
+                context->child->FreeToPool();
                 context->child=0;
                 Item_Finish(item);
                 break;
@@ -174,21 +174,21 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             context->timers[2]=0;
             ++item->subStep;
         case PIE_FLY:
-            Item_AccelClampVelocity(item,g_ccClass==CCCLASS_50?6.0f:6.0f,g_ccClass==CCCLASS_50?1.0f:2.0f);
+            item->AccelClampVelocity(g_ccClass==CCCLASS_50?6.0f:6.0f,g_ccClass==CCCLASS_50?1.0f:2.0f);
             RaceVoice_OnItemMove(&item->position);
-            Item_HomingScanAndSteer(item,&item->rotation.y,1);
+            item->HomingScanAndSteer(&item->rotation.y,1);
             if(context->timers[0]==0) ++item->subStep;
             break;
         case PIE_FALL:
             item->velocity.y+=-0.05f;
-            Item_HomingScanAndSteer(item,&item->rotation.y,1);
+            item->HomingScanAndSteer(&item->rotation.y,1);
             break;
         }
-        Item_EaseScale(item,2.0f);
-        switch(ItemCollision_Check(item)) {
+        item->EaseScale(2.0f);
+        switch(item->CheckCollision()) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind),0);
-            ItemHit_Dispatch(item,0,0,0);
+            item->DispatchHit(0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
@@ -249,7 +249,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
         }
-        if(Item_CheckWallCollision(item,&wall,0)) {
+        if(item->CheckWallCollision(&wall,0)) {
             Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
@@ -272,7 +272,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         } else {
             if(item->subStep!=PIE_SLIDE) angle=5.0f*sinf(item->rotation.x);
             else angle=0.0f;
-            alive=Item_AdvanceFallingDrop(item, angle, &hitGround, &height);
+            alive=item->AdvanceFallingDrop(angle, &hitGround, &height);
             if(alive) switch(item->subStep) {
             case PIE_FALL:
                 item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,1.570796f+Vec3_ToPitch(&item->velocity),0.17453289f);
@@ -393,8 +393,8 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     default:
         break;
     }
-    Item_EaseScale(item, 2.0f);
-    if (Kart_IsFirstPersonViewer(context->target))
+    item->EaseScale(2.0f);
+    if (context->target->IsFirstPersonViewer())
         item->sprite.animated = 0;
     else
         item->sprite.animated = 1;
@@ -443,13 +443,13 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
             return;
         }
     }
-    Item_EaseScale(item, context->target->GetItemSizeFactor());
+    item->EaseScale(context->target->GetItemSizeFactor());
     Mtx44_TransformVec3(&item->position, world.m, context->anchor);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
         Angle_Wrap(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
-    if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
+    if (context->target->IsFirstPersonViewer()) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
 
@@ -485,7 +485,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     context->u18.spin *= 0.8f;
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 1.570796f, 0.17453289f);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.spin);
-    Item_EaseScale(item, 2.0f);
+    item->EaseScale(2.0f);
 }
 
 /* One splash particle of the pie at its position: kind 0 thrown up in a

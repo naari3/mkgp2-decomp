@@ -153,9 +153,9 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             context->timers[0] = 900;
             context->timers[1] = 0;
             ++item->subStep;
-            ItemHitRegistry_AddEntry(item);
+            item->AddHitEntry();
         case ITEM_TOSS_FLY:
-            Item_HomingScanAndSteer(item, &item->rotation.y, 1);
+            item->HomingScanAndSteer(&item->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
@@ -168,8 +168,8 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
         }
         item->velocity.y += -0.1f;
-        Item_EaseScale(item, 3.0f);
-        int collision = ItemCollision_Check(item);
+        item->EaseScale(3.0f);
+        int collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
@@ -191,7 +191,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 break;
             } else {
                 if (collision == ITEMCOLL_HIT) {
-                    ItemHit_Dispatch(item, 0, 0, 0);
+                    item->DispatchHit(0, 0, 0);
                 }
                 Item_HitOffKeepTarget(item, &context->target);
                 Item_React(item, ITEM_REACT_HIT_KART);
@@ -214,10 +214,10 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_React(item, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(item, &wallNormal, 0)) {
+        if (item->CheckWallCollision(&wallNormal, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
         }
-        if (Item_AdvanceFallingDrop(item, 0.0f, &landed, &groundHeight)) {
+        if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
@@ -234,7 +234,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
+        if (item->RemoveHitEntry(context->timers[0], 0)) {
             Item_HitOff(item);
             Item_Dispose(item);
         }
@@ -276,7 +276,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
             return;
         }
     }
-    Item_EaseScale(item, 3.0f);
+    item->EaseScale(3.0f);
     if (item->mode == ITEM_REACT_FELL) {
         ApplyGravityAndTurn(item, 0.087266445f);
     }

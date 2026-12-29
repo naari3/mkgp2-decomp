@@ -46,7 +46,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 /* In the hand until used (then it circles the kart, kept at its offset) or
  * discarded. */
 static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
-    Item_HoldInHand(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
+    self->HoldInHand(offsets->hand, offsets->handRot, 1, g_superStarHandScale);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
         sub->launch = 0;
@@ -91,7 +91,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
             sub->fx->finished = 1;
         }
         sub->fx = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_HideInFirstPerson(self, sub->driver);
@@ -100,10 +100,10 @@ void Item_Tick_SuperStar(ItemObject *self) {
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale,
+            sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale,
                                             self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, 0.0f);
+            sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
     ItemObject_TickTimers(sub->timers);
@@ -159,7 +159,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->timers[0] = 5;
     }
-    Item_EaseScale(self, g_superStarOrbitScale);
+    self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.height;

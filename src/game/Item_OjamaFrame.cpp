@@ -161,15 +161,15 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_EaseScale(self, 2.0f);
-    switch (ItemCollision_Check(self)) {
+    self->EaseScale(2.0f);
+    switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ITEM_OJAMA_FRAME, 0);
         Item_HitOffKeepTarget(self, &sub->target);
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        self->DispatchHit(0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
             ItemObject *o = ItemObject_AllocFromPool(Item_OjamaScreen_Update);
             Item_OjamaScreen_BindKarts(o, sub->driver, sub->target);
@@ -227,7 +227,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->mode = 6;
         return;
     }
-    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
@@ -295,7 +295,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     v.z = 10.0f * sinf(sub->u14.angle);
     Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m, v);
-    Item_EaseScale(self, 2.0f);
+    self->EaseScale(2.0f);
 }
 
 /* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
@@ -307,7 +307,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->step++;
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
-        Item_EaseScale(self, 2.0f);
+        self->EaseScale(2.0f);
         if (sub->timers[0] == 0) {
             Item_FadeOut(self, 0.1f);
         }

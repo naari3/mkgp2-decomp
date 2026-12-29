@@ -154,9 +154,9 @@ void Item_Tick_Pump(ItemObject *self) {
             AnimStatePool_Free(sub->animB);
         }
         if (sub->child) {
-            ItemObject_FreeToPool(sub->child);
+            sub->child->FreeToPool();
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     ItemObject_TickTimers(sub->timers);
@@ -188,7 +188,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
         }
         break;
     }
-    if (Kart_IsFirstPersonViewer(sub->driver)) {
+    if (sub->driver->IsFirstPersonViewer()) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -433,7 +433,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -462,10 +462,10 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    self->HomingScanAndSteer(&self->rotation.y, 0);
     Item_AccelForClass(self, 12.0f, 17.0f);
-    Item_EaseScale(self, 3.0f);
-    collision = ItemCollision_Check(self);
+    self->EaseScale(3.0f);
+    collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -476,7 +476,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->target = ItemTracker_GetTargetKart(self);
         if (collision == ITEMCOLL_HIT) {
-            ItemHit_Dispatch(self, 0, 0, 0);
+            self->DispatchHit(0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
                 e->work.driver = sub->target;
@@ -511,7 +511,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
+    if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
         Item_HitOff(self);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
@@ -568,8 +568,8 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
+    self->EaseScale(3.0f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
         Item_Finish(self);
     }
 }

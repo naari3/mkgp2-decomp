@@ -172,18 +172,18 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             sub->timers[2] = 0;
             self->subStep++;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
             /* fall through */
         case NEBANEBA_FALL:
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
             self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case NEBANEBA_SETTLE:
             break;
         }
-        Item_EaseScale(self, 3.0f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(3.0f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -206,7 +206,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
+                self->DispatchHit(0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
@@ -228,7 +228,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if (sub->child != 0) {
-            int hit2 = ItemCollision_Check(sub->child);
+            int hit2 = sub->child->CheckCollision();
             switch (hit2) {
             case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -251,7 +251,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 /* fall through */
             case ITEMCOLL_NO_HIT:
                 if (hit2 == ITEMCOLL_HIT) {
-                    ItemHit_Dispatch(sub->child, 0, &self->position, 0);
+                    sub->child->DispatchHit(0, &self->position, 0);
                 }
                 ItemTracker_SetTrackPhase(sub->child, 0);
                 sub->child->common.timers[0] = 5;
@@ -269,7 +269,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             }
             sub->effect = 0;
             ItemTracker_ReleaseLock(sub->child);
-            ItemObject_FreeToPool(sub->child);
+            sub->child->FreeToPool();
             sub->child = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
@@ -282,7 +282,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != NEBANEBA_POOL && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
+        if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal, 0) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0x8e, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
@@ -358,7 +358,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
+        if (self->RemoveHitEntry(sub->timers[0], 0) != 0) {
             Item_HitOff(self);
             if (sub->effect != 0) {
                 sub->effect->Free();
@@ -408,7 +408,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 3.0f);
+    self->EaseScale(3.0f);
     switch (self->mode) {
     case ITEM_REACT_TIMEOUT:
         break;

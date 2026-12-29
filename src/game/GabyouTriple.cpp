@@ -91,7 +91,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        Item_HoldOnItemSetHand(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
+        self->HoldOnItemSetHand(sub->held, 1, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
@@ -131,11 +131,11 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                 }
             }
             for (i = 0; i < TRIPLE_ITEMS; i++) {
-                ItemObject_FreeToPool(sub->items[i]);
+                sub->items[i]->FreeToPool();
                 sub->items[i] = 0;
             }
             Item_FreeAndClear(&sub->held);
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
         break;
     }
@@ -186,9 +186,9 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
     case ITEM_STATE_DONE:
         DrawEffect_FreeAndClear(&sub->fx);
         if (self->variant == 0) {
-            ItemObject_DecrementCategoryBudget(self);
+            self->DecrementCategoryBudget();
         }
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
     Item_Move(self);
@@ -252,17 +252,17 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             sub->timers[2] = 0;
             self->subStep++;
-            ItemHitRegistry_AddEntry(self);
+            self->AddHitEntry();
             /* fall through */
         case GABYOU_FALL:
             self->velocity.y += -0.1f;
-            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case GABYOU_SETTLE:
             break;
         }
-        Item_EaseScale(self, 1.5f);
-        hit = ItemCollision_Check(self);
+        self->EaseScale(1.5f);
+        hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -278,7 +278,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             }
             if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
+                self->DispatchHit(0, &self->position, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
             self->velocity.y = 2.0f;
@@ -309,7 +309,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep != GABYOU_STUCK) {
-            if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
+            if (self->CheckWallCollision(&wallNormal, 0) != 0) {
                 Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
@@ -366,14 +366,14 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
+        if (self->RemoveHitEntry(sub->timers[0], 0) != 0) {
             Item_HitOff(self);
             DrawEffect_FreeAndClear(&sub->fx);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->variant == 0) {
-                ItemObject_DecrementCategoryBudget(self);
+                self->DecrementCategoryBudget();
             }
-            ItemObject_FreeToPool(self);
+            self->FreeToPool();
         }
     }
 }
@@ -409,7 +409,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 1.5f);
+    self->EaseScale(1.5f);
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
         self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
@@ -423,7 +423,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
         break;
     }
-    if ((unsigned char)Kart_IsFirstPersonViewer(sub->target) != 0) {
+    if ((unsigned char)sub->target->IsFirstPersonViewer() != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -461,8 +461,8 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_EaseScale(self, 1.5f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
+    self->EaseScale(1.5f);
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

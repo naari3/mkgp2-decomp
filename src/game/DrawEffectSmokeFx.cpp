@@ -450,17 +450,17 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
 
 /* Moves the enraku smoke cloud (ItemObject_Enraku.cpp) to pos facing dir
  * and shows its live puffs at alpha. */
-void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha) {
+void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     Vec anchor;
     Vec offset;
     DrawEffect *puff;
 
-    if (e == 0) {
+    if (this == 0) {
         return;
     }
-    Vec3_Copy(&e->pos, &pos);
-    Vec3_Copy(&e->vel, &dir);
-    DrawEffectWork *set = &e->work;
+    Vec3_Copy(&this->pos, &pos);
+    Vec3_Copy(&vel, &dir);
+    DrawEffectWork *set = &work;
     for (int i = 0; i < 8; i++) {
         puff = set->children[i];
         if (puff == 0 || !puff->work.flags[0]) {
@@ -735,7 +735,7 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
  * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a
  * flicker phase. */
 
-void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
+void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
     float childScaleA;
@@ -743,23 +743,23 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
     float riseHeight;
     float lineFactor;
 
-    if (self != 0) {
-        DrawEffectWork *d = &self->work;
-        Vec3_Subtract_DestFirst(&diff, &self->pos, &pos);
+    if (this != 0) {
+        DrawEffectWork *d = &work;
+        Vec3_Subtract_DestFirst(&diff, &this->pos, &pos);
         float len = Vec3_Magnitude(&diff);
         if (0.1f < len) {
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
-            Vec3_Add_DestFirst(&self->pos, &pos, &diff);
+            Vec3_Add_DestFirst(&this->pos, &pos, &diff);
         }
         childScaleA = 0.5f * scale;
-        self->scale = scale;
+        this->scale = scale;
         childScaleB = 0.6f * scale;
         riseHeight = 3.0f * scale;
-        self->slot.alpha = alpha;
+        slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
             if (CH != 0) {
                 CH->slot.alpha = alpha;
-                switch (self->variant) {
+                switch (variant) {
                 case 0:
                     CH->scale = scale;
                     break;
@@ -773,7 +773,7 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
                     CH->scale = childScaleB;
                     break;
                 }
-                switch (self->variant) {
+                switch (variant) {
                 case 0x5B:
                     lineFactor = 3.0f;
                     break;
@@ -786,11 +786,11 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
                 }
                 {
                     ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
-                    Vec3_Subtract_DestFirst(&dir, &self->pos, &g_drawEffectCamera.eye);
+                    Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
                     len = Vec3_Magnitude(&dir);
                     len = 1.0f / len;
                     Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
-                    Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
+                    Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
                     if (i != 0) {
                         float phase = CH->work.ramp.t;
                         phase += 0.008333334f;

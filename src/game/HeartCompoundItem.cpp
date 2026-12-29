@@ -78,7 +78,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
         }
         sub->fx = 0;
         sub->driver->noItems = 0;
-        ItemObject_FreeToPool(self);
+        self->FreeToPool();
         return;
     }
 
@@ -128,7 +128,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         s = sinf(2.0f * sub->u14.angle);
         ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
         ofs.z = g_heartCarryOffset.z;
-        Item_HoldInHand(self, ofs, rot, 1, g_heartCarryScale);
+        self->HoldInHand(ofs, rot, 1, g_heartCarryScale);
         self->rotation.y = Mtx44_GetYawOfPosZ_Padded(self->sprite.matrix);
         Item_HideInFirstPerson(self, sub->driver);
 
@@ -222,7 +222,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Item_EaseScale(self, 0.8f);
+    self->EaseScale(0.8f);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
