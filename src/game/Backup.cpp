@@ -463,20 +463,10 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.freeCard.buy = 0;
     g_backupData.freeCard.renew = 0;
     g_backupData.freeCard.rewrite = 0;
-    g_backupData.schedule.day[0].hour = 0;
-    g_backupData.schedule.day[0].minute = 0;
-    g_backupData.schedule.day[1].hour = 0;
-    g_backupData.schedule.day[1].minute = 0;
-    g_backupData.schedule.day[2].hour = 0;
-    g_backupData.schedule.day[2].minute = 0;
-    g_backupData.schedule.day[3].hour = 0;
-    g_backupData.schedule.day[3].minute = 0;
-    g_backupData.schedule.day[4].hour = 0;
-    g_backupData.schedule.day[4].minute = 0;
-    g_backupData.schedule.day[5].hour = 0;
-    g_backupData.schedule.day[5].minute = 0;
-    g_backupData.schedule.day[6].hour = 0;
-    g_backupData.schedule.day[6].minute = 0;
+    for (int i = 0; i < 7; i++) {
+        g_backupData.schedule.day[i].hour = 0;
+        g_backupData.schedule.day[i].minute = 0;
+    }
     g_backupData.card.captured = 0;
     g_backupData.card.printCount = 0;
     g_backupData.card.dispenserEmpty = 0;
