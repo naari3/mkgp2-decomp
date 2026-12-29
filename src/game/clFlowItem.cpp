@@ -303,14 +303,13 @@ static PlayerData *ChoicePlayerData() {
     return player;
 }
 int RefillChoice::AdvanceRow() {
-    int resource;
     do {
         ++this->row;
         if (this->row >= 6) this->row = 0;
     } while (this->ChoiceOccupied() == 1);
     PlayerData *player = ChoicePlayerData();
     this->done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
-    resource = (short)Item_GetIconSprite(
+    int resource = (short)Item_GetIconSprite(
         PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, this->column, this->row)), 0);
     if (!this->done) resource = RES_ITEM_TILE_UNKNOWN;
     this->groups[1]->SetAnimParamCached(this->resource, resource);
@@ -329,8 +328,7 @@ int RefillChoice::AdvanceRow() {
  * shared `i` merges their webs and shifts the callee-saved coloring. */
 inline void RefillChoice::Draw() {
     if (count < 3) {
-        int i;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             if (groups[i]) {
                 groups[i]->sprite->Draw();
             }
@@ -345,18 +343,16 @@ inline void RefillChoice::Draw() {
 }
 
 inline void ItemGridState::DrawGrid() {
-    int i;
     int j;
-    void *ctx;
 
-    for (i = 0; i < 7; i++) {
+    for (int i = 0; i < 7; i++) {
         if (groups[i]) {
             if (groups[i]->sprite->alpha > 0.0f) {
                 groups[i]->sprite->Draw();
             }
         }
     }
-    ctx = TextRenderer_GetInstance();
+    void *ctx = TextRenderer_GetInstance();
     for (j = 0; j < 3; j++) {
         for (int k = 0; k < 4; k++) {
             if (texts[j][k]) {
@@ -367,9 +363,7 @@ inline void ItemGridState::DrawGrid() {
 }
 
 inline void ItemSelectState::DrawItems() {
-    int i;
-
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         if (groups[i]) {
             groups[i]->sprite->Draw();
         }
@@ -431,9 +425,8 @@ RefillChoice::RefillChoice() {
     TextManager text;
     PlayerData *player = &g_playerData;
     int row;
-    int column;
     for (row = 0; row < 6; ++row) {
-        for (column = 0; column < 11; ++column) {
+        for (int column = 0; column < 11; ++column) {
             int character = ChoiceCharacter();
             int id;
             if (column >= 10) id = ItemUnlock_Get(character, row);
@@ -480,10 +473,9 @@ void RefillChoice::Update() {
                 // `group` (named, low vreg) and the named row/column locals are pushed
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after AdvanceRow's `resource` and resource keeps r28.
-                SpriteAnimHandle *group;
                 groups[0]->sprite->Sample(0x1ecd, &pos);
                 text[0]->SetPos(pos.x, pos.y);
-                group = groups[0];
+                SpriteAnimHandle *group = groups[0];
                 group->sprite->Sample(0x1ecf, &pos);
                 text[1]->SetPos(pos.x, pos.y);
                 group = groups[0];
@@ -522,11 +514,10 @@ void RefillChoice::Update() {
     struct SpriteAnimHandle **group;
     const float *xs;
     const float *ys;
-    int i;
     group = groups;
     ys = choiceY;
     xs = choiceX;
-    for (i = 0; i < 4; ++i, ++group) {
+    for (int i = 0; i < 4; ++i, ++group) {
         if (*group) {
             Sprite *sprite = (*group)->sprite;
             float y = ys[row];
@@ -1068,13 +1059,11 @@ clFlowItem::clFlowItem() {
  * through its out-of-line dtor (one beq); the grid's inline dtor expands in
  * place, and its null check pairs with the guard (double beq on one cr0). */
 clFlowItem::~clFlowItem() {
-    int i;
-
     DestroyRumbleController();
     TimerDisp_GetOrCreate()->prio = 4;
     TimerDisp_Destroy();
     ItemDisplay_Destroy();
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
             delete this->bgSpr[i];
             this->bgSpr[i] = 0;
@@ -1088,7 +1077,7 @@ clFlowItem::~clFlowItem() {
         delete this->itemGrid;
         this->itemGrid = 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         SpriteHandle_Destroy(this->hudSpr[i]);
     }
     SpriteHandle_ResetAll();
@@ -1232,9 +1221,7 @@ int clFlowItem::Update() {
  * HUD, the icon pack and the roulette grid, then the item display and the
  * message window. */
 void clFlowItem::Draw() {
-    int i;
-
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
             this->bgSpr[i]->sprite->Draw();
         }

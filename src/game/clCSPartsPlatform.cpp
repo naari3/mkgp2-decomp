@@ -204,7 +204,6 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     char nameB[32];
     char nameC[32];
     char nameD[32];
-    float s;
 
     PodiumProps_Acquire();
     this->kind = kind;
@@ -219,7 +218,7 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     if (this->kind < 0 || this->kind >= CHARA_COUNT) {
         return;
     }
-    s = *scale * sPoseScale[this->kind];
+    float s = *scale * sPoseScale[this->kind];
     model = new clNormal3D(g_podiumSetModelFiles[this->kind], 0);
     model->SetJObjScaleXYZ(s, s, s);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -352,12 +351,10 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
 }
 
 clCSPartsPlatform::~clCSPartsPlatform() {
-    int i;
-
     delete stage;
     delete cam;
     delete lights;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         if (chars[i]) {
             delete chars[i];
         }
@@ -369,11 +366,9 @@ clCSPartsPlatform::~clCSPartsPlatform() {
  * their size), 3-5 face half a turn from their joint. 0 for a bad slot or
  * kind, or a slot already taken. */
 unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
-    float scale;
     Vec pos;
     Vec rot;
     int place;
-    HSD_JObj *joint;
 
     if (slot < 0 || slot >= 6) {
         return 0;
@@ -384,13 +379,13 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     if (chars[slot]) {
         return 0;
     }
-    scale = 1.0f;
+    float scale = 1.0f;
     if (slot < 3) {
         place = slot;
     } else {
         place = -1;
     }
-    joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
+    HSD_JObj *joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
     HSD_JObjGetTranslation(joint, &pos);
     joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
     rot.x = 0.0f;
@@ -418,7 +413,6 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
  * eye over the arc and holds (see CamPhase). */
 void clCSPartsPlatform::Update() {
     PoseChar *c;
-    int i;
     float t;
     Vec p0;
     Vec p1;
@@ -427,7 +421,7 @@ void clCSPartsPlatform::Update() {
     Vec viewport;
 
     stage->Exec();
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         c = chars[i];
         if (c && c->kind >= 0 && c->kind < CHARA_COUNT) {
             c->frame += 1.0f;
@@ -510,7 +504,6 @@ void clCSPartsPlatform::Render() {
     HSD_JObj *root;
     HSD_JObj *front;
     HSD_JObj *back;
-    int i;
 
     if (cam->Ready()) {
         lights->ApplyForCObj();
@@ -520,7 +513,7 @@ void clCSPartsPlatform::Render() {
         back = !front ? 0 : front->next;
         stage->RenderJObjTree(1);
         stage->RenderJObjEx(back, 6);
-        for (i = 5; i >= 0; i--) {
+        for (int i = 5; i >= 0; i--) {
             if (chars[i]) {
                 chars[i]->Draw();
             }

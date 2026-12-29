@@ -151,8 +151,6 @@ inline LandingGrid::~LandingGrid() {
 }
 
 inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys) {
-    int i;
-
     markers[0] = 0;
     next = 0;
     pending = 0;
@@ -167,7 +165,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     markers[1]->SetScreenScale(0.0f, 1.0f);
     markers[1]->SetScale(0.015f, 0.015f, 0.015f);
     markers[1]->SetPos(pos->x, pos->y, pos->z);
-    for (i = 0; i < 15; i++) {
+    for (int i = 0; i < 15; i++) {
         cells[i].x = cells2[i].x = xs[i % 5];
         cells[i].y = cells2[i].y = ys[i / 5];
         cells[i].rot = cells2[i].rot = 0.0f;
@@ -248,7 +246,6 @@ inline TimerDisplay::TimerDisplay(int input) {
 
 clCGameDN::clCGameDN() {
     Vec pos;
-    const float *course;
 
     car = 0;
     lakitu = 0;
@@ -321,7 +318,7 @@ clCGameDN::clCGameDN() {
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
-    course = (const float *)MiniGame_GetCourseData();
+    const float *course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
     }
@@ -588,14 +585,11 @@ inline void JDCamera::UpdateJumpCamera() {
     case JDCAM_FOLLOW:
         break;
     case JDCAM_HOP: {
-        float len;
-        float r;
-
         cobj->GetInterest(&eye);
         cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
-        len = sqrtf(Square(d.x) + Square(d.z));
-        r = 1.4f * len;
+        float len = sqrtf(Square(d.x) + Square(d.z));
+        float r = 1.4f * len;
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
         pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
         pos.y = eye.y;
@@ -610,10 +604,8 @@ inline void JDCamera::UpdateJumpCamera() {
         break;
     case JDCAM_LANDED:
         if (t < 90.0f) {
-            float s;
-
             save = this->pos;
-            s = Wave();
+            float s = Wave();
             this->pos.x += vel.x * s;
             this->pos.y += vel.y * s;
             this->pos.z += vel.z * s;
@@ -631,14 +623,13 @@ inline void JDCamera::UpdateJumpCamera() {
 /* Shows value (the distance, up to 999) without leading zeros, and slides the
  * panel off to the left once exiting. */
 inline void TimerDisplay::UpdateDigits() {
-    int i;
     if (exiting == 1) {
 
         if (slide >= 1.0f) {
             return;
         }
         slide += 0.1f;
-        for (i = 0; i < 7; i++) {
+        for (int i = 0; i < 7; i++) {
             SpriteHandle_SetPos(digits[i], -640.0f * slide + g_jumpDistanceHudPos[i].x,
                                 g_jumpDistanceHudPos[i].y);
         }
@@ -662,8 +653,7 @@ inline void TimerDisplay::UpdateDigits() {
         SpriteLayer_SetResource(digits[3], ones + RES_DN_DISTANCE_DIGIT_0);
     }
     {
-        int j;
-        for (j = 0; j < 7; j++) {
+        for (int j = 0; j < 7; j++) {
             SpriteHandle_RecomputeCull(digits[j]);
         }
     }
@@ -718,14 +708,13 @@ int clCGameDN::Update() {
         } else {
             if (resultFrames == 0) {
                 float distance;
-                int ok;
 
                 if (coinCount > 15) {
                     coinCount = 15;
                 }
                 grid->pending = coinCount - grid->next;
                 SetChallengeCoins(coinCount);
-                ok = MiniGame_GetTargetDistance();
+                int ok = MiniGame_GetTargetDistance();
                 distance = this->distance;
                 ok = distance >= (float)ok;
                 if (reached != 0) {
@@ -886,14 +875,13 @@ void clCGameDN::HandlePhysics() {
     bool braking;
     int buttons;
     GoalLine *goal;
-    clInputInterface *pad;
     float steer;
     float brake;
     float accel;
     float goalSteer;
     float (*mtx)[4];
 
-    pad = GetInputManager()->GetPlayer(0);
+    clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state < STATE_HOP) {
         steer = pad->GetSteering();
         brake = pad->GetBrake();
@@ -927,13 +915,11 @@ void clCGameDN::HandlePhysics() {
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else if (state == STATE_LANDED) {
-        float heading;
-
         if (car->GetDriver()->GetVelocityMagnitude() > speed) {
             speed = car->GetDriver()->GetVelocityMagnitude();
         }
         steer = 0.0f;
-        heading = car->movement->yaw;
+        float heading = car->movement->yaw;
         heading = WrapAngle(heading);
         if (g_reverseRoundFlag == 0) {
             if (heading <= 175.0f) {
@@ -955,10 +941,8 @@ void clCGameDN::HandlePhysics() {
             speed += 0.02f;
         }
     } else if (state == STATE_STOPPING) {
-        KartDriver *ro;
-
         goalSteer = 0.0f;
-        ro = car->GetDriver();
+        KartDriver *ro = car->GetDriver();
         goal = lines[2];
         if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
             if (g_reverseRoundFlag == 0) {
@@ -1019,16 +1003,13 @@ void clCGameDN::UpdateGameplay() {
             if (IsLeaving() != 1) {
                 float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
                 Vec pos;
-                float ground;
 
                 Mtx_GetTranslation(&pos, mtx);
-                ground = 0.0f;
+                float ground = 0.0f;
                 Terrain_GetGroundHeight(&pos, &ground, 0, 0);
                 if (pos.y - ground >= 6.0f) {
-                    JumpGauge *landing;
-
                     last = pos;
-                    landing = gauge;
+                    JumpGauge *landing = gauge;
                     if (SoundMgr_IsActive(0x42) == 0) {
                         SoundMgr_PlaySE(0x42);
                         SoundMgr_SetVolumeScale(0x42, 0.8f);
@@ -1132,22 +1113,19 @@ static float DistXZ(const Vec *a, const Vec *b) {
 unsigned char clCGameDN::AddDistance() {
     float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos;
-    float len;
     int shown;
-    TimerDisplay *display;
-    CoinTable *tbl;
 
     Mtx_GetTranslation(&pos, mtx);
-    len = DistXZ(&pos, &last);
+    float len = DistXZ(&pos, &last);
     distance += 3.6f * len / 100.0f;
     last = pos;
-    display = timer;
+    TimerDisplay *display = timer;
     shown = (int)distance;
     if (display->value != shown) {
         SoundMgr_PlaySE(0x1B);
     }
     display->value = shown;
-    tbl = NokoNokoChallenge_GetCoinDivisor();
+    CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
     if ((int)distance >= tbl->steps[coinIdx].threshold && tbl->steps[coinIdx].coins > 0) {
         coinCount = tbl->steps[coinIdx].coins;
         grid->pending = coinCount - grid->next;
@@ -1168,9 +1146,7 @@ void clCGameDN::PredictLanding() {
     Vec hitPos;
     Vec hitN;
     float (*m)[4];
-    JDCamera *cam;
     unsigned char grounded;
-    int i;
     float camX;
     float camZ;
     float camY;
@@ -1178,7 +1154,7 @@ void clCGameDN::PredictLanding() {
 
     memcpy(sim, car->GetMovement(), sizeof(KartMovement));
     grounded = 0;
-    for (i = 0; i < 0xFFFF; i++) {
+    for (int i = 0; i < 0xFFFF; i++) {
         if (launchTimer < 1.0f) {
             launchTimer += 0.016666668f;
             if (launchTimer >= 1.0f) {
@@ -1218,7 +1194,7 @@ void clCGameDN::PredictLanding() {
         camY = 0.5f;
         camZ = 0.1f * (land.z - tgt.z);
     }
-    cam = jumpCam;
+    JDCamera *cam = jumpCam;
     cam->pos = tgt;
     SetVec(&cam->vel, camX, camY, camZ);
 }

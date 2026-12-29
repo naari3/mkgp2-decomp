@@ -431,9 +431,8 @@ void RaceSound::EndMode() {
  * BGM mode (RSBGM_*). */
 void RaceSound::Update() {
     if (g_raceSoundFirstUpdate) {
-        int i;
         g_raceSoundFirstUpdate = 0;
-        for (i = 0; i < 8; ++i) {
+        for (int i = 0; i < 8; ++i) {
             KartDriver *k = RaceSlot_GetDriverPtr(i);
             if (k) {
                 if (k->localPlayer) {
@@ -456,10 +455,9 @@ void RaceSound::Update() {
                     if (i != this->player) {
                         k = RaceSlot_GetDriverPtr(i);
                         if (k) {
-                            float d;
                             KartPosition(k, &q);
                             PSVECSubtract(&q, &p, &delta);
-                            d = PSVECSquareMag(&delta);
+                            float d = PSVECSquareMag(&delta);
                             if (nearest < 0) {
                                 dist = d;
                                 nearest = i;
@@ -471,14 +469,12 @@ void RaceSound::Update() {
                     }
                 }
                 if (nearest >= 0) {
-                    unsigned short pitch;
-                    float speed;
                     k = RaceSlot_GetDriverPtr(nearest);
                     KartPosition(k, &p);
                     Mtx_GetTranslation(&q, this->matrix[nearest]);
                     PSVECSubtract(&p, &q, &delta);
-                    speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
-                    pitch = (int)(8191.0f * speed) + 0x2000;
+                    float speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
+                    unsigned short pitch = (int)(8191.0f * speed) + 0x2000;
                     if (!SoundMgr_IsActive(0x40000050)) {
                         SoundMgr_PlaySE(0x40000050);
                         SoundMgr_SetVolumeScale(0x40000050, 0.8f);

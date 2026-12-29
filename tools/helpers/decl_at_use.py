@@ -5,8 +5,8 @@
 
 `T v; ... v = expr;` in one block becomes `T v = expr;`, and an `int i;` that is
 only used by for loops moves into them. Each declaration is tried alone, outside
-the tree, and kept when every function of the object has the same code apart
-from relocated words; build and compare main.dol afterwards. Declarations with a
+the tree, and kept when the sections of the object stay the same byte for byte
+(relocations are not compared: build and compare main.dol afterwards). Declarations with a
 goto below them are left alone (clang rejects a jump past an initialised local).
 Files are edited in place. Stops after about 80 s: run it again for the files
 marked LATE. Locals that stay at the top are there for the register order.
@@ -28,24 +28,11 @@ def comp(u,text,tag):
     o=p[:-4]+'.o'
     r=open(o,'rb').read() if os.path.exists(o) else None
     shutil.rmtree(d,ignore_errors=True); return r
-def secs(p):
-    d=open(p,'rb').read(); sh=struct.unpack('>I',d[32:36])[0]; n=struct.unpack('>H',d[48:50])[0]
-    S=[struct.unpack('>10I',d[sh+40*i:sh+40*i+40]) for i in range(n)]; rel={}
-    for s in S:
-        if s[1]==4:
-            for k in range(s[4],s[4]+s[5],12): rel.setdefault(s[7],set()).add(struct.unpack('>I',d[k:k+4])[0]&~3)
-    st0=S[struct.unpack('>H',d[50:52])[0]]; o={}; nm=lambda s:d[st0[4]+s[0]:d.index(b'\0',st0[4]+s[0])].decode()
-    for s in S:
-        if s[1]==2:
-            st=S[s[6]]
-            for k in range(s[4],s[4]+s[5],16):
-                a,v,z,i,_,x=struct.unpack('>IIIBBH',d[k:k+16])
-                if i&15==2 and 0<x<n:
-                    b=S[x][4]+v; r=rel.get(x,()); o[d[st[4]+a:d.index(b'\0',st[4]+a)].decode('latin1')]=[d[b+q:b+q+4] if (v+q) not in r else b'R' for q in range(0,z,4)]
-    return o,b''.join(d[s[4]:s[4]+s[5]] for s in S if nm(s)=='.sdata2')
-def D(r,tag):
-    p=TMP+'/%s.o'%tag; open(p,'wb').write(r); O=secs(p)[0]; os.remove(p)
-    return {k:v for k,v in O.items() if '@' not in k}
+def D(d,tag):
+    """type, size and bytes of the sections that end up in memory"""
+    sh=struct.unpack('>I',d[32:36])[0]; n=struct.unpack('>H',d[48:50])[0]
+    S=[struct.unpack('>10I',d[sh+40*i:sh+40*i+40]) for i in range(n)]
+    return [(s[1],s[5],d[s[4]:s[4]+s[5]] if s[1]==1 else b'') for s in S if s[2]&2]
 def blank(s): return re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'',lambda m:''.join(c if c=='\n' else ' ' for c in m.group(0)),s,flags=re.S)
 P=re.compile(r"^([ \t]+)((?:const |struct |unsigned |signed )*[A-Za-z_][\w:]*(?:<[\w:, ]+>)?) ?(\*{0,2}) ?(\w+)((?:, \*?\w+)*);[ \t]*(/\*[^\n]*\*/)?[ \t]*\n",re.M)
 KW={'return','goto','delete','else','break','continue','typedef','using','case','extern','static','throw','new'}

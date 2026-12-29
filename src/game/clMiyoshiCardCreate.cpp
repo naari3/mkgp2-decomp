@@ -186,11 +186,10 @@ int clMiyoshi::Update() {
  * flags, wins and mileage (shown as rows*100-1), with a blinking "*" at the
  * selected row. */
 inline void DisplayContext::Miyoshi_DrawMenu() {
-    MiyoshiState *state;
     int mileage;
     int y;
 
-    state = g_miyoshiState;
+    MiyoshiState *state = g_miyoshiState;
     DrawText(this, 14, 24, 7, 1.0f, "CARD CREATE");
     DrawText(this, 28, 72, 7, 1.0f, "CHR           %s", sDebugCardCharacterNames[state->character]);
     DrawText(this, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sDebugCard50ccNames[state->clears50]);

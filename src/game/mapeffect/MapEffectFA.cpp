@@ -126,9 +126,8 @@ MapEffectFA::MapEffectFA() {
     state = STATE_IDLE;
     phase = 0.0f;
     yaw = 0.0f;
-    int i;
     const MapEffectDef *defs = g_magicEffectDefs;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         parts[i].joint = g_mapEffectFAModels[defs[i].model]->ResolveJointByName(defs[i].joint);
         parts[i].frame = -1;
         parts[i].time = 0.0f;
@@ -140,12 +139,11 @@ MapEffectFA::MapEffectFA() {
 }
 
 static void Release(void) {
-    int i;
     if (g_mapEffectFASharedModel != 0) {
         delete g_mapEffectFASharedModel;
         g_mapEffectFASharedModel = 0;
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (g_mapEffectFAModels[i] != 0) {
             delete g_mapEffectFAModels[i];
             g_mapEffectFAModels[i] = 0;

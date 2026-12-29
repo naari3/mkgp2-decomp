@@ -150,12 +150,10 @@ unsigned char Sci2Card::GetResponseStatus(unsigned char *status1, unsigned char 
 
 unsigned char Sci2Card::SendCmdInit(unsigned char flag)
 {
-    unsigned char data;
-
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    data = '0';
+    unsigned char data = '0';
     if (flag == 1) {
         data = '1';
     }
@@ -244,8 +242,6 @@ void Sci2Card::GetResponsePayload(void *payload)
  * image. */
 int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
 {
-    unsigned char *pkt;
-
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
@@ -255,7 +251,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     if (data == 0) {
         return 0;
     }
-    pkt = new unsigned char[0x48];
+    unsigned char *pkt = new unsigned char[0x48];
     memset(pkt, 0, 0x48);
     pkt[0] = '0';
     if (track == 1) {
@@ -278,8 +274,6 @@ unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, u
                                          unsigned char highlight)
 {
     int len;
-    unsigned char *buf;
-    unsigned char ok;
 
     if (m_state != SCI2CARD_IDLE) {
         return 0;
@@ -288,7 +282,7 @@ unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, u
     if (len > 0xF6) {
         return 0;
     }
-    buf = new unsigned char[len + 1];
+    unsigned char *buf = new unsigned char[len + 1];
     memset(buf, 0, len + 1);
     if (last == 1) {
         buf[0] = '0';
@@ -302,7 +296,7 @@ unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, u
     }
     buf[2] = line;
     memcpy(buf + 3, text, strlen(text));
-    ok = BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PRINT_LINE, buf, len);
+    unsigned char ok = BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PRINT_LINE, buf, len);
     delete[] buf;
     if (ok == 1) {
         StartCommand();
@@ -346,15 +340,13 @@ unsigned char Sci2Card::SendCmdClean()
 
 unsigned char Sci2Card::SendCmdRegisterFont(int page, const void *glyphs)
 {
-    unsigned char *buf;
-
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (page < 1 || page > 150) {
         return 0;
     }
-    buf = new unsigned char[0x49];
+    unsigned char *buf = new unsigned char[0x49];
     memset(buf, 0, 0x49);
     buf[0] = page;
     memcpy(buf + 1, glyphs, 0x48);
@@ -478,11 +470,7 @@ extern "C" void Sci2Card_Shutdown(void)
 unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
                                     unsigned char subCmd, unsigned char *data, int dataLen)
 {
-    unsigned char *p;
     unsigned char *q;
-    int sum;
-    int i;
-    int len;
 
     if (data == 0 && dataLen > 0) {
         return 0;
@@ -500,16 +488,16 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     buf[3] = 0;
     buf[4] = 0;
     buf[5] = 0;
-    p = buf + 6;
+    unsigned char *p = buf + 6;
     if (dataLen > 0) {
         memcpy(p, data, dataLen);
         p += dataLen;
     }
     *p = SCI2_ETX;
-    len = dataLen + 5;
+    int len = dataLen + 5;
     q = buf + 2;
-    sum = buf[1];
-    for (i = len; i > 0; i--) {
+    int sum = buf[1];
+    for (int i = len; i > 0; i--) {
         sum ^= *q++;
     }
     p[1] = sum;
@@ -537,8 +525,7 @@ Sci2Card::Sci2Card()
 
 void Sci2Card::AllocAndOpenSci2()
 {
-    Sci2Port *port;
     m_port = new Sci2Port(9600, 8, Sci2Port::PARITY_NONE, 1);
-    port = m_port;
+    Sci2Port *port = m_port;
     port->Open();
 }

@@ -125,9 +125,8 @@ static const CoursePropData **SelectCourseProps() {
 inline void clKPCharaData_NokoPata::Update() {
     KartDriver *k;
     unsigned char near = 0;
-    int i;
     Vec v;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
             v.x = k->GetKartRootMtx()[0][3];
@@ -228,9 +227,7 @@ clKPChara::clKPChara() {
 }
 
 clKPChara::~clKPChara() {
-    int i;
-
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (models[i]) {
             delete models[i];
         }
@@ -242,17 +239,13 @@ clKPChara::~clKPChara() {
 }
 
 void clKPChara::Update() {
-    clKPCharaData *node;
-
-    for (node = nodes; node != 0; node = node->next) {
+    for (clKPCharaData *node = nodes; node != 0; node = node->next) {
         node->Update();
     }
 }
 
 void clKPChara::Draw() {
-    clKPCharaData *node;
-
-    for (node = nodes; node != 0; node = node->next) {
+    for (clKPCharaData *node = nodes; node != 0; node = node->next) {
         const CoursePropData *d = node->data;
         Vec pos;
 

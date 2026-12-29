@@ -853,8 +853,7 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
 }
 
 clEFacePoly::~clEFacePoly() {
-    int i;
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         if (models[i]) {
             delete models[i];
             models[i] = 0;
@@ -862,7 +861,7 @@ clEFacePoly::~clEFacePoly() {
     }
     /* Bug: releases sFaceSprites[12] (an empty entry) 12 times, where
      * sFaceSprites[i] was surely meant, so the face sprites stay loaded. */
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < 12; i++) {
         ReleaseResource(sFaceSprites[12]);
     }
     if (effect) {
@@ -922,16 +921,14 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
     const FaceDrawVec *normal;
     FaceDrawVec *out;
     const FaceDrawVec *s, *a, *n;
-    int i;
     out = vertexBase;
     normal = sQuadNormal;
     alternate = alternateBase;
     standard = sQuadStandard;
     matrix = world;
-    for (i = 0; i < 2; ++i) {
+    for (int i = 0; i < 2; ++i) {
         int j;
-        FaceDrawVec *q;
-        q = out;
+        FaceDrawVec *q = out;
         n = normal;
         a = alternate;
         s = standard;
@@ -958,14 +955,12 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
 static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
     const FaceDrawVec *src;
-    FaceDrawVec *out;
     src = quads;
     matrix = world;
-    out = vertices;
+    FaceDrawVec *out = vertices;
     for (i = 0; i < 2; ++i) {
         const FaceDrawVec *p;
-        FaceDrawVec *q;
-        q = out;
+        FaceDrawVec *q = out;
         p = src;
         for (j = 0; j < 4; ++j) {
             PSMTXMultVec(*matrix, p, q);
@@ -998,8 +993,8 @@ static void FillFaceUV(float *uv, const float *rect) {
 }
 
 static void FillFaceUVExpanded(float *uv, const float *rect) {
-    float bottom, left, mid, right, top;
-    top = rect[1];
+    float bottom, left, mid, right;
+    float top = rect[1];
     bottom = rect[3];
     left = rect[0];
     mid = 0.5f * (bottom - top) + top;
@@ -1030,9 +1025,9 @@ static void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offse
 }
 
 static void FillTopFaceUV(float *uv, const float *rect) {
-    float top, left, right, bottom;
+    float top, left, right;
     left = rect[0];
-    bottom = rect[3];
+    float bottom = rect[3];
     right = rect[2];
     top = rect[1];
     uv[0] = left;
@@ -1120,8 +1115,7 @@ static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const 
         PSMTXConcat(scale, copy, temporary);
         PSMTXConcat(translation, temporary, temporary);
         const FaceDrawVec *p;
-        FaceDrawVec *q;
-        q = dstRow;
+        FaceDrawVec *q = dstRow;
         p = alternateBase;
         for (j = 0; j < 4; ++j) {
             PSMTXMultVec(temporary, p, q);

@@ -66,19 +66,13 @@ static float Lerp(float a, float b, float r) {
 }
 
 clCSPartsConquer::clCSPartsConquer() {
-    int cc;
-    int cup;
-    int special;
-    int need;
-    int i;
-
     state = STATE_DONE;
     t = 0.0f;
     cupTextId = -1;
     slot = -1;
-    cc = g_ccClass;
-    cup = g_cupId;
-    special = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? 1 : 0;
+    int cc = g_ccClass;
+    int cup = g_cupId;
+    int special = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? 1 : 0;
     if (g_roundIndex <= 3) {
         special = 0;
     }
@@ -93,8 +87,8 @@ clCSPartsConquer::clCSPartsConquer() {
         return;
     }
     cupTextId = cup + 0x9A4;
-    need = special == 1 ? 9 : 4;
-    for (i = 0; i < 8; i++) {
+    int need = special == 1 ? 9 : 4;
+    for (int i = 0; i < 8; i++) {
         int c = s_cupOrder[i] - 1;
         cleared[i] = g_playerData.cupRank[cc][c] >= need;
         if (c == cup - 1) {
@@ -111,7 +105,7 @@ clCSPartsConquer::clCSPartsConquer() {
     trophy->SetColor(1.17f, 1.17f, 1.17f, 1.0f);
     state = STATE_GROW;
     t = 0.0f;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         anims[i] = 0;
     }
     SpriteGroup_CreateOrInit(&anims[0], &sResultSceneTopId, 0, 320.0f, 85.0f);
@@ -125,7 +119,7 @@ clCSPartsConquer::clCSPartsConquer() {
         SpriteAnimSample pos;
         anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (cleared[i] == 1) {
             anims[1]->SetAnimParamCached(s_cupParam[i][0], s_cupParam[i][frameOn]);
         }
@@ -141,12 +135,10 @@ clCSPartsConquer::clCSPartsConquer() {
 }
 
 clCSPartsConquer::~clCSPartsConquer() {
-    int i;
-
     if (trophy) {
         delete trophy;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         ReleaseResource(s_cupAnim[i]);
         ReleaseResource(s_cupParam[i][0]);
         ReleaseResource(s_cupParam[i][1]);
@@ -177,7 +169,6 @@ void clCSPartsConquer::Update() {
     float s;
     float sc;
     float r;
-    int i;
 
     if (state < STATE_GROW) {
         return;
@@ -239,7 +230,7 @@ void clCSPartsConquer::Update() {
             tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         }
         if (t >= 80.0f) {
-            for (i = 0; i < 5; i++) {
+            for (int i = 0; i < 5; i++) {
                 if (anims[i]) {
                     delete anims[i];
                     anims[i] = 0;
@@ -265,10 +256,8 @@ void clCSPartsConquer::Update() {
 }
 
 void clCSPartsConquer::Draw() {
-    int i;
-
     trophy->Draw();
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         if (anims[i]) {
             anims[i]->sprite->Draw();
         }

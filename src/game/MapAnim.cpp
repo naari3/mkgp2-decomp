@@ -719,8 +719,7 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
 
 void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D *model) {
     const TrackBinding *cursor;
-    const TrackBinding *first;
-    first = entry->tracks;
+    const TrackBinding *first = entry->tracks;
     if (!first) {
         return;
     }
@@ -741,11 +740,10 @@ void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D 
 void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNormal3D *model) {
     const char *const *name;
     const ChildBinding *cursor;
-    TaskBucket *bucket;
     if (!binding) {
         return;
     }
-    bucket = &buckets[group];
+    TaskBucket *bucket = &buckets[group];
     cursor = binding;
     for (; cursor->name; ++cursor) {
         HSD_JObj *joint = model->ResolveJointByName(cursor->name);

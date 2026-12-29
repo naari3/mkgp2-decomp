@@ -217,8 +217,7 @@ Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY,
 }
 
 Sprite::~Sprite() {
-    void *handle;
-    handle = data;
+    void *handle = data;
     if (handle != 0) {
         SpriteAnimData_Free((SpriteAnimData *)handle);
         data = 0;
@@ -230,11 +229,10 @@ Sprite::~Sprite() {
 /* The sprite animation to use in the English versions (test menu region not
  * 0); the table is empty, so every id stays. */
 static int Remap_(int id) {
-    int i;
     if (!g_backupData.options.region) {
         return id;
     }
-    for (i = 0; g_spriteAnimRegionRemap[i].from != -1; i++) {
+    for (int i = 0; g_spriteAnimRegionRemap[i].from != -1; i++) {
         if (id == g_spriteAnimRegionRemap[i].from) {
             return g_spriteAnimRegionRemap[i].to;
         }
@@ -308,12 +306,11 @@ void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
 /* Changes the animation's parameter key (a resource the animation draws) to
  * val. Returns 0 when it has no such key. */
 int Sprite::SetAnimParam(short key, const short val) {
-    int i;
     SpriteAnimData *d = data;
     if (d == 0) {
         return 0;
     }
-    for (i = 0; d->params[i] != -1; i++) {
+    for (int i = 0; d->params[i] != -1; i++) {
         if (key == d->params[i]) {
             d->params[i] = val;
             return 1;
@@ -324,12 +321,11 @@ int Sprite::SetAnimParam(short key, const short val) {
 
 /* The animation's parameter key, 0 when it has none. */
 short * Sprite::FindParam(short key) {
-    int i;
     SpriteAnimData *d = data;
     if (d == 0) {
         return 0;
     }
-    for (i = 0; d->params[i] != -1; i++) {
+    for (int i = 0; d->params[i] != -1; i++) {
         if (key == d->params[i]) {
             return &d->params[i];
         }
@@ -485,8 +481,7 @@ const char * Sprite::GetName() {
 }
 
 static void SpriteAnim_InitLayers(int *ids, int *sorted) {
-    int i;
-    for (i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
+    for (int i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
 }
 
 static void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
@@ -494,8 +489,7 @@ static void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
     float cr, float cg, float cb, float newAlpha) {
     int n = draw->count;
     int first = draw->resource;
-    int j;
-    for (j = 0; j < n; j++) {
+    for (int j = 0; j < n; j++) {
         SprSlot_Create(s->data->params[first + j], s->layer, rr, gg, bb);
         SprSlot_SetUV(composed);
         SprSlot_SetColor(cr, cg, cb, newAlpha);
@@ -547,7 +541,6 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         int desiredLayer;
         int resource = -1, child = -1, last = 0, index = 0;
         float composed[6];
-        float newAlpha;
         desiredLayer = sorted[layerIndex];
         for (f = frames;; f++, index++) {
             if (f->layer == desiredLayer) {
@@ -562,7 +555,7 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         if (resource == -1 && child == -1) continue;
         f = &frames[last];
         SpriteAnim_Concat(composed, matrix, f->matrix);
-        newAlpha = alpha * f->alpha;
+        float newAlpha = alpha * f->alpha;
         rr = r + f->redOffset;
         gg = g + f->greenOffset;
         bb = b + f->blueOffset;
@@ -633,8 +626,8 @@ unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
         SpriteAnimFrame *f;
         int layer = sorted[i];
         int resource = -1, child = -1, last = 0, index = 0;
-        float px, py, scaleX, scaleY, rotation, newAlpha;
-        short rr, gg, bb, aa;
+        float scaleX, scaleY, rotation;
+        short gg, aa;
         for (f = frames;; f++, index++) {
             if (f->layer == layer) {
                 if (f->time > s->time) break;
@@ -646,13 +639,13 @@ unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
             if (f->flags & 1) break;
         }
         if (resource == -1 && child == -1) continue;
-        px = SpriteAnim_ScaleTranslate(SpriteAnim_RotateX(frames[last].x, frames[last].y, angle), sx, x);
-        py = SpriteAnim_ScaleTranslate(SpriteAnim_RotateY(frames[last].x, frames[last].y, angle), sy, y);
+        float px = SpriteAnim_ScaleTranslate(SpriteAnim_RotateX(frames[last].x, frames[last].y, angle), sx, x);
+        float py = SpriteAnim_ScaleTranslate(SpriteAnim_RotateY(frames[last].x, frames[last].y, angle), sy, y);
         scaleX = sx * frames[last].scaleX; scaleY = sy * frames[last].scaleY;
         rotation = angle + frames[last].rotation;
-        newAlpha = alpha * frames[last].alpha;
-        rr = r + frames[last].redOffset; gg = g + frames[last].greenOffset;
-        bb = b + frames[last].blueOffset; aa = a + frames[last].alphaOffset;
+        float newAlpha = alpha * frames[last].alpha;
+        short rr = r + frames[last].redOffset; gg = g + frames[last].greenOffset;
+        short bb = b + frames[last].blueOffset; aa = a + frames[last].alphaOffset;
         if (resource != -1) {
             if ((short)wanted != s->data->params[frames[resource].resource]) continue;
             out->x = px; out->y = py; out->scaleX = scaleX; out->scaleY = scaleY;

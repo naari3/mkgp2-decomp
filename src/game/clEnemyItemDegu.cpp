@@ -134,8 +134,7 @@ void clEnemyItemDegu::Update() {
     KartDriver *dstDriver;
     int link;
     int target;
-    KartDriver *k;
-    k = kart;
+    KartDriver *k = kart;
     link = k->raceSlot;
     if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
@@ -173,12 +172,11 @@ void clEnemyItemDegu::Update() {
 }
 
 void clEnemyItemDegu::SetTarget(unsigned int id) {
-    int i;
     RaceContextSlot *slot;
 
     if (state == STATE_HELD) {
         targetId = -1;
-        for (i = 0; i < 0x80; i++) {
+        for (int i = 0; i < 0x80; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && (unsigned int)slot->ownerKart == id) {
                 targetId = i;

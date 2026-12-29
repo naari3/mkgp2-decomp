@@ -29,7 +29,6 @@ void TireSprite_Load() {
     GXTlutObj **tluts;
     int i;
     unsigned int n;
-    unsigned int k;
 
     DebugPrintf("Start LoadEffect - tire sprite\012");
     i = 0;
@@ -55,7 +54,7 @@ void TireSprite_Load() {
         n = (*palettes)->numDescriptors;
         *textures = new GXTexObj[n];
         *tluts = new GXTlutObj[n];
-        for (k = 0; k < n; k++) {
+        for (unsigned int k = 0; k < n; k++) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);
             } else {
@@ -97,8 +96,7 @@ static inline void LoadTireSpriteResources() {
     const int *resources;
     TEXPalette **palettes;
     GXTexObj **textures;
-    int i;
-    i = 0;
+    int i = 0;
     textures = g_tireSpriteTextures;
     palettes = g_tireSpritePalettes;
     resources = sTireSpriteResources;

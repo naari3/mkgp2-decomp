@@ -46,12 +46,11 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, cons
     va_list args;
     char buf[0x200];
     TextManager tm;
-    int enabled;
 
     tm.font = mode;
     tm.color = -1;
     tm.SetPos(x, y);
-    enabled = OSDisableInterrupts();
+    int enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
@@ -106,12 +105,11 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, cons
     va_list args;
     char buf[0x200];
     TextManager tm;
-    int enabled;
 
     tm.font = mode;
     tm.color = -1;
     tm.SetPos(x, y);
-    enabled = OSDisableInterrupts();
+    int enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);

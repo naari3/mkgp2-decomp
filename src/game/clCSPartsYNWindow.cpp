@@ -52,7 +52,6 @@ enum YNWindowMode {
 };
 
 clCSPartsYNWindow::clCSPartsYNWindow(int cursor) {
-    int i;
     mode = YNWIN_OPENING;
     modeTimer = 0.0f;
     cur = cursor;
@@ -61,7 +60,7 @@ clCSPartsYNWindow::clCSPartsYNWindow(int cursor) {
     prompts = new MnPromptPair(0);
     arrow = new clCSPartsWindowArrow;
     arrow->SetLayer(obj);
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         slots[i].ox = 0.0f;
         slots[i].oy = 0.0f;
         slots[i].scx = 0.0f;

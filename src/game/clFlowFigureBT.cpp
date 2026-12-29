@@ -82,11 +82,8 @@ clFlowFigureBT::~clFlowFigureBT() {
 /* clFlowFigure for a battle group already racing: the same "challenger
  * wanted" screen, counting the cabinets of that group (role). */
 int clFlowFigureBT::Update() {
-    OSTime now;
-    int n;
-
     RumbleUpdate();
-    now = OSGetTime();
+    OSTime now = OSGetTime();
     if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 4.0f) {
         startTime = now;
         PlaySoundDSP(0x271);
@@ -103,7 +100,7 @@ int clFlowFigureBT::Update() {
     if (sprites[4] != 0) {
         sprites[4]->AdvanceAnim(0.0165f);
     }
-    n = CountPeersInBattleWithRole(role);
+    int n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
         if (sprites[1] != 0) {
             sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], g_figureBTPeerAnimIds[n]);
@@ -159,7 +156,6 @@ inline void clFlowFigureBT::CheckCoins() {
  * group's role, and the screen leaves the group when it ends unjoined. */
 int clFlowFigureBT::Step() {
     InputPlayer *in;
-    unsigned char go;
 
     if (state != -1) {
         return state;
@@ -168,7 +164,7 @@ int clFlowFigureBT::Step() {
     if (in->IsHeld(INPUT_CANCEL)) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
-    go = 0;
+    unsigned char go = 0;
     if (wait != 0) {
         wait--;
     } else if (teSingleton<clMenuInput>::GetInstance()->held == 1) {

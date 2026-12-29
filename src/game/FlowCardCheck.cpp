@@ -468,8 +468,7 @@ clFlowCCItem::clFlowCCItem() :
             cards[i].Clear();
             cards[i].resId = res;
             float y;
-            float x;
-            x = kItemX[col];
+            float x = kItemX[col];
             y = kItemY[row];
             cards[i].Show(x, y, 1.0f);
             for (int c = 0; c < 4; c++) {
@@ -1239,8 +1238,7 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4);
     grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, RES_SYSFONT_DIGIT_0 + 2);
     grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, RES_SYSFONT_DIGIT_0);
-    short d;
-    d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + RES_WINS_DIGIT_0;
+    short d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + RES_WINS_DIGIT_0;
     grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, d);
     d = pd->wins < 10 ? RES_BLANK : pd->wins / 10 % 10 + RES_WINS_DIGIT_0;
     grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, d);

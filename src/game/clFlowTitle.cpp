@@ -79,7 +79,6 @@ void clFlowTitle::Draw() {
 int clFlowTitle::PollEntry() {
     unsigned char ready;
     clInputInterface *player;
-    unsigned char confirmed;
 
     if (this->next != -1) {
         return this->next;
@@ -89,7 +88,7 @@ int clFlowTitle::PollEntry() {
         ready = 1;
     }
     player = GetInputManager()->GetPlayer(0);
-    confirmed = 0;
+    unsigned char confirmed = 0;
     if (g_creditReadyAtTitle == 1) {
         if (player->IsPressed(0x2100) && CreditMgr_TryConfirmPlay(0)) {
             confirmed = 1;

@@ -144,7 +144,7 @@ static void FifoPosition3(float x, float y, float z) {
 struct RotatedQuad {
     float x0, y0, x1, y1, x2, y2, x3, y3;
     RotatedQuad(G2DDrawDesc *d) {
-        float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
+        float h, w, top, left, sinPart, dx, right, cosPart, dy, centerX;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
         w = width;
@@ -160,13 +160,13 @@ struct RotatedQuad {
             dx = h * sine;
         }
         dy = h * cosPart;
-        wx = w * cosPart;
+        float wx = w * cosPart;
         centerX = d->x;
-        centerY = d->y;
+        float centerY = d->y;
         left = centerX - dx;
         top = centerY - dy;
         right = centerX + dx;
-        bottom = centerY + dy;
+        float bottom = centerY + dy;
         x0 = wx + left;
         y0 = top - sinPart;
         x1 = wx + right;

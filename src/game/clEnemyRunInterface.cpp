@@ -799,19 +799,14 @@ inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
 void clEnemyRunInterface::ApplyCollisionForce() {
     float gain;
     float turn;
-    float dx;
     Vec3c offset;
     Vec callVec;
     Vec push;
-    float len;
-    float limit;
     float scale;
     float dy;
-    float angleDelta;
-    float dz;
 
-    len = collision.Length();
-    limit = g_enemyImpactLimit;
+    float len = collision.Length();
+    float limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
         collision.Scale(scale);
@@ -824,11 +819,11 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     scale = 0.92f;
     collision.Scale(scale);
 
-    dx = position.x - previous.x;
+    float dx = position.x - previous.x;
     dy = position.y - previous.y;
-    dz = position.z - previous.z;
+    float dz = position.z - previous.z;
     double magnitude = __fabs(yaw - matrixYaw);
-    angleDelta = (float)magnitude;
+    float angleDelta = (float)magnitude;
     offset.Set(dx, dy, dz);
 
     if (0.0f < angleDelta) {
@@ -1153,13 +1148,12 @@ extern "C" {
 
 void clEnemyRunInterface::RenewLine() {
     PathFollower *path = this->path.get();
-    Waypoint *point;
     path->SetWaypointIndex(path->FindNearestWaypoint(position.x, position.y, position.z, 100000.0f) + 2);
     DebugPrintf("*************************************\n");
     DebugPrintf("renewal line %d\n", this->path->GetWaypointIndex());
     DebugPrintf("%f %f %f\n", position.x, position.y, position.z);
     path = this->path.get();
-    point = path->GetWaypointAhead(path->GetWaypointIndex());
+    Waypoint *point = path->GetWaypointAhead(path->GetWaypointIndex());
     DebugPrintf("%d %f %f %f\n", this->path->GetWaypointIndex(), point->x, point->y, point->z);
 }
 
@@ -1341,10 +1335,8 @@ clEnemyRunType1::clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart
 float clEnemyRunType1::CalcSteering(float scale) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float steering;
-    float result;
 
-    steering = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
+    float steering = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
     if (100.0f < steering) {
         steering = 100.0f;
     }
@@ -1352,7 +1344,7 @@ float clEnemyRunType1::CalcSteering(float scale) {
         steering = 0.0f;
     }
     steering *= 0.01f;
-    result = 0.59999996f * steering + 0.1f;
+    float result = 0.59999996f * steering + 0.1f;
     result *= scale;
     if (avoiding) {
         result *= 0.15f;
@@ -1368,10 +1360,8 @@ clEnemyRunType2::clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart
 float clEnemyRunType2::CalcSteering(float input) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float gain;
-    float result;
 
-    gain = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
+    float gain = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
     if (100.0f < gain) {
         gain = 100.0f;
     }
@@ -1379,7 +1369,7 @@ float clEnemyRunType2::CalcSteering(float input) {
         gain = 0.0f;
     }
     gain *= 0.01f;
-    result = g_enemyType2SteerGain * gain;
+    float result = g_enemyType2SteerGain * gain;
     result -= 0.25f * input;
     if (avoiding) {
         result *= 0.15f;

@@ -99,8 +99,7 @@ clDKOstrich::~clDKOstrich() {
 void clDKOstrich::Update() {
     const OstrichDesc *d;
     int i;
-    unsigned char hit;
-    hit = 0;
+    unsigned char hit = 0;
     for (i = 0; i < 8; ++i) {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {

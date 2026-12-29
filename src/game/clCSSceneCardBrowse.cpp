@@ -89,8 +89,7 @@ inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y,
 }
 
 static void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
-    int i;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + RES_GFONT64_DIGIT_0, 0);
     }
 }
@@ -295,12 +294,11 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
 
 void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha) {
     OptionDrawPoint rowOrigin;
-    float nameX, rowY, imageX, nameY;
+    float nameX, rowY, nameY;
     OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
     const float *positions;
-    int count, i;
-    const char *title;
+    int i;
     if (isEnglishVersion() == 1) {
         Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "1/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
@@ -321,13 +319,13 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     this->driver->Animate();
     PreviewModel_Queue(this->driver, layer);
     texture = GetLangText(LANG_BROWSE_NAME, -1);
-    imageX = 268.0f + x;
+    float imageX = 268.0f + x;
     Draw2D_TextF0Alpha(layer, imageX, tp.y, alpha, texture);
     nameX = 388.0f + x;
     Draw2D_WTextF1Alpha(layer, nameX, 152.0f + y, alpha, this->player->name);
     Draw2D_TextF0Alpha(layer, imageX, 188.0f + y, alpha, GetLangText(LANG_BROWSE_TITLE, -1));
     clRankLog *global = teSingleton<clRankLog>::GetInstance();
-    title = "";
+    const char *title = "";
     if (global) {
         title = global->GetTitleNameGlobal();
     }
@@ -337,7 +335,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
         Draw2D_TextF1ScaledAlpha(layer, nameX, nameY, 0.9f, 1.0f, alpha, title);
     }
     Draw2D_TextF0Alpha(layer, imageX, 220.0f + y, alpha, GetLangText(LANG_BROWSE_CARD_LIFE, -1));
-    count = this->player->playsLeft - 1;
+    int count = this->player->playsLeft - 1;
     count = count >= 0 ? count : 0;
     Draw2D_TextF1Alpha(layer, nameX, 216.0f + y, alpha, GetLangText(LANG_BROWSE_PLAYS_LEFT, -1), count);
     rowOrigin.x = 435.0f + x;
@@ -632,7 +630,6 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     float colX;
     float gridY;
     float rowY;
-    int i;
     int id;
 
     if (isEnglishVersion() == 1) {
@@ -660,7 +657,7 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     }
     colX = 35.0f + x;
     gridY = 232.0f + y;
-    for (i = 0; i < 100; i++) {
+    for (int i = 0; i < 100; i++) {
         int col = i % 20;
         int row = i / 20;
         float px = 30.0f * col + colX;
@@ -719,7 +716,6 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     float px;
     float dy;
     int i;
-    int j;
 
     if (isEnglishVersion() == 1) {
         float rowY;
@@ -754,7 +750,7 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
             }
             dy = 48.0f + by;
             px -= 32.0f;
-            for (j = 0; j < 8; j++) {
+            for (int j = 0; j < 8; j++) {
                 Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha,
                                    Time_GetClockDigit(7 - j, this->time[i]) + RES_BLANK, 0);
             }

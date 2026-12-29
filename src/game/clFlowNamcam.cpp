@@ -193,8 +193,6 @@ clFlowNamcam::clFlowNamcam() {
 /* ~clFlowNamcam (0x801C5C34)                                         */
 /* ------------------------------------------------------------------ */
 clFlowNamcam::~clFlowNamcam() {
-    int i;
-
     EndScreenFade(1);
     MenuInput_Disable();
     SetRumbleOutput(0, 0);
@@ -209,7 +207,7 @@ clFlowNamcam::~clFlowNamcam() {
     delete cursorL;
     delete cursorR;
     delete namcam;
-    for (i = 0; i < NAMCAM_FRAMES; i++) {
+    for (int i = 0; i < NAMCAM_FRAMES; i++) {
         delete icons[i];
         delete labels[i];
     }
@@ -222,10 +220,7 @@ clFlowNamcam::~clFlowNamcam() {
 /* Update (0x801C5890)                                                */
 /* ------------------------------------------------------------------ */
 int clFlowNamcam::Update() {
-    int i;
     int prev;
-    int n;
-    clMenuInput *input;
 
     RumbleUpdate();
     if (ticks != 0) {
@@ -260,11 +255,11 @@ int clFlowNamcam::Update() {
     }
     background->AdvanceAnim(0.0165f);
     namcam->Pump();
-    input = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input != 0) {
         prev = selection;
         if (teSingleton<clMenuInput>::GetInstance()->dir > 0) {
-            for (n = 0xb; n != 0; n--) {
+            for (int n = 0xb; n != 0; n--) {
                 if (++selection >= 0xb) {
                     selection = 0;
                 }
@@ -273,7 +268,7 @@ int clFlowNamcam::Update() {
                 }
             }
         } else if (teSingleton<clMenuInput>::GetInstance()->dir < 0) {
-            for (n = 0xb; n != 0; n--) {
+            for (int n = 0xb; n != 0; n--) {
                 if (--selection < 0) {
                     selection = 0xa;
                 }
@@ -283,10 +278,8 @@ int clFlowNamcam::Update() {
             }
         }
         if (prev != selection) {
-            Sprite *spr;
-
             icons[prev]->alpha = 0.7f;
-            spr = icons[prev];
+            Sprite *spr = icons[prev];
             spr->SetScale(0.6f);
             icons[selection]->alpha = 1.0f;
             spr = icons[selection];
@@ -296,7 +289,7 @@ int clFlowNamcam::Update() {
             PlayCursorMoveSE();
         }
     }
-    for (i = 0; i < 0xb; i++) {
+    for (int i = 0; i < 0xb; i++) {
         icons[i]->AdvanceAnim(0.0165f);
         labels[i]->AdvanceAnim(0.0165f);
     }
@@ -320,19 +313,15 @@ int clFlowNamcam::Update() {
 /* Draw (0x801C569C)                                                  */
 /* ------------------------------------------------------------------ */
 void clFlowNamcam::Draw() {
-    int i;
-    float dw;
-    float dh;
-
     background->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    dw = g_backupData.panel.namCamOffsetX;
-    dh = g_backupData.panel.namCamOffsetY;
+    float dw = g_backupData.panel.namCamOffsetX;
+    float dh = g_backupData.panel.namCamOffsetY;
     if (skip == 0) {
         namcam->Draw(98.0f, 2.0f, 542.0f, 286.0f, dw, dh);
     }
-    for (i = 0; i < 0xb; i++) {
+    for (int i = 0; i < 0xb; i++) {
         if (i != selection) {
             icons[i]->Draw();
         }
@@ -387,7 +376,6 @@ void DrawNamCamFrame(void *ctx, void *tex, int x, int y);
  * Returns -1 until then (also on that frame), then the next flow. */
 int clFlowNamcam::Confirm() {
     clInputInterface *player;
-    unsigned char confirmed;
 
     if (next != -1) {
         return next;
@@ -408,7 +396,7 @@ int clFlowNamcam::Confirm() {
     if (counter == 0x258) {
         PlaySoundDSP(0x278);
     }
-    confirmed = 0;
+    unsigned char confirmed = 0;
     player = GetInputManager()->GetPlayer(0);
     if (cursorL != 0) {
         if (cursorL->AdvanceAnim(0.0165f) == 0) {
@@ -430,17 +418,15 @@ int clFlowNamcam::Confirm() {
         cursorL = 0;
         cursorR = 0;
         if (namcam->ready != 0) {
-            void *ctx;
             /* cfgY before cfgX: the order decides whether `this` or cfgX is
              * given r31. */
             int cfgY;
-            int cfgX;
 
             G2D_End();
             GXTexModeSync();
-            cfgX = g_backupData.panel.namCamOffsetX;
+            int cfgX = g_backupData.panel.namCamOffsetX;
             cfgY = g_backupData.panel.namCamOffsetY;
-            ctx = GetDisplayContext(GetDisplayBufferIndex());
+            void *ctx = GetDisplayContext(GetDisplayBufferIndex());
             DrawNamCamFrame(ctx, namcam->tex, cfgX, cfgY);
             G2D_Begin(0);
             captured = 1;

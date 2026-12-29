@@ -57,9 +57,7 @@ clMnCardT01::clMnCardT01(int id) :
     clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0),
     coins(CreditMgr_GetCoinCount(0, -1)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
     prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 4)) {
-    clMenuInput *in;
-    int jp;
-    in = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     in->SetEnabled(1);
     int initialTimer = g_cardMenuTimeouts[1];
     subState = SAVE_WRITE;
@@ -73,7 +71,7 @@ clMnCardT01::clMnCardT01(int id) :
     texts[0].SetPos(116.0f, 92.0f);
     texts[1].SetPos(116.0f, 116.0f);
     texts[2].SetPos(116.0f, 140.0f);
-    jp = isEnglishVersion() != 0;
+    int jp = isEnglishVersion() != 0;
     texts[0].SetTexture(g_noCardWarningText[jp][0]);
     texts[1].SetTexture(g_noCardWarningText[jp][1]);
     texts[2].SetTexture(g_noCardWarningText[jp][2]);
@@ -258,8 +256,7 @@ void clMnCardT01::Update() {
                 timer = g_cardMenuRetryTimeouts[1] + 1;
             }
             this->coins = coins;
-            unsigned char ready;
-            ready = CardCreditReady();
+            unsigned char ready = CardCreditReady();
             creditReady = ready;
             state = STATE_MAIN;
         }

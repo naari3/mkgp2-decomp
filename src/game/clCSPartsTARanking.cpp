@@ -189,22 +189,17 @@ void clCSPartsTARanking::Show() {
     float time;
     TaEntry *entry;
     int res;
-    const char *title;
-    int row;
-    float y;
-    int rank;
-    clRankLog *mgr;
 
     if (this->visible == 1) {
         return;
     }
     this->visible = 1;
-    title = "";
+    const char *title = "";
     PanelItem *item = 0;
-    mgr = teSingleton<clRankLog>::GetInstance();
-    rank = TaRecord_GetLastInsertedRank();
-    y = 90.0f;
-    for (row = 0; row < 10; row++) {
+    clRankLog *mgr = teSingleton<clRankLog>::GetInstance();
+    int rank = TaRecord_GetLastInsertedRank();
+    float y = 90.0f;
+    for (int row = 0; row < 10; row++) {
         time = TaRecord_GetTime_Current(row);
         entry = TaRecord_GetEntry_Current(row);
         this->vec.push_back(new PanelIcon(960.0f + this->xs[0], y, 0x1cde + row, 7));
@@ -226,12 +221,11 @@ void clCSPartsTARanking::Show() {
         for (n = 0; n < TACOL_TITLE_GLYPHS; n++) {
             const char *c = title + pos;
             unsigned short ch;
-            int wide;
             if (*c == 0) {
                 break;
             }
             SJIS_WORD_LOAD(ch, c);
-            wide = ch & 0x8000;
+            int wide = ch & 0x8000;
             if (wide) {
                 pos++;
             }
@@ -292,8 +286,7 @@ void clCSPartsTARanking::Start() {
 void clCSPartsTARanking::Close() {
     this->state = STATE_CLOSE;
     this->timer = 0.0f;
-    PanelItem *e;
-    e = this->vec.at(0x17d);
+    PanelItem *e = this->vec.at(0x17d);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
     e = this->vec.at(0x17e);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);

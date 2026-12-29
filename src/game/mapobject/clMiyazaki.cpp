@@ -918,9 +918,8 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
 void MapDebug_UpdateEdit() {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) return;
     unsigned char right;
-    unsigned char left;
     right = 0;
-    left = 0;
+    unsigned char left = 0;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (input->GetAccelerator() > 0.2f) {
         if (g_miyazakiAccelHeldFrames == 0) right = 1;

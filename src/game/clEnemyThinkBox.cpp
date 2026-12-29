@@ -313,9 +313,8 @@ void AISystem::Update() {
 
 extern "C" {
 void AISystem::RenderAll(int arg) {
-    int i;
     if (g_gameMode != GAMEMODE_TA) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_enemyThinks[i] != 0) {
                 g_enemyThinks[i]->Render(arg);
             }
@@ -359,8 +358,8 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
         if (p && p->driver) {
             driver = p->driver;
             float (*mtx)[4] = driver->GetKartRootMtx();
-            float z, y, x;
-            x = mtx[0][3];
+            float z, y;
+            float x = mtx[0][3];
             y = mtx[1][3];
             z = mtx[2][3];
             p->rankDifference = driver->rank - player->rank;
@@ -462,8 +461,8 @@ void clEnemyThinkBoxGrandPrix::Update() {
         }
         if (nearest >= 0) {
             AIPairRecord *p = &g_aiPairRecords[nearest];
-            int cup, round;
-            round = g_roundIndex;
+            int cup;
+            int round = g_roundIndex;
             cup = g_cupId;
             GPSpeedParams *t = GetEnemyParam()->GetKartTuningGPSpeedParams(cup, round, nearest);
             if (p->nearPlayerTimer == 0) p->nearPlayerTimer = (int)(60.0f * t->duration);
@@ -548,8 +547,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
 
 static float TuningFactor(int kart) {
     int cup;
-    int round;
-    round = g_roundIndex;
+    int round = g_roundIndex;
     cup = g_cupId;
     return GetEnemyParam()->GetKartTuningSpeedFactor(cup, round, kart);
 }
@@ -563,8 +561,7 @@ static int *ItemList(int kart) {
     int mode;
     int *items;
     int round;
-    int cup;
-    cup = g_cupId;
+    int cup = g_cupId;
     round = g_roundIndex;
     mode = g_gameMode;
     items = GetEnemyParam()->GetItemList(mode, cup, round, kart);
@@ -629,10 +626,9 @@ static float NearPlayerBonus(AIPairRecord *record, int kart) {
     if (record->nearPlayerTimer > 0) {
         GPSpeedParams *params = GetEnemyParam()->GetKartTuningGPSpeedParams(g_cupId, g_roundIndex, kart);
         if (record->rankDifference < 0) {
-            float distance;
             --record->nearPlayerTimer;
             if (record->nearPlayerTimer <= 0) record->nearPlayerTimer = -(int)(60.0f * (0.25f * params->duration));
-            distance = 10.0f * (1000.0f * params->aheadDistance);
+            float distance = 10.0f * (1000.0f * params->aheadDistance);
             if (distance * distance < record->nearPlayerDistSq) return 0.0f;
             return params->aheadA + params->aheadB;
         } else {
@@ -755,24 +751,20 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
  * followDistance. HoldBackBonus starts holding back for 120 frames: - 2.4 per
  * waypoint. */
 float clEnemyThinkBoxGrandPrix::CatchUpBonus(AIPairRecord *record, AIPairRecord *other) {
-    int delta;
-    float bonus;
     if (record->paceState != AI_PACE_FREE) return 0.0f;
     record->paceState = AI_PACE_CATCH_UP;
     record->paceTimer = 240;
-    delta = abs(record->waypoint - other->waypoint) - followDistance;
-    bonus = 2.4f * 1.75f * (float)delta;
+    int delta = abs(record->waypoint - other->waypoint) - followDistance;
+    float bonus = 2.4f * 1.75f * (float)delta;
     if (bonus < 0.0f) bonus = -bonus;
     return bonus;
 }
 float clEnemyThinkBoxGrandPrix::HoldBackBonus(AIPairRecord *record, AIPairRecord *other) {
-    int delta;
-    float bonus;
     if (record->paceState != AI_PACE_FREE) return 0.0f;
     record->paceState = AI_PACE_HOLD_BACK;
     record->paceTimer = 120;
-    delta = abs(record->waypoint - other->waypoint) - followDistance;
-    bonus = 2.4f * (float)delta;
+    int delta = abs(record->waypoint - other->waypoint) - followDistance;
+    float bonus = 2.4f * (float)delta;
     if (0.0f < bonus) bonus = -bonus;
     return bonus;
 }
@@ -786,12 +778,10 @@ extern "C" {
 float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float max) {
     ItemEffectBus *status;
     clEnemyThink *kartObj;
-    clEnemyParam4Player *param;
-    float bonus;
     kartObj = g_enemyThinks[kart];
-    param = clEnemyParam4Player::Get();
+    clEnemyParam4Player *param = clEnemyParam4Player::Get();
     status = car->GetDriver()->itemBus;
-    bonus = 0.0f;
+    float bonus = 0.0f;
     if (useBoost) {
         bonus += param->GetBoostBonus();
     }
@@ -848,9 +838,8 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int rank;
     int laps;
-    int difference;
     laps = g_totalLaps - ctrl->GetDriver()->lap;
-    difference = ctrl->GetWaypointIndex();
+    int difference = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
     if (!AI_CheckItemSuppression(kart, laps, difference)) return;
     int hitTimer;
@@ -908,11 +897,10 @@ extern "C" {
 static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
     if (record && record->driver) {
         float (*m)[4] = record->driver->GetKartRootMtx();
-        float z, y, x;
+        float z, y;
         AIPairRecord *other;
-        int i;
         Vec from;
-        x = m[0][3];
+        float x = m[0][3];
         y = m[1][3];
         z = m[2][3];
         record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
@@ -922,19 +910,18 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
         record->distanceSquared *= record->distanceSquared;
         record->distanceSquared *= 3.0f;
         SetVec(&from, x, y, z);
-        for (i = 0; i < 8; ++i) {
+        for (int i = 0; i < 8; ++i) {
             other = &g_aiPairRecords[i];
             if (record != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
                 Vec to;
-                float distance;
                 float ny = n[1][3];
                 float nz = n[2][3];
                 float nx = n[0][3];
                 to.x = nx;
                 to.y = ny;
                 to.z = nz;
-                distance = PSVECSquareDistance(&to, &from);
+                float distance = PSVECSquareDistance(&to, &from);
                 if (distance < record->distanceSquared) {
                     record->distanceSquared = distance;
                     record->nearestKart = i;
@@ -1082,7 +1069,6 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
     int drank;
     int round;
     unsigned char usePrimary;
-    int i;
     KartDriver *reference;
     float bonus;
     float min;
@@ -1097,7 +1083,7 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         max = param->GetBaseSpeedMax(cup, round);
         drank = ctrl->GetDriver()->rank;
         usePrimary = 1;
-        for (i = 0; i < 8; ++i) {
+        for (int i = 0; i < 8; ++i) {
             clEnemyThink *other = g_enemyThinks[i];
             if (other && ctrl != other) {
                 if (other->GetDriver()->chara == CHARA_DK) {
@@ -1140,18 +1126,16 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
             int laps = g_totalLaps - ctrl->GetDriver()->lap;
             int use;
             int difference = ctrl->GetWaypointIndex();
-            KartDriver *target;
             decisionValue = ctrl->GetDriver()->rank;
             use = 0;
-            target = ctrl->GetDriver();
+            KartDriver *target = ctrl->GetDriver();
             if (AI_CheckItemSuppression(kart, laps, difference)) {
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {
                     Vec from, to;
-                    float yaw;
                     ctrl->GetDriver()->GetJObjRootIfReady()->GetJObjPositionVec(&from);
-                    yaw = ctrl->GetYaw();
+                    float yaw = ctrl->GetYaw();
                     record->nearestDriver->GetJObjRootIfReady()->GetJObjPositionVec(&to);
                     if (AI_CheckTargetInRange(ctrl->GetItemType(), from, to, yaw)) {
                         if (AI_RollItemUseProbability(decisionValue)) {
@@ -1193,26 +1177,24 @@ typedef Vec AIVec;
 /* The nearest other kart of record (into record), with p as scratch. */
 static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
-    int j;
     float (*m)[4];
     record->nearestKart = -1;
     record->nearestDriver = 0;
     record->distanceSquared = 1000000.0f;
     record->distanceSquared *= record->distanceSquared;
     record->distanceSquared *= 3.0f;
-    for (j = 0; j < 8; ++j) {
+    for (int j = 0; j < 8; ++j) {
         other = &g_aiPairRecords[j];
         if (record != other && other->driver) {
-            float d;
-            float px, py, pz;
+            float py;
             m = other->driver->GetKartRootMtx();
-            px = m[0][3];
+            float px = m[0][3];
             py = m[1][3];
-            pz = m[2][3];
+            float pz = m[2][3];
             p->x = px;
             p->y = py;
             p->z = pz;
-            d = PSVECSquareDistance(p, pos);
+            float d = PSVECSquareDistance(p, pos);
             if (d < record->distanceSquared) {
                 record->distanceSquared = d;
                 record->nearestKart = j;
@@ -1225,13 +1207,12 @@ static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
 /* A client cabinet's frame: only waypoints and nearest karts; the host decides the rest. */
 void clEnemyThinkBoxVScli::Update() {
     AIPairRecord *record;
-    int i;
     AIVec p;
     AIVec pos;
     int maxFrames = g_aiStartPhaseFrames;
     ++this->frame;
     if (maxFrames < this->frame) this->frame = maxFrames;
-    for (i = 0; i < 8; ++i) {
+    for (int i = 0; i < 8; ++i) {
         record = &g_aiPairRecords[i];
         if (record && record->driver) {
             float (*m)[4] = record->driver->GetKartRootMtx();
@@ -1249,7 +1230,6 @@ void clEnemyThinkBoxVScli::Update() {
  * the host's g_aiItemSlots. */
 void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
-    int target;
     if (ctrl == 0) {
         return;
     }
@@ -1263,7 +1243,7 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     ctrl->SetYaw(g_aiItemSlots[kart].speed);
     ctrl->SetMatrixYaw(g_aiItemSlots[kart].accel);
     ctrl->TimedUpdate();
-    target = AIItemSlot_GetGrantedItem(kart);
+    int target = AIItemSlot_GetGrantedItem(kart);
     if (target != -1) {
         ctrl->SetPendingItem(target);
     }

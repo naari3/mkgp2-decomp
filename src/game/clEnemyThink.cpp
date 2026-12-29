@@ -423,11 +423,10 @@ void clEnemyThink::SetItemTarget(KartDriver *target) {
 
 /* Places the kart (the client side of a linked game copies the host's position). */
 void clEnemyThink::SetPosition(float *pos) {
-    clEnemyRunInterface *phys;
     position.x = pos[0];
     position.y = pos[1];
     position.z = pos[2];
-    phys = run.get();
+    clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
         phys->SetPosition(pos);
     }
@@ -500,14 +499,12 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 
 /* 0x801E66B4: pushed by another kart */
 unsigned char clEnemyThink::Collide(KartDriver *other) {
-    ItemEffectBus *status;
     float (*m)[4];
-    float dx, dy, dz;
-    float distance, strength;
+    float dx, dy;
     if (!other) {
         return 0;
     }
-    status = other->itemBus;
+    ItemEffectBus *status = other->itemBus;
     if (this->driver->GetItemBus()->HasFlag(0x80) == 1) {
         return 0;
     }
@@ -518,15 +515,15 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
     m = other->GetKartRootMtx();
     dx = m[0][3] - position.x;
     dy = m[1][3] - position.y;
-    dz = m[2][3] - position.z;
-    distance = sqrtf(dx * dx + dy * dy + dz * dz);
+    float dz = m[2][3] - position.z;
+    float distance = sqrtf(dx * dx + dy * dy + dz * dz);
     dx /= distance;
     dy /= distance;
     dz /= distance;
     dx *= -1.0f;
     dy *= -1.0f;
     dz *= -1.0f;
-    strength = 0.5f * (16.0f - distance);
+    float strength = 0.5f * (16.0f - distance);
     dx *= strength;
     dy *= strength;
     dz *= strength;
@@ -602,9 +599,6 @@ unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
 
 /* 0x801E5B50: item effect timers */
 void clEnemyThink::UpdateItemEffects() {
-    EnemyItemTable *catalog;
-    int effectItem;
-    ItemEffectBus *bus;
     if (!this->item.get()) {
         return;
     }
@@ -618,7 +612,7 @@ void clEnemyThink::UpdateItemEffects() {
             this->pendingItem = 0;
         }
     }
-    bus = this->driver->itemBus;
+    ItemEffectBus *bus = this->driver->itemBus;
     if (this->cooldown > 0) {
         --this->cooldown;
         bus->OrMask(ITEMFX_UNHITTABLE);
@@ -627,8 +621,8 @@ void clEnemyThink::UpdateItemEffects() {
     }
     ItemDegu(this)->Tick();
     bus = this->driver->itemBus;
-    catalog = EnemyItemTable::Get();
-    effectItem = ItemDegu(this)->GetGrantedItem();
+    EnemyItemTable *catalog = EnemyItemTable::Get();
+    int effectItem = ItemDegu(this)->GetGrantedItem();
     if (this->effectItem != effectItem) {
         switch (EnemyItemTable::Get()->GetEffectKind(effectItem)) {
         case EFFECT_HIGH_BEAM:
@@ -769,8 +763,6 @@ void clEnemyThink::HalfStep(Vec &velocity) {
  * pump; otherwise the box hit is noted (UpdateKart then picks the item).
  * The three outputs are always 0. */
 int clEnemyThink::Respond(float *a, float *b, float *c) {
-    int current;
-
     *a = 0.0f;
     *b = 0.0f;
     *c = 0.0f;
@@ -783,7 +775,7 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (drive->IsItemLocked()) {
         return 0;
     }
-    current = effectItem;
+    int current = effectItem;
     if (current == ITEM_BANANA_TRAIN) {
         return 0;
     }

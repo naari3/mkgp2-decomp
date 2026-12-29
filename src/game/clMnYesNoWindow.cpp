@@ -76,10 +76,8 @@ inline float clMnYesNoInterface::SpriteY(float offset) const {
 inline void clMnYesNoInterface::PlaceButtonSprite(ResCtrl &c, unsigned int col, float ox, float oy) {
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
-    float py;
-    float px;
-    px = SpriteX(ox);
-    py = SpriteY(oy);
+    float px = SpriteX(ox);
+    float py = SpriteY(oy);
     c.Show(px, py, 1.0f);
 }
 
@@ -466,9 +464,8 @@ void clMnSelYes::DrawLabel() {
     if (!isEnglishVersion()) {
         int res = RES_SEL3_YES;
         float px;
-        float py;
         px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
-        py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
+        float py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         if (kind == YESNO_HAVE_CARD) {
             res = RES_SEL_HAVE_IT;
             px += 14.0f * scaleX;
@@ -498,9 +495,8 @@ void clMnSelYes::DrawLabel() {
  * unless that credit slot is on free play. */
 void clMnSelYes::DrawCredits() {
     int lay = layer;
-    float oy;
     float f = -fade->Value();
-    oy = 0.0f;
+    float oy = 0.0f;
     unsigned int col = Color();
     if (kind == YESNO_MAKE_CARD) {
         oy = 8.0f;
@@ -651,8 +647,7 @@ void clMnSelNo::DrawLabel() {
         PutAbs(c, res, col, px, py, lay);
     } else {
         float py;
-        float px;
-        px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
+        float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         PutAbs(c, RES_SEL3_NO, col, px, py, lay);
     }
@@ -730,15 +725,12 @@ void clMnCdAllow::Update() {
     int t = timer->Value();
     if (t % 15 == 0) {
         int id = (t / 15) * 2;
-        clMnTaskManager *l;
         bool f;
-        int lay;
         float px;
-        float py;
-        l = list.get();
-        lay = layer;
+        clMnTaskManager *l = list.get();
+        int lay = layer;
         f = visible;
-        py = y;
+        float py = y;
         px = x;
         l->SpawnSpark(id, lay, px, py, f);
     }

@@ -880,16 +880,15 @@ enum {
 } /* extern "C" */
 
 int Glyph_GetFont64Resource(unsigned short c) {
-    int i;
     if ((c & GLYPH_WIDE_BIT) == 0) {
-        for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+        for (int i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
             if (c == sGlyphTable[i].code) {
                 return sGlyphTable[i].font64Resource;
             }
         }
         return 0x3F6;
     }
-    for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT; i++) {
         if (c == sGlyphTable[i].code) {
             return sGlyphTable[i].font64Resource;
         }
@@ -900,16 +899,15 @@ int Glyph_GetFont64Resource(unsigned short c) {
 /* The picture of character c in the large font (Glyph_GetNormalResource: the
  * normal one); unknown characters get the font's blank. */
 int Glyph_GetLargeResource(unsigned short c) {
-    int i;
     if ((c & GLYPH_WIDE_BIT) == 0) {
-        for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+        for (int i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
             if (c == sGlyphTable[i].code) {
                 return sGlyphTable[i].largeResource;
             }
         }
         return 0x23E5;
     }
-    for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT; i++) {
         if (c == sGlyphTable[i].code) {
             return sGlyphTable[i].largeResource;
         }
@@ -918,16 +916,15 @@ int Glyph_GetLargeResource(unsigned short c) {
 }
 
 int Glyph_GetNormalResource(unsigned short c) {
-    int i;
     if ((c & GLYPH_WIDE_BIT) == 0) {
-        for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+        for (int i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
             if (c == sGlyphTable[i].code) {
                 return sGlyphTable[i].normalResource;
             }
         }
         return RES_BLANK;
     }
-    for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT; i++) {
         if (c == sGlyphTable[i].code) {
             return sGlyphTable[i].normalResource;
         }
@@ -965,9 +962,8 @@ extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
  * TextManager members the loop counter and the object swap registers. */
 void TexMgr_Apply(void *arg) {
     TextManager *self = (TextManager *)arg;
-    int i;
 
-    for (i = 0; i < 256; i++) {
+    for (int i = 0; i < 256; i++) {
         if (self->glyphs[i] == 0xFFFF) {
             break;
         }
@@ -1013,8 +1009,7 @@ void TextManager::SetAngle(float angle) { this->angle = angle; }
 
 static unsigned short LookupWide(const char *cursor) {
     int glyph = 0;
-    int i;
-    for (i = 0; i < 654; ++i) {
+    for (int i = 0; i < 654; ++i) {
         if (*(const unsigned short *)cursor == sGlyphTable[i].code) {
             glyph = sGlyphTable[i].card;
             break;
@@ -1025,8 +1020,7 @@ static unsigned short LookupWide(const char *cursor) {
 
 static unsigned short LookupNarrow(const char *cursor) {
     int glyph = 654;
-    int i;
-    for (i = 654; i < 739; ++i) {
+    for (int i = 654; i < 739; ++i) {
         if (*cursor == sGlyphTable[i].code) {
             glyph = sGlyphTable[i].card;
             break;
@@ -1158,8 +1152,7 @@ void CardName_ReleaseTexture(void) {}
 /* The card's character code of an SJIS character (0 if none). */
 unsigned short wchar_to_card_char(const unsigned short *text) {
     unsigned short result = 0;
-    int i;
-    for (i = 0; i < GLYPH_WIDE_COUNT; ++i) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT; ++i) {
         if (*text == sGlyphTable[i].code) {
             result = sGlyphTable[i].card;
             break;
@@ -1172,8 +1165,7 @@ unsigned short wchar_to_card_char(const unsigned short *text) {
  * CardChar_ToSjis does the same with the card's own table. */
 unsigned short CardChar_ToGlyphCode(unsigned short c) {
     unsigned short ret = 0x8140;
-    int i;
-    for (i = 0; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+    for (int i = 0; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
         if (c == sGlyphTable[i].card) {
             ret = sGlyphTable[i].code;
             break;
@@ -1184,8 +1176,7 @@ unsigned short CardChar_ToGlyphCode(unsigned short c) {
 
 unsigned short CardChar_ToSjis(unsigned short c) {
     unsigned short ret = 0x8140;
-    int i;
-    for (i = 0; i < 0x32F; i++) {
+    for (int i = 0; i < 0x32F; i++) {
         if (c == g_cardCharSjisTable[i].card) {
             ret = g_cardCharSjisTable[i].code;
             break;
@@ -1201,12 +1192,9 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
         const TextManager *text;
         int layer;
     } draw;
-    float sine, cosine;
     float specialAdvance, normalAdvance, lineAdvance;
     float cursorX, cursorY;
-    float extraAdvance;
     float px, py;
-    int i;
 
     draw.text = manager;
     draw.layer = layer;
@@ -1233,10 +1221,10 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     }
     cursorX = draw.text->cursorX;
     cursorY = 0.0f;
-    i = 0;
-    sine = sinf(draw.text->angle);
-    cosine = cosf(draw.text->angle);
-    extraAdvance = 0.0f;
+    int i = 0;
+    float sine = sinf(draw.text->angle);
+    float cosine = cosf(draw.text->angle);
+    float extraAdvance = 0.0f;
 
     while (draw.text->glyphs[i] != 0xFFFF && i < 256) {
         float y = cursorY * draw.text->scaleY;
