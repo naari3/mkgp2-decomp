@@ -360,7 +360,6 @@ void KartAudioChannel::PlayItemHitVoice(int itemId) {
  * the kart when the channel has a source and is not muted). */
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
-    SoundSource *src;
 
     if (enabled == 0) {
         return;

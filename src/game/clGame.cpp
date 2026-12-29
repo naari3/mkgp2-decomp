@@ -6833,7 +6833,6 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     DebugPrintf("SS: %s\n", open);
     if (open) {
         NameCode *p;
-        const NameCode *q;
         NameBool found;
         int j;
         const NameCode *set;
