@@ -164,6 +164,13 @@ void clCSPartsYNWindow::DrawText(int slot, const char *fmt, float x, float y, fl
                             blue * this->slots[slot].blue, alpha * this->slots[slot].alpha, buf);
 }
 
+static inline void Tint(XfSlot *s, const float *tint) {
+    s->red *= tint[0];
+    s->green *= tint[1];
+    s->blue *= tint[2];
+    s->alpha *= tint[3];
+}
+
 /* One frame of the window by mode (YNWindowMode above): the buttons grow in
  * over 15 frames, the picked one pulses in a 50-frame loop while the player
  * chooses, and IsReady ends the choice; the picked button then bursts out
@@ -366,15 +373,9 @@ void clCSPartsYNWindow::Update() {
         s->scx *= k;
         s->scy *= k;
         if (i == this->cur) {
-            s->red *= kYNWindowButtonTint[0][0];
-            s->green *= kYNWindowButtonTint[0][1];
-            s->blue *= kYNWindowButtonTint[0][2];
-            s->alpha *= kYNWindowButtonTint[0][3];
+            Tint(s, kYNWindowButtonTint[0]);
         } else {
-            s->red *= kYNWindowButtonTint[1][0];
-            s->green *= kYNWindowButtonTint[1][1];
-            s->blue *= kYNWindowButtonTint[1][2];
-            s->alpha *= kYNWindowButtonTint[1][3];
+            Tint(s, kYNWindowButtonTint[1]);
         }
         if (s->t >= 0.0f) {
             s->t += 1.0f;
