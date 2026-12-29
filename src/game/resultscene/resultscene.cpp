@@ -233,7 +233,7 @@ void clAccoladeTask::Update() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (stage) {
     case STAGE_FADE_IN: {
-        unsigned int c = (unsigned char)(int)(255.0f * (1.0f - timer / 30.0f));
+        unsigned char c = (int)(255.0f * (1.0f - timer / 30.0f));
         fade.SetColor(c);
         if (timer >= 30.0f) {
             timer = 0.0f;
@@ -248,7 +248,7 @@ void clAccoladeTask::Update() {
         }
         break;
     case STAGE_DIM: {
-        unsigned int c = (unsigned char)(int)(90.0f * (timer / 30.0f));
+        unsigned char c = (int)(90.0f * (timer / 30.0f));
         dim.SetColor(c);
         if (timer >= 30.0f) {
             timer = 0.0f;
@@ -270,7 +270,7 @@ void clAccoladeTask::Update() {
         }
         break;
     case STAGE_FADE_OUT: {
-        unsigned int c = (unsigned char)(int)(255.0f * (timer / 80.0f));
+        unsigned char c = (int)(255.0f * (timer / 80.0f));
         fade.SetColor(c);
         if (timer >= 80.0f) {
             timer = 0.0f;
@@ -464,7 +464,7 @@ void clStaffrollTask::Update() {
             fade = 30.0f;
         }
         DrawScreenFill(0, 0.0f, 0.0f, 0.0f, fade / 30.0f);
-        unsigned int c = (unsigned char)(int)(255.0f * (fade / 30.0f));
+        unsigned char c = (int)(255.0f * (fade / 30.0f));
         fadeQuad.SetColor(c);
     }
     if (!drawPending) {

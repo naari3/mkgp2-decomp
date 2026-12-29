@@ -166,7 +166,7 @@ inline void RefillChoice::SelectChoice(int slot, const int *resources) {
     selected = 1;
     timer = 0;
     groups[1]->Reload(slot + 0x4e);
-    int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
+    short resource = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
         GridItem(g_itemGridIds, column, row)), 0);
     groups[1]->SetAnimParamCached(resources[slot], resource);
     groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resource);
