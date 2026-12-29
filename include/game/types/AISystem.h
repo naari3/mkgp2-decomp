@@ -8,6 +8,11 @@ extern "C++" {
 }
 
 class clEnemyThinkBoxInterface;
+class clEnemyThink;
+
+extern "C" {
+extern clEnemyThink *g_enemyThinks[8]; /* clEnemyThinkBox.cpp */
+}
 
 /* The CPU kart system (clEnemyThinkBox.cpp): the constructor and
  * destructor, the per-frame Update and the debug RenderAll. The karts and pair records it drives are globals

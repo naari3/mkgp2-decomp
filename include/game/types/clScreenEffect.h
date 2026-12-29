@@ -4,7 +4,23 @@
 /* clScreenEffect (RTTI "clScreenEffect", a teSingleton<clScreenEffect>): the
  * screen transitions (fade, iris, shake, flash, quad, roulette). Defined in
  * clScreenEffect.cpp; teSingleton<clScreenEffect>::ms_instance is the instance. */
-#include "game/TransitionEffectPrivate.h"
+struct TransitionFade {
+    float remaining, delay;
+    unsigned char Tick();
+};
+struct TransitionIris {
+    unsigned char closing;
+    float remaining, radius, step;
+    unsigned int unused, alpha;
+    unsigned char Tick();
+};
+struct TransitionFlash {
+    float remaining;
+    unsigned char active;
+    float r, g, b, alpha;
+    unsigned char Tick();
+};
+struct TransitionQuad { unsigned char active; float r, g, b, alpha; };
 
 extern "C++" {
 #include <memory>
