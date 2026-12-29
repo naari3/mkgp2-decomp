@@ -3,9 +3,10 @@
  * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
  * ITEM_GABYOU (Item_Tick_GabyouTriple at the end of the text).
  *
- * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines for the homing
- * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
- * and the master dispatch (Update). The work area is GabyouTripleWork.
+ * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines
+ * for the homing phase (TickActive), the post-hit / anchored-follow resolve
+ * (TickHitResolve) and the master dispatch (Update). The work area is
+ * GabyouTripleWork.
  */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -137,9 +138,6 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
     }
 }
 
-/* Where a flying shell's trail ends, in its own space (after the parent's
- * launch tables: deferred inlining emits those first). */
-
 void Item_GabyouTripleChild_Update(ItemObject *self) {
     Mtx44 m44;
     Mtx44 m44b;
@@ -198,6 +196,9 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         Mtx_TransposeFromMtx44(self->sprite.matrix, m44);
     }
     if (sub->fx != 0) {
+        /* The trail effect, 4 above the tack in its own space (the
+         * initialiser comes after the parent's launch tables in .rodata:
+         * deferred inlining emits those first). */
         Vec trail = { 0.0f, 4.0f, 0.0f };
         Mtx_TransposeToMtx44(m44b, self->sprite.matrix);
         Mtx44_TransformVec3(&sub->fx->pos, m44b, trail);

@@ -1,4 +1,6 @@
-/* TCPConn: one TCP connection of the cabinet link (types/PcbLinkSlot.h). */
+/* TCPConn: one TCP connection of the cabinet link (types/PcbLinkSlot.h):
+ * set-up, the connect and reset states, the message buffers and the select
+ * based send and receive. */
 
 #include "game/types/PcbLinkSlot.h"
 #include "triforce/acsocket.h"
@@ -9,14 +11,11 @@
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 
-/* The header in front of each queued message. */
-
+/* The header in front of each queued message; size counts the header. */
 typedef struct TCPMessageHeader {
     unsigned short type;
     unsigned short size;
 } TCPMessageHeader;
-
-/* ---- send ---- */
 
 TCPConn::TCPConn() {
     active = 0;
@@ -98,15 +97,9 @@ unsigned char TCPConn::Poll(unsigned char tick)
     return 0;
 }
 
-/* Marks a TCP connection as resetting and seeds the retry/timeout counter
- * based on whether the global game timer has expired.
- *
- * PCBCONN_OVER stays as it is, any other state goes to PCBCONN_CLOSE.
- * closeCount: 0xF while the
- * timer still runs, 0 once it has expired .
- *
- * Returns 1 on successful reset, 0 when the connection is already terminal.
- */
+/* Resets the connection: any state but PCBCONN_OVER goes to PCBCONN_CLOSE,
+ * with closeCount 0 while the global timer runs and 0xF when it does not.
+ * 1 when it was reset, 0 when the connection is already over. */
 int TCPConn::Reset() {
     int ret;
 
@@ -125,6 +118,7 @@ int TCPConn::Reset() {
     return ret;
 }
 
+/* An over connection opens again (PCBCONN_OPEN); 0 for any other state. */
 int TCPConn::RecycleIfOver()
 {
     if (state != PCBCONN_OVER) {
@@ -201,15 +195,8 @@ unsigned short TCPConn::PeekRxMessage(unsigned short *out_msgType, unsigned char
     return msgPtr[1] - 4;
 }
 
-/* TCPConn rx-message peek/consume helpers.
- *
- * role 1 = incoming connection.
- *
- * Each message in the rx buffer is laid out as:
- *   u16 msg_type
- *   u16 msg_size  (includes the 4-byte header)
- *   u8  payload[msg_size - 4]
- */
+/* Drops the message at the read position once all of it has arrived (see
+ * TCPMessageHeader; type 0 is no message); 0 when there is none. */
 unsigned char TCPConn::ConsumeRxMessage() {
     if (mode != TCPCONN_RECV) {
         return 0;
