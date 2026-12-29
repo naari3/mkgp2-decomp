@@ -28,7 +28,7 @@ extern Stopwatch g_strPcbLastResponseTick;
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
 /* triforce/amjvs.h returns unsigned char here; with the header the code
- * changes (12-27). */
+ * changes. */
 extern long AmJvs_GetNodeCount();
 extern void AmJvs_GetErrorStats(long node, JvsStats *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
