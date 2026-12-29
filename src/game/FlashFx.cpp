@@ -11,7 +11,7 @@
 /* The body sprite of each game mode: the unit's .rodata. */
 static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
 
-inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode], 1, 0)), ring(new Sprite(0x4B, 1, 0)) {
+inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode])), ring(new Sprite(0x4B)) {
     state = 0;
     alpha = 0.0f;
     speed = 0.0f;
@@ -41,7 +41,7 @@ extern "C" void FlashFx_Destroy(void) {
 
 void FlashFx::Update() {
     if (state == 0 && !ring->IsPlaying()) {
-        ring->SetupAnim(0x4C, 1, 0);
+        ring->SetupAnim(0x4C);
         ring->SetLoop(1);
         state = 1;
     }
@@ -75,9 +75,9 @@ void FlashFx::Show() {
     }
     speed = 0.025f;
     state = 0;
-    ring->SetupAnim(0x4B, 1, 0);
+    ring->SetupAnim(0x4B);
     ring->SetLoop(0);
-    body->SetupAnim(sFlashBodyRes[g_gameMode], 1, 0);
+    body->SetupAnim(sFlashBodyRes[g_gameMode]);
 }
 
 void FlashFx::FadeOut() { speed = -0.025f; }

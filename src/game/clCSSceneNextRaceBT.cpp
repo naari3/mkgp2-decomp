@@ -131,14 +131,14 @@ NetJoinPopup::NetJoinPopup() {
     ok = 1;
     popup = 0;
     spr = 0;
-    spr = new Sprite(0x12, 1, 0);
+    spr = new Sprite(0x12);
     spr->SetPos(320.0f, 250.0f);
     spr->layer = 2;
     ResCtrl rc;
     boxes[2] = rc.MakeDim();
     rc.Clear();
     rc.resId = RES_PLATE_BLUE_LARGE;
-    rc.Show(320.0f, 250.0f, 1.0f);
+    rc.Show(320.0f, 250.0f);
     boxes[0] = new SpriteBox(&rc, 2);
     boxes[0]->SetActive(0);
     boxes[1] = rc.MakeTitle();
@@ -195,7 +195,7 @@ void NetJoinPopup::Update() {
         break;
     case STATE_CLOSE_PANEL:
         if (popup->Closed() == 1) {
-            spr->SetupAnim(0x11, 1, 0);
+            spr->SetupAnim(0x11);
             boxes[0]->SetActive(0);
             boxes[1]->SetActive(0);
             state = STATE_CLOSE;
@@ -229,7 +229,7 @@ void NetJoinPopup::Update() {
 inline SpriteBox *ResCtrl::MakeTitle() {
     Clear();
     resId = RES_SOLO_PLAY_QUESTION;
-    Show(320.0f, 130.0f, 1.0f);
+    Show(320.0f, 130.0f);
     return new SpriteBox(this, 2);
 }
 
@@ -240,7 +240,7 @@ inline SpriteBox *ResCtrl::MakeTitle() {
 inline SpriteBox *ResCtrl::MakeDim() {
     mode = RESCTRL_TEV_COLOR;
     SetSize(640.0f, 480.0f);
-    Show(320.0f, 240.0f, 1.0f);
+    Show(320.0f, 240.0f);
     SetColor(0);
     return new SpriteBox(this, 2);
 }
@@ -287,7 +287,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     panel->SetLayer(1);
     ResCtrl rc;
     rc.resId = RES_POPUP_BAR;
-    rc.Show(320.0f, 320.0f, 1.0f);
+    rc.Show(320.0f, 320.0f);
     rc.SetScaleXY(1.25f, 1.0f);
     box = new SpriteBox(&rc, 1);
     box->Cull();
@@ -295,7 +295,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text->font = 1;
     text
         ->SetTexture(GetLangText(
-            LANG_WAIT_OTHERS, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
+            LANG_WAIT_OTHERS)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
     prompt->SetFrontPos(170.0f, 450.0f);

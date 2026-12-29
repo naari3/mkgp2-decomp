@@ -87,10 +87,7 @@ clCGameDemoKP::clCGameDemoKP() {
     skyDomeYaw = 0.0f;
     skyCloudYaw = 0.0f;
     DemoScene_InitManagers();
-    scene = new clACamera(g_demoKPDatName, -1.0f, 0.0f);
-    scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(g_demoKPDatName, 0);
-    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    DemoScene_Load(scene, normal, g_demoKPDatName);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
@@ -102,12 +99,12 @@ clCGameDemoKP::clCGameDemoKP() {
         extra = new clNormal3D("boss_koopa.dat", 0);
         joint = extra->ResolveJointByName("challenge_koopa_effect_set_joint");
     }
-    extra->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    extra->SetAnimLoop();
     ProcessSystemTick(0);
     MObjDefaultClass_Override();
     effect = new clNormal3D("ef_cm5_02_opening.dat", 0);
     MObjDefaultClass_Restore();
-    effect->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    effect->SetAnimLoop();
     effectJoints[0] = effect->ResolveJointByName("_circle_wind2_joint");
     effectJoints[1] = effect->ResolveJointByName("_circle_wind4_joint");
     effectJoints[2] = effect->ResolveJointByName("_wind_sphere_joint");

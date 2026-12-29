@@ -133,7 +133,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 1.2f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -167,7 +167,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -198,15 +198,13 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
+        if (self->CheckWallCollision()) {
+            Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
             if (landed != 0) {
-                Item_HitOffAndStop(self);
-                Item_React(self, ITEM_REACT_LANDED);
+                Item_StopAndReact(self, ITEM_REACT_LANDED);
                 return;
             }
         } else {

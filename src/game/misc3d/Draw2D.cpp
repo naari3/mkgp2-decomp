@@ -50,7 +50,7 @@ extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int 
     }
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     SetDrawFlags(r, flags);
     r.DrawOnce(layer);
 }
@@ -61,7 +61,7 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float
     }
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.SetScaleXY(sx, sy);
     SetDrawFlags(r, flags);
     r.DrawOnce(layer);
@@ -73,7 +73,7 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float rotation
     }
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.rotation = rotation;
     SetDrawFlags(r, flags);
     r.DrawOnce(layer);
@@ -84,7 +84,7 @@ void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsign
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
     if (flags & DRAW2D_ADD) {
         r.blendMode = 1; /* GX_BM_BLEND */
@@ -99,7 +99,7 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, floa
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.SetColor(Color_PackRGBA((int)(255.0f * red), (int)(255.0f * green), (int)(255.0f * blue), (int)(255.0f * alpha)));
     if (flags & DRAW2D_ADD) {
         r.blendMode = 1; /* GX_BM_BLEND */
@@ -114,7 +114,7 @@ void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, f
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.SetScaleXY(sx, sy);
     r.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
     if (flags & DRAW2D_ADD) {
@@ -130,7 +130,7 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.SetScaleXY(sx, sy);
     r.SetColor(((unsigned char)(255.0f * red) << 24) | ((unsigned char)(255.0f * green) << 16) | ((unsigned char)(255.0f * blue) << 8) | (unsigned char)(255.0f * alpha));
     if (flags & DRAW2D_ADD) {
@@ -146,7 +146,7 @@ void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy
     if (id < 0) return;
     ResCtrl r;
     r.resId = id;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     r.SetScaleXY(sx, sy);
     r.rotation = rotation;
     r.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
@@ -703,7 +703,7 @@ void DrawScreenFill(int layer, float red, float green, float blue, float alpha) 
     ResCtrl r;
     r.mode = RESCTRL_TEV_COLOR;
     r.SetSize(640.0f, 480.0f);
-    r.Show(320.0f, 240.0f, 1.0f);
+    r.Show(320.0f, 240.0f);
     r.SetColor(((unsigned char)(255.0f * red) << 24) |
                ((unsigned char)(255.0f * green) << 16) |
                ((unsigned char)(255.0f * blue) << 8) |

@@ -114,7 +114,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(-35.0f), 1.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(-35.0f), 1.0f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -137,11 +137,11 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
             Item_StartSpriteAnim(self, 0);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -160,7 +160,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -189,14 +189,14 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_ApplyHitImpulse(self);
                 Item_Bounce(self, 0.0f, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
@@ -206,9 +206,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, sub->timers[0]);
         break;
     }
 }
@@ -254,7 +252,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                     e->work.driver = sub->target;
                 }
             }
-            SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
             sub->timers[0] = 60;
             self->subStep++;
         case ITEM_STEP_RUN:

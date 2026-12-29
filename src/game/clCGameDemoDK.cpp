@@ -38,10 +38,7 @@ clCGameDemoDK::clCGameDemoDK() {
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
-    scene = new clACamera(g_challengeDemoDKFile, -1.0f, 0.0f);
-    scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(g_challengeDemoDKFile, 0);
-    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    DemoScene_Load(scene, normal, g_challengeDemoDKFile);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
@@ -49,7 +46,7 @@ clCGameDemoDK::clCGameDemoDK() {
     driver->EquipItem(ITEM_10T_HAMMER);
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
-    shells->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    shells->SetAnimLoop();
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 

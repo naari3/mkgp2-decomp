@@ -91,7 +91,7 @@ inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y,
 
 static void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
     for (int i = 0; i < 3; i++) {
-        Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + RES_GFONT64_DIGIT_0, 0);
+        Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + RES_GFONT64_DIGIT_0);
     }
 }
 
@@ -182,12 +182,12 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     }
     PreloadResource(RES_CARD_OPTION_FRAME);
     PreloadResource(RES_CARD_SHADOW);
-    PreloadResource(Item_GetIconSprite(0, 0));
+    PreloadResource(Item_GetIconSprite(0));
     PreloadResource(RES_CARD_PLUS);
     for (i = 0; i < 60; ++i) {
         itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
         extra = Item_GetOverlayIcon(itemId);
-        PreloadResource(Item_GetIconSprite(itemId, 0));
+        PreloadResource(Item_GetIconSprite(itemId));
         if (extra >= 0) {
             PreloadResource(extra + RES_CARD_ITEM_OVERLAY_0);
         }
@@ -308,9 +308,9 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
         Draw2D_TextF1Alpha(layer, 366.0f + x, rowOrigin.y, alpha, "1/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "ページ");
     }
-    const char *texture = GetLangText(LANG_BROWSE_CHARACTER, -1);
+    const char *texture = GetLangText(LANG_BROWSE_CHARACTER);
     Draw2D_TextF0Alpha(layer, 30.0f + x, tp.y = 156.0f + y, alpha, texture);
-    texture = Chara_GetName(character, -1);
+    texture = Chara_GetName(character);
     Draw2D_TextF1Alpha(layer, 34.0f + x, 184.0f + y, alpha, texture);
     driver->SetViewOffset(140.0f + x, 370.0f + y);
     driver->SetRotationY(MTXDegToRad(-8.0f));
@@ -319,12 +319,12 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     driver->SetAlpha(alpha);
     driver->Animate();
     PreviewModel_Queue(driver, layer);
-    texture = GetLangText(LANG_BROWSE_NAME, -1);
+    texture = GetLangText(LANG_BROWSE_NAME);
     float imageX = 268.0f + x;
     Draw2D_TextF0Alpha(layer, imageX, tp.y, alpha, texture);
     nameX = 388.0f + x;
     Draw2D_WTextF1Alpha(layer, nameX, 152.0f + y, alpha, player->name);
-    Draw2D_TextF0Alpha(layer, imageX, 188.0f + y, alpha, GetLangText(LANG_BROWSE_TITLE, -1));
+    Draw2D_TextF0Alpha(layer, imageX, 188.0f + y, alpha, GetLangText(LANG_BROWSE_TITLE));
     clRankLog *global = teSingleton<clRankLog>::GetInstance();
     const char *title = "";
     if (global) {
@@ -335,36 +335,36 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     } else {
         Draw2D_TextF1ScaledAlpha(layer, nameX, 184.0f + y, 0.9f, 1.0f, alpha, title);
     }
-    Draw2D_TextF0Alpha(layer, imageX, 220.0f + y, alpha, GetLangText(LANG_BROWSE_CARD_LIFE, -1));
+    Draw2D_TextF0Alpha(layer, imageX, 220.0f + y, alpha, GetLangText(LANG_BROWSE_CARD_LIFE));
     int count = player->playsLeft - 1;
     count = count >= 0 ? count : 0;
-    Draw2D_TextF1Alpha(layer, nameX, 216.0f + y, alpha, GetLangText(LANG_BROWSE_PLAYS_LEFT, -1), count);
+    Draw2D_TextF1Alpha(layer, nameX, 216.0f + y, alpha, GetLangText(LANG_BROWSE_PLAYS_LEFT), count);
     rowOrigin.x = 435.0f + x;
-    Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f + y, alpha, RES_CARD_ROW_SOLO_PHOTO, 0);
+    Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f + y, alpha, RES_CARD_ROW_SOLO_PHOTO);
     if (camera) {
-        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES, 0);
-        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO_GREY, 0);
+        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES);
+        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO_GREY);
     } else {
-        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES_GREY, 0);
-        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO, 0);
+        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES_GREY);
+        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO);
     }
     prompt->SetLayer(layer);
     prompt->SetPos(591.0f + x, 305.0f + y);
     prompt->alpha = alpha;
     prompt->Draw();
     rowY = 356.0f + y;
-    Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, RES_CARD_ROW_BGM_VOLUME, 0);
+    Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, RES_CARD_ROW_BGM_VOLUME);
     rowOrigin.y = 33.0f + rowY;
     positions = optionPositions;
     for (i = 0; i < 5; i++, positions++) {
         if (volume == i) {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i, 0);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i);
         } else {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i, 0);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i);
         }
     }
     if (fade50 < 60.0f) {
-        texture = GetLangText(LANG_SETTING_CHANGED, -1);
+        texture = GetLangText(LANG_SETTING_CHANGED);
         Draw2D_TextF0RGBA(layer, 428.0f + x, rowY, 1.0f, 0.0f, 0.0f, alpha, texture);
     } else if (isEnglishVersion() == 0) {
         Draw2D_TextF0Alpha(layer, 428.0f + x, rowY, alpha, "音量を変更できます。");
@@ -383,7 +383,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             pulseAlpha = 1.0f - (t - 10.0f) / 10.0f;
         }
         Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y, pulseScale,
-                                 pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME, 0);
+                                 pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME);
         t = fade54;
         if (t > 5.0f) {
             if (t < 15.0f) {
@@ -395,7 +395,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
                 pulseAlpha = 1.0f - (t - 15.0f) / 10.0f;
             }
             Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y,
-                                     pulseScale, pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME, 0);
+                                     pulseScale, pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME);
         }
     }
 }
@@ -424,34 +424,33 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         for (j = 0; j < 12; j++) {
             idx = i * 12 + j;
             float cx = x + (46.0f * j + 65.0f);
-            Draw2D_SpriteAlpha(layer, cx, cy, alpha, RES_CARD_SHADOW, 0);
+            Draw2D_SpriteAlpha(layer, cx, cy, alpha, RES_CARD_SHADOW);
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
             if (i == page) {
                 if (selItem != idx) {
                     if (player->unlockFlags[idx]) {
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha,
-                                                 Item_GetIconSprite(id, 0), 0);
+                                                 Item_GetIconSprite(id));
                         if (special) {
                             Draw2D_SpriteScaledAlpha(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha,
-                                                     RES_CARD_PLUS, 0);
+                                                     RES_CARD_PLUS);
                         }
                     } else {
-                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0, 0),
-                                                 0);
+                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0));
                     }
                 }
             } else {
                 if (player->unlockFlags[idx]) {
                     Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                            Item_GetIconSprite(id, 0), 0);
+                                            Item_GetIconSprite(id), 0);
                     if (special) {
                         Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
                                                 alpha, RES_CARD_PLUS, 0);
                     }
                 } else {
                     Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                            Item_GetIconSprite(0, 0), 0);
+                                            Item_GetIconSprite(0), 0);
                 }
             }
         }
@@ -477,7 +476,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     float py;
     float px = 317.0f + x;
     py = 368.0f + y;
-    Draw2D_SpriteAlpha(layer, px, py, alpha, RES_CARD_MARIO_KART_LOGO, 0);
+    Draw2D_SpriteAlpha(layer, px, py, alpha, RES_CARD_MARIO_KART_LOGO);
     if (selItem >= 0) {
         float selX;
         float selY;
@@ -529,19 +528,19 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         }
         cx2 = x + selX;
         cy2 = y + selY;
-        Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_SHADOW, 0);
+        Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_SHADOW);
         if (player->unlockFlags[selItem]) {
-            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(id, 0), 0);
+            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(id));
             if (special) {
-                Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, RES_CARD_PLUS, 0);
+                Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, RES_CARD_PLUS);
             }
             if (lastItem == id) {
-                Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_NEW_RED, 0);
+                Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_NEW_RED);
             }
-            Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr, 0);
-            Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetIconSprite(id, 0), 0);
+            Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr);
+            Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetIconSprite(id));
             if (special) {
-                Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, RES_CARD_PLUS, 0);
+                Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, RES_CARD_PLUS);
             }
             if (col) {
                 Draw2D_TextF0RGBA(layer, px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha,
@@ -553,7 +552,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
             Draw2D_TextF0Alpha(layer, tx, py - 3.0f, alpha, Item_GetDescription(id, 1));
             Draw2D_TextF0Alpha(layer, tx, 19.0f + py, alpha, Item_GetDescription(id, 2));
         } else {
-            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(0, 0), 0);
+            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(0));
         }
     }
 }
@@ -577,50 +576,50 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
         float colX = 217.0f + x;
         float lineY = 48.0f * i + (162.0f + y);
         if ((flags[i] & 0x1F) == 0x1F) {
-            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_PINK, 0);
-            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_PINK_END, 0);
+            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_PINK);
+            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_PINK_END);
         } else {
             if (i < 5 && (flags[i] & 0xF) != 0xF) {
                 allSet = 0;
             }
-            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_BLUE, 0);
-            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_BLUE_END, 0);
+            Draw2D_SpriteAlpha(layer, colX, lineY, alpha, RES_CARD_BAR_BLUE);
+            Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, RES_CARD_BAR_BLUE_END);
         }
         if (i == 5 && !allSet) {
-            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, RES_CARD_CUP_LABEL_UNKNOWN, 0);
+            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, RES_CARD_CUP_LABEL_UNKNOWN);
         } else {
-            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, i + RES_CARD_CUP_LABEL_MARIO, 0);
+            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, i + RES_CARD_CUP_LABEL_MARIO);
             if ((rule & 1) == 1) {
-                Draw2D_SpriteAlpha(layer, colX - 92.0f, 4.0f + lineY, alpha, RES_CARD_URA_TAG, 0);
+                Draw2D_SpriteAlpha(layer, colX - 92.0f, 4.0f + lineY, alpha, RES_CARD_URA_TAG);
             }
         }
         float iconY = -4.0f + lineY;
         float markY = -9.0f + lineY;
         for (int j = 0; j < 4; j++) {
             if (i == 5 && !allSet) {
-                Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY, 0);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY);
             } else {
                 if (j < 1 || (flags[i] & (1 << (j - 1)))) {
-                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1);
                 } else {
-                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY);
                 }
                 if (flags[i] & (1 << j)) {
-                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[j], markY, alpha, RES_CARD_CLEAR_STAMP, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[j], markY, alpha, RES_CARD_CLEAR_STAMP);
                 }
             }
         }
         if (rule < 2) {
             if ((flags[i] & 0xF) == 0xF) {
-                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE, 0);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE);
                 if (flags[i] & 0x10) {
-                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, RES_CARD_CLEAR_STAMP, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, RES_CARD_CLEAR_STAMP);
                 }
             } else {
-                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE_GREY, 0);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE_GREY);
             }
         } else {
-            Draw2D_SpriteAlpha(layer, 342.0f + colX, lineY, alpha, RES_CARD_150CC, 0);
+            Draw2D_SpriteAlpha(layer, 342.0f + colX, lineY, alpha, RES_CARD_150CC);
         }
     }
 }
@@ -686,7 +685,7 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
                 }
             }
         }
-        Draw2D_SpriteAlpha(layer, px, py, alpha, id, 0);
+        Draw2D_SpriteAlpha(layer, px, py, alpha, id);
     }
     if (isEnglishVersion() == 1) {
         float rowY;
@@ -729,28 +728,28 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     for (int i = 0; i < 4; i++) {
         px = 60.0f + (120.0f * (float)i + (80.0f + x));
         by = 238.0f + y;
-        Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, RES_CARD_STAGE_PANEL, 0);
+        Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, RES_CARD_STAGE_PANEL);
         if (time[i] > 0.0f) {
-            Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
-            Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + RES_CARD_STAGE_MARIO, 0);
+            Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT);
+            Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1);
+            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + RES_CARD_STAGE_MARIO);
             if (kind[i] == 2) {
-                Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, RES_CARD_150CC_TAG, 0);
+                Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, RES_CARD_150CC_TAG);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
-                               RES_CARD_COURSE_NAME_0 + course[i] * 2 + mode[i], 0);
+                               RES_CARD_COURSE_NAME_0 + course[i] * 2 + mode[i]);
             if (reverse[i] != 0) {
                 if (isEnglishVersion() == 1) {
-                    Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE, -1));
+                    Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE));
                 } else {
-                    Draw2D_TextF0Alpha(layer, px - 10.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE, -1));
+                    Draw2D_TextF0Alpha(layer, px - 10.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE));
                 }
             }
             dy = 48.0f + by;
             px -= 32.0f;
             for (int j = 0; j < 8; j++) {
                 Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha,
-                                   Time_GetClockDigit(7 - j, time[i]) + RES_BLANK, 0);
+                                   Time_GetClockDigit(7 - j, time[i]) + RES_BLANK);
             }
         } else {
             Draw2D_TextF0Alpha(layer, px - 6.0f, by - 8.0f, alpha, "NO");
@@ -924,8 +923,8 @@ void clCSSceneCardBrowse::Update() {
             }
         }
     }
-    Draw2D_Sprite(0, 500.0f, 105.0f, RES_CARD_PAGE_TABS, 0);
-    Draw2D_Sprite(0, 318.0f, 262.0f, RES_CARD_PAGE, 0);
+    Draw2D_Sprite(0, 500.0f, 105.0f, RES_CARD_PAGE_TABS);
+    Draw2D_Sprite(0, 318.0f, 262.0f, RES_CARD_PAGE);
     timeSpr->Update();
     pedalSpr->Update();
     badge->Update();
@@ -952,7 +951,7 @@ void clCSSceneCardBrowse::Update() {
         timer += 1.0f;
         t = timer / 15.0f;
         DrawPage(nextPage, 1, 0.0f, 0.0f, t);
-        Draw2D_Sprite(1, 318.0f - 640.0f * t, 262.0f, RES_CARD_PAGE, 0);
+        Draw2D_Sprite(1, 318.0f - 640.0f * t, 262.0f, RES_CARD_PAGE);
         DrawPage(page, 2, -640.0f * t, 0.0f, 1.0f);
         if (timer >= 15.0f) {
             page = nextPage;

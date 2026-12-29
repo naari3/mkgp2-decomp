@@ -271,9 +271,9 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             model->SetJObjPositionXYZ(modelMatrix.v[12], modelMatrix.v[13],
                                             modelMatrix.v[14]);
             if (tireEffectsEnabled == 1) {
-                model->SetColorAlphaOnly(0.3f, 0);
+                model->SetColorAlphaOnly(0.3f);
             } else {
-                model->SetColorAlphaOnly(0.7f, 0);
+                model->SetColorAlphaOnly(0.7f);
             }
             renderFrames = 60;
             break;
@@ -600,8 +600,7 @@ void KartVisual::Tick(int display) {
         renderFrames--;
         model->SetJObjRotationY(model->GetJObjRotationY() - 3.0f);
         model->SetColorAlphaOnly(Saturate<float>(2.0f * ((float)renderFrames / 60.0f), 0.0f,
-                                                       tireEffectsEnabled == 1 ? 0.3f : 0.7f),
-                                       0);
+                                                       tireEffectsEnabled == 1 ? 0.3f : 0.7f));
     }
 
     float old = wheelScale;
@@ -883,9 +882,9 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     secondaryItem = -1;
     model = new clNormal3D("tornado.dat", 1);
     if (tireEffectsEnabled == 1) {
-        model->SetColorAlphaOnly(0.3f, 0);
+        model->SetColorAlphaOnly(0.3f);
     } else {
-        model->SetColorAlphaOnly(0.7f, 0);
+        model->SetColorAlphaOnly(0.7f);
     }
     model->SetJObjScaleXYZ(1.0f, 3.0f, 1.0f);
 }

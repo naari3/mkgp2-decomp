@@ -26,6 +26,15 @@ extern const YesNoPos g_yesNoArrowStartPos;
 }
 
 struct ResCtrl;
+/* clMnYesNoInterface::state */
+enum YesNoState {
+    YESNO_GONE = -1, /* finishState is set */
+    YESNO_OPENING = 0,
+    YESNO_OPEN = 1,
+    YESNO_CLOSING = 2,
+    YESNO_CLOSED = 3
+};
+
 struct clMnYesNoInterface : clMnTaskInterface {
     int layer;
     int kind;
@@ -67,7 +76,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void Place(ResCtrl &c, unsigned int col, float ox, float oy) {
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY), 1.0f);
+        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY));
     }
     /* Draws resource res at the absolute position (px, py). */
     void PutAbs(ResCtrl &c, int res, unsigned int col, float px, float py, int lay) {
@@ -75,7 +84,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
         c.resId = res;
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(px, py, 1.0f);
+        c.Show(px, py);
         c.DrawOnce(lay);
     }
 
@@ -113,13 +122,6 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void PlaceButtonSprite(ResCtrl &c, unsigned int col, float ox, float oy);
     float SlidingX(float offset, float slide) const;
 };
-
-/* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */
-#define YN_PUT(c, res, col, ox, oy, lay) \
-    c.Clear();                    \
-    c.resId = res;                      \
-    Place(c, col, ox, oy);              \
-    c.DrawOnce(lay)
 
 /* Same as clMnYesNoInterface::SetSelected, with the condition re-evaluated in place. */
 #define YESNO_SET_SELECTED(b, cond)                                                     \

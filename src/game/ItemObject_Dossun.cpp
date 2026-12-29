@@ -124,10 +124,10 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;
             Item_BeginFadeIn(self);
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(-1.0f, DEG_TO_RAD(165.0f), 1.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(-1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -150,7 +150,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             w->timers[0] = 10;
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->u18.height = 0.0f;
             self->subStep++;
         case DOSSUN_RISE_DIP:
@@ -170,17 +170,17 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         self->EaseScale(5.0f);
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_ApplyHitImpulse(self);
             Item_Bounce(self, 3.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             break;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_LARGE);
         }
         Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(p, &gy, 0)) {
+        if (ItemObject_GetGroundTypeAt(p, &gy)) {
             self->position.y += gy - w->groundY;
             w->groundY = gy;
             if (p.y < gy && self->velocity.y < 0.0f) {
@@ -191,7 +191,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         if (60.0f < w->u18.height) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
-            if (ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0)) {
+            if (ItemObject_GetGroundTypeAt(self->position, &w->groundY)) {
                 Item_SetStep(self, DOSSUN_STOMP);
             } else {
                 self->hitState = ITEMHIT_OFF;
@@ -215,7 +215,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 w->landed = 0;
                 w->hitKart = 0;
                 w->stopped = 0;
-                self->sprite.SetAnim(1, 0.0f);
+                self->sprite.SetAnim(1);
                 self->mode = ITEM_STEP_RUN;
             case ITEM_STEP_RUN:
                 break;
@@ -225,7 +225,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
-                    SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
@@ -256,7 +256,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 break;
             }
             if (w->timers[1] == 0) {
-                if (!self->RemoveHitEntry(w->timers[0], 0)) {
+                if (!self->RemoveHitEntry(w->timers[0])) {
                     self->subStep = DOSSUN_STOMP_LIFT;
                     self->mode = ITEM_STEP_SETUP;
                 } else {
@@ -269,7 +269,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         case DOSSUN_STOMP_LIFT:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(2, 0.0f);
+                self->sprite.SetAnim(2);
                 self->mode = ITEM_STEP_RUN;
             case ITEM_STEP_RUN:
                 break;
@@ -301,7 +301,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             if (w->landed == 0) {
                 self->DispatchHit(0, &self->position, 0);
                 Item_HitOff(self);
@@ -333,7 +333,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_ApplyHitImpulse(self);
             Item_Bounce(self, 3.0f, 0.1f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
@@ -356,7 +356,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != ITEM_REACT_FELL) {
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
         } else {
             w->groundY = self->position.y - 60.0f;
         }

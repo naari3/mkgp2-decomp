@@ -2,10 +2,10 @@
 #define GAME_SCENEDRAWINLINE_H
 
 /* A step of the frame the race, challenge and demo scenes draw. In its own
- * header so that only its users carry it.
- *
- * The functions it calls are declared by each unit before it includes
- * this header (their declarations differ between units). */
+ * header so that only its users carry it. */
+
+#include "game/SceneFog.h"
+#include "game/TransparentDraw.h"
 
 /* Draw the sorted transparent list, flush the camera's debug lines and set
  * the course fog. The camera member goes by address (the scenes read it

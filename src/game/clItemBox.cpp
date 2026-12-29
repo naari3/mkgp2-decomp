@@ -139,7 +139,7 @@ clItemBox::clItemBox(float x, float z) :
     baseHeight(0.0f), debris(0), position(x, 0.0f, z), rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)),
     state(ITEMBOX_POP_OUT), phase(0.0f), timer(0.0f), scale(0.0f) {
     state = ITEMBOX_POP_OUT;
-    if (!Terrain_GetGroundHeight(&position, &position.y, 0, 0)) {
+    if (!Terrain_GetGroundHeight(&position, &position.y)) {
         DebugPrintf("clItemBox::setup::clGroundColl::chkPoint no ground search\n");
     }
     baseHeight = position.y;
@@ -178,7 +178,7 @@ int clItemBox::Tick() {
  * as the shared box model placed, spun and faded per box, when it is on
  * screen and in front of the camera. */
 inline void clItemBox::DrawModel() {
-    g_itemBoxModel->SetColorAlphaOnly(scale, 0);
+    g_itemBoxModel->SetColorAlphaOnly(scale);
     g_itemBoxModel->SetJObjPositionXYZ(position.x, 8.0f + position.y, position.z);
     g_itemBoxModel->SetJObjRotationY(DEG_TO_RAD_D(360.0f * rotation));
     if (g_itemBoxBoundChannel == 0) {

@@ -40,7 +40,7 @@ extern const FlowPanelOffset g_flowPanelOffsets[];
 static inline void PanelPlaceText(TextManager *t, const FlowPanelOffset &p) { t->SetPos(p.x,p.y); }
 static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffset &b) { FlowPanelOffset r; r.x=x+b.x; r.y=y+b.y; return r; }
 
-static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y,1.0f); }
+static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y); }
 
 inline void FlowPanel::InitMembers() {
     state = FlowPanel::STATE_CLOSED;
@@ -128,9 +128,9 @@ inline void FlowPanel::ClosePanel() {
         alpha = 128;
         layout = -1;
         if (frame) {
-            frame->SetupAnim(15, 1, 0);
+            frame->SetupAnim(15);
         } else {
-            frame = new Sprite(15, 1, 0);
+            frame = new Sprite(15);
         }
         frame->SetAnimTime(0.0f);
         frame->layer = layer;
@@ -225,7 +225,7 @@ void FlowPanel::Draw() {
         ResCtrl rc;
         rc.mode = RESCTRL_TEV_COLOR;
         rc.SetSize(640.0f, 480.0f);
-        rc.Show(320.0f, 240.0f, 1.0f);
+        rc.Show(320.0f, 240.0f);
         unsigned int color = (unsigned char)alpha;
         for (int k = 0; k < 4; k++) {
             rc.colors[k] = color;
@@ -378,9 +378,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     alpha = 0;
     align = entry->align;
     if (frame) {
-        frame->SetupAnim(0x10, 1, 0);
+        frame->SetupAnim(0x10);
     } else {
-        frame = new Sprite(0x10, 1, 0);
+        frame = new Sprite(0x10);
     }
     frame->SetPos(g_flowPanelOffsets[0].x, g_flowPanelOffsets[0].y);
     frame->layer = layer;
@@ -433,9 +433,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     }
     if (entry->iconMode == FLOWPANEL_ICON_BUSY) {
         if (busyIcon) {
-            busyIcon->SetupAnim(0x19, 1, 0);
+            busyIcon->SetupAnim(0x19);
         } else {
-            busyIcon = new Sprite(0x19, 1, 0);
+            busyIcon = new Sprite(0x19);
         }
         busyIcon->SetLoop(1);
         busyIcon->layer = 6;
@@ -462,9 +462,9 @@ void FlowPanel::Close() {
     alpha = 0x80;
     layout = -1;
     if (frame != 0) {
-        frame->SetupAnim(0xF, 1, 0);
+        frame->SetupAnim(0xF);
     } else {
-        frame = new Sprite(0xF, 1, 0);
+        frame = new Sprite(0xF);
     }
     frame->SetAnimTime(0.0f);
     frame->layer = layer;

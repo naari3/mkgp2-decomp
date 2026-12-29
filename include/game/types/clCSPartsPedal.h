@@ -9,7 +9,7 @@
 #include "game/types/clCSPartsInerface.h"
 
 static inline void DrawPartSprite(clCSPartsInerface *p, int id, float a) {
-    Draw2D_SpriteRGBA(p->obj, p->x, p->y, 1.0f, 1.0f, 1.0f, a, id, 0);
+    Draw2D_SpriteRGBA(p->obj, p->x, p->y, 1.0f, 1.0f, 1.0f, a, id);
 }
 
 /* The three prompts are 0x20 bytes: the base, flags and timer. */

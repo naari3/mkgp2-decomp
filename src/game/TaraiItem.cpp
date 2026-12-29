@@ -56,7 +56,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         {
-            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
         }
         if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
         else state->timers[0] = 0;
@@ -76,7 +76,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
     {
         float height;
         Vec pos = item->position;
-        if (ItemObject_GetGroundTypeAt(pos, &height, 0)) {
+        if (ItemObject_GetGroundTypeAt(pos, &height)) {
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }
@@ -167,7 +167,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                item->HoldInHandEuler(bind, sBindRotation, 1, 3.0f);
+                item->HoldInHandEuler(bind, sBindRotation, ITEMHOLD_FADE_IN, 3.0f);
             }
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -190,7 +190,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             {
-                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
             }
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
@@ -222,7 +222,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_OFF;
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Vec pos = item->position;
-                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, pos, 0);
+                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, pos);
                 Item_KnockUp(item, 0.1f);
                 Item_React(item, ITEM_REACT_ITEM_HIT);
             } else {
@@ -231,7 +231,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Vec wall;
-        if (item->CheckWallCollision(&wall, 0)) {
+        if (item->CheckWallCollision(&wall)) {
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
             item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);
@@ -330,10 +330,10 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             item->ApplyEffectToTarget(state->target, effect);
             switch (effect) {
             case ITEMCOLL_HIT:
-                RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind), 0);
+                RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind));
                 item->DispatchHit(0, &item->position, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
                 }
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
@@ -349,7 +349,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             case ITEMCOLL_DEFLECTED:
                 if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
-                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
                 }
                 break;
             case ITEMCOLL_HELD:

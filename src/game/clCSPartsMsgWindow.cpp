@@ -150,7 +150,7 @@ void clCSPartsMsgWindow::Update() {
 
 void clCSPartsMsgWindow::Draw() {
     if (state != STATE_DONE) {
-        Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, RES_MSG_WINDOW, 0);
+        Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, RES_MSG_WINDOW);
         DrawMessage();
         prompts->Update();
     }

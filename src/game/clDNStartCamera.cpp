@@ -48,7 +48,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     flash = new clNormal3D("ef_camflash.dat", 1);
     JObjTree_SetMObjBufferPreset(flash->GetRootJObj(), 1);
     HSD_JObjSetFlags(flash->GetRootJObj(), JOBJ_BILLBOARD);
-    cam->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    cam->SetAnimLoop();
     if (at) {
         cam->SetJObjPositionX(HSD_JObjGetTranslationX(at));
         cam->SetJObjPositionY(HSD_JObjGetTranslationY(at));
@@ -150,7 +150,7 @@ void clDNStartCamera::Draw() {
             m[0][3] = flashes[i].fp.owner->pos.x;
             m[1][3] = flashes[i].fp.owner->pos.y;
             m[2][3] = flashes[i].fp.owner->pos.z;
-            flash->SetColorAlphaOnly(flashes[i].fp.alpha, 0);
+            flash->SetColorAlphaOnly(flashes[i].fp.alpha);
             ch.PushTransform(m);
         }
     }

@@ -104,7 +104,7 @@ clWCYukinko::clWCYukinko() {
     items = new YukinkoEntry[count];
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
-        items[i].model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        items[i].model->SetAnimLoop();
         items[i].model->SetJObjPositionVec(&positions[i].pos);
         items[i].model->SetJObjRotationY(positions[i].yaw);
         items[i].scrollJoint = items[i].model->ResolveJointByName("map_chara_uv_effect_joint");
@@ -234,7 +234,7 @@ static void DrawParticles(Owner *o, float (*view)[4], int &i) {
             m[0][3] = p->pos.x;
             m[1][3] = p->pos.y;
             m[2][3] = p->pos.z;
-            o->model->SetColorAlphaOnly(p->alpha, 0);
+            o->model->SetColorAlphaOnly(p->alpha);
             ch.PushTransform(m);
         }
     }

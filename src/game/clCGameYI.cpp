@@ -361,13 +361,13 @@ extern "C" const Vec2 g_coinChallengeHudPos[9] = {
 
 inline void CoinIcons::CreateIcon(ResCtrl &rc, int i, int resId) {
     rc.resId = resId;
-    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y);
     icons[i] = rc.CreateHandle(0);
 }
 
 inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale) {
     rc.resId = resId;
-    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y, 1.0f);
+    rc.Show(g_coinChallengeHudPos[i].x, g_coinChallengeHudPos[i].y);
     rc.SetScale(scale);
     icons[i] = rc.CreateHandle(0);
 }
@@ -421,7 +421,7 @@ clCGameYI::clCGameYI() {
     {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
-    scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
+    scene=new clCamera(GetKartModelNameEntry(g_characterId)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
@@ -591,9 +591,7 @@ int clCGameYI::Update() {
 void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
-            Scene_DrawTransparentAndFog(&scene);
+            Challenge_BeginScene(scene);
             car->Render(0);
             lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();

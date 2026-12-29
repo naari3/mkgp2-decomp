@@ -107,7 +107,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.5f, DEG_TO_RAD(10.0f), 1.4f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.5f, DEG_TO_RAD(10.0f), 1.4f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -146,7 +146,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -179,7 +179,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             if (w->bounces != 0) {
                 w->bounces--;
             }
@@ -260,7 +260,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.y = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.y);
     self->EaseScale(8.0f);
-    if (self->CheckWallCollision(&n, 0)) {
+    if (self->CheckWallCollision(&n)) {
         Item_BounceOffWall(0.5f, 0.0f, self, n, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(2.5f, &landed, &gy) && landed != 0) {

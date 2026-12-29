@@ -39,7 +39,7 @@ inline void SpriteSlot::StartFirstAnim() {
     animated = 1;
     alpha = 1.0f;
     Vec3_Set((Vec *)&r, 1.0f, 1.0f, 1.0f);
-    SetAnim(0, 0.0f);
+    SetAnim(0);
 }
 
 /* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
@@ -93,7 +93,7 @@ void SpriteSlot::AdvanceFrame() {
         }
         break;
     case SPRITE_ANIM_WRAP:
-        SetAnim(anim, 0.0f);
+        SetAnim(anim);
         break;
     }
     if (animated) {
@@ -224,7 +224,7 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
  * VfxSlot::SetMatrixSourceEnabled). */
 void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     if (enabled) {
-        object->BindMatrixSource(matrix, 0);
+        object->BindMatrixSource(matrix);
     } else {
         object->ClearAnimBinding();
     }
@@ -324,7 +324,7 @@ void SpriteSlot::SetAnim(signed char anim, float frame) {
     }
     state = SPRITE_ANIM_PLAYING;
     this->frame = t - g_itemDescriptorTable[modelIndex].anims[this->anim].start;
-    object->SetAnimLoop(GetFrame(), 0, 1.0f, 0.0f, 0.0f);
+    object->SetAnimLoop(GetFrame());
     ClearAnimSpeed();
 }
 

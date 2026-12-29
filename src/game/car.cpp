@@ -110,6 +110,14 @@ struct ItemEffectCall {
     int duration;
 };
 
+/* What became of an item that struck the kart (ItemStateBlock::TryStart,
+ * ItemEffectTable::Apply). */
+enum ItemApplyResult {
+    ITEMAPPLY_STARTED = 0,
+    ITEMAPPLY_NOT_HERE = 1, /* not in these tables (TryStart: go on to the next), or handed on as another item */
+    ITEMAPPLY_NO_HIT = 2    /* the kart is held, guarded or immune, or the item only boosted it */
+};
+
 /* The kart's item state: the running item category effect (ItemEffect_*). */
 struct ItemStateBlock {
     clCarObject *owner;
@@ -750,13 +758,13 @@ inline void clCarObject::StartItemHit(ItemEffectBus *bus) {
 
 inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     switch (result) {
-    case 0:
+    case ITEMAPPLY_STARTED:
         StartItemHit(bus);
         secondary->Clear();
         break;
-    case 1:
+    case ITEMAPPLY_NOT_HERE:
         break;
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         break;
     }
 }
@@ -893,8 +901,8 @@ void clCarObject::SetWheelPosition(float offset) { /* 0x8004F1CC size:0x6C */
 /* The steering wheel feedback (StrPcb) follows only a human kart. */
 void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 */
     if (isPlayer) {
-        StrPcb_GetInstance()->SetForceLevel(0x28);
-        StrPcb_GetInstance()->SetDamperLevel(0x1e);
+        StrPcb_GetInstance()->SetForceLevel(40);
+        StrPcb_GetInstance()->SetDamperLevel(30);
         StrPcb_GetInstance()->SetPositionOffset(0);
         StrPcb_GetInstance()->SetVibrationLevel(0);
     }
@@ -999,27 +1007,27 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
                          unsigned char player, int pathId, unsigned char camArg, unsigned char flag) :
     clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(cc),
     kartType(type), isPlayer(player), keepWheelState(flag),
-    audio(new(__FILE__, 0x180)
+    audio(new(__FILE__, 384)
               KartAudioChannel(character, player, player, GetKartStartSlot(kartSlot), worldMatrix)),
-    movement(new(__FILE__, 0x181) KartMovement(
+    movement(new(__FILE__, 385) KartMovement(
         kartSlot, GetKartParamBlock(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
-    driver(new(__FILE__, 0x182)
+    driver(new(__FILE__, 386)
                KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, type)),
-    input(new(__FILE__, 0x183) InputCmd(0x3c)),
-    visual(new(__FILE__, 0x184) KartVisual(1, driver.get(), x, 0.0f, character, isPlayer, y)),
-    camera(new(__FILE__, 0x185) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
+    input(new(__FILE__, 387) InputCmd(60)),
+    visual(new(__FILE__, 388) KartVisual(1, driver.get(), x, 0.0f, character, isPlayer, y)),
+    camera(new(__FILE__, 389) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
                                               player, camArg, 0, z)),
-    boost(new(__FILE__, 0x186) KartBoost(movement.get(), visual.get(), CameraArg(camera), player)),
-    stateBlock(new(__FILE__, 0x187) ItemStateBlock(this)),
-    steering(new(__FILE__, 0x188) clEffectSteering(this, isPlayer)),
-    speed(new(__FILE__, 0x189) clEffectSpeed(this)),
-    effectTable(new(__FILE__, 0x18a) ItemEffectTable(this)),
-    secondary(new(__FILE__, 0x18c) ItemSecondaryLane(this, isPlayer)),
-    autoRun(new(__FILE__, 0x18b) clWarpAutoRun(autoRunMode(pathId))),
-    probe58(new(__FILE__, 0x18d) CollisionObject(-1, 0)),
-    probe5c(new(__FILE__, 0x18e) CollisionObject(-1, 0)), steerInput(0.0f), accelInput(0.0f),
+    boost(new(__FILE__, 390) KartBoost(movement.get(), visual.get(), CameraArg(camera), player)),
+    stateBlock(new(__FILE__, 391) ItemStateBlock(this)),
+    steering(new(__FILE__, 392) clEffectSteering(this, isPlayer)),
+    speed(new(__FILE__, 393) clEffectSpeed(this)),
+    effectTable(new(__FILE__, 394) ItemEffectTable(this)),
+    secondary(new(__FILE__, 396) ItemSecondaryLane(this, isPlayer)),
+    autoRun(new(__FILE__, 395) clWarpAutoRun(autoRunMode(pathId))),
+    probe58(new(__FILE__, 397) CollisionObject(-1, 0)),
+    probe5c(new(__FILE__, 398) CollisionObject(-1, 0)), steerInput(0.0f), accelInput(0.0f),
     brakeInput(0.0f), raceStarted(0), progressSnap(0.0f), hopping(0), drifting(0), driftTime(0.0f),
-    airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(0x3c), kartHitCooldown(0), coinCount(0),
+    airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(60), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
     rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
@@ -1108,7 +1116,7 @@ void clCarObject::ApplyInput(
             progressSnap = movement->speedCurve.progress;
             rocketStart = 0;
         }
-        if (startFrames > 0xf0 && startFrames < 0x14a) {
+        if (startFrames > 240 && startFrames < 330) {
             if (movement->speedCurve.progress - progressSnap > 0.0f) {
                 rocketStart = 1;
             }
@@ -1198,7 +1206,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         audio->SetSurfaceSE(0, 0.0f, 0);
         visual->SetTerrainTypes(0, 0);
         visual->ResetTireStrength(0.0f, 0.0f);
-        itemHitCooldown = 0x2d;
+        itemHitCooldown = 45;
         break;
     case CAR_EFFECT_ENDED:
         ApplyWaitingItem(bus, effectTable->Apply(stateBlock->effect.itemId, 0, stateBlock->effect.duration));
@@ -1452,7 +1460,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 audio->PlaySE(SE_HEAVY_KINOKO);
             }
         }
-        wallHitCooldown = 0x1e;
+        wallHitCooldown = 30;
     }
     if (drifting == 1) {
         Vec3c forward; /* sp+0x3c */
@@ -1762,7 +1770,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
             } else {
                 strength = 0.6f;
             }
-            StrPcb_GetInstance()->StartPulse(strength, 0xc);
+            StrPcb_GetInstance()->StartPulse(strength, 12);
         }
     }
     d.Scale(-(1.0f / len));
@@ -1914,9 +1922,9 @@ int clCarObject::HandleObstacleHit(
         return 0;
     }
     switch (stateBlock->TryStart(id, &copy)) {
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         return 0;
-    case 0:
+    case ITEMAPPLY_STARTED:
         effectTable->Clear();
         hopping = 0;
         eventMode = effectTable->GetEventMode();
@@ -1981,9 +1989,9 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         stats->OnHit(kartSlot);
     }
     switch (stateBlock->TryStart(id, itemObj)) {
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         return 0;
-    case 0:
+    case ITEMAPPLY_STARTED:
         effectTable->Clear();
         hopping = 0;
         secondary->Clear();
@@ -1991,7 +1999,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         visual->SetSecondaryItemVisual(id, 1);
         audio->PlayHitConfirmSE(id);
         LoseHitCoin();
-        itemHitCooldown = 0x2d;
+        itemHitCooldown = 45;
         mv = movement.get();
         Car_ScaleSpeed(mv, 0.0f);
         return 1;
@@ -1999,9 +2007,9 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         break;
     }
     switch (effectTable->Apply(id, itemObj, -1)) {
-    case 2:
+    case ITEMAPPLY_NO_HIT:
         return 0;
-    case 0:
+    case ITEMAPPLY_STARTED:
         hopping = 0;
         id2 = effectTable->GetEffectItemId();
         secondary->Clear();
@@ -2078,7 +2086,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             if (driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO) == 1) {
                 audio->PlaySE(SE_HEAVY_KINOKO);
             }
-            kartHitCooldown = 0x3c;
+            kartHitCooldown = 60;
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
@@ -2221,7 +2229,7 @@ void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
 /* The wheel shakes when the kart is hit. */
 void clCarObject::ShakeWheel() {
     if (isPlayer != 0) {
-        StrPcb_GetInstance()->StartShake(0xc, 2, -1.0f);
+        StrPcb_GetInstance()->StartShake(12, 2, -1.0f);
     }
 }
 

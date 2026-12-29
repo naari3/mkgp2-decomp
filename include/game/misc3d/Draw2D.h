@@ -13,12 +13,12 @@ enum Draw2DFlag {
 extern "C" {
 
 /* Sprites from the sprite manager, by sprite id. */
-void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags);
-void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsigned int flags);
-void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags);
-void Draw2D_SpriteRotated(int layer, float x, float y, float rotation, int id, unsigned int flags);
-void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, unsigned int flags);
-void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags);
+void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags = 0);
+void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsigned int flags = 0);
+void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags = 0);
+void Draw2D_SpriteRotated(int layer, float x, float y, float rotation, int id, unsigned int flags = 0);
+void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, unsigned int flags = 0);
+void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags = 0);
 void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, int id, unsigned int flags);
 void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy, float rotation, float alpha, int id, unsigned int flags);
 

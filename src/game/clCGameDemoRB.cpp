@@ -46,10 +46,7 @@ clCGameDemoRB::clCGameDemoRB() {
     PSMTXIdentity(matrix);
     joint = 0;
     DemoScene_InitManagers();
-    scene = new clACamera(g_challengeMapRLFile, -1.0f, 0.0f);
-    scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(g_challengeMapRLFile, 0);
-    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    DemoScene_Load(scene, normal, g_challengeMapRLFile);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
@@ -62,7 +59,7 @@ clCGameDemoRB::clCGameDemoRB() {
     } else {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop();
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 

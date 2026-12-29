@@ -260,7 +260,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     ctrls = new ResCtrl[4];
     ctrls[0].mode = RESCTRL_TEV_COLOR;
     ctrls[0].SetSize(640.0f, 480.0f);
-    ctrls[0].Show(320.0f, 240.0f, 1.0f);
+    ctrls[0].Show(320.0f, 240.0f);
     ctrls[1].resId = RES_SEL3_SHADOW;
     ctrls[2].resId = RES_SEL3_WINDOW_WIDE;
     texts = new TextManager[4];
@@ -283,7 +283,7 @@ void clMnPopup::UpdatePicture() {
         if (b != 0) {
             ctrls[3].resId = b;
             ctrls[3].SetScale(s);
-            ctrls[3].Show(134.0f * s + x, y, 1.0f);
+            ctrls[3].Show(134.0f * s + x, y);
         }
     } else {
         /* POPUP_SAVING: the picture is a four-frame animation */
@@ -302,7 +302,7 @@ void clMnPopup::UpdatePicture() {
         }
         ctrls[3].resId = res;
         ctrls[3].SetScale(s);
-        ctrls[3].Show(134.0f * s + x, y, 1.0f);
+        ctrls[3].Show(134.0f * s + x, y);
         counter++;
         if (counter >= 60) {
             counter = 0;
@@ -367,13 +367,13 @@ void clMnPopup::Update() {
     {
         float px = x + off;
         float py = y + off;
-        ctrls[1].Show(px, py, 1.0f);
+        ctrls[1].Show(px, py);
     }
     ctrls[2].SetScale(s);
     {
         float px = x;
         float py = y;
-        ctrls[2].Show(px, py, 1.0f);
+        ctrls[2].Show(px, py);
     }
     UpdatePicture();
     LayoutTexts(s, line);

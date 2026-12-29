@@ -67,7 +67,7 @@ static const OstrichDesc sDescs[2] = {
 clDKOstrich::clDKOstrich() {
     DebugPrintf(" CreateMapEffect : clDKOstrich\n");
     model = new clNormal3D(sModel, 0);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
     birds = new Ostrich[2];
     const OstrichDesc *desc = sDescs;

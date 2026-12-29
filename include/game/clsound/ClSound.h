@@ -53,7 +53,7 @@ unsigned char ClSound_Calc3DParams(unsigned int id, const struct Vec *position, 
  * 0 otherwise. stop, StopAll and fade return 0 when the stream driver
  * fails, else 1; setVolume likewise, and 0 before the system is up.
  * IsPlaying is 1 while a slot holds the id. */
-unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate);
+unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate = 0);
 unsigned char clStream_stop(unsigned int id);
 unsigned char clStream_StopAll(void);
 unsigned char clStream_fade(unsigned int id, unsigned char speed);

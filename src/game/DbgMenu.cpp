@@ -214,6 +214,9 @@ public:
     }
 };
 
+/* clHidaka_test02::state */
+enum MapViewState { MAPVIEW_SELECT, MAPVIEW_SHOW };
+
 class clHidaka_test02 : public clHidaka_base {
 public:
     virtual unsigned char Update();
@@ -357,7 +360,7 @@ public:
         ResCtrl r;
         r.Clear();
         r.resId = RES_SEL_SPARKLE;
-        r.Show(320.0f, 240.0f, 1.0f);
+        r.Show(320.0f, 240.0f);
         r.CreateHandle(0);
     }
 };
@@ -387,9 +390,9 @@ public:
 public:
     clHidaka_test09() {
         for (int k = 0; k < 4; k++) s[k] = 0;
-        s[0] = new Sprite(0x13D, 1, 0);
+        s[0] = new Sprite(0x13D);
         SetSpritePosition(0, 320.0f, 240.0f);
-        s[1] = new Sprite(0x10B, 1, 0);
+        s[1] = new Sprite(0x10B);
         SetSpritePosition(1, 320.0f, 240.0f);
     }
 };
@@ -402,7 +405,7 @@ public:
     Sprite *s[1];
 public:
     clHidaka_test11() {
-        s[0] = new Sprite(0x138, 1, 0);
+        s[0] = new Sprite(0x138);
         s[0]->layer = 0;
         s[0]->SeekEnd();
     }
@@ -449,7 +452,7 @@ public:
         }
         if (flags & 2) {
             PreloadResource(RES_AWARD_PRIZE_WREATH);
-            PreloadResource(Item_GetIconSprite(item, 0));
+            PreloadResource(Item_GetIconSprite(item));
         }
     }
 };
@@ -511,7 +514,7 @@ static void DbgScene_Setup2D() {
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
-    GXSetScissor(0, 0, 0x280, 0x1E0);
+    GXSetScissor(0, 0, 640, 480);
     up.x = 0.0f;
     up.y = -1.0f;
     up.z = 0.0f;
@@ -803,7 +806,7 @@ unsigned char clHidaka_test00::Update() {
     ResCtrl r;
     r.Clear();
     r.resId = g_dbgSprMng2TestResId;
-    r.Show(320.0f, 240.0f, 1.0f);
+    r.Show(320.0f, 240.0f);
     r.DrawOnce(1);
     return 0;
 }
@@ -824,11 +827,11 @@ unsigned char clHidaka_test01::Update() {
     ResCtrl r;
     r.Clear();
     r.resId = RES_CP_DEMO_PRIZE;
-    r.Show(150.0f, 240.0f, 1.0f);
+    r.Show(150.0f, 240.0f);
     r.DrawOnce(0);
     r.Clear();
     r.resId = RES_RESULT_LAUREL;
-    r.Show(300.0f, 240.0f, 1.0f);
+    r.Show(300.0f, 240.0f);
     r.DrawOnce(0);
     return 0;
 }
@@ -841,14 +844,14 @@ clHidaka_test01::~clHidaka_test01() {
     SpriteHandle_ResetAll();
 }
 
-/* 02:Map Viewer: state 0 picks a stage, state 1 shows it with a free camera. */
+/* 02:Map Viewer: pick a stage, then see it with a free camera. */
 unsigned char clHidaka_test02::Update() {
     PollInput();
     switch (state) {
-    case 0:
+    case MAPVIEW_SELECT:
         SelectStage();
         break;
-    case 1:
+    case MAPVIEW_SHOW:
         UpdateCamera();
         break;
     }
@@ -1052,7 +1055,7 @@ void clHidaka_test02::SelectStage() {
         break;
     }
     if (quit) {
-        state = 1;
+        state = MAPVIEW_SHOW;
         inited = 0;
     }
 }
@@ -1069,7 +1072,7 @@ void clHidaka_test02::UpdateCamera() {
         SetReverseRoundFlag(rev);
         g_courseVariantIdx = variant;
         env = new CourseEnvironment;
-        scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
+        scene = new clCamera(GetKartModelNameEntry(0)->full);
         GetStartPosition(0, &pos.x, &pos.y, &pos.z);
         pos.y += 20.0f;
         yaw = DEG_TO_RAD(GetCourseStartYaw());
@@ -1358,7 +1361,7 @@ void clHidaka_test05::Draw() {
     DbgScene_Setup2D();
     ResCtrl r;
     r.Clear();
-    r.Show(0.0f, 0.0f, 1.0f);
+    r.Show(0.0f, 0.0f);
     g_dbgJoutyuuPalette[0].DrawTexturedQuad(&r, 0);
 }
 
@@ -1521,7 +1524,7 @@ unsigned char clHidaka_test11::Update() {
             ResCtrl r;
             r.Clear();
             r.resId = g_scrollListEntries[i].id;
-            r.Show(g_scrollListEntries[i].x, g_scrollListY + g_scrollListEntries[i].y, 1.0f);
+            r.Show(g_scrollListEntries[i].x, g_scrollListY + g_scrollListEntries[i].y);
             r.rotation = g_scrollListEntries[i].w;
             r.DrawOnce(7);
         }
@@ -1545,13 +1548,13 @@ unsigned char clHidaka_test12::Update() {
         return 1;
     }
     if (flags & 1) {
-        Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH, 0);
+        Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH);
         model->SetAlpha(1.0f);
         PreviewModel_Queue(model, 7);
     }
     if (flags & 2) {
-        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH, 0);
-        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetIconSprite(item, 0), 0);
+        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH);
+        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetIconSprite(item));
     }
     return 0;
 }
@@ -1574,7 +1577,7 @@ clHidaka_test12::~clHidaka_test12() {
     }
     if (flags & 2) {
         ReleaseResource(RES_AWARD_PRIZE_WREATH);
-        ReleaseResource(Item_GetIconSprite(item, 0));
+        ReleaseResource(Item_GetIconSprite(item));
     }
 }
 

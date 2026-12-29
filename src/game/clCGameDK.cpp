@@ -131,7 +131,7 @@ struct IconSet {
         icons[6].SetScale(0.6f);
         icons[7].SetScale(0.6f);
         for (int i = 0; i < 8; i++) {
-            icons[i].Show(pos[i].x, pos[i].y, 1.0f);
+            icons[i].Show(pos[i].x, pos[i].y);
         }
         exiting = 0;
         slide = 0.0f;
@@ -161,8 +161,8 @@ inline void IconSet::SetCounter(int shown) {
     icons[4].Clear();
     icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
     icons[4].resId = ones + RES_COIN_DIGIT_0;
-    icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
-    icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
+    icons[3].Show(s_iconPos[3].x, s_iconPos[3].y);
+    icons[4].Show(s_iconPos[4].x, s_iconPos[4].y);
 }
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
@@ -173,7 +173,7 @@ inline void IconSet::UpdateIcons() {
         }
         slide += 0.1f;
         for (int i = 0; i < 8; i++) {
-            icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
+            icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y);
         }
     }
     for (int i = 0; i < 8; i++) {
@@ -271,7 +271,7 @@ clCGameDK::clCGameDK() {
     SetPlayerCarObject(car);
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCam = new ChallengeGoalCamera;
     water = new clWater;
     ProcessSystemTick(0);
@@ -502,9 +502,7 @@ void clCGameDK::Draw() {
         return;
     }
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
-        Scene_DrawTransparentAndFog(&scene);
+        Challenge_BeginScene(scene);
         car->Render(0);
         lakitu->RenderJObjIfWithinRange();
         environment->RenderObjects_Timed();

@@ -41,7 +41,7 @@ clFlowClass::clFlowClass() {
     PreloadResource(RES_TITLE_CLASS_GP);
     PreloadResource(RES_TITLE_CLASS_TA);
     PreloadResource(RES_CCSEL_TA_HINT);
-    sprites[0] = new Sprite(0xE, 1, 0);
+    sprites[0] = new Sprite(0xE);
     if (g_gameMode == GAMEMODE_VS) {
         sprites[0]->SetPos(148.0f, 230.0f);
     } else {
@@ -67,7 +67,7 @@ clFlowClass::clFlowClass() {
     startY = 0.0f;
     fading = 0;
     if (g_gameMode != GAMEMODE_VS) {
-        extra = new Sprite(0x47, 1, 0);
+        extra = new Sprite(0x47);
         count = 4;
     } else {
         extra = 0;
@@ -132,7 +132,7 @@ int clFlowClass::Update() {
     switch (state) {
     case STATE_INTRO: {
         if (!sprites[1] && elapsed > 3.0f) {
-            sprites[1] = new Sprite(4, 1, 0);
+            sprites[1] = new Sprite(4);
             if (g_gameMode == GAMEMODE_VS) {
                 sprites[1]->SetPos(320.0f, 230.0f);
             } else {
@@ -140,7 +140,7 @@ int clFlowClass::Update() {
             }
         }
         if (!sprites[2] && elapsed > 5.0f) {
-            sprites[2] = new Sprite(9, 1, 0);
+            sprites[2] = new Sprite(9);
             if (g_gameMode == GAMEMODE_VS) {
                 sprites[2]->SetPos(491.0f, 230.0f);
             } else {
@@ -154,13 +154,13 @@ int clFlowClass::Update() {
         for (int i = 0; i < 3; ++i) {
             AnimIds anims = { { 333, 2, 332 } };
             if (sprites[i] && !sprites[i]->AdvanceAnim(0.0165f)) {
-                sprites[i]->SetupAnim(anims.values[i], 1, 0);
+                sprites[i]->SetupAnim(anims.values[i]);
                 sprites[i]->SetLoop(1);
                 --count;
             }
         }
         if (extra && !extra->AdvanceAnim(0.0165f)) {
-            extra->SetupAnim(0x46, 1, 0);
+            extra->SetupAnim(0x46);
             extra->SetLoop(1);
             --count;
         }
@@ -191,9 +191,9 @@ int clFlowClass::Update() {
                     FlowModeBanner_SetAnim(0);
                     mode = GAMEMODE_TA;
                     if (selection == CCCLASS_50) {
-                        sprites[0]->SetupAnim(0x14D, 1, 0);
+                        sprites[0]->SetupAnim(0x14D);
                         sprites[0]->SetLoop(1);
-                        sprites[1]->SetupAnim(2, 1, 0);
+                        sprites[1]->SetupAnim(2);
                         sprites[1]->SetLoop(1);
                         PlaySelectChangeSE();
                         selection = CCCLASS_100;
@@ -236,9 +236,9 @@ int clFlowClass::Update() {
             if (old != selection) {
                 AnimIds leave = { { 333, 331, 332 } };
                 AnimIds enter = { { 12, 2, 7 } };
-                sprites[old]->SetupAnim(leave.values[old], 1, 0);
+                sprites[old]->SetupAnim(leave.values[old]);
                 sprites[old]->SetLoop(1);
-                sprites[selection]->SetupAnim(enter.values[selection], 1, 0);
+                sprites[selection]->SetupAnim(enter.values[selection]);
                 sprites[selection]->SetLoop(1);
                 PlaySelectChangeSE();
             }
@@ -325,7 +325,7 @@ int clFlowClass::Update() {
         break;
     case STATE_CONFIRM: {
         AnimIds anims = { { 11, 1, 6 } };
-        sprites[selection]->SetupAnim(anims.values[selection], 1, 0);
+        sprites[selection]->SetupAnim(anims.values[selection]);
         sprites[selection]->AdvanceAnim(0.0165f);
         FlowGuide_Close();
         SetRumbleOutput(0, 0);
@@ -342,7 +342,7 @@ int clFlowClass::Update() {
         for (int i = 0; i < 3; ++i) {
             if (sprites[i] && !sprites[i]->AdvanceAnim(0.0165f)) {
                 AnimIds anims = { { 12, 2, 7 } };
-                sprites[i]->SetupAnim(anims.values[i], 1, 0);
+                sprites[i]->SetupAnim(anims.values[i]);
                 sprites[i]->SetLoop(1);
                 SetSyncTarget(FLOW_CLASS + 1);
                 fading = 1;
@@ -371,11 +371,11 @@ int clFlowClass::Update() {
                     AnimIds other = { { 10, 0, 5 } };
                     if (sprites[i]) {
                         if (i == selection) {
-                            sprites[i]->SetupAnim(chosen.values[i], 1, 0);
+                            sprites[i]->SetupAnim(chosen.values[i]);
                             startX = sprites[i]->x;
                             startY = sprites[i]->y;
                         } else {
-                            sprites[i]->SetupAnim(other.values[i], 1, 0);
+                            sprites[i]->SetupAnim(other.values[i]);
                         }
                     }
                 }
@@ -387,7 +387,7 @@ int clFlowClass::Update() {
             if (sprites[i] && !sprites[i]->AdvanceAnim(0.0165f)) {
                 if (i == selection) {
                     AnimIds anims = { { 12, 2, 7 } };
-                    sprites[i]->SetupAnim(anims.values[i], 1, 0);
+                    sprites[i]->SetupAnim(anims.values[i]);
                     sprites[i]->SetLoop(1);
                 } else {
                     delete sprites[i];
@@ -402,7 +402,7 @@ int clFlowClass::Update() {
         }
         if (ticks > 110) {
             AnimIds anims = { { 11, 1, 6 } };
-            sprites[selection]->SetupAnim(anims.values[selection], 1, 0);
+            sprites[selection]->SetupAnim(anims.values[selection]);
             advance = 1;
             count = 1;
             FlowGuide_Close();
@@ -427,7 +427,7 @@ void clFlowClass::Draw() {
         extra->Draw();
     }
     if (indicatorStarted != 0) {
-        SprSlot_Create(0x166F, 5, 0, 0, 0);
+        SprSlot_Create(0x166F, 5);
         SprSlot_SetPos(320.0f, 378.0f);
         SprSlot_Commit();
         if (indicator != 0) {
@@ -499,9 +499,9 @@ int clFlowClass::TickConfirm() {
             for (int i = 0; i < 3; i++) {
                 if (sprites[i]) {
                     if (i == selection) {
-                        sprites[i]->SetupAnim(selected.values[i], 1, 0);
+                        sprites[i]->SetupAnim(selected.values[i]);
                     } else {
-                        sprites[i]->SetupAnim(normal.values[i], 1, 0);
+                        sprites[i]->SetupAnim(normal.values[i]);
                     }
                 }
             }
@@ -510,7 +510,7 @@ int clFlowClass::TickConfirm() {
             state = clFlowClass::STATE_VS_DECIDED;
             for (int i = 0; i < 3; i++) {
                 if (sprites[i] && i == selection) {
-                    sprites[i]->SetupAnim(selected.values[i], 1, 0);
+                    sprites[i]->SetupAnim(selected.values[i]);
                 }
             }
         }
@@ -523,7 +523,7 @@ int clFlowClass::TickConfirm() {
             SpriteHandle_Destroy(indicatorStarted);
         }
         if (extra) {
-            extra->SetupAnim(0x45, 1, 0);
+            extra->SetupAnim(0x45);
         }
         delete indicator;
         indicator = 0;

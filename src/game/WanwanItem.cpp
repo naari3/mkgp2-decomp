@@ -45,7 +45,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY);
         Item_SetFadeDelay(self, &work->timers[0]);
         self->step++;
         /* fall through */
@@ -60,7 +60,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         }
     }
     Fall(self);
-    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
         self->position.y += (groundY - work->u14.groundY);
         work->u14.groundY = groundY;
     }
@@ -172,7 +172,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint((-2.0f), DEG_TO_RAD(30.0f), 0.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint((-2.0f), DEG_TO_RAD(30.0f), 0.2f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -196,7 +196,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             self->sprite.SetSpeed(0.5f);
             work->timers[0] = 600;
             work->timers[1] = 30;
@@ -232,7 +232,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_StartSpriteAnim(self, 2);
         }
         if (work->timers[3] == 0) {
-            SoundMgr_PlaySE_Positional(SE_WANWAN_BARK, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_WANWAN_BARK, self->position);
             work->timers[3] = 30;
         }
         if (work->homing != 0) {
@@ -290,7 +290,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             /* fall through */
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
@@ -329,14 +329,14 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         Item_BackOnTrackAfter(self, work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_ApplyHitImpulse(self);
             Item_Bounce(self, 2.0f, 0.2f);
             self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(&wallNormal, 0) != 0) {
+        if (self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -351,8 +351,8 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         }
         if (self->AdvanceFallingDrop((-3.0f), &landed, 0) != 0) {
             if (landed != 0) {
-                SoundMgr_PlaySE_Positional(SE_WANWAN_LAND, self->position, 0);
-                SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_WANWAN_LAND, self->position);
+                SoundMgr_PlaySE_Positional(SE_HEAVY_LAND, self->position);
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                 if (self->subStep != WANWAN_RUN_LAST_HOP) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,

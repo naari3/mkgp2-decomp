@@ -89,7 +89,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        self->HoldOnItemSetHand(sub->held, 1, -0.5f, 0.0f, 0.6f);
+        self->HoldOnItemSetHand(sub->held, ITEMHOLD_FADE_IN, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
@@ -309,13 +309,13 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep != GABYOU_STUCK) {
-            if (self->CheckWallCollision(&wallNormal, 0) != 0) {
+            if (self->CheckWallCollision(&wallNormal) != 0) {
                 Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
             switch (self->subStep) {
             case GABYOU_FALL:
                 self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
@@ -366,7 +366,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(sub->timers[0], 0) != 0) {
+        if (self->RemoveHitEntry(sub->timers[0]) != 0) {
             Item_HitOff(self);
             DrawEffect_FreeAndClear(&sub->fx);
             DrawEffect_FreeAndClear(&sub->fx);
@@ -390,7 +390,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
@@ -430,7 +430,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (sub->target == 0) {
         Item_FallUnlessTimeout(self, -0.1f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
             self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }

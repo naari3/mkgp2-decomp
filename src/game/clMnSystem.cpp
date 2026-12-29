@@ -57,7 +57,7 @@ clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
                 CreateInputState();
             }
             if (!clStream_IsPlaying(BGM_SYS_SLT)) {
-                ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+                ClSound_PlayBgmStream(BGM_SYS_SLT);
                 clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             }
         }
@@ -310,7 +310,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         break;
     }
     fade->Set(0xFF, 0, 0xF);
-    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+    ClSound_PlayBgmStream(BGM_SYS_SLT);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     list->AddInitialTask();
     int id = state;
@@ -344,13 +344,13 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
                 state = MNFACTORY_CARD_BROWSE;
             } else {
-                state = 2;
+                state = MNFACTORY_CHARA;
             }
             break;
-        case 2:
+        case MNFACTORY_CHARA:
             pd->lastCharacter = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
-                state = 3;
+                state = MNFACTORY_NAME;
             } else if (g_playerData.camera == 0) {
                 state = 0;
             } else {
@@ -358,7 +358,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 state = MNFACTORY_NAMCAM;
             }
             break;
-        case 3:
+        case MNFACTORY_NAME:
             clMnSetting_GetInstance()->CopyName(pd);
             state = MNFACTORY_CARD_BROWSE;
             card_force_backup_now();
@@ -411,7 +411,7 @@ static inline void DrawFade(std::auto_ptr<clIntCounter> &fade) {
     unsigned char a = fade->Value();
     ctrl.mode = RESCTRL_TEV_COLOR;
     ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f, 1.0f);
+    ctrl.Show(320.0f, 240.0f);
     ctrl.SetColor(a);
     ctrl.DrawOnce(7);
     fade->Step();
@@ -464,11 +464,11 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     if (CardRwAvailable_Get() && !CardRwOff_Get()) {
         state = MNFACTORY_CARD;
     } else {
-        state = 2;
+        state = MNFACTORY_CHARA;
     }
     fade->Set(0xFF, 0, 0xF);
     if (SyncSlot_GetHostSend() != 0) {
-        SyncSlot_GetHostSend()->choice.bytes.phase = 1;
+        SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_MENU;
     }
     bgmStarted = false;
     list->AddInitialTask();
@@ -505,18 +505,18 @@ void clMnSystem01Battle::OnTaskDone(int st) {
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 state = 4;
             } else {
-                state = 2;
+                state = MNFACTORY_CHARA;
             }
             break;
-        case 2:
+        case MNFACTORY_CHARA:
             pd->lastCharacter = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
-                state = 3;
+                state = MNFACTORY_NAME;
             } else {
                 state = 4;
             }
             break;
-        case 3:
+        case MNFACTORY_NAME:
             clMnSetting_GetInstance()->CopyName(pd);
             state = 4;
             break;
@@ -546,8 +546,8 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
-        if (SyncSlot_GetRecv()->choice.bytes.phase == 1) {
-            ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+        if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
+            ClSound_PlayBgmStream(BGM_SYS_SLT);
             clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             bgmStarted = true;
         }

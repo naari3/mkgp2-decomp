@@ -73,7 +73,7 @@ int clMenu::Update() {
 
 /* "SeqMenu" and the visible rows, with a blinking "=>" at the cursor. */
 void clMenu::Draw() {
-    DeadCounter_SetIfPositive(0x10);
+    DeadCounter_SetIfPositive(16);
     OverlayText(2, 1, 0, "SeqMenu");
     short row = 6;
     for (int i = 0; i < count; i++) {
@@ -85,5 +85,5 @@ void clMenu::Draw() {
             row++;
         }
     }
-    DeadCounter_SetIfPositive(0x10);
+    DeadCounter_SetIfPositive(16);
 }

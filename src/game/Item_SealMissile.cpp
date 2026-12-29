@@ -128,9 +128,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                self->HoldInHandEuler(sJumpSealHandOffset, sJumpSealHandRotation, 1, 2.0f);
+                self->HoldInHandEuler(sJumpSealHandOffset, sJumpSealHandRotation, ITEMHOLD_FADE_IN, 2.0f);
             } else {
-                self->HoldInHandEuler(sCansHandOffset, sCansHandRotation, 1, 1.4f);
+                self->HoldInHandEuler(sCansHandOffset, sCansHandRotation, ITEMHOLD_FADE_IN, 1.4f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -151,7 +151,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u14.height, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u14.height);
             w->u14.height = self->position.y - w->u14.height;
             Item_StartSpriteAnim(self, 1);
             w->timers[0] = 300;
@@ -179,7 +179,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             w->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             Item_HitOff(self);
@@ -214,14 +214,14 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_HitOff(self);
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_LAND, HITFX_MEDIUM);
@@ -236,9 +236,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, w->timers[0]);
         break;
     }
 }
@@ -249,7 +247,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
@@ -275,7 +273,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     if (w->target == 0) {
         float groundY;
         Item_FallUnlessTimeout(self, -0.2f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
             self->position.y += groundY - w->u14.groundY;
             w->u14.groundY = groundY;
         }
@@ -397,7 +395,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
                 }
             }
-            if (ItemObject_GetGroundTypeAt(probe, &gy, 0)) {
+            if (ItemObject_GetGroundTypeAt(probe, &gy)) {
                 if (probe.y < gy) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;
@@ -586,7 +584,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
                 }
             }
-            if (ItemObject_GetGroundTypeAt(pts[1], &gy, 0)) {
+            if (ItemObject_GetGroundTypeAt(pts[1], &gy)) {
                 if (pts[1].y < gy) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;
@@ -623,7 +621,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                 self->rotation.x = DEG_TO_RAD(-150.0f);
                 w->u14.pitchVel = 0.0f;
             }
-            if (ItemObject_GetGroundTypeAt(pts[0], &gy2, 0)) {
+            if (ItemObject_GetGroundTypeAt(pts[0], &gy2)) {
                 if (pts[0].y < gy2) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;
@@ -635,7 +633,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (ItemObject_GetGroundTypeAt(pts[2], &gy2, 0)) {
+            if (ItemObject_GetGroundTypeAt(pts[2], &gy2)) {
                 if (pts[2].y < gy2) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;

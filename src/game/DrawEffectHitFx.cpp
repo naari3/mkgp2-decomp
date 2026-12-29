@@ -41,16 +41,16 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
             if (group->children[spawn]) {
                 switch (self->variant) {
                 case GLOWTRAIL_BLUR:
-                    group->children[spawn]->slot.BindResourceEx(FXMODEL_MARUBOKE_G, 0);
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_MARUBOKE_G);
                     break;
                 case GLOWTRAIL_AURA:
-                    group->children[spawn]->slot.BindResourceEx(FXMODEL_TIP_AURA_W, 0);
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_TIP_AURA_W);
                     break;
                 case GLOWTRAIL_MARIO_SPARK:
-                    group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_MARIO, 0);
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_MARIO);
                     break;
                 case GLOWTRAIL_LUIGI_SPARK:
-                    group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_LUIGI, 0);
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_LUIGI);
                     break;
                 }
                 Vec3_Copy(&group->children[spawn]->slot.color, &self->slot.color);
@@ -251,9 +251,9 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_SETUP:
         if (!self->work.flags[0]) {
-            self->slot.BindResourceEx(FXMODEL_KIRA2, 0);
+            self->slot.BindResourceEx(FXMODEL_KIRA2);
         } else {
-            self->slot.BindResourceEx(FXMODEL_MUTEKI, 0);
+            self->slot.BindResourceEx(FXMODEL_MUTEKI);
         }
         if ((unsigned char)self->slot.resource == 3) {
             StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
@@ -301,7 +301,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
     default:
         break;
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_KIRA2, 0);
+        self->slot.BindResourceEx(FXMODEL_KIRA2);
         self->slot.visible = 0;
         self->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         self->work.twinkle.phase = 0.0f;
@@ -340,7 +340,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
 void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_KIRA2, 0);
+        self->slot.BindResourceEx(FXMODEL_KIRA2);
         self->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         self->work.twinkle.phase = 0.0f;
         self->pos.x += Rand_RangeFloat(-1.5f, 1.5f);
@@ -390,13 +390,13 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->work.smoke.kind) {
         case SMOKE_WHITE:
-            self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
+            self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
             break;
         case SMOKE_SIRATAMA:
-            self->slot.BindResourceEx(FXMODEL_SMOKE_SIRATAMA_W, 0);
+            self->slot.BindResourceEx(FXMODEL_SMOKE_SIRATAMA_W);
             break;
         case SMOKE_CURSE:
-            self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE, 0);
+            self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE);
             break;
         }
         Vec3_Copy(&self->slot.color, &self->work.offset);
@@ -512,19 +512,19 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->variant) {
         case HITSPLASH_OIL:
-            self->slot.BindResourceEx(FXMODEL_OIL_HANE, 0);
+            self->slot.BindResourceEx(FXMODEL_OIL_HANE);
             break;
         case HITSPLASH_PIE:
-            self->slot.BindResourceEx(FXMODEL_TIP_PIE, 0);
+            self->slot.BindResourceEx(FXMODEL_TIP_PIE);
             break;
         case HITSPLASH_INK:
-            self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
+            self->slot.BindResourceEx(FXMODEL_TIP_INK);
             break;
         case HITSPLASH_MARIO_SPARK:
-            self->slot.BindResourceEx(FXMODEL_SPARK_MARIO, 0);
+            self->slot.BindResourceEx(FXMODEL_SPARK_MARIO);
             break;
         case HITSPLASH_LUIGI_SPARK:
-            self->slot.BindResourceEx(FXMODEL_SPARK_LUIGI, 0);
+            self->slot.BindResourceEx(FXMODEL_SPARK_LUIGI);
             break;
         }
         self->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);

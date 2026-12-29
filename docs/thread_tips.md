@@ -15781,6 +15781,7 @@ at a time and then all together. What is left as a private helper:
     caller's (the kart placement in clCGameDemo*).
   When one caller out of many refuses, look at who inlines that caller: the
   longer written-out body can be what keeps it above the 512 limit.
+- Default arguments compile like the written ones. Where nearly every call ends in the same "nothing special" value (`0` for an output nobody wants, `-1` for the current language), `tools/helpers/default_args.py HEADER FUNCTION VALUE...` puts the default in the declaration and drops it at the calls; without arguments it lists candidates. The defaults are our reading, not something the binary shows.
 - **A block written out in several places is usually one inline function**
   (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`
   lists leads). When the object is compared, the

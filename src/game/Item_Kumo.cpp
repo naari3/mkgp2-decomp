@@ -186,7 +186,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(-15.0f), 1.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(-15.0f), 1.7f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -207,7 +207,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             Item_StartSpriteAnim(self, 1);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow);
             sub->u14.grow = self->position.y - sub->u14.grow;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -229,7 +229,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -267,18 +267,15 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_ReactToHitStopping(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
+        if (self->CheckWallCollision()) {
+            Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, sub->timers[0]);
         break;
     }
 }
@@ -289,7 +286,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow);
         Item_BeginFallFade(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -302,7 +299,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
         }
     }
     Item_FallUnlessTimeout(self, -0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - sub->u14.grow);
         sub->u14.grow = gy;
     }
@@ -395,7 +392,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
             }
-            SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
@@ -621,5 +618,5 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
 }

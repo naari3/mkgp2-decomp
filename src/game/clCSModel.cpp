@@ -149,7 +149,7 @@ int clCSModel::SetScreenScale(float sx, float sy) {
     if (model == 0) {
         return 0;
     } else {
-        return model->SetAnimLoop(sx, 0, sy, 0.0f, 0.0f);
+        return model->SetAnimLoop(sx, 0, sy);
     }
 }
 
@@ -301,12 +301,12 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         return;
     }
     {
-        km = GetKartModelNameEntry(chara, -1);
+        km = GetKartModelNameEntry(chara);
         cd = GetCharacterDataEntry(chara);
         kart = new clNormal3D(km->full, flag);
         driver = new clNormal3D(cd->driver_model, flag);
         bonePose = new clNormal3D(cd->bone_model, 0);
-        driver->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        driver->SetAnimLoop();
         switch (chara) {
         case CHARA_PEACH:
             ponytailJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
@@ -361,7 +361,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         for (i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
         }
-        bonePose->SetAnimLoop(30.0f, anims[0], 0.0f, 0.0f, 0.0f);
+        bonePose->SetAnimLoop(30.0f, anims[0], 0.0f);
         driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         if (flag) {
             kart->SetFlags(RENDER_XLU, 0);
@@ -439,7 +439,7 @@ void clCSKartModel::Animate() {
         } else {
             anim = anims[1];
         }
-        bonePose->SetAnimLoop(this->frame, anim, 0.0f, 0.0f, 0.0f);
+        bonePose->SetAnimLoop(this->frame, anim, 0.0f);
         driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         driver->DriveAnimMatrix();
         if (ponytail) {
@@ -473,7 +473,7 @@ void clCSKartModel::Draw() {
     tires->RenderJObjTree(7);
     driver->RenderJObjTree(7);
     if (ponytail != 0 && ponytailJoint != 0) {
-        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint), 0);
+        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint));
         ponytail->DriveAnimMatrix();
         ponytail->RenderJObjTree(7);
     }
@@ -535,10 +535,10 @@ void clCSKartModel::SetAlpha(float a) {
     if (kart == 0 || driver == 0) {
         return;
     }
-    kart->SetColorAlphaOnly(a, 0);
-    tires->SetColorAlphaOnly(a, 0);
-    driver->SetColorAlphaOnly(a, 0);
+    kart->SetColorAlphaOnly(a);
+    tires->SetColorAlphaOnly(a);
+    driver->SetColorAlphaOnly(a);
     if (ponytail) {
-        ponytail->SetColorAlphaOnly(a, 0);
+        ponytail->SetColorAlphaOnly(a);
     }
 }

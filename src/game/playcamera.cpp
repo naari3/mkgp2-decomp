@@ -133,7 +133,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
                            unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
     : active(active_), character(character_), kartType(kartType_), typeRow(kartType_ > 1), startSlot(startSlot_),
       src(src_), firstPersonView(firstPersonView_), snapNext(1),
-      view(new (__FILE__, 0x8E) Matrix44),
+      view(new (__FILE__, 142) Matrix44),
       fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {
@@ -302,7 +302,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
 
 static void CObj_ClearFlag2(HSD_CObj *cobj) {
     if (cobj == 0) {
-        __assert("cobj.h", 0x1AE, "cobj");
+        __assert("cobj.h", 430, "cobj");
     }
     cobj->flags &= ~2;
 }

@@ -138,7 +138,7 @@ void clCSAnim::update(float x, float y, float alpha) {
             } else if (key->type == CSANIM_GOTO) {
                 for (int i = 0;; i++) {
                     if (keys[i].type == CSANIM_END) {
-                        OSPanic(__FILE__, 0x86, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
+                        OSPanic(__FILE__, 134, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
                     }
                     if (keys[i].type == CSANIM_LABEL && key->count == keys[i].count) {
                         index = i;
@@ -153,7 +153,7 @@ void clCSAnim::update(float x, float y, float alpha) {
                 float py = key->y;
                 px += x;
                 py += y;
-                res.Show(px, py, 1.0f);
+                res.Show(px, py);
                 float holdScaleX = key->scaleX;
                 float holdScaleY = key->scaleY;
                 res.SetScaleXY(holdScaleX, holdScaleY);
@@ -178,7 +178,7 @@ void clCSAnim::update(float x, float y, float alpha) {
             int green = (int)(255.0f * (key->g + progress * (nextKey->g - key->g)));
             int blue = (int)(255.0f * (key->b + progress * (nextKey->b - key->b)));
             int opacity = (int)(alpha * (255.0f * (key->a + progress * (nextKey->a - key->a))));
-            res.Show(px + x, py + y, 1.0f);
+            res.Show(px + x, py + y);
             res.SetScaleXY(scaleX, scaleY);
             res.rotation = rot;
             color = Color_PackRGBA(red, green, blue, opacity);

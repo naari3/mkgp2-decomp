@@ -113,9 +113,9 @@ void clCSSceneAccoladeTA::Destroy() { delete this; }
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND, 0);
-    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
-    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME, 0);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND);
+    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag]);
+    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
             digits[i]->Start();
@@ -132,22 +132,22 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     if (rank >= 0) {
         if (rank < 10) {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse, alpha,
-                              GetLangText(LANG_RANKING, -1));
+                              GetLangText(LANG_RANKING));
             Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, pulse, pulse, alpha,
-                              GetLangText(LANG_RANK_OF_50, -1), rank + 1);
+                              GetLangText(LANG_RANK_OF_50), rank + 1);
         } else {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha,
-                              GetLangText(LANG_RANKING, -1));
-            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_RANK_OF_50, -1),
+                              GetLangText(LANG_RANKING));
+            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_RANK_OF_50),
                               rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
         Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, pulse, pulse, alpha,
-                          GetLangText(LANG_OWN_RECORD, -1));
+                          GetLangText(LANG_OWN_RECORD));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_OWN_RECORD, -1));
+        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_OWN_RECORD));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != CCCLASS_50) {
@@ -155,31 +155,31 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         if (rank == 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha, TaRecord_GetTime_Current(0));
         } else {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha, TaRecord_GetTime_Current(0));
         }
     }
     if (rank == 0) {
-        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, RES_TA_BANNER, 0);
-        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, RES_TA_BANNER_TIP, 0);
-        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD, 0);
+        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, RES_TA_BANNER);
+        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, RES_TA_BANNER_TIP);
+        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD);
     }
 }
 /* The "staff ghost is now available" banner. */
-RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0), state(0), timer(0), done(0) {
+RecordBanner::RecordBanner() : flash(new Sprite(0x49)), glow(0), label(0), state(0), timer(0), done(0) {
 
     rows[0].SetPos(290.0f, 178.0f);
     rows[1].SetPos(290.0f, 209.0f);
@@ -201,18 +201,18 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     flash->layer = 5;
     ResCtrl rc;
     rc.resId = RES_PLATE_GREEN;
-    rc.Show(320.0f, 230.0f, 1.0f);
+    rc.Show(320.0f, 230.0f);
     label = new SpriteBox(&rc, 6);
     label->SetActive(0);
     rc.Clear();
     rc.resId = RES_CARD_IMG_01;
-    rc.Show(190.0f, 228.0f, 1.0f);
+    rc.Show(190.0f, 228.0f);
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
     rc.Clear();
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
+    rc.Show(320.0f, 240.0f);
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
@@ -221,7 +221,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
 inline void RecordBanner::Update() {
     clMenuInput *in = GetInput();
     switch (state) {
-    case 0: {
+    case RECORDBANNER_OPENING: {
         int a = 128.0f * (timer / 6.0f);
         if (a >= 128) {
             a = 128;
@@ -236,7 +236,7 @@ inline void RecordBanner::Update() {
         }
         break;
     }
-    case 1:
+    case RECORDBANNER_SHOWN:
         if (timer <= 10) {
             unsigned char a = 255.0f * (timer / 10.0f);
             rows[0].SetAlpha(a);
@@ -247,10 +247,10 @@ inline void RecordBanner::Update() {
             timer = 0;
             glow->SetActive(0);
             label->SetActive(0);
-            (flash.get())->SetupAnim(0x48, 1, 0);
+            (flash.get())->SetupAnim(0x48);
         }
         break;
-    case 2: {
+    case RECORDBANNER_CLOSING: {
         if (timer <= 10) {
             unsigned char a = 255.0f * (1.0f - timer / 10.0f);
             rows[0].SetAlpha(a);
@@ -268,7 +268,7 @@ inline void RecordBanner::Update() {
         }
         break;
     }
-    case 3:
+    case RECORDBANNER_CLOSED:
         return;
     }
     label->Cull();
@@ -551,7 +551,7 @@ void clCSSceneAccoladeTA::Draw() {
         unsigned int c = 255.0f * fade;
         bg.mode = RESCTRL_TEV_COLOR;
         bg.SetSize(640.0f, 480.0f);
-        bg.Show(320.0f, 240.0f, 1.0f);
+        bg.Show(320.0f, 240.0f);
         bg.SetColor(c);
         bg.DrawOnce(7);
     }
@@ -562,7 +562,7 @@ void clCSSceneAccoladeTA::Draw() {
             unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course->alpha));
             band.mode = RESCTRL_TEV_COLOR;
             band.SetSize(640.0f, 480.0f);
-            band.Show(320.0f, 240.0f, 1.0f);
+            band.Show(320.0f, 240.0f);
             band.SetColor(c2);
             band.DrawOnce(0);
         }
@@ -589,7 +589,7 @@ void clCSSceneAccoladeTA::Draw() {
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
       fade(1.0f), credit(0), record(0), banner(0), title(0), coin(0), entry(0),
-      prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(0x14F, 0, 0)), reverseMark(new ReverseMark) {
+      prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(0x14F, 0)), reverseMark(new ReverseMark) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;

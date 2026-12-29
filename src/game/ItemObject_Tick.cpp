@@ -282,10 +282,10 @@ void Item_Tick_Hammer(ItemObject *self) {
 
     if (self->CheckCollision() == ITEMCOLL_HIT) {
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind));
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             self->DispatchHit(0, 0, 0);
-            SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position, 0);
+            SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position);
         }
     }
     if (w->grow < 1.0f) {
@@ -325,10 +325,10 @@ void Item_Tick_Hammer(ItemObject *self) {
     if (w->fired != 0) {
         w->grow = 0.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
-            SoundMgr_PlaySE_Positional(SE_BIYOYON_PUNCH, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_BIYOYON_PUNCH, self->position);
             w->timers[0] = 0;
         } else if (self->kind != ITEM_PIKOPIKO_HAMMER && self->kind != ITEM_PIKOPIKO_HAMMER_W) {
-            SoundMgr_PlaySE_Positional(SE_HAMMER_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_HAMMER_HIT, self->position);
         }
         w->fired = 0;
     }
@@ -492,10 +492,10 @@ void Item_Tick_Food(ItemObject *self) {
         case ITEM_OISII_BANANA:
             break;
         case ITEM_NIKU:
-            SoundMgr_PlaySE_Positional(SE_NIKU, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_NIKU, self->position);
             break;
         case ITEM_PRINCESS_DRINK:
-            SoundMgr_PlaySE_Positional(SE_PRINCESS_DRINK, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PRINCESS_DRINK, self->position);
             break;
         }
         if (w->fx != 0) {
@@ -519,7 +519,7 @@ void Item_Tick_Food(ItemObject *self) {
         rot2.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot2.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
         rot2.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
-        self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, 0,
+        self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, ITEMHOLD_AS_IS,
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideInFirstPerson(self, w->driver);
@@ -626,7 +626,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         case ITEM_DASH_KINOKO:
             break;
         case ITEM_GENKI_KINOKO:
-            self->sprite.SetAnim(3, 0.0f);
+            self->sprite.SetAnim(3);
             w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_KYODAIKA_KINOKO:
@@ -663,9 +663,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     } else {
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         PulseTable tbl = s_pulseTable;
@@ -855,7 +855,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         w->u14.spin = Angle_Wrap(DEG_TO_RAD(5.0f) + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
-    self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, 0,
+    self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
                                    g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
@@ -969,7 +969,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_FAIRY:
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
@@ -979,7 +979,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);
@@ -996,7 +996,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
-        self->HoldInHand(ofs, rot, 0, g_powerupPoses[self->variant].scale);
+        self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1168,7 +1168,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 2.0f;
-        SoundMgr_PlaySE_Positional(SE_COIN, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_COIN, self->position);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -1291,7 +1291,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     case ITEM_STEP_SETUP:
         w->u14.angle = DEG_TO_RAD(360.0f) - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
-        SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position);
         self->step++;
     case MSHIELD_HALF_TURN:
         if (w->u14.angle < DEG_TO_RAD(180.0f)) {
@@ -1449,7 +1449,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 0.0f;
-        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetAnim(1);
         self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
         self->PropagateHitToAllDrivers(sub->driver);
@@ -1551,7 +1551,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 self->FadeIn(0.1f);
                 if (w->blast | (w->launch == ITEM_LAUNCH_RELEASE)) {
                     if (w->sePlaying == 0) {
-                        SoundMgr_PlaySE_Positional(SE_CONGA_LOOP, self->position, 0);
+                        SoundMgr_PlaySE_Positional(SE_CONGA_LOOP, self->position);
                         w->sePlaying = 1;
                     }
                     self->subStep = CONGA_FADE_OUT;
@@ -1574,7 +1574,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, ITEMHOLD_AS_IS, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {

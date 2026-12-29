@@ -70,7 +70,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, ITEMHOLD_FADE_IN);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
@@ -154,7 +154,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -168,7 +168,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ITEM_OJAMA_FRAME, 0);
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ITEM_OJAMA_FRAME);
         Item_HitOffKeepTarget(self, &sub->target);
         self->DispatchHit(0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
@@ -193,7 +193,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
@@ -207,17 +207,17 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             Item_SlowAndThrowUp(self, 0.2f, 2.0f);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (self->CheckWallCollision(&wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, HITFX_NONE);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }

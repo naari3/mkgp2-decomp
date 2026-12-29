@@ -64,11 +64,11 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetAnim(0);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(120.0f), 1.0f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(120.0f), 1.0f, self, ITEMHOLD_FADE_IN);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
@@ -151,7 +151,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         w->fx = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
         w->timers[0] = 900;
         w->timers[1] = 0;
@@ -194,8 +194,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
         }
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        Item_StopAndReact(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
@@ -221,7 +220,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed != 0) {
         self->velocity.y = 0.0f;
     }
-    if (self->RemoveHitEntry(w->timers[0], 0)) {
+    if (self->RemoveHitEntry(w->timers[0])) {
         Item_HitOffAndStop(self);
         if (w->fx != 0) {
             w->fx->finished = 1;

@@ -359,7 +359,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
@@ -788,7 +788,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
         *(RibbonUvIdx *)uvIdx = sRibbonUvIdx;
 
         if (self->work.handle[1] != -1) {
-            if (!Resource_LoadTexUV(self->work.handle[1], uv0[0], 0)) {
+            if (!Resource_LoadTexUV(self->work.handle[1], uv0[0])) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -844,7 +844,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 }
             }
 
-            if (!Resource_LoadTexUV(self->work.handle[0], uv1[0], 0)) {
+            if (!Resource_LoadTexUV(self->work.handle[0], uv1[0])) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -1052,7 +1052,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
         Mtx_TransposeFromMtx44(m34[i], m[i]);
     }
     for (i = 0; i < 3; i++) {
-        self->sprite.object->BindMatrixSource(m34[i], 0);
+        self->sprite.object->BindMatrixSource(m34[i]);
         self->sprite.object->DriveAnimMatrix();
         self->sprite.object->RenderJObjTree(7);
     }
@@ -1086,7 +1086,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
         }
         for (i = 1; i >= 0; i--) {
             if (carrots->names[i] != -1) {
-                if (!Resource_LoadTexUV(carrots->names[i], uv[0], 0)) {
+                if (!Resource_LoadTexUV(carrots->names[i], uv[0])) {
                     return;
                 }
                 for (int j = 0; j < 3; j++) {
@@ -1116,7 +1116,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
-        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetAnim(1);
         self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;
@@ -1196,7 +1196,7 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
 void Effect_InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
+        self->slot.BindResourceEx(FXMODEL_TIP_INK);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
         self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
@@ -1239,7 +1239,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_POMP_SQUASH, 0);
+        self->slot.BindResourceEx(FXMODEL_POMP_SQUASH);
         self->work.ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.offset);
@@ -1562,9 +1562,9 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (celebAnim[self->variant] == 0) {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE, 0);
+            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
         } else {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S, 0);
+            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
         }
         self->work.timers[0] = celebDelay[self->variant] - 1;
         self->slot.alpha = 1.0f;
@@ -1649,7 +1649,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
 
             movie.Clear();
             movie.resId = g_fireMovieFrames[0];
-            movie.Show(320.0f, 240.0f, 1.0f);
+            movie.Show(320.0f, 240.0f);
             movie.SetScale(2.0f);
             movie.blendMode = 1;
             movie.blendSrc = 4;
@@ -1661,7 +1661,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             ResCtrl overlay;
             overlay.Clear();
             overlay.mode = RESCTRL_TEV_COLOR;
-            overlay.Show(320.0f, 240.0f, 1.0f);
+            overlay.Show(320.0f, 240.0f);
             overlay.SetSize(640.0f, 480.0f);
             overlay.SetColor(0);
             self->work.handle[1] = overlay.CreateHandle(0);
@@ -1714,7 +1714,7 @@ static void FadeToBlack(DrawEffect *self) {
         ResCtrl r;
         r.Clear();
         r.mode = RESCTRL_TEV_COLOR;
-        r.Show(320.0f, 240.0f, 1.0f);
+        r.Show(320.0f, 240.0f);
         r.SetSize(640.0f, 480.0f);
         r.SetColor(0);
         self->work.handle[0] = r.CreateHandle(0);

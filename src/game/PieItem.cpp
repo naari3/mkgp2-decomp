@@ -133,7 +133,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            item->HoldOnItemSetHand(context->child,1,0.0f,0.0f,0.9f);
+            item->HoldOnItemSetHand(context->child,ITEMHOLD_FADE_IN,0.0f,0.0f,0.9f);
             if(context->driver->IsFirstPersonViewer()) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -162,7 +162,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             break;
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
-            ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY,0);
+            ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY);
             context->u14.groundY=item->position.y-context->u14.groundY;
             context->timers[0]=30;
             context->timers[1]=0;
@@ -182,11 +182,11 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
         item->EaseScale(2.0f);
         switch(item->CheckCollision()) {
         case ITEMCOLL_HIT: {
-            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind),0);
+            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind));
             item->DispatchHit(0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
             for (i = 0; i < 8; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                 if (effect) {
@@ -203,7 +203,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
             Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
@@ -228,7 +228,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             i=0;
             item->hitState=ITEMHIT_OFF;
             if(item->hitSource==ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
                     if (effect) {
@@ -244,12 +244,12 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
         }
-        if(item->CheckWallCollision(&wall,0)) {
+        if(item->CheckWallCollision(&wall)) {
             Item_Stop(item);
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
                 context->u14.groundY=Vec3_ToYaw(&wall);
-                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
                 angle=context->u14.groundY;
                 for (i = 0; i < 8; ++i) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
@@ -272,7 +272,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             case PIE_FALL:
                 item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,DEG_TO_RAD(90.0f)+Vec3_ToPitch(&item->velocity),DEG_TO_RAD(10.0f));
                 if(hitGround) {
-                    SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position,0);
+                    SoundMgr_PlaySE_Positional(SE_PIE_HIT,item->position);
                     context->u14.groundY=Vec3_Magnitude(&item->velocity);
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
@@ -336,7 +336,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
-        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY);
         if (item->mode != ITEM_REACT_TIMEOUT)
             context->timers[0] = 10;
         else
@@ -364,7 +364,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     if (!context->target) {
         if (item->mode != ITEM_REACT_LANDED)
             item->velocity.y += -0.1f;
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(item->position, &height) != 0) {
             item->position.y += height - context->u14.groundY;
             context->u14.groundY = height;
         }

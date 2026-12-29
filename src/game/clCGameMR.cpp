@@ -355,7 +355,7 @@ clCGameMR::clCGameMR() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
@@ -391,9 +391,9 @@ clCGameMR::clCGameMR() {
     for (unsigned int i = 0; i < 3; i++) {
         SuikaSlot *s = &slots[i];
         s->objA = new clNormal3D(s_jointSets[i].model, 0);
-        s->objA->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        s->objA->SetAnimLoop();
         s->objB = new clNormal3D(s_jointSets[i].setModel, 0);
-        s->objB->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        s->objB->SetAnimLoop();
         s->count = s_jointSets[i].count;
         s->bufA = new HSD_JObj *[s->count];
         s->bufB = new HSD_JObj *[s->count];

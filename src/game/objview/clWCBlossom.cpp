@@ -210,7 +210,7 @@ void clWCBlossom::Draw() {
             m[0][3] = e->position.x;
             m[1][3] = e->position.y;
             m[2][3] = e->position.z;
-            model->SetColorAlphaOnly(e->alpha, 0);
+            model->SetColorAlphaOnly(e->alpha);
             ch.PushTransform(m);
         }
     }

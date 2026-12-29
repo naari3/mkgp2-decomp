@@ -119,7 +119,7 @@ void Item_Tick_FireBall(ItemObject *self) {
             self->sprite.InitBillboard(ITEMMODEL_FIREBALL_LUIGI);
         }
         w->applyTransform = 0;
-        self->sprite.SetAnim(6, 0.0f);
+        self->sprite.SetAnim(6);
         self->sprite.SetSpeed(0.5f);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
@@ -214,7 +214,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -239,7 +239,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
             w->bounces = 8;
             w->timers[0] = 300;
             w->timers[1] = 0;
@@ -260,7 +260,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 }
                 Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
             }
-            SoundMgr_PlaySE_Positional(SE_FIREBALL_THROW, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_FIREBALL_THROW, self->position);
             self->subStep++;
         case FIREBALL_BOUNCE:
             self->velocity.y += -0.5f;
@@ -280,7 +280,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             Item_HitOffKeepTarget(self, &w->target);
             if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;
@@ -321,7 +321,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             return;
         }
         if (self->subStep == FIREBALL_BOUNCE) {
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(1.0f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&n);
                 if (w->bounces != 0) {
@@ -383,7 +383,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
         Item_SetFadeDelay(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:

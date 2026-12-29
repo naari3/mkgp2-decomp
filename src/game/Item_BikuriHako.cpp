@@ -56,7 +56,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_04_BIKKURI);
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         self->sprite.SetSpeed(-1.0f);
         self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 2);
@@ -69,7 +69,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, ITEMHOLD_FADE_IN);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
@@ -123,7 +123,7 @@ static void SpawnDebris(ItemObject *self) {
 
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
     SpawnDebris(self);
-    SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position);
     Item_Finish(self);
 }
 
@@ -148,7 +148,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
         } else {
             SpawnDebris(self);
         }
-        SoundMgr_PlaySE_Positional(SE_BIKURI_HAKO_OPEN, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_BIKURI_HAKO_OPEN, self->position);
         Item_Finish(self);
         break;
     }
@@ -206,8 +206,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         return;
     case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_BLOCKED);
+        Item_StopAndReact(self, ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
@@ -239,7 +238,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
     }
     self->position.y += Bob(sub->phase);
-    if (self->RemoveHitEntry(sub->timers[0], 0)) {
+    if (self->RemoveHitEntry(sub->timers[0])) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
     }

@@ -234,7 +234,7 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     float s = *scale * sPoseScale[this->kind];
     model = new clNormal3D(g_podiumSetModelFiles[this->kind], 0);
     model->SetJObjScaleXYZ(s, s, s);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     sprintf(nameA, sPoseJointFmt[0], g_podiumCharacterNames[kind]);
     sprintf(nameB, sPoseJointFmt[2], g_podiumCharacterNames[kind]);
     sprintf(nameC, sPoseJointFmt[1], g_podiumCharacterNames[kind]);
@@ -343,7 +343,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(JOBJ_HIDDEN);
     stage->SetFlags(RENDER_XLU, 0);
-    stage->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    stage->SetAnimLoop();
     cam = new clCamera("ceremony.dat");
     lights = new LObjList("ceremony.dat", 1);
     if (setCam == 1) {

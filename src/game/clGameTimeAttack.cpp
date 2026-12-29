@@ -65,6 +65,7 @@
 #include "game/speed_curves.h"
 #include "game/Scene3D.h"
 #include "game/DrawManagerFrame.h"
+#include "game/RaceFrame.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -310,7 +311,7 @@ clGameTimeAttack::clGameTimeAttack() {
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
     lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot), -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot))->full);
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
     lapBanner = new FinalLapBanner(g_carObjects[0]->GetDriver());
@@ -322,23 +323,23 @@ clGameTimeAttack::clGameTimeAttack() {
     Tachometer_Init();
     hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_LAP, 0);
-    hud->RegisterOverlay(HUD_RECORD, 0);
-    hud->RegisterOverlay(HUD_UNUSED_1, 0);
-    hud->RegisterOverlay(HUD_UNUSED_2, 0);
-    hud->RegisterOverlay(HUD_COURSE, 0);
-    hud->RegisterOverlay(HUD_FACE_RANK, 0);
-    hud->RegisterOverlay(HUD_UNUSED_7, 0);
-    hud->RegisterOverlay(HUD_UNUSED_15, 0);
-    hud->RegisterOverlay(HUD_UNUSED_16, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
-    if (IsTimerModeEnabled() == 1) hud->RegisterOverlay(HUD_RANK, 0);
-    hud->RegisterOverlay(HUD_UNUSED_13, 0);
+    hud->RegisterOverlay(HUD_TIMER);
+    hud->RegisterOverlay(HUD_LAP);
+    hud->RegisterOverlay(HUD_RECORD);
+    hud->RegisterOverlay(HUD_UNUSED_1);
+    hud->RegisterOverlay(HUD_UNUSED_2);
+    hud->RegisterOverlay(HUD_COURSE);
+    hud->RegisterOverlay(HUD_FACE_RANK);
+    hud->RegisterOverlay(HUD_UNUSED_7);
+    hud->RegisterOverlay(HUD_UNUSED_15);
+    hud->RegisterOverlay(HUD_UNUSED_16);
+    hud->RegisterOverlay(HUD_UNUSED_14);
+    if (IsTimerModeEnabled() == 1) hud->RegisterOverlay(HUD_RANK);
+    hud->RegisterOverlay(HUD_UNUSED_13);
     hud->SetScale(100.0f);
-    hud->RegisterOverlay(HUD_COIN, 0);
-    hud->RegisterOverlay(HUD_TITLE, 0);
-    hud->RegisterOverlay(HUD_NAME, 0);
+    hud->RegisterOverlay(HUD_COIN);
+    hud->RegisterOverlay(HUD_TITLE);
+    hud->RegisterOverlay(HUD_NAME);
     ProcessSystemTick("OK sprite cdisp()");
     g_sceneTransitionTimer = -1;
     g_lakituStartAnimDone = 0;
@@ -425,10 +426,7 @@ clGameTimeAttack::~clGameTimeAttack()
         HsdRef_Unref(g_taShadowLight);
         g_taShadowLight = 0;
     }
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    GetRaceContextPtr()->ClearSlots();
-    ClRomTable_PurgeAll();
+    Race_FreeObjects();
     lakitu = 0;
     jyugemuFlag = 0;
     jyugemuReverse = 0;
@@ -438,10 +436,7 @@ clGameTimeAttack::~clGameTimeAttack()
     scene = 0;
     environment = 0;
     g_taItemIcon = 0;
-    SetPlayerCarObject(0);
-    teSingleton<clItemBoxManager>::DeleteInstance();
-    CoinSystem_Shutdown();
-    g_raceCamera = 0;
+    Race_FreePlayerAndCoins();
     AutoDrivePath_Free();
     SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
@@ -741,28 +736,15 @@ void clGameTimeAttack::Draw()
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            CoinRows_DrawTimed();
-            teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            Race_DrawCoinsAndTransparent(environment);
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taItemIcon != 0) {
                 g_taItemIcon->Draw();
             }
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
-            for (int i = 0; i < 8; i++) {
-                KartDriver *kart = RaceSlot_GetDriverPtr(i);
-                if (kart != 0) {
-                    kart->UpdateHomingMarker();
-                    kart->DrawHomingMarker();
-                }
-            }
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-            scene->Render();
+            Race_DrawHomingMarkers();
+            Race_FinishScene(scene);
         }
         hud->DrawAll();
         HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);

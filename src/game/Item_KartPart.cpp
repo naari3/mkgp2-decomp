@@ -215,14 +215,14 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_ONBORO_HANDLE) {
-                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, ITEMHOLD_FADE_IN);
             } else {
-                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -249,17 +249,17 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->sprite.SetAnim(2, 0.0f);
+                self->sprite.SetAnim(2);
                 self->subStep++;
             }
             break;
@@ -275,7 +275,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -309,18 +309,15 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
+        if (self->CheckWallCollision()) {
+            Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, w->timers[0]);
         break;
     }
 }
@@ -331,7 +328,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -345,7 +342,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
         }
     }
     Item_FallUnlessTimeout(self, -0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - w->u18.groundY);
         w->u18.groundY = gy;
     }
@@ -394,7 +391,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_SetState(self, ITEM_STATE_DONE);
 }
 

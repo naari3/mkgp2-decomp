@@ -55,7 +55,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -71,7 +71,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     if (self->mode == ITEM_REACT_TIMEOUT) {
         return;
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
         self->position.y += (groundY - sub->groundY);
         sub->groundY = groundY;
     }
@@ -233,7 +233,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-30.0f), 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-30.0f), 0.7f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -251,9 +251,9 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             self->sprite.SetSpeed(2.0f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u18.height);
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -288,7 +288,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         case HARISENBON_FALL:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(4, 0.0f);
+                self->sprite.SetAnim(4);
                 self->sprite.SetSpeed(2.0f);
                 sub->phase = HARISENBON_PHASE_FALLING;
                 self->mode++;
@@ -322,7 +322,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (res) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (res == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -339,7 +339,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             if (sub->smoke != 0) {
                 sub->smoke->finished = 1;
             }
@@ -376,7 +376,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             sub->smoke = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 Item_KnockUp(self, 0.2f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {
@@ -384,7 +384,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             return;
         }
-        if (sub->phase != HARISENBON_PHASE_PLANTED && self->CheckWallCollision(&normal, 0) != 0) {
+        if (sub->phase != HARISENBON_PHASE_PLANTED && self->CheckWallCollision(&normal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 self->subStep = HARISENBON_FALL;
@@ -417,7 +417,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
         }
         if (sub->phase == HARISENBON_PHASE_PLANTED) {
-            if (self->RemoveHitEntry(sub->timers[0], 0)) {
+            if (self->RemoveHitEntry(sub->timers[0])) {
                 Item_HitOff(self);
                 if (sub->smoke != 0) {
                     sub->smoke->finished = 1;

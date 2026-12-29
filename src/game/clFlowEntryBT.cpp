@@ -128,7 +128,7 @@ int clFlowEntryBT::Update() {
                 int dir = 0;
                 bool edge = false;
                 if (finished) {
-                    if (dialog != 0 && dialog->state == 6) {
+                    if (dialog != 0 && dialog->state == ChoicePanel::STATE_CLOSED) {
                         delete dialog;
                         dialog = 0;
                         active = 0;
@@ -174,7 +174,7 @@ int clFlowEntryBT::Update() {
                 dialog->showFrame = 1;
             }
         } else if (dialog != 0) {
-            if (dialog->state == 6) {
+            if (dialog->state == ChoicePanel::STATE_CLOSED) {
                 return st;
             }
             dialog->Update(0, 0);

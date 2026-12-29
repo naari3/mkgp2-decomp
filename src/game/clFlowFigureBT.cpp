@@ -43,7 +43,7 @@ clFlowFigureBT::clFlowFigureBT() {
     SetLocalPcbRole(role);
     PreloadResource(RES_VS_ENTRY_OPEN);
     PreloadResource(RES_PLATE_BLUE);
-    sprites[0] = new Sprite(0x1E2, 1, 0);
+    sprites[0] = new Sprite(0x1E2);
     sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -51,7 +51,7 @@ clFlowFigureBT::clFlowFigureBT() {
     state = -1;
     peerCount = CountPeersInBattleWithRole(role);
     sync = PcbSyncTable_GetMyValue();
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     wait = 2;
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
@@ -124,14 +124,14 @@ void clFlowFigureBT::Draw() {
     if (sprites[3] != 0) {
         sprites[3]->Draw();
     } else {
-        SprSlot_Create(RES_PLATE_BLUE, 4, 0, 0, 0);
+        SprSlot_Create(RES_PLATE_BLUE, 4);
         SprSlot_SetPos(320.0f, 223.0f);
         SprSlot_Commit();
-        SprSlot_Create(RES_VS_ENTRY_OPEN, 4, 0, 0, 0);
+        SprSlot_Create(RES_VS_ENTRY_OPEN, 4);
         SprSlot_SetPos(320.0f, 226.0f);
         SprSlot_Commit();
         if (sprites[4] != 0) {
-            SprSlot_Create(RES_VS_SKIP_ENTRY_HINT, 4, 0, 0, 0);
+            SprSlot_Create(RES_VS_SKIP_ENTRY_HINT, 4);
             SprSlot_SetPos(160.0f, 403.0f);
             SprSlot_Commit();
             sprites[4]->Draw();
@@ -146,7 +146,7 @@ void clFlowFigureBT::Draw() {
 }
 
 inline void clFlowFigureBT::CheckCoins() {
-    if (coins != CreditMgr_GetCoinCount(0, -1)) {
+    if (coins != CreditMgr_GetCoinCount(0)) {
         g_pcbCreditChanged = 1;
     }
 }
@@ -170,7 +170,7 @@ int clFlowFigureBT::Step() {
         go = 1;
     }
     if (!g_creditReadyAtTitle) {
-        if (coins != CreditMgr_GetCoinCount(0, -1)) {
+        if (coins != CreditMgr_GetCoinCount(0)) {
             go = 1;
         }
     }
@@ -206,6 +206,6 @@ int clFlowFigureBT::Step() {
     } else {
         CheckCoins();
     }
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     return state;
 }

@@ -37,10 +37,7 @@ clCGameDemoPC::clCGameDemoPC() {
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
-    scene = new clACamera(g_challengeMapPLFile, -1.0f, 0.0f);
-    scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(g_challengeMapPLFile, 0);
-    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    DemoScene_Load(scene, normal, g_challengeMapPLFile);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
@@ -49,7 +46,7 @@ clCGameDemoPC::clCGameDemoPC() {
     joint = normal->ResolveJointByName(g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop();
     obj->SetFlags(RENDER_XLU, 0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }

@@ -44,7 +44,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_95);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.SetAnim(3, 0.0f);
+        self->sprite.SetAnim(3);
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.animated = 0;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
@@ -111,7 +111,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         }
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(170.0f), 1.0f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(170.0f), 1.0f, self, ITEMHOLD_FADE_IN);
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
@@ -212,7 +212,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));

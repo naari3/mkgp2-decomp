@@ -24,16 +24,16 @@ unsigned char VsBonus_IsEnabled(void) {
 }
 
 /* Whether this cabinet plays with cards now, from the operator settings
- * (region 2 never does; region 1 needs the card reader switched on and
+ * (REGION_ENG never does; REGION_ENG_A needs the card reader switched on and
  * present) and, when linked, from the first cabinet's reader. No card is
  * looked at. */
 unsigned char IsCardPlayAvailable(void) {
-    int state = g_backupData.options.region;
+    int region = g_backupData.options.region;
 
-    if (state == 2) {
+    if (region == REGION_ENG) {
         return 0;
     }
-    if (state == 1) {
+    if (region == REGION_ENG_A) {
         if (g_backupData.options.cardRw == 0) {
             return 0;
         }
@@ -50,7 +50,7 @@ unsigned char IsCardPlayAvailable(void) {
 
 extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
     if (!*self) {
-        *self = new Sprite(resource->id, 1, 0);
+        *self = new Sprite(resource->id);
         (*self)->SetPos(x, y);
         (*self)->SetLoop(enabled);
     }
@@ -65,7 +65,7 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int m
 }
 
 SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {
-    sprite = new Sprite(resource, 1, 0);
+    sprite = new Sprite(resource);
     short *src = sprite->data->params;
     for (int i = 0; i < 50; ++i) {
         keys[i] = src[i];

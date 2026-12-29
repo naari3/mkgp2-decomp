@@ -112,6 +112,7 @@
 #include "game/SceneDrawInline.h"
 #include "sysdolphin/baselib/random.h"
 #include "game/DrawManagerFrame.h"
+#include "game/RaceFrame.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -316,7 +317,7 @@ void VSMode_Init(void* self_)
     self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
         0.0f, 0.0f, 0.0f);
     self->lakitu->SetCountdownHoldFrames(20000);
-    self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1)->full);
+    self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot))->full);
     self->flag = new JyugemuFlag(self->scene);
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
@@ -338,26 +339,26 @@ void VSMode_Init(void* self_)
     HitMessageOverlay_Init();
     self->hud = new HudManager(g_vsPathManager);
     g_raceHud = self->hud;
-    self->hud->RegisterOverlay(HUD_TIMER, 0);
-    self->hud->RegisterOverlay(HUD_LAP, 0);
-    self->hud->RegisterOverlay(HUD_RECORD, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_1, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_2, 0);
-    self->hud->RegisterOverlay(HUD_COURSE, 0);
-    self->hud->RegisterOverlay(HUD_RIVALS, 0);
-    self->hud->RegisterOverlay(HUD_FACE_RANK, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_7, 0);
-    self->hud->RegisterOverlay(HUD_ENEMY_FACE, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_15, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_16, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_14, 0);
-    if (IsTimerModeEnabled() == 1) self->hud->RegisterOverlay(HUD_RANK, 0);
-    self->hud->RegisterOverlay(HUD_UNUSED_13, 0);
+    self->hud->RegisterOverlay(HUD_TIMER);
+    self->hud->RegisterOverlay(HUD_LAP);
+    self->hud->RegisterOverlay(HUD_RECORD);
+    self->hud->RegisterOverlay(HUD_UNUSED_1);
+    self->hud->RegisterOverlay(HUD_UNUSED_2);
+    self->hud->RegisterOverlay(HUD_COURSE);
+    self->hud->RegisterOverlay(HUD_RIVALS);
+    self->hud->RegisterOverlay(HUD_FACE_RANK);
+    self->hud->RegisterOverlay(HUD_UNUSED_7);
+    self->hud->RegisterOverlay(HUD_ENEMY_FACE);
+    self->hud->RegisterOverlay(HUD_UNUSED_15);
+    self->hud->RegisterOverlay(HUD_UNUSED_16);
+    self->hud->RegisterOverlay(HUD_UNUSED_14);
+    if (IsTimerModeEnabled() == 1) self->hud->RegisterOverlay(HUD_RANK);
+    self->hud->RegisterOverlay(HUD_UNUSED_13);
     self->hud->SetScale(100.0f);
-    self->hud->RegisterOverlay(HUD_COIN, 0);
-    self->hud->RegisterOverlay(HUD_TITLE, 0);
-    self->hud->RegisterOverlay(HUD_NAME, 0);
-    self->hud->RegisterOverlay(HUD_CARD_NO, 0);
+    self->hud->RegisterOverlay(HUD_COIN);
+    self->hud->RegisterOverlay(HUD_TITLE);
+    self->hud->RegisterOverlay(HUD_NAME);
+    self->hud->RegisterOverlay(HUD_CARD_NO);
     ProcessSystemTick("OK sprite cdisp()");
 
     for (int i = 0; i < 4; ++i) {
@@ -371,20 +372,20 @@ void VSMode_Init(void* self_)
             ItemSelect* select = g_itemSelects[i];
             g_carObjects[i]->GetDriver()->itemSelect = select;
             if (g_itemChoiceMode == ITEMCHOICE_THREE) {
-                g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
-                g_itemSelects[i]->AddSlotItem(peer->info.items[1], 1);
-                g_itemSelects[i]->AddSlotItem(peer->info.items[2], 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[0]);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[1]);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[2]);
                 if (i == g_vsMyPcb) {
                     g_roundItemChoices[0] = peer->info.items[0];
                     g_roundItemChoices[1] = peer->info.items[1];
                     g_roundItemChoices[2] = peer->info.items[2];
                 }
             } else {
-                g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_TERESA, 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_DASH_KINOKO, 1);
-                g_itemSelects[i]->AddSlotItem(ITEM_BANANA, 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[0]);
+                g_itemSelects[i]->AddSlotItem(ITEM_MIDORI_KOURA);
+                g_itemSelects[i]->AddSlotItem(ITEM_TERESA);
+                g_itemSelects[i]->AddSlotItem(ITEM_DASH_KINOKO);
+                g_itemSelects[i]->AddSlotItem(ITEM_BANANA);
             }
         } else {
             g_itemSelects[i] = 0;
@@ -522,10 +523,7 @@ clGameBattle::~clGameBattle() {
             HsdRef_Unref(g_vsShadowLight);
             g_vsShadowLight = 0;
         }
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        GetRaceContextPtr()->ClearSlots();
-        ClRomTable_PurgeAll();
+        Race_FreeObjects();
         lakitu = 0;
         flag = 0;
         reverseFlag = 0;
@@ -533,10 +531,7 @@ clGameBattle::~clGameBattle() {
         g_vsPathManager = 0;
         scene = 0;
         environment = 0;
-        SetPlayerCarObject(0);
-        teSingleton<clItemBoxManager>::DeleteInstance();
-        CoinSystem_Shutdown();
-        g_raceCamera = 0;
+        Race_FreePlayerAndCoins();
         teSingleton<clScreenEffect>::DeleteInstance();
         AutoDrivePath_Free();
         SceneLights_Reset();
@@ -744,10 +739,10 @@ int clGameBattle::Update()
     int n = SyncSlot_GetRecv()->choice.bytes.phase;
     if (n != g_vsSyncPhase) {
         g_vsSyncPhase = n;
-        if (n == 3) {
+        if (n == LINKPHASE_RACE) {
             RaceSound_StartRace();
         }
-        if (n == 4) {
+        if (n == LINKPHASE_FINAL_LAP) {
             RaceSound_OnFinalLap();
         }
     }
@@ -877,8 +872,8 @@ int clGameBattle::Update()
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
         }
-        if (send != 0 && send->choice.bytes.phase < 4 && g_carObjects[i]->GetDriver()->lap == 1) {
-            send->choice.bytes.phase = 4;
+        if (send != 0 && send->choice.bytes.phase < LINKPHASE_FINAL_LAP && g_carObjects[i]->GetDriver()->lap == 1) {
+            send->choice.bytes.phase = LINKPHASE_FINAL_LAP;
         }
     }
 
@@ -1157,11 +1152,7 @@ void clGameBattle::Draw()
                 }
             }
             g_carObjects[g_vsMyPcb]->Render(0);
-            CoinRows_DrawTimed();
-            teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            Race_DrawCoinsAndTransparent(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
             if (IsRaceStarted() == 1) {
                 hud->DrawMasked(g_hudPartMask0);
@@ -1173,10 +1164,7 @@ void clGameBattle::Draw()
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
             hud->DrawMasked(g_hudPartMask12);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-            scene->Render();
+            Race_FinishScene(scene);
         }
         hud->DrawMasked(g_hudPartMask16);
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);

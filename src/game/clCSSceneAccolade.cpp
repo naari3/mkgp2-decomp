@@ -561,10 +561,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     itemFader = 0;
     if (item != 0) {
         if (winnerIsLocal == 1) {
-            itemFader = new Sprite(0x40, 1, 0);
+            itemFader = new Sprite(0x40);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
-            itemFader = new Sprite(0x41, 1, 0);
+            itemFader = new Sprite(0x41);
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
@@ -639,16 +639,16 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     int overlaySprite = overlay >= 0 ? overlay + RES_ITEM_OVERLAY_0 : -1;
     ItemClassColor *col = ItemClass_GetColor(tier);
-    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER, 0);
-    Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, RES_AWARD_WINDOW_LEFT, 0);
-    Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, RES_AWARD_WINDOW_MIDDLE, 0);
-    Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, RES_AWARD_PRIZE_WREATH, 0);
-    Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, RES_AWARD_PLATE_SILVER, 0);
-    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, tierSprite, 0);
-    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, overlaySprite, 0);
-    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
-    Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, RES_AWARD_BAR_GOLD, 0);
-    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(LANG_GOT_NEW_ITEM, -1));
+    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER);
+    Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, RES_AWARD_WINDOW_LEFT);
+    Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, RES_AWARD_WINDOW_MIDDLE);
+    Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, RES_AWARD_PRIZE_WREATH);
+    Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, RES_AWARD_PLATE_SILVER);
+    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, tierSprite);
+    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, overlaySprite);
+    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item));
+    Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, RES_AWARD_BAR_GOLD);
+    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(LANG_GOT_NEW_ITEM));
     if (col != 0) {
         Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
     } else {
@@ -676,10 +676,10 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     unsigned short *name;
 
     TextRenderer *ctx = TextRenderer::GetInstance();
-    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER, 0);
-    Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR, 0);
-    Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL, 0);
-    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
+    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER);
+    Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR);
+    Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL);
+    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item));
     if (!isEnglishVersion()) {
         if (col != 0) {
             Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
@@ -705,7 +705,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.advance = -2.0f;
         ctx->Draw(&tm, 0);
     }
-    Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, RES_AWARD_LINE, 0);
+    Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, RES_AWARD_LINE);
     RankSlot *slot = RankSlot_GetByIndex(0);
     name = slot->name;
     if (name[0] != 0) {
@@ -720,7 +720,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
         ctx->Draw(&tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE, -1), Chara_GetName(slot->character, -1));
+        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE), Chara_GetName(slot->character));
     }
     itemFader->alpha = alpha;
 }
@@ -962,7 +962,7 @@ void clCSSceneAccolade::Update() {
     }
     if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
         !ClSound_IsActive(SE_FANFARE) && !clStream_IsPlaying(BGM_SYS_SLT)) {
-        ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+        ClSound_PlayBgmStream(BGM_SYS_SLT);
         clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     }
     RumbleUpdate();
@@ -1006,19 +1006,19 @@ void clCSSceneAccolade::Draw()
                 ok = FaceEffect_GetSlotRes(&photo, &nameplate, &emblem, slot->slot, slot->character);
             }
             if (ok == 1) {
-                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, portraitAlpha, photo, 0);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, portraitAlpha, photo);
                 float dy = 0.0f;
                 if (!FaceEffect_IsEmblemId(nameplate)) {
                     dy = -10.0f * (5.0f / 7.0f);
                 }
                 float yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;
-                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 5.0f / 7.0f, 5.0f / 7.0f, portraitAlpha, nameplate, 0);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 5.0f / 7.0f, 5.0f / 7.0f, portraitAlpha, nameplate);
                 if (i < 3) {
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + RES_AWARD_RANK_RING_0, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + RES_AWARD_RANK_RING_0);
                 } else {
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, RES_AWARD_RANK_RING_GLOW, 0);
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + 0x14DC, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, RES_AWARD_RANK_RING_GLOW);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + 0x14DC);
                 }
                 const RankVec2 *q = &sRankNamePos[kart][i];
                 Draw2D_WTextF0Alpha(0, q->x, q->y, portraitAlpha, slot->name);

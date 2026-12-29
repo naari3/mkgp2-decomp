@@ -154,7 +154,7 @@ void clMnLabel::Update() {
         float s = scale->Value();
         ctrl.Clear();
         ctrl.resId = res;
-        ctrl.Show(px, 60.0f, 1.0f);
+        ctrl.Show(px, 60.0f);
         ctrl.SetScaleXY(s, 1.0f);
         if (prev == 0) {
             ctrl.SetColor(-0x100);
@@ -165,14 +165,14 @@ void clMnLabel::Update() {
         res = kMnLabelResIds[cur];
         ctrl.Clear();
         ctrl.resId = res;
-        ctrl.Show(284.0f + slideIn->Value(), 60.0f, 1.0f);
+        ctrl.Show(284.0f + slideIn->Value(), 60.0f);
         ctrl.SetColor(col);
         ctrl.DrawOnce(layer);
     } else {
         int res = kMnLabelResIds[cur];
         ctrl.Clear();
         ctrl.resId = res;
-        ctrl.Show(284.0f, 60.0f, 1.0f);
+        ctrl.Show(284.0f, 60.0f);
         ctrl.SetColor(col);
         ctrl.DrawOnce(layer);
     }

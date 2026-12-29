@@ -42,7 +42,7 @@ inline void NewCardBuy::ShowNoNewCards() {
 }
 
 inline void NewCardBuy::TickPanelOpen() {
-    if (this->panel->state == 1) {
+    if (this->panel->state == ChoicePanel::STATE_CHOOSING) {
         if (Sci2Card_IsDispenserEmpty() == 1) {
             ShowNoNewCards();
         } else {
@@ -132,7 +132,7 @@ inline void NewCardBuy::TickCardSave() {
 inline void NewCardBuy::Finish() {
     this->state = NewCardBuy::STATE_CLOSE;
     this->panel->Close();
-    if (this->msg->state != 0) {
+    if (this->msg->state != FlowPanel::STATE_CLOSED) {
         this->msg->Close();
     }
     this->timeLeft = -1.0f;
@@ -160,7 +160,7 @@ inline void NewCardBuy::Update() {
         TickFinish();
         break;
     case NewCardBuy::STATE_CLOSE:
-        if (this->panel->state == 6) {
+        if (this->panel->state == ChoicePanel::STATE_CLOSED) {
             this->state = NewCardBuy::STATE_DONE;
         }
         break;
@@ -170,7 +170,7 @@ inline void NewCardBuy::Update() {
         }
         break;
     case NewCardBuy::STATE_NOTICE:
-        if (this->msg->state == 0) {
+        if (this->msg->state == FlowPanel::STATE_CLOSED) {
             this->state = NewCardBuy::STATE_DONE;
         }
         break;

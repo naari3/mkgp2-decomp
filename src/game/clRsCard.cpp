@@ -233,7 +233,7 @@ void clRsCardT1::DrawError() {
     ResCtrl ctrl;
     ctrl.mode = RESCTRL_TEV_COLOR;
     ctrl.SetSize(640.0f, 480.0f);
-    ctrl.Show(320.0f, 240.0f, 1.0f);
+    ctrl.Show(320.0f, 240.0f);
     ctrl.SetColor(255);
     ctrl.DrawOnce(6);
     TextManager text;
@@ -242,11 +242,11 @@ void clRsCardT1::DrawError() {
     text.advance = -2.0f;
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
-    text.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));
+    text.SetTexture(GetLangText(LANG_CALL_ATTENDANT));
     text.ApplyAlign();
     TextRenderer::GetInstance()->Draw(&text, 7);
     text.SetPos(320.0f, 270.0f);
-    text.SetTexture(GetLangText(g_printErrorCaptions[error].texture, -1));
+    text.SetTexture(GetLangText(g_printErrorCaptions[error].texture));
     text.ApplyAlign();
     TextRenderer::GetInstance()->Draw(&text, 7);
     text.SetPos(320.0f, 300.0f);
@@ -288,7 +288,7 @@ void clRsCardT1::Update() {
         }
         break;
     case PHASE_CHECK_PLAYS:
-        if (message->state == 0) {
+        if (message->state == FlowPanel::STATE_CLOSED) {
             if (g_playerData.playsLeft <= 0) {
                 message->SetLayout(FLOWMSG_RENEW_DUE);
                 fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
@@ -307,7 +307,7 @@ void clRsCardT1::Update() {
         }
         break;
     case PHASE_CLOSE:
-        if (message->state == 0) {
+        if (message->state == FlowPanel::STATE_CLOSED) {
             finishState = 1;
             phase = PHASE_ERROR;
         }
@@ -552,7 +552,7 @@ void clRsCard::Update() {
             break;
         }
         case STATE_CLOSING:
-            if (list->Count() <= 0 && message->state == 0) {
+            if (list->Count() <= 0 && message->state == FlowPanel::STATE_CLOSED) {
                 done = 1;
                 state = STATE_DONE;
             }
@@ -598,7 +598,7 @@ struct clDroppedScene : clSceneInterface {
 };
 clDroppedScene::~clDroppedScene() {}
 clDroppedScene::clDroppedScene() {
-    FadeObj *node = new FadeObj(new Sprite(0x3F, 1, 0), 30);
+    FadeObj *node = new FadeObj(new Sprite(0x3F), 30);
     node->tracks[0].Set(0.0f, 1.0f, 0.1f);
     nodes.push_back(node);
 }

@@ -142,7 +142,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 1.5f;
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 0;
         sub->timers[1] = 3;
@@ -156,7 +156,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind));
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -187,13 +187,11 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->hitState = ITEMHIT_ACTIVE;
     }
     if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_ITEM_HIT);
+        Item_StopAndReact(self, ITEM_REACT_ITEM_HIT);
         return;
     }
-    if (self->CheckWallCollision(0, 0) != 0) {
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_WALL);
+    if (self->CheckWallCollision() != 0) {
+        Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {

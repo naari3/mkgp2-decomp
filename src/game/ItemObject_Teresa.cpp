@@ -124,7 +124,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
             if (sub->driver->IsFirstPersonViewer()) {
                 self->sprite.flags |= SPRITE_HIDDEN;
             } else {
@@ -149,9 +149,9 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             self->sprite.SetSpeed(1.5f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -174,7 +174,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             alias = ItemAlias_HitRemapLookup(self->kind);
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias);
             sub->target = ItemTracker_GetTargetKart(self);
             self->DispatchHit(0, 0, 0);
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
@@ -205,18 +205,15 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0) != 0) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
+        if (self->CheckWallCollision() != 0) {
+            Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
+        Item_TimeOutChase(self, sub->timers[0]);
         break;
     }
 }
@@ -262,14 +259,14 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
         sub->u14.blend = 0.0f;
-        SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
         self->step++;
     case TERESA_BOUND_LAUGH:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
         if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
-            SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_TERESA_LAUGH, self->position);
             Item_StartSpriteAnim(self, 4);
             sub->timers[1] = 40;
             self->step++;
@@ -360,6 +357,6 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_Finish(self);
 }

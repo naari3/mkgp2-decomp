@@ -2398,7 +2398,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                         SoundMgr_Play(SE_SPEAKER_CHECK);
                     } else {
                         timer = 600;
-                        ClSound_PlayBgmStream(streams[sub - 2], 0);
+                        ClSound_PlayBgmStream(streams[sub - 2]);
                     }
                 } else {
                     timer = 600;
@@ -3875,6 +3875,10 @@ int clTestMode::OperationTime_Page(int phase, int startCursor)
             unsigned int life = OperationClock_GetLifetimeSeconds();
             PlayStats *st = &data->stats;
             play = st->playSeconds;
+            /* Divides before the zero checks below: with no play counted
+             * yet (a fresh backup memory) this is divwu by zero, whose
+             * result the PowerPC leaves undefined; avg is then set to 0.
+             * docs/notes/original_bugs.md. */
             unsigned int avg = play / st->playCount;
             float ratio = (float)play / (float)life;
             if (life == 0) {

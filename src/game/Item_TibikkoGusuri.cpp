@@ -61,7 +61,7 @@ static void Item_Explode(ItemObject *self) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_Finish(self);
 }
 
@@ -85,7 +85,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                 self->sprite.SetMatrixSourceEnabled(1);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(170.0f), 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(170.0f), 1.2f, self, ITEMHOLD_FADE_IN);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:
@@ -148,7 +148,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -163,7 +163,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind));
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -188,9 +188,8 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_ReactToHitStopping(self);
         return;
     }
-    if (self->CheckWallCollision(&wallResult, 0) != 0) {
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_WALL);
+    if (self->CheckWallCollision(&wallResult) != 0) {
+        Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -240,7 +239,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Set(&e->work.offset, 0.5f, 1.0f, 1.0f);
                 e->work.smoke.shade = SMOKE_FULL;
             }
-            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         }
         Item_Finish(self);
     }

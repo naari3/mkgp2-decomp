@@ -112,7 +112,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HoldInHand(g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
+    self->HoldInHand(g_mameBlockHeldPos, g_mameBlockHeldRot, ITEMHOLD_FADE_IN, g_mameBlockHeldScale);
     Item_HideInFirstPerson(self, state->driver);
     switch (state->launch) {
     case ITEM_LAUNCH_RELEASE:
@@ -148,7 +148,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_SETUP:
         self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY);
         state->u14.groundY = self->position.y - state->u14.groundY;
         state->timers[0] = 300;
         state->timers[1] = 0;
@@ -174,17 +174,17 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             Item_SlowAndThrowUp(self, 0.2f, 2.0f);
-            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (self->CheckWallCollision(&wall, 0)) {
+    if (self->CheckWallCollision(&wall)) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, HITFX_NONE);
-        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -259,9 +259,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             switch (result) {
             case ITEMCOLL_HIT:
                 alias = ItemAlias_HitRemapLookup(self->kind);
-                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
+                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias);
                 self->DispatchHit(0, &self->position, state->target);
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                 if (effect != 0) {
                     Vec3_Copy(&effect->pos, &self->position);
@@ -275,7 +275,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 if (result == ITEMCOLL_DEFLECTED) {
                     RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
                 }
-                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 break;
             case ITEMCOLL_NO_HIT:
                 Item_SetStep(self, MAME_FALL_OFF);
@@ -369,7 +369,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
 static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY);
         state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:

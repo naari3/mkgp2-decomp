@@ -53,7 +53,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     g_lakituDropStarted = 0;
     model = new clNormal3D(desc, 0);
     if (model) {
-        model->SetAnimLoop(0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
+        model->SetAnimLoop(0.0f, 0, g_lakituStartInitScale);
         float sz, sx;
         GetStartPosition(start, &sx, 0, &sz);
         matrix[0][3] = sx + g_lakituStartOffsetX;
@@ -62,7 +62,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
         Vec p;
         p.x = sx;
         p.z = sz;
-        Terrain_GetGroundHeight(&p, &p.y, 0, 0);
+        Terrain_GetGroundHeight(&p, &p.y);
         frame = 0.0f;
         released = 0.0f;
         ground = p.y + g_lakituStartOffsetY;
@@ -138,7 +138,7 @@ unsigned char LakituStart::UpdateCountdown() {
         released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
-            SyncSlot_GetHostSend()->choice.bytes.phase = 3;
+            SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_RACE;
         } else {
             RaceSound_StartRace();
         }

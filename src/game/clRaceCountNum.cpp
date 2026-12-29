@@ -64,7 +64,7 @@ void clRaceCountNum::Update() {
     unsigned int c = alpha->Value() | 0xFFFFFF00;
     float s = scale->Value();
     rc.resId = kRaceCountNumResIds[kind];
-    rc.Show(320.0f, 160.0f, 1.0f);
+    rc.Show(320.0f, 160.0f);
     rc.SetColor(c);
     rc.SetScale(s);
     rc.DrawOnce(layer);

@@ -13,7 +13,7 @@ extern bool g_testModeActive;
 bool CreditMgr_AcceptorIsAbsent();
 void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined);
 /* player is not used; the callers pass -1 or their player number. */
-int CreditMgr_GetCoinCount(bool noClamp, int player);
+int CreditMgr_GetCoinCount(bool noClamp, int player = -1);
 int CreditMgr_GetCoinsNeeded(int slot);
 int CreditMgr_GetCoinsPerCredit(int slot);
 int CreditMgr_GetPlayState(int slot);

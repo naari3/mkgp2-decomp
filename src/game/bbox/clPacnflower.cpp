@@ -69,7 +69,7 @@ clPacnflower::clPacnflower() {
         return;
     }
     model = new clNormal3D(resource, 0);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     frames = new ObjViewFrame[count];
     for (int i = 0; i < count; i++) {
         frames[i].active = 0;

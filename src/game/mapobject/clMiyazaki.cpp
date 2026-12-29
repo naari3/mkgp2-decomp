@@ -782,7 +782,7 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
                 clStream_stop(g_miyazakiStreamHandle);
                 g_miyazakiStreamHandle = -1;
             }
-            ClSound_PlayBgmStream(id, 0);
+            ClSound_PlayBgmStream(id);
             clStream_setVolume(id, g_miyazakiSoundVolume);
             g_miyazakiStreamHandle = id;
             break;
@@ -849,7 +849,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) {
         return;
     }
-    g_miyazakiViewerModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_miyazakiViewerModel->SetAnimLoop();
     SetCourseScene3D(g_miyazakiViewerCamera);
     g_miyazakiViewerDrawId = SceneLights_RegisterArchive(g_miyazakiViewerModel->archive, SCENELIGHT_LOCAL);
     if (g_miyazakiViewerMode == 1) {

@@ -75,7 +75,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             self->sprite.alpha = 0.0f;
             self->step++;
         case ITEM_STEP_HELD:
-            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(135.0f), 1.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(2.0f, DEG_TO_RAD(135.0f), 1.2f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, self->common.driver);
             switch (self->common.launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -99,7 +99,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 } else {
                     self->common.timers[0] = 600;
                 }
-                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position);
                 self->subStep++;
             case HIGHBEAM_MOUNT:
                 self->common.u14.tether += 0.1f;
@@ -306,7 +306,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     e = w->fx[2];
     if (e != 0) {
-        if (ItemObject_GetGroundTypeAt(hit, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(hit, &groundY)) {
             reachRatio = reach / dist;
             heightLimit = 5.0f * reachRatio;
             height = hit.y - groundY;
@@ -358,7 +358,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
             Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);
             Vec3_Add_DestFirst(&p, &center, &ring2Offset);
-            if (ItemObject_GetGroundTypeAt(p, &ring2GroundY, 0)) {
+            if (ItemObject_GetGroundTypeAt(p, &ring2GroundY)) {
                 float heightLimit;
                 float height;
                 float reachRatio = ring2Reach / dist;
@@ -418,7 +418,7 @@ void Item_Tick_Onara(ItemObject *self) {
                 glow->work.driver = self->common.driver;
             }
             Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
-            SoundMgr_PlaySE_Positional(SE_ONARA, pos, 0);
+            SoundMgr_PlaySE_Positional(SE_ONARA, pos);
             self->common.timers[0] = 10;
             self->state++;
         }

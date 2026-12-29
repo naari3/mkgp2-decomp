@@ -138,7 +138,7 @@ void DemoVfx::Draw() {
                 m[0][3] = pos.x;
                 m[1][3] = pos.y;
                 m[2][3] = pos.z;
-                model->SetColorAlphaOnly(parts[i].alpha, 0);
+                model->SetColorAlphaOnly(parts[i].alpha);
                 ch.PushTransform(m);
             }
         }

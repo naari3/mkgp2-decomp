@@ -62,7 +62,7 @@ inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float 
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(ox);
     float py = ButtonY(oy);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
 }
 
 inline float clMnYesNoInterface::SpriteX(float offset) const {
@@ -78,7 +78,7 @@ inline void clMnYesNoInterface::PlaceButtonSprite(ResCtrl &c, unsigned int col, 
     c.SetScaleXY(scaleX, scaleY);
     float px = SpriteX(ox);
     float py = SpriteY(oy);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
 }
 
 inline void clMnSelNo::DrawButtonSprites() {
@@ -96,7 +96,7 @@ inline void clMnSelNo::DrawButtonSprites() {
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(g_yesNoButtonSpriteX[1] + f);
     float py = SpriteY(g_yesNoButtonSpriteY[1]);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
     c.DrawOnce(lay);
 }
 
@@ -121,7 +121,7 @@ inline void clMnSelYes::DrawBackground() {
     c.SetScaleXY(scaleX, scaleY);
     float px = SpriteX(g_yesNoButtonSpriteX[0]);
     float py = SpriteY(g_yesNoButtonSpriteY[0]);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
     c.DrawOnce(lay);
     c.Clear();
     c.resId = RES_SEL3_WINDOW;
@@ -129,7 +129,7 @@ inline void clMnSelYes::DrawBackground() {
     c.SetScaleXY(scaleX, scaleY);
     float px2 = SlidingX(g_yesNoButtonSpriteX[1], f);
     float py2 = SpriteY(g_yesNoButtonSpriteY[1]);
-    c.Show(px2, py2, 1.0f);
+    c.Show(px2, py2);
     c.DrawOnce(lay);
 }
 
@@ -145,7 +145,7 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 
 /* The closing animation: the chosen button pops, the other shrinks away. */
 inline void clMnYesNoInterface::Close() {
-    if (state <= 1) {
+    if (state <= YESNO_OPEN) {
         if (selected) {
             appear->Set(1.0f, 0.8f, 5);
             offX->Set(0.0f, 0.0f, 0xA);
@@ -154,7 +154,7 @@ inline void clMnYesNoInterface::Close() {
         } else {
             appear->Set(1.0f, 0.0f, 0xA);
         }
-        state = 2;
+        state = YESNO_CLOSING;
     }
 }
 
@@ -299,7 +299,7 @@ void YesNo_ShowButtonText(bool show) {
 }
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool yes, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter), x(0.0f), y(-10.0f),
+    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(YESNO_OPENING), fade(new clFloatCounter), x(0.0f), y(-10.0f),
       slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f), scaleY(1.0f), alpha(0xFF), selected(0),
       appear(new clFloatCounter), offX(new clFloatCounter), offY(new clFloatCounter),
       alphaF(new clIntCounter), pulse(new clFloatCounter), zoomX(new clFloatCounter),
@@ -403,15 +403,15 @@ void clMnYesNoInterface::Animate() {
     if (appear->Done()) {
         float v = appear->Value();
         switch (state) {
-        case 0:
+        case YESNO_OPENING:
             if (1.1f == v) {
                 appear->Set(1.1f, 1.0f, 5);
                 return;
             }
             appear->Set(1.0f, 1.0f, 1);
-            state = 1;
+            state = YESNO_OPEN;
             return;
-        case 2:
+        case YESNO_CLOSING:
             if (0.8f == v) {
                 appear->Set(0.8f, 0.75f, 5);
                 return;
@@ -423,11 +423,11 @@ void clMnYesNoInterface::Animate() {
                 alphaF->Set(0xFF, 0, 0xF);
                 return;
             }
-            state = 3;
+            state = YESNO_CLOSED;
             return;
-        case 3:
+        case YESNO_CLOSED:
             finishState = 1;
-            state = -1;
+            state = YESNO_GONE;
             break;
         }
     }
@@ -449,7 +449,7 @@ void clMnSelYes::DrawLabel() {
     if (kind == YESNO_MAKE_CARD) {
         oy = 16.0f;
     }
-    if (promptActive && state <= 1) {
+    if (promptActive && state <= YESNO_OPEN) {
         c.Clear();
         c.resId = RES_SEL3_GLOW;
         c.SetColor((col & ~0xFF) | fader70->Value());
@@ -458,7 +458,7 @@ void clMnSelYes::DrawLabel() {
         c.SetScaleXY(sx, sy);
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
-        c.Show(px, py, 1.0f);
+        c.Show(px, py);
         c.DrawOnce(lay);
     }
     if (!isEnglishVersion()) {
@@ -486,7 +486,7 @@ void clMnSelYes::DrawLabel() {
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(kYesLabelOffsetX[2] + f);
     float py = ButtonY(kYesLabelOffsetY[2] + oy);
-    c.Show(px, py, 1.0f);
+    c.Show(px, py);
     c.DrawOnce(lay);
 }
 
@@ -538,12 +538,12 @@ void clMnSelYes::DrawCredits() {
         if (!creditReady) {
             if (!isEnglishVersion()) {
                 if (g_backupData.options.coin == 0) {
-                    if (CreditMgr_GetCoinCount(0, -1) == 0) {
+                    if (CreditMgr_GetCoinCount(0) == 0) {
                         texts[0].SetTexture("　コインを%d枚", coinsNeeded);
                     } else {
                         texts[0].SetTexture("　コインをあと%d枚", coinsNeeded);
                     }
-                } else if (CreditMgr_GetCoinCount(0, -1) == 0) {
+                } else if (CreditMgr_GetCoinCount(0) == 0) {
                     texts[0].SetTexture("　%d00円", coinsNeeded);
                 } else {
                     texts[0].SetTexture("　あと%d00円", coinsNeeded);
@@ -692,7 +692,7 @@ void clMnCdAllowDraw::Update() {
         px = x - off;
     }
     c.resId = RES_SEL_ARROW_RIGHT_ORANGE;
-    c.Show(px, y, 1.0f);
+    c.Show(px, y);
     c.SetColor(col);
     c.SetScale(s);
     c.flipX = toRight == 0;

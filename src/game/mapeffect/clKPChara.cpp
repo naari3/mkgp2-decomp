@@ -197,7 +197,7 @@ clKPChara::clKPChara() {
     DebugPrintf(" CreateMapEffect : clKPChara\n");
     for (int i = 0; i < 3; i++) {
         models[i] = new clNormal3D(sKinds[i].resource, 0);
-        models[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        models[i]->SetAnimLoop();
     }
     nodes = 0;
     const CoursePropData **items = SelectCourseProps();

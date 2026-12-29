@@ -51,6 +51,22 @@ static inline void Item_HitOffAndReact(ItemObject *item, int mode)
     Item_React(item, mode);
 }
 
+/* The item meets something that stops it: it no longer hits, stands still and
+ * goes to the reaction `reaction`. */
+static inline void Item_StopAndReact(ItemObject *item, int reaction)
+{
+    Item_HitOffAndStop(item);
+    Item_React(item, reaction);
+}
+
+/* The chase is over once its time has run out. */
+static inline void Item_TimeOutChase(ItemObject *item, unsigned int &timer)
+{
+    if (timer == 0 && item->subStep == ITEM_CHASE_RUN) {
+        Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
+    }
+}
+
 /* Something struck the item: react to another item or to a kart. */
 static inline void Item_ReactToHit(ItemObject *item)
 {

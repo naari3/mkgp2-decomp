@@ -80,7 +80,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     if (withDriver == 1) {
         driver = new clNormal3D(cd->driver_model, flag);
         driverAnim = new clNormal3D(cd->bone_model, 0);
-        driver->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        driver->SetAnimLoop();
         switch (character) {
         case CHARA_PEACH:
             ponyJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
@@ -147,7 +147,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         for (int i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[animIds[i]], 0);
         }
-        driverAnim->SetAnimLoop(30.0f, anims[0], 0.0f, 0.0f, 0.0f);
+        driverAnim->SetAnimLoop(30.0f, anims[0], 0.0f);
         driver->BlendOrCopyTimed(driverAnim->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         if (flag) {
             kart->SetFlags(RENDER_XLU, 0);
@@ -186,7 +186,7 @@ clCSOrgKartModel::~clCSOrgKartModel() {
  * matrix (it sits in a 3D scene) instead of the preview camera. */
 void clCSOrgKartModel::Update() {
     if (kartMtx != 0) {
-        kart->SetAnimBinding(kartMtx, 0);
+        kart->SetAnimBinding(kartMtx);
     }
     if (driver != 0) {
         clNormal3D *a;
@@ -197,7 +197,7 @@ void clCSOrgKartModel::Update() {
         } else {
             a = anims[1];
         }
-        driverAnim->SetAnimLoop(animTime, a, 0.0f, 0.0f, 0.0f);
+        driverAnim->SetAnimLoop(animTime, a, 0.0f);
         driver->BlendOrCopyTimed(driverAnim->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         driver->DriveAnimMatrix();
         if (pony != 0) {
@@ -306,12 +306,12 @@ void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
 
 void clCSOrgKartModel::SetAlpha(float a) {
     if (kart != 0) {
-        kart->SetColorAlphaOnly(a, 0);
-        tires->SetColorAlphaOnly(a, 0);
+        kart->SetColorAlphaOnly(a);
+        tires->SetColorAlphaOnly(a);
         if (driver != 0) {
-            driver->SetColorAlphaOnly(a, 0);
+            driver->SetColorAlphaOnly(a);
             if (pony != 0) {
-                pony->SetColorAlphaOnly(a, 0);
+                pony->SetColorAlphaOnly(a);
             }
         }
     }

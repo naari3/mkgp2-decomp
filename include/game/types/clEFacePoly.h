@@ -44,6 +44,10 @@ public:
         ITEMFACE_HOLD = 2,
         ITEMFACE_FADE_OUT = 3
     };
+    enum BananaFaceStep { BANANAFACE_TIP, BANANAFACE_SHAKE, BANANAFACE_REAR, BANANAFACE_SETTLE };
+    enum WobbleFaceStep { WOBBLEFACE_SHAKE, WOBBLEFACE_REAR, WOBBLEFACE_SETTLE };
+    /* UpdSlide: the pen moves over the face, then what it drew stays. */
+    enum SlideFaceStep { SLIDEFACE_PEN, SLIDEFACE_DRAWN };
     enum KamenFaceStep { KAMENFACE_START, KAMENFACE_RISE, KAMENFACE_HOLD };
     /* UpdSlide's `sub`: the rakugaki pen draws until clEFacePoly says done,
      * the pencil swings, then shrinks away. */

@@ -352,9 +352,12 @@ void clEnemyHitSlip::Update() {
 
 clEnemyHitTornado::~clEnemyHitTornado() {}
 
+/* clEnemyHitTornado::phase */
+enum EnemyTornadoPhase { TORNADO_OVER = -1, TORNADO_RISE, TORNADO_DROP, TORNADO_GROW };
+
 int clEnemyHitTornado::Start(int item) {
     timer = 120;
-    phase = 0;
+    phase = TORNADO_RISE;
     return 120;
 }
 
@@ -366,7 +369,7 @@ unsigned char clEnemyHitTornado::IsDone() { return 0; }
  * from half height back to full in 15. */
 void clEnemyHitTornado::Update() {
     int e = 120 - timer;
-    if (phase == 0) {
+    if (phase == TORNADO_RISE) {
         float f;
         f = (float)e / 90.0f;
         float a = MTXDegToRad(180.0f);
@@ -378,20 +381,20 @@ void clEnemyHitTornado::Update() {
         float cs = cosf(spin);
         MoveTo(r * sn, 50.0f * f, r * cs);
         if (e >= 90) {
-            phase = 1;
+            phase = TORNADO_DROP;
             MoveTo(0.0f, 50.0f, 0.0f);
         }
-    } else if (phase == 1) {
+    } else if (phase == TORNADO_DROP) {
         float f = (float)(e - 90) / 15.0f;
         float a = MTXDegToRad(90.0f);
         a *= f;
         float c = cosf(a);
         MoveTo(0.0f, 50.0f * c, 0.0f);
         if (e >= 105) {
-            phase = 2;
+            phase = TORNADO_GROW;
             MoveTo(0.0f, 0.0f, 0.0f);
         }
-    } else if (phase == 2) {
+    } else if (phase == TORNADO_GROW) {
         float f = (float)(e - 105) / 15.0f;
         float v = 0.5f;
         float base = v;
@@ -400,7 +403,7 @@ void clEnemyHitTornado::Update() {
         rot.m[1][1] = v;
         if (e >= 120) {
             rot.m[1][1] = 1.0f;
-            phase = -1;
+            phase = TORNADO_OVER;
         }
     }
 }

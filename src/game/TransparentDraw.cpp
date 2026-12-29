@@ -34,9 +34,6 @@ extern SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];  /* .bss: slot table
 
 #include "sysdolphin/baselib/lobj.h"
 
-/* Light types (HSD LOBJ_TYPE_MASK). */
-enum { TDRAW_LIGHT_INFINITE = 1, TDRAW_LIGHT_POINT = 2, TDRAW_LIGHT_SPOT = 3 };
-
 /* The handle release mirrors the canonical HSD ref_DEC / hsdDelete inlines
  * (object.h / class.h). */
 } /* extern "C" */
@@ -225,17 +222,17 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     }
 
     switch (this->desc.flags & 3) {
-    case TDRAW_LIGHT_INFINITE:
+    case LOBJ_INFINITE:
         this->desc.u.shininess = &shininess;
         shininess = *desc->u.shininess;
         break;
-    case TDRAW_LIGHT_POINT:
+    case LOBJ_POINT:
         this->desc.u.point = &point;
         point.ref_br = desc->u.point->ref_br;
         point.ref_dist = desc->u.point->ref_dist;
         point.dist_func = desc->u.point->dist_func;
         break;
-    case TDRAW_LIGHT_SPOT:
+    case LOBJ_SPOT:
         this->desc.u.spot = &spot;
         spot.cutoff = desc->u.spot->cutoff;
         spot.spot_func = desc->u.spot->spot_func;

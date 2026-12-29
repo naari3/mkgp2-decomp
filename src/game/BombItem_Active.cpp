@@ -122,11 +122,11 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetAnim(0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldInHand(sHeldOffset, sHeldRotation, 1, 1.0f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -143,7 +143,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
             w->timers[0] = 900;
             w->timers[1] = 0;
@@ -161,7 +161,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -197,7 +197,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
@@ -205,7 +205,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     Item_Stop(self);
-                    self->sprite.SetAnim(2, 0.0f);
+                    self->sprite.SetAnim(2);
                     if (self->subStep == ITEM_TOSS_FLY) {
                         self->subStep = ITEM_TOSS_LANDED;
                     }
@@ -215,7 +215,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(w->timers[0], 0)) {
+        if (self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
             if (w->fx[0] != 0) {
                 w->fx[0]->finished = 1;

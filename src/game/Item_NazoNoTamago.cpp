@@ -161,7 +161,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -243,7 +243,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
@@ -258,7 +258,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(sub->timers[0], 0)) {
+        if (self->RemoveHitEntry(sub->timers[0])) {
             Item_HitOff(self);
             Item_Dispose(self);
         }

@@ -145,7 +145,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.2f, DEG_TO_RAD(-15.0f), 2.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.2f, DEG_TO_RAD(-15.0f), 2.0f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -185,7 +185,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             /* fall through */
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
@@ -208,7 +208,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
-            SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position);
             NebanebaOilItem_SpawnHitSplash(self->position, sub->target);
             sub->DropChildren();
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -269,7 +269,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             sub->child = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
-                SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position, 0);
+                SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position);
                 NebanebaOilItem_SpawnTargetFlash(self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
@@ -278,16 +278,16 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal, 0) != 0) {
+        if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, SE_OIL_HIT, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
             switch (self->subStep) {
             case NEBANEBA_FALL:
                 if (sum.y < 1.2f * self->scale + groundY) {
-                    SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position);
                     self->position.y = 1.2f * self->scale + groundY;
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;
@@ -353,7 +353,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(sub->timers[0], 0) != 0) {
+        if (self->RemoveHitEntry(sub->timers[0]) != 0) {
             Item_HitOff(self);
             if (sub->effect != 0) {
                 sub->effect->Free();
@@ -384,7 +384,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
@@ -421,7 +421,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         if (self->mode != ITEM_REACT_TIMEOUT) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
             self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }

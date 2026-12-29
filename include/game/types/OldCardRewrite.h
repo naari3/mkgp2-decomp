@@ -56,7 +56,7 @@ struct OldCardRewrite {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
 };

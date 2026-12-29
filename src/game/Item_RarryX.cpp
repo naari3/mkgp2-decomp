@@ -59,7 +59,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            self->HoldInHand(sHeldOffset, sHeldRotation, 2, 0.8f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_GROW, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -129,7 +129,7 @@ static void Item_RarryX_Smoke(ItemObject *self) {
             e->scale = self->scale;
             e->work.driver = w->target;
         }
-        SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         self->step++;
     case ITEM_STEP_RUN:
         self->scale -= 0.4f;
@@ -162,7 +162,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
-            SoundMgr_PlaySE_Positional(SE_RARRY_X, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_RARRY_X, self->position);
             self->step++;
         case ITEM_STEP_RUN:
             break;
@@ -172,7 +172,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -198,9 +198,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             Item_ReactToHit(self);
-        } else if (self->RemoveHitEntry(w->timers[0], 0)) {
+        } else if (self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
-            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
             self->FreeToPool();
         }
         break;

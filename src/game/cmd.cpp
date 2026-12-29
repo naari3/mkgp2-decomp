@@ -101,7 +101,7 @@ int InputCmd::DetectGesturePattern() {
         result = ScanDoubleAccel();
         break;
     default:
-        DebugPrintf("%s %d error type not found\n", __FILE__, 0x8E);
+        DebugPrintf("%s %d error type not found\n", __FILE__, 142);
         result = ScanAccelAndBrake();
         break;
     }
@@ -172,7 +172,7 @@ int InputCmd::ScanAccelAddBrake() {
             }
             break;
         default:
-            DebugPrintf("%s %d error switch case error\n", __FILE__, 0xF1);
+            DebugPrintf("%s %d error switch case error\n", __FILE__, 241);
             return 0;
         }
         if (budget-- < 0) {

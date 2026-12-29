@@ -35,14 +35,14 @@ struct HSD_Shadow {
 
 static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {
-        __assert("shadow.h", 0x76, "shadow");
+        __assert("shadow.h", 118, "shadow");
     }
     shadow->lobj = lobj;
 }
 
 static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
     if (shadow == 0) {
-        __assert("shadow.h", 0x67, "shadow");
+        __assert("shadow.h", 103, "shadow");
     }
     shadow->intensity = intensity;
 }
@@ -61,18 +61,18 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {
     m_shadow = HSD_ShadowAlloc();
     HSD_ShadowSetLObj(m_shadow, m_lobj);
-    switch (m_lobj->flags & 3) {
-    case 1:
+    switch (m_lobj->flags & LOBJ_TYPE_MASK) {
+    case LOBJ_INFINITE:
         HSD_CObjSetProjectionType(m_shadow->camera, PROJ_ORTHO);
         DebugPrintf("LOBJ_INFINITE\n");
         break;
-    case 2:
-    case 3:
+    case LOBJ_POINT:
+    case LOBJ_SPOT:
         HSD_CObjSetProjectionType(m_shadow->camera, PROJ_FRUSTUM);
         DebugPrintf("LOBJ_POINT or SPOT\n");
         break;
     default:
-        __assert(__FILE__, 0x28, "0");
+        HSD_ASSERT(40, 0);
         break;
     }
     HSD_ShadowSetSize(m_shadow, m_width, m_height);
@@ -135,7 +135,7 @@ void clShadow::Render() {
     HSD_ShadowSetEyeFromLight(m_shadow, m_lobj, 100.0f);
     HSD_CObjGetEyePosition(m_shadow->camera, &pos);
     HSD_CObjGetUpVector(m_shadow->camera, &up);
-    HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
+    HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & LOBJ_TYPE_MASK) != LOBJ_INFINITE);
     for (SRSList *node = m_shadow->objects; node != 0; node = node->next) {
         HSD_MtxGetTranslate(node->data->mtx, &pos.x);
         float dx = pos.x - interest.x;

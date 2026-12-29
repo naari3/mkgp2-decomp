@@ -78,7 +78,7 @@ void clCpopFail1::Update() {
     } else {
         rc.resId = RES_POP_FAILURE_E;
     }
-    rc.Show(320.0f, yAnim->tween->Value(), 1.0f);
+    rc.Show(320.0f, yAnim->tween->Value());
     rc.SetScaleXY(scaleXAnim->tween->Value(), scaleYAnim->tween->Value());
     rc.DrawOnce(layer);
     yAnim->Update();
@@ -118,7 +118,7 @@ void clCpopFail::Update() {
 
 void clCpopFail::Draw() {}
 
-clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), state(0) {
+clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), state(CPOP_INTRO) {
     alpha = new clIntCounter[4];
     scale = new clFloatCounter[5];
     alpha[0].Set(0, 0, 6);
@@ -148,7 +148,7 @@ extern "C" void clCpopSuccess_Preload(void) {
 static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, int &a1, int &layer) {
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     rc.mode = RESCTRL_TEV_TINT;
@@ -181,7 +181,7 @@ void clCpopSuccess::Intro() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x, sPromptPos[0].y);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     alpha[2].Step();
@@ -221,7 +221,7 @@ void clCpopSuccess::Intro() {
             scale[2].Set(0.95f, 0.95f, 5);
             scale[3].Set(1.15f, 1.15f, 5);
             scale[4].Set(0.0f, 0.0f, 5);
-            state = 1;
+            state = CPOP_HOLD;
         }
     }
 }
@@ -245,10 +245,10 @@ void clCpopSuccess::Hold() {
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
-    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y, 1.0f);
+    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y);
     rc.DrawOnce(layer);
     StepWord();
     alpha[2].Step();
@@ -271,10 +271,10 @@ void clCpopSuccess::Hold() {
 
 void clCpopSuccess::Update() {
     switch (state) {
-    case 0:
+    case CPOP_INTRO:
         Intro();
         break;
-    case 1:
+    case CPOP_HOLD:
         Hold();
         break;
     }

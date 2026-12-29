@@ -138,7 +138,7 @@ int clFlowEntry::Update() {
         if (!done && next == -1) Poll();
     } else {
         if (choice) {
-            if (choice->state == 6) return next;
+            if (choice->state == ChoicePanel::STATE_CLOSED) return next;
             else choice->Update(0, 0);
         } else return next;
     }

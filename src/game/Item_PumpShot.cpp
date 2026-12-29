@@ -172,11 +172,11 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(2, 0.0f);
+        self->sprite.SetAnim(2);
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
+        Item_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, ITEMHOLD_FADE_IN);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
@@ -279,7 +279,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         break;
     case PUMP_RELOAD:
         sub->timers[1] = 10;
-        self->sprite.SetAnim(0, 0.0f);
+        self->sprite.SetAnim(0);
         self->subStep++;
     case PUMP_SWING:
         if (sub->swingRight) {
@@ -305,7 +305,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
                 sub->target = 0;
             }
             sub->fire = 1;
-            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetAnim(1);
             self->subStep++;
         } else if (sub->timers[0] == 0) {
             self->subStep = PUMP_FADE_OUT;
@@ -394,7 +394,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             ((DrawEffect *)it)->work.driver = sub->driver;
             Effect_PompSplat_Spawn((DrawEffect *)it);
         }
-        SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position);
         sub->fire = 0;
     }
 }
@@ -456,7 +456,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -471,7 +471,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind));
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -485,7 +485,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         Item_HitOff(self);
-        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
@@ -504,7 +504,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOff(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
-            SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
+            SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -517,7 +517,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->position.z = wallPos.z;
         Item_Stop(self);
         self->rotation.y = Vec3_ToYaw(&wallN);
-        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position, 0);
+        SoundMgr_PlaySE_Positional(SE_PUMP_SPLASH, self->position);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }

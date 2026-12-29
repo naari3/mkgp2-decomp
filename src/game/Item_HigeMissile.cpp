@@ -162,7 +162,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HoldOnItemSetHand(sub->child, 1, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
+    self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
     Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
@@ -203,7 +203,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -220,7 +220,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind));
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -245,9 +245,8 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_ReactToHitStopping(self);
         return;
     }
-    if (self->CheckWallCollision(0, 0) != 0) {
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_WALL);
+    if (self->CheckWallCollision() != 0) {
+        Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -271,7 +270,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         self->velocity.y = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
@@ -281,7 +280,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         Item_Finish(self);
         return;
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
@@ -304,6 +303,6 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
             e->work.smoke.shade = SMOKE_FULL;
         }
     }
-    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     Item_Finish(self);
 }

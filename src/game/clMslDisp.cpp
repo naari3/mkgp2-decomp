@@ -26,7 +26,7 @@ void clMslDisp::Update() {
         c.resId = RES_MISSILE_TARGET;
         float px = x;
         float py = y;
-        c.Show(px, py, 1.0f);
+        c.Show(px, py);
         c.blendMode = GX_BM_BLEND;
         c.blendSrc = GX_BL_ONE;
         c.blendDst = GX_BL_ONE;

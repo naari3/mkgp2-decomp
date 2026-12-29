@@ -83,7 +83,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);
-        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetAnim(1);
         self->sprite.SetSpeed(0.0f);
         w->child = ItemObject_AllocItemSetEffect();
         if (w->child) {
@@ -91,7 +91,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        self->HoldOnItemSetHand(w->child, 1, -0.5f, 0.0f, 0.8f);
+        self->HoldOnItemSetHand(w->child, ITEMHOLD_FADE_IN, -0.5f, 0.0f, 0.8f);
         if (w->child) {
             self->sprite.SetAnim(1, w->child->sprite.frame);
         }
@@ -176,7 +176,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with
  * SE_KANSYAKUDAMA_POP and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position, 0);
+    SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position);
     DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
@@ -229,7 +229,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -270,7 +270,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
@@ -294,7 +294,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(sub->timers[0], 0)) {
+        if (self->RemoveHitEntry(sub->timers[0])) {
             Item_HitOff(self);
             if (self->variant == 0) {
                 self->DecrementCategoryBudget();

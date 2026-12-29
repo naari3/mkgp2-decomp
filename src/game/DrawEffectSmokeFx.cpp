@@ -98,16 +98,16 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
             if (group->children[i]) {
                 switch (i) {
                 case 0:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_FLASH1, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_FLASH1);
                     break;
                 case 1:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_CIRCLE, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_CIRCLE);
                     break;
                 case 2:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_FLASH2, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_FLASH2);
                     break;
                 case 3:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_SPHERE, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_SURPRISEBALL_SPHERE);
                     break;
                 }
                 Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -145,7 +145,7 @@ void Effect_StarRing_Update(DrawEffect *self) {
         for (i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
-                group->children[i]->slot.BindResourceEx(FXMODEL_STAR1, 0);
+                group->children[i]->slot.BindResourceEx(FXMODEL_STAR1);
                 group->children[i]->scale = 0.3f;
                 group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
             }
@@ -189,7 +189,7 @@ void Effect_WarioGas_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        self->slot.BindResourceEx(FXMODEL_WARIO_GAS, 0);
+        self->slot.BindResourceEx(FXMODEL_WARIO_GAS);
         self->slot.SetAnimSpeed(0.5f);
         self->scale = 1.0f;
         self->slot.SetScaleUniform(self->scale);
@@ -255,7 +255,7 @@ void Effect_HeartCompound_Update(DrawEffect *self) {
 void Effect_HeartChild_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_HEART, 0);
+        self->slot.BindResourceEx(FXMODEL_HEART);
         self->slot.visible = 0;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
@@ -357,7 +357,7 @@ void Effect_Heart_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_HEART, 0);
+        self->slot.BindResourceEx(FXMODEL_HEART);
         self->slot.alpha = 0.0f;
         self->scale = 1.5f;
         self->state++;
@@ -414,7 +414,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                 set->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
                 puff = set->children[i];
                 if (puff != 0) {
-                    puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
+                    puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
                     Vec3_Copy(&puff->pos, &self->pos);
                     puff->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
                     puff->slot.SetRotationZ(puff->rot.z);
@@ -508,7 +508,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_KIRA2, 0);
+        self->slot.BindResourceEx(FXMODEL_KIRA2);
         self->state++;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
@@ -580,13 +580,13 @@ void Effect_OilPool_Update(DrawEffect *self) {
         self->scale = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         self->work.splash.t = 0.0f;
-        SoundMgr_PlaySE_Positional(SE_OIL_SPREAD, self->pos, 0);
+        SoundMgr_PlaySE_Positional(SE_OIL_SPREAD, self->pos);
         self->state++;
         dirty = 1;
     case DRAWEFFECT_STATE_RUN:
         if (self->pos.x != self->work.offset.x || self->pos.y != self->work.offset.y ||
             self->pos.z != self->work.offset.z) {
-            ItemObject_GetGroundTypeAt(self->pos, &self->pos.y, 0);
+            ItemObject_GetGroundTypeAt(self->pos, &self->pos.y);
             self->rot.x = Item_ProbeForwardGroundPitch(self->pos, 0.0f, 5.0f, 0.0f);
             self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 5.0f, 0.0f);
             self->pos.y += 1.0f;
@@ -706,9 +706,9 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
             links->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (links->children[i] != 0) {
                 if (i == 0) {
-                    links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_SMOKE, 0);
+                    links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_SMOKE);
                 } else {
-                    links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_GLOW, 0);
+                    links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_GLOW);
                 }
                 links->children[i]->slot.visible = 0;
                 if (i == 2) {

@@ -234,11 +234,11 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS, -1));
+    tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS));
     TexMgr_Apply(&tm);
     resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
-    resCtrl.Show(330.0f, 276.0f, 1.0f);
+    resCtrl.Show(330.0f, 276.0f);
     {
         clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
 
@@ -322,7 +322,7 @@ int clFlowChara::Update() {
         if (frame == 28) {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 normals[i] = new clNormal3D(selectModels[i], 0);
-                normals[i]->SetAnimBinding(this->matrix, 0);
+                normals[i]->SetAnimBinding(this->matrix);
             }
         }
         if (frame == 29) {
@@ -365,7 +365,7 @@ int clFlowChara::Update() {
             FlowCaption_Open(13, 0, captions[selection]);
         }
         if (frame == 22) {
-            header = new Sprite(0x16A, 1, 0);
+            header = new Sprite(0x16A);
             header->SetPos(260.0f, 354.0f);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -596,7 +596,7 @@ int clFlowChara::Update() {
         }
         if (alternateNormals[selection] && joint) {
             MtxPtr matrix = HSD_JObjGetMtxPtr(joint);
-            alternateNormals[selection]->SetAnimBinding(matrix, 0);
+            alternateNormals[selection]->SetAnimBinding(matrix);
             alternateNormals[selection]->Exec();
             alternateNormals[selection]->DriveAnimMatrix();
         } else if (models[selection] && joint) {
@@ -615,10 +615,10 @@ int clFlowChara::Update() {
  * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(0x16ac, 4, 0, 0, 0);
+        SprSlot_Create(0x16ac, 4);
         SprSlot_SetPos(428.0f, 214.0f);
         SprSlot_Commit();
-        SprSlot_Create(g_charaFrameParams[selection].icon, 5, 0, 0, 0);
+        SprSlot_Create(g_charaFrameParams[selection].icon, 5);
         SprSlot_SetPos(207.0f, 276.0f);
         SprSlot_Commit();
     }
@@ -667,7 +667,7 @@ void clFlowChara::Draw() {
         }
     }
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(RES_CHARASEL_BAR, 5, 0, 0, 0);
+        SprSlot_Create(RES_CHARASEL_BAR, 5);
         SprSlot_SetPos(260.0f, 388.0f);
         SprSlot_Commit();
         TextRenderer::GetInstance()->Draw(texMgr, 6);
@@ -731,9 +731,9 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
         g_charaFrameParams[slot].index = index;
     }
     if (sprites[slot] == 0) {
-        sprites[slot] = new Sprite(anim, 0, 0);
+        sprites[slot] = new Sprite(anim, 0);
     } else {
-        sprites[slot]->SetupAnim(anim, 0, 0);
+        sprites[slot]->SetupAnim(anim, 0);
     }
     sprites[slot]->SetAnimParam(RES_CHARASEL_MARIO, g_charaFrameParams[slot].animA);
     sprites[slot]->SetAnimParam(RES_CHARASEL_FRAME, g_charaFrameParams[slot].animB);
@@ -815,7 +815,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     const float *scale = displayScale;
     normals[selection]->SetAnimLoop(scale[0], 0, 1.0f, scale[0], scale[1]);
     if (alternateNormals[selection]) {
-        alternateNormals[selection]->SetAnimLoop(1.0f, 0, 1.0f, 0.0f, 0.0f);
+        alternateNormals[selection]->SetAnimLoop(1.0f);
     }
     joint =
         normals[selection]->ResolveJointByName("demo_chara_kart_null_joint");
@@ -849,7 +849,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
         ++anims;
         ++k;
     }
-    texMgr->SetTexture(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS, -1));
+    texMgr->SetTexture(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS));
     texMgr->SetPos(100.0f, 389.0f);
     float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
     texMgr->advance = spacing;

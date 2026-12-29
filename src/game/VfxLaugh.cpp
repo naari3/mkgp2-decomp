@@ -13,7 +13,7 @@ extern "C" void Effect_WaraiLine_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_WARAI_LINE, 0);
+        self->slot.BindResourceEx(FXMODEL_WARAI_LINE);
         self->slot.visible = 1;
         self->work.flags[0] = 0;
         self->state++;

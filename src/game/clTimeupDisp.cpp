@@ -93,7 +93,7 @@ void clTimeupTime::Finish() { delete this; }
 void clTimeupTime::Update() {
     ResCtrl rc;
     rc.resId = RES_TIMEUP_LOGO;
-    rc.Show(320.0f, seq1->tween->Value(), 1.0f);
+    rc.Show(320.0f, seq1->tween->Value());
     rc.SetScaleXY(seq2->tween->Value(), seq3->tween->Value());
     rc.DrawOnce(layer);
     seq1->Update();

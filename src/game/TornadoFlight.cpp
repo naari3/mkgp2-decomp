@@ -145,7 +145,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     }
 
     Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
-    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
+    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < TORNADO_CHILDREN; i++) {
@@ -355,7 +355,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             self->DispatchHit(0, 0, 0);
             child = ItemObject_AllocFromPool(Item_Tornado_HomingChildTick);
             if (child != 0) {
@@ -388,7 +388,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             Item_HitOffAndReact(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(0, 0) != 0) {
+        if (self->CheckWallCollision() != 0) {
             Item_HitOff(self);
             Item_Stop(self);
             Item_React(self, ITEM_REACT_WALL);

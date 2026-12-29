@@ -24,7 +24,7 @@ int SpriteAnimData_Free(SpriteAnimData *d);
 
 /* The immediate sprite slot (SprSlot_Create, then the setters, then
  * SprSlot_Commit). */
-void SprSlot_Create(int id, int layer, short addR, short addG, short addB);
+void SprSlot_Create(int id, int layer, short addR = 0, short addG = 0, short addB = 0);
 void SprSlot_SetPos(float x, float y);
 void SprSlot_SetScale(float x, float y);
 void SprSlot_SetColor(float r, float g, float b, float a);

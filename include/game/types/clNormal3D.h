@@ -63,12 +63,12 @@ struct clNormal3D {
     float (*GetJObjLocalMatrix())[4];
     float GetAnimFrame();
     int DriveAnimAndSkin(float frame, float speed, clNormal3D *source);
-    int SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj);
+    int SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj = 0);
     int RenderJObjEx(HSD_JObj *jobj, int mode);
     HSD_JObj *GetFirstChildJObj(HSD_JObj *target);
     void TranslateAndMul(float x, float y, HSD_JObj *jobj);
     void SetColorRGBA(HSD_JObj *model, float r, float g, float b, float a);
-    void SetColorAlphaOnly(float a, HSD_JObj *model);
+    void SetColorAlphaOnly(float a, HSD_JObj *model = 0);
     void ShowJObj(HSD_JObj *jobj, unsigned int flags);
     void HideJObj(HSD_JObj *jobj, unsigned int flags);
     void SetRotationQuat(float x, float y, float z);
@@ -88,11 +88,14 @@ struct clNormal3D {
     int CountJObjs(HSD_JObj *jobj, int count);
     int StartAnim(float frame, float speed, float endFrame);
     int Exec();
-    int SetAnimLoop(float frame, clNormal3D *source, float speed, float loopFrame, float endFrame);
+    /* Without arguments: the model's own animation from frame 0 to its end,
+     * over and over. */
+    int SetAnimLoop(float frame = 0.0f, clNormal3D *source = 0, float speed = 1.0f, float loopFrame = 0.0f,
+                    float endFrame = 0.0f);
     HSD_JObj *ResolveJointByName(const char *name);
     HSD_JObj *GetRootJObj();
     int ClearAnimBinding();
-    int BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj);
+    int BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj = 0);
     int RenderJObjTree(int mode);
     int DriveAnimMatrix();
     void SetPositionX(float v);

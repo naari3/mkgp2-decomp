@@ -76,7 +76,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.resId = RES_NAM_EXPLOSION;
     float x = this->x;
     float y = this->y;
-    c.Show(x, y, 1.0f);
+    c.Show(x, y);
     c.SetScale(scale);
     c.rotation = size->Value();
     c.blendMode = GX_BM_BLEND;
@@ -308,7 +308,7 @@ void clMrrItem::Draw(unsigned char visible) {
         r.Clear();
         r.resId = RES_CP_ROUND_FRAME;
         offset *= scale;
-        r.Show(x, y + offset, 1.0f);
+        r.Show(x, y + offset);
         r.SetScale(size);
         r.SetColor(MaskColor(alpha->Value()));
         if (visible) {
@@ -319,7 +319,7 @@ void clMrrItem::Draw(unsigned char visible) {
         float size = scale * this->size->Value();
         r.Clear();
         r.resId = item;
-        r.Show(x, y + offset, 1.0f);
+        r.Show(x, y + offset);
         r.SetScale(size);
         r.SetColor(MaskColor(color->Value()));
         if (visible) {
@@ -417,7 +417,7 @@ void clMrrFace::DrawItemPanel() {
     int layer = this->layer;
     rc.Clear();
     rc.resId = RES_CP_MARK_DOWN;
-    rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y, 1.0f);
+    rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y);
     rc.SetScale(scale);
     if (visible) {
         rc.DrawOnce(layer);
@@ -426,7 +426,7 @@ void clMrrFace::DrawItemPanel() {
         ResCtrl overlay;
         overlay.Clear();
         overlay.resId = photo;
-        overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y, 1.0f);
+        overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y);
         overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
         if (visible) {
             overlay.DrawOnce(layer);
@@ -435,7 +435,7 @@ void clMrrFace::DrawItemPanel() {
     if (texture != -1) {
         ResCtrl extra;
         extra.resId = texture;
-        extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y, 1.0f);
+        extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y);
         extra.SetScaleXY(320.0f / 450.0f * scale, 390.0f / 545.0f * scale);
         if (visible) {
             extra.DrawOnce(this->layer);
@@ -453,7 +453,7 @@ void clMrrFace::DrawItemPanel() {
     }
     rc.Clear();
     rc.resId = resource;
-    rc.Show(px, py, 1.0f);
+    rc.Show(px, py);
     rc.SetScale(size);
     if (visible) {
         rc.DrawOnce(this->layer);

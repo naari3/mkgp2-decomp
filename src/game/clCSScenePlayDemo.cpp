@@ -22,6 +22,7 @@
 #include "game/types/clCSPartsPlayDemo.h"
 #include "game/types/DemoRaceLimits.h"
 #include "game/SceneDrawInline.h"
+#include "game/RaceFrame.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -234,7 +235,7 @@ DemoRace::DemoRace(int demo, int record) {
     float *matrix = g_carObjects[0]->GetTransformMatrix();
     SceneFlow_SetPlayDemoActive(1);
     paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
-    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot), -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot))->full);
     float nearPlane, farPlane;
     scene->GetPerspective(&nearPlane, &farPlane);
     scene->SetPerspective(10.0f + nearPlane, farPlane);
@@ -262,13 +263,13 @@ DemoRace::DemoRace(int demo, int record) {
     (g_carObjects[0])->itemSelect = select;
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
     } else {
-        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_TERESA, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_BANANA, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;
@@ -458,17 +459,10 @@ void DemoRace::Draw() {
                 }
             }
             g_carObjects[0]->Render(0);
-            CoinRows_DrawTimed();
-            teSingleton<clItemBoxManager>::GetInstance()->Draw();
-            DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            Race_DrawCoinsAndTransparent(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
             if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawHud();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-            scene->Render();
+            Race_FinishScene(scene);
             HSD_LObjDeleteCurrentAll(0);
         }
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
@@ -511,10 +505,7 @@ DemoRace::~DemoRace() {
         HsdRef_Unref(lights);
         lights = 0;
     }
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    GetRaceContextPtr()->ClearSlots();
-    ClRomTable_PurgeAll();
+    Race_FreeObjects();
     ProcessSystemTick(0);
     lakitu = 0;
     flag = 0;
@@ -524,10 +515,7 @@ DemoRace::~DemoRace() {
     paths = 0;
     scene = 0;
     environment = 0;
-    SetPlayerCarObject(0);
-    teSingleton<clItemBoxManager>::DeleteInstance();
-    CoinSystem_Shutdown();
-    g_raceCamera = 0;
+    Race_FreePlayerAndCoins();
     ProcessSystemTick(0);
     AutoDrivePath_Free();
     SceneLights_Reset();

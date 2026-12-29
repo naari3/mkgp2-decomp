@@ -73,7 +73,7 @@ clFlowTaPlease::clFlowTaPlease() :
     SetSyncTarget(FLOW_TA_PLEASE);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     input->SetEnabled(1);
-    sprite = new Sprite(0x9F, 0, 0);
+    sprite = new Sprite(0x9F, 0);
     leaving = 0;
     frames = 0;
     selection = -1;
@@ -206,7 +206,7 @@ void clFlowTaPlease::Draw() {
         ResCtrl ctrl;
         ctrl.mode = RESCTRL_TEV_COLOR;
         ctrl.SetSize(640.0f, 480.0f);
-        ctrl.Show(320.0f, 240.0f, 1.0f);
+        ctrl.Show(320.0f, 240.0f);
         ctrl.SetColor((unsigned char)(255.0f * FadeRatio()));
         ctrl.DrawOnce(7);
     }

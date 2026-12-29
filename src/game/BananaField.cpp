@@ -166,7 +166,7 @@ BananaField::BananaField(int course) {
     model = new clNormal3D("it_a_01_banana.dat", 1);
     model->SetJObjScaleXYZ(2.5f, 2.5f, 2.5f);
     model->SetJObjRotationY(DEG_TO_RAD(180.0f));
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     model->SetAnimFrame(153.0f);
     model->Exec();
     SpawnRow *spawn = g_bananaSpawnTables[course];
@@ -187,7 +187,7 @@ BananaField::BananaField(int course) {
         items[i].pos.x = spawn[i].x;
         items[i].pos.y = spawn[i].y;
         items[i].pos.z = spawn[i].z;
-        if (Terrain_GetGroundHeight(&items[i].pos, &height, 0, 0)) {
+        if (Terrain_GetGroundHeight(&items[i].pos, &height)) {
             items[i].pos.y = height;
         }
     }
@@ -228,7 +228,7 @@ void BananaField::Render() {
     }
     model->SetJObjRotationX(0.0f);
     model->SetJObjRotationZ(0.0f);
-    model->SetColorAlphaOnly(1.0f, 0);
+    model->SetColorAlphaOnly(1.0f);
     Banana *b = items;
     for (; b < items + count; b++) {
         if (b->state == BANANA_IDLE) {
@@ -242,7 +242,7 @@ void BananaField::Render() {
                                             b->pos.z);
             model->SetJObjRotationX(MTXDegToRad((5.0f * b->timer)) * LookupCos(b->angle));
             model->SetJObjRotationZ(MTXDegToRad((5.0f * b->timer)) * LookupSin(b->angle));
-            model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
+            model->SetColorAlphaOnly(1.0f - 0.05f * b->timer);
             model->RenderJObjTree(7);
         }
     }

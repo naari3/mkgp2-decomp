@@ -29,7 +29,7 @@ clKPCandle::clKPCandle(HSD_JObj *src) {
     }
     HSD_JObjClearFlagsAll(model->GetRootJObj(), JOBJ_BILLBOARD_MASK);
     HSD_JObjSetFlagsAll(model->GetRootJObj(), JOBJ_VBILLBOARD);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     model->SetJObjScaleXYZ(1.5f, 1.5f, 1.5f);
     chain = src == 0 ? 0 : src->child;
 }

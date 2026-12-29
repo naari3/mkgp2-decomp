@@ -25,7 +25,7 @@ int g_creditHudSlot;
 
 extern "C" void CreditHud_Load(void) { PreloadResource(70); }
 
-CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
+CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E)) {
     sprite->layer = 7;
     sprite->SetPos(560.0f, 453.0f);
     coin10 = sprite->FindParam(RES_CREDIT_DIGIT_0);
@@ -69,7 +69,7 @@ void CreditHud::Update() {
         if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
             free = 1;
         }
-        int coins = CreditMgr_GetCoinCount(0, -1);
+        int coins = CreditMgr_GetCoinCount(0);
         int per = CreditMgr_GetCoinsPerCredit(-1);
         if (free == 1) {
             per = 0;

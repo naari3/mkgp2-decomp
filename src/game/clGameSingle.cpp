@@ -136,6 +136,7 @@ extern int g_vsPeerLap;
 #include "sysdolphin/baselib/lobj.h"
 #include "game/RaceContext.h"
 #include "game/car.h"
+#include "game/RaceFrame.h"
 #include "game/ItemSelect.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
@@ -285,7 +286,7 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("center", heap);
     lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, 0.0f, 0.0f, 0.0f);
     lakitu->SetCountdownHoldFrames(10000);
-    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot))->full);
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
     lapBanner = new FinalLapBanner(g_carObjects[0]->GetDriver());
@@ -321,15 +322,15 @@ clGameSingle::clGameSingle() {
     g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(g_carObjects[0]->GetDriver(), g_itemSelects[0]);
     if (g_itemChoiceMode == ITEMCHOICE_THREE) {
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
     } else {
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_TERESA, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_DASH_KINOKO, 1);
-        g_itemSelects[0]->AddSlotItem(ITEM_BANANA, 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
+        g_itemSelects[0]->AddSlotItem(ITEM_DASH_KINOKO);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
     }
     ProcessSystemTick("OK sprite item!");
     SetCourseScene3D(scene);
@@ -412,26 +413,26 @@ clGameSingle::clGameSingle() {
     HitMessageOverlay_Init();
     hud = new HudManager(g_pathManager);
     g_raceHud = hud;
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_LAP, 0);
-    hud->RegisterOverlay(HUD_RECORD, 0);
-    hud->RegisterOverlay(HUD_UNUSED_1, 0);
-    hud->RegisterOverlay(HUD_UNUSED_2, 0);
-    hud->RegisterOverlay(HUD_COURSE, 0);
-    hud->RegisterOverlay(HUD_RIVALS, 0);
-    hud->RegisterOverlay(HUD_FACE_RANK, 0);
-    hud->RegisterOverlay(HUD_UNUSED_7, 0);
-    hud->RegisterOverlay(HUD_ENEMY_FACE, 0);
-    hud->RegisterOverlay(HUD_UNUSED_15, 0);
-    hud->RegisterOverlay(HUD_UNUSED_16, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
-    hud->RegisterOverlay(HUD_RANK, 0);
-    hud->RegisterOverlay(HUD_UNUSED_13, 0);
+    hud->RegisterOverlay(HUD_TIMER);
+    hud->RegisterOverlay(HUD_LAP);
+    hud->RegisterOverlay(HUD_RECORD);
+    hud->RegisterOverlay(HUD_UNUSED_1);
+    hud->RegisterOverlay(HUD_UNUSED_2);
+    hud->RegisterOverlay(HUD_COURSE);
+    hud->RegisterOverlay(HUD_RIVALS);
+    hud->RegisterOverlay(HUD_FACE_RANK);
+    hud->RegisterOverlay(HUD_UNUSED_7);
+    hud->RegisterOverlay(HUD_ENEMY_FACE);
+    hud->RegisterOverlay(HUD_UNUSED_15);
+    hud->RegisterOverlay(HUD_UNUSED_16);
+    hud->RegisterOverlay(HUD_UNUSED_14);
+    hud->RegisterOverlay(HUD_RANK);
+    hud->RegisterOverlay(HUD_UNUSED_13);
     hud->SetScale(100.0f);
-    hud->RegisterOverlay(HUD_COIN, 0);
-    hud->RegisterOverlay(HUD_TITLE, 0);
+    hud->RegisterOverlay(HUD_COIN);
+    hud->RegisterOverlay(HUD_TITLE);
     hud->SetTotalLaps(g_totalLaps);
-    hud->RegisterOverlay(HUD_NAME, 0);
+    hud->RegisterOverlay(HUD_NAME);
     ProcessSystemTick("OK sprite cdisp()");
     DebugPrintf("---RACE ----------------------------------------\n");
     g_fullThrottleHoldFlag = 0;
@@ -487,10 +488,7 @@ clGameSingle::~clGameSingle() {
         HsdRef_Unref(g_raceLight);
         g_raceLight = 0;
     }
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    GetRaceContextPtr()->ClearSlots();
-    ClRomTable_PurgeAll();
+    Race_FreeObjects();
     lakitu = 0;
     jyugemuFlag = 0;
     jyugemuReverse = 0;
@@ -499,10 +497,7 @@ clGameSingle::~clGameSingle() {
     g_pathManager = 0;
     scene = 0;
     environment = 0;
-    SetPlayerCarObject(0);
-    teSingleton<clItemBoxManager>::DeleteInstance();
-    CoinSystem_Shutdown();
-    g_raceCamera = 0;
+    Race_FreePlayerAndCoins();
     AutoDrivePath_Free();
     SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
@@ -782,19 +777,9 @@ void clGameSingle::Draw() {
         AutoDrive_DebugDraw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        for (int i = 0; i < 8; i++) {
-            KartDriver *kart = RaceSlot_GetDriverPtr(i);
-            if (kart != 0) {
-                kart->UpdateHomingMarker();
-                kart->DrawHomingMarker();
-            }
-        }
+        Race_DrawHomingMarkers();
         g_carObjects[0]->Render(0);
-        CoinRows_DrawTimed();
-        teSingleton<clItemBoxManager>::GetInstance()->Draw();
-        DrawManager_FlushFrame();
-        environment->RenderSubsystemPass4_Timed();
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+        Race_DrawCoinsAndTransparent(environment);
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
         if (IsRaceStarted() == 1) {
             hud->DrawMasked(g_hudPartMask0);
@@ -807,10 +792,7 @@ void clGameSingle::Draw() {
         hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 |
                               g_hudPartMask13 | g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
         hud->DrawMasked(g_hudPartMask12);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
-        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
-        scene->Render();
+        Race_FinishScene(scene);
     }
     hud->DrawMasked(g_hudPartMask16);
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);

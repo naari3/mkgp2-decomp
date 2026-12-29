@@ -97,6 +97,7 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | Function | File | What happens | Sure |
 |---|---|---|---|
 | `clCGameDN::PredictLanding` | clCGameDN.cpp | Both branches give the camera the same drift. | asm |
+| `clTestMode::OperationTime_Page` | clTestMode.cpp | Divides the play seconds by the play count (`divwu`) before it checks the count for 0, so with no play counted yet it divides by zero (undefined result on the PowerPC, no trap); the average is then set to 0. The PC port's sanitizer build reports it on the test menu's operation time page. | asm |
 | `clEnemyRunInterface::KartCollisionCheck` | clEnemyRunInterface.cpp | ApplyHitMovement is called with scale 1, which leaves the position as it is. | asm |
 | `clEnemyThink::Update` | clEnemyThink.cpp | The debug line's arguments are out of order (speed printed from the path number); the line is never shown in this build. | asm |
 | `clEnemyThinkBoxGrandPrix::CalcTargetSpeed` | clEnemyThinkBox.cpp | CatchUpBonus and HoldBackBonus add their bonus only on the frame the pace state starts (each returns 0 unless the state is still free, and sets it). Maybe meant as a kick. | asm |

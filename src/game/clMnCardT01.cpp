@@ -53,7 +53,7 @@ static unsigned char CardCreditReady() {
 
 clMnCardT01::clMnCardT01(int id) :
     clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0),
-    coins(CreditMgr_GetCoinCount(0, -1)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
+    coins(CreditMgr_GetCoinCount(0)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
     prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 4)) {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     int initialTimer = g_cardMenuTimeouts[1];
@@ -129,7 +129,7 @@ void clMnCardT01::Select() {
     if (selection > 1) {
         cursor = 1;
     }
-    int coins = CreditMgr_GetCoinCount(0, -1);
+    int coins = CreditMgr_GetCoinCount(0);
     if (this->coins != coins) {
         timer = g_cardMenuRetryTimeouts[1] + 1;
     }
@@ -247,7 +247,7 @@ void clMnCardT01::Update() {
     case STATE_FADE_IN: {
         fader->TickFade();
         if (fader->Done()) {
-            int coins = CreditMgr_GetCoinCount(0, -1);
+            int coins = CreditMgr_GetCoinCount(0);
             if (this->coins != coins) {
                 timer = g_cardMenuRetryTimeouts[1] + 1;
             }
@@ -307,7 +307,7 @@ void clMnCardT01::Update() {
     case STATE_FINISH:
         prompt->FadeOut();
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
-        if (detail->state == 6) {
+        if (detail->state == ChoicePanel::STATE_CLOSED) {
             state = STATE_DONE;
         }
         break;
@@ -322,7 +322,7 @@ void clMnCardT01::Update() {
         TextRenderer::GetInstance()->Draw(&texts[2], 4);
     }
     if (detail) {
-        if (state == 5) {
+        if (state == STATE_WAIT_PROMPT) {
             detail->Update(0, 0);
         } else {
             detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);

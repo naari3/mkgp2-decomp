@@ -80,7 +80,7 @@ inline void CardRead::TickInsert() {
         press = 0;
         this->panel->Choose(0, 0);
     }
-    if (this->msg->state == 0) {
+    if (this->msg->state == FlowPanel::STATE_CLOSED) {
         this->panel->Update(dir, press);
         this->timeLeft -= 1.0f / 60.0f;
         if (this->timeLeft < 0.0f) {
@@ -102,7 +102,7 @@ inline void CardRead::TickInsert() {
         if (GetInput()) {
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         }
-        if (this->timeLeft > 0.0f && this->msg->state == 0) {
+        if (this->timeLeft > 0.0f && this->msg->state == FlowPanel::STATE_CLOSED) {
             this->msg->SetLayout(FLOWMSG_INSERT_CARD);
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             if (this->prompted == 0) {
@@ -248,7 +248,7 @@ inline unsigned char CardRead::ConsumeRetry() {
     Sci2Card_ResetRetryAndStatus();
     if (this->retries <= 0) {
         this->state = CardRead::STATE_RETRY_OUT;
-        if (this->msg->state != 0) {
+        if (this->msg->state != FlowPanel::STATE_CLOSED) {
             this->msg->Close();
         }
         this->msg->SetLayout(FLOWMSG_START_WITHOUT_CARD);
@@ -259,7 +259,7 @@ inline unsigned char CardRead::ConsumeRetry() {
 }
 
 inline void CardRead::TickEject() {
-    if (this->msg->layout != FLOWMSG_TAKE_CARD && this->msg->state == 0) {
+    if (this->msg->layout != FLOWMSG_TAKE_CARD && this->msg->state == FlowPanel::STATE_CLOSED) {
         this->msg->SetLayout(FLOWMSG_TAKE_CARD);
         this->msg->autoClose = 0;
     }
@@ -301,7 +301,7 @@ inline void CardRead::Finish() {
 }
 
 inline void CardRead::TickRetryOut() {
-    if (this->msg->state == 0) {
+    if (this->msg->state == FlowPanel::STATE_CLOSED) {
         Finish();
     }
 }
@@ -310,7 +310,7 @@ inline void CardRead::Update() {
     switch (this->state) {
     case CardRead::STATE_OPEN:
         card_insert_state_machine();
-        if (this->panel->state == 1) {
+        if (this->panel->state == ChoicePanel::STATE_CHOOSING) {
             this->state = CardRead::STATE_INSERT;
             SetRumbleOutput(0, 1);
         }
@@ -331,7 +331,7 @@ inline void CardRead::Update() {
         TickEject();
         break;
     case CardRead::STATE_FINISH:
-        if (this->panel->state == 6) {
+        if (this->panel->state == ChoicePanel::STATE_CLOSED) {
             this->state = CardRead::STATE_DONE;
         }
         break;
@@ -339,7 +339,7 @@ inline void CardRead::Update() {
         TickRetryOut();
         break;
     case CardRead::STATE_NOTICE:
-        if (this->msg->state == 0) {
+        if (this->msg->state == FlowPanel::STATE_CLOSED) {
             this->state = this->next;
         }
         break;

@@ -102,7 +102,7 @@ extern "C" void Item_Tick_Block(ItemObject *item) {
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_ShellPile_Spawn(item, context);
-    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position);
     Item_Finish(item);
 }
 
@@ -125,7 +125,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(item, context->driver);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -170,7 +170,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                                    ItemAlias_HitRemapLookup(item->kind), 0);
+                                    ItemAlias_HitRemapLookup(item->kind));
         }
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
@@ -209,14 +209,14 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_React(item, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (item->CheckWallCollision(&wallNormal, 0)) {
+        if (item->CheckWallCollision(&wallNormal)) {
             Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, SE_ITEM_LAND, HITFX_LARGE);
         }
         if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if (item->subStep == ITEM_TOSS_FLY) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, HITFX_LARGE);
-                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position, 0);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position);
                     item->subStep = ITEM_TOSS_LANDED;
                 }
                 Item_Stop(item);
@@ -229,7 +229,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (item->RemoveHitEntry(context->timers[0], 0)) {
+        if (item->RemoveHitEntry(context->timers[0])) {
             Item_HitOff(item);
             Item_Dispose(item);
         }

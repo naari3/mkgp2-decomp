@@ -132,7 +132,7 @@ void ItemObjectManager::TickActiveItems() {
 }
 /* The ground type and height under pos, for the shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {
-    return ItemObject_GetGroundTypeAt(pos, height, 0);
+    return ItemObject_GetGroundTypeAt(pos, height);
 }
 
 /* Ground pitch along the slot's forward and lateral axes. */
@@ -151,7 +151,7 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
     float mtx[3][4];
 
     slot->center.y += 1.0f;
-    shadowObj->BindMatrixSource(mtx, 0);
+    shadowObj->BindMatrixSource(mtx);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
     Mtx44_Scale_Uniform(scale, m, m);

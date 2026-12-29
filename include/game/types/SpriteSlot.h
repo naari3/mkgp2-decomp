@@ -50,7 +50,7 @@ struct SpriteSlot {
     /* 0x034 */ float matrix[3][4];  /* SpriteSlot::SetMatrixSourceEnabled */
 
     void SetSpeed(float speed);
-    void SetAnim(signed char anim, float frame);
+    void SetAnim(signed char anim, float frame = 0.0f);
     void ClearAnimSpeed();
     void SetMatrixSourceEnabled(signed char enabled);
     void SetTranslateDxDy(float dx, float dy);

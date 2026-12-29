@@ -143,7 +143,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 2.5f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 2.5f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -188,7 +188,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind));
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
@@ -226,7 +226,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(&wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult) != 0) {
             if (sub->bounces != 0) {
                 sub->bounces--;
             }
@@ -328,7 +328,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
-    if (self->CheckWallCollision(&normal, 0)) {
+    if (self->CheckWallCollision(&normal)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) && landed != 0) {
@@ -379,6 +379,6 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     Item_ShellPile_Spawn(item, state);
-    SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position, 0);
+    SoundMgr_PlaySE_Positional(SE_TARU_SHATTER, item->position);
     Item_Finish(item);
 }

@@ -122,7 +122,7 @@ inline void CardRenew::TickCreate() {
             this->msg->autoClose = 0;
         }
     } else if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
-        if (this->msg->state != 0) {
+        if (this->msg->state != FlowPanel::STATE_CLOSED) {
             this->msg->Close();
         }
     }
@@ -215,8 +215,8 @@ inline void CardRenew::Update() {
         TickEject();
         break;
     case CardRenew::STATE_CLOSE:
-        if (this->noticeOnly != 0 || (this->credit->done != 0 && this->panel->state == 6)) {
-            if (this->msg->state == 0) {
+        if (this->noticeOnly != 0 || (this->credit->done != 0 && this->panel->state == ChoicePanel::STATE_CLOSED)) {
+            if (this->msg->state == FlowPanel::STATE_CLOSED) {
                 this->state = CardRenew::STATE_DONE;
             }
         }
@@ -224,7 +224,7 @@ inline void CardRenew::Update() {
     case CardRenew::STATE_DONE:
         break;
     case CardRenew::STATE_NOTICE:
-        if (this->msg->state == 0) {
+        if (this->msg->state == FlowPanel::STATE_CLOSED) {
             PlayerData_ResetForFlow();
             this->msg->autoClose = 0;
             if (this->rewrite == 1) {

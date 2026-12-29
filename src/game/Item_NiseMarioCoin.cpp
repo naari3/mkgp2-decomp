@@ -102,7 +102,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(7.0f, DEG_TO_RAD(150.0f), 0.3f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(7.0f, DEG_TO_RAD(150.0f), 0.3f, self, ITEMHOLD_FADE_IN);
         sub->phase += 1.0f / 240.0f;
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
@@ -186,8 +186,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         if (hit == ITEMCOLL_HIT) {
             self->DispatchHit(0, &self->position, 0);
         }
-        Item_HitOffAndStop(self);
-        Item_React(self, ITEM_REACT_HIT_KART);
+        Item_StopAndReact(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
@@ -226,7 +225,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
         self->rotation.y -= DEG_TO_RAD(360.0f);
     }
-    if (self->RemoveHitEntry(w->timers[0], 0)) {
+    if (self->RemoveHitEntry(w->timers[0])) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);
     }

@@ -204,14 +204,14 @@ KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     if (characterId < 0 || characterId >= CHARA_COUNT) {
         return;
     }
-    KartModelFiles *files = GetKartModelNameEntry(characterId, -1);
+    KartModelFiles *files = GetKartModelNameEntry(characterId);
     CharacterData *chara = GetCharacterDataEntry(characterId);
     kart = new clNormal3D(files->full, 0);
     body = new clNormal3D(chara->driver_model, 0);
     hand = new clNormal3D(chara->bone_model, 0);
     effect = new clNormal3D(chara->bone_b_model, 0);
-    kart->SetAnimBinding(follow, 0);
-    body->SetAnimBinding(follow, 0);
+    kart->SetAnimBinding(follow);
+    body->SetAnimBinding(follow);
     body->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 0x31; i++) {
         if (chara->anims[i] != 0) {
@@ -456,7 +456,7 @@ int KPPlayerKart::Update(float target) {
         }
         HSD_JObj *joint = attachJoint;
         HSD_JObjSetupMatrix(joint);
-        attach->SetAnimBinding(joint->mtx, 0);
+        attach->SetAnimBinding(joint->mtx);
         attach->Exec();
         attach->DriveAnimMatrix();
     }
@@ -475,7 +475,7 @@ void KPPlayerKart::Draw() {
     body->RenderJObjTree(7);
     if (attach != 0 && (j = attachJoint) != 0) {
         HSD_JObjSetupMatrix(j);
-        attach->SetAnimBinding(j->mtx, 0);
+        attach->SetAnimBinding(j->mtx);
         attach->DriveAnimMatrix();
         attach->RenderJObjTree(7);
     }

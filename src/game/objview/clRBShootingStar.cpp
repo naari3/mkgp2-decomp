@@ -56,7 +56,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
         return;
     }
     model = new clNormal3D(g_shootingStarModelName, 0);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = new ShootingStar[count];
     int i;
@@ -198,7 +198,7 @@ void clRBShootingStar::Draw() {
             Mtx_GetTranslation(&pos, p->matrix);
             if (Cull_SphereVisible(&pos, 50.0f)) {
                 model->SetAnimFrame(p->age);
-                model->SetAnimBinding(p->matrix, 0);
+                model->SetAnimBinding(p->matrix);
                 model->Exec();
                 model->DriveAnimMatrix();
                 model->RenderJObjTree(7);
@@ -215,7 +215,7 @@ void clRBShootingStar::Draw() {
             m[0][3] = q->pos.x;
             m[1][3] = q->pos.y;
             m[2][3] = q->pos.z;
-            billboard->SetColorAlphaOnly(q->alpha, 0);
+            billboard->SetColorAlphaOnly(q->alpha);
             ch.PushTransform(m);
         }
     }

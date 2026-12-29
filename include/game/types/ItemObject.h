@@ -90,7 +90,7 @@ struct ItemObject {
     void DestroySlots();
     /* Members from free functions (tools/helpers/to_member.py). */
     void EaseScale(float scalar);
-    int CheckWallCollision(Vec *outNormal, Vec *outHitPosition);
+    int CheckWallCollision(Vec *outNormal = 0, Vec *outHitPosition = 0);
     void HomingScanAndSteer(float *yaw, int scanEnabled);
     int AdvanceFallingDrop(float clearance, int *landed, float *outGroundY);
     void AccelClampVelocity(float maxSpeed, float increment);
@@ -111,7 +111,7 @@ struct ItemObject {
     void DispatchHit(signed char kind, Vec *pos, KartDriver *kart);
     KartDriver *GetContactKart();
     int AddHitEntry();
-    unsigned char RemoveHitEntry(int unused, int *outTotal);
+    unsigned char RemoveHitEntry(int unused, int *outTotal = 0);
     void ApplyEffectToTarget(KartDriver *target, int collision);
     void FreeToPool();
 };
@@ -152,6 +152,13 @@ enum ItemReaction {
     ITEM_REACT_WALL = 7,     /* hit a wall with no bounces left */
     ITEM_REACT_LANDED = 8,   /* a dropped item came to rest on the ground */
     ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
+};
+
+/* How the functions that put an item in its driver's hand bring it in. */
+enum ItemHoldMode {
+    ITEMHOLD_AS_IS = 0,
+    ITEMHOLD_FADE_IN = 1,
+    ITEMHOLD_GROW = 2 /* HoldInHand only: to full size over ten frames */
 };
 
 /* The first two values of an item's step and subStep: most item ticks open

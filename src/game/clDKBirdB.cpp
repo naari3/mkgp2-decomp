@@ -59,7 +59,7 @@ static const MarkerPath sPaths[3] = {
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D(sModelName, 0);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     markers = new DKBirdMarker[3];
     markers[0].state = DKBIRD_WAIT;
     markers[1].state = DKBIRD_WAIT;

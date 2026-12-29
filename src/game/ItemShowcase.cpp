@@ -156,7 +156,7 @@ bool ItemShowcase::Update() {
         }
     }
     if (loaded) {
-        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, RES_CP_DEMO_PRIZE, 0);
+        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, RES_CP_DEMO_PRIZE);
     }
     if (model != 0) {
         model->SetAlpha(alpha);

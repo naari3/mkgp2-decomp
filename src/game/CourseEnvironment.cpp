@@ -644,7 +644,7 @@ inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCoun
                 added->joint = models[0]->ResolveJointByName(added->jointName);
                 added->references = 0;
                 if (added->model) {
-                    added->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+                    added->model->SetAnimLoop();
                 }
             } else {
                 added->filename = 0;
@@ -707,7 +707,7 @@ int CourseEnvironment::Load(int course) {
             this->objects[i].model = new clNormal3D(this->objects[i].filename, 0);
             this->objects[i].joint = models[0]->ResolveJointByName(this->objects[i].jointName);
             if (this->objects[i].model && g_gameMode != GAMEMODE_VS) {
-                this->objects[i].model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+                this->objects[i].model->SetAnimLoop();
             }
         }
     }
@@ -1116,7 +1116,7 @@ void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3
         lo = hi - 2.0f;
     }
     if (lo <= pos.z && pos.z <= hi) {
-        obj->BindMatrixSource(mtx, 0);
+        obj->BindMatrixSource(mtx);
         obj->DriveAnimMatrix();
         obj->RenderJObjTree(7);
     }

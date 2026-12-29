@@ -68,14 +68,14 @@ struct clMnSystem01Single : clSceneInterface {
         if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             state = MNFACTORY_CARD;
         } else {
-            state = 2;
+            state = MNFACTORY_CHARA;
         }
     }
     void Factory(int id, int mode, int chara) {
         switch (id) {
         case 0:
-        case 2:
-        case 3:
+        case MNFACTORY_CHARA:
+        case MNFACTORY_NAME:
         case 4:
         case 6:
         case 12:

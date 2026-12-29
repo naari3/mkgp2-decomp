@@ -39,7 +39,7 @@ struct clCardPrinterChecker : clInterface {
     void DrawLeftChoice() {
         ResCtrl rc;
         rc.resId = RES_SEL_BLUE_DISC_0 + (frames >> 4) % 5;
-        rc.Show(leftX, y, 1.0f);
+        rc.Show(leftX, y);
         rc.DrawOnce(0);
     }
     int StepStart() {
@@ -196,7 +196,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
     case 4: {
         TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,"%s",g_printerCheckerTexts[8+isEnglishVersion()]);
         ResCtrl rc;
-        rc.resId=RES_SEL3_CARD_INSERT; rc.Show(320.0f,348.0f,1.0f);
+        rc.resId=RES_SEL3_CARD_INSERT; rc.Show(320.0f,348.0f);
         rc.DrawOnce(0);
         break;
     }
@@ -221,7 +221,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         DrawLeftChoice();
         { ResCtrl right;
         right.resId=RES_SEL_RED_BUTTON_0+(frames>>4)%4;
-        right.Show(rightX,y,1.0f);
+        right.Show(rightX,y);
         right.DrawOnce(0); }
         break;
     }

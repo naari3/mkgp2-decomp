@@ -99,7 +99,7 @@ void clDKRain::Update() {
 
 void clDKRain::Draw() {
     if (jungleRain && alpha > 0.0f) {
-        jungleRain->SetColorAlphaOnly(alpha, 0);
+        jungleRain->SetColorAlphaOnly(alpha);
         jungleRain->RenderJObjTree(7);
     }
     if (!inZone) {

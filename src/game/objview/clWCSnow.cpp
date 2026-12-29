@@ -253,7 +253,7 @@ void clWCSnow::Draw() {
                 m[0][3] = px;
                 m[1][3] = py;
                 m[2][3] = z;
-                model->SetColorAlphaOnly(p->alpha, 0);
+                model->SetColorAlphaOnly(p->alpha);
                 ch.PushTransform(m);
             }
         }

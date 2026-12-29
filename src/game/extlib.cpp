@@ -39,7 +39,11 @@ struct HSD_TECnst;
 /* Defined below. */
 void GXChannel_PushChannelColors(HSD_TECnst *clist);
 
-/* A TEV constant, as sysdolphin texp.h has it */
+/* A TEV constant, as sysdolphin texp.h has it. `type` is HSD_TE_CNST, `comp`
+ * says which components it sets and `ctype` how `val` is stored. */
+enum { HSD_TE_CNST = 4 };
+enum { HSD_TE_RGB = 1 };
+enum HSD_TECnstType { HSD_TE_U8, HSD_TE_U16, HSD_TE_U32, HSD_TE_F32, HSD_TE_F64 };
 struct HSD_TECnst {
     int type;         /* 0x00 */
     HSD_TECnst *next; /* 0x04 */
@@ -188,20 +192,18 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
 
     u32 changed = 0;
     while (clist != 0) {
-        if (!(clist->type == 4)) {
-            __assert(__FILE__, 0x368, "clist->type == HSD_TE_CNST");
-        }
+        HSD_ASSERT(872, clist->type == HSD_TE_CNST);
         if (clist->reg < 8) {
             changed |= 1 << clist->reg;
-            if (clist->comp == 1) {
+            if (clist->comp == HSD_TE_RGB) {
                 switch (clist->ctype) {
-                case 0: {
+                case HSD_TE_U8: {
                     GXColor col = *(GXColor *)clist->val;
                     col.a = reg[clist->reg].a;
                     reg[clist->reg] = col;
                     break;
                 }
-                case 2: {
+                case HSD_TE_U32: {
                     u32 *ptr = (u32 *)clist->val;
                     reg[clist->reg].r = ptr[0] < 0x100 ? ptr[0] : 0xFF;
                     reg[clist->reg].g = ptr[1] < 0x100 ? ptr[1] : 0xFF;
@@ -213,14 +215,14 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
                     int g;
                     int b;
                     switch (clist->ctype) {
-                    case 1: {
+                    case HSD_TE_U16: {
                         u16 *ptr = (u16 *)clist->val;
                         r = ptr[0];
                         g = ptr[1];
                         b = ptr[2];
                         break;
                     }
-                    case 3: {
+                    case HSD_TE_F32: {
                         float *ptr = (float *)clist->val;
                         r = 255.0f * ptr[0];
                         g = 255.0f * ptr[1];
@@ -244,19 +246,19 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
                 int x;
                 int val;
                 switch (clist->ctype) {
-                case 0:
+                case HSD_TE_U8:
                     x = *(u8 *)clist->val;
                     val = x;
                     break;
-                case 1:
+                case HSD_TE_U16:
                     x = *(u16 *)clist->val;
                     val = (x > 0xFF ? 0xFF : x < 0 ? 0 : x) & 0xFF;
                     break;
-                case 2:
+                case HSD_TE_U32:
                     x = *(u32 *)clist->val;
                     val = (x > 0xFF ? 0xFF : x < 0 ? 0 : x) & 0xFF;
                     break;
-                case 3:
+                case HSD_TE_F32:
                     x = 255.0f * *(float *)clist->val;
                     val = (x > 0xFF ? 0xFF : x < 0 ? 0 : x) & 0xFF;
                     break;

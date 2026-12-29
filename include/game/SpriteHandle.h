@@ -12,7 +12,7 @@ extern "C" {
 
 unsigned char PreloadResource(int id);
 int ReleaseResource(int id);
-unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2);
+unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
 void SpriteHandlePool_GC(void);
 void SpriteHandle_Destroy(int h);
 void SpriteHandle_DrawAllLayersThunk2(void);

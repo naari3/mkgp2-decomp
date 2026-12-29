@@ -224,7 +224,7 @@ struct BLObstacles {
                 model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
             }
         }
-        model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        model[6]->SetAnimLoop();
         for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
             Vec d;
             obstacles[j].a = g_biribiriObstacles[j].a;
@@ -294,7 +294,7 @@ clCGamePC::clCGamePC() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);

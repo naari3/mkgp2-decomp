@@ -273,9 +273,9 @@ inline void BlackShell::Draw() {
     if (alpha <= 0.0f) {
         return;
     }
-    model->SetAnimBinding(mtx, 0);
+    model->SetAnimBinding(mtx);
     model->DriveAnimMatrix();
-    model->SetColorAlphaOnly(alpha, 0);
+    model->SetColorAlphaOnly(alpha);
     model->RenderJObjTree(7);
     effect->Draw();
 }
@@ -312,7 +312,7 @@ inline void KoopaFireball::Draw() {
         PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
         PSMTXConcat(m, rot, m);
         SetTranslation(m, flames[i].pos);
-        model->SetColorAlphaOnly(alpha, 0);
+        model->SetColorAlphaOnly(alpha);
         channel.PushTransform(m);
         scale = flames[i].scale * g_koopaFlameInnerScale;
         alpha = flames[i].alpha * g_koopaFlameInnerAlpha;
@@ -322,13 +322,13 @@ inline void KoopaFireball::Draw() {
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
         SetTranslation(m, flames[i].pos);
-        model->SetColorAlphaOnly(alpha, 0);
+        model->SetColorAlphaOnly(alpha);
         channel.PushTransform(m);
     }
 }
 
 inline void BossKoopa::Draw() {
-    if (state >= 4) {
+    if (state >= KOOPA_STOPPED) {
         return;
     }
     anims[state]->RenderJObjTree(7);
@@ -420,8 +420,7 @@ inline void BlackShell::AttachToJoint() {
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
 
-/* Throws a coin of kind (0, 1 or 2: slower, flatter or higher with a
- * trail) from pos in direction angle, when card play is on. */
+/* Throws a coin of kind (enum CoinShotKind) from pos in direction angle, when card play is on. */
 inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
     if (!IsCardPlayAvailable()) {
         return;
@@ -449,16 +448,16 @@ inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
     shots[idx].vel.y = 3.0f;
     shots[idx].vel.z = 3.0f * LUTTrig_CosDeg(angle);
     switch (kind) {
-    case 0:
+    case COINSHOT_SLOW:
         shots[idx].vel.x *= 0.9f;
         shots[idx].vel.z *= 0.9f;
         break;
-    case 1:
+    case COINSHOT_FLAT:
         shots[idx].vel.x *= 1.45f;
         shots[idx].vel.z *= 1.45f;
         shots[idx].vel.y *= 0.73f;
         break;
-    case 2:
+    case COINSHOT_HIGH:
         shots[idx].vel.x *= 0.9f;
         shots[idx].vel.z *= 0.9f;
         shots[idx].vel.y *= 1.4f;
@@ -658,7 +657,7 @@ inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
 }
 
 static inline void StartAnim(clNormal3D *&model) {
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop();
     model->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
 }
 
@@ -796,9 +795,9 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D("boss_koopa_end.dat", 0);
     }
     effect = new clNormal3D("koopadead.dat", 0);
-    body->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    hand->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    effect->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    body->SetAnimLoop();
+    hand->SetAnimLoop();
+    effect->SetAnimLoop();
     scene = new clACamera("challenge_demo_KP_end.dat");
     scene->Start(0.0f, 1.0f);
     spinA = body->ResolveJointByName("KP_callenge_zyougan01_joint");
@@ -836,7 +835,7 @@ clCGameKP::clCGameKP() {
     audio->StopEngineSE(1);
     playerKart = new KPPlayerKart(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     ChallengeGame_CreateHud(&hud);
@@ -1562,12 +1561,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
             defeatDemo->scene->GetInterest(&coinPos);
-            particles->Spawn(2, coinPos, 10.0f);
-            particles->Spawn(2, coinPos, 25.0f);
-            particles->Spawn(2, coinPos, 50.0f);
-            particles->Spawn(2, coinPos, -10.0f);
-            particles->Spawn(2, coinPos, -25.0f);
-            particles->Spawn(2, coinPos, -50.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, 10.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, 25.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, 50.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, -10.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, -25.0f);
+            particles->Spawn(COINSHOT_HIGH, coinPos, -50.0f);
         }
         if (hud->ResultOverlayDone()) {
             return TransitionToResult();

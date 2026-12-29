@@ -20,7 +20,7 @@ struct Sprite {
     /* 0x24 */ const char *name;    /* animation file name */
     /* 0x28 */ struct SpriteAnimData *data;
     /* 0x2C */ int pad2C;
-    Sprite(int anim, unsigned char preload, short *params); /* params: -1 terminated, or none; loop is not set */
+    Sprite(int anim, unsigned char preload = 1, short *params = 0); /* params: -1 terminated, or none; loop is not set */
     Sprite(int anim, int loop, float x, float y);
     Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
     ~Sprite();
@@ -47,7 +47,7 @@ struct Sprite {
     unsigned char IsRunning();
     unsigned char AdvanceAnim(float dt);
     short * FindParam(short key);
-    void SetupAnim(int id, unsigned char preload, short *params);
+    void SetupAnim(int id, unsigned char preload = 1, short *params = 0);
     int Release();
     int Preload();
     unsigned char Load(int id, unsigned char preload, short *params);

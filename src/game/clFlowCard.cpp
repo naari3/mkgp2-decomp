@@ -98,7 +98,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         ResCtrl rc;                                                     \
         rc.mode = RESCTRL_TEV_COLOR;                                    \
         rc.SetSize(640.0f, 480.0f);                         \
-        rc.Show(320.0f, 240.0f, 1.0f);              \
+        rc.Show(320.0f, 240.0f);              \
         rc.SetColor(0xFF);                                              \
         rc.DrawOnce(6);                                            \
         TextManager t;                                                  \
@@ -107,7 +107,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         t.advance = -2.0f;                                       \
         t.color = 0xFFFFFFFF;                                           \
         t.SetPos(320.0f, 240.0f);                    \
-        t.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));         \
+        t.SetTexture(GetLangText(LANG_CALL_ATTENDANT));         \
         t.ApplyAlign();                                                \
         TextRenderer::GetInstance()->Draw(&t, 7);                              \
         t.SetPos(320.0f, 270.0f);                    \
@@ -167,7 +167,7 @@ struct CardRenew {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
 };
@@ -242,7 +242,7 @@ struct NewCardBuy {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
 };
@@ -301,7 +301,7 @@ struct CardRead {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
     void Eject(int text) {
@@ -352,7 +352,7 @@ struct SpritePair {
     OwnedSprite a;
     OwnedSprite b;
     unsigned char show;
-    SpritePair() : a(new Sprite(0x4A, 1, 0)), b(new Sprite(0x74, 1, 0)) {
+    SpritePair() : a(new Sprite(0x4A)), b(new Sprite(0x74)) {
         Sprite *s = a.get();
         s->SetPos(193.0f, 450.0f);
         (a.get())->SetLoop(1);
@@ -388,7 +388,7 @@ const float g_cardEntryCaptionSpacing[2] = { -4.0f, -2.5f };
 inline ResCtrl KeyLabel::MakeResCtrl() const {
     ResCtrl r;
     r.resId = res;
-    r.Show(x, y, 1.0f);
+    r.Show(x, y);
     return r;
 }
 

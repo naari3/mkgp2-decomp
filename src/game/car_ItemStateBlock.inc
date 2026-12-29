@@ -43,42 +43,42 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { 
     idx = ItemTable_Find(sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
-            return 2;
+            return ITEMAPPLY_NO_HIT;
         }
         if (itemId == ITEM_BLOCK_M || itemId == ITEM_BLOCK_L) {
             int st = this->owner->driver->chara;
             if (st == CHARA_MARIO || st == CHARA_LUIGI) {
-                return 2;
+                return ITEMAPPLY_NO_HIT;
             }
         }
         this->curItemId = itemId;
         this->Projectile(idx, source);
-        return 0;
+        return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sTrapItems, 0xb, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
-            return 2;
+            return ITEMAPPLY_NO_HIT;
         }
         this->curItemId = itemId;
         this->Trap(idx, source);
-        return 0;
+        return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sExplosionItems, 0x9, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
-            return 2;
+            return ITEMAPPLY_NO_HIT;
         }
         this->curItemId = itemId;
         this->Explosion(idx, source);
-        return 0;
+        return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
         clPlayCamera *bb;
 
         if (this->curItemId >= 0) {
-            return 2;
+            return ITEMAPPLY_NO_HIT;
         }
         this->curItemId = itemId;
         this->damage->TornadoLift(&this->owner->movement->orientation);
@@ -92,18 +92,18 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { 
         vt.Set(m2->orientation.m[3][0], m2->orientation.m[3][1], m2->orientation.m[3][2]);
         bb->SetFixedPosition(&vt);
         this->effect = sTornadoItems[idx].effect;
-        return 0;
+        return ITEMAPPLY_STARTED;
     }
     idx = ItemTable_Find(sBossGrabItems, 0x1, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
-            return 2;
+            return ITEMAPPLY_NO_HIT;
         }
         this->curItemId = itemId;
         TryStartBossGrab(this, source, idx);
-        return 0;
+        return ITEMAPPLY_STARTED;
     }
-    return 1;
+    return ITEMAPPLY_NOT_HERE;
 }
 
 static void ItemVec3Set(Vec *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }

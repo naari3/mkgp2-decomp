@@ -1453,7 +1453,7 @@ clModelGroup::clModelGroup(ModelEntry *entry) {
     models = 0;
     obj = 0;
     obj = new clNormal3D(entry->desc, 0);
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop();
     for (int i = 0;; i++) {
         ModelDef *d =
             (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */

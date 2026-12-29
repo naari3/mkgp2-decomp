@@ -108,7 +108,7 @@ public:
     virtual void Draw() {
         ResCtrl rc;
         rc.resId = resId;
-        rc.Show(tracks[3].Get(), tracks[4].Get(), 1.0f);
+        rc.Show(tracks[3].Get(), tracks[4].Get());
         if (tracks[0].active == 1) {
             rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tracks[0].Get()) & 0xFF));
         }
@@ -210,7 +210,7 @@ public:
         ResCtrl ctrl;
         ctrl.mode = RESCTRL_TEV_COLOR;
         ctrl.SetSize(640.0f, 480.0f);
-        ctrl.Show(320.0f, 240.0f, 1.0f);
+        ctrl.Show(320.0f, 240.0f);
         unsigned char a = (unsigned char)(255.0f * tracks[0].value);
         ctrl.SetColor((r << 24) | (g << 16) | (b << 8) | a);
         ctrl.DrawOnce(layer);

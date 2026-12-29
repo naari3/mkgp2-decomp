@@ -266,7 +266,7 @@ int ItemObject::CheckCollision()
         switch (result) {
         case ITEMCOLL_BLOCKED:
             if (st->HasFlag(ITEMFX_SHIELD)) {
-                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
+                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
@@ -308,7 +308,7 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
     switch (collision) {
     case ITEMCOLL_BLOCKED:
         if (bus->HasFlag(ITEMFX_SHIELD)) {
-            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position, 0);
+            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
         }
     case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
@@ -750,9 +750,9 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         e->sprite.flags = SPRITE_OWN_ANIM;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {
-            e->sprite.SetAnim(1, 0.0f);
+            e->sprite.SetAnim(1);
         } else {
-            e->sprite.SetAnim(0, 0.0f);
+            e->sprite.SetAnim(0);
         }
         e->sprite.SetSpeed(1.3000001f);
         e->sprite.animated = 0;
@@ -866,11 +866,11 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     float probeY;
     Vec3_Set(vel, 0.0f, 0.0f, speed);
     Vec2_RotateY(vel, vel, yaw);
-    if (ItemObject_GetGroundTypeAt(pos, &groundY, 0)) {
+    if (ItemObject_GetGroundTypeAt(pos, &groundY)) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &pos, &probe);
-        if (ItemObject_GetGroundTypeAt(probe, &probeY, 0)) {
+        if (ItemObject_GetGroundTypeAt(probe, &probeY)) {
             groundY = pos.y - groundY;
             probe.y = probeY + groundY;
             Vec3_Subtract_DestFirst(vel, &probe, &pos);
@@ -890,14 +890,14 @@ float distance, float heightAdjustment)
     float pitch = 0.0f;
     Vec3_Set(&probe, pitch, pitch, distance);
     TurnAndMove(probe, yaw, origin);
-    if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, 0.0f, 0.0f, -distance);
         TurnAndMove(probe, yaw, origin);
-        if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
             pitch = Vec3_ToPitch(&probe);
@@ -914,14 +914,14 @@ float distance, float heightAdjustment)
     float pitch = 0.0f;
     Vec3_Set(&probe, -distance, pitch, pitch);
     TurnAndMove(probe, yaw, origin);
-    if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, distance, 0.0f, 0.0f);
         TurnAndMove(probe, yaw, origin);
-        if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
             pitch = Vec3_ToPitch(&probe);
@@ -1016,11 +1016,11 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
 
     Vec3_Set(&velocity, 0.0f, 0.0f, 10.0f);
     Vec2_RotateY(&velocity, &velocity, yaw);
-    if (ItemObject_GetGroundTypeAt(*origin, &firstHeight, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(*origin, &firstHeight) != 0) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, origin, &probe);
-        if (ItemObject_GetGroundTypeAt(probe, &secondHeight, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &secondHeight) != 0) {
             firstHeight = origin->y - firstHeight;
             probe.y = secondHeight + firstHeight;
             Vec3_Subtract_DestFirst(&velocity, &probe, origin);
@@ -1064,7 +1064,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
         }
-        SoundMgr_PlaySE_Positional(SE_GROUND_EXPLOSION, position, 0);
+        SoundMgr_PlaySE_Positional(SE_GROUND_EXPLOSION, position);
     }
 }
 
@@ -1192,8 +1192,7 @@ void ItemObject::DecrementCategoryBudget() {
 /* ==== the hand joint transform (0x800dabbc) ==== */
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
- * plus the character's hand height, turned by yaw. Mode 1 also fades it
- * in. */
+ * plus the character's hand height, turned by yaw. mode is an ItemHoldMode. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
@@ -1203,8 +1202,8 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     float offset;
     if (item) {
         switch (mode) {
-        case 0: break;
-        case 1:
+        case ITEMHOLD_AS_IS: break;
+        case ITEMHOLD_FADE_IN:
             item->FadeIn(0.1f);
             break;
         }
@@ -1234,7 +1233,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 /* ==== ItemObject::HoldInHand (0x800da890) ==== */
 /* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset
  * and turned by rotation, scaled by baseScale and the character's hand scale.
- * Mode 1 fades it in, mode 2 grows it to full size over ten frames. */
+ * mode is an ItemHoldMode. */
 void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
 {
     Mtx44 root;
@@ -1249,12 +1248,12 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     float characterScale = Item_HeldScaleForChara(common.driver->chara);
     float scale = baseScale * characterScale;
     switch (mode) {
-    case 0: this->scale = scale; break;
-    case 1:
+    case ITEMHOLD_AS_IS: this->scale = scale; break;
+    case ITEMHOLD_FADE_IN:
         FadeIn(0.1f);
         this->scale = scale;
         break;
-    case 2:
+    case ITEMHOLD_GROW:
         Float_StepUp(&this->scale, scale / 10.0f, scale);
         break;
     }
@@ -1288,9 +1287,9 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
         return;
     }
     switch (mode) {
-    case 0:
+    case ITEMHOLD_AS_IS:
         break;
-    case 1:
+    case ITEMHOLD_FADE_IN:
         FadeIn(0.1f);
         break;
     }
@@ -1311,9 +1310,9 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
         return;
     }
     switch (mode) {
-    case 0:
+    case ITEMHOLD_AS_IS:
         break;
-    case 1:
+    case ITEMHOLD_FADE_IN:
         FadeIn(0.1f);
         break;
     }
@@ -1337,11 +1336,11 @@ float yaw, float length, float bend)
     float heightA, heightB;
     Vec3_Set(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
-    if (ItemObject_GetGroundTypeAt(position, &heightA, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(position, &heightA) != 0) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
-        if (ItemObject_GetGroundTypeAt(probe, &heightB, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &heightB) != 0) {
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
@@ -1496,7 +1495,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     if (item == 0) {
         return;
     }
-    SoundMgr_PlaySE_Positional(sound, item->position, 0);
+    SoundMgr_PlaySE_Positional(sound, item->position);
     DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
     Vec3_ReflectKeepLength(&item->velocity, item->velocity, normal);
@@ -1536,7 +1535,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
         return 0;
     }
     Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
-    if (ItemObject_GetGroundTypeAt(nextPosition, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
         if (*height < targetHeight) {
             *height += heightStep;
             if (targetHeight < *height) {
@@ -1576,7 +1575,7 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
             position.z) != -1) {
             return 0;
         }
-        if (ItemObject_GetGroundTypeAt(position, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(position, &groundY) != 0) {
             if (position.y + velocity.y <
                 (minimumY = clearance * scale + groundY)) {
                 position.y = minimumY;
@@ -1616,7 +1615,7 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
             return 0;
         }
         Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
-        if (ItemObject_GetGroundTypeAt(nextPosition, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
             if (*height < targetHeight) {
                 *height += heightStep;
                 if (targetHeight < *height) {

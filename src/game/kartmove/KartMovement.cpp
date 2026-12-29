@@ -486,7 +486,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         normal.Scale(0.1f * lift);
         supportPoint.Add(normal);
         float height;
-        if (Terrain_GetGroundHeight(&supportPoint, &height, 0, 0) == 1 && height > supportPoint.y) {
+        if (Terrain_GetGroundHeight(&supportPoint, &height) == 1 && height > supportPoint.y) {
             supportPoint.y = height;
         }
     }

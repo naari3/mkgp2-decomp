@@ -34,12 +34,12 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/operator_new.h"
 
+#include "game/ChallengeFrame.h"
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
-#include "game/ChallengeFrame.h"
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
@@ -205,7 +205,7 @@ static void ResetDesc(ResCtrl *rc) {
 }
 inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
     desc.resId = resId;
-    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[i] = desc.CreateHandle(4);
 }
@@ -217,17 +217,17 @@ inline TimerDisplay::TimerDisplay(int input) {
     slide = 0.0f;
     ResCtrl desc;
     desc.resId = RES_DN_DISTANCE_PANEL;
-    desc.Show(g_jumpDistanceHudPos[0].x, g_jumpDistanceHudPos[0].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[0].x, g_jumpDistanceHudPos[0].y);
     digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = RES_BLANK;
-    desc.Show(g_jumpDistanceHudPos[1].x, g_jumpDistanceHudPos[1].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[1].x, g_jumpDistanceHudPos[1].y);
     digits[1] = desc.CreateHandle(4);
-    desc.Show(g_jumpDistanceHudPos[2].x, g_jumpDistanceHudPos[2].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[2].x, g_jumpDistanceHudPos[2].y);
     digits[2] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[3].x, g_jumpDistanceHudPos[3].y, 1.0f);
+    desc.Show(g_jumpDistanceHudPos[3].x, g_jumpDistanceHudPos[3].y);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
@@ -302,7 +302,7 @@ clCGameDN::clCGameDN() {
     SetPlayerCarObject(car);
     g_playerRenderObj = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*car->GetMovement());
     jumpCam = new JDCamera(scene);
@@ -777,9 +777,7 @@ inline void LandingGrid::DrawDigit(GridCell *g) {
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
-            Scene_DrawTransparentAndFog(&scene);
+            Challenge_BeginScene(scene);
             car->Render(0);
             lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();
@@ -1000,7 +998,7 @@ void clCGameDN::UpdateGameplay() {
 
                 Mtx_GetTranslation(&pos, mtx);
                 float ground = 0.0f;
-                Terrain_GetGroundHeight(&pos, &ground, 0, 0);
+                Terrain_GetGroundHeight(&pos, &ground);
                 if (pos.y - ground >= 6.0f) {
                     last = pos;
                     JumpGauge *landing = gauge;

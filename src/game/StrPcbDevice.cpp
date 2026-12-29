@@ -258,8 +258,8 @@ void StrPcb::ClearStatusBits(u8 bits) {
 }
 
 inline void StrPcb::SetNeutralCommands() {
-    SetForceLevel(0x2D);
-    SetDamperLevel(0x14);
+    SetForceLevel(45);
+    SetDamperLevel(20);
     SetVibrationLevel(0);
     SetPositionOffset(0);
     ClearTransient();

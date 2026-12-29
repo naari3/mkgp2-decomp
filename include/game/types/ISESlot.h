@@ -7,13 +7,17 @@ struct ItemObject;
 struct KartDriver;
 struct RaceContextSlot;
 typedef struct ISESlot ISESlot;
+/* ISESlot::subState: the item appears after a delay, waits in the hand and
+ * is gone. */
+enum ISESlotState { ISESLOT_WAITING, ISESLOT_HELD, ISESLOT_RELEASED };
+
 struct ISESlot {
     /* 0x000 */ float timer;
     /* 0x004 */ unsigned char active;
     /* 0x005 */ unsigned char releaseRequested;  /* RequestRelease; FrameUpdate launches the item */
     /* 0x006 */ unsigned char pad_006[0x2];
     /* 0x008 */ int releaseMode;  /* 5 thrown forward (Init), 6 backwards, 3 eaten: KartDriver::ReleaseHeldItem */
-    /* 0x00C */ int subState;
+    /* 0x00C */ int subState;  /* enum ISESlotState */
     /* 0x010 */ int kartIdx;
     /* 0x014 */ int typeId;
     /* 0x018 */ struct ItemObject *item;

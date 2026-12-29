@@ -31,13 +31,13 @@ clTimerDisp::clTimerDisp() {
     visible = 1;
     x = 584.0f;
     y = 56.0f;
-    rings[0] = new Sprite(0xA6, 1, 0);
-    rings[1] = new Sprite(0xA5, 1, 0);
-    rings[2] = new Sprite(0xA4, 1, 0);
-    rings[3] = new Sprite(0xA3, 1, 0);
-    digitSpr[0] = new Sprite(0xA2, 1, 0);
-    digitSpr[1] = new Sprite(0xA1, 1, 0);
-    digitSpr[2] = new Sprite(0xA0, 1, 0);
+    rings[0] = new Sprite(0xA6);
+    rings[1] = new Sprite(0xA5);
+    rings[2] = new Sprite(0xA4);
+    rings[3] = new Sprite(0xA3);
+    digitSpr[0] = new Sprite(0xA2);
+    digitSpr[1] = new Sprite(0xA1);
+    digitSpr[2] = new Sprite(0xA0);
     rings[1]->SetLoop(1);
     rings[3]->SetLoop(1);
     for (int i = 0; i < 4; i++) {

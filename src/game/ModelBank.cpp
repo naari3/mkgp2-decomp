@@ -130,7 +130,7 @@ inline ItemModelSet::ItemModelSet() {
                 *o = 0;
             }
             if (*o) {
-                (*o)->SetColorAlphaOnly(1.0f, 0);
+                (*o)->SetColorAlphaOnly(1.0f);
             }
         }
         extra[i] = new clNormal3D("./item_box.dat", 1);

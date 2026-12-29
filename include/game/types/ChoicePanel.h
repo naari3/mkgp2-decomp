@@ -18,6 +18,15 @@ struct Sprite;
 struct TextManager;
 
 struct ChoicePanel {
+    enum {
+        STATE_OPENING = 0,
+        STATE_CHOOSING,
+        STATE_START_CONFIRM,
+        STATE_CONFIRM,
+        STATE_HIDING,       /* the button that was not chosen leaves */
+        STATE_FADING_OUT,
+        STATE_CLOSED
+    };
     /* mode: the button selected at first (0 = A, 1 = B); active: input is
      * taken; index: the PopupInfo entry giving the button art and texts. */
     ChoicePanel(int mode, int active, int index);
@@ -26,8 +35,7 @@ struct ChoicePanel {
     unsigned char active;            /* 0x00 plays the decide sound on confirm */
     char pad1[3];
     std::vector<Sprite *> sprites;   /* 0x04 the two buttons */
-    int state;                       /* 0x10 0 opening, 1 choosing, 2-3 confirming,
-                                      * 4 hiding, 5 fading out, 6 closed */
+    int state;                       /* 0x10 STATE_* */
     int shownMode;                   /* 0x14 the mode the art shows; -1 forces a refresh */
     int mode;                        /* 0x18 the selected button, 0 = A, 1 = B */
     float ax, ay;                    /* 0x1C button A */

@@ -232,10 +232,10 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->sprite.SetAnim(5, 0.0f);
+                self->sprite.SetAnim(5);
                 self->sprite.SetSpeed(0.0f);
             } else {
-                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetAnim(0);
                 self->sprite.SetSpeed(0.0f);
             }
             Item_BeginFadeIn(self);
@@ -243,9 +243,9 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 1.7f);
+                self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.7f);
             } else {
-                self->HoldInHandEuler(sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
+                self->HoldInHandEuler(sJumboBananaHeldOffset, sJumboBananaHeldRotation, ITEMHOLD_FADE_IN, 3.5f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -270,7 +270,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_HitOnWithShadow(self);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN, 1);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[2] = 0;
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
@@ -370,7 +370,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n, 0)) {
+        if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n)) {
             if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_BounceOffWall(0.1f, 0.0f, self, n, 0, HITFX_MEDIUM);
             } else {
@@ -421,7 +421,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0], 0)) {
+        if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
             Item_HitOff(self);
             chained = w->chained;
             if (chained != 0) {
@@ -443,14 +443,14 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
         if (item->mode != ITEM_REACT_TIMEOUT) {
             state->timers[0] = 10;
         } else {
             state->timers[0] = 0;
         }
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->sprite.SetAnim(6, 0.0f);
+            item->sprite.SetAnim(6);
             item->sprite.SetSpeed(1.0f);
         }
         item->step++;
@@ -471,7 +471,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(8.0f);
     }
     if (item->mode != ITEM_REACT_TIMEOUT) {
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
+        if (ItemObject_GetGroundTypeAt(item->position, &height)) {
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }
