@@ -58,24 +58,15 @@ extern "C++" {
 
 #define CLGAMEWORLD_VTABLE_ELSEWHERE
 
+#include "game/clGameSingle.h"
 extern "C" {
 
-extern int g_raceRandSeed;
 extern int g_vsPeerLap;
-extern int g_playerKartSlot;
-extern HSD_LObj *g_raceLight;
-extern PathManager *g_pathManager;
-extern unsigned char g_lakituDropOrderIssued;
-extern int g_raceEndExitTimer;
-extern unsigned char g_rendererActivated;
-extern unsigned char g_fullThrottleHoldFlag;
-extern unsigned int g_prevFrameTimestampLo;
-extern unsigned int g_prevFrameTimestampHi;
 
 struct SpawnRow;
 struct KartDriver;
 
-long long OSGetTime(void);
+#include <dolphin/os/OSTime.h>
 }
 
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
@@ -117,7 +108,6 @@ extern "C" {
 class clScreenEffect;
 
 struct InputManager;
-long long OSGetTime(void);
 }
 
 class clRankLog;

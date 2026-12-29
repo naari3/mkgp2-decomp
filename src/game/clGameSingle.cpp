@@ -60,6 +60,7 @@ typedef clInputInterface InputPlayer;
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 #include "game/HitMessageOverlay.h"
+#include "game/clGameSingle.h"
 
 extern "C" {
 #include "sysdolphin/baselib/random.h"
