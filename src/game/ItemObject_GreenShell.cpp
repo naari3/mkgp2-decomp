@@ -385,15 +385,14 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
         }
         break;
     case ITEM_BLACK_KOURA:
-        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
         if (o != 0) {
             o->common.SetAliased(w->aliased);
             if (copyTimer) {
                 o->common.aliasKind = w->aliasKind;
             }
             Vec3_Copy(&o->position, &self->position);
-            o->common.owner = w->owner;
-            o->common.driver = w->driver;
+            o->common.SetUserFrom(*w);
         }
         break;
     }

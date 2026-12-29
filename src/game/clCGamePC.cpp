@@ -74,6 +74,7 @@
 #include "game/types/Vec.h"
 #include "game/HsdRefInline.h"
 #include "game/ChallengeFrame.h"
+#include "game/RaceSoundInline.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;
@@ -280,22 +281,15 @@ clCGamePC::clCGamePC() {
     unused.y = 0.0f;
     unused.z = 0.0f;
     RaceGame_InitManagers();
-    environment = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(environment, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 3,
                           0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
+    car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCamera = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);
@@ -304,13 +298,10 @@ clCGamePC::clCGamePC() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new BLGoalLine;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

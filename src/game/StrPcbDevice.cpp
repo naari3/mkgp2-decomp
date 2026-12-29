@@ -5,9 +5,9 @@
 #include <dolphin/os.h>
 #include "game/types/Stopwatch.h"
 #include "game/types/operator_new.h"
-extern "C" {
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
+extern "C" {
 #include "triforce/amuart.h"
 
 extern u8 g_strPcbRespBuf[3];
@@ -19,11 +19,14 @@ extern "C" StrPcb *g_strPcbInstance;
 /* The two tick stamps (.sbss 0x806D1008/0x806D100C) are stopwatches: global
  * objects of a class with a destructor, which the file's static initializer
  * registers for destruction at exit. */
+#include "game/types/BackupData.h"
+#include "game/types/str_fns.h"
+#include "game/os_time.h"
+#include "game/acLib.h"
 extern "C" {
 extern Stopwatch g_strPcbLastOutputTick;
 extern Stopwatch g_strPcbLastResponseTick;
 
-#include "game/types/BackupData.h"
 #include "triforce/amjvs_stats.h"
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
@@ -32,15 +35,12 @@ extern u8 g_strPcbRxLog[0x24];
 extern long AmJvs_GetNodeCount();
 extern void AmJvs_GetErrorStats(long node, JvsStats *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
-#include "game/types/str_fns.h"
-#include "game/os_time.h"
 /* The output bits (status 0x70) that give the cabinet number (options.cabinet
  * 1 to 4, index 0 to 3), set by StateTick 20 seconds after
  * BeginCabinetIdOutput. */
 const int g_strPcbCabinetIdBits[4] = { 16, 80, 48, 112 };
 /* Output scale of the three intensity settings (weak, normal, strong). */
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
-#include "game/acLib.h"
 #include "triforce/jvsboot.h"
 /* The class part: constructor, destructor and accessors. */
 } /* extern "C" */

@@ -56,14 +56,14 @@
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
  * different views. */
-extern "C" {
 #include "game/PathCursor.h"
 #include "game/MathInline.h"
+#include "game/DegToRad.h"
+extern "C" {
 
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
 static float Tuned(float v) { return v; }
-#include "game/DegToRad.h"
 static void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
@@ -218,11 +218,9 @@ void clEnemyRunInterface::UpdateSmoothing() {
 /* 0x801EED14..0x801EFFA4 */
 /* Grounded AI movement. */
 
-extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/clLineManager.h"
 #include "game/EnemyParamAux.h"
-}
 
 static void groundedAngle(float &a) {
     while (MTXDegToRad(180.0f) <= a) a-=MTXDegToRad(360.0f);
@@ -551,11 +549,9 @@ void clEnemyRunInterface::GroundedMovement() {
 #undef Vec3_Lerp
 
 /* 0x801EE7F0..0x801EECD8 */
-extern "C" {
 #include "game/PathManager.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"
-}
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
     int id;

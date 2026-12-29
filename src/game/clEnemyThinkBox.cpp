@@ -217,9 +217,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     }
 }
 
-extern "C" {
 #include "game/EnemyItemTable.h"
-}
 
 AISystem::~AISystem()
 {

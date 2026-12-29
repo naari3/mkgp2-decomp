@@ -51,11 +51,8 @@
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
-extern "C" {
 #include "game/speed_curves.h"
 #include "game/RaceSoundInline.h"
-
-}
 
 #include "game/types/clGameSingle.h"
 #include "game/KartItem.h"
@@ -265,10 +262,7 @@ clGameSingle::clGameSingle() {
     g_carObjects[0] =
         new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY,
                         GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0);
-    {
-        KartDriver *render = g_carObjects[0]->GetDriver();
-        render->effectsEnabled = 1;
-    }
+    g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamPhotoTaken) {
@@ -284,7 +278,7 @@ clGameSingle::clGameSingle() {
                                         g_carObjects[0]->GetDriver(), &m[12], &m[13], &m[14]);
     }
     heap = HeapStats_DumpForTag("center", heap);
-    lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot);
     lakitu->SetCountdownHoldFrames(10000);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot))->full);
     jyugemuFlag = new JyugemuFlag(scene);
@@ -313,10 +307,7 @@ clGameSingle::clGameSingle() {
     for (int k = 0; k < 4; k++) {
         g_itemSelects[k] = 0;
     }
-    {
-        KartDriver *variant = RaceSlot_GetDriverPtr(g_playerKartSlot);
-        variant->localPlayer = 1;
-    }
+    RaceSlot_GetDriverPtr(g_playerKartSlot)->SetLocalPlayer();
     g_itemSelects[0] = new ItemSelect(g_playerKartSlot, 1);
     heap = HeapStats_DumpForTag("itemSelect", heap);
     g_carObjects[0]->itemSelect = g_itemSelects[0];
@@ -352,9 +343,7 @@ clGameSingle::clGameSingle() {
     }
     ProcessSystemTick("OK TIME setting!");
     AutoDrivePath_Load();
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
     switch (g_cupId) {

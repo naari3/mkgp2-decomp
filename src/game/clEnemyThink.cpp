@@ -26,17 +26,13 @@
 #include "game/clEnemyRunInterface.h"
 #include "game/types/ScopedTimer.h"
 #include "game/DegToRad.h"
-extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"
-}
 
 /* ---- the object's parts -------------------------------------------------- */
 
 /* ==== declarations ==================================================== */
 
-extern "C" {
 #include "game/EnemyItemTable.h"
-}
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
@@ -57,27 +53,21 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
     this->effectItem = effectItem;
 }
 
-extern "C" {
 #include "game/types/KartAudioChannel.h"
-
-}
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 
 #include "game/types/Matrix44.h"
-extern "C" {
 #include "game/WarpDashMgr.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/KartVisual.h"
 #include "game/types/clShadowManager.h"
 #include "game/Profiler.h"
-
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/PathManager.h"
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
-}
 
 /* ==== definitions, last first ============================================
  * The TU is built with -inline deferred, which generates the functions in the
@@ -169,11 +159,11 @@ void clEnemyThink::TimedUpdate() {
     Update();
 }
 
-extern "C" {
-// Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
 #include "game/types/clNormal3D.h"
 #include "game/kart_bounds.h"
+extern "C" {
+// Shared AI tuning curves, followed by kart bounds and attachment offsets.
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 }

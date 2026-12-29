@@ -30,8 +30,8 @@
 
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-extern "C" {
 #include "game/types/mtx_fns.h"
+extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 }
 

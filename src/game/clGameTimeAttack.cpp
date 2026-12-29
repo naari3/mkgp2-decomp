@@ -75,8 +75,6 @@ extern ItemSelectChildSprite *g_taItemIcon;
 extern class clCarObject *g_taGhostCar;
 }
 
-static void EnableKartEffects(KartDriver *driver) { driver->effectsEnabled = 1; }
-
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 extern "C" {
@@ -274,7 +272,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_kartStartSlot = g_taKartSlot;
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), GetCcClass(), GetKartVariant(), 1, -1, 0, 0);
-    EnableKartEffects(g_carObjects[0]->GetDriver());
+    g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     if (CameraAvailable_Get() && !g_playerData.camera) g_carObjects[0]->GetDriver()->SetRankIcon(0);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
@@ -310,7 +308,7 @@ clGameTimeAttack::clGameTimeAttack() {
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
-    lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot))->full);
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
@@ -361,7 +359,7 @@ clGameTimeAttack::clGameTimeAttack() {
     hud->SetTotalLaps(g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
     AutoDrivePath_Load();
-    if (!g_raceSound) g_raceSound = new RaceSound(1);
+    RaceSound_Create();
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
     PreloadItemResources(ITEM_DASH_KINOKO);
@@ -383,8 +381,7 @@ clGameTimeAttack::clGameTimeAttack() {
     case CUP_YI: PreloadEffectResources(FXSET_CUP_YI); break;
     case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     }
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     ProcessSystemTick("OK effect load");
     g_taAutoAccel = 0;
     long long timestamp = OSGetTime();

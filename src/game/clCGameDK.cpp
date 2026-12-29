@@ -254,25 +254,15 @@ clCGameDK::clCGameDK() {
     float x, z;
 
     RaceGame_InitManagers();
-    environment = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(environment, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
-    {
-        KartDriver *r = car->GetDriver();
-        r->localPlayer = 1;
-    }
+    car->GetDriver()->EnableEffects();
+    car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCam = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
     water = new clWater;
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
@@ -286,8 +276,7 @@ clCGameDK::clCGameDK() {
     resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_DK);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     const DKCourseData *course = (const DKCourseData *)MiniGame_GetCourseData();
     count = 15;
     float speed = 1.0f;
@@ -298,9 +287,7 @@ clCGameDK::clCGameDK() {
     NokoNoko_Init(speed);
     icons = new IconSet(count, s_iconPos);
     shots = new clCGameDKCoin("mario_coin.dat", "k_kira13.dat");
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

@@ -124,7 +124,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         Mtx44_Scale_Uniform(self->scale, m, m);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        self->sprite.SetMatrix(m);
     }
     self->sprite.TickAnim();
     if (w->hand != 0) {

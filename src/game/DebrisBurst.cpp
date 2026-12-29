@@ -42,9 +42,7 @@ struct DebrisSpawn {
     Vec pos;
 };
 
-extern "C" {
 #include "game/clNormal3D.h"
-}
 
 /* Castle pieces (KP_castle_hontai01..04_joint), one group each. */
 enum { DEBRIS_GROUPS = 4 };

@@ -187,7 +187,7 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
             Matrix4_Identity(scale);
             Mtx44_Scale_Uniform(cfg->scale, scale, scale);
             Matrix4_Multiply(m, scale, m);
-            Mtx_TransposeFromMtx44(e->sprite.matrix, m);
+            e->sprite.SetMatrix(m);
             Vec3_Subtract_DestFirst(&e->velocity, &e->position, &center);
             e->scale = item->scale;
             e->common.target = owner->target;
@@ -289,6 +289,6 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(0.3f) * w->u14.spin, m, m);
     Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
     Mtx44_Translate(m, m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    self->sprite.SetMatrix(m);
     ItemObject_TickTimers(w->timers);
 }

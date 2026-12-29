@@ -141,7 +141,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         Mtx44_Scale_Uniform(self->scale, m, m);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        self->sprite.SetMatrix(m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
         if (self->sprite.anim != 1) {
@@ -169,7 +169,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         Matrix4_Identity(mB);
         Mtx44_Scale_PerAxis(mB, mB, scale.x, scale.y, scale.z);
         Matrix4_Multiply(mA, mB, mA);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, mA);
+        self->sprite.SetMatrix(mA);
     }
     self->sprite.TickAnim();
     Vec jp;

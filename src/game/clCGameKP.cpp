@@ -827,16 +827,14 @@ clCGameKP::clCGameKP() {
     clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
-    driver->effectsEnabled = 1;
+    driver->EnableEffects();
     visual = new KartVisual(1, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     visual->ResetTireStrength(0.0f, 1.0f);
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     audio->StopEngineSE(1);
     playerKart = new KPPlayerKart(g_characterId, kartMtx);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCam = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
@@ -844,8 +842,7 @@ clCGameKP::clCGameKP() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_KP);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     course = (KPCourseData *)MiniGame_GetCourseData();
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;
@@ -861,9 +858,7 @@ clCGameKP::clCGameKP() {
     skydome = env->ResolveJointInSlot0("KP_castle_kp01_skydome_joint");
     skycloud = env->ResolveJointInSlot0("KP_castle_kp03_skycloud_joint");
     particles = new clCGameKPCoin("mario_coin.dat", "k_kira13.dat");
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
     MenuInput_CreateNeutral();

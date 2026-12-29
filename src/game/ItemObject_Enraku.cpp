@@ -243,14 +243,12 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT, 0xFF);
+        o = ItemObject_SpawnWithAlias(ITEM_ENRAKU_HIT);
         if (o != 0) {
-            o->common.SetAliased(w->aliased);
-            o->common.aliasKind = w->aliasKind;
+            o->common.SetAliasFrom(*w);
             Vec3_Copy(&o->position, &self->position);
             Vec3_Copy(&o->velocity, &self->velocity);
-            o->common.owner = w->owner;
-            o->common.driver = w->driver;
+            o->common.SetUserFrom(*w);
         }
         w->KillSmoke();
         self->step++;

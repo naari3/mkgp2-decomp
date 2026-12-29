@@ -47,10 +47,10 @@ static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
  * has them as expressions). The test of `translate` keeps the copy in memory. */
 static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
     if (!jobj) {
-        __assert("jobj.h", 0x3E4, "jobj");
+        __assert("jobj.h", 996, "jobj");
     }
     if (!translate) {
-        __assert("jobj.h", 0x3E5, "translate");
+        __assert("jobj.h", 997, "translate");
     }
     *translate = jobj->translate;
 }

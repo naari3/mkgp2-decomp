@@ -226,8 +226,7 @@ DemoRace::DemoRace(int demo, int record) {
         g_carObjects[0] = new clCarObject(0, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), 0, 0, 1, -1, 0, 0);
     else
         g_carObjects[0] = new clCarObject(0, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
-    KartDriver *render = g_carObjects[0]->GetDriver();
-    render->effectsEnabled = 1;
+    g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     SetPlayerCarObject(g_carObjects[0]);
@@ -242,7 +241,7 @@ DemoRace::DemoRace(int demo, int record) {
     scene->SetFarClip(GetCourseFarPlane());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
-    lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", slot);
     lakitu->SetCountdownHoldFrames(320);
     flag = new JyugemuFlag(scene);
     reverseFlag = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
@@ -256,8 +255,7 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     g_sceneTransitionTimer = -1;
     for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;
-    KartDriver *variant = RaceSlot_GetDriverPtr(slot);
-    variant->localPlayer = 1;
+    RaceSlot_GetDriverPtr(slot)->SetLocalPlayer();
     ItemSelect *select = new ItemSelect(slot, 0);
     g_itemSelects[0] = select;
     (g_carObjects[0])->itemSelect = select;
@@ -297,8 +295,7 @@ DemoRace::DemoRace(int demo, int record) {
     case CUP_DN: PreloadEffectResources(FXSET_CUP_DN); break;
     }
     ProcessSystemTick(0);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     ProcessSystemTick(0);
     for (int i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
         unsigned char id = g_itemSelects[0]->GetSlotItemId(i);

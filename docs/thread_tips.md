@@ -15781,6 +15781,7 @@ at a time and then all together. What is left as a private helper:
     caller's (the kart placement in clCGameDemo*).
   When one caller out of many refuses, look at who inlines that caller: the
   longer written-out body can be what keeps it above the 512 limit.
+- A shared inline that changes the code when it takes `T *p` often fits when it takes the caller's pointer by reference (`T *&p`, or `T *const &p` where some callers pass an expression): a member or `children[i]` is then read again at each step, as the written-out code does. `Item_PoseModel`, `Model_MoveToJoint` and the `DrawEffect_PlaceSlot` family went from no site to nearly every site this way. A scratch `Vec` goes in as the caller's (`Vec *root`), not as a local of the inline. When a site still refuses, look at the function around it: `Item_Finish` in `Item_HanakusoBakudan.cpp` makes its function small enough to be inlined into the tick, so the written-out form is the only one there.
 - Default arguments compile like the written ones. Where nearly every call ends in the same "nothing special" value (`0` for an output nobody wants, `-1` for the current language), `tools/helpers/default_args.py HEADER FUNCTION VALUE...` puts the default in the declaration and drops it at the calls; without arguments it lists candidates. The defaults are our reading, not something the binary shows.
 - **A block written out in several places is usually one inline function**
   (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`

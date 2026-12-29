@@ -48,8 +48,7 @@ clCGameDemoDN::clCGameDemoDN() {
     DemoScene_InitManagers();
     DemoScene_Load(scene, normal, g_demoDNDatName);
     ProcessSystemTick(0);
-    driver = new DemoDriver(g_characterId, matrix);
-    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_demoDNWaluigiJointName);
     g_playerRenderObj = driver;
     objs.push_back(new clDNFlash(normal->ResolveJointByName("DN_stadium_DNA_all_joint")));
@@ -152,8 +151,6 @@ void clCGameDemoDN::Draw() {
         }
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
-        DemoScene_DrawFade(&scene, time, 270.0f);
-        scene->Render();
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        DemoScene_EndDraw(scene, time, 270.0f);
     }
 }

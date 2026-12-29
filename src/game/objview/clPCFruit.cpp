@@ -11,9 +11,7 @@
 #include "game/clNormal3D.h"
 #include "game/JObjNav.h"
 #include "game/JObjInline.h"
-extern "C" {
 #include "game/Cull_SphereInFrustum.h"
-}
 
 clPCFruit::clPCFruit() {
     DebugPrintf(" CreateMapEffect : clPCFruit\n");

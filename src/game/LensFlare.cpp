@@ -32,11 +32,11 @@
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
 #include "sysdolphin/baselib/dobj.h"
 
+#include "game/types/mtx_fns.h"
 extern "C" {
 /* video.c defines HSD_VIData as HSD_VIInfo, which starts with the current
  * render mode (current.vi.rmode); this unit reads only that part. */
 extern GXRenderModeObj HSD_VIData;
-#include "game/types/mtx_fns.h"
 }
 
 static HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {

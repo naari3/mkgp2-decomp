@@ -199,7 +199,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), rotMtx, rotMtx);
     Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
     Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, spriteMtx);
+    self->sprite.SetMatrix(spriteMtx);
     self->sprite.TickAnim();
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
@@ -221,7 +221,7 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
-    Mtx_TransposeFromMtx44(slot.mtx, m);
+    slot.SetMatrix(m);
 }
 
 /* Steps the two joint-scale animations and applies them to the item's
@@ -343,7 +343,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         Mtx44_Lerp(m, m, prev, sub->mount);
     }
     if (sub->child != 0) {
-        Mtx_TransposeFromMtx44(sub->child->sprite.matrix, m);
+        sub->child->sprite.SetMatrix(m);
         it = sub->child;
         Mtx44_GetTranslation_RowMajor(&it->position, it->sprite.matrix);
         sub->child->sprite.animated = self->sprite.animated;
@@ -363,7 +363,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Matrix4_PreMultiplyRotX(self->rotation.x, r, r);
     Matrix4_PreMultiplyRotY(self->rotation.y, r, r);
     Mtx44_Translate(r, r, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, r);
+    self->sprite.SetMatrix(r);
 
     if (self->sprite.anim == 1 && sub->animA && sub->animB) {
         AnimState *const a = sub->animA;
@@ -379,13 +379,12 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     }
 
     if (sub->fire) {
-        it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT, 0xFF);
+        it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
-            it->common.owner = sub->owner;
-            it->common.driver = sub->driver;
+            it->common.SetUserFrom(*sub);
             it->common.homing = sub->target;
         }
         if (self->sprite.animated) {

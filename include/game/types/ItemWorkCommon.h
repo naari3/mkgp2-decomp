@@ -103,6 +103,11 @@ struct ItemWorkCommon {
     /* 0x0F1 */ unsigned char pad_0F1[0x3];
     /* 0x0F4 */ int aliasKind;  /* that kind, 0 or 0xFF = from the alias table */
     void SetAliased(unsigned char on) { aliased = on; }
+    /* An item that another one leaves behind counts as used by the same kart.
+     * Templates, because several items have a work struct of their own. */
+    template <class Work> void SetUserFrom(const Work &from) { owner = from.owner; driver = from.driver; }
+    /* And as the same alias of its kind. */
+    template <class Work> void SetAliasFrom(const Work &from) { SetAliased(from.aliased); aliasKind = from.aliasKind; }
     void StopRollSE();
     void DropChildren();
     void StopBarrelRollSE();

@@ -39,6 +39,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/ItemKartHoldInline.h"
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
@@ -226,10 +227,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         Item_BeginFallFade(self, &sub->timers[0]);
         if (sub->target) {
-            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
-            Vec3_Copy(&sub->vel, &self->velocity);
-            Item_Stop(self);
+            Item_HoldToKart(self, sub, &kpos);
         }
         self->step++;
     case ITEM_STEP_RUN:
@@ -390,9 +388,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         sub->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&carriedKartPos, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &carriedKartPos, &sub->anchor);
+        Item_MoveWithKart(self, sub, &carriedKartPos);
         self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     }

@@ -341,22 +341,15 @@ clCGameMR::clCGameMR() {
 
     courseData = (const MRCourseData *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
-    environment = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(environment, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 0,
                           0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
+    car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCamera = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);
@@ -365,8 +358,7 @@ clCGameMR::clCGameMR() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     active = 0;
     finished = 0;
     goalReached = 0;
@@ -405,9 +397,7 @@ clCGameMR::clCGameMR() {
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
     checkpoints = new GoalLineSet(g_suikaBallCheckpoints);
     coins = 0;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

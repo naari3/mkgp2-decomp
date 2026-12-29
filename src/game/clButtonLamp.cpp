@@ -4,10 +4,8 @@
  * singleton g_buttonLamp's Destroy and GetInstance, which end
  * the unit.
  */
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
-}
 
 #include "game/types/clButtonLamp.h"
 #include "game/StrPcbDevice.h"

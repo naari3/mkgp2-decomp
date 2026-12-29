@@ -72,6 +72,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeSetup.h"
 #include "game/ChallengeFrame.h"
+#include "game/RaceSoundInline.h"
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -153,22 +154,15 @@ clCGameWC::clCGameWC() {
     Vec pos;
 
     RaceGame_InitManagers();
-    environment = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(environment, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
                           Angle_Wrap(GetCourseStartYaw() + DEG_TO_RAD(180.0f)), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
+    car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCam = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);
@@ -177,8 +171,7 @@ clCGameWC::clCGameWC() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     started = 0;
     finished = 0;
     cleared = 0;
@@ -191,9 +184,7 @@ clCGameWC::clCGameWC() {
     car->SetReverse(1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

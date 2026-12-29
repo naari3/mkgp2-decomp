@@ -80,6 +80,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ChallengeFrame.h"
+#include "game/RaceSoundInline.h"
 extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
@@ -702,10 +703,7 @@ clCGameRB::clCGameRB() {
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(),
                           0, 1, -1, 0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
+    car->GetDriver()->EnableEffects();
     g_playerRenderObj = car->GetDriver();
     SetPlayerCarObject(car);
     float *mtx = car->GetTransformMatrix();
@@ -715,9 +713,7 @@ clCGameRB::clCGameRB() {
     g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->player = car->GetDriver();
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCamera = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     hud = new HudManager(participants);
@@ -732,15 +728,12 @@ clCGameRB::clCGameRB() {
     g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     PreloadItemResources(ITEM_BANANA);
     PreloadItemResources(ITEM_MIDORI_KOURA);
     PreloadItemResources(ITEM_BLACK_KOURA);
     PreloadItemResources(ITEM_BANANA_HOU_2);
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 

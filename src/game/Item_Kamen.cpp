@@ -152,7 +152,7 @@ void Item_Tick_Kamen(ItemObject *self) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
     Mtx44_Translate(m, m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    self->sprite.SetMatrix(m);
     ItemObject_TickTimers(sub->timers);
 }
 

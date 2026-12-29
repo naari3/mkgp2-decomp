@@ -126,13 +126,11 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
             ItemObject *shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
             if (shot != 0) {
-                shot->common.SetAliased(sub->common.aliased);
-                shot->common.aliasKind = sub->common.aliasKind;
+                shot->common.SetAliasFrom(sub->common);
                 Mtx44_GetTranslation_RowMajor(&shot->position,
                                               KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
                 Vec3_Copy(&shot->common.dir, &sub->common.dir);
-                shot->common.owner = sub->common.owner;
-                shot->common.driver = sub->common.driver;
+                shot->common.SetUserFrom(sub->common);
                 Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);
             }
         }
@@ -169,7 +167,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         Matrix4_Identity(m);
         Matrix4_PreMultiplyRotY(sub->tornado.children[i]->common.u14.angle, m, m);
         Matrix4_Multiply(m, m, handMtx);
-        Mtx_TransposeFromMtx44(sub->tornado.children[i]->sprite.matrix, m);
+        sub->tornado.children[i]->sprite.SetMatrix(m);
         Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
         sub->tornado.children[i]->scale = self->scale;
         sub->tornado.children[i]->sprite.alpha = self->sprite.alpha;

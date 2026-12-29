@@ -224,7 +224,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, self->pos);
-    Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
+    self->slot.SetMatrix(matrix);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -453,7 +453,7 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
         Matrix4_PreMultiplyRotX(DEG_TO_RAD(30.0f), matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
         Mtx44_Translate(matrix, matrix, pos);
-        Mtx_TransposeFromMtx44(slot.mtx, matrix);
+        slot.SetMatrix(matrix);
     }
 }
 
@@ -515,7 +515,7 @@ void DrawEffect::BossGaraga_FollowItem(float matrix[4][4], float phase) {
         } else {
             slot.visible = 0;
         }
-        Mtx_TransposeFromMtx44(slot.mtx, matrix);
+        slot.SetMatrix(matrix);
         Mtx44_GetTranslation_ColMajor(&pos, matrix);
         scale = 1.0f;
     }
@@ -677,7 +677,7 @@ void DrawEffect::UsoAlarmLights_FollowItem(float matrix[4][4], float alpha) {
     if (this) {
         Mtx44_GetTranslation_ColMajor(&pos, matrix);
         if (work.children[0]) {
-            Mtx_TransposeFromMtx44(work.children[0]->slot.mtx, matrix);
+            work.children[0]->slot.SetMatrix(matrix);
             Vec3_Copy(&work.children[0]->pos, &pos);
             work.children[0]->slot.alpha = alpha;
             work.children[0]->slot.visible = 1;
@@ -687,8 +687,7 @@ void DrawEffect::UsoAlarmLights_FollowItem(float matrix[4][4], float alpha) {
             work.children[1]->scale = Mtx44_GetZAxisScale(matrix);
             work.children[1]->slot.alpha = alpha;
             work.children[1]->slot.visible = 1;
-            work.children[1]->slot.SetPositionFromVec(work.children[1]->pos);
-            work.children[1]->slot.SetScaleUniform(work.children[1]->scale);
+            DrawEffect_PlaceSlotUnturned(work.children[1]);
         }
     }
 }

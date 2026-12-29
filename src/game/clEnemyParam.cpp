@@ -27,15 +27,15 @@
 #include "game/types/ItemList.h"
 #include "game/types/EnemyItemListEntry.h"
 
-extern "C" {
 #include "game/Debug.h"
+#include "game/types/PcbLinkSlot.h"
+#include "game/clGame.h"
+extern "C" {
 
 clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
 int g_aiLapBonusSet;
 
-#include "game/types/PcbLinkSlot.h"
-#include "game/clGame.h"
 /* The hit cooldown and path rule lookups (0x801DC888): they search tables
  * this file defines, and their counts stand between the other tables'
  * counts. */

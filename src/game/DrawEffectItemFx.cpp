@@ -71,8 +71,7 @@ static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, i
             group->children[i]->scale = 0.0f;
             group->children[i]->slot.alpha = 0.0f;
         }
-        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        DrawEffect_PlaceSlotUnturned(group->children[i]);
     }
 }
 
@@ -405,7 +404,7 @@ void DrawEffect::DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha) {
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.0001f, inv, inv);
         Matrix4_PreMultiplyRotY(Angle_Wrap(atan2(local.x, local.z)), inv, inv);
         Matrix4_Multiply(m, inv, m);
-        Mtx_TransposeFromMtx44(slot.mtx, m);
+        slot.SetMatrix(m);
         Mtx44_GetTranslation_RowMajor(&pos, slot.mtx);
         slot.alpha = alpha;
         DrawEffectWork *links = &work;
@@ -743,7 +742,7 @@ void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
         Matrix4_PreMultiplyRotZ(rot.z, spin, spin);
         Mtx44_Scale_Uniform(0.05f * pulse + 1.0f, spin, spin);
         Matrix4_Multiply(world, spin, world);
-        Mtx_TransposeFromMtx44(slot.mtx, world);
+        slot.SetMatrix(world);
         Mtx44_GetTranslation_ColMajor(&pos, world);
         slot.visible = 1;
     }
@@ -1016,8 +1015,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.03f;
-        if (self->slot.alpha <= 0.0f) {
+        if (DrawEffect_FadeStepToZero(self, 0.03f)) {
             self->Free();
             return;
         }
@@ -1029,7 +1027,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, self->pos);
-    Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
+    self->slot.SetMatrix(matrix);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -1070,7 +1068,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
         Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
         Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
         Mtx44_Translate(matrix, matrix, self->pos);
-        Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
+        self->slot.SetMatrix(matrix);
         self->work.ramp.t = 0.0f;
         self->work.flags[0] = -1;
         ++self->state;
@@ -1082,8 +1080,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     self->work.ramp.t += 1.0f / 30.0f;
     if (1.0f <= self->work.ramp.t) {
         self->work.ramp.t = 1.0f;
-        self->slot.alpha -= 0.1f;
-        if (self->slot.alpha <= 0.0f) {
+        if (DrawEffect_FadeStepToZero(self, 0.1f)) {
             self->Free();
             return;
         }

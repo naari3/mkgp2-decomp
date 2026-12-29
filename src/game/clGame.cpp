@@ -15,14 +15,14 @@
 #include "game/InputButtons.h"
 #include "game/CreditMgr.h"
 #include "game/types/NameDelimiterPair.h"
-extern "C" {
-/* .rodata 0x80318270: the speed table every includer of the shared header
- * carries; nothing in this file reads it. */
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 #include "game/types/Vec.h"
 #include "game/TaDemoCamera.h"
 #include "game/types/CourseObject.h"
+extern "C" {
+/* .rodata 0x80318270: the speed table every includer of the shared header
+ * carries; nothing in this file reads it. */
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
 /* The original TU owned the race/course data .data block
@@ -4379,12 +4379,12 @@ int g_rankSlotCount; /* 806D12D8 */
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
  * initializer constructs it and registers it for destruction. */
 #include "game/types/RaceContextArray.h"
+#include "game/types/PlayerData.h"
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
 LatestResult g_latestRaceResult;
 unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
-#include "game/types/PlayerData.h"
 PlayerData g_playerData;
 PlayerData g_playerDataBackup;
 unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
@@ -4427,12 +4427,12 @@ extern "C" clGame *clGame_GetOrCreate(void)
     return teSingleton<clGame>::GetInstance();
 }
 
-extern "C" {
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
 #include "game/types/mem_fns.h"
-extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 #include "game/types/BackupData.h"
+extern "C" {
+extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 }
 
 /* The game's reset at boot: display context banks filled once, the default
@@ -4500,6 +4500,10 @@ clGame::~clGame()
 {
     teSingleton<clRankLog>::DeleteInstance();
 }
+#include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
+#include "game/TCPConn.h"
+#include "game/PCBCheck.h"
 extern "C" {
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
@@ -4511,10 +4515,6 @@ extern "C" {
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-#include "game/BootDispatcher.h"
-#include "game/SpriteHandle.h"
-#include "game/TCPConn.h"
-#include "game/PCBCheck.h"
 
 void ProcessSystemTick(const char *msg) {
     Frame_Begin();

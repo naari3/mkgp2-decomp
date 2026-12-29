@@ -48,6 +48,7 @@
 
 struct KartDriver;
 
+#include "game/ModelJointInline.h"
 extern "C" {
 #pragma push
 #pragma explicit_zero_data on
@@ -1279,9 +1280,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         anim->LoadGroup("DNA_startgate_a.dat", 0, gate, kStartGateMotions);
     }
     if (gate && at) {
-        gate->SetJObjPositionX(HSD_JObjGetTranslationX(at));
-        gate->SetJObjPositionY(HSD_JObjGetTranslationY(at));
-        gate->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
+        Model_MoveToJoint(gate, at);
     }
     gate->SetAnimLoop(lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {

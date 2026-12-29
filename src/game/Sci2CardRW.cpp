@@ -40,9 +40,9 @@
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
  * unit has a static initializer that registers them for destruction. */
 #include "game/types/Stopwatch.h"
+#include "game/types/teSingleton.h"
 extern "C" {
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
-#include "game/types/teSingleton.h"
 int Sci2Card_BuildScoreCardFaceLine(int line);
 int Sci2Card_BuildTestCardFaceLine(int line);
 char *Sci2Card_BuildItemGetCardFaceLine(void);

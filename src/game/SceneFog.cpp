@@ -4,8 +4,8 @@
  */
 #include "game/HsdRefInline.h"
 
-extern "C" {
 #include "game/SceneFog.h"
+extern "C" {
 
 typedef struct HSD_Fog : HSD_Obj {
     int type;

@@ -65,6 +65,7 @@
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/HSD_JObj.h"
 #include "game/DrawManagerFrame.h"
+#include "game/ItemPoseInline.h"
 #include <dolphin/gx/GXEnum.h>
 typedef clInputInterface InputPlayer;
 
@@ -442,12 +443,7 @@ public:
             model = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
-            model->SetPos(0.02f * v->pos.x, 0.02f * v->pos.y, 0.02f * v->pos.z);
-            model->SetRotation(MTXDegToRad(v->rot.x), MTXDegToRad(v->rot.y), MTXDegToRad(v->rot.z));
-            {
-                float s = 0.02f * v->scale;
-                model->SetScale(s, s, s);
-            }
+            Item_PoseModel(model, v, 0.02f);
             PreloadResource(RES_AWARD_PRIZE_WREATH);
         }
         if (flags & 2) {

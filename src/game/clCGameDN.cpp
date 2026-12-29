@@ -35,11 +35,11 @@
 #include "game/types/operator_new.h"
 
 #include "game/ChallengeFrame.h"
-extern "C" {
-/* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
+extern "C" {
+/* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
@@ -185,12 +185,12 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 
-extern "C" {
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 #include "game/ClRomTable_PurgeAll.h"
-/* int alpha and colour, as ItemAliasSprite.h and SpritePairOwner.h above */
 #include "game/SpriteHandle.h"
+extern "C" {
+/* int alpha and colour, as ItemAliasSprite.h and SpritePairOwner.h above */
 }
 
 /* Builds the seven digit/label sprites from one local ResCtrl descriptor,
@@ -279,31 +279,21 @@ clCGameDN::clCGameDN() {
     unused78 = 0;
     pastGoal = 0;
     RaceGame_InitManagers();
-    env = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
+    ChallengeGame_CreateCourse(env, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
         new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
-    {
-        KartDriver *r = car->GetDriver();
-        r->effectsEnabled = 1;
-    }
-    {
-        KartDriver *r = car->GetDriver();
-        r->localPlayer = 1;
-    }
+    car->GetDriver()->EnableEffects();
+    car->GetDriver()->SetLocalPlayer();
     car->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     itemSlot = new ItemSelectChildSprite(0);
     itemSlot->SetItem(ITEM_DASH_KINOKO, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = car->GetDriver();
-    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
-    goalCam = new ChallengeGoalCamera;
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     sim = new KartMovement(*car->GetMovement());
     jumpCam = new JDCamera(scene);
     lines[0] = new GoalLine(&sGoalLine0);
@@ -318,8 +308,7 @@ clCGameDN::clCGameDN() {
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     last.x = last.y = last.z = 0.0f;
     PreloadEffectResources(FXSET_CUP_MR);
-    PreloadEffectResources(FXSET_KART);
-    PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     const float *course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
@@ -329,9 +318,7 @@ clCGameDN::clCGameDN() {
     grid = new LandingGrid("mario_coin.dat", "k_kira13.dat", &s_markerPos, s_gridX, s_gridY);
     coinIdx = 0;
     coinCount = 0;
-    if (g_raceSound == 0) {
-        g_raceSound = new RaceSound(1);
-    }
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
     InitRumbleController(0);
     SetRumbleOutput(0, 1);
@@ -484,9 +471,7 @@ void JumpGauge::Update(clCarObject *car) {
     }
 }
 
-extern "C" {
 #include "game/SpriteGroupCreate.h"
-}
 
 inline void GridSlot::Tick(float rise) {
     if (age >= 0) {
@@ -563,11 +548,8 @@ void LandingGrid::Update() {
     }
 }
 
-extern "C" {
 #include "game/Terrain.h"
-
 #include "game/CoinMilage.h"
-}
 
 #include "game/MathInline.h"
 class clScreenEffect;
@@ -747,11 +729,11 @@ struct DrawMan;
 struct TransitionEffect;
 struct ItemBoxManager;
 
-extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/CourseEnvironment.h"
-class clItemBoxManager;
 #include "game/types/teSingleton.h"
+extern "C" {
+class clItemBoxManager;
 class clDrawManager;
 #include "sysdolphin/baselib/state.h"
 }
@@ -808,11 +790,11 @@ void clCGameDN::Draw() {
 
 /* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
  * landing prediction (0x80210A50). */
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/MtxTranslationInline.h"
+extern "C" {
+struct InputManager;
 }
 
 static float WrapAngle(float a) {

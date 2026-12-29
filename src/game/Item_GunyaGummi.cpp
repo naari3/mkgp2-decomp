@@ -164,7 +164,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
             Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
             Mtx_TransposeToMtx44(m, self->sprite.matrix);
             Matrix4_Multiply(m, scale, m);
-            Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+            self->sprite.SetMatrix(m);
         }
         Item_HideInFirstPerson(self, w->driver);
         switch (w->launch) {
@@ -444,7 +444,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.squash, 1.0f - sub->u14.squash, 1.0f + sub->u14.squash);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    self->sprite.SetMatrix(m);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

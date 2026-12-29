@@ -224,14 +224,12 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) 
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT, 0xFF);
+        p = ItemObject_SpawnWithAlias(ITEM_KINOKO_NO_KONA_HIT);
         if (p != 0) {
-            p->common.SetAliased(w->aliased);
-            p->common.aliasKind = w->aliasKind;
+            p->common.SetAliasFrom(*w);
             Vec3_Copy(&p->position, &self->position);
             Vec3_Copy(&p->velocity, &self->velocity);
-            p->common.owner = w->owner;
-            p->common.driver = w->driver;
+            p->common.SetUserFrom(*w);
         }
         self->step++;
     case ITEM_STEP_RUN:

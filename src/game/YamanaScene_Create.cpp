@@ -14,9 +14,10 @@
 class clMenuInput;
 template <> clMenuInput *teSingleton<clMenuInput>::ms_instance;
 
-/* Debug scene list entry "Yamana" (main.cpp): starts the flow scene. There
- * is no return statement; the target returns what clFlow_Create left in
- * r3, the clFlow job. */
+/* Debug scene list entry "Yamana" (main.cpp): starts the flow scene and
+ * returns the clFlow job. (Written without the return, MWCC gives the same
+ * code, since clFlow_Create leaves it in r3, but other compilers return
+ * garbage: the PC port called through a null vtable.) */
 extern "C" clJobRunner *YamanaScene_Create() {
-    clFlow_Create();
+    return clFlow_Create();
 }

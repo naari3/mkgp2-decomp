@@ -12,8 +12,8 @@
  * so the normal path calls nothing and only the unwind action names it (the
  * kept copy is in an earlier unit; this unit's weak copy is dropped at link
  * together with its extab entry). Plain source order gives the extab. */
-extern "C" {
 #include "game/TextRenderer_Draw.h"
+extern "C" {
 /* This unit's .rodata, 0x803134C0..0x80313648. */
 /* [error code - 1][isEnglishVersion() == 0 ? Japanese : English][line] */
 const char *const g_printerErrorLabels[6][2][2] = {
@@ -26,14 +26,14 @@ const char *const g_printerErrorLabels[6][2][2] = {
 };
 } /* extern "C" */
 
-extern "C" {
-extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isEnglishVersion][line] */
-
-#include "libc/string.h"
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 #include "game/CardRwResult.h"
 #include "game/types/Sci2Card.h"
+extern "C" {
+extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isEnglishVersion][line] */
+
+#include "libc/string.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 

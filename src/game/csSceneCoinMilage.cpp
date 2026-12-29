@@ -33,6 +33,7 @@
 #include "game/types/ResCtrl.h"
 
 #include "game/types/Sprite.h"
+#include "game/ItemPoseInline.h"
 
 extern "C++" {
 #include <memory>
@@ -58,21 +59,16 @@ struct KartPose {
 
 #include "game/ItemDisplay.h"
 
-extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/types/FlashFx.h"
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-#include "libc/stdlib.h"
 #include "game/types/math_fns.h"
 #include "game/types/str_fns.h"
-#include "libc/string.h"
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/CourseTables.h"
 #include "game/types/stCSItemData.h"
 #include "game/GetLangText.h"
-
 #include "game/CardSession.h"
 #include "game/CardReward.h"
 #include "game/ItemUnlockGrid.h"
@@ -81,6 +77,11 @@ extern "C" {
 #include "game/SpriteGroupCreate.h"
 #include "game/CoinMilage.h"
 #include "game/PlayerData.h"
+extern "C" {
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
+#include "libc/stdlib.h"
+#include "libc/string.h"
+
 }
 
 /* Coin mileage display poses and diagnostic resource pool. */
@@ -1830,10 +1831,7 @@ inline void ItemWnd::LoadItem() {
     itemModel = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
     itemModel->SetScreenScale(0.0f, 1.0f);
     itemModel->SetScreenPos(200.0f, 262.0f);
-    itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-    itemModel->SetRotation(MTXDegToRad(pose->rot.x), MTXDegToRad(pose->rot.y), MTXDegToRad(pose->rot.z));
-    float s = 0.02f * pose->scale;
-    itemModel->SetScale(s, s, s);
+    Item_PoseModel(itemModel, pose, 0.02f);
     TextManager tmp;
     tmp.font = 0;
     tmp.SetTexture(Item_GetLocalizedName(itemId));

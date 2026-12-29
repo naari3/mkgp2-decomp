@@ -212,6 +212,9 @@ struct KartDriver {
     unsigned char CanReceiveItem(unsigned char checkNoItems);
     int GetAnimState();
     int ResetHoldPose();
+    /* The kart shows its effects; it is this cabinet's player's. */
+    void EnableEffects() { effectsEnabled = 1; }
+    void SetLocalPlayer() { localPlayer = 1; }
     unsigned char UseItem(unsigned char force, unsigned char throwBack);
     unsigned char EquipItem(int item);
     int CancelHeldItem();

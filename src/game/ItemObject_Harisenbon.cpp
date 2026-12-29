@@ -188,7 +188,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 Matrix4_Identity(s44);
                 Mtx44_Scale_Uniform(s, s44, s44);
                 Matrix4_Multiply(s44, s44, m);
-                Mtx_TransposeFromMtx44(sub->children[i]->sprite.matrix, s44);
+                sub->children[i]->sprite.SetMatrix(s44);
                 Vec3_Copy(&sub->children[i]->position, &self->position);
                 sub->children[i]->scale = self->scale;
                 sub->children[i]->sprite.alpha = self->sprite.alpha;

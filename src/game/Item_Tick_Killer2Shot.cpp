@@ -112,11 +112,10 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
     if (o) {
         Vec3_Copy(&o->position, &self->position);
-        o->common.owner = sub->owner;
-        o->common.driver = sub->driver;
+        o->common.SetUserFrom(*sub);
     }
     Item_Finish(self);
 }

@@ -175,13 +175,13 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
     int num;
     HSD_TExpDag* dag;
 
-    HSD_ASSERT(0xEE, HSD_TExpGetType(root) == HSD_TE_TEV);
+    HSD_ASSERT(238, HSD_TExpGetType(root) == HSD_TE_TEV);
 
     n = 0;
     tevs[n++] = root;
     for (j = 0; j < n; j++) {
         HSD_TExp* tmp;
-        HSD_ASSERT(0xF6, j<HSD_TEXP_MAX_NUM);
+        HSD_ASSERT(246, j<HSD_TEXP_MAX_NUM);
         tmp = tevs[j];
         for (i = 0; i < 4; i++) {
             if (tmp->tev.c_in[i].type == HSD_TE_TEV) {
@@ -260,7 +260,7 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
                         break;
                     }
                 }
-                HSD_ASSERT(0x145, l < num);
+                HSD_ASSERT(325, l < num);
             }
         }
 
@@ -282,7 +282,7 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
                         break;
                     }
                 }
-                HSD_ASSERT(0x15B, l < num);
+                HSD_ASSERT(347, l < num);
             }
         }
     }

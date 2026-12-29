@@ -57,20 +57,18 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
+                o->common.SetUserFrom(*sub);
             }
             Item_Finish(self);
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+            o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
+                o->common.SetUserFrom(*sub);
             }
             Item_Finish(self);
             break;
@@ -118,7 +116,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         Matrix4_Identity(rotMtx);
         Matrix4_PreMultiplyRotY(self->rotation.y, rotMtx, rotMtx);
         Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, spriteMtx);
+        self->sprite.SetMatrix(spriteMtx);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:

@@ -16,6 +16,7 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "game/JObjInline.h"
 #include "game/types/clKPSekizou.h"
+#include "game/ModelJointInline.h"
 
 clKPSekizou::clKPSekizou(HSD_JObj *at) {
     DebugPrintf(" CreateMapEffect : clKPSekizou\n");
@@ -23,9 +24,7 @@ clKPSekizou::clKPSekizou(HSD_JObj *at) {
     model = new clNormal3D("KP_sekizou.dat", 0);
     if (model) {
         if (at) {
-            model->SetJObjPositionX(HSD_JObjGetTranslationX(at));
-            model->SetJObjPositionY(HSD_JObjGetTranslationY(at));
-            model->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
+            Model_MoveToJoint(model, at);
         }
         if (g_reverseRoundFlag == 0) {
             model->SetJObjRotationY(DEG_TO_RAD(-45.0f));

@@ -296,7 +296,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Matrix4_PreMultiplyRotZ(e->rot.z, splashMtx, splashMtx);
             Matrix4_PreMultiplyRotY(e->rot.y, splashMtx, splashMtx);
             Mtx44_Translate(splashMtx, splashMtx, e->pos);
-            Mtx_TransposeFromMtx44(e->slot.mtx, splashMtx);
+            e->slot.SetMatrix(splashMtx);
             e->slot.TickAnim(1);
             e->slot.visible = 1;
         } else {
@@ -341,7 +341,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 Mtx44_Scale_PerAxis(ringMtx, ringMtx, e->scale, e->scale, e->scale * stretchZ);
                 Matrix4_RotateZXY(ringMtx, e->rot);
                 Mtx44_Translate(ringMtx, ringMtx, e->pos);
-                Mtx_TransposeFromMtx44(e->slot.mtx, ringMtx);
+                e->slot.SetMatrix(ringMtx);
                 e->slot.visible = 1;
             } else {
                 e->slot.visible = 0;
@@ -392,7 +392,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, e->scale, e->scale, e->scale * stretchZ);
                     Matrix4_RotateZXY(ring2Mtx, e->rot);
                     Mtx44_Translate(ring2Mtx, ring2Mtx, e->pos);
-                    Mtx_TransposeFromMtx44(e->slot.mtx, ring2Mtx);
+                    e->slot.SetMatrix(ring2Mtx);
                     e->slot.visible = 1;
                 } else {
                     e->slot.visible = 0;
@@ -425,14 +425,12 @@ void Item_Tick_Onara(ItemObject *self) {
         break;
     case ITEM_STATE_ACTIVE:
         if (self->common.timers[0] == 0) {
-            ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
+            ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT);
             if (cloud != 0) {
-                cloud->common.SetAliased(self->common.aliased);
-                cloud->common.aliasKind = self->common.aliasKind;
+                cloud->common.SetAliasFrom(self->common);
                 Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
-                cloud->common.owner = self->common.owner;
-                cloud->common.driver = self->common.driver;
+                cloud->common.SetUserFrom(self->common);
             }
             Item_Dispose(self);
             return;

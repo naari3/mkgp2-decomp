@@ -518,7 +518,7 @@ void TPLHolder::InitSprite(G2DSprite *s) {
 void TPLHolder::SelectTexture(G2DSprite *s, unsigned int grp) {
     unsigned int texmax = p->count;
     unsigned int index = grp;
-    HSD_ASSERT(0x476, !(grp >= texmax));
+    HSD_ASSERT(1142, !(grp >= texmax));
     unsigned int last = texmax - 1;
     while (index >= texmax) {
         index = last;

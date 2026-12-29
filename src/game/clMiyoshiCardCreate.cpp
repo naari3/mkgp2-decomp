@@ -7,17 +7,17 @@
  * location-test flags, the wins, the mileage and the items; its last row
  * builds g_playerData from them (Construct) and saves it to the card. Also
  * the card command and test-word name tables. */
-extern "C" {
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/types/DisplayContext.h"
+#include "game/Sci2CardRW.h"
+#include "game/DebugCardNames.h"
+extern "C" {
 
 /* .rodata 0x802EE028..0x802EE320 belongs to this file (pool_audit): Draw
  * addresses its menu strings from the section start (lbl_802EE028 + 0x220..).
  * The tables below are in the order their strings take in .rodata and
  * .sdata2 (parse order). */
-#include "game/Sci2CardRW.h"
-#include "game/DebugCardNames.h"
 extern const char *const g_miyCardCommandNames[18] = {
     "CMD RESET", "INIT", "EJECT", "ERASE", "GET CARD", "PRINT", "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", "STATUS", "CANCEL", "SETTING", "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
 };
@@ -77,15 +77,13 @@ public:
     virtual void Draw();
     virtual ~clMiyoshi();
 };
-extern "C" {
 #include "game/DisplayContext.h"
-}
-extern "C" {
 #include "game/CardSave_Tick.h"
-struct InputManager;
 #include "game/InputMgr.h"
-
 #include "game/WrapInRange.h"
+extern "C" {
+struct InputManager;
+
 }
 extern "C" clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {

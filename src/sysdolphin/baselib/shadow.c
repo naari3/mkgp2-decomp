@@ -128,7 +128,7 @@ void HSD_ShadowSetSize(HSD_Shadow* shadow, u16 width, u16 height)
         }
 
         size = GXGetTexBufferSize(width, height, GX_TF_I4, GX_FALSE, 0);
-        HSD_ASSERT(0x122, size > 0);
+        HSD_ASSERT(290, size > 0);
         idesc->image_ptr = HSD_MemAlloc(size);
         idesc->width = width;
         idesc->height = height;
@@ -253,7 +253,7 @@ void HSD_ShadowEndRender(HSD_Shadow* shadow)
 {
     HSD_ImageDesc* idesc;
 
-    HSD_ASSERT(0x1ED, shadow);
+    HSD_ASSERT(493, shadow);
 
     idesc = shadow->texture->imagedesc;
     if (!idesc->image_ptr) {
@@ -275,8 +275,8 @@ void HSD_ShadowSetEyeFromLight(HSD_Shadow* shadow, HSD_LObj* lobj, f32 distance)
     Vec3 interest;
     Vec3 dir;
 
-    HSD_ASSERT(0x211, shadow);
-    HSD_ASSERT(0x212, lobj);
+    HSD_ASSERT(529, shadow);
+    HSD_ASSERT(530, lobj);
 
     switch (lobj->flags & LOBJ_TYPE_MASK) {
     case LOBJ_INFINITE:
@@ -292,7 +292,7 @@ void HSD_ShadowSetEyeFromLight(HSD_Shadow* shadow, HSD_LObj* lobj, f32 distance)
         HSD_CObjSetEyePosition(shadow->camera, &eye);
         break;
     default:
-        HSD_ASSERT(0x224, 0);
+        HSD_ASSERT(548, 0);
     }
 }
 
@@ -300,7 +300,7 @@ void HSD_ShadowSetActive(HSD_Shadow* shadow, int active)
 {
     HSD_ImageDesc* idesc;
 
-    HSD_ASSERT(0x23A, shadow);
+    HSD_ASSERT(570, shadow);
 
     if ((shadow->active && active) || (!shadow->active && !active)) {
         return;
@@ -402,7 +402,7 @@ static void makeMatrix(HSD_Shadow* shadow)
         break;
 
     default:
-        HSD_ASSERT(0x2BB, 0);
+        HSD_ASSERT(699, 0);
     }
 
     MTXConcat(Mprj, HSD_CObjGetViewingMtxPtrDirect(shadow->camera),
@@ -484,7 +484,7 @@ static inline int ViewingRectNormalize(Vec3* src, Vec3* dst)
 void HSD_ViewingRectInit(HSD_ViewingRect* rect, Vec3* position, Vec3* interest,
                          Vec3* upvector, int perspective)
 {
-    HSD_ASSERT(0x31E, rect);
+    HSD_ASSERT(798, rect);
 
     rect->invalid = 0;
     rect->origin = *position;
@@ -508,7 +508,7 @@ void HSD_ViewingRectInit(HSD_ViewingRect* rect, Vec3* position, Vec3* interest,
 
 int HSD_ViewingRectCheck(HSD_ViewingRect* rect)
 {
-    HSD_ASSERT(0x33C, rect);
+    HSD_ASSERT(828, rect);
     return !rect->invalid && rect->top > rect->bottom && rect->right > rect->left;
 }
 

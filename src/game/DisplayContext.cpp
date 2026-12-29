@@ -1,8 +1,8 @@
-extern "C" {
 #include "game/DisplayContext.h"
+#include "game/types/DisplayContext.h"
+extern "C" {
 #include <game/DebugTextPrivate.h>
 #include <dolphin/gx.h>
-#include "game/types/DisplayContext.h"
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use
  * it); defined here although this file does not read it, the .sbss slot

@@ -77,8 +77,7 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                 Vec3_Add_DestFirst(&group->children[i]->pos, &pos, delta);
             }
         }
-        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        DrawEffect_PlaceSlotUnturned(group->children[i]);
     }
 }
 
@@ -339,8 +338,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
                 Vec3_Copy(&ring->children[i]->pos, &childPos);
                 ring->children[i]->scale = 1.1f * (this->scale * scales.value[i % 3]);
                 ring->children[i]->slot.alpha = slot.alpha;
-                ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
-                ring->children[i]->slot.SetScaleUniform(ring->children[i]->scale);
+                DrawEffect_PlaceSlotUnturned(ring->children[i]);
                 ring->children[i]->slot.visible = 1;
             }
         }
@@ -646,7 +644,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         Matrix4_PreMultiplyRotZ(self->rot.z, m, m);
         Matrix4_PreMultiplyRotX(self->rot.x, m, m);
         Mtx44_Translate(m, m, self->pos);
-        Mtx_TransposeFromMtx44(self->slot.mtx, m);
+        self->slot.SetMatrix(m);
     }
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -842,8 +840,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.05f;
-            if (self->slot.alpha <= 0.0f) {
+            if (DrawEffect_FadeStepToZero(self, 0.05f)) {
                 self->Free();
                 return;
             }

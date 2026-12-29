@@ -40,6 +40,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/ItemKartHoldInline.h"
 
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
@@ -234,10 +235,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
         ItemObject_GetGroundTypeAt(item->position, &state->u14.height);
         Item_BeginFallFade(item, &state->timers[0]);
         if (state->target) {
-            Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &initialRoot);
-            Vec3_Copy(&state->vel, &item->velocity);
-            Item_Stop(item);
+            Item_HoldToKart(item, state, &initialRoot);
         }
         item->step++;
         break;
@@ -273,9 +271,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
         }
     } else {
         state->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
-        Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
+        Item_MoveWithKart(item, state, &root);
     }
 }
 

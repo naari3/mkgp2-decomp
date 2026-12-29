@@ -6,17 +6,17 @@
 #include <vector>
 #include "game/types/size_t.h"
 
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
+#include "game/types/mtx_fns.h"
+#include "game/clGame.h"
+extern "C" {
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjReqAnim(HSD_JObj *, float);
 void HSD_JObjDestroy(HSD_JObj *);
-#include "game/types/mtx_fns.h"
 int strcmp(const char *, const char *);
 void HSD_JObjAnim(HSD_JObj *);
-#include "game/clGame.h"
 }
 
 extern "C++" {

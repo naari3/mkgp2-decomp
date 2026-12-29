@@ -41,6 +41,6 @@ void HSD_PerfSetTotalTime(void)
 
 void HSD_PerfCountEnvelopeBlending(s32 n)
 {
-    HSD_ASSERT(0xA4, n < 32);
+    HSD_ASSERT(164, n < 32);
     HSD_PerfCurrentStat.env_blend[n]++;
 }

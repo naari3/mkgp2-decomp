@@ -16,7 +16,6 @@
 #include "game/types/operator_new.h"
 #include "game/types/FlowDispatcher.h"
 #include "game/SceneCreators.h"
-extern "C" {
 #include "game/main.h"
 #include "game/BootDispatcher.h"
 #include "game/Profiler.h"
@@ -26,9 +25,10 @@ extern "C" {
 #include "game/RaceHudTransition.h"
 #include "game/clSpriteViewer.h"
 #include "game/clYokome.h"
-#include "dolphin/demo/DEMOPuts.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+extern "C" {
+#include "dolphin/demo/DEMOPuts.h"
 }
 
 /* The scene table main() hands to FlowDispatcher_Create: each entry is a

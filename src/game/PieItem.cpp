@@ -32,6 +32,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
+#include "game/ItemKartHoldInline.h"
 struct PieReturnTable { float value[11]; };
 extern "C" {
 extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
@@ -344,10 +345,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         if (item->mode == ITEM_REACT_LANDED)
             item->velocity.y = 0.0f;
         if (context->target) {
-            Mtx44_GetTranslation_RowMajor(&initialKartPosition, context->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialKartPosition);
-            Vec3_Copy(&context->vel, &item->velocity);
-            Item_Stop(item);
+            Item_HoldToKart(item, context, &initialKartPosition);
         }
         ++item->step;
         break;
@@ -370,9 +368,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         }
     } else {
         context->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
-        Mtx44_GetTranslation_RowMajor(&currentKartPosition, context->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &currentKartPosition, &context->anchor);
+        Item_MoveWithKart(item, context, &currentKartPosition);
     }
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:

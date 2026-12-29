@@ -44,6 +44,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemKartHoldInline.h"
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
  * PowerPC both travel in the same register, elsewhere they do not. */
@@ -198,7 +199,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         Mtx44_Scale_Uniform(self->scale, m44, m44);
         Matrix4_RotateZXY(m44, self->rotation);
         Mtx44_Translate(m44, m44, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m44);
+        self->sprite.SetMatrix(m44);
     }
     if (sub->fx != 0) {
         /* The trail effect, 4 above the tack in its own space (the
@@ -393,10 +394,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
-            Vec3_Copy(&sub->vel, &self->velocity);
-            Item_Stop(self);
+            Item_HoldToKart(self, sub, &kartPos);
         }
         self->step++;
         break;
@@ -436,9 +434,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         }
     } else {
         sub->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&kartPos2, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &kartPos2, &sub->anchor);
+        Item_MoveWithKart(self, sub, &kartPos2);
     }
 }
 

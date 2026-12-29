@@ -352,7 +352,7 @@ static void resolveCnsOrientation(HSD_RObj* robj, void* obj,
     HSD_JObj* jobj;
     int i;
 
-    HSD_ASSERT(0x276, obj);
+    HSD_ASSERT(630, obj);
 
     robj = inlined_HSD_RObjGetByType(robj, 0x10000000, 4);
     if (robj == NULL) {

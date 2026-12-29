@@ -22,13 +22,11 @@
 
 #include "game/types/MtxTypes.h"
 
-extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
 #include "game/texPalette.h"
 #include "game/EnemyItemTable.h"
-}
 
 #include "game/types/Vec.h"
 #include "game/types/Vec3c.h"
@@ -929,12 +927,12 @@ union FaceDrawPipe { float f32; unsigned int u32; };
  * GXPosition3f32 / GXColor1u32 / GXTexCoord2f32, or with the stores written
  * straight to GXWGFifo, the loads are scheduled differently (tried 2026-12-27). */
 #define FIFO GXWGFifo
+#include "game/clGame.h"
+#include "game/clNormal3D.h"
 extern "C" {
 #include <dolphin/gx.h>
 #include "sysdolphin/baselib/state.h"
-#include "game/clGame.h"
 #include "sysdolphin/baselib/cobj.h"
-#include "game/clNormal3D.h"
 }
 
 static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase,

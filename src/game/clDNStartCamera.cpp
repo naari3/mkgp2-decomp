@@ -33,6 +33,7 @@ struct KartDriver;
 
 
 #include "game/types/Rect.h"
+#include "game/ModelJointInline.h"
 extern const Rect g_dnStartCameraArea = {300.0f, -7900.0f, 1500.0f, -300.0f};
 
 /* Deferred code generation: the definitions below are in reverse address
@@ -50,9 +51,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     HSD_JObjSetFlags(flash->GetRootJObj(), JOBJ_BILLBOARD);
     cam->SetAnimLoop();
     if (at) {
-        cam->SetJObjPositionX(HSD_JObjGetTranslationX(at));
-        cam->SetJObjPositionY(HSD_JObjGetTranslationY(at));
-        cam->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
+        Model_MoveToJoint(cam, at);
     }
     char c = 'a';
     for (int i = 0; i < 10; i++) {

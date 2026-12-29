@@ -37,6 +37,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectScatter.h"
+#include "game/ItemKartHoldInline.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -46,11 +47,10 @@ extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *c
 extern "C" void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context);
 static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
 {
-    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
+    ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION);
     if (spawn) {
         Vec3_Copy(&spawn->position, &item->position);
-        spawn->common.owner = context->owner;
-        spawn->common.driver = context->driver;
+        spawn->common.SetUserFrom(*context);
     }
 }
 
@@ -175,7 +175,7 @@ extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
                 Matrix4_Identity(rotationMatrix);
                 Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rotationMatrix, rotationMatrix);
                 Matrix4_Multiply(jointMatrix, rotationMatrix, jointMatrix);
-                Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix);
+                context->children[i]->sprite.SetMatrix(jointMatrix);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if (context->children[i]->sprite.anim != digit) {
@@ -574,9 +574,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         }
     } else {
         context->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
-        Mtx44_GetTranslation_RowMajor(&currentTranslation, context->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
+        Item_MoveWithKart(item, context, &currentTranslation);
     }
     item->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + item->rotation.x);
     switch (item->mode) {
@@ -598,13 +596,11 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     case ITEM_JIGEN_BAKUDAN_BIG: {
-        ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
+        ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
         if (spawn) {
-            spawn->common.SetAliased(context->aliased);
-            spawn->common.aliasKind = context->aliasKind;
+            spawn->common.SetAliasFrom(*context);
             Vec3_Copy(&spawn->position, &item->position);
-            spawn->common.owner = context->owner;
-            spawn->common.driver = context->driver;
+            spawn->common.SetUserFrom(*context);
         }
         break;
     }

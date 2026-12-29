@@ -283,46 +283,46 @@ typedef clInputInterface InputPlayer;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-extern "C" {
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/RaceClock.h"
-
-/* Draw */
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/car.h"
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-#include "sysdolphin/baselib/state.h"
 #include "game/SpriteHandle.h"
-
-/* Update */
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
-
-/* destructor */
 #include "game/BootDispatcher.h"
 #include "game/CoinSystem.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
+#include "game/ItemObjectManager.h"
+#include "game/clGameMain.h"
+#include "game/PreloadEffectResources.h"
+#include "game/RaceSoundInline.h"
+extern "C" {
+
+/* Draw */
+#include "sysdolphin/baselib/state.h"
+
+/* Update */
+struct InputManager;
+
+/* destructor */
 
 /* constructor */
 #include "sound/SoundChannels.h"
-#include "game/ItemObjectManager.h"
-#include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/PreloadEffectResources.h"
-#include "game/RaceSoundInline.h"
 
 }
 
@@ -411,23 +411,20 @@ CoinIcons::CoinIcons(int n) {
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers(); SetReverseRoundFlag(0);
-    env=new CourseEnvironment;
-    lights=HSD_LObjLoadDesc(GetCourseLightDesc());
-    shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
+    ChallengeGame_CreateCourse(env, lights, shadow);
     RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->losesCoins=0; car->coinBonusEnabled=0;
-    {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
-    {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
+    car->GetDriver()->EnableEffects();
+    car->GetDriver()->SetLocalPlayer();
     SetPlayerCarObject(car);
-    lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
-    scene=new clCamera(GetKartModelNameEntry(g_characterId)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
+    ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f); ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
-    PreloadEffectResources(FXSET_KART); PreloadEffectResources(FXSET_ITEM_HIT);
+    PreloadRaceEffects();
     targetCoins=(int)*(const float *)MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);

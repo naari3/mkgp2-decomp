@@ -50,8 +50,7 @@ clCGameDemoYI::clCGameDemoYI() {
     ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
-    driver = new DemoDriver(g_characterId, matrix);
-    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    DemoScene_CreateKart(driver, visual, matrix, 0);
     joint = normal->ResolveJointByName(g_demoYIPlayerJointName);
     ProcessSystemTick(0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
@@ -153,8 +152,6 @@ void clCGameDemoYI::Draw() {
         driver->RenderTimed(KART_RENDER_ALL, 1);
         CoinRows_DrawTimed();
         Scene_DrawItemsAndFlush();
-        DemoScene_DrawFade(&scene, time, 300.0f);
-        scene->Render();
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        DemoScene_EndDraw(scene, time, 300.0f);
     }
 }
