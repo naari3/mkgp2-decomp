@@ -1647,12 +1647,12 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
             } else {
                 DrawText(text, 350, 144, 4, 1.0f, "%d", data->options.cabinet);
             }
-            DrawCardRw(0xc0, OPTION_CARD_RW);
-            DrawSteeringPower(0xd8);
+            DrawCardRw(192, OPTION_CARD_RW);
+            DrawSteeringPower(216);
             DrawSetting(0xf0, data->options.camera, "ON", "OFF");
             DrawSetting(0x108, data->options.coin, "100 YEN", "1 COIN");
-            DrawVsBonus(0x120, OPTION_VS_BONUS);
-            DrawItemButtonColor(0x138);
+            DrawVsBonus(288, OPTION_VS_BONUS);
+            DrawItemButtonColor(312);
         }
     }
     return 1;
@@ -1738,12 +1738,12 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
                     DrawText(text, 42, 192, 3, 1.0f, "GAME MODE             NON CARD GAME");
                 }
             }
-            DrawCardRw(0xd8, OPTION_ENGA_CARD_RW);
-            DrawSteeringPower(0xf0);
+            DrawCardRw(216, OPTION_ENGA_CARD_RW);
+            DrawSteeringPower(240);
             DrawSetting(0x108, data->options.camera, "ON", "OFF");
             DrawSetting(0x120, data->options.speedKmh, "KM/H", "MPH");
-            DrawVsBonus(0x138, OPTION_ENGA_VS_BONUS);
-            DrawItemButtonColor(0x150);
+            DrawVsBonus(312, OPTION_ENGA_VS_BONUS);
+            DrawItemButtonColor(336);
         }
     }
     return 1;
@@ -1805,15 +1805,15 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
             } else {
                 DrawText(text, 350, 144, 4, 1.0f, "%d", data->options.cabinet);
             }
-            DrawSteeringPower(0xc0);
+            DrawSteeringPower(192);
             DrawSetting(0xd8, data->options.camera, "ON", "OFF");
             if (data->options.speedKmh != 0) {
                 DrawText(text, 350, 240, 4, 1.0f, "KM/H");
             } else {
                 DrawText(text, 350, 240, 2, 1.0f, "MPH");
             }
-            DrawVsBonus(0x108, OPTION_ENG_VS_BONUS);
-            DrawItemButtonColor(0x120);
+            DrawVsBonus(264, OPTION_ENG_VS_BONUS);
+            DrawItemButtonColor(288);
         }
     }
     return 1;
@@ -3666,7 +3666,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
             DrawText(text, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[st->extra != 0]);
             DrawText(text, 28, 312, 7, 1.0f, "EXIT");
             if (st->cursor == 10) {
-                y = 0x138;
+                y = 312;
             } else {
                 y = (st->cursor + 3) * 24;
             }
@@ -3770,7 +3770,7 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
         } else {
             if (pl->IsPressed(INPUT_SERVICE)) {
                 if (sub == 1) {
-                    if (++data->schedule.day[cursor].hour > 0x18) {
+                    if (++data->schedule.day[cursor].hour > 24) {
                         data->schedule.day[cursor].hour = 0;
                     }
                 } else if ((data->schedule.day[cursor].minute += 15) >= 60) {
@@ -3883,9 +3883,9 @@ int clTestMode::OperationTime_Page(int phase, int startCursor)
             if (st->playCount == 0) {
                 avg = 0;
             }
-            DrawHMS(0x30, life);
-            DrawHMS(0x48, play);
-            DrawHMS(0x60, avg);
+            DrawHMS(48, life);
+            DrawHMS(72, play);
+            DrawHMS(96, avg);
             DrawText(text, 420, 120, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
             DrawText(text, 420, 144, 7, 1.0f, "%08d", data->stats.playCount);
             DrawText(text, 420, 168, 7, 1.0f, "%08d", data->stats.coinsInserted);
