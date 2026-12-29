@@ -137,6 +137,12 @@ static inline void MirrorY(Vec &mirrored, const Vec &corner) {
     mirrored.z = corner.z;
 }
 
+static inline void MirrorX(Vec &mirrored, Vec &corner) {
+    mirrored.x = -corner.x;
+    mirrored.y = corner.y;
+    mirrored.z = corner.z;
+}
+
 /* The view-space frustum of a camera with vertical field of view fovy
  * (radians): the clip distances and the four side planes through the eye. */
 void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
@@ -164,16 +170,12 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
         farCorner.x = -farZ * tanHalfFovX;
         farCorner.y = -farZ * tanHalfFovY;
         farCorner.z = farZ;
-        mirroredCorner.x = -farCorner.x;
-        mirroredCorner.y = farCorner.y;
-        mirroredCorner.z = farCorner.z;
+        MirrorX(mirroredCorner, farCorner);
         bottom.MakePlane(&origin, &farCorner, &mirroredCorner);
         farCorner.x = farZ * tanHalfFovX;
         farCorner.y = farZ * tanHalfFovY;
         farCorner.z = farZ;
-        mirroredCorner.x = -farCorner.x;
-        mirroredCorner.y = farCorner.y;
-        mirroredCorner.z = farCorner.z;
+        MirrorX(mirroredCorner, farCorner);
         top.MakePlane(&origin, &farCorner, &mirroredCorner);
     }
 }
