@@ -55,6 +55,9 @@
  * first BLINK_SHOWN frames of each BLINK_PERIOD. */
 enum { BLINK_SHOWN = 30, BLINK_PERIOD = 50 };
 
+/* clTestMode::sub while a card test runs: no menu line is selected. */
+enum { CARDTEST_NO_LINE = 100 };
+
 /* The top menu (pageCursor). The lines above EXIT open the page
  * TESTPAGE_GAME_OPTIONS + line. */
 enum TopLine {
@@ -875,6 +878,17 @@ CardFlowStep g_cleaningTestSteps[8] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+/* clTestMode::step on g_cleaningTestSteps: the row that runs. */
+enum CleaningTestStep {
+    CLEANSTEP_MENU,
+    CLEANSTEP_INSERT_START,
+    CLEANSTEP_INSERT,
+    CLEANSTEP_CLEAN_START,
+    CLEANSTEP_CLEAN,
+    CLEANSTEP_EJECT_START,
+    CLEANSTEP_EJECT,
+    CLEANSTEP_DONE
+};
 CardFlowStep g_readWriteTestSteps[10] = {
     { 0, 0 },
     { Sci2Card_BeginDispense, 0 },
@@ -887,6 +901,19 @@ CardFlowStep g_readWriteTestSteps[10] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+/* clTestMode::step on g_readWriteTestSteps: the row that runs. */
+enum ReadWriteTestStep {
+    RWSTEP_MENU,
+    RWSTEP_DISPENSE_START,
+    RWSTEP_DISPENSE,
+    RWSTEP_WRITE_START,
+    RWSTEP_WRITE,
+    RWSTEP_READ_START,
+    RWSTEP_READ,
+    RWSTEP_EJECT_START,
+    RWSTEP_EJECT,
+    RWSTEP_DONE
+};
 CardFlowStep g_dispenseTestSteps[6] = {
     { 0, 0 },
     { Sci2Card_BeginDispense, 0 },
@@ -894,6 +921,15 @@ CardFlowStep g_dispenseTestSteps[6] = {
     { card_eject_init, 0 },
     { card_eject_state_machine, 1 },
     { 0, 0 }
+};
+/* clTestMode::step on g_dispenseTestSteps: the row that runs. */
+enum DispenseTestStep {
+    DISPENSESTEP_MENU,
+    DISPENSESTEP_DISPENSE_START,
+    DISPENSESTEP_DISPENSE,
+    DISPENSESTEP_EJECT_START,
+    DISPENSESTEP_EJECT,
+    DISPENSESTEP_DONE
 };
 CardFlowStep g_printTestSteps[8] = {
     { 0, 0 },
@@ -905,6 +941,17 @@ CardFlowStep g_printTestSteps[8] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
+/* clTestMode::step on g_printTestSteps: the row that runs. */
+enum PrintTestStep {
+    PRINTSTEP_MENU,
+    PRINTSTEP_DISPENSE_START,
+    PRINTSTEP_DISPENSE,
+    PRINTSTEP_PRINT_START,
+    PRINTSTEP_PRINT,
+    PRINTSTEP_EJECT_START,
+    PRINTSTEP_EJECT,
+    PRINTSTEP_DONE
+};
 CardFlowStep g_cardCheckSteps[8] = {
     { 0, 0 },
     { card_send_insert_cmd_init, 0 },
@@ -914,6 +961,17 @@ CardFlowStep g_cardCheckSteps[8] = {
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
+};
+/* clTestMode::step on g_cardCheckSteps: the row that runs. */
+enum CardCheckStep {
+    CHECKSTEP_MENU,
+    CHECKSTEP_INSERT_START,
+    CHECKSTEP_INSERT,
+    CHECKSTEP_READ_START,
+    CHECKSTEP_READ,
+    CHECKSTEP_EJECT_START,
+    CHECKSTEP_EJECT,
+    CHECKSTEP_DONE
 };
 CardFlowStep g_cardTransferSteps[20] = {
     { 0, 0 },
@@ -937,6 +995,29 @@ CardFlowStep g_cardTransferSteps[20] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+/* clTestMode::step on g_cardTransferSteps: the row that runs. */
+enum CardTransferStep {
+    TRANSFERSTEP_MENU,
+    TRANSFERSTEP_INSERT_START,
+    TRANSFERSTEP_INSERT,
+    TRANSFERSTEP_READ_START,
+    TRANSFERSTEP_READ,
+    TRANSFERSTEP_WRITE_START,
+    TRANSFERSTEP_WRITE,
+    TRANSFERSTEP_PRINT_START,
+    TRANSFERSTEP_PRINT,
+    TRANSFERSTEP_EJECT_START,
+    TRANSFERSTEP_EJECT,
+    TRANSFERSTEP_DISPENSE_START,
+    TRANSFERSTEP_DISPENSE,
+    TRANSFERSTEP_NEW_WRITE_START,
+    TRANSFERSTEP_NEW_WRITE,
+    TRANSFERSTEP_NEW_PRINT_START,
+    TRANSFERSTEP_NEW_PRINT,
+    TRANSFERSTEP_NEW_EJECT_START,
+    TRANSFERSTEP_NEW_EJECT,
+    TRANSFERSTEP_DONE
+};
 CardFlowStep g_dataRepairSteps[10] = {
     { 0, 0 },
     { card_send_insert_cmd_init, 0 },
@@ -949,6 +1030,20 @@ CardFlowStep g_dataRepairSteps[10] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
+/* clTestMode::step on g_dataRepairSteps: the row that runs. */
+enum DataRepairStep {
+    REPAIRSTEP_MENU,
+    REPAIRSTEP_INSERT_START,
+    REPAIRSTEP_INSERT,
+    REPAIRSTEP_WRITE_START,
+    REPAIRSTEP_WRITE,
+    REPAIRSTEP_PRINT_START,
+    REPAIRSTEP_PRINT,
+    REPAIRSTEP_EJECT_START,
+    REPAIRSTEP_EJECT,
+    REPAIRSTEP_DONE,
+    REPAIRSTEP_NO_BACKUP = 100 /* the message stays until 280 */
+};
 CardFlowStep g_reprintSteps[10] = {
     { 0, 0 },
     { card_send_insert_cmd_init, 0 },
@@ -960,6 +1055,19 @@ CardFlowStep g_reprintSteps[10] = {
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
+};
+/* clTestMode::step on g_reprintSteps: the row that runs. */
+enum ReprintStep {
+    REPRINTSTEP_MENU,
+    REPRINTSTEP_INSERT_START,
+    REPRINTSTEP_INSERT,
+    REPRINTSTEP_READ_START,
+    REPRINTSTEP_READ,
+    REPRINTSTEP_PRINT_START,
+    REPRINTSTEP_PRINT,
+    REPRINTSTEP_EJECT_START,
+    REPRINTSTEP_EJECT,
+    REPRINTSTEP_DONE
 };
 CardFlowStep g_renewSteps[16] = {
     { 0, 0 },
@@ -978,6 +1086,25 @@ CardFlowStep g_renewSteps[16] = {
     { card_eject_init, 0 },
     { card_eject_state_machine, 0 },
     { 0, 0 }
+};
+/* clTestMode::step on g_renewSteps: the row that runs. */
+enum RenewStep {
+    RENEWSTEP_MENU,
+    RENEWSTEP_INSERT_START,
+    RENEWSTEP_INSERT,
+    RENEWSTEP_READ_START,
+    RENEWSTEP_READ,
+    RENEWSTEP_EJECT_START,
+    RENEWSTEP_EJECT,
+    RENEWSTEP_DISPENSE_START,
+    RENEWSTEP_DISPENSE,
+    RENEWSTEP_WRITE_START,
+    RENEWSTEP_WRITE,
+    RENEWSTEP_PRINT_START,
+    RENEWSTEP_PRINT,
+    RENEWSTEP_NEW_EJECT_START,
+    RENEWSTEP_NEW_EJECT,
+    RENEWSTEP_DONE
 };
 
 }
@@ -1107,7 +1234,7 @@ extern "C"{
 /* Starts the card data transfer at step st and returns st, or the card
  * reader's current error in its place. */
 inline int clTestMode::BeginCardDataTransfer(int st) {
-    sub = 0x64;
+    sub = CARDTEST_NO_LINE;
     step = st;
     blink = 0;
     tick = g_cardTransferSteps[step].tick;
@@ -2510,7 +2637,7 @@ void clTestMode::FailCardTest() {
 
 /* The cursor goes off the menu and the test takes its first step. */
 void clTestMode::StartCardTest(CardFlowStep *steps) {
-    sub = 100;
+    sub = CARDTEST_NO_LINE;
     step = 1;
     blink = 0;
     tick = steps[step].tick;
@@ -2544,7 +2671,7 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
         ResetCardTest();
     }
     if (phase == TESTPHASE_INPUT) {
-        if (step == 0) {
+        if (step == CLEANSTEP_MENU) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
@@ -2558,12 +2685,12 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
             if (tick() == 1) {
                 if (g_cleaningTestSteps[step].checkError)
                     error = Sci2Card_GetJobResult();
-                if (step == 2 && error == CARDRW_NO_CARD) {
-                    step = 0;
+                if (step == CLEANSTEP_INSERT && error == CARDRW_NO_CARD) {
+                    step = CLEANSTEP_MENU;
                     error = CARDRW_OK;
                 }
                 if (error != CARDRW_OK)
-                    step = 0;
+                    step = CLEANSTEP_MENU;
                 else {
                     ++step;
                     tick = g_cleaningTestSteps[step].tick;
@@ -2581,18 +2708,18 @@ int clTestMode::CardRW_CleaningTest_Page(int phase, int startCursor)
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case CLEANSTEP_INSERT_START:
+            case CLEANSTEP_INSERT:
                 DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD R/W CLEANING");
                 DrawBlinking(240, "PLEASE INSERT CLEANING CARD");
                 break;
-            case 3:
-            case 4:
+            case CLEANSTEP_CLEAN_START:
+            case CLEANSTEP_CLEAN:
                 DrawText(text, 84, 192, 7, 1.0f, "NOW CLEANING");
                 DrawBlinking(240, "PLEASE WAIT A MOMENT");
                 break;
-            case 5:
-            case 6:
+            case CLEANSTEP_EJECT_START:
+            case CLEANSTEP_EJECT:
                 DrawText(text, 84, 192, 7, 1.0f, "CLEANING COMPELTED");
                 DrawBlinking(240, "PLEASE REMOVE CLEANING CARD");
                 break;
@@ -2612,7 +2739,7 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
         keptCard = backup->card;
     }
     if (phase == TESTPHASE_INPUT) {
-        if (step == 0) {
+        if (step == RWSTEP_MENU) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
@@ -2631,7 +2758,7 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
                 if (g_readWriteTestSteps[step].checkError)
                     error = Sci2Card_GetJobResult();
                 if (error != CARDRW_OK)
-                    step = 0;
+                    step = RWSTEP_MENU;
                 else {
                     ++step;
                     tick = g_readWriteTestSteps[step].tick;
@@ -2650,20 +2777,20 @@ int clTestMode::CardRW_ReadWriteTest_Page(int phase, int startCursor)
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case RWSTEP_DISPENSE_START:
+            case RWSTEP_DISPENSE:
                 DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD READ-WRITE TEST");
                 DrawBlinking(240, "NOW EJECTING CARD");
                 break;
-            case 3:
-            case 4:
-            case 5:
-            case 6:
+            case RWSTEP_WRITE_START:
+            case RWSTEP_WRITE:
+            case RWSTEP_READ_START:
+            case RWSTEP_READ:
                 DrawText(text, 84, 192, 7, 1.0f, "NOW WRITING AND LOADING DATA");
                 DrawBlinking(240, "PLEASE WAIT A MOMENT");
                 break;
-            case 7:
-            case 8:
+            case RWSTEP_EJECT_START:
+            case RWSTEP_EJECT:
                 DrawText(text, 84, 192, 7, 1.0f, "READ-WRITE TEST COMPLETED");
                 DrawBlinking(240, "PLEASE TAKE CARD");
                 break;
@@ -2680,7 +2807,7 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
         ResetCardTest();
     }
     if (phase == TESTPHASE_INPUT) {
-        if (step == 0) {
+        if (step == DISPENSESTEP_MENU) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
@@ -2699,7 +2826,7 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
                 if (g_dispenseTestSteps[step].checkError)
                     error = Sci2Card_GetJobResult();
                 if (error != CARDRW_OK)
-                    step = 0;
+                    step = DISPENSESTEP_MENU;
                 else {
                     ++step;
                     tick = g_dispenseTestSteps[step].tick;
@@ -2715,13 +2842,13 @@ int clTestMode::CardRW_DispenseTest_Page(int phase, int startCursor)
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case DISPENSESTEP_DISPENSE_START:
+            case DISPENSESTEP_DISPENSE:
                 DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD DISPENSING TEST");
                 DrawBlinking(240, "NOW EJECTING CARD");
                 break;
-            case 3:
-            case 4:
+            case DISPENSESTEP_EJECT_START:
+            case DISPENSESTEP_EJECT:
                 DrawText(text, 84, 192, 7, 1.0f, "CARD DISPENSER TEST COMPLETED");
                 DrawBlinking(240, "PLEASE TAKE CARD");
                 break;
@@ -2738,7 +2865,7 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
         ResetCardTest();
     }
     if (phase == TESTPHASE_INPUT) {
-        if (step == 0) {
+        if (step == PRINTSTEP_MENU) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
@@ -2757,7 +2884,7 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
                 if (g_printTestSteps[step].checkError)
                     error = Sci2Card_GetJobResult();
                 if (error != CARDRW_OK)
-                    step = 0;
+                    step = PRINTSTEP_MENU;
                 else {
                     ++step;
                     tick = g_printTestSteps[step].tick;
@@ -2773,18 +2900,18 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case PRINTSTEP_DISPENSE_START:
+            case PRINTSTEP_DISPENSE:
                 DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD R/W PRINT TEST");
                 DrawBlinking(240, "NOW EJECTING CARD");
                 break;
-            case 3:
-            case 4:
+            case PRINTSTEP_PRINT_START:
+            case PRINTSTEP_PRINT:
                 DrawText(text, 84, 192, 7, 1.0f, "NOW PRINTING");
                 DrawBlinking(240, "PLEASE WAIT A MOMENT");
                 break;
-            case 5:
-            case 6:
+            case PRINTSTEP_EJECT_START:
+            case PRINTSTEP_EJECT:
                 DrawText(text, 84, 192, 7, 1.0f, "PRINT TEST COMPLETED");
                 DrawBlinking(240, "PLEASE TAKE CARD");
                 DrawText(text, 84, 288, 7, 1.0f, "PLEASE CHECK CARD PRINTING");
@@ -2806,7 +2933,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
-        if (step == 0) {
+        if (step == CHECKSTEP_MENU) {
             if (error == CARDRW_OK && pl->IsPressed(INPUT_SERVICE)) {
                 blink = BLINK_SHOWN + 1;
                 if (++sub > 1) {
@@ -2815,8 +2942,8 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
             }
             if (pl->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    sub = 0x64;
-                    step = 1;
+                    sub = CARDTEST_NO_LINE;
+                    step = CHECKSTEP_INSERT_START;
                     blink = 0;
                     tick = g_cardCheckSteps[step].tick;
                     error = CARDRW_OK;
@@ -2840,7 +2967,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
                     if (error != CARDRW_OK) {
                         failed = 1;
                         blink = BLINK_SHOWN + 1;
-                        step = 0;
+                        step = CHECKSTEP_MENU;
                     }
                 } else {
                     LeaveCardTest(CARDLINE_DATA_CHECK);
@@ -2851,8 +2978,8 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
                 if (g_cardCheckSteps[step].checkError) {
                     error = Sci2Card_GetJobResult();
                 }
-                if (step == 2 && !Sci2Card_IsCardInReader()) {
-                    step = 0;
+                if (step == CHECKSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                    step = CHECKSTEP_MENU;
                 }
                 step++;
                 tick = g_cardCheckSteps[step].tick;
@@ -2881,22 +3008,22 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
         }
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case CHECKSTEP_INSERT_START:
+            case CHECKSTEP_INSERT:
                 DrawText(text, 0x54, 0xC0, 7, 1.0f, "STARTING CARD DATA CHECK");
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 0x54, 0xF0, 7, 1.0f, "PLEASE INSERT CARD");
                 }
                 break;
-            case 3:
-            case 4:
+            case CHECKSTEP_READ_START:
+            case CHECKSTEP_READ:
                 DrawText(text, 0x54, 0xC0, 7, 1.0f, "NOW CHECKING");
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 0x54, 0xF0, 7, 1.0f, "PLEASE WAIT A MOMENT");
                 }
                 break;
-            case 5:
-            case 6:
+            case CHECKSTEP_EJECT_START:
+            case CHECKSTEP_EJECT:
                 if (g_playerData.locTestCard) {
                     DrawText(text, 0x54, 0xC0, 7, 1.0f, "THIS CARD IS A SPECIAL CARD");
                 } else if (g_playerData.update) {
@@ -2925,7 +3052,7 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
-        if (step == 0) {
+        if (step == TRANSFERSTEP_MENU) {
             if (error == CARDRW_OK && pl->IsPressed(INPUT_SERVICE)) {
                 blink = BLINK_SHOWN + 1;
                 if (++sub > 1) {
@@ -2938,7 +3065,7 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
                     if (error != CARDRW_OK) {
                         failed = 1;
                         blink = BLINK_SHOWN + 1;
-                        step = 0;
+                        step = TRANSFERSTEP_MENU;
                     }
                 } else {
                     LeaveCardTest(CARDLINE_DATA_TRANSFER);
@@ -2949,24 +3076,24 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
                 if (failed == 0 && g_cardTransferSteps[step].checkError) {
                     error = Sci2Card_GetJobResult();
                     if (CardRW_ErrorDisplay(0, 1, 1)) {
-                        step = 0x10;
+                        step = TRANSFERSTEP_NEW_PRINT;
                         failed = 1;
                     }
                 }
-                if (step == 2 && !Sci2Card_IsCardInReader()) {
-                    step = 0;
+                if (step == TRANSFERSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                    step = TRANSFERSTEP_MENU;
                     failed = 0;
                 }
-                if (step == 4) {
+                if (step == TRANSFERSTEP_READ) {
                     if (g_playerData.update != 0) {
-                        step = 0x10;
+                        step = TRANSFERSTEP_NEW_PRINT;
                         error = CARDRW_CARD_UNUSABLE;
                         failed = 1;
                     } else {
                         g_playerData.update = 1;
                     }
                 }
-                if (step == 8) {
+                if (step == TRANSFERSTEP_PRINT) {
                     g_playerData.update = 0;
                 }
                 step++;
@@ -2999,44 +3126,44 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
             DrawText(text, 0x2A, 0x78, 4, 1.0f, "       ONCE DATA TRANSFER BEGINS,");
             DrawText(text, 0x2A, 0x90, 4, 1.0f, "     OLD CARD DATA WILL BE DELETED");
             switch (step) {
-            case 1:
-            case 2:
+            case TRANSFERSTEP_INSERT_START:
+            case TRANSFERSTEP_INSERT:
                 DrawText(text, 0x54, 0x108, 7, 1.0f, "STARTING CARD DATA TRANSFER");
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 0x54, 0x138, 7, 1.0f, "PLEASE INSERT CARD");
                 }
                 break;
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
+            case TRANSFERSTEP_READ_START:
+            case TRANSFERSTEP_READ:
+            case TRANSFERSTEP_WRITE_START:
+            case TRANSFERSTEP_WRITE:
+            case TRANSFERSTEP_PRINT_START:
+            case TRANSFERSTEP_PRINT:
                 DrawText(text, 0x54, 0x108, 7, 1.0f, "NOW LOADING CARD DATA");
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 0x54, 0x138, 7, 1.0f, "PLEASE WAIT A MOMENT");
                 }
                 break;
-            case 9:
-            case 10:
+            case TRANSFERSTEP_EJECT_START:
+            case TRANSFERSTEP_EJECT:
                 DrawText(text, 0x54, 0x108, 7, 1.0f, "DATA LOAD COMPLETED");
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 0x54, 0x138, 7, 1.0f, "PLEASE TAKE CARD");
                 }
                 break;
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
+            case TRANSFERSTEP_DISPENSE_START:
+            case TRANSFERSTEP_DISPENSE:
+            case TRANSFERSTEP_NEW_WRITE_START:
+            case TRANSFERSTEP_NEW_WRITE:
+            case TRANSFERSTEP_NEW_PRINT_START:
+            case TRANSFERSTEP_NEW_PRINT:
                 DrawText(text, 0x54, 0x108, 7, 1.0f, "NOW WRITING DATA");
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 0x54, 0x120, 7, 1.0f, "PLEASE WAIT A MOMENT");
                 }
                 break;
-            case 17:
-            case 18:
+            case TRANSFERSTEP_NEW_EJECT_START:
+            case TRANSFERSTEP_NEW_EJECT:
                 if (error == CARDRW_OK) {
                     DrawText(text, 0x54, 0x108, 7, 1.0f, "DATA TRANSFER COMPLETED");
                 }
@@ -3061,7 +3188,7 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        if (step == 0) {
+        if (step == REPAIRSTEP_MENU) {
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
@@ -3072,18 +3199,18 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
                         error = CardRW_CheckError();
                         if (error != CARDRW_OK) {
                             failed = 1;
-                            step = 6;
+                            step = REPAIRSTEP_PRINT;
                             blink = BLINK_SHOWN + 1;
                             tick = g_dataRepairSteps[step].tick;
                         }
                     } else {
-                        step = 100;
+                        step = REPAIRSTEP_NO_BACKUP;
                     }
                 } else {
                     LeaveCardTest(CARDLINE_DATA_REPAIR);
                 }
             }
-        } else if (step >= 100) {
+        } else if (step >= REPAIRSTEP_NO_BACKUP) {
             if (++step >= 280) {
                 LeaveCardTest(CARDLINE_DATA_REPAIR);
             }
@@ -3093,12 +3220,12 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
                     if (!failed && g_dataRepairSteps[step].checkError) {
                         error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(0, 1, 0)) {
-                            step = 6;
+                            step = REPAIRSTEP_PRINT;
                             failed = 1;
                         }
                     }
-                    if (step == 2 && !Sci2Card_IsCardInReader()) {
-                        step = 0;
+                    if (step == REPAIRSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                        step = REPAIRSTEP_MENU;
                         failed = 0;
                     }
                     ++step;
@@ -3126,25 +3253,25 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
                 DrawText(text, 252, 96, 7, 1.0f, "NO DATA");
             }
             if (!CardRW_ErrorDisplay(1, 1, 0)) {
-                if (step >= 100) {
+                if (step >= REPAIRSTEP_NO_BACKUP) {
                     DrawBlinking(192, "BACKUP DATA IS NOT AVAILABLE");
                     DrawBlinking(240, "CARD DATA CAN NOT RESTORE");
                 } else {
                     switch (step) {
-                    case 1:
-                    case 2:
+                    case REPAIRSTEP_INSERT_START:
+                    case REPAIRSTEP_INSERT:
                         DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD DATA REPAIR");
                         DrawBlinking(240, "PLEASE INSERT CARD");
                         break;
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
+                    case REPAIRSTEP_WRITE_START:
+                    case REPAIRSTEP_WRITE:
+                    case REPAIRSTEP_PRINT_START:
+                    case REPAIRSTEP_PRINT:
                         DrawText(text, 84, 192, 7, 1.0f, "NOW WRITING CARD DATA");
                         DrawBlinking(240, "PLEASE WAIT A MOMENT");
                         break;
-                    case 7:
-                    case 8:
+                    case REPAIRSTEP_EJECT_START:
+                    case REPAIRSTEP_EJECT:
                         if (error == CARDRW_OK)
                             DrawText(text, 84, 192, 7, 1.0f, "CARD DATA REPAIR COMPLETED");
                         DrawBlinking(240, "PLEASE TAKE CARD");
@@ -3166,7 +3293,7 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        if (step == 0) {
+        if (step == REPRINTSTEP_MENU) {
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
@@ -3186,12 +3313,12 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
                     if (!failed && g_reprintSteps[step].checkError) {
                         error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(0, 1, 1)) {
-                            step = 6;
+                            step = REPRINTSTEP_PRINT;
                             failed = 1;
                         }
                     }
-                    if (step == 2 && !Sci2Card_IsCardInReader()) {
-                        step = 0;
+                    if (step == REPRINTSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                        step = REPRINTSTEP_MENU;
                         failed = 0;
                     }
                     ++step;
@@ -3212,20 +3339,20 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case REPRINTSTEP_INSERT_START:
+            case REPRINTSTEP_INSERT:
                 DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD REPRINT");
                 DrawBlinking(240, "PLEASE INSERT CARD");
                 break;
-            case 3:
-            case 4:
-            case 5:
-            case 6:
+            case REPRINTSTEP_READ_START:
+            case REPRINTSTEP_READ:
+            case REPRINTSTEP_PRINT_START:
+            case REPRINTSTEP_PRINT:
                 DrawText(text, 84, 192, 7, 1.0f, "NOW PRINTING");
                 DrawBlinking(240, "PLEASE WAIT A MOMENT");
                 break;
-            case 7:
-            case 8:
+            case REPRINTSTEP_EJECT_START:
+            case REPRINTSTEP_EJECT:
                 DrawText(text, 84, 192, 7, 1.0f, "CARD REPRINT COMPLETED");
                 DrawBlinking(240, "PLEASE TAKE CARD");
                 DrawText(text, 84, 288, 7, 1.0f, "PLEASE CHECK CARD PRINTING");
@@ -3235,6 +3362,16 @@ int clTestMode::CardRW_Reprint_Page(int phase, int startCursor)
     }
     return 1;
 }
+
+/* clTestMode::step on the initialization page. */
+enum HardwareInitStep {
+    HWINIT_MENU,
+    HWINIT_START,
+    HWINIT_WAIT,       /* the reader answers the initialize command */
+    HWINIT_FONT_START, /* the fonts go to the printer */
+    HWINIT_FONT,
+    HWINIT_RESULT      /* the result stays until the count reaches 63 */
+};
 
 /* clTestMode::initError: the last digit of the E5x code. */
 enum CardInitError {
@@ -3252,12 +3389,12 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
         sub = 1;
-        step = 0;
+        step = HWINIT_MENU;
         initError = CARDINIT_NONE;
         tick = 0;
     }
     if (phase == TESTPHASE_INPUT) {
-        if (step == 0) {
+        if (step == HWINIT_MENU) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             if (input->IsPressed(INPUT_SERVICE)) {
                 blink = BLINK_SHOWN + 1;
@@ -3265,8 +3402,8 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
             }
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
-                    sub = 100;
-                    step = 1;
+                    sub = CARDTEST_NO_LINE;
+                    step = HWINIT_START;
                     blink = 0;
                 } else {
                     LeaveCardTest(CARDLINE_HARDWARE_INIT);
@@ -3277,10 +3414,10 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
             if (input->IsPressed(INPUT_TEST)) {
                 LeaveCardTest(CARDLINE_HARDWARE_INIT);
             }
-        } else if (step == 1) {
+        } else if (step == HWINIT_START) {
             Sci2Card_Singleton_Get()->SendCmdInit(1);
             ++step;
-        } else if (step == 2) {
+        } else if (step == HWINIT_WAIT) {
             struct Sci2Card *card = Sci2Card_Singleton_Get();
             if (card->IsIdleOrExhausted() == 1) {
                 if (card->IsReplyOk())
@@ -3298,13 +3435,13 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
                         initError = CARDINIT_SYSTEM;
                     else if (card->IsCardEmpty() == 1)
                         initError = CARDINIT_EMPTY;
-                    step = 5;
+                    step = HWINIT_RESULT;
                     sub = 1;
                 }
             }
-        } else if (step == 3) {
+        } else if (step == HWINIT_FONT_START) {
             if (CardPrintJob_KickFontTransfer() == 1) ++step;
-        } else if (step == 4) {
+        } else if (step == HWINIT_FONT) {
             if (CardPrintJob_TickFontTransfer() == 1) ++step;
         } else {
             if (++step >= 63) {
@@ -3316,10 +3453,10 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
         TestPage_DrawItems(this, g_cardRwInitItems, sub + 3);
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 0) && text != 0) {
-            if (step == 1 || step == 2 || step == 3 || step == 4) {
+            if (step == HWINIT_START || step == HWINIT_WAIT || step == HWINIT_FONT_START || step == HWINIT_FONT) {
                 DrawText(text, 84, 192, 7, 1.0f, "NOW INITIALIZING");
                 DrawBlinking(240, "PLEASE WAIT A MOMENT");
-            } else if (step >= 5) {
+            } else if (step >= HWINIT_RESULT) {
                 if (initError == CARDINIT_NONE) {
                     DrawText(text, 84, 192, 7, 1.0f, "INITIALIZATION COMPLETED");
                 } else {
@@ -3354,7 +3491,7 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
     }
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
-        if (step == 0) {
+        if (step == RENEWSTEP_MENU) {
             StepCardTestMenu(input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (sub == 0) {
@@ -3374,15 +3511,15 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
                     if (!failed && g_renewSteps[step].checkError) {
                         error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(0, 1, 1)) {
-                            step = 12;
+                            step = RENEWSTEP_PRINT;
                             failed = 1;
                         }
                     }
-                    if (step == 2 && !Sci2Card_IsCardInReader()) {
-                        step = 0;
+                    if (step == RENEWSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+                        step = RENEWSTEP_MENU;
                         failed = 0;
                     }
-                    if (step == 4) {
+                    if (step == RENEWSTEP_READ) {
                         RenewCount *count = (RenewCount *)&g_playerData.playsLeft;
                         count->remaining = 50;
                         count->used = 0;
@@ -3405,32 +3542,32 @@ int clTestMode::CardRW_Renew_Page(int phase, int startCursor)
         ShowCardRwStatus();
         if (!CardRW_ErrorDisplay(1, 1, 1) && text != 0) {
             switch (step) {
-            case 1:
-            case 2:
+            case RENEWSTEP_INSERT_START:
+            case RENEWSTEP_INSERT:
                 DrawText(text, 84, 264, 7, 1.0f, "STARTING CARD RENEW");
                 DrawBlinking(312, "PLEASE INSERT CARD");
                 break;
-            case 3:
-            case 4:
+            case RENEWSTEP_READ_START:
+            case RENEWSTEP_READ:
                 DrawText(text, 84, 264, 7, 1.0f, "NOW LOADING CARD DATA");
                 DrawBlinking(312, "PLEASE WAIT A MOMENT");
                 break;
-            case 5:
-            case 6:
+            case RENEWSTEP_EJECT_START:
+            case RENEWSTEP_EJECT:
                 DrawText(text, 84, 264, 7, 1.0f, "DATA LOAD COMPLETED");
                 DrawBlinking(312, "PLEASE TAKE CARD");
                 break;
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
+            case RENEWSTEP_DISPENSE_START:
+            case RENEWSTEP_DISPENSE:
+            case RENEWSTEP_WRITE_START:
+            case RENEWSTEP_WRITE:
+            case RENEWSTEP_PRINT_START:
+            case RENEWSTEP_PRINT:
                 DrawText(text, 84, 264, 7, 1.0f, "NOW WRITING DATA");
                 DrawBlinking(288, "PLEASE WAIT A MOMENT");
                 break;
-            case 13:
-            case 14:
+            case RENEWSTEP_NEW_EJECT_START:
+            case RENEWSTEP_NEW_EJECT:
                 if (error == CARDRW_OK)
                     DrawText(text, 84, 264, 7, 1.0f, "CARD RENEW COMPLETED");
                 DrawBlinking(288, "PLEASE TAKE CARD");
