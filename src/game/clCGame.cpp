@@ -559,15 +559,14 @@ union CoinTable *MiniGame_GetCoinTable() {
  * from the stmw and the prologue comes out in another order
  * (docs/regalloc_patterns.md section 121). */
 
+/* card2.cpp; no header declares it */
+extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
+
 /* The challenge helpers at the start of the file's .text
  * (0x80122BB0..0x80122E80), written last because of -inline deferred: the
  * result handlers, the scene transition and the brake-hold timer every
  * mini-game uses. The timer's literals (.sdata2 0x806D6E40..0x806D6E4C)
  * follow the four end markers above, which puts the timer in this file. */
-
-/* card2.cpp; no header declares it */
-extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
-
 int clCGame::TransitionToResult() {
     SetSyncTarget(SYNC_PLAY_END);
     return SCENE_RESULT;

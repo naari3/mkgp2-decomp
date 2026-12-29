@@ -140,8 +140,8 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) {
     effect = sExplosionItems[idx].effect;
 }
 
-/* Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv: matched 2026-11-10, see regalloc_patterns §83
- * (literal 1/60, id/flag pair copied as a struct). */
+/* The kart ran into a trap item (Trap) or was hit by a thrown one
+ * (Projectile). */
 inline void ItemStateBlock::Trap(int idx, ItemObject *source) {
     float scale = 1.0f;
     int i;

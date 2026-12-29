@@ -1,14 +1,8 @@
 /* clEnemyThink: the controller of one computer kart (0x801E5A84..0x801E8CB8).
  *
- * One TU (GC/2.6, -inline deferred, -sym on). It used to be 37 units cut out of it
- * function by function. The compiler now emits the class's vtable (with the
- * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
- * overriders appended to the primary table, which clEnemyThink::Update calls
- * through), the RTTI records and class names, and the weak std::auto_ptr<T>
- * destructors after the constructor. docs/notes/rtti_classes.md,
- * "clEnemyThink".
- *
- * Most accessors are free functions with C names.
+ * GC/2.6, -inline deferred, -sym on. The class derives from clHitReaction
+ * too, hence the `this -= 12` thunks at the end of the file
+ * (docs/notes/rtti_classes.md, "clEnemyThink").
  */
 #include "game/ItemTracker.h"
 #include "game/KartItem.h"

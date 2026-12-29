@@ -1,4 +1,5 @@
 #include <list>
+#include "game/GameIds.h"
 #include "game/Debug.h"
 #include <dolphin/gx.h>
 #include "game/clItemBoxManager.h"
@@ -558,7 +559,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     int resId = id;
     int baseId = id;
     if (mode == RESCTRL_TEV_COLOR) {
-        resId = 0x1B8C; /* RES_PLAIN_QUAD (GameIds.h) */
+        resId = RES_PLAIN_QUAD;
         baseId = 0x1B8C;
     }
     if (!IsValidResourceId(baseId)) {
