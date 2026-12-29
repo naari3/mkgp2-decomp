@@ -30,7 +30,6 @@ extern clNormal3D *g_mapEffectFASharedModel;
 extern HSD_JObj *g_mapEffectFASharedJoint;
 extern clNormal3D *g_mapEffectFAModels[3];
 extern const char *g_magicEffectFiles[3];
-extern unsigned char g_mobjBufferMode1[];
 }
 
 /* The model and joint the effects share, and how many effects use them. */

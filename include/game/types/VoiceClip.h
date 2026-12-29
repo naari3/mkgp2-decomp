@@ -13,6 +13,10 @@ typedef struct VoiceClip {
 
 extern "C" {
 VoiceClip *VoiceClip_Get(int id);
+/* id wrapped into the clip table (RaceVoice.cpp) */
+int VoiceClip_WrapId(int id);
+/* when the voice stream started and was last polled (OSTime; RaceVoice.cpp) */
+extern long long g_voiceStreamStartTime, g_voiceStreamLastPollTime;
 }
 
 #endif /* GAME_TYPES_VOICECLIP_H */
