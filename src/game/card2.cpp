@@ -227,6 +227,8 @@ inline int PlayerData::CheckRemap(const UnlockRemap *r, int id) {
     }
     return -1;
 }
+/* The item id of unlock slot idx: its base id, or the stronger item that
+ * replaces it once the matching extra flag is set (kItemUnlockRemap). */
 inline int PlayerData::Resolve(int idx) {
     const UnlockRemap *remap;
     int id, i, r;
@@ -1131,6 +1133,9 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
 }
 
 extern "C" {
+/* Whether the cup's rank in class cc opens round (0..3, the ura rounds
+ * 4..7): the rank must be above the round, the ura ones counting one more
+ * for the cleared cup between them (CUPRANK_CLEARED). */
 unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
     int need;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
@@ -1168,6 +1173,8 @@ unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
 
 extern "C" {
 
+/* Whether the cup's last round (the ura one with ura) is open in 150cc:
+ * PlayerData_HasReachedRound for round 3 or 7 written out. */
 unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;
     int need;
@@ -1288,7 +1295,7 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
         return 0;
     }
     memset(buf, 0, CARD_TRACK_BYTES);
-    bitpack_init(&pack, g_cardFieldLayout, 0x49, buf, 1);
+    bitpack_init(&pack, g_cardFieldLayout, 73, buf, 1);
     DebugPrintf("card memory %d(byte) %d(bit)\n", bitpack_get_used_bytes(&pack), bitpack_get_used_bits(&pack));
     if (bitpack_get_used_bytes(&pack) > CARD_TRACK_BYTES) {
         DebugPrintf("over card memory %d\n", bitpack_get_used_bytes(&pack));
@@ -1384,6 +1391,10 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     memcpy(out, buf, CARD_TRACK_BYTES);
 }
 
+/* Reads a card track into self: checks the checksum and version, then
+ * unpacks the current layout, or converts an older card (LegacyCardData).
+ * With publish set, a good card also marks the card in use. Returns 1 when
+ * the card was read. */
 extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigned char publish) {
     unsigned char result;
     int version;
@@ -1404,7 +1415,7 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     memcpy(copy, raw, CARD_TRACK_BYTES);
     if (self->cardState >= 0) {
         if (self->cardState == CARDVER_CURRENT) {
-            pack = new Bitpack(g_cardFieldLayout, 0x49, copy, 0);
+            pack = new Bitpack(g_cardFieldLayout, 73, copy, 0);
             if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES) {
                 result = card_unpack(self, pack, publish);
             }
@@ -1431,9 +1442,9 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     }
     if (pack) {
         DebugPrintf("card memory %d(byte) %d(bit) remain %d(bit)\n", bitpack_get_used_bytes(pack), bitpack_get_used_bits(pack),
-                    0x228 - bitpack_get_used_bits(pack));
+                    CARD_TRACK_BYTES * 8 - bitpack_get_used_bits(pack));
         if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) {
-            return 0;
+            return 0;  /* pack is not freed; the layout always fits */
         }
         delete pack;
     }
