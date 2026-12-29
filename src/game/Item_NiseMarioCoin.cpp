@@ -27,10 +27,6 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 
-/* State tick of a floating item that bobs up and down on a sine wave, spins
- * slowly, and leaves the tracking state on a kart hit, a kart-held drop or
- * when its hit-registry lifetime expires. The hit call's last parameter is a
- * bool, so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
@@ -148,8 +144,9 @@ inline float BobItemWork::Bob() {
 
 /* The fake coin let go: slides on for 10 frames and stops, then hovers 8
  * over the ground, bobbing up to 10 higher every 120 frames and swaying
- * side to side every 240, for up to 900 frames. A kart that touches it is
- * hit (or blocked). */
+ * side to side every 240, until the item-hit registry drops it. A kart that
+ * touches it is hit (or blocked). The hit call's last parameter is a bool,
+ * so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;

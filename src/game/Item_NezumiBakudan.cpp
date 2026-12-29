@@ -31,12 +31,6 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 
-/* State tick of an item that circles a fixed anchor point on the ground: it
- * orbits with a wobbling yaw, is pulled back onto a 100-unit radius around
- * the anchor, and leaves the tracking state on a kart hit, a kart-held drop
- * or when its hit-registry lifetime expires. A two-child effect follows it
- * and is released together with it. The hit call's last parameter is a bool,
- * so the int ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
@@ -144,8 +138,10 @@ static void PullToRadius(Vec *p, Vec *c, float d, float r) {
 
 /* The mouse bomb let go: it slides on for 10 frames, then scurries around
  * in wavy circles, at most 100 from where it stopped and turning at walls,
- * for up to 900 frames. A kart it touches is hit (or blocked); a reflector
- * shield turns it around. */
+ * until the item-hit registry drops it. A kart it touches is hit (or
+ * blocked); a reflector shield turns it around. A two-child effect follows
+ * it and goes with it. The hit call's last parameter is a bool, so the int
+ * ternary argument is normalised (neg/or/srwi) at the call. */
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;

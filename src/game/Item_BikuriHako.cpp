@@ -159,9 +159,8 @@ static inline double Bob(float phase) {
     return 1.8000001f * (double)sinf(DEG_TO_RAD(360.0f * phase)) + 1.8000001f;
 }
 
-/* On the course for up to 900 frames (counted in the item-hit registry),
- * sliding to a stop after 10 frames, and reacting to karts, blocks and
- * items. */
+/* On the course, sliding to a stop after 10 frames and reacting to karts,
+ * blocks and items, until the item-hit registry drops it. */
 void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;

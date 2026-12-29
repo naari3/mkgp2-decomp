@@ -107,9 +107,8 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_Finish(item);
 }
 
-/* In the hand until thrown or discarded; then it homes for up to 900
- * frames (counted in the item-hit registry) and reacts to karts, items,
- * walls and falls. */
+/* In the hand until thrown or discarded; then it homes and reacts to karts,
+ * items, walls and falls, until the item-hit registry drops it. */
 void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     Vec jointPosition;
     Vec wallNormal;
