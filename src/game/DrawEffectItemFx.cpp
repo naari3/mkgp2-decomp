@@ -347,8 +347,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     self->scale = self->work.impactRing.grow * self->work.impactRing.size;
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
     self->rot.z = Angle_Wrap(self->rot.z + self->work.impactRing.spin);
-    self->slot.SetPositionFromVec(self->pos);
-    self->UpdateSlotRotScale();
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }
 

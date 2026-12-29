@@ -108,8 +108,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step = (unsigned char)self->step + 1;
-        self->subStep = 0;
+        self->NextStep();
         /* fallthrough */
     case ITEM_STEP_HELD:
         switch (self->subStep) {

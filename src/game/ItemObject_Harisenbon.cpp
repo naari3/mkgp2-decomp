@@ -438,21 +438,18 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     case HARISENBON_BOUND_START:
         if (w->rebound) {
             self->PrepareHitRebound(&w->offset, &w->vel, &w->timers[0]);
-            self->step = HARISENBON_BOUND_REBOUND;
-            self->subStep = 0;
+            self->SetStep(HARISENBON_BOUND_REBOUND);
         } else {
             Vec3_Copy(&w->vel, &self->velocity);
             self->Stop();
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
-            self->step = HARISENBON_BOUND_FALL_OFF;
-            self->subStep = 0;
+            self->SetStep(HARISENBON_BOUND_FALL_OFF);
         }
         break;
     case HARISENBON_BOUND_REBOUND: {
         Vec3_AddNormalizedXZ(self, &w->offset, w->vel);
         if (w->timers[0] == 0) {
-            self->step = HARISENBON_BOUND_FALL_OFF;
-            self->subStep = 0;
+            self->SetStep(HARISENBON_BOUND_FALL_OFF);
         }
         break;
     }

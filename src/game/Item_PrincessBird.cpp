@@ -225,11 +225,9 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         self->StartSpriteAnim(BIRDANIM_FLY);
         if (sub->target) {
             self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
-            self->step = ITEM_REBOUND_SLIDE;
-            self->subStep = 0;
+            self->SetStep(ITEM_REBOUND_SLIDE);
         } else {
-            self->step = ITEM_REBOUND_FADE;
-            self->subStep = 0;
+            self->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_SLIDE:
@@ -241,8 +239,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 self->DispatchHit(0, 0, sub->target);
             }
             Vec3_Copy(&self->velocity, &sub->anchor);
-            self->step = ITEM_REBOUND_FADE;
-            self->subStep = 0;
+            self->SetStep(ITEM_REBOUND_FADE);
         }
         break;
     case ITEM_REBOUND_FADE:

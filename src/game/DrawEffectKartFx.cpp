@@ -2832,8 +2832,7 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
+    self->StandByKart(self->pos);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->HideInFirstPerson(self->work.driver);
     self->PlaceSlot();

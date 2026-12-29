@@ -122,8 +122,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->SetStep(ITEM_STEP_THROWN);
             return;
         }
-        self->step = (unsigned char)self->step + 1;
-        self->subStep = 0;
+        self->NextStep();
         /* fallthrough */
     case ITEM_STEP_HELD:
         switch (self->subStep) {

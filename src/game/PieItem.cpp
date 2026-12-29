@@ -250,8 +250,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                         InitializeParticle(effect, item, context, PIESPLASH_UP, 0.0f);
                     }
                 }
-                item->ApplyHitImpulse();
-                item->PopUp(0.1f);
+                item->KnockUp(0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -333,8 +332,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                     Vec3_Scale(0.85f, &item->velocity, &item->velocity);
                     item->velocity.y = 0.0f;
                     if (Vec3_Magnitude(&item->velocity) < 0.3f) {
-                        item->HitOff();
-                        item->Stop();
+                        item->HitOffAndStop();
                         PieItem_React(item, ITEM_REACT_LANDED);
                         return;
                     }

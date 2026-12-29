@@ -1187,8 +1187,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         Vec delta;
         self->MoveWithKart(now, delta);
     }
-    self->slot.SetPositionFromVec(self->pos);
-    self->UpdateSlotRotScale();
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }
 

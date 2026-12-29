@@ -101,8 +101,7 @@ void Item_Tick_Wanwan(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_L_05_WANWAN);
         self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        self->SetState(ITEM_STATE_ACTIVE);
+        self->StartActive();
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Wanwan_Active(self, work);
@@ -325,8 +324,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_HELD:
             Item_SayHeld(self, work->driver);
             work->target = ItemTracker_GetTargetKart(self);
-            self->HitOff();
-            self->React(ITEM_REACT_TETHER);
+            self->HitOffAndReact(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

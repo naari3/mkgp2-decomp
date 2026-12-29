@@ -338,7 +338,6 @@ void Effect_Smoke_Update(DrawEffect *self) {
 
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    self->UpdateSlotRotScale();
+    self->PlaceSlot();
     DrawEffect_TickTimers(self->work.timers);
 }

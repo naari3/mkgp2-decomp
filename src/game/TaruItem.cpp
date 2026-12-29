@@ -129,8 +129,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step = (unsigned char)self->step + 1;
-        self->subStep = 0;
+        self->NextStep();
         /* fallthrough */
     case ITEM_STEP_HELD:
         switch (self->subStep) {
@@ -215,8 +214,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->BackOnTrackAfter(sub->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
-            self->HitOff();
-            self->Stop();
+            self->HitOffAndStop();
             sub->StopBarrelRollSE();
             self->React(ITEM_REACT_ITEM_HIT);
             return;
@@ -228,8 +226,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             if (sub->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, HITFX_LARGE);
             } else {
-                self->HitOff();
-                self->Stop();
+                self->HitOffAndStop();
                 sub->StopBarrelRollSE();
                 self->React(ITEM_REACT_WALL);
                 return;
