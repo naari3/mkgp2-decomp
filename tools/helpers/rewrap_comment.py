@@ -34,7 +34,7 @@ def main():
             ok = all(l.startswith(' * ') and not l.startswith(' *  ') for l in block[1:-1] + ([block[-1]] if j > i else []) if l.strip() != '*/')
             if not ok:
                 continue
-            text = ' '.join(l.strip().lstrip('/').lstrip('*').strip() for l in block)
+            text = ' '.join('' if l.strip() == '*/' else l.strip().lstrip('/').lstrip('*').strip() for l in block)
             text = text.replace('*/', '').strip()
             out = textwrap.wrap(text, a.width - 3, break_long_words=False, break_on_hyphens=False)
             new = ['/* ' + out[0]] + [' * ' + x for x in out[1:]]
