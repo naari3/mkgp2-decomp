@@ -5,7 +5,7 @@
 
 #include "game/DemoKartScene.h"
 #include "game/JObjInline.h"
-#include "game/types/mtx_fns.h"
+#include <dolphin/mtx.h>
 
 /* Plays the demo scene's model and camera at `time`. */
 static inline void DemoScene_Seek(clNormal3D *&normal, clACamera *&scene, float &time)
