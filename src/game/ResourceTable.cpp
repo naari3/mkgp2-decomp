@@ -4829,21 +4829,24 @@ const char *const g_namcamPhotoNames[4] = {
 /* One sprite/texture resource record (stride 0x28). Field meanings from the accessors below. */
 struct ResourceTableEntry {
     short id;                /* 0x00 */
-    short _pad02;            /* 0x02 always 0 */
-    float offset_x;          /* 0x04 ResourceTable_GetOffsetXY */
-    float offset_y;          /* 0x08 */
-    float size_x;            /* 0x0C ResourceTable_GetSizeXY */
-    float size_y;            /* 0x10 */
-    short slot_index;        /* 0x14 ResourceTable_GetSlotIndex */
-    short path_index;        /* 0x16 index into kResourcePathTable; ResourceTable_GetGroupKey */
-    short chain_next_id;     /* 0x18 ResourceTable_GetChainNextId, -1 = none */
-    short _pad1A;            /* 0x1A always 0 */
+    short pad02;            /* 0x02 always 0 */
+    float offsetX;          /* 0x04 ResourceTable_GetOffsetXY */
+    float offsetY;          /* 0x08 */
+    float sizeX;            /* 0x0C ResourceTable_GetSizeXY */
+    float sizeY;            /* 0x10 */
+    short slotIndex;        /* 0x14 ResourceTable_GetSlotIndex */
+    short pathIndex;        /* 0x16 index into kResourcePathTable; ResourceTable_GetGroupKey */
+    short chainNextId;     /* 0x18 ResourceTable_GetChainNextId, -1 = none */
+    short pad1A;            /* 0x1A always 0 */
     float scaleX;            /* 0x1C */
     float scaleY;            /* 0x20 */
     unsigned char flags;     /* 0x24 */
-    unsigned char _pad25[3]; /* 0x25..0x27 */
+    unsigned char pad25[3]; /* 0x25..0x27 */
 };
-ResourceTableEntry kResourceTableMain[11008] = {
+/* Ids below RES_MAIN_COUNT index kResourceTableMain; the four ids after it
+ * (up to RES_ID_COUNT) are the name-camera photos in kResourceTableExt. */
+enum { RES_MAIN_COUNT = 0x2B00, RES_ID_COUNT = 0x2B04 };
+ResourceTableEntry kResourceTableMain[RES_MAIN_COUNT] = {
     { 0, 0, 0.0f, 0.0f, 640.0f, 480.0f, 0, 0, -1, 0, 1.0f, 1.0f, 9, { 0, 0, 0 } },
     { 1, 0, 0.0f, 0.0f, 640.0f, 480.0f, 1, 0, -1, 0, 1.0f, 1.0f, 9, { 0, 0, 0 } },
     { 2, 0, 0.0f, 0.0f, 640.0f, 480.0f, 2, 0, -1, 0, 1.0f, 1.0f, 9, { 0, 0, 0 } },
@@ -15867,7 +15870,7 @@ unsigned int gResTableCacheKey = 0xFFFFFFFF;
 unsigned int gResTableCacheIdx = 0xFFFFFFFF;
 
 extern "C" unsigned char IsValidResourceId(int id) {
-    if (id > -1 && id < 0x2b04) {
+    if (id > -1 && id < RES_ID_COUNT) {
         return 1;
     }
     return 0;
@@ -15878,12 +15881,12 @@ extern "C" unsigned char IsValidResourceId(int id) {
    hit is cached. */
 static ResourceTableEntry *ResourceTable_Find(int id) {
     if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
+        if (id < RES_MAIN_COUNT) {
             return &kResourceTableMain[gResTableCacheIdx];
         }
         return &kResourceTableExt[gResTableCacheIdx];
     }
-    if (id < 0x2b00) {
+    if (id < RES_MAIN_COUNT) {
         gResTableCacheIdx = id;
         gResTableCacheKey = id;
         return &kResourceTableMain[id];
@@ -15903,7 +15906,7 @@ static ResourceTableEntry *ResourceTable_Find(int id) {
 extern "C" int ResourceTable_GetGroupKey(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
-        return entry->path_index;
+        return entry->pathIndex;
     }
     return 0;
 }
@@ -15911,32 +15914,32 @@ extern "C" int ResourceTable_GetGroupKey(int id) {
 /* The archive path of resource id (0 when it is not in the table); ids
  * from 0x2B00 are the name-camera photos (g_namcamPhotoPaths). */
 const char *ResourceTable_GetFilePathPtr(int id) {
-    if (id < 0x2b00) {
+    if (id < RES_MAIN_COUNT) {
         ResourceTableEntry *entry = ResourceTable_Find(id);
         if (entry != 0) {
-            short path_idx = entry->path_index;
-            return kResourcePathTable[path_idx];
+            short pathIndex = entry->pathIndex;
+            return kResourcePathTable[pathIndex];
         }
         return 0;
     }
-    return g_namcamPhotoPaths[id - 0x2b00];
+    return g_namcamPhotoPaths[id - RES_MAIN_COUNT];
 }
 
 const char *ResourceTable_GetName(int id) {
-    if (id < 0x2b00) {
+    if (id < RES_MAIN_COUNT) {
         ResourceTableEntry *entry = ResourceTable_Find(id);
         if (entry != 0) {
             return g_resTableExtName;
         }
         return 0;
     }
-    return g_namcamPhotoNames[id - 0x2b00];
+    return g_namcamPhotoNames[id - RES_MAIN_COUNT];
 }
 
 extern "C" int ResourceTable_GetSlotIndex(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
-        return entry->slot_index;
+        return entry->slotIndex;
     }
     return -1;
 }
@@ -15948,8 +15951,8 @@ void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
 
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
-        x = entry->offset_x;
-        y = entry->offset_y;
+        x = entry->offsetX;
+        y = entry->offsetY;
     }
     *outX = x;
     *outY = y;
@@ -15962,8 +15965,8 @@ void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
 
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
-        x = entry->size_x;
-        y = entry->size_y;
+        x = entry->sizeX;
+        y = entry->sizeY;
     }
     *outX = x;
     *outY = y;
@@ -15972,7 +15975,7 @@ void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
 extern "C" int ResourceTable_GetChainNextId(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
-        return entry->chain_next_id;
+        return entry->chainNextId;
     }
     return -1;
 }
