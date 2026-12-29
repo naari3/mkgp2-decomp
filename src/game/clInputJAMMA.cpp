@@ -69,6 +69,10 @@ clInputJAMMA::clInputJAMMA(int port) {
 
 clInputJAMMA::~clInputJAMMA() {}
 
+/* The calibration (from the backup at boot, the volume calibration job and
+ * the test mode): the wheel's centre (the range turns negative if centre +
+ * range would overflow), and each pedal's rest value plus a dead zone of
+ * 0x800 with a range of 0x4000. */
 void clInputJAMMA::SetSteeringCalibration(int raw) {
     int range = 0x5000;
     g_steeringCenterRaw = raw;
@@ -96,7 +100,8 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
  * player's switches mapped to game bits, the item buttons (masked when off
  * in the settings; a press in the 18 frames after one is let go is
  * ignored), the operator switches, and the pedal / wheel bits; then the
- * pressed edges. */
+ * pressed edges. g_jvsOperatorBits holds the operator word at 0 and the
+ * analog channels from 4 (wheel, accelerator, brake). */
 void clInputJAMMA::Read() {
     float v = 0.0f;
     int d = g_jvsOperatorBits[4] - g_steeringCenterRaw;
