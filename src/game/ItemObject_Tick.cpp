@@ -46,6 +46,7 @@
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/FloatStep.h"
+#include "game/types/ItemLaunch.h"
 
 struct PulseKey {
     float t[9];
@@ -292,17 +293,17 @@ void Item_Tick_Hammer(ItemObject *self) {
     } else {
         ItemTracker_SetTrackPhase(self, 0);
     }
-    switch (w->release) {
-    case 0:
+    switch (w->launch) {
+    case ITEM_LAUNCH_NONE:
         self->FadeIn(0.1f);
         break;
-    case 1:
+    case ITEM_LAUNCH_RELEASE:
         if (Item_FadeStep(self, 0.02f)) {
             self->sprite.alpha = 0.0f;
             done = 1;
         }
         break;
-    case 2:
+    case ITEM_LAUNCH_DISCARD:
         done = 1;
         break;
     }
@@ -386,7 +387,7 @@ void Item_Tick_Hammer(ItemObject *self) {
 /* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either
  * by the character's hand or by the kart's hand joint (KARTJOINT_HAND) with a
  * per-kind offset/rotation, scaled by the driver's boost bonus, and drives a
- * child effect until the release flag is set (ITEM_NIKU and
+ * child effect until the holder lets go of it (ITEM_NIKU and
  * ITEM_PRINCESS_DRINK play an SE when dropped). */
 void Item_Tick_Food(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
@@ -486,7 +487,7 @@ void Item_Tick_Food(ItemObject *self) {
         break;
     }
 
-    if (w->release) {
+    if (w->launch) {
         switch (self->kind) {
         case ITEM_OISII_BANANA:
             break;
@@ -567,7 +568,7 @@ void Item_Tick_Food(ItemObject *self) {
 }
 
 /* The mushrooms (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the
- * character until the release flag is set. ITEM_KYODAIKA_KINOKO pulses its
+ * character until the holder lets go of it. ITEM_KYODAIKA_KINOKO pulses its
  * scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a second
  * sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
@@ -652,7 +653,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         break;
     }
 
-    if (w->release) {
+    if (w->launch) {
         Item_FreeAndClear(&w->child);
         if (w->fx != 0) {
             w->fx->finished = 1;
@@ -763,7 +764,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
 
 /* The kart bodies and gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item
  * stays in the character's hand with a per-kind offset/rotation
- * (ITEM_REIKONKA spins) until the release flag is set, and a child effect
+ * (ITEM_REIKONKA spins) until the holder lets go of it, and a child effect
  * follows it each frame. */
 void Item_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
@@ -838,7 +839,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         break;
     }
 
-    if (w->release) {
+    if (w->launch) {
         if (w->fx != 0) {
             w->fx->finished = 1;
         }
