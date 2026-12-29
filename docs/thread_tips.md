@@ -12145,6 +12145,15 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   CarBodyDamage's ItemEffect_BossGrab / _TornadoLift / ItemEffectImpact_TryArm
   / ItemStateSlotC_TryArm are still free: car.cpp passes float * and void *
   views (orientation rows, the grab argument) where they take FxMatrix / int.
+- Class names in the logs (lane 1, 12-29). clMnYesNoManager and
+  clMnPopupManager are classes of static members now (load/free/update/draw;
+  the logs print "clMnYesNoManager::load()" and so on, and the functions take
+  no object, only the unit's globals). The YesNo_* and MsgPopup_* calls stay
+  free: no log names them. clSprManager stays free: its one trace is the
+  caller's message "clSprManager::SetTexture Error!!" in EnmyFaceEffect.cpp
+  after Resource_LoadTexUV fails, and it is not clear whether the class is
+  ResCtrl (the handle pool, already a class) or a static wrapper around
+  Resource_LoadTexUV, so the name would be a guess.
 
 - Checked 12-28 (lane 2, tools/helpers/free_fn_census.py): card_pack and
   card_unpack (card2.cpp): the mkgp2-pc port's own C code calls them by
