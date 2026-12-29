@@ -1649,8 +1649,8 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
             }
             DrawCardRw(192, OPTION_CARD_RW);
             DrawSteeringPower(216);
-            DrawSetting(0xf0, data->options.camera, "ON", "OFF");
-            DrawSetting(0x108, data->options.coin, "100 YEN", "1 COIN");
+            DrawSetting(240, data->options.camera, "ON", "OFF");
+            DrawSetting(264, data->options.coin, "100 YEN", "1 COIN");
             DrawVsBonus(288, OPTION_VS_BONUS);
             DrawItemButtonColor(312);
         }
@@ -1730,7 +1730,7 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
                 if (cursor != OPTION_ENGA_GAME_MODE || blink <= BLINK_SHOWN) {
                     DrawText(text, 42, 192, 7, 1.0f, "GAME MODE");
                 }
-                DrawSetting(0xc0, data->options.cardRwAvailable, "CARD GAME", "NON CARD GAME");
+                DrawSetting(192, data->options.cardRwAvailable, "CARD GAME", "NON CARD GAME");
             } else {
                 if (data->options.cardRwAvailable != 0) {
                     DrawText(text, 42, 192, 3, 1.0f, "GAME MODE             CARD GAME");
@@ -1740,8 +1740,8 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
             }
             DrawCardRw(216, OPTION_ENGA_CARD_RW);
             DrawSteeringPower(240);
-            DrawSetting(0x108, data->options.camera, "ON", "OFF");
-            DrawSetting(0x120, data->options.speedKmh, "KM/H", "MPH");
+            DrawSetting(264, data->options.camera, "ON", "OFF");
+            DrawSetting(288, data->options.speedKmh, "KM/H", "MPH");
             DrawVsBonus(312, OPTION_ENGA_VS_BONUS);
             DrawItemButtonColor(336);
         }
@@ -1806,7 +1806,7 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
                 DrawText(text, 350, 144, 4, 1.0f, "%d", data->options.cabinet);
             }
             DrawSteeringPower(192);
-            DrawSetting(0xd8, data->options.camera, "ON", "OFF");
+            DrawSetting(216, data->options.camera, "ON", "OFF");
             if (data->options.speedKmh != 0) {
                 DrawText(text, 350, 240, 4, 1.0f, "KM/H");
             } else {
