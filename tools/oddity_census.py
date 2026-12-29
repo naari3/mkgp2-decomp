@@ -41,7 +41,7 @@ KINDS = {
     'this_null': ('a member that tests this against 0: a free function made a member',
                   r'\bif\s*\(\s*(?:!\s*this|this\s*==\s*0|0\s*==\s*this)\s*\)', 0),
     'free_this': ('a free function called with this as its first argument: a member not made yet',
-                  r'(?<![.>:\w])(?!(?:new|delete|sizeof|memset|memcpy|if|while|switch|return)\b)[A-Za-z_]\w*\(\s*this\s*[,)]', 0),
+                  r'(?<![.>:\w])(?!(?:new|delete|sizeof|memset|memcpy|if|while|switch|return|PMF_CALL)\b)[A-Za-z_]\w*\(\s*this\s*[,)]', 0),
     'extern_c_def': ('functions defined extern "C" in a C++ file',
                      r'^extern_C\s+[^{;(\n]*\b\w+\s*\([^;{]*\)\s*\{', re.M),
     'typedef_struct': ('typedef struct X { } X; in C++ (C style)',
