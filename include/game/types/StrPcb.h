@@ -37,6 +37,14 @@ struct StrPcbFlags {
     BITFIELDS2(u8 pad2:7, u8 bit01:1)
 };
 
+/* StrPcb::linkState. */
+enum StrPcbLinkState {
+    STRPCB_READY = 0,   /* the board answered C01 / E00: the gain ramps */
+    STRPCB_RUNNING = 1, /* after C06: the position is held */
+    STRPCB_STARTING = 3, /* ForceRun, or the gain ramped down to 0 */
+    STRPCB_ERROR = 4    /* nothing more is sent */
+};
+
 class StrPcb {
 public:
     StrPcbFlags flags;
@@ -48,8 +56,7 @@ public:
     int positionOffset;
     u8 dirty;                  /* set by every command setter; OutputTick sends only then */
     u8 pad_19[7];
-    int linkState;             /* 0 board ready (C01 / E00: the gain ramps), 1 after C06 (position held),
-                                * 3 ForceRun or gain ramped down to 0, 4 error: nothing more is sent */
+    int linkState;             /* enum StrPcbLinkState */
     u8 status;                 /* the JVS output byte (StateTick): 0x80 run, enum StrPcbLamp, 0x70 cabinet number */
     u8 statusSent;
     u8 commError;              /* the JVS output failed or counted 10 errors */

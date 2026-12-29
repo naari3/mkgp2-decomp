@@ -3843,7 +3843,7 @@ clCSSceneAttract::clCSSceneAttract() {
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
     unused38 = 0;
-    if (g_backupData.options.region == 2) {
+    if (g_backupData.options.region == REGION_ENG) {
         rumble = 0;
     } else {
         rumble = 1;

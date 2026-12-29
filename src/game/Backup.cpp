@@ -427,16 +427,16 @@ int Backup_LoadFromMemoryOrInit(void)
         return 0;
     }
 
-    g_backupData.options.region = 0;
+    g_backupData.options.region = REGION_JPN;
     g_backupData.options.cabinet = 1;
     g_backupData.options.steeringPower = 2;
     g_backupData.options.camera = 1;
     g_backupData.options.debugDisplay = 0;
     g_backupData.options.b28 = 0;
     g_backupData.options.vsBonus = 0;
-    if (g_backupData.options.region == 0) {
+    if (g_backupData.options.region == REGION_JPN) {
         SetRegionOptions(1, 1, 1);
-    } else if (g_backupData.options.region == 1) {
+    } else if (g_backupData.options.region == REGION_ENG_A) {
         SetRegionOptions(1, 0, 1);
     } else {
         g_backupData.options.cardRw = 0;

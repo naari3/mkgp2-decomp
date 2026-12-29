@@ -1228,7 +1228,7 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
             if (++pageCursor > 10) {
                 pageCursor = 0;
             }
-            if (region == 2 && pageCursor == 4) {
+            if (region == REGION_ENG && pageCursor == 4) {
                 pageCursor = 7;
             }
             if (rwAvailable == 0 && pageCursor == 4) {
@@ -1249,7 +1249,7 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        if (region == 2) {
+        if (region == REGION_ENG) {
             int selected = pageCursor;
             if (selected > 4) {
                 selected -= 3;
@@ -3679,7 +3679,7 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
         if (total == 0) {
             cardShare = outShare = ta100Share = ta150Share = vs50Share = vs100Share = vs150Share = gp50Share = gp100Share = gp150Share = 0.0f;
         }
-        if (region != 2) {
+        if (region != REGION_ENG) {
             TestPage_DrawItems(this, g_bookkeepingCardItems, cursor + 15);
             DrawText(text, 420, 48, 7, 1.0f, "%08d", this->data->stats.cardPlays);
             DrawText(text, 420, 72, 7, 1.0f, "%05.1f%%", 100.0f * cardShare);
@@ -3736,7 +3736,7 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
         if (total == 0) {
             ratio = 0.0f;
         }
-        if (region != 2) {
+        if (region != REGION_ENG) {
             TestPage_DrawItems(this, g_bookkeepingGpItems, cursor + 10);
             DrawText(text, 0x1A4, 0x60, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
             row = 6;
@@ -3816,8 +3816,8 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
             ratio17 = ratio18 = ratio19 = ratio20 = ratio21 = ratio22 = ratio23 = ratio24 = 0.0f;
             ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 0.0f;
         }
-        if (region != 2) {
-            if (region == 0)
+        if (region != REGION_ENG) {
+            if (region == REGION_JPN)
                 TestPage_DrawItems(this, g_bookkeepingVersusItemsJpn, cursor + 13);
             else
                 TestPage_DrawItems(this, g_bookkeepingVersusItemsEngA, cursor + 13);
@@ -3902,8 +3902,8 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
             ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 0.0f;
         }
         int row;
-        if (region != 2) {
-            if (region == 0)
+        if (region != REGION_ENG) {
+            if (region == REGION_JPN)
                 TestPage_DrawItems(this, g_bookkeepingTaItemsJpn, cursor + 13);
             else
                 TestPage_DrawItems(this, g_bookkeepingTaItemsEngA, cursor + 13);
@@ -3954,7 +3954,7 @@ int clTestMode::Bookkeeping_StaffGhostPage(int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         PlayStats *s = &data->stats;
-        if (region == 0) {
+        if (region == REGION_JPN) {
             DrawMenu(g_bookkeepingStaffGhostItems);
         } else {
             DrawMenu(g_bookkeepingStaffGhostItemsEng);
@@ -4013,7 +4013,7 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
         if (stats->nonCardPlays == 0) {
             noCardChar0 = noCardChar1 = noCardChar2 = noCardChar3 = noCardChar4 = noCardChar5 = noCardChar6 = noCardChar7 = noCardChar8 = noCardChar9 = noCardChar10 = noCardChar11 = noCardChar12 = 0.0f;
         }
-        if (region != 2) {
+        if (region != REGION_ENG) {
             PlayStats *s = &data->stats;
             float cardChar0 = (float)s->charMario.plays[0] / (float)s->cardBuys;
             float cardChar1 = (float)s->charLuigi.plays[0] / (float)s->cardBuys;
@@ -4031,7 +4031,7 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
             if (s->cardBuys == 0) {
                 cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
             }
-            if (region == 0)
+            if (region == REGION_JPN)
                 TestPage_DrawItems(this, g_bookkeepingCharaItemsJpn, cursor + 12);
             else
                 TestPage_DrawItems(this, g_bookkeepingCharaItemsEngA, cursor + 12);
@@ -4225,9 +4225,9 @@ int clTestMode::SystemInfo_UI(int phase, int startCursor)
             DrawText(text, 0xB6, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", year, month, day,
                 weekday, hour, minute, second);
             if (boot != 0) {
-                if (region == 0) {
+                if (region == REGION_JPN) {
                     DrawText(text, 0xB6, 0x60, 7, 1.0f, "MK2100-1-NA-MPR0-A36");
-                } else if (region == 1) {
+                } else if (region == REGION_ENG_A) {
                     DrawText(text, 0xB6, 0x60, 7, 1.0f, "MK2100-4-NA-MPR0-A36");
                 } else {
                     DrawText(text, 0xB6, 0x60, 7, 1.0f, "MK2100-3-NA-MPR0-A36");
@@ -4249,9 +4249,9 @@ int clTestMode::UI_PageDispatcher(int phase)
         GameTestTopMenu_Page(phase, -1);
         return 1;
     case TESTPAGE_GAME_OPTIONS:
-        if (region == 0) {
+        if (region == REGION_JPN) {
             GameSetting_Page(phase, -1);
-        } else if (region == 1) {
+        } else if (region == REGION_ENG_A) {
             GameSetting_Page_EngA(phase, -1);
         } else {
             GameSetting_Page_Eng(phase, -1);

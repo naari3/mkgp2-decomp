@@ -224,7 +224,7 @@ inline void ChoicePanel::RefreshLayout() {
     sprites.at(1)->SetAnimParam(0x1565, 0x1566);
     sprites.at(1)->SetAnimParam(0x1cf5, 0x1cf6);
     sprites.at(1)->SetAnimParam(0x1563, 0x1564);
-    if (g_backupData.options.region == 2) {
+    if (g_backupData.options.region == REGION_ENG) {
         sprites.at(0)->SetAnimParam(0x1cfb, 0x1d01);
     }
     if (mode == 0) {

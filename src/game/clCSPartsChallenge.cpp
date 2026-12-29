@@ -356,7 +356,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextManager line1;
     TextManager line2;
     float scale = 0.1f * (1.0f - fade) + 1.0f;
-    if (g_backupData.options.region == 0) {
+    if (g_backupData.options.region == REGION_JPN) {
         line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
         line2.SetTexture("");

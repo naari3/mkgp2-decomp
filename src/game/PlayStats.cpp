@@ -464,7 +464,7 @@ void PlayStats_AccumulateCcClassPlay() {
  * in total and per mode. Without a card (or in region 2) only mark the play
  * as a no-card play. */
 void PlayStats_CountCardPlay(unsigned char catchUp) {
-    if (g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
+    if (g_backupData.options.region == REGION_ENG || g_playerData.cardUse == 0) {
         g_playStatsPlayKind = PLAYKIND_NO_CARD;
         return;
     }

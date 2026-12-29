@@ -132,7 +132,7 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     statusSent = 0;
     commError = 0;
     positionAck = 1;
-    linkState = 1;
+    linkState = STRPCB_RUNNING;
     forceLevel = 0;
     damperLevel = 0;
     gain = 0.0f;
@@ -271,8 +271,8 @@ inline void StrPcb::SetNeutralCommands() {
 }
 
 inline void StrPcb::ForceRun() {
-    if (linkState != 0) {
-        linkState = 3;
+    if (linkState != STRPCB_READY) {
+        linkState = STRPCB_STARTING;
     }
     status |= 0x80;
     gainStep = 1.0f / 60.0f;
@@ -297,11 +297,11 @@ int StrPcb::RunAndWaitIdle() {
     if (intensityMode == 0) {
         return 1;
     }
-    if (linkState == 4) {
+    if (linkState == STRPCB_ERROR) {
         return 0;
     }
     ForceRun();
-    return WaitForLinkState(0);
+    return WaitForLinkState(STRPCB_READY);
 }
 
 /* Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers come
@@ -311,14 +311,14 @@ int StrPcb::WaitForState1() {
     if (intensityMode == 0) {
         return 1;
     }
-    if (linkState == 4) {
+    if (linkState == STRPCB_ERROR) {
         return 0;
     }
-    if (linkState == 1) {
+    if (linkState == STRPCB_RUNNING) {
         return 1;
     }
     ResetNeutralDefault();
-    return WaitForLinkState(1);
+    return WaitForLinkState(STRPCB_RUNNING);
 }
 
 /* Runs frames until the link reaches the state: 0 on an error or after 3600
@@ -396,23 +396,23 @@ void StrPcb::BeginTimedNeutral() {
 }
 
 inline u8 StrPcb::IsIdle() {
-    return linkState == 0;
+    return linkState == STRPCB_READY;
 }
 
 inline u8 StrPcb::IsRunning() {
-    return linkState == 1;
+    return linkState == STRPCB_RUNNING;
 }
 
 /* Each frame after BeginTimedNeutral: retries ForceRun once a second until
  * the board is ready, then keeps it at the neutral defaults; after 3600
  * frames without an answer it sets the error. Returns 2 on that error, 1
- * without a board or once ready with linkState 1, else 0. */
+ * without a board or once running, else 0. */
 int StrPcb::TimerTick() {
     if (intensityMode == 0) {
         return 1;
     }
     if (neutralTimeout-- <= 0) {
-        linkState = 4;
+        linkState = STRPCB_ERROR;
         stickyError = 1;
         return 2;
     }
@@ -437,7 +437,7 @@ int StrPcb::TimerTick() {
 
 inline void StrPcb::SetCommError() {
     stickyError = 1;
-    linkState = 4;
+    linkState = STRPCB_ERROR;
 }
 
 inline void StrPcb::SendPacket(u8 *data, int len) {
@@ -452,7 +452,7 @@ inline void StrPcb::SendPacket(u8 *data, int len) {
 /* Each frame: steps the position, plays the shake or pulse, ramps the gain,
  * fills and sends the 10-byte command packet, then reads the answers. */
 void StrPcb::OutputTick() {
-    if (linkState == 4 || stickyError == 1) {
+    if (linkState == STRPCB_ERROR || stickyError == 1) {
         StateTick();
         return;
     }
@@ -465,7 +465,7 @@ void StrPcb::OutputTick() {
     g_strPcbLastOutputTick.m_start = OSGetTick();
     int delta = Saturate<int>(positionTarget + positionOffset, 0, 0x3FF);
     delta = Saturate<int>(delta - position, -96.0f * gain, 96.0f * gain);
-    if (linkState == 1) {
+    if (linkState == STRPCB_RUNNING) {
         delta = 0;
     }
     position += delta;
@@ -488,14 +488,14 @@ void StrPcb::OutputTick() {
             SetVibrationLevel(0);
         }
     }
-    if (linkState == 0) {
+    if (linkState == STRPCB_READY) {
         gain += gainStep;
         if (gainStep < 0.0f && gain <= 0.0f) {
             status &= 0x7F;
-            linkState = 3;
+            linkState = STRPCB_STARTING;
         }
     }
-    if (linkState == 1) {
+    if (linkState == STRPCB_RUNNING) {
         status &= 0x7F;
     }
     gain = Saturate<float>(gain, 0.0f, 1.0f);
@@ -507,7 +507,7 @@ void StrPcb::OutputTick() {
     }
     g_strPcbOutputPacket[8] = intensityScale * ((signed char)vibrationLevel * gain);
     StateTick();
-    if (linkState != 4 && dirty != 0) {
+    if (linkState != STRPCB_ERROR && dirty != 0) {
         SendPacket(g_strPcbOutputPacket, 10);
     }
     if (intensityMode != 0) {
@@ -527,7 +527,7 @@ static u8 StrPcb_ResponseTimedOut() {
 void StrPcb::InputTick() {
     long count;
 
-    if (linkState == 4) {
+    if (linkState == STRPCB_ERROR) {
         return;
     }
     g_strPcbRxLogTickStart = g_strPcbRxLogPos;
@@ -585,13 +585,13 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
     }
     if (resp[0] == 'C') {
         if (resp[1] == '0' && resp[2] == '1') {
-            linkState = 0;
+            linkState = STRPCB_READY;
             position = 0x1FF;
             committedPosition = 0x1FF;
             return 1;
         }
         if (resp[1] == '0' && resp[2] == '6') {
-            linkState = 1;
+            linkState = STRPCB_RUNNING;
             position = 0x1FF;
             committedPosition = 0x1FF;
             return 1;
@@ -609,7 +609,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
         if (resp[1] == '0') {
             switch (resp[2]) {
             case '0':
-                linkState = 0;
+                linkState = STRPCB_READY;
                 position = 0x1FF;
                 committedPosition = 0x1FF;
                 break;
@@ -677,7 +677,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
 void StrPcb::StateTick() {
     JvsStats chanStatus;
 
-    if (linkState == 4) {
+    if (linkState == STRPCB_ERROR) {
         status &= 0x7F;
     }
     if (cabinetIdState == 1) {

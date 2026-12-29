@@ -442,7 +442,7 @@ void clStaffrollTask::Update() {
         if (fade < 0.0f && timer - 3042.2917f - 460.0f >= 0.0f) {
             fade = 0.0f;
         }
-        if (region != 0) {
+        if (region != REGION_JPN) {
             Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG_E, 0);
             Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS_E, 0);
             Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, RES_ED_YEAR_2007_E, 0);
@@ -538,7 +538,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
     for (int i = 0x1da1; i <= 0x1de9; i++) {
         PreloadResource(i);
     }
-    if (region == 2) {
+    if (region == REGION_ENG) {
         PreloadResource(RES_ED_PLAY_E);
         PreloadResource(RES_ED_PRODUCED_BY_E);
         PreloadResource(RES_ED_COPYRIGHT);
