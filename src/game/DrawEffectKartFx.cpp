@@ -279,10 +279,6 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
 
 extern const Vec g_driftSparkColor;
 
-inline int DrawEffect::GetDoneFlag() {
-    return slot.state;
-}
-
 /* Interpolates between keys i and i + 1 when t lies between them. */
 inline void FlameCurve::Segment(int i, float t, float *out) {
     const FlameCurve *c = this;
@@ -1787,7 +1783,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (self->GetDoneFlag() == 1) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->Free();
         return;
     }
@@ -2472,7 +2468,7 @@ void KartFx_Swing_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     self->HideInFirstPerson(self->work.driver);
-    if ((int)self->slot.state == SPRITE_ANIM_DONE) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->Free();
         return;
     }
@@ -2761,7 +2757,7 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
             if (piece) piece->work.driver = self->work.driver;
             self->work.timers[0] = Rand_RangeInt(10, 30);
         }
-        if ((int)self->slot.state == SPRITE_ANIM_WRAP) {
+        if (self->slot.AnimState() == SPRITE_ANIM_WRAP) {
             if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) == 0 && !kartState->HasFlag(ITEMFX_THUNDER_SHOCK)) self->work.gate.on = 0;
         }
     } else {
@@ -4118,7 +4114,7 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
         break;
     }
 
-    if ((int)self->slot.state == SPRITE_ANIM_DONE) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->HideAndFree();
         return;
     }

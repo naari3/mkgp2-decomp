@@ -47,6 +47,7 @@ struct VfxSlot {
     void SetAnimFrame(float frame);
     void Release();
     void TickAnim(int update);
+    int AnimState() const { return state; }  /* a SpriteAnimState */
     void BindResource(int resource);
     void BindResourceEx(unsigned int resource, int noBillboard = 0);
     void StartVisible();

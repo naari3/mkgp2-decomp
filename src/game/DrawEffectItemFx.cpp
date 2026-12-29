@@ -76,10 +76,6 @@ static void updateChild(BazookaBlastCurve *curve, DrawEffectWork *group, DrawEff
     }
 }
 
-inline int DrawEffect::AnimDone() {
-    return slot.state;
-}
-
 /* Defined below. */
 void Effect_RallyXSmoke_Update(DrawEffect *self);
 void Effect_ItemSmoke4Phase_Update(DrawEffect *self);
@@ -226,7 +222,7 @@ void Effect_DossunPress_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (self->AnimDone() == 1) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->Free();
     }
 }
@@ -801,7 +797,7 @@ void DrawEffect::ThunderUp_FollowItem(Vec pos, float scale, float alpha) {
             slot.visible = 1;
             work.thunder.strike = 0;
         }
-        if ((signed char)slot.state == SPRITE_ANIM_DONE) {
+        if (slot.AnimState() == SPRITE_ANIM_DONE) {
             slot.visible = 0;
         }
         if (work.thunder.hidden) {
@@ -1220,7 +1216,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         }
         break;
     case KANSYAKUDAMA_BURST:
-        if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
+        if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
             self->Free();
             break;
         }

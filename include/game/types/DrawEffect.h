@@ -228,9 +228,7 @@ struct DrawEffect {
     void MoveWithKart(Vec &now, Vec &delta);
     void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
-    int AnimDone();
     void ResetShadow();
-    int GetDoneFlag();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
