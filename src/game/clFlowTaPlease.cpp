@@ -186,6 +186,8 @@ int clFlowTaPlease::Update() {
     return selection;
 }
 
+/* Draws the panel, prompt, reverse mark and texts, and while leaving the
+ * fade to black over the whole screen. */
 void clFlowTaPlease::Draw() {
     sprite->Draw();
     prompt->Draw();

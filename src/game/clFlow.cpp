@@ -730,6 +730,8 @@ extern "C" int FlowGuide_Open(int value) {
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
 extern "C" {
 #include "game/types/operator_new.h"
+/* Changes the open guide bar's text to title line value (the loop
+ * animation); 0 when the bar is not open. */
 int FlowGuide_SetText(int value) {
     struct Sprite *sprite = g_flowGuideSprite;
     if (sprite == 0) {
@@ -750,6 +752,7 @@ int FlowGuide_SetText(int value) {
 
 /* ==== FlowGuide_Close (0x801B87D8) ==== */
 extern "C" {
+/* Starts the open guide bar's closing animation with its text (state 2). */
 int FlowGuide_Close(void) {
     struct Sprite *sprite = g_flowGuideSprite;
     if (sprite == 0) {
@@ -824,6 +827,8 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
 
 /* ==== FlowCaption_Decide (0x801B8540) ==== */
 extern "C" {
+/* Closes the open caption (state 2); the character caption first shows
+ * portrait value in its decide animation. */
 int FlowCaption_Decide(short value) {
     Sprite *sprite = g_flowCaptionSprite;
     if (sprite == 0) {

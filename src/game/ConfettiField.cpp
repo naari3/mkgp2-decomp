@@ -152,6 +152,8 @@ void ConfettiField::Update() {
     }
 }
 
+/* Draws each live piece as a coloured square of size, in its own matrix,
+ * with the preview light and the orthographic camera. */
 void ConfettiField::Draw() {
     Mtx view;
     Mtx m;

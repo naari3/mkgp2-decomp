@@ -444,7 +444,9 @@ enum TimeupSprite {
 /* The golden laurel wreath of the race result's rank display
  * (tpl2_sp_res_no_1_2.tpl; CSPartsResultRank.cpp). */
 enum ResultRankSprite {
-    RES_RESULT_LAUREL = 0x1E91
+    RES_RESULT_PLACE_1ST = 0x1E90,   /* the big gold "1st" (tpl2_sp_res_no_1.tpl) */
+    RES_RESULT_LAUREL = 0x1E91,
+    RES_RESULT_PLACE_2ND = 0x1E94    /* .. 6th: + 2 per place (tpl2_sp_res_no_2..6.tpl) */
 };
 
 /* The coin mileage prize pictures (tpl2_sp_Coin_prize.tpl), named by where

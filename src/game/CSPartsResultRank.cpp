@@ -125,8 +125,13 @@ static const CSAnimKey sEffectKeys3[11] = {
 };
 
 /* The badges for 2nd to 6th place. */
-static const int sRankSpriteIds[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
+/* the big 2nd .. 6th */
+static const int sRankSpriteIds[5] = {RES_RESULT_PLACE_2ND, RES_RESULT_PLACE_2ND + 2, RES_RESULT_PLACE_2ND + 4,
+                                     RES_RESULT_PLACE_2ND + 6, RES_RESULT_PLACE_2ND + 8};
 
+/* Loads the result rank's sprites ahead: the laurel, the places (2nd to
+ * 4th in versus, to 6th otherwise), the sparkle outside versus, and the
+ * cup model. */
 extern "C" void clCSPartsResultRank_Preload(void) {
     int cup;
 
@@ -134,7 +139,7 @@ extern "C" void clCSPartsResultRank_Preload(void) {
     cup = g_cupId;
 
     PreloadResource(RES_RESULT_LAUREL);
-    PreloadResource(0x1E90);
+    PreloadResource(RES_RESULT_PLACE_1ST);
     int n = (g_gameMode == GAMEMODE_VS) ? 3 : 5;
     for (int i = 0; i < n; i++) {
         PreloadResource(sRankSpriteIds[i]);
@@ -171,10 +176,10 @@ clCSPartsResultRank::clCSPartsResultRank() {
             Add(new clCSAnim(Cup_GetModelResource(cup, mode), 0, 0, sCupKeys, 0));
             Add(new clCSAnim(Cup_GetModelResource(cup, mode), 3, 0, sCupKeysB, 0));
         }
-        PreloadResource(0x1E90);
-        Add(new clCSAnim(0x1E90, 0, 0, sPanelKeys, 0));
-        Add(new clCSAnim(0x1E90, 3, 0, sPanelKeysB, 0));
-        Add(new clCSAnim(0x1E90, 0, 1, sPanelKeysC, 0));
+        PreloadResource(RES_RESULT_PLACE_1ST);
+        Add(new clCSAnim(RES_RESULT_PLACE_1ST, 0, 0, sPanelKeys, 0));
+        Add(new clCSAnim(RES_RESULT_PLACE_1ST, 3, 0, sPanelKeysB, 0));
+        Add(new clCSAnim(RES_RESULT_PLACE_1ST, 0, 1, sPanelKeysC, 0));
         if (g_gameMode != GAMEMODE_VS) {
             PreloadResource(RES_RESULT_SPARKLE);
             Add(new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sEffectKeys1, 0));

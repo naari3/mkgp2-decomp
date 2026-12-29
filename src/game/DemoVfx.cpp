@@ -54,6 +54,10 @@ DemoVfx::~DemoVfx() {
     model = 0;
 }
 
+/* Moves the 60 screen particles: each drifts right and down on a wobble
+ * (wrapping across, gone at the bottom), its alpha pulsing; a free one is
+ * started at the top every 0..3 frames with a random place, depth, layer,
+ * size and spin. */
 void DemoVfx::Update() {
     if (model == 0) {
         return;
@@ -100,6 +104,8 @@ void DemoVfx::Update() {
     }
 }
 
+/* Draws the particles layer by layer: each one's screen place (u, v) and
+ * depth give a point in the view frustum, drawn there facing the camera. */
 void DemoVfx::Draw() {
     int layer;
     int i;

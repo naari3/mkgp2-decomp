@@ -614,6 +614,8 @@ void EffectHandle::Update() {
     reticle->Update();
 }
 
+/* Draws one layer of a marker at (x, y) when it is on: its size, turn and
+ * colour (0..1, clamped to bytes) on the marker's sprite object. */
 inline void SharedEffect::DrawLayerAt(HomingReticleLayer *sub, int marker, G2DSprite *slot, float x, float y,
                                int drawMode, int blend) {
     if (sub->on) {

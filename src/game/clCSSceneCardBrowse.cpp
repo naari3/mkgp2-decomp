@@ -408,6 +408,10 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     }
 }
 
+/* Page 2, items: the count of the 60 unlocked, a 5 x 12 grid of item
+ * tiles (the cursor's row bright, the others dimmed, locked ones as the
+ * unknown tile, stronger items with a plus), a mark on the last item won,
+ * and the selected item large with its name and three description lines. */
 void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha) {
     float rowY2;
 

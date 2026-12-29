@@ -9,7 +9,7 @@ struct clNormal3D;
 struct LavaSpark {
     Vec pos;
     Vec vel;
-    float drag;
+    float scale;    /* the drop's size (0.1 of the burst's) */
     float gravity;
 };
 

@@ -654,8 +654,9 @@ int clFlowRound::CheckDecide() {
     return next;
 }
 
-/* SetTileState: sets one round tile's state and (re)creates its sprite. */
 extern "C" {
+/* Sets one round tile's state and (re)creates its sprite; APPEAR only on
+ * an empty tile, the others only on a shown one (0 otherwise). */
 int clFlowRound::SetTileState(int index, int state) {
     RoundSlot *slot = &slots[index];
     if (state == TILE_APPEAR) { if (slot->state != TILE_NONE) return 0; }
@@ -769,6 +770,8 @@ void clFlowRound::CreateTitle() {
     }
 }
 
+/* Puts the arrows beside the selected round: the left one from round 2
+ * on, the right one while a later round is unlocked. */
 void clFlowRound::PlaceArrows() {
     showArrowLeft = 0;
     if (arrowLeft != 0) {

@@ -141,6 +141,8 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
     return -1;
 }
 
+/* Lets each live piece of the castle fall (gravity 0.2 a frame, at most
+ * 10); below -110 it splashes into the lava and hides. */
 void CastleDebris::Update() {
     Vec pos;
 
