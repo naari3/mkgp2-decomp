@@ -173,8 +173,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     self->UpdateSlotRotScale();
     if ((unsigned char)self->slot.resource == FXMODEL_GRAY_HIT) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
-        float inv = 1.0f / Vec3_Magnitude(&delta);
-        Vec3_Scale(0.1f * inv, &delta, &delta);
+        Vec3_SetLength(&delta, &delta, 0.1f);
         Vec3_Add_DestFirst(&delta, &self->pos, &delta);
         self->slot.SetPositionFromVec(delta);
     }
