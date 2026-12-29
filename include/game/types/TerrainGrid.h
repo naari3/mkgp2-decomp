@@ -12,6 +12,7 @@ typedef struct TerrainGrid {
     float offsetX;
     float offsetZ;
     TerrainCell *cells;
+    int Index(int row, int col) { return row * width + col; }
 } TerrainGrid;
 
 /* What Collision_SetGlobalData stores for the course: the grid and its

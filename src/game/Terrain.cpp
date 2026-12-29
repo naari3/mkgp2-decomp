@@ -256,9 +256,9 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     if (col < 0 || row < 0 || col >= g_collisionData.grid->width || row >= g_collisionData.grid->height) {
         return 0;
     }
-    samples[index].cell = &g_collisionData.grid->cells[row * g_collisionData.grid->width + col];
-    TerrainTri *triangles = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].tris;
-    int count = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].triCount;
+    samples[index].cell = &g_collisionData.grid->cells[g_collisionData.grid->Index(row, col)];
+    TerrainTri *triangles = g_collisionData.grid->cells[g_collisionData.grid->Index(row, col)].tris;
+    int count = g_collisionData.grid->cells[g_collisionData.grid->Index(row, col)].triCount;
     for (int i = 0; i < count; i++) {
         TerrainTri *tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= z && tri->maxZ >= z) {
@@ -344,8 +344,8 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {
         return 0;
     }
-    TerrainTri *triangles = grid->cells[row * grid->width + col].tris;
-    int count = grid->cells[row * grid->width + col].triCount;
+    TerrainTri *triangles = grid->cells[grid->Index(row, col)].tris;
+    int count = grid->cells[grid->Index(row, col)].triCount;
     for (int i = 0; i < count; i++) {
         TerrainTri *tri = &triangles[i];
         if (tri->minX <= pos->x && tri->maxX >= pos->x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
@@ -399,8 +399,8 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
     float best = 1e+12f;
     found = 0;
     unsigned char haveBest = 0;
-    TerrainTri *triangles = grid->cells[row * grid->width + col].tris;
-    int count = grid->cells[row * grid->width + col].triCount;
+    TerrainTri *triangles = grid->cells[grid->Index(row, col)].tris;
+    int count = grid->cells[grid->Index(row, col)].triCount;
     for (int i = 0; i < count; i++) {
         TerrainTri *tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
