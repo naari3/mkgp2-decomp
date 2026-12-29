@@ -143,7 +143,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 2.5f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 2.5f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

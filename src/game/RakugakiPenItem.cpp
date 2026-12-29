@@ -127,7 +127,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         case ITEM_STEP_RUN: {
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
-            item->HoldInHandEuler(renderPos, renderRot, 1, 1.0f);
+            item->HoldInHandEuler(renderPos, renderRot, ITEMHOLD_FADE_IN, 1.0f);
             Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:

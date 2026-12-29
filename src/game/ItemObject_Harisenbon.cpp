@@ -233,7 +233,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-30.0f), 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-30.0f), 0.7f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

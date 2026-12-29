@@ -157,7 +157,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(165.0f), 5.0f / 3.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(165.0f), 5.0f / 3.0f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

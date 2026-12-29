@@ -2110,10 +2110,14 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* KartFx_Shield_Update's states: the turn it opens with, then held until
+ * ITEMFX_HIT_BLOCKED shows that it stopped a hit. */
+enum ShieldState { SHIELD_OPENING = 1, SHIELD_HELD, SHIELD_BLOCKING };
+
 /* The shield around the kart while ITEMFX_SHIELD is set (variant 0:
  * FXMODEL_SIELD_ARROW.._SIELD_WAVE) or the reflect shield while
  * ITEMFX_HANSYA_SHIELD is set (variant 1: FXMODEL_IT_G_01_REFLECT_SHIELD and
- * _ARROW). It opens over 30 frames and closes when bit 63 is set; its size
+ * _ARROW). It opens over 30 frames and pulses when it has blocked a hit; its size
  * comes from g_shieldCharacterScales. */
 void KartFx_Shield_Update(DrawEffect *self) {
     float root[4][4], matrix[4][4];
@@ -2155,9 +2159,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
             self->work.children[4]=DrawEffect_SpawnDirect(Effect_Noop_Update);
             if(self->work.children[4]) { self->work.children[4]->slot.BindResource(FXMODEL_SIELD_WAVE); self->work.children[4]->slot.visible=0; self->work.children[4]->slot.SetMatrixSourceEnabled(1); }
         }
-        self->work.charge.scale=1.0f; self->work.flags[0]=0; self->work.flags[1]=-1; self->state=2; self->step=0;
+        self->work.charge.scale=1.0f; self->work.flags[0]=0; self->work.flags[1]=-1; self->state=SHIELD_HELD; self->step=0;
         break;
-    case DRAWEFFECT_STATE_RUN:
+    case SHIELD_OPENING:
         switch(self->step) {
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible=1; self->slot.alpha=1.0f; self->rot.z=0.0f;
@@ -2178,10 +2182,10 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if(self->work.children[1]) self->work.children[1]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
         if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
         self->work.charge.t+=1.0f / 30.0f;
-        if(1.0f<self->work.charge.t) { self->state=2; self->step=0; }
-        else if(self->work.flags[0] && ending) { self->state=3; self->step=0; }
+        if(1.0f<self->work.charge.t) { self->state=SHIELD_HELD; self->step=0; }
+        else if(self->work.flags[0] && ending) { self->state=SHIELD_BLOCKING; self->step=0; }
         break;
-    case 2:
+    case SHIELD_HELD:
         switch(self->step) {
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible=1;
@@ -2204,7 +2208,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_RUN: break;
         }
         if(active) {
-            if(!self->work.flags[0]) { self->slot.alpha=1.0f; self->work.flags[0]=1; self->state=1; self->step=0; break; }
+            if(!self->work.flags[0]) { self->slot.alpha=1.0f; self->work.flags[0]=1; self->state=SHIELD_OPENING; self->step=0; break; }
         } else {
             if(self->variant==0 && self->work.flags[1]>=0) self->work.flags[1]=-1;
             self->slot.alpha-=0.05f;
@@ -2240,9 +2244,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 if(self->work.children[4]->slot.alpha<0.0f) self->work.children[4]->slot.alpha=0.0f;
             }
         }
-        if(self->work.flags[0] && ending) { self->state=3; self->step=0; }
+        if(self->work.flags[0] && ending) { self->state=SHIELD_BLOCKING; self->step=0; }
         break;
-    case 3:
+    case SHIELD_BLOCKING:
         switch(self->step) {
         case DRAWEFFECT_STATE_SETUP:
             if(self->variant==0) self->slot.visible=0;
@@ -2260,8 +2264,8 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if(self->variant==0) self->work.charge.scale=0.2f*Math_FAbs(sinf(DEG_TO_RAD(270.0f)*self->work.charge.t))+1.0f;
         if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
         self->work.charge.t+=0.125f;
-        if(1.0f<self->work.charge.t) { self->state=1; self->step=0; }
-        else if(self->work.flags[0] && ending) { self->state=3; self->step=0; }
+        if(1.0f<self->work.charge.t) { self->state=SHIELD_OPENING; self->step=0; }
+        else if(self->work.flags[0] && ending) { self->state=SHIELD_BLOCKING; self->step=0; }
         break;
     }
     if(self->finished) {

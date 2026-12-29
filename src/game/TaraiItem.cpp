@@ -167,7 +167,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                item->HoldInHandEuler(bind, sBindRotation, 1, 3.0f);
+                item->HoldInHandEuler(bind, sBindRotation, ITEMHOLD_FADE_IN, 3.0f);
             }
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:

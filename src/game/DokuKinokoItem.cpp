@@ -131,7 +131,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(sub->child, 1, 0.5f, DEG_TO_RAD(165.0f), 1.0f);
+            self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 0.5f, DEG_TO_RAD(165.0f), 1.0f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

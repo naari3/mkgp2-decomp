@@ -89,7 +89,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        self->HoldOnItemSetHand(sub->held, 1, -0.5f, 0.0f, 0.6f);
+        self->HoldOnItemSetHand(sub->held, ITEMHOLD_FADE_IN, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }

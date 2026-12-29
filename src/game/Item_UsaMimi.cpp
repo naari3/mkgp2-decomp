@@ -68,7 +68,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(160.0f), 1.5f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(160.0f), 1.5f, self, ITEMHOLD_FADE_IN);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:

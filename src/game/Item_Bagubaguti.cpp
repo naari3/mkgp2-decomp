@@ -59,7 +59,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(120.0f), 1.0f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(120.0f), 1.0f, self, ITEMHOLD_FADE_IN);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case ITEM_LAUNCH_RELEASE:

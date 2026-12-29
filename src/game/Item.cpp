@@ -1192,8 +1192,7 @@ void ItemObject::DecrementCategoryBudget() {
 /* ==== the hand joint transform (0x800dabbc) ==== */
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
- * plus the character's hand height, turned by yaw. Mode 1 also fades it
- * in. */
+ * plus the character's hand height, turned by yaw. mode is an ItemHoldMode. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
@@ -1203,8 +1202,8 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     float offset;
     if (item) {
         switch (mode) {
-        case 0: break;
-        case 1:
+        case ITEMHOLD_AS_IS: break;
+        case ITEMHOLD_FADE_IN:
             item->FadeIn(0.1f);
             break;
         }
@@ -1234,7 +1233,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 /* ==== ItemObject::HoldInHand (0x800da890) ==== */
 /* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset
  * and turned by rotation, scaled by baseScale and the character's hand scale.
- * Mode 1 fades it in, mode 2 grows it to full size over ten frames. */
+ * mode is an ItemHoldMode. */
 void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
 {
     Mtx44 root;
@@ -1249,12 +1248,12 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     float characterScale = Item_HeldScaleForChara(common.driver->chara);
     float scale = baseScale * characterScale;
     switch (mode) {
-    case 0: this->scale = scale; break;
-    case 1:
+    case ITEMHOLD_AS_IS: this->scale = scale; break;
+    case ITEMHOLD_FADE_IN:
         FadeIn(0.1f);
         this->scale = scale;
         break;
-    case 2:
+    case ITEMHOLD_GROW:
         Float_StepUp(&this->scale, scale / 10.0f, scale);
         break;
     }
@@ -1288,9 +1287,9 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
         return;
     }
     switch (mode) {
-    case 0:
+    case ITEMHOLD_AS_IS:
         break;
-    case 1:
+    case ITEMHOLD_FADE_IN:
         FadeIn(0.1f);
         break;
     }
@@ -1311,9 +1310,9 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
         return;
     }
     switch (mode) {
-    case 0:
+    case ITEMHOLD_AS_IS:
         break;
-    case 1:
+    case ITEMHOLD_FADE_IN:
         FadeIn(0.1f);
         break;
     }

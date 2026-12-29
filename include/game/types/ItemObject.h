@@ -154,6 +154,13 @@ enum ItemReaction {
     ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
 };
 
+/* How the functions that put an item in its driver's hand bring it in. */
+enum ItemHoldMode {
+    ITEMHOLD_AS_IS = 0,
+    ITEMHOLD_FADE_IN = 1,
+    ITEMHOLD_GROW = 2 /* HoldInHand only: to full size over ten frames */
+};
+
 /* The first two values of an item's step and subStep: most item ticks open
  * with `switch (step)` where the first case sets the item up and advances
  * (falling through), and the second only waits for the code after it. */

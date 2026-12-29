@@ -172,7 +172,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(w->setEffect, 1, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
+            self->HoldOnItemSetHand(w->setEffect, ITEMHOLD_FADE_IN, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

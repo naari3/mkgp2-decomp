@@ -44,7 +44,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 /* In the hand until used (then it circles the kart, kept at its offset) or
  * discarded. */
 static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
-    self->HoldInHand(offsets->hand, offsets->handRot, 1, g_superStarHandScale);
+    self->HoldInHand(offsets->hand, offsets->handRot, ITEMHOLD_FADE_IN, g_superStarHandScale);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
         sub->launch = 0;

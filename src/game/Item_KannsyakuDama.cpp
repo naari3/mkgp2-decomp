@@ -91,7 +91,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        self->HoldOnItemSetHand(w->child, 1, -0.5f, 0.0f, 0.8f);
+        self->HoldOnItemSetHand(w->child, ITEMHOLD_FADE_IN, -0.5f, 0.0f, 0.8f);
         if (w->child) {
             self->sprite.SetAnim(1, w->child->sprite.frame);
         }

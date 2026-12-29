@@ -43,7 +43,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
         break;
     }
     Item_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale,
-                                          self, 1);
+                                          self, ITEMHOLD_FADE_IN);
     Item_HideInFirstPerson(self, w->driver);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);

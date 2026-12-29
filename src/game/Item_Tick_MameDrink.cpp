@@ -41,7 +41,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
         break;
     }
     Item_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale,
-                                          self, 1);
+                                          self, ITEMHOLD_FADE_IN);
     Item_HideInFirstPerson(self, w->driver);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);

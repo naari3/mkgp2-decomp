@@ -176,7 +176,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
+        Item_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, ITEMHOLD_FADE_IN);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;

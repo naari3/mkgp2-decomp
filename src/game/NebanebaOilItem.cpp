@@ -145,7 +145,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.2f, DEG_TO_RAD(-15.0f), 2.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.2f, DEG_TO_RAD(-15.0f), 2.0f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

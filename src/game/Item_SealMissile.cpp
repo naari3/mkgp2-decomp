@@ -128,9 +128,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                self->HoldInHandEuler(sJumpSealHandOffset, sJumpSealHandRotation, 1, 2.0f);
+                self->HoldInHandEuler(sJumpSealHandOffset, sJumpSealHandRotation, ITEMHOLD_FADE_IN, 2.0f);
             } else {
-                self->HoldInHandEuler(sCansHandOffset, sCansHandRotation, 1, 1.4f);
+                self->HoldInHandEuler(sCansHandOffset, sCansHandRotation, ITEMHOLD_FADE_IN, 1.4f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

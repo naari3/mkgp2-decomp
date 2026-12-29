@@ -107,7 +107,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.5f, DEG_TO_RAD(10.0f), 1.4f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.5f, DEG_TO_RAD(10.0f), 1.4f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

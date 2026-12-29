@@ -133,7 +133,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 1.2f);
+            self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

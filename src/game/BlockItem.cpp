@@ -125,7 +125,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(item, context->driver);
             switch (context->launch) {
             case ITEM_LAUNCH_RELEASE:

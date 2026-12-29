@@ -344,13 +344,13 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
                 state = MNFACTORY_CARD_BROWSE;
             } else {
-                state = 2;
+                state = MNFACTORY_CHARA;
             }
             break;
-        case 2:
+        case MNFACTORY_CHARA:
             pd->lastCharacter = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
-                state = 3;
+                state = MNFACTORY_NAME;
             } else if (g_playerData.camera == 0) {
                 state = 0;
             } else {
@@ -358,7 +358,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 state = MNFACTORY_NAMCAM;
             }
             break;
-        case 3:
+        case MNFACTORY_NAME:
             clMnSetting_GetInstance()->CopyName(pd);
             state = MNFACTORY_CARD_BROWSE;
             card_force_backup_now();
@@ -464,7 +464,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     if (CardRwAvailable_Get() && !CardRwOff_Get()) {
         state = MNFACTORY_CARD;
     } else {
-        state = 2;
+        state = MNFACTORY_CHARA;
     }
     fade->Set(0xFF, 0, 0xF);
     if (SyncSlot_GetHostSend() != 0) {
@@ -505,18 +505,18 @@ void clMnSystem01Battle::OnTaskDone(int st) {
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 state = 4;
             } else {
-                state = 2;
+                state = MNFACTORY_CHARA;
             }
             break;
-        case 2:
+        case MNFACTORY_CHARA:
             pd->lastCharacter = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
-                state = 3;
+                state = MNFACTORY_NAME;
             } else {
                 state = 4;
             }
             break;
-        case 3:
+        case MNFACTORY_NAME:
             clMnSetting_GetInstance()->CopyName(pd);
             state = 4;
             break;

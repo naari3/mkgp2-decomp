@@ -519,7 +519,7 @@ void Item_Tick_Food(ItemObject *self) {
         rot2.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot2.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
         rot2.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
-        self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, 0,
+        self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, ITEMHOLD_AS_IS,
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideInFirstPerson(self, w->driver);
@@ -663,9 +663,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     } else {
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         PulseTable tbl = s_pulseTable;
@@ -855,7 +855,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         w->u14.spin = Angle_Wrap(DEG_TO_RAD(5.0f) + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
-    self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, 0,
+    self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
                                    g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
@@ -996,7 +996,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
-        self->HoldInHand(ofs, rot, 0, g_powerupPoses[self->variant].scale);
+        self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1574,7 +1574,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            self->HoldInHand(s_congaHeldOffset, s_congaHeldRotations, ITEMHOLD_AS_IS, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {

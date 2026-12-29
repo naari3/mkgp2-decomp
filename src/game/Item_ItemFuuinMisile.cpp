@@ -131,7 +131,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(135.0f), 0.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(135.0f), 0.5f, self, ITEMHOLD_FADE_IN);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

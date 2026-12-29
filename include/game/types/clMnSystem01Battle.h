@@ -49,8 +49,8 @@ struct clMnSystem01Battle : clSceneInterface {
             DebugPrintf("== BATTLE ========= menuFactory(%d) mode %d, chara %d\n", id, mode, chara);
             switch (id) {
             case 0:
-            case 2:
-            case 3:
+            case MNFACTORY_CHARA:
+            case MNFACTORY_NAME:
             case 4:
             case 5:
             case MNFACTORY_CLASS:

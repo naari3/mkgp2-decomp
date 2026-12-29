@@ -162,7 +162,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HoldOnItemSetHand(sub->child, 1, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
+    self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
     Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:

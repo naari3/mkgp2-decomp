@@ -243,9 +243,9 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->HoldInHandEuler(sHeldOffset, sHeldRotation, 1, 1.7f);
+                self->HoldInHandEuler(sHeldOffset, sHeldRotation, ITEMHOLD_FADE_IN, 1.7f);
             } else {
-                self->HoldInHandEuler(sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
+                self->HoldInHandEuler(sJumboBananaHeldOffset, sJumboBananaHeldRotation, ITEMHOLD_FADE_IN, 3.5f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

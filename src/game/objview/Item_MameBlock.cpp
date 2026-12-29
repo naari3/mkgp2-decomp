@@ -112,7 +112,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HoldInHand(g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
+    self->HoldInHand(g_mameBlockHeldPos, g_mameBlockHeldRot, ITEMHOLD_FADE_IN, g_mameBlockHeldScale);
     Item_HideInFirstPerson(self, state->driver);
     switch (state->launch) {
     case ITEM_LAUNCH_RELEASE:

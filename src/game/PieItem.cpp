@@ -133,7 +133,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            item->HoldOnItemSetHand(context->child,1,0.0f,0.0f,0.9f);
+            item->HoldOnItemSetHand(context->child,ITEMHOLD_FADE_IN,0.0f,0.0f,0.9f);
             if(context->driver->IsFirstPersonViewer()) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
             case ITEM_LAUNCH_RELEASE:

@@ -106,7 +106,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(sub->child, 1, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
+            self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
             g = sub->child;
             if (g != 0) {
                 self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);

@@ -672,23 +672,23 @@ void clEFacePolyEffect::UpdStar() {
 /* Tips forward 65 degrees, shakes 60 frames, then tips back growing. */
 void clEFacePolyEffect::UpdBanana() {
     switch (state) {
-    case 0:
+    case BANANAFACE_TIP:
         rot.x += 10.0f;
         if (rot.x >= 65.0f) {
             rot.x = 65.0f;
             timer = 0;
-            state = 1;
+            state = BANANAFACE_SHAKE;
         }
         break;
-    case 1:
+    case BANANAFACE_SHAKE:
         Shake();
         if (++timer >= 60) {
             timer = 0;
             pos.x = pos.y = pos.z = 0.0f;
-            state = 2;
+            state = BANANAFACE_REAR;
         }
         break;
-    case 2:
+    case BANANAFACE_REAR:
         rot.x -= 6.0f;
         scale += 0.05f;
         if (rot.x <= 0.0f) {
@@ -696,10 +696,10 @@ void clEFacePolyEffect::UpdBanana() {
         }
         if (rot.x <= -30.0f) {
             rot.x = 0.0f;
-            state = 3;
+            state = BANANAFACE_SETTLE;
         }
         break;
-    case 3:
+    case BANANAFACE_SETTLE:
         if (scale > 1.0f) {
             scale -= 0.05f;
         }
@@ -731,23 +731,23 @@ void clEFacePolyEffect::UpdBanana() {
 /* Shakes 50 frames, then rears back growing and settles. */
 void clEFacePolyEffect::UpdWobble() {
     switch (state) {
-    case 0:
+    case WOBBLEFACE_SHAKE:
         Shake();
         if (++timer >= 50) {
             pos.x = pos.y = pos.z = 0.0f;
-            state = 1;
+            state = WOBBLEFACE_REAR;
             timer = 0;
         }
         break;
-    case 1:
+    case WOBBLEFACE_REAR:
         rot.x -= 8.0f;
         scale += 0.07f;
         if (rot.x <= -20.0f) {
             rot.x = 0.0f;
-            state = 2;
+            state = WOBBLEFACE_SETTLE;
         }
         break;
-    case 2:
+    case WOBBLEFACE_SETTLE:
         if (scale > 1.0f) {
             scale -= 0.1f;
         }
@@ -780,7 +780,7 @@ void clEFacePolyEffect::FadeOutFast() { alpha -= 0.04f; }
  * degrees to PSMTXRotRad, which takes radians. */
 void clEFacePolyEffect::UpdSlide() {
     switch (state) {
-    case 0:
+    case SLIDEFACE_PEN:
         switch (sub) {
         case PENFACE_START:
             timer = 0;
@@ -798,7 +798,7 @@ void clEFacePolyEffect::UpdSlide() {
             break;
         case PENFACE_DRAW:
             if (done == 1) {
-                state = 1;
+                state = SLIDEFACE_DRAWN;
                 mode = PEN_NONE;
                 anim = 2;
             }
@@ -815,7 +815,7 @@ void clEFacePolyEffect::UpdSlide() {
             penScale -= 0.02f;
             pos2.x += 0.1f;
             if (++timer >= 30) {
-                state = 1;
+                state = SLIDEFACE_DRAWN;
                 timer = 0;
                 mode = PEN_NONE;
                 anim = 3;
@@ -823,7 +823,7 @@ void clEFacePolyEffect::UpdSlide() {
             break;
         }
         break;
-    case 1:
+    case SLIDEFACE_DRAWN:
         if (++timer >= 600) {
             Clear();
             return;

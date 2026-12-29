@@ -145,7 +145,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     }
 
     Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, KARTJOINT_HAND));
-    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
+    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < TORNADO_CHILDREN; i++) {

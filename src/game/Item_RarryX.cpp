@@ -59,7 +59,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            self->HoldInHand(sHeldOffset, sHeldRotation, 2, 0.8f);
+            self->HoldInHand(sHeldOffset, sHeldRotation, ITEMHOLD_GROW, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
