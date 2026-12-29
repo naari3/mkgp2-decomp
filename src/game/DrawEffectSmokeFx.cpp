@@ -278,8 +278,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
             self->MoveWithKart(translation, delta);
         }
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        self->PlaceSlotUnturned();
         break;
     }
 }

@@ -3992,8 +3992,7 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
     self->HideInFirstPerson(self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    self->PlaceSlotUnturned();
 }
 
 /* Over 30 frames, spawns a burst of explosion pieces at the kart's

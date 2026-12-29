@@ -429,8 +429,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    self->PlaceSlotUnturned();
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
@@ -490,11 +489,28 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        self->PlaceSlotUnturned();
         break;
     }
     DrawEffect_TickTimers(self->work.timers);
+}
+
+/* A puff or drop behind an item: starts full grown at a random place under the
+ * item. */
+static inline void ItemSpray_Start(DrawEffect *self)
+{
+    self->work.scaled.grow = 1.0f;
+    self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
+    self->work.offset.y = -5.0f;
+    self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+}
+
+/* Keeps it at that place while the item flies on. */
+static inline void ItemSpray_Place(DrawEffect *self)
+{
+    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
+    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->PlaceSlotUnturned();
 }
 
 /* Coloured dust puff (FXMODEL_SMOKE_NORMAL_W) trailing a tracked item at a
@@ -523,10 +539,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->work.scaled.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
-        self->work.scaled.grow = 1.0f;
-        self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
-        self->work.offset.y = -5.0f;
-        self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+        ItemSpray_Start(self);
         self->work.timers[0] = Rand_RangeInt(5, 10);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -541,10 +554,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    ItemSpray_Place(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -581,10 +591,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
         } else {
             self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         }
-        self->work.scaled.grow = 1.0f;
-        self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
-        self->work.offset.y = -5.0f;
-        self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+        ItemSpray_Start(self);
         self->work.timers[0] = Rand_RangeInt(10, 40);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -598,10 +605,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    ItemSpray_Place(self);
     for (int i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
