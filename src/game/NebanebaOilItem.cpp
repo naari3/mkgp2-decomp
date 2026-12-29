@@ -341,8 +341,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 }
                 excess = Vec3_Magnitude(&self->velocity) - 0.3f;
                 if (0.0f < excess) {
-                    Vec3_Scale(excess * (1.0f / Vec3_Magnitude(&self->velocity)), &self->velocity,
-                               &self->velocity);
+                    Vec3_SetLength(&self->velocity, &self->velocity, excess);
                 } else {
                     Item_Stop(self);
                     self->subStep = NEBANEBA_POOL;

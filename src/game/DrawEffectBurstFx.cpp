@@ -132,7 +132,7 @@ void Effect_YellowAura_Update(DrawEffect *self) {
         if (links->children[i] != 0) {
             Vec d;
             Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
-            Vec3_Scale(dist[i] * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+            Vec3_SetLength(&d, &d, dist[i]);
             Vec3_Add_DestFirst(&links->children[i]->pos, &self->pos, &d);
             links->children[i]->slot.SetPositionFromVec(links->children[i]->pos);
         }

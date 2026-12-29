@@ -440,7 +440,7 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
         Vec3_Copy(&pos, &position);
         Vec *camera = &g_drawEffectCamera.eye;
         Vec3_Subtract_DestFirst(&delta, camera, &pos);
-        Vec3_Scale(0.5f * (1.0f / Vec3_Magnitude(&delta)), &delta, &delta);
+        Vec3_SetLength(&delta, &delta, 0.5f);
         Vec3_Add_DestFirst(&pos, &pos, &delta);
         this->scale = 0.5f * scale;
         slot.alpha = alpha;
@@ -636,8 +636,7 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
     this->scale = scale;
     Vec3_Copy(&pos, &position);
     Vec3_Subtract_DestFirst(&offset, &g_drawEffectCamera.eye, &pos);
-    float reciprocal = 1.0f / Vec3_Magnitude(&offset);
-    Vec3_Scale((2.0f * scale) * reciprocal, &offset, &offset);
+    Vec3_SetLength(&offset, &offset, 2.0f * scale);
     Vec3_Add_DestFirst(&pos, &pos, &offset);
     slot.alpha = alpha;
     slot.visible = 1;

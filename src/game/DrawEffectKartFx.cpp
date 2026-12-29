@@ -2964,7 +2964,7 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
         Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RL));
     else Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RR));
     Vec3_Subtract_DestFirst(&direction, &position, &g_drawEffectCamera.eye);
-    Vec3_Scale(-6.0f * (1.0f / Vec3_Magnitude(&direction)), &direction, &direction);
+    Vec3_SetLength(&direction, &direction, -6.0f);
     Vec3_Add_DestFirst(&position, &position, &direction);
     Vec3_Copy(&self->pos, &position);
     self->scale = self->work.ramp.t * self->work.driver->GetBoostFxSizeFactor();
@@ -3816,7 +3816,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
         self->work.children[0]->work.flags[0] = on;
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
         Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &pos);
-        Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+        Vec3_SetLength(&d, &d, 10.0f);
         Vec3_Add_DestFirst(&pos, &pos, &d);
         float size = self->work.driver->GetFxSizeFactor();
         if (self->slot.visible) {
@@ -4012,7 +4012,7 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     self->scale = 2.0f * self->work.driver->GetFxSizeFactor();
     Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
     Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+    Vec3_SetLength(&d, &d, 10.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
     DrawEffect_HideInFirstPerson(self, self->work.driver);

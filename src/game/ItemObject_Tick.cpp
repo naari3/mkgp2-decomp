@@ -702,7 +702,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
                 w->child->sprite.alpha = 0.0f;
             }
             Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &w->child->position);
-            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+            Vec3_SetLength(&d, &d, 0.1f);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);
             Mtx_TransposeFromMtx44(w->child->sprite.matrix, tm);

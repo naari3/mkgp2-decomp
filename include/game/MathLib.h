@@ -66,6 +66,13 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 
 }
 
+#ifdef __cplusplus
+/* `src` scaled to the given length; it must not be the zero vector. */
+inline void Vec3_SetLength(Vec *dst, const Vec *src, float length) {
+    Vec3_Scale(length * (1.0f / Vec3_Magnitude(src)), dst, src);
+}
+#endif
+
 struct EulerAngles;
 struct MgrVec;
 struct Mtx34;

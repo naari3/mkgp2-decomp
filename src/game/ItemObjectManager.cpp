@@ -361,7 +361,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
                 obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = ITEMHIT_SRC_ITEM;
                 Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
-                Vec3_Scale(rad[1 - i] * (1.0f / Vec3_Magnitude(&d)), &d, &d);
+                Vec3_SetLength(&d, &d, rad[1 - i]);
                 Vec3_Add_DestFirst(&obj[i]->hitImpulse, &d, &obj[1 - i]->velocity);
             }
         }

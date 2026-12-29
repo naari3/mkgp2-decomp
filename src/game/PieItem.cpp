@@ -418,8 +418,7 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
         Mtx44_TransformVec3(&context->anchor, inverse.m, item->position);
         if (context->anchor.y < 0.0f)
             context->anchor.y = 0.0f;
-        float reciprocal = 1.0f / Vec3_Magnitude(&context->anchor);
-        Vec3_Scale(5.0f * reciprocal, &context->anchor, &context->anchor);
+        Vec3_SetLength(&context->anchor, &context->anchor, 5.0f);
         Item_Stop(item);
         context->timers[0] = 30;
         item->sprite.castShadow = 0;

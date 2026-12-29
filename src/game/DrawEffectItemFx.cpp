@@ -979,7 +979,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         self->slot.alpha = 1.0f;
         if (self->variant != 0) {
             Vec3_Subtract_DestFirst(&direction, &g_drawEffectCamera.eye, &self->pos);
-            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude(&direction)), &direction, &direction);
+            Vec3_SetLength(&direction, &direction, 0.1f);
             Vec3_Add_DestFirst(&self->pos, &self->pos, &direction);
         }
         ++self->state;

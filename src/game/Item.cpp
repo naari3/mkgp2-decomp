@@ -878,7 +878,7 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
             groundY = pos.y - groundY;
             probe.y = probeY + groundY;
             Vec3_Subtract_DestFirst(vel, &probe, &pos);
-            Vec3_Scale(speed * (1.0f / Vec3_Magnitude(vel)), vel, vel);
+            Vec3_SetLength(vel, vel, speed);
         }
     }
     BendInYawFrame(vel, pitch, &groundY);
@@ -1021,7 +1021,7 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
             firstHeight = origin->y - firstHeight;
             probe.y = secondHeight + firstHeight;
             Vec3_Subtract_DestFirst(&velocity, &probe, origin);
-            Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&velocity)), &velocity, &velocity);
+            Vec3_SetLength(&velocity, &velocity, 10.0f);
         }
     }
     firstHeight = Vec3_ToYaw(&velocity);
@@ -1356,8 +1356,7 @@ float yaw, float length, float bend)
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
-            float reciprocal = 1.0f / Vec3_Magnitude(velocity);
-            Vec3_Scale(length * reciprocal, velocity, velocity);
+            Vec3_SetLength(velocity, velocity, length);
         }
     }
     heightA = Vec3_ToYaw(velocity);
@@ -1733,7 +1732,7 @@ void ItemObject::PrepareHitRebound(Vec *rebound, Vec *oldPosition, unsigned int 
     Vec3_Set(&velocity, 0.0f, 0.0f,
         0.0f);
     Vec3_Subtract_DestFirst(rebound, &position, &kartPosition);
-    Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude(rebound)), rebound, rebound);
+    Vec3_SetLength(rebound, rebound, 13.0f);
     if (common.target == 0) {
         allowed = 0;
     } else {
