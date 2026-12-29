@@ -96,7 +96,6 @@ public:
     float HoldBackBonus(AIPairRecord *record, AIPairRecord *other);
 };
 
-extern "C" {
 int g_aiStartPhaseFrames = EnemyParam_GetStartPhaseSeconds() * 60;
 PathManager *g_pathSystem;
 clObjCollChecker *g_aiCollisionMgr;
@@ -104,7 +103,6 @@ int g_pseudoRandomCounter;
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 clEnemyThink *g_enemyThinks[8];
-}
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
     car = 0;
     partnerCar = 0;

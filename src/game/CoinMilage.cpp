@@ -126,7 +126,6 @@ static int CourseClearIndex(int course, int reverse, int isLong) { return isLong
 
 /* The coin ticket and milestone tables and their lookups. */
 
-extern "C" {
 void CheckCoinMilestones(PlayerData *playerData, int add);
 
 /* The functions stand highest address first: the file is built with
@@ -447,4 +446,3 @@ CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(COINS_VIEW_UNLOCK, MILESTONE_VIEW_UNLOCK, 0),
 };
 int g_coinMilestoneRewards[57];
-} /* extern "C" */

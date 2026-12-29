@@ -38,8 +38,8 @@
 #include "game/ShadowAreaMgr.h"
 #include "game/types/ScopedTimer.h"
 #include "game/types/teSingleton.h"
-extern "C" {
 #include "game/JObjEvalInline.h"
+extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "libc/string.h"
 }

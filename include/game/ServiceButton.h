@@ -11,15 +11,13 @@
 #include <dolphin/gx/GXManage.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/os/OSTime.h>
-extern "C" {
 extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_cardRwOff;
 extern struct BootCheckManager *g_bootCheckManager;
 extern struct BootTimer *g_bootTimer;
 extern BootColor g_frameClearColor;
 
-void *OSGetArenaHi();
-int AmBoot_Reboot(unsigned long mode, void* save);
-}
+extern "C" void *OSGetArenaHi();
+extern "C" int AmBoot_Reboot(unsigned long mode, void* save);
 extern "C++" {
 }
 #endif

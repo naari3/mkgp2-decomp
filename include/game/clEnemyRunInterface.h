@@ -122,11 +122,7 @@ public:
     virtual float CalcSteering(float input);
 };
 
-extern "C" {
-
 struct clEnemyRunInterface;
 int EnemyRun_GetWaypointIndex(const struct clEnemyRunInterface *self);
-
-}
 
 #endif /* GAME_CLENEMYRUNINTERFACE_H */

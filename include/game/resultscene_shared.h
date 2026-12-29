@@ -160,8 +160,6 @@ struct ResultFlakes {
     }
 };
 
-extern "C" {
-
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
     if (e->on >= 0) {
         for (int j = 0; j < 10; j++) {
@@ -219,7 +217,7 @@ inline void clCSPartsGetTitle::DeletePrompt() {
     }
 }
 
-extern int rand(void);
+extern "C" int rand(void);
 
 static inline void ResultSparkle_Reset(ResultSparkle *sub) {
     sub->n = -1;
@@ -264,7 +262,6 @@ extern ResultMessageRecord g_resultMessageRecords[99];
 extern const float kStaffRollColors[][4];
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
-}
 
 extern "C" {
 extern const short g_resultFrameAnimBase[4];

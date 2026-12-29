@@ -202,6 +202,7 @@ agreed yet.
 |---|---|---|
 | `#include` after code (merged units) | 786 in 120 files; 62 in 26 left (lane 3, 12-29 23:00Z; Sci2Port.h, clMapAnim.h and NameEntry.h now include what they need): each of these moves breaks the build (a header that needs declarations or data of the unit before it: Sci2Card.h, clMapAnim.h, YIState.h ...) or changes the object (inline functions, extab entries, string pools move) | lane 3 |
 | functions defined `extern "C"` in C++ files | 482 in 155 | done 12-29 (lane 3): 5 left, docs/notes/extern_c_functions.md |
+| functions declared in `extern "C" { }` blocks (0x801D0000 and up, lane 3) | 16 of 18 headers done 12-29 23:45Z (73 functions); FaceEffect.h and SpriteGroupCreate.h change main.dol, left; mixed-range headers nsWakeup.h, resultscene_shared.h, clCSScenePlayDemoPrivate.h and the card/libc headers not yet |
 | padding written as members (`pad09[3]`) | 378 in 139; 131 removed 12-29, 243 left: see "Unknown bytes" below (`tools/pad_evidence.py`) | lane 1 |
 | `typedef struct X {} X;` in C++ | 251 in 184 | lane 3 (headers), lane 1 (.cpp) |
 | free function called with `this` (TestPage_DrawItems(this, ..)) | 244 in 46 | lane 1; asm thread in its files |

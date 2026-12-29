@@ -13,14 +13,11 @@
 #include "game/JObjInline.h"
 #include "game/types/TrackKey.h"
 #include "game/types/TrackGroup.h"
-extern "C" {
-HSD_JObj *HSD_JObjAlloc();
-void HSD_JObjReqAnim(HSD_JObj *, float);
-void HSD_JObjDestroy(HSD_JObj *);
-int strcmp(const char *, const char *);
-void HSD_JObjAnim(HSD_JObj *);
-}
-
+extern "C" HSD_JObj *HSD_JObjAlloc();
+extern "C" void HSD_JObjReqAnim(HSD_JObj *, float);
+extern "C" void HSD_JObjDestroy(HSD_JObj *);
+extern "C" int strcmp(const char *, const char *);
+extern "C" void HSD_JObjAnim(HSD_JObj *);
 
 static inline void DirtyMatrix(HSD_JObj *j) {
     HSD_JObjSetMtxDirty(j);

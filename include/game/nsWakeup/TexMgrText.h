@@ -1,7 +1,7 @@
 #ifndef GAME_NSWAKEUP_TEXMGRTEXT_H
 #define GAME_NSWAKEUP_TEXMGRTEXT_H
 /* Text helpers of the nsWakeup checkers. */
-extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const char *format,...) {
+void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const char *format,...) {
     TextManager text;
     char buffer[0x200];
     va_list args;
@@ -13,7 +13,7 @@ extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const c
     text.SetTexture(buffer);
     TextRenderer::GetInstance()->Draw(&text,0);
 }
-extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
+void TexMgr_DrawText_Format(float x, float y, int font,
     int r, int g, int b, int a, const char *format, ...) {
     TextManager text;
     char buffer[0x200];

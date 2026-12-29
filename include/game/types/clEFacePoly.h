@@ -9,9 +9,7 @@
  * C++ only. */
 struct clNormal3D;
 
-extern "C" {
-int rand(void);
-}
+extern "C" int rand(void);
 
 class clEFacePolyEffect {
 public:

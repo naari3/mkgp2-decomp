@@ -4,7 +4,6 @@
 void UiSE_PanelOpen(void);
 void UiSE_TimeVoice(int time);
 void UiSE_NamCamDone(void);
-extern "C" {
 
 void UiSE_CountdownTick(int t);
 void UiSE_CursorMove(void);
@@ -22,7 +21,5 @@ void UI_PlayRouletteStopSE(int);
 void UiSE_Backspace(void);
 void UiSE_NameRejected(void);
 void UiSE_PanelClose(void);
-
-}
 
 #endif /* GAME_UISEHELPERS_H */

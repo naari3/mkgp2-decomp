@@ -17,6 +17,7 @@
 #include <dolphin/mtx.h>
 #include "game/Debug.h"
 #include "game/Lerp.h"
+#include "game/JObjInline.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -24,7 +25,6 @@ extern "C" {
 #include "sysdolphin/baselib/aobj.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/debug.h"
-#include "game/JObjInline.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"

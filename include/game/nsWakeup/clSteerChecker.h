@@ -3,7 +3,6 @@
 
 #include "game/types/CardTextLine.h"
 #include "game/types/nsWakeup.h"
-extern "C" {
 CardTextLine g_steerCheckerLines[5][2] = {
     { { 232.0f, 300.0f, "予想しない例外", 1, 255, 255, 255, 255 },
       { 212.0f, 300.0f, "Program error", 1, 255, 255, 255, 255 } },
@@ -16,7 +15,6 @@ CardTextLine g_steerCheckerLines[5][2] = {
     { { 208.0f, 332.0f, "JVS I/O ERROR", 1, 255, 255, 255, 255 },
       { 208.0f, 332.0f, "JVS I/O ERROR", 1, 255, 255, 255, 255 } }
 };
-}
 extern "C" void StrPcb_DrawErrorScreen(void) {
     DrawSteerLine(2);
     StrPcb *pcb = StrPcb_GetInstance();

@@ -53,18 +53,16 @@ void CameraCheckFailed_Set(unsigned char value);
 unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold);
 void CardPrinterChecker_DrawStatusErrorLabel(int code);
 int NamCam_PollEnd();
-extern "C" {
 extern void *__vt__Q28nsWakeup11clInterface[];
 extern CardTextLine g_steerCheckerLines[][2];
 extern CardTextLine g_buttonCheckerLines[][2];
 extern const CardTextLine g_cameraCheckerTexts[4][2];
 extern const char *const g_printerCheckerTexts[26];
-int OSDisableInterrupts();
-int OSRestoreInterrupts(int);
-int vsprintf(char *, const char *, va_list);
+extern "C" int OSDisableInterrupts();
+extern "C" int OSRestoreInterrupts(int);
+extern "C" int vsprintf(char *, const char *, va_list);
 void TexMgr_DrawText_Format(float, float, int, int, int, int, int, const char *, ...);
 void TexMgr_DrawText_Format_Variant2(int, float, float, const char *, ...);
-}
 static inline void CardDrawLine(const CardTextLine &line) {
     TexMgr_DrawText_Format(line.x, line.y, line.font,
         line.r, line.g, line.b, line.a, line.format);
