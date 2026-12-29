@@ -9,8 +9,9 @@
 
 /* The triple items (ITEM_TRIPLE_SHELL .. ITEM_TRIPLE_KURO_KOURA). The item
  * itself is never thrown: it spawns the single item (`child`) the kart holds
- * next. A use (u00.directHit) throws that one and spawns the next; launch 1
- * throws it and ends, any other launch value drops it (launch 2) and ends. */
+ * next. A use (u00.directHit) throws that one and spawns the next;
+ * ITEM_LAUNCH_RELEASE throws it and ends, ITEM_LAUNCH_DISCARD takes it away
+ * unused and ends. */
 void Item_Tick_Triple(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
