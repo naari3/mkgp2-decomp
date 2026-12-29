@@ -196,7 +196,6 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
     Vec n;
     int landed;
     float groundY;
-    DrawEffect *chained;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -413,11 +412,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         }
         if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
             self->HitOff();
-            chained = w->chained;
-            if (chained != 0) {
-                chained->finished = 1;
-            }
-            w->chained = 0;
+            DrawEffect_FinishAndClear(&w->chained);
             if (self->kind != ITEM_BANANA_HOU_2_HIT && self->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->DecrementCategoryBudget();
             }

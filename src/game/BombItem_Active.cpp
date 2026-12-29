@@ -83,10 +83,7 @@ void Item_Tick_Bomb(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (work->fx) {
-            work->fx->finished = 1;
-        }
-        work->fx = 0;
+        DrawEffect_FinishAndClear(&work->fx);
         item->Dispose();
         return;
     }
