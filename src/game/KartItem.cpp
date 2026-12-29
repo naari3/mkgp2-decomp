@@ -729,6 +729,17 @@ void KartDriver::BlendRoots(HSD_JObj *to) {
     driver->BlendOrCopyTimed(animation->GetRootJObj(), to, 0.0f, 0);
 }
 
+/* The driver's pose between animation `from` and the current one; other
+ * players' karts just take the current one. */
+inline void KartDriver::BlendFromPart(int &from, float &blend) {
+    if (localPlayer) {
+        other->DriveAnimAndSkin(-1.0f, 0.0f, parts[from]);
+        driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), blend, driver->GetRootJObj());
+    } else {
+        BlendRoots(driver->GetRootJObj());
+    }
+}
+
 /* The lighter set for a kart that only shows (menus, demos): one
  * animation, no far models, bazooka, rear-target picker or HUD parts. */
 int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int kartType) {
@@ -895,12 +906,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 animFrame += dt;
                 if (stateBlend < 1.0f) {
                     ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    if (localPlayer) {
-                        other->DriveAnimAndSkin(-1.0f, 0.0f, parts[previousState]);
-                        driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), stateBlend, driver->GetRootJObj());
-                    } else {
-                        BlendRoots(driver->GetRootJObj());
-                    }
+                    BlendFromPart(previousState, stateBlend);
                     stateBlend += blendStep;
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -911,12 +917,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             } else {
                 ScopedTimer timer(METRIC_KART_MOTION);
                 animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[turnBank + holdPose]);
-                if (localPlayer) {
-                    other->DriveAnimAndSkin(-1.0f, 0.0f, parts[currentState]);
-                    driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), returnBlend, driver->GetRootJObj());
-                } else {
-                    BlendRoots(driver->GetRootJObj());
-                }
+                BlendFromPart(currentState, returnBlend);
                 returnBlend += this->speed;
                 if (returnBlend >= 1.0f) {
                     currentState = KARTANIM_HANDLE;
@@ -931,12 +932,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_CEN + holdPose]);
                 if (turnTransition < 1.0f) {
                     ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    if (localPlayer) {
-                        other->DriveAnimAndSkin(-1.0f, 0.0f, parts[holdPose]);
-                        driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), turnTransition, driver->GetRootJObj());
-                    } else {
-                        BlendRoots(driver->GetRootJObj());
-                    }
+                    BlendFromPart(holdPose, turnTransition);
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -949,12 +945,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_L + holdPose]);
                 if (turnTransition < 1.0f) {
                     ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    if (localPlayer) {
-                        other->DriveAnimAndSkin(-1.0f, 0.0f, parts[holdPose]);
-                        driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), turnTransition, driver->GetRootJObj());
-                    } else {
-                        BlendRoots(driver->GetRootJObj());
-                    }
+                    BlendFromPart(holdPose, turnTransition);
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
@@ -967,12 +958,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 animation->DriveAnimAndSkin(animFrame, 0.0f, parts[KARTANIM_TAMB_R + holdPose]);
                 if (turnTransition < 1.0f) {
                     ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    if (localPlayer) {
-                        other->DriveAnimAndSkin(-1.0f, 0.0f, parts[holdPose]);
-                        driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), turnTransition, driver->GetRootJObj());
-                    } else {
-                        BlendRoots(driver->GetRootJObj());
-                    }
+                    BlendFromPart(holdPose, turnTransition);
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
