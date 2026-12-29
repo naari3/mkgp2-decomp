@@ -170,7 +170,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         sub->timers[1] = 20;
         if (sub->fx != 0) {
-            sub->fx->work.flags[0] = 1;
+            sub->fx->work.heartRing.used = 1;
         }
         for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);

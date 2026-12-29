@@ -223,7 +223,7 @@ void Effect_HeartCompound_Update(DrawEffect *self) {
                 Vec3_Copy(&group->children[i]->pos, &self->pos);
             }
         }
-        group->flags[0] = 0;
+        group->heartRing.used = 0;
         group->turn.yaw = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
@@ -310,7 +310,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     Angle_TurnBy(ring->turn.yaw, 5.0f);
     for (int i = 0; i < 6; ++i) {
         if (ring->children[i]) {
-            switch (ring->flags[0]) {
+            switch (ring->heartRing.used) {
             case 0:
                 orientation = Angle_Wrap(
                     (ring->turn.yaw - offsets[i % 3]) * (tilt = signs[i / 3]) + rot.y);
@@ -423,7 +423,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                     puff->work.offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
                     puff->work.puff.reach = 0.01f;
                     puff->work.timers[0] = 10;
-                    puff->work.flags[0] = 1;
+                    puff->work.puffState.active = 1;
                     puff->work.puff.fade = 1.0f;
                 }
                 set->timers[0] = 10;
@@ -456,7 +456,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     DrawEffectWork *set = &work;
     for (int i = 0; i < 8; i++) {
         puff = set->children[i];
-        if (puff == 0 || !puff->work.flags[0]) {
+        if (puff == 0 || !puff->work.puffState.active) {
             continue;
         }
         puff->slot.visible = 1;
@@ -477,7 +477,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
             puff->work.puff.fade -= 0.1f;
             if (puff->work.puff.fade < 0.0f) {
                 puff->slot.visible = 0;
-                puff->work.flags[0] = 0;
+                puff->work.puffState.active = 0;
                 puff->finished = 1;
             }
         }

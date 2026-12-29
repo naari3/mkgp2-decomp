@@ -259,7 +259,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             item->sprite.SetMatrixSourceEnabled(1);
             item->StartSpriteAnim(0);
             item->BeginFadeIn();
-            if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 1;
+            if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 1;
             context->timers[0] = 0;
             ++item->subStep;
         case ITEM_STEP_RUN:
@@ -285,7 +285,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 context->launch = 0;
                 item->sprite.SetMatrixSourceEnabled(0);
                 item->sprite.alpha = 1.0f;
-                if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 0;
+                if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);
                 ++item->step;
                 item->subStep = 0;

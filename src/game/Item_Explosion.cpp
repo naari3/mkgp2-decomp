@@ -65,9 +65,9 @@ void Item_Tick_Explosion(ItemObject *self) {
                 w->fx->scale = 0.3f;
             }
             if (self->kind == ITEM_BOMB_EXPLOSION) {
-                w->fx->work.flags[0] = 0;
+                w->fx->work.explosion.small = 0;
             } else {
-                w->fx->work.flags[0] = 1;
+                w->fx->work.explosion.small = 1;
             }
         }
         SoundMgr_PlaySE_Positional(SE_EXPLOSION, self->position);

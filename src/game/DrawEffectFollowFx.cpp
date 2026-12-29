@@ -464,18 +464,18 @@ void Effect_BossGaraga_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.visible = 0;
         self->work.timers[0] = 0;
-        self->work.flags[0] = -1;
+        self->work.loopSe.channel = -1;
         ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (self->finished) {
-        SoundMgr_EndSE(SE_BOSS_GARAGA, self->work.flags[0]);
+        SoundMgr_EndSE(SE_BOSS_GARAGA, self->work.loopSe.channel);
         self->Free();
         return;
     }
-    SoundMgr_LoopSE(SE_BOSS_GARAGA, self->pos, self->work.flags[0]);
+    SoundMgr_LoopSE(SE_BOSS_GARAGA, self->pos, self->work.loopSe.channel);
 }
 
 /* Puts the tractor beam on matrix (see Effect_BossGaraga_Update). */
@@ -525,7 +525,7 @@ void Effect_GuruSwirl_Init(DrawEffect *self) {
         }
         group->guruSwirl.fade = 0.0f;
         group->guruSwirl.turn = 0.0f;
-        group->flags[0] = 0;
+        group->gate.on = 0;
         ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -541,7 +541,7 @@ void Effect_GuruSwirl_Init(DrawEffect *self) {
 void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
     if (this) {
         DrawEffectWork *group = &work;
-        if (group->flags[0]) {
+        if (group->gate.on) {
             Float_StepUp(&group->guruSwirl.fade, 0.05f, 1.0f);
         } else {
             Float_StepDown(&group->guruSwirl.fade, 0.05f, 0.0f);
@@ -729,26 +729,26 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&cameraPoint, &g_drawEffectCamera.eye, &self->vel);
         Mtx44_TransformVec3(&cameraPoint, g_drawEffectCamera.view, cameraPoint);
         if (0.0f < cameraPoint.x) {
-            self->work.flags[0] = 0;
+            self->work.inkSplat.left = 0;
         } else {
-            self->work.flags[0] = 1;
+            self->work.inkSplat.left = 1;
         }
         float speed = Rand_RangeFloat(0.7f, 1.3f);
         Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, Rand_Angle(30.0f, 60.0f));
-        if (self->work.flags[0]) {
+        if (self->work.inkSplat.left) {
             self->vel.x *= -1.0f;
         }
         Vec3_Copy(&self->work.offset, &self->pos);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         int even = ((Rand_RangeIntMax(15) % 2) == 0) ? 1 : 0;
         if (even) {
-            if (!self->work.flags[0]) {
+            if (!self->work.inkSplat.left) {
                 self->slot.BindResourceEx(FXMODEL_INK_PL);
             } else {
                 self->slot.BindResourceEx(FXMODEL_INK_PR);
             }
-        } else if (!self->work.flags[0]) {
+        } else if (!self->work.inkSplat.left) {
             self->slot.BindResourceEx(FXMODEL_INK_YL);
         } else {
             self->slot.BindResourceEx(FXMODEL_INK_YR);
@@ -775,7 +775,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     self->vel.y += -0.05f;
     self->vel.x *= 0.99f;
     self->rot.z = atan2f(self->vel.x, self->vel.y);
-    if (self->work.flags[0]) {
+    if (self->work.inkSplat.left) {
         Angle_TurnBy(self->rot.z, 90.0f);
     } else {
         Angle_TurnBackBy(self->rot.z, 90.0f);

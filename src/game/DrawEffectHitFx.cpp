@@ -189,7 +189,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
                 }
                 if (group->children[freeIndex]) {
                     Vec3_Copy(&group->children[freeIndex]->pos, &self->pos);
-                    group->children[freeIndex]->work.flags[0] = group->flags[0];
+                    group->children[freeIndex]->work.starBurst.star = group->starBurst.star;
                 }
                 switch (self->variant) {
                 case 0:
@@ -250,7 +250,7 @@ static inline void RandomizeOffset(DrawEffect *self) {
     }
 }
 
-/* One star burst: a sparkle (FXMODEL_KIRA2), or with flags[0] the star
+/* One star burst: a sparkle (FXMODEL_KIRA2), or with starBurst.star the star
  * item's star (FXMODEL_MUTEKI, its colour joints picked at random). */
 void Effect_StarBurst_Update(DrawEffect *self) {
     switch (self->state) {
@@ -259,7 +259,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
     default:
         break;
     case DRAWEFFECT_STATE_SETUP:
-        if (!self->work.flags[0]) {
+        if (!self->work.starBurst.star) {
             self->slot.BindResourceEx(FXMODEL_KIRA2);
         } else {
             self->slot.BindResourceEx(FXMODEL_MUTEKI);

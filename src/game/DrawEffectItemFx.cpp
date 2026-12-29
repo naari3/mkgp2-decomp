@@ -429,7 +429,7 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
             if (links->children[i] != 0) {
                 links->children[i]->variant = self->variant;
                 Vec3_Copy(&links->children[i]->work.offset, &self->pos);
-                links->children[i]->work.flags[0] = i % 4;
+                links->children[i]->work.itemSmoke.period = i % 4;
             }
         }
         self->state++;
@@ -482,8 +482,8 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             break;
         }
         self->work.orb.alpha = 0.0f;
-        self->work.flags[1] = 1;
-        self->work.flags[2] = 0;
+        self->work.itemSmoke.fadeNear = 1;
+        self->work.itemSmoke.again = 0;
         self->state++;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
@@ -497,16 +497,16 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.orb.grow = 0.3f;
             {
                 float periods[4] = { 30.0f, 45.0f, 60.0f, 75.0f };
-                if (self->work.flags[2] == 0) {
+                if (self->work.itemSmoke.again == 0) {
                     self->work.orb.rate =
-                        1.0f / (periods[self->work.flags[0]] + Rand_RangeFloat(-10.0f, 10.0f));
+                        1.0f / (periods[self->work.itemSmoke.period] + Rand_RangeFloat(-10.0f, 10.0f));
                 } else {
                     self->work.orb.rate = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
                 }
             }
             self->rot.z = Rand_Angle(-180.0f, 180.0f);
             self->work.timers[0] = 90;
-            self->work.flags[2] = 1;
+            self->work.itemSmoke.again = 1;
             self->step++;
         case DRAWEFFECT_STATE_RUN:
             break;
@@ -559,8 +559,8 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->work.orbAbsorb.t = 0.0f;
             self->work.orbAbsorb.startScale = self->scale;
             self->work.orbAbsorb.spin = Rand_Angle(-5.0f, 5.0f);
-            if (self->work.flags[0] == 0) {
-                self->work.flags[1] = 0;
+            if (self->work.itemSmoke.period == 0) {
+                self->work.itemSmoke.fadeNear = 0;
             }
             self->step++;
         case DRAWEFFECT_STATE_RUN:
@@ -603,7 +603,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.flags[1]) {
+    if (self->work.itemSmoke.fadeNear) {
         float d = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
         if (1.0f < d) {
             d = 1.0f;
@@ -766,7 +766,7 @@ void Effect_RainOrSnow_Init(DrawEffect *self) {
  * effect: fade, position, scale and visibility. */
 void DrawEffect::RainOrSnow_FollowItem(Vec position, float scale, float alpha) {
     if (this != 0) {
-        if (work.flags[0] != 0) {
+        if (work.cloud.raining != 0) {
             Float_StepUp(&work.fade.level, 0.05f, 1.0f);
         } else {
             Float_StepDown(&work.fade.level, 0.1f, 0.0f);
@@ -798,15 +798,15 @@ void Effect_ThunderUp_Init(DrawEffect *self) {
  * scales and fades it. */
 void DrawEffect::ThunderUp_FollowItem(Vec pos, float scale, float alpha) {
     if (this != 0) {
-        if (work.flags[1] && !work.flags[0]) {
+        if (work.thunder.strike && !work.thunder.hidden) {
             slot.SetAnimFrame(0.0f);
             slot.visible = 1;
-            work.flags[1] = 0;
+            work.thunder.strike = 0;
         }
         if ((signed char)slot.state == SPRITE_ANIM_DONE) {
             slot.visible = 0;
         }
-        if (work.flags[0]) {
+        if (work.thunder.hidden) {
             slot.visible = 0;
         }
         Vec3_Copy(&this->pos, &pos);
@@ -864,7 +864,7 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
 static inline void PlaceChild(DrawEffect *child, DrawEffect *self) {
     Vec3_Copy(&child->pos, &self->pos);
     child->scale = self->scale;
-    child->work.flags[0] = self->work.flags[0];
+    child->work.explosion.small = self->work.explosion.small;
 }
 
 /* An explosion: spawns the two fireballs, the scorch, the shock ring and
@@ -892,7 +892,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
         if (child) {
             PlaceChild(child, self);
         }
-        if (!self->work.flags[0]) {
+        if (!self->work.explosion.small) {
             for (i = 0; i < 10; ++i) {
                 child = DrawEffect_SpawnDirect(Effect_TipFire_Update);
                 if (child) {
@@ -916,7 +916,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
                     Vec3_Scale(self->scale * Rand_RangeFloat(15.0f, 30.0f), &offset, &piece->vel);
                     Vec3_Add_DestFirst(&piece->pos, &self->pos, &offset);
                     Vec3_Scale(self->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
-                    if (!self->work.flags[0]) {
+                    if (!self->work.explosion.small) {
                         piece->work.smoke.size = SMOKE_HUGE;
                     } else {
                         piece->work.smoke.size = SMOKE_NORMAL;
@@ -1052,7 +1052,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
         Mtx44_Translate(matrix, matrix, self->pos);
         self->slot.SetMatrix(matrix);
         self->work.ramp.t = 0.0f;
-        self->work.flags[0] = -1;
+        self->work.jointChain.shown = -1;
         ++self->state;
         break;
     }
@@ -1067,13 +1067,13 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
             return;
         }
     }
-    signed char oldJoint = self->work.flags[0];
-    self->work.flags[0] = (signed char)(14.0f * self->work.ramp.t);
-    if (self->work.flags[0] >= 15U) {
-        self->work.flags[0] = 14;
+    signed char oldJoint = self->work.jointChain.shown;
+    self->work.jointChain.shown = (signed char)(14.0f * self->work.ramp.t);
+    if (self->work.jointChain.shown >= 15U) {
+        self->work.jointChain.shown = 14;
     }
-    if (oldJoint != self->work.flags[0]) {
-        self->slot.ResolveJoint(g_driftExplosionJointNames[self->work.flags[0]]);
+    if (oldJoint != self->work.jointChain.shown) {
+        self->slot.ResolveJoint(g_driftExplosionJointNames[self->work.jointChain.shown]);
     }
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -1120,7 +1120,7 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
             }
         }
     }
-        group->flags[0] = -1;
+        group->loopSe.channel = -1;
         ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -1128,7 +1128,7 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
     }
     if (self->finished) {
         DrawEffect_FreeTwoChildren(group);
-        SoundMgr_EndSE(SE_TIP_SPARK, group->flags[0]);
+        SoundMgr_EndSE(SE_TIP_SPARK, group->loopSe.channel);
         self->Free();
     }
 }
@@ -1168,7 +1168,7 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
                 group->children[i]->slot.visible = 1;
             }
         }
-        SoundMgr_LoopSE(SE_TIP_SPARK, pos, group->flags[0]);
+        SoundMgr_LoopSE(SE_TIP_SPARK, pos, group->loopSe.channel);
     }
 }
 

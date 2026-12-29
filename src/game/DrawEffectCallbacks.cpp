@@ -315,7 +315,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
-            e->work.flags[0] = ground;
+            e->work.spray.ground = ground;
             e->work.target = owner;
         }
         break;
@@ -327,7 +327,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
                 s->work.target = owner;
-                s->work.flags[0] = ground;
+                s->work.spray.ground = ground;
             }
         }
         break;
@@ -499,7 +499,7 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
 
 /* Coloured dust puff (FXMODEL_SMOKE_NORMAL_W) trailing a tracked item at a
  * random offset. The colour comes from the ground's TerrainType in
- * work.flags[0]; it grows and fades once the item stops homing or its
+ * work.spray.ground; it grows and fades once the item stops homing or its
  * 5..10-frame timer runs out. */
 void Effect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
@@ -509,7 +509,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
             return;
         }
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
-        switch (self->work.flags[0]) {
+        switch (self->work.spray.ground) {
         case TERRAIN_ROAD:
             Vec3_Copy(&self->slot.color, &g_groundTintRoad);
             break;
@@ -549,7 +549,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
 }
 
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
- * TERRAIN_WATER_SPLASH ground, work.flags[0]) trailing a tracked item at a
+ * TERRAIN_WATER_SPLASH ground, work.spray.ground) trailing a tracked item at a
  * random offset; it fades once the item stops homing or its 10..40-frame
  * timer runs out. */
 void Effect_MudOrWater_Update(DrawEffect *self) {
@@ -559,7 +559,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)(unsigned char)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(15) < 10) {
                 self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
             } else {
@@ -571,12 +571,12 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         self->slot.visible = 1;
-        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
         }
-        if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
+        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->work.scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
         } else {
             self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);

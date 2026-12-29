@@ -356,14 +356,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             case ITEM_YUKI_GUMO:
                 sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
                 if (sub->fx != 0) {
-                    sub->fx->work.flags[0] = 1;
+                    sub->fx->work.cloud.raining = 1;
                     sub->fx->variant = 1;
                 }
                 break;
             case ITEM_AMA_GUMO:
                 sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
                 if (sub->fx != 0) {
-                    sub->fx->work.flags[0] = 1;
+                    sub->fx->work.cloud.raining = 1;
                 }
                 sub->seLoop = 1;
                 break;
@@ -377,14 +377,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 sub->target->itemBus->OrMask(ITEMFX_THUNDER_SHOCK);
             }
             if (sub->fx != 0) {
-                sub->fx->work.flags[1] = 1;
+                sub->fx->work.thunder.strike = 1;
             }
             SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
             if ((self->kind == ITEM_AMA_GUMO || self->kind == ITEM_YUKI_GUMO) && sub->fx != 0) {
-                sub->fx->work.flags[0] = 0;
+                sub->fx->work.cloud.raining = 0;
             }
             if (self->kind == ITEM_RAI_UN) {
                 SoundMgr_EndSE(SE_RAIUN_LOOP, sub->seCh);

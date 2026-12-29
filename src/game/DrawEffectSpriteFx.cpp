@@ -1235,7 +1235,7 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
         self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
         self->slot.draw = PompInkDrip_AddDraw;
         self->slot.drawArg = self;
-        self->work.flags[0] = 0;
+        self->work.inkDrip.ending = 0;
         self->work.fade.level = 1.0f;
         self->work.timers[0] = 3;
         self->work.timers[1] = 60;
@@ -1245,12 +1245,12 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
     }
 
     if (self->work.timers[0] == 0 && self->work.driver->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-        self->work.flags[0] = 1;
+        self->work.inkDrip.ending = 1;
     }
     if (self->work.timers[1] == 0 && !self->work.driver->itemBus->HasFlag(ITEMFX_PUMP_HIT)) {
-        self->work.flags[0] = 1;
+        self->work.inkDrip.ending = 1;
     }
-    if (self->work.flags[0]) {
+    if (self->work.inkDrip.ending) {
         self->work.fade.level -= 0.1f;
     }
 

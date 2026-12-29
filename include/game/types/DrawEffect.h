@@ -48,7 +48,7 @@ struct DrawEffectWork {
     /* 0xAC */ unsigned char pad_AC[0x8];
     /* 0xB4 */ unsigned int timers[4];
     /* 0xC4 */ union {
-        signed char flags[4];  /* per effect: phase, character, mode */
+        signed char flags[4];  /* per effect; the named views follow */
         struct {               /* Effect_SmokePiece_Update */
             signed char grows; /* 1: grows from nothing; 0: fades in at full size */
             signed char size;  /* SmokeSize */
@@ -67,6 +67,93 @@ struct DrawEffectWork {
         struct {
             signed char big;   /* Effect_HitSplash_Update: three times the size */
         } hitSplash;
+        struct {               /* a looping sound of the effect's own */
+            signed char channel; /* its SE channel; -1: not playing */
+        } loopSe;
+        struct {               /* effects that switch with the kart's or item's state */
+            signed char on;
+        } gate;
+        struct {               /* smoke, mud and water off the ground */
+            signed char ground;   /* TerrainType */
+            signed char fromTire; /* KartFx_MudOrWaterTip_Update: starts at the tyre, not under it */
+        } spray;
+        struct {               /* KartFx_TireMark_Update */
+            signed char place;     /* 0: the mark at the wheel; 1..5: a piece of its trail */
+            signed char ground;    /* TerrainType */
+            signed char drawn;     /* the piece has a place on the ground */
+            signed char halfWidth;
+        } tireMark;
+        struct {
+            signed char right; /* KartFx_DriftSpark_Update: at the right rear wheel */
+        } driftSide;
+        struct {
+            signed char left;  /* Effect_InkSplat_Update: flies to the left of the screen */
+        } inkSplat;
+        struct {
+            signed char strong; /* KartFx_TipFire_Update: larger and faster flame */
+        } tipFire;
+        struct {
+            signed char towardCamera; /* KartFx_Tubu_Update: flies at the camera, not backwards */
+        } grain;
+        struct {
+            signed char outer; /* KartFx_LandSmoke_Update: starts further from the kart */
+        } landSmoke;
+        struct {
+            signed char kartColors; /* KartFx_DriftBlur_Update: row of s_rayColors */
+        } boostRay;
+        struct {               /* KartFx_Shield_Update */
+            signed char opened;    /* 0: held in the hand */
+            signed char seChannel; /* of SE_SHIELD_LOOP; -1: not playing */
+        } shield;
+        struct {
+            signed char placement; /* KartFx_Swing_Update: row of g_boostChargePlacements */
+        } swing;
+        struct {
+            signed char count; /* smoke piece spawners: bursts so far */
+        } spawner;
+        struct {               /* KartFx_KartTint_Update */
+            signed char color;    /* KartTintColor */
+            signed char covering; /* the screen quad is coloured */
+        } kartTint;
+        struct {
+            signed char wide;  /* KartFx_Curse_Update: a larger wisp, off to any side */
+        } curse;
+        struct {
+            signed char reverse; /* Effect_MutekiStarVfxB_Update: turns the other way */
+        } orbitStar;
+        struct {               /* Effect_ItemSmoke4Phase_Update */
+            signed char period;   /* which of the four first periods */
+            signed char fadeNear; /* fades out near the camera */
+            signed char again;    /* has run once: the period is random */
+        } itemSmoke;
+        struct {
+            signed char raining; /* Effect_RainOrSnow_Init: fades in, else out */
+        } cloud;
+        struct {               /* Effect_ThunderUp_Init */
+            signed char hidden;
+            signed char strike; /* restart the lightning */
+        } thunder;
+        struct {
+            signed char small; /* the explosion's parts: not a bomb's */
+        } explosion;
+        struct {
+            signed char shown; /* Effect_ExplosionDrops_Update: joint of the chain; -1 = none */
+        } jointChain;
+        struct {
+            signed char used; /* Effect_HeartCompound_Update: the heart item was used */
+        } heartRing;
+        struct {
+            signed char active;
+        } puffState;           /* the eight puffs of a smoke trail */
+        struct {
+            signed char star;  /* Effect_StarBurst_Update: FXMODEL_MUTEKI, not FXMODEL_KIRA2 */
+        } starBurst;
+        struct {
+            signed char ending; /* Effect_PompInkDrip_Update: fading out */
+        } inkDrip;
+        struct {
+            signed char frame; /* Effect_WaraiLine: 0..14, five frames a pose */
+        } wobble;
     };
     /* 0xC8 */ unsigned char pad_C8[0x38];
 };
