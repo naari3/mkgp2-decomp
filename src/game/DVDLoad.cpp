@@ -1,3 +1,9 @@
+/* 0x8007DC08..0x8007E390: reading files from the disc. The TevStageHook_*
+ * functions run a callback from the TEV stage callback while a read is in
+ * flight; DVDLoad_OpenAllocReadRelocSync loads and relocates an archive,
+ * DVDLoad_ReadFileTimed / ReadChunkHandle read with a time limit and keep
+ * the longest and last read times, and DVDLoad_WaitIfSamePage spins while a
+ * read lands on the 1 KiB page of the last one, until 66 us after it. */
 #include "game/DVDLoad.h"
 #include "dolphin/dvd.h"
 #include "dolphin/os.h"
@@ -271,14 +277,13 @@ void DVDLoad_RecordOpStart(unsigned int offset)
 
 /* If the read lands on the same 1 KiB page as the previous one, spin until
  * 66 us have passed since it. Returns the number of spins. */
-
 int DVDLoad_WaitIfSamePage(unsigned int offset)
 {
     int spins = 0;
 
     if (g_dvdLastReadPage == (offset >> 10)) {
         while (1) {
-            if (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) >= 0x42) {
+            if (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) >= 66) {
                 break;
             }
             spins++;

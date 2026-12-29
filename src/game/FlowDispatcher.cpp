@@ -1,3 +1,8 @@
+/* 0x8002BCA0..0x8002CD7C: FlowDispatcher, the scene loop. It runs a flow
+ * table (FlowEntry rows: a scene's constructor and name), calls the current
+ * scene's Update and Draw each frame and moves to the row Update returns
+ * (TransitionTo); DrawDebugOverlay is the debug build's scene and timing
+ * overlay. */
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/TCPConn.h"
