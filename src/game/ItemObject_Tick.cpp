@@ -1362,7 +1362,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
+            w->driver->GetRootPosition(&kart);
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
         if (!w->driver->itemBus->HasFlag(ITEMFX_INVINCIBLE)) {

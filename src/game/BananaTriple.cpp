@@ -473,7 +473,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
  * bounced off), then hits it if it struck directly, pops up and fades. */
 void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
     Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&root);
     switch (item->step) {
     case ITEM_STEP_SETUP:
         if (state->rebound) {

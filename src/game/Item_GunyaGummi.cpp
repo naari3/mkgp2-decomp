@@ -329,7 +329,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
 
-    Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&root);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->PrepareHitRebound(&sub->offset, &sub->anchor, &sub->timers[0]);
@@ -339,7 +339,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             if (sub->directHit) {
                 self->DispatchHit(0, &self->position, sub->target);
             }
-            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
+            sub->target->GetRootPosition(&kpos);
             for (int i = 0; i < 3; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {

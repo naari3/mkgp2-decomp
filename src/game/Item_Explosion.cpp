@@ -120,7 +120,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         Vec3_Scale(0.2f, &self->velocity, &self->velocity);
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
             w->t = 0.0f;
-            Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
+            w->driver->GetRootPosition(&w->anchor);
         }
         SoundMgr_PlaySE_Positional(SE_ONARA_HIT, self->position);
         self->SetState(ITEM_STATE_ACTIVE);
@@ -129,7 +129,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         if (self->kind == ITEM_ONARA_HIT && w->driver) {
             Float_StepUp(&w->t, 0.02f, 1.0f);
             if (w->t < 1.0f) {
-                Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
+                w->driver->GetRootPosition(&t);
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
                 Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);

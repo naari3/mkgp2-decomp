@@ -2846,7 +2846,7 @@ void KartFx_Fire_Update(DrawEffect *self) {
     self->slot.alpha *= 0.6f;
     self->scale = self->work.driver->GetFxSizeFactor();
     self->slot.SetScaleVec3(self->scale * (2.0f * (0.25f * self->work.ramp.t + 0.75f)), self->scale * (1.5f * (0.625f * self->work.ramp.t + 0.375f)), self->scale);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&self->pos);
     Vec *camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&displacement, &self->pos, camera);
     Vec3_SetLength(&displacement, &displacement, -12.0f, self->scale);
@@ -3499,7 +3499,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
                 DEG_TO_RAD(Rand_RangeFloat(-180.0f, -90.0f)));
         }
         Vec3_Scale(3.0f, &self->work.offset, &self->vel);
-        Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&root);
         KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &displacement);
@@ -4325,7 +4325,7 @@ void Effect_Refresh_Update(DrawEffect *self)
     } else {
         self->slot.SetScaleVec3(self->scale * (1.0f - 0.5f * self->work.ramp.t), self->scale * ((1.8f - 0.2f) * self->work.ramp.t + 0.2f), self->scale);
     }
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&self->pos);
     Vec d;
     Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
     Vec3_Scale(-10.0f * (self->scale * (1.0f / Vec3_Magnitude(&d))), &d, &d);
@@ -4365,7 +4365,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
         DEG_TO_RAD(960.0f) * self->work.ramp.t + Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
     self->slot.SetRotationXYZFromVec(self->rot);
 
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&self->pos);
     self->pos.y += (10.0f * (1.0f - self->work.ramp.t) + 5.0f) * self->scale;
     self->slot.SetPositionFromVec(self->pos);
 }
@@ -4510,14 +4510,14 @@ void KartFx_Master_Update(DrawEffect *self)
     fx = &self->kartFx;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        Mtx44_GetTranslation_RowMajor(&fx->prevRoot, fx->kart->GetKartRootMtx());
+        fx->kart->GetRootPosition(&fx->prevRoot);
         fx->terrain[0] = 0;
         fx->terrain[1] = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
         bus = fx->kart->itemBus;
-        Mtx44_GetTranslation_RowMajor(&self->pos, fx->kart->GetKartRootMtx());
+        fx->kart->GetRootPosition(&self->pos);
         Mtx44_Inverse_GaussJordan(mtx, g_drawEffectCamera.world);
         Mtx44_TransformVec3(&fx->viewPos, mtx, self->pos);
         fx->viewDist = Vec3_Magnitude(&fx->viewPos);

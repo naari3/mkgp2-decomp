@@ -98,7 +98,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, s0, s1, s2, a0, a1, a2, blend;
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&parent, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&parent);
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

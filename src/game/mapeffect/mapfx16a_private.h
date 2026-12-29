@@ -20,6 +20,8 @@ struct DObj16A {
 };
 struct TObj16A { char pad[0x48]; unsigned char s, t; };
 #include "game/types/RainScreen.h"
+#include "game/types/operator_new.h"
+#include "game/KartItem.h"
 struct Cave16A : MapPart16A {
     RainScreen *model;
     ZoneVolume *zone;
@@ -31,11 +33,9 @@ struct Cave16A : MapPart16A {
 };
 extern "C" {
 extern int g_longRoundFlag;
-#include "game/types/operator_new.h"
 DObj16A *HSD_JObjGetDObj(HSD_JObj *);
 TObj16A *HSD_MObjGetTObj(void *);
 struct KartDriver *RaceSlot_GetDriverPtr(int);
-#include "game/KartItem.h"
 struct clCamera *GetCourseScene3D(void);
 #include <dolphin/mtx.h>
 }

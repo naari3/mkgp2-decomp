@@ -1175,7 +1175,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         self->work.timers[0] = 20;
         self->work.timers[1] = Rand_RangeInt(5, 15);
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -1209,7 +1209,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_POMP_SQUASH);
         self->work.ramp.t = 0.0f;
-        Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&self->work.offset);
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.offset);
         self->state++;
         break;
@@ -1358,7 +1358,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-90.0f), (-45.0f))));
         Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f)));
         if (w->target != 0) {
-            Mtx44_GetTranslation_RowMajor((&w->anchor), w->target->GetKartRootMtx());
+            w->target->GetRootPosition((&w->anchor));
         }
         (w->timers[0]) = 10;
         self->state++;
@@ -1377,7 +1377,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     if (w->target != 0) {
         Vec kartPos;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+        w->target->GetRootPosition(&kartPos);
         Vec3_Subtract_DestFirst(&delta, &kartPos, (&w->anchor));
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
         Vec3_Copy((&w->anchor), &kartPos);

@@ -405,7 +405,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         }
         if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
             if (work->target != 0) {
-                Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
+                work->target->GetRootPosition(&work->anchor);
             }
             JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, "item_center_joint");
             Mtx44_GetTranslation_ColMajor(&item->position, spriteMtx);
@@ -415,7 +415,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());
+            work->target->GetRootPosition(&root);
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
             item->step = ITEM_CLING_KNOCKED_OFF;
@@ -432,7 +432,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
         Vec fallingRoot;
-        Mtx44_GetTranslation_RowMajor(&fallingRoot, work->target->GetKartRootMtx());
+        work->target->GetRootPosition(&fallingRoot);
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
         Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;

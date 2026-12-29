@@ -325,7 +325,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
  * rebound ends the hit lands (for a direct hit) and the barrel breaks. */
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     Vec base;
-    Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&base);
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->PrepareHitRebound(&state->vel, &state->anchor, &state->timers[0]);

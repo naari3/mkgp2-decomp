@@ -433,7 +433,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+    w->target->GetRootPosition(&kartPos);
     switch (self->step) {
     case HARISENBON_BOUND_START:
         if (w->rebound) {

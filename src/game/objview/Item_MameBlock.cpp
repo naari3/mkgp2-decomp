@@ -215,7 +215,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
     DrawEffect *effect;
-    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&root);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->Stop();

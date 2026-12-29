@@ -284,7 +284,7 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
  * it if it struck directly and breaks into its pieces. */
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
-    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&kartPos);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);

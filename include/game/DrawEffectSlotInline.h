@@ -133,7 +133,7 @@ inline void DrawEffect::FadeIn(float step)
  * where that kart stood last. */
 inline void DrawEffect::MoveWithKart(Vec &now, Vec &delta)
 {
-    Mtx44_GetTranslation_RowMajor(&now, work.driver->GetKartRootMtx());
+    work.driver->GetRootPosition(&now);
     Vec3_Subtract_DestFirst(&delta, &now, &work.offset);
     Vec3_Add_DestFirst(&pos, &pos, &delta);
     Vec3_Copy(&work.offset, &now);
@@ -164,7 +164,7 @@ static inline void DrawEffect_FreeTwoChildren(G *&group)
 /* Puts the piece at `work.offset` from its kart; `kart` receives where that is. */
 inline void DrawEffect::StandByKart(Vec &kart)
 {
-    Mtx44_GetTranslation_RowMajor(&kart, work.driver->GetKartRootMtx());
+    work.driver->GetRootPosition(&kart);
     Vec3_Add_DestFirst(&pos, &kart, &work.offset);
 }
 

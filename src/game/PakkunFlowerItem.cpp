@@ -487,7 +487,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
     case PAKKUN_BITE: {
         Vec target;
 
-        Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
+        hand->common.target->GetRootPosition(&target);
         float dist = Vec3_HorizontalDistance(&hand->position, &target);
         float yaw = Vec3_HorizontalYawTo(&hand->position, &target);
         switch (hand->flowerReturn.step) {

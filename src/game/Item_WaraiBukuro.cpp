@@ -275,7 +275,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         self->BeginFallFade(&w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
-            Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+            w->target->GetRootPosition(&kartPos);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             Vec3_Copy(&w->vel, &self->velocity);
             self->Stop();
@@ -300,7 +300,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         Vec kartPos;
         w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
-        Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+        w->target->GetRootPosition(&kartPos);
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     }
     switch (self->mode) {

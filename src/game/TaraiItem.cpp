@@ -262,7 +262,7 @@ static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsi
 void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
     Vec root, joint;
-    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&root);
     item->HideInFirstPerson(state->target);
     switch (item->step) {
     case ITEM_STEP_SETUP:

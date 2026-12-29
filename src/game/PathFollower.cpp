@@ -36,7 +36,7 @@ inline void PathFollower::ResetFollower() {
         cursor.reset(new PathCursor(pathData));
     }
     Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
+    driver->GetRootPosition(&position);
     FollowerLocate(cursor.get(), &position);
     cursor->Advance();
 }

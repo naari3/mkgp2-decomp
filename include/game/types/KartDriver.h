@@ -2,6 +2,7 @@
 #define GAME_TYPES_KARTDRIVER_H
 
 #include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 struct HomingMarker;
 struct ISESlot;
@@ -264,6 +265,8 @@ struct KartDriver {
     int SetWheelTranslateY(int index, float y);
     int ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut, const float &weight);
     float (*GetKartRootMtx())[4];
+    /* Where the kart is: the translation of its root matrix. */
+    void GetRootPosition(struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetKartRootMtx()); }
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
     int SetLeftTireStage(int value);

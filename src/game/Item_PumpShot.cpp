@@ -308,7 +308,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         if (sub->timers[1] == 0) {
             float yaw = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             Angle_Turn(yaw, sub->swing);
-            Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
+            sub->driver->GetRootPosition(&pos);
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
             if (sub->target != 0 && sub->target->itemBus->HasFlag(ITEMFX_UNHITTABLE)) {

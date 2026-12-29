@@ -104,7 +104,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
         self->Finish();
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
-    Mtx44_GetTranslation_RowMajor(&tp, w->target->GetKartRootMtx());
+    w->target->GetRootPosition(&tp);
     Vec3_Add_DestFirst(&self->position, &tp, &w->offset);
     self->EaseScale(1.2f);
 }

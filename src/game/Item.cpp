@@ -434,7 +434,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         target->RecordItemHit(this->kind, sprite.modelIndex);
     }
     if (pos == 0) {
-        Mtx44_GetTranslation_RowMajor(&kartPos, target->GetKartRootMtx());
+        target->GetRootPosition(&kartPos);
         if (g_itemDescriptorTable[sprite.modelIndex].hasJoint) {
             if (!JointByName_GetWorldPosition(&itemPos, &sprite, g_itemDescriptorTable[sprite.modelIndex].joint)) {
                 Vec3_Copy(&itemPos, &position);
@@ -460,7 +460,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         Vec3_Copy(&out, pos);
     }
     if (target != 0) {
-        Mtx44_GetTranslation_RowMajor(&kartCenter, target->GetKartRootMtx());
+        target->GetRootPosition(&kartCenter);
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
         dist = Vec3_HorizontalMagnitude(&fromKart);
@@ -657,7 +657,7 @@ KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, i
             if (exclude != 0 && exclude == driver) {
                 continue;
             }
-            Mtx44_GetTranslation_RowMajor(&p, driver->GetKartRootMtx());
+            driver->GetRootPosition(&p);
             float angle = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
             float dist = Vec3_HorizontalDistance(&pos, &p);
             if (angle < cone && dist < radius) {
@@ -925,7 +925,7 @@ void Item_ComputeYawRelativeApproach(Vec *out, KartDriver *kart,
     Vec3_Copy(&approach, &direction);
     Vec3_Magnitude(&approach);
     float yaw = Vec3_ToYaw(&approach);
-    Mtx44_GetTranslation_RowMajor(&kartPosition, kart->GetKartRootMtx());
+    kart->GetRootPosition(&kartPosition);
     Vec3_Subtract_DestFirst(&relativePosition, &position, &direction);
     Vec2_RotateY(&approach, &approach, Angle_Wrap(
         -yaw + Vec3_HorizontalYawTo(&kartPosition, &relativePosition)));
@@ -1602,7 +1602,7 @@ void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *
     if (this == 0) {
         return;
     }
-    Mtx44_GetTranslation_RowMajor(&kartPosition, common.target->GetKartRootMtx());
+    common.target->GetRootPosition(&kartPosition);
     Vec3_Subtract_DestFirst(&position, &position, &velocity);
     Vec3_Subtract_DestFirst(&position, &position, &velocity);
     Vec3_Copy(oldVelocity, &velocity);
@@ -1642,7 +1642,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
     Vec toTarget;
-    Mtx44_GetTranslation_RowMajor(&kartPos, driver->GetKartRootMtx());
+    driver->GetRootPosition(&kartPos);
     Vec3_Subtract_DestFirst(&toTarget, &target, &kartPos);
     float mag = Vec3_HorizontalMagnitude(&toTarget);
     float reach = 15.0f * driver->GetBoostFxSizeFactor();

@@ -258,7 +258,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
         if (self->finished) {
             Vec3_Subtract_DestFirst(&self->vel, &self->work.origin, &self->work.offset);
             if (self->work.driver) {
-                Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+                self->work.driver->GetRootPosition(&self->work.offset);
             }
             ++self->state;
         }
@@ -807,7 +807,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         Vec3_Set(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateY(&self->vel, &self->vel, Rand_Angle(-180.0f, 180.0f));
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         self->work.tumble.fall = Rand_RangeFloat(0.5f, 1.5f);
         self->state++;

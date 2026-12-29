@@ -351,7 +351,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     }
     case ITEM_CLING_KNOCKED_OFF: {
         Vec kart;
-        Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
+        state->target->GetRootPosition(&kart);
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->StartSpriteAnim(ONCHIANIM_IDLE);

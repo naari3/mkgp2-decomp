@@ -108,7 +108,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
         Item_Killer2Shot_Shatter(self, sub);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+        sub->target->GetRootPosition(&kartPos);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     }
 }

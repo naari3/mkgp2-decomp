@@ -182,7 +182,7 @@ int clCGameWC::Update() {
         if (HandleBrakeInput(Challenge_HoldsBrake(a, brake)) == 1) {
             accel = 1.0f;
         }
-        Mtx44_GetTranslation_RowMajor(&pos, car->GetDriver()->GetKartRootMtx());
+        car->GetDriver()->GetRootPosition(&pos);
         if (RC_InsideStartQuad(&pos, *edges) == 1) {
             int yaw = car->movement->yaw;
             if (yaw < 0) {
@@ -204,7 +204,7 @@ int clCGameWC::Update() {
         scene->GetEyePosition(&eye);
         scene->GetInterest(&at);
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
-        Mtx44_GetTranslation_RowMajor(&kartPos, car->GetDriver()->GetKartRootMtx());
+        car->GetDriver()->GetRootPosition(&kartPos);
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
         Vec2_RotateY(&off, &off, DEG_TO_RAD(180.0f));
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
@@ -229,7 +229,7 @@ int clCGameWC::Update() {
             &info);
     }
     if (finished == 0) {
-        Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
+        car->GetDriver()->GetRootPosition(&p);
         if (dirLine->IsPassed(&p)) {
             cleared = true;
             finished = 1;

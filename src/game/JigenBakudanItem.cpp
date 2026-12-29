@@ -491,7 +491,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     float nextScale = context->driver->GetItemSizeFactor();
                     newPosition.y += nextScale * targetValue;
                     Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);
-                    Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());
+                    context->target->GetRootPosition(&newPosition);
                     float difference = Angle_Wrap(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
                     if (0.0f < difference) {
                         item->StartSpriteAnim(JIGENANIM_PASS_LEFT);
@@ -540,7 +540,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         if (context->target) {
             item->Stop();
-            Mtx44_GetTranslation_RowMajor(&initialTranslation, context->target->GetKartRootMtx());
+            context->target->GetRootPosition(&initialTranslation);
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
             Vec3_Set(&context->vel, 0.0f, 2.0f, 0.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position);

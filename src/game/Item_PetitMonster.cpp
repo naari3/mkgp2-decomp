@@ -273,7 +273,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);

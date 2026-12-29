@@ -413,7 +413,7 @@ void Item_Tick_Onara(ItemObject *self) {
             if (glow != 0) {
                 glow->work.driver = self->common.driver;
             }
-            Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
+            self->common.driver->GetRootPosition(&pos);
             SoundMgr_PlaySE_Positional(SE_ONARA, pos);
             self->common.timers[0] = 10;
             self->state++;

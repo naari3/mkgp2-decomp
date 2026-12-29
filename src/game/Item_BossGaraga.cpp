@@ -246,7 +246,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     } else {
         sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
+        sub->target->GetRootPosition(&root);
         Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
     }
     switch (self->mode) {
@@ -296,7 +296,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->fx = DrawEffect_SpawnDirect(Effect_BossGaraga_Update);
             sub->animSpeed = 0.0f;
             Vec3_Copy(&sub->anchor, &self->position);
-            Mtx44_GetTranslation_RowMajor(&riseTarget, sub->target->GetKartRootMtx());
+            sub->target->GetRootPosition(&riseTarget);
             riseTarget.y += 25.0f;
             Vec3_Copy(&sub->anchor, &riseTarget);
             self->subStep++;
@@ -330,7 +330,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         if (!sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
-            Mtx44_GetTranslation_RowMajor(&hoverTarget, sub->target->GetKartRootMtx());
+            sub->target->GetRootPosition(&hoverTarget);
             hoverTarget.y += 25.0f;
             Vec3_Copy(&sub->anchor, &hoverTarget);
         }
@@ -349,7 +349,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
             if (fl->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FinishAndClear(&sub->fx);
-                Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+                sub->target->GetRootPosition(&kartPos);
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
                 Vec2_RotateY(&sub->vel, &sub->vel, Angle_Wrap(DEG_TO_RAD(180.0f) + self->rotation.y));

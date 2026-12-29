@@ -312,7 +312,7 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
 void Effect_KoopaFire_Update(DrawEffect *self) {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&kartPos);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL__KOOPA_FIRE2);
@@ -662,7 +662,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         self->work.timers[0] = 10;
         self->work.shrink.step = self->scale / 20.0f;
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.kartPos, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.kartPos);
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -680,7 +680,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Vec3_Scale(0.8f, &self->vel, &self->vel);
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     if (self->work.driver != 0) {
-        Mtx44_GetTranslation_RowMajor(&cur, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&cur);
         Vec3_Subtract_DestFirst(&delta, &cur, &self->work.kartPos);
         Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &delta);
         Vec3_Copy(&self->work.kartPos, &cur);
@@ -1190,7 +1190,7 @@ enum { KANSYAKUDAMA_BURST = 2 };
 void Effect_Kansyakudama_Update(DrawEffect *self) {
     Vec position;
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&position, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&position);
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1233,7 +1233,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
  * KARTJOINT_HEAD; it stretches upwards and fades. */
 void Effect_BombRing_Update(DrawEffect *self) {
     Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&root);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         Vec joint;

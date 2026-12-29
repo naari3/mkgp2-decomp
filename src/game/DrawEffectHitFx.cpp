@@ -336,7 +336,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         self->pos.z += Rand_RangeFloat(-1.5f, 1.5f);
         if (self->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&translation);
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
         } else {
             Vec3_Copy(&self->work.offset, &self->pos);
@@ -412,7 +412,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->rot.z = Rand_Angle(-180.0f, 180.0f);
         self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
         if (self->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.timers[0] = 15;
@@ -453,7 +453,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     self->vel.y += 0.01f;
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&translation);
         Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
         Vec3_Scale(self->work.piece.pull, &delta, &delta);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
@@ -537,7 +537,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 30;
         if (self->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         if (self->work.item) {
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);

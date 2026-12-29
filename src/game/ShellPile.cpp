@@ -260,7 +260,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         self->velocity.y = Math_FAbs(self->velocity.y);
         w->timers[0] = 30;
         if (w->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&w->anchor, w->target->GetKartRootMtx());
+            w->target->GetRootPosition(&w->anchor);
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
@@ -278,7 +278,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_Translate(m, m, self->velocity);
     if (w->target != 0) {
-        Mtx44_GetTranslation_RowMajor(&cur, w->target->GetKartRootMtx());
+        w->target->GetRootPosition(&cur);
         Vec3_Subtract_DestFirst(&delta, &cur, &w->anchor);
         Mtx44_Translate(m, m, delta);
         Vec3_Copy(&w->anchor, &cur);

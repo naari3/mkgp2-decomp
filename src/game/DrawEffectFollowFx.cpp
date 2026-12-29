@@ -241,7 +241,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
     DrawEffectWork *group = &self->work;
     Vec root;
     if (group->driver) {
-        Mtx44_GetTranslation_RowMajor(&root, group->driver->GetKartRootMtx());
+        group->driver->GetRootPosition(&root);
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -682,7 +682,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         self->work.timers[0] = Rand_RangeInt(0, 15);
         if (self->work.driver) {
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&root);
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
         }
         self->GoTo(DRAWEFFECT_STATE_RUN);
@@ -746,7 +746,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         self->work.scaled.grow = 1.0f;
         self->work.timers[0] = 30;
         if (self->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&self->work.kartPos, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.kartPos);
         }
         ++self->state;
         break;
@@ -772,7 +772,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &self->vel);
     if (self->work.driver) {
         Vec kartPosition, delta;
-        Mtx44_GetTranslation_RowMajor(&kartPosition, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&kartPosition);
         Vec3_Subtract_DestFirst(&delta, &kartPosition, &self->work.kartPos);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &delta);
         Vec3_Copy(&self->work.kartPos, &kartPosition);

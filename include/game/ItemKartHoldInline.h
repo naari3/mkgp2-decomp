@@ -14,7 +14,7 @@
  * kart and its speed in the work, and stops by itself. */
 inline void ItemObject::HoldToKart(ItemWorkCommon *work, Vec *root)
 {
-    Mtx44_GetTranslation_RowMajor(root, work->target->GetKartRootMtx());
+    work->target->GetRootPosition(root);
     Vec3_Subtract_DestFirst(&work->anchor, &position, root);
     Vec3_Copy(&work->vel, &velocity);
     Stop();
@@ -24,7 +24,7 @@ inline void ItemObject::HoldToKart(ItemWorkCommon *work, Vec *root)
 inline void ItemObject::MoveWithKart(ItemWorkCommon *work, Vec *root)
 {
     Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
-    Mtx44_GetTranslation_RowMajor(root, work->target->GetKartRootMtx());
+    work->target->GetRootPosition(root);
     Vec3_Add_DestFirst(&position, root, &work->anchor);
 }
 
