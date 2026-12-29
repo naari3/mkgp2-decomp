@@ -543,8 +543,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         self->slot.SetScaleUniform(self->scale * self->work.pulseFan.size * pulse);
         self->work.pulseFan.t += 1.0f / 36.0f;
         if (1.0f < self->work.pulseFan.t) {
-            self->state = DRAWEFFECT_STATE_RUN;
-            self->step = 0;
+            self->GoTo(DRAWEFFECT_STATE_RUN);
         }
         break;
     }
@@ -591,12 +590,10 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         switch (self->finished) {
         case 1:
-            self->state = OILPOOL_SHRINK;
-            self->step = 0;
+            self->GoTo(OILPOOL_SHRINK);
             break;
         case 2:
-            self->state = OILPOOL_FADE;
-            self->step = 0;
+            self->GoTo(OILPOOL_FADE);
             break;
         }
         break;

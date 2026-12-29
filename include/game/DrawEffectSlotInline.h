@@ -6,6 +6,7 @@
 /* Updates of a draw effect's VFX slot that the effect ticks repeat. In
  * their own header so that only their users carry the inlines. */
 
+#include "game/DrawEffectPool.h"
 #include "game/MathLib.h"
 #include "game/types/DrawEffect.h"
 
@@ -50,6 +51,23 @@ inline void DrawEffect::HideAndFree()
     Free();
 }
 
+/* Enters `state` at its first step. */
+inline void DrawEffect::GoTo(int state)
+{
+    this->state = state;
+    step = 0;
+}
+
+/* Brings the effect `distance` nearer to the camera, in front of what it
+ * marks. */
+inline void DrawEffect::MoveTowardCamera(float distance)
+{
+    Vec towardCamera;
+    Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &pos);
+    Vec3_SetLength(&towardCamera, &towardCamera, distance);
+    Vec3_Add_DestFirst(&pos, &pos, &towardCamera);
+}
+
 /* Gives the effect one of two models, picked at random. */
 inline void DrawEffect::BindEither(int a, int b)
 {
@@ -74,6 +92,13 @@ inline int DrawEffect::FadeStepToZero(float step)
     slot.alpha -= step;
     if (slot.alpha <= 0.0f) return 1;
     return 0;
+}
+
+/* Fades the slot out by `step` and leaves it transparent. */
+inline void DrawEffect::FadeOut(float step)
+{
+    slot.alpha -= step;
+    if (slot.alpha < 0.0f) slot.alpha = 0.0f;
 }
 
 /* Fades the slot in by `step`, up to opaque. */

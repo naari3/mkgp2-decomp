@@ -516,12 +516,10 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
             self->Free();
             return;
         case 2:
-            self->state = ITEMSMOKE_TO_KART;
-            self->step = 0;
+            self->GoTo(ITEMSMOKE_TO_KART);
             break;
         case 3:
-            self->state = ITEMSMOKE_WITH_ITEM;
-            self->step = 0;
+            self->GoTo(ITEMSMOKE_WITH_ITEM);
             break;
         }
         Vec3_Add_DestFirst(&self->pos, &self->work.offset, &self->work.origin);
@@ -681,8 +679,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         self->scale -= self->work.shrink.step;
         if (self->scale < 0.0f) {
             self->slot.visible = 0;
-            self->state = DRAWEFFECT_STATE_END;
-            self->step = 0;
+            self->GoTo(DRAWEFFECT_STATE_END);
             return;
         }
     }
@@ -938,7 +935,6 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
 /* Fireball of an explosion: FXMODEL_EXP_RED (variant 0, waits for its owner)
  * or 0x78 (variant 1, nudged towards the camera). */
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
-    Vec direction;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
@@ -951,9 +947,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         self->work.scaled.grow = 0.0f;
         self->slot.alpha = 1.0f;
         if (self->variant != 0) {
-            Vec3_Subtract_DestFirst(&direction, &g_drawEffectCamera.eye, &self->pos);
-            Vec3_SetLength(&direction, &direction, 0.1f);
-            Vec3_Add_DestFirst(&self->pos, &self->pos, &direction);
+            self->MoveTowardCamera(0.1f);
         }
         ++self->state;
         /* fall through: the first growth step runs in the same update */

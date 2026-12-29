@@ -2131,8 +2131,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         self->work.charge.scale = 1.0f;
         self->work.flags[0] = 0;
         self->work.flags[1] = -1;
-        self->state = SHIELD_HELD;
-        self->step = 0;
+        self->GoTo(SHIELD_HELD);
         break;
     case SHIELD_OPENING:
         switch (self->step) {
@@ -2166,11 +2165,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if (self->work.children[3]) self->work.children[3]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
         self->work.charge.t += 1.0f / 30.0f;
         if (1.0f < self->work.charge.t) {
-            self->state = SHIELD_HELD;
-            self->step = 0;
+            self->GoTo(SHIELD_HELD);
         } else if (self->work.flags[0] && ending) {
-            self->state = SHIELD_BLOCKING;
-            self->step = 0;
+            self->GoTo(SHIELD_BLOCKING);
         }
         break;
     case SHIELD_HELD:
@@ -2213,14 +2210,12 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if (!self->work.flags[0]) {
                 self->slot.alpha = 1.0f;
                 self->work.flags[0] = 1;
-                self->state = SHIELD_OPENING;
-                self->step = 0;
+                self->GoTo(SHIELD_OPENING);
                 break;
             }
         } else {
             if (self->variant == 0 && self->work.flags[1] >= 0) self->work.flags[1] = -1;
-            self->slot.alpha -= 0.05f;
-            if (self->slot.alpha < 0.0f) self->slot.alpha = 0.0f;
+            self->FadeOut(0.05f);
             self->work.flags[0] = 0;
         }
         self->work.charge.t = Angle_Wrap(DEG_TO_RAD(5.0f) + self->work.charge.t);
@@ -2263,8 +2258,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             }
         }
         if (self->work.flags[0] && ending) {
-            self->state = SHIELD_BLOCKING;
-            self->step = 0;
+            self->GoTo(SHIELD_BLOCKING);
         }
         break;
     case SHIELD_BLOCKING:
@@ -2299,11 +2293,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if (self->work.children[3]) self->work.children[3]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
         self->work.charge.t += 0.125f;
         if (1.0f < self->work.charge.t) {
-            self->state = SHIELD_OPENING;
-            self->step = 0;
+            self->GoTo(SHIELD_OPENING);
         } else if (self->work.flags[0] && ending) {
-            self->state = SHIELD_BLOCKING;
-            self->step = 0;
+            self->GoTo(SHIELD_BLOCKING);
         }
         break;
     }
@@ -3006,8 +2998,7 @@ void KartFx_Star_Update(DrawEffect *self) {
         payload->timers[0] = 120;
     if (payload->timers[0]) self->slot.alpha = 1.0f;
     else {
-        self->slot.alpha -= 0.05f;
-        if (self->slot.alpha < 0.0f) self->slot.alpha = 0.0f;
+        self->FadeOut(0.05f);
     }
     if (self->slot.alpha) {
         self->HideInFirstPerson(payload->driver);
@@ -3055,14 +3046,12 @@ void KartFx_Star_Update(DrawEffect *self) {
 /* The klaxon's sound wave (FXMODEL_KLAXON_WAVE) on a kart it hit
  * (ITEMFX_KLAXON_HIT), spawning notes and a spark. */
 void KartFx_KlaxonWave_Update(DrawEffect *self) {
-    Vec towardCamera;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KLAXON_WAVE);
         self->slot.alpha = 1.0f;
         self->work.fade.level = 1.0f;
-        self->state = DRAWEFFECT_STATE_RUN;
-        self->step = 0;
+        self->GoTo(DRAWEFFECT_STATE_RUN);
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
@@ -3085,11 +3074,7 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
         return;
     }
     KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_HEAD);
-    Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &self->pos);
-    float magnitude = Vec3_Magnitude(&towardCamera);
-    magnitude = 1.0f / magnitude;
-    Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
+    self->MoveTowardCamera(10.0f);
     self->scale = 4.0f * self->work.fade.level;
     self->PlaceSlotUnturned();
     self->HideInFirstPerson(self->work.driver);
@@ -3114,14 +3099,13 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         self->scale = 0.5f;
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
-        self->state = DRAWEFFECT_STATE_RUN;
-        self->step = 0;
+        self->GoTo(DRAWEFFECT_STATE_RUN);
     case DRAWEFFECT_STATE_RUN:
-        if (self->work.timers[0] == 0) { self->state = DRAWEFFECT_STATE_OUT; self->step = 0; }
+        if (self->work.timers[0] == 0) { self->GoTo(DRAWEFFECT_STATE_OUT); }
         break;
     case DRAWEFFECT_STATE_OUT:
         if (self->FadeStep(0.2f)) {
-            self->slot.visible = 0; self->state = DRAWEFFECT_STATE_END; self->step = 0;
+            self->slot.visible = 0; self->GoTo(DRAWEFFECT_STATE_END);
         }
         break;
     case DRAWEFFECT_STATE_END:
@@ -3139,14 +3123,12 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
 
 /* The spark (FXMODEL_KLAXON_SPARK) of KartFx_KlaxonWave_Update. */
 void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
-    Vec towardCamera;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KLAXON_SPARK);
         self->slot.alpha = 1.0f;
         self->work.ramp.t = 0.0f;
-        self->state = DRAWEFFECT_STATE_RUN;
-        self->step = 0;
+        self->GoTo(DRAWEFFECT_STATE_RUN);
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
@@ -3156,11 +3138,7 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
         return;
     }
     KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_HEAD);
-    Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &self->pos);
-    float magnitude = Vec3_Magnitude(&towardCamera);
-    magnitude = 1.0f / magnitude;
-    Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
+    self->MoveTowardCamera(10.0f);
     self->scale = 3.0f * self->work.ramp.t;
     self->PlaceSlotUnturned();
     self->HideInFirstPerson(self->work.driver);
@@ -3235,8 +3213,7 @@ void KartFx_KlaxonSpark_Update(DrawEffect *self) {
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
-        self->state = DRAWEFFECT_STATE_RUN;
-        self->step = 0;
+        self->GoTo(DRAWEFFECT_STATE_RUN);
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
@@ -3305,8 +3282,7 @@ void KartFx_Cream_Update(DrawEffect *self)
         self->work.streamer.grow = 0.0f;
         self->work.streamer.stretchY = 1.0f;
         self->slot.alpha = 1.0f;
-        self->state = DRAWEFFECT_STATE_RUN;
-        self->step = 0;
+        self->GoTo(DRAWEFFECT_STATE_RUN);
         /* Initialization continues immediately into the growth state. */
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
@@ -3347,8 +3323,7 @@ void KartFx_Cream_Update(DrawEffect *self)
         {
             ItemEffectBus *state = self->work.driver->itemBus;
             if (self->work.timers[1] == 0 && state->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                self->state = DRAWEFFECT_STATE_OUT;
-                self->step = 0;
+                self->GoTo(DRAWEFFECT_STATE_OUT);
             }
         }
         break;
@@ -3449,7 +3424,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         case KARTTINT_FADE:
             if (Decay(&self->work.tint.alpha, 0.01f)) {
                 self->work.tint.alpha = 0.0f; self->ResetShadow();
-                self->state = DRAWEFFECT_STATE_RUN; self->step = 0; return;
+                self->GoTo(DRAWEFFECT_STATE_RUN); return;
             }
             break;
         }

@@ -691,8 +691,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
             Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
         }
-        self->state = DRAWEFFECT_STATE_RUN;
-        self->step = 0;
+        self->GoTo(DRAWEFFECT_STATE_RUN);
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
