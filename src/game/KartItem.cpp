@@ -3,9 +3,8 @@
  * reactions, joints, the per-frame item state machine, the constructor),
  * the destructor and the display block constructor. One unit: the parts
  * share one float literal pool (tools/float_pool_bounds.py).
- * The state machine calls KartDriver::TickKlaxon out of line: five compiled-out
- * assertions there (ASSUMED) make it too heavy to auto-inline (four were
- * enough while the HomingMarker calls were free functions). */
+ * The state machine calls KartDriver::TickKlaxon out of line: it is just too
+ * heavy to auto-inline (see there). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/DegToRad.h"
@@ -62,15 +61,10 @@
 #include "game/SoundOnceInline.h"
 
 extern "C" {
-/* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
- * conditions cannot be recovered); with five the state machine no longer
- * auto-inlines it. The state machine is big, so its inline limit is halved
- * to 256 (tools/inltrace.py): with the assertions TickKlaxon's estimate is 257,
- * ClearCurrentItem (162) included. Four were enough while the HomingMarker
- * calls in ClearCurrentItem were free functions (a member call weighs one
- * node less). The original probably had a few real statements or calls
- * here instead. */
-#define KARTITEM_ASSERT(cond) ((void)0)
+/* Stops the sound of the item in the kart's current sound slot. */
+static inline void KartDriver_StopItemSound(KartDriver *driver) {
+    driver->seSlots[driver->currentISESlot]->StopEffect(0, 1);
+}
 
 /* KartDriver::usesLeft while the klaxon is held and silent. */
 enum { KLAXON_SE_STOPPED = 10000 };
@@ -2257,7 +2251,7 @@ int KartDriver::TickHammerAttack() {
             scale = stageLength;
         }
         animFrame = 20.0f * scale + dt;
-        seSlots[currentISESlot]->StopEffect(0, 1);
+        KartDriver_StopItemSound(this);
     }
     stageTimer += dt;
     if (stageTimer >= 13.0f && stageArmed == 1) {
@@ -2326,7 +2320,7 @@ int KartDriver::TickBiyoyonPunch() {
             scale = stageLength;
         }
         animFrame = 20.0f * scale + 10.0f + dt;
-        seSlots[currentISESlot]->StopEffect(0, 1);
+        KartDriver_StopItemSound(this);
     }
     TickStage(16.0f, 19.0f);
     return 1;
@@ -2348,7 +2342,7 @@ int KartDriver::TickBeroAttack() {
             scale = stageLength;
         }
         animFrame = 30.0f * scale + dt;
-        seSlots[currentISESlot]->StopEffect(0, 1);
+        KartDriver_StopItemSound(this);
     }
     TickStage(26.0f, 29.0f);
     return 1;
@@ -2357,13 +2351,11 @@ int KartDriver::TickBeroAttack() {
 /* Per-frame handler while the kart holds the klaxon: each item-button press
  * sounds it again, the sound stops when usesLeft counts down to
  * KLAXON_SE_STOPPED, and
- * the item is dropped once klaxonTime runs out. */
+ * the item is dropped once klaxonTime runs out.
+ * The state machine is big, so its inline limit is halved to 256
+ * (tools/inltrace.py); the inline call and the local `left` bring this
+ * function just over it. */
 int KartDriver::TickKlaxon(int buttons) {
-    KARTITEM_ASSERT(this != 0);
-    KARTITEM_ASSERT(buttons != 0);
-    KARTITEM_ASSERT(klaxonTime >= 0.0f);
-    KARTITEM_ASSERT(usesLeft >= 0);
-    KARTITEM_ASSERT(starLocked <= 1);
     if (starLocked == 1) {
         return; /* no value, as in the target: `return 0;` does not match */
     }
@@ -2371,8 +2363,10 @@ int KartDriver::TickKlaxon(int buttons) {
         UseItem(0, 0);
     }
     if (usesLeft > KLAXON_SE_STOPPED) {
-        if (--usesLeft == KLAXON_SE_STOPPED) {
-            seSlots[currentISESlot]->StopEffect(0, 1);
+        int left = usesLeft - 1;
+        usesLeft = left;
+        if (left == KLAXON_SE_STOPPED) {
+            KartDriver_StopItemSound(this);
         }
     }
     if ((klaxonTime -= 1.0f) < 0.0f) {
