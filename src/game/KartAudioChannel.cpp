@@ -154,26 +154,15 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     }
 }
 
-/* KartItemAudio item-SE dispatchers.
- *
- *   KartAudioChannel::StopSEByItemId     @ 0x8005A140 (size 0x1D4)
- *   KartAudioChannel::PlayHitConfirmSE   @ 0x8005A314 (size 0x324)
- *   KartAudioChannel::PlayItemConfirmSE @ 0x8005A638 (size 0x3CC)
- *
- * All three are members taking an itemId. itemIds < 0x115 are canonicalized
- * through ItemAlias_DestToSource first. The SE id is built as
- * ((channel & 0xF) << 27) | <seBase> (clrlslwi + ori in the target).
- *
- * If muted == 0 and mtx != NULL, every played SE is followed by a positional
- * update (SoundMgr_SetPos) using the translation column of the 3x4 matrix at
- * mtx ([3], [7], [11]). The Vec is KartAudioChannel::PlaySE's local,
- * initialised with zeroes (one image in .rodata, kKartAudioZeroPos in
- * symbols.txt, shared by every expansion) and then overwritten
- * component-wise.
- *
- * StopSE / PlayHit are sparse switches that CW lowers to a comparison tree;
- * PlayItemConfirmSE is dense enough to get a jump table (jumptable_803F9968
- * in .data). */
+/* The item sounds: StopSEByItemId, PlayHitConfirmSE and PlayItemConfirmSE
+ * each take an item id; ids below 0x115 go through ItemAlias_DestToSource
+ * first, so an alias id plays its item's sound. The channel goes into the
+ * sound id's top bits ((channel & 0xF) << 27). When the channel is not
+ * muted and has a matrix, each sound is then placed at the matrix's
+ * translation (SoundMgr_SetPos); the position starts as PlaySE's zeroed
+ * local, one .rodata image (kKartAudioZeroPos) that every expansion shares.
+ * StopSEByItemId and PlayHitConfirmSE compile to comparison trees,
+ * PlayItemConfirmSE to a jump table (jumptable_803F9968 in .data). */
 void KartAudioChannel::StopSEByItemId(int itemId) {
     int srcId = GetSourceItemId(itemId);
 

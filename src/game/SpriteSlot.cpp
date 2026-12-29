@@ -293,19 +293,10 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
     }
 }
 
-/*
- * JointByName matrix getters
- *
- * JointByName_GetMatrix              @ 0x800D6670 (size 0xB8)
- * JointByName_GetMatrix4x4Transposed @ 0x800D6728 (size 0xB8)
- * JointByName_GetWorldPosition       @ 0x800D67E0 (size 0xF4)
- *
- * Each function resolves an HSD_JObj joint by name from the holder's
- * model (+0x4), lazily refreshes the joint matrix when the dirty flag
- * is set (inlined HSD_JObjGetMtx pattern, assert lines 0x47C / 0x25D
- * shared with the sysdolphin jobj.h helpers), then reads the joint's
- * 3x4 world matrix at +0x44.
- */
+/* The joint matrix getters (JointByName_GetMatrix, _GetMatrix4x4Transposed
+ * and _GetWorldPosition): each finds the joint by name in the holder's
+ * model, brings its matrix up to date when it is dirty (HSD_JObjGetMtxPtr,
+ * the jobj.h inline with its asserts) and reads its 3x4 world matrix. */
 void JointByName_GetMatrix(Mtx dst, SpriteSlot *holder, const char *name) {
     float(*mtx)[4];
 

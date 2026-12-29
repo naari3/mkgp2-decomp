@@ -114,10 +114,10 @@ inline void ISESlot::AimItem() {
     ItemObject_SetDirection(item, vec);
 }
 
-/*
- * ISESlot::FrameUpdate @ 0x80049B70 (size 0x154)
- * ISESlot::SetItemLaunch  @ 0x80049CC4 (size 0x48)
- */
+/* An armed slot's frame: first the item is spawned (TimedRemapAndSpawn),
+ * then on a release request it is aimed and released, and the slot
+ * disarms. The fire breath is the exception: its release swaps the held
+ * item for the flame (ITEM_HONOO_NO_MOTO_HIT) and the slot stays armed. */
 int ISESlot::FrameUpdate() {
     if (active == 0) {
         return 0;
