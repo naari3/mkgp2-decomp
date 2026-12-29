@@ -660,6 +660,20 @@ inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCoun
     }
 }
 
+/* Shows a joint of the course model, if the model has it. */
+inline void CourseEnvironment::ShowJoint(HSD_JObj *joint) {
+    if (joint) {
+        models[0]->ShowJObj(joint, JOBJ_HIDDEN);
+    }
+}
+
+/* Hides a joint of the course model, if the model has it. */
+inline void CourseEnvironment::HideJoint(HSD_JObj *joint) {
+    if (joint) {
+        models[0]->HideJObj(joint, JOBJ_HIDDEN);
+    }
+}
+
 /* Loads the current course (g_cupId; 0 for a bad course): its model and
  * collision archive with the scene lights, the course objects (in versus,
  * except on the PAC-MAN and Rainbow courses, the shared versus set) and
@@ -783,111 +797,55 @@ int CourseEnvironment::Load(int course) {
             if (this->joint4) {
                 this->models[0]->SetFlags(0x4000000, this->joint4);
             }
-            if (this->joint18) {
-                this->models[0]->ShowJObj(this->joint18, JOBJ_HIDDEN);
-            }
-            if (this->joint4) {
-                this->models[0]->ShowJObj(this->joint4, JOBJ_HIDDEN);
-            }
-            if (this->joint30) {
-                this->models[0]->ShowJObj(this->joint30, JOBJ_HIDDEN);
-            }
+            ShowJoint(this->joint18);
+            ShowJoint(this->joint4);
+            ShowJoint(this->joint30);
             if (this->joint20) {
                 this->secondaryModel->ShowJObj(this->joint20, JOBJ_HIDDEN);
             }
-            if (this->joint1C) {
-                this->models[0]->HideJObj(this->joint1C, JOBJ_HIDDEN);
-            }
-            if (this->joint8) {
-                this->models[0]->HideJObj(this->joint8, JOBJ_HIDDEN);
-            }
-            if (this->joint34) {
-                this->models[0]->HideJObj(this->joint34, JOBJ_HIDDEN);
-            }
+            HideJoint(this->joint1C);
+            HideJoint(this->joint8);
+            HideJoint(this->joint34);
             if (this->joint24) {
                 this->secondaryModel->HideJObj(this->joint24, JOBJ_HIDDEN);
             }
             if (!g_reverseRoundFlag) {
-                if (this->joint38) {
-                    this->models[0]->ShowJObj(this->joint38, JOBJ_HIDDEN);
-                }
-                if (this->joint3C) {
-                    this->models[0]->HideJObj(this->joint3C, JOBJ_HIDDEN);
-                }
-                if (this->joint40) {
-                    this->models[0]->HideJObj(this->joint40, JOBJ_HIDDEN);
-                }
-                if (this->joint44) {
-                    this->models[0]->HideJObj(this->joint44, JOBJ_HIDDEN);
-                }
+                ShowJoint(this->joint38);
+                HideJoint(this->joint3C);
+                HideJoint(this->joint40);
+                HideJoint(this->joint44);
             } else {
-                if (this->joint38) {
-                    this->models[0]->HideJObj(this->joint38, JOBJ_HIDDEN);
-                }
-                if (this->joint3C) {
-                    this->models[0]->HideJObj(this->joint3C, JOBJ_HIDDEN);
-                }
-                if (this->joint40) {
-                    this->models[0]->ShowJObj(this->joint40, JOBJ_HIDDEN);
-                }
-                if (this->joint44) {
-                    this->models[0]->HideJObj(this->joint44, JOBJ_HIDDEN);
-                }
+                HideJoint(this->joint38);
+                HideJoint(this->joint3C);
+                ShowJoint(this->joint40);
+                HideJoint(this->joint44);
             }
         } else {
             if (this->joint8) {
                 this->models[0]->SetFlags(0x4000000, this->joint8);
             }
-            if (this->joint1C) {
-                this->models[0]->ShowJObj(this->joint1C, JOBJ_HIDDEN);
-            }
-            if (this->joint8) {
-                this->models[0]->ShowJObj(this->joint8, JOBJ_HIDDEN);
-            }
-            if (this->joint34) {
-                this->models[0]->ShowJObj(this->joint34, JOBJ_HIDDEN);
-            }
+            ShowJoint(this->joint1C);
+            ShowJoint(this->joint8);
+            ShowJoint(this->joint34);
             if (this->joint24) {
                 this->secondaryModel->ShowJObj(this->joint24, JOBJ_HIDDEN);
             }
-            if (this->joint18) {
-                this->models[0]->HideJObj(this->joint18, JOBJ_HIDDEN);
-            }
-            if (this->joint4) {
-                this->models[0]->HideJObj(this->joint4, JOBJ_HIDDEN);
-            }
-            if (this->joint30) {
-                this->models[0]->HideJObj(this->joint30, JOBJ_HIDDEN);
-            }
+            HideJoint(this->joint18);
+            HideJoint(this->joint4);
+            HideJoint(this->joint30);
             if (this->joint20) {
                 this->secondaryModel->ShowJObj(this->joint20, JOBJ_HIDDEN);
             }
             if (!g_reverseRoundFlag) {
-                if (this->joint38) {
-                    this->models[0]->HideJObj(this->joint38, JOBJ_HIDDEN);
-                }
-                if (this->joint3C) {
-                    this->models[0]->ShowJObj(this->joint3C, JOBJ_HIDDEN);
-                }
-                if (this->joint40) {
-                    this->models[0]->HideJObj(this->joint40, JOBJ_HIDDEN);
-                }
-                if (this->joint44) {
-                    this->models[0]->HideJObj(this->joint44, JOBJ_HIDDEN);
-                }
+                HideJoint(this->joint38);
+                ShowJoint(this->joint3C);
+                HideJoint(this->joint40);
+                HideJoint(this->joint44);
             } else {
-                if (this->joint38) {
-                    this->models[0]->HideJObj(this->joint38, JOBJ_HIDDEN);
-                }
-                if (this->joint3C) {
-                    this->models[0]->HideJObj(this->joint3C, JOBJ_HIDDEN);
-                }
-                if (this->joint40) {
-                    this->models[0]->HideJObj(this->joint40, JOBJ_HIDDEN);
-                }
-                if (this->joint44) {
-                    this->models[0]->ShowJObj(this->joint44, JOBJ_HIDDEN);
-                }
+                HideJoint(this->joint38);
+                HideJoint(this->joint3C);
+                HideJoint(this->joint40);
+                ShowJoint(this->joint44);
             }
         }
     }
