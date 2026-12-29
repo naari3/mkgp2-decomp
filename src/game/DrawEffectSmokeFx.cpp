@@ -492,9 +492,9 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     }
 }
 
-/* Pulsing sparkle (FXMODEL_KIRA2 [eff_kira2.dat]). It waits a random 0..119
- * frames hidden, then plays one 36-frame pulse (scale 1 + sin over a full
- * turn) while spinning in a random direction, and goes back to waiting. */
+/* Pulsing sparkle (FXMODEL_KIRA2). It waits a random 0..119 frames hidden,
+ * then plays one 36-frame pulse (scale 1 + sin over a full turn) while
+ * spinning in a random direction, and goes back to waiting. */
 void Effect_Kira2_Update(DrawEffect *self) {
     float pulse;
 
@@ -805,10 +805,10 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     }
 }
 
-/* Tumbling feather (resource 0x88) thrown out in a random direction; its
- * horizontal speed decays, it falls with a tumble-dependent rate and follows
- * the kart's motion. It fades after 10 frames, or 120 when spawned without a
- * kart. */
+/* Tumbling feather (FXMODEL_PEACH_FEATHER) thrown out in a random direction;
+ * its horizontal speed decays, it falls with a tumble-dependent rate and
+ * follows the kart's motion. It fades after 10 frames, or 120 when spawned
+ * without a kart. */
 void Effect_PeachFeather_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

@@ -1188,9 +1188,9 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
     self->Free();
 }
 
-/* One ink drop of the kart burst (resource 0x81 [eff_tip_ink.dat]). It spins,
- * drifts by its velocity, starts falling after a random delay and follows the
- * kart's movement for 20 frames. */
+/* One ink drop of the kart burst (FXMODEL_TIP_INK). It spins, drifts by its
+ * velocity, starts falling after a random delay and follows the kart's
+ * movement for 20 frames. */
 void Effect_InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

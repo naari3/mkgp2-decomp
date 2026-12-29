@@ -129,9 +129,9 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
     }
 }
 
-/* A music note (one of resources 0x37..0x39 [klaxon_note1..3.dat]) thrown in
- * the kart's local frame toward joint 0xF, with +-15 degree jitter. It grows
- * and fades over 20 frames. */
+/* A music note (one of FXMODEL_KLAXON_NOTE1..3) thrown in the kart's local
+ * frame toward joint 0xF, with +-15 degree jitter. It grows and fades over 20
+ * frames. */
 void Effect_KlaxonNote_Update(DrawEffect *self) {
     float inv[4][4];
     float inv2[4][4];
@@ -196,8 +196,8 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
-/* Dossun landing on a kart: one press flash (FXMODEL_PRESS1)
- * and eight puffs (0x8E, eff_press2.dat) that fly out in a ring. */
+/* Dossun landing on a kart: one press flash (FXMODEL_PRESS1) and eight puffs
+ * (FXMODEL_PRESS2) that fly out in a ring. */
 void Effect_DossunPressSpawner_Update(DrawEffect *self) {
     DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPress_Update);
     if (e != 0) {
@@ -321,8 +321,8 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
     }
 }
 
-/* A flame (resource 0x4A [_koopa_fire2.dat]) that follows the kart at a fixed
- * offset, spins, grows and fades out once its 20-frame timer runs down. */
+/* A flame (FXMODEL__KOOPA_FIRE2) that follows the kart at a fixed offset,
+ * spins, grows and fades out once its 20-frame timer runs down. */
 void Effect_KoopaFire_Update(DrawEffect *self) {
     Vec kartPos;
 
@@ -361,8 +361,8 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The electric stick's effect (Item_Tick_Hammer): two
- * hidden matrix-driven children (resources 0x29 and 0x28) that
+/* The electric stick's effect (Item_Tick_Hammer): two hidden matrix-driven
+ * children (FXMODEL_STICK_LIGHT and _STICK_THUNDER) that
  * DrawEffect::DengekiStickGlow_FollowItem turns toward the camera on the
  * item's matrix each frame. */
 void Effect_DengekiStickGlow_Init(DrawEffect *self) {
@@ -650,9 +650,9 @@ void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
     self->Free();
 }
 
-/* Smoke puff (resource 0x70) on one of four joints (self->variant). It drifts
- * along that joint's direction in camera space, rides along with the kart's
- * motion, and shrinks away once its 10-frame hold runs out. */
+/* Smoke puff (FXMODEL_SMOKE_BLOCK) on one of four joints (self->variant). It
+ * drifts along that joint's direction in camera space, rides along with the
+ * kart's motion, and shrinks away once its 10-frame hold runs out. */
 void Effect_RallyXSmoke_Update(DrawEffect *self) {
     float inv[4][4];
     /* Local aggregate initializers supply the copied direction and joint tables. */
@@ -839,9 +839,9 @@ void DrawEffect::ThunderUp_FollowItem(Vec pos, float scale, float alpha) {
     }
 }
 
-/* Three sprites (resources 0x5C..0x5E [bazooka_exp_l/_s, bazooka_flash])
- * following a point on the kart; each
- * runs its own two-stage scale and alpha curve over the effect's age. */
+/* Three sprites (FXMODEL_BAZOOKA_FLASH, _EXP_S and _EXP_L) following a point
+ * on the kart; each runs its own two-stage scale and alpha curve over the
+ * effect's age. */
 void Effect_BazookaBlast_Update(DrawEffect *self) {
     float matrix[4][4];
     DrawEffectWork *group = &self->work;

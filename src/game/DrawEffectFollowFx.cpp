@@ -100,7 +100,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
 }
 
 /* Places, scales and fades the kyuusyuu rings Effect_Kyuusyuu_Init spawned
- * (resources 0x2A, 0x2B and, for the kart variant, 0x2C: ef_9syu_*.dat). */
+ * (FXMODEL_9SYU_RING, _UZU and, for the kart variant, _WIND). */
 void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
     if (this) {
         float particleScale = 1.8f * scale;
