@@ -79,10 +79,7 @@ int clCGameDemoDK::Update() {
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
-    PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    HSD_JObj *j = joint;
-    HSD_JObjSetupMatrix(j);
-    PSMTXConcat(j->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;

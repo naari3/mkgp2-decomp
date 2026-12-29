@@ -100,10 +100,7 @@ int clCGameDemoDN::Update() {
     DemoScene_Seek(normal, scene, time);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
-    PSMTXScale(matrix, 1.0f, 1.0f, 1.0f);
-    HSD_JObj *j = joint;
-    HSD_JObjSetupMatrix(j);
-    PSMTXConcat(j->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.0f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;

@@ -16,4 +16,13 @@ static inline void DemoScene_Seek(clNormal3D *& normal, clACamera *& scene, floa
     scene->Tick(-1.0f);
 }
 
+/* Puts the kart on the scene's joint `anchor`, `scale` times its size. */
+static inline void DemoScene_PlaceOnJoint(HSD_JObj *& anchor, float (&matrix)[3][4], float scale)
+{
+    PSMTXScale(matrix, scale, scale, scale);
+    HSD_JObj *j = anchor;
+    HSD_JObjSetupMatrix(j);
+    PSMTXConcat(j->mtx, matrix, matrix);
+}
+
 #endif /* GAME_DEMOSCENEINLINE_H */
