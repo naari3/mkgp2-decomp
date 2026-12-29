@@ -39,6 +39,9 @@ extern "C" {
 extern GXRenderModeObj HSD_VIData;
 }
 
+/* dobj.h's two accessors, as functions of this unit: the target keeps them
+ * out of line here (0x801869C8, 0x801869E0), so DObjNav.h's expanded
+ * inlines do not fit (with them the constructor differs). */
 static HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
     return dobj ? dobj->mobj : 0;
 }

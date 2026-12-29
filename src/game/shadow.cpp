@@ -15,38 +15,6 @@
  * emits its own RTTI record, as in the original shadow.cpp/callback.cpp.
  */
 
-struct SRSList { SRSList *next; struct HSD_JObj *data; };
-struct HSD_CObj;
-
-/* sysdolphin's shadow, as libs/melee/src/sysdolphin/baselib/shadow.h has it
- * (the game's sysdolphin/baselib/shadow.h only declares the functions).
- * intensity is the shadow's grey level; the game keeps its light in
- * user_data, here lobj. */
-struct HSD_Shadow {
-    SRSList *objects;
-    HSD_CObj *camera;          /* 0x04 */
-    struct HSD_TObj *texture;  /* 0x08 */
-    float scaleS, scaleT;      /* 0x0C */
-    float transS, transT;      /* 0x14 */
-    int active;                /* 0x1C */
-    unsigned char intensity;   /* 0x20 */
-    HSD_LObj *lobj;            /* 0x24, user_data */
-};
-
-static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
-    if (shadow == 0) {
-        __assert("shadow.h", 118, "shadow");
-    }
-    shadow->lobj = lobj;
-}
-
-static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
-    if (shadow == 0) {
-        __assert("shadow.h", 103, "shadow");
-    }
-    shadow->intensity = intensity;
-}
-
 /* sysdolphin's HSD_ViewingRect (shadow.c). */
 struct HSD_ViewingRect {
     Vec origin, up_v, right_v, eye_v, eye_vn;
