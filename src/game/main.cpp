@@ -88,9 +88,9 @@ main(void)
 
     BootDispatcher(serviceMode);
     DeadCounters_PostBootReset();
-    int mode = 3;
+    int mode = SCENE_KART2;
     if (serviceMode[0] == 1) {
-        mode = 12;
+        mode = SCENE_TEST_MODE;
     }
     FlowDispatcher *dispatcher = FlowDispatcher_Create(g_sceneDefs, mode);
     dispatcher->MainLoop();
