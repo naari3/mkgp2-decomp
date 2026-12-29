@@ -30,7 +30,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/types/TwinYaws.h"
 #include "game/PlayerData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/Vec2.h"
@@ -145,10 +144,6 @@ void Item_CharaPop_Part_Update(ItemObject *self);
  * queues Render in the sorted draw list; Render draws the child sprite
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
-struct TwinOffsets {
-    Vec v[3];
-};
-
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
 extern "C" void HSD_StateSetCullMode(GXCullMode mode);
@@ -1293,18 +1288,6 @@ void PompInkDrip_AddDraw(VfxSlot *self) {
                                                                      p.z, 0.0f);
 }
 
-/* Screen offsets of the twin overlay sprites; Render copies the first three. */
-const Vec g_twinSpriteOffsets[7] = {
-    {300.0f, -40.0f, 0.0f},
-    {340.0f, -100.0f, 0.0f},
-    {0.0f, 0.0f, 0.0f},
-    {90.0f, -22.0f, 0.0f},
-    {300.0f, -80.0f, 0.0f},
-    {642.0f, -40.0f, 0.0f},
-    {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)},
-};
-
-static const TwinYaws twinYaws = {{0.0f, DEG_TO_RAD(180.0f)}};
 static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     Vec eye, at;
     g_courseScene3D->GetEyePosition(&eye);
@@ -1313,22 +1296,21 @@ static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     *yaw = Vec3_HorizontalYawTo(&at, &eye);
 }
 
-/* Draws the drip model twice, at the first two g_twinSpriteOffsets screen
+/* Draws the drip model twice, at two screen
  * points (the second turned round), facing the camera, sized and faded by
  * the overlay animation and the effect's level. */
 void PompInkDrip_Render(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    TwinOffsets offsets;
-    float m[4][4];
-    float m34[3][4];
-    Vec pos;
     float sy;
-    float pitch;
-    float yaw;
 
     if (self->work.children[1] != 0 && self->work.animations[1] != 0) {
-        offsets = *(TwinOffsets *)g_twinSpriteOffsets;
-        TwinYaws yaws = twinYaws;
+        Vec offsets[3] = {{300.0f, -40.0f, 0.0f}, {340.0f, -100.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
+        /* Never read: another set of the two sprites' offsets and angles. */
+        Vec oldOffsets[3] = {{90.0f, -22.0f, 0.0f}, {300.0f, -80.0f, 0.0f}, {642.0f, -40.0f, 0.0f}};
+        float oldYaws[3] = {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)};
+        float yaws[2] = {0.0f, DEG_TO_RAD(180.0f)};
+        float m[4][4];
+        float m34[3][4];
         cLNormal3DWrap_Slot *wrap = self->work.children[1]->slot.slot;
         float sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
@@ -1340,10 +1322,13 @@ void PompInkDrip_Render(void *arg) {
         w *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, w);
         for (int i = 0; i < 2; i++) {
-            ScreenToWorld(&pos, offsets.v[i]);
+            Vec pos;
+            float pitch;
+            float yaw;
+            ScreenToWorld(&pos, offsets[i]);
             Camera_GetBillboardAngles(&pitch, &yaw);
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotY(yaws.y[i], m, m);
+            Matrix4_PreMultiplyRotY(yaws[i], m, m);
             Mtx44_Scale_PerAxis(m, m, scaleX, scaleY, 1.0f);
             Matrix4_PreMultiplyRotX(pitch, m, m);
             Matrix4_PreMultiplyRotY(yaw, m, m);
