@@ -353,11 +353,6 @@ KartPreview. Left there, with the reason:
   joutyuu PaletteSets): only DbgMenu uses it, but the two PaletteSets are
   0x50 apart while the code reads only 0x14 bytes of the struct (pal,
   count, rgb, ci, color), so the rest of the type is unknown (12-23).
-- clEzNamCam2 .sbss 0x806D1960 (g_namCamLoadDelay, guard byte at +4): a
-  function-local static with a run-time initialiser, but both a plain
-  `static int` (no guard) and a static object with a constructor (guard
-  emitted first, before the value) give another layout (12-23).
-Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
 clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
 .bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,
 PathData, PathFollowerAux, clEnemyParam (+ g_tableVariant), EnemyParamAux,
@@ -370,9 +365,6 @@ MnCardRenew. Left there, with the reason:
   neighbour in text order.)
   (g_cc150RaceCount shares RoundResult's 8-byte slot, so RoundResult.cpp
   defines it since 12-22.)
-- clEzNamCam2's delay and guard (0x806D1960): looks like a function-local
-  static, but the initializer is 0 (a static init needs no guard); the
-  unit is GC/1.3.2.
 - The 0x20 bytes after clEnemyFace's requests (0x80679CC0) are read by
   nothing. (RoundResult's 0x18 bytes at 0x80679DE8 were alignment: done
   12-25, see below.)
