@@ -469,7 +469,7 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
  * Fades the engine loop volume (0x10/0x14) and the second channel (0x1C/0x20)
  * toward their targets in steps of 0.1, starts/stops the loop SEs, pushes
  * volume and pitch, and keeps the tyre loop (0x8A, PlayTireSE kind 2) going
- * while the engine runs. SE ids are ((channel & 0xF) << 27) | base. / */
+ * while the engine runs. SE ids are ((channel & 0xF) << 27) | base. */
 void KartAudioChannel::Update()
 {
     if (pendingStopSE >= 0) {

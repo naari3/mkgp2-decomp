@@ -20,7 +20,7 @@ unsigned char g_playDemoActive;
 static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
     return cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance);
 }
-#define NORMAL() do { if (e->lap >= 0) node = FindNode(this->cursor, e, e->node, -2, 4); else node = FindNode(this->cursor, e, e->node, 0, 4); } while (0)
+#define NORMAL() do { if (e->lap >= 0) node = FindNode(cursor, e, e->node, -2, 4); else node = FindNode(cursor, e, e->node, 0, 4); } while (0)
 #define RANGE(lo, hi) (e->node >= (lo) && e->node <= (hi))
 
 /* One sixtieth of a second: the time a frame adds to a lap. */

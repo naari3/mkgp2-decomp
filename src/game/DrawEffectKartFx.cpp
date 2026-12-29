@@ -1252,7 +1252,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
  * whenever it has moved far enough, shifts every segment's pose one link down
  * the chain; each segment rebuilds its billboard matrix and the two end
  * points the ribbon renderer joins. Command 1 detaches the children, command
- * 2 fades the chain out. / */
+ * 2 fades the chain out. */
 void KartFx_TireMark_Update(DrawEffect *self)
 {
     DrawEffectWork *c = &self->work;
