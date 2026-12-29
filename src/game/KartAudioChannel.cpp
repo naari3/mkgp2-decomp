@@ -19,6 +19,23 @@
 
 #include "game/Debug.h"
 
+/* One frame of a level that moves by `step` towards its target. */
+static inline void StepTowards(float &value, const float &target, float step) {
+    if (value != target) {
+        if (value > target) {
+            value -= step;
+            if (value < target) {
+                value = target;
+            }
+        } else {
+            value += step;
+            if (value > target) {
+                value = target;
+            }
+        }
+    }
+}
+
 /* Surface sound of a ground type; the list ends with ground 0. */
 typedef struct SurfaceSE {
     unsigned int ground;  /* TerrainFlag */
@@ -460,19 +477,7 @@ void KartAudioChannel::Update()
         }
     }
 
-    if (loopLevel != loopTarget) {
-        if (loopLevel > loopTarget) {
-            loopLevel -= 0.1f;
-            if (loopLevel < loopTarget) {
-                loopLevel = loopTarget;
-            }
-        } else {
-            loopLevel += 0.1f;
-            if (loopLevel > loopTarget) {
-                loopLevel = loopTarget;
-            }
-        }
-    }
+    StepTowards(loopLevel, loopTarget, 0.1f);
     if (loopLevel <= 0.0f) {
         loopTarget = 0.0f;
         loopLevel = 0.0f;
@@ -511,19 +516,7 @@ void KartAudioChannel::Update()
         }
     }
 
-    if (engineLevel != engineTarget) {
-        if (engineLevel > engineTarget) {
-            engineLevel -= 0.1f;
-            if (engineLevel < engineTarget) {
-                engineLevel = engineTarget;
-            }
-        } else {
-            engineLevel += 0.1f;
-            if (engineLevel > engineTarget) {
-                engineLevel = engineTarget;
-            }
-        }
-    }
+    StepTowards(engineLevel, engineTarget, 0.1f);
     if (engineLevel <= 0.0f) {
         engineTarget = 0.0f;
         engineLevel = 0.0f;
