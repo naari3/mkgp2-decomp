@@ -78,11 +78,9 @@ public:
     u8 damperLevel;
     signed char vibrationLevel;       /* signed: the side the wheel is pushed to */
     signed char shakeLevel;       /* signed, negated every shakePeriod frames */
-    u8 pad_31[3];
     int shakeFrames;
     int shakePeriod;
     signed char pulseLevel;       /* signed (ApplyImpact passes -0.6 or 0.6) */
-    u8 pad_3D[3];
     int pulseFrames;
     int receivedPosData;       /* the last H response's value (STRPCB_POS_CENTER without a board) */
     float gain;                /* 0..1, steps by gainStep a frame while linkState is 0 */
@@ -92,7 +90,6 @@ public:
     u8 errorCode[3];           /* the last E response other than E00 */
     u8 pad_5B;
     u8 stickyError;            /* an error was seen; GetErrorCodeString gives errorCode or "E20" */
-    u8 pad_5D[3];
     int cabinetIdState;        /* enum StrPcbCabinetIdState */
     float cabinetIdTimer;
     StrPcbBuffer buffer;

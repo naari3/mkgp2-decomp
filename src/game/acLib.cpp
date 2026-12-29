@@ -13,7 +13,6 @@ struct MediaConfig {
     int busy;
     unsigned char port0;
     unsigned char port1;
-    char pad06[2];
     int (*onReset)(unsigned int error);
 };
 

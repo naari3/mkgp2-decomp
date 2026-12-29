@@ -25,7 +25,6 @@
 struct Debris {
     HSD_JObj *jobj;
     unsigned char alive;
-    char pad05[0x3];
     Vec vel;
     char pad14[0xC];
 };
@@ -33,7 +32,6 @@ struct Debris {
 struct DebrisGroup {
     HSD_JObj *root;
     unsigned char active;
-    char pad05[0x3];
     Debris *items;
 };
 

@@ -15,7 +15,6 @@ struct LavaSpark {
 
 struct LavaSparkBurst {
     unsigned char active;
-    char pad01[0x3];
     float t;
     Vec pos;
     float size;

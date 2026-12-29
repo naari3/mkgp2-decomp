@@ -43,7 +43,6 @@ struct Coin {
     float spin;            /* 0x30 */
     float scale;           /* 0x34 */
     unsigned char visible; /* 0x38: set while the coin is drawn */
-    unsigned char pad39[3];
     float mtx[3][4];       /* 0x3C: draw matrix */
     int unused6C;           /* 0x6C: cleared by CoinSystem_Init, not read */
     CoinSpark sparks[COIN_SPARKS]; /* 0x70 */

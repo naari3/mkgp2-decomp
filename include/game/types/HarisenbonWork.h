@@ -20,7 +20,6 @@ struct HarisenbonWork {
     /* 0x000 */ unsigned char phase;  /* enum HarisenbonPhase; once bound: 1 to hit
                                        * the kart again on fade-out */
     /* 0x001 */ unsigned char rebound;  /* bound with a hit rebound */
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float groundY;
     /* 0x018 */ union {

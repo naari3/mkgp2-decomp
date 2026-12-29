@@ -229,7 +229,6 @@ struct VObjPair {
     clCSModel *a;           /* the two models of the pair */
     clCSModel *b;
     unsigned char started;
-    char pad9[3];
     int mode;
     float t;
     unsigned char on[5];
@@ -295,7 +294,6 @@ struct CourseModeInfo {
     int id;
     unsigned char env;
     unsigned char transparent;
-    char padA[2];
     int tintUntil;          /* the tornado trails are tinted (0x20) before this frame */
     int clearColor;         /* row of the background clear colour table kClearColors */
     const char *name;
@@ -1264,14 +1262,12 @@ public:
     LObjList *lobjs;
     clNormal3D *scene;
     unsigned char active;
-    char pad25[3];
     int phase;
     float phaseT;
     float blink;
     clCSPartsKart *objs[2];
     HSD_JObj *jobjs[2];
     unsigned char hidden[2];
-    char pad46[2];
     HomingMarker *marker; /* objs[0]'s lock-on marker, aimed at objs[1] */
     SprScene *cache;
 
@@ -1301,7 +1297,6 @@ public:
     const CourseSprTrack *tracks;
     unsigned char bgmOn;
     unsigned char active;
-    char pad2A[2];
     unsigned int keyIdx;
     float keyT;
     KartDriver *drivers[6];
@@ -1309,12 +1304,10 @@ public:
     float mtx[6][3][4];
     HSD_JObj *jobjs[6];
     unsigned char hidden[6];
-    char pad1A2[2];
     int color;
     clLensFlare *flare;
     ConfettiField *confetti;
     unsigned char confettiOn;
-    char pad1B1[3];
     VObjPair *pair;
     SprScene *list;
     TextManager *arr;
@@ -1350,7 +1343,6 @@ public:
     int state;
     float t;
     unsigned char alpha;
-    char padD[3];
     TEXPalette *palette;
     GXTexObj texObj;
     GXStateSaver tex;
@@ -1378,7 +1370,6 @@ public:
     int state;
     float t;
     unsigned char alpha;
-    char padD[3];
     TEXPalette *palette;
     GXTexObj texObj;
     GXStateSaver tex;
@@ -1622,7 +1613,6 @@ public:
     int timer;
     unsigned char done;
     unsigned char cardOn;
-    char pad12[2];
     int cardSlot;
     int scriptIdx;
     clMap *env;
@@ -2941,27 +2931,27 @@ enum SalesCut {
 };
 
 static const CourseModeInfo g_salesPages[SALES_CUTS] = {
-    {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut0"},
-    {0x78, ATTRACT_CUT1, 1, 0, {0, 0}, 0x0, 0x0, "cut1"},
-    {0x78, ATTRACT_CUT2, 1, 0, {0, 0}, 0x0, 0x0, "cut2"},
-    {0x78, ATTRACT_CUT3, 1, 0, {0, 0}, 0x0, 0x0, "cut3"},
-    {0xF0, ATTRACT_CUT4, 1, 1, {0, 0}, 0xF0, 0x0, "cut4"},
-    {0x78, ATTRACT_CUT5, 1, 1, {0, 0}, 0x0, 0x0, "cut5"},
-    {0xB4, ATTRACT_CUT6, 1, 1, {0, 0}, 0xB4, 0x0, "cut6"},
-    {0xF0, ATTRACT_CUT7, 1, 1, {0, 0}, 0xAF, 0x0, "cut7"},
-    {0xD2, ATTRACT_CUT8, 1, 1, {0, 0}, 0xB4, 0x0, "cut8"},
-    {0x59, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut9"},
-    {0x3C, ATTRACT_CUT10, 0, 0, {0, 0}, 0x0, 0x1, "cut10"},
-    {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut11"},
-    {0xB4, ATTRACT_CUT11, 0, 0, {0, 0}, 0x0, 0x1, "cut12"},
-    {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut13"},
-    {0x78, ATTRACT_CUT13, 1, 1, {0, 0}, 0x0, 0x0, "cut14"},
-    {0xB4, ATTRACT_CUT14, 1, 1, {0, 0}, 0x0, 0x0, "cut15"},
-    {0x5A, ATTRACT_CUT15_1, 1, 1, {0, 0}, 0x0, 0x0, "cut16"},
-    {0x96, ATTRACT_CUT15_2, 1, 1, {0, 0}, 0x0, 0x0, "cut17"},
-    {0xF0, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut18"},
-    {0xF0, ATTRACT_CUT16, 1, 1, {0, 0}, 0xF0, 0x0, "cut19"},
-    {0xBE, ATTRACT_CUT17, 0, 0, {0, 0}, 0x0, 0x0, "cut20"},
+    {0x1, -1, 0, 0, 0x0, 0x0, "cut0"},
+    {0x78, ATTRACT_CUT1, 1, 0, 0x0, 0x0, "cut1"},
+    {0x78, ATTRACT_CUT2, 1, 0, 0x0, 0x0, "cut2"},
+    {0x78, ATTRACT_CUT3, 1, 0, 0x0, 0x0, "cut3"},
+    {0xF0, ATTRACT_CUT4, 1, 1, 0xF0, 0x0, "cut4"},
+    {0x78, ATTRACT_CUT5, 1, 1, 0x0, 0x0, "cut5"},
+    {0xB4, ATTRACT_CUT6, 1, 1, 0xB4, 0x0, "cut6"},
+    {0xF0, ATTRACT_CUT7, 1, 1, 0xAF, 0x0, "cut7"},
+    {0xD2, ATTRACT_CUT8, 1, 1, 0xB4, 0x0, "cut8"},
+    {0x59, -1, 0, 0, 0x0, 0x0, "cut9"},
+    {0x3C, ATTRACT_CUT10, 0, 0, 0x0, 0x1, "cut10"},
+    {0x78, -1, 0, 0, 0x0, 0x0, "cut11"},
+    {0xB4, ATTRACT_CUT11, 0, 0, 0x0, 0x1, "cut12"},
+    {0x78, -1, 0, 0, 0x0, 0x0, "cut13"},
+    {0x78, ATTRACT_CUT13, 1, 1, 0x0, 0x0, "cut14"},
+    {0xB4, ATTRACT_CUT14, 1, 1, 0x0, 0x0, "cut15"},
+    {0x5A, ATTRACT_CUT15_1, 1, 1, 0x0, 0x0, "cut16"},
+    {0x96, ATTRACT_CUT15_2, 1, 1, 0x0, 0x0, "cut17"},
+    {0xF0, -1, 0, 0, 0x0, 0x0, "cut18"},
+    {0xF0, ATTRACT_CUT16, 1, 1, 0xF0, 0x0, "cut19"},
+    {0xBE, ATTRACT_CUT17, 0, 0, 0x0, 0x0, "cut20"},
 };
 static const RaceKartDescR g_salesKarts[11] = {
     {0x00000000, "chara_mario_null_joint", 1, 1},

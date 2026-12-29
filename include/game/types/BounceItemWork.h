@@ -11,7 +11,6 @@
 typedef struct BounceItemWork BounceItemWork;
 struct BounceItemWork {
     /* 0x000 */ unsigned char directHit;  /* hits again when the rebound ends */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float groundY;  /* thrown: height above the ground */

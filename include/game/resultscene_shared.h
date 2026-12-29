@@ -91,13 +91,11 @@ struct clCSPartsGetTitle : clCTaskInterface {
     int state;  /* enum State */
     float timer;
     unsigned char flag;
-    char pad1d[3];
     float timer2;
     float scale;
     int resource;
     unsigned char hasTitle;
     bool titleChanged;
-    char pad2e[2];
     int title, rank, character;
     int sprite;
     TextManager *texts[2];

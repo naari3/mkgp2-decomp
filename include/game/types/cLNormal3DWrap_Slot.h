@@ -111,7 +111,6 @@ public:
     float color[4];
     int renderFlags;  /* JObj flags set on the model each draw: JOBJ_RBILLBOARD or 0 */
     unsigned char uvMtxValid;
-    unsigned char pad41[3];
     float uvMtx[3][4];
     float animFrame;
     float animSpeed;

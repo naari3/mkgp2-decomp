@@ -30,7 +30,6 @@ struct DemoRace {
     unsigned int seed;        /* 0x04 HSD_RandSeedPtr to put back */
     unsigned char random;     /* 0x08 RandSeedDebug enable to put back */
     unsigned char recording;  /* 0x09 1: record the inputs, else replay */
-    char padA[2];
     DemoInput *inputs;        /* 0x0C 2700 frames */
     int inputIndex;           /* 0x10 */
     clMap *environment; /* 0x14 */
@@ -46,7 +45,6 @@ struct DemoRace {
     clEnemyThinkManager *ai;                    /* 0x3C */
     unsigned char done;       /* 0x40 */
     unsigned char ready;      /* 0x41 */
-    char pad42[2];
     float time;               /* 0x44 frames left after the goal */
     float fade;               /* 0x48 */
     clCamera *scene;     /* 0x4C the course clCamera */

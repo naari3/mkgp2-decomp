@@ -11,7 +11,6 @@ typedef struct SealMissileWork SealMissileWork;
 struct SealMissileWork {
     /* 0x000 */ unsigned char sparkPoint;  /* which skid point sparks next */
     /* 0x001 */ unsigned char shaken;  /* the target shook it off */
-    /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float blend;  /* moving onto the kart */

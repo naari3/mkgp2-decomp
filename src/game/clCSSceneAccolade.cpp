@@ -312,22 +312,17 @@ public:
     /* 0x028 */ float t;
     unsigned char pad2C;
     unsigned char service;  /* service mode on (CardRwAvailable_Get, value != 1) */
-    unsigned char pad2E[2];
     int kart;
     /* 0x034 */ unsigned char winnerIsLocal;
-    /* 0x035 */ unsigned char pad_035[0x3];
     /* 0x038 */ int item;
     /* 0x03C */ clCSModel *itemModel;
     /* 0x040 */ unsigned char cupCleared;
-    /* 0x041 */ unsigned char pad_041[0x3];
     /* 0x044 */ clCSPartsChallenge *coinPanel;
     int clearedCupLabel;
     /* 0x04C */ unsigned char titleEarned;
-    /* 0x04D */ unsigned char pad_04D[0x3];
     /* 0x050 */ clCSPartsConquer *titlePanel;
     /* 0x054 */ clCSSceneGetTitle *titleScene;
     /* 0x058 */ unsigned char titleSceneStarted;
-    /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ float titleFade;
     float portraitAlpha;
     /* 0x064 */ Sprite *itemFader;      /* the item name sprite */

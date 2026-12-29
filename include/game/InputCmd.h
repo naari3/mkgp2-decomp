@@ -23,14 +23,12 @@ struct InputCmd {
     ~InputCmd();
     unsigned char pad00[0x10];
     unsigned char mode;
-    unsigned char pad11[3];
     int config;
     int capacity;
     InputCmdSample *samples;
     int readIndex;
     int writeIndex;
     unsigned char detected;
-    unsigned char pad29[3];
     int cooldown;
     int DetectGesturePattern();
     void ClearSamples();

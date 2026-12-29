@@ -132,7 +132,6 @@ public:
         rc.DrawOnce(layer);
     }
     short resId;
-    char pad8A[2];
     int layer;
     unsigned char additive; /* blend additively (GX_BL_ONE) */
 };

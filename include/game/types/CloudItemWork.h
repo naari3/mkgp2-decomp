@@ -10,7 +10,6 @@
 typedef struct CloudItemWork CloudItemWork;
 struct CloudItemWork {
     /* 0x000 */ unsigned char seLoop;  /* keep the cloud's SE playing */
-    /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float grow;  /* 0 -> 1 while it appears */

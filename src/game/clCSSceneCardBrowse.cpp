@@ -81,10 +81,8 @@ struct clCSSceneCardBrowse : clSceneInterface {
     float blink;
     int character;           /* the driver shown (PlayerData::variant) */
     bool camera;    /* PlayerData::camera, toggled on page 0 */
-    char pad4d[3];
     float volumeNoticeTimer, volumePulseTimer;    /* page 0: volume warning and volume pulse timers */
     unsigned char volume;    /* PlayerData::volume, 0..4 */
-    char pad59[3];
     float blink2;            /* page 1: the selected item's bounce */
     int count;               /* page 1: items unlocked */
     int selItem;             /* page 1: selected item index, -1 for none */
@@ -95,7 +93,6 @@ struct clCSSceneCardBrowse : clSceneInterface {
     unsigned char flags[6]; char pad76[2];
     unsigned short wins, losses;
     signed char digitsA[3], digitsB[3]; /* wins / losses, hundreds tens ones */
-    char pad82[2];
     int scroll, scrollTimer; /* page 3 */
     float time[6]; int course[6]; int mode[6]; int reverse[6]; int kind[6]; /* page 4 records
         * (reverse: the REVERSE label); the ctor clears the first four and

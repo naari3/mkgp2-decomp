@@ -10,7 +10,6 @@
 struct CoursePulse {
     Sprite *sprite;
     unsigned char active, fadingOut;
-    char pad06[2];
     int timer;
     CoursePulse();
     ~CoursePulse() { delete sprite; }

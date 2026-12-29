@@ -1101,27 +1101,26 @@ VoiceClip g_voiceClipTable[642] = {
  * (VoiceSystem_Init points g_voiceCupLongRoundTable at one of them). */
 typedef struct RaceVoiceCourseLine {
     unsigned char last;
-    unsigned char pad1[3];
     float line[4];
 } RaceVoiceCourseLine;
 RaceVoiceCourseLine g_voiceLinesCup2Long[1] = {
-    { 1, { 0, 0, 0 }, -4334.237f, -2244.156f, -4552.057f, -2280.315f }
+    { 1, -4334.237f, -2244.156f, -4552.057f, -2280.315f }
 };
 RaceVoiceCourseLine g_voiceLinesCup4Long[6] = {
-    { 0, { 0, 0, 0 }, 9249.821f, -915.042f, 9342.719f, -1694.73f },
-    { 0, { 0, 0, 0 }, 7958.363f, -2071.808f, 7979.029f, -1293.819f },
-    { 0, { 0, 0, 0 }, 8258.91f, -3109.238f, 7602.627f, -3530.044f },
-    { 0, { 0, 0, 0 }, 7458.406f, -4485.454f, 8028.405f, -3953.708f },
-    { 0, { 0, 0, 0 }, 9497.257f, -5492.166f, 8943.071f, -6041.803f },
-    { 1, { 0, 0, 0 }, 9132.899f, -7055.892f, 9617.947f, -6444.214f }
+    { 0, 9249.821f, -915.042f, 9342.719f, -1694.73f },
+    { 0, 7958.363f, -2071.808f, 7979.029f, -1293.819f },
+    { 0, 8258.91f, -3109.238f, 7602.627f, -3530.044f },
+    { 0, 7458.406f, -4485.454f, 8028.405f, -3953.708f },
+    { 0, 9497.257f, -5492.166f, 8943.071f, -6041.803f },
+    { 1, 9132.899f, -7055.892f, 9617.947f, -6444.214f }
 };
 RaceVoiceCourseLine g_voiceLinesCup5Long[2] = {
-    { 0, { 0, 0, 0 }, 3168.483f, -2379.038f, 2652.162f, -2444.631f },
-    { 1, { 0, 0, 0 }, 3193.017f, 1594.263f, 2671.193f, 1605.02f }
+    { 0, 3168.483f, -2379.038f, 2652.162f, -2444.631f },
+    { 1, 3193.017f, 1594.263f, 2671.193f, 1605.02f }
 };
 RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
-    { 0, { 0, 0, 0 }, 2954.319f, -1229.039f, 3427.166f, -877.367f },
-    { 1, { 0, 0, 0 }, 3524.14f, 753.554f, 4051.371f, 764.221f }
+    { 0, 2954.319f, -1229.039f, 3427.166f, -877.367f },
+    { 1, 3524.14f, 753.554f, 4051.371f, 764.221f }
 };
 
 /* v lies between 0 and den (either sign): the segment parameter v/den is in [0, 1]. */
@@ -1192,7 +1191,6 @@ typedef struct RaceEntry {
     float lastX, lastZ; /* 0x48 */
     int distance; /* 0x50 */
     unsigned char overtaken; /* 0x54 */
-    unsigned char pad55[0x3];
     long long lastTime; /* 0x58 */
     KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
