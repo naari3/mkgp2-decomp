@@ -189,6 +189,39 @@ their own line or above their block); every mark is its own reason.
 9. **Case-only file name**: RankLog.cpp would be ranklog.cpp (the name in
     its strings); left alone for Windows checkouts.
 
+## Kinds of odd code left (lane 1, 12-29)
+
+From reading 60 functions picked at random across src/game (spread over
+the address range and sizes), then counting each kind over src/game and
+include/game with `python3 -I tools/oddity_census.py` (and `--clang` for
+clang's warnings, PC port flags). Counts on 12-29 17:40Z; a count is a lead,
+some hits are what the original had. Proposed owners in brackets, not
+agreed yet.
+
+| kind | count | owner |
+|---|---|---|
+| `#include` after code (merged units) | 786 in 120 files | lane 3 |
+| functions defined `extern "C"` in C++ files | 482 in 155 | open: the PC port calls some by C name |
+| padding written as members (`pad09[3]`) | 378 in 139 | lane 1 |
+| `typedef struct X {} X;` in C++ | 251 in 184 | lane 3 (headers), lane 1 (.cpp) |
+| free function called with `this` (TestPage_DrawItems(this, ..)) | 244 in 46 | lane 1; asm thread in its files |
+| sprite/resource ids as hex in `new Sprite(0x24, ..)` | 178 in 41 | asm thread (image numbers) |
+| enum name plus a number (`FLOW_ENTRY + 1`) | 120 in 26 | lane 1 |
+| members named unk/unused/field + offset | 109 in 50 | lane 1 (item 6 above is the unk part) |
+| `this` compared with 0 (clang: tautological / undefined-bool) | 75 | lane 1; asm thread in its files |
+| unused locals / file constants (clang) | 73 / 39 | lane 1 |
+| one-statement scope blocks `{ f(); }` | 20 in 9 | asm thread (match forms) |
+| module state as prefixed globals (Tachometer 33, CourseEnvironment zone objects 36) | 2 files | lane 1 |
+| float literals like `1.3000001f` in code | 12 in 7 | asm thread |
+| non-void function returning nothing (clang -Wreturn-type) | 11 | lane 1 |
+| the same test nested twice (an inline written out) | 3 in 2 | lane 1 |
+
+Seen in the sample but not counted by a script: a raw number assigned where
+the enum has the name (clTestMode `pageCursor = 7` beside `TOPLINE_*`),
+sibling helpers with two prefixes in one file (`Item_RakugakiPen_*` and
+`RakugakiPenItem_*`), fixed loop bounds that are an array's size
+(`for (i = 0; i < 18; ..)` over `slots[18]`).
+
 ## Object rewrites after the compiler (lane 2, 12-28)
 
 Every step that changes a compiled object before the link, found in
