@@ -1,6 +1,6 @@
 /* The debug profiler's table, 0x80039B1C..0x80039E10: one time per slot
- * (SYSTEM, RENDER, ... METRIC_SLOT_COUNT), recorded each frame and drawn as
- * bars with the slot names. */
+ * (SYSTEM, RENDER, ... METRIC_SLOT_COUNT), recorded each frame and printed
+ * with the slot names as a share of a frame. */
 #include "game/Metrics.h"
 #include "game/ProfilerMetrics.h"
 #include "game/types/MetricSlot.h"
