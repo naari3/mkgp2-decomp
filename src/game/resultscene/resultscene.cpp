@@ -333,7 +333,7 @@ void clStaffrollTask::Draw() {
 void ResultFlakes::Update() {
     if (!stopped) {
         if (++timer >= interval) {
-            ResultFlakes_Spawn(this);
+            Spawn();
             timer = 0;
             interval = rand() % 100 + 60;
         }

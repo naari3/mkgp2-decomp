@@ -24,6 +24,7 @@ struct clMrrFace {
     clMrrFace(KartDriver *, int);
     void DrawItemPanel();
     void DrawCaution(float x, float y, float scale);
+    void DrawPanelMark(unsigned char enabled, float x, float y, float scale);
     void DrawPanelItem(float x, float y, float scale);
 };
 struct RivalPosition { float x, y, z; };

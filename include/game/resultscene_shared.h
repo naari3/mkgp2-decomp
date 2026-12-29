@@ -165,6 +165,7 @@ struct ResultFlakes {
     ResultStar e[3];
     ResultFlakes();
     void Update();
+    void Spawn();
     ~ResultFlakes() {
         delete a;
         delete b;
@@ -262,16 +263,15 @@ static inline void ResultStar_AdvanceSparkles(ResultStar *entry) {
         }
     }
 }
-
-static inline void ResultFlakes_Spawn(ResultFlakes *p) {
+inline void ResultFlakes::Spawn() {
     for (int i = 0; i < 3; ++i) {
-        if (p->e[i].on < 0) {
-            p->e[i].on = 0;
-            p->e[i].vx = 0.1f * (float)-(rand() % 20 + 40);
-            p->e[i].vy = 0.0f;
-            p->e[i].vz = 0.0f;
-            p->e[i].x = 400.0f + (float)(rand() % 600);
-            p->e[i].y = -20.0f;
+        if (e[i].on < 0) {
+            e[i].on = 0;
+            e[i].vx = 0.1f * (float)-(rand() % 20 + 40);
+            e[i].vy = 0.0f;
+            e[i].vz = 0.0f;
+            e[i].x = 400.0f + (float)(rand() % 600);
+            e[i].y = -20.0f;
             break;
         }
     }

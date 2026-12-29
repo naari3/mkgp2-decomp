@@ -126,11 +126,10 @@ clWCYukinko::~clWCYukinko() {
     SoundMgr_Stop(SE_WC_YUKINKO);
     DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }
-
-static YukinkoParticle *FindFree(Owner *o) {
+inline YukinkoParticle *clWCYukinko::FindFree() {
     for (int i = 0; i < YUKINKO_PARTICLES; i++) {
-        if (o->particles[i].alpha == -1.0f) {
-            return &o->particles[i];
+        if (particles[i].alpha == -1.0f) {
+            return &particles[i];
         }
     }
     return 0;
@@ -199,7 +198,7 @@ void clWCYukinko::Update() {
                 entry->delay--;
             } else {
                 if (entry->sourceJoint != 0 && distance < 2250000.0f) {
-                    YukinkoParticle *p = FindFree(this);
+                    YukinkoParticle *p = FindFree();
                     if (p != 0) {
                         Spawn(this, p, entry->sourceJoint);
                     }
@@ -217,16 +216,16 @@ void clWCYukinko::Update() {
 
 /* Draws the live particles in view as camera-facing models of their size and
  * alpha. */
-static void DrawParticles(Owner *o, float (*view)[4], int &i) {
-    GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), RENDER_XLU, 1);
+inline void clWCYukinko::DrawParticles(float (*view)[4], int &i) {
+    GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     Mtx m;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
-        YukinkoParticle *p = &o->particles[i];
+        YukinkoParticle *p = &particles[i];
         if (p->alpha != -1.0f && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);
             Mtx_SetTranslation(m, p->pos);
-            o->model->SetColorAlphaOnly(p->alpha);
+            model->SetColorAlphaOnly(p->alpha);
             ch.PushTransform(m);
         }
     }
@@ -254,6 +253,6 @@ void clWCYukinko::Draw() {
                 items[i].model->RenderJObjTree(7);
             }
         }
-        DrawParticles(this, view, i);
+        DrawParticles(view, i);
     }
 }

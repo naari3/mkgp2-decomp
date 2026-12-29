@@ -31,10 +31,10 @@ extern "C" {
 extern const Vec2 g_itemPanelFacePartOffsets[6];
 }
 inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }
-inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,float scale) {
-    SetMarkPos(self->mark,x,y);
-    self->mark->scale=scale;
-    self->mark->Update(enabled);
+inline void clMrrFace::DrawPanelMark(unsigned char enabled,float x,float y,float scale) {
+    SetMarkPos(mark,x,y);
+    mark->scale=scale;
+    mark->Update(enabled);
 }
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
@@ -468,7 +468,7 @@ void clMrrFace::DrawItemPanel() {
     float mx = g_itemPanelFacePartOffsets[3].x * scale + x;
     float my = g_itemPanelFacePartOffsets[3].y * scale + y;
     if (mark) {
-        DrawPanelMark(this, active, mx, my, scale);
+        DrawPanelMark(active, mx, my, scale);
     }
     itemX = g_itemPanelFacePartOffsets[4].x * scale + x;
     itemY = g_itemPanelFacePartOffsets[4].y * scale + y;
