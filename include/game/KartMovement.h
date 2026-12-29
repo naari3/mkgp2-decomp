@@ -49,7 +49,7 @@ struct KartMovement {
     /* +0x158 */ Vec3c heading;
     /* +0x164 */ Vec3c velocityDelta;
     /* +0x170 */ Vec3c desiredVelocity;
-    /* +0x17C */ Vec3c velocity;      /* KartSpeedState.velocity (speed_private.h) */
+    /* +0x17C */ Vec3c velocity;
     /* +0x188 */ Vec3c previousVelocity;
     /* +0x194 */ Vec3c fallVelocity;
     /* +0x1A0 */ Vec3c groundNormal;
@@ -66,7 +66,7 @@ struct KartMovement {
     /* +0x1E4 */ float wheelSpin;      /* speed / config->wheelRadius (PhysicsStep) */
     /* +0x1E8 */ float driveWheelSpin; /* drive speed / config->driveWheelRadius */
     /* +0x1EC */ Vec3c unused1EC;  /* cleared in Init, never read */
-    /* +0x1F8 */ Vec3c impulse;       /* KartForceState.impulse (speed_private.h) */
+    /* +0x1F8 */ Vec3c impulse;
     /* +0x204 */ Matrix44 unused204; /* set to identity in Init, never read */
     /* +0x244 */ unsigned char hit;  /* set on a collision (KartMovement.cpp), read and cleared by the hit check */
     /* +0x245 */ unsigned char frontHit;

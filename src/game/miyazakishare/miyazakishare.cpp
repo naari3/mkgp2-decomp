@@ -33,9 +33,7 @@ extern "C" {
 #include "game/types/Vec3c.h"
 
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
- * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
- * unit's other private header (dlistutil_extract_private.h) takes the layout
- * declarations from here. */
+ * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. */
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern void DList_SetupVtxLayout(VtxDesc *verts);

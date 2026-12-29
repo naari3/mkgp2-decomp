@@ -3,7 +3,7 @@
 
 /* One row of card2.cpp's kItemUnlockGrants: getting item id sets
  * PlayerData::unlockFlags[flagIdx] and extraFlags[extraIdx] (-1 for none).
- * card_unpack (PlayerDataCard.cpp) walks the same rows to rebuild the unlock
+ * card_unpack (card2.cpp) walks the same rows to rebuild the unlock
  * flags from the extra flags read off the card. */
 typedef struct UnlockGrant {
     int id;

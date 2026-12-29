@@ -4,7 +4,7 @@
 /* The kart's half extents (x is also the contact radius: two karts touch when
  * their distance is below x * scale + x) and the four ground corners at 3/4 of
  * the width. A static const of a shared header: clEnemyThink.cpp,
- * clEnemyRunInterface.cpp, AI_CalcLapSpeedBonus.cpp and EnmyFaceEffect.cpp each
+ * clEnemyRunInterface.cpp, clEnemyParam.cpp and EnmyFaceEffect.cpp each
  * have a copy behind their sSpeedCurves (game/speed_curves.h). */
 #include "game/types/Vec.h"
 

@@ -41,9 +41,7 @@ void PlayStats_IncTaPlay();
 }
 
 /* Operator play statistics, 0x26C bytes (g_playStats; saved as
- * BackupData::stats). Members as the
- * PlayStats_Counters, PlayStats_Session and PlayStats_Accumulate units
- * update them; the names follow the test menu BOOKKEEPING pages that show
+ * BackupData::stats). Members as PlayStats.cpp updates them; the names follow the test menu BOOKKEEPING pages that show
  * them (clTestMode.cpp) and the credit kinds CreditMgr_TryConfirmPlay
  * counts. The gaps are not written by any of them.
  *

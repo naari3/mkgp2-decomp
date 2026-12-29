@@ -10,7 +10,7 @@
  * target. The real TU probably starts earlier (EnemyFaceDraw at 0x8022BFA8
  * reads the pool 0x803DA710 that ends where this .rodata starts). The
  * .rodata keeps MWCC's 8-byte alignment; the linker's padding before it is
- * the zero word at 0x803DA70C after EnemyFace.cpp's names.
+ * the zero word at 0x803DA70C after clEnemyFace.cpp's names.
  */
 
 #include "game/GameIds.h"

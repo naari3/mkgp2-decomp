@@ -2,7 +2,7 @@
 #define GAME_ITEMRES_LOOKUPDATPATHBYKEY_H
 
 /* ItemRes_LookupDatPathByKey.cpp: the card title code helpers that the card
- * reader/writer (PlayerDataCard.cpp) calls, and the item model path lookup.
+ * reader/writer (card2.cpp) calls, and the item model path lookup.
  * The first argument of the title helpers is unused (the rank log). */
 
 extern "C" {

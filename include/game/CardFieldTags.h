@@ -2,9 +2,9 @@
 #define GAME_CARDFIELDTAGS_H
 
 /* The magnetic card record's field tags and application code, kept in
- * PlayerDataCard.cpp's .sdata2 (0x806DA080), after the default player names.
+ * card2.cpp's .sdata2 (0x806DA080), after the default player names.
  * The BitpackEntry schemas of card2.cpp name their fields with the
- * tags; PlayerDataCard.cpp reads and writes the fields by these names. */
+ * tags; card2.cpp reads and writes the fields by these names. */
 
 extern "C" {
 

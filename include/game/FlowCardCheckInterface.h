@@ -2,7 +2,7 @@
 #define GAME_FLOW_CARD_CHECK_INTERFACE_H
 
 /* The base of the card check pages (clFlowCCBattle, clFlowCCGP,
- * clFlowCCCharaItem and the rest in FlowCardCheckPages_private.h) that
+ * clFlowCCCharaItem and the rest in FlowCardCheckPages.h) that
  * clFlowCardCheck slides in and out. */
 
 class clFlowCCInterface {
