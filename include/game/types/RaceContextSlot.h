@@ -74,6 +74,7 @@ struct RaceContextSlot {
     ~RaceContextSlot();
     void Clear();
     unsigned char IsAlive();
+    void SetTarget(int index) { target = index; }
     void TryLock(int index, RaceContextSlot *other, float radius);
 
     int TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target);

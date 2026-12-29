@@ -444,7 +444,7 @@ inline void NokoNoko::TurnBack() {
     kindIndex = -1;
     state = NOKO_TURN;
     model = NOKO_MODEL_WALK;
-    timer = 0x78;
+    timer = 120;
     speed = 0.0f;
     turnRate = DEG_TO_RAD(90.0f) / 60.0f;
 }

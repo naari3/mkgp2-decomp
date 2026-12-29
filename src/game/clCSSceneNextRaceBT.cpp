@@ -36,6 +36,7 @@
 #include "game/types/clSceneInterface.h"
 #include "game/os_time.h"
 #include "game/clFlow.h"
+#include "game/RankLogInline.h"
 
 /*
  * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the next versus race scene (vtable
@@ -469,11 +470,7 @@ void clCSSceneNextRaceBT::Update() {
                 g_continueAsBattleGuest = 0;
             }
             waiter->BeginClose();
-            clRankLog *log = teSingleton<clRankLog>::GetInstance();
-            if (log) {
-                log->OnRoundComplete();
-                log->ResetRaceStagingState();
-            }
+            RankLog_FinishRound();
             time = 0.0f;
             state = STATE_DONE;
             ButtonLamp_SetMode(LAMP_OFF);

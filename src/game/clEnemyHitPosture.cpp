@@ -235,9 +235,7 @@ void clEnemyHitFuttobi::Update() {
     float angle = g_enemyHitFuttobiAngle;
     float f = (1.0f / 60.0f) * (float)(60 - timer);
     rot.RotateX(angle * f);
-    {
-        trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, MTXDegToRad(180.0f))), 70.0f), 0.0f);
-    }
+    trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, MTXDegToRad(180.0f))), 70.0f), 0.0f);
 }
 
 clEnemyHitGaraga::~clEnemyHitGaraga() {}

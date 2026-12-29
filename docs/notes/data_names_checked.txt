@@ -1052,7 +1052,7 @@ g_raceCounter
 g_isPcbHost
 g_humanPlayerCount
 g_ccClass
-g_consecutiveWinsTier
+g_namCamFrameChoice
 g_finalLapCoinJumpEnabled
 g_nonFirstFinishFlag
 g_rankSlotCount
@@ -2671,7 +2671,7 @@ g_courseRowLayouts
 g_cupArrowPositions
 g_cupIconIds
 g_cupMapIds
-g_cupMusicIds
+g_cupBannerIds
 g_cupNames
 g_dbgConsoleBuf
 g_dbgConsoleCols

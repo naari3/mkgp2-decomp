@@ -516,11 +516,12 @@ unsigned char TitleCheck_CoinsOneShort(void)
     return 0;
 }
 
-unsigned char TitleCheck_ConsecutiveWinsTier(void)
+unsigned char TitleCheck_NamCamFrame(void)
 {
-    static const int tierTitles[10] = {96, 103, 95, 97, 99, 101, 100, 98, 102, 104};
-    if (g_consecutiveWinsTier > 0) {
-        SetTitle(tierTitles[g_consecutiveWinsTier - 1], 0);
+    /* the title of each wig frame of the NamCam photo */
+    static const int frameTitles[10] = {96, 103, 95, 97, 99, 101, 100, 98, 102, 104};
+    if (g_namCamFrameChoice > 0) {
+        SetTitle(frameTitles[g_namCamFrameChoice - 1], 0);
         return 1;
     }
     return 0;

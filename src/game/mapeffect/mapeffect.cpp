@@ -35,12 +35,7 @@ struct DrawEffect;
 #include "game/clNormal3D.h"
 #include "game/RaceSound.h"
 #include "game/clGame.h"
-extern "C" {
-/* the runtime's assert hook; no shared header declares it */
-/* DrawEffectPool.h is not included: its inline functions renumber this
- * unit's compiler labels. */
-DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
-}
+#include "game/DrawEffectPool.h"
 
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"

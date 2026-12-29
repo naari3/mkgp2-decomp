@@ -618,12 +618,10 @@ static int CurrentNameScore(void) {
             }
         }
     }
-    {
-        for (int cup = CUP_MR; cup < CUP_MR_CHALLENGE; cup++) {
-            for (int variant = 0; variant < 2; variant++) {
-                if (g_playerData.IsCupCleared150(cup, variant) == 1) {
-                    score += 4;
-                }
+    for (int cup = CUP_MR; cup < CUP_MR_CHALLENGE; cup++) {
+        for (int variant = 0; variant < 2; variant++) {
+            if (g_playerData.IsCupCleared150(cup, variant) == 1) {
+                score += 4;
             }
         }
     }
@@ -1160,14 +1158,14 @@ TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_NoBumpsNoWalls, TitleCheck_WrongWay900, TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits,
     TitleCheck_NineThrowHits, TitleCheck_StoodStillLeading180, TitleCheck_WinAfterNonWin, TitleCheck_ItemsLeftLowRank,
     TitleCheck_HitSevenTimes, TitleCheck_FewBoxItems, TitleCheck_CoinGrade0, TitleCheck_CoinGrade1,
-    TitleCheck_CoinGrade2_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
+    TitleCheck_CoinGrade2_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_NamCamFrame, TitleCheck_RankingPosition,
     TitleCheck_SundayThirdRound, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_TaTitleChecks[16] = {
     TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone,
     TitleCheck_HazardPasses, TitleCheck_LongDrift, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
     TitleCheck_WrongWay900, TitleCheck_CoinGrade0, TitleCheck_CoinGrade1, TitleCheck_CoinGrade2_NoLoss,
-    TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_SundayThirdRound, TitleCheck_AlwaysFalse
+    TitleCheck_CoinsOneShort, TitleCheck_NamCamFrame, TitleCheck_SundayThirdRound, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
@@ -1178,7 +1176,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits, TitleCheck_NineThrowHits, TitleCheck_StoodStillLeading180,
     TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ItemsLeftLowRank, TitleCheck_HitSevenTimes,
     TitleCheck_FewBoxItems, TitleCheck_CoinGrade0, TitleCheck_CoinGrade1, TitleCheck_CoinGrade2_NoLoss,
-    TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_SundayThirdRound,
+    TitleCheck_CoinsOneShort, TitleCheck_NamCamFrame, TitleCheck_RankingPosition, TitleCheck_SundayThirdRound,
     TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 }

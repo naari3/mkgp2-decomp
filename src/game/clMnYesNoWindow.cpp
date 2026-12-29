@@ -820,8 +820,7 @@ void clMnYesNoWindow::Update() {
     }
     clMnTaskInterface *c = list->Find(0xA);
     if (c) {
-        clMnCdAllow *cur = CastYesNoCursor(c);
-        cur->visible = sel == 0;
+        CastYesNoCursor(c)->visible = sel == 0;
     }
     if (list->Count() <= 0) {
         finishState = 1;

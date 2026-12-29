@@ -88,7 +88,7 @@ static inline int PickCol(const KeyGroup &kg, const int &col) {
     return kg.cols[0];
 }
 
-static inline int IsAsciiKeyboard() {
+static inline int HasKanaKeyboard() {
     return isEnglishVersion() == 0 ? 1 : 0;
 }
 
@@ -96,6 +96,11 @@ struct KanaOut {
     unsigned short c;
 };
 
+/* The character a key gives after prev (Shift JIS; 0x8162 '｜' marks an empty
+ * place). The marks 0x814A '゛' and 0x818B '°' (the keyboard's handakuten)
+ * turn prev into its voiced or p-sound kana: 0, the place is replaced. Any
+ * other key is written as it is: 1, the cursor moves on. -1 when prev takes
+ * no such mark. (The first `type < 0` test gives what the second gives.) */
 static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out) {
     int type = -1;
     if (ch == 0x814A) {
@@ -149,7 +154,7 @@ static inline void DrawKeyGroup(KeyBoard &board, int g) {
 
 static inline void DrawKeyGroups(KeyBoard &board) {
     int g = 0;
-    if (board.ascii == 0) {
+    if (board.kana == 0) {
         g = 2;
     }
     for (; (unsigned long)g < (unsigned long)board.groups.size(); g++) {
@@ -181,7 +186,7 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #endif
 }
 
-inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)ascii == 1 ? 0 : 2),
+inline NameEntry::NameEntry(int withKana) : board(withKana), kana(withKana), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)withKana == 1 ? 0 : 2),
       col(0), row(0), timeLeft(99.0f) {
     Sprite *f = frame.get();
     f->x = 320.0f;
@@ -312,7 +317,7 @@ inline bool KeyBoard::Navigate() {
     if (dx != 0) {
         g = group + dx;
         int min = 0;
-        if (ascii == 0) {
+        if (kana == 0) {
             min = 2;
         }
         if (g < min) {
@@ -423,6 +428,8 @@ inline void NameEntry::Commit() {
         for (int i = 0; i < 5; i++) {
             name.Add(buf[i]);
         }
+        /* Original slip: buf[5] is the terminator 0, so this stops at once
+         * (original_bugs.md). */
         for (int i = 5; i >= 0; i--) {
             if (buf[i] != 0x8140) {
                 break;
@@ -482,7 +489,7 @@ inline void NameEntry::Update() {
         } while (r >= 0 && r <= 3 && keys[r][c]->res == 0x2B00);
         if (r < 0 || r > 3) {
             wrap = false;
-            if (started == 0 && c < 5) {
+            if (kana == 0 && c < 5) {
                 if (vert == 0) {
                     c = 5;
                 } else {

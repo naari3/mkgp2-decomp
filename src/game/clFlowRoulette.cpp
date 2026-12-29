@@ -157,9 +157,9 @@ clFlowRoulette::clFlowRoulette() :
     result = -1;
     intro = 0;
     countdown = 0;
-    selected[0] = 0x2B;
-    selected[1] = 0x3D;
-    selected[2] = 0x32;
+    selected[0] = ITEM_TERESA;
+    selected[1] = ITEM_MIDORI_KOURA;
+    selected[2] = ITEM_BANANA;
     for (int i = 0; i < 5; ++i) {
         groups[i] = 0;
     }
@@ -197,6 +197,10 @@ clFlowRoulette::clFlowRoulette() :
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
         random[i] = new RandomState(g_itemSelectWeights[i], g_itemReelSizes[i], unlocked);
+        /* Each table's weights add up to 100. An own item (id < 0) that
+         * does not resolve to a real item passes its share on to the next
+         * entry; the last entries are plain items, so a pick is always made
+         * and the defaults above are never kept. */
         int sum = 0;
         int roll = Rand15() % 100 + 1;
         for (int j = 0; j < g_itemReelSizes[i]; ++j) {
@@ -220,7 +224,7 @@ clFlowRoulette::clFlowRoulette() :
                     selected[i] = unlocked[4];
                     break;
                 }
-                if (selected[i] >= 0 && selected[i] < 0x115) {
+                if (selected[i] >= 0 && selected[i] < ITEM_COUNT) {
                     random[i]->selected = selected[i];
                     break;
                 }
@@ -284,8 +288,9 @@ clFlowRoulette::~clFlowRoulette() {
     SpriteHandle_ResetAll();
 }
 
-/* While the reel spins, every 6 frames shows another weighted random item,
- * never the same one twice running. */
+/* While the reel spins, every 6 frames shows another entry of its table,
+ * never the same item twice running. The entries are drawn evenly: the
+ * weights only decide the item the reel stops on (the constructor). */
 void RandomState::Step() {
     int item;
     if (--counter == 0 && active != 1) {
@@ -349,9 +354,9 @@ int clFlowRoulette::Update() {
         int item = random[i]->last;
         groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
         int value = Item_GetOverlayIcon(item);
-        groups[i]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
+        groups[i]->SetKey(RES_ITEM_OVERLAY_0, value < 0 ? -1 : value + RES_ITEM_OVERLAY_0);
         value = Item_GetTier(item);
-        groups[i]->SetKey(0x17a4, value < 0 ? -1 : value + 0x17a3);
+        groups[i]->SetKey(RES_ITEMINFO_PANEL_GREEN, value < 0 ? -1 : value + RES_ITEMINFO_PANEL_RED);
     }
     for (int i = 0; i < 5; ++i) {
         if (groups[i]) {
@@ -439,7 +444,7 @@ int clFlowRoulette::Decide() {
         ++stage;
         if (stage == STAGE_PRESSED) {
             if (groups[4]) {
-                groups[4]->Reload(0x54);
+                groups[4]->Reload(84);
                 groups[4]->sprite->layer = 6;
                 groups[4]->sprite->SetLoop(0);
             }
@@ -464,7 +469,7 @@ int clFlowRoulette::Decide() {
         } else if (120.0f == (float)countdown) {
             StopSlot(2);
             ShowRow(1);
-            groups[3]->Reload(0x45);
+            groups[3]->Reload(69);
             SpriteHandle_SetCornerAlpha(sprite[0], 0);
         } else if (countdown == 0) {
             SetRumbleOutput(0, 0);
@@ -492,15 +497,15 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     Sprite *sprite;
     SpriteAnimSample pos;
 
-    groups[slot]->Reload(0x53);
+    groups[slot]->Reload(83);
     groups[slot]->sprite->Preload();
     groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
     int n = Item_GetOverlayIcon(item);
-    n = n < 0 ? -1 : n + 0x1E1D;
-    groups[slot]->SetKey(0x1E1D, n);
+    n = n < 0 ? -1 : n + RES_ITEM_OVERLAY_0;
+    groups[slot]->SetKey(RES_ITEM_OVERLAY_0, n);
     n = Item_GetTier(item);
-    n = n < 0 ? -1 : n + 0x17A3;
-    groups[slot]->SetKey(0x17A4, n);
+    n = n < 0 ? -1 : n + RES_ITEMINFO_PANEL_RED;
+    groups[slot]->SetKey(RES_ITEMINFO_PANEL_GREEN, n);
 
     for (int i = 0; i < 4; i++) {
         textures[slot][i]->color = 0xFFFFFF00;

@@ -396,16 +396,14 @@ void DrawEffect::MutekiRings_FollowItem(Vec position, float scale, float alpha) 
         Vec3_Copy(&pos, &position);
         this->scale = 0.6f * scale;
         slot.alpha = alpha;
-        {
-            for (int i = 0; i < 2; ++i) {
-                if (group->children[i]) {
-                    Vec3_Copy(&group->children[i]->pos, &pos);
-                    group->children[i]->scale = this->scale;
-                    group->children[i]->slot.alpha = slot.alpha;
-                    group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                    group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
-                    group->children[i]->slot.visible = 1;
-                }
+        for (int i = 0; i < 2; ++i) {
+            if (group->children[i]) {
+                Vec3_Copy(&group->children[i]->pos, &pos);
+                group->children[i]->scale = this->scale;
+                group->children[i]->slot.alpha = slot.alpha;
+                group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
+                group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+                group->children[i]->slot.visible = 1;
             }
         }
         group->children[2]->SparkSpray_PlaceChildren(position, scale, alpha);
@@ -568,22 +566,20 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
         if (1.0f < group->guruSwirl.turn) {
             group->guruSwirl.turn -= 1.0f;
         }
-        {
-            for (int i = 0; i < 2; ++i) {
-                if (group->children[i]) {
-                    Vec3_Copy(&group->children[i]->pos, &position);
-                    if (i == 0) {
-                        group->children[i]->rot.z = DEG_TO_RAD(-1080.0f) * group->guruSwirl.turn;
-                    } else {
-                        group->children[i]->rot.z = -10.0f * GAME_PI * group->guruSwirl.turn;
-                    }
-                    group->children[i]->scale = scale;
-                    group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;
-                    group->children[i]->slot.visible = 1;
-                    group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                    group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                    group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        for (int i = 0; i < 2; ++i) {
+            if (group->children[i]) {
+                Vec3_Copy(&group->children[i]->pos, &position);
+                if (i == 0) {
+                    group->children[i]->rot.z = DEG_TO_RAD(-1080.0f) * group->guruSwirl.turn;
+                } else {
+                    group->children[i]->rot.z = -10.0f * GAME_PI * group->guruSwirl.turn;
                 }
+                group->children[i]->scale = scale;
+                group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;
+                group->children[i]->slot.visible = 1;
+                group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
+                group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
+                group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
             }
         }
     }

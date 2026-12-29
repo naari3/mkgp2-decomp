@@ -238,10 +238,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_StrikeAndEnd(self, hit, &sub->target);
             if (hit == ITEMCOLL_HIT) {
                 Item_React(self, ITEM_REACT_HIT_KART);
             } else if (hit == ITEMCOLL_BLOCKED) {

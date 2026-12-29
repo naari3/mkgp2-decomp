@@ -43,8 +43,7 @@ int ISESlot::Init(KartDriver *owner, int kartSlot, int ownerSlot, int type) {
     item = 0;
     active = 0;
     if (kartSlot == RACESLOT_CPU_KART) {
-        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(ownerSlot);
-        int index = slot->target;
+        int index = GetRaceContextPtr()->GetIfAlive(ownerSlot)->target;
         if (index < 0) {
             return 0;
         }

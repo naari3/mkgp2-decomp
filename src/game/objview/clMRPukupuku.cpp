@@ -77,7 +77,7 @@ void clMRPukupuku::Update() {
             s->bob = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * s->t) - MTXDegToRad(90.0f);
             s->yaw += MTXDegToRad(30.0f) * LookupSin(6.0f * (MTXDegToRad(360.0f) * s->t));
             if (s->t > 1.0f) {
-                s->timer = 0x3c;
+                s->timer = 60;
             }
         }
     }

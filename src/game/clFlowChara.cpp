@@ -44,10 +44,12 @@
 #include "game/types/mtx_fns.h"
 #include "game/JObjInline.h"
 #include "game/types/teSingleton.h"
-static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
+/* Frames of the select model's animation: the idle loop (0-120), then the
+ * pose after the confirm (140-220, held on its last frame). */
+static const float modelAnimFrames[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
 static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
-static const float selectScale[3] = { 3.6f, 0.0f, 0.0f };
+static const float selectModelOffset[3] = { 3.6f, 0.0f, 0.0f };
 
 extern "C" {
 extern signed char g_charaStatTable[3][13][3];
@@ -157,7 +159,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(RES_CHARASEL_STAT_NAMES);
     PreloadResource(RES_CHARASEL_BAR);
     PreloadResource(RES_CHARASEL_STARS_EMPTY);
-    for (int i = 0; i < 0xd; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         PreloadResource((int)g_charaFrameParams[i].animA);
         PreloadResource((int)g_charaFrameParams[i].animB);
     }
@@ -169,7 +171,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(RES_CHARASEL_STAR);
     PreloadResource(RES_CHARASEL_STAR_ALPHA);
     PreloadResource(RES_COIN_PRIZE_TUNE);
-    for (int i = 0; i < 0xd; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         sprites[i] = 0;
         g_charaFrameParams[i].index = 0;
     }
@@ -190,7 +192,7 @@ clFlowChara::clFlowChara() {
     stats[1] = 0;
     stats[2] = 0;
     texMgr = new TextManager;
-    for (int i = 0; i < 0xd; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         int f = CharacterAtSlot(i);
         if (f == (signed char)g_playerData.lastCharacter) {
             selection = i;
@@ -214,7 +216,7 @@ clFlowChara::clFlowChara() {
         rightArrow->layer = 5;
     }
     int mileage = GetCoinMilage(&g_playerData);
-    for (int k = 0; k < 0xd; k++) {
+    for (int k = 0; k < CHARA_COUNT; k++) {
         normals[k] = 0;
         alternateNormals[k] = 0;
         models[k] = 0;
@@ -443,7 +445,7 @@ int clFlowChara::Update() {
         }
         if (HandleConfirm() != -1) {
             SetFrameSprite(selection, 0x1F, -1, 1.0f);
-            const float *range = displayScale;
+            const float *range = modelAnimFrames;
             normals[selection]->SetAnimLoop(range[2], 0, 1.0f, range[2], range[3]);
             g_flowHintFade = -1;
             delete leftArrow;
@@ -587,9 +589,9 @@ int clFlowChara::Update() {
         }
         if (normals[selection]) {
             normals[selection]->Exec();
-            if (state >= 3 && normals[selection]->GetAnimFrame() >= (displayScale)[3]) {
+            if (state >= 3 && normals[selection]->GetAnimFrame() >= (modelAnimFrames)[3]) {
                 complete = 1;
-                float end = (displayScale)[3] - 1.0f;
+                float end = (modelAnimFrames)[3] - 1.0f;
                 normals[selection]->SetAnimLoop(end, 0, 1.0f, end, end);
             }
             normals[selection]->DriveAnimMatrix();
@@ -780,14 +782,14 @@ int clFlowChara::CharacterAtSlot(int visualIdx) {
 }
 
 /* The model matrix of the character select (scale 0.36, then the offset of
- * selectScale). ASSUMED: a function of its own, inlined into Update and
+ * selectModelOffset). ASSUMED: a function of its own, inlined into Update and
  * dropped by the linker; its 0.36 sits in the pool between the constants of
  * SetupCharacterDisplay and SetFrameSprite. */
 void clFlowChara::SetupModelMatrix() {
     Mtx scale, rotation, translation;
     PSMTXScale(scale, 0.36f, 0.36f, 0.36f);
     PSMTXRotRad(rotation, 'y', 0.0f);
-    const float *pos = selectScale;
+    const float *pos = selectModelOffset;
     PSMTXTrans(translation, pos[0], pos[1], pos[2]);
     PSMTXIdentity(matrix);
     PSMTXConcat(scale, matrix, matrix);
@@ -812,8 +814,8 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     } else {
         this->cursor = character;
     }
-    const float *scale = displayScale;
-    normals[selection]->SetAnimLoop(scale[0], 0, 1.0f, scale[0], scale[1]);
+    const float *frames = modelAnimFrames;
+    normals[selection]->SetAnimLoop(frames[0], 0, 1.0f, frames[0], frames[1]);
     if (alternateNormals[selection]) {
         alternateNormals[selection]->SetAnimLoop(1.0f);
     }

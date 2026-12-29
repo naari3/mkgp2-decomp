@@ -20,13 +20,6 @@
 #include "game/PCBCheck.h"
 #include "game/speed_curves.h"
 
-/* Private to this file: prototypes as this unit calls them, and the
- * inline constructors of the badge sprite. */
-extern "C" {
-extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
-
-}
-
 static const int taLabels[8][2][2] = {
     { {0xa94, 0xa95}, {0xa96, 0xa97} }, /* CUP_MR */
     { {0xa78, 0xa79}, {0xa7a, 0xa7b} }, /* CUP_DK */

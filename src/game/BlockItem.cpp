@@ -187,10 +187,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 Item_FlyFreeFor(item, &context->timers[1], 5);
                 break;
             } else {
-                if (collision == ITEMCOLL_HIT) {
-                    item->DispatchHit(0, 0, 0);
-                }
-                Item_HitOffKeepTarget(item, &context->target);
+                Item_StrikeAndEnd(item, collision, &context->target);
                 Item_React(item, ITEM_REACT_HIT_KART);
                 return;
             }

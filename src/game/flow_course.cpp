@@ -65,9 +65,6 @@ short g_cupMapIds[8][2] = {
 
 namespace course_sel {
 }
-/* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
- * (CourseIcon *), so this file keeps a void * view and cannot include
- * SpriteHandle.h (PreloadResource below comes from it too). */
 namespace course_update {
 
 /* clFlowCourse::Update, 801CF360..801D0C30 (6352 bytes). */
@@ -181,8 +178,7 @@ extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
 #include "game/PCBCheck.h"
 #include "game/Debug.h"
-/* from SpriteHandle.h, which this file cannot include (see the note at the top) */
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
@@ -257,7 +253,7 @@ clFlowCourse::clFlowCourse() {
     short(*mapIds)[2];
     SpriteSystem_EnsureInit();
     if (!PCBComm_PackAndTriggerCardSnapshot()) {
-        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 0xA1);
+        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 161);
     }
     for (i = 0; i < 9; i++) {
         PreloadResource(course_data::g_courseRowLayouts[i].thumb);
@@ -638,6 +634,9 @@ int clFlowCourse::Update() {
             float y =
                 g_courseRowLayouts[selected].y + t * (218.0f - g_courseRowLayouts[selected].y);
             float x;
+            /* Original bug: the page test uses this cabinet's own selection,
+             * and `> 8` misses course 8, which is on the second page too
+             * (UpdateRemoteIcons tests `>= 8`; original_bugs.md). */
             if (selection > 8) {
                 float from = g_courseRowLayouts[selected].x - 640.0f;
                 x = from + t * (320.0f - from);
@@ -1095,6 +1094,7 @@ int clFlowCourse::AdvanceRow(int index) {
     return 1;
 }
 
+/* UpdatePreview with FlowCourse_GetCup written out; nothing calls it. */
 void clFlowCourse::SetCourse(int index) {
     int cup = index / 2;
     int cupId;
@@ -1152,7 +1152,8 @@ void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
                 CourseIcon **slot = &self->icons[i];
                 CourseIcon *icon = *slot;
                 a = ShowPeerIcon(*icon, *layout, pageX);
-                if (self->state >= 3) a = 0.0f;
+                /* hidden once the pick is shown, and while the page scrolls (98, 99) */
+                if (self->state >= clFlowCourse::STATE_VS_SHOW_PICK) a = 0.0f;
                 if (self->selection / 8 != selected / 8) a = 0.0f;
                 SetWhiteAlpha(&(*slot)->ctrl, a);
             }

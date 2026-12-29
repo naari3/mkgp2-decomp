@@ -136,7 +136,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     player = &g_playerData;
     brakeHeld = 0;
     brakePressed = 0;
-    timeout = 0x708;
+    timeout = 1800;
     timeSpr = clMnTimeSprTask_Create(0, 0);
     timeSpr->SetPos(586.0f, 55.0f);
     pedalSpr = clMnPedalSprTask_Create(PEDALS_DONE, 0, 0);
@@ -228,11 +228,9 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         blink = 0.0f;
         fade50 = 60.0f;
         fade54 = 25.0f;
-        {
-            i = volume;
-            if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
-            }
+        i = volume;
+        if (clStream_IsPlaying(BGM_SYS_SLT)) {
+            clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
         }
         break;
     case PAGE_ITEM:

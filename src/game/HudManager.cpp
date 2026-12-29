@@ -157,8 +157,7 @@ void HudManager::SetCurrentLap(int currentLap) {
 
 void HudManager::SetTotalLaps(int totalLaps) {
     if (parts[HUD_LAP] != 0) {
-        clLapDisp *disp = dynamic_cast<clLapDisp *>(parts[HUD_LAP]);
-        disp->SetTotalLaps(totalLaps);
+        dynamic_cast<clLapDisp *>(parts[HUD_LAP])->SetTotalLaps(totalLaps);
     }
 }
 
@@ -187,8 +186,7 @@ void HudManager::SetScale(float) {}
 
 void HudManager::SetRacePosition(int newPosition) {
     if (parts[HUD_RANK] != 0) {
-        clRnkDisp *disp = dynamic_cast<clRnkDisp *>(parts[HUD_RANK]);
-        disp->SetPosition(newPosition);
+        dynamic_cast<clRnkDisp *>(parts[HUD_RANK])->SetPosition(newPosition);
     }
 }
 
@@ -249,8 +247,7 @@ bool HudManager::ResultOverlayDone() const { return !list->Contains(0x10); }
 
 void HudManager::ShowTimeUp() {
     if (!list->Contains(0x13)) {
-        clCTaskManager *tasks = list.get();
-        tasks->Add(clTimeupDisp::Create(4, 0x13), 0);
+        list.get()->Add(clTimeupDisp::Create(4, 0x13), 0);
     }
 }
 

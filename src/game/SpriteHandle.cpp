@@ -3,6 +3,7 @@
 #include <dolphin/gx.h>
 #include "game/clItemBoxManager.h"
 #include "game/SpriteHandle.h"
+#include "game/Swap.h"
 #include "game/DisplayBuffer.h"
 extern "C" {
 /* Sprite handles, 0x8011D890..0x801223E8: texture slot loading
@@ -321,9 +322,7 @@ void ResCtrl::Clear() {
 
 static void SortPair(float &a, float &b) {
     if (a > b) {
-        float t = a;
-        a = b;
-        b = t;
+        Swap(a, b);
     }
 }
 
@@ -611,8 +610,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         }
         e = FindSlot(ResourceTable_GetGroupKey(resId));
     }
-    SpriteNode *node = g_spriteList->Alloc();
-    int index = node->index;
+    int index = g_spriteList->Alloc()->index;
     SpriteHandle *h = &g_SpriteHandlePool[index];
     h->active = 1;
     h->type = type;
@@ -687,14 +685,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->texUV[1][0] = iw * (h->texW - 1.0f) + h->texUV[0][0];
         h->texUV[1][1] = ih * (h->texH - 1.0f) + h->texUV[0][1];
         if (h->flip & 1) {
-            float t = h->texUV[0][0];
-            h->texUV[0][0] = h->texUV[1][0];
-            h->texUV[1][0] = t;
+            Swap(h->texUV[0][0], h->texUV[1][0]);
         }
         if (h->flip & 2) {
-            float t = h->texUV[0][1];
-            h->texUV[0][1] = h->texUV[1][1];
-            h->texUV[1][1] = t;
+            Swap(h->texUV[0][1], h->texUV[1][1]);
         }
     }
     if (chainId == -1) {
@@ -736,14 +730,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 uv[1][0] = iw2 * (w2 - 1.0f) + uv[0][0];
                 uv[1][1] = ih2 * (h2 - 1.0f) + uv[0][1];
                 if (flipX) {
-                    float t = uv[0][0];
-                    uv[0][0] = uv[1][0];
-                    uv[1][0] = t;
+                    Swap(uv[0][0], uv[1][0]);
                 }
                 if (flipY) {
-                    float t = uv[0][1];
-                    uv[0][1] = uv[1][1];
-                    uv[1][1] = t;
+                    Swap(uv[0][1], uv[1][1]);
                 }
                 h->uv2[0][0] = uv[0][0];
                 h->uv2[0][1] = uv[0][1];
@@ -926,14 +916,10 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
             s->texUV[1][0] = iw * (s->texW - 1.0f) + s->texUV[0][0];
             s->texUV[1][1] = ih * (s->texH - 1.0f) + s->texUV[0][1];
             if (s->flip & 1) {
-                float t = s->texUV[0][0];
-                s->texUV[0][0] = s->texUV[1][0];
-                s->texUV[1][0] = t;
+                Swap(s->texUV[0][0], s->texUV[1][0]);
             }
             if (s->flip & 2) {
-                float t = s->texUV[0][1];
-                s->texUV[0][1] = s->texUV[1][1];
-                s->texUV[1][1] = t;
+                Swap(s->texUV[0][1], s->texUV[1][1]);
             }
             s->hasTex2 = 0;
             id = ResourceTable_GetChainNextId(id);
@@ -969,14 +955,10 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
                     uv[2] = iw2 * (w2 - 1.0f) + uv[0];
                     uv[3] = ih2 * (h2 - 1.0f) + uv[1];
                     if (s->flip & 1) {
-                        float t = uv[0];
-                        uv[0] = uv[2];
-                        uv[2] = t;
+                        Swap(uv[0], uv[2]);
                     }
                     if (s->flip & 2) {
-                        float t = uv[1];
-                        uv[1] = uv[3];
-                        uv[3] = t;
+                        Swap(uv[1], uv[3]);
                     }
                     s->uv2[0][0] = uv[0];
                     s->uv2[0][1] = uv[1];

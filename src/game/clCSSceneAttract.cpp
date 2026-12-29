@@ -170,6 +170,31 @@ extern "C" {
 #include <dolphin/gx/GXTransform.h>
 class clRankLog;
 extern const float g_attractFadeFrames;
+
+/* The black over a scene that runs for `end` frames: from full to none at its
+ * start and back at its end. */
+static inline void Attract_FadeInOut(float &alpha, float &t, float end)
+{
+    float fade = g_attractFadeFrames;
+    if (t < fade) {
+        alpha = Saturate<float>(1.0f - t / fade, 0.0f, 1.0f);
+    } else if (t > end - fade) {
+        alpha = Saturate<float>((t - (end - fade)) / fade, 0.0f, 1.0f);
+    } else {
+        alpha = 0.0f;
+    }
+}
+
+/* The same at the end only. */
+static inline void Attract_FadeOut(float &alpha, float &t, float end)
+{
+    float fade = g_attractFadeFrames;
+    if (t > end - fade) {
+        alpha = Saturate<float>((t - (end - fade)) / fade, 0.0f, 1.0f);
+    } else {
+        alpha = 0.0f;
+    }
+}
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
 #include "sysdolphin/baselib/lobj.h"
@@ -2005,16 +2030,7 @@ inline void clCSPartsExplain::Update() {
     }
     GXDrawDone();
     cache->ReleaseUnused();
-    {
-        const float fadeLen = g_attractFadeFrames;
-        if (this->t < fadeLen) {
-            alpha = Saturate<float>(1.0f - this->t / fadeLen, 0.0f, 1.0f);
-        } else if (this->t > 900.0f - fadeLen) {
-            alpha = Saturate<float>((this->t - (900.0f - fadeLen)) / fadeLen, 0.0f, 1.0f);
-        } else {
-            alpha = 0.0f;
-        }
-    }
+    Attract_FadeInOut(alpha, this->t, 900.0f);
     this->t += 1.0f;
     if (this->t >= 900.0f) {
         state = STATE_DONE;
@@ -2342,8 +2358,6 @@ inline unsigned char clCSPartsRanking::IsDone() {
     return state == STATE_DONE;
 }
 inline void clCSPartsRanking::Update() {
-    float fade;
-    float now;
     int i;
     const char *name;
     float slideL;
@@ -2461,15 +2475,7 @@ inline void clCSPartsRanking::Update() {
     if (!started) {
         started = 1;
     }
-    fade = g_attractFadeFrames;
-    now = t;
-    if (now < fade) {
-        alpha = Saturate<float>(1.0f - now / fade, 0.0f, 1.0f);
-    } else if (now > 300.0f - fade) {
-        alpha = Saturate<float>((now - (300.0f - fade)) / fade, 0.0f, 1.0f);
-    } else {
-        alpha = 0.0f;
-    }
+    Attract_FadeInOut(alpha, t, 300.0f);
     if ((t += 1.0f) >= 300.0f) {
         state = STATE_DONE;
     }
@@ -2798,14 +2804,7 @@ inline void clCSPartsSales::Update() {
     GXDrawDone();
     list->ReleaseUnused();
     t += 1.0f;
-    {
-        const float fadeLen = g_attractFadeFrames;
-        if (t > 2100.0f - fadeLen) {
-            alpha = Saturate<float>((t - (2100.0f - fadeLen)) / fadeLen, 0.0f, 1.0f);
-        } else {
-            alpha = 0.0f;
-        }
-    }
+    Attract_FadeOut(alpha, t, 2100.0f);
     if (t >= 2100.0f) {
         state = STATE_DONE;
     }
@@ -3403,7 +3402,7 @@ void clCSPartsSales2::Draw() {
                     effects[i]->SubmitRender();
                 }
             }
-            if (mode < SALES_CUT20 || timer < 0xB4) {
+            if (mode < SALES_CUT20 || timer < 180) {
                 models[mode]->RenderJObjTree(7);
             }
             Scene_DrawItemsAndFlush();
@@ -3418,7 +3417,7 @@ void clCSPartsSales2::Draw() {
     }
     if (isEnglishVersion() == 1) {
         if (mode == SALES_CUT4) {
-            if (timer >= 0xD2) {
+            if (timer >= 210) {
                 float a;
                 float t = (float)timer - 210.0f;
                 if (t <= 7.0f) {
@@ -3432,7 +3431,7 @@ void clCSPartsSales2::Draw() {
                 RaceDrawLogo(a);
             }
         } else if (mode == SALES_CUT20) {
-            if (timer >= 0x78) {
+            if (timer >= 120) {
                 float a;
                 float t = (float)timer - 120.0f;
                 if (t <= 5.0f) {
@@ -3447,7 +3446,7 @@ void clCSPartsSales2::Draw() {
             }
         }
     }
-    if (mode == SALES_CUT20 && timer >= 0xAA) {
+    if (mode == SALES_CUT20 && timer >= 170) {
         float a;
         float t = (float)timer - 170.0f;
         if (t <= 3.0f) {

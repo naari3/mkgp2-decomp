@@ -406,7 +406,7 @@ clFlowBtPlease::clFlowBtPlease() {
                 15, (float)((count & 1) == 0 ? -146 : 768), (float)((count & 1) == 0 ? 174 : 466),
                 (float)(count / 2 == 0 ? 206 : 346), count, slot->info.display.screen, slot->info.display.character,
                 (slot->info.classes.bytes.kart >= KART_ORIGINAL ? 1 : 0) != 0, slot->info.classes.bytes.mode, name,
-                number, title, !FaceEffect_IsSlotActive(i) ? -1 : PCB_SLOT_WINS(slot, info.classes.half.wins), world,
+                number, title, !FaceEffect_IsSlotActive(i) ? -1 : PCB_SLOT_FRAME(slot, info.classes.half.frame), world,
                 lights);
             players[i] = plate;
             list.push_back(plate);

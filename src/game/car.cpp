@@ -506,6 +506,8 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
     clCollPlayer() : frame(0) {}
+    void Add(clCarObject *car) { list.push_back(car); }
+    void Remove(clCarObject *const car) { list.remove(car); }
     virtual ~clCollPlayer();
     void RunCollisionSweep();
     std::list<clCarObject *> list; /* 0x4: the karts */
@@ -991,8 +993,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
-        clPlayCamera *cam = camera.get();
-        cam->SetTargetSaturation(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
+        camera.get()->SetTargetSaturation(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
         camera->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(movement->orientation.m[3][0], movement->orientation.m[3][1],
                                   movement->orientation.m[3][2], movement->orientation.m[2][0],
@@ -1045,9 +1046,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     }
     g_carObjectCount++;
     if (g_gameMode != GAMEMODE_TA) {
-        clCarObject *me = this;
-        clCollPlayer *l = clCollPlayer::GetInstance();
-        l->list.push_back(me);
+        clCollPlayer::GetInstance()->Add(this);
     }
     {
         ScopedTimer timer(METRIC_PLAYER);
@@ -1082,15 +1081,10 @@ clCarObject::~clCarObject() {
     if (isPlayer == 1 && keepWheelState == 0) {
         ResetWheel();
     }
-    {
-        clCarObject *const me = this;
-        clCollPlayer::GetInstance()->list.remove(me);
-    }
-    {
-        if (clCollPlayer::GetInstance() != 0) {
-            if (--g_carObjectCount <= 0) {
-                clCollPlayer::DeleteInstance();
-            }
+    clCollPlayer::GetInstance()->Remove(this);
+    if (clCollPlayer::GetInstance() != 0) {
+        if (--g_carObjectCount <= 0) {
+            clCollPlayer::DeleteInstance();
         }
     }
     delete probe58;
@@ -1578,10 +1572,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             if (stateBlock->damage->IsActive() == 0) {
                 visual->SetTerrainTypes(terrainL, terrainR);
             }
-            {
-                KartAudioChannel *snd = audio.get();
-                snd->SetSurfaceSE(terrainL, terrainR, movement->CalcSpeedWithCoinBonus(0));
-            }
+            audio.get()->SetSurfaceSE(terrainL, terrainR, movement->CalcSpeedWithCoinBonus(0));
             if (movement->landed == 1) {
                 visual->ResumeTireEffect(2.3f * airTime);
                 ShakeWheel();

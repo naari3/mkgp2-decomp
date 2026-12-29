@@ -152,9 +152,7 @@ static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];
     p->scale = 1.0f + NextRand48(o->scaleIndex);
-    {
-        p->growth = 0.05f * NextRand48(o->scaleIndex) + 0.05f;
-    }
+    p->growth = 0.05f * NextRand48(o->scaleIndex) + 0.05f;
     p->alpha = 1.0f;
     p->velocity.x = 4.0f * NextRand64(o->velocityIndex) - 2.0f;
     p->velocity.y = 2.0f * NextRand64(o->velocityIndex) - 1.0f;

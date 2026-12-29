@@ -374,30 +374,28 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
 /* Frees the kart, tyres, driver, bones, animations and ponytail, and gives
  * back the camera and light. */
 clCSKartModel::~clCSKartModel() {
-    {
-        if (kart) {
-            delete kart;
-        }
-        if (tires) {
-            delete tires;
-        }
-        if (driver) {
-            delete driver;
-        }
-        if (bonePose) {
-            delete bonePose;
-        }
-        for (int i = 0; i < 4; i++) {
-            if (anims[i]) {
-                delete anims[i];
-            }
-        }
-        if (ponytail) {
-            delete ponytail;
-        }
-        OrthoCam_Release();
-        PreviewLight_Release();
+    if (kart) {
+        delete kart;
     }
+    if (tires) {
+        delete tires;
+    }
+    if (driver) {
+        delete driver;
+    }
+    if (bonePose) {
+        delete bonePose;
+    }
+    for (int i = 0; i < 4; i++) {
+        if (anims[i]) {
+            delete anims[i];
+        }
+    }
+    if (ponytail) {
+        delete ponytail;
+    }
+    OrthoCam_Release();
+    PreviewLight_Release();
 }
 
 /* The character's win animation, Peach with the open hand, the others with

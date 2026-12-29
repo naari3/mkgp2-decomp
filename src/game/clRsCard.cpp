@@ -373,8 +373,7 @@ void clRsCard::Initial() {
             message->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
-            clMnTaskManager *list = this->list.get();
-            list->Add(clMnCardT01_Create(TASK_SELECT), 40);
+            this->list->Add(clMnCardT01_Create(TASK_SELECT), 40);
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             state = STATE_SELECT;
         }

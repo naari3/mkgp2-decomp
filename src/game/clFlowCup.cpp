@@ -64,7 +64,8 @@ CupIcon g_cupIconIds[10] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-short g_cupMusicIds[10] = {
+/* The cup banner under the tiles (RES_CUPSEL_BANNER_*), by cursor. */
+short g_cupBannerIds[10] = {
     0x1744, 0x1745, 0x1746, 0x1747, 0x1748, 0x1749, 0x174A, 0x174B, 0, 0,
 };
 
@@ -101,7 +102,7 @@ const CupSide g_cupArrowPositions[8] = {
     { 446.0f, 192.0f, -130.0f, 526.0f, 192.0f, -50.0f },
     { 508.0f, 195.0f, 130.0f, 604.0f, 195.0f, 50.0f }
 };
-extern short g_cupMusicIds[];
+extern short g_cupBannerIds[];
 
 inline void clFlowCup::SetPairAlpha(float a) {
     pairs[0].nextMark->alpha = a;
@@ -116,13 +117,13 @@ inline void clFlowCup::SetPairAlpha(float a) {
     pairAlpha = a;
 }
 
-inline void clFlowCup::PlayCupMusic(int sel) {
-    if (music != 0 && musicState == 1) {
-        musicSel = sel;
-        music->SetupAnim(0x183, 0, 0);
-        music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[musicSel]);
-        music->Preload();
-        music->SetLoop(1);
+inline void clFlowCup::ShowCupBanner(int sel) {
+    if (banner != 0 && bannerState == 1) {
+        bannerSel = sel;
+        banner->SetupAnim(0x183, 0, 0);
+        banner->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupBannerIds[bannerSel]);
+        banner->Preload();
+        banner->SetLoop(1);
     }
 }
 
@@ -217,8 +218,8 @@ clFlowCup::clFlowCup() {
     advance = 0;
     timer = 0;
     pageBack = 0;
-    music = 0;
-    musicState = 0;
+    banner = 0;
+    bannerState = 0;
     message = 0;
     unlockedRounds = 0;
     showPageBack = 0;
@@ -291,7 +292,7 @@ clFlowCup::clFlowCup() {
     InitBGM();
     FlowTimer_Set(-1.0f);
     SetupBgSprites(1);
-    CreateMusic();
+    CreateBanner();
     InitRumbleController(1);
 }
 
@@ -311,7 +312,7 @@ clFlowCup::~clFlowCup() {
     delete pageTitle;
     delete pageCaption;
     delete message;
-    delete music;
+    delete banner;
     delete switchBack;
     delete switchTitle;
     delete switchCaption;
@@ -330,10 +331,10 @@ clFlowCup::~clFlowCup() {
  * after another and at frame 60 starts the timer, arrows and lamp;
  * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
  * is open; past the last cup of the first page to the second, ura, page once
- * the class's ura rounds are open, and back) and plays the cup's music, and a
+ * the class's ura rounds are open, and back) and shows the cup's banner, and a
  * press or the time running out sets the course parameters of the cup;
  * STATE_DECIDED leaves the chosen tile at frame 60; STATE_CLOSE slides the
- * frame out and returns the next scene once the music banner is gone;
+ * frame out and returns the next scene once the banner has played out;
  * STATE_PAGE_TURN slides the pages over 20 frames. Returns -1 until then. */
 int clFlowCup::Update() {
     int i;
@@ -453,7 +454,7 @@ int clFlowCup::Update() {
         if (prev != cursor) {
             SetTileState(prev, TILE_UNSELECTED);
             SetTileState(cursor, TILE_SELECTED);
-            PlayCupMusic(cursor);
+            ShowCupBanner(cursor);
             UpdateSides();
             PlaySelectChangeSE();
         }
@@ -520,11 +521,11 @@ int clFlowCup::Update() {
         if (timer == 60) {
             SetTileState(cursor, TILE_LEAVE);
             FlowGuide_Close();
-            if (music != 0 && musicState == 1) {
-                musicState = 2;
-                music->SetupAnim(0x35, 0, 0);
-                music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[musicSel]);
-                music->Preload();
+            if (banner != 0 && bannerState == 1) {
+                bannerState = 2;
+                banner->SetupAnim(0x35, 0, 0);
+                banner->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupBannerIds[bannerSel]);
+                banner->Preload();
             }
             showPageBack = 0;
             timer = 0;
@@ -537,7 +538,7 @@ int clFlowCup::Update() {
             SetPairAlpha(1.0f - (float)timer / 10.0f);
             frameSlideX = -640.0f * ((float)timer / 10.0f);
         }
-        if (timer >= 22 && music == 0) {
+        if (timer >= 22 && banner == 0) {
             return nextScene;
         }
         break;
@@ -609,15 +610,15 @@ int clFlowCup::Update() {
     for (i = 0; i < 9; i++) {
         TickSlot(i);
     }
-    if (music != 0 && music->AdvanceAnim(0.0165f) == 0) {
-        if (musicState == 0) {
-            musicState++;
-            PlayCupMusic(musicSel);
+    if (banner != 0 && banner->AdvanceAnim(0.0165f) == 0) {
+        if (bannerState == 0) {
+            bannerState++;
+            ShowCupBanner(bannerSel);
         }
-        if (musicState == 2) {
-            delete music;
-            music = 0;
-            musicState++;
+        if (bannerState == 2) {
+            delete banner;
+            banner = 0;
+            bannerState++;
         }
     }
     for (j = 0; j < 4; j++) {
@@ -648,8 +649,8 @@ void clFlowCup::Draw() {
     if (pageBack != 0) {
         pageBack->Draw();
     }
-    if (music != 0) {
-        music->Draw();
+    if (banner != 0) {
+        banner->Draw();
     }
     if (pageCaption != 0) {
         pageCaption->Draw();
@@ -933,14 +934,14 @@ void clFlowCup::RefreshUnlocks(int) {
 }
 
 /* Generated first (see StopTimer): their constants open the pool. */
-void clFlowCup::CreateMusic() {
-    if (music == 0) {
-        musicState = 0;
-        musicSel = 0;
-        music = new Sprite(0x36, 0, 0);
-        music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[0]);
-        music->Preload();
-        music->SetPos(320.0f, 370.0f);
+void clFlowCup::CreateBanner() {
+    if (banner == 0) {
+        bannerState = 0;
+        bannerSel = 0;
+        banner = new Sprite(0x36, 0, 0);
+        banner->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupBannerIds[0]);
+        banner->Preload();
+        banner->SetPos(320.0f, 370.0f);
     }
 }
 

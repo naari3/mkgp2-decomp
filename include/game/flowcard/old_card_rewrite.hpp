@@ -166,7 +166,11 @@ inline void OldCardRewrite::Finish() {
     SetRumbleOutput(0, 0);
 }
 
-inline bool OldCardRewrite::EjectDone() {
+/* Shows the error of the eject, if any: true on an error. Original slip:
+ * the empty-dispenser case sets only the text, and the constructor never
+ * sets errCode, so the "E" line shows whatever the allocation held
+ * (original_bugs.md). */
+inline bool OldCardRewrite::EjectFailed() {
     switch (Sci2Card_GetJobResult()) {
     case CARDRW_ERR_PRINTER:
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
@@ -193,7 +197,7 @@ inline bool OldCardRewrite::EjectDone() {
 
 inline void OldCardRewrite::TickEject() {
     if (card_eject_state_machine() == 1) {
-        if (!EjectDone()) {
+        if (!EjectFailed()) {
             Finish();
             this->state = OldCardRewrite::STATE_CLOSE;
         }

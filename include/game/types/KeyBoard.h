@@ -15,7 +15,7 @@ struct KeyBoard {
      * page and return the new page (0-3). */
     enum Group { GROUP_BACK = 3, GROUP_END = 4 };
     enum Action { ACTION_NONE = -1, ACTION_BACK = 4, ACTION_END = 5 };
-    unsigned char ascii;
+    unsigned char kana; /* 1 in the Japanese build: pages 0 and 1 (kana) are offered; with 0 only pages 2-3 and the buttons */
     std::vector<KeyGroup> groups;
     int group;
     int page;
@@ -35,7 +35,7 @@ struct KeyBoard {
     inline int PeekAction();
     inline int TakeAction();
     inline void RestoreLayout();
-    KeyBoard(int a) : ascii(a), groups(5) {
+    KeyBoard(int a) : kana(a), groups(5) {
         group = -1;
         page = (unsigned char)a == 1 ? 0 : 2;
         shift = 0;

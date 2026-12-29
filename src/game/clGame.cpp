@@ -4370,7 +4370,7 @@ unsigned char g_pcbSendStatusFlag2; /* 806D12C4: the same, nothing sets it */
 signed char g_isPcbHost; /* 806D12C5 */
 int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
 enum CcClass g_ccClass; /* 806D12CC */
-int g_consecutiveWinsTier; /* 806D12D0 */
+int g_namCamFrameChoice; /* 806D12D0: the NamCam photo frame picked (0 the character's, 1-10 a wig) */
 unsigned char g_firstPersonView; /* 806D12D4 */
 unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
 int g_rankSlotCount; /* 806D12D8 */
@@ -4479,7 +4479,7 @@ clGame::clGame() {
     g_playConfirmed = 0;
     g_kartVariant = -1;
     g_raceRewardItem = -1;
-    g_consecutiveWinsTier = 0;
+    g_namCamFrameChoice = 0;
     g_syncCupId = -1;
     PlayerData_ResetForFlow();
     TaPassword_Clear();
@@ -4574,7 +4574,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
     g_localPcbRole = PCBROLE_NONE;
-    g_consecutiveWinsTier = 0;
+    g_namCamFrameChoice = 0;
     g_playConfirmed = 0;
     ApplyCourse(CUP_MR, 0, 0, 0);
 
@@ -6773,11 +6773,9 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         }
         DebugPrintf("nameCheck %2d 1st : %s\n", group, first);
         DebugPrintf("nameCheck %2d 2nd : %s\n", group, second);
-        {
-            for (int word = 0; word < 1067; word++) {
-                if (NAMECODE_STRCMP(sBannedWords[word], first) == 0) return 1;
-                if (NAMECODE_STRCMP(sBannedWords[word], second) == 0) return 1;
-            }
+        for (int word = 0; word < 1067; word++) {
+            if (NAMECODE_STRCMP(sBannedWords[word], first) == 0) return 1;
+            if (NAMECODE_STRCMP(sBannedWords[word], second) == 0) return 1;
         }
     }
     for (group = 0; group < 12; group++) {
@@ -6813,11 +6811,9 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                     if (!found) { invalid = 1; break; }
                 }
                 if (invalid == 1) break;
-                {
-                    for (NameCode *p = open + 1; *p != *close; p++) {
-                        for (int j = 0; (unsigned int)j < 5; j++) {
-                            if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
-                        }
+                for (NameCode *p = open + 1; *p != *close; p++) {
+                    for (int j = 0; (unsigned int)j < 5; j++) {
+                        if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
                     }
                 }
                 break;

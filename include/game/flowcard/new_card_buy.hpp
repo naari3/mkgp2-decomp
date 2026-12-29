@@ -74,7 +74,7 @@ inline void NewCardBuy::TickChoice() {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
             this->credit->Show();
             this->state = NewCardBuy::STATE_CREDIT;
-            this->panel->state = 1;
+            this->panel->state = ChoicePanel::STATE_CHOOSING;
             if (GetInput()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }

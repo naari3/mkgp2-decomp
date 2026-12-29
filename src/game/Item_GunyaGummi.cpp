@@ -291,13 +291,9 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     }
     self->EaseScale(2.0f);
     self->velocity.y += -0.1f;
-    {
-        self->scale /= (0.2f * sinf(w->u14.angle) + 1.0f);
-    }
+    self->scale /= (0.2f * sinf(w->u14.angle) + 1.0f);
     w->u14.angle = Angle_Wrap(DEG_TO_RAD(20.0f) + w->u14.angle);
-    {
-        self->scale *= (0.1f * sinf(w->u14.angle) + 1.0f);
-    }
+    self->scale *= (0.1f * sinf(w->u14.angle) + 1.0f);
 
     int hit = self->CheckCollision();
     switch (hit) {

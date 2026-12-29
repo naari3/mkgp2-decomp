@@ -193,8 +193,9 @@ struct RankKey {
     int value;
 };
 
-/* The win-streak emblems by tier: the score it takes, the name-plate picture
- * and the photo frame (tpl2_namCAMshot_frame*). */
+/* The ten wig frames of the NamCam photo (clFlowNamcam's frames 1-10): the
+ * coin mileage that opens each (as clFlowNamcam's table), the wig picture
+ * used as the name plate, and the photo frame (tpl2_namCAMshot_frame*). */
 static EmblemRes sEmblems[10] = {
     {0x46, RES_CP_WIG_PROFESSOR, RES_NAMCAM_FRAME_WIG_PROFESSOR},
     {0x136, RES_CP_WIG_COWBOY, RES_NAMCAM_FRAME_WIG_COWBOY},
@@ -247,10 +248,10 @@ static int ClampSlot(int slot) {
 }
 
 /* The name plate of a kart: for a player slot the character's name, or the
- * emblem of its win streak once it has a tier (the slot's own wins, or this
- * cabinet's); for a computer kart its CPU name, with the special names 13 and
+ * wig of the NamCam frame it picked, if not the character's own (frame 0), as
+ * the slot sent it or as this cabinet picked it; for a computer kart its CPU name, with the special names 13 and
  * 14 in the Rainbow challenge. */
-int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
+int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotFrame) {
     int who = chara;
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
@@ -260,14 +261,14 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
     }
     if (slot >= 0 && slot <= 3) {
         int res = kNameRes[who];
-        int tier;
-        if (useSlotWins == 1) {
-            tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
+        int frame;
+        if (useSlotFrame == 1) {
+            frame = PCB_SLOT_FRAME(PcbSlot_GetByIndex(slot), info.classes.half.frame);
         } else {
-            tier = g_consecutiveWinsTier;
+            frame = g_namCamFrameChoice;
         }
-        if (tier > 0) {
-            res = sEmblems[tier - 1].id;
+        if (frame > 0) {
+            res = sEmblems[frame - 1].id;
         }
         return res;
     }
@@ -299,7 +300,7 @@ unsigned char FaceEffect_IsEmblemId(int id) {
     return r;
 }
 
-/* The tier index of an emblem picture, -1 if it is not one. */
+/* The wig (0-9) of a wig name plate, -1 if the picture is not one. */
 int FaceEffect_EmblemIndex(int id) {
     if (FaceEffect_IsEmblemId(id) == 0) {
         return -1;
@@ -323,9 +324,9 @@ short FaceEffect_GetEmblemId(int idx) {
 /* The photo, name and emblem pictures of a kart's face panel, when the name
  * camera is fitted, on and a photo was taken (and, for this cabinet's own
  * player, the card allows the photo). 0 and all -1 otherwise. */
-unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, int chara, unsigned char useSlotWins) {
+unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, int chara, unsigned char useSlotFrame) {
     unsigned char ok;
-    if (useSlotWins == 1) {
+    if (useSlotFrame == 1) {
         if (!CameraAvailable_Get()) {
             ok = 0;
         } else if (CameraOff_Get() == 1) {
@@ -348,7 +349,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
     }
     if (ok == 1 && slot != RACESLOT_CPU_KART) {
         *photo = kPhotoRes[slot];
-        *name = FaceEffect_GetNameRes(slot, chara, useSlotWins);
+        *name = FaceEffect_GetNameRes(slot, chara, useSlotFrame);
         *emblem = FaceEffect_GetEmblemRes(slot);
         return 1;
     }

@@ -708,10 +708,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     g_playerData.AddCoinMilage(GetEarnedCoins());
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     ItemDisplay_GetOrCreate();
-    {
-        ItemDisplay *d = ItemDisplay_GetOrCreate();
-        d->styleId = 2;
-    }
+    ItemDisplay_GetOrCreate()->SetStyle(2);
     PreviewModel_InitLists();
     for (int i = 0; i < 4; i++) {
         lines[i] = 0;

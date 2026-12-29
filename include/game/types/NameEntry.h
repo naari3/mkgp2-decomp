@@ -89,16 +89,16 @@ struct NameEntry {
     };
     KeyBoard board;
     NameBuf name;
-    unsigned char started;
+    unsigned char kana; /* a copy of board.kana */
     OwnedSprite frame;
     NameKey *keys[4][15];
     int state;
-    int mode;
+    int mode;  /* the key page shown (0-3, a g_kanaMarkTables index) */
     int col;
     int row;
     float timeLeft;
     std::vector<FadeObj *> nodes;
-    NameEntry(int ascii);
+    NameEntry(int withKana);
     void BuildKeys();
     void Draw();
     void DrawKeys();

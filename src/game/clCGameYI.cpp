@@ -483,10 +483,8 @@ inline void CoinIcons::UpdateIcons() {
         for (int j = 0; j < 9; ++j, ++positions, ++cursor)
             SpriteHandle_SetPos(*cursor, 640.0f * slide + positions->x, positions->y);
     }
-    {
-        for (int i = 0; i < 9; ++i)
-            SpriteHandle_RecomputeCull(icons[i]);
-    }
+    for (int i = 0; i < 9; ++i)
+        SpriteHandle_RecomputeCull(icons[i]);
 }
 
 #include "game/ChallengeInput.h"
@@ -567,8 +565,7 @@ int clCGameYI::Update() {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), render->coins);
                     car->GetDriver()->ResetOnGoal();
                 } else {
-                    KartDriver *render = car->GetDriver();
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0), render->coins);
+                    hud->ShowChallengeResult(0, CalcResultText(0, 0), car->GetDriver()->coins);
                     car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(awards, won);

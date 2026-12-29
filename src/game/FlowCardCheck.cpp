@@ -101,18 +101,9 @@ inline int PlayerData::CardRes(int i) {
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
     float y = kItemY[cursorRow];
-    {
-        Sprite *sprite = grp[4]->sprite;
-        sprite->SetPos(x, y);
-    }
-    {
-        Sprite *sprite = grp[5]->sprite;
-        sprite->SetPos(x, y);
-    }
-    {
-        Sprite *sprite = grp[6]->sprite;
-        sprite->SetPos(x, y);
-    }
+    grp[4]->sprite->SetPos(x, y);
+    grp[5]->sprite->SetPos(x, y);
+    grp[6]->sprite->SetPos(x, y);
     SpriteHandle_SetPos(handle, 320.0f, y);
 }
 
@@ -982,18 +973,9 @@ void clFlowCCCharaItem::Select(int delta) {
         paramId = newParam;
         float x = slots[cursorGroup % 2][cursorSlot];
         float y = kCharaY[cursorGroup / 2];
-        {
-            Sprite *sprite = grp[8]->sprite;
-            sprite->SetPos(x, y);
-        }
-        {
-            Sprite *sprite = grp[9]->sprite;
-            sprite->SetPos(x, y);
-        }
-        {
-            Sprite *sprite = grp[10]->sprite;
-            sprite->SetPos(x, y);
-        }
+        grp[8]->sprite->SetPos(x, y);
+        grp[9]->sprite->SetPos(x, y);
+        grp[10]->sprite->SetPos(x, y);
         if (oldGroup != cursorGroup) {
             grp[oldGroup + 2]->Reload(0x15E);
             grp[cursorGroup + 2]->Reload(0x15F);

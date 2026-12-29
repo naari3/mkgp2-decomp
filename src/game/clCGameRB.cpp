@@ -749,36 +749,34 @@ inline RIRival::~RIRival() {
 
 /* Frees everything the constructor made and the race managers. */
 clCGameRB::~clCGameRB() {
-    {
-        if (g_raceSound) {
-            delete g_raceSound;
-            g_raceSound = 0;
-        }
-        Frame_SetHook(0, 0);
-        g_objCollChecker = 0;
-        delete collision;
-        delete scene;
-        delete lakitu;
-        delete goalCamera;
-        SetPlayerCarObject(0);
-        delete car;
-        delete rival;
-        g_raceCamera = 0;
-        if (shadow) {
-            delete shadow;
-        }
-        if (lights) {
-            HsdRef_Unref(lights);
-        }
-        delete environment;
-        delete hud;
-        delete participants;
-        RaceGame_ReleaseManagers();
-        SetResourceLoadingFlag(0);
-        clRom_PurgeAll();
-        teSingleton<clLineManager>::DeleteInstance();
-        teSingleton<clDrawManager>::DeleteInstance();
+    if (g_raceSound) {
+        delete g_raceSound;
+        g_raceSound = 0;
     }
+    Frame_SetHook(0, 0);
+    g_objCollChecker = 0;
+    delete collision;
+    delete scene;
+    delete lakitu;
+    delete goalCamera;
+    SetPlayerCarObject(0);
+    delete car;
+    delete rival;
+    g_raceCamera = 0;
+    if (shadow) {
+        delete shadow;
+    }
+    if (lights) {
+        HsdRef_Unref(lights);
+    }
+    delete environment;
+    delete hud;
+    delete participants;
+    RaceGame_ReleaseManagers();
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
+    teSingleton<clLineManager>::DeleteInstance();
+    teSingleton<clDrawManager>::DeleteInstance();
 }
 
 /* The index of the route point nearest pos. */
@@ -906,11 +904,9 @@ void RIRival::Tactics() {
         return;
     }
     mtx = car->GetDriver()->GetKartRootMtx();
-    {
-        float (*o)[4] = player->GetKartRootMtx();
-        Mtx_GetTranslation(&me, mtx);
-        Mtx_GetTranslation(&other, o);
-    }
+    float (*o)[4] = player->GetKartRootMtx();
+    Mtx_GetTranslation(&me, mtx);
+    Mtx_GetTranslation(&other, o);
     float dist = follower->CalcDistance(&other, &me);
     PSVECSubtract(&other, &me, &dir);
     PSVECNormalize(&dir, &n);
@@ -996,10 +992,7 @@ void RIRival::Tactics() {
             }
         }
         if (item != 0) {
-            {
-                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(raceSlot);
-                slot->target = 0;
-            }
+            GetRaceContextPtr()->GetIfAlive(raceSlot)->SetTarget(0);
             if (car->GetDriver()->EquipItem(item)) {
                 aimFrames = info->aimFrames;
             } else {

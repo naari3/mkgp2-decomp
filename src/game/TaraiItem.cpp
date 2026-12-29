@@ -126,9 +126,7 @@ void Item_Tick_Tarai(ItemObject *item)
         return;
     }
     Item_Move(item);
-    {
-        item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    }
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
     ItemObject_TickTimers(state->timers);
 }
 
@@ -146,9 +144,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
             Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y,
                 speed, 0.0f);
-            {
-                KartDriver_TransformWorldToLocalY0(&item->position, item->position, state->driver);
-            }
+            KartDriver_TransformWorldToLocalY0(&item->position, item->position, state->driver);
             item->scale = 3.0f;
             item->sprite.alpha = 1.0f;
             item->sprite.animated = 1;
@@ -166,9 +162,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             else item->sprite.animated = 1;
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
-            {
-                item->HoldInHandEuler(bind, sBindRotation, ITEMHOLD_FADE_IN, 3.0f);
-            }
+            item->HoldInHandEuler(bind, sBindRotation, ITEMHOLD_FADE_IN, 3.0f);
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
@@ -189,9 +183,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         case ITEM_STEP_SETUP:
             item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
-            {
-                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
-            }
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
             state->u18.lift = 0.0f;
@@ -209,10 +201,8 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         state->u18.lift = Angle_Wrap(DEG_TO_RAD(30.0f) + state->u18.lift);
         item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->u18.lift);
         item->EaseScale(3.0f);
-        {
-            state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
-                Vec3_ToYaw(&item->velocity), DEG_TO_RAD(45.0f), 30.0f);
-        }
+        state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
+            Vec3_ToYaw(&item->velocity), DEG_TO_RAD(45.0f), 30.0f);
         if (state->target != 0) {
             item->hitState = ITEMHIT_OFF;
             Item_React(item, ITEM_REACT_HIT_KART);
@@ -307,10 +297,8 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             state->u1C.gravity += -0.1f;
             break;
         }
-        {
-            state->u18.lift += state->u1C.gravity;
-            if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
-        }
+        state->u18.lift += state->u1C.gravity;
+        if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
         {
             /* How far above the head joint it rides, by character. */
             float heights[11] = {
@@ -332,9 +320,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind));
                 item->DispatchHit(0, &item->position, state->target);
-                {
-                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
-                }
+                SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                     if (fx != 0) {
@@ -348,9 +334,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 RaceVoice_OnItemBlocked(state->driver, state->target);
             case ITEMCOLL_DEFLECTED:
                 if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
-                {
-                    SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
-                }
+                SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
                 break;
             case ITEMCOLL_HELD:
                 RaceVoice_OnItemHeld(state->driver, state->target);

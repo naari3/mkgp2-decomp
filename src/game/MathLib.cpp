@@ -16,6 +16,7 @@
 #include "game/MathInline.h"
 
 #include "game/MathLib.h"
+#include "game/Swap.h"
 #include "game/types/math_fns.h"
 #include "game/LUT_Trig.h"
 #include "game/Rand.h"
@@ -89,12 +90,6 @@ static void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[3][1] = in[3][1];
     out[3][2] = in[3][2];
     out[3][3] = in[3][3];
-}
-
-static void Swap(float &a, float &b) {
-    float t = a;
-    a = b;
-    b = t;
 }
 
 /* Note the order: t = 1 gives a and t = 0 gives b. The Vec3, Mtx44 and Mtx

@@ -773,8 +773,7 @@ void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNor
             continue;
         }
         clMapAnimHSD *task = new clMapAnimHSD(joint);
-        TaskBucket *bucket = &buckets[group];
-        bucket->push_back(task);
+        (&buckets[group])->push_back(task);
     }
 }
 }

@@ -45,7 +45,7 @@ struct OldCardRewrite {
     unsigned char unused2C; /* cleared by the constructor, never read */
     OldCardRewrite(unsigned char withItems);
     ~OldCardRewrite();
-    bool EjectDone();
+    bool EjectFailed();
     void TickPanelOpen();
     void TickChoice();
     void TickAccepted();

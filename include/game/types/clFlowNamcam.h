@@ -13,7 +13,7 @@ enum { NAMCAM_FRAMES = 0xB };
 class clFlowNamcam : public clFlowProcess {
 public:
     /* 0x04 */ int selection;
-    /* 0x08 */ int count;
+    /* 0x08 */ int count;        /* counts the open wig frames from whatever it held; never read */
     /* 0x0C */ unsigned char complete;
     /* 0x0D */ unsigned char available[NAMCAM_FRAMES];
     /* 0x18 */ unsigned char skip;
@@ -25,14 +25,14 @@ public:
     /* 0x28 */ int syncWait;
     /* 0x2C */ int next;
     /* 0x30 */ Sprite *background;
-    /* 0x34 */ Sprite *title;
+    /* 0x34 */ Sprite *frameCursor;  /* the box over the chosen frame icon */
     /* 0x38 */ Sprite *frameA;
     /* 0x3C */ Sprite *frameB;
     /* 0x40 */ Sprite *slots[2];
-    /* 0x48 */ Sprite *cursorL;
-    /* 0x4C */ Sprite *cursorR;
+    /* 0x48 */ Sprite *countdownL;   /* the photo countdown, from frame 360 */
+    /* 0x4C */ Sprite *countdownR;
     /* 0x50 */ Sprite *icons[NAMCAM_FRAMES];
-    /* 0x7C */ Sprite *labels[0xB];
+    /* 0x7C */ Sprite *labels[NAMCAM_FRAMES];
     /* 0xA8 */ Sprite *prompt;
     /* 0xAC */ NamCamCapture *namcam;
 

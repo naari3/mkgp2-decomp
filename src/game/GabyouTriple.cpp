@@ -280,10 +280,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, &self->position, 0);
-            }
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_StrikeAndEnd(self, hit, &sub->target, 0, &self->position);
             self->velocity.y = 2.0f;
             DrawEffect_FreeAndClear(&sub->fx);
             Item_React(self, ITEM_REACT_HIT_KART);

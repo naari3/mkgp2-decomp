@@ -93,8 +93,7 @@ void clEffectSpeed::Stop() {
     }
     active = 0;
     mode = SPEEDFX_NONE;
-    KartDriver *driver = kart->GetDriver();
-    driver->itemBus->ClearMask(0ULL);
+    kart->GetDriver()->itemBus->ClearMask(0ULL);
 }
 
 clEffectSpeed::clEffectSpeed(clCarObject *p) :

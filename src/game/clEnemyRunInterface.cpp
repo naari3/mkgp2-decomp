@@ -1090,14 +1090,12 @@ bool clEnemyRunInterface::KartCollisionCheck() {
         direction.Scale(-1.6f);
         this->collision.Add(direction);
     }
-    {
-        ApplyHitMovement(movement, this->position, this->previous, 1.0f);
-        if (penetration >= 3.0f) {
-            float yaw = RelativeHitYaw(atan2f(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
-            if (yaw > 180.0f && yaw < 360.0f) render->ReactHitR();
-            else if (yaw > 0.0f && yaw < 180.0f) render->ReactHitL();
-            else render->ReactRear();
-        }
+    ApplyHitMovement(movement, this->position, this->previous, 1.0f);
+    if (penetration >= 3.0f) {
+        float yaw = RelativeHitYaw(atan2f(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
+        if (yaw > 180.0f && yaw < 360.0f) render->ReactHitR();
+        else if (yaw > 0.0f && yaw < 180.0f) render->ReactHitL();
+        else render->ReactRear();
     }
     return 1;
 }
