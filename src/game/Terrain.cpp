@@ -51,6 +51,14 @@ inline int TerrainTri::OutsideEdges(float x, float z) {
     return outside;
 }
 
+static inline void NormalizeInPlace(Vec &normal) {
+    float len = Car_Vec3Length(&normal);
+    float inv = 1.0f / len;
+    normal.x *= inv;
+    normal.y *= inv;
+    normal.z *= inv;
+}
+
 inline float TerrainTri::PlaneSide(float x, float y, float z) {
     return plane[2] * (z - verts[0].z) +
            (plane[0] * (x - verts[0].x) + plane[1] * (y - verts[0].y));
@@ -76,11 +84,7 @@ inline unsigned char TerrainStepper::TriangleEdgeTest(TerrainTri *tri, const Ter
                 normal.x = -(tri->verts[next].z - tri->verts[e].z);
                 normal.y = 0.0f;
                 normal.z = tri->verts[next].x - tri->verts[e].x;
-                float len = Car_Vec3Length(&normal);
-                float inv = 1.0f / len;
-                normal.x *= inv;
-                normal.y *= inv;
-                normal.z *= inv;
+                NormalizeInPlace(normal);
                 return 1;
             }
         }
@@ -198,11 +202,7 @@ unsigned char TerrainStepper::WallSegmentTest(TerrainCell *list, TerrainSegment 
                 normal.x = -(wall->z1 - wall->z0);
                 normal.y = 0.0f;
                 normal.z = wall->x1 - wall->x0;
-                float len = Car_Vec3Length(&normal);
-                float inv = 1.0f / len;
-                normal.x *= inv;
-                normal.y *= inv;
-                normal.z *= inv;
+                NormalizeInPlace(normal);
                 return 1;
             }
         }
