@@ -11,6 +11,7 @@
 #include "game/clFloatCntScheduler.h"
 #include "game/Tachometer.h"
 #include "game/clCoinDisp.h"
+#include "game/SpriteShowInline.h"
 
 static const CountPos countPos[2][6] = {
     {
@@ -70,8 +71,7 @@ clCoinDisp::clCoinDisp(int layer_)
         sprites[3] = e.CreateHandle(layer);
     }
     for (int i = 0; i < 6; i++) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
 }
 
@@ -135,8 +135,7 @@ void clCoinDisp::Update() {
             ReleaseResource(RES_CP_COINS);
             ReleaseResource(RES_CP_COIN_PANEL);
             for (int i = 0; i < 6; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
+                SpriteHandle_Hide(sprites[i]);
             }
             return;
         }
@@ -144,14 +143,7 @@ void clCoinDisp::Update() {
     case STATE_HIDDEN:
         return;
     }
-    if (hideTimer > 0) {
-        hideTimer--;
-        if (hideTimer <= 0) {
-            hideTimer = 0;
-            state = STATE_SLIDE_OUT;
-            slide->Set(0.0f, -220.0f, 7);
-        }
-    }
+    HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, -220.0f);
     if (state >= STATE_HIDDEN) {
         return;
     }
@@ -168,8 +160,7 @@ void clCoinDisp::Update() {
         float s = p->scale * zoom->Value();
         SpriteHandle_SetPos(sprites[i], x, p->y);
         SpriteHandle_SetScale(sprites[i], s, s);
-        SpriteHandle_SetActiveFlag(sprites[i], 1);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Show(sprites[i]);
     }
     Tachometer_SetSlideX(off);
     Tachometer_SetScale(zoom->Value());

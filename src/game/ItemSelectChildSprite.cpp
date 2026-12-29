@@ -10,6 +10,7 @@
 #include "game/SpriteHandle.h"
 #include "game/ItemTables.h"
 #include "game/speed_curves.h"
+#include "game/SpriteShowInline.h"
 
 /* The child layout tables, behind the shared curves in .rodata. */
 extern const Vec2 childOrigins[4] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
@@ -79,8 +80,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     rc.Clear();
     rc.resId = RES_CP_ITEM_FRAME;
     handle = rc.CreateHandle(3);
-    SpriteHandle_SetActiveFlag(handle, 0);
-    SpriteHandle_RecomputeCull(handle);
+    SpriteHandle_Hide(handle);
     overlay = new ItemSelectChildOverlay;
     variant = g_gameMode;
     if (g_cupId == CUP_DN_CHALLENGE) {
@@ -108,8 +108,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
     case STATE_WAIT:
         if (g_countdownPhase < 4) {
             state = STATE_SLIDE_IN;
-            SpriteHandle_SetActiveFlag(handle, 1);
-            SpriteHandle_RecomputeCull(handle);
+            SpriteHandle_Show(handle);
         }
         break;
     case STATE_SLIDE_IN:

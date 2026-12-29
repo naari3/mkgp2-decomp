@@ -11,6 +11,7 @@
 #include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
 #include "game/CounterPop.h"
+#include "game/SpriteShowInline.h"
 
 extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
@@ -66,8 +67,7 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     res.resId = RES_CP_CROWN;
     sprites[3] = res.CreateHandle(layer);
     for (int i = 0; i < 4; ++i) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
 }
 
@@ -97,8 +97,7 @@ void clFaceRank::Draw() {
     float scale = this->scale;
     SpriteHandle_SetPos(sprites[2], x, y);
     SpriteHandle_SetScale(sprites[2], width, 1.4f * 380.0f / 545.0f * scale);
-    SpriteHandle_SetActiveFlag(sprites[2], 1);
-    SpriteHandle_RecomputeCull(sprites[2]);
+    SpriteHandle_Show(sprites[2]);
     int offset = 0;
     float size = this->scale;
     if (photo < 0) {
@@ -108,8 +107,7 @@ void clFaceRank::Draw() {
     }
     SpriteHandle_SetPos(sprites[1], x, y + offset);
     SpriteHandle_SetScale(sprites[1], size, size);
-    SpriteHandle_SetActiveFlag(sprites[1], 1);
-    SpriteHandle_RecomputeCull(sprites[1]);
+    SpriteHandle_Show(sprites[1]);
     active = 0;
     if (g_gameMode != GAMEMODE_TA && render->rank == 0) {
         SpriteHandle_SetPos(sprites[3], x, y - 57.7f);
@@ -155,8 +153,7 @@ extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(laye
 inline void clFaceRank::HideFaceRank() {
     hidden = 1;
     for (int i = 0; i < 4; ++i) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
 }
 /* The player's face with the rank in the HUD: slides in during the countdown,

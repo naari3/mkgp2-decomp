@@ -11,6 +11,7 @@
 #include "game/RaceDigitGapPrivate.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clRecDisp.h"
+#include "game/SpriteShowInline.h"
 
 extern "C" {
 /* Each digit starts where the one before it ends, so the x offsets after the
@@ -122,8 +123,7 @@ DigitPanel::DigitPanel(int layer_)
     ctrl.resId = RES_CP_REC_DIGIT_0;
     for (int i = 0; i < 10; i++) {
         sprites[i] = ctrl.CreateHandle(layer);
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
     SpriteHandle_SetActiveFlag(sprites[0], 0);
 }
@@ -188,8 +188,7 @@ void DigitPanel::Update() {
             state = STATE_HIDDEN;
             offset = 220.0f;
             for (int i = 0; i < 4; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
+                SpriteHandle_Hide(sprites[i]);
             }
             return;
         }
@@ -229,8 +228,7 @@ void DigitPanel::Update() {
                             position.y + g_recDigitOffsets[style][i].y);
         SpriteHandle_SetScale(sprites[i], size, size);
         SpriteLayer_SetResource(sprites[i], resource);
-        SpriteHandle_SetActiveFlag(sprites[i], 1);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Show(sprites[i]);
     }
 }
 
@@ -278,8 +276,7 @@ clRecDisp::clRecDisp(int mode_, int layer_)
         sprites[1] = d.CreateHandle(layer);
     }
     for (int i = 0; i < 4; i++) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
-        SpriteHandle_RecomputeCull(sprites[i]);
+        SpriteHandle_Hide(sprites[i]);
     }
     int variant = 0;
     if (g_gameMode == GAMEMODE_TA) {
@@ -404,8 +401,7 @@ void clRecDisp::Update() {
             state = STATE_HIDDEN;
             offset = 220.0f;
             for (int i = 0; i < 4; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
-                SpriteHandle_RecomputeCull(sprites[i]);
+                SpriteHandle_Hide(sprites[i]);
             }
         }
         break;

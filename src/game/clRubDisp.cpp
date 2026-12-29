@@ -15,6 +15,7 @@
 #include "game/GameIds.h"
 #include "game/types/clRubDisp.h"
 #include "game/ItemAlias.h"
+#include "game/SpriteShowInline.h"
 
 extern "C" {
 /* The four items announced: the rows of the tables below. */
@@ -97,8 +98,7 @@ clRubMark::clRubMark()
         sprites[1] = rc.CreateHandle(3);
         sprites[3] = rc.CreateHandle(3);
         for (int i = 0; i < 4; i++) {
-            SpriteHandle_SetActiveFlag(sprites[i], 0);
-            SpriteHandle_RecomputeCull(sprites[i]);
+            SpriteHandle_Hide(sprites[i]);
         }
     }
 }
@@ -117,8 +117,7 @@ void clRubMark::Show(int id) {
     int src = ItemAlias_DestToSource((unsigned char)id, &found);
     if (src != ITEM_JIGEN_BAKUDAN_SMALL && src != ITEM_JIGEN_BAKUDAN_BIG && src != ITEM_HANDLE_KIN && src != ITEM_MEMAI_KIN) {
         for (int i = 0; i < 4; i++) {
-            SpriteHandle_SetActiveFlag(sprites[i], 0);
-            SpriteHandle_RecomputeCull(sprites[i]);
+            SpriteHandle_Hide(sprites[i]);
         }
         active = 0;
     } else if (!active) {
@@ -176,8 +175,7 @@ void clRubMark::Update() {
     int i;
     if (!active) {
         for (i = 0; i < 4; i++) {
-            SpriteHandle_SetActiveFlag(sprites[i], 0);
-            SpriteHandle_RecomputeCull(sprites[i]);
+            SpriteHandle_Hide(sprites[i]);
         }
         return;
     }
@@ -284,8 +282,7 @@ void clRubBack::Update() {
         }
         if (loop > loops) {
             active = 0;
-            SpriteHandle_SetActiveFlag(sprite, 0);
-            SpriteHandle_RecomputeCull(sprite);
+            SpriteHandle_Hide(sprite);
         }
         SpriteHandle_RecomputeCull(sprite);
     }
@@ -311,8 +308,7 @@ void clRubDisp::Show(int id) {
     clRubBack *f = flash.get();
     if (id == -1) {
         f->active = 0;
-        SpriteHandle_SetActiveFlag(f->sprite, 0);
-        SpriteHandle_RecomputeCull(f->sprite);
+        SpriteHandle_Hide(f->sprite);
     } else {
         if (!f->active) {
             f->active = 1;

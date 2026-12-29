@@ -23,6 +23,7 @@
 #include "game/MenuInputReset.h"
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
+#include "game/SpriteShowInline.h"
 extern "C" {
 class clRankLog;
 struct InputManager;
@@ -45,8 +46,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     res.Show(320.0f, 240.0f);
     res.SetColor(0);
     fade = res.CreateHandle(5);
-    SpriteHandle_SetActiveFlag(fade, 0);
-    SpriteHandle_RecomputeCull(fade);
+    SpriteHandle_Hide(fade);
     for (int i = 0; i <= 3; ++i) {
         memset(GetDisplayContext(i), (char)GetDisplayBufferIndex(), 0x8000);
     }

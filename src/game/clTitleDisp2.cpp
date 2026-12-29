@@ -12,6 +12,7 @@
  * TextManager in Update emits it. */
 #include "game/GlyphTable.h"
 #include "libc/string.h"
+#include "game/SpriteShowInline.h"
 
 /* Title position, and the per-character scale and spacing of the title name
  * (index isEnglishVersion()). */
@@ -104,8 +105,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
                 sprites[i] = rc.CreateHandle(layer);
             }
             for (j = 0; j < count; j++) {
-                SpriteHandle_SetActiveFlag(sprites[j], 0);
-                SpriteHandle_RecomputeCull(sprites[j]);
+                SpriteHandle_Hide(sprites[j]);
             }
         }
     }
@@ -167,14 +167,7 @@ void clTitleDisp2::Update() {
     default:
         return;
     }
-    if (hideTimer > 0) {
-        hideTimer--;
-        if (hideTimer <= 0) {
-            hideTimer = 0;
-            state = STATE_SLIDE_OUT;
-            slide->Set(0.0f, 320.0f, 7);
-        }
-    }
+    HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, 320.0f);
     UpdateSprites();
     for (int j = 0; j < count; j++) {
         SpriteHandle_RecomputeCull(sprites[j]);

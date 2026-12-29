@@ -18,6 +18,8 @@
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/clFloatCntScheduler.h"
+#include "game/SpriteShowInline.h"
+#include "game/CounterPop.h"
 
 /* The display's resources: the icon in front of the digits (another one in
  * the last six seconds) and the first of the ten digits of each size. */
@@ -71,8 +73,7 @@ struct LastSecondsDigit {
         rc.resId = RES_LAST_DIGIT_0;
         rc.mode = RESCTRL_TEV_ADD;
         sprite = rc.CreateHandle(layer);
-        SpriteHandle_SetActiveFlag(sprite, 0);
-        SpriteHandle_RecomputeCull(sprite);
+        SpriteHandle_Hide(sprite);
     }
     ~LastSecondsDigit() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
@@ -85,8 +86,7 @@ struct LastSecondsDigit {
     }
     void Hide() {
         active = 0;
-        SpriteHandle_SetActiveFlag(sprite, 0);
-        SpriteHandle_RecomputeCull(sprite);
+        SpriteHandle_Hide(sprite);
     }
     void Update() {
         if (active) {
@@ -108,8 +108,7 @@ struct LastSecondsDigit {
             float s = scale->Value();
             SpriteHandle_SetPos(sprite, px, sTimerDigitPos[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
-            SpriteHandle_SetActiveFlag(sprite, 1);
-            SpriteHandle_RecomputeCull(sprite);
+            SpriteHandle_Show(sprite);
         }
     }
 };
@@ -129,8 +128,7 @@ clTimDisp::clTimDisp(int layer_)
         rc.resId = RES_TIME_ICON;
         for (int i = 0; i < 4; i++) {
             sprites[i] = rc.CreateHandle(layer);
-            SpriteHandle_SetActiveFlag(sprites[i], 0);
-            SpriteHandle_RecomputeCull(sprites[i]);
+            SpriteHandle_Hide(sprites[i]);
         }
         mark = new LastSecondsDigit(layer);
     }
@@ -204,8 +202,7 @@ void clTimDisp::Update() {
         if (slide->Done()) {
             state = STATE_HIDDEN;
             for (j = 0; j < 4; j++) {
-                SpriteHandle_SetActiveFlag(sprites[j], 0);
-                SpriteHandle_RecomputeCull(sprites[j]);
+                SpriteHandle_Hide(sprites[j]);
             }
             return;
         }
@@ -215,14 +212,7 @@ void clTimDisp::Update() {
     default:
         return;
     }
-    if (hideTimer > 0) {
-        hideTimer--;
-        if (hideTimer <= 0) {
-            hideTimer = 0;
-            state = STATE_SLIDE_OUT;
-            slide->Set(0.0f, 220.0f, 7);
-        }
-    }
+    HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, 220.0f);
     {
         float off, x;
         float v = timeLeft;

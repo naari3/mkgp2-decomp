@@ -26,6 +26,7 @@
 #include "game/clGame.h"
 #include "game/CounterPop.h"
 #include "game/TextRenderer_Draw.h"
+#include "game/SpriteShowInline.h"
 
 /* Draw shows kanaLabels when isEnglishVersion() returns 0, as it always does
  * on this board (BootDispatcher.cpp). */
@@ -78,8 +79,7 @@ clNoDisp::clNoDisp(int layer_)
     ResCtrl ctrl;
     ctrl.resId = resource;
     sprite = ctrl.CreateHandle(layer);
-    SpriteHandle_SetActiveFlag(sprite, 0);
-    SpriteHandle_RecomputeCull(sprite);
+    SpriteHandle_Hide(sprite);
     if (g_gameMode != GAMEMODE_VS) {
         state = STATE_HIDDEN;
     }
@@ -124,8 +124,7 @@ void clNoDisp::Update() {
         slide->Step();
         if (slide->Done()) {
             state = STATE_HIDDEN;
-            SpriteHandle_SetActiveFlag(sprite, 0);
-            SpriteHandle_RecomputeCull(sprite);
+            SpriteHandle_Hide(sprite);
             return;
         }
         break;
@@ -142,8 +141,7 @@ void clNoDisp::Update() {
     float offset = g_nameDispPlatePos[index].x - slide->Value();
     SpriteHandle_SetScale(sprite, scale->Value(), scale->Value());
     SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
-    SpriteHandle_SetActiveFlag(sprite, 1);
-    SpriteHandle_RecomputeCull(sprite);
+    SpriteHandle_Show(sprite);
     scale->Step();
     ScaleCounter_ContinuePop(scale);
 }

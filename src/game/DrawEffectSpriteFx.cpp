@@ -62,6 +62,7 @@
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
 #include "game/FloatStep.h"
+#include "game/SpriteShowInline.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -1674,8 +1675,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
         int behind = frame - 1;
         if (frame >= 0 && frame < 68) {
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
-            SpriteHandle_SetActiveFlag(self->work.handle[0], 1);
-            SpriteHandle_RecomputeCull(self->work.handle[0]);
+            SpriteHandle_Show(self->work.handle[0]);
         } else {
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
@@ -1689,8 +1689,7 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
             Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
                                         (unsigned char)(int)(255.0f * self->work.fade.level));
-            SpriteHandle_SetActiveFlag(self->work.handle[1], 1);
-            SpriteHandle_RecomputeCull(self->work.handle[1]);
+            SpriteHandle_Show(self->work.handle[1]);
         }
         if (self->work.timers[0] > 190) {
             SpriteHandle_Destroy(self->work.handle[0]);
