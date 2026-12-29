@@ -94,7 +94,6 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
  * thrown, bouncing along the ground; its reaction decides how it ends. It
  * pulses in size, and its glow trail follows it. */
 void Item_Tick_FireBall(ItemObject *self) {
-    int i;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float mA[4][4];
     float mB[4][4];
@@ -175,7 +174,7 @@ void Item_Tick_FireBall(ItemObject *self) {
             self->sprite.animated; /* stored as a plain byte: the target reloads after it */
         w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
@@ -434,9 +433,8 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
  * 6 pushed; 3, 4 and 5 are the end bursts. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
-    int i;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (e != 0) {
             if (src->kind == ITEM_FIRE_BALL_M) {

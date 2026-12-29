@@ -25,7 +25,6 @@
  * gone (checked from frame 60); the first ball carries the looping SE. */
 void Item_Tick_Unibo(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    int i;
     ItemObject *o;
 
     switch (self->state) {
@@ -40,7 +39,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     Item_HideInFirstPerson(self, w->driver);
     if (w->launch) {
         if (w->launch == ITEM_LAUNCH_RELEASE) {
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
                 if (o) {
                     o->variant = i;

@@ -60,8 +60,7 @@ static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, i
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
         if (row[0] <= group->clock.time && group->clock.time < row[2]) {
             {
-                int stage;
-                for (stage = 0; stage < 2; ++stage) {
+                for (int stage = 0; stage < 2; ++stage) {
                     interpolate(&group->children[i], row + stage, group->clock.time);
                 }
             }
@@ -200,16 +199,12 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1)
  * and eight puffs (0x8E, eff_press2.dat) that fly out in a ring. */
 void Effect_DossunPressSpawner_Update(DrawEffect *self) {
-    DrawEffect *e;
-    float yaw;
-    int i;
-
-    e = DrawEffect_SpawnDirect(Effect_DossunPress_Update);
+    DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPress_Update);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
-    yaw = 0.0f;
-    for (i = 0; i < 8; i++) {
+    float yaw = 0.0f;
+    for (int i = 0; i < 8; i++) {
         e = DrawEffect_SpawnDirect(Effect_DossunPressPuff_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
@@ -375,11 +370,10 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
  * item's matrix each frame. */
 void Effect_DengekiStickGlow_Init(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
-    int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             links->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (links->children[i] != 0) {
                 if (i == 0) {
@@ -413,7 +407,6 @@ void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float
     float inv[4][4];
     Vec local;
     DrawEffectWork *links;
-    int i;
 
     if (self != 0) {
         Mtx_TransposeToMtx44(m, mtx);
@@ -427,7 +420,7 @@ void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
         self->slot.alpha = alpha;
         links = &self->work;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             if (links->children[i] != 0) {
                 Mtx_Copy(links->children[i]->slot.mtx, self->slot.mtx);
                 Vec3_Copy(&links->children[i]->pos, &self->pos);
@@ -654,9 +647,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
 /* The Rally-X car's smoke: one Effect_RallyXSmoke_Update puff for
  * each of its four joints. */
 void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
-    int i;
-
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_RallyXSmoke_Update);
         if (e != 0) {
             e->variant = (signed char)i;
@@ -864,12 +855,11 @@ void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float a
  * following a point on the kart; each
  * runs its own two-stage scale and alpha curve over the effect's age. */
 void Effect_BazookaBlast_Update(DrawEffect *self) {
-    int i;
     float matrix[4][4];
     DrawEffectWork *group = &self->work;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        for (i = 0; i < 3; ++i) {
+        for (int i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 switch (i) {
@@ -904,7 +894,7 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
     }
     Mtx_TransposeToMtx44(matrix, group->driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->pos, matrix, group->offset);
-    for (i = 0; i < 3; ++i) {
+    for (int i = 0; i < 3; ++i) {
         updateChild(g_kartJointStageParams[i], group, self, i);
     }
 }
@@ -1175,8 +1165,7 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
     DrawEffectWork *group = &self->work;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        int i;
-        for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 group->children[i]->slot.BindResourceEx(FXMODEL_TIP_SPARK, 0);
@@ -1210,12 +1199,10 @@ void Effect_TipSparkPair_Update(DrawEffect *self) {
 void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
     if (self != 0) {
         DrawEffectWork *group = &self->work;
-        int i;
-        float childScale;
         Vec3_Copy(&self->pos, &position);
         group->turn.yaw = Angle_Wrap(0.26179934f + group->turn.yaw);
-        childScale = 0.2f * scale;
-        for (i = 0; i < 2; i++) {
+        float childScale = 0.2f * scale;
+        for (int i = 0; i < 2; i++) {
             if (group->children[i] != 0) {
                 Vec3_Copy(&group->children[i]->pos, &position);
                 group->children[i]->pos.x += Rand_RangeFloat(-0.5f, 0.5f);

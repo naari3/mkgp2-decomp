@@ -71,8 +71,6 @@ void Item_Tick_KartPart(ItemObject *self) {
     float mB[4][4];
     KartPartScaleKeys *key;
     float *out;
-    int j;
-    int k;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -158,10 +156,10 @@ void Item_Tick_KartPart(ItemObject *self) {
             w->frame = 0.0f;
         }
         Vec scale = sKartPartBaseScale;
-        for (j = 0; j < 3; j++) {
+        for (int j = 0; j < 3; j++) {
             key = &g_kartPartScaleKeys[j];
             out = &(&scale.x)[j];
-            for (k = 0; k < 11; k++) {
+            for (int k = 0; k < 11; k++) {
                 if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
                     *out =
                         (w->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +

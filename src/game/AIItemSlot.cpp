@@ -21,9 +21,7 @@ void AI_SetLapBonusSet(int variant) {
 int AI_GetLapBonusSet(void) { return g_aiLapBonusSet; }
 
 void AIItemSlot_ResetAll(void) {
-    int i;
-
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         g_aiItemSlots[i].pos[0] = 0.0f;
         g_aiItemSlots[i].pos[1] = 0.0f;
         g_aiItemSlots[i].pos[2] = 0.0f;

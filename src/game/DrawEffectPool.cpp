@@ -46,9 +46,7 @@ DrawEffect g_drawEffectSlots[0x200];
 
 /* Pool start-up: every slot free, a new model manager. */
 extern "C" void VfxSlotMgr_Init() {
-    int i;
-
-    for (i = 0; i < 0x200; i++) {
+    for (int i = 0; i < 0x200; i++) {
         g_drawEffectSlots[i].active = 0;
     }
     g_normal3DWrapMgr = new clNormal3DNodeManager;
@@ -110,9 +108,8 @@ extern "C" void VfxSlotMgr_Shutdown() {
  * draw hook. */
 static void TickDrawEffectPool() {
     Vec view;
-    int i;
 
-    for (i = 0; i < 0x200; i++) {
+    for (int i = 0; i < 0x200; i++) {
         if (g_drawEffectSlots[i].active) {
             if (g_drawEffectSlots[i].slot.flags & 1) {
                 g_drawEffectSlots[i].inView = 1;

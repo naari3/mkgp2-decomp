@@ -144,14 +144,12 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
 
 /* The value at x of the four-key piecewise linear curve, held at the ends. */
 inline void PaceKey::Eval(float x, float *out) {
-    int j;
-
     if (x <= t[0]) {
         *out = v[0];
     } else if (t[3] <= x) {
         *out = v[3];
     } else {
-        for (j = 0; j < 3; j++) {
+        for (int j = 0; j < 3; j++) {
             if (t[j] < x && x <= t[j + 1]) {
                 *out = (x - t[j]) * ((v[j + 1] - v[j]) / (t[j + 1] - t[j])) + v[j];
             }
@@ -454,28 +452,24 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
     case 1: {
-        int i;
-
         switch (hand->flowerReturn.step) {
         case 0:
             hand->common.target = 0;
             hand->flowerReturn.step++;
         case 1:
-            for (i = 0; i < 0x80; i++) {
+            for (int i = 0; i < 0x80; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
                     (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
                     float m[4][4];
                     Vec pos;
-                    float yaw;
-                    float dist;
                     KartDriver *kart = slot->ownerKart;
 
                     Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
                     Mtx44_GetTranslation_ColMajor(&pos, m);
-                    yaw = Mtx44_GetYawOfPosZ(m);
+                    float yaw = Mtx44_GetYawOfPosZ(m);
                     Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
-                    dist = Vec3_HorizontalDistance(&hand->position, &pos);
+                    float dist = Vec3_HorizontalDistance(&hand->position, &pos);
                     if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
                         hand->common.target = kart;
                         bestDist = dist;

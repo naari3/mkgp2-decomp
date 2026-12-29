@@ -227,7 +227,6 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
-            DrawEffect *effect;
             Item_HitOff(item);
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) *
@@ -239,7 +238,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->sprite.SetSpeed(0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
-            effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
+            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
                 Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
@@ -511,14 +510,13 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     DrawEffect *effect;
     int count = 1;
     int signedKind;
-    int i;
     Vec velocity;
 
     if (kind != 3) {
         count = 5;
     }
     signedKind = kind;
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (signedKind != 2) {
             effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {

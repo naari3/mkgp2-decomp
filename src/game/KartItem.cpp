@@ -336,7 +336,6 @@ KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int
 void KartDriver::Init()
 {
     int i;
-    int j;
 
     model = 0;
     lodMid = 0;
@@ -425,7 +424,7 @@ void KartDriver::Init()
     freezeAnim = 0;
     spinAngle = 0.0f;
     spinFrame = -1;
-    for (j = 0; j < 10; j++) {
+    for (int j = 0; j < 10; j++) {
         seSlots[j] = new ISESlot();
     }
     for (i = 0; i < 49; i++) {
@@ -445,8 +444,6 @@ inline void KartDriver::DetachModel()
  * (deleted through their virtual destructors) and unbinds the race slot. */
 KartDriver::~KartDriver()
 {
-    int i;
-
     DetachModel();
     delete lodFar;
     delete lodMid;
@@ -465,10 +462,10 @@ KartDriver::~KartDriver()
     delete mslDisp;
     delete rubDisp;
     delete rubStar;
-    for (i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
         delete seSlots[i];
     }
-    for (i = 0; i < 49; i++) {
+    for (int i = 0; i < 49; i++) {
         delete parts[i];
     }
     delete accessory;
@@ -813,7 +810,6 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
  * sound slots and the shadow. The steering argument is used again as a
  * scratch value for the engine and body heights. */
 int KartDriver::ItemStateMachine(int input, float steering, float spin) {
-    float neutralFrame;
     if (!this->model || !this->driver) return 0;
     if (this->visible == 0) return 0;
     if (this->visible > 0) --this->visible;
@@ -849,7 +845,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     } else {
         if ((this->turnBlend += 0.045f) > 1.0f) this->turnBlend = 1.0f;
     }
-    neutralFrame = 30.0f * (2.0f - (1.0f + this->turnBlend));
+    float neutralFrame = 30.0f * (2.0f - (1.0f + this->turnBlend));
     if (!this->freezeAnim) {
         if (this->currentState == KARTANIM_WIN || this->currentState == KARTANIM_LOSES) {
             clNormal3D *anim = this->parts[this->currentState];
@@ -1177,7 +1173,6 @@ inline unsigned char KartDriver::IsHidden() {
 int KartDriver::Render(int mode, int context) {
     Vec pos;
     Vec camPos;
-    float dist;
     if (this->localPlayer == 0 && IsHidden() == 1) {
         return 1;
     }
@@ -1189,7 +1184,7 @@ int KartDriver::Render(int mode, int context) {
     }
     GetCourseScene3D()->GetEyePosition(&camPos);
     this->model->GetJObjPositionVec(&pos);
-    dist = PSVECSquareDistance(&pos, &camPos);
+    float dist = PSVECSquareDistance(&pos, &camPos);
     if (dist >= 2560000.0f) {
         return 1;
     }
@@ -1285,14 +1280,13 @@ int KartDriver::SetRightTireStage(int value) {
  * propeller joint (when the kart has one) to its rest angle plus `pitch`. Each
  * returns 0 while the kart or driver model is not loaded. */
 int KartDriver::SetFrontTireSpinAndPropeller(float pitch) {
-    HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
     if (this->tireFX != 0) {
         this->tireFX->SetFrontSpin(pitch);
     }
-    jobj = this->propellerJoint;
+    HSD_JObj *jobj = this->propellerJoint;
     if (jobj != 0) {
         HSD_JObjSetRotationZ(jobj, this->baseRotZ + pitch);
     }
@@ -1390,11 +1384,10 @@ int KartDriver::SetSteerYaw(float y) {
 }
 
 int KartDriver::SetWheel0TranslateY(float y) {
-    HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
-    jobj = this->wheel[0];
+    HSD_JObj *jobj = this->wheel[0];
     if (jobj != 0) {
         HSD_JObjSetTranslateY(jobj, y);
     }
@@ -1402,11 +1395,10 @@ int KartDriver::SetWheel0TranslateY(float y) {
 }
 
 int KartDriver::SetWheel1TranslateY(float y) {
-    HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
-    jobj = this->wheel[1];
+    HSD_JObj *jobj = this->wheel[1];
     if (jobj != 0) {
         HSD_JObjSetTranslateY(jobj, y);
     }
@@ -1414,11 +1406,10 @@ int KartDriver::SetWheel1TranslateY(float y) {
 }
 
 int KartDriver::SetWheel2TranslateY(float y) {
-    HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
-    jobj = this->wheel[2];
+    HSD_JObj *jobj = this->wheel[2];
     if (jobj != 0) {
         HSD_JObjSetTranslateY(jobj, y);
     }
@@ -1426,11 +1417,10 @@ int KartDriver::SetWheel2TranslateY(float y) {
 }
 
 int KartDriver::SetWheel3TranslateY(float y) {
-    HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
-    jobj = this->wheel[3];
+    HSD_JObj *jobj = this->wheel[3];
     if (jobj != 0) {
         HSD_JObjSetTranslateY(jobj, y);
     }
@@ -1748,14 +1738,13 @@ static void CancelCurrentItem(KartDriver *kart) {
 /* Returns the held item's id (-1: none, or still being equipped) and, when
  * the hands hold it, cancels it and its pose. */
 int KartDriver::CancelHeldItem() {
-    int item;
     if (this->currentISESlot == -1) {
         return -1;
     }
     if (this->equipTimer > 0) {
         return -1;
     }
-    item = this->currentItemId;
+    int item = this->currentItemId;
     if (this->holdPose != HOLDPOSE_EMPTY) {
         CancelCurrentItem(this);
     }
@@ -1772,9 +1761,6 @@ static int GetItemCategory(int id) {
  * face, and shows the cannon ammo and the HUD aids the item needs. Returns 0
  * if it could not. */
 unsigned char KartDriver::EquipItem(int item) {
-    ItemUseStats *state;
-    int slot;
-    unsigned char effect;
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
@@ -1784,10 +1770,10 @@ unsigned char KartDriver::EquipItem(int item) {
     if (this->finished == 1) {
         return 0;
     }
-    state = this->itemStats;
+    ItemUseStats *state = this->itemStats;
     state->equipped = 1;
     state->itemId = item;
-    slot = this->currentISESlot;
+    int slot = this->currentISESlot;
     if (slot != -1) {
         ClearCurrentItem(this);
     }
@@ -1801,7 +1787,7 @@ unsigned char KartDriver::EquipItem(int item) {
         this->holdPose = HOLDPOSE_EMPTY;
         return 0;
     }
-    effect = ItemClass_LookupBounded(item)->targetPick;
+    unsigned char effect = ItemClass_LookupBounded(item)->targetPick;
     if (item == ITEM_BANANA_HOU_2) {
         effect = ITEMTARGET_RANGED;
     } else if (item == ITEM_DOKU_BANANA_HOU_2) {
@@ -1882,8 +1868,6 @@ unsigned char KartDriver::EquipItem(int item) {
  * throw, if the item allows it), and sets the item's use count (20 for the
  * hammers and punches, ...), the cannon's timer and the voice. */
 unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) {
-    ItemClassRow *itemClass;
-    ItemUseStats *stats;
     if (!force) {
         if (this->currentState == KARTANIM_JUMP) {
             return 0;
@@ -1904,8 +1888,8 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
             return 0;
         }
     }
-    itemClass = ItemClass_LookupBounded(this->currentItemId);
-    stats = this->itemStats;
+    ItemClassRow *itemClass = ItemClass_LookupBounded(this->currentItemId);
+    ItemUseStats *stats = this->itemStats;
     stats->used = 1;
     switch (ItemClass_LookupBounded(stats->itemId)->category) {
     case ITEMCAT_HAMMER:
@@ -2237,7 +2221,6 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
  * its trailing sound effect following the kart until the item is cleared. */
 int KartDriver::TickHonooNoMoto() {
     int slot = this->currentISESlot;
-    int se;
 
     if (slot == -1) {
         return 0;
@@ -2246,7 +2229,7 @@ int KartDriver::TickHonooNoMoto() {
         this->seSlots[slot]->RequestRelease(5);
         this->effectPhase = 1;
     }
-    se = ((this->raceSlot & 0xF) << 27) | 0xB3;
+    int se = ((this->raceSlot & 0xF) << 27) | 0xB3;
     if (this->effectPhase == 1) {
         Vec pos;
 
@@ -2438,13 +2421,11 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
                   float speed, float blendIn, float blendOut, float weight)
 {
     KartDriver *self = (KartDriver *)obj;
-    float *m;
-    int prev;
 
     if (state != KARTANIM_NONE && self->parts[state] == 0) {
         return;
     }
-    prev = self->currentState;
+    int prev = self->currentState;
     if (prev == KARTANIM_HANDLE) {
         self->previousState = prev + self->holdPose;
     } else if (prev == KARTANIM_NONE) {
@@ -2466,7 +2447,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     self->itemResult = 10;
     self->stageLength = -1.0f;
     self->stageArmed = 1;
-    m = *self->model->GetJObjLocalMatrix();
+    float *m = *self->model->GetJObjLocalMatrix();
     if (state == KARTANIM_ITEM_ATTACK) {
         SoundMgr_PlaySE(0x68);
         SoundMgr_SetPosXYZ(0x68, m[3], m[7], m[11]);
@@ -2482,13 +2463,12 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
  * homing on the locked target for the ranged ones; at 0 the item is gone. */
 int KartDriver::UpdateEquipped() {
     float (*bodyMtx)[4];
-    HSD_JObj *jobj;
     Mtx m;
 
     if (this->accessory == 0) {
         return 0;
     }
-    jobj = this->handNull;
+    HSD_JObj *jobj = this->handNull;
     if (jobj == 0) {
         return 0;
     }
@@ -2532,7 +2512,6 @@ int KartDriver::UpdateEquipped() {
         if (this->equipTimer == 30) {
             int id = 0;
             int alias = 0xFF;
-            ItemObject *obj;
             float (*muzzleMtx)[4];
             Vec pos;
             Vec dir;
@@ -2550,7 +2529,7 @@ int KartDriver::UpdateEquipped() {
                 id = ITEM_KILLER_2_HIT;
                 alias = ITEM_KILLER_2_HIT;
             }
-            obj = ItemObject_SpawnWithAlias(id, alias);
+            ItemObject *obj = ItemObject_SpawnWithAlias(id, alias);
             jobj = this->bazookaItemJoint;
             muzzleMtx = jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
             Mtx_GetTranslation(&pos, muzzleMtx);

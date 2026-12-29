@@ -45,10 +45,9 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 
 /* Bursts into three puffs of pale smoke with sound 0x87 and is gone. */
 static void Item_Explode(ItemObject *self) {
-    int i;
     DrawEffect *e;
 
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
@@ -218,7 +217,6 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     Vec pos;
-    int i;
     float r;
     DrawEffect *e;
 
@@ -237,7 +235,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->u00.directHit) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);

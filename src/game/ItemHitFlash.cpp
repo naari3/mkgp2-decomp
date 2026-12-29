@@ -49,7 +49,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self);
 /* Splits a hit flash (green, red or bio bank by type) into its parts, one
  * effect per resource of the bank's three roles, and frees itself. */
 void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
-    int bank, role, slot;
+    int bank, role;
     DrawEffect *child;
     switch (self->type) {
     case DRAWFX_HIT_FLASH_GREEN:
@@ -63,7 +63,7 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
         break;
     }
     for (role = 0; role < 3; role++) {
-        for (slot = 0; slot < 3; slot++) {
+        for (int slot = 0; slot < 3; slot++) {
             if (g_itemHitFlashResources[bank][role][slot]) {
                 child = DrawEffect_SpawnDirect(Effect_ItemHitFlashPart_Update);
                 if (child) {

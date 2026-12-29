@@ -99,7 +99,6 @@ void Item_Tick_Harisenbon(ItemObject *self) {
     HarisenbonScaleKey *k;
     float s;
     int i;
-    int j;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -174,7 +173,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                     } else if (k->t[3] <= self->sprite.frame) {
                         s = k->v[3];
                     } else {
-                        for (j = 0; j < 3; j++) {
+                        for (int j = 0; j < 3; j++) {
                             if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
                                 s = (self->sprite.frame - k->t[j]) *
                                         ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +

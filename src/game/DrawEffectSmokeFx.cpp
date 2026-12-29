@@ -57,8 +57,7 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                                const DustCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {
         if (curve->values[0] <= group->clock.time && group->clock.time < curve->values[2]) {
-            int stage;
-            for (stage = 0; stage < 2; ++stage) {
+            for (int stage = 0; stage < 2; ++stage) {
                 ApplyDustStage(&group->children[i], curve->values + stage, group->clock.time);
             }
         } else {
@@ -66,9 +65,8 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
             group->children[i]->slot.alpha = 0.0f;
         }
         if (i == 3) {
-            float magnitude;
             Vec3_Subtract_DestFirst(delta, globalPosition, &pos);
-            magnitude = Vec3_Magnitude(delta);
+            float magnitude = Vec3_Magnitude(delta);
             if (magnitude) {
                 Vec3_Scale(1.0f / magnitude, delta, delta);
                 Vec3_Add_DestFirst(&group->children[i]->pos, &pos, delta);
@@ -297,7 +295,6 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
     float orientation;
     float tilt;
     DrawEffectWork *ring;
-    int i;
     DrawEffect *child;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
@@ -311,7 +308,7 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
         effect->scale = scale;
         effect->slot.alpha = opacity;
         ring->turn.yaw = Angle_Wrap(0.087266445f + ring->turn.yaw);
-        for (i = 0; i < 6; ++i) {
+        for (int i = 0; i < 6; ++i) {
             if (ring->children[i]) {
                 switch (ring->flags[0]) {
                 case 0:
@@ -458,16 +455,14 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     Vec anchor;
     Vec offset;
     DrawEffect *puff;
-    DrawEffectWork *set;
-    int i;
 
     if (e == 0) {
         return;
     }
     Vec3_Copy(&e->pos, &pos);
     Vec3_Copy(&e->vel, &dir);
-    set = &e->work;
-    for (i = 0; i < 8; i++) {
+    DrawEffectWork *set = &e->work;
+    for (int i = 0; i < 8; i++) {
         puff = set->children[i];
         if (puff == 0 || !puff->work.flags[0]) {
             continue;
@@ -752,7 +747,6 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
     float lineFactor;
     float phase;
     float wave;
-    int i;
 
     if (self != 0) {
         d = &self->work;
@@ -767,7 +761,7 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
         childScaleB = 0.6f * scale;
         riseHeight = 3.0f * scale;
         self->slot.alpha = alpha;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             if (CH != 0) {
                 CH->slot.alpha = alpha;
                 switch (self->variant) {

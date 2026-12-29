@@ -544,9 +544,7 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, u
 }
 
 static int ItemRes_FindKey(int key) {
-    int i;
-
-    for (i = 0; i < 0xF5; i++) {
+    for (int i = 0; i < 0xF5; i++) {
         if (key == g_itemResKeys[i].key) {
             return i;
         }

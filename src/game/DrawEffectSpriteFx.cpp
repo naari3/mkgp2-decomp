@@ -192,10 +192,9 @@ static void ScreenToWorld(Vec *out, Vec screen) {
 static void Carrot_Billboard(float m[4][4]) {
     Vec eye, at;
     float yaw;
-    float pitch;
     g_courseScene3D->GetEyePosition(&eye);
     g_courseScene3D->GetInterest(&at);
-    pitch = Vec3_PitchTo(&at, &eye);
+    float pitch = Vec3_PitchTo(&at, &eye);
     yaw = Vec3_HorizontalYawTo(&at, &eye);
     Matrix4_Identity(m);
     Mtx44_Scale_Uniform(0.072000004f, m, m);
@@ -390,9 +389,8 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
 
     {
         Vec pos;
-        float sc;
         ScreenToWorld(&pos, self->position);
-        sc = 0.02f * self->scale;
+        float sc = 0.02f * self->scale;
         self->sprite.SetTransform(pos, self->rotation, sc);
     }
     DrawEffect_TickTimers(w->timers);
@@ -500,20 +498,18 @@ void Effect_ParticleBurst_Draw(DrawEffect *self) {
     float x;
     float y;
     float z;
-    float lo;
     float hi;
     float zero;
     int r;
     int g;
     int b;
-    int i;
 
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, 0x40000002);
     GXSetZMode(1, GX_LEQUAL, 1);
-    lo = 0.02f;
+    float lo = 0.02f;
     lo = -lo;
-    for (i = 0; i < 36; i++) {
+    for (int i = 0; i < 36; i++) {
         p = &self->work.particles[i];
         if (p->dead == 0 && p->delay == 0) {
             x = 0.0021f * (p->x - 320.0f);
@@ -584,8 +580,6 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
  * be worked around with `#pragma opt_common_subs off`.
  */
 void Effect_MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
-    int i;
-
     if (self != 0) {
         Mtx_TransposeToMtx44((float(*)[4])self->ring.mtx, itemMtx);
         self->slot.alpha = alpha;
@@ -606,7 +600,7 @@ void Effect_MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float a
         {
             float stag[3] = { 0.0f, 15.0f, 30.0f };
 
-            for (i = 0; i < 3; ++i) {
+            for (int i = 0; i < 3; ++i) {
                 self->ring.phases[i] = self->ring.masterPhase + stag[i];
                 while (45.0f < self->ring.phases[i]) {
                     self->ring.phases[i] -= 45.0f;
@@ -623,14 +617,12 @@ void Effect_MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float a
 void Effect_MagnetRing_DrawCb(DrawEffect *self) {
     Vec pos;
     Vec toCamera;
-    clDrawManager *mgr;
-    float mag;
 
     Vec3_Subtract_DestFirst(&toCamera, &g_drawEffectCamera.eye, &self->pos);
-    mag = Vec3_Magnitude(&toCamera);
+    float mag = Vec3_Magnitude(&toCamera);
     Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    mgr = teSingleton<clDrawManager>::GetInstance();
+    clDrawManager *mgr = teSingleton<clDrawManager>::GetInstance();
     mgr->AddSorted_DepthRange((void (*)(void *))Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
@@ -645,9 +637,8 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
     int i;
     struct cLNormal3DWrap_Slot *slot;
     float scale;
-    DrawEffect *actor;
 
-    actor = self->ring.slotB;
+    DrawEffect *actor = self->ring.slotB;
     fx = &self->ring;
     if (actor != 0) {
         slot = actor->slot.slot;
@@ -774,7 +765,6 @@ static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
  * calculation. */
 void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
-        int color;
         Vec pts[8];
         float m[4][4];
         int signs[8][2];
@@ -786,10 +776,9 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
         Vec v;
         Vec p;
         float uv1[2][2];
-        int i;
 
         /* 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or) instead of oris/ori. */
-        color = (int)(__cvt_fp2unsigned(255.0f * self->slot.alpha) | 0xFFFFFFFFFFFFFF00LL);
+        int color = (int)(__cvt_fp2unsigned(255.0f * self->slot.alpha) | 0xFFFFFFFFFFFFFF00LL);
         Mtx_TransposeToMtx44(m, self->slot.mtx);
         *(RibbonPts *)pts = sRibbonPts;
         *(RibbonSigns *)signs = sRibbonSigns;
@@ -810,7 +799,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-            for (i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++) {
                 Mtx44_TransformVec3(&v, m, pts[i + 4]);
                 GXPosition3f32(v.x, v.y, v.z);
                 GXColor1u32(color);
@@ -823,7 +812,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
             int kind = Ribbon_GetKind(id);
 
             if (kind == 0) {
-                for (i = 0; i < 4; i++) {
+                for (int i = 0; i < 4; i++) {
                     Mtx44_TransformVec3(&out[i], m, pts[i]);
                 }
             } else {
@@ -840,7 +829,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 ResourceTable_GetSizeXY(id, &sx, &sy);
                 h = dims[1];
                 cy = ctr[1];
-                for (i = 0; i < 4; i++) {
+                for (int i = 0; i < 4; i++) {
                     p = pts[i];
                     p.x = scale * (dims[0] / 2.0f / 64.0f * (sx / 2.0f));
                     if (signs[i][0] == 1) {
@@ -866,7 +855,7 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-            for (i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++) {
                 GXPosition3f32(out[i].x, out[i].y, out[i].z);
                 GXColor1u32(color);
                 GXTexCoord2f32(uv1[uvIdx[i][0]][0], uv1[uvIdx[i][1]][1]);
@@ -890,7 +879,6 @@ void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDrive
  * screen and the effect frees itself. Picks the character voice lines on its first frame. */
 void Item_OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
-    int i;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -902,7 +890,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         c->timer = 600;
         c->skipDelay = 3;
         c->holdDelay = 3;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
             c->pos[i].x = 320.0f;
             c->pos[i].y = 240.0f;
@@ -925,7 +913,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         SoundMgr_PlaySE_WithChannel(0xCD, g_drawEffectCamera.eye, c->se);
     }
 
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (c->gone[i]) {
             continue;
         }
@@ -1057,7 +1045,6 @@ void Item_OjamaScreen_AddDraw(ItemObject *self) {
 void Item_OjamaScreen_Render(ItemObject *self) {
     int i;
     int k;
-    int j;
     Carrots *carrots = (Carrots *)self->work;
     Vec out[2][3][4];
     float m34[3][3][4];
@@ -1099,7 +1086,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
                 }
             }
         }
-        for (j = 0; j < 3; j++) {
+        for (int j = 0; j < 3; j++) {
             for (k = 0; k < 4; k++) {
                 Mtx44_TransformVec3(&out[0][j][k], m[j], pts[k]);
                 Mtx44_TransformVec3(&out[1][j][k], m[j], pts[k + 4]);
@@ -1110,7 +1097,7 @@ void Item_OjamaScreen_Render(ItemObject *self) {
                 if (!Resource_LoadTexUV(carrots->names[i], uv[0], 0)) {
                     return;
                 }
-                for (j = 0; j < 3; j++) {
+                for (int j = 0; j < 3; j++) {
                     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                     for (k = 0; k < 4; k++) {
                         GXPosition3f32(out[i][j][k].x, out[i][j][k].y, out[i][j][k].z);
@@ -1187,21 +1174,19 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
 void Effect_PompSplat_Spawn(DrawEffect *self) {
     float m[4][4];
     Vec pos;
-    DrawEffect *child;
     float *angle;
-    int i;
 
     float angles[6] = { -90.0f, -54.0f, -18.0f, 18.0f, 54.0f, 90.0f };
     Mtx_TransposeToMtx44(m, self->slot.mtx);
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
 
-    child = DrawEffect_SpawnDirect(Effect_PompSquash_Update);
+    DrawEffect *child = DrawEffect_SpawnDirect(Effect_PompSquash_Update);
     Vec3_Copy(&child->pos, &pos);
     child->work.driver = self->work.driver;
 
     angle = angles;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         child = DrawEffect_SpawnDirect(Effect_InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
@@ -1395,7 +1380,6 @@ void PompInkDrip_Render(void *arg) {
     float w;
     float pitch;
     float yaw;
-    int i;
 
     if (self->work.children[1] != 0 && self->work.animations[1] != 0) {
         offsets = (*(TwinOffsets *)g_twinSpriteOffsets);
@@ -1410,7 +1394,7 @@ void PompInkDrip_Render(void *arg) {
         scaleY = sy;
         w *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, w);
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             ScreenToWorld(&pos, offsets.v[i]);
             Camera_GetBillboardAngles(&pitch, &yaw);
             Matrix4_Identity(m);
@@ -1521,14 +1505,12 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        int i;
-
         self->sprite.Init(ITEMMODEL_AT_DEMO_CUT10);
         self->scale = 1.0f;
         self->sprite.SetTransform(self->position, self->rotation, self->scale);
         self->sprite.TickAnim();
         self->sprite.SetMatrixSourceEnabled(1);
-        for (i = 0; i < 14; i++) {
+        for (int i = 0; i < 14; i++) {
             if (self->variant != i) {
                 self->sprite.SetJointVisibilityByName(g_charaPopJointNames[i], JOBJ_HIDDEN, 1);
             }
@@ -1574,9 +1556,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
 
 /* Effect type 12: breaks the pop model into its twelve parts. */
 void Effect_CharaPop_SpawnParts(DrawEffect *self) {
-    int i;
-
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < 12; i++) {
         ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))Item_CharaPop_Part_Update);
         if (obj != 0) {
             obj->variant = i;
@@ -1657,8 +1637,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
 }
 
 void Effect_ToonSmoke_SpawnAll(DrawEffect *parent) {
-    int i;
-    for (i = 0; i < 17; ++i) {
+    for (int i = 0; i < 17; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(Effect_ToonSmoke_Update);
         if (child) {
             child->variant = i;
@@ -1719,14 +1698,12 @@ extern "C" void Effect_FireMovie_Update(DrawEffect *self)
         self->state++;
     }
     case DRAWEFFECT_STATE_RUN: {
-        int frame;
         int ahead;
-        int behind;
 
         self->work.timers[0]++;
-        frame = self->work.timers[0] - 82;
+        int frame = self->work.timers[0] - 82;
         ahead = frame + 2;
-        behind = frame - 1;
+        int behind = frame - 1;
         if (frame >= 0 && frame < 68) {
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 1);

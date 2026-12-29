@@ -542,7 +542,6 @@ void Item_Tick_Mushroom(ItemObject *self) {
     PulseKey *k;
     float *out;
     int i;
-    int j;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -636,7 +635,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             } else if (k->t[8] <= w->phase) {
                 *out = k->v[8];
             } else {
-                for (j = 0; j < 8; j++) {
+                for (int j = 0; j < 8; j++) {
                     if (k->t[j] <= w->phase && w->phase < k->t[j + 1]) {
                         *out = (w->phase - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
                                k->v[j];
@@ -1205,13 +1204,12 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     h = Vec3_HorizontalMagnitude(&sub->offset);
     Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
     {
-        Vec *p;
         if (self->step == FAIRY_SPIRAL_OUT) {
             h += 0.15f;
         } else {
             h -= 0.1f;
         }
-        p = &sub->offset;
+        Vec *p = &sub->offset;
         Vec3_ScaleXZ(p, p, h);
     }
     Vec2_RotateY(&sub->offset, &sub->offset, 0.17453289f);
@@ -1271,8 +1269,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         self->step++;
     case MSHIELD_HALF_TURN:
         if (w->u14.angle < 3.141592f) {
-            int i;
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
@@ -1430,7 +1427,6 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     Vec *sp;
     ScaleCurve *c;
     float f;
-    int i;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1485,7 +1481,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         sp = &scale;
         Vec_SetUniform(sp, self->scale);
         c = &g_lightAttachmentScaleCurve;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
                 const ScaleCurve *key = c;
                 f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
@@ -1515,7 +1511,6 @@ enum CongaSubStep {
  * over the kart (scaled by the Kinopio boost bonus) and hits drivers in
  * range every 30 frames, then fades out. */
 void Item_Tick_Conga(ItemObject *self) {
-    int i;
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     float root[4][4];
@@ -1627,7 +1622,7 @@ void Item_Tick_Conga(ItemObject *self) {
     }
 
     Item_HideInFirstPerson(self, w->driver);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }

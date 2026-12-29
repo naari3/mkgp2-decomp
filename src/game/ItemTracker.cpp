@@ -99,15 +99,13 @@ void ItemTracker_AcquireLock(ItemObject *self) {
 
 /* Frees the item's race slot, if it has one. */
 void ItemTracker_ReleaseLock(ItemObject *self) {
-    int slot;
-
     if (self == 0) {
         return;
     }
     if (self->common.contactState == 0) {
         return;
     }
-    slot = self->common.contactSlot;
+    int slot = self->common.contactSlot;
     if (slot != -1) {
         GetRaceContextPtr()->Free(slot);
     }
@@ -119,7 +117,6 @@ void ItemTracker_ReleaseLock(ItemObject *self) {
  * item's hitCooldown restarts at 300; 0: the slot is RACESLOT_PHASE_LOCKED
  * on its current target. */
 void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
-    int slot;
     int phase;
 
     if (self == 0) {
@@ -128,7 +125,7 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
     if (self->common.contactState == 0) {
         return;
     }
-    slot = self->common.contactSlot;
+    int slot = self->common.contactSlot;
     if (slot == -1) {
         return;
     }
@@ -151,15 +148,13 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
 
 /* The kart the item's race slot targets, or 0 without a slot. */
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
-    int slot;
-
     if (self == 0) {
         return 0;
     }
     if (self->common.contactState == 0) {
         return 0;
     }
-    slot = self->common.contactSlot;
+    int slot = self->common.contactSlot;
     if (slot == -1) {
         return 0;
     }

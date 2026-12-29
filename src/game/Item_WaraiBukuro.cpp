@@ -77,7 +77,6 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     float t0, v0, t1, v1;
     unsigned char vis;
     int i;
-    int j;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -127,7 +126,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         for (i = 0; i < 2; i++) {
             key = &g_waraiBukuroScaleKeys[i];
             out = &(&scale.x)[i];
-            for (j = 0; j < 8; j++) {
+            for (int j = 0; j < 8; j++) {
                 t0 = key->t[j];
                 v0 = key->v[j];
                 t1 = key->t[j + 1];
@@ -356,10 +355,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec root;
     Vec rot;
     Vec fw;
-    ItemEffectBus *bus;
     unsigned long long flags;
     int boost;
-    int mode;
     float y0;
     float t;
     float startMag;
@@ -368,12 +365,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
-    bus = w->target->itemBus;
+    ItemEffectBus *bus = w->target->itemBus;
     if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         boost = 1;
     }
     flags = bus->mask;
-    mode = 0;
+    int mode = 0;
     if (flags & ITEMFX_RANK_LOST) {
         mode = 1;
     }

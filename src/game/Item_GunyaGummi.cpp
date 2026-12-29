@@ -151,11 +151,10 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
         Item_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
             float y;
-            float z;
             AnimState *const anim = w->anim;
             anim->Step();
             Matrix4_Identity(scale);
-            z = anim->GetTotalScaleZ();
+            float z = anim->GetTotalScaleZ();
             y = anim->GetTotalScaleY();
             Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
             Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -349,7 +348,6 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
-    int i;
     DrawEffect *e;
 
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
@@ -363,7 +361,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);

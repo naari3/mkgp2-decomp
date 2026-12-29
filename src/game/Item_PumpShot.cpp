@@ -538,9 +538,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Five ink blots flung up from the hit, then the shot is gone. */
 static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
-    int i;
     DrawEffect *e;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;
@@ -559,9 +558,8 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
-        int i;
         DrawEffect *e;
-        for (i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) {
             e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
             if (e) {
                 e->variant = 2;
@@ -584,9 +582,8 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 /* On a wall: five ink blots flung back from it and an ink mark on the
  * wall (Effect_RakugakiInk_Update). */
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
-    int i;
     DrawEffect *e;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;

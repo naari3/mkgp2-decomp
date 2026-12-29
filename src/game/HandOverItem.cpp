@@ -80,7 +80,6 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     float inv[4][4];
     Vec pos;
     ItemObject *it;
-    int i;
     float s;
     float y;
 
@@ -126,7 +125,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             }
             sub->u14.angle = -1.570796f;
             sub->blend = 0.0f;
-            for (i = 0; i < 0x100; i++) {
+            for (int i = 0; i < 0x100; i++) {
                 it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;

@@ -51,7 +51,6 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w);
  * fade on the ground. ITEM_GOLD_KOURA also drives a spark spray, and the
  * shell's trail effect follows it. */
 void Item_Tick_Shell(ItemObject *self) {
-    int i;
     GreenShellWork *w = (GreenShellWork *)(self->work);
 
     switch (self->state) {
@@ -129,7 +128,7 @@ void Item_Tick_Shell(ItemObject *self) {
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
@@ -380,14 +379,13 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
 static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
     DrawEffect *e;
     ItemObject *o;
-    int i;
     Vec v;
     Vec s;
 
     switch (self->kind) {
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
-        for (i = 0; i < 15; i++) {
+        for (int i = 0; i < 15; i++) {
             e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
             if (e != 0) {
                 e->variant = self->kind;

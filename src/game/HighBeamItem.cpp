@@ -220,9 +220,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec p;
     Vec ring2Offset;
     DrawEffect *e;
-    int blocked;
     float dist;
-    float reach;
     float stretchX;
     float reachRatio;
     float heightLimit;
@@ -259,9 +257,9 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     }
 
     dist = Vec3_HorizontalDistance(&center, &self->position);
-    reach = dist;
+    float reach = dist;
     Vec3_Copy(&hit, &self->position);
-    blocked = ItemObject_RaycastWall(center, self->position, &hit, &nrm);
+    int blocked = ItemObject_RaycastWall(center, self->position, &hit, &nrm);
     if (blocked) {
         Vec3_Subtract_DestFirst(&step, &self->position, &center);
         Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&center, &hit), &step, &step);
@@ -367,9 +365,8 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             if (ItemObject_GetGroundTypeAt(p, &ring2GroundY, 0)) {
                 float heightLimit;
                 float height;
-                float reachRatio;
                 float stretchZ;
-                reachRatio = ring2Reach / dist;
+                float reachRatio = ring2Reach / dist;
                 heightLimit = 5.0f * reachRatio;
                 height = p.y - ring2GroundY;
                 if (height < heightLimit) {

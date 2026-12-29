@@ -47,9 +47,7 @@ ScaleKey g_hornScaleKeys[2][3] = {
 struct SpriteSlot;
 
 inline void ScaleKey::Eval(float x, float *out) {
-    int j;
-
-    for (j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
         if (t[j] <= x && x < t[j + 1]) {
             *out = (x - t[j]) * ((v[j + 1] - v[j]) / (t[j + 1] - t[j])) + v[j];
         }
@@ -68,8 +66,6 @@ void Item_Tick_Klaxon(ItemObject *self) {
     float *out;
     ScaleKey *k;
     float x;
-    int i;
-    int n;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -126,10 +122,10 @@ void Item_Tick_Klaxon(ItemObject *self) {
     if (self->sprite.anim == 1) {
         float scale[6] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
         x = self->sprite.frame;
-        for (n = 0; n < 2; n++) {
+        for (int n = 0; n < 2; n++) {
             k = g_hornScaleKeys[n];
             out = &scale[n * 3];
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 k[i].Eval(x, &out[i]);
             }
         }

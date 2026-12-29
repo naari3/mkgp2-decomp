@@ -24,9 +24,8 @@ void Effect_WaterSplash_Update(DrawEffect *self) {
     DrawEffect *e;
     float base = 0.0f;
     float yaw;
-    int i;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         e = DrawEffect_SpawnDirect(Effect_WaterTip_Update);
         if (e != 0) {
             yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;

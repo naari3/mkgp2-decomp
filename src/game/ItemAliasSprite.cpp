@@ -176,12 +176,11 @@ int ItemUnlock_FindColumn(int id) {
 /* Find a table row by the player-resolved ID. The special ID 0x24 has no row. */
 int ItemUnlockGrid_FindRow(int id) {
     PlayerData *playerData;
-    int row;
     if (id == ITEM_STAR) {
         return -1;
     }
     playerData = &g_playerData;
-    for (row = 0; row < 13; ++row) {
+    for (int row = 0; row < 13; ++row) {
         for (int column = 0; column < 6; ++column) {
             if (id == PlayerData_ResolveUnlockedIdByIndex(playerData, g_itemUnlockGrid[row][column])) {
                 return row;

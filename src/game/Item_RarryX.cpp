@@ -44,7 +44,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self);
  * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's joints 10
  * and 11, and ends. u00.directHit counts the smoke screens here. */
 void Item_Tick_RarryX(ItemObject *self) {
-    int i;
     ItemWorkCommon *w = &self->common;
     Vec j10;
     Vec j11;
@@ -115,7 +114,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }

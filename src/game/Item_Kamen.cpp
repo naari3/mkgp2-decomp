@@ -267,7 +267,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     float dist;
     float startYaw;
     float targetYaw;
-    int i;
     DrawEffect *e;
 
     switch (self->step) {
@@ -310,7 +309,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->anchor.y -= 1.0f;
         if (sub->timers[0] == 0) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
-            for (i = 0; i < 6; i++) {
+            for (int i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);

@@ -73,7 +73,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self);
  * (Item_KannsyakuDama_PieceTick, variants 0..4) and is gone. */
 void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    int i;
     ItemObject *o;
 
     switch (self->state) {
@@ -98,7 +97,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         if (w->launch) {
             self->sprite.animated = 1;
             if (w->launch == ITEM_LAUNCH_RELEASE) {
-                for (i = 0; i < 5; i++) {
+                for (int i = 0; i < 5; i++) {
                     o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
@@ -120,7 +119,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         break;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
@@ -178,10 +177,8 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with sound 0x94
  * and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    DrawEffect *e;
-
     SoundMgr_PlaySE_Positional(0x94, self->position, 0);
-    e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
+    DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         e->work.driver = sub->target;

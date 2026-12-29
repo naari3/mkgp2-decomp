@@ -171,7 +171,6 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     Mtx44 m;
     float dist;
     int i;
-    int j;
     int hit;
     ItemObject *n;
 
@@ -211,7 +210,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             }
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             ItemHit_Dispatch(sub->items[i], 0, 0, 0);
-            for (j = 0; j < TRIPLE_ITEMS; j++) {
+            for (int j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
@@ -246,7 +245,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         if (sub->items[i]->hitState == ITEMHIT_HIT) {
-            for (j = 0; j < TRIPLE_ITEMS; j++) {
+            for (int j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     if (sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
@@ -315,7 +314,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     }
 
     if (sub->timers[0] == 0) {
-        for (j = 0; j < TRIPLE_ITEMS; j++) {
+        for (int j = 0; j < TRIPLE_ITEMS; j++) {
             if (sub->items[j] != 0) {
                 if (!Kart_IsFirstPersonViewer(sub->driver)) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);

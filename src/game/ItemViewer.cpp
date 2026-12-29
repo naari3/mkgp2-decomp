@@ -106,13 +106,11 @@ clItemViewer::~clItemViewer() {
 }
 
 void clItemViewer::Update() {
-    InputPlayer *pad;
-    float d;
     if (done == 1) {
         return;
     }
-    pad = GetInputManager()->GetPlayer(0);
-    d = pad->GetBrake();
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
+    float d = pad->GetBrake();
     d = pad->GetAccelerator() - d;
     if (pad->IsPressed(INPUT_SERVICE)) {
         field++;
@@ -193,11 +191,10 @@ void clItemViewer::Update() {
 
 void clItemViewer::Draw() {
     ResCtrl rc;
-    unsigned int c;
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
-    c = Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF);
+    unsigned int c = Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF);
     rc.SetColor(c);
     rc.DrawOnce(0);
     SpriteHandle_DrawSingleLayer(0);

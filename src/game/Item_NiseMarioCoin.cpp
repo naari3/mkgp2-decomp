@@ -250,10 +250,8 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
 
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
-    float s;
-
     Item_EaseScale(self, 0.8f);
-    s = sinf(0.017453289f * (720.0f * sub->phase));
+    float s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y -= (5.0f * s + 5.0f);
     sub->phase += 0.004166667f;
     if (1.0f <= sub->phase) {

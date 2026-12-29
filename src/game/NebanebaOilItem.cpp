@@ -455,10 +455,9 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 /* The same burst, bound to a kart when there is one; only a burst without a
  * kart flies apart. */
 static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
-    int i;
     DrawEffect *fx;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
@@ -477,10 +476,9 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
 /* Eight oil drops (Effect_HitSplash_Update variant 0) thrown up from pos,
  * belonging to driver. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
-    int i;
     DrawEffect *fx;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);

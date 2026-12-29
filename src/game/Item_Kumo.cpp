@@ -327,8 +327,6 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
 /* The value of the four-point curve c at x, linear between the points and
  * held at the ends. */
 inline void ScalarCurve4::Eval(float x, float *out) {
-    int j;
-
     if (x <= t[0]) {
         *out = v[0];
         return;
@@ -337,7 +335,7 @@ inline void ScalarCurve4::Eval(float x, float *out) {
         *out = v[3];
         return;
     }
-    for (j = 0; j < 3; j++) {
+    for (int j = 0; j < 3; j++) {
         if (t[j] <= x && x <= t[j + 1]) {
             float k = (x - t[j]) * (1.0f / (t[j + 1] - t[j]));
             *out = k * (v[j + 1] - v[j]) + v[j];
@@ -362,7 +360,6 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     float scaleC;
     float yaw;
     float x;
-    int i;
     ItemEffectBus *bus;
 
     switch (self->step) {
@@ -518,7 +515,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             scaleB.y = curveB.y[4];
             scaleB.z = curveB.z[4];
         } else {
-            for (i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++) {
                 if (curveB.t[i] <= x && x <= curveB.t[i + 1]) {
                     float k = (x - curveB.t[i]) * (1.0f / (curveB.t[i + 1] - curveB.t[i]));
                     scaleB.x = k * (curveB.x[i + 1] - curveB.x[i]) + curveB.x[i];
@@ -608,7 +605,6 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
     Vec pos;
     Vec vel;
-    int i;
     DrawEffect *e;
 
     switch (self->kind) {
@@ -633,7 +629,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         Vec3_Set(&vel, 0.7f, 0.8f, 1.0f);
         break;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e) {
             Vec3_Copy(&e->pos, &pos);

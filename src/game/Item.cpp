@@ -95,12 +95,11 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             driver = slot->ownerKart;
             if (owner == 0 || owner != driver) {
-                float distance;
                 Mtx44_GetTranslation_RowMajor(&candidatePosition,
                     driver->GetKartRootMtx());
                 angle = FAbs_FloatAsDouble(Angle_Wrap(
                     Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
-                distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
+                float distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
                 if (angle < 0.785398f && distance < 300.0f &&
                     (bestDriver == 0 || angle < bestAngle)) {
                     bestDriver = driver;
@@ -133,8 +132,7 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
         common.homing = ItemHoming_FindTarget(*origin, common.driver, currentYaw);
     }
     if (common.homing != 0) {
-        int index;
-        for (index = 0; index < 3; index++) {
+        for (int index = 0; index < 3; index++) {
             Vec avoidProbe;
             Vec avoidHit;
             Vec avoidNormal;
@@ -148,9 +146,8 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
             if (ItemObject_RaycastWall(*origin, avoidProbe,
                 &avoidHit, &avoidNormal) != 0) {
-                float relativeYaw;
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
-                relativeYaw = Angle_Wrap(currentYaw);
+                float relativeYaw = Angle_Wrap(currentYaw);
                 if (0.0f < Angle_Wrap(currentYaw)) {
                     return Angle_Wrap(1.570796f - relativeYaw);
                 }
@@ -164,17 +161,14 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
 /* The kart the item touched (its hit-registry slot), or 0. */
 static KartDriver *ItemHit_GetContactKart(ItemObject *self)
 {
-    ItemWorkCommon *w;
-    int slot;
-
     if (self == 0) {
         return 0;
     }
-    w = &self->common;
+    ItemWorkCommon *w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
-    slot = w->contactSlot;
+    int slot = w->contactSlot;
     if (slot == -1) {
         return 0;
     }
@@ -184,22 +178,18 @@ static KartDriver *ItemHit_GetContactKart(ItemObject *self)
 /* ---- ItemCollision_Check ---- */
 static int ItemCollision_IsContactActive(ItemObject *self)
 {
-    ItemWorkCommon *w;
-    int slot;
-    float r;
-
     if (self == 0) {
         return 0;
     }
-    w = &self->common;
+    ItemWorkCommon *w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
-    slot = w->contactSlot;
+    int slot = w->contactSlot;
     if (slot == -1) {
         return 0;
     }
-    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
+    float r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
@@ -250,26 +240,22 @@ static int ItemCollision_IsRacer(KartDriver *kart)
  * Returns an ItemCollisionResult (never ITEMCOLL_HELD). */
 extern "C" int ItemCollision_Check(ItemObject *self)
 {
-    ItemWorkCommon *w;
-    KartDriver *kart;
-    int result;
-    ItemEffectBus *st;
     int ownerSlot;
 
     if (self == 0) {
         return ITEMCOLL_NONE;
     }
-    w = &self->common;
+    ItemWorkCommon *w = &self->common;
     DrawEffect_TickTimer(&w->hitCooldown);
     if (!ItemCollision_IsContactActive(self)) {
         return ITEMCOLL_NONE;
     }
-    kart = ItemHit_GetContactKart(self);
+    KartDriver *kart = ItemHit_GetContactKart(self);
     if (kart == 0) {
         return ITEMCOLL_NO_HIT;
     }
-    result = kart->GetItemCollision();
-    st = kart->itemBus;
+    int result = kart->GetItemCollision();
+    ItemEffectBus *st = kart->itemBus;
     if (self != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
@@ -309,12 +295,10 @@ extern "C" int ItemCollision_Check(ItemObject *self)
  * target down, plays the owner's hit SE and logs the hit (clRankLog). */
 extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int collision)
 {
-    ItemEffectBus *bus;
-
     if (item == 0 || target == 0) {
         return;
     }
-    bus = target->itemBus;
+    ItemEffectBus *bus = target->itemBus;
     switch (collision) {
     case ITEMCOLL_BLOCKED:
         if (bus->HasFlag(ITEMFX_SHIELD)) {
@@ -327,23 +311,20 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         break;
     case ITEMCOLL_HIT: {
         int logSlot;
-        KartDriver *owner;
-        int ownerSlot;
-        struct clRankLog *log;
 
         if (item->common.active && item->common.hitCooldown == 0) {
             break;
         }
-        owner = item->common.driver;
+        KartDriver *owner = item->common.driver;
         if (owner == 0) {
             break;
         }
-        ownerSlot = owner->slot;
+        int ownerSlot = owner->slot;
         if (ownerSlot != target->slot) {
             owner->Cheer(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
-        log = teSingleton<clRankLog>::GetInstance();
+        struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
             logSlot = item->common.driver->slot;
             log->OnItemHitKart(logSlot, ItemClass_GetCategory(item->kind));
@@ -408,7 +389,6 @@ static unsigned char Kart_InFirstPersonView(KartDriver *kart)
  * message, work out the impact point and spawn the hit effect there. */
 extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, KartDriver *kart)
 {
-    ItemWorkCommon *w;
     ItemObject copy;
     Vec out;
     Vec kartPos;
@@ -416,7 +396,6 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     Vec toKart;
     Vec kartCenter;
     Vec fromKart;
-    KartDriver *target;
     int hit;
     unsigned char alias;
     unsigned char flag;
@@ -429,8 +408,8 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     if (self == 0) {
         return;
     }
-    w = &self->common;
-    target = 0;
+    ItemWorkCommon *w = &self->common;
+    KartDriver *target = 0;
     if (kart != 0) {
         target = kart;
     } else if (w->contactSlot != -1) {
@@ -742,19 +721,16 @@ float yaw, float cone, float radius)
     float bestAngle;
     float bestDist;
     Vec p;
-    int i;
-    for (i = 0; i < 0x80; i++) {
+    for (int i = 0; i < 0x80; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             struct KartDriver *driver = slot->ownerKart;
-            float angle;
-            float dist;
             if (exclude != 0 && exclude == driver) {
                 continue;
             }
             Mtx44_GetTranslation_RowMajor(&p, driver->GetKartRootMtx());
-            angle = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
-            dist = Vec3_HorizontalDistance(&pos, &p);
+            float angle = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
+            float dist = Vec3_HorizontalDistance(&pos, &p);
             if (angle < cone && dist < radius) {
                 if (best == 0 || (byDistance == 0 && angle < bestAngle) ||
                     (byDistance != 0 && dist < bestDist)) {
@@ -969,12 +945,9 @@ int Item_AdvanceTrackedHomingState(ItemObject *item, Vec *velocity,
 float step)
 {
     Vec position;
-    float lowSpeed;
     float targetY;
     float lowProduct;
     float highSpeed;
-    float desiredSpeed;
-    float currentSpeed;
     float nextSpeed;
     if (item == 0 || velocity == 0) {
         return 1;
@@ -982,7 +955,7 @@ float step)
     Vec3_Copy(&position, &item->position);
     targetY = 50.0f * item->scale;
     lowProduct = item->GetGain() * (10.0f * item->scale);
-    lowSpeed = lowProduct;
+    float lowSpeed = lowProduct;
     highSpeed = item->GetGain() * (40.0f * item->scale);
     if (FAbs_FloatAsDouble(targetY - velocity->y) < step) {
         velocity->y = targetY;
@@ -991,8 +964,8 @@ float step)
     } else {
         velocity->y -= step;
     }
-    desiredSpeed = velocity->y * ((highSpeed - lowSpeed) / targetY) + lowSpeed;
-    currentSpeed = Vec3_HorizontalMagnitude(velocity);
+    float desiredSpeed = velocity->y * ((highSpeed - lowSpeed) / targetY) + lowSpeed;
+    float currentSpeed = Vec3_HorizontalMagnitude(velocity);
     Vec3_ScaleXZ(velocity, velocity, 1.0f / currentSpeed);
     if (FAbs_FloatAsDouble(desiredSpeed - currentSpeed) < 0.5f * step) {
         nextSpeed = desiredSpeed;
@@ -1014,10 +987,9 @@ Vec position, Vec direction)
     Vec approach;
     Vec kartPosition;
     Vec relativePosition;
-    float yaw;
     Vec3_Copy(&approach, &direction);
     Vec3_Magnitude(&approach);
-    yaw = Vec3_ToYaw(&approach);
+    float yaw = Vec3_ToYaw(&approach);
     Mtx44_GetTranslation_RowMajor(&kartPosition, kart->GetKartRootMtx());
     Vec3_Subtract_DestFirst(&relativePosition, &position, &direction);
     Vec2_RotateY(&approach, &approach, Angle_Wrap(
@@ -1075,13 +1047,12 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
     float inverseMatrix[4][4];
     float yaw;
     DrawEffect *effect;
-    int i;
     if (self != 0) {
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         yaw = self->rotation.y;
         Vec origin = self->position;
         self->SetVelocityAlongGround(&origin, yaw);
-        for (i = 0; i < 6; ++i) {
+        for (int i = 0; i < 6; ++i) {
             effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &self->position);
@@ -1110,8 +1081,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 /* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
  * ITEM_MEMAI_KIN) already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
-    int i;
-    for (i = 0; i < 0x100; i++) {
+    for (int i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
         if (item->inUse && item->released == 0 && item != this) {
             unsigned char kind = item->kind;
@@ -1195,8 +1165,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 /* Item_PropagateHitToDriversInRadius without the distance check. */
 extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
 {
-    int i;
-    for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         KartDriver *driver;
         int classification;
@@ -1292,14 +1261,12 @@ int mode, float baseScale)
     Mtx44 local;
     Vec rootPosition;
     Vec jointPosition;
-    float characterScale;
     float height;
     float renderScale;
 
-    float scale;
     if (item == 0) return;
-    characterScale = Item_HeldScaleForChara(item->common.driver->chara);
-    scale = baseScale * characterScale;
+    float characterScale = Item_HeldScaleForChara(item->common.driver->chara);
+    float scale = baseScale * characterScale;
     switch (mode) {
     case 0: item->scale = scale; break;
     case 1:
@@ -1404,11 +1371,10 @@ float yaw, float length, float bend)
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
         if (ItemObject_GetGroundTypeAt(probe, &heightB, 0) != 0) {
-            float reciprocal;
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
-            reciprocal = 1.0f / Vec3_Magnitude(velocity);
+            float reciprocal = 1.0f / Vec3_Magnitude(velocity);
             Vec3_Scale(length * reciprocal, velocity, velocity);
         }
     }
@@ -1465,14 +1431,12 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
 void Item_AccelClampVelocity(ItemObject *item, float maxSpeed,
 float increment)
 {
-    float speed;
-    float nextSpeed;
     float inverseSpeed;
     if (item == 0) {
         return;
     }
-    speed = Vec3_Magnitude(&item->velocity);
-    nextSpeed = speed + increment;
+    float speed = Vec3_Magnitude(&item->velocity);
+    float nextSpeed = speed + increment;
     if (maxSpeed < nextSpeed) {
         nextSpeed = maxSpeed;
     }
@@ -1495,7 +1459,6 @@ float increment)
 void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
 {
     float currentYaw;
-    float adjustment;
     if (item == 0) {
         return;
     }
@@ -1505,7 +1468,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
         currentYaw = Vec3_ToYaw(&item->velocity);
     }
     Vec origin = item->position;
-    adjustment = item->HomingSteerAngle(&origin, currentYaw, scanEnabled);
+    float adjustment = item->HomingSteerAngle(&origin, currentYaw, scanEnabled);
     if (adjustment) {
         Vec2_RotateY(&item->velocity, &item->velocity, adjustment);
         if (yaw != 0) {
@@ -1560,8 +1523,6 @@ Vec *outHitPosition)
  * reverse yaw. */
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
-    float wallYaw;
-    float yawDifference;
     if (item == 0) {
         return;
     }
@@ -1573,8 +1534,8 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.y = verticalVelocity;
     item->velocity.x *= horizontalScale;
     item->velocity.z *= horizontalScale;
-    wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
-    yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
+    float wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
+    float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
     if (1.0471973f < FAbs_FloatAsDouble(yawDifference)) {
         if (0.0f < yawDifference) {
             yawDifference = Angle_Wrap(yawDifference - 1.0471973f);
@@ -1593,13 +1554,12 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 {
     Vec nextPosition;
     float groundY;
-    struct WarpDashMgr *manager;
     float speed;
     float inverseLength;
     if (item == 0) {
         return 0;
     }
-    manager = WarpDashMgr_GetInstance(0);
+    struct WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
     if (manager->FindWarpZone(item->position.x, item->position.y,
         item->position.z) != -1) {
         return 0;
@@ -1736,7 +1696,6 @@ float gravity)
  * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float spinX, float spinY)
 {
-    int lost;
     if (self == 0) {
 #ifdef __MWERKS__
         return; /* returns self, which is null */
@@ -1744,7 +1703,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float sp
         return 0;
 #endif
     }
-    lost = Item_AdvanceTrackedHomingState(self->hitBy, off, 1.0f);
+    int lost = Item_AdvanceTrackedHomingState(self->hitBy, off, 1.0f);
     if (lost || keep == 0) {
         if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
@@ -1852,11 +1811,10 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 {
     Vec step;
-    float mag;
     if (owner == 0) {
         return;
     }
-    mag = Vec3_Magnitude(&dir);
+    float mag = Vec3_Magnitude(&dir);
     if (!mag) {
         return;
     }
@@ -1872,11 +1830,10 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
     Vec toTarget;
-    float mag;
     float charaScale;
     Mtx44_GetTranslation_RowMajor(&kartPos, driver->GetKartRootMtx());
     Vec3_Subtract_DestFirst(&toTarget, &target, &kartPos);
-    mag = Vec3_HorizontalMagnitude(&toTarget);
+    float mag = Vec3_HorizontalMagnitude(&toTarget);
     switch (driver->chara) {
     case CHARA_MARIO: charaScale = 1.0f; break;
     case CHARA_LUIGI: charaScale = 1.0f; break;
@@ -1905,9 +1862,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 
 /* Empties the registry of items lying on the course. */
 void ItemHitRegistry_Reset(void) {
-    int i;
-
-    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         g_itemHitRegistry[i].item = 0;
         g_itemHitRegistry[i].flag = 0;
         g_itemHitRegistry[i].kind = -1;
@@ -1923,16 +1878,13 @@ void ItemHitRegistry_Reset(void) {
  * then answers 1). Three tacks or Rally-X shots, or five firecrackers,
  * count as one. */
 void ItemHitRegistry_PruneStale(void) {
-    int i;
-
-    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         ItemObject *it = g_itemHitRegistry[i].item;
-        unsigned char stale;
 
         if (it == 0) {
             continue;
         }
-        stale = 1;
+        unsigned char stale = 1;
         if (it->inUse != 0) {
             if (it->kind == g_itemHitRegistry[i].kind) {
                 stale = 0;
@@ -1998,9 +1950,8 @@ const ItemKindDef g_itemHitKinds[24] = {
  * full registry) and counts it. */
 extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     int i;
-    int found;
 
-    found = -1;
+    int found = -1;
     for (i = 0; i < 24; i++) {
         if (item->kind == g_itemHitKinds[i].kind) {
             found = i;
@@ -2047,19 +1998,16 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
  * is not entered at all; 0 while it may stay. Gives the count in
  * outTotal. */
 extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
-    int i;
-    int j;
-
     if (outTotal != 0) {
         *outTotal = g_itemHitTotal;
     }
 
-    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         if (g_itemHitRegistry[i].item == item) {
             if (g_itemHitRegistry[i].flag == 0) {
                 return 0;
             }
-            for (j = i; j < 63; j++) {
+            for (int j = i; j < 63; j++) {
                 g_itemHitRegistry[j].item = g_itemHitRegistry[j + 1].item;
                 g_itemHitRegistry[j].flag = g_itemHitRegistry[j + 1].flag;
                 g_itemHitRegistry[j].kind = g_itemHitRegistry[j + 1].kind;

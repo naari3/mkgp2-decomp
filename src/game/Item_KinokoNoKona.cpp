@@ -41,7 +41,6 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 /* The powder's states, by the reaction its flight ends in. */
 void Item_Tick_KinokoNoKona(ItemObject *self) {
-    int i;
     ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
@@ -86,7 +85,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }

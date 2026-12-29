@@ -524,7 +524,6 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float yaw;
     float d;
     float groundPitch;
-    int i;
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
@@ -555,7 +554,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         break;
     case SEALMISSILE_CLAMPED:
         Item_HideInFirstPerson(self, w->target);
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             char names[3][0x40] = { "item_center_aka_joint", "item_center_midori_joint",
                                     "item_center_ao_joint" };
             JointByName_GetWorldPosition(&pts[i], &self->sprite, names[i]);
