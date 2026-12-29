@@ -1374,7 +1374,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
                         if (c->children[i]->work.flags[2] == 0) {
                             c->children[i - 1]->slot.flags |= 1;
                         } else {
-                            *(signed char *)&c->children[i - 1]->slot.flags &= ~1;  /* read as signed here (clrrwi) */
+                            c->children[i - 1]->slot.flags &= ~1;
                         }
                     }
                 }

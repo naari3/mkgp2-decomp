@@ -118,7 +118,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
     int flags;
 
-    if (self->slot == 0 || !self->visible || ((flags = *(signed char *)&self->flags) & 2)) {
+    if (self->slot == 0 || !self->visible || ((flags = self->flags) & 2)) {
         return;
     }
     if (self->alpha <= 0.0f) {
