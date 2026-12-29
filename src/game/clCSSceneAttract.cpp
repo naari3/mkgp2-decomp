@@ -1539,9 +1539,9 @@ static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
 
 #include "game/types/TaEntry.h"
 
-static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
+static inline void TaDrawTitle(clRankLog *db, TaEntry *e, float x, float y) {
     if (db != 0) {
-        const char *name = ((clRankLog *)db)->GetTitleName(e->title, e->titleCount, e->chara, 0);
+        const char *name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, x, y, 0.9f, 1.0f, name);
@@ -2291,7 +2291,6 @@ inline void clCSPartsRanking::Update() {
     float now;
     int i;
     const char *name;
-    void *db; /* the title tracker; as a clRankLog * the target's extra copy (mr r30,r0) after the null check goes away */
     float slideL;
     float sx;
     float time;
@@ -2300,7 +2299,7 @@ inline void clCSPartsRanking::Update() {
         return;
     }
     int course = cup - 1;
-    db = teSingleton<clRankLog>::GetInstance();
+    clRankLog *const db = teSingleton<clRankLog>::GetInstance();
     slideL = 0.0f;
     float slideR = slideL;
     if (t < 30.0f) {
@@ -2369,7 +2368,7 @@ inline void clCSPartsRanking::Update() {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0, 0);
     }
     if (db != 0) {
-        name = ((clRankLog *)db)->GetTitleName(e->title, e->titleCount, e->chara, 0);
+        name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);

@@ -590,12 +590,10 @@ static int CupIndexOf(int cup) {
     ToCupRankColumn(cup);
     return cup;
 }
-/* The same index, taken from where the cup is stored. The pointer comes in
- * untyped: the conversion keeps this read apart from the caller's own reads
- * of the cup (the target loads g_cupId again right after the test) and the
- * index is computed in a second register, both arms kept. */
-static int CupIndexAt(const void *cup) {
-    int idx = *(const int *)cup;
+/* The same index, taken from where the cup is stored. The pointer is const
+ * itself, which keeps this read apart from the caller's own reads of the cup. */
+static int CupIndexAt(const int *const cup) {
+    int idx = *cup;
     if (idx >= 9) {
         idx -= 9;
     } else {
