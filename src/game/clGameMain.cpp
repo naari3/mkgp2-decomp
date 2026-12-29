@@ -215,7 +215,7 @@ int clGameMain::Update() {
     return ret;
 }
 
-/* Same singleton accessor as TitleNameHud and RsContinue00. */
+/* Draws the race scene. */
 void clGameMain::Draw() {
     if (scene != 0) {
         scene->Draw();
