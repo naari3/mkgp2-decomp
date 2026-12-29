@@ -51,9 +51,13 @@ static int MapCommonCardError(int code) {
     }
 }
 
-extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
+static inline void ClearCardError() {
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
+}
+
+extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -74,8 +78,7 @@ extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
 
 extern "C" int CardErr_CheckCancel(void) {
     int code = Sci2Card_GetJobResult();
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (code == CARDRW_ERR_EJECT_JAM) {
         g_cardErrorCode = CARDERRNO_NONE;
         g_cardErrorAction = CARDACT_RETRY;
@@ -92,8 +95,7 @@ extern "C" int CardErr_CheckCancel(void) {
 }
 
 extern "C" int CardErr_CheckRead(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -126,8 +128,7 @@ extern "C" int CardErr_CheckRead(int code) {
 }
 
 extern "C" int CardErr_CheckEject(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -144,8 +145,7 @@ extern "C" int CardErr_CheckEject(int code) {
 }
 
 extern "C" int CardErr_CheckNewCardSave(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -168,8 +168,7 @@ extern "C" int CardErr_CheckNewCardSave(int code) {
  * cards, or for any other failure the write sent again (CARDACT_RETRY).
  * CardErr_CheckNewCardSave is the same for a new card's first write. */
 extern "C" int CardErr_CheckRewrite(int code) {
-    g_cardErrorCode = CARDERRNO_NONE;
-    g_cardErrorAction = CARDACT_NONE;
+    ClearCardError();
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
