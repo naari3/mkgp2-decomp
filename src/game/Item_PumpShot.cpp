@@ -167,7 +167,6 @@ void Item_Tick_Pump(ItemObject *self) {
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     float rotMtx[4][4];
     float spriteMtx[4][4];
-    ItemObject *o;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -202,7 +201,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     self->sprite.TickAnim();
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
-        o = sub->child;
+        ItemObject *o = sub->child;
         Mtx44_GetTranslation_RowMajor(&o->position, o->sprite.matrix);
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
@@ -255,7 +254,6 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float prev[4][4];
     float r[4][4];
     Vec pos;
-    float yaw;
     ItemObject *it; /* also holds the burst effect below: a variable of its own allocates differently */
 
     switch (self->subStep) {
@@ -294,7 +292,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             }
         }
         if (sub->timers[1] == 0) {
-            yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
+            float yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
             yaw = Angle_Wrap(yaw + sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
@@ -450,7 +448,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallPos;
     float speedCap;
     int collision;
-    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -481,7 +478,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
-                e = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
                 e->work.driver = sub->target;
             }
         }
@@ -538,9 +535,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Five ink blots flung up from the hit, then the shot is gone. */
 static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
-    DrawEffect *e;
     for (int i = 0; i < 5; i++) {
-        e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
@@ -558,9 +554,8 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
-        DrawEffect *e;
         for (int i = 0; i < 5; i++) {
-            e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
             if (e) {
                 e->variant = 2;
                 Vec3_Copy(&e->pos, &self->position);

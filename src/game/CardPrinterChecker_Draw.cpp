@@ -88,13 +88,10 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
 
 extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
 {
-    int x;
-    const char *label;
-
     if (code != PRINTERSTAT_OK) {
         code--;
-        x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
-        label = g_printerErrorLabels[code][isEnglishVersion()][0];
+        int x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
+        const char *label = g_printerErrorLabels[code][isEnglishVersion()][0];
         TexMgr_DrawText_Format_Variant4(0, x, 200.0f, "%s", label);
         TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isEnglishVersion()][1]);
     }

@@ -65,9 +65,8 @@ inline RumbleState::~RumbleState() {
  * buffer is (now) non-NULL, otherwise 0.
  */
 int InitRumbleController(int useJvs) {
-    RumbleState *p;
     if (g_rumble == 0) {
-        p = new RumbleState;
+        RumbleState *p = new RumbleState;
         if (p != 0) {
             p->useJvs = useJvs;
             for (int i = 0; i < 2; i++) {

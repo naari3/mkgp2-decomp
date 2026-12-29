@@ -56,7 +56,6 @@ static void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
 void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
     ItemObject *o;
-    DrawEffect *fx;
     Vec wp;
 
     switch (self->state) {
@@ -127,7 +126,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         Effect_TipSparkPair_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
-        fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
+        DrawEffect *fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
         Vec3_Copy(&fx->pos, &wp);
         Effect_TipSparkBurst_Update(fx);
     }
@@ -153,7 +152,6 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     Vec normal;
     Vec pos;
     float dist;
-    int hit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -189,7 +187,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
     self->velocity.y += -0.1f;
     Item_EaseScale(self, 3.0f);
-    hit = ItemCollision_Check(self);
+    int hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),

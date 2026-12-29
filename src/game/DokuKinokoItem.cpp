@@ -105,10 +105,8 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
  * bouncing off walls (sound 0xCB), and turns into the reaction its
  * collision gives. */
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
-    int collision;
     float speedCap;
     float scaleF;
-    float dist;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -188,7 +186,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
                 Vec relPos = { 0.0f, 0.0f, 0.0f };
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
-                dist = Vec3_HorizontalMagnitude(&relPos);
+                float dist = Vec3_HorizontalMagnitude(&relPos);
                 if (dist < ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f)) {
                     scaleF = speedCap * dist;
                 }
@@ -197,7 +195,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         Item_EaseScale(self, 2.0f);
-        collision = ItemCollision_Check(self);
+        int collision = ItemCollision_Check(self);
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),

@@ -231,13 +231,11 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
-                    DrawEffect *e;
-
                     SoundMgr_PlaySE_Positional(0xB5, self->position, 0);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
-                        e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);
+                        DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);
                         if (e != 0) {
                             Vec3_Copy(&e->pos, &self->position);
                         }

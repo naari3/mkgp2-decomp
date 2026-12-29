@@ -20,7 +20,6 @@ extern "C" {
  */
 extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
-    int aliasedItemId;
     signed char aliasScratch;
 
     if (outAliasByte != 0) {
@@ -29,7 +28,7 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     if ((itemDestId < 0) || (itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
+        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         if ((outAliasByte != 0) && (itemDestId != 0)) {
             *outAliasByte = aliasScratch;
         }
@@ -40,13 +39,12 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
 
 extern "C" int Item_GetResourceId(int itemDestId) {
     unsigned int descriptorIndex;
-    int aliasedItemId;
     signed char aliasScratch;
 
     if ((itemDestId < 0) || (itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
+        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
     return g_itemDescriptors[descriptorIndex].resourceId;
@@ -54,13 +52,12 @@ extern "C" int Item_GetResourceId(int itemDestId) {
 
 extern "C" int Item_GetTier(int itemDestId) {
     unsigned int descriptorIndex;
-    int aliasedItemId;
     signed char aliasScratch;
 
     if ((itemDestId < 0) || (itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
+        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
     return g_itemDescriptors[descriptorIndex].tier;
@@ -73,13 +70,12 @@ extern "C" int Item_GetTier(int itemDestId) {
  */
 extern "C" unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     unsigned int descriptorIndex;
-    int aliasedItemId;
     signed char aliasScratch;
 
     if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
+        int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
     return g_itemDescriptors[descriptorIndex].overlayIcon;
@@ -175,11 +171,10 @@ int ItemUnlock_FindColumn(int id) {
 
 /* Find a table row by the player-resolved ID. The special ID 0x24 has no row. */
 int ItemUnlockGrid_FindRow(int id) {
-    PlayerData *playerData;
     if (id == ITEM_STAR) {
         return -1;
     }
-    playerData = &g_playerData;
+    PlayerData *playerData = &g_playerData;
     for (int row = 0; row < 13; ++row) {
         for (int column = 0; column < 6; ++column) {
             if (id == PlayerData_ResolveUnlockedIdByIndex(playerData, g_itemUnlockGrid[row][column])) {

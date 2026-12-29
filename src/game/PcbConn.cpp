@@ -109,13 +109,12 @@ unsigned char TCPConn::Poll(unsigned char tick)
  */
 int TCPConn::Reset() {
     int ret;
-    unsigned char timerRunning;
 
     if (state == PCBCONN_OVER) {
         ret = 0;
     } else {
         state = PCBCONN_CLOSE;
-        timerRunning = (unsigned char)GlobalTimer_IsRunning();
+        unsigned char timerRunning = (unsigned char)GlobalTimer_IsRunning();
         if (timerRunning) {
             closeCount = 0;
         } else {
@@ -272,7 +271,6 @@ static unsigned char TCPConn_SelectReady(int socket, int write)
  * 1 when a send was started. */
 int TCPConn::PollSend()
 {
-    unsigned short *header;
     if (mode != TCPCONN_SEND) return 0;
     if (socket < 0) return 0;
     if (buffer == 0) return 0;
@@ -280,7 +278,7 @@ int TCPConn::PollSend()
     if (state != PCBCONN_ACTIVE) return 0;
     if (headerActive == 0 && mode == TCPCONN_SEND &&
         bufferSize - sendWritePosition > 4) {
-        header = (unsigned short *)(buffer + sendWritePosition);
+        unsigned short *header = (unsigned short *)(buffer + sendWritePosition);
         header[0] = 0xFFFF;
         header[1] = 4;
         headerPosition = sendWritePosition;
@@ -387,7 +385,6 @@ unsigned char TCPConn::PollClose()
  * (CLOSE). */
 unsigned char TCPConn::PollConnect()
 {
-    int result;
     if (socket < 0) return 0;
     if (state == PCBCONN_ACTIVE) return 1;
     if (connectPhase == 0) {
@@ -396,7 +393,7 @@ unsigned char TCPConn::PollConnect()
     }
     if (connectPhase == 1) {
         if (acPollResponse(socket) == 1) {
-            result = acReadResponse(socket);
+            int result = acReadResponse(socket);
             if (result < 0) {
                 TCPConn_LogError(result, socket, "connect");
                 state = PCBCONN_CLOSE;

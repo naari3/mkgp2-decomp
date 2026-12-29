@@ -73,7 +73,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self);
  * (Item_KannsyakuDama_PieceTick, variants 0..4) and is gone. */
 void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -98,7 +97,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
             self->sprite.animated = 1;
             if (w->launch == ITEM_LAUNCH_RELEASE) {
                 for (int i = 0; i < 5; i++) {
-                    o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
+                    ItemObject *o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
                         *(unsigned char *)&o->common.aliased =
@@ -195,7 +194,6 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     float gy;
     int hit;
-    float pitch;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -286,8 +284,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {
                 if (self->position.y < 1.5f * self->scale + gy) {
                     self->position.y = 1.5f * self->scale + gy;
-                    pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
-                                                         1.5f * self->scale);
+                    float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
+                                                               1.5f * self->scale);
                     Vec3_Set(&n, 0.0f, 1.0f, 0.0f);
                     Vec2_RotateX(&n, &n, pitch);
                     Vec2_RotateY(&n, &n, self->rotation.y);

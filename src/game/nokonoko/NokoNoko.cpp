@@ -327,7 +327,6 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
 /* NokoNoko_FindNearest (0x801887BC): nearest live NokoNoko (state < 4) to a point. */
 extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     float bestDist;
-    float d;
     Vec diff;
 
     if (pos == 0 || out == 0) {
@@ -341,7 +340,7 @@ extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
                 best = n;
                 bestDist = PSVECSquareMag(&diff);
             } else {
-                d = PSVECSquareMag(&diff);
+                float d = PSVECSquareMag(&diff);
                 if (d < bestDist) {
                     best = n;
                     bestDist = d;
@@ -367,7 +366,6 @@ NokoNoko::NokoNoko(Vec *pos) {
     unsigned int i;
     unsigned int best;
     float bestDist;
-    float dist;
 
     this->next = 0;
     this->pos = *pos;
@@ -390,7 +388,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     this->frame = 0.0f;
     for (i = 0; i < 21; i++) {
         PSVECSubtract(kNokoNokoPath, &this->pos, &d);
-        dist = PSVECSquareMag(&d);
+        float dist = PSVECSquareMag(&d);
         if ((int)i == 0 || dist < bestDist) {
             best = i;
             bestDist = dist;
@@ -459,11 +457,10 @@ void NokoNoko::Update() {
     Vec fwd;
     Vec normal;
     float h;
-    float x0;
     int i;
     unsigned char hitWall;
 
-    x0 = this->pos.x;
+    float x0 = this->pos.x;
     float y0 = this->pos.y;
     float z0 = this->pos.z;
     if (this->state < NOKO_KNOCKED) {

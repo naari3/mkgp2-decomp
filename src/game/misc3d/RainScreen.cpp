@@ -31,7 +31,6 @@ RainLayer g_rainScreenParams[2] = {
 RainScreen::RainScreen() {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
-    int i;
     model = 0;
     dobjs[0] = 0;
     visible = 0;
@@ -39,7 +38,7 @@ RainScreen::RainScreen() {
     model = m;
     if (m != 0) {
         jobj = model->GetRootJObj();
-        i = 0;
+        int i = 0;
         HSD_JObjSetFlags(jobj, JOBJ_BILLBOARD);
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             if (i < 1) {

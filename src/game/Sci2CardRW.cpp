@@ -1078,7 +1078,6 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     char row[0x200];
     char scratch[0x200];
     int key7;
-    int key8;
     unsigned char final = 0;
     unsigned char highlight = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
@@ -1192,7 +1191,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
         memset(row, 0, sizeof(row));
         {
             unsigned char ranks[8];
-            key8 = 0;
+            int key8 = 0;
             unsigned char mode = 0;
             for (int i = 0; i < 8; i++) ranks[i] = 0;
             Sci2Card_PopulateRankRowByMode(&key8, ranks, &mode);

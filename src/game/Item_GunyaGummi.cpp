@@ -273,7 +273,6 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     Vec n;
     float y;
-    int hit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -297,7 +296,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         self->scale *= (0.1f * sinf(w->u14.groundY) + 1.0f);
     }
 
-    hit = ItemCollision_Check(self);
+    int hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_NONE:
         break;
@@ -346,7 +345,6 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
-    DrawEffect *e;
 
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
@@ -360,7 +358,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             }
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             for (int i = 0; i < 3; i++) {
-                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

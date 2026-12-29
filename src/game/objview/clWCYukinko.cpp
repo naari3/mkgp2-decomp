@@ -178,20 +178,17 @@ inline void YukinkoParticle::UpdateParticle() {
  * blows a particle from its mouth every 2-7 frames. Sound 0x2D loops at the
  * nearest spirit. Then the 60 particles move on. */
 void clWCYukinko::Update() {
-    YukinkoParticle *p;
     int i;
-    YukinkoEntry *entry;
     Vec eye, pos, diff;
-    float nearestDist, distance;
     if (count != 0) {
         GetCourseScene3D()->GetEyePosition(&eye);
-        nearestDist = -1.0f;
+        float nearestDist = -1.0f;
         Vec nearest = { 0.0f, 0.0f, 0.0f };
         for (i = 0; i < count; i++) {
-            entry = &items[i];
+            YukinkoEntry *entry = &items[i];
             entry->model->GetJObjPositionVec(&pos);
             PSVECSubtract(&eye, &pos, &diff);
-            distance = PSVECSquareMag(&diff);
+            float distance = PSVECSquareMag(&diff);
             if (nearestDist < 0.0f || distance < nearestDist) {
                 nearestDist = distance;
                 nearest = pos;
@@ -203,7 +200,7 @@ void clWCYukinko::Update() {
                 entry->delay--;
             } else {
                 if (entry->sourceJoint != 0 && distance < 2250000.0f) {
-                    p = FindFree(this);
+                    YukinkoParticle *p = FindFree(this);
                     if (p != 0) {
                         Spawn(this, p, entry->sourceJoint);
                     }
@@ -224,11 +221,10 @@ void clWCYukinko::Update() {
 /* Draws the live particles in view as camera-facing models of their size and
  * alpha. */
 static void DrawParticles(Owner *o, float (*view)[4], int &i) {
-    YukinkoParticle *p;
     GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
     Mtx m;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
-        p = &o->particles[i];
+        YukinkoParticle *p = &o->particles[i];
         if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);

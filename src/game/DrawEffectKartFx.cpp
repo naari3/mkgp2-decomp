@@ -790,7 +790,6 @@ void KartFx_Tubu_Update(DrawEffect *self)
 
 void KartFx_BazookaBlast_Update(DrawEffect *self)
 {
-    BazookaBlastCurve *curve;
     int i;
 
     DrawEffectWork *ext = &self->work;
@@ -843,7 +842,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
         if (ext->children[i] != 0) {
 
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
-            curve = &g_bazookaBlastCurves[i];
+            BazookaBlastCurve *curve = &g_bazookaBlastCurves[i];
             if (curve->keys[0] <= ext->clock.time && ext->clock.time < curve->keys[2]) {
                 for (int j = 0; j < 2; j++) {
                     if (curve->keys[j] <= ext->clock.time && ext->clock.time < curve->keys[j + 1]) {
@@ -1421,8 +1420,6 @@ void KartFx_TireMark_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        int idx;
-
         switch (c->flags[1]) {
         case TERRAIN_ROAD:
             self->slot.flags = 0;
@@ -1455,7 +1452,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
                 }
             }
         }
-        idx = KartFx_GetCharacter(c->driver);
+        int idx = KartFx_GetCharacter(c->driver);
         if (idx < 0) {
             c->flags[3] = 2;
         } else {
@@ -2043,7 +2040,6 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     Vec rot;
     float sx;
     float yaw;
-    float size;
 
     Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
 
@@ -2087,7 +2083,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     if (self->work.flags[0]) {
         yaw *= -1.0f;
     }
-    size = 2.2f * self->work.driver->GetBoostFxSizeFactor();
+    float size = 2.2f * self->work.driver->GetBoostFxSizeFactor();
     Mtx44_GetTranslation_ColMajor(&trans, root);
     if (!self->work.flags[0]) {
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RL));
@@ -2215,8 +2211,6 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     float ground;
     float speed;
     float distance;
-    float opacity;
-    RayColors *colors;
     if (self->variant == 0) {
         Mtx44_GetTranslation_RowMajor(&first, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_TIRE_FL));
         Mtx44_GetTranslation_RowMajor(&second, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_TIRE_FR));
@@ -2275,7 +2269,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     }
     Vec3_Copy(&self->pos, &self->work.offset);
     self->scale = self->work.ray.charScale;
-    opacity = 2.0f * (1.0f - self->work.ray.t);
+    float opacity = 2.0f * (1.0f - self->work.ray.t);
     if (1.0f < opacity) opacity = 1.0f;
     if (self->variant == 0) self->slot.alpha = opacity;
     else self->slot.alpha = opacity;
@@ -2284,7 +2278,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
         { { { 0.5f, 1.5f, 0.5f }, { 0.0f, 0.0f, 1.0f } } },
         { { g_boostRayBaseColors.entries[0], g_boostRayBaseColors.entries[1] } }
     };
-    colors = &s_rayColors[self->work.flags[0]];
+    RayColors *colors = &s_rayColors[self->work.flags[0]];
     Vec3_Lerp(&self->slot.color, colors->entries[1], colors->entries[0], self->work.ray.t);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     if (self->variant == 0) self->work.ray.t += 0.2f;
@@ -2982,7 +2976,6 @@ const float g_flashOrbitParams[4] = { 0.3f, -0.3f, -1.0f, 1.0f };
  * positions round it (variant). */
 void KartFx_Fire_Update(DrawEffect *self) {
     Vec displacement;
-    Vec *camera;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_FIRE, 0);
@@ -3009,7 +3002,7 @@ void KartFx_Fire_Update(DrawEffect *self) {
     self->scale = self->work.driver->GetFxSizeFactor();
     self->slot.SetScaleVec3(self->scale * (2.0f * (0.25f * self->work.ramp.t + 0.75f)), self->scale * (1.5f * (0.625f * self->work.ramp.t + 0.375f)), self->scale);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
-    camera = &g_drawEffectCamera.eye;
+    Vec *camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&displacement, &self->pos, camera);
     Vec3_Scale(self->scale * (-12.0f * (1.0f / Vec3_Magnitude(&displacement))), &displacement, &displacement);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &displacement);
@@ -3218,8 +3211,6 @@ void KartFx_Star_Update(DrawEffect *self) {
  * (ITEMFX_KLAXON_HIT), spawning notes and a spark. */
 void KartFx_KlaxonWave_Update(DrawEffect *self) {
     Vec towardCamera;
-    float magnitude;
-    DrawEffect *ray;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KLAXON_WAVE, 0);
@@ -3243,14 +3234,14 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
                 yaw = Angle_Wrap(1.570796f + yaw);
             } }
         }
-        ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSpark_Update);
+        DrawEffect *ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSpark_Update);
         if (ray) ray->work.driver = self->work.driver;
         self->Free();
         return;
     }
     Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
     Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &self->pos);
-    magnitude = Vec3_Magnitude(&towardCamera);
+    float magnitude = Vec3_Magnitude(&towardCamera);
     magnitude = 1.0f / magnitude;
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
@@ -3306,7 +3297,6 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
 /* The spark (FXMODEL_KLAXON_SPARK) of KartFx_KlaxonWave_Update. */
 void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
     Vec towardCamera;
-    float magnitude;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KLAXON_SPARK, 0);
@@ -3324,7 +3314,7 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
     }
     Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
     Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &self->pos);
-    magnitude = Vec3_Magnitude(&towardCamera);
+    float magnitude = Vec3_Magnitude(&towardCamera);
     magnitude = 1.0f / magnitude;
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
@@ -3548,9 +3538,8 @@ void KartFx_Cream_Update(DrawEffect *self)
 void KartFx_KartTint_Update(DrawEffect *self) {
     ItemEffectBus *s = self->work.driver->itemBus;
     int red = 0;
-    int green;
     if (s->HasFlag(ITEMFX_ENRAKU)) red = 1;
-    green = 0;
+    int green = 0;
     if (s->HasFlag(ITEMFX_ONARA)) green = 1;
     int blue = 0;
     if (s->HasFlag(ITEMFX_BIKUURI_BALL)) blue = 1;
@@ -3950,8 +3939,6 @@ void Effect_OilSplash_Update(DrawEffect *self)
 
 void Effect_GuruSwirl_Update(DrawEffect *self)
 {
-    int on;
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.children[0] = DrawEffect_SpawnDirect(Effect_GuruSwirl_Init);
@@ -3977,7 +3964,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
         return;
     }
 
-    on = 0;
+    int on = 0;
     if (self->work.driver->itemBus->mask & ITEMFX_MEMAI_KIN) {
         on = 1;
     }
@@ -4368,7 +4355,6 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     Vec r;
     Vec pos;
     float t;
-    float s;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -4396,7 +4382,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     } else {
         Vec2_RotateY(&r, &self->work.offset, 0.017453289f * (-1.0f * (180.0f * self->work.flash.t)));
     }
-    s = sinf(0.017453289f * (180.0f * self->work.flash.t));
+    float s = sinf(0.017453289f * (180.0f * self->work.flash.t));
     Vec3_ScaleXZ(&r, &r, 0.5f * s + 0.5f);
     r.y += 10.0f * self->work.flash.t;
     Mtx44_TransformVec3(&self->pos, root, r);
@@ -4577,8 +4563,6 @@ void Effect_Refresh_Update(DrawEffect *self)
 
 void Effect_RefreshBand_Update(DrawEffect *self)
 {
-    float s;
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_REFRESH_OBI);
@@ -4604,7 +4588,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
     }
 
     self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
-    s = self->scale * (0.5f * self->work.ramp.t + 1.0f);
+    float s = self->scale * (0.5f * self->work.ramp.t + 1.0f);
     self->slot.SetScaleVec3(s, self->scale, s);
 
     self->rot.y = Angle_Wrap(
@@ -4776,7 +4760,6 @@ void KartFx_Master_Update(DrawEffect *self)
     KartFxState *fx;
     ItemEffectBus *bus;
     DrawEffect *eff;
-    int enabled;
 
     fx = KartFx_StateOf(self);
     switch (self->state) {
@@ -4804,7 +4787,7 @@ void KartFx_Master_Update(DrawEffect *self)
         if (bus->slipYawRate) {
             fx->tireStrength = 0.0f;
         }
-        enabled = 1;
+        int enabled = 1;
         if (500.0f < fx->viewDist) {
             enabled = 0;
         }

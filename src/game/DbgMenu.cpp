@@ -858,9 +858,6 @@ unsigned char clHidaka_test02::Update() {
 /* Read pad 0 into this frame's button flags (quit, next, save, inc/dec,
  * pitch, zoom) and stick values. */
 void clHidaka_test02::PollInput() {
-    float x;
-    unsigned char hasPos;
-
     this->quit = 0;
     this->next = 0;
     this->save = 0;
@@ -877,7 +874,7 @@ void clHidaka_test02::PollInput() {
     this->zoomP = 0.0f;
     this->zoomN = 0.0f;
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    x = pad->GetSteering();
+    float x = pad->GetSteering();
     float y = pad->GetBrake();
     float z = pad->GetAccelerator();
     float neg = 0.0f;
@@ -889,7 +886,7 @@ void clHidaka_test02::PollInput() {
         pos = FAbs_FloatAsDouble(x);
     }
     unsigned char hasNeg = 0;
-    hasPos = 0;
+    unsigned char hasPos = 0;
     unsigned char useY = 0;
     unsigned char useZ = 0;
     if (0.2f < neg) {
@@ -1066,8 +1063,6 @@ void clHidaka_test02::SelectStage() {
  * `save` flies the camera between a and b in 120 frames and comes back. `quit`
  * frees it all and returns to the [select] page. */
 void clHidaka_test02::UpdateCamera() {
-    int row;
-
     if (this->inited == 0) {
         g_cupId = this->cup;
         g_longRoundFlag = this->lr;
@@ -1164,7 +1159,7 @@ void clHidaka_test02::UpdateCamera() {
         this->mode = MODE_TEST;
         this->t = 0.0f;
     }
-    row = 0;
+    int row = 0;
     OverlayText(2, 0, row++, "[viewer]");
     switch (this->mode) {
     case MODE_MOVE_ALL:

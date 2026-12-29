@@ -364,10 +364,9 @@ void clCSPartsGetTitle::Draw() {
     }
     if (anims[0]) {
         SpriteAnimSample pos;
-        void *mgr;
         anims[0]->sprite->Sample(0x23e5, &pos);
         texts[0]->SetPos(pos.x, 12.0f + pos.y);
-        mgr = TextRenderer_GetInstance();
+        void *mgr = TextRenderer_GetInstance();
         for (int j = 0; j < 2; j++) {
             TextRenderer_Draw(mgr, texts[j], 6);
         }

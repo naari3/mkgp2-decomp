@@ -62,10 +62,6 @@ void Item_Tick_Klaxon(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     Vec pos;
-    DrawEffect *e;
-    float *out;
-    ScaleKey *k;
-    float x;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -107,7 +103,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
         Item_PropagateHitToDriversInRadius(&hit, w->driver);
-        e = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->work.driver = w->driver;
@@ -121,10 +117,10 @@ void Item_Tick_Klaxon(ItemObject *self) {
     }
     if (self->sprite.anim == 1) {
         float scale[6] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
-        x = self->sprite.frame;
+        float x = self->sprite.frame;
         for (int n = 0; n < 2; n++) {
-            k = g_hornScaleKeys[n];
-            out = &scale[n * 3];
+            ScaleKey *k = g_hornScaleKeys[n];
+            float *out = &scale[n * 3];
             for (int i = 0; i < 3; i++) {
                 k[i].Eval(x, &out[i]);
             }

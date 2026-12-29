@@ -117,13 +117,11 @@ clMRAirShip::~clMRAirShip() {
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
 void clMRAirShip::Update() {
-    int i;
-    AirShipPathState *p;
     if (object == 0 || paths == 0) {
         return;
     }
-    for (i = 0; i < AIRSHIPS; i++) {
-        p = &paths[i];
+    for (int i = 0; i < AIRSHIPS; i++) {
+        AirShipPathState *p = &paths[i];
         p->time += 0.0033333334140479565f;
         if (p->time > 1.0f) {
             p->time -= 1.0f;

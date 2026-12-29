@@ -106,8 +106,7 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
         float particleScale = 1.8f * scale;
         DrawEffectWork *group = &effect->work;
         DrawEffect *child;
-        int i;
-        for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             for (int j = 0; j < 2; ++j) {
                 int index = i * 2 + j;
                 if (group->children[index]) {
@@ -164,7 +163,6 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
             child = group->children[4];
             if (child) {
                 Vec delta;
-                float inv;
                 Vec3_Copy(&child->pos, &position);
                 child->scale = 1.2f * scale;
                 child->slot.alpha = alpha;
@@ -173,7 +171,7 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
                     group->kyuusyuu.spin -= 360.0f;
                 }
                 Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                inv = 1.0f / Vec3_Magnitude(&delta);
+                float inv = 1.0f / Vec3_Magnitude(&delta);
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                 child->rot.z = Angle_Wrap(0.017453289f * (-group->kyuusyuu.spin));

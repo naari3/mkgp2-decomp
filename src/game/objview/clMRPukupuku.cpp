@@ -57,22 +57,19 @@ clMRPukupuku::~clMRPukupuku() {
 }
 
 void clMRPukupuku::Update() {
-    int i;
-    PukupukuPlacement *s;
-    float ox, oz;
     if (slots == 0) {
         return;
     }
-    for (i = 0; i < 3; i++) {
-        s = &slots[i];
+    for (int i = 0; i < 3; i++) {
+        PukupukuPlacement *s = &slots[i];
         if (s->timer > 0 && --s->timer == 0) {
             s->t = 0.0f;
             s->pos = g_pukupukuArcs[i].p0;
         }
         if (s->timer == 0) {
             s->t += 0.011111111f;
-            ox = s->pos.x;
-            oz = s->pos.z;
+            float ox = s->pos.x;
+            float oz = s->pos.z;
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,
                               s->t);
             s->yaw = atan2f(s->pos.x - ox, s->pos.z - oz);
@@ -86,13 +83,11 @@ void clMRPukupuku::Update() {
 }
 
 void clMRPukupuku::Draw() {
-    int i;
-    PukupukuPlacement *p;
     if (slots == 0) {
         return;
     }
-    for (i = 0; i < 3; i++) {
-        p = &slots[i];
+    for (int i = 0; i < 3; i++) {
+        PukupukuPlacement *p = &slots[i];
         if (p->timer == 0 && Cull_SphereVisible(&p->pos, 20.0f)) {
             model->SetJObjPositionVec(&p->pos);
             model->SetJObjRotationX(p->bob);

@@ -319,7 +319,6 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
  */
 int GXChannel::PushTransform(Mtx mtx) {
     HSD_JObj *jobj;
-    HSD_PObj *pobj;
     Mtx pmtx;
     Mtx n;
 
@@ -363,7 +362,7 @@ int GXChannel::PushTransform(Mtx mtx) {
     GXChannel_PushChannelColors((HSD_TECnst *)this->dobj->mobj->texp);
 
     for (HSD_DObj *dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
-        for (pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {
+        for (HSD_PObj *pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {
             GXCallDisplayList(pobj->display, pobj->n_display << 5);
         }
     }

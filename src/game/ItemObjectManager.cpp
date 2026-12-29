@@ -69,10 +69,8 @@ int g_itemPoolCursor;
  * radius, then test every live pair once for item/item or item/kart hits. */
 void ItemObjectManager::TickActiveItems() {
     ItemObject *a;
-    ItemObject *b;
-    int i;
 
-    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &this->slots[i];
         if (a->inUse) {
             if (a->tick) {
@@ -87,7 +85,7 @@ void ItemObjectManager::TickActiveItems() {
         }
     }
 
-    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &this->slots[i];
         if (a->inUse) {
             const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
@@ -105,13 +103,13 @@ void ItemObjectManager::TickActiveItems() {
         }
     }
 
-    for (i = 0; i < 255; i++) {
+    for (int i = 0; i < 255; i++) {
         a = &this->slots[i];
         if (!a->inUse || !a->hitPriority || !a->hitState) {
             continue;
         }
         for (int j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
-            b = &this->slots[j];
+            ItemObject *b = &this->slots[j];
             if (!b->inUse || !b->hitPriority || !b->hitState) {
                 continue;
             }
@@ -184,8 +182,6 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
  * the higher it is (none past 200). */
 void ItemObjectManager::RenderImpl() {
     ItemObject *slot = this->slots;
-    float fwd;
-    float lat;
     float scale;
     float alpha;
     float y;
@@ -217,8 +213,8 @@ void ItemObjectManager::RenderImpl() {
                 if (0.0f < scale) {
                     alpha = 1.0f - 0.005f * (y - slot->center.y);
                     if (0.0f < alpha) {
-                        fwd = slot->ProbeForward();
-                        lat = slot->ProbeLateral();
+                        float fwd = slot->ProbeForward();
+                        float lat = slot->ProbeLateral();
                         DrawShadow(slot, scale, alpha, fwd, lat);
                     }
                 }
@@ -401,7 +397,6 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     float y;
     float scale;
     float radiusScale;
-    float itemY;
 
     if (this == 0 || item == 0) {
         return;
@@ -417,7 +412,7 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
 
     kartY = kartPos.y;
     itemR = item->radius;
-    itemY = itemPos.y;
+    float itemY = itemPos.y;
     float top = kartY + height;
     if (top < itemY - itemR) {
         return;

@@ -410,12 +410,11 @@ void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
     Matrix44 inverse;
     PieReturnTable radius;
     Vec hand;
-    float yaw;
     Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, KARTJOINT_HEAD));
     Mtx44_GetTranslation_ColMajor(&hand, world.m);
     switch (item->step) {
     case ITEM_STEP_SETUP: {
-        yaw = Vec3_ToYaw(&item->velocity);
+        float yaw = Vec3_ToYaw(&item->velocity);
         for (;;) {
             if (FAbs_FloatAsDouble(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
                 break;

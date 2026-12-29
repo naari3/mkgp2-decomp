@@ -219,13 +219,10 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec rel;
     Vec p;
     Vec ring2Offset;
-    DrawEffect *e;
-    float dist;
     float stretchX;
     float reachRatio;
     float heightLimit;
     float height;
-    float ring2Reach;
     float stretchZ;
     float groundY;
     float ring2GroundY;
@@ -246,7 +243,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     self->scale = 15.0f * HighBeam_Scale(self);
     Item_PropagateHitToDriversInRadius(self, w->driver);
 
-    e = w->fx[0];
+    DrawEffect *e = w->fx[0];
     if (e != 0) {
         Mtx_Copy(e->slot.mtx, mtx);
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
@@ -256,7 +253,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         e->slot.TickAnim(1);
     }
 
-    dist = Vec3_HorizontalDistance(&center, &self->position);
+    float dist = Vec3_HorizontalDistance(&center, &self->position);
     float reach = dist;
     Vec3_Copy(&hit, &self->position);
     int blocked = ItemObject_RaycastWall(center, self->position, &hit, &nrm);
@@ -357,7 +354,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     e = w->fx[3];
     if (e != 0) {
-        ring2Reach = reach - 5.0f;
+        float ring2Reach = reach - 5.0f;
         if (0.0f < ring2Reach) {
             Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
             Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);
@@ -365,7 +362,6 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             if (ItemObject_GetGroundTypeAt(p, &ring2GroundY, 0)) {
                 float heightLimit;
                 float height;
-                float stretchZ;
                 float reachRatio = ring2Reach / dist;
                 heightLimit = 5.0f * reachRatio;
                 height = p.y - ring2GroundY;
@@ -385,10 +381,10 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     if (1.0f < e->slot.alpha) {
                         e->slot.alpha = 1.0f;
                     }
-                    stretchZ = 3.0 * ((0.2617993298918009 -
-                                 FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
-                                0.26179933547973633) +
-                         1.0;
+                    float stretchZ = 3.0 * ((0.2617993298918009 -
+                                       FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
+                                      0.26179933547973633) +
+                               1.0;
                     if (4.0f < stretchZ) {
                         stretchZ = 4.0f;
                     }
@@ -414,15 +410,13 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 /* Wario's gas: on use the gas effect and sound 0xB7, then 10 frames later
  * the gas cloud (ITEM_ONARA_HIT) behind the kart; then the item goes. */
 void Item_Tick_Onara(ItemObject *self) {
-    DrawEffect *glow;
-    ItemObject *cloud;
     Vec pos;
     float m[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->common.launch) {
-            glow = DrawEffect_SpawnDirect(Effect_WarioGas_Update);
+            DrawEffect *glow = DrawEffect_SpawnDirect(Effect_WarioGas_Update);
             if (glow != 0) {
                 glow->work.driver = self->common.driver;
             }
@@ -434,7 +428,7 @@ void Item_Tick_Onara(ItemObject *self) {
         break;
     case ITEM_STATE_ACTIVE:
         if (self->common.timers[0] == 0) {
-            cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
+            ItemObject *cloud = ItemObject_SpawnWithAlias(ITEM_ONARA_HIT, 0xFF);
             if (cloud != 0) {
                 cloud->common.aliased = self->common.aliased;
                 cloud->common.aliasKind = self->common.aliasKind;

@@ -221,7 +221,6 @@ void clWCSnow::Draw() {
     int i;
     float(*view)[4];
     float width;
-    float height;
     scene = GetCourseScene3D();
     if (scene != 0) {
         view = scene->GetInvViewMatrix();
@@ -229,7 +228,7 @@ void clWCSnow::Draw() {
         float aspect;
         Vec pos;
         scene->GetPerspective(&angle, &aspect);
-        height = tan(0.5f * (0.01745329238474369f * angle));
+        float height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;
         GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
         Mtx m;

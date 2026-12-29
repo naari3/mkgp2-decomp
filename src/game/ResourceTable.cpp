@@ -15911,13 +15911,10 @@ extern "C" int ResourceTable_GetGroupKey(int id) {
 /* The archive path of resource id (0 when it is not in the table); ids
  * from 0x2B00 are the name-camera photos (g_namcamPhotoPaths). */
 const char *ResourceTable_GetFilePathPtr(int id) {
-    ResourceTableEntry *entry;
-    short path_idx;
-
     if (id < 0x2b00) {
-        entry = ResourceTable_Find(id);
+        ResourceTableEntry *entry = ResourceTable_Find(id);
         if (entry != 0) {
-            path_idx = entry->path_index;
+            short path_idx = entry->path_index;
             return kResourcePathTable[path_idx];
         }
         return 0;
@@ -15926,10 +15923,8 @@ const char *ResourceTable_GetFilePathPtr(int id) {
 }
 
 const char *ResourceTable_GetName(int id) {
-    ResourceTableEntry *entry;
-
     if (id < 0x2b00) {
-        entry = ResourceTable_Find(id);
+        ResourceTableEntry *entry = ResourceTable_Find(id);
         if (entry != 0) {
             return g_resTableExtName;
         }
@@ -15962,9 +15957,7 @@ void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
 
 /* The resource's size ((1, 1) when it is not in the table). */
 void ResourceTable_GetSizeXY(int id, float *outX, float *outY) {
-    float x;
-
-    x = 1.0f;
+    float x = 1.0f;
     float y = x;
 
     ResourceTableEntry *entry = ResourceTable_Find(id);

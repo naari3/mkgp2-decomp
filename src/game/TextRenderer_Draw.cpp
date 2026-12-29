@@ -1193,8 +1193,8 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
         int layer;
     } draw;
     float specialAdvance, normalAdvance, lineAdvance;
-    float cursorX, cursorY;
-    float px, py;
+    float cursorX;
+    float px;
 
     draw.text = manager;
     draw.layer = layer;
@@ -1220,7 +1220,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
         }
     }
     cursorX = draw.text->cursorX;
-    cursorY = 0.0f;
+    float cursorY = 0.0f;
     int i = 0;
     float sine = sinf(draw.text->angle);
     float cosine = cosf(draw.text->angle);
@@ -1231,7 +1231,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
         float x = cursorX * draw.text->scaleX;
         extraAdvance += draw.text->advance;
         px = extraAdvance + (draw.text->x + (cosine * x - sine * y));
-        py = draw.text->y + (sine * x + cosine * y);
+        float py = draw.text->y + (sine * x + cosine * y);
         const unsigned short &glyph = draw.text->glyphs[i];
         if (glyph == 0x28E) {
             cursorX += specialAdvance;

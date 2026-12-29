@@ -386,7 +386,6 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
     int k;
-    float w;
 
     PSMTX44Copy(src, gjm);
     PSMTX44Identity(inv);
@@ -410,7 +409,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
                 Swap(inv[i][k], inv[swp][k]);
             }
         }
-        w = 1.0f / gjm[i][i];
+        float w = 1.0f / gjm[i][i];
         for (int j = 0; j < 4; j++) {
             gjm[i][j] *= w;
             inv[i][j] *= w;

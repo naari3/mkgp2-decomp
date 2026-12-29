@@ -512,7 +512,7 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
     } walk;
     int layerIndex;
     int count = 0, i, j, rank;
-    short rr, gg, bb, aa;
+    short rr, gg, bb;
 
     SpriteAnim_InitLayers(ids, sorted);
     walk.frame = frames;
@@ -559,7 +559,7 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         rr = r + f->redOffset;
         gg = g + f->greenOffset;
         bb = b + f->blueOffset;
-        aa = a + f->alphaOffset;
+        short aa = a + f->alphaOffset;
         if (resource != -1) {
             SpriteAnim_DrawResources(s, &frames[resource], composed, rr, gg, bb, aa,
                                      f->red, f->green, f->blue, newAlpha);

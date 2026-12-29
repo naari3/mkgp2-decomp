@@ -158,9 +158,8 @@ void HudManager::SetCurrentLap(int currentLap) {
  * in the lap slot. */
 
 void HudManager::SetTotalLaps(int totalLaps) {
-    clLapDisp *disp;
     if (parts[HUD_LAP] != 0) {
-        disp = dynamic_cast<clLapDisp *>(parts[HUD_LAP]);
+        clLapDisp *disp = dynamic_cast<clLapDisp *>(parts[HUD_LAP]);
         disp->SetTotalLaps(totalLaps);
     }
 }
@@ -190,9 +189,8 @@ void HudManager::SetScale(float) {}
  * clRnkDisp in the rank slot. */
 
 void HudManager::SetRacePosition(int newPosition) {
-    clRnkDisp *disp;
     if (parts[HUD_RANK] != 0) {
-        disp = dynamic_cast<clRnkDisp *>(parts[HUD_RANK]);
+        clRnkDisp *disp = dynamic_cast<clRnkDisp *>(parts[HUD_RANK]);
         disp->SetPosition(newPosition);
     }
 }
@@ -337,8 +335,6 @@ void HudManager::HideAll() {
  */
 
 void HudManager::FrameUpdate() {
-    float next;
-
     for (int i = 0; i < HUD_PART_COUNT; i++) {
         if (parts[i] != 0) {
             parts[i]->Update();
@@ -356,7 +352,7 @@ void HudManager::FrameUpdate() {
     }
 
     if (parts[HUD_TIMER] != 0) {
-        next = warnSecond + 1;
+        float next = warnSecond + 1;
         if (timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
                 list->Add(clRaceCountNum_Create(warnSecond, 4, warnSecond + 60), 0);

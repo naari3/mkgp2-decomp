@@ -321,7 +321,6 @@ void KPPlayerKart::DriveLean(int set) {
  * body joints and swings the attachment faster with a higher vel. */
 int KPPlayerKart::Update(float target) {
     float end;
-    int t;
 
     if (this->kart == 0 || this->body == 0) {
         return 0;
@@ -466,7 +465,7 @@ int KPPlayerKart::Update(float target) {
     if (this->attach != 0 && this->attachJoint != 0) {
         this->attach->Exec();
         if ((int)this->attach->GetAnimFrame() % 30 == 0) {
-            t = 0;
+            int t = 0;
             float mag = PSVECMag(&this->vel);
             if (mag > 0.6f) {
                 t = 90;

@@ -45,10 +45,8 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 
 /* Bursts into three puffs of pale smoke with sound 0x87 and is gone. */
 static void Item_Explode(ItemObject *self) {
-    DrawEffect *e;
-
     for (int i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -217,8 +215,6 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     Vec pos;
-    float r;
-    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -236,10 +232,10 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
         for (int i = 0; i < 3; i++) {
-            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
-                r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
+                float r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, r);
                 Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                 Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));

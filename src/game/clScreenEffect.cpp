@@ -357,7 +357,7 @@ void TransitionRouletteInit::Draw() {
 void clScreenEffect::RenderPass(int pass) {
     unsigned int fadeAlpha;
     unsigned int r, g, b, a;
-    unsigned int quadR, quadG, quadB, quadA;
+    unsigned int quadR, quadG, quadB;
     /* Keep each pass's escaped matrices in the target stack order. */
     Mtx view1;
     Mtx44 projection1;
@@ -500,7 +500,7 @@ void clScreenEffect::RenderPass(int pass) {
         quadR = (int)Saturate<float>(255.0f * payload->r, 0.0f, 255.0f);
         quadG = (int)Saturate<float>(255.0f * payload->g, 0.0f, 255.0f);
         quadB = (int)Saturate<float>(255.0f * payload->b, 0.0f, 255.0f);
-        quadA = (int)Saturate<float>(255.0f * payload->alpha, 0.0f, 255.0f);
+        unsigned int quadA = (int)Saturate<float>(255.0f * payload->alpha, 0.0f, 255.0f);
         ScreenFlatQuad(quadR, quadG, quadB, quadA);
         RestoreScreenChannel();
         break;

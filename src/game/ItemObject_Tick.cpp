@@ -530,7 +530,6 @@ void Item_Tick_Food(ItemObject *self) {
  * others drive a child effect from a named joint. */
 void Item_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
-    PulseTable tbl;
     float m[4][4];
     float sm[4][4];
     float tm[4][4];
@@ -541,7 +540,6 @@ void Item_Tick_Mushroom(ItemObject *self) {
     Vec d;
     PulseKey *k;
     float *out;
-    int i;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -626,10 +624,10 @@ void Item_Tick_Mushroom(ItemObject *self) {
         Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
-        tbl = s_pulseTable;
+        PulseTable tbl = s_pulseTable;
         k = tbl.axis;
         out = &s.x;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             if (w->phase <= k->t[0]) {
                 *out = k->v[1];
             } else if (k->t[8] <= w->phase) {
@@ -1080,7 +1078,6 @@ void Item_Tick_Powerup(ItemObject *self) {
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     float m[4][4];
-    DrawEffect *spark;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1120,7 +1117,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 
     if (work->timers[1] == 0) {
-        spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (spark != 0) {
             Vec3_Copy(&spark->pos, &self->position);
             spark->work.driver = work->driver;
@@ -1172,8 +1169,6 @@ enum FairyStep {
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
-    float h;
-    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1201,7 +1196,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     }
 
     sub->offset.y += 0.15f;
-    h = Vec3_HorizontalMagnitude(&sub->offset);
+    float h = Vec3_HorizontalMagnitude(&sub->offset);
     Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
     {
         if (self->step == FAIRY_SPIRAL_OUT) {
@@ -1231,7 +1226,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
             Angle_Wrap(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
     if (sub->timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             e->work.driver = sub->driver;
@@ -1252,10 +1247,8 @@ enum MonsterShieldStep {
  * the three ghosts, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
-    float len;
     float u;
     float t;
-    float radius;
 
     switch (self->step) {
     default:
@@ -1300,8 +1293,8 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         t = 1.0f;
     }
     {
-        radius = 5.0f * w->driver->GetItemSizeFactor();
-        len = Vec3_HorizontalMagnitude(&w->offset);
+        float radius = 5.0f * w->driver->GetItemSizeFactor();
+        float len = Vec3_HorizontalMagnitude(&w->offset);
         Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
         u = 1.0f - t;
         Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
@@ -1423,10 +1416,6 @@ enum UsoAlarmStep {
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec scale;
-    float t;
-    Vec *sp;
-    ScaleCurve *c;
-    float f;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1468,7 +1457,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         sub->u14.angle = 1.0f;
     }
     Vec3_Lerp(&sub->offset, s_lightAttachmentRestOffset, sub->offset, sub->u14.angle);
-    t = sub->u14.angle;
+    float t = sub->u14.angle;
     self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
@@ -1478,13 +1467,13 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuatFromVec(self->rotation);
         t = 80.0f + self->sprite.frame;
-        sp = &scale;
+        Vec *sp = &scale;
         Vec_SetUniform(sp, self->scale);
-        c = &g_lightAttachmentScaleCurve;
+        ScaleCurve *c = &g_lightAttachmentScaleCurve;
         for (int i = 0; i < 4; i++) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
                 const ScaleCurve *key = c;
-                f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
+                float f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
                 sp->x *= (f * (key->x[i + 1] - key->x[i]) + key->x[i]);
                 sp->y *= (f * (key->y[i + 1] - key->y[i]) + key->y[i]);
                 sp->z *= (f * (key->z[i + 1] - key->z[i]) + key->z[i]);

@@ -85,8 +85,7 @@ struct WaveTex {
     void UpdateUV() {
         UV *src;
         UV *dst;
-        float fu;
-        fu = 360.0f * freqU;
+        float fu = 360.0f * freqU;
         float fv = 360.0f * freqV;
         for (int i = 0; i < count; i++) {
             dst = &output[i];

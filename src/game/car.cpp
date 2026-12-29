@@ -662,7 +662,6 @@ inline float clCarObject::GetTopSpeed() {
  * after more than 1/15 s in the air), clamped to 0..engineVolume. */
 inline float clCarObject::GetEngineVolume() {
     float vol;
-    float best;
 
     unsigned char gate = raceStarted;
     float drift = engineVolume;
@@ -674,7 +673,7 @@ inline float clCarObject::GetEngineVolume() {
                                            mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
-            best = GetTopSpeed();
+            float best = GetTopSpeed();
             if (mv->speedCurve.clamp == 1) {
                 if (best >= 55.555557f) {
                     best = 55.555557f;
@@ -1014,9 +1013,6 @@ int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
 }
 
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
-    KartMovement *mv;
-    ItemEffectBus *bus;
-    clPlayCamera *cam;
     float keySpeed;
     float ratio;
     float trainBonus;
@@ -1025,10 +1021,10 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     if (this->stateBlock->damage->IsActive() == 1) {
         this->camera->StepSimple(lineCam, worldObj);
     } else {
-        mv = this->movement.get();
+        KartMovement *mv = this->movement.get();
         keySpeed = mv->CalcKeySpeedFromTable();
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
-        bus = this->driver->itemBus;
+        ItemEffectBus *bus = this->driver->itemBus;
         trainBonus = 0.0f;
         if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
             bananaTrain = 0;
@@ -1038,7 +1034,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         if (bananaTrain == 1) {
             trainBonus = 1.5f;
         }
-        cam = this->camera.get();
+        clPlayCamera *cam = this->camera.get();
         cam->SetTargetSaturation(Saturate<float>(trainBonus + (float)this->coinCount / 15.0f, 0.0f, ratio + trainBonus));
         this->camera->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(this->movement->orientation.m[3][0], this->movement->orientation.m[3][1],

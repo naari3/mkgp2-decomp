@@ -872,7 +872,6 @@ static unsigned char InStartZone(float (*mtx)[4]) {
  * course) speeding up; past the last line it rolls to a stop. An item press
  * gives a boost. Note: every goalSteer branch gives 0. */
 void clCGameDN::HandlePhysics() {
-    bool braking;
     int buttons;
     GoalLine *goal;
     float steer;
@@ -890,7 +889,7 @@ void clCGameDN::HandlePhysics() {
         } else {
             accel = 0.8f;
         }
-        braking = false;
+        bool braking = false;
         if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
             braking = true;
         }

@@ -339,7 +339,6 @@ unsigned char ResCtrl::IsOnScreen() {
     float sx;
     float sy;
     float minX;
-    float maxX;
     float hh;
     float x;
     float y;
@@ -358,7 +357,7 @@ unsigned char ResCtrl::IsOnScreen() {
     x = this->x;
     y = this->y;
     minX = x;
-    maxX = x;
+    float maxX = x;
     float minY = y;
     float maxY = y;
     float sn = LUTTrig_SinRad(this->rotation);
@@ -1016,8 +1015,7 @@ extern "C" void SpriteHandle_RecomputeCull(int h) {
 /* Draws nothing (callbackOn 0) when all four corners lie off one side of the
  * 640 x 480 screen. */
 void SpriteHandle::UpdateCull() {
-    float minX;
-    minX = corner[0][0];
+    float minX = corner[0][0];
     float maxX = corner[0][0];
     float minY = corner[0][1];
     float maxY = corner[0][1];
@@ -1132,11 +1130,10 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
     AccumTimer accum(1);
     ScopedTimer timer(METRIC_SPRITE);
     SpriteNode *next;
-    SpriteHandle *h;
 
     for (SpriteNode *node = g_spriteList->live.head; node; node = next) {
         next = node->next;
-        h = &g_SpriteHandlePool[node->index];
+        SpriteHandle *h = &g_SpriteHandlePool[node->index];
         if (type == h->type) {
             h->Draw();
         }

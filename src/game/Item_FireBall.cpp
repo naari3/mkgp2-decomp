@@ -97,7 +97,6 @@ void Item_Tick_FireBall(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float mA[4][4];
     float mB[4][4];
-    float s;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -154,7 +153,7 @@ void Item_Tick_FireBall(ItemObject *self) {
     }
     Item_Move(self);
     w->frame = Angle_Wrap(0.10471973f + w->frame);
-    s = 0.15f * sinf(w->frame) + 1.0f;
+    float s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
@@ -192,7 +191,6 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     Vec n;
     int landed;
     float gy;
-    int hit;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -267,7 +265,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             break;
         }
         Item_EaseScale(self, 1.2f);
-        hit = ItemCollision_Check(self);
+        int hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),

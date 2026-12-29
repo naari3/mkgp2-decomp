@@ -17,9 +17,8 @@ TEXHeader g_displayBufferStates[4];
  * in a one-texture TPL so they can be drawn like any other texture. */
 extern "C" void DisplayBuffers_Reset(void) {
     TEXHeader *header;
-    TEXDescriptor *descriptor;
     header = g_displayBufferStates;
-    descriptor = g_displayBufferLinks;
+    TEXDescriptor *descriptor = g_displayBufferLinks;
     TEXPalette *palette = g_displayBufferEntries;
     for (int i = 0; i <= 3; i++) {
         header->height = 128;

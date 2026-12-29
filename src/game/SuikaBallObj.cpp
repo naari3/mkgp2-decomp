@@ -78,10 +78,9 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     Mtx kick_rotation;
     Vec contact, normal, delta, work, center, right, forward;
     float ground;
-    float old_x;
     hit = 0;
     float distance = radius + this->radius;
-    old_x = pos.x;
+    float old_x = pos.x;
     float old_y = pos.y;
     float old_z = pos.z;
     if (kart && kart_velocity) {
@@ -90,7 +89,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
         Mtx_GetTranslation(&center, kart);
         PSVECSubtract(&pos, &center, &delta);
         if (PSVECMag(&delta) < distance) {
-            float side_abs, side, speed;
+            float side_abs;
             hit = 1;
             PSVECNormalize(&delta, &delta);
             pos.x = delta.x * distance + center.x;
@@ -107,13 +106,13 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             {
                 float forward_dot = PSVECDotProduct(&work, &forward);
                 if (forward_dot) {
-                    side = PSVECDotProduct(&work, &right);
+                    float side = PSVECDotProduct(&work, &right);
                     if (side < 0.0f) {
                         side_abs = -side;
                     } else {
                         side_abs = side;
                     }
-                    speed = PSVECMag(kart_velocity);
+                    float speed = PSVECMag(kart_velocity);
                     if (side_abs <= this->radius * inner) {
                         velocity.x += 2.0f * (kart[0][2] * speed);
                         velocity.y += 2.0f * (kart[1][2] * speed) + 1.0f;

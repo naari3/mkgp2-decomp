@@ -34,7 +34,6 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
     int i;
     int shift;
     DrawEffectWork *group = &self->work;
-    float ordinal;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (int spawn = 0; spawn < 16; ++spawn) {
@@ -73,7 +72,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         if (group->children[0]) {
             Vec3_Copy(&group->children[0]->pos, &self->pos);
         }
-        ordinal = 0.0f;
+        float ordinal = 0.0f;
         for (i = 0; i < 16; ++i, ordinal += 1.0f) {
             if (group->children[i]) {
                 Vec delta;
@@ -449,9 +448,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         }
     }
         {
-            float limit;
             self->work.piece.alpha += 0.3f;
-            limit = 1.0f;
+            float limit = 1.0f;
             if (limit <= self->work.piece.alpha) {
                 self->work.piece.alpha = limit;
             }

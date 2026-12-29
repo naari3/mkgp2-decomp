@@ -250,7 +250,6 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
 {
     int col = (x + g_collisionData.grid->offsetX) / g_collisionData.grid->cellWidth;
     int row = (z + g_collisionData.grid->offsetZ) / g_collisionData.grid->cellDepth;
-    TerrainTri *tri;
 
     samples[index].cell = 0;
     samples[index].triangle = 0;
@@ -261,7 +260,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     TerrainTri *triangles = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].tris;
     int count = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].triCount;
     for (int i = 0; i < count; i++) {
-        tri = &triangles[i];
+        TerrainTri *tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= z && tri->maxZ >= z) {
             if (tri->OutsideEdges(x, z) == 0) {
                 float b = tri->plane[1];
@@ -336,7 +335,6 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
 {
     ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid = g_collisionData.grid;
-    TerrainTri *tri;
 
     if (grid == 0) {
         return 0;
@@ -349,7 +347,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
     TerrainTri *triangles = grid->cells[row * grid->width + col].tris;
     int count = grid->cells[row * grid->width + col].triCount;
     for (int i = 0; i < count; i++) {
-        tri = &triangles[i];
+        TerrainTri *tri = &triangles[i];
         if (tri->minX <= pos->x && tri->maxX >= pos->x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
             if (tri->OutsideEdges(pos->x, pos->z) == 0) {
                 float y;
@@ -382,7 +380,6 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
 {
     ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid;
-    TerrainTri *tri;
     unsigned char found;
     float bestHeight;
     float bestNormal[3];
@@ -405,7 +402,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
     TerrainTri *triangles = grid->cells[row * grid->width + col].tris;
     int count = grid->cells[row * grid->width + col].triCount;
     for (int i = 0; i < count; i++) {
-        tri = &triangles[i];
+        TerrainTri *tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
             float z = pos->z;
             if (tri->OutsideEdges(x, z) == 0) {

@@ -659,9 +659,7 @@ void SoundHeap_Free(void *ptr) {
 static void LoadSoundFile(const char *name, void **output) {
     DVDFileInfo file;
     unsigned long size; /* u32 */
-    int result;
     void *data = 0;
-    unsigned int end;
     if (!DVDOpen(name, &file)) {
         DebugPrintf("ERROR: Unable to open '%s'\n", name);
     } else if (file.length == 0) {
@@ -673,9 +671,9 @@ static void LoadSoundFile(const char *name, void **output) {
             DebugPrintf("ERROR: Unable to allocate buffer\n");
         } else {
             memset(data, 0xe0, size);
-            end = file.startAddr + file.length - 1;
+            unsigned int end = file.startAddr + file.length - 1;
             DVDLoad_WaitIfSamePage(file.startAddr);
-            result = DVDReadPrio(&file, data, size, 0, 2);
+            int result = DVDReadPrio(&file, data, size, 0, 2);
             DVDLoad_RecordOpStart(end);
             if (result <= 0) {
                 DebugPrintf("ERROR: Failed to read data from '%s'\n", name);
@@ -722,15 +720,13 @@ static void ResetStreams(ClStreamSlot *streams) {
  * reverb and chorus, clears the voice slots and starts the streams. If a
  * file fails to load, frees what was loaded and stays uninitialized. */
 void ClSound_InitSoundSystem(void) {
-    void *samples;
-    unsigned int aramBase;
     if (!ClSound_Initialized) {
         DebugPrintf("******** Initialize SoundSystem ********\n");
         ResetEvents(g_soundQueue);
-        samples = 0;
+        void *samples = 0;
         {
             SND_HOOKS hooks = s_soundHooks;
-            aramBase = ARInit(g_aramBlockLengths, 2);
+            unsigned int aramBase = ARInit(g_aramBlockLengths, 2);
             DebugPrintf("Base ARAMAddress : 0x%X\n", aramBase);
             ARQInit();
             AIInit(0);
@@ -1351,9 +1347,7 @@ unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
 /* Places sound id at the one of count points nearest the listener. Returns 0
  * for no points. */
 unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int count) {
-    int best;
     float bestD;
-    float d;
     Vec diff;
 
     if (!ClSound_Initialized) {
@@ -1367,10 +1361,10 @@ unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int coun
     }
     int slot = FindSlot(id);
     if (slot >= 0) {
-        best = -1;
+        int best = -1;
         for (int i = 0; i < count; i++) {
             PSVECSubtract(&points[i], &s_listenerPos.pos, &diff);
-            d = PSVECSquareMag(&diff);
+            float d = PSVECSquareMag(&diff);
             if (best < 0) {
                 bestD = d;
                 best = i;
@@ -1548,11 +1542,10 @@ inline void ClSoundVoice::ResetVoice() {
 void ClSound_UpdateVoices(void) {
     int interrupts;
     int i;
-    ClSoundVoice *voice;
     unsigned int id;
     interrupts = OSDisableInterrupts();
     for (i = 0; i < 32; i++) {
-        voice = &g_soundVoices[i];
+        ClSoundVoice *voice = &g_soundVoices[i];
         if (voice->id == -1) {
             continue;
         }
@@ -1685,7 +1678,6 @@ void ClSound_UpdateVoices(void) {
  * slots that is free, after stopping the same id: stereo when the id has a
  * right-channel file. 1 when it started. */
 unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
-    const ClBgmFiles *files;
     if (!ClSound_Initialized) {
         return 0;
     }
@@ -1702,7 +1694,7 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
             }
             ClSound_ActiveStreams[i].handle = -1;
         }
-        files = (const ClBgmFiles *)kBgmDspFilenameTable;
+        const ClBgmFiles *files = (const ClBgmFiles *)kBgmDspFilenameTable;
         if (files[id].right) {
             ClSound_ActiveStreams[i].handle = ClStream_PlayStereo(files[id].left, files[id].right, rate);
         } else {

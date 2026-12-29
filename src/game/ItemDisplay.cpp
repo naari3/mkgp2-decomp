@@ -14,9 +14,8 @@ ItemDisplay *g_pItemDisplay;
 }
 
 extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
-    ItemDisplay *self;
     if (g_pItemDisplay == 0) {
-        self = new ItemDisplay;
+        ItemDisplay *self = new ItemDisplay;
         if (self != 0) {
             self->sprite = 0;
             self->state = ItemDisplay::STATE_IDLE;

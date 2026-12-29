@@ -215,9 +215,6 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
     Vec n;
     int landed;
     float groundY;
-    float pitch;
-    float roll;
-    int result;
     DrawEffect *chained;
 
     switch (self->step) {
@@ -322,7 +319,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         } else {
             Item_EaseScale(self, 8.0f);
         }
-        result = ItemCollision_Check(self);
+        int result = ItemCollision_Check(self);
         switch (result) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -420,11 +417,11 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 BananaTriple_SetIdleAnim(self);
                 Item_Stop(self);
             }
-            pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f,
-                                                 self->position.y - groundY);
+            float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f,
+                                                       self->position.y - groundY);
             self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, pitch, 0.087266445f);
-            roll = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
-                                                self->position.y - groundY);
+            float roll = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
+                                                      self->position.y - groundY);
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, 0.087266445f);
         }
         if (result == ITEMCOLL_NONE) {

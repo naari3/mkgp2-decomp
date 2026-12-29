@@ -207,8 +207,6 @@ static void SetForward(Vec *p, float z) {
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
     Vec head;
-    ItemObject *ears;
-    DrawEffect *e;
 
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
@@ -219,12 +217,12 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
+                ItemObject *ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
                 ears->common.target = sub->target;
             }
             Mtx44_GetTranslation_RowMajor(&head, KartDriver_GetJointByIdx(sub->target, KARTJOINT_HEAD));
             for (int i = 0; i < 5; i++) {
-                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &head);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

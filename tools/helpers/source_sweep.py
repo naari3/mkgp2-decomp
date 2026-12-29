@@ -83,12 +83,30 @@ def decl_find(s):
                 if c=='{': dep+=1
                 elif c=='}': dep-=1
             ls=b.rfind('\n',0,f)+1
+            top=m.end()
+            if dep>0:
+                # all uses inside one inner block: the declaration can move there
+                p=f; k=0
+                while True:
+                    p-=1
+                    if b[p]=='}': k+=1
+                    elif b[p]=='{':
+                        if k==0: break
+                        k-=1
+                z=p; k=0
+                while True:
+                    if b[z]=='{': k+=1
+                    elif b[z]=='}':
+                        k-=1
+                        if k==0: break
+                    z+=1
+                if u[-1]<z and b[p-2:p]!='= ': dep=0; top=p
             if b[ls:f].strip()=='' and dep==0 and re.match(r'%s = [^=]'%nm,b[f:]):
                 # previous statement must be ended (no brace-less if)
                 pv=b[:ls].rstrip()
                 if pv[-1] not in ';{}': continue
                 # no goto/case labels between
-                if re.search(r'\bcase\b|\bdefault\b|\n\w+:',b[m.end():f]): continue
+                if re.search(r'\bcase\b|\bdefault\b|\n\w+:',b[top:f]): continue
                 stm=b[f:b.index(';',f)]
                 if re.search(r'= \w+ = |\b%s\b.*\b%s\b'%(nm,nm),stm): continue
                 ins=(f,'%s %s'%(m.group(2),star))

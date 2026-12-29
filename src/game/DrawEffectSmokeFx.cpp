@@ -294,7 +294,6 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
     Vec childPos;
     float orientation;
     float tilt;
-    DrawEffectWork *ring;
     DrawEffect *child;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
@@ -302,7 +301,7 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
         RingVec scales = { { 0.8f, 0.6f, 0.4f } };
         RingVec offsets = { { 0.0f, 0.5235987f, 0.87266445f } };
         float signs[2] = { -1.0f, 1.0f };
-        ring = &effect->work;
+        DrawEffectWork *ring = &effect->work;
         Vec3_Copy(&effect->pos, &translation);
         effect->rot.y = angle;
         effect->scale = scale;
@@ -739,19 +738,15 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
 void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
-    DrawEffectWork *d;
-    float len;
     float childScaleA;
     float childScaleB;
     float riseHeight;
     float lineFactor;
-    float phase;
-    float wave;
 
     if (self != 0) {
-        d = &self->work;
+        DrawEffectWork *d = &self->work;
         Vec3_Subtract_DestFirst(&diff, &self->pos, &pos);
-        len = Vec3_Magnitude(&diff);
+        float len = Vec3_Magnitude(&diff);
         if (0.1f < len) {
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
             Vec3_Add_DestFirst(&self->pos, &pos, &diff);
@@ -797,7 +792,7 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
                     Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
                     Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
                     if (i != 0) {
-                        phase = CH->work.ramp.t;
+                        float phase = CH->work.ramp.t;
                         phase += 0.008333334f;
                         if (1.0f < phase) {
                             phase = 0.0f;
@@ -806,7 +801,7 @@ void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float al
                         CH->work.ramp.t = phase;
                         CH->pos.y += riseHeight * phase + -1.0f;
                         CH->rot.z = Angle_Wrap(0.006544983f + CH->rot.z);
-                        wave = sinf(0.017453289f * (360.0f * phase + 270.0f));
+                        float wave = sinf(0.017453289f * (360.0f * phase + 270.0f));
                         CH->slot.alpha *= ((1.0f + wave) / 2.0f);
                     }
                     if (i != 0) {

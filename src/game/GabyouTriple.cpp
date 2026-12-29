@@ -69,7 +69,6 @@ struct Vec;
  * and frees itself. */
 void Item_Tick_GabyouTriple(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
-    ItemObject *c;
     int i;
 
     switch (self->state) {
@@ -110,7 +109,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         if (sub->launch) {
             if (sub->launch == ITEM_LAUNCH_RELEASE) {
                 for (i = 0; i < TRIPLE_ITEMS; i++) {
-                    c = ItemObject_AllocFromPool(Item_GabyouTripleChild_Update);
+                    ItemObject *c = ItemObject_AllocFromPool(Item_GabyouTripleChild_Update);
                     if (c != 0) {
                         c->variant = i;
                         Work(c)->aliased = sub->aliased;
@@ -227,15 +226,11 @@ enum GabyouSubStep {
 void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     float groundY;
-    float slope;
     float dpitch;
     float dpitchL;
     Vec wallNormal;
     Vec sum;
-    float peak;
-    float angle;
     float rise;
-    float pitch;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -332,10 +327,10 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
                     sub->timers[1] = 3;
                 }
-                slope = 1.6666666f;
+                float slope = 1.6666666f;
                 slope = sinf(atanf(slope));
-                peak = 3.0f * slope;
-                angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
+                float peak = 3.0f * slope;
+                float angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
                 if (angle < 1.570796f) {
                     rise = 3.0f * angle / 1.570796f;
                 } else if (angle < 2.356194f) {
@@ -345,7 +340,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 }
                 rise *= self->scale;
                 self->position.y = groundY + rise;
-                pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
+                float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
                 if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);

@@ -137,13 +137,11 @@ void cLNormal3DWrap_Slot::SetRenderFlags(int flags) {
 
 /* Scrolls the texture by (du, dv), kept within -1..1. */
 void cLNormal3DWrap_Slot::AdvanceUVScrollWrapped(float du, float dv) {
-    float u;
-
     if (uvMtxValid == 0) {
         PSMTXIdentity(uvMtx);
         uvMtxValid = 1;
     }
-    u = uvMtx[0][3] + du;
+    float u = uvMtx[0][3] + du;
     float v = uvMtx[1][3] + dv;
     if (u > 0.0f) {
         while (u > 1.0f) {
@@ -234,12 +232,10 @@ clNormal3DNodeManager::clNormal3DNodeManager() {
 
 /* Frees every loaded model, the handles and the slots. */
 clNormal3DNodeManager::~clNormal3DNodeManager() {
-    clNormal3D *obj;
-
     g_normal3DWrapActiveCount = 0;
     for (int i = 0; i < 0x99; i++) {
         if (m_handles[i] != 0) {
-            obj = m_handles[i]->GetInstance();
+            clNormal3D *obj = m_handles[i]->GetInstance();
             if (obj != 0) {
                 delete obj;
             }

@@ -342,7 +342,6 @@ enum RakugakiBoundSubStep {
  * kart is struck by another item. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
-    float yaw;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->sprite.castShadow = 0;
@@ -369,7 +368,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             item->subStep++;
         }
         case RAKUGAKI_MOVE_ON: {
-            yaw = Vec3_ToYaw(&work->anchor);
+            float yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
             Vec rotatedPosition = work->anchor;
             Vec rotatedEndpoint = endpoint;
@@ -509,13 +508,12 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
     DrawEffect *effect;
     int count = 1;
-    int signedKind;
     Vec velocity;
 
     if (kind != 3) {
         count = 5;
     }
-    signedKind = kind;
+    int signedKind = kind;
     for (int i = 0; i < count; i++) {
         if (signedKind != 2) {
             effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);

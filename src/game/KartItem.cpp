@@ -2178,10 +2178,9 @@ void KartDriver::ToggleLapSegment(int segment) {
  * -1 for none; KartVisual calls it every frame. */
 void KartDriver::ReportStuckItem(int itemId) {
     clCarObject *car = GetPlayerCarObject();
-    clRubStar *target;
 
     if (car != 0) {
-        target = car->GetDriver()->rubStar;
+        clRubStar *target = car->GetDriver()->rubStar;
         if (target != 0) {
             target->OnItem(itemId, this);
         }

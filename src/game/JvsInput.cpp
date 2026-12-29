@@ -55,11 +55,10 @@ static int ReleasedButtons(volatile unsigned short *p) {
  * released edges, and steps the UART. */
 int JvsInput_Poll() {
     int node;
-    unsigned char playerIndex;
     unsigned char playerCount, buttonWidth, analogCount, counterCount;
 
     unsigned short operatorBits = AmJvs_GetBaseStatus();
-    playerIndex = 0;
+    unsigned char playerIndex = 0;
     unsigned char analogIndex = 0;
     unsigned char counterIndex = 0;
     unsigned int invertedOperatorBits = ~(unsigned int)operatorBits;

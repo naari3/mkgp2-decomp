@@ -1044,9 +1044,8 @@ static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigne
     float z, x;
     x = offset->x;
     z = offset->z;
-    float f;
     for (int k = 0; k < 4; ++k) {
-        f = x + p[k].x;
+        float f = x + p[k].x;
         FIFO.f32 = f;
         f = p[k].y;
         FIFO.f32 = f;
@@ -1061,9 +1060,8 @@ static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigne
 }
 static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float f;
     for (int k = 0; k < 4; ++k) {
-        f = p[k].x;
+        float f = p[k].x;
         FIFO.f32 = f;
         f = p[k].y;
         FIFO.f32 = f;

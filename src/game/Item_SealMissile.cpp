@@ -335,10 +335,6 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     Vec tmpv;
     float gy;
     float dist;
-    float yaw;
-    float d;
-    float groundPitch;
-    ItemEffectBus *bus;
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
@@ -402,8 +398,8 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.017453289f);
                 Vec3_Copy(&w->motion, &fwd);
             }
-            yaw = Mtx44_GetYawOfPosZ(m);
-            d = Angle_Wrap(yaw - self->rotation.y);
+            float yaw = Mtx44_GetYawOfPosZ(m);
+            float d = Angle_Wrap(yaw - self->rotation.y);
             if (1.0471973f < FAbs_FloatAsDouble(d)) {
                 if (0.0f < d) {
                     self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
@@ -418,7 +414,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     }
                     Vec3_Copy(&tmpv, &probe);
                     tmpv.y = gy;
-                    groundPitch = Vec3_PitchTo(&self->position, &tmpv);
+                    float groundPitch = Vec3_PitchTo(&self->position, &tmpv);
                     self->rotation.x += Vec3_PitchTo(&self->position, &probe) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
                         DrawEffect_ItemHitOriented_Spawn(tmpv, self->velocity, 2);
@@ -449,7 +445,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             break;
         }
         if (w->timers[2] == 0) {
-            bus = w->target->itemBus;
+            ItemEffectBus *bus = w->target->itemBus;
             if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 bus->ClearMask(ITEMFX_JUMP_FUUIN);
                 w->timers[0] = 0;
@@ -521,9 +517,6 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float gy;
     float gy2;
     float dist;
-    float yaw;
-    float d;
-    float groundPitch;
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
@@ -594,8 +587,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.052359864f);
                 Vec3_Copy(&w->motion, &fwd);
             }
-            yaw = Mtx44_GetYawOfPosZ(m);
-            d = Angle_Wrap(yaw - self->rotation.y);
+            float yaw = Mtx44_GetYawOfPosZ(m);
+            float d = Angle_Wrap(yaw - self->rotation.y);
             if (1.0471973f < FAbs_FloatAsDouble(d)) {
                 if (0.0f < d) {
                     self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
@@ -610,7 +603,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                     Vec3_Copy(&tmpv, &pts[1]);
                     tmpv.y = gy;
-                    groundPitch = Vec3_PitchTo(&self->position, &tmpv);
+                    float groundPitch = Vec3_PitchTo(&self->position, &tmpv);
                     self->rotation.x += Vec3_PitchTo(&self->position, &pts[1]) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
                         Vec3_Subtract_DestFirst(&diff, &w->anchor, &self->position);

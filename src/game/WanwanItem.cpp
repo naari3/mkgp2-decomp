@@ -154,7 +154,6 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec side;
     Vec wallNormal;
     int landed;
-    int hit;
     Vec *p;
     int i;
     float ang;
@@ -289,7 +288,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 work->u18.f = 0.0f;
             }
         }
-        hit = ItemCollision_Check(self);
+        int hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),

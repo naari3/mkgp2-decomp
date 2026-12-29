@@ -24,13 +24,11 @@ int g_globalTimer;
 /* Allocate the buffers and give every cabinet but this one an address range
  * of 0xE000, 0x1C000 apart. */
 void TCPConn_InitBuffers() {
-    int addr;
-
     for (int i = 0; i < MEDIA_BUFFERS; i++) {
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = new char[0xA000];
     }
-    addr = 0xE000;
+    int addr = 0xE000;
     int skip = g_backupData.options.cabinet - 1;
     for (int j = 0; j < 4; j++) {
         if (j == skip) {

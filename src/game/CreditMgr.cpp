@@ -49,8 +49,6 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     CoinStats cnt;
     int event = INSERT_NONE;
     unsigned char sound = 1;
-    int coins;
-    int per;
 
     if (g_testModeActive == 1) {
         return;
@@ -74,8 +72,8 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         return;
     }
     if (event == INSERT_COIN) {
-        coins = CreditMgr_GetCoinCount(1, -1);
-        per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
+        int coins = CreditMgr_GetCoinCount(1, -1);
+        int per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
             event = INSERT_CREDIT;
         } else if (coins % per == 0) {
@@ -99,14 +97,13 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
  * FREE_PLAY. */
 int CreditMgr_GetPlayState(int slot) {
     int state = PLAYSTATE_CAN_START;
-    unsigned int canStart;
 
     if (AmCoin_GetCreditString(0) != 0) {
         int game = 0;
         if (slot == CREDIT_SLOT_NEXT_RACE) {
             game = 1;
         }
-        canStart = AmCoin_CanStart(0, game);
+        unsigned int canStart = AmCoin_CanStart(0, game);
         if (canStart == 0) {
             state = PLAYSTATE_NO_COIN;
         }

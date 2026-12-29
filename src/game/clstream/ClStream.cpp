@@ -338,7 +338,6 @@ extern "C" unsigned char ClStream_IsActive(unsigned int i) {
 void ClStream::FillChunk() {
     unsigned int aligned;
     unsigned int len;
-    int r;
     if (((this->mask >> (this->head * 2)) & 3) != 0) return;
     unsigned int rem = 0x35a0 - this->fill;
     unsigned int n = rem;
@@ -346,7 +345,7 @@ void ClStream::FillChunk() {
     if (n != 0) {
         aligned = this->pos & ~3;
         len = (this->pos + n - aligned + 0x1f) & ~0x1f;
-        r = DVDReadPrio(&this->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
+        int r = DVDReadPrio(&this->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
         if (r < len) {
             if (r < 0) {
                 memset(g_clStreamReadBuffer, 0, len);
@@ -405,11 +404,10 @@ inline unsigned int ClStream::GetFrequency() {
 extern "C" void ClStream_UpdateAll(void) {
     DVDFileInfo *firstFile;
     ClStream *end;
-    ClStream *s;
     unsigned int loopEnd;
     if (g_ClStream_Initialized) {
         if (g_ClStream_LockDepth++ == 0) g_ClStream_SavedInterruptLevel = OSDisableInterrupts();
-        s = g_ClStreams;
+        ClStream *s = g_ClStreams;
         firstFile = &g_ClStreams[0].file;
         end = &g_ClStreams[4];
         for (; s <= end; s++) {
@@ -502,12 +500,11 @@ extern "C" void ClStream_UpdateAll(void) {
 int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
     unsigned int total = avail + extra;
     int freed = 0;
-    int idx;
     if (total < 0x5dd8) {
         return 0;
     }
     for (int i = 0; i < 4 && total >= 0x5dd8; i++) {
-        idx = s->head + i;
+        int idx = s->head + i;
         if (idx >= 4) {
             idx -= 4;
         }

@@ -355,11 +355,7 @@ enum KumoStep {
  * weather effect, with their looping sounds; it leaves when the kart's
  * item effect bit ends or the kart is struck. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
-    Vec *camera;
-    float scaleA;
     float scaleC;
-    float yaw;
-    float x;
     ItemEffectBus *bus;
 
     switch (self->step) {
@@ -484,12 +480,12 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     Vec kartPos;
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     Vec offset = sFollowOffset;
-    camera = &g_drawEffectCamera.eye;
+    Vec *camera = &g_drawEffectCamera.eye;
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));
     Vec target;
     Vec3_Add_DestFirst(&target, &kartPos, &offset);
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);
-    yaw = Vec3_HorizontalYawTo(camera, &target);
+    float yaw = Vec3_HorizontalYawTo(camera, &target);
     self->rotation.x =
         Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y =
@@ -502,9 +498,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     ScalarCurve4 curveA = sGrowCurve;
     VecCurve5 curveB = sWobbleCurve;
     Vec scaleB = sWobbleScaleInit;
-    scaleA = 1.0f;
+    float scaleA = 1.0f;
     if (self->sprite.anim == 3) {
-        x = self->sprite.frame;
+        float x = self->sprite.frame;
         curveA.Eval(x, &scaleA);
         if (x <= curveB.t[0]) {
             scaleB.x = curveB.x[0];
@@ -605,7 +601,6 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
     Vec pos;
     Vec vel;
-    DrawEffect *e;
 
     switch (self->kind) {
     case ITEM_RAI_UN:
@@ -630,7 +625,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         break;
     }
     for (int i = 0; i < 4; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e) {
             Vec3_Copy(&e->pos, &pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));

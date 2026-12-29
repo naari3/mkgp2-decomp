@@ -85,14 +85,9 @@ void ConfettiField::Update() {
     Vec v;
     Vec up;
     float tx;
-    float bottom;
-    float d;
     float z;
-    float x;
     float y;
     float lo;
-    float range;
-    float r;
 
     if (OrthoCam_GetView() == 0) {
         return;
@@ -109,7 +104,7 @@ void ConfettiField::Update() {
     tx = t * aspect;
     for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
-            bottom = t * pieces[i].mtx[2][3];
+            float bottom = t * pieces[i].mtx[2][3];
             PSMTXRotRad(rot, 'X', spinSpeed * pieces[i].rot[0]);
             PSMTXConcat(pieces[i].mtx, rot, pieces[i].mtx);
             PSMTXRotRad(rot, 'Y', spinSpeed * pieces[i].rot[1]);
@@ -122,7 +117,7 @@ void ConfettiField::Update() {
             v.x = pieces[i].mtx[0][2];
             v.y = pieces[i].mtx[1][2];
             v.z = pieces[i].mtx[2][2];
-            d = PSVECDotProduct(&v, &up);
+            float d = PSVECDotProduct(&v, &up);
             pieces[i].mtx[1][3] -= fallSpeed * (0.2f + (1.0f - (d < 0.0f ? -d : d)));
             v.x = pieces[i].mtx[0][0];
             v.y = pieces[i].mtx[1][0];
@@ -140,11 +135,11 @@ void ConfettiField::Update() {
             PSMTXIdentity(pieces[i].mtx);
             pieces[i].mtx[2][3] = 15.0f * Rand48() + (-25.0f);
             z = -pieces[i].mtx[2][3];
-            x = z * tx;
+            float x = z * tx;
             y = t * z;
             lo = -x;
-            range = x - lo;
-            r = Rand64();
+            float range = x - lo;
+            float r = Rand64();
             pieces[i].mtx[0][3] = range * r + lo;
             pieces[i].mtx[1][3] = y - size;
             pieces[i].color = (int)(100.0f * r) % 6;

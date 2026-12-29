@@ -191,10 +191,8 @@ void SpriteSlot::SetTransform(Vec position, Vec rotation, float scale) {
 
 /* Show or hide a named joint of the slot's object. */
 void SpriteSlot::SetJointVisibilityByName(const char *name, int flag, signed char hide) {
-    HSD_JObj *jobj;
-
     if (this != 0) {
-        jobj = this->object->ResolveJointByName(name);
+        HSD_JObj *jobj = this->object->ResolveJointByName(name);
         if (jobj != 0) {
             if (hide) {
                 this->object->HideJObj(jobj, flag);
@@ -207,10 +205,8 @@ void SpriteSlot::SetJointVisibilityByName(const char *name, int flag, signed cha
 
 /* Scale a named joint of the slot's object. */
 void SpriteSlot::SetJointScaleByName(const char *name, float x, float y, float z) {
-    HSD_JObj *jobj;
-
     if (this != 0) {
-        jobj = this->object->ResolveJointByName(name);
+        HSD_JObj *jobj = this->object->ResolveJointByName(name);
         if (jobj != 0) {
             this->object->SetJointScale(jobj, x, y, z);
         }
@@ -286,11 +282,10 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 
 /* The joint's matrix as a 4x4 (left alone when it has none). */
 void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, const char *name) {
-    HSD_JObj *jobj;
     float(*mtx)[4];
 
     if (holder != 0) {
-        jobj = holder->object->ResolveJointByName(name);
+        HSD_JObj *jobj = holder->object->ResolveJointByName(name);
         if (jobj != 0) {
             mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {
@@ -314,11 +309,10 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
  * 3x4 world matrix at +0x44.
  */
 void JointByName_GetMatrix(Mtx dst, SpriteSlot *holder, const char *name) {
-    HSD_JObj *jobj;
     float(*mtx)[4];
 
     if (holder != 0) {
-        jobj = holder->object->ResolveJointByName(name);
+        HSD_JObj *jobj = holder->object->ResolveJointByName(name);
         if (jobj != 0) {
             mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {

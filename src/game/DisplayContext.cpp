@@ -77,10 +77,9 @@ DisplayContext::~DisplayContext() {
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[sizeof(ctx->current.text)];
     va_list args;
-    int enabled;
 
     if (ctx->count < DISPLAY_TEXT_ENTRIES - 1) {
-        enabled = OSDisableInterrupts();
+        int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);
         va_end(args);
@@ -100,7 +99,6 @@ void DisplayContext::Flush()
     Mtx position;
     Mtx44 projection;
     OSFontHeader *font;
-    int count;
 
     if (this->count > 0) {
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
@@ -138,7 +136,7 @@ void DisplayContext::Flush()
         GXSetVtxDescv(sDebugVtxDesc);
         GXSetVtxAttrFmtv(GX_VTXFMT0, sDebugVtxFmt);
         GXSetArray(GX_VA_CLR0, (void *)sDebugColors, sizeof(sDebugColors[0]));
-        count = EntryCount();
+        int count = EntryCount();
         for (int i = 0; i < count; i++) {
             DrawEntry(&entries[i]);
         }

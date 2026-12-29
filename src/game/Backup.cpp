@@ -225,7 +225,6 @@ int Backup_ClearHiScores(void)
 {
     int course;
     int j;
-    int k;
 
     if (g_backupAvailable == 0) {
         return 0;
@@ -236,7 +235,7 @@ int Backup_ClearHiScores(void)
     for (int i = 0; i < 2; i++) {
         for (course = 0; course < 9; course++) {
             for (j = 0; j < 2; j++) {
-                for (k = 0; k < 2; k++) {
+                for (int k = 0; k < 2; k++) {
                     HiScoreName *names = g_backupData.names[i][course][j][k];
                     float *times = g_backupData.times[i][course][j][k];
                     for (int rank = 0; rank < 50; rank++) {

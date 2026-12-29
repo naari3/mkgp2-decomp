@@ -240,14 +240,12 @@ int clCamera::SetInterest(const Vec *value) {
 /* Sets the CObj's fov and aspect and rebuilds the frustum (perspective
  * cameras only; others print a warning). */
 int clCamera::SetPerspective(float fov, float aspectIn) {
-    float aspect;
-
     if (this->archive == 0) {
         return 0;
     }
     HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
     if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
-        aspect = HSD_CObjGetAspect(this->cobj);
+        float aspect = HSD_CObjGetAspect(this->cobj);
         this->frustum.Build(0.017453292f * HSD_CObjGetFov(this->cobj), aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the
@@ -315,13 +313,12 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
 /* Sets the far plane and rebuilds the frustum (perspective cameras only;
  * others print a warning). */
 int clCamera::SetFarClip(float farPlane) {
-    float aspect;
     if (!this->archive) {
         return 0;
     }
     this->farClip = farPlane;
     if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
-        aspect = HSD_CObjGetAspect(this->cobj);
+        float aspect = HSD_CObjGetAspect(this->cobj);
         this->frustum.Build(0.017453292f * HSD_CObjGetFov(this->cobj), aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the

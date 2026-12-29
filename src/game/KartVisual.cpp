@@ -320,7 +320,6 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
 void KartVisual::ClearItemVisual(int item) {
     int r = 0;
     int r2 = 0;
-    int prev;
 
     switch (item) {
     case ITEM_DOKU_BANANA_HOU_2_HIT:
@@ -428,7 +427,7 @@ void KartVisual::ClearItemVisual(int item) {
     } else {
         this->secondaryItem = -1;
     }
-    prev = this->primaryItem;
+    int prev = this->primaryItem;
     if (prev != -1) {
         ReapplyCompact(prev, 1);
     } else if (this->secondaryItem != -1) {

@@ -33,7 +33,6 @@ static unsigned char HasText(short v);
  * and three text lines from the layout's anchor keys at the end of its
  * animation, then blanks those keys (the text is drawn separately). */
 ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanelEntries[k].res, 1, 0)) {
-    int t;
     SpriteAnimSample pos;
 
     params[0] = g_itemInfoPanelEntries[kind].v[0];
@@ -45,7 +44,7 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
     y = 0.0f;
     sprite->SetPos(x, y);
     ResetAlpha();
-    t = sprite->GetTime();
+    int t = sprite->GetTime();
     Sprite *spr = sprite.get();
     spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);

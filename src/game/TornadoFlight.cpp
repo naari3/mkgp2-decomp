@@ -70,7 +70,6 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     float m[4][4];
     TornadoFlightWork *sub = (TornadoFlightWork *)&self->common;
     int i;
-    ItemObject *shot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -121,7 +120,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
 
     if (sub->common.launch != 0) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
-            shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
+            ItemObject *shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
             if (shot != 0) {
                 shot->common.aliased = sub->common.aliased;
                 shot->common.aliasKind = sub->common.aliasKind;

@@ -44,11 +44,9 @@ extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind
  * from the wall normal `dir`, only within 500 of the camera; vel is unused. */
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
-    DrawEffect *e;
-
     if (kind != 0) {
         if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos))) {
-            e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
                 e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&dir));
@@ -225,7 +223,6 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
 void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     float m[4][4];
     Vec p;
-    float pitch;
     DrawEffect *e;
 
     if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos)) {
@@ -236,7 +233,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     if (ground == TERRAIN_NONE) {
         return;
     }
-    pitch = Item_ProbeForwardGroundPitch(p, 0.0f, 10.0f, 0.0f);
+    float pitch = Item_ProbeForwardGroundPitch(p, 0.0f, 10.0f, 0.0f);
     float roll = Item_ProbeLateralGroundPitch(p, 0.0f, 10.0f, 0.0f);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);

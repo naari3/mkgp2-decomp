@@ -131,7 +131,6 @@ static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
-    DrawEffect *e;
 
     Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     switch (self->step) {
@@ -143,7 +142,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     case ITEM_STEP_RUN:
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
-            e = DrawEffect_SpawnDirect(Effect_RisingTextAndBurst_Spawn);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_RisingTextAndBurst_Spawn);
             Vec3_Copy(&e->pos, &self->position);
         } else {
             SpawnDebris(self);
@@ -164,7 +163,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     int collision;
     short alias;
     int lastHit;
-    float s;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -232,7 +230,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         self->position.z = wallPos.z;
     }
     Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
-    s = sinf(0.017453289f * (360.0f * sub->phase));
+    float s = sinf(0.017453289f * (360.0f * sub->phase));
     self->position.y -= (1.8000000715255737 * s + 1.8000000715255737);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;

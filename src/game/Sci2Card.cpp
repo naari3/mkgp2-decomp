@@ -373,7 +373,6 @@ unsigned char Sci2Card::SendCmdCancel()
 void Sci2Card::Tick()
 {
     unsigned char c;
-    unsigned char enq;
     int r;
 
     const int state = m_state;
@@ -412,7 +411,7 @@ void Sci2Card::Tick()
             return;
         }
         ClearRx();
-        enq = SCI2_ENQ;
+        unsigned char enq = SCI2_ENQ;
         SendBuffer(&enq, 1);
         SetState(SCI2CARD_RECV);
         break;

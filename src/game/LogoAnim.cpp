@@ -40,7 +40,7 @@ void clCSPartsGoal::Update() {
     float t;
     float a;
     float s;
-    float splitY, splitT, splitSy, splitSx, outSx, outSy, outT;
+    float splitY, splitT, splitSy, splitSx, outSx, outSy;
 
     if (this->done) {
         this->finishState = 1;
@@ -65,7 +65,7 @@ void clCSPartsGoal::Update() {
         } else if (t < 100.0f) {
             Draw2D_Sprite(this->layer, 320.0f, 300.0f, 0x139F, 0);
         } else if (t < 105.0f) {
-            outT = (t - 100.0f) / 5.0f;
+            float outT = (t - 100.0f) / 5.0f;
             outSx = 1.0f - 0.05f * outT;
             outSy = 0.15f * outT + 1.0f;
             Draw2D_SpriteScaled(this->layer, 320.0f, 300.0f, outSx, outSy, 0x139F, 0);

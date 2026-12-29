@@ -102,7 +102,6 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     float d;
     Vec dir;
     float sn;
-    int collision;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -155,7 +154,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     } else {
         SoundMgr_PlaySE_WithChannel(0xD2, self->position, sub->seCh);
     }
-    collision = ItemCollision_Check(self);
+    int collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),

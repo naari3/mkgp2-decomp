@@ -291,7 +291,6 @@ void Effect_FlameTip_Init(DrawEffect *self) {
  * spawns a Koopa fire flame flying along it. */
 void Effect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     Vec pos;
-    DrawEffect *e;
 
     if (self != 0) {
         Mtx44_GetTranslation_RowMajor(&self->pos, mtx);
@@ -307,7 +306,7 @@ void Effect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
         self->slot.SetRotationXYZ(Angle_Wrap(3.141592f + self->rot.x), self->rot.y, 0.0f);
         self->slot.SetScaleUniform(self->scale);
         self->slot.visible = 1;
-        e = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
         if (e != 0) {
             e->work.driver = self->work.driver;
             Vec3_Copy(&e->pos, &self->pos);
@@ -406,7 +405,6 @@ void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float
     float m[4][4];
     float inv[4][4];
     Vec local;
-    DrawEffectWork *links;
 
     if (self != 0) {
         Mtx_TransposeToMtx44(m, mtx);
@@ -419,7 +417,7 @@ void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float
         Mtx_TransposeFromMtx44(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
         self->slot.alpha = alpha;
-        links = &self->work;
+        DrawEffectWork *links = &self->work;
         for (int i = 0; i < 2; i++) {
             if (links->children[i] != 0) {
                 Mtx_Copy(links->children[i]->slot.mtx, self->slot.mtx);
@@ -480,8 +478,6 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
  * the camera. */
 
 void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
-    float d;
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
@@ -628,7 +624,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     }
 
     if (self->work.flags[1]) {
-        d = (Vec3_DistanceSqrt(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
+        float d = (Vec3_DistanceSqrt(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
         if (1.0f < d) {
             d = 1.0f;
         }
@@ -752,12 +748,11 @@ void Effect_KillerFire_Init(DrawEffect *self) {
 void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
     float world[4][4];
     float spin[4][4];
-    float pulse;
 
     if (self != 0) {
         self->rot.z = Angle_Wrap(0.17453289f + self->rot.z);
         self->work.wave.phase = Angle_Wrap(0.5235987f + self->work.wave.phase);
-        pulse = sinf(self->work.wave.phase);
+        float pulse = sinf(self->work.wave.phase);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -3.2f, spin, spin);
@@ -904,8 +899,6 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
 void Effect_ExplosionCompound_Update(DrawEffect *self) {
     DrawEffect *child;
     int i;
-    float angle;
-    DrawEffect *piece;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
@@ -949,9 +942,9 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
                 self->work.children[0]->finished = 1;
             }
             self->work.children[0] = 0;
-            angle = 0.0f;
+            float angle = 0.0f;
             for (i = 0; i < 6; ++i) {
-                piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+                DrawEffect *piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (piece) {
                     Vec offset;
                     Vec3_Set(&piece->vel, 0.0f, 0.0f, 1.0f);
@@ -1084,7 +1077,6 @@ const char *g_driftExplosionJointNames[15] = {
 /* Ground shock ring of an explosion (FXMODEL_EXP_DROP); it
  * steps through a chain of 15 joints while it grows, then fades. */
 void Effect_ExplosionDrops_Update(DrawEffect *self) {
-    signed char oldJoint;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         float matrix[4][4];
@@ -1118,7 +1110,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
             return;
         }
     }
-    oldJoint = self->work.flags[0];
+    signed char oldJoint = self->work.flags[0];
     self->work.flags[0] = (signed char)(14.0f * self->work.ramp.t);
     if (self->work.flags[0] >= 15U) {
         self->work.flags[0] = 14;

@@ -154,7 +154,6 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
  * the flying state on a kart hit, a wall stop, a fall or a timeout. */
 void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
     Vec n;
-    int hit;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -254,7 +253,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             w->spin = 1.0471973f;
         }
         GreenShell_Spin(self, w);
-        hit = ItemCollision_Check(self);
+        int hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -377,7 +376,6 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
  * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
  * alias kind on). */
 static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
-    DrawEffect *e;
     ItemObject *o;
     Vec v;
     Vec s;
@@ -386,7 +384,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
         for (int i = 0; i < 15; i++) {
-            e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
             if (e != 0) {
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);

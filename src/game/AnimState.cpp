@@ -219,11 +219,8 @@ int AnimState::Step() {
     signed char valueCount;
     signed char key;
     signed char res;
-    int k;
-    AnimEntry *e;
     signed char n;
     float t;
-    const int *data;
 
     if (this->entries == 0) {
         return 0;
@@ -233,8 +230,8 @@ int AnimState::Step() {
         signed char rotCount[3] = { 0 };
         signed char scaleCount[3] = { 0 };
 
-        e = this->entries;
-        k = 0;
+        AnimEntry *e = this->entries;
+        int k = 0;
         i = 0;
         valueCount = 0;
         res = -1;
@@ -265,7 +262,7 @@ int AnimState::Step() {
                             this->timerOn[i] = ANIMTIMER_ENDED;
                         }
                     } else {
-                        data = e->ints;
+                        const int *data = e->ints;
                         int first = data[key];
                         t = (this->timer[i] - (float)first) * (1.0f / (float)(data[key + 1] - first));
                     }

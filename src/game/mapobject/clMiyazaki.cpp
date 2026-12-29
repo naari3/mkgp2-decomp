@@ -917,8 +917,7 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
 
 void MapDebug_UpdateEdit() {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) return;
-    unsigned char right;
-    right = 0;
+    unsigned char right = 0;
     unsigned char left = 0;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (input->GetAccelerator() > 0.2f) {
@@ -1223,7 +1222,6 @@ static inline void SelectCharacterMenu() {
 }
 
 static inline int SelectSubmenu(int item, int selection) {
-    int mode;
     switch (item) {
     case 3: clCSSceneEnding_Create(selection)->SetScene(); return 0;
     case 4:
@@ -1239,7 +1237,7 @@ static inline int SelectSubmenu(int item, int selection) {
             break;
         }
         case 1: {
-            mode = selection == 1 ? 1 : 0;
+            int mode = selection == 1 ? 1 : 0;
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
             clCSScenePlayDemo_Create(g_miyazakiDemoSelection, mode)->SetScene();

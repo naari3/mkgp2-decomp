@@ -174,12 +174,10 @@ enum PakkunPlantedSubStep {
  * along a keyframe curve, until its timer runs out and the return flight
  * starts. A kart hit or a kick on either object ends the flight. */
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
-    PaceKey k;
     Vec n;
     int kicked;
     int hit;
     int landed;
-    float x;
     float p;
     float p2;
 
@@ -293,8 +291,8 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             self->mode = 0;
         case PAKKUN_GROW:
             if (w->hand != 0) {
-                x = w->hand->sprite.frame;
-                k = g_pakkunHandPaceKeys;
+                float x = w->hand->sprite.frame;
+                PaceKey k = g_pakkunHandPaceKeys;
                 k.Eval(x, &w->pace);
                 if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;
@@ -486,12 +484,10 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
     }
     case 2: {
         Vec target;
-        float dist;
-        float yaw;
 
         Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
-        dist = Vec3_HorizontalDistance(&hand->position, &target);
-        yaw = Vec3_HorizontalYawTo(&hand->position, &target);
+        float dist = Vec3_HorizontalDistance(&hand->position, &target);
+        float yaw = Vec3_HorizontalYawTo(&hand->position, &target);
         switch (hand->flowerReturn.step) {
         case 0:
             hand->common.timers[0] = 30;

@@ -184,7 +184,6 @@ inline void clRBBubble::UpdateParticles() {
  * from the vent nearest the camera. */
 void clRBBubble::Update() {
     Vec eye, pos, delta;
-    float dist, r;
     if (!count) {
         return;
     }
@@ -199,7 +198,7 @@ void clRBBubble::Update() {
         BubbleEmitter *e = &emitters[i];
         e->GetPosition(&pos);
         PSVECSubtract(&pos, &eye, &delta);
-        dist = PSVECSquareMag(&delta);
+        float dist = PSVECSquareMag(&delta);
         if (best < 0.0f || dist < best) {
             best = dist;
             nearest = pos;
@@ -218,7 +217,7 @@ void clRBBubble::Update() {
         if (++rand64 >= 64) {
             rand64 = 0;
         }
-        r = 0.2f * g_randTable64[rand64] - 0.1f;
+        float r = 0.2f * g_randTable64[rand64] - 0.1f;
         p->pos = pos;
         if (++rand48 >= 48) {
             rand48 = 0;
@@ -250,9 +249,6 @@ void clRBBubble::Draw() {
     Mtx inv;
     Mtx m;
     Mtx sc;
-    int i;
-    int j;
-    BubbleParticle *p;
 
     if (count == 0) {
         return;
@@ -265,10 +261,10 @@ void clRBBubble::Draw() {
     inv[0][3] = 0.0f;
     inv[1][3] = 0.0f;
     inv[2][3] = 0.0f;
-    for (i = 0; i < BUBBLE_SIZES; i++) {
+    for (int i = 0; i < BUBBLE_SIZES; i++) {
         GXChannel ch(models[i]->GetRootJObj(), HSD_JObjGetDObj(models[i]->GetRootJObj()), 0x40000000, 1);
-        for (j = 0; j < BUBBLE_PARTICLES; j++) {
-            p = &parts[j];
+        for (int j = 0; j < BUBBLE_PARTICLES; j++) {
+            BubbleParticle *p = &parts[j];
             if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {
                 PSMTXScale(sc, p->scale, p->scale, p->scale);
                 PSMTXConcat(sc, inv, m);

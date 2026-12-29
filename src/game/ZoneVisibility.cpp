@@ -439,7 +439,6 @@ inline unsigned char Zone::Contains(Vec *pos) {
 
 void ZoneVisibility::Update() {
     Vec pos;
-    unsigned int mask;
     if (!this->zones) {
         return;
     }
@@ -457,7 +456,7 @@ void ZoneVisibility::Update() {
             contains = 0;
         }
         if (contains) {
-            mask = zone->GetMask();
+            unsigned int mask = zone->GetMask();
             for (int i = 0; i < this->count; i++) {
                 HSD_JObj *joint = this->joints[i];
                 if (joint) {

@@ -236,19 +236,16 @@ inline void Coin::StartHoming() {
  * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
  * when collected, and the dropped coins' wait and fall. */
 void CoinSystem_UpdateAll() {
-    float s;
     Vec d0;
     float range;
     Vec d7;
     Vec dir;
-    ItemEffectBus *flags;
     Vec eye;
     Vec at;
     int i;
     Coin *c;
     Vec d10;
     float k;
-    KartDriver *kart;
     /* a and b are reused across the loops and switch cases (range, phase,
      * homing target x/y); the saved FPRs only match with this sharing. */
     float a;
@@ -260,7 +257,7 @@ void CoinSystem_UpdateAll() {
     }
 
     for (i = 0; i < 8; i++) {
-        kart = RaceSlot_GetDriverPtr(i);
+        KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart == 0 || kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) {
             continue;
         }
@@ -275,7 +272,7 @@ void CoinSystem_UpdateAll() {
             d0.y = kart->GetKartRootMtx()[1][3] - p->cur.y;
             d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
-            flags = kart->GetItemBus();
+            ItemEffectBus *flags = kart->GetItemBus();
             if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
             }
@@ -454,7 +451,7 @@ void CoinSystem_UpdateAll() {
             PSMTXMultVec(m, &dir, &dir);
             PSVECScale(&dir, &dir, t * (50.0f * c->owner->GetVelocityMagnitude()));
             PSVECAdd(&c->cur, &dir, &c->cur);
-            s = LUT_Sin12Bit(180.0f * t);
+            float s = LUT_Sin12Bit(180.0f * t);
             dir.x = c->owner->GetKartRootMtx()[0][1];
             dir.y = c->owner->GetKartRootMtx()[1][1];
             dir.z = c->owner->GetKartRootMtx()[2][1];

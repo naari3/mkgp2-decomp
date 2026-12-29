@@ -74,7 +74,6 @@ unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
  * target kart. */
 void ItemTracker_AcquireLock(ItemObject *self) {
     int slot;
-    int phase;
 
     if (self == 0) {
         return;
@@ -91,7 +90,7 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     }
     slot = self->common.contactSlot;
     if (slot != -1) {
-        phase = RACESLOT_PHASE_NONE;
+        int phase = RACESLOT_PHASE_NONE;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     self->common.contactState = 1;

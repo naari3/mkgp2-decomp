@@ -103,7 +103,6 @@ void *OSAllocFromHeap(int heap, unsigned long size)
 {
     HeapDesc *hd;
     Cell *cell;
-    Cell *newCell;
 
     hd = &HeapArray[heap];
     size += HEADERSIZE;
@@ -128,7 +127,7 @@ void *OSAllocFromHeap(int heap, unsigned long size)
         hd->free = DLExtract(hd->free, cell);
     } else {
         cell->size = size;
-        newCell = (Cell *)((unsigned char *)cell + size);
+        Cell *newCell = (Cell *)((unsigned char *)cell + size);
         newCell->size = leftoverSize;
         newCell->prev = cell->prev;
         newCell->next = cell->next;
@@ -165,16 +164,12 @@ extern "C" int OSSetCurrentHeap(int heap)
 
 void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
 {
-    size_t arraySize;
-    int i;
-    HeapDesc *hd;
-
-    arraySize = maxHeaps * sizeof(HeapDesc);
+    size_t arraySize = maxHeaps * sizeof(HeapDesc);
     HeapArray = (HeapDesc *)arenaStart;
     NumHeaps = maxHeaps;
 
-    for (i = 0; i < NumHeaps; i++) {
-        hd = &HeapArray[i];
+    for (int i = 0; i < NumHeaps; i++) {
+        HeapDesc *hd = &HeapArray[i];
         hd->size = -1;
         hd->free = hd->allocated = 0;
     }
@@ -188,17 +183,14 @@ void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
 
 extern "C" int OSCreateHeap(void *start, void *end)
 {
-    HeapDesc *hd;
-    Cell *cell;
-
     start = (void *)ROUND_UP((size_t)start);
     end = (void *)ROUND_DOWN((size_t)end);
 
     for (int heap = 0; heap < NumHeaps; heap++) {
-        hd = &HeapArray[heap];
+        HeapDesc *hd = &HeapArray[heap];
         if (hd->size < 0) {
             hd->size = (char *)end - (char *)start;
-            cell = (Cell *)start;
+            Cell *cell = (Cell *)start;
             cell->prev = 0;
             cell->next = 0;
             cell->size = hd->size;

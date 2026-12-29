@@ -31,7 +31,6 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
  */
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;
-    float pan_x;
 
     if (se == 0) {
         return;
@@ -55,7 +54,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
         volume = 127.0f;
     }
 
-    pan_x = 0.5f * -local.x + 64.0f;
+    float pan_x = 0.5f * -local.x + 64.0f;
     if (pan_x < 0.0f) {
         pan_x = 0.0f;
     }

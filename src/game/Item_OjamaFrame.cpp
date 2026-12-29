@@ -49,9 +49,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Mtx44 m;
-    Vec *cam;
     float pitch;
-    float yaw;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -125,9 +123,9 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    cam = &g_drawEffectCamera.eye;
+    Vec *cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
-    yaw = Vec3_HorizontalYawTo(&self->position, cam);
+    float yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(m);
     Mtx44_Scale_Uniform(self->scale, m, m);
     Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
@@ -151,7 +149,6 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
  * collision gives (sound 0xCB on a hit). */
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
-    ItemObject *o;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -174,7 +171,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOffKeepTarget(self, &sub->target);
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
-            o = ItemObject_AllocFromPool(Item_OjamaScreen_Update);
+            ItemObject *o = ItemObject_AllocFromPool(Item_OjamaScreen_Update);
             Item_OjamaScreen_BindKarts(o, sub->driver, sub->target);
         }
         if (sub->target->effectsEnabled == 0) {
@@ -258,7 +255,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;
-    float t;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -294,7 +290,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     }
     sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
     v.x = 10.0f * cosf(sub->u14.angle);
-    t = sinf(2.0f * sub->u14.angle);
+    float t = sinf(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;
     v.z = 10.0f * sinf(sub->u14.angle);
     Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
