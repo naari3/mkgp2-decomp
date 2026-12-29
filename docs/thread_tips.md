@@ -13860,7 +13860,9 @@ forward declared drops the `li r4,1`; include its header.
 
 ### Remapping a unit's @N keys
 
-`extab_renumber.py` says RISKY when a source change moved MWCC's `@N` numbers
+(12-29: the tools/helpers/remap scripts below were deleted in 23061bb2a,
+when the build began to name strings, tables and literals itself; the steps
+are kept as the record.) `extab_renumber.py` says RISKY when a source change moved MWCC's `@N` numbers
 and a data key now points at another object. The numbers are not in main.dol;
 only the keys in `tools/extab_user_renames.json` need to follow. From the repo
 root: copy the json, run `sh tools/helpers/remap/rawall.sh src/game/X.cpp`,

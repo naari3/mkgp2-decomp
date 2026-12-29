@@ -7,7 +7,10 @@ lists names that exist nowhere at all, recorded or not.
     python3 -I tools/dead_refs.py [--docs] [--code] [--files] [paths...]
 
 Looks at the comments of src/ and include/ (--code) and at the backticked
-words of docs/*.md and docs/notes/*.md (--docs); both by default. A word is
+words of docs/*.md and docs/notes/*.md (--docs); both by default. In docs it
+also checks every `tools/...` path, backticked or not: it must be a tracked
+file or directory at that path, unless its line says the tool was removed or
+is mkgp2-pc's. A word is
 reported when it looks like a source file name (foo.c, bar.cpp, x.h, .inc)
 that no tracked file has as its base name, or like a function, type or data
 name (a word with an underscore or a `Class::member`) that appears nowhere:
@@ -38,6 +41,8 @@ SKIP_PREFIX = re.compile(r'^(?:JOBJ|GX|HSD|ITEM|SYNC|FLOW|RES|CUP|CHARA|CCCLASS|
                          r'PAD|OS|DVD|VI|SI|EXI|AI|AR|ARQ|CARD|DSP|MTX|PS|C|__)_|^[A-Z0-9_]+$')
 SKIP_FILES = ('docs/notes/function_renames.md', 'docs/agents/')
 HISTORY = re.compile(r'\b(?:[Ww]as|[Ww]ere|[Jj]oined|originally|[Uu]ntil|used to|formerly|[Mm]erged|renamed)\b')
+TOOL_RE = re.compile(r'(?<![\w/.-])tools/[\w/.-]*\w')
+GONE = re.compile(r'removed|deleted|mkgp2-pc|no longer|would|could|such as|のような|消し|削除')
 COMMENT_RE = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
 
 
@@ -107,6 +112,7 @@ def main(argv):
     files = git_files()
     names = known_names(files)
     bases = {f.split('/')[-1] for f in files}
+    fileset = set(files)
     old = old_names()
     prefixes = {}
     for n in names:
@@ -137,6 +143,16 @@ def main(argv):
                         continue    # a former name, given as such
                     hits.append((line + text[:at].count('\n'), w))
         else:
+            # tools/ paths anywhere in the text must name a tracked file at
+            # that path, unless the line says it is gone or is mkgp2-pc's.
+            for m in TOOL_RE.finditer(t):
+                path = m.group(0).rstrip('.')
+                if path in fileset or any(f.startswith(path.rstrip('/') + '/') for f in files):
+                    continue
+                ln = t[t.rfind('\n', 0, m.start()) + 1:t.find('\n', m.end()) if t.find('\n', m.end()) >= 0 else None]
+                if GONE.search(ln) or HISTORY.search(ln):
+                    continue
+                hits.append((t.count('\n', 0, m.start()) + 1, path))
             for m in re.finditer(r'`([^`\n]+)`', t):
                 line = t.count('\n', 0, m.start()) + 1
                 words = set(FILE_RE.findall(m.group(1))) | set(ID_RE.findall(m.group(1)))
