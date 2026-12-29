@@ -68,11 +68,32 @@ class clACamera;
 #include "game/clCSSceneAttract.h"
 #include "game/clCSSceneCreators.h"
 
+/* AttractStep::kind, by the names in g_attractKindNames (whose missing comma
+ * joins PLAYDEMO and SALES2, so that every name after them is one off). */
+enum AttractKind {
+    ATTRACT_NINTENDO = 0,
+    ATTRACT_NAMCO = 1,
+    ATTRACT_SALES = 2,
+    ATTRACT_EXPLAIN = 3,
+    ATTRACT_RANKING = 4,
+    ATTRACT_TITLE = 5,
+    ATTRACT_TITLE_C = 6,
+    ATTRACT_NAMCAM = 7,
+    ATTRACT_PLAYDEMO = 8,
+    ATTRACT_SALES2 = 9,
+    ATTRACT_NINTENDO_LOGO = 10,
+    ATTRACT_BNG_NAME = 11,
+    ATTRACT_NAMCO_LOGO = 12,
+    ATTRACT_BNG_LOGO = 13,
+    ATTRACT_NAMCAM2 = 14,
+    ATTRACT_KINDS = 15 /* from here on: the end of the loop */
+};
+
 /* One step of the attract loop (g_attractStatusEntries): kind picks the
  * part (the switch in clCSSceneAttract::Update), arg its parameter;
  * showCredits draws the coin/credit banner during the step. */
 struct AttractStep {
-    unsigned int kind;
+    unsigned int kind; /* AttractKind */
     unsigned int arg;
     unsigned char showCredits;
 };
@@ -253,6 +274,19 @@ struct SprEntry {
     float y;
     float w;
     float h;
+};
+
+/* AttractScriptEntry::type. */
+enum AttractScriptType {
+    SCRIPT_SPRITE = 0,       /* draw sales sprite arg and free the others */
+    SCRIPT_EFFECT = 1,       /* spawn effect arg at joint */
+    SCRIPT_BGM = 2,          /* play stream arg */
+    SCRIPT_VOICE = 3,        /* play voice clip arg */
+    SCRIPT_FREE_KARTS = 4,
+    SCRIPT_KART = 5,         /* build the karts of character arg */
+    SCRIPT_FREE_CAMERA = 6,  /* the environment, camera and lights */
+    SCRIPT_COIN = 7,         /* load the coin model */
+    SCRIPT_LOAD_SPRITE = 8   /* sales sprite arg */
 };
 
 /* One step of the attract script, run when the scene index (mode) and its
@@ -3083,7 +3117,7 @@ void clCSPartsSales2::Update() {
             break;
         }
         switch (script[scriptIdx].type) {
-        case 0: {
+        case SCRIPT_SPRITE: {
             int j;
             int idx = script[scriptIdx].arg;
             for (j = 0; j < 48; j++) {
@@ -3104,7 +3138,7 @@ void clCSPartsSales2::Update() {
             }
             break;
         }
-        case 1: {
+        case SCRIPT_EFFECT: {
             DrawEffect *eff = DrawEffect_SpawnByType(script[scriptIdx].arg);
             if (eff != 0) {
                 Vec pos = { 0.0f, 0.0f, 0.0f };
@@ -3120,7 +3154,7 @@ void clCSPartsSales2::Update() {
             }
             break;
         }
-        case 2:
+        case SCRIPT_BGM:
             if (cardOn) {
                 if (cardSlot != -1) {
                     if (clStream_IsPlaying(cardSlot)) {
@@ -3134,7 +3168,7 @@ void clCSPartsSales2::Update() {
                 }
             }
             break;
-        case 3:
+        case SCRIPT_VOICE:
             if (cardOn) {
                 if (stream != -1) {
                     ClStream_Stop(stream);
@@ -3146,11 +3180,11 @@ void clCSPartsSales2::Update() {
                 }
             }
             break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case SCRIPT_FREE_KARTS:
+        case SCRIPT_KART:
+        case SCRIPT_FREE_CAMERA:
+        case SCRIPT_COIN:
+        case SCRIPT_LOAD_SPRITE:
             ApplyScriptPart(script[scriptIdx].type, script[scriptIdx].arg);
             break;
         }
@@ -3444,12 +3478,10 @@ clCSPartsSales2::~clCSPartsSales2() {
 unsigned char clCSPartsSales2::IsDone() {
     return done;
 }
-/* Loads or frees what a script entry of type 4..8 names: 4 frees the karts,
- * 5 builds the karts of character arg, 6 frees the environment, camera and
- * lights, 7 loads the coin model, 8 loads sales sprite arg. */
+/* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above names. */
 void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     switch (part) {
-    case 4:
+    case SCRIPT_FREE_KARTS:
         for (int i = 0; i < 11; i++) {
             if (drivers[i] != 0) {
                 delete drivers[i];
@@ -3464,7 +3496,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
             g_playerRenderObj = 0;
         }
         break;
-    case 5: {
+    case SCRIPT_KART: {
         const RaceKartDescR *k = g_salesKarts;
         for (int i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
@@ -3481,7 +3513,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         }
         break;
     }
-    case 6:
+    case SCRIPT_FREE_CAMERA:
         if (env != 0) {
             delete env;
         }
@@ -3497,12 +3529,12 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         camera = 0;
         lights = 0;
         break;
-    case 7:
+    case SCRIPT_COIN:
         coin = new clCSModel("mario_coin.dat", 0);
         coin->SetScreenScale(0.0f, 1.0f);
         coin->SetAlpha(0.0f);
         break;
-    case 8:
+    case SCRIPT_LOAD_SPRITE:
         if (sprites[arg] == 0) {
             if (g_salesSpriteIds[arg] != -1) {
                 sprites[arg] = new Sprite(g_salesSpriteIds[arg], 1, 0);
@@ -3804,18 +3836,18 @@ extern const char *g_attractKindNames[15] = {
 };
 
 extern const AttractStep g_attractStatusEntries[12] = {
-    {11, 0, 0},
-    {10, 0, 0},
-    {13, 0, 0},
-    {12, 0, 0},
-    {9, 0, 1},
-    {5, 180, 1},
-    {3, 0, 1},
-    {5, 180, 1},
-    {8, 0, 1},
-    {14, 0, 1},
-    {6, 600, 1},
-    {16, 0, 0},
+    {ATTRACT_BNG_NAME, 0, 0},
+    {ATTRACT_NINTENDO_LOGO, 0, 0},
+    {ATTRACT_BNG_LOGO, 0, 0},
+    {ATTRACT_NAMCO_LOGO, 0, 0},
+    {ATTRACT_SALES2, 0, 1},
+    {ATTRACT_TITLE, 180, 1},
+    {ATTRACT_EXPLAIN, 0, 1},
+    {ATTRACT_TITLE, 180, 1},
+    {ATTRACT_PLAYDEMO, 0, 1},
+    {ATTRACT_NAMCAM2, 0, 1},
+    {ATTRACT_TITLE_C, 600, 1},
+    {ATTRACT_KINDS + 1, 0, 0},
 };
 
 extern "C" clSceneInterface *clCSSceneAttract_Create(void) {
@@ -3937,10 +3969,10 @@ void clCSSceneAttract::Update() {
     if (coinsNeeded != prev) {
         creditChanged = 1;
         const AttractStep *e = g_attractStatusEntries;
-        if (e[index].kind != 6) {
+        if (e[index].kind != ATTRACT_TITLE_C) {
             int i = 0;
             while (1) {
-                if (e->kind >= 15) {
+                if (e->kind >= ATTRACT_KINDS) {
                     break;
                 }
                 if (e->kind == 6) {
@@ -3967,13 +3999,13 @@ void clCSSceneAttract::Update() {
         }
         do {
             index++;
-            if (g_attractStatusEntries[index].kind == 13) {
+            if (g_attractStatusEntries[index].kind == ATTRACT_BNG_LOGO) {
                 if (g_attractKind13Seen == 1) {
                     index++;
                 }
                 g_attractKind13Seen = 1;
             }
-            if (g_attractStatusEntries[index].kind >= 15) {
+            if (g_attractStatusEntries[index].kind >= ATTRACT_KINDS) {
                 index = 1;
                 firstLoop = 0;
                 clRankLog *db = teSingleton<clRankLog>::GetInstance();
@@ -3981,13 +4013,13 @@ void clCSSceneAttract::Update() {
                     db->OnAttract();
                 }
             }
-        } while (g_attractStatusEntries[index].kind == 6);
+        } while (g_attractStatusEntries[index].kind == ATTRACT_TITLE_C);
     }
     if (scene == 0) {
         const AttractStep *table = g_attractStatusEntries;
         kind = table[index].kind;
         switch (kind) {
-        case 0:
+        case ATTRACT_NINTENDO:
             loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
@@ -3996,22 +4028,22 @@ void clCSSceneAttract::Update() {
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNintendo;
             break;
-        case 1:
+        case ATTRACT_NAMCO:
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNamco;
             break;
-        case 2:
+        case ATTRACT_SALES:
             if (firstLoop) {
                 scene = clCSPartsSales_Create(0);
             } else {
                 scene = clCSPartsSales_Create(1);
             }
             break;
-        case 3:
+        case ATTRACT_EXPLAIN:
             scene = clCSPartsExplain_Create();
             break;
-        case 4:
+        case ATTRACT_RANKING:
             if (table[index].arg == 1 && course != 0 && course != 3) {
                 if (course > 3) {
                     course = 0;
@@ -4025,7 +4057,7 @@ void clCSSceneAttract::Update() {
                 course = 0;
             }
             break;
-        case 5: {
+        case ATTRACT_TITLE: {
             int arg = table[index].arg;
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
@@ -4033,25 +4065,25 @@ void clCSSceneAttract::Update() {
             Draw();
             break;
         }
-        case 6: {
+        case ATTRACT_TITLE_C: {
             int arg = table[index].arg;
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsTitle(arg, 0);
             break;
         }
-        case 7:
+        case ATTRACT_NAMCAM:
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNamcam;
             break;
-        case 8:
+        case ATTRACT_PLAYDEMO:
             scene = (clTaskInterface *)clCSPartsPlayDemo_Create(demoIndex);
             if (++demoIndex >= 4) {
                 demoIndex = 0;
             }
             break;
-        case 9:
+        case ATTRACT_SALES2:
             if (firstLoop) {
                 Frame_PostDrawOverlay();
                 Frame_UpdatePerFrameState();
@@ -4062,7 +4094,7 @@ void clCSSceneAttract::Update() {
                 scene = new clCSPartsSales2(1, -1);
             }
             break;
-        case 10:
+        case ATTRACT_NINTENDO_LOGO:
             loopCount++;
             ServiceMode_UpdateScheduleGate();
             OperationClock_Commit();
@@ -4074,16 +4106,16 @@ void clCSSceneAttract::Update() {
             }
             rogoShown = 1;
             break;
-        case 11:
+        case ATTRACT_BNG_NAME:
             scene = new clCSPartsRogo2(1, 0);
             break;
-        case 12:
+        case ATTRACT_NAMCO_LOGO:
             scene = new clCSPartsRogo2(2, 2);
             break;
-        case 13:
+        case ATTRACT_BNG_LOGO:
             scene = new clCSPartsRogo2(3, 1);
             break;
-        case 14:
+        case ATTRACT_NAMCAM2:
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
             scene = new clCSPartsNamcam2;
