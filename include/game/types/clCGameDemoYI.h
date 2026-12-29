@@ -17,7 +17,7 @@ struct clCGameDemoYI : clCGameDemo {
     unsigned char first;
     float time;
     clACamera *scene;
-    int drawHandle;
+    int lightsOwner;
     clNormal3D *normal;
     CollisionFile *collision;
     KartDriver *driver;

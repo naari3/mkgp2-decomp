@@ -659,7 +659,7 @@ int clGameTimeAttack::Update()
     if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
-            (g_carObjects[0])->OnFallOff();
+            (g_carObjects[0])->OnGoal();
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;

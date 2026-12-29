@@ -39,7 +39,7 @@ clCGameDemoRB::clCGameDemoRB() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     obj = 0;
     driver = 0;
@@ -58,11 +58,11 @@ clCGameDemoRB::clCGameDemoRB() {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
     obj->SetAnimLoop();
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
 clCGameDemoRB::~clCGameDemoRB() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete obj;

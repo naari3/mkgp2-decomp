@@ -896,7 +896,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
             SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
+        SoundMgr_SetPos_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
     }
 
     for (int i = 0; i < 3; i++) {

@@ -69,7 +69,7 @@ clCGameDemoKP::clCGameDemoKP() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     extra = 0;
     joint = 0;
@@ -116,14 +116,14 @@ clCGameDemoKP::clCGameDemoKP() {
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    drawHandle = SceneLights_RegisterArchive(normal->archive, SCENELIGHT_LOCAL);
+    lightsOwner = SceneLights_RegisterArchive(normal->archive, SCENELIGHT_LOCAL);
     vfx = new DemoVfx;
     SetResourceLoadingFlag(1);
 }
 
 /* Frees the scene, Bowser, the effects and the kart. */
 clCGameDemoKP::~clCGameDemoKP() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete extra;

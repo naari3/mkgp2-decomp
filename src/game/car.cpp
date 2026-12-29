@@ -776,8 +776,12 @@ inline float clCarObject::CalcMaxSpeedWithBonus() {
     return max;
 }
 
-void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8 */
-    fellOff = 1;
+/* Over the finish line: the kart's effects and item flags are cleared and
+ * ITEMFX_REIKONKA set, so that it no longer bumps or is hit (see
+ * UpdateCoinBonus and Collide). The race scenes and
+ * PathManager call it for every kart that finishes. */
+void clCarObject::OnGoal() { /* 0x8004F6B0 size:0x1A8 */
+    goalReached = 1;
     stateBlock->ClearActive();
     effectTable->Clear();
     secondary->Clear();
@@ -1029,7 +1033,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(60), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
-    rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
+    rumbleCooldown(0), goalReached(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
     autoDrive(autoRunMode(pathId)), goalVoicePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
@@ -1320,7 +1324,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     }
 }
 
-/* Falling off sets ITEMFX_REIKONKA. The coin bonus to the top speed grows
+/* After the goal (OnGoal) ITEMFX_REIKONKA stays set. The coin bonus to the top speed grows
  * 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in VS) and
  * eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST for
  * the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
@@ -1330,7 +1334,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     float outB;
 
     ItemEffectBus *bus = driver->itemBus;
-    if (fellOff == 1) {
+    if (goalReached == 1) {
         bus->OrMask(ITEMFX_REIKONKA);
         ResetWheel();
     }

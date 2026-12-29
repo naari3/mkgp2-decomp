@@ -23,6 +23,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ItemObjectManager.h"
 #include "game/SceneDrawList.h"
+#include "game/types/SceneLightSlot.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 
@@ -77,8 +78,8 @@ static inline float DemoClamp(float v, float lo, float hi) {
 }
 
 /* The managers a demo scene starts from: no resource loading in
- * progress, the draw manager, the DMA and sound channels, and empty item
- * and course object managers. */
+ * progress, the draw manager, empty scene light slots, the ROM table's
+ * paths cleared, and empty item object and effect slot managers. */
 static inline void DemoScene_InitManagers(void)
 {
     SetResourceLoadingFlag(0);
@@ -90,7 +91,7 @@ static inline void DemoScene_InitManagers(void)
 }
 
 /* What a demo scene's destructor gives back at the end: the item
- * objects, VFX slots, ROM tables, draw list and draw manager, then any
+ * objects, VFX slots, ROM tables, scene lights and draw manager, then any
  * ROM resources still held. */
 static inline void DemoScene_ReleaseManagers(void)
 {
@@ -134,9 +135,9 @@ static inline void DemoScene_CreateKart(KartDriver *&driver, KartVisual *&visual
     visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, tires, 0.0f);
 }
 
-/* The start of a demo scene's frame: draw buckets cleared, the
- * transparent list sorted and drawn, the camera's debug lines flushed and
- * the course fog set. The camera goes by address: the scenes read the
+/* The start of a demo scene's frame: draw buckets cleared, the scene
+ * lights nearest the camera made current, the camera's debug lines flushed
+ * and the course fog set. The camera goes by address: the scenes read the
  * member after the two calls. */
 static inline void DemoScene_BeginDraw(clACamera **scene)
 {
@@ -147,15 +148,16 @@ static inline void DemoScene_BeginDraw(clACamera **scene)
 }
 
 /* The end of a demo scene's constructor: no race camera, the Lakitu
- * start not played, the camera made the course scene, the course model
- * put on draw layer 4 (its handle in *drawHandle) and resource loading on.
+ * start not played, the camera made the course scene, the course model's
+ * lights in the scene light slots (their owner id in *lightsOwner) and
+ * resource loading on.
  * The members go by address: the constructors read them after the calls. */
-static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal, int *drawHandle)
+static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal, int *lightsOwner)
 {
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(*scene);
-    *drawHandle = SceneLights_RegisterArchive((*normal)->archive, 4);
+    *lightsOwner = SceneLights_RegisterArchive((*normal)->archive, SCENELIGHT_LOCAL);
     SetResourceLoadingFlag(1);
 }
 

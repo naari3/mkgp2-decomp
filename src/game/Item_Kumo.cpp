@@ -532,7 +532,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 }
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(SE_RAIUN_LOOP, self->position, sub->seCh);
+            SoundMgr_SetPos_WithChannel(SE_RAIUN_LOOP, self->position, sub->seCh);
         }
     }
     if (self->kind == ITEM_AMA_GUMO) {
@@ -544,7 +544,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 }
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(SE_AMAGUMO_LOOP, self->position, sub->seCh);
+            SoundMgr_SetPos_WithChannel(SE_AMAGUMO_LOOP, self->position, sub->seCh);
         }
     }
 }

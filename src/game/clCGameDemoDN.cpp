@@ -40,7 +40,7 @@ clCGameDemoDN::clCGameDemoDN() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     driver = 0;
     visual = 0;
@@ -60,13 +60,13 @@ clCGameDemoDN::clCGameDemoDN() {
         m->SetAnimLoop();
         models.push_back(m);
     }
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 clCGameDemoDN::~clCGameDemoDN() {
     Frame_SetHook(0, 0);
     g_playerRenderObj = 0;
-    if (drawHandle >= 0) {
-        SceneLights_RemoveByOwner(drawHandle);
+    if (lightsOwner >= 0) {
+        SceneLights_RemoveByOwner(lightsOwner);
     }
     SetPlayerCarObject(0);
     SetCourseScene3D(0);

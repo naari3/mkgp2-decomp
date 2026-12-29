@@ -31,7 +31,7 @@ clCGameDemoPC::clCGameDemoPC() {
     first = 1;
     time = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     driver = 0;
     visual = 0;
@@ -46,11 +46,11 @@ clCGameDemoPC::clCGameDemoPC() {
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
     obj->SetAnimLoop();
     obj->SetFlags(RENDER_XLU, 0);
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
 clCGameDemoPC::~clCGameDemoPC() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete obj;

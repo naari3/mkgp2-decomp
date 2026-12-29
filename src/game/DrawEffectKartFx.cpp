@@ -2327,7 +2327,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 self->work.flags[1]=SoundMgr_FindFreeSEChannel(SE_SHIELD_LOOP);
                 if(self->work.flags[1]>=0) SoundMgr_PlaySE_Positional(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
             }
-        } else SoundMgr_PlaySE_WithChannel(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
+        } else SoundMgr_SetPos_WithChannel(SE_SHIELD_LOOP,self->pos,self->work.flags[1]);
     }
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -2654,7 +2654,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotY(self->rot.y, rotation, rotation);
     Matrix4_Multiply(base, rotation, base);
     FollowMatrix(self, base);
-    if (self->work.flags[0] >= 0) SoundMgr_PlaySE_WithChannel(SE_KART_SPIN, self->pos, self->work.flags[0]);
+    if (self->work.flags[0] >= 0) SoundMgr_SetPos_WithChannel(SE_KART_SPIN, self->pos, self->work.flags[0]);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -4349,7 +4349,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
                 SoundMgr_PlaySE_Positional(SE_KYUUSYUU, self->pos, self->work.flags[0]);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(SE_KYUUSYUU, self->pos, self->work.flags[0]);
+            SoundMgr_SetPos_WithChannel(SE_KYUUSYUU, self->pos, self->work.flags[0]);
         }
     } else {
         if (DrawEffect_FadeStep(self, 0.05f)) {

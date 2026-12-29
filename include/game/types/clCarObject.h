@@ -70,7 +70,7 @@ public:
     int unkEC, prevRank;                       /* 0xec (unkEC: 0 in the constructor; nothing reads it) */
     unsigned char inWarpZone;                  /* 0xf4 */
     int rumbleCooldown;                            /* 0xf8 */
-    unsigned char fellOff, losesCoins, coinBonusEnabled, firstPersonView;   /* 0xfc */
+    unsigned char goalReached, losesCoins, coinBonusEnabled, firstPersonView;   /* 0xfc */
     int unk100;                           /* 0x100: 0 in the constructor; nothing reads it */
     struct ItemSelect *itemSelect;            /* 0x104: the kart's ItemSelect */
     bool autoDrive;
@@ -115,7 +115,7 @@ public:
     void PlayItemDecidedVoice();
     int CancelEffects();
     unsigned char ApplyBoost(int level, float seconds);  /* KartBoost::Apply: speed class `level` for `seconds`; 0 while damaged */
-    void OnFallOff();
+    void OnGoal();
     void UpdateCamera(struct clCamera *lineCam, struct clCamera *worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
     void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);
     void ApplyInput(float steer, float accel, float brake, unsigned char active);

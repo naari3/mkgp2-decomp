@@ -260,7 +260,7 @@ void Item_Tornado_Flight(ItemObject *self) {
             SoundMgr_PlaySE_Positional(SE_TORNADO, self->position, sub->common.rollSeCh);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel(SE_TORNADO, self->position, sub->common.rollSeCh);
+        SoundMgr_SetPos_WithChannel(SE_TORNADO, self->position, sub->common.rollSeCh);
     }
 
     sub->tornado.phase += 1.0f / 180.0f;

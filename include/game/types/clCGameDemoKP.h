@@ -16,7 +16,7 @@ struct clCGameDemoKP : clCGameDemo {
     unsigned char first;
     float time;
     clACamera *scene;
-    int drawHandle;
+    int lightsOwner;
     clNormal3D *normal;
     clNormal3D *extra;
     clNormal3D *effect;

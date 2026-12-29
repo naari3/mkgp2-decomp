@@ -941,7 +941,7 @@ int clGameBattle::Update()
                 GetPlayerCarObject()->ToggleFirstPersonView();
             }
             g_hitMessageEnabled = 0;
-            g_carObjects[g_vsMyPcb]->OnFallOff();
+            g_carObjects[g_vsMyPcb]->OnGoal();
             g_carObjects[g_vsMyPcb]->SetIsPlayer(0);
             g_itemSelects[g_vsMyPcb]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;

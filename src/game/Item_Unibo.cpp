@@ -94,7 +94,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
                 SoundMgr_PlaySE_Positional(SE_UNIBO_LOOP, self->position, w->seCh);
             }
         } else {
-            SoundMgr_PlaySE_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
+            SoundMgr_SetPos_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
         }
     }
     if (self->CheckCollision() == ITEMCOLL_HIT && w->driver != ItemTracker_GetTargetKart(self)) {

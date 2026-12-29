@@ -312,7 +312,7 @@ int PathManager::UpdateAll()
                     if (e->kart->rank == 0) e->kart->ResetOnGoal();
                     else e->kart->ResetOnTimeout();
                     if (e->item && !e->kart->localPlayer) {
-                        e->item->OnFallOff();
+                        e->item->OnGoal();
                         e->item->SetIsPlayer(0);
                         e->item->PlayGoalVoice(e->rank);
                     }

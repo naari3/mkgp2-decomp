@@ -177,7 +177,8 @@ static inline void Race_CheckFinalLap(HudManager *&hud) {
     }
 }
 
-/* The kart's speed, the times, the place and the coins on the HUD. */
+/* The lap, the time left, the kart's speed, the lap times and the place on
+ * the HUD. */
 static inline void Race_ShowStatus(HudManager *&hud, clCarObject *&car) {
     hud->SetCurrentLap(g_currentLap);
     hud->SetTimeLeft(g_raceTimeRemaining);
@@ -230,10 +231,11 @@ static inline void Race_FreeShadowLight(HSD_LObj *&light) {
     }
 }
 
-/* The player's kart is over the line: it drives on by itself, its item
- * roulette stops, and the place and times go into the ranking table. */
+/* The player's kart is over the line: nothing hits it any more
+ * (clCarObject::OnGoal) and it drives on by itself, its item roulette
+ * stops, and the place and times go into the ranking table. */
 static inline void Race_FinishKart(int player, const int &slot) {
-    g_carObjects[player]->OnFallOff();
+    g_carObjects[player]->OnGoal();
     g_carObjects[player]->SetIsPlayer(0);
     g_itemSelects[player]->Reset(0);
     g_finalRacePosition = g_playerRenderObj->rank;

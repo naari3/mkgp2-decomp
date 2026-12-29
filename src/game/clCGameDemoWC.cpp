@@ -29,7 +29,7 @@ clCGameDemoWC::clCGameDemoWC() {
     first = 1;
     frame = 0.0f;
     scene = 0;
-    drawHandle = -1;
+    lightsOwner = -1;
     normal = 0;
     driver = 0;
     visual = 0;
@@ -40,7 +40,7 @@ clCGameDemoWC::clCGameDemoWC() {
     joint = normal->ResolveJointByName(g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
-    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
+    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
 inline void clACamera::SetSceneFrame(float frame) {
@@ -107,7 +107,7 @@ void clCGameDemoWC::Draw() {
 }
 
 clCGameDemoWC::~clCGameDemoWC() {
-    DemoScene_Detach(drawHandle);
+    DemoScene_Detach(lightsOwner);
     delete scene;
     delete normal;
     delete blossom;
