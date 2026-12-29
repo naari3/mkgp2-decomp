@@ -3275,6 +3275,13 @@ void KartFx_CreamSpawner_Update(DrawEffect *self)
     self->Free();
 }
 
+/* One of the seven blots of cream on the screen of a kart hit by the pie
+ * (variant 0 the big one in the middle, 1..6 small ones at a random angle
+ * and size around it). Each splats in after a random wait, stays, then
+ * slides down and is gone below the screen, the big one stretching as it
+ * goes. When the kart is struck again (ITEMFX_ITEM_STRUCK, after the first
+ * 3 frames) the blots swell and fade at once (state 2). Hidden while the
+ * driver's effects are off. */
 void KartFx_Cream_Update(DrawEffect *self)
 {
     Vec positions[7] = {
@@ -3351,10 +3358,10 @@ void KartFx_Cream_Update(DrawEffect *self)
         break;
     case 2:
         switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
+        case 0:
             Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             ++self->step;
-        case DRAWEFFECT_STATE_RUN:
+        case 1:
             self->work.streamer.grow += 0.2f;
             if (self->Expired(0.1f)) {
                 self->Free();
