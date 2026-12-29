@@ -10,7 +10,7 @@ typedef struct CoinConfig {
     /* 0x02 */ unsigned char numPlayers;
     /* 0x03 */ unsigned char separate;
     /* 0x04 */ unsigned char servicePerSlot; /* 0: with separate slots, a service gives every slot credit and slot 0 keeps the one count */
-    /* 0x05 */ unsigned char serviceSplit;
+    /* 0x05 */ unsigned char meterPerInput; /* chute 0: one coin meter per input instead of one for all */
     /* 0x06 */ unsigned char coinSetting;
     /* 0x07 */ unsigned char freePlay;
     /* 0x08 */ unsigned char coinMul[2];

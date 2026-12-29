@@ -361,7 +361,8 @@ static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
  * (12-bit, up to 4) and credit the difference; when a counter reaches a
  * multiple of 0x1000, event 1 has acLib take that off the board's counter. Chute 0 takes coin switch
  * pulses (bits 0-3 of buttons, on release) and sends them out again as
- * coin meter pulses, one every 13 frames (event 2). On every chute a
+ * coin meter pulses, one every 13 frames (event 2, which acLib takes and
+ * drops). On every chute a
  * service switch (bits 4-7) held 7 frames gives one service credit. Bit 31
  * of buttons keeps the coins out of the bookkeeping stats. */
 s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
@@ -405,7 +406,7 @@ s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
                 slot = AmCoin_ChuteToSlot(chute, i);
                 added = AmCoin_InsertCoins(slot, GetCoinMul(i));
                 AddCoinStats(buttons, i, 1, added);
-                if (st->cfg.serviceSplit == 0) {
+                if (st->cfg.meterPerInput == 0) {
                     c->count[0]++;
                 } else {
                     c->count[i]++;
@@ -619,7 +620,7 @@ BOOL AmCoin_ValidateConfig(CoinConfig* cfg) {
     if (cfg->servicePerSlot > 1) {
         return FALSE;
     }
-    if (cfg->serviceSplit > 1) {
+    if (cfg->meterPerInput > 1) {
         return FALSE;
     }
     setting = cfg->coinSetting;
@@ -757,7 +758,7 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     }
     flags >>= 2;
     if (flags & 2) {
-        tmp.serviceSplit = flags & 1;
+        tmp.meterPerInput = flags & 1;
     }
     tmp.coinSetting = src[3];
     if (tmp.coinSetting == 10) {
