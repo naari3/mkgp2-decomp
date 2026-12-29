@@ -12082,6 +12082,17 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
+- Named by the game's log lines but no member functions (lane 3, 12-29):
+  `Frame_PostDraw_BackupBuffer` ("clLibrary::backupBuffer ..."),
+  `Terrain_GetGroundHeight` ("clItemBox::setup::clGroundColl::chkPoint ...")
+  and `SceneLights_Init` (heap tag "clLightManager::init()"). None takes an
+  object: the callers load nothing into r3 (the matched C has no argument for
+  it), and the bodies read separately placed globals (g_backupBufferTexture /
+  g_backupBufferCopyEnabled, g_collisionData, the g_sceneLights* group),
+  not fields of one `this`. The binary cannot tell a static member function
+  from a free one (no vtable, RTTI or mangled name survives), so the class
+  name in the text is all there is; they stay free until something else
+  shows the class.
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
   callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
   rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
