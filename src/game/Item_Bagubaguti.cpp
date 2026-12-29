@@ -149,14 +149,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->velocity.y += -0.1f;
     self->EaseScale(2.4f);
-    if (sub->seCh < 0) {
-        sub->seCh = SoundMgr_FindFreeSEChannel(SE_BAGUBAGUTI);
-        if (sub->seCh >= 0) {
-            SoundMgr_PlaySE_Positional(SE_BAGUBAGUTI, self->position, sub->seCh);
-        }
-    } else {
-        SoundMgr_PlaySE_WithChannel(SE_BAGUBAGUTI, self->position, sub->seCh);
-    }
+    SoundMgr_LoopSE(SE_BAGUBAGUTI, self->position, sub->seCh);
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:

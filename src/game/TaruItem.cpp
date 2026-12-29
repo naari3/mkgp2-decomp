@@ -260,14 +260,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                                      0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
                     }
                 }
-                if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(SE_TARU_ROLL);
-                    if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional(SE_TARU_ROLL, self->position, sub->rollSeCh);
-                    }
-                } else {
-                    SoundMgr_PlaySE_WithChannel(SE_TARU_ROLL, self->position, sub->rollSeCh);
-                }
+                SoundMgr_LoopSE(SE_TARU_ROLL, self->position, sub->rollSeCh);
             } else {
                 sub->StopBarrelRollSE();
             }

@@ -3776,14 +3776,7 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
         Vec3_Copy(&self->pos, &pos);
     }
     if (on) {
-        if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_GURU_SWIRL);
-            if (self->work.flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
-        }
+        SoundMgr_LoopSE(SE_GURU_SWIRL, self->pos, self->work.flags[0]);
     } else SoundMgr_EndSE(SE_GURU_SWIRL, self->work.flags[0]);
 }
 

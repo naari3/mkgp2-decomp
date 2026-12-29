@@ -316,14 +316,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }
-        if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(SE_GREEN_SHELL_ROLL);
-            if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
-        }
+        SoundMgr_LoopSE(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
         break;
     }
 }

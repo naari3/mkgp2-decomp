@@ -1176,14 +1176,7 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
                 group->children[i]->slot.visible = 1;
             }
         }
-        if (group->flags[0] < 0) {
-            group->flags[0] = SoundMgr_FindFreeSEChannel(SE_TIP_SPARK);
-            if (group->flags[0] >= 0) {
-                SoundMgr_PlaySE_Positional(SE_TIP_SPARK, pos, group->flags[0]);
-            }
-        } else {
-            SoundMgr_PlaySE_WithChannel(SE_TIP_SPARK, pos, group->flags[0]);
-        }
+        SoundMgr_LoopSE(SE_TIP_SPARK, pos, group->flags[0]);
     }
 }
 

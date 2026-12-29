@@ -468,14 +468,7 @@ void Effect_BossGaraga_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    if (self->work.flags[0] < 0) {
-        self->work.flags[0] = SoundMgr_FindFreeSEChannel(SE_BOSS_GARAGA);
-        if (self->work.flags[0] >= 0) {
-            SoundMgr_PlaySE_Positional(SE_BOSS_GARAGA, self->pos, self->work.flags[0]);
-        }
-    } else {
-        SoundMgr_PlaySE_WithChannel(SE_BOSS_GARAGA, self->pos, self->work.flags[0]);
-    }
+    SoundMgr_LoopSE(SE_BOSS_GARAGA, self->pos, self->work.flags[0]);
 }
 
 /* Puts the tractor beam on matrix (see Effect_BossGaraga_Update). */

@@ -368,14 +368,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             w->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, 0.0f);
         }
         if (w->driver->localPlayer != 0) {
-            if (w->seCh < 0) {
-                w->seCh = SoundMgr_FindFreeSEChannel(SE_ELECTRIC_LOOP);
-                if (w->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional(SE_ELECTRIC_LOOP, self->position, w->seCh);
-                }
-            } else {
-                SoundMgr_PlaySE_WithChannel(SE_ELECTRIC_LOOP, self->position, w->seCh);
-            }
+            SoundMgr_LoopSE(SE_ELECTRIC_LOOP, self->position, w->seCh);
         }
     }
     ItemObject_TickTimers(w->timers);

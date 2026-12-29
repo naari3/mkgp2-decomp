@@ -222,14 +222,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                         Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + pitch));
                     }
                 }
-                if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(SE_EGG_ROLL);
-                    if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional(SE_EGG_ROLL, self->position, sub->rollSeCh);
-                    }
-                } else {
-                    SoundMgr_PlaySE_WithChannel(SE_EGG_ROLL, self->position, sub->rollSeCh);
-                }
+                SoundMgr_LoopSE(SE_EGG_ROLL, self->position, sub->rollSeCh);
             } else {
                 sub->StopRollSE();
             }
