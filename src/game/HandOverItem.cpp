@@ -181,14 +181,14 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             self->sprite.animated = 1;
             sub->blend = 0.0f;
             self->subStep++;
-            self->mode = 0;
+            self->mode = ITEM_STEP_SETUP;
         case HANDOVER_REACH:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_StartSpriteAnim(self, 2);
                 sub->u14.angle = 0.0f;
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 Vec3_Lerp(&self->position, pa, self->position, sub->u14.angle);
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
@@ -197,38 +197,38 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                     self->DispatchHit(0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position, 0);
                     self->subStep++;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 }
                 break;
             }
             break;
         case HANDOVER_GRAB:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_StartSpriteAnim(self, 3);
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 Vec3_Copy(&self->position, &pa);
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
                     self->subStep++;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 }
                 break;
             }
             break;
         case HANDOVER_BRING_BACK:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 sub->u14.angle = 0.0f;
                 self->mode++;
-            case 1:
+            case ITEM_STEP_RUN:
                 Vec3_Lerp(&self->position, pb, self->position, sub->u14.angle);
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
                     sub->driver->GrantItemIfBounded(sub->takerState, 0);
                     sub->u14.angle = 1.0f;
                     self->subStep++;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 }
                 break;
             }

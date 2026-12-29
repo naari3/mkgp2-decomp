@@ -45,6 +45,9 @@ public:
         ITEMFACE_FADE_OUT = 3
     };
     enum KamenFaceStep { KAMENFACE_START, KAMENFACE_RISE, KAMENFACE_HOLD };
+    /* UpdSlide's `sub`: the rakugaki pen draws until clEFacePoly says done,
+     * the pencil swings, then shrinks away. */
+    enum PenFaceStep { PENFACE_START, PENFACE_DRAW, PENFACE_SWING, PENFACE_LEAVE };
     /* Below these the face still drops as the UpdDrop types do. */
     enum HigeFaceStep { HIGEFACE_START = 10, HIGEFACE_RISE, HIGEFACE_HOLD, HIGEFACE_END };
     /* clEFacePoly::models, the one drawn over the face */

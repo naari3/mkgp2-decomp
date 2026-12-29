@@ -208,16 +208,16 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             w->timers[0] = 900;
             self->AddHitEntry();
             self->subStep = DOSSUN_STOMP_FALL;
-            self->mode = 0;
+            self->mode = ITEM_STEP_SETUP;
         case DOSSUN_STOMP_FALL:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 w->landed = 0;
                 w->hitKart = 0;
                 w->stopped = 0;
                 self->sprite.SetAnim(1, 0.0f);
-                self->mode = 1;
-            case 1:
+                self->mode = ITEM_STEP_RUN;
+            case ITEM_STEP_RUN:
                 break;
             }
             if (w->stopped == 0) {
@@ -239,7 +239,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 w->landed = 1;
                 if (w->hitKart == 0) {
                     self->subStep = DOSSUN_STOMP_WAIT;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 } else {
                     Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
                     return;
@@ -249,16 +249,16 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         case DOSSUN_STOMP_WAIT:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 w->timers[1] = 30;
-                self->mode = 1;
-            case 1:
+                self->mode = ITEM_STEP_RUN;
+            case ITEM_STEP_RUN:
                 break;
             }
             if (w->timers[1] == 0) {
                 if (!self->RemoveHitEntry(w->timers[0], 0)) {
                     self->subStep = DOSSUN_STOMP_LIFT;
-                    self->mode = 0;
+                    self->mode = ITEM_STEP_SETUP;
                 } else {
                     Item_HitOff(self);
                     Item_Dispose(self);
@@ -268,16 +268,16 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         case DOSSUN_STOMP_LIFT:
             switch (self->mode) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 self->sprite.SetAnim(2, 0.0f);
-                self->mode = 1;
-            case 1:
+                self->mode = ITEM_STEP_RUN;
+            case ITEM_STEP_RUN:
                 break;
             }
             self->velocity.y += 0.1f;
             if (60.0f + w->groundY < self->position.y) {
                 self->subStep = DOSSUN_STOMP_FALL;
-                self->mode = 0;
+                self->mode = ITEM_STEP_SETUP;
             }
             break;
         }
