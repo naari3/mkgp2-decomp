@@ -208,7 +208,6 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
 
 /* Spawn the ground-type specific impact effect (debris, smoke ring or sparks)
  * at a hit position near the camera. */
-
 void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     float m[4][4];
     Vec p;
@@ -373,7 +372,6 @@ void Effect_ShellHit_Update(DrawEffect *self) {
  * TERRAIN_WATER_SPLASH ground, its TerrainType in work.flags[1]) that sinks
  * and drifts with its velocity; size and lifetime (5/15/35 frames) follow the
  * strength in work.flags[0], TERRAIN_MUD_SPLASH pieces are half size. */
-
 void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -444,7 +442,6 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
 /* Water ring (FXMODEL_PLATE_WATERRING) that waits 3 frames, then drifts with its
  * velocity while growing; the fade length (10/20/40 frames) and size depend
  * on the strength in work.flags[0]. */
-
 void Effect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -508,7 +505,6 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
  * random offset. The colour comes from the ground's TerrainType in
  * work.flags[0]; it grows and fades once the item stops homing or its
  * 5..10-frame timer runs out. */
-
 void Effect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -561,7 +557,6 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
  * TERRAIN_WATER_SPLASH ground, work.flags[0]) trailing a tracked item at a
  * random offset; it fades once the item stops homing or its 10..40-frame
  * timer runs out. */
-
 void Effect_MudOrWater_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
