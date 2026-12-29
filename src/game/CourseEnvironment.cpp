@@ -35,7 +35,7 @@ extern "C" {
 
 struct clMapAnimManager;
 
-/* The course's object and zone tables (CourseEnvironment.cpp). */
+/* The course's object and zone tables. */
 /* ZoneObject::kind. */
 enum ZoneObjectKind {
     ZONEOBJ_END = -1,
@@ -135,6 +135,8 @@ static ZoneObject g_zoneObjects_YIA_boo[] = {
     { ZONEOBJ_JOINT, -1, -1, 0, "YI_land_boo_in_joint" },
     { ZONEOBJ_MODEL, -1, -1, "YIA_boo.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 },
+    /* Not reached: the walk stops at the END above, and no zone points
+     * at these rows. */
     { ZONEOBJ_MODEL, -1, -1, "YIA_world_s.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_MODEL, -1, -1, "YIA_train_s.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_JOINT, -1, -1, 0, "YI_land_cake_out_joint" },
