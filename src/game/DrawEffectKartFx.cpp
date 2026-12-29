@@ -3533,6 +3533,13 @@ static inline void PickColor(DrawEffect *self, int red, int green, int blue) {
     if (blue) self->work.flags[0] = 3;
 }
 
+static inline void SetTint(DrawEffect *self, int red, int green, int blue) {
+    self->work.tint.red = 0.0f; self->work.tint.green = 0.0f; self->work.tint.blue = 0.0f;
+    if (red) self->work.tint.red = 1.0f;
+    if (green) self->work.tint.green = 1.0f;
+    if (blue) self->work.tint.blue = 1.0f;
+}
+
 /* Tints the kart red (ITEMFX_ENRAKU), green (ITEMFX_ONARA) or blue
  * (ITEMFX_BIKUURI_BALL), fading in and out, and restores it at the end. */
 void KartFx_KartTint_Update(DrawEffect *self) {
@@ -3549,18 +3556,12 @@ void KartFx_KartTint_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.tint.alpha = 0.0f;
-        self->work.tint.red = 0.0f; self->work.tint.green = 0.0f; self->work.tint.blue = 0.0f;
-        if (red) self->work.tint.red = 1.0f;
-        if (green) self->work.tint.green = 1.0f;
-        if (blue) self->work.tint.blue = 1.0f;
+        SetTint(self, red, green, blue);
         PickColor(self, red, green, blue);
         self->work.flags[1] = 0; ++self->state; self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         if (red || green || blue) {
-            self->work.tint.red = 0.0f; self->work.tint.green = 0.0f; self->work.tint.blue = 0.0f;
-            if (red) self->work.tint.red = 1.0f;
-            if (green) self->work.tint.green = 1.0f;
-            if (blue) self->work.tint.blue = 1.0f;
+            SetTint(self, red, green, blue);
             PickColor(self, red, green, blue);
             self->work.timers[3] = 0; ++self->state; self->step = 0;
         }
