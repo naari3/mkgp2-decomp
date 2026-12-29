@@ -411,6 +411,13 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     return 1;
 }
 
+static inline void EyeOnArc(Vec &p0, Vec &p1, Vec &p2, Vec &eye, float t) {
+    p0 = g_podiumCamEyeAt[0];
+    p1 = g_podiumCamEyeAt[2];
+    p2 = g_podiumCamEyeAt[4];
+    Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
+}
+
 /* Animates the stage and the characters: the winner's pose plays to frame
  * 180 and then loops 120-179, the others loop their first 30 frames (60
  * for Waluigi and Mametchi). Once started, the camera waits, swings its
@@ -461,10 +468,7 @@ void clCSPartsPlatform::Update() {
         case CAM_SWEEP: {
             t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) +
                 0.5f;
-            p0 = g_podiumCamEyeAt[0];
-            p1 = g_podiumCamEyeAt[2];
-            p2 = g_podiumCamEyeAt[4];
-            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
+            EyeOnArc(p0, p1, p2, eye, t);
             if (timer >= g_podiumCamPhaseFrames[1]) {
                 timer = 0;
                 state = CAM_HOLD;
@@ -479,10 +483,7 @@ void clCSPartsPlatform::Update() {
             break;
         case CAM_ARC_B: {
             t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
-            p0 = g_podiumCamEyeAt[0];
-            p1 = g_podiumCamEyeAt[2];
-            p2 = g_podiumCamEyeAt[4];
-            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
+            EyeOnArc(p0, p1, p2, eye, t);
             if (timer >= g_podiumCamPhaseFrames[3]) {
                 timer = 0;
                 state = CAM_HOLD;
