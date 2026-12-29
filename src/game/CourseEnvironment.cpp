@@ -573,21 +573,21 @@ CourseEnvironment::~CourseEnvironment() {
 void CourseEnvironment::ZeroInit() {
     this->objects = 0;
     this->secondaryModel = 0;
-    this->joint0 = 0;
-    this->joint4 = 0;
-    this->joint8 = 0;
-    this->joint18 = 0;
-    this->joint1C = 0;
-    this->joint20 = 0;
-    this->joint24 = 0;
+    this->shareRoadJoint = 0;
+    this->shortRoadJoint = 0;
+    this->longRoadJoint = 0;
+    this->shortBranchJoint = 0;
+    this->longBranchJoint = 0;
+    this->secondShortBranchJoint = 0;
+    this->secondLongBranchJoint = 0;
     this->secondaryRenderer = 0;
     this->zoneVisibility = 0;
     this->effects = 0;
     this->subsystem = 0;
     this->objectManager = 0;
-    this->joint28 = 0;
-    this->joint2C = 0;
-    this->joint48 = 0;
+    this->opacJoint = 0;
+    this->alphaJoint = 0;
+    this->noFogJoint = 0;
     this->unused378 = 0;
     for (int i = 0; i < COURSE_MODELS; ++i) {
         this->models[i] = 0;
@@ -763,89 +763,89 @@ int CourseEnvironment::Load(int course) {
         this->zones = 0;
     }
     ProcessSystemTick(0);
-    this->joint0 = this->models[0]->ResolveJointByName(names[0]);
-    this->joint4 = this->models[0]->ResolveJointByName(names[1]);
-    this->joint8 = this->models[0]->ResolveJointByName(names[2]);
-    this->joint18 = this->models[0]->ResolveJointByName(names[3]);
-    this->joint1C = this->models[0]->ResolveJointByName(names[4]);
-    HSD_JObj *shortJoint = this->models[0]->ResolveJointByName(names[5]);
-    HSD_JObj *longJoint = this->models[0]->ResolveJointByName(names[6]);
-    this->joint28 = this->models[0]->ResolveJointByName(names[9]);
-    this->joint2C = this->models[0]->ResolveJointByName(names[10]);
-    this->joint30 = this->models[0]->ResolveJointByName(names[11]);
-    this->joint34 = this->models[0]->ResolveJointByName(names[12]);
-    this->joint38 = this->models[0]->ResolveJointByName(names[14]);
-    this->joint3C = this->models[0]->ResolveJointByName(names[15]);
-    this->joint40 = this->models[0]->ResolveJointByName(names[16]);
-    this->joint44 = this->models[0]->ResolveJointByName(names[17]);
+    this->shareRoadJoint = this->models[0]->ResolveJointByName(names[0]);
+    this->shortRoadJoint = this->models[0]->ResolveJointByName(names[1]);
+    this->longRoadJoint = this->models[0]->ResolveJointByName(names[2]);
+    this->shortBranchJoint = this->models[0]->ResolveJointByName(names[3]);
+    this->longBranchJoint = this->models[0]->ResolveJointByName(names[4]);
+    HSD_JObj *shortOcclusion = this->models[0]->ResolveJointByName(names[5]);
+    HSD_JObj *longOcclusion = this->models[0]->ResolveJointByName(names[6]);
+    this->opacJoint = this->models[0]->ResolveJointByName(names[9]);
+    this->alphaJoint = this->models[0]->ResolveJointByName(names[10]);
+    this->shortAlphaJoint = this->models[0]->ResolveJointByName(names[11]);
+    this->longAlphaJoint = this->models[0]->ResolveJointByName(names[12]);
+    this->shortNormalJoint = this->models[0]->ResolveJointByName(names[14]);
+    this->longNormalJoint = this->models[0]->ResolveJointByName(names[15]);
+    this->shortReverseJoint = this->models[0]->ResolveJointByName(names[16]);
+    this->longReverseJoint = this->models[0]->ResolveJointByName(names[17]);
     if (names[13]) {
-        this->joint48 = this->models[0]->ResolveJointByName(names[13]);
+        this->noFogJoint = this->models[0]->ResolveJointByName(names[13]);
     }
     if (!this->secondaryModel) {
-        this->joint20 = 0;
-        this->joint24 = 0;
+        this->secondShortBranchJoint = 0;
+        this->secondLongBranchJoint = 0;
     } else {
-        this->joint20 = this->secondaryModel->ResolveJointByName(names[7]);
-        this->joint24 = this->secondaryModel->ResolveJointByName(names[8]);
+        this->secondShortBranchJoint = this->secondaryModel->ResolveJointByName(names[7]);
+        this->secondLongBranchJoint = this->secondaryModel->ResolveJointByName(names[8]);
     }
     ProcessSystemTick(0);
     if (this->models[0]) {
-        if (this->joint0) {
-            this->models[0]->SetFlags(0x4000000, this->joint0);
+        if (this->shareRoadJoint) {
+            this->models[0]->SetFlags(0x4000000, this->shareRoadJoint);
         }
         if (!g_longRoundFlag) {
-            if (this->joint4) {
-                this->models[0]->SetFlags(0x4000000, this->joint4);
+            if (this->shortRoadJoint) {
+                this->models[0]->SetFlags(0x4000000, this->shortRoadJoint);
             }
-            ShowJoint(this->joint18);
-            ShowJoint(this->joint4);
-            ShowJoint(this->joint30);
-            if (this->joint20) {
-                this->secondaryModel->ShowJObj(this->joint20, JOBJ_HIDDEN);
+            ShowJoint(this->shortBranchJoint);
+            ShowJoint(this->shortRoadJoint);
+            ShowJoint(this->shortAlphaJoint);
+            if (this->secondShortBranchJoint) {
+                this->secondaryModel->ShowJObj(this->secondShortBranchJoint, JOBJ_HIDDEN);
             }
-            HideJoint(this->joint1C);
-            HideJoint(this->joint8);
-            HideJoint(this->joint34);
-            if (this->joint24) {
-                this->secondaryModel->HideJObj(this->joint24, JOBJ_HIDDEN);
+            HideJoint(this->longBranchJoint);
+            HideJoint(this->longRoadJoint);
+            HideJoint(this->longAlphaJoint);
+            if (this->secondLongBranchJoint) {
+                this->secondaryModel->HideJObj(this->secondLongBranchJoint, JOBJ_HIDDEN);
             }
             if (!g_reverseRoundFlag) {
-                ShowJoint(this->joint38);
-                HideJoint(this->joint3C);
-                HideJoint(this->joint40);
-                HideJoint(this->joint44);
+                ShowJoint(this->shortNormalJoint);
+                HideJoint(this->longNormalJoint);
+                HideJoint(this->shortReverseJoint);
+                HideJoint(this->longReverseJoint);
             } else {
-                HideJoint(this->joint38);
-                HideJoint(this->joint3C);
-                ShowJoint(this->joint40);
-                HideJoint(this->joint44);
+                HideJoint(this->shortNormalJoint);
+                HideJoint(this->longNormalJoint);
+                ShowJoint(this->shortReverseJoint);
+                HideJoint(this->longReverseJoint);
             }
         } else {
-            if (this->joint8) {
-                this->models[0]->SetFlags(0x4000000, this->joint8);
+            if (this->longRoadJoint) {
+                this->models[0]->SetFlags(0x4000000, this->longRoadJoint);
             }
-            ShowJoint(this->joint1C);
-            ShowJoint(this->joint8);
-            ShowJoint(this->joint34);
-            if (this->joint24) {
-                this->secondaryModel->ShowJObj(this->joint24, JOBJ_HIDDEN);
+            ShowJoint(this->longBranchJoint);
+            ShowJoint(this->longRoadJoint);
+            ShowJoint(this->longAlphaJoint);
+            if (this->secondLongBranchJoint) {
+                this->secondaryModel->ShowJObj(this->secondLongBranchJoint, JOBJ_HIDDEN);
             }
-            HideJoint(this->joint18);
-            HideJoint(this->joint4);
-            HideJoint(this->joint30);
-            if (this->joint20) {
-                this->secondaryModel->ShowJObj(this->joint20, JOBJ_HIDDEN);
+            HideJoint(this->shortBranchJoint);
+            HideJoint(this->shortRoadJoint);
+            HideJoint(this->shortAlphaJoint);
+            if (this->secondShortBranchJoint) {
+                this->secondaryModel->ShowJObj(this->secondShortBranchJoint, JOBJ_HIDDEN);
             }
             if (!g_reverseRoundFlag) {
-                HideJoint(this->joint38);
-                ShowJoint(this->joint3C);
-                HideJoint(this->joint40);
-                HideJoint(this->joint44);
+                HideJoint(this->shortNormalJoint);
+                ShowJoint(this->longNormalJoint);
+                HideJoint(this->shortReverseJoint);
+                HideJoint(this->longReverseJoint);
             } else {
-                HideJoint(this->joint38);
-                HideJoint(this->joint3C);
-                HideJoint(this->joint40);
-                ShowJoint(this->joint44);
+                HideJoint(this->shortNormalJoint);
+                HideJoint(this->longNormalJoint);
+                HideJoint(this->shortReverseJoint);
+                ShowJoint(this->longReverseJoint);
             }
         }
     }
@@ -867,12 +867,12 @@ int CourseEnvironment::Load(int course) {
     this->objectManager = new SwitchList(this->models[0]);
     if (this->models[0]) {
         if (!g_longRoundFlag) {
-            Occluder_CollectFromJObj(shortJoint);
+            Occluder_CollectFromJObj(shortOcclusion);
         } else {
-            Occluder_CollectFromJObj(longJoint);
+            Occluder_CollectFromJObj(longOcclusion);
         }
-        this->models[0]->HideJObj(shortJoint, JOBJ_HIDDEN);
-        this->models[0]->HideJObj(longJoint, JOBJ_HIDDEN);
+        this->models[0]->HideJObj(shortOcclusion, JOBJ_HIDDEN);
+        this->models[0]->HideJObj(longOcclusion, JOBJ_HIDDEN);
     }
     ProcessSystemTick(0);
     OSGetTime();
@@ -1027,16 +1027,16 @@ void CourseEnvironment::RenderObjects() {
     if (this->objectManager) {
         this->objectManager->Update();
     }
-    if (this->joint48) {
-        HSD_JObjSetFlags(this->joint48, JOBJ_HIDDEN);
+    if (this->noFogJoint) {
+        HSD_JObjSetFlags(this->noFogJoint, JOBJ_HIDDEN);
     }
     if (this->models[0]) {
-        if (this->joint28 && this->joint2C) {
-            this->models[0]->RenderJObjEx(this->joint28, 7);
+        if (this->opacJoint && this->alphaJoint) {
+            this->models[0]->RenderJObjEx(this->opacJoint, 7);
             if (this->subsystem) {
                 this->subsystem->Draw(1);
             }
-            this->models[0]->RenderJObjEx(this->joint2C, 7);
+            this->models[0]->RenderJObjEx(this->alphaJoint, 7);
         } else {
             this->models[0]->RenderJObjTree(7);
             if (this->subsystem) {
@@ -1044,10 +1044,10 @@ void CourseEnvironment::RenderObjects() {
             }
         }
     }
-    if (this->joint48) {
+    if (this->noFogJoint) {
         SceneFog_Disable();
-        HSD_JObjClearFlags(this->joint48, JOBJ_HIDDEN);
-        this->models[0]->RenderJObjEx(this->joint48, 7);
+        HSD_JObjClearFlags(this->noFogJoint, JOBJ_HIDDEN);
+        this->models[0]->RenderJObjEx(this->noFogJoint, 7);
         SceneFog_Apply();
     }
     if (this->objects) {
