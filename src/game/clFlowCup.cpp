@@ -90,7 +90,7 @@ const CupSide g_cupArrowPositions[8] = {
     { 508.0f, 195.0f, 130.0f, 604.0f, 195.0f, 50.0f }
 };
 
-/* Sets the alpha of the four next/open marks and the message. */
+/* Fades the round marks and the message. */
 inline void clFlowCup::SetMarkAlpha(float a) {
     marks[0].sprites[ROUND_MARK_NEXT]->alpha = a;
     marks[0].sprites[ROUND_MARK_OPEN]->alpha = a;

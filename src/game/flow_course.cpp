@@ -886,7 +886,7 @@ void clFlowCourse::Draw() {
         }
     }
 }
-/* Puts the course's picture, map and name into the row sprite. */
+/* Sets the row's thumbnail, map and name. */
 static inline void SetRowPictures(CourseSlot *row, RowLayout *layout) {
     row->sprite->SetAnimParam(RES_COURSE_THUMB_MR_1, layout->thumb);
     row->sprite->SetAnimParam(RES_COURSE_MAPSEL_MR_1, layout->map);
