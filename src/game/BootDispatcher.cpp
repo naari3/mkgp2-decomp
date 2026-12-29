@@ -493,9 +493,9 @@ extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
 }
 
 /* ASSUMED: a function the linker dropped. The file's pool has the profile
- * timer's constants (1000000.0f and the tick conversion double) in front of the
- * 0.0f of BackupBuffer_InitAsTexture, and the first surviving function with
- * a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
+ * timer's constants (1000000.0f and the tick conversion double) in front of
+ * the 0.0f of BackupBuffer_InitAsTexture, and the first surviving function
+ * with a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
  * function generated here explains that order; a dropped function leaves no
  * code and no exception table. Its name and body are not known. */
 extern "C" void BackupBuffer_Unused(void) {
