@@ -1,4 +1,6 @@
-/* Homing child, flight and held tornado states. */
+/* 0x800F8FD8..0x800FA3D8: the tornado (ITEM_TATUMAKI, tornado_item.dat and
+ * tornado.dat): held in the hand, its flight, its endings and the kart it
+ * carries off (the homing child). */
 #include "game/SoundIds.h"
 #include "game/ItemDispose.h"
 #include "game/ItemHitInline.h"
