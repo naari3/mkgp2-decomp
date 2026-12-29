@@ -19,6 +19,7 @@ struct clWCYukinko : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     YukinkoParticle *FindFree();
+    void Spawn(YukinkoParticle *p, struct HSD_JObj *j);
     void DrawParticles(float (*view)[4], int &i);
 };
 

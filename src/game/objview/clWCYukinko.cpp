@@ -138,7 +138,7 @@ inline YukinkoParticle *clWCYukinko::FindFree() {
 /* A particle at joint j's position, moving in j's frame (z forward at 10
  * a frame at first, random x and y drift), at a random size that keeps
  * growing. */
-static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
+inline void clWCYukinko::Spawn(YukinkoParticle *p, HSD_JObj *j) {
     HSD_JObjGetMtxPtr(j);
     Mtx_GetTranslation(&p->pos, j->mtx);
     Mtx_GetAxisX(&p->xAxis, j->mtx);
@@ -146,11 +146,11 @@ static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->zAxis.x = -j->mtx[0][2];
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];
-    p->scale = 1.0f + NextRand48(o->scaleIndex);
-    p->growth = 0.05f * NextRand48(o->scaleIndex) + 0.05f;
+    p->scale = 1.0f + NextRand48(scaleIndex);
+    p->growth = 0.05f * NextRand48(scaleIndex) + 0.05f;
     p->alpha = 1.0f;
-    p->velocity.x = 4.0f * NextRand64(o->velocityIndex) - 2.0f;
-    p->velocity.y = 2.0f * NextRand64(o->velocityIndex) - 1.0f;
+    p->velocity.x = 4.0f * NextRand64(velocityIndex) - 2.0f;
+    p->velocity.y = 2.0f * NextRand64(velocityIndex) - 1.0f;
     p->velocity.z = 10.0f;
 }
 
@@ -200,7 +200,7 @@ void clWCYukinko::Update() {
                 if (entry->sourceJoint != 0 && distance < 2250000.0f) {
                     YukinkoParticle *p = FindFree();
                     if (p != 0) {
-                        Spawn(this, p, entry->sourceJoint);
+                        Spawn(p, entry->sourceJoint);
                     }
                 }
                 entry->delay = (int)(5.0f * NextRand64(delayIndex)) + 2;
