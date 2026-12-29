@@ -248,6 +248,7 @@ int CardReward_GetItem(void) {
     return g_cardRewardItem;
 }
 
+/* Whether the card owns every item of every reward list. */
 inline bool PlayerData::HasAllItems() {
     for (unsigned int k = 0; k < sizeof(g_rewardItemLists) / sizeof(g_rewardItemLists[0]); k++) {
         const RewardItemList &l = g_rewardItemLists[k];

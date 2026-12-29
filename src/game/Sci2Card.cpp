@@ -135,6 +135,7 @@ unsigned char Sci2Card::IsCommandDone()
     return m_status[2] == 0x30;
 }
 
+/* Copies the three status bytes of the last reply; 0 without status1. */
 unsigned char Sci2Card::GetResponseStatus(unsigned char *status1, unsigned char *status2,
                                           unsigned char *status3)
 {

@@ -467,6 +467,8 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
     return 1;
 }
 
+/* Stores course i's time attack rank, wins, cleared and visited flags, and
+ * class progress 2 with an award, else 0. */
 void LegacyCardData::StoreRaceResult(int i,
     const u32 &rank, const u32 &wins, const u32 &cleared,
     const u32 &visited, const u32 &award) {

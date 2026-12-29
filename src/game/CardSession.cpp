@@ -100,6 +100,8 @@ extern "C" int CardSession_GetEjectError(void) {
     return g_cardSessionEjectError;
 }
 
+/* Forgets the card session: no results queued, nothing read, written or
+ * ejected, both results pending, and no longer waiting for a card. */
 extern "C" void CardSession_Reset(void) {
     g_cardSessionResultsQueued = 0;
     g_cardSessionActive = 0;

@@ -331,6 +331,7 @@ inline unsigned char PlayerData::RankReachedSigned(int cc, int cup) {
     }
     return 0;
 }
+/* Whether every cup but Rainbow Road passes RankReachedSigned in class cc. */
 inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
     unsigned char all = 1;
     int cup;
@@ -697,6 +698,8 @@ void PlayerData::MarkCourseCompleted() {
     }
 }
 
+/* Marks the current course (cup, round length, direction) visited in the
+ * class's row; 50 cc and out-of-range classes are not recorded. */
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
@@ -1044,6 +1047,8 @@ static const char *const sCupRankTags[3][8] = {
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 
+/* The URA (reverse) cups of class cc open once round 3 of all eight cups is
+ * cleared (cupRank 4 or more). */
 bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
     int i;
     if (cc < 0 || cc > 2) {
@@ -1079,6 +1084,7 @@ class clRankLog;
 }
 
 
+/* Whether round 3 of every cup but Rainbow Road is cleared in class cc. */
 inline unsigned char PlayerData::AllCupsCleared(int cc) {
     unsigned char ok = 1;
     for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
