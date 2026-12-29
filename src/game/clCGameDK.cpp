@@ -373,7 +373,7 @@ int clCGameDK::Update() {
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && car->GetDriver()->CanReceiveItem(1)) {
         car->GetDriver()->UseItem(0, 0);
-        GetRender()->itemResult = -1;
+        GetRender()->usesLeft = -1;
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
@@ -407,7 +407,7 @@ int clCGameDK::Update() {
             NokoNoko_StopAllAlive();
             won = 1;
             endDelay = 30;
-            GetRender()->itemResult = 0;
+            GetRender()->usesLeft = 0;
             g_raceEnded = 1;
         } else {
             mtx = car->GetDriver()->GetKartRootMtx();
@@ -445,7 +445,7 @@ int clCGameDK::Update() {
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 NokoNoko_StopAllAlive();
-                GetRender()->itemResult = 0;
+                GetRender()->usesLeft = 0;
                 g_raceEnded = 1;
             }
         }

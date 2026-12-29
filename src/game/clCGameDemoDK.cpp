@@ -123,7 +123,7 @@ int clCGameDemoDK::Update() {
     }
     if (100.0f == time) {
         driver->UseItem(0, 0);
-        driver->itemResult = -1;
+        driver->usesLeft = -1;
     }
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);

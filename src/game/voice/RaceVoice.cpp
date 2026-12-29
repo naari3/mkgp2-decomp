@@ -935,6 +935,10 @@ enum VoiceItemClass {
     VOICEITEM_OTHER = 5
 };
 
+/* 3 seconds; in the signed byte it is stored as -76 and still takes 180
+ * steps down to 0. */
+enum { OVERTAKE_CALL_FRAMES = 180 };
+
 typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
@@ -950,7 +954,7 @@ typedef struct RaceEntry {
     unsigned char participant; /* 0x31 */
     signed char lapsLeft; /* 0x32: total laps minus the kart's lap, at least -1 */
     signed char rank; /* 0x33: the kart's rank, 0 = leader */
-    signed char pending; /* 0x34 */
+    signed char pending; /* 0x34: OVERTAKE_CALL_FRAMES down to 0 */
     signed char hits; /* 0x35 */
     signed char previousRank; /* 0x36 */
     int32_t id; /* 0x38: the RaceSlotType the kart was made for (0-3 the race karts, 6 a CPU
@@ -1506,7 +1510,7 @@ int VoiceSystem_Init(void) {
         entry->homingTarget = 0;
         entry->driver = 0;
         entry->rival = 0;
-        entry->pending = -76;
+        entry->pending = OVERTAKE_CALL_FRAMES;
         entry->rank = -1;
         entry->lastItem = -1;
         entry->hits = 0;
@@ -2219,7 +2223,7 @@ int RaceVoice_SetHomingTarget(int idx, int target) {
 }
 
 /* After 30 seconds without a call on kart, counts down its pending count; at
- * 0 it marks kart overtaken and starts the count again at -76. */
+ * 0 it marks kart overtaken and starts the count again. */
 int RaceVoice_TickOvertakeTimer(int kart) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -2232,7 +2236,7 @@ int RaceVoice_TickOvertakeTimer(int kart) {
         if (--g_raceEntryArray[kart].pending == 0) {
             g_raceEntryArray[kart].overtaken = 1;
             g_raceEntryArray[kart].lastTime = now;
-            g_raceEntryArray[kart].pending = -76;
+            g_raceEntryArray[kart].pending = OVERTAKE_CALL_FRAMES;
         }
     }
     return 1;
@@ -2245,7 +2249,7 @@ int RaceVoice_ResetOvertakeCountdown(int idx) {
     if (idx < 0 || idx >= 8) {
         return 0;
     }
-    g_raceEntryArray[idx].pending = -0x4C;
+    g_raceEntryArray[idx].pending = OVERTAKE_CALL_FRAMES;
     return 1;
 }
 
