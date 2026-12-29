@@ -44,9 +44,8 @@
 #include "game/clMnCardT01.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
-extern "C" {
+
 extern const int g_cardFadeFrames = g_mnFadeFrames;
-}
 
 /* The name entry screen (game/types/NameEntry.h). */
 typedef nsMenuUtil::clMenuNode FadeObj;
@@ -120,9 +119,16 @@ inline clRsCardT1::clRsCardT1() :
     CardSession_RequestEject();
 }
 
-extern "C" {
 extern int g_cardMenuStep;
+
+/* Shows message `layout`, closing the one that is up. */
+static inline void ShowMessage(std::auto_ptr<FlowPanel> &message, int layout) {
+    if (message->layout != layout) {
+        message->Close();
+        message->SetLayout(layout);
+    }
 }
+
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
     dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }
@@ -135,7 +141,7 @@ inline void clMnTaskInterface::CloseHandleTask() {
     dynamic_cast<clMnHandleTask *>(this)->Close();
 }
 /* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */
-extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
+extern const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
     { CARDERRNO_LINK, CARDERRTEX_LINK },
     { CARDERRNO_WRITE, CARDERRTEX_WRITE },
@@ -204,19 +210,19 @@ void clRsCardT1::CheckErrors() {
     switch (CardCmd_GetSubStep()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
-        if (message->layout != FLOWMSG_SAVING) {
-            message->Close();
-            message->SetLayout(FLOWMSG_SAVING);
-        }
+        ShowMessage(message, FLOWMSG_SAVING);
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
-        if (message->layout != FLOWMSG_TAKE_CARD) {
-            message->Close();
-            message->SetLayout(FLOWMSG_TAKE_CARD);
-        }
+        ShowMessage(message, FLOWMSG_TAKE_CARD);
         break;
     }
+}
+
+/* Places a line whose text is set and draws it. */
+static inline void DrawAligned(TextManager &text) {
+    text.ApplyAlign();
+    TextRenderer::GetInstance()->Draw(&text, 7);
 }
 
 /* The error screen: a full-screen fill, "call an attendant", the error's
@@ -240,16 +246,13 @@ void clRsCardT1::DrawError() {
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
     text.SetTexture(GetLangText(LANG_CALL_ATTENDANT));
-    text.ApplyAlign();
-    TextRenderer::GetInstance()->Draw(&text, 7);
+    DrawAligned(text);
     text.SetPos(320.0f, 270.0f);
     text.SetTexture(GetLangText(g_printErrorCaptions[error].texture));
-    text.ApplyAlign();
-    TextRenderer::GetInstance()->Draw(&text, 7);
+    DrawAligned(text);
     text.SetPos(320.0f, 300.0f);
     text.SetTexture("E%d", g_printErrorCaptions[error].code);
-    text.ApplyAlign();
-    TextRenderer::GetInstance()->Draw(&text, 7);
+    DrawAligned(text);
 }
 
 /* Waits for the card session to start, follows the write and print until
