@@ -14,12 +14,10 @@ const char *g_pcbConnStateNames[12] = {
     "ACTIVE ", "CONNECT", "C->WAIT", "WAIT   ", "OVER   ", 0
 };
 enum { MEDIA_BUFFERS = 6 };
+/* .bss: the buffers at 0x805AC290, then the ranges. */
 MediaBuffer g_mediaBuffers[MEDIA_BUFFERS];
 int g_channelAddrRanges[4][2]; /* start, end */
 int g_globalTimer;
-
-/* Defined behind their users: the compiler emits such data last and in reverse,
- * which is the order of .bss (the buffers at 0x805AC290, then the ranges). */
 
 /* Allocate the buffers and give every cabinet but this one an address range
  * of 0xE000, 0x1C000 apart. */
