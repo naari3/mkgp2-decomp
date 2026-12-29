@@ -701,7 +701,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         self->Move();
     } else {
         Vec root;
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        self->MoveOffset();
         self->StandByKart(root);
     }
     self->HideInFirstPerson();

@@ -527,7 +527,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
     } else {
         self->slot.alpha = self->scale;
     }
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
     self->scale = self->work.aura.size * self->work.aura.charScale;
     self->PlaceSlot();
@@ -608,7 +608,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
         break;
     }
 
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->vel.y -= 0.015f;
     Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
     Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
@@ -871,7 +871,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         self->vel.x *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.z *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.y *= 0.9f * (1.0f - self->work.driftRing.squash);
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        self->MoveOffset();
         Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetRotationZ(self->rot.z);
@@ -922,7 +922,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
         }
     }
     self->vel.y -= 0.09f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &origin, &self->work.offset);
     self->PlaceSlotUnturned();
     self->TickTimers();
@@ -1509,7 +1509,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         }
         self->work.swell.grow += self->work.swell.rate;
         self->scale = self->work.swell.base * self->work.swell.grow;
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        self->MoveOffset();
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 5.0f, m, m);
@@ -1629,7 +1629,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         break;
     }
 
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
     Angle_Turn(self->rot.z, self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
@@ -2922,7 +2922,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->StandByKart(root);
     if (self->work.timers[0]) self->work.piece.grow += 0.05f;
     else self->work.piece.grow -= 0.02f;
@@ -3113,7 +3113,7 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         return;
     }
     self->vel.y -= 0.4f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     self->PlaceSlot();
@@ -3528,7 +3528,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
     Float_StepUp(&self->work.scaled.grow, 0.05f, 1.0f);
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->StandByKart(currentRoot);
     self->scale = 1.5f * (self->work.scaled.base * self->work.scaled.grow);
     self->HideInFirstPerson();
@@ -3692,7 +3692,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
 
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->work.driver->GetRootMatrix44(m);
     Mtx44_TransformVec3(&self->pos, m, self->work.offset);
     Angle_Turn(self->rot.z, self->work.piece.spin);
@@ -3746,7 +3746,7 @@ void Effect_OilSplash_Update(DrawEffect *self)
         }
     }
     self->vel.y -= 0.07f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     int joints[2] = {2, 3};
     self->work.driver->GetJointTranslation(joints[self->variant], &wheel);
     Vec3_Add_DestFirst(&self->pos, &wheel, &self->work.offset);

@@ -173,7 +173,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->work.driver->GetRootMatrix44(root);
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
@@ -334,7 +334,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &kartPos, &self->work.offset);
     self->work.impactRing.grow += 0.05f;
     self->scale = self->work.impactRing.grow * self->work.impactRing.size;
@@ -676,7 +676,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         }
     }
     Vec3_Scale(0.8f, &self->vel, &self->vel);
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     if (self->work.driver != 0) {
         self->work.driver->GetRootPosition(&cur);
         Vec3_Subtract_DestFirst(&delta, &cur, &self->work.kartPos);

@@ -53,6 +53,12 @@ inline void DrawEffect::Move()
     Vec3_Add_DestFirst(&pos, &pos, &vel);
 }
 
+/* The same for its place on what it sits on. */
+inline void DrawEffect::MoveOffset()
+{
+    Vec3_Add_DestFirst(&work.offset, &work.offset, &vel);
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 inline void DrawEffect::HideInFirstPerson(struct KartDriver *kart)

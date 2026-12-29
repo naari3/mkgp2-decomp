@@ -217,6 +217,7 @@ struct DrawEffect {
     void UpdateSlotRotScale();
     void PlaceSlot();
     void Move();
+    void MoveOffset();
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
     void HideInFirstPerson(); /* of its own kart */
