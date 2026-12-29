@@ -276,23 +276,22 @@ static const NamCamPoolPrefix kNamCamPrefix = {
 }
 };
 #include "game/types/shared_data.h"
-SHARED_STATIC const float kNamCamBorderA[4][2] = {
+#include "game/types/Vec2.h"
+SHARED_STATIC const Vec2 kNamCamBorderA[4] = {
     {96.0f, 144.0f},
     {288.0f, 144.0f},
     {480.0f, 144.0f},
     {608.0f, 144.0f}
 };
-SHARED_STATIC const float kNamCamBorderB[4][2] = {
+SHARED_STATIC const Vec2 kNamCamBorderB[4] = {
     {96.0f, 384.0f},
     {288.0f, 384.0f},
     {480.0f, 384.0f},
     {608.0f, 384.0f}
 };
-static const float kNamCamLabels[4] = {
-    139.0f,
-    54.0f,
-    195.0f,
-    59.0f
+static const Vec2 kNamCamLabels[2] = {
+    {139.0f, 54.0f},
+    {195.0f, 59.0f}
 };
 static const int kNamCamPlayerLabels[4][2] = {
     {0x510, 0x1aa},
@@ -300,11 +299,9 @@ static const int kNamCamPlayerLabels[4][2] = {
     {0x512, 0x1ac},
     {0x513, 0x1ad}
 };
-static const float kNamCamConfirm[4] = {
-    320.0f,
-    348.0f,
-    320.0f,
-    348.0f
+static const Vec2 kNamCamConfirm[2] = {
+    {320.0f, 348.0f},
+    {320.0f, 348.0f}
 };
 static const int kNamCamIcons[11][4] = {
     {0x55c, 0x55d, 0x55e, 0x55f},
@@ -332,15 +329,11 @@ static const int kNamCamModes[11][2] = {
     {0x727, 0x262},
     {0x726, 0x261}
 };
-static const float kNamCamEnglish[4] = {
-    160.0f,
-    400.0f,
-    170.0f,
-    420.0f
+static const Vec2 kNamCamEnglish[2] = {
+    {160.0f, 400.0f},
+    {170.0f, 420.0f}
 };
-static const float kNamCamJapanese[4] = {
-    200.0f,
-    400.0f,
-    207.5f,
-    420.0f
+static const Vec2 kNamCamJapanese[2] = {
+    {200.0f, 400.0f},
+    {207.5f, 420.0f}
 };

@@ -38,20 +38,20 @@ static void NamCamDrawBorders() {
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0x1BFFFF);
     rc.DrawOnce(0);
-    const float (*a)[2] = kNamCamBorderA;
-    const float (*b)[2] = kNamCamBorderB;
+    const Vec2 *a = kNamCamBorderA;
+    const Vec2 *b = kNamCamBorderB;
     for (int i = 0; i < 4; ++i, ++a, ++b) {
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_TALL;
-        float firstX = a[0][0];
-        float firstY = a[0][1];
+        float firstX = a->x;
+        float firstY = a->y;
         rc.Show(firstX, firstY, 1.0f);
         rc.DrawOnce(0);
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_SQUARE;
         float y;
-        float x = b[0][0];
-        y = b[0][1];
+        float x = b->x;
+        y = b->y;
         rc.Show(x, y, 1.0f);
         rc.DrawOnce(0);
     }
@@ -200,18 +200,18 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
      * or with both coordinates passed from the table, X is loaded first. */
     float y;
     if (!isEnglishVersion()) {
-        y = kNamCamEnglish[1];
-        (text + 1)->SetPos(kNamCamEnglish[0], y);
+        y = kNamCamEnglish[0].y;
+        (text + 1)->SetPos(kNamCamEnglish[0].x, y);
         (text + 1)->SetTexture(g_namCamHintJp[0]);
-        y = kNamCamEnglish[3];
-        (text + 2)->SetPos(kNamCamEnglish[2], y);
+        y = kNamCamEnglish[1].y;
+        (text + 2)->SetPos(kNamCamEnglish[1].x, y);
         (text + 2)->SetTexture(g_namCamHintJp[1]);
     } else {
-        y = kNamCamJapanese[1];
-        (text + 1)->SetPos(kNamCamJapanese[0], y);
+        y = kNamCamJapanese[0].y;
+        (text + 1)->SetPos(kNamCamJapanese[0].x, y);
         (text + 1)->SetTexture(g_namCamHintEn[0]);
-        y = kNamCamJapanese[3];
-        (text + 2)->SetPos(kNamCamJapanese[2], y);
+        y = kNamCamJapanese[1].y;
+        (text + 2)->SetPos(kNamCamJapanese[1].x, y);
         (text + 2)->SetTexture(g_namCamHintEn[1]);
     }
 }
@@ -264,13 +264,13 @@ void clEzNamCam2::DrawLabels() {
     int resource = RES_NAMCAM_FACE_LABEL_E;
     if (!english) resource = RES_NAMCAM_FACE_LABEL;
     rc.resId = resource;
-    rc.Show(kNamCamLabels[0], kNamCamLabels[1], 1.0f);
+    rc.Show(kNamCamLabels[0].x, kNamCamLabels[0].y, 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
     if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player][0];
     else resource = kNamCamPlayerLabels[player][1];
     rc.resId = resource;
-    rc.Show(kNamCamLabels[2], kNamCamLabels[3], 1.0f);
+    rc.Show(kNamCamLabels[1].x, kNamCamLabels[1].y, 1.0f);
     rc.DrawOnce(1);
     rc.Clear();
     if (isEnglishVersion() == 0) rc.resId = kNamCamModes[this->player][0];
@@ -395,8 +395,8 @@ void clEzNamCam2::DrawPrompt() {
         if (!english) resource = RES_NAMCAM_ALIGN_FACE;
         rc.resId = resource;
         rc.flag = 1;
-        rc.x = kNamCamConfirm[0];
-        rc.y = kNamCamConfirm[1];
+        rc.x = kNamCamConfirm[0].x;
+        rc.y = kNamCamConfirm[0].y;
         rc.z = 1.0f;
         rc.DrawOnce(1);
     }
