@@ -397,6 +397,15 @@ extern "C" {
 int FlowTimer_UpdateDigits();
 }
 
+/* Puts the guide text in its place at the top, once it has slid in. */
+static inline void ShowGuideText(int &msgId) {
+    g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
+    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, msgId);
+    g_flowGuideSprite->Preload();
+    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
+    g_flowGuideSprite->SetLoop(1);
+}
+
 /* One frame of the menu flow: coin input, the card session and the button
  * lamp, then the current step (child). When the step returns the id of the
  * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
@@ -498,11 +507,7 @@ int clFlow::Update() {
     if (g_flowGuideSprite) {
         unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
         if (g_flowGuideState == GUIDE_OPENING && !active) {
-            g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-            g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, g_flowGuideMsgId);
-            g_flowGuideSprite->Preload();
-            g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-            g_flowGuideSprite->SetLoop(1);
+            ShowGuideText(g_flowGuideMsgId);
             ++g_flowGuideState;
         }
         if (g_flowGuideState == GUIDE_CLOSING && !active) {
@@ -741,11 +746,7 @@ int FlowGuide_SetText(int value) {
         return 0;
     }
     g_flowGuideMsgId = value;
-    g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, value);
-    g_flowGuideSprite->Preload();
-    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-    g_flowGuideSprite->SetLoop(1);
+    ShowGuideText(value);
     return 1;
 }
 } /* extern "C" */

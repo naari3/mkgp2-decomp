@@ -59,6 +59,14 @@ static inline void ReleaseHand(PakkunFlowerWork *w) {
     }
 }
 
+/* Closes the plant and lets it move at its normal pace. */
+static inline void CloseMouth(PakkunFlowerWork *w) {
+    if (w->hand != 0) {
+        w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
+    }
+    w->pace = 1.0f;
+}
+
 /* Per-frame tick of the pakkun flower item. On spawn it allocates its partner
  * object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints between
  * them. State 1 is held/flying, state 2 fades it out or tethers it back to
@@ -112,10 +120,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
                 self->StopNoShadow();
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
-                if (w->hand != 0) {
-                    w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
-                }
-                w->pace = 1.0f;
+                CloseMouth(w);
                 self->step++;
             case ITEM_STEP_RUN:
                 break;
@@ -178,6 +183,14 @@ static inline int WasKicked(ItemObject *self, ItemObject *&hand) {
         kicked = 1;
     }
     return kicked;
+}
+
+/* No more hits for the plant and the one in the hand. */
+static inline void HitOffWithHand(ItemObject *self, PakkunFlowerWork *w) {
+    self->hitState = ITEMHIT_OFF;
+    if (w->hand != 0) {
+        w->hand->hitState = ITEMHIT_OFF;
+    }
 }
 
 /* The piranha plant's step after ITEM_STEP_THROWN, where it lands, and its
@@ -256,10 +269,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             self->HomingScanAndSteer(&self->rotation.y, 1);
             self->EaseScale(4.5f);
             if (WasKicked(self, w->hand)) {
-                self->hitState = ITEMHIT_OFF;
-                if (w->hand != 0) {
-                    w->hand->hitState = ITEMHIT_OFF;
-                }
+                HitOffWithHand(self, w);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 self->ApplyHitImpulse();
                 self->Bounce(1.0f, 0.1f);
@@ -277,10 +287,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                     self->NextStep();
                 }
             } else {
-                self->hitState = ITEMHIT_OFF;
-                if (w->hand != 0) {
-                    w->hand->hitState = ITEMHIT_OFF;
-                }
+                HitOffWithHand(self, w);
                 self->React(ITEM_REACT_FELL);
             }
             break;
@@ -403,10 +410,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->SetFadeDelay(&w->timers[0]);
-        if (w->hand != 0) {
-            w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
-        }
-        w->pace = 1.0f;
+        CloseMouth(w);
         self->step++;
     case ITEM_STEP_RUN:
         break;

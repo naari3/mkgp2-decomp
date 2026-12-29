@@ -206,6 +206,24 @@ void clItemBox::Draw() {
     DrawModel();
 }
 
+/* A piece of random size and turn. */
+static inline void Randomize(BoxParticle &piece) {
+    piece.acceleration = 0.75f;
+    piece.scale = Saturate<float>(3.0f * HSD_Randf(), 0.2f, 3.0f);
+    piece.rotation = 360.0f * HSD_Randf();
+    piece.spin = 360.0f * HSD_Randf();
+    piece.age = 0.3f;
+}
+
+/* Turns (x, y, z) round if it points against (dx, dy, dz). */
+static inline void TurnAlong(float &x, float &y, float &z, float dx, float dy, float dz) {
+    if (dx * x + dy * y + dz * z < 0.0f) {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+}
+
 /* Starts the burst: every piece at pos, flying as described at
  * TransitionToDebris. */
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
@@ -222,19 +240,11 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
         rx = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
         ry = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
         rz = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
-        if (dx * rx + dy * ry + dz * rz < 0.0f) {
-            rx = -rx;
-            ry = -ry;
-            rz = -rz;
-        }
+        TurnAlong(rx, ry, rz, dx, dy, dz);
         particle.vx = rx + 1.5f * dx;
         particle.vy = ry + 1.5f * dy;
         particle.vz = rz + 1.5f * dz;
-        particle.acceleration = 0.75f;
-        particle.scale = Saturate<float>(3.0f * HSD_Randf(), 0.2f, 3.0f);
-        particle.rotation = 360.0f * HSD_Randf();
-        particle.spin = 360.0f * HSD_Randf();
-        particle.age = 0.3f;
+        Randomize(particle);
     }
 }
 
@@ -337,19 +347,11 @@ inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
         x = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
         y = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
         float z = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
-        if (dx * x + dy * y + dz * z < 0.0f) {
-            x = -x;
-            y = -y;
-            z = -z;
-        }
+        TurnAlong(x, y, z, dx, dy, dz);
         p.vx = x + bx;
         p.vy = y + by;
         p.vz = z + bz;
-        p.acceleration = 0.75f;
-        p.scale = Saturate<float>(3.0f * HSD_Randf(), 0.2f, 3.0f);
-        p.rotation = 360.0f * HSD_Randf();
-        p.spin = 360.0f * HSD_Randf();
-        p.age = 0.3f;
+        Randomize(p);
     }
 }
 DebrisResponder::DebrisResponder(Vec position, Vec direction) {

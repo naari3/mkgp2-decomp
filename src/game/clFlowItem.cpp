@@ -1080,6 +1080,14 @@ void ItemSelectState::FillRemainingSlots() {
     }
 }
 
+/* Makes desc a clear black sheet over the whole screen. */
+static inline void FillScreenBlack(ResCtrl &desc) {
+    desc.mode = RESCTRL_TEV_COLOR;
+    desc.SetSize(640.0f, 480.0f);
+    desc.Show(320.0f, 240.0f);
+    for (int k = 0; k < 4; k++) desc.colors[k] = 0;
+}
+
 /* The new-expressions carry the DELETEPOINTER guards, the ResCtrl local the
  * DESTROYLOCAL region, the ctor body the DESTROYBASE region. */
 clFlowItem::clFlowItem() {
@@ -1110,18 +1118,12 @@ clFlowItem::clFlowItem() {
     desc.Show(400.0f, 450.0f);
     hudSpr[0] = desc.CreateHandle(6);
     desc.Clear();
-    desc.mode = RESCTRL_TEV_COLOR;
-    desc.SetSize(640.0f, 480.0f);
-    desc.Show(320.0f, 240.0f);
-    for (int k = 0; k < 4; k++) desc.colors[k] = 0;
+    FillScreenBlack(desc);
     hudSpr[2] = desc.CreateHandle(5);
     SpriteHandle_SetActiveFlag(hudSpr[2], 0);
     SpriteHandle_RecomputeCull(hudSpr[2]);
     desc.Clear();
-    desc.mode = RESCTRL_TEV_COLOR;
-    desc.SetSize(640.0f, 480.0f);
-    desc.Show(320.0f, 240.0f);
-    for (int k = 0; k < 4; k++) desc.colors[k] = 0;
+    FillScreenBlack(desc);
     hudSpr[3] = desc.CreateHandle(7);
     SpriteHandle_SetActiveFlag(hudSpr[3], 0);
     SpriteHandle_RecomputeCull(hudSpr[3]);
@@ -1150,6 +1152,13 @@ clFlowItem::~clFlowItem() {
         SpriteHandle_Destroy(hudSpr[i]);
     }
     SpriteHandle_ResetAll();
+}
+
+/* Back to choosing, with 30 seconds on the clock. */
+static inline void OpenSelection(ItemSelectState *selection, float &timeLeft) {
+    selection->InitSprites();
+    timeLeft = 30.0f;
+    SetRumbleOutput(1, 1);
 }
 
 /* Rumble bookkeeping, the 5-state award flow state machine, sprite anim
@@ -1196,9 +1205,7 @@ int clFlowItem::Update() {
             } while (i < 3);
             if (ok == 0) {
                 subState = ITEMFLOW_SELECT;
-                itemSelection->InitSprites();
-                timeLeft = 30.0f;
-                SetRumbleOutput(1, 1);
+                OpenSelection(itemSelection, timeLeft);
             } else {
                 subState = ITEMFLOW_GRID;
                 itemGrid->InitSprites();
@@ -1217,9 +1224,7 @@ int clFlowItem::Update() {
         if (itemGrid->done == 1) {
             if (flag == 0) {
                 subState = ITEMFLOW_SELECT;
-                itemSelection->InitSprites();
-                timeLeft = 30.0f;
-                SetRumbleOutput(1, 1);
+                OpenSelection(itemSelection, timeLeft);
             } else {
                 subState = ITEMFLOW_DONE;
                 frameCounter = 0;
