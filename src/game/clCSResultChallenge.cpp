@@ -145,6 +145,14 @@ inline void HudResSet::Draw() {
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
 
+static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
+    digit.resId = v;
+    digit.Show(x, 375.0f, 1.0f);
+    flash.resId = v;
+    flash.Show(x, 375.0f, 1.0f);
+    flash.mode = RESCTRL_TEV_TINT;
+}
+
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int i;
     DebugPrintf("Param : %d, Coin : %d\n", score, coins);
@@ -164,17 +172,9 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     if (coins / 10 == 0) {
         v = RES_BLANK;
     }
-    res[1].resId = v;
-    res[1].Show(400.0f, 375.0f, 1.0f);
-    res[3].resId = v;
-    res[3].Show(400.0f, 375.0f, 1.0f);
-    res[3].mode = RESCTRL_TEV_TINT;
+    ShowDigit(res[1], res[3], v, 400.0f);
     v = coins % 10 + RES_COIN_DIGIT_0;
-    res[2].resId = v;
-    res[2].Show(450.0f, 375.0f, 1.0f);
-    res[4].resId = v;
-    res[4].Show(450.0f, 375.0f, 1.0f);
-    res[4].mode = RESCTRL_TEV_TINT;
+    ShowDigit(res[2], res[4], v, 450.0f);
     /* The record digits go through an int: a short temporary would add a sign
      * extension after each table load, the backend's constant propagation
      * would then run its dead-load pass, and the loop counter's unused
