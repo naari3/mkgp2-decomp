@@ -15726,11 +15726,23 @@ at a time and then all together. What is left as a private helper:
   `a += b;`, 59 of 109 places), `struct`, `get`, `once` (one-use temporaries)
   and `alias`. Its docstring says which results have to be read.
 - **A block written out in several places is usually one inline function**
-  (12-29: 20 of about 35 tried blocks). When the object is compared, the
+  (12-29: 50 of about 75 tried blocks; `tools/helpers/repeated_code.py`
+  lists leads). When the object is compared, the
   helper's own copy is an extra function that the linker drops, so compare
   function by function, not the size of .text. What decides:
   - parameter types: `bool`/`unsigned char on` matched for a byte setting, `int`
     gave 5 words (a `cmpwi` for the `clrlwi.`);
+  - **reference parameters**: where a value parameter gives 44 to 96 words of
+    register differences, `HSD_JObj *&tire`, `float &speed`, `int &cup` or
+    `Vec &position` often matches, and so does a member function that reads the
+    member itself (clCSKartModel::PlaceTire, clEnemyRunInterface's PushAlong,
+    CreditMgr's ResolveSlot, clCSPartsChallenge's SetTexts). Try the member
+    first, then references, then values;
+  - an argument that is itself a call is evaluated before the helper's own
+    calls: KartDriver::BlendRoots(driver->GetRootJObj()) matches in some places
+    and ApplyPose(), which reads both roots itself, in the others;
+  - look for a function that exists already: MathLib's direction set-up is
+    Vec3_Set, its sines are LUT_Sin12Bit;
   - what the helper returns: `cells[grid->Index(row, col)]` matched, a
     `Cell(row, col)` returning the address gave 3 to 9 words;
   - a helper that calls seven functions passes the size limit and stays a call

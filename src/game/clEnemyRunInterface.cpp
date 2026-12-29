@@ -718,9 +718,7 @@ static inline void SubtractFrom(Vec3c &delta, Vec &previous) {
 
 /* The start dash (startDashSpeed added along the motion for startDashFrames,
  * then fading by 0.8 a frame) and the item boost: 120 frames of motion scaled
- * up by 2.5 at first, falling to 1. The two start dash branches repeat the
- * push along the motion: one inline for both makes the function 0x20 bytes
- * shorter (tried 12-28). */
+ * up by 2.5 at first, falling to 1. */
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
