@@ -311,7 +311,7 @@ int clFlowChara::Update() {
         if (frame == 28) {
             for (int i = 0; i < CHARA_COUNT; ++i) {
                 normals[i] = new clNormal3D(selectModels[i], 0);
-                normals[i]->SetAnimBinding(this->matrix);
+                normals[i]->SetAnimBinding(matrix);
             }
         }
         if (frame == 29) {

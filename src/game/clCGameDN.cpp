@@ -371,7 +371,7 @@ void JumpGauge::Update(clCarObject *car) {
                 car->GetDriver()->SetAnimStep(step);
                 car->GetDriver()->SetTimeStep(step);
                 car->GetDriver()->SetSpeed(step * car->GetDriver()->GetSpeed());
-                this->lift = -(98.67f * (1.0f - step));
+                lift = -(98.67f * (1.0f - step));
             }
         }
         if (running == 1 && landed == 1) {

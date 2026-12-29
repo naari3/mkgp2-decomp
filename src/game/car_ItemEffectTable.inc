@@ -29,7 +29,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     if (!found) {
         return 0;
     }
-    if (this->owner->stateBlock->damage->IsActive() == 1) {
+    if (owner->stateBlock->damage->IsActive() == 1) {
         return 1;
     }
     found2 = 0;
@@ -41,75 +41,75 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         }
         p++;
     }
-    if (HIE_IsTibikkoOrGunyaRunning(this->owner->effectTable.get()) == 1 && !found2) {
+    if (HIE_IsTibikkoOrGunyaRunning(owner->effectTable.get()) == 1 && !found2) {
         return 1;
     }
     ok = 1;
     if (this->itemId >= 0) {
-        this->Clear();
+        Clear();
     }
-    this->blend = 0.0f;
+    blend = 0.0f;
     switch (itemId) {
     case ITEM_DASH_KINOKO:
-        ok = this->owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
+        ok = owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
         break;
     case ITEM_STAR: case ITEM_PRINCESS_DRINK: case ITEM_SHELL_BODY: case ITEM_WARIO_CAR: case ITEM_TAMAGO_BODY: case ITEM_MIRACLE_KINOKO: case ITEM_STAR_BANANA: case ITEM_POWER_ESA: case ITEM_MONSTER_SHIELD:
-        this->blend = 6.0f;
-        ok = this->owner->CancelEffects();
+        blend = 6.0f;
+        ok = owner->CancelEffects();
         break;
     case ITEM_SPECIAL_COIN_M: case ITEM_SPECIAL_COIN_L: case ITEM_CAKE: case ITEM_NIKU: case ITEM_NINNIKU: case ITEM_MELON: case ITEM_GENKI_KINOKO: case ITEM_OISII_BANANA: case ITEM_FAIRY: case ITEM_MONSTER_ESA: case ITEM_EIYO_DRINK: case ITEM_MAME_DRINK:
-        this->blend = 0.5f;
-        ok = this->owner->CancelEffects();
+        blend = 0.5f;
+        ok = owner->CancelEffects();
         break;
     case ITEM_KYODAIKA_KINOKO:
-        this->blend = 8.0f;
-        this->owner->movement->scale = 1.5f;
+        blend = 8.0f;
+        owner->movement->scale = 1.5f;
         break;
     case 0x141:
-        this->owner->CancelEffects();
-        ok = this->owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
+        owner->CancelEffects();
+        ok = owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_NURUNURU_KINOKO:
-        this->blend = 8.0f;
+        blend = 8.0f;
         break;
     case ITEM_KYUUSYUU_KINOKO:
-        this->blend = 8.0f;
+        blend = 8.0f;
         break;
     case 0x142:
-        ok = this->owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
+        ok = owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_REIKONKA:
-        this->blend = 5.0f;
+        blend = 5.0f;
         break;
     case ITEM_TOUMEI_KINOKO:
-        this->blend = 8.0f;
+        blend = 8.0f;
         break;
     case ITEM_HEAVY_KINOKO:
-        this->blend = 5.0f;
+        blend = 5.0f;
         break;
     case ITEM_HANSYA_SHIELD:
-        this->blend = 5.0f;
+        blend = 5.0f;
         break;
     case ITEM_SHIELD:
-        this->blend = 7.0f;
+        blend = 7.0f;
         break;
     case ITEM_HIGH_BEAM:
-        this->blend = 10.0f;
+        blend = 10.0f;
         break;
     case ITEM_SUPER_STAR:
-        this->blend = 10.0f;
+        blend = 10.0f;
         break;
     case ITEM_MAGNET:
-        this->blend = 10.0f;
+        blend = 10.0f;
         break;
     case ITEM_UNIBO:
-        this->blend = 5.0f;
+        blend = 5.0f;
         break;
     case ITEM_PUMP:
-        this->blend = 10.0f;
+        blend = 10.0f;
         break;
     case ITEM_BANANA_TRAIN:
-        this->blend = 10.0f;
+        blend = 10.0f;
         break;
     default:
         return 0;
@@ -123,7 +123,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
 }
 
 inline int ItemEffectTable::Apply(int itemId, ItemObject *itemObj, int duration) { /* 0x80050010 size:0x20 */
-    return this->SelectAndDispatch(itemId, itemObj, duration);
+    return SelectAndDispatch(itemId, itemObj, duration);
 }
 
 /* Matched (GC/2.6, compiler-emitted extab): the remap scan is an inline
@@ -170,7 +170,7 @@ inline int ItemEffectTable::SelectAndDispatch(int itemId, ItemObject *itemObj, i
     int id = FindIgnored(sel);
     if (id != -1) {
         ItemObject msg;
-        clCarObject *o = this->owner;
+        clCarObject *o = owner;
         float *pos = o->movement->orientation.m[3];
         msg.kind = id;
         msg.position.x = pos[0];
@@ -214,8 +214,8 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     struct clEffectSpeed *speedEffect;
     int id;
     ItemEffectLane *lane;
-    speedEffect = this->speed;
-    lane = &this->lanes[desc->laneIdx];
+    speedEffect = speed;
+    lane = &lanes[desc->laneIdx];
     steering = this->steering;
     owner = this->owner;
     id = lane->itemId;
@@ -228,12 +228,12 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
         owner->camera->SetHeightOffset(0.0f);
         lane->Reset();
     }
-    this->intensity10 *= -1.0f;
-    lane->Start(this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
-    if (this->hitGuardFrames < desc->hitGuardFrames) {
-        this->hitGuardFrames = desc->hitGuardFrames;
+    intensity10 *= -1.0f;
+    lane->Start(this->owner, laneKindC, this->steering, speed, desc, itemId, itemObj, duration, intensity10);
+    if (hitGuardFrames < desc->hitGuardFrames) {
+        hitGuardFrames = desc->hitGuardFrames;
     }
-    this->effectItemId = itemId;
+    effectItemId = itemId;
     return ITEMAPPLY_STARTED;
 }
 
@@ -448,58 +448,58 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
     float s;
     float c;
 
-    bus = this->owner->driver->GetItemBus();
-    fx = this->owner->visual.get();
+    bus = owner->driver->GetItemBus();
+    fx = owner->visual.get();
     if (bus->HasFlag(ITEMFX_RAI_UN) == 1 && bus->HasFlag(ITEMFX_THUNDER_SHOCK) == 1) {
-        if (this->Apply(0x118, 0, -1) == 0) {
+        if (Apply(0x118, 0, -1) == 0) {
             fx->SetSecondaryItemVisual(0x118, 1);
         }
     }
     if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {
         hit = 1;
-        this->wheelWobbleFrames++;
-        if (this->wheelWobbleFrames > 20) {
-            this->wheelWobbleFrames = 0;
+        wheelWobbleFrames++;
+        if (wheelWobbleFrames > 20) {
+            wheelWobbleFrames = 0;
             if (HSD_Randf() < 0.5f) {
                 hit = 0;
             }
             if (hit == 1) {
                 fx->TriggerWheelScaleAnim(1.5f);
-                this->steering->SetInputViscosityTarget(1.0f);
+                steering->SetInputViscosityTarget(1.0f);
             } else {
                 fx->TriggerWheelScaleAnim(0.5f);
-                this->steering->SetInputViscosityTarget(0.0f);
+                steering->SetInputViscosityTarget(0.0f);
             }
         }
     }
     if (bus->HasFlag(ITEMFX_GUNYA_GUMMI) == 1) {
-        this->squashPhase += 1.0f / 120.0f;
-        if (this->squashPhase > 1.0f) {
-            this->squashPhase -= 1.0f;
+        squashPhase += 1.0f / 120.0f;
+        if (squashPhase > 1.0f) {
+            squashPhase -= 1.0f;
         }
-        s = sinf(MTXDegToRad(180.0f) * this->squashPhase);
+        s = sinf(MTXDegToRad(180.0f) * squashPhase);
         c = 1.0f - s;
-        this->owner->camera->SetHeightOffset(4.0f - 4.0f * c);
+        owner->camera->SetHeightOffset(4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
         s = 1.1f * s + 0.1f;
         fx->SetScale(1, s, c, 1.0f);
     }
     if (bus->HasFlag(ITEMFX_USA_MIMI) == 1) {
-        this->landingSeTimer += 1.0f / 60.0f;
-        if (this->landingSeTimer > 0.5f) {
-            if (KartItem_PlayLandingBoostSE(this->owner) == 1) {
-                this->landingSeTimer = 0.0f;
+        landingSeTimer += 1.0f / 60.0f;
+        if (landingSeTimer > 0.5f) {
+            if (KartItem_PlayLandingBoostSE(owner) == 1) {
+                landingSeTimer = 0.0f;
             }
         }
     }
     if (bus->HasFlag(ITEMFX_HANDLE_KIN) == 1) {
-        if (!this->steering->HasContent()) {
-            this->intensity10 *= -1.0f;
-            this->steering->InitForVibrate(1.0f, 0.8f * this->intensity10, 0.05f);
+        if (!steering->HasContent()) {
+            intensity10 *= -1.0f;
+            steering->InitForVibrate(1.0f, 0.8f * intensity10, 0.05f);
         }
     }
     if (bus->HasFlag(ITEMFX_MEMAI_KIN) == 1) {
-        if (this->laneKindC == 1) {
+        if (laneKindC == 1) {
             teSingleton<clScreenEffect>::GetInstance()->Start(1.0f, 1);
         }
     }

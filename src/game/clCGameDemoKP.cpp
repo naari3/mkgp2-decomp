@@ -265,7 +265,7 @@ void clCGameDemoKP::Draw() {
         effect->RenderJObjTree(7);
         vfx->Draw();
         DrawManager_FlushFrame();
-        DemoScene_DrawFade(&this->scene, time, 380.0f);
+        DemoScene_DrawFade(&scene, time, 380.0f);
         scene->Render();
         HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
     }

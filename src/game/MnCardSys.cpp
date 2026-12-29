@@ -220,7 +220,7 @@ bool clCardErrCheck::HasEjectTask() {
 /* Opens the card error menu (task 100) when a card error asks for one and
  * none is up, then runs the list. */
 void clCardErrCheck::UpdateScenes() {
-    bool active = this->list->Find(100) != 0;
+    bool active = list->Find(100) != 0;
     if (!active) {
         if (g_cardErrorAction == CARDACT_ERROR_DEVICE) {
             card_eject_init();

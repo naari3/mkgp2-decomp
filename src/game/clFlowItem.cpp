@@ -530,9 +530,9 @@ void RefillChoice::MoveCursor(int step) {
                 }
             }
         } while (occupied == 1);
-        done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
+        done = player->unlockFlags[GridItem(g_itemGridIds, column, row)];
         int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
-            GridItem(g_itemGridIds, this->column, this->row)));
+            GridItem(g_itemGridIds, column, row)));
         if (!done) resource = RES_ITEM_TILE_UNKNOWN;
         groups[1]->SetAnimParamCached(this->resource, resource);
         groups[1]->sprite->SetLoop(1);

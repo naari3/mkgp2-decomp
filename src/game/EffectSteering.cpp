@@ -159,7 +159,7 @@ struct clActionShake : clAction {
     }
     virtual void Step() {
         if (!counter.Tick()) {
-            counter.Restart(this->period);
+            counter.Restart(period);
             amp = -amp;
         }
         accum += amp;

@@ -30,7 +30,7 @@ inline bool clMnCardRenew::CreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(slot) == 0) {
         return 1;
     }
     return 0;
@@ -106,7 +106,7 @@ void clMnCardRenew::Select() {
     if (cursor > 1) {
         this->cursor = 1;
     }
-    Menu_RestartTimerOnCoin(this->coins, timer, 1201);
+    Menu_RestartTimerOnCoin(coins, timer, 1201);
     bool ready = CreditReady();
     if (ready && creditReady != ready && readyShown == 0 && this->cursor > 0) {
         fader->Set(0, 15, 15);
@@ -435,7 +435,7 @@ void clMnCardRenew::Update() {
     case STATE_START:
         fader->Step();
         if (fader->Done()) {
-            Menu_RestartTimerOnCoin(this->coins, timer, 1201);
+            Menu_RestartTimerOnCoin(coins, timer, 1201);
             creditReady = CreditReady();
             state = STATE_MAIN;
             if (!choice) {

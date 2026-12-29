@@ -33,20 +33,20 @@ inline NewCardBuy::NewCardBuy()
 }
 
 inline void NewCardBuy::ShowNoNewCards() {
-    this->state = NewCardBuy::STATE_NOTICE;
-    this->timeLeft = -1.0f;
-    this->msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
-    this->msg->autoClose = 1;
-    this->panel->Choose(1, 0);
-    this->panel->Close();
+    state = NewCardBuy::STATE_NOTICE;
+    timeLeft = -1.0f;
+    msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
+    msg->autoClose = 1;
+    panel->Choose(1, 0);
+    panel->Close();
 }
 
 inline void NewCardBuy::TickPanelOpen() {
-    if (this->panel->state == ChoicePanel::STATE_CHOOSING) {
+    if (panel->state == ChoicePanel::STATE_CHOOSING) {
         if (Sci2Card_IsDispenserEmpty() == 1) {
             ShowNoNewCards();
         } else {
-            this->state = NewCardBuy::STATE_CHOICE;
+            state = NewCardBuy::STATE_CHOICE;
         }
     }
 }
@@ -59,46 +59,46 @@ inline void NewCardBuy::TickChoice() {
     GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
     InputStep dir = in->dir;
-    this->panel->Update(dir, press);
+    panel->Update(dir, press);
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (this->coins != coins) {
-        this->timeLeft = 20.0f;
+        timeLeft = 20.0f;
     }
     this->coins = coins;
-    if (this->panel->Choice() == 1) {
+    if (panel->Choice() == 1) {
         Finish();
-    } else if (this->panel->Choice() == 0) {
+    } else if (panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
-            this->credit->Show();
-            this->state = NewCardBuy::STATE_CREDIT;
-            this->panel->state = ChoicePanel::STATE_CHOOSING;
+            credit->Show();
+            state = NewCardBuy::STATE_CREDIT;
+            panel->state = ChoicePanel::STATE_CHOOSING;
             if (GetInput()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
         } else {
             card_save_trigger(0);
-            this->state = NewCardBuy::STATE_SAVE;
-            this->timeLeft = -1.0f;
+            state = NewCardBuy::STATE_SAVE;
+            timeLeft = -1.0f;
             FlowTimer_Set(-1.0f);
             if (g_playerData.HasItem(ITEM_GOLD_BANANA, 0) == 1 || g_playerData.HasItem(ITEM_GOLD_TARAI, 0) == 1 ||
                 g_playerData.HasItem(ITEM_GOLD_KOURA, 0) == 1) {
-                this->msg->SetLayout(FLOWMSG_GOLD_ITEM);
+                msg->SetLayout(FLOWMSG_GOLD_ITEM);
             } else {
-                this->msg->SetLayout(FLOWMSG_BASIC_ITEM);
+                msg->SetLayout(FLOWMSG_BASIC_ITEM);
             }
             return;
         }
     }
-    this->timeLeft -= 1.0f / 60.0f;
-    if (this->timeLeft < 0.0f) {
-        this->timeLeft = -0.1f;
+    timeLeft -= 1.0f / 60.0f;
+    if (timeLeft < 0.0f) {
+        timeLeft = -0.1f;
     }
-    FlowTimer_Set(this->timeLeft);
-    if (this->timeLeft <= 0.0f) {
-        this->panel->Choose(1, 1);
+    FlowTimer_Set(timeLeft);
+    if (timeLeft <= 0.0f) {
+        panel->Choose(1, 1);
         Finish();
     }
 }
@@ -111,17 +111,17 @@ inline void NewCardBuy::TickCardSave() {
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_BUY);
             break;
         case CARDRW_CARD_EMPTY:
-            this->SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
+            SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+            SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_ERR_PRINTER:
             break;
@@ -130,12 +130,12 @@ inline void NewCardBuy::TickCardSave() {
 }
 
 inline void NewCardBuy::Finish() {
-    this->state = NewCardBuy::STATE_CLOSE;
-    this->panel->Close();
-    if (this->msg->state != FlowPanel::STATE_CLOSED) {
-        this->msg->Close();
+    state = NewCardBuy::STATE_CLOSE;
+    panel->Close();
+    if (msg->state != FlowPanel::STATE_CLOSED) {
+        msg->Close();
     }
-    this->timeLeft = -1.0f;
+    timeLeft = -1.0f;
     FlowGuide_Close();
     FlowTimer_Set(-1.0f);
     SetRumbleOutput(0, 0);
@@ -146,7 +146,7 @@ inline void NewCardBuy::TickFinish() {
 }
 
 inline void NewCardBuy::Update() {
-    switch (this->state) {
+    switch (state) {
     case NewCardBuy::STATE_OPEN:
         TickPanelOpen();
         break;
@@ -160,29 +160,29 @@ inline void NewCardBuy::Update() {
         TickFinish();
         break;
     case NewCardBuy::STATE_CLOSE:
-        if (this->panel->state == ChoicePanel::STATE_CLOSED) {
-            this->state = NewCardBuy::STATE_DONE;
+        if (panel->state == ChoicePanel::STATE_CLOSED) {
+            state = NewCardBuy::STATE_DONE;
         }
         break;
     case NewCardBuy::STATE_CREDIT:
-        if (this->credit->done == 1) {
-            this->state = NewCardBuy::STATE_CHOICE;
+        if (credit->done == 1) {
+            state = NewCardBuy::STATE_CHOICE;
         }
         break;
     case NewCardBuy::STATE_NOTICE:
-        if (this->msg->state == FlowPanel::STATE_CLOSED) {
-            this->state = NewCardBuy::STATE_DONE;
+        if (msg->state == FlowPanel::STATE_CLOSED) {
+            state = NewCardBuy::STATE_DONE;
         }
         break;
     case NewCardBuy::STATE_DONE:
     case NewCardBuy::STATE_ERROR:
         break;
     }
-    if (this->state != NewCardBuy::STATE_CHOICE) {
-        this->panel->Update(0, 0);
+    if (state != NewCardBuy::STATE_CHOICE) {
+        panel->Update(0, 0);
     }
-    this->msg->Update(0);
-    this->credit->Update();
+    msg->Update(0);
+    credit->Update();
 }
 
 inline NewCardBuy::~NewCardBuy() {
@@ -190,14 +190,14 @@ inline NewCardBuy::~NewCardBuy() {
 }
 
 inline void NewCardBuy::Draw() {
-    if (this->state == NewCardBuy::STATE_ERROR) {
-        DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
+    if (state == NewCardBuy::STATE_ERROR) {
+        DRAW_CARD_ERROR(errTex, errCode, errCode != 0)
     } else {
-        if (this->state != NewCardBuy::STATE_NOTICE) {
-            this->panel->Draw();
+        if (state != NewCardBuy::STATE_NOTICE) {
+            panel->Draw();
         }
-        this->msg->Draw();
-        this->credit->Draw();
+        msg->Draw();
+        credit->Draw();
     }
 }
 

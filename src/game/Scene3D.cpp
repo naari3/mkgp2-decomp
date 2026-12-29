@@ -92,17 +92,17 @@ void clCamera::Render() {
     HSD_CObjEndCurrent();
 }
 float (*clCamera::GetViewMatrix_Cached())[4] {
-    if (this->archive == 0) {
+    if (archive == 0) {
         return 0;
     }
-    return HSD_CObjGetViewingMtxPtr(this->cobj);
+    return HSD_CObjGetViewingMtxPtr(cobj);
 }
 
 float (*clCamera::GetInvViewMatrix())[4] {
-    if (this->archive == 0) {
+    if (archive == 0) {
         return 0;
     }
-    return HSD_CObjGetInvViewingMtxPtr(this->cobj);
+    return HSD_CObjGetInvViewingMtxPtr(cobj);
 }
 
 int clCamera::GetEyePosition(Vec *output) {

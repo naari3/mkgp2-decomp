@@ -409,8 +409,8 @@ void clFlowKart::SetupDrivers(int character) {
     PSMTXRotRad(rotation, 'y', MTXDegToRad(320.0f));
     PSMTXConcat(rotation, matrix, matrix);
     PSMTXConcat(translation, matrix, matrix);
-    this->drivers[0] = new KartDriver(6, character, matrix, 0, 0, KART_NORMAL);
-    this->drivers[1] = new KartDriver(6, character, matrix, 0, 0, KART_ORIGINAL);
+    drivers[0] = new KartDriver(6, character, matrix, 0, 0, KART_NORMAL);
+    drivers[1] = new KartDriver(6, character, matrix, 0, 0, KART_ORIGINAL);
     AnimateDrivers(drivers);
 }
 

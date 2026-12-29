@@ -255,7 +255,7 @@ void clRsContinueTask::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
-            Menu_RestartTimerOnCoin(this->coins, timer, g_continueTimerStart + 1);
+            Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
             creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();
@@ -278,7 +278,7 @@ void clRsContinueTask::Update() {
     case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
         prompt->FadeOut();
-        this->detail->Close();
+        detail->Close();
         state = STATE_FINISH;
         ItemDisplay_GetOrCreate()->Hide();
         break;
@@ -293,11 +293,11 @@ void clRsContinueTask::Update() {
     }
     list->Update();
     prompt->Tick();
-    if (this->detail) {
+    if (detail) {
         if (state == STATE_COIN_COUNT) {
-            this->detail->Update(0, 0);
+            detail->Update(0, 0);
         } else {
-            this->detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
+            detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();

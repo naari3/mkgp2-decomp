@@ -51,20 +51,20 @@ inline void CardRead::TickInsert() {
             }
             return;
         case CARDRW_ERR_JAM:
-            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             return;
         case CARDRW_ERR_LINK:
-            this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+            SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             return;
         case CARDRW_ERR_SYSTEM:
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             return;
         case CARDRW_ERR_PRINTER:
         default:
             if (Sci2Card_IsCardInReader() == 1) {
-                this->panel->Choose(0, 0);
-                this->state = CardRead::STATE_READ;
-                this->msg->Close();
+                panel->Choose(0, 0);
+                state = CardRead::STATE_READ;
+                msg->Close();
                 card_send_read_cmd_init();
             } else {
                 card_send_insert_cmd_init();
@@ -78,36 +78,36 @@ inline void CardRead::TickInsert() {
     if (Sci2Card_IsCardInReader() == 1) {
         dir = 0;
         press = 0;
-        this->panel->Choose(0, 0);
+        panel->Choose(0, 0);
     }
-    if (this->msg->state == FlowPanel::STATE_CLOSED) {
-        this->panel->Update(dir, press);
-        this->timeLeft -= 1.0f / 60.0f;
-        if (this->timeLeft < 0.0f) {
-            this->timeLeft = -1.0f;
+    if (msg->state == FlowPanel::STATE_CLOSED) {
+        panel->Update(dir, press);
+        timeLeft -= 1.0f / 60.0f;
+        if (timeLeft < 0.0f) {
+            timeLeft = -1.0f;
         }
         if (press == 1) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
     } else {
-        this->panel->Update(0, 0);
+        panel->Update(0, 0);
     }
-    if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
-        this->panel->Choose(1, 1);
-        this->state = CardRead::STATE_INSERT_THEN_CANCEL;
+    if (panel->Choice() == 1 || timeLeft <= 0.0f) {
+        panel->Choose(1, 1);
+        state = CardRead::STATE_INSERT_THEN_CANCEL;
         return;
     }
-    if (this->panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
-        this->panel->state = ChoicePanel::STATE_CHOOSING;
+    if (panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
+        panel->state = ChoicePanel::STATE_CHOOSING;
         if (GetInput()) {
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         }
-        if (this->timeLeft > 0.0f && this->msg->state == FlowPanel::STATE_CLOSED) {
-            this->msg->SetLayout(FLOWMSG_INSERT_CARD);
+        if (timeLeft > 0.0f && msg->state == FlowPanel::STATE_CLOSED) {
+            msg->SetLayout(FLOWMSG_INSERT_CARD);
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-            if (this->prompted == 0) {
-                this->prompted = 1;
-                this->timeLeft = 20.0f;
+            if (prompted == 0) {
+                prompted = 1;
+                timeLeft = 20.0f;
             }
         }
     }
@@ -123,47 +123,47 @@ inline void CardRead::TickRead() {
             case CARDREAD_VALID:
             case CARDREAD_REWRITTEN:
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
-                    this->legacyCard = 1;
+                    legacyCard = 1;
                 }
-                this->panel->Choose(0, 0);
+                panel->Choose(0, 0);
                 Finish();
                 break;
             case CARDREAD_UPDATE_PENDING:
                 PlayerData_ResetForFlow();
-                this->Eject(FLOWMSG_CARD_USED_UP);
+                Eject(FLOWMSG_CARD_USED_UP);
                 break;
             case CARDREAD_NO_PLAYS:
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
-                    this->legacyCard = 1;
+                    legacyCard = 1;
                 }
                 Finish();
-                this->usedUp = 1;
-                this->state = CardRead::STATE_FINISH;
+                usedUp = 1;
+                state = CardRead::STATE_FINISH;
                 break;
             default:
-                this->Eject(FLOWMSG_CARD_INVALID);
+                Eject(FLOWMSG_CARD_INVALID);
                 break;
             }
             break;
         case CARDRW_ERR_UNUSABLE_CARD:
-            this->Eject(FLOWMSG_CHECK_CARD_SIDE);
+            Eject(FLOWMSG_CHECK_CARD_SIDE);
             break;
         case CARDRW_CARD_UNREADABLE:
-            this->Eject(FLOWMSG_TRY_OTHER_CARD);
+            Eject(FLOWMSG_TRY_OTHER_CARD);
             break;
         case CARDRW_CARD_UNUSABLE:
-            this->Eject(FLOWMSG_DATA_CORRUPT);
+            Eject(FLOWMSG_DATA_CORRUPT);
             break;
         case CARDRW_CARD_EMPTY:
         default:
-            this->Eject(FLOWMSG_READ_ERROR);
+            Eject(FLOWMSG_READ_ERROR);
             break;
         }
     }
 }
 
 inline void CardRead::TickCancel() {
-    if (this->statusAsked == 0) {
+    if (statusAsked == 0) {
         if (!card_cancel_state_machine()) {
             return;
         }
@@ -179,32 +179,32 @@ inline void CardRead::TickCancel() {
     switch (Sci2Card_GetJobResult()) {
     case CARDRW_NO_CARD:
     case CARDRW_ERR_EJECT_JAM:
-        if (++this->cancelFails >= 3) {
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+        if (++cancelFails >= 3) {
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         } else {
             Sci2Card_ResetRetryAndStatus();
             card_send_insert_cmd_init();
-            this->state = CardRead::STATE_INSERT_THEN_CANCEL;
+            state = CardRead::STATE_INSERT_THEN_CANCEL;
         }
         break;
     case CARDRW_OK:
         if (Sci2Card_IsCardInReader() == 1 || Sci2Card_Singleton_Get()->IsCardInside() == 1) {
-            this->panel->Choose(0, 0);
-            this->state = CardRead::STATE_READ;
+            panel->Choose(0, 0);
+            state = CardRead::STATE_READ;
             Sci2Card_ResetRetryAndStatus();
             card_send_read_cmd_init();
-        } else if (this->statusAsked == 0) {
-            this->statusAsked = 1;
+        } else if (statusAsked == 0) {
+            statusAsked = 1;
             Sci2Card_BeginStatus();
         } else {
             Finish();
         }
         break;
     default:
-        this->panel->Choose(0, 0);
+        panel->Choose(0, 0);
         Sci2Card_ResetRetryAndStatus();
         card_send_read_cmd_init();
-        this->state = CardRead::STATE_READ;
+        state = CardRead::STATE_READ;
         break;
     }
 }
@@ -214,29 +214,29 @@ inline void CardRead::TickInsertThenCancel() {
         switch (Sci2Card_GetJobResult()) {
         case CARDRW_NO_CARD:
         case CARDRW_ERR_EJECT_JAM:
-            this->statusAsked = 0;
+            statusAsked = 0;
             card_send_cancel_cmd_init();
-            this->state = CardRead::STATE_CANCEL;
+            state = CardRead::STATE_CANCEL;
             break;
         case CARDRW_ERR_JAM:
-            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+            SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_ERR_SYSTEM:
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_PRINTER:
         default:
             if (Sci2Card_IsCardInReader() == 1) {
-                this->panel->Choose(0, 0);
-                this->state = CardRead::STATE_READ;
+                panel->Choose(0, 0);
+                state = CardRead::STATE_READ;
                 card_send_read_cmd_init();
             } else {
-                this->statusAsked = 0;
+                statusAsked = 0;
                 card_send_cancel_cmd_init();
-                this->state = CardRead::STATE_CANCEL;
+                state = CardRead::STATE_CANCEL;
             }
             break;
         }
@@ -244,34 +244,34 @@ inline void CardRead::TickInsertThenCancel() {
 }
 
 inline unsigned char CardRead::ConsumeRetry() {
-    this->retries--;
+    retries--;
     Sci2Card_ResetRetryAndStatus();
-    if (this->retries <= 0) {
-        this->state = CardRead::STATE_RETRY_OUT;
-        if (this->msg->state != FlowPanel::STATE_CLOSED) {
-            this->msg->Close();
+    if (retries <= 0) {
+        state = CardRead::STATE_RETRY_OUT;
+        if (msg->state != FlowPanel::STATE_CLOSED) {
+            msg->Close();
         }
-        this->msg->SetLayout(FLOWMSG_START_WITHOUT_CARD);
-        this->panel->Choose(1, 0);
+        msg->SetLayout(FLOWMSG_START_WITHOUT_CARD);
+        panel->Choose(1, 0);
         return 1;
     }
     return 0;
 }
 
 inline void CardRead::TickEject() {
-    if (this->msg->layout != FLOWMSG_TAKE_CARD && this->msg->state == FlowPanel::STATE_CLOSED) {
-        this->msg->SetLayout(FLOWMSG_TAKE_CARD);
-        this->msg->autoClose = 0;
+    if (msg->layout != FLOWMSG_TAKE_CARD && msg->state == FlowPanel::STATE_CLOSED) {
+        msg->SetLayout(FLOWMSG_TAKE_CARD);
+        msg->autoClose = 0;
     }
     if (card_eject_state_machine()) {
         switch (Sci2Card_GetJobResult()) {
         case CARDRW_OK:
             if (!ConsumeRetry()) {
                 card_send_insert_cmd_init();
-                this->msg->Close();
-                this->msg->autoClose = 1;
-                this->state = CardRead::STATE_INSERT;
-                this->timeLeft = 20.0f;
+                msg->Close();
+                msg->autoClose = 1;
+                state = CardRead::STATE_INSERT;
+                timeLeft = 20.0f;
             }
             break;
         case CARDRW_CARD_INSIDE:
@@ -280,20 +280,20 @@ inline void CardRead::TickEject() {
             }
             break;
         case CARDRW_ERR_EJECT_JAM:
-            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         }
     }
 }
 
 inline void CardRead::Finish() {
-    this->timeLeft = -1.0f;
+    timeLeft = -1.0f;
     FlowTimer_Set(-1.0f);
-    this->state = CardRead::STATE_FINISH;
-    this->panel->Close();
+    state = CardRead::STATE_FINISH;
+    panel->Close();
     if (g_cardUse == 0) {
         FlowGuide_Close();
     }
@@ -301,17 +301,17 @@ inline void CardRead::Finish() {
 }
 
 inline void CardRead::TickRetryOut() {
-    if (this->msg->state == FlowPanel::STATE_CLOSED) {
+    if (msg->state == FlowPanel::STATE_CLOSED) {
         Finish();
     }
 }
 
 inline void CardRead::Update() {
-    switch (this->state) {
+    switch (state) {
     case CardRead::STATE_OPEN:
         card_insert_state_machine();
-        if (this->panel->state == ChoicePanel::STATE_CHOOSING) {
-            this->state = CardRead::STATE_INSERT;
+        if (panel->state == ChoicePanel::STATE_CHOOSING) {
+            state = CardRead::STATE_INSERT;
             SetRumbleOutput(0, 1);
         }
         break;
@@ -331,27 +331,27 @@ inline void CardRead::Update() {
         TickEject();
         break;
     case CardRead::STATE_FINISH:
-        if (this->panel->state == ChoicePanel::STATE_CLOSED) {
-            this->state = CardRead::STATE_DONE;
+        if (panel->state == ChoicePanel::STATE_CLOSED) {
+            state = CardRead::STATE_DONE;
         }
         break;
     case CardRead::STATE_RETRY_OUT:
         TickRetryOut();
         break;
     case CardRead::STATE_NOTICE:
-        if (this->msg->state == FlowPanel::STATE_CLOSED) {
-            this->state = this->next;
+        if (msg->state == FlowPanel::STATE_CLOSED) {
+            state = next;
         }
         break;
     case CardRead::STATE_DONE:
     case CardRead::STATE_ERROR:
         break;
     }
-    if (this->cardsOff == 0 && this->state != CardRead::STATE_INSERT) {
-        this->panel->Update(0, 0);
+    if (cardsOff == 0 && state != CardRead::STATE_INSERT) {
+        panel->Update(0, 0);
     }
-    this->msg->Update(GetInput()->held == 1);
-    FlowTimer_Set(this->timeLeft);
+    msg->Update(GetInput()->held == 1);
+    FlowTimer_Set(timeLeft);
 }
 
 inline CardRead::~CardRead() {
@@ -359,11 +359,11 @@ inline CardRead::~CardRead() {
 }
 
 inline void CardRead::Draw() {
-    if (this->state == CardRead::STATE_ERROR) {
-        DRAW_CARD_ERROR(this->errTex, this->errCode, 1)
+    if (state == CardRead::STATE_ERROR) {
+        DRAW_CARD_ERROR(errTex, errCode, 1)
     } else {
-        this->panel->Draw();
-        this->msg->Draw();
+        panel->Draw();
+        msg->Draw();
     }
 }
 
