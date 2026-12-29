@@ -137,19 +137,19 @@ inline ItemGridState::~ItemGridState() {
     int i;
     for (j = 0; j < 3; j++) {
         for (i = 0; i < 4; i++) {
-            if (this->texts[j][i]) {
-                delete this->texts[j][i];
-                this->texts[j][i] = 0;
+            if (texts[j][i]) {
+                delete texts[j][i];
+                texts[j][i] = 0;
             }
         }
     }
     for (i = 0; i < 7; i++) {
-        if (this->groups[i]) {
-            delete this->groups[i];
-            this->groups[i] = 0;
+        if (groups[i]) {
+            delete groups[i];
+            groups[i] = 0;
         }
     }
-    SpriteHandle_Destroy(this->handle);
+    SpriteHandle_Destroy(handle);
     ReleaseResource(0x192A);
     ReleaseResource(RES_ITEMSEL_USE_LAST);
 }
@@ -304,16 +304,16 @@ static PlayerData *ChoicePlayerData() {
 }
 int RefillChoice::AdvanceRow() {
     do {
-        ++this->row;
-        if (this->row >= 6) this->row = 0;
-    } while (this->ChoiceOccupied() == 1);
+        ++row;
+        if (row >= 6) row = 0;
+    } while (ChoiceOccupied() == 1);
     PlayerData *player = ChoicePlayerData();
-    this->done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
+    done = player->unlockFlags[GridItem(g_itemGridIds, column, row)];
     int resource = (short)Item_GetIconSprite(
-        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, this->column, this->row)), 0);
-    if (!this->done) resource = RES_ITEM_TILE_UNKNOWN;
-    this->groups[1]->SetAnimParamCached(this->resource, resource);
-    this->groups[1]->sprite->SetLoop(1);
+        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row)), 0);
+    if (!done) resource = RES_ITEM_TILE_UNKNOWN;
+    groups[1]->SetAnimParamCached(this->resource, resource);
+    groups[1]->sprite->SetLoop(1);
     this->resource = resource;
     return 1;
 }
@@ -971,7 +971,7 @@ void ItemSelectState::FillRemainingSlots() {
     PlayerData *playerData = &g_playerData;
     while (slotIndex < 3) {
         int slot = slotIndex;
-        RefillChoice *pending = this->GetRefillChoice();
+        RefillChoice *pending = GetRefillChoice();
         pending->CompletePending(slot);
         const RefillChoice *choice = refill;
         int row, item;
@@ -1087,25 +1087,25 @@ int clFlowItem::Update() {
     if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == 3 && this->subState == ITEMFLOW_SELECT) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 3 && subState == ITEMFLOW_SELECT) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
-    switch (this->subState) {
+    switch (subState) {
     case ITEMFLOW_BEGIN:
-        ItemSel_Begin(this->itemSelection);
-        this->subState = ITEMFLOW_INTRO;
-        this->frameCounter = 0;
+        ItemSel_Begin(itemSelection);
+        subState = ITEMFLOW_INTRO;
+        frameCounter = 0;
         break;
     case ITEMFLOW_INTRO:
-        if (this->frameCounter <= 10) {
-            SpriteHandle_SetActiveFlag(this->hudSpr[1], 1);
-            SpriteHandle_SetActiveFlag(this->hudSpr[0], 1);
-            unsigned char alpha = 255.0f * ((float)this->frameCounter / 10.0f);
-            SetSpriteAlpha(this->hudSpr[1], alpha);
-            SetSpriteAlpha(this->hudSpr[0], alpha);
+        if (frameCounter <= 10) {
+            SpriteHandle_SetActiveFlag(hudSpr[1], 1);
+            SpriteHandle_SetActiveFlag(hudSpr[0], 1);
+            unsigned char alpha = 255.0f * ((float)frameCounter / 10.0f);
+            SetSpriteAlpha(hudSpr[1], alpha);
+            SetSpriteAlpha(hudSpr[0], alpha);
         }
-        if (this->itemSelection->shownFlag == 1) {
+        if (itemSelection->shownFlag == 1) {
             i = 0;
             do {
                 id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
@@ -1116,95 +1116,95 @@ int clFlowItem::Update() {
                 i++;
             } while (i < 3);
             if (ok == 0) {
-                this->subState = ITEMFLOW_SELECT;
-                this->itemSelection->InitSprites();
-                this->timeLeft = 30.0f;
+                subState = ITEMFLOW_SELECT;
+                itemSelection->InitSprites();
+                timeLeft = 30.0f;
                 SetRumbleOutput(1, 1);
             } else {
-                this->subState = ITEMFLOW_GRID;
-                this->itemGrid->InitSprites();
-                this->itemSelection->ItemSel_Ready();
-                this->timeLeft = 10.0f;
+                subState = ITEMFLOW_GRID;
+                itemGrid->InitSprites();
+                itemSelection->ItemSel_Ready();
+                timeLeft = 10.0f;
             }
             SetRumbleOutput(0, 1);
         }
         break;
     case ITEMFLOW_GRID:
-        flag = this->itemGrid->selected;
-        if (this->timeLeft <= 0.0f) {
+        flag = itemGrid->selected;
+        if (timeLeft <= 0.0f) {
             flag = 1;
-            this->itemGrid->automatic = 1;
+            itemGrid->automatic = 1;
         }
-        if (this->itemGrid->done == 1) {
+        if (itemGrid->done == 1) {
             if (flag == 0) {
-                this->subState = ITEMFLOW_SELECT;
-                this->itemSelection->InitSprites();
-                this->timeLeft = 30.0f;
+                subState = ITEMFLOW_SELECT;
+                itemSelection->InitSprites();
+                timeLeft = 30.0f;
                 SetRumbleOutput(1, 1);
             } else {
-                this->subState = ITEMFLOW_DONE;
-                this->frameCounter = 0;
-                SpriteHandle_SetActiveFlag(this->hudSpr[3], 1);
-                this->itemSelection->slots[0].item = this->itemGrid->itemIndices[0];
-                this->itemSelection->slots[1].item = this->itemGrid->itemIndices[1];
-                this->itemSelection->slots[2].item = this->itemGrid->itemIndices[2];
+                subState = ITEMFLOW_DONE;
+                frameCounter = 0;
+                SpriteHandle_SetActiveFlag(hudSpr[3], 1);
+                itemSelection->slots[0].item = itemGrid->itemIndices[0];
+                itemSelection->slots[1].item = itemGrid->itemIndices[1];
+                itemSelection->slots[2].item = itemGrid->itemIndices[2];
             }
-            if (this->itemGrid) {
-                delete this->itemGrid;
-                this->itemGrid = 0;
+            if (itemGrid) {
+                delete itemGrid;
+                itemGrid = 0;
             }
         }
         break;
     case ITEMFLOW_SELECT:
-        if (this->timeLeft <= 0.0f) {
-            this->itemSelection->FillRemainingSlots();
+        if (timeLeft <= 0.0f) {
+            itemSelection->FillRemainingSlots();
         }
-        if (this->itemSelection->doneFlag == 1) {
-            this->subState = ITEMFLOW_DONE;
-            this->frameCounter = 0;
-            SpriteHandle_SetActiveFlag(this->hudSpr[3], 1);
+        if (itemSelection->doneFlag == 1) {
+            subState = ITEMFLOW_DONE;
+            frameCounter = 0;
+            SpriteHandle_SetActiveFlag(hudSpr[3], 1);
         }
         break;
     case ITEMFLOW_DONE:
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
-        this->timeLeft = -1.0f;
+        timeLeft = -1.0f;
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
-        SpriteHandle_SetCornerAlpha(this->hudSpr[3],
-                                    255.0f * ((float)this->frameCounter / 40.0f));
-        if (this->frameCounter >= 0x28) {
+        SpriteHandle_SetCornerAlpha(hudSpr[3],
+                                    255.0f * ((float)frameCounter / 40.0f));
+        if (frameCounter >= 0x28) {
             if (g_gameMode == GAMEMODE_VS) {
-                this->nextSceneId = FLOW_BT_PLEASE;
+                nextSceneId = FLOW_BT_PLEASE;
             } else {
-                this->nextSceneId = FLOW_GP_PLEASE;
+                nextSceneId = FLOW_GP_PLEASE;
             }
-            SpriteHandle_SetActiveFlag(this->hudSpr[1], 0);
-            SpriteHandle_SetActiveFlag(this->hudSpr[0], 0);
+            SpriteHandle_SetActiveFlag(hudSpr[1], 0);
+            SpriteHandle_SetActiveFlag(hudSpr[0], 0);
         }
         break;
     }
-    this->frameCounter++;
+    frameCounter++;
     for (i = 0; i < 2; i++) {
-        if (this->bgSpr[i]) {
-            this->bgSpr[i]->sprite->AdvanceAnim(0.0165f);
+        if (bgSpr[i]) {
+            bgSpr[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
     for (i = 0; i < 4; i++) {
-        SpriteHandle_RecomputeCull(this->hudSpr[i]);
+        SpriteHandle_RecomputeCull(hudSpr[i]);
     }
-    this->itemSelection->Update();
-    if (this->itemGrid) {
-        this->itemGrid->Update();
+    itemSelection->Update();
+    if (itemGrid) {
+        itemGrid->Update();
     }
-    if (this->timeLeft > 0.0f) {
-        this->timeLeft -= 0.016666668f;
-        if (this->timeLeft < 0.0f) {
-            this->timeLeft = -1.0f;
+    if (timeLeft > 0.0f) {
+        timeLeft -= 0.016666668f;
+        if (timeLeft < 0.0f) {
+            timeLeft = -1.0f;
         }
-        TimerDisp_GetOrCreate()->SetTime(this->timeLeft);
+        TimerDisp_GetOrCreate()->SetTime(timeLeft);
     }
     ItemDisplay_GetOrCreate()->Update();
-    return this->nextSceneId;
+    return nextSceneId;
 }
 
 /* clFlowItem::Draw @ 0x802379F8: background sprite groups, the selection
@@ -1212,13 +1212,13 @@ int clFlowItem::Update() {
  * message window. */
 void clFlowItem::Draw() {
     for (int i = 0; i < 2; i++) {
-        if (this->bgSpr[i]) {
-            this->bgSpr[i]->sprite->Draw();
+        if (bgSpr[i]) {
+            bgSpr[i]->sprite->Draw();
         }
     }
-    this->itemSelection->DrawItems();
-    if (this->itemGrid) {
-        this->itemGrid->DrawGrid();
+    itemSelection->DrawItems();
+    if (itemGrid) {
+        itemGrid->DrawGrid();
     }
     ItemDisplay_GetOrCreate()->Draw();
     TimerDisp_GetOrCreate()->Draw();

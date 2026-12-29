@@ -28,7 +28,7 @@
 extern "C" {
 
 inline void PlayerData::CountPairOnce(int a, int b, int &n) {
-    if (this->unlockFlags[a] == 1 && this->unlockFlags[b] == 1) {
+    if (unlockFlags[a] == 1 && unlockFlags[b] == 1) {
         n--;
     }
 }
@@ -433,55 +433,55 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     int i;
     int j;
     for (i = 0; i < 6; i++) {
-        this->name[i] = 0;
+        name[i] = 0;
     }
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        this->unlockFlags[i] = 0;
+        unlockFlags[i] = 0;
     }
     for (j = 0; j < PLAYERDATA_EXTRA_COUNT; j++) {
-        this->extraFlags[j] = 0;
+        extraFlags[j] = 0;
     }
-    this->selected[0] = -1;
-    this->selected[1] = -1;
-    this->selected[2] = -1;
-    this->country = isEnglishVersion();
-    this->playsLeft = PLAYERDATA_CARD_PLAYS;
-    this->update = 0;
-    this->volume = 2;
+    selected[0] = -1;
+    selected[1] = -1;
+    selected[2] = -1;
+    country = isEnglishVersion();
+    playsLeft = PLAYERDATA_CARD_PLAYS;
+    update = 0;
+    volume = 2;
     memset(this, 0, 12);
-    this->camera = 1;
-    this->live = 1;
-    this->lastCharacter = 0;
-    this->lastKart = 0;
-    this->coinMilage = 0;
-    this->lastClearCupClass = 0;
-    this->lastClearCupUra = 0;
-    this->cardState = CARDVER_CURRENT;
-    this->streak = 0;
-    unsigned char *flag = this->unlockFlags;
+    camera = 1;
+    live = 1;
+    lastCharacter = 0;
+    lastKart = 0;
+    coinMilage = 0;
+    lastClearCupClass = 0;
+    lastClearCupUra = 0;
+    cardState = CARDVER_CURRENT;
+    streak = 0;
+    unsigned char *flag = unlockFlags;
     for (i = 0; i < 14; i++) {
         *flag++ = 1;
     }
-    this->lastGetItem = PLAYERDATA_NO_LAST_ITEM;
-    this->title = 0;
-    this->titleParam = 255;
-    this->titleName = 0;
-    this->cardUse = 0;
+    lastGetItem = PLAYERDATA_NO_LAST_ITEM;
+    title = 0;
+    titleParam = 255;
+    titleName = 0;
+    cardUse = 0;
     if (updateCardUse == 1) {
-        SetCardUse(this->cardUse);
+        SetCardUse(cardUse);
     }
     for (int cc = 0; cc < 3; cc++) {
         for (int cup = 0; cup < 8; cup++) {
-            this->cupRank[cc][cup] = 0;
+            cupRank[cc][cup] = 0;
         }
     }
     for (i = 0; i < 3; i++) {
         g_allCupsComplete[i] = 0;
     }
-    this->playCount = 0;
-    this->allItems = 0;
-    this->writeLocTest = 0;
-    this->locTestCard = 0;
+    playCount = 0;
+    allItems = 0;
+    writeLocTest = 0;
+    locTestCard = 0;
 }
 
 /* The card-create pages' rows (clMiyoshiCardCreate's labels). count,
@@ -494,17 +494,17 @@ void PlayerData::Reset(unsigned char updateCardUse) {
 void PlayerData::Construct(int character, int count, int clears100, int clears150, unsigned char used,
                            unsigned char gold, unsigned char locTest, int wins, int mileage,
                            unsigned char allItems) {
-    strcpy((char *)this->name, g_defaultPlayerNames[character][isEnglishVersion()]);
+    strcpy((char *)name, g_defaultPlayerNames[character][isEnglishVersion()]);
     this->wins = wins;
-    this->coinMilage = mileage;
-    this->writeLocTest = locTest;
+    coinMilage = mileage;
+    writeLocTest = locTest;
     if (used == 1) {
-        this->playsLeft = 0;
+        playsLeft = 0;
     }
     if (locTest == 1) {
-        this->playsLeft = 0;
+        playsLeft = 0;
     }
-    if (this->writeLocTest != 1) {
+    if (writeLocTest != 1) {
         int modes[3] = { count, clears100, clears150 };
         int cc;
         int pass;
@@ -528,7 +528,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                             CardReward_Pick(cup, round);
                             GrantItem(CardReward_GetItem(), 1);
                         }
-                        this->cupRank[cc][cup - CUP_MR] =
+                        cupRank[cc][cup - CUP_MR] =
                             pass == 0 ? (int)CUPRANK_CLEARED : (int)CUPRANK_URA_CLEARED;
                     }
                 }
@@ -536,20 +536,20 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
         }
         if (allItems == 1) {
             for (i = 14; i <= 59; i++) {
-                this->unlockFlags[i] = 1;
+                unlockFlags[i] = 1;
             }
             for (i = 3; i <= 48; i++) {
-                this->extraFlags[i] = 1;
+                extraFlags[i] = 1;
             }
         }
         if (gold == 1) {
-            this->extraFlags[0] = 1;
-            this->extraFlags[1] = 1;
-            this->extraFlags[2] = 1;
+            extraFlags[0] = 1;
+            extraFlags[1] = 1;
+            extraFlags[2] = 1;
         } else {
-            this->extraFlags[0] = RollRareItem() != 0;
-            this->extraFlags[1] = RollRareItem() != 0;
-            this->extraFlags[2] = RollRareItem() != 0;
+            extraFlags[0] = RollRareItem() != 0;
+            extraFlags[1] = RollRareItem() != 0;
+            extraFlags[2] = RollRareItem() != 0;
         }
         {
             int maximum;
@@ -585,7 +585,7 @@ unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (this->unlockFlags[i] == 1) {
+        if (unlockFlags[i] == 1) {
             int item = PlayerData_ResolveUnlockedIdByIndex(this, i);
             unsigned char found = 0;
             if (aliases == 0) {
@@ -648,15 +648,15 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
         int award = -1;
         int cc = g_ccClass;
         if (round <= ROUND_INDEX_LAST_NORMAL) {
-            if (this->cupRank[cc][cup] < round + 1) {
-                this->cupRank[cc][cup] = round + 1;
+            if (cupRank[cc][cup] < round + 1) {
+                cupRank[cc][cup] = round + 1;
             }
         } else {
-            if (this->cupRank[cc][cup] < round + 2) {
-                this->cupRank[cc][cup] = round + 2;
+            if (cupRank[cc][cup] < round + 2) {
+                cupRank[cc][cup] = round + 2;
             }
         }
-        if (old.cupRank[cc][cup] != this->cupRank[cc][cup]) {
+        if (old.cupRank[cc][cup] != cupRank[cc][cup]) {
             RoundResult *status = RoundResult_GetInstance();
             status->rankImproved = 1;
             if (cc == CCCLASS_100) {
@@ -700,14 +700,14 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
         if (AllCupsComplete(cc) == 1) {
             g_allCupsComplete[cc] = 1;
         }
-        this->lastClearCupClass = cc;
-        this->lastClearCupUra = round >= 4;
+        lastClearCupClass = cc;
+        lastClearCupUra = round >= 4;
     }
 }
 
 void PlayerData::SetMissGp() {
-    if (this->missGp == 0) {
-        this->missGp = 1;
+    if (missGp == 0) {
+        missGp = 1;
     }
 }
 
@@ -792,12 +792,12 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
     }
     if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {
         SoundMgr_Play(1);
-        if (this->title == 0) {
-            this->title = 0x72;
+        if (title == 0) {
+            title = 0x72;
         }
     }
-    this->cardUse = 1;
-    SetCardUse(this->cardUse);
+    cardUse = 1;
+    SetCardUse(cardUse);
     if (unused == 0) {
         return;
     }
@@ -839,11 +839,11 @@ void PlayerData::GrantItem(int id, unsigned char select) {
         if (id == grant->id) {
             flagIdx = grant->flagIdx;
             if (flagIdx >= 0) {
-                this->unlockFlags[flagIdx] = 1;
+                unlockFlags[flagIdx] = 1;
             }
             flagIdx = grant->extraIdx;
             if (flagIdx >= 0) {
-                this->extraFlags[flagIdx] = 1;
+                extraFlags[flagIdx] = 1;
             }
         }
     }
@@ -851,20 +851,20 @@ void PlayerData::GrantItem(int id, unsigned char select) {
         int after;
         for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
             if (id == Resolve(i)) {
-                this->lastGetItem = i;
+                lastGetItem = i;
                 break;
             }
         }
         after = CountUnlocked();
         if (before != after && after == ExcludePairs(PLAYERDATA_ITEM_COUNT)) {
-            this->allItems = 1;
+            allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
     }
 }
 
 unsigned char PlayerData::HasExtraItem() {
-    if (this->extraFlags[0] == 1 || this->extraFlags[1] == 1 || this->extraFlags[2] == 1) {
+    if (extraFlags[0] == 1 || extraFlags[1] == 1 || extraFlags[2] == 1) {
         return 1;
     }
     return 0;
@@ -876,7 +876,7 @@ int PlayerData::CountItems() {
     int n = 0;
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (this->unlockFlags[i] == 1) {
+        if (unlockFlags[i] == 1) {
             n++;
         }
     }
@@ -888,8 +888,8 @@ int PlayerData::GetItemTotal() {
 }
 
 void PlayerData::IncPlayCount() {
-    if (this->playCount < 50) {
-        this->playCount++;
+    if (playCount < 50) {
+        playCount++;
     }
 }
 
@@ -897,20 +897,20 @@ void PlayerData::SetLastCharacter(int character) {
     if (character < 0 || character >= 13) {
         character = 0;
     }
-    this->lastCharacter = character;
+    lastCharacter = character;
 }
 
 void PlayerData::SetLastKart(int kart) {
     if (kart < 0 || kart >= 4) {
         kart = 0;
     }
-    this->lastKart = kart;
+    lastKart = kart;
 }
 
 void PlayerData::AddCoinMilage(int coins) {
-    this->coinMilage += coins;
-    if (this->coinMilage >= 99999) {
-        this->coinMilage = 99999;
+    coinMilage += coins;
+    if (coinMilage >= 99999) {
+        coinMilage = 99999;
     }
 }
 
@@ -1157,7 +1157,7 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
         return 0;
     }
     ToCupRankColumn(cup);
-    if (this->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
+    if (cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
         return 1;
     }
     return 0;
@@ -1216,7 +1216,7 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     if (round >= 4) {
         need++;
     }
-    if (this->cupRank[CCCLASS_150][cup] >= need) {
+    if (cupRank[CCCLASS_150][cup] >= need) {
         return 1;
     }
     return 0;
@@ -1235,14 +1235,14 @@ int PlayerData::GetCupRank(int cc, int cup) {
         return 0;
     }
     ToCupRankColumn(cup);
-    return this->cupRank[cc][cup];
+    return cupRank[cc][cup];
 }
 }
 
 extern "C" {
 void PlayerData::IncStreak() {
-    if (++this->streak > 31) {
-        this->streak = 31;
+    if (++streak > 31) {
+        streak = 31;
     }
 }
 
@@ -1699,7 +1699,7 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     for (int i = 0; i < 6; i++) {
         this->name[i] = card->name[i];
     }
-    this->lastCharacter = card->chara;
+    lastCharacter = card->chara;
     for (int i = 0; i < 60; i++) {
         int item = card->ResolveOwnedAlias(i);
         if (card->OwnsAnyAlias(item, 1) == 1) {
@@ -1707,15 +1707,15 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
         }
     }
     int course;
-    this->extraFlags[0x31] = this->unlockFlags[0x3C] = course = 0;
+    extraFlags[0x31] = unlockFlags[0x3C] = course = 0;
     if (card->ura >= 1) {
         for (int i = 0; i < 6; i++) {
-            this->cupRank[0][i] = CUPRANK_CLEARED;
-            this->cupRank[1][i] = CUPRANK_CLEARED;
+            cupRank[0][i] = CUPRANK_CLEARED;
+            cupRank[1][i] = CUPRANK_CLEARED;
         }
         if (card->ura >= 3) {
             for (int i = 0; i < 6; i++) {
-                this->cupRank[2][i] = CUPRANK_CLEARED;
+                cupRank[2][i] = CUPRANK_CLEARED;
             }
         } else if (card->ura >= 2) {
             for (; course < 6; course++) {
@@ -1725,7 +1725,7 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
                         break;
                     }
                 }
-                this->cupRank[2][course] = progress;
+                cupRank[2][course] = progress;
             }
         }
     } else {
@@ -1739,22 +1739,22 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
             if (card->gpRule[course][0]) {
                 progress = CUPRANK_CLEARED;
             }
-            this->cupRank[1][course] = progress;
-            this->cupRank[0][course] = progress;
+            cupRank[1][course] = progress;
+            cupRank[0][course] = progress;
         }
     }
-    this->cupRank[0][5] = 0;
-    this->cupRank[1][5] = 0;
-    this->cupRank[2][5] = 0;
-    this->wins = 0;
-    this->losses = 0;
+    cupRank[0][5] = 0;
+    cupRank[1][5] = 0;
+    cupRank[2][5] = 0;
+    wins = 0;
+    losses = 0;
     int title = 0;
     int param = 0;
     int name = 0;
     teSingleton<clRankLog>::GetInstance()->GetTitleResult(&title, &param, &name);
     this->title = 0x71;
-    this->titleName = name;
-    this->playsLeft = card->remain;
-    this->update = card->update;
+    titleName = name;
+    playsLeft = card->remain;
+    update = card->update;
     return 1;
 }

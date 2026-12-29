@@ -30,10 +30,10 @@ inline void clIntCounter::TickFade() {
 /* The item the new card earned stays up until the fader ends or a button is
  * pressed; then the window closes. */
 inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
-    this->fader->TickFade();
-    if (input->held == 1 || this->fader->Done()) {
-        this->window->Close();
-        this->subState = clMnCardT01::SAVE_WAIT_POPUP;
+    fader->TickFade();
+    if (input->held == 1 || fader->Done()) {
+        window->Close();
+        subState = clMnCardT01::SAVE_WAIT_POPUP;
     }
 }
 static void UpdateKart(FlowPanel *kart) {

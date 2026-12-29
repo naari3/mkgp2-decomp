@@ -270,32 +270,32 @@ void ItemAliasSprite::Draw() {
     DrawPrimary();
     unsigned int color;
     unsigned char show = 0;
-    if (this->alias) {
+    if (alias) {
         int resource;
         float x, y;
         show = 1;
-        if (this->style == 0) {
+        if (style == 0) {
             resource = RES_CARD_PLUS;
-            x = 20.0f * this->scaleX + this->x;
-            y = -14.0f * this->scaleY + this->y;
+            x = 20.0f * scaleX + this->x;
+            y = -14.0f * scaleY + this->y;
         } else {
             resource = 0xB69;
-            x = 19.0f * this->scaleX + this->x;
-            y = -13.0f * this->scaleY + this->y;
+            x = 19.0f * scaleX + this->x;
+            y = -13.0f * scaleY + this->y;
         }
-        SpriteLayer_SetResource(this->handles[1], resource);
-        SpriteHandle_SetPos(this->handles[1], x, y);
-        SpriteHandle_SetScale(this->handles[1], this->scaleX, this->scaleY);
+        SpriteLayer_SetResource(handles[1], resource);
+        SpriteHandle_SetPos(handles[1], x, y);
+        SpriteHandle_SetScale(handles[1], scaleX, scaleY);
         color = this->color;
-        SpriteHandle_SetRGB(this->handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-        SpriteHandle_SetCornerAlpha(this->handles[1], color & 255);
+        SpriteHandle_SetRGB(handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
+        SpriteHandle_SetCornerAlpha(handles[1], color & 255);
     }
     unsigned char on = 0;
-    if (this->active && show) {
+    if (active && show) {
         on = 1;
     }
-    SpriteHandle_SetActiveFlag(this->handles[1], on);
-    SpriteHandle_RecomputeCull(this->handles[1]);
+    SpriteHandle_SetActiveFlag(handles[1], on);
+    SpriteHandle_RecomputeCull(handles[1]);
 }
 
 /* Item-alias sprite render hook, called by ItemSelectChildSprite::Draw before

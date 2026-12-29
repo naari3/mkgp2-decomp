@@ -523,8 +523,8 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 2, "direction   : %02d : %s", reverse, kEzDirectionNames[reverse]);
     OverlayText(2, 3, 3, "time zone   : %02d : %s", variant, DebugOverlay_GetDaytimeLabel(variant));
     OverlayText(2, 3, 4, "play chara  : %02d : %s", character, GetCharacterName(character));
-    OverlayText(2, 3, 5, "kart type   : %02d : %s", this->kart, kEzKartTypeNames[this->kart]);
-    OverlayText(2, 3, 6, "game mode   : %02d : %s", this->mode, kEzGameModeNames[this->mode]);
+    OverlayText(2, 3, 5, "kart type   : %02d : %s", kart, kEzKartTypeNames[kart]);
+    OverlayText(2, 3, 6, "game mode   : %02d : %s", mode, kEzGameModeNames[mode]);
     OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", enemyMax, 7);
     OverlayText(2, 3, 8, "time count  : %02d : %s", timerOn, kEzTimeCountNames[timerOn]);
     OverlayText(2, 3, 9, "round       : %02d : Round %02d", roundIndex, roundIndex + 1);

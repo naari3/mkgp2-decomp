@@ -816,4 +816,4 @@ void clMnTimeSprTask::Update() {
     this->list->Update();
 }
 
-void clMnTimeSprTask::Draw() { this->list->Draw(); }
+void clMnTimeSprTask::Draw() { list->Draw(); }

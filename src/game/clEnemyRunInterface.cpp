@@ -1118,16 +1118,16 @@ extern "C" {
 void clEnemyRunInterface::StartSpin() {
     unsigned char busy;
 
-    if (this->grounded) {
+    if (grounded) {
         busy = 0;
-        if (this->spinning || this->collisionTimer > 0) {
+        if (spinning || collisionTimer > 0) {
             busy = 1;
         }
         if (!busy) {
-            this->spinning = 1;
-            this->owner->SetAnimJump();
-            this->vectorA8.y = 2.5f;
-            this->vectorB4.Set(0.0f, 0.0f, 0.0f);
+            spinning = 1;
+            owner->SetAnimJump();
+            vectorA8.y = 2.5f;
+            vectorB4.Set(0.0f, 0.0f, 0.0f);
         }
     }
 }
@@ -1179,11 +1179,11 @@ void clEnemyRunInterface::TravelForward() {
 extern "C" {
 void clEnemyRunInterface::PickStartDash() {
     float value;
-    int id = EnemyStartDash_Pick(this->kartId);
+    int id = EnemyStartDash_Pick(kartId);
     if (id != -1) {
-        this->startDashFrames = EnemyStartDash_GetFrames(id);
+        startDashFrames = EnemyStartDash_GetFrames(id);
         value = EnemyStartDash_GetSpeed(id);
-        this->startDashSpeed = ((value / 60.0f) / 60.0f) / 60.0f;
+        startDashSpeed = ((value / 60.0f) / 60.0f) / 60.0f;
     }
 }
 
@@ -1198,10 +1198,10 @@ extern "C" {
  *   clEnemyRunInterface::SetAccel @ 0x801EC9A4: stb r4, 0x64(r3); blr
  */
 void clEnemyRunInterface::SetAccel(unsigned char value) {
-    this->active = value;
+    active = value;
 }
 void clEnemyRunInterface::SetBrake(unsigned char value) {
-    this->enabled = value;
+    enabled = value;
 }
 }
 
@@ -1218,19 +1218,19 @@ inline float KartTuningEntry::AccelRate() {
 void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float step = 10.0f * GetEnemyParam()->GetKartTuningEntry(cup, round, this->kartId)->AccelRate();
-    float d = minSpeed - this->minimumSpeed;
-    if (step < d) this->minimumSpeed += step;
-    else if (d < -step) this->minimumSpeed -= step;
-    else this->minimumSpeed = minSpeed;
-    this->targetMinimumSpeed = minSpeed;
+    float step = 10.0f * GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->AccelRate();
+    float d = minSpeed - minimumSpeed;
+    if (step < d) minimumSpeed += step;
+    else if (d < -step) minimumSpeed -= step;
+    else minimumSpeed = minSpeed;
+    targetMinimumSpeed = minSpeed;
     {
-        float d = maxSpeed - this->maximumSpeed;
-        if (step < d) this->maximumSpeed += step;
-        else if (d < -step) this->maximumSpeed -= step;
-        else this->maximumSpeed = maxSpeed;
+        float d = maxSpeed - maximumSpeed;
+        if (step < d) maximumSpeed += step;
+        else if (d < -step) maximumSpeed -= step;
+        else maximumSpeed = maxSpeed;
     }
-    this->targetMaximumSpeed = maxSpeed;
+    targetMaximumSpeed = maxSpeed;
 }
 
 }
@@ -1238,66 +1238,66 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
 /* 0x801EC734..0x801EC894 */
 extern "C" {
 void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
-    this->minimumSpeed = minSpeed;
-    this->targetMinimumSpeed = minSpeed;
-    this->maximumSpeed = maxSpeed;
-    this->targetMaximumSpeed = maxSpeed;
+    minimumSpeed = minSpeed;
+    targetMinimumSpeed = minSpeed;
+    maximumSpeed = maxSpeed;
+    targetMaximumSpeed = maxSpeed;
 }
-void clEnemyRunInterface::SetYawBias(float v) { this->yawBias = v; }
-void clEnemyRunInterface::SetTurnStep(float v) { this->turnStep = v; }
-void clEnemyRunInterface::SetGrounded(unsigned char v) { this->grounded = v; }
+void clEnemyRunInterface::SetYawBias(float v) { yawBias = v; }
+void clEnemyRunInterface::SetTurnStep(float v) { turnStep = v; }
+void clEnemyRunInterface::SetGrounded(unsigned char v) { grounded = v; }
 void clEnemyRunInterface::SetPosition(float *pos) {
-    Vec3c *p = &this->position;
+    Vec3c *p = &position;
     p->x = pos[0];
     p->y = pos[1];
     p->z = pos[2];
 }
 void clEnemyRunInterface::AddYaw(float v) {
-    this->yaw += v;
-    this->matrixYaw += v;
+    yaw += v;
+    matrixYaw += v;
 }
-void clEnemyRunInterface::SetYaw(float v) { this->yaw = v; }
-void clEnemyRunInterface::SetMatrixYaw(float v) { this->matrixYaw = v; }
-void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { this->collidedObject = obj; }
-void clEnemyRunInterface::SetAvoidance(unsigned char v) { this->avoidanceEnabled = v; }
+void clEnemyRunInterface::SetYaw(float v) { yaw = v; }
+void clEnemyRunInterface::SetMatrixYaw(float v) { matrixYaw = v; }
+void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { collidedObject = obj; }
+void clEnemyRunInterface::SetAvoidance(unsigned char v) { avoidanceEnabled = v; }
 void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
     if (flag) {
-        this->itemBoost = 2;
+        itemBoost = 2;
     } else {
-        this->itemBoost = 0;
+        itemBoost = 0;
     }
 }
-void clEnemyRunInterface::SetScale(float v) { this->scale = v; }
+void clEnemyRunInterface::SetScale(float v) { scale = v; }
 void clEnemyRunInterface::AddPush(const float *v) {
-    Vec3c *p = &this->collision;
+    Vec3c *p = &collision;
     p->x += v[0];
     p->y += v[1];
     p->z += v[2];
 }
-void clEnemyRunInterface::SetWarped(unsigned char v) { this->warped = v; }
+void clEnemyRunInterface::SetWarped(unsigned char v) { warped = v; }
 int clEnemyRunInterface::IsColliding() {
     int result = 0;
-    if (this->spinning != 0 || this->collisionTimer > 0) {
+    if (spinning != 0 || collisionTimer > 0) {
         result = 1;
     }
     return result;
 }
-CollisionObject *clEnemyRunInterface::GetCollidedObject() { return this->collidedObject; }
-KartDriver *clEnemyRunInterface::GetCollidedKart() { return this->collidedKart; }
+CollisionObject *clEnemyRunInterface::GetCollidedObject() { return collidedObject; }
+KartDriver *clEnemyRunInterface::GetCollidedKart() { return collidedKart; }
 Vec3c *clEnemyRunInterface::GetPositionPtr() { return &position; }
-float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
-float clEnemyRunInterface::GetYaw() { return this->yaw; }
-float clEnemyRunInterface::GetYawF() { return this->yaw; }
-float clEnemyRunInterface::GetMatrixYaw() { return this->matrixYaw; }
+float clEnemyRunInterface::GetHeading() { return matrixYaw; }
+float clEnemyRunInterface::GetYaw() { return yaw; }
+float clEnemyRunInterface::GetYawF() { return yaw; }
+float clEnemyRunInterface::GetMatrixYaw() { return matrixYaw; }
 Matrix44 *clEnemyRunInterface::GetOrientMatrixPtr() { return &world; }
-float clEnemyRunInterface::GetAngularVelocity() { return this->angularVelocity; }
-float clEnemyRunInterface::GetSpeed() { return this->speed; }
+float clEnemyRunInterface::GetAngularVelocity() { return angularVelocity; }
+float clEnemyRunInterface::GetSpeed() { return speed; }
 }
 
 /* 0x801EC700..0x801EC734 */
 extern "C" {
 int clEnemyRunInterface::GetPath() {
-    PathFollower *follower = this->path.get();
+    PathFollower *follower = path.get();
     if (follower != 0) {
         return follower->GetPath();
     }
@@ -1317,8 +1317,8 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 /* 0x801EC698..0x801EC6CC */
 extern "C" {
 int clEnemyRunInterface::GetWaypointIndex() const {
-    if (this->path.get() != 0) {
-        return this->path->GetWaypointIndex();
+    if (path.get() != 0) {
+        return path->GetWaypointIndex();
     }
     return -1;
 }

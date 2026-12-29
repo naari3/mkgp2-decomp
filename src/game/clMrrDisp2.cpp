@@ -285,7 +285,7 @@ inline void clMrrItem::CheckUsed() {
         if (changed) {
             category = USE_GONE;
             zoom->Set(0.0f, 0.0f, 1);
-            this->size->Set(0.0f, 0.0f, 1);
+            size->Set(0.0f, 0.0f, 1);
             flash->Set(0, 0, 1);
             state = STATE_GONE;
         }
@@ -666,7 +666,7 @@ static float RotatedAngle(float ax, float az, float bx, float bz, double angle) 
     return atan2f(x * c - z * s, x * s + z * c);
 }
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
-    PathManager *path = this->GetPath();
+    PathManager *path = GetPath();
     int next = (index + 1) % path->cursor.GetTotalCount();
     Waypoint *a = path->cursor.GetWaypointPtr(index);
     Waypoint *b = path->cursor.GetWaypointPtr(next);

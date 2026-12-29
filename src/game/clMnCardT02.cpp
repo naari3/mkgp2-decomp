@@ -27,7 +27,7 @@ inline unsigned char clMnCardT02::CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(slot) == 0) {
         return 1;
     }
     return 0;

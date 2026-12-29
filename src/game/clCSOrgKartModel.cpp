@@ -248,70 +248,70 @@ void clCSOrgKartModel::SetViewOffset(float x, float y) {
  * colour or a transform to every model of the kart (kart and tires, then
  * the driver pair, then the pony). Emitted first, so written last. */
 void clCSOrgKartModel::SetPos(float x, float y, float z) {
-    if (this->kart != 0) {
-        this->kart->SetJObjPositionXYZ(x, y, z);
-        this->tires->SetJObjPositionXYZ(x, y, z);
-        if (this->driver != 0) {
-            this->driver->SetJObjPositionXYZ(x, y, z);
-            this->driverAnim->SetJObjPositionXYZ(x, y, z);
+    if (kart != 0) {
+        kart->SetJObjPositionXYZ(x, y, z);
+        tires->SetJObjPositionXYZ(x, y, z);
+        if (driver != 0) {
+            driver->SetJObjPositionXYZ(x, y, z);
+            driverAnim->SetJObjPositionXYZ(x, y, z);
         }
     }
 }
 
 void clCSOrgKartModel::SetScale(float x, float y, float z) {
-    if (this->kart != 0) {
-        this->kart->SetJObjScaleXYZ(x, y, z);
-        this->tires->SetJObjScaleXYZ(x, y, z);
-        if (this->driver != 0) {
-            this->driver->SetJObjScaleXYZ(x, y, z);
-            this->driverAnim->SetJObjScaleXYZ(x, y, z);
-            if (this->pony != 0) {
-                this->pony->SetJObjScaleXYZ(x, y, z);
+    if (kart != 0) {
+        kart->SetJObjScaleXYZ(x, y, z);
+        tires->SetJObjScaleXYZ(x, y, z);
+        if (driver != 0) {
+            driver->SetJObjScaleXYZ(x, y, z);
+            driverAnim->SetJObjScaleXYZ(x, y, z);
+            if (pony != 0) {
+                pony->SetJObjScaleXYZ(x, y, z);
             }
         }
     }
 }
 
 void clCSOrgKartModel::SetRotation(float x, float y, float z) {
-    if (this->kart != 0) {
-        this->kart->SetJObjRotationX(x);
-        this->kart->SetJObjRotationY(y);
-        this->kart->SetJObjRotationZ(z);
-        this->tires->SetJObjRotationX(x);
-        this->tires->SetJObjRotationY(y);
-        this->tires->SetJObjRotationZ(z);
-        if (this->driver != 0) {
-            this->driver->SetJObjRotationX(x);
-            this->driver->SetJObjRotationY(y);
-            this->driver->SetJObjRotationZ(z);
-            this->driverAnim->SetJObjRotationX(x);
-            this->driverAnim->SetJObjRotationY(y);
-            this->driverAnim->SetJObjRotationZ(z);
+    if (kart != 0) {
+        kart->SetJObjRotationX(x);
+        kart->SetJObjRotationY(y);
+        kart->SetJObjRotationZ(z);
+        tires->SetJObjRotationX(x);
+        tires->SetJObjRotationY(y);
+        tires->SetJObjRotationZ(z);
+        if (driver != 0) {
+            driver->SetJObjRotationX(x);
+            driver->SetJObjRotationY(y);
+            driver->SetJObjRotationZ(z);
+            driverAnim->SetJObjRotationX(x);
+            driverAnim->SetJObjRotationY(y);
+            driverAnim->SetJObjRotationZ(z);
         }
     }
 }
 
 void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
-    if (this->kart != 0) {
-        this->kart->SetColorRGBA(0, r, gr, b, a);
-        this->tires->SetColorRGBA(0, r, gr, b, a);
-        if (this->driver != 0) {
-            this->driver->SetColorRGBA(0, r, gr, b, a);
-            if (this->pony != 0) {
-                this->pony->SetColorRGBA(0, r, gr, b, a);
+    if (kart != 0) {
+        kart->SetColorRGBA(0, r, gr, b, a);
+        tires->SetColorRGBA(0, r, gr, b, a);
+        if (driver != 0) {
+            driver->SetColorRGBA(0, r, gr, b, a);
+            if (pony != 0) {
+                pony->SetColorRGBA(0, r, gr, b, a);
             }
         }
     }
 }
 
 void clCSOrgKartModel::SetAlpha(float a) {
-    if (this->kart != 0) {
-        this->kart->SetColorAlphaOnly(a, 0);
-        this->tires->SetColorAlphaOnly(a, 0);
-        if (this->driver != 0) {
-            this->driver->SetColorAlphaOnly(a, 0);
-            if (this->pony != 0) {
-                this->pony->SetColorAlphaOnly(a, 0);
+    if (kart != 0) {
+        kart->SetColorAlphaOnly(a, 0);
+        tires->SetColorAlphaOnly(a, 0);
+        if (driver != 0) {
+            driver->SetColorAlphaOnly(a, 0);
+            if (pony != 0) {
+                pony->SetColorAlphaOnly(a, 0);
             }
         }
     }
