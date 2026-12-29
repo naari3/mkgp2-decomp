@@ -2,15 +2,8 @@
  * is broadcast to the other three, theirs is received, the host computes what
  * all must agree on (class, course, items, start order), and the race runs
  * from a ring of input entries. Also the boot-time link check, the debug
- * overlay and the "link error" message.
- *
- * Messages (TCPConn_EnqueueMessage types):
- *   1 PcbBroadcast      what a cabinet says about itself
- *   2 CommRingEntry     the host's race entry (karts, CPU karts, ranks, laps)
- *   3 PcbBlockMessage   one 0x200-byte block of the display context
- *   4 PcbSyncSnapshot   the host's decisions
- *   5 PcbSyncTable      where each cabinet is, and the entry countdowns
- *   6 CardRow           a packed player card
+ * overlay and the "link error" message. The messages are listed in enum
+ * PcbMessageType (TCPConn::EnqueueMessage).
  *
  * The functions are written last address first (-inline deferred,auto):
  * PCBComm_Init, PCBComm_ComputeSyncState and

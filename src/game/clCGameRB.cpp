@@ -620,8 +620,8 @@ RRPathFollower::RRPathFollower(const Vec *pos) {
 }
 
 /* Puts the rival's kart (a CPU kart, Mario) on start slot startSlot,
- * unhittable, with kart parameter set kKartParams_CcVariant5 in 150cc, and
- * takes its timings from course (the challenge's RIRivalInfo). */
+ * unhittable, with kart parameter set kKartParams_CcVariant5_150cc, and takes
+ * its timings from course (the challenge's RIRivalInfo). */
 RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     info = course;
     car = 0;
