@@ -25,6 +25,8 @@
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/types/clPlaneHitManager.h"
+#include <vector>
+#include "game/clPlaneHitManager.h"
 struct FaceRayBounds;
 struct FaceRaySegment;
 struct SpecialFaceNative {
@@ -38,8 +40,6 @@ struct SpecialFaceNative {
 
     void BuildPlaneAndEdges(const SpecialFaceSource *src);
 };
-#include <vector>
-#include "game/clPlaneHitManager.h"
 
 /* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in this unit's .sbss. */
 template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;

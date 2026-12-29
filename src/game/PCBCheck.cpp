@@ -49,6 +49,8 @@
 #include "game/types/TextManager.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
+#include "game/types/PcbSyncTable.h"
+#include "game/CardReward.h"
 
 /* Message 1, what every cabinet sends about itself: the first 0x2C bytes of
  * its link slot and one input sample. */
@@ -62,14 +64,12 @@ struct PcbBroadcast {
     /* 0x4F */ unsigned char tail[5];
 };
 /* Message 5: the sync table (game/types/PcbSyncTable.h). */
-#include "game/types/PcbSyncTable.h"
 /* Message 3: one block of the display context. */
 struct PcbBlockMessage {
     int index;
     unsigned char data[0x200];
 };
 /* Message 6: a packed player card. */
-#include "game/CardReward.h"
 
 struct CardPointers { CardRow *row[LINK_PCBS]; };
 

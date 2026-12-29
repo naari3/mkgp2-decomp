@@ -1,5 +1,3 @@
-/* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
-char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteInline.h"
@@ -12,8 +10,16 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/types/MtxTypes.h"
-
 #include "game/MathLib.h"
+#include "game/Item.h"
+#include "game/ItemAlias.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemStateInline.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/ItemTicks.h"
+/* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
+char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
+
 /* The banana train (ITEM_BANANA_TRAIN, it_k_03_triple_banana.dat): three
  * bananas (ITEM_BANANA_TRAIN_CAR) on strings, held in the hand
  * (Item_BananaTrain_Held), then dragged behind the kart for up to 600 frames,
@@ -22,12 +28,6 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
  * or Item_BananaTrainOrbit_Update around the kart that hit them) and the kart
  * gets ITEMFX_BANANA_TRAIN_DONE; at the end of the time, or once the kart
  * loses ITEMFX_BANANA_TRAIN, they just scatter. */
-#include "game/Item.h"
-#include "game/ItemAlias.h"
-#include "game/ItemObjectManager.h"
-#include "game/ItemStateInline.h"
-#include "game/DrawEffectSpriteFx.h"
-#include "game/ItemTicks.h"
 
 /* Defined below. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub);

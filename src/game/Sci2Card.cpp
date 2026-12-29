@@ -1,3 +1,5 @@
+#include "game/types/Sci2Card.h"
+#include "libc/string.h"
 /*
  * Sci2Card: Triforce SCI2 (RS232C port #2) card reader link,
  * 0x8007660C..0x80077E24: the constructor, the packet builder, the
@@ -12,9 +14,6 @@
 extern "C" {
 #include "game/CardTrack.h"
 }
-
-#include "game/types/Sci2Card.h"
-#include "libc/string.h"
 
 /* The singleton pointer opens this file's .sdata2, although the two functions
  * below write it: a mutable member of a const object. ASSUMED: the struct

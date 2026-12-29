@@ -1,3 +1,14 @@
+#include "game/shadow.h"
+#include "game/types/HSD_LObj.h"
+#include "game/types/HSD_JObj.h"
+#include "sysdolphin/baselib/debug.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/shadow.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "game/types/clShadow.h"
+#include "sysdolphin/baselib/initialize.h"
+#include "game/types/ScopedTimer.h"
+#include "sysdolphin/baselib/mtx.h"
 /* clShadow methods and constructor, 0x8003A764..0x8003AC84.
  * Deferred generation emits the definitions below in reverse source order.
  * clCallback keeps its out-of-line destructor in callback.cpp; each TU
@@ -6,10 +17,6 @@
 
 struct SRSList { SRSList *next; struct HSD_JObj *data; };
 struct HSD_CObj;
-
-#include "game/shadow.h"
-#include "game/types/HSD_LObj.h"
-#include "game/types/HSD_JObj.h"
 
 /* sysdolphin's shadow, as libs/melee/src/sysdolphin/baselib/shadow.h has it
  * (the game's sysdolphin/baselib/shadow.h only declares the functions).
@@ -25,15 +32,6 @@ struct HSD_Shadow {
     unsigned char intensity;   /* 0x20 */
     HSD_LObj *lobj;            /* 0x24, user_data */
 };
-
-#include "sysdolphin/baselib/debug.h"
-#include "game/Debug.h"
-#include "sysdolphin/baselib/shadow.h"
-#include "sysdolphin/baselib/cobj.h"
-#include "game/types/clShadow.h"
-#include "sysdolphin/baselib/initialize.h"
-#include "game/types/ScopedTimer.h"
-#include "sysdolphin/baselib/mtx.h"
 
 static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {

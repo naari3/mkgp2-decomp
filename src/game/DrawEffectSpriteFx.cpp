@@ -40,12 +40,8 @@
 #include "game/MathLib.h"
 #include "game/SpriteHandle.h"
 #include <dolphin/gx.h>
-#undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 #include "game/types/VfxSlot.h"
-/* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
- * file's static tables are addressed from it. */
 #include "game/speed_curves.h"
-
 #include "game/types/AnimEntry.h"
 #include "game/Item.h"
 #include "game/BootDispatcher.h"
@@ -66,6 +62,9 @@
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"
 #include "game/clItemBox.h"
+#undef Mtx44_Translate /* PompInkDrip_Render passes an address */
+/* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
+ * file's static tables are addressed from it. */
 
 /* .data: the rabbit ears offsets per character, the two AnimState descriptions
  * of PompInkDrip and the chara pop joint names. */

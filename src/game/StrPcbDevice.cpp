@@ -3,6 +3,8 @@
 #include "game/StrPcbDevice.h"
 
 #include <dolphin/os.h>
+#include "game/types/Stopwatch.h"
+#include "game/types/operator_new.h"
 extern "C" {
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
@@ -11,10 +13,6 @@ extern "C" {
 extern u8 g_strPcbRespBuf[3];
 extern int g_strPcbRespLen;
 }
-
-#include "game/types/Stopwatch.h"
-
-#include "game/types/operator_new.h"
 
 extern "C" StrPcb *g_strPcbInstance;
 

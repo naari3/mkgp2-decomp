@@ -12,6 +12,9 @@
 #include "game/types/ScopedTimer.h"
 #include "game/types/size_t.h"
 #include "game/types/Vec.h"
+#include "game/clRom.h"
+#include "sysdolphin/baselib/archive.h"
+#include <dolphin/gx/GXManage.h>
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -46,8 +49,6 @@ extern "C" {
 }
 }
 
-#include "game/clRom.h"
-#include "sysdolphin/baselib/archive.h"
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
 extern "C" {
@@ -55,8 +56,6 @@ extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
 extern int lGetJObjList(HSD_JObj *, HSD_JObj**, int);
 #include "game/Debug.h"
 }
-
-#include <dolphin/gx/GXManage.h>
 
 void clNormal3D::ReleaseAnimResource()
 {

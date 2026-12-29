@@ -14,6 +14,7 @@
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
+#include "sysdolphin/baselib/mobj.h"
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
@@ -27,7 +28,6 @@ TevStageHookFunc g_tevStageHook; /* stage */
 TevStageHookFunc g_tevStageHookDone; /* done */
 int g_tevStageHookArg;             /* arg */
 int g_tevStageHookResult;             /* last stage result */
-#include "sysdolphin/baselib/mobj.h"
 
 void TevStageHook_Dispatch(int result)
 {

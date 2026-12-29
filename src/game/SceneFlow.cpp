@@ -1,3 +1,5 @@
+#include "game/PathManager.h"
+#include "game/SceneFlow.h"
 /*
  * SceneFlow cleanup state helpers @ 0x8003B2D8 - 0x8003B314.
  *
@@ -13,8 +15,6 @@ struct SceneCleanupNode {
 SceneCleanupNode g_sceneCleanupHead;
 SceneCleanupNode g_sceneCleanupTail;
 int g_sceneFlowCleanupTag;
-#include "game/PathManager.h"
-#include "game/SceneFlow.h"
 
 /* Set while clCSScenePlayDemo runs its attract race. PathManager then keeps
  * re-ranking karts that have already reached the goal. */

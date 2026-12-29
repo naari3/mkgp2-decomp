@@ -48,6 +48,7 @@
 #include "game/types/clTestMode.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include <dolphin/os.h>
 extern "C" {
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
@@ -858,7 +859,6 @@ CardFlowStep g_renewSteps[16] = {
 typedef clInputInterface InputPlayer;
 extern "C"{
 }
-#include <dolphin/os.h>
 extern "C"{
 
 }
