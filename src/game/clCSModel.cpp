@@ -269,6 +269,13 @@ const char *g_kartPreviewCharaNames[CHARA_COUNT] = {
 
 /* Definitions below are emitted in reverse source order. */
 
+/* Moves a tyre joint to where the character's kart has it. */
+inline void clCSKartModel::PlaceTire(HSD_JObj *&tire, const char *name) {
+    Vec v;
+    HSD_JObjGetTranslation(kart->ResolveJointByName(name), &v);
+    HSD_JObjSetTranslate(tire, &v);
+}
+
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
     CharacterData *cd;
@@ -323,34 +330,14 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         tireSetRL = tires->ResolveJointByName("cart_tireset_rl_joint");
         tireSetRR = tires->ResolveJointByName("cart_tireset_rr_joint");
 
-        {
-            Vec v;
-            sprintf(buf, "%s_cart_tire_fl_joint", g_kartPreviewCharaNames[chara]);
-            src = kart->ResolveJointByName(buf);
-            HSD_JObjGetTranslation(src, &v);
-            HSD_JObjSetTranslate(tireSetFL, &v);
-        }
-        {
-            Vec v;
-            sprintf(buf, "%s_cart_tire_fr_joint", g_kartPreviewCharaNames[chara]);
-            src = kart->ResolveJointByName(buf);
-            HSD_JObjGetTranslation(src, &v);
-            HSD_JObjSetTranslate(tireSetFR, &v);
-        }
-        {
-            Vec v;
-            sprintf(buf, "%s_cart_tire_rl_joint", g_kartPreviewCharaNames[chara]);
-            src = kart->ResolveJointByName(buf);
-            HSD_JObjGetTranslation(src, &v);
-            HSD_JObjSetTranslate(tireSetRL, &v);
-        }
-        {
-            Vec v;
-            sprintf(buf, "%s_cart_tire_rr_joint", g_kartPreviewCharaNames[chara]);
-            src = kart->ResolveJointByName(buf);
-            HSD_JObjGetTranslation(src, &v);
-            HSD_JObjSetTranslate(tireSetRR, &v);
-        }
+        sprintf(buf, "%s_cart_tire_fl_joint", g_kartPreviewCharaNames[chara]);
+        PlaceTire(tireSetFL, buf);
+        sprintf(buf, "%s_cart_tire_fr_joint", g_kartPreviewCharaNames[chara]);
+        PlaceTire(tireSetFR, buf);
+        sprintf(buf, "%s_cart_tire_rl_joint", g_kartPreviewCharaNames[chara]);
+        PlaceTire(tireSetRL, buf);
+        sprintf(buf, "%s_cart_tire_rr_joint", g_kartPreviewCharaNames[chara]);
+        PlaceTire(tireSetRR, buf);
 
         HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_fl_joint"), JOBJ_HIDDEN);
         HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_fr_joint"), JOBJ_HIDDEN);
