@@ -42,4 +42,17 @@ inline void ItemObject::HitKart(Work *&work)
     HitOffAndReact(ITEM_REACT_HIT_KART);
 }
 
+/* The end of a hit on a kart, taken by it or by its shield: the item keeps
+ * whom it struck and goes to its reaction. */
+template <class Work>
+inline void ItemObject::EndKartHit(Work *&work, int hit)
+{
+    ItemObject *item = this;
+    if (hit == ITEMCOLL_BLOCKED) {
+        Item_SayBlocked(item, work->driver);
+    }
+    EndHit(&work->target, &work->directHit, hit);
+    React(ITEM_REACT_HIT_KART);
+}
+
 #endif /* GAME_ITEMHITVOICE_H */

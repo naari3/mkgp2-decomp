@@ -205,11 +205,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_SayHit(self, sub->driver);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
-            self->EndHit(&sub->target, &sub->directHit, collision);
-            self->React(ITEM_REACT_HIT_KART);
+            self->EndKartHit(sub, collision);
             return;
         case ITEMCOLL_DEFLECTED:
             Item_SayDeflected(self, sub->driver);

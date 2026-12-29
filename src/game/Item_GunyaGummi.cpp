@@ -219,11 +219,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     case ITEMCOLL_HIT:
         Item_SayHit(self, sub->driver);
     case ITEMCOLL_BLOCKED:
-        if (collision == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, sub->driver);
-        }
-        self->EndHit(&sub->target, &sub->directHit, collision);
-        self->React(ITEM_REACT_HIT_KART);
+        self->EndKartHit(sub, collision);
         return;
     case ITEMCOLL_DEFLECTED:
         Item_SayDeflected(self, sub->driver);
