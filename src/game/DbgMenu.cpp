@@ -156,7 +156,7 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 }
 
 /* The vertex writes below go to the FIFO by hand: GXPosition2f32 and the
- * other GXVert.h inlines in their place change the code (12-27, lane 1). */
+ * other GXVert.h inlines in their place change the code. */
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
@@ -481,10 +481,10 @@ public:
 };
 
 /* ASSUMED: a scene the linker dropped whole. Its name is all that is left, in
- * .rodata between clHidaka_base's and clHidaka_test13's, which is where a class
- * defined behind clHidaka_test13 writes it (docs/matching_rules.md, 2026-12-27
- * 20:10Z: class names with no class in the binary). It has the virtuals every
- * scene has; their bodies are not known and left empty. */
+ * .rodata between clHidaka_base's and clHidaka_test13's, which is where a
+ * class defined behind clHidaka_test13 writes it (docs/matching_rules.md:
+ * class names with no class in the binary). It has the virtuals every scene
+ * has; their bodies are not known and left empty. */
 class clHidaka_test99 : public clHidaka_base {
 public:
     virtual unsigned char Update();

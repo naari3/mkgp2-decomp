@@ -1,8 +1,6 @@
 #include "game/LUT_Trig.h"
 /* Sine and cosine by table: g_cosineTable holds cos over half a period in
- * 0x8000 steps, angles in degrees (the *Deg pair) or radians. Until 12-27
- * these were named the other way round (Sinf_LUT_Wrap / LUT_Sine returned
- * the cosine); the callers already used them as cos and sin. */
+ * 0x8000 steps, angles in degrees (the *Deg pair) or radians. */
 unsigned short g_trigLutIndexMask = 0xFFFF;
 const float g_cosineTable[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,

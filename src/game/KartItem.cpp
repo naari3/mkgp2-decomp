@@ -2397,7 +2397,7 @@ int KartDriver::TickKlaxon(int buttons) {
     KARTITEM_ASSERT(usesLeft >= 0);
     KARTITEM_ASSERT(starLocked <= 1);
     if (starLocked == 1) {
-        return; /* no value, as in the target: `return 0;` does not match (12-27) */
+        return; /* no value, as in the target: `return 0;` does not match */
     }
     if (Input_IsItemButtonPressed(buttons)) {
         UseItem(0, 0);
