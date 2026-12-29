@@ -910,7 +910,7 @@ static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x,
 }
 
 /* The same test for the quad's closing edge. */
-static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
+static bool InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
 
@@ -964,7 +964,7 @@ void clMap::UpdateAndCullZones() {
                 if (!InsideEdge(z->x2, z->z2, z->x3, z->z3, camera.x, camera.z)) {
                     continue;
                 }
-                if (!((unsigned char)InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
+                if (!(InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
                     continue;
                 }
                 if (kind == ZONE_AREA_STOP) {

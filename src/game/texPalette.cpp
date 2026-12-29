@@ -93,7 +93,7 @@ void TEXLoadPalette(TEXPalette **pal, const char *path)
     if (g_texPaletteCompressed == 1) DVDClose(&file);
     g_texPaletteTotalLoadedSize += size;
     if (g_texPaletteCompressed == 0) {
-        if (!(unsigned char)DVDLoad_ReadChunkHandle(&file, *pal, size, 0, 9)) {
+        if (!DVDLoad_ReadChunkHandle(&file, *pal, size, 0, 9)) {
             OSFreeToHeap(__OSCurrHeap, *pal);
             *pal = 0;
             DVDClose(&file);

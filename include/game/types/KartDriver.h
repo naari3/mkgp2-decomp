@@ -301,7 +301,7 @@ struct KartDriver {
     inline void StopItemSound(); /* KartItem.cpp */
     int EffectsEnabled();
     unsigned char InFirstPersonView();
-    unsigned char IsFirstPersonViewer();
+    bool IsFirstPersonViewer();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

@@ -156,7 +156,7 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
 /* An item reached the kart: sets ITEMFX_ITEM_STRUCK (and _TOUCHED) for this
  * frame and returns whether the hit lands, 0 under a shield, the hansya
  * shield, reikonka or ITEMFX_ITEM_HIT. */
-int ItemEffectBus::MarkItemStruck(int id) {
+bool ItemEffectBus::MarkItemStruck(int id) {
     struckFrames = 1;
     Commit(mask | ITEMFX_ITEM_STRUCK | ITEMFX_ITEM_TOUCHED);
     if (mask & ITEMFX_SHIELD) {

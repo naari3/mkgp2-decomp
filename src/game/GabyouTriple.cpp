@@ -411,7 +411,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         Angle_TurnBy(self->rotation.x, 5.0f);
         break;
     }
-    if ((unsigned char)sub->target->IsFirstPersonViewer() != 0) {
+    if (sub->target->IsFirstPersonViewer() != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

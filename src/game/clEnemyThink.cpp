@@ -426,7 +426,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
-    if (!(unsigned char)bus->MarkItemStruck(item)) {
+    if (!bus->MarkItemStruck(item)) {
         return 0;
     }
     if (cooldown > 0) {

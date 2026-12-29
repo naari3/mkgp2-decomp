@@ -96,7 +96,7 @@ struct ItemSecondaryLane {
     void Confirm();
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
-    unsigned char IsReflectLane() const;
+    bool IsReflectLane() const;
     void TickTimeout();
 };
 
@@ -620,7 +620,7 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_WallPoint.inc"
 /* Respond (the item box hit) reflects unless the lane runs one of four
  * items. */
-inline unsigned char ItemSecondaryLane::IsReflectLane() const {
+inline bool ItemSecondaryLane::IsReflectLane() const {
     for (int i = 0; i < 4; i++) {
         if (itemId == (int)sNoReflectItems[i]) {
             return 0;
@@ -1834,7 +1834,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) {
     if (driver->goalReached == 1) {
         return 0;
     }
-    if ((unsigned char)secondary->IsReflectLane() == 0) {
+    if (secondary->IsReflectLane() == 0) {
         return 0;
     }
     if (isPlayer != 0) {
@@ -1902,7 +1902,7 @@ int clCarObject::HandleObstacleHit(
         return 0;
     }
     ItemEffectBus *bus = driver->GetItemBus();
-    if (!(unsigned char)bus->MarkItemStruck(id)) {
+    if (!bus->MarkItemStruck(id)) {
         return 0;
     }
     switch (stateBlock->TryStart(id, &copy)) {
@@ -1957,7 +1957,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
     ItemEffectBus *bus = driver->GetItemBus();
-    if (!(unsigned char)bus->MarkItemStruck(id)) {
+    if (!bus->MarkItemStruck(id)) {
         if (drifting == 1) {
             if (bus->HasFlag(ITEMFX_SHIELD) == 1) {
                 stats = teSingleton<clRankLog>::GetInstance();

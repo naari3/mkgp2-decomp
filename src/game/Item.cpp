@@ -629,7 +629,7 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
     KartDriver_GetJointPosition(out, driver, KARTJOINT_TERESA);
 }
 
-unsigned char KartDriver::IsFirstPersonViewer()
+bool KartDriver::IsFirstPersonViewer()
 {
     if (this == 0) {
         return 0;
