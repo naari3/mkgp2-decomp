@@ -170,33 +170,19 @@ void clCSAnim::update(float x, float y, float alpha) {
         CSAnimKey *nextKey = &keys[index + 1];
         float progress = (float)frame / (float)key->count;
         {
-            /* What the float registers and the conversion slots of the target fix
-             * (docs/regalloc_patterns.md, csAnim section): the colour start values are
-             * named locals declared before the position results, and each float -> int
-             * conversion is a statement of its own, in r, g, b, a order, before the stores. */
-            float scaleX;
-            float scaleY;
-            float r0;
-            float g0;
-            float b0;
-            float a0;
-            float qx = key->x + progress * (nextKey->x - key->x);
-            float qy = key->y + progress * (nextKey->y - key->y);
-            r0 = key->r;
-            g0 = key->g;
-            b0 = key->b;
-            a0 = key->a;
-            scaleX = key->scaleX + progress * (nextKey->scaleX - key->scaleX);
-            scaleY = key->scaleY + progress * (nextKey->scaleY - key->scaleY);
+            float px = key->x + progress * (nextKey->x - key->x);
+            float py = key->y + progress * (nextKey->y - key->y);
+            float scaleX = key->scaleX + progress * (nextKey->scaleX - key->scaleX);
+            float scaleY = key->scaleY + progress * (nextKey->scaleY - key->scaleY);
             float rot = key->rotation + progress * (nextKey->rotation - key->rotation);
-            int ir = (int)(255.0f * (r0 + progress * (nextKey->r - r0)));
-            int ig = (int)(255.0f * (g0 + progress * (nextKey->g - g0)));
-            int ib = (int)(255.0f * (b0 + progress * (nextKey->b - b0)));
-            int ia = (int)(alpha * (255.0f * (a0 + progress * (nextKey->a - a0))));
-            res.Show(qx + x, qy + y, 1.0f);
+            int red = (int)(255.0f * (key->r + progress * (nextKey->r - key->r)));
+            int green = (int)(255.0f * (key->g + progress * (nextKey->g - key->g)));
+            int blue = (int)(255.0f * (key->b + progress * (nextKey->b - key->b)));
+            int opacity = (int)(alpha * (255.0f * (key->a + progress * (nextKey->a - key->a))));
+            res.Show(px + x, py + y, 1.0f);
             res.SetScaleXY(scaleX, scaleY);
             res.rotation = rot;
-            color = Color_PackRGBA(ir, ig, ib, ia);
+            color = Color_PackRGBA(red, green, blue, opacity);
         }
         res.SetColor(color);
     }
