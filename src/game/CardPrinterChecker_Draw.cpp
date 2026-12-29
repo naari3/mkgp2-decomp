@@ -3,8 +3,14 @@
 #include "game/types/va_list.h"
 #include "game/types/TextManager.h"
 #include "game/BootDispatcher.h"
-/* The card printer check's text (0x8008F5D4..0x8008FA2C): the error labels
- * E51..E55 and the reader's status bytes. */
+/* The card printer check's text (0x8008F5D4..0x8008FA2C): formatted text
+ * helpers and the status drawing, with the error labels E51..E55 and the
+ * reader's status bytes.
+ *
+ * C++ with exceptions: the TextManager local has an empty inline destructor,
+ * so the normal path calls nothing and only the unwind action names it (the
+ * kept copy is in an earlier unit; this unit's weak copy is dropped at link
+ * together with its extab entry). Plain source order gives the extab. */
 extern "C" {
 #include "game/TextRenderer_Draw.h"
 /* This unit's .rodata, 0x803134C0..0x80313648. */
@@ -17,15 +23,6 @@ const char *const g_printerErrorLabels[6][2][2] = {
     { { "リーダライタに異常が発生しました", "E５５" }, { "Card writer error", "E５５" } },
     { { 0, 0 }, { 0, 0 } },
 };
-/*
- * Formatted text helpers and CardPrinterChecker status drawing,
- * 0x8008F5D4..0x8008FA2C.
- *
- * C++ with exceptions: the TextManager local has an empty inline destructor, so the
- * normal path calls nothing and only the unwind action names it (the kept copy
- * is in an earlier unit; this unit's weak copy is dropped at
- * link together with its extab entry). Plain source order gives the extab.
- */
 } /* extern "C" */
 
 extern "C" {

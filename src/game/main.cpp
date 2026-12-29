@@ -1,9 +1,8 @@
 /* The program's main file: the scene table, main() and the three small
  * scenes defined with it (clTitle, clStageSelect, clSeqEnding; one header
- * each). SceneTable.c, DemoFlow_ResetTwoFlags.c, main.c and
- * GameMode_TitleSelect.cpp until 2026-12-27: the scene names and the last
- * scene's text share one run of .sdata2 (0x806D4EE8..0x806D4F3C, no 8-byte
- * boundary between them).
+ * each). One file because the scene names and the last scene's text share
+ * one run of .sdata2 (0x806D4EE8..0x806D4F3C, no 8-byte boundary between
+ * them).
  *
  * Built with -sym on: each scene header gets its own .text, its inline
  * virtuals are generated after every create function, last scene first, and
