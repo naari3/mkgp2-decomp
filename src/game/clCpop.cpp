@@ -157,6 +157,13 @@ static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, 
     rc.DrawOnce(layer);
 }
 
+inline void clCpopSuccess::StepWord() {
+    alpha[0].Step();
+    alpha[1].Step();
+    scale[0].Step();
+    scale[1].Step();
+}
+
 /* The challenge "SUCCESS" (with a card "FINISH") word: grows in from 0.3 with
  * a bounce and a white flash, an additive copy swelling and fading behind
  * it, then holds about 80 frames before the squash that starts Hold. */
@@ -190,10 +197,7 @@ void clCpopSuccess::Intro() {
             scale[2].Set(1.25f, 1.5f, 5);
         }
     }
-    alpha[0].Step();
-    alpha[1].Step();
-    scale[0].Step();
-    scale[1].Step();
+    StepWord();
     if (scale[0].Done()) {
         float v = scale[0].Value();
         if (0.3f == v) {
@@ -247,10 +251,7 @@ void clCpopSuccess::Hold() {
     rc.DrawOnce(layer);
     rc.Show(sPromptPos[0].x - off, sPromptPos[0].y, 1.0f);
     rc.DrawOnce(layer);
-    alpha[0].Step();
-    alpha[1].Step();
-    scale[0].Step();
-    scale[1].Step();
+    StepWord();
     alpha[2].Step();
     scale[2].Step();
     scale[3].Step();

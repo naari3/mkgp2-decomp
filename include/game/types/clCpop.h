@@ -24,6 +24,7 @@ struct clCpopSuccess : clCTaskInterface {
     void Update();
     void Draw();
     void Intro();
+    void StepWord();
     void Hold();
 };
 
