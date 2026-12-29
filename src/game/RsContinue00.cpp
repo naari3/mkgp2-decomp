@@ -53,12 +53,13 @@ CoinCounter::~CoinCounter() {
     }
 }
 
+/* Opens the "insert coins" panel. */
 void CoinCounter::Show() {
     FlowPanelEntry param;
-    timer = 0xB4;
+    timer = 180;
     done = 0;
     param.resource[0] = -1;
-    param.resource[1] = 0x1CFE;
+    param.resource[1] = RES_CARD_IMG_INSERT_COIN;
     param.text[0] = "";
     param.text[1] = "コインを入れてください";
     param.text[2] = "";
@@ -67,6 +68,8 @@ void CoinCounter::Show() {
     window->Open(&param);
 }
 
+/* Keeps the panel's text on the coins still needed (in coins or yen by the
+ * operator setting); closes when enough are in or the panel closed. */
 void CoinCounter::Update() {
     char buf[0x80];
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);

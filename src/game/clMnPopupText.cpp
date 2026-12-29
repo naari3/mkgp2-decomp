@@ -389,6 +389,9 @@ extern "C" int MsgPopup_GetPicture(int msg) {
     return g_popupPictureRes[msg];
 }
 
+/* Line 0..3 of popup message msg in the board's language; a bad line
+ * reads line 0, a bad message the fallback text. The yes and no texts
+ * below do the same with two lines. */
 extern "C" const char *MsgPopup_GetText(int msg, int line) {
     int checkedLine = line;
     if (line > 3 || line < 0) {

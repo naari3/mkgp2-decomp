@@ -81,6 +81,7 @@ inline void clMnYesNoInterface::PlaceButtonSprite(ResCtrl &c, unsigned int col, 
     c.Show(px, py);
 }
 
+/* The button's shadow and its window, the window slid by the fade. */
 inline void clMnSelNo::DrawButtonSprites() {
     ResCtrl c;
     int lay = layer;

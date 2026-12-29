@@ -380,6 +380,8 @@ void clRsContinueTaskBT::Update() {
     panel->Update();
 }
 
+/* The waiting text, the tasks, the prompt, the detail and coin panels, and
+ * the course banner while shown. */
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
     list->Draw();

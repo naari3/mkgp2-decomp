@@ -37,6 +37,7 @@ struct clCSSceneChangeSingle : clSceneInterface {
 };
 
 extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) { return new clCSSceneChangeSingle; }
+/* Starts with the intro and its panel, the menu input on again. */
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     state = STATE_INTRO;
     unusedC = 0.0f;

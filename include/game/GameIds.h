@@ -728,6 +728,8 @@ enum FlowSprite {
     RES_PLATE_BLUE = 0x1E86,           /* tpl2_sp_plate03.tpl */
     RES_PLATE_BLUE_LARGE = 0x1E88,     /* tpl2_sp_plate04.tpl */
     RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
+    RES_CARD_IMG_INSERT_COIN = 0x1CFE, /* same atlas: a gloved hand at a coin slot */
+    RES_CARD_IMG_NO_THANKS = 0x1D05,   /* same atlas: Mario turning away, "no" bubble */
     RES_POPUP_BAR = 0x157C,            /* tpl2_JP_sp_001.tpl: green bar behind a popup line */
     RES_CHARASEL_BAR = 0x16AD,         /* tpl2_JP_sp_CHARAsel02.tpl: blue bar (character / kart select) */
     RES_ITEMSEL_BAR = 0x1E3D,          /* tpl2_sp_ITEMsel_add.tpl: dark bar */
