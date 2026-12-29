@@ -33,8 +33,7 @@ inline int RoundResult::SelectCardMode() {
 
 clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
     clButtonLamp::GetInstance();
-    clButtonLamp *d = clButtonLamp::GetInstance();
-    d->enabled = 1;
+    clButtonLamp::GetInstance()->SetEnabled(1);
     clMnSetting_GetInstance();
     RoundResult *cfg = RoundResult_GetInstance();
     if (cfg->flagE == 0) {

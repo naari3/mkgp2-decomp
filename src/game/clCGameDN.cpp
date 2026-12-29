@@ -373,8 +373,6 @@ clCGameDN::~clCGameDN() {
 
 #include "game/types/Vec3c.h"
 #include "game/types/mem_fns.h"
-static float MultiplySpeed(float factor, float speed) { return factor * speed; }
-
 /* The slow motion of a small hop: the kart's physics runs once every div
  * frames and its matrix, tyre spin and sway are interpolated in between
  * (step = 1 / div); it ends when the kart lands. */
@@ -387,14 +385,9 @@ void JumpGauge::Update(clCarObject *car) {
             start = 0;
             if (!running && !landed) {
                 running = 1;
-                car->GetDriver()->animStep = step;
-                car->GetDriver()->dt = step;
-                {
-                    float speed = car->GetDriver()->GetSpeed();
-                    float factor = step;
-                    factor = MultiplySpeed(factor, speed);
-                    car->GetDriver()->speed = factor;
-                }
+                car->GetDriver()->SetAnimStep(step);
+                car->GetDriver()->SetTimeStep(step);
+                car->GetDriver()->SetSpeed(step * car->GetDriver()->GetSpeed());
                 this->lift = -(98.67f * (1.0f - step));
             }
         }
@@ -403,20 +396,9 @@ void JumpGauge::Update(clCarObject *car) {
             running = 0;
             landed = 0;
             car->physicsOn = 1;
-            {
-                KartDriver *r = car->GetDriver();
-                r->animStep = 1.0f;
-            }
-            {
-                KartDriver *r = car->GetDriver();
-                r->dt = 1.0f;
-            }
-            {
-                float speed = car->GetDriver()->GetSpeed();
-                float factor = div;
-                factor = MultiplySpeed(factor, speed);
-                car->GetDriver()->speed = factor;
-            }
+            car->GetDriver()->SetAnimStep(1.0f);
+            car->GetDriver()->SetTimeStep(1.0f);
+            car->GetDriver()->SetSpeed(div * car->GetDriver()->GetSpeed());
             if (car->GetDriver()->ponytail != 0) {
                 (car->GetDriver()->ponytail)->SetAnimSpeed(1.0f);
             }
@@ -449,17 +431,13 @@ void JumpGauge::Update(clCarObject *car) {
             delta.m[3][2] = step * (z - pos.z);
             spin = step * (car->GetVisual()->GetSpinAngle() - h);
             {
-                float lift = this->lift;
-                KartDriver *r = car->GetDriver();
-                r->swayPhase += lift;
+                car->GetDriver()->AddSway(lift);
             }
             if (car->GetDriver()->ponytail != 0) {
                 (car->GetDriver()->ponytail)->SetAnimSpeed(step);
             }
         }
-        float lift = this->lift;
-        KartDriver *r = car->GetDriver();
-        r->swayPhase += lift;
+        car->GetDriver()->AddSway(lift);
         mtx.m[3][0] = pos.x;
         mtx.m[3][1] = pos.y;
         mtx.m[3][2] = pos.z;

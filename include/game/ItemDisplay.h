@@ -35,6 +35,7 @@ typedef struct ItemDisplay {
     };
     inline ItemDisplay();
     inline ~ItemDisplay();
+    void SetStyle(int id) { styleId = id; }
     void Stop();
     void Hide();
     void Start(int item);

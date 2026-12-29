@@ -215,6 +215,11 @@ struct KartDriver {
     /* The kart shows its effects; it is this cabinet's player's. */
     void EnableEffects() { effectsEnabled = 1; }
     void SetLocalPlayer() { localPlayer = 1; }
+    /* The slow motion of the jump challenge (JumpGauge). */
+    void SetAnimStep(float step) { animStep = step; }
+    void SetTimeStep(float step) { dt = step; }
+    void SetSpeed(float v) { speed = v; }
+    void AddSway(float phase) { swayPhase += phase; }
     unsigned char UseItem(unsigned char force, unsigned char throwBack);
     unsigned char EquipItem(int item);
     int CancelHeldItem();

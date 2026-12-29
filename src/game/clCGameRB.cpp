@@ -996,10 +996,7 @@ void RIRival::Tactics() {
             }
         }
         if (item != 0) {
-            {
-                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(raceSlot);
-                slot->target = 0;
-            }
+            GetRaceContextPtr()->GetIfAlive(raceSlot)->SetTarget(0);
             if (car->GetDriver()->EquipItem(item)) {
                 aimFrames = info->aimFrames;
             } else {
