@@ -186,7 +186,7 @@ void clMnCardT0::Advance() {
             MsgPopup_Open(POPUP_NO_NEW_CARDS);
             state = STATE_NOTICE;
         } else {
-            seq.get()->Add(clMnCardT01_Create(TASK_SAVE), 0);
+            seq->Add(clMnCardT01_Create(TASK_SAVE), 0);
             state = STATE_SAVE;
             clMnLabel_Select(MNLABEL_MAKE_CARD);
         }

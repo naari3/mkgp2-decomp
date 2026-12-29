@@ -239,7 +239,7 @@ bool HudManager::ResultOverlayDone() const { return !list->Contains(0x10); }
 
 void HudManager::ShowTimeUp() {
     if (!list->Contains(0x13)) {
-        list.get()->Add(clTimeupDisp::Create(4, 0x13), 0);
+        list->Add(clTimeupDisp::Create(4, 0x13), 0);
     }
 }
 

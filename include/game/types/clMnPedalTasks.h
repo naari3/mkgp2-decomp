@@ -54,7 +54,7 @@ struct clMnPedalFontRight {
         PreloadResource(RES_SEL_CAPTION_OK);
         PreloadResource(RES_SEL_CAPTION_SKIP);
         PreloadResource(RES_SEL_CAPTION_DONE);
-        scale.get()->Set(0.8f, 0.7f, 0xA);
+        scale->Set(0.8f, 0.7f, 0xA);
         fade->Set(0xCC, 0xCC, 0xA);
     }
     void SetPos(float px, float py) {
@@ -87,7 +87,7 @@ struct clMnPedalFontLeft {
         PreloadResource(RES_SEL_CAPTION_CANCEL);
         PreloadResource(RES_SEL_CAPTION_BACK);
         PreloadResource(RES_SEL_CAPTION_ERASE);
-        scale.get()->Set(0.8f, 0.8f, 0x46);
+        scale->Set(0.8f, 0.8f, 0x46);
         fade->Set(0xCC, 0xCC, 0x46);
     }
     void SetPos(float px, float py) {

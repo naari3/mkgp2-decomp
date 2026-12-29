@@ -350,7 +350,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
         PCBComm_PromoteToClientConfirmed();
         list->Add(clRsContinueTaskBT_Create(0), 0x28);
     } else {
-        list.get()->Add(clRsContinueTask_Create(0), 0x28);
+        list->Add(clRsContinueTask_Create(0), 0x28);
     }
 }
 

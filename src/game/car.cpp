@@ -991,7 +991,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
-        camera.get()->SetTargetSaturation(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
+        camera->SetTargetSaturation(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
         camera->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(movement->orientation.m[3][0], movement->orientation.m[3][1],
                                   movement->orientation.m[3][2], movement->orientation.m[2][0],
@@ -1565,7 +1565,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         if (stateBlock->damage->IsActive() == 0) {
             visual->SetTerrainTypes(terrainL, terrainR);
         }
-        audio.get()->SetSurfaceSE(terrainL, terrainR, movement->CalcSpeedWithCoinBonus(0));
+        audio->SetSurfaceSE(terrainL, terrainR, movement->CalcSpeedWithCoinBonus(0));
         if (movement->landed == 1) {
             visual->ResumeTireEffect(2.3f * airTime);
             ShakeWheel();

@@ -32,7 +32,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
             index = idx;
         }
         PreloadResource(kCountdownLightResIds[index]);
-        scale.get()->Set(1.0f, 1.0f, 1);
+        scale->Set(1.0f, 1.0f, 1);
         fade->Set(0, 0, 1);
     }
     ~clMnTimeLightsSpr();
@@ -64,7 +64,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         for (i = 0, res = kCountdownDigitResIds; i < 10; i++, res++) {
             PreloadResource(*res);
         }
-        scale.get()->Set(1.0f, 1.2f, 0x1E);
+        scale->Set(1.0f, 1.2f, 0x1E);
         fade->Set(0xFF, 0, 0x3C);
     }
     ~clMnTimeNumSpr();

@@ -101,15 +101,15 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void SetSelected(bool sel) {
         if (selected != sel) {
             if (sel) {
-                fade.get()->Set(0.0f, (-1.0f), 5);
-                pulse.get()->Set(0.8f, 0.73f, 5);
-                zoomX.get()->Set(1.0f, 1.06f, 0xF);
-                zoomY.get()->Set(1.0f, 1.04f, 0xF);
+                fade->Set(0.0f, (-1.0f), 5);
+                pulse->Set(0.8f, 0.73f, 5);
+                zoomX->Set(1.0f, 1.06f, 0xF);
+                zoomY->Set(1.0f, 1.04f, 0xF);
             } else {
-                fade.get()->Set(20.0f, 30.0f, 5);
-                pulse.get()->Set(1.0f, 1.06f, 5);
-                zoomX.get()->Set(1.0f, 1.0f, 1);
-                zoomY.get()->Set(1.0f, 1.0f, 1);
+                fade->Set(20.0f, 30.0f, 5);
+                pulse->Set(1.0f, 1.06f, 5);
+                zoomX->Set(1.0f, 1.0f, 1);
+                zoomY->Set(1.0f, 1.0f, 1);
             }
         }
         selected = sel;
@@ -156,8 +156,8 @@ struct clMnSelYes : clMnYesNoInterface {
         PreloadResource(RES_SEL3_YES);
         PreloadResource(RES_SEL3_GLOW);
         fader70->Set(0, 0, 1);
-        fader74.get()->Set(0.5f, 0.5f, 1);
-        fader78.get()->Set(0.5f, 0.5f, 1);
+        fader74->Set(0.5f, 0.5f, 1);
+        fader78->Set(0.5f, 0.5f, 1);
         texts = new TextManager[2];
         texts[0].font = 1;
         texts[0].SetTexture(text0);
@@ -204,9 +204,9 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char toRight_)
         : clMnTaskInterface(id), offset(new clFloatCounter), scale(new clFloatCounter), alpha(new clFloatCounter),
           layer(layer_), x(x_), y(y_), toRight(toRight_) {
-        offset.get()->Set(0.0f, 32.0f, 0x14);
-        scale.get()->Set(0.8f, 1.0f, 0xA);
-        alpha.get()->Set(0.0f, 1.0f, 0xA);
+        offset->Set(0.0f, 32.0f, 0x14);
+        scale->Set(0.8f, 1.0f, 0xA);
+        alpha->Set(0.0f, 1.0f, 0xA);
     }
     ~clMnCdAllowDraw();
     virtual void Finish();
