@@ -169,8 +169,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_NoteDirectHit(&sub->u00.directHit, hit);
+            Item_EndHit(self, &sub->target, &sub->u00.directHit, hit);
             Item_ReactToKart(self, hit);
             return;
         case ITEMCOLL_DEFLECTED:

@@ -101,4 +101,12 @@ static inline void Item_NoteDirectHit(unsigned char *directHit, int hit)
     }
 }
 
+/* The hit (`hit`, an ITEMCOLL_*) is over: keeps the kart in `target`, stops
+ * hitting and notes a direct hit. */
+static inline void Item_EndHit(ItemObject *item, struct KartDriver **target, unsigned char *directHit, int hit)
+{
+    Item_HitOffKeepTarget(item, target);
+    Item_NoteDirectHit(directHit, hit);
+}
+
 #endif /* GAME_ITEMHITINLINE_H */

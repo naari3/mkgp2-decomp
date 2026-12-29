@@ -93,9 +93,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&sub->timers[i]);
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* In the hand until thrown (or discarded); then it falls homing for up to

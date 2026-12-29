@@ -1633,7 +1633,5 @@ void Item_Tick_Conga(ItemObject *self) {
     }
 
     Item_HideInFirstPerson(self, w->driver);
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }

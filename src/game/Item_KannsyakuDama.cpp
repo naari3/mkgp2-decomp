@@ -120,9 +120,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         break;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 /* One firecracker: flies and homes; a kart or item hit or a push make it

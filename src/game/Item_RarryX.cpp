@@ -112,9 +112,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 /* Puffs the Rally-X smoke with SE_ITEM_BURST, then shrinks away. */

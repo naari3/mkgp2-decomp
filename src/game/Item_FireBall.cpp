@@ -185,9 +185,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         w->fx->slot.SetVisible(self->sprite.animated);
         w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
-    for (int i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
+    ItemObject_TickTimers(w->timers);
 }
 
 /* The thrown fireball's sub steps (0 is ITEM_STEP_SETUP). */
