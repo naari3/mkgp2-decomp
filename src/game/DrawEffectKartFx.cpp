@@ -336,9 +336,7 @@ inline void DrawEffect::ChainBuildMatrix(float m[4][4])
     if (this != 0) {
         Matrix4_Identity(m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -1.0f, m, m);
-        Matrix4_PreMultiplyRotZ(rot.z, m, m);
-        Matrix4_PreMultiplyRotX(rot.x, m, m);
-        Matrix4_PreMultiplyRotY(rot.y, m, m);
+        Matrix4_RotateZXY(m, rot);
         Mtx44_Translate(m, m, pos);
         Mtx_TransposeFromMtx44(slot.mtx, m);
     }

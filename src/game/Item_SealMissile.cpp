@@ -673,9 +673,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         Matrix4_Identity(m2);
         Mtx44_Scale_Uniform(self->scale, m2, m2);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m2, m2);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m2, m2);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m2, m2);
+        Matrix4_RotateZXY(m2, self->rotation);
         Mtx44_Translate(m2, m2, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m2);
         self->sprite.TickAnim();

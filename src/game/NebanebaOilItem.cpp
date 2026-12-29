@@ -89,9 +89,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     if (sub->u00.matrixEnabled != 0) {
         Matrix4_Identity(mtx);
         Mtx44_Scale_Uniform(self->scale, mtx, mtx);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, mtx, mtx);
-        Matrix4_PreMultiplyRotX(self->rotation.x, mtx, mtx);
-        Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
+        Matrix4_RotateZXY(mtx, self->rotation);
         Mtx44_Translate(mtx, mtx, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, mtx);
     }

@@ -399,9 +399,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
             Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
-            Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-            Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-            Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+            Matrix4_RotateZXY(m, self->rotation);
             Mtx44_Translate(m, m, self->position);
             if (self->sprite.animated != 0) {
                 sub->fx->BossGaraga_FollowItem(m, sub->u18.animSpeed);

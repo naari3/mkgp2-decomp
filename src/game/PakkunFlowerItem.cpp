@@ -123,9 +123,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     if (w->thrown != 0) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }

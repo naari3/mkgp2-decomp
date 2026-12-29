@@ -190,9 +190,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
     if (sub->u00.flag != 0) {
         Matrix4_Identity(m44);
         Mtx44_Scale_Uniform(self->scale, m44, m44);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m44, m44);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m44, m44);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m44, m44);
+        Matrix4_RotateZXY(m44, self->rotation);
         Mtx44_Translate(m44, m44, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m44);
     }

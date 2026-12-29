@@ -166,9 +166,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
     if (state->applyTransform) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
-        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
-        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
+        Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
         Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }

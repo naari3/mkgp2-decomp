@@ -339,9 +339,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 Matrix4_Identity(ringMtx);
                 Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ringMtx, ringMtx);
                 Mtx44_Scale_PerAxis(ringMtx, ringMtx, e->scale, e->scale, e->scale * stretchZ);
-                Matrix4_PreMultiplyRotZ(e->rot.z, ringMtx, ringMtx);
-                Matrix4_PreMultiplyRotX(e->rot.x, ringMtx, ringMtx);
-                Matrix4_PreMultiplyRotY(e->rot.y, ringMtx, ringMtx);
+                Matrix4_RotateZXY(ringMtx, e->rot);
                 Mtx44_Translate(ringMtx, ringMtx, e->pos);
                 Mtx_TransposeFromMtx44(e->slot.mtx, ringMtx);
                 e->slot.visible = 1;
@@ -392,9 +390,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     Matrix4_Identity(ring2Mtx);
                     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ring2Mtx, ring2Mtx);
                     Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, e->scale, e->scale, e->scale * stretchZ);
-                    Matrix4_PreMultiplyRotZ(e->rot.z, ring2Mtx, ring2Mtx);
-                    Matrix4_PreMultiplyRotX(e->rot.x, ring2Mtx, ring2Mtx);
-                    Matrix4_PreMultiplyRotY(e->rot.y, ring2Mtx, ring2Mtx);
+                    Matrix4_RotateZXY(ring2Mtx, e->rot);
                     Mtx44_Translate(ring2Mtx, ring2Mtx, e->pos);
                     Mtx_TransposeFromMtx44(e->slot.mtx, ring2Mtx);
                     e->slot.visible = 1;
