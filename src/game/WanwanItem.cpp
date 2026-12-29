@@ -92,8 +92,7 @@ void Item_Tick_Wanwan(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_L_05_WANWAN);
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Wanwan_Active(self, work);
@@ -323,9 +322,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_TETHER;
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -342,9 +339,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_ITEM_HIT;
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision(&wallNormal, 0) != 0) {
@@ -358,9 +353,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->velocity.y = 2.0f;
             self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
             Item_HitOff(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_WALL;
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop((-3.0f), &landed, 0) != 0) {
@@ -376,16 +369,12 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
                                                Vec3_Magnitude(&self->velocity), (-0.5235987f));
                 Item_HitOff(self);
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = ITEM_REACT_TIMEOUT;
+                Item_React(self, ITEM_REACT_TIMEOUT);
                 return;
             }
         } else {
             Item_HitOff(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_FELL;
+            Item_React(self, ITEM_REACT_FELL);
         }
         break;
     }
