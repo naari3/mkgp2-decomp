@@ -256,7 +256,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (sub->common.rollSeCh < 0) {
         sub->common.rollSeCh = SoundMgr_FindFreeSEChannel(SE_TORNADO);
         if (sub->common.rollSeCh >= 0) {
@@ -377,8 +377,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_TETHER);
+            Item_HitOffAndReact(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
@@ -391,13 +390,12 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+            Item_HitOffAndReact(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->CheckWallCollision(0, 0) != 0) {
             Item_HitOff(self);
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
@@ -416,13 +414,12 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             }
         } else {
             Item_HitOff(self);
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (work->timers[0] == 0) {
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_TIMEOUT);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }

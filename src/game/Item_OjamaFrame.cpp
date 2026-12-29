@@ -235,8 +235,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOff(self);
-    Item_React(self, 5);
+    Item_HitOffAndReact(self, 5);
 }
 
 /* On the kart it hit: circles it for up to 600 frames, until

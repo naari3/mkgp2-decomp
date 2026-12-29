@@ -223,7 +223,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             sub->StopBarrelRollSE();
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -236,7 +236,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, HITFX_LARGE);
             } else {
                 Item_HitOff(self);
-                Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 sub->StopBarrelRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;

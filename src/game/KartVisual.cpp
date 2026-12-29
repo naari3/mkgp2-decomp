@@ -61,16 +61,6 @@ inline void KartVisual::SetVisualState(int r, int restart) {
     }
 }
 
-inline void KartVisual::SetVisualState2(int r, int restart) {
-    if (r == 0) {
-        return;
-    }
-    if ((unsigned char)restart == 1) {
-        secondaryVisualStateFrames = 0;
-    }
-    secondaryVisualState = r;
-}
-
 /* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
  * KartVisual::ClearItemVisual (the self-call there passes no eq). */
 inline void KartVisual::ReapplyCompact(int item, int restart) {
@@ -130,7 +120,7 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
         SetVisualState(r, restart);
     }
     if (r2 != 0) {
-        SetVisualState2(r2, restart);
+        SetSecondaryVisualState(r2, restart);
     }
 }
 
@@ -200,7 +190,7 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
         SetVisualState(r, restart);
     }
     if (r2 != 0) {
-        SetVisualState2(r2, restart);
+        SetSecondaryVisualState(r2, restart);
     }
 }
 

@@ -118,9 +118,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     this->itemId = itemId;
-    this->owner->visual->SetPrimaryItemVisual(this->itemId, 1);
-    this->owner->audio->PlayItemConfirmSE(this->itemId);
-    this->owner->driver->itemBus->ApplyItemConfirm(this->itemId);
+    Confirm();
     return 2;
 }
 

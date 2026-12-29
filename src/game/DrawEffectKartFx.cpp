@@ -1582,8 +1582,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         Matrix4_Identity(t);
         Mtx44_Translate(t, t, self->work.offset);
         Matrix4_Multiply(m, m, t);
-        Mtx_TransposeFromMtx44(self->slot.mtx, m);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        FollowMatrix(self, m);
         break;
     }
 
@@ -2053,8 +2052,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
         Matrix4_Identity(t);
         Mtx44_Scale_PerAxis(t, t, self->scale * g_kartTrailScale.x, self->scale * g_kartTrailScale.y, self->scale * g_kartTrailScale.z);
         Matrix4_Multiply(m, t, m);
-        Mtx_TransposeFromMtx44(self->slot.mtx, m);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+        FollowMatrix(self, m);
     }
 }
 
@@ -2463,8 +2461,7 @@ void KartFx_Swing_Update(DrawEffect *self) {
     Matrix4_Identity(local);
     Mtx44_Scale_PerAxis(local, local, self->work.origin.x, self->work.origin.y, self->work.origin.z);
     Matrix4_Multiply(base, local, base);
-    Mtx_TransposeFromMtx44(self->slot.mtx, base);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+    FollowMatrix(self, base);
 }
 
 /* One speed line (FXMODEL_LINE_DASH_W) in front of the camera while the
@@ -2725,8 +2722,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
     Matrix4_Identity(rotation);
     Matrix4_PreMultiplyRotY(self->rot.y, rotation, rotation);
     Matrix4_Multiply(base, rotation, base);
-    Mtx_TransposeFromMtx44(self->slot.mtx, base);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+    FollowMatrix(self, base);
     if (self->work.flags[0] >= 0) SoundMgr_PlaySE_WithChannel(SE_KART_SPIN, self->pos, self->work.flags[0]);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
@@ -2781,8 +2777,7 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotY(Angle_Wrap(atan2f(camera.x, camera.z)), transform, transform);
     Matrix4_Multiply(base, transform, base);
     }
-    Mtx_TransposeFromMtx44(self->slot.mtx, base);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
+    FollowMatrix(self, base);
     DrawEffect_TickTimers(self->work.timers);
 }
 

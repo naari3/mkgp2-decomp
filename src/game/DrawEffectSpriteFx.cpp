@@ -1450,7 +1450,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

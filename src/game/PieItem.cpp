@@ -235,7 +235,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                         InitializeParticle(effect, item, context, 0, 0.0f);
                     }
                 }
-                Vec3_Add_DestFirst(&item->velocity,&item->velocity,&item->hitImpulse);
+                Item_ApplyHitImpulse(item);
                 Item_PopUp(item, 0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
@@ -245,7 +245,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             return;
         }
         if(item->CheckWallCollision(&wall,0)) {
-            Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
+            Item_Stop(item);
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
                 context->u14.groundY=Vec3_ToYaw(&wall);
@@ -314,7 +314,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude(&item->velocity)<0.3f) {
                     Item_HitOff(item);
-                    Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
+                    Item_Stop(item);
                     PieItem_React(item, ITEM_REACT_LANDED);
                     return;
                 }

@@ -27,6 +27,7 @@
 #include "game/JointByName.h"
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
+#include "game/ItemMotionInline.h"
 
 /* Defined below. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
@@ -333,7 +334,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
@@ -351,8 +352,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             self->velocity.y = 2.0f;
             self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity));
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_WALL);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop((-3.0f), &landed, 0) != 0) {
@@ -367,13 +367,11 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 }
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
                                                Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-30.0f)));
-                Item_HitOff(self);
-                Item_React(self, ITEM_REACT_TIMEOUT);
+                Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
                 return;
             }
         } else {
-            Item_HitOff(self);
-            Item_React(self, ITEM_REACT_FELL);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
         }
         break;
     }

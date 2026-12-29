@@ -134,7 +134,6 @@ struct KartVisual {
     void FlushRenderIfReady();
     void FlushPendingRender();
     void SetVisualState(int r, int restart);
-    void SetVisualState2(int r, int restart);
     void ReapplyCompact(int item, int restart);
 };
 

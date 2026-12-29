@@ -195,8 +195,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         return;
     }
     if (state->timers[0] == 0) {
-        Item_HitOff(self);
-        Item_React(self, ITEM_REACT_TIMEOUT);
+        Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
     }
 }
 

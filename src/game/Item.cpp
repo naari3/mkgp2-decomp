@@ -519,7 +519,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         scale = 10.0f * charaScale;
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, KARTJOINT_TERESA));
+        KartDriver_GetJoint13_WorldPos(&kartCenter, target);
         Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
         dist = Vec3_Magnitude(&fromKart);
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
@@ -1701,8 +1701,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
         item->common.target->GrantItemIfBounded(ItemAlias_HitRemapLookup(item->kind), 0);
         return 1;
     }
-    Mtx44_GetTranslation_RowMajor(
-        &jointPosition, KartDriver_GetJointByIdx(item->common.target, KARTJOINT_TERESA));
+    KartDriver_GetJoint13_WorldPos(&jointPosition, item->common.target);
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);
