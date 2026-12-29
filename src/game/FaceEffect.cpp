@@ -675,6 +675,7 @@ void clFaceEffect::FadeOut() { state = STATE_FADE_OUT; }
 
 void clFaceEffect::Hide() { state = STATE_RESET; }
 
+/* Whether no mark is coming or going (reset, idle or shown). */
 bool clFaceEffect::IsIdle() {
     int s = state;
     bool r = false;

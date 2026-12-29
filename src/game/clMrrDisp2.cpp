@@ -54,6 +54,7 @@ struct clMrrItemEffect {
 extern "C" {
 #include <dolphin/gx/GXEnum.h>
 }
+/* Advances a counter one frame, stopping at its duration. */
 inline void MrrTweenTick(clCounterInterface *t) {
     t->frame++;
     short limit = t->duration;
@@ -566,6 +567,7 @@ static float Complement(float value) {
     return value;
 }
 
+/* bias + factor * (1 - offset / range). */
 static float ScaleFromOffset(float offset, float range, float factor, float bias) {
     range = offset / range;
     range = Complement(range);
@@ -679,6 +681,7 @@ static void SubtractScaled(RivalVector *out, RivalVector *direction, float amoun
     scaled.Scale(amount);
     out->Sub(scaled);
 }
+/* The direction from b to a after turning by angle. */
 static float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
     float x = ax - bx;
     float z = az - bz;

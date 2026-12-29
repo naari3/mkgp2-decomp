@@ -220,10 +220,11 @@ void clCSPartsContPlayerBT::BeginClose() {
     }
 }
 
+/* The slots waiting or at the entry figure. */
 int clCSPartsContPlayerBT::CountFlagged() {
     int n = 0;
     for (int i = 0; i < 4; i++) {
-        if (slotState[i] == 1 || slotState[i] == 3) {
+        if (slotState[i] == SLOT_WAITING || slotState[i] == SLOT_FIGURE) {
             n++;
         }
     }
