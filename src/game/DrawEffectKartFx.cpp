@@ -4520,3 +4520,21 @@ const char *g_mutekiStarJointNames[3] = {
     "muteki_muteki_p_joint",
     "muteki_muteki_y_joint"
 };
+
+/* ASSUMED: a function the linker dropped. The file's pool starts with 2.0f,
+ * 0.0f, 1.0f, 0.1f, 5.0f, 3.0f, 0.2f and 0.05f, in that order, ahead of the
+ * constants of the code that survives. Under -inline deferred the last
+ * function of the file is generated first, so something here used those
+ * eight first; no surviving function uses them in that order, and its name
+ * and body are not known. With it the unit owns its whole pool (.sdata2 to
+ * 0x806D53E0) instead of reading 129 literals from two data-only units. */
+extern "C" void KartFx_Unused(float *params) {
+    params[0] = 2.0f;
+    params[1] = 0.0f;
+    params[2] = 1.0f;
+    params[3] = 0.1f;
+    params[4] = 5.0f;
+    params[5] = 3.0f;
+    params[6] = 0.2f;
+    params[7] = 0.05f;
+}

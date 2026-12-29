@@ -105,12 +105,12 @@ their own line or above their block); every mark is its own reason.
 | Vtables the compiler emits from a class | 427 of 427, 426 with their original name |
 | Type names with one definition | 481 of 482 |
 | Members still called `unk_` / `field_` (game headers) | 11 |
-| Initialised data defined by the unit that uses it | 100.0 % (2213412 of 2213976 bytes) |
+| Initialised data defined by the unit that uses it | 100.0 % (2213956 of 2213976 bytes) |
 | Functions with a name | 7611 of 7611 |
-| Data symbols with a name (of those that need one) | 8778 of 8949 (98.1 %); 171 unnamed ones a source still uses by name |
+| Data symbols with a name (of those that need one) | 8780 of 8792 (99.9 %); 12 unnamed ones a source still uses by name |
 | Accesses by byte offset (game) | 0 |
 | Source units named by address | 0 of 463 |
-| Data-only units | 2 (`src/game/autodata`: DrawEffectKartFx's two pools) |
+| Data-only units | 0 (12-29: DrawEffectKartFx owns its pool) |
 | Marked fakematches | 12 comments in 11 files |
 | Units reordered after compiling / with a declared extab order | 0 / 0 |
 | Code-generation pragmas (restoration.py's count) | 1 |
@@ -135,17 +135,12 @@ their own line or above their block); every mark is its own reason.
    src/game/LavaSplash.cpp (stand-ins; see above),
    src/game/kartmove/KartMovement.cpp, include/triforce/acsocket_staging.h,
    src/thp/THPDec.c. Each comment names the natural form that was tried.
-3. **DrawEffectKartFx's pool** (the two data-only units and the 129
-   imported literals, "Object rewrites after the compiler" below): it needs a
-   function the link dropped. One unreferenced function storing 2.0f, 0.0f,
-   1.0f, 0.1f, 5.0f, 3.0f, 0.2f, 0.05f last in the file makes main.dol
-   identical (lane 1, 12-28), but the body is a guess, so it is not added.
-4. **clDNStartDino's two named constants** (12-29; the other 25 are plain
+3. **clDNStartDino's two named constants** (12-29; the other 25 are plain
    literals again and the `lbl_` names are gone): 0.5 (kEmberRandCenter) and
    0.7 (kEmberRandSpan) are objects defined behind their readers, because
    Hinoko::Spawn changes registers when it reads them as literals. They go
    when the literal form keeps the code.
-5. **Zero data no source defines**: `python3 -I tools/zero_data_survey.py`
+4. **Zero data no source defines**: `python3 -I tools/zero_data_survey.py`
    lists 6 ranges (12-29). Game's one: .sbss 0x806D2238 (g_dvdLoadCallback,
    read by BootDispatcher.cpp and DVDLoad.cpp, lying between sysdolphin's
    wobj.c and class.c). The boot text console (BootText.cpp) and the sprite
@@ -154,9 +149,9 @@ their own line or above their block); every mark is its own reason.
    neighbours', so the files are ASSUMED. The rest is library data (Debug_BBA, the
    global destructor chain, errno) and two unread .bss ranges. Recipe:
    `tools/own_zero_data.py`, docs/thread_tips.md "Zero data to its owner".
-6. **Data a source still names by address.** restoration.py counts 171
-   unnamed symbols that sources reach by name; nearly all are compiler-made
-   (pool constants, strings) and go with their pool. Recount 12-29 11:10Z
+5. **Data a source still names by address.** restoration.py counts 12
+   unnamed symbols that sources reach by name (171 until DrawEffectKartFx's
+   pool came home, 12-29). Recount 12-29 11:10Z
    (lane 1): src/game and include/game spell 9 objects with an address
    name, each with its reason beside it: no reader
    (clEnemyThink_bss_806D1910/1914, FaceEffect_rodata_803DB4B8,
@@ -168,13 +163,13 @@ their own line or above their block); every mark is its own reason.
    name a former file. `docs/notes/data_to_name.tsv` lists the six that
    are not compiler-made data (regenerated 12-29). No name is guessed: an object gets one only when its
    readers show what it is.
-7. **unk members, 14**: KartTuningEntry.h unk08/unk0C/unk34/unk54,
+6. **unk members, 14**: KartTuningEntry.h unk08/unk0C/unk34/unk54,
    KartDriver.h unk230, KPPlayerKart.h unkD8, clCarObject.h unkEC/unk100,
    LauncherItemWork.h unk_01C (all written only), amsys.h unk11/unk5C and
    acsocket_private.h unk08 (board state no code reads), and autodata.h's
    three raw word types (unk32/unk16/unk8, the type of autodata until it gets
    its own). Their use cannot name them.
-8. **Library declarations and types**: outside src/game every hand
+7. **Library declarations and types**: outside src/game every hand
    prototype, type copy and pragma has a reason (SDK headers that pull MSL's
    `<stdarg.h>`, the AM library's headers typing its functions on other
    structs, C math declarations whose removal changes the image, zlib's own
@@ -182,10 +177,10 @@ their own line or above their block); every mark is its own reason.
    stay where the SDK header would pull MSL's libc headers, which game units
    are built without (adding MSL's include path to a unit is a configure.py
    change per unit, untried). `tools/host_check.py` covers game units only.
-9. **Weak names from `tools/extab_user_renames.json`** (car.cpp's four
+8. **Weak names from `tools/extab_user_renames.json`** (car.cpp's four
    StlList_*, KartMovement.cpp's GroundHeight destructor, MnCardSys.cpp's
    `@788`): lane 3, "Object rewrites after the compiler" below.
-10. **Case-only file name**: RankLog.cpp would be ranklog.cpp (the name in
+9. **Case-only file name**: RankLog.cpp would be ranklog.cpp (the name in
     its strings); left alone for Windows checkouts.
 
 ## Object rewrites after the compiler (lane 2, 12-28)
@@ -198,13 +193,13 @@ more clean builds with a step switched off.
 | Step (tool) | What it changes | Objects | Needed for main.dol? | Proper fix | State |
 |---|---|---|---|---|---|
 | postprocess_sdata2, "export" | an `@N` literal in `.sdata2` gets the target's name and global binding | 117 (MSL math, most item units, BlockItem, CalcSoundDirection, ...), 1245 literals | no: a clean build with exports switched off gives the same main.dol (no other object reads one of these names) | none for main.dol; the names only line up objdiff's data symbols | leave, or move the naming into the report step |
-| postprocess_sdata2, "import" | an `@N` literal becomes an undefined reference to another unit's pool entry | DrawEffectKartFx 129 (12-29: no other unit left; cobj.c and clEzNamCam2 have none now, their undefined .sdata2 symbols are named objects they read by name) | yes | the literals in the unit that reads them, in the target's order | DrawEffectKartFx only: needs a function the link dropped (lane 1, 12-28: one unreferenced function storing 2.0f, 0.0f, 1.0f, 0.1f, 5.0f, 3.0f, 0.2f, 0.05f last in the file makes main.dol identical); a guessed body, so not added. Measured 12-29 (lane 3) from the built objects' undefined symbols that symbols.txt places in .sdata2 |
+| postprocess_sdata2, "import" | an `@N` literal becomes an undefined reference to another unit's pool entry | none since 12-29 (DrawEffectKartFx's 129 went: an ASSUMED dropped function, KartFx_Unused, gives the unit its whole pool; cobj.c and clEzNamCam2 have none, their undefined .sdata2 symbols are named objects they read by name) | no longer | the literals in the unit that reads them, in the target's order | done; the import branch of postprocess_sdata2.py now renames nothing. Measured 12-29 (lane 3) from the built objects' undefined symbols that symbols.txt places in .sdata2 |
 | postprocess_extab_user, target_names | local `@N` objects and extab entries get the names the split target object uses (`@etb_`/`@eti_`, `lbl_`, `jumptable_`) | 380 extab units, about 24,700 symbols | no: a clean build without this renaming gives the same main.dol (SDK data in the report drops 236,396 to 236,060 bytes) | none for main.dol | leave |
 | postprocess_extab_user, tools/extab_user_renames.json | weak function names, `active:` (force_active) | car.cpp 4 (StlList_*), KartMovement.cpp (GroundHeight destructor), MnCardSys.cpp (`@788`, active) | yes | per entry: the real template or class, a reader of the object | lane 3 since 12-29 (the fable thread stopped). car.cpp: the four are MSL's `__list_imp<const void*>::remove_if` and `__list_deleter<const void*>` erase/insert/ctor, and the image has them twice, car.cpp's copy (0x80052508..0x80052744) and a later unit's (0x8005FE04..; symbols.txt already gives that one the mangled names); with one name the linker keeps one weak copy, so the rename keeps both. KartMovement.cpp: the target's exception table names Vec3c's destructor for a local of one float; tried 12-29 a Vec3c local instead (rename entry removed): the constructor's frame grows by 8 and its stores move, main.dol changes. MnCardSys.cpp: lbl_803BFF08 is "clYTaskManager<clMnTaskInterface>", the RTTI name the compiler writes with the class's table; the image's table and record of that class are clEzNamCam2's (0x804E533C, 0x806D0040, whose record points at clEzNamCam2's own name 0x803BE658), so nothing reads MnCardSys's copy and our link drops it; the original kept it. No source form gives an unread string a reader without adding one. |
 | mwcc_sjis_ctor_bridge rule (configure.py) | runs postprocess_extab_user on five units without extab | jvsio, JigenBakudanItem, PieItem, Rumble, PlayerData_FromLegacyCard | no: none of them has a json entry left, so only the target_names step runs | drop them from the list once the report does not need the names | leave |
 | reorder_extab (from postprocess_extab_user) | puts extabindex in address order; extab in a declared order | every extab unit; tools/extab_order.json declares 0 | extabindex order: MWLD refuses an index out of order | none | done for extab order |
 | dtk extab clean --padding | writes the original padding bytes into extab entries | 375 units (232 with bytes, 143 empty) | yes | none: the original's padding is whatever the compiler left there | standard dtk step |
-| postprocess_autodata | drops `.comment`, pins 4-byte alignment (align4.txt) | sdata2_806D51BC, sdata2_806D52E0 (12-29: the only files left in src/game/autodata) | yes, while the data has no unit of its own | define the objects in the unit that owns the range | both are DrawEffectKartFx's pool: the same dropped function as the import row (lane 1, 12-28). rodata_803F1C9C (MWRTTI), sdata2_806DA570, sdata2_806DA080 and sdata2_806DB500 went 12-28 |
+| postprocess_autodata | drops `.comment`, pins 4-byte alignment (align4.txt) | none since 12-29 (src/game/autodata holds only align4.txt, which lists nothing) | no | define the objects in the unit that owns the range | done: the last two, sdata2_806D51BC and sdata2_806D52E0, were DrawEffectKartFx's pool (see the import row). rodata_803F1C9C (MWRTTI), sdata2_806DA570, sdata2_806DA080 and sdata2_806DB500 went 12-28 |
 
 How it was measured: a wrapper around each postprocess command compared the
 object's symbol table and section list before and after the step (local

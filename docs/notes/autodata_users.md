@@ -1,13 +1,15 @@
 # Who reads the data left in src/game/autodata (lane 3, 2026-12-24)
 
+2026-12-29 (lane 1): every unit below is gone; src/game/autodata holds no data
+file now (the last two, DrawEffectKartFx's pool, went with an ASSUMED dropped
+function). The table is kept as the record of who read what.
+
 Data-only units (src/game/autodata) and the units that use their objects (from the built objects' undefined symbols).
 
 | autodata unit | objects | unused | users (objects used) |
 |---|---|---|---|
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
 | sdata2_806D2380 | 9 | 0 | Terrain 9 |
-| sdata2_806D51BC | 73 | 0 | DrawEffectKartFx 73 |
-| sdata2_806D52E0 | 56 | 0 | DrawEffectKartFx 56 |
 | sdata2_806D7048 | 28 | 0 | clCGameDK 28 |
 | sdata2_806D8798 | 50 | 0 | resultscene/resultscene_nm1 50, BattleContinueScene 26, CardCreditFlow 26, clCSSceneAccoladeTA 26, clCSSceneNextRaceBT 26, clFlowCard 26 |
 | sdata2_806D9960 | 82 | 0 | clFlowCard 73, clFlowEntry 9 |

@@ -941,6 +941,10 @@ trees take about 10 GB with `--keep`.
   function at the end of the source that the linker dead-stripped). Writing
   one to place them would be an invented function, so 0x806D51BC..0x806D53E0
   stays in autodata and postprocess_sdata2 names the literals.
+  12-29 (lane 1): done as in QuadFrame and ISESlot: an ASSUMED dropped
+  function `KartFx_Unused` at the end of the file stores the eight in that
+  order, the unit owns 0x806D51A0..0x806D53E0, and both autodata files and
+  the 129 imports are gone (main.dol unchanged).
 - Literal versus named constant, what changed when the pool came home:
   `x != 0.0f` loads the literal first where the target loads x first: write
   `if (x)` (and `if (!x)` for `== 0.0f`); a double local compared with a
