@@ -9,7 +9,6 @@
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
 #include <dolphin/gx/GXStruct.h>
-#include "game/types/WGPipe.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_MObj.h"
 #include "game/types/MObjView.h"
@@ -659,15 +658,9 @@ float g_randTable48[49] = {
 void AdjustColorMObj_InitClass(void);
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
-#define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
-static void GXPosition3f32__DebugDraw(float x, float y, float z) {
-    GXFIFO.f32 = x;
-    GXFIFO.f32 = y;
-    GXFIFO.f32 = z;
-}
 
 }
 #include "game/miyazakishare/DListUtil.h"
@@ -1863,7 +1856,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
     DebugDraw_LoadView(cobj);
     GXBegin(GX_POINTS, GX_VTXFMT0, 1);
-    GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
+    GXPosition3f32(p0->x, p0->y, p0->z);
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
@@ -1881,8 +1874,8 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     }
     DebugDraw_LoadView(cobj);
     GXBegin(GX_LINES, GX_VTXFMT0, 2);
-    GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
-    GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
+    GXPosition3f32(p0->x, p0->y, p0->z);
+    GXPosition3f32(p1->x, p1->y, p1->z);
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
@@ -1900,10 +1893,10 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
     DebugDraw_LoadView(cobj);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
-    GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
-    GXPosition3f32__DebugDraw(p2->x, p2->y, p2->z);
-    GXPosition3f32__DebugDraw(p3->x, p3->y, p3->z);
+    GXPosition3f32(p0->x, p0->y, p0->z);
+    GXPosition3f32(p1->x, p1->y, p1->z);
+    GXPosition3f32(p2->x, p2->y, p2->z);
+    GXPosition3f32(p3->x, p3->y, p3->z);
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
@@ -1946,10 +1939,10 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
     float nd = -depth;
     float nw = -w;
     float nh = -h;
-    GXPosition3f32__DebugDraw(nw, h, nd);
-    GXPosition3f32__DebugDraw(w, h, nd);
-    GXPosition3f32__DebugDraw(w, nh, nd);
-    GXPosition3f32__DebugDraw(nw, nh, nd);
+    GXPosition3f32(nw, h, nd);
+    GXPosition3f32(w, h, nd);
+    GXPosition3f32(w, nh, nd);
+    GXPosition3f32(nw, nh, nd);
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 
