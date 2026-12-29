@@ -38,11 +38,10 @@ inline clScreenEffect *clScreenEffect::Create() {
     return GetInstance();
 }
 
-/* GX setup shared by the screen-space effects. */
-extern "C" {
-GXTexObj *BackupBuffer_InitAsTexture(); /* BootDispatcher.cpp; its header stays free of the GX types */
-}
+/* BootDispatcher.cpp; its header stays free of the GX types. */
+extern "C" GXTexObj *BackupBuffer_InitAsTexture();
 
+/* GX setup shared by the screen-space effects. */
 static void ScreenProjection(Mtx44 projection) {
     C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
     GXSetProjection(projection, GX_ORTHOGRAPHIC);
