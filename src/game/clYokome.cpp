@@ -48,22 +48,42 @@ JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
  * addresses its strings and the job table from the start of the section. */
 #include "game/speed_curves.h"
 
+/* JobEntry::type, by the names in g_yokomeJobs. */
+enum YokomeJob {
+    YOKOME_GAME_PARAMETER = 0,
+    YOKOME_SCREEN_ADJUST = 1,
+    YOKOME_EZ_TITLE = 2,
+    YOKOME_PARTICLE = 3,
+    YOKOME_UNLISTED_4 = 4,
+    YOKOME_MENU = 5,
+    YOKOME_ITEM_SETTING = 6,
+    YOKOME_CUP_SELECT = 7,
+    YOKOME_PERFORMANCE = 8,
+    YOKOME_UNLISTED_9 = 9,
+    YOKOME_GAME_FONT = 10,
+    YOKOME_TEV_SETTING = 11,
+    YOKOME_NEW_SPRITE = 12,
+    YOKOME_OLD_SPRITE = 13,
+    YOKOME_MENU_DISP = 14,
+    YOKOME_RESULT_DISP = 15
+};
+
 /* The mode select menu: scene type and the name it is listed under. */
 static const JobEntry g_yokomeJobs[14] = {
-    { 14, "Menu Disp" },
-    { 5, "Menu test." },
-    { 15, "Result Disp" },
-    { 6, "Item Setting" },
-    { 7, "Cup Select Viewer." },
-    { 11, "TEV Setting test." },
-    { 0, "Game parameter." },
-    { 1, "Screen Adjust." },
-    { 10, "GameFont test." },
-    { 2, "Ez title." },
-    { 3, "Particle test." },
-    { 8, "Performance test." },
-    { 12, "New sprite test." },
-    { 13, "Old sprite sample." }
+    { YOKOME_MENU_DISP, "Menu Disp" },
+    { YOKOME_MENU, "Menu test." },
+    { YOKOME_RESULT_DISP, "Result Disp" },
+    { YOKOME_ITEM_SETTING, "Item Setting" },
+    { YOKOME_CUP_SELECT, "Cup Select Viewer." },
+    { YOKOME_TEV_SETTING, "TEV Setting test." },
+    { YOKOME_GAME_PARAMETER, "Game parameter." },
+    { YOKOME_SCREEN_ADJUST, "Screen Adjust." },
+    { YOKOME_GAME_FONT, "GameFont test." },
+    { YOKOME_EZ_TITLE, "Ez title." },
+    { YOKOME_PARTICLE, "Particle test." },
+    { YOKOME_PERFORMANCE, "Performance test." },
+    { YOKOME_NEW_SPRITE, "New sprite test." },
+    { YOKOME_OLD_SPRITE, "Old sprite sample." }
 };
 
 #include <dolphin/os.h>
@@ -82,29 +102,29 @@ public:
     virtual ~clYokome();
 };
 
-/* The scene for a g_yokomeJobs type. Only "Item Setting" (6) and "Result
- * Disp" (15) have their own; every other entry opens the menu system, so
+/* The scene for a g_yokomeJobs type. Only "Item Setting" and "Result
+ * Disp" have their own; every other entry opens the menu system, so
  * most of the list's tests no longer exist in this build. */
 static clSceneInterface *CreateJob(int type) {
     switch (type) {
-    case 6:
+    case YOKOME_ITEM_SETTING:
         return clItemViewer_Create();
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
+    case YOKOME_GAME_PARAMETER:
+    case YOKOME_SCREEN_ADJUST:
+    case YOKOME_EZ_TITLE:
+    case YOKOME_PARTICLE:
+    case YOKOME_UNLISTED_4:
+    case YOKOME_MENU:
+    case YOKOME_CUP_SELECT:
+    case YOKOME_PERFORMANCE:
+    case YOKOME_UNLISTED_9:
+    case YOKOME_GAME_FONT:
+    case YOKOME_TEV_SETTING:
+    case YOKOME_NEW_SPRITE:
+    case YOKOME_OLD_SPRITE:
+    case YOKOME_MENU_DISP:
         return clMnSystem_Create();
-    case 15:
+    case YOKOME_RESULT_DISP:
         return new clResultType00;
     default:
         return 0;
