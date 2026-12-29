@@ -1748,8 +1748,7 @@ inline void clModel::Draw() {
     }
     if (def->flags & MODEL_NOT_CULLED) {
         if (def->flags & MODEL_ANIMATED) {
-            HSD_JObjReqAnimAll(jobj, frame);
-            HSD_JObjAnimAll(jobj);
+            Animate();
         }
         HSD_JObjDispAll(jobj, 0, 7, 0);
         return;

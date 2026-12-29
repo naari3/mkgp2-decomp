@@ -6,6 +6,7 @@
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemFinish.h"
 #include <dolphin/mtx.h>
 #include "game/WarpDashMgr.h"
@@ -201,11 +202,6 @@ int ItemObject::IsContactActive()
         return 0;
     }
     return 0;
-}
-
-static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
-    Vec2_RotateY(&probe, &probe, yaw);
-    Vec3_Add_DestFirst(&probe, &probe, &origin);
 }
 
 /* Counts the hit for the thrower's results (clRankLog), when a player kart

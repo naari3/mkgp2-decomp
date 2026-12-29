@@ -262,8 +262,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 Vec3_Lerp(&mid, probes[0], probes[1], 0.5f);
                 work->angle = Vec3_HorizontalYawTo(&self->position, &mid);
                 Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
-                Vec2_RotateY(&ahead, &ahead, work->angle);
-                Vec3_Add_DestFirst(&ahead, &ahead, &self->position);
+                TurnAndMove(ahead, work->angle, self->position);
                 if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
                     for (i = 0; i < 2; i++) {
                         if (i != 0) {
@@ -272,8 +271,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                             ang = Angle_Wrap(DEG_TO_RAD(90.0f) + work->angle);
                         }
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
-                        Vec2_RotateY(&side, &side, ang);
-                        Vec3_Add_DestFirst(&side, &side, &self->position);
+                        TurnAndMove(side, ang, self->position);
                         if (ItemObject_RaycastWall(self->position, side, &hit2, &hit2) != 0) {
                             if (i == 0) {
                                 Vec2_RotateY(&self->velocity, &self->velocity, (DEG_TO_RAD(-10.0f)));

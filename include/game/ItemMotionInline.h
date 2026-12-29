@@ -92,4 +92,10 @@ inline void ItemObject::AccelForClass(float cap50, float cap)
     AccelClampVelocity(g_ccClass == CCCLASS_50 ? cap50 : cap, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
 }
 
+/* Turns probe by yaw and moves it to stand off origin. */
+static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
+    Vec2_RotateY(&probe, &probe, yaw);
+    Vec3_Add_DestFirst(&probe, &probe, &origin);
+}
+
 #endif /* GAME_ITEMMOTIONINLINE_H */
