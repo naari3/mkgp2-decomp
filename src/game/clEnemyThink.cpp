@@ -174,9 +174,9 @@ static void TransformOffset(const Matrix44 *matrix, Vec *offset) {
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
 static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
     float *dst = &out.x;
-    *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
-    *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
-    *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
+    *dst++ = z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]) + mat.m[3][0];
+    *dst++ = z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]) + mat.m[3][1];
+    *dst++ = z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]) + mat.m[3][2];
 }
 
 /* A computer kart's frame: the posture and drive step set the speed range,

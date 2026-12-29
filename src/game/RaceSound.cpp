@@ -547,7 +547,7 @@ void RaceSound::Update() {
                 SoundMgr_SetVolume(SE_CONGA_LOOP, 127.0f * loopBFFade);
             }
             duck =
-                1.0f - Saturate<float>(loopBFFade + (speakerLoopFade + powerUpLoopFade), 0.0f, 1.0f);
+                1.0f - Saturate<float>(speakerLoopFade + powerUpLoopFade + loopBFFade, 0.0f, 1.0f);
         }
         if (old != duck) {
             UpdateBgmVolume(0);

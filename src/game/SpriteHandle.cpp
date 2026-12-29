@@ -385,8 +385,8 @@ void SpriteHandle::UpdateCorners() {
     if (scaleY < 0.0f) {
         uvFlip |= 2;
     }
-    float w = sx * (texW * (float)__fabs(scaleX));
-    float h = sy * (texH * (float)__fabs(scaleY));
+    float w = texW * (float)__fabs(scaleX) * sx;
+    float h = texH * (float)__fabs(scaleY) * sy;
     float sn = LUTTrig_SinRad(rot);
     float cs = LUTTrig_CosRad(rot);
     if (kind == 9) {

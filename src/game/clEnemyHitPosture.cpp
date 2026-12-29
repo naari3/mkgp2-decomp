@@ -258,7 +258,7 @@ void clEnemyHitGaraga::Update() {
     int e = d - timer;
     float scale = 1.0f;
     float h;
-    float ang = k * ((1.0f / (float)d) * (float)e);
+    float ang = (1.0f / (float)d) * (float)e * k;
     if (e < 0) {
         h = 0.0f;
         scale -= h;

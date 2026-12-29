@@ -20,6 +20,10 @@ Rules:
     temp    `T v = e; x = v;` becomes `x = e;`.
     once    `T v = a->b; f(v);` becomes `f(a->b);` (v used nowhere else; only a
             path or a call with at most one plain argument).
+    order   `a + (b + c)` becomes `b + c + a`, `a * (b * c)` `b * c * a`: the
+            compiler takes the bracket first either way (a leading number
+            stays in front: `2.0f * (a * b)`).
+    flip    `0.0f < x` becomes `x > 0.0f`.
 
 `(a < b) ? 1 : 0` to `a < b` and `if (a < b) return 1; return 0;` to
 `return a < b;` were tried the same way (12-29): none of 33 places match.
@@ -312,10 +316,48 @@ def once(m):
     return new
 
 
+TERM = (r'(?:-?[\w.]+(?:(?:->|\.)\w+|\[[^\[\]]*\])*'
+        r'(?:\((?:[^()]|\([^()]*\))*\))?(?:(?:->|\.)\w+|\[[^\[\]]*\])*)')
+FIRST = re.compile('|'.join(r'(?<=%s)(%s) ([+*]) \(' % (b, TERM) for b in ('= ', r'\(', ', ', 'return ', r'\( ')))
+LITERAL = re.compile(r'-?\d')
+
+
+def order(text):
+    """a + (b + c) and a * (b * c) with the bracket first: b + c + a, b * c * a."""
+    found = []
+    for m in FIRST.finditer(text):
+        term, op = [g for g in m.groups() if g is not None][:2]
+        start, end, depth = m.start(), m.end(), 1
+        while end < len(text) and depth and text[end] != ';':
+            depth += (text[end] == '(') - (text[end] == ')')
+            end += 1
+        inner = text[m.end():end - 1]
+        if depth or LITERAL.match(term) and (op == '*' or LITERAL.match(inner)):
+            continue
+        flat, level = '', 0
+        for c in inner:
+            level -= c in ')]'
+            flat += c if level == 0 else ''
+            level += c in '(['
+        used = re.findall(r' ([-+*/%<>?&|=!:]+) ', flat)
+        if not used or ',' in flat or any(o not in ('+-*/' if op == '+' else '*') for o in used):
+            continue
+        if re.match(r'\s*[*/%]' if op == '+' else r'\s*[-+*/%]', text[end:end + 4]):
+            continue
+        found.append((text.count('\n', 0, start), text[:start] + inner + ' ' + op + ' ' + term + text[end:],
+                      text.count('\n', 0, start)))
+    return found
+
+
+MIRROR = {'<': '>', '>': '<', '<=': '>=', '>=': '<=', '==': '==', '!=': '!='}
+
+
 RULES = {
     'blocks': blocks, 'decls': decls, 'fors': fors, 'elseif': elseif,
     'compound': by_pattern(r'^(\s*)([\w.>\[\]-]+) = \2 ([-+*/|&^]) ([^;\n]+);', compound),
-    'index': index,
+    'flip': by_pattern(r'(\(|&& |\|\| )(-?\d[\w.]*) ([<>]=?|[=!]=) (%s)(?=\)| &&| \|\|)' % TERM,
+                       lambda m: m[1] + m[4] + ' ' + MIRROR[m[3]] + ' ' + m[2]),
+    'index': index, 'order': order,
     'temp': by_pattern(r'^( *)((?:const |unsigned |signed |struct )*[A-Za-z_][\w:]*(?: ?\*+| ))\s*(?:const )?(\w+) = ([^;]+);\s*\n( *)([^;\n{}]* = |return )\3;', temp),
     'once': by_pattern(r'^( *)((?:const |unsigned |signed |struct )*[A-Za-z_][\w:]*(?: ?\*+| ))\s*(?:const )?(\w+) = '
                        r'((?:[\w:]|->|\.|\[\w+\])+(?:\([\w>.-]*\))?);\s*\n( *)([^\n]*)$', once),

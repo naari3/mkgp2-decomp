@@ -2614,8 +2614,8 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
     if (id >= 80) {
         return;
     }
-    float hw = sx * (0.5f * g_attractSprites[id].w);
-    float hh = sy * (0.5f * g_attractSprites[id].h);
+    float hw = 0.5f * g_attractSprites[id].w * sx;
+    float hh = 0.5f * g_attractSprites[id].h * sy;
     if (rot != 0.0f) {
         float s = LookupSin(rot);
         float c = LookupCos(rot);

@@ -325,17 +325,17 @@ void AnimState::SetSpeed(float speed) {
 }
 
 float AnimState::GetTotalScaleX() {
-    return scale[3].x * (scale[2].x * (scale[0].x * scale[1].x));
+    return scale[2].x * (scale[0].x * scale[1].x) * scale[3].x;
 }
 
 float AnimState::GetTotalScaleY() {
-    return scale[3].y * (scale[2].y * (scale[0].y * scale[1].y));
+    return scale[2].y * (scale[0].y * scale[1].y) * scale[3].y;
 }
 
 float AnimState::GetTotalScaleZ() {
-    return scale[3].z * (scale[2].z * (scale[0].z * scale[1].z));
+    return scale[2].z * (scale[0].z * scale[1].z) * scale[3].z;
 }
 
 float AnimState::GetTotalValue() {
-    return value[3] * (value[2] * (value[0] * value[1]));
+    return value[2] * (value[0] * value[1]) * value[3];
 }

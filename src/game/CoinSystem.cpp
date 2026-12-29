@@ -437,7 +437,7 @@ void CoinSystem_UpdateAll() {
             }
             PSMTXRotRad(m, 'Y', DEG_TO_RAD(180.0f) + c->rot);
             PSMTXMultVec(m, &dir, &dir);
-            PSVECScale(&dir, &dir, t * (50.0f * c->owner->GetVelocityMagnitude()));
+            PSVECScale(&dir, &dir, 50.0f * c->owner->GetVelocityMagnitude() * t);
             PSVECAdd(&c->cur, &dir, &c->cur);
             float s = LUT_Sin12Bit(180.0f * t);
             dir.x = c->owner->GetKartRootMtx()[0][1];

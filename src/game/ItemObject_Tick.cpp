@@ -1246,7 +1246,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         KartDriver_ReadMatrix(root, sub->driver);
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
-            Angle_Wrap(DEG_TO_RAD(90.0f) + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), DEG_TO_RAD(90.0f));
+            Angle_Wrap(sub->u14.angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
     }
     if (sub->timers[0] == 0) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);

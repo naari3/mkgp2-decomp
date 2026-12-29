@@ -1069,11 +1069,11 @@ static inline void MapDebugListFiles() {
                         int filter = g_miyazakiViewerFilter;
             if (filter != 0) {
                 if (filter <= 26) {
-                    char upper = filter + ('A' - 1);
-                    char lower = filter + ('a' - 1);
+                    char upper = 'A' - 1 + filter;
+                    char lower = 'a' - 1 + filter;
                     if (entry.name[0] != upper && entry.name[0] != lower) continue;
                 } else if (filter <= 36) {
-                    char digit = filter + ('0' - 27);
+                    char digit = '0' - 27 + filter;
                     if (entry.name[0] != digit) continue;
                 }
             }
@@ -1095,11 +1095,11 @@ static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
             int filter = g_miyazakiViewerFilter;
             if (filter != 0) {
                 if (filter <= 26) {
-                    char upper = filter + ('A' - 1);
-                    char lower = filter + ('a' - 1);
+                    char upper = 'A' - 1 + filter;
+                    char lower = 'a' - 1 + filter;
                     if (entry.name[0] != upper && entry.name[0] != lower) continue;
                 } else if (filter <= 36) {
-                    char digit = filter + ('0' - 27);
+                    char digit = '0' - 27 + filter;
                     if (entry.name[0] != digit) continue;
                 }
             }

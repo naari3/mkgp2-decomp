@@ -117,7 +117,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     b.z -= source.vertices[0].z;
     float ax = a.x * normalX, ay = a.y * normalY, az = a.z * normalZ;
     float bx = b.x * normalX, by = b.y * normalY, bz = b.z * normalZ;
-    float da = az + (ax + ay), db = bz + (bx + by);
+    float da = ax + ay + az, db = bx + by + bz;
     if (da > 0.0f && db > 0.0f) {
         return 0;
     }
@@ -153,7 +153,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float dy = direction.y;
     float dz = direction.z;
     float xx = nx * dx, yy = ny * dy, zz = nz * dz;
-    float denom = zz + (xx + yy);
+    float denom = xx + yy + zz;
     float reciprocal = denom;
     if (denom != 0.0f) {
         reciprocal = 1.0f / denom;
@@ -163,7 +163,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float planeX = nx * origin.x;
     float planeY = ny * origin.y;
     float planeZ = nz * origin.z;
-    reciprocal *= -(planeZ + (planeX + planeY) - distance);
+    reciprocal *= -(planeX + planeY + planeZ - distance);
     Vec3c offset;
     float offsetY = ray->delta.y;
     float offsetX = ray->delta.x;

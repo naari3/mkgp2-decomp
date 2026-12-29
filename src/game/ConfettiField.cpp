@@ -127,7 +127,7 @@ void ConfettiField::Update() {
             v.x = pieces[i].mtx[0][1];
             v.y = pieces[i].mtx[1][1];
             v.z = pieces[i].mtx[2][1];
-            pieces[i].mtx[0][3] -= swaySpeed * (d * PSVECDotProduct(&v, &up));
+            pieces[i].mtx[0][3] -= d * PSVECDotProduct(&v, &up) * swaySpeed;
             if (pieces[i].mtx[1][3] < bottom - size) {
                 pieces[i].active = 0;
             }

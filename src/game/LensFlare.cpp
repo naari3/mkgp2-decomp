@@ -232,7 +232,7 @@ void clLensFlare::Draw() {
                 }
                 model->SetJObjPositionXYZ(edgeNeg.x * t + edge.x, edgeNeg.y * t + edge.y,
                                           edgeNeg.z * t + edge.z);
-                t = scale * (0.01f * (1.5f * ((float)i / (float)dobjCount) + 1.0f));
+                t = 0.01f * (1.5f * ((float)i / (float)dobjCount) + 1.0f) * scale;
                 model->SetJObjScaleXYZ(t, t, t);
                 model->RenderJObjTree(7);
             }

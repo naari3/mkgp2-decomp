@@ -346,7 +346,7 @@ static void Project(Vec3c &n, const Vec3c &v) {
     float x = n.x * v.x;
     float y = n.y * v.y;
     float z = n.z * v.z;
-    float dot = z + (x + y);
+    float dot = x + y + z;
     n.Scale(dot);
 }
 

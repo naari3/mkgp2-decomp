@@ -3787,7 +3787,7 @@ void RaceVoice_TickMidRaceCall(void) {
             trigger = &g_voiceMidRaceTriggers[g_voiceMidRaceCheckpoint][g_voiceMidRaceIndex];
             if (trigger->lapsLeft == g_raceEntryArray[g_voiceLeaderEntry].lapsLeft &&
                 (!trigger->useLine || RaceVoice_EntryCrossedSegment(
-                                          (g_voiceMidRaceLines + ((g_cupId - 1) * 8 + g_longRoundFlag * 4)),
+                                          ((g_cupId - 1) * 8 + g_longRoundFlag * 4 + g_voiceMidRaceLines),
                                           &g_raceEntryArray[g_voiceLeaderEntry]))) {
                 if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
                     switch (g_raceEntryArray[g_voiceTopParticipantEntry].rank) {
@@ -3964,7 +3964,7 @@ void RaceVoice_TickMidRaceCall(void) {
                 return;
             }
             if (trigger->useLine && !RaceVoice_EntryCrossedSegment(
-                                        (g_voiceMidRaceLines + ((g_cupId - 1) * 8 + g_longRoundFlag * 4)),
+                                        ((g_cupId - 1) * 8 + g_longRoundFlag * 4 + g_voiceMidRaceLines),
                                         &g_raceEntryArray[g_voiceLeaderEntry])) {
                 return;
             }

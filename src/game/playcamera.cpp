@@ -556,7 +556,7 @@ void clPlayCamera::SetHeightOffset(float value)
 inline void clPlayCamera::LerpRow(const float *target, float t, float scale, int row) {
     for (int j = 0; j < 3; j++) {
         int k = row + j;
-        view.m->v[k] += t * (scale * (target[k] - view.m->v[k]));
+        view.m->v[k] += scale * (target[k] - view.m->v[k]) * t;
     }
 }
 

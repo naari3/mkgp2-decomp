@@ -1878,7 +1878,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     self->scale = 0.4f * self->work.driver->GetBoostFxSizeFactor();
     float sx = self->scale;
     float s = sinf(DEG_TO_RAD(180.0f) * self->work.streak.t);
-    float sy = self->work.streak.height * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
+    float sy = 4.0f * (self->scale * ((1.0f + s) / 2.0f)) * self->work.streak.height;
     if (self->variant != 0) {
         sy *= 0.5f;
     }
@@ -2782,7 +2782,7 @@ void KartFx_Fire_Update(DrawEffect *self) {
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
     Vec *camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&displacement, &self->pos, camera);
-    Vec3_Scale(self->scale * (-12.0f * (1.0f / Vec3_Magnitude(&displacement))), &displacement, &displacement);
+    Vec3_Scale(-12.0f * (1.0f / Vec3_Magnitude(&displacement)) * self->scale, &displacement, &displacement);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &displacement);
     Vec3_Scale(self->scale, &displacement, &self->work.offset);
     Mtx44_TransformVec3(&displacement, g_drawEffectCamera.world, displacement);
@@ -4057,7 +4057,7 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     Mtx44_TransformVec3(&world, m, off);
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
-    Vec3_Scale(self->scale * (-2.5f * (1.0f / Vec3_Magnitude(&off))), &off, &off);
+    Vec3_Scale(-2.5f * (1.0f / Vec3_Magnitude(&off)) * self->scale, &off, &off);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
     DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);

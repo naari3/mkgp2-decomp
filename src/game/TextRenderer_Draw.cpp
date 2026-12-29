@@ -1242,8 +1242,8 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
         float y = cursorY * draw.text->scaleY;
         float x = cursorX * draw.text->scaleX;
         extraAdvance += draw.text->advance;
-        px = extraAdvance + (draw.text->x + (cosine * x - sine * y));
-        float py = draw.text->y + (sine * x + cosine * y);
+        px = cosine * x - sine * y + draw.text->x + extraAdvance;
+        float py = sine * x + cosine * y + draw.text->y;
         const unsigned short &glyph = draw.text->glyphs[i];
         if (glyph == GLYPH_WIDE_COUNT) {
             cursorX += specialAdvance;

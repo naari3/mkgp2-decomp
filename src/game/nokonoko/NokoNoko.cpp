@@ -485,9 +485,9 @@ void NokoNoko::Update() {
         if (yaw >= DEG_TO_RAD(360.0f)) {
             yaw -= DEG_TO_RAD(360.0f);
         }
-        pos.x += g_nokoNokoSpeedScale * (speed * LookupSin(yaw));
+        pos.x += speed * LookupSin(yaw) * g_nokoNokoSpeedScale;
         pos.y -= 1.0f;
-        pos.z += g_nokoNokoSpeedScale * (speed * LookupCos(yaw));
+        pos.z += speed * LookupCos(yaw) * g_nokoNokoSpeedScale;
         if (timer > 0) {
             timer--;
         }

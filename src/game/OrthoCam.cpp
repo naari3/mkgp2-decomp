@@ -43,7 +43,7 @@ inline CamView::CamView() {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         float nearZ = HSD_CObjGetNear(cobj);
         halfTan = tanf(0.5f * (MTXDegToRad(halfTan)));
-        right = nearZ * (halfTan * aspect);
+        right = halfTan * aspect * nearZ;
         top = nearZ * halfTan;
         left = -right;
         bottom = -top;

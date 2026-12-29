@@ -494,13 +494,13 @@ void StrPcb::OutputTick() {
         status &= 0x7F;
     }
     gain = Saturate<float>(gain, 0.0f, 1.0f);
-    g_strPcbOutputPacket[4] = intensityScale * (forceLevel * gain);
+    g_strPcbOutputPacket[4] = forceLevel * gain * intensityScale;
     if (intensityScale <= 0.0f) {
         g_strPcbOutputPacket[6] = 0;
     } else {
         g_strPcbOutputPacket[6] = damperLevel * gain;
     }
-    g_strPcbOutputPacket[8] = intensityScale * (vibrationLevel * gain);
+    g_strPcbOutputPacket[8] = vibrationLevel * gain * intensityScale;
     StateTick();
     if (linkState != STRPCB_ERROR && dirty != 0) {
         SendPacket(g_strPcbOutputPacket, 10);

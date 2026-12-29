@@ -266,7 +266,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
                 if (0.0f != b) {
                     inv = 1.0f / b;
                 }
-                float h = inv * (tri->plane[3] + (tri->plane[2] * z + (tri->plane[0] * x + b * y)));
+                float h = inv * (tri->plane[2] * z + (tri->plane[0] * x + b * y) + tri->plane[3]);
 
                 samples[index].x = x;
                 samples[index].y = y - h;
@@ -351,7 +351,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeigh
                     inv = 1.0f / b;
                 }
                 y = pos->y;
-                float h = inv * (tri->plane[3] + (tri->plane[2] * pos->z + (tri->plane[0] * pos->x + b * y)));
+                float h = inv * (tri->plane[2] * pos->z + (tri->plane[0] * pos->x + b * y) + tri->plane[3]);
                 *outHeight = y - h;
                 if (outNormal != 0) {
                     outNormal->x = tri->plane[0];
@@ -412,7 +412,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
                 if (0.0f != b) {
                     inv = 1.0f / b;
                 }
-                float h = inv * (tri->plane[3] + (tri->plane[2] * z + (tri->plane[0] * x + b * y)));
+                float h = inv * (tri->plane[2] * z + (tri->plane[0] * x + b * y) + tri->plane[3]);
 
                 y -= h;
                 if (d >= 0.0f && *outHeight <= y) {

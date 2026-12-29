@@ -1657,7 +1657,7 @@ void ClSound_UpdateVoices(void) {
         if (voice->flags & CLVOICE_DIRTY) {
             if (voice->flags & CLVOICE_DIRTY_VOLUME) {
                 unsigned int volume;
-                unsigned char scaled = (g_soundSystemVolume * (voice->volume * voice->scale)) >> 14;
+                unsigned char scaled = (voice->volume * voice->scale * g_soundSystemVolume) >> 14;
                 if (g_soundDefs[id].mode == 0) {
                     volume = (unsigned char)Clamp<int>(scaled, 0, 127);
                 } else {

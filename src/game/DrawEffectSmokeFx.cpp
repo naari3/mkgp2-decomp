@@ -539,7 +539,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         } else {
             pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
         }
-        self->slot.SetScaleUniform(pulse * (self->scale * self->work.pulseFan.size));
+        self->slot.SetScaleUniform(self->scale * self->work.pulseFan.size * pulse);
         self->work.pulseFan.t += 1.0f / 36.0f;
         if (1.0f < self->work.pulseFan.t) {
             self->state = DRAWEFFECT_STATE_RUN;

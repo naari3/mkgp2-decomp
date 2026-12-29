@@ -351,23 +351,23 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     scale = this->scale;
     x = this->x;
     scale += fade->Value();
-    item->SetItemPos(y + (childOffsets[1].y + childOrigins[variant].y), x + (childOffsets[1].x + childOrigins[variant].x));
+    item->SetItemPos(childOffsets[1].y + childOrigins[variant].y + y, childOffsets[1].x + childOrigins[variant].x + x);
     item->SetItemScale(scale);
     item->color = color;
     item->active = active;
     if (active) {
         item->Draw();
     }
-    effect->SetPos(y + (childOffsets[0].y + childOrigins[variant].y),
+    effect->SetPos(childOffsets[0].y + childOrigins[variant].y + y,
                    x + (childOffsets[0].x + childOrigins[variant].x));
     effect->scale = scale;
     DrawEffect(active);
-    SpriteHandle_SetPos(handle, x + (childOffsets[0].x + childOrigins[variant].x),
+    SpriteHandle_SetPos(handle, childOffsets[0].x + childOrigins[variant].x + x,
                         y + (childOffsets[0].y + childOrigins[variant].y));
     SpriteHandle_SetScale(handle, scale, scale);
     SpriteHandle_SetActiveFlag(handle, active);
     SpriteHandle_RecomputeCull(handle);
-    overlay->SetPos(y + (childOffsets[0].y + childOrigins[variant].y),
+    overlay->SetPos(childOffsets[0].y + childOrigins[variant].y + y,
                     x + (childOffsets[0].x + childOrigins[variant].x));
     overlay->scale = scale;
     DrawOverlay(active);

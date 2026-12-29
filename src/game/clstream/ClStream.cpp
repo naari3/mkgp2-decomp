@@ -416,7 +416,7 @@ void ClStream::FillChunk() {
             }
             DebugPrintf(" *** streaning error request:%d response:%d\n", len, r);
         }
-        memcpy((void *)((unsigned int)base + head * CLSTREAM_BUF_BYTES + fill), g_clStreamReadBuffer + (pos - aligned), n);
+        memcpy((void *)((unsigned int)base + head * CLSTREAM_BUF_BYTES + fill), pos - aligned + g_clStreamReadBuffer, n);
         pos += n;
         fill += n;
         if (fill >= CLSTREAM_BUF_BYTES) {

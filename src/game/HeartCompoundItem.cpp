@@ -122,7 +122,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         rot.z = g_heartCarryRollAmp * sinf(sub->u14.angle) + g_heartCarryRot.z;
         ofs.x = g_heartCarryOffset.x;
         s = sinf(2.0f * sub->u14.angle);
-        ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
+        ofs.y = g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp + g_heartCarryOffset.y;
         ofs.z = g_heartCarryOffset.z;
         self->HoldInHand(ofs, rot, ITEMHOLD_FADE_IN, g_heartCarryScale);
         self->rotation.y = Mtx_GetYawOfPosZ(self->sprite.matrix);

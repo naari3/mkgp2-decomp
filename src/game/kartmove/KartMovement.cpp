@@ -543,9 +543,9 @@ void KartMovement::ApplyYaw() {
 static void TransformCorner(Vec *dst, const Matrix44 *m, const Vec *v) {
     float z, y, x;
     x = v->x; y = v->y; z = v->z;
-    dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
-    dst->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
-    dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
+    dst->x = z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]) + m->m[3][0];
+    dst->y = z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]) + m->m[3][1];
+    dst->z = z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]) + m->m[3][2];
 }
 
 /* Reads the ground under the kart (terrain traction and slip, the kart slows
@@ -773,9 +773,9 @@ void KartMovement::CollisionUpdate() {
                  * TransformCorner, any quotient kept by fabsf (240 pairs tried)
                  * gives 8 lines, all register numbers. */
                 float slope = fabsf(vx / vz);
-                velocity.x = identity.v[12] + (vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]));
-                velocity.y = identity.v[13] + (vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]));
-                velocity.z = identity.v[14] + (vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]));
+                velocity.x = vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]) + identity.v[12];
+                velocity.y = vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]) + identity.v[13];
+                velocity.z = vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]) + identity.v[14];
                 float groundHeight;
                 if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
                     float height = groundHeight - cp->y;

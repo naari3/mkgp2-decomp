@@ -194,7 +194,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         if (g_hitMessageScaleIndex == 1) {
             off = -10.0f;
         }
-        c.Show(450.0f, off + (36.0f + (34.0f - g_hitMessageSlideTween->Value())));
+        c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()) + off);
         c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
         DrawTurned(c);
     }

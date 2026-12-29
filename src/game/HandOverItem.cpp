@@ -164,7 +164,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
         float s = sinf(sub->u14.angle);
-        y = Angle_Wrap(DEG_TO_RAD(180.0f) + (DEG_TO_RAD(45.0f) * s + Mtx44_GetYawOfPosZ(m)));
+        y = Angle_Wrap(DEG_TO_RAD(45.0f) * s + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
         self->rotation.y = Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         Item_HideInFirstPerson(self, sub->driver);

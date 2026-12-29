@@ -176,7 +176,7 @@ void clCSAnim::update(float x, float y, float alpha) {
         int red = (int)(255.0f * (key->r + progress * (nextKey->r - key->r)));
         int green = (int)(255.0f * (key->g + progress * (nextKey->g - key->g)));
         int blue = (int)(255.0f * (key->b + progress * (nextKey->b - key->b)));
-        int opacity = (int)(alpha * (255.0f * (key->a + progress * (nextKey->a - key->a))));
+        int opacity = (int)(255.0f * (key->a + progress * (nextKey->a - key->a)) * alpha);
         res.Show(px + x, py + y);
         res.SetScaleXY(scaleX, scaleY);
         res.rotation = rot;

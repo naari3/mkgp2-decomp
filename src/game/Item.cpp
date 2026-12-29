@@ -951,9 +951,9 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
     }
     Vec3_Copy(&position, &this->position);
     targetY = 50.0f * scale;
-    lowProduct = GetGain() * (10.0f * scale);
+    lowProduct = 10.0f * scale * GetGain();
     float lowSpeed = lowProduct;
-    highSpeed = GetGain() * (40.0f * scale);
+    highSpeed = 40.0f * scale * GetGain();
     if (Math_FAbs(targetY - velocity->y) < step) {
         velocity->y = targetY;
     } else if (velocity->y < targetY) {
