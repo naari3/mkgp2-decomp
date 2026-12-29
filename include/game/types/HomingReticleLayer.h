@@ -14,6 +14,7 @@ struct HomingReticleLayer {
     /* 0x010 */ float color[4];
     /* defined in HomingMarker.cpp, the only user */
     inline void ApproachSize(float size, float t);
+    inline void SetColor(const float *rgba);
     inline void SetScalar(const float &scale, float rotation, float red, float green, float blue, float alpha);
     inline void Set(float scale, float rotation, const float *rgb, float alpha);
     inline void SetRGBA(float scale, float rotation, const float *rgba);

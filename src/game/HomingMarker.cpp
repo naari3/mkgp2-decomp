@@ -368,6 +368,13 @@ static float Approach(float from, float to, float t) {
     return delta * t + from;
 }
 
+inline void HomingReticleLayer::SetColor(const float *rgba) {
+    color[0] = rgba[0];
+    color[1] = rgba[1];
+    color[2] = rgba[2];
+    color[3] = rgba[3];
+}
+
 inline void HomingReticleLayer::ApproachSize(float size, float t) {
     sx = Approach(sx, size, t);
     sy = Approach(sy, size, t);
@@ -394,10 +401,7 @@ inline void HomingReticleLayer::SetRGBA(float scale, float rotation, const float
     sy = scale;
     sx = scale;
     rot = rotation;
-    color[0] = rgba[0];
-    color[1] = rgba[1];
-    color[2] = rgba[2];
-    color[3] = rgba[3];
+    SetColor(rgba);
 }
 
 /* Moves the size and colour toward scale and rgb by t while the alpha fades
@@ -555,10 +559,7 @@ void HomingReticle::Update() {
         subs[3].sx = 56.0f;
         t = WrapRange<float>(this->t, 0.0f, 30.0f) / 30.0f;
         subs[3].rot = 0.7853982f * t;
-        subs[3].color[0] = kColorRed[0];
-        subs[3].color[1] = kColorRed[1];
-        subs[3].color[2] = kColorRed[2];
-        subs[3].color[3] = kColorRed[3];
+        subs[3].SetColor(kColorRed);
         t = WrapRange<float>(this->t, 0.0f, 30.0f);
         if (t < 15.0f) {
             subs[3].color[3] = 1.0f - Clamp(t / 15.0f);
@@ -577,10 +578,7 @@ void HomingReticle::Update() {
         subs[1].Blend(42.0f, 0.0f, kColorCyan, 1.0f, t);
         subs[3].ApproachSize(300.0f, t);
         subs[3].rot += (0.87266463f - subs[3].rot) * t;
-        subs[3].color[0] = kColorRed[0];
-        subs[3].color[1] = kColorRed[1];
-        subs[3].color[2] = kColorRed[2];
-        subs[3].color[3] = kColorRed[3];
+        subs[3].SetColor(kColorRed);
         subs[3].color[3] += -subs[3].color[3] * t;
         t = Clamp(this->t / 5.0f);
         subs[2].Fade(120.0f, 0.0f, kColorWhite, t);
