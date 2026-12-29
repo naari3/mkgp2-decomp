@@ -317,7 +317,7 @@ void VSMode_Init(void* self_)
     self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
         0.0f, 0.0f, 0.0f);
     self->lakitu->SetCountdownHoldFrames(20000);
-    self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot), -1)->full);
+    self->scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_vsKartSlot))->full);
     self->flag = new JyugemuFlag(self->scene);
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
