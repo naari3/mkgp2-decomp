@@ -1,5 +1,5 @@
-#ifndef GAME_HUDFLOWPRIVATE_H
-#define GAME_HUDFLOWPRIVATE_H
+#ifndef GAME_RESULTBGM_H
+#define GAME_RESULTBGM_H
 
 #include "game/clFlow.h"
 #include "game/clsound/ClSound.h"
@@ -13,10 +13,6 @@
 #include "game/types/operator_new.h"
 #include "game/resultscene/resultscene_nm1.h"
 
-extern "C" {
-/* resultscene_nm1.cpp returns an int; its callers here take the result as a
- * byte, as the target compares it. */
-}
 /* The result screens' music: the system-select stream, started at its
  * configured volume, unless it is already playing. */
 static inline void ResultBgm_Play() {

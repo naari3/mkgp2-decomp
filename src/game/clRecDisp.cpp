@@ -5,10 +5,11 @@
  * defined in reverse address order. */
 #include "game/types/Vec2.h"
 #include "game/clRecDisp.h"
-#include "game/RaceDigitsPrivate.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
-#include "game/RaceDigitGapPrivate.h"
+#include "game/Sci2CardRW.h"
+#include "game/types/clRecDisp.h"
+#include "game/RaceClock.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clRecDisp.h"
 #include "game/SpriteShowInline.h"

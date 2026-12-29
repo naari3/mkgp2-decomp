@@ -2,7 +2,7 @@
  * accolade, coin mileage, continue (clRsContinueBT), game over. */
 #include "game/GameIds.h"
 /* Deferred generation: definitions are in reverse target-address order. */
-#include "game/HudFlowPrivate.h"
+#include "game/ResultBgm.h"
 #include "game/types/clResultType02.h"
 #include "game/clFlow.h"
 #include "game/SceneRoleTransitions.h"

@@ -3,7 +3,7 @@
 #include "game/GameIds.h"
 /* Deferred generation emits definitions in reverse target-address order.
  * The compiler emits the primary/secondary vtables and destructor thunk. */
-#include "game/HudFlowPrivate.h"
+#include "game/ResultBgm.h"
 #include "game/types/clResultType01.h"
 #include "game/clCSSceneAccoladeTA.h"
 #include "game/SceneRoleTransitions.h"

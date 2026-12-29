@@ -16,7 +16,9 @@
  * zero-fills these; only clFloatCounter's base list at 0x804EE898, a local,
  * is left between them. */
 #include "game/clNameDisp.h"
-#include "game/RaceDigitGapPrivate.h"
+#include "game/Sci2CardRW.h"
+#include "game/types/clRecDisp.h"
+#include "game/RaceClock.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clNameDisp.h"

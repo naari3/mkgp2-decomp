@@ -4526,7 +4526,7 @@ void ProcessSystemTick(const char *msg) {
     Frame_UpdatePerFrameState();
 }
 
-#include "game/ItemSelectAllowedPrivate.h"
+#include "game/ItemSelectAllowed.h"
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
