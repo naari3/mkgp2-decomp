@@ -244,10 +244,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                 sub->timers[1] = 5;
                 break;
             }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_StrikeAndEnd(self, hit, &sub->target);
             Item_ComputeBiasedTargetPos(&self->position, self->position, sub->target);
             Item_Stop(self);
             Item_React(self, ITEM_REACT_HIT_KART);

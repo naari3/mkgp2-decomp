@@ -204,10 +204,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_StrikeAndEnd(self, hit, &sub->target);
             Item_PopUp(self, 0.5f);
             SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position);
             NebanebaOilItem_SpawnHitSplash(self->position, sub->target);

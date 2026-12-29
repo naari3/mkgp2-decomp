@@ -163,10 +163,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
         case ITEMCOLL_HELD:
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
-            Item_HitOffKeepTarget(self, &w->target);
+            Item_StrikeAndEnd(self, hit, &w->target);
             Item_ApplyHitImpulse(self);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             Item_ReactToKart(self, hit);

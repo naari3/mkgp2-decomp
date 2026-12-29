@@ -125,4 +125,14 @@ static inline void Item_EndHit(ItemObject *item, struct KartDriver **target, uns
     Item_NoteDirectHit(directHit, hit);
 }
 
+/* The item reached a kart: hits it (unless what the kart held stopped it),
+ * keeps the kart in `target` and stops hitting. */
+static inline void Item_StrikeAndEnd(ItemObject *item, int hit, struct KartDriver **target, signed char kind = 0, Vec *pos = 0)
+{
+    if (hit == ITEMCOLL_HIT) {
+        item->DispatchHit(kind, pos, 0);
+    }
+    Item_HitOffKeepTarget(item, target);
+}
+
 #endif /* GAME_ITEMHITINLINE_H */
