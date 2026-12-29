@@ -390,7 +390,6 @@ int clFlowRound::Update() {
     int next;
     int round;
     float t;
-    SprFlag *flag;
 
     RumbleUpdate();
     if (nextPhase != 0) {
@@ -435,9 +434,8 @@ int clFlowRound::Update() {
             nextPhase = 1;
             SetRumbleOutput(0, 1);
             if (mode == ROUNDS_URA && this->round <= 1) {
-                flag = modeFlag;
-                if (flag != 0) {
-                    flag->ShowFlag();
+                if (modeFlag != 0) {
+                    modeFlag->ShowFlag();
                 }
             }
         }
@@ -460,14 +458,13 @@ int clFlowRound::Update() {
             PlaceArrows();
             SetTitle(this->round);
             PlaySelectChangeSE();
-            flag = modeFlag;
-            if (flag != 0) {
+            if (modeFlag != 0) {
                 if (mode == ROUNDS_URA && this->round <= 1) {
-                    if (flag->visible == 0) {
-                        flag->ShowFlag();
+                    if (modeFlag->visible == 0) {
+                        modeFlag->ShowFlag();
                     }
                 } else {
-                    flag->Hide();
+                    modeFlag->Hide();
                 }
             }
         }
@@ -517,9 +514,8 @@ int clFlowRound::Update() {
             }
             phaseTimer = 0;
             nextPhase = 1;
-            flag = modeFlag;
-            if (flag != 0) {
-                flag->Hide();
+            if (modeFlag != 0) {
+                modeFlag->Hide();
             }
             SetRumbleOutput(0, 0);
         }
@@ -542,9 +538,8 @@ int clFlowRound::Update() {
         }
         break;
     }
-    flag = modeFlag;
-    if (flag != 0) {
-        flag->Update();
+    if (modeFlag != 0) {
+        modeFlag->Update();
     }
     AdvanceSprite(arrowLeft);
     AdvanceSprite(arrowRight);

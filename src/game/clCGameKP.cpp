@@ -137,6 +137,7 @@ struct DefeatDemo {
 
     DefeatDemo();
     ~DefeatDemo();
+    void DrawModels();
     void Update();
 };
 
@@ -1506,11 +1507,16 @@ static inline void FlushWithEffects() {
     Challenge_DrawScreenEffects();
 }
 
+/* The demo's body, hand and effect. */
+inline void DefeatDemo::DrawModels() {
+    body->RenderJObjTree(7);
+    hand->RenderJObjTree(7);
+    effect->RenderJObjTree(7);
+}
+
 /* The race, the defeat demo after a win, or the course with the kart
  * after a loss, then the HUD and the fade. */
 void clCGameKP::Draw() {
-    DefeatDemo *demo;
-
     if (active == 0) {
         return;
     }
@@ -1522,10 +1528,7 @@ void clCGameKP::Draw() {
             SceneLights_SelectNearest();
             defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
-            demo = defeatDemo;
-            demo->body->RenderJObjTree(7);
-            demo->hand->RenderJObjTree(7);
-            demo->effect->RenderJObjTree(7);
+            defeatDemo->DrawModels();
             demoVfx->Draw();
             particles->Draw();
             FlushWithEffects();

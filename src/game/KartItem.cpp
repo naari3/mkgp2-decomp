@@ -757,15 +757,11 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     if (localPlayer == 1) {
         fAllDisp = new clFAllDisp();
         mslDisp = new clMslDisp();
-        clFAllDisp *all = fAllDisp;
-        if (all) {
-            all->x = 390.0f;
-            all->y = 350.0f;
+        if (fAllDisp) {
+            fAllDisp->SetPos(390.0f, 350.0f);
         }
-        clMslDisp *msl = mslDisp;
-        if (msl) {
-            msl->x = 310.0f;
-            msl->y = 180.0f;
+        if (mslDisp) {
+            mslDisp->SetPos(310.0f, 180.0f);
         }
     } else {
         fAllDisp = 0;

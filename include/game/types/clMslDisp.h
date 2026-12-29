@@ -11,6 +11,10 @@ public:
     void Update();
     unsigned char flag; /* visible */
     float x, y;
+    void SetPos(float x_, float y_) {
+        x = x_;
+        y = y_;
+    }
 };
 
 #endif

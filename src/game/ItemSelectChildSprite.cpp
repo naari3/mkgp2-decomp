@@ -204,7 +204,6 @@ void ItemSelectChildSprite::Update(unsigned char active) {
             countdown = 0;
         }
     }
-    ItemSelectChildOverlay *overlay;
     unsigned char enabled = 0;
     clCarObject *car = GetPlayerCarObject();
     if (car) {
@@ -213,7 +212,6 @@ void ItemSelectChildSprite::Update(unsigned char active) {
             enabled = 1;
         }
     }
-    overlay = this->overlay;
     overlay->SetEnabled(enabled);
     ApplyLayout(active);
 }
@@ -223,29 +221,37 @@ void ItemSelectChildSprite::Draw() {
     SpriteHandle_DrawSingleLayer(3);
 }
 
+/* Lets the light bars fade in, unless they are there or on the move. */
+inline void ItemSelectChildEffect::Show() {
+    if (active) {
+        float value = fade->Value();
+        if (value == 1.0f || value == 0.0f) {
+            fade->Set(0.0f, 1.0f, 5);
+        }
+    }
+}
+
+/* Lets the light bars fade out, unless they are gone or on the move. */
+inline void ItemSelectChildEffect::Hide() {
+    if (active != 1) {
+        float value = fade->Value();
+        if (value == 1.0f || value == 0.0f) {
+            fade->Set(1.0f, 0.0f, 5);
+        }
+    }
+}
+
 /* Shows an item (also ITEM_*_X2 and _X3); others make the frame's
  * light bars fade back in. changed starts the blink. */
 void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
     if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < ITEM_ID_END))) {
-        ItemSelectChildEffect *effect = this->effect;
-        if (effect->active) {
-            float value = effect->fade->Value();
-            if (value == 1.0f || value == 0.0f) {
-                effect->fade->Set(0.0f, 1.0f, 5);
-            }
-        }
+        effect->Show();
     } else {
         if (changed) {
             phase = 1;
             timer->Set(0, 25, 25);
         }
-        ItemSelectChildEffect *effect = this->effect;
-        if (effect->active != 1) {
-            float value = effect->fade->Value();
-            if (value == 1.0f || value == 0.0f) {
-                effect->fade->Set(1.0f, 0.0f, 5);
-            }
-        }
+        effect->Hide();
         this->item->SetItem(item);
     }
 }
@@ -275,55 +281,53 @@ void ItemSelectChildOverlay::SetEnabled(unsigned char enabled) {
 
 /* Places the two effect sprites, squashed from below by the fade, and
  * marks the effect finished once the fade reaches 1. */
-inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
-    ItemSelectChildEffect *effect = this->effect;
-    float sx = effect->scale;
-    float sy = effect->scale * effect->fade->Value();
-    float shift = effect->scale * (1.0f - effect->fade->Value());
+inline void ItemSelectChildEffect::Draw(unsigned char shown) {
+    float sx = scale;
+    float sy = scale * fade->Value();
+    float shift = scale * (1.0f - fade->Value());
     for (int i = 0; i < 2; ++i) {
-        SpriteHandle_SetPos(effect->handles[i], effect->scale * childEffectPositions[i].x + effect->x,
+        SpriteHandle_SetPos(handles[i], scale * childEffectPositions[i].x + x,
                             shift * childEffectPositions[i].y +
-                                (effect->scale * childEffectPositions[i].y + effect->y));
-        SpriteHandle_SetScale(effect->handles[i], sx, sy);
-        SpriteHandle_SetActiveFlag(effect->handles[i], active);
-        SpriteHandle_RecomputeCull(effect->handles[i]);
+                                (scale * childEffectPositions[i].y + y));
+        SpriteHandle_SetScale(handles[i], sx, sy);
+        SpriteHandle_SetActiveFlag(handles[i], shown);
+        SpriteHandle_RecomputeCull(handles[i]);
     }
-    effect->fade->Step();
-    if (effect->fade->Value() == 1.0f) {
-        effect->active = 0;
+    fade->Step();
+    if (fade->Value() == 1.0f) {
+        active = 0;
     } else {
-        effect->active = 1;
+        active = 1;
     }
 }
 
 /* Places one of the overlay's sprites. */
-static inline void PlaceOverlay(ItemSelectChildOverlay *overlay, int &handle, float scale, std::auto_ptr<clIntCounter> &alpha, unsigned char active) {
-    SpriteHandle_SetPos(handle, overlay->x, overlay->y);
-    SpriteHandle_SetScale(handle, scale, scale);
+inline void ItemSelectChildOverlay::Place(int &handle, float size, std::auto_ptr<clIntCounter> &alpha, unsigned char shown) {
+    SpriteHandle_SetPos(handle, x, y);
+    SpriteHandle_SetScale(handle, size, size);
     SpriteHandle_SetCornerAlpha(handle, alpha->Value());
-    SpriteHandle_SetActiveFlag(handle, active);
+    SpriteHandle_SetActiveFlag(handle, shown);
     SpriteHandle_RecomputeCull(handle);
 }
 
 /* Places the overlay's two sprites, grown by the fade; the second pulses
  * between 0 and 255 every 5 frames and shows only once the fade is full. */
-inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
-    ItemSelectChildOverlay *overlay = this->overlay;
-    float scale = overlay->scale * overlay->fade->Value();
-    PlaceOverlay(overlay, overlay->handles[0], scale, overlay->alpha, active);
-    unsigned char pulse = 0;
-    if (overlay->fade->Value() == 1.0f) {
-        pulse = active;
+inline void ItemSelectChildOverlay::Draw(unsigned char shown) {
+    float size = scale * fade->Value();
+    Place(handles[0], size, alpha, shown);
+    unsigned char secondShown = 0;
+    if (fade->Value() == 1.0f) {
+        secondShown = shown;
     }
-    PlaceOverlay(overlay, overlay->handles[1], scale, overlay->pulse, pulse);
-    overlay->fade->Step();
-    overlay->alpha->Step();
-    overlay->pulse->Step();
-    if (overlay->pulse->Done()) {
-        if (overlay->pulse->Value() == 255) {
-            overlay->pulse->Set(255, 0, 5);
+    Place(handles[1], size, pulse, secondShown);
+    fade->Step();
+    alpha->Step();
+    pulse->Step();
+    if (pulse->Done()) {
+        if (pulse->Value() == 255) {
+            pulse->Set(255, 0, 5);
         } else {
-            overlay->pulse->Set(0, 255, 5);
+            pulse->Set(0, 255, 5);
         }
     }
 }
@@ -368,7 +372,7 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     GetPosition(0, x, y, posX, posY);
     effect->SetPos(posX, posY);
     effect->scale = scale;
-    DrawEffect(active);
+    effect->Draw(active);
     GetPosition(0, x, y, posX, posY);
     SpriteHandle_SetPos(handle, posX, posY);
     SpriteHandle_SetScale(handle, scale, scale);
@@ -377,5 +381,5 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     GetPosition(0, x, y, posX, posY);
     overlay->SetPos(posX, posY);
     overlay->scale = scale;
-    DrawOverlay(active);
+    overlay->Draw(active);
 }
