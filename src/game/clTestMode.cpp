@@ -1421,7 +1421,7 @@ clTestMode::~clTestMode()
  * input; blink counts 0 to BLINK_PERIOD for the blinking texts. */
 int clTestMode::Update()
 {
-    if (++ticks >= 0x258) {
+    if (++ticks >= 600) {
         OperationClock_Commit();
         ticks = 0;
     }
