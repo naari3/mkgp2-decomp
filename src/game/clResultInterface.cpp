@@ -26,11 +26,6 @@ struct RaceHudScene : clSceneInterface, FlowSceneHost {
     RaceHudScene();
     virtual ~RaceHudScene();
 };
-extern "C" {
-struct FlashFx;
-FlashFx *FlashFx_GetInstance(void);
-
-}
 static inline void CreateHudInput() {
     new clMenuInput;
 }

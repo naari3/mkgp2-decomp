@@ -28,6 +28,7 @@ extern "C" {
 
 float AI_CalcDistanceSpeedBonus(int, int, int);
 float AI_CalcLapSpeedBonus(int, int, int, int);
+int PathVariant_Select(int rank);
 unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 int AI_GetHitCooldown(int kart);
