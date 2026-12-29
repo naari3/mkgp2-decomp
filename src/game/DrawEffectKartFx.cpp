@@ -2290,7 +2290,10 @@ void KartFx_Shield_Update(DrawEffect *self) {
      * `i = 1`, `i` counted from a variable: the early `i = 1` every time.
      * Later 12-28: 370 generated forms (while and do loops, a second index,
      * every integer type for i, a local for the child): 2 at best.
-     * 12-29: the whole loop or its body as an inline (56 forms): 48 at best. */
+     * 12-29: the whole loop or its body as an inline (56 forms): 48 at best.
+     * Lane 1, later 12-29: with `work`, `work` set in the loop header before
+     * `i = 1` or just above the loop, `i = 1` as a statement of its own, i++:
+     * 2 off (the early `i = 1`); `i != 5` 3, `i <= 4` 4. */
     cursor=(ShieldChildCursor *)((unsigned char *)self+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
