@@ -495,7 +495,6 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
 /* Pulsing sparkle (FXMODEL_KIRA2 [eff_kira2.dat]). It waits a random 0..119
  * frames hidden, then plays one 36-frame pulse (scale 1 + sin over a full
  * turn) while spinning in a random direction, and goes back to waiting. */
-
 void Effect_Kira2_Update(DrawEffect *self) {
     float pulse;
 
@@ -557,7 +556,6 @@ void Effect_Kira2_Update(DrawEffect *self) {
 /* A ground-aligned oil pool (FXMODEL_OIL_BASE). It pops in with a sine
  * overshoot, re-aligns to the ground slope whenever it moves, and shrinks or
  * fades on finish. */
-
 void Effect_OilPool_Update(DrawEffect *self) {
     float m[4][4];
     int dirty = 0;
@@ -648,7 +646,6 @@ void Effect_OilPool_Update(DrawEffect *self) {
 
 /* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left where a field item drops. Grows
  * to 2x while drifting down, holds for 120 frames, then fades out. */
-
 void Effect_RakugakiInk_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -726,7 +723,6 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
  * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
  * on the parent-to-camera line, scaled per resource type (self->variant =
  * 0x5B..0x5D). Children 1 and 2 also cycle a flicker phase. */
-
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
@@ -813,7 +809,6 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
  * horizontal speed decays, it falls with a tumble-dependent rate and follows
  * the kart's motion. It fades after 10 frames, or 120 when spawned without a
  * kart. */
-
 void Effect_PeachFeather_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

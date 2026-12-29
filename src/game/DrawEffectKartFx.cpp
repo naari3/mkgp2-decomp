@@ -330,7 +330,6 @@ inline float FlameCurve::Evaluate(float t) {
 
 /* The chain reaches its children, kart and flags (type, variant, visibility
  * check, colour = flags[0..3]) through &self->target. */
-
 inline void DrawEffect::ChainBuildMatrix(float m[4][4])
 {
     if (this != 0) {
@@ -488,7 +487,6 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
 
 /* A flame tip (FXMODEL_TIP_FIRE) at a kart hand joint; its size comes from a
  * per-character table and it fades out once its timer runs out. */
-
 void KartFx_TipFire_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -557,7 +555,6 @@ void KartFx_TipFire_Update(DrawEffect *self)
 /* Grains (FXMODEL_CH_A_02_TUBU [ef_ch_a_02_tubu.dat]) from a kart hand joint.
  * Normal grains fly out in a random cone and fall; the 0x190 variant flies
  * toward the camera. The sprite is rotated to face its screen-space velocity. */
-
 void KartFx_Tubu_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -663,7 +660,6 @@ void KartFx_Tubu_Update(DrawEffect *self)
 /* A bazooka blast made of three child effects (resources 0x5C-0x5E
  * [bazooka_exp_l/_s, bazooka_flash]) pinned to a kart hand joint; each
  * child's scale/alpha follow a 3-key curve over the timer. */
-
 void KartFx_BazookaBlast_Update(DrawEffect *self)
 {
     int i;
@@ -750,7 +746,6 @@ static inline void FollowMatrix(DrawEffect *self, Mtx44 root) {
  * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
  * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
  * and a water ring (water). */
-
 void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     Vec position;
     float base[4][4];
@@ -822,7 +817,6 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
 /* A smoke puff (resource 0x1C [land_smoke.dat]) thrown out from the kart at a
  * jittered yaw. The sprite faces its screen-space velocity and spins while it
  * flies and fades. */
-
 void KartFx_LandSmoke_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -925,7 +919,6 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
 /* A water drop (FXMODEL_TIP_WATER1 [eff_tip_water1.dat]/0x85) placed behind
  * the kart around yaw +0x150, thrown upward/backward in kart space; it rides
  * with the kart, sinks and fades after 10 frames. */
-
 void KartFx_WaterTip_Update(DrawEffect *self)
 {
     float kart[4][4];
@@ -1260,7 +1253,6 @@ void KartFx_Smoke_Update(DrawEffect *self)
  * the chain; each segment rebuilds its billboard matrix and the two end
  * points the ribbon renderer joins. Command 1 detaches the children, command
  * 2 fades the chain out. / */
-
 void KartFx_TireMark_Update(DrawEffect *self)
 {
     DrawEffectWork *c = &self->work;
@@ -1473,7 +1465,6 @@ void KartFx_SideWaterPair_Update(DrawEffect *self)
  * Its height follows a 5-key piecewise-linear curve over the frame counter.
  * The segment loop is unrolled by the compiler and the curve is passed as an
  * expression (regalloc_patterns 62). */
-
 void KartFx_SideWater_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1548,7 +1539,6 @@ void KartFx_SideWater_Update(DrawEffect *self)
 /* A water ring (FXMODEL_PLATE_WATERRING) thrown backward in kart space; it
  * grows by a random rate while it fades and is drawn through an explicit
  * model matrix offset 5 units up. */
-
 void KartFx_WaterRingWake_Update(DrawEffect *self)
 {
     float m[4][4];
@@ -1600,7 +1590,6 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
 /* Mud (resources 0x13/0x14 [doro_l/_s.dat]) or, for the type-4 variant, water
  * drops (0x84/0x85) thrown from a wheel joint. They burst out, slow down,
  * drop and fade. */
-
 void KartFx_MudOrWaterTip_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1728,7 +1717,6 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
 
 /* A mud clod (FXMODEL_DORO_L or FXMODEL_DORO_S) spinning around one of the
  * kart's rear joints. */
-
 void KartFx_Mud_Update(DrawEffect *self)
 {
     Vec trans;
@@ -1795,7 +1783,6 @@ void KartFx_Mud_Update(DrawEffect *self)
 /* Grass thrown ahead (FXMODEL_GRASS_AHEAD [grass_ahead.dat]) on the kart
  * root, turned 180 degrees about Y. It fades in while the linked item is in
  * state 6 and plays faster with the item's speed. */
-
 void KartFx_GrassAhead_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1900,7 +1887,6 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
 /* Drift spark flare (resource 9) at a rear wheel joint on the outer side of
  * the slide. It pulses with a sine over its short life and is aimed outward
  * from the kart. */
-
 void KartFx_DriftSpark_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1986,7 +1972,6 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
 /* KartFxExhaustRay + KartFx_DriftGlow_Update (0x800BD1BC..0x800BDD74).
  * One TU: both functions address the shared parameter pool (.rodata
  * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
-
 void KartFx_DriftGlow_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -2551,7 +2536,6 @@ void KartFx_DashLine_Update(DrawEffect *self) {
  * the effects for the kart's item effect bus flags. The flags and latches are independent: callbacks
  * can mutate kart state, so later dispatches deliberately reload their flags.
  */
-
 void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
         /* Keep the double result named: this also preserves compare direction. */
@@ -3667,7 +3651,6 @@ void Effect_CurseSmokeSpawner_Update(DrawEffect *self)
 /* Puff (FXMODEL_SMOKE_CURSE_PURPLE) thrown off one rear wheel (self->variant
  * picks the side), drifting in the kart's local frame. Phase 1 fades it in,
  * phase 2 fades it out. */
-
 void Effect_CurseSmoke_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -3745,7 +3728,6 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
  * The local `joints` initializer is the TU's own .sdata2 at 0x806D51B4
  * (4 mod 8), and the 0.0f literal is redirected to the shared pool's 0.0f
  * by postprocess_sdata2.py. */
-
 void Effect_OilSplash_Update(DrawEffect *self)
 {
     float m[4][4];
@@ -3799,7 +3781,6 @@ void Effect_OilSplash_Update(DrawEffect *self)
  * (Effect_GuruSwirl_Init, ef_guru2 and ef_k_guru2.dat) on the kart's joint
  * 15, pulled toward the camera, and loops SE 0x99 while the kart has
  * ITEMFX_MEMAI_KIN. */
-
 void Effect_GuruSwirl_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4000,7 +3981,6 @@ void Effect_ItemSeal_Update(DrawEffect *self)
 /* The Onchi Speaker's scrolling sound waves (FXMODEL_IT_J_02_ONCHI_SOUND) on
  * kart joint 15. It fades in while the driver's item-effect flag 0x02000000
  * is set and fades out otherwise. It is pulled 10 units towards the camera. */
-
 void Effect_OnchiSound_Update(DrawEffect *self)
 {
     Vec d;
@@ -4049,7 +4029,6 @@ void Effect_OnchiSound_Update(DrawEffect *self)
 /* Over 30 frames, spawns a burst of explosion pieces at the kart's joint 15
  * every 5 frames (four on the first wave, one afterwards), coloured by
  * variant. */
-
 void Effect_SmokePieceSpawner_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4109,7 +4088,6 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
 
 /* Spawns the per-kart state effects (damage, star, burst, kyuusyuu, the two
  * shields) for the state bits set in the kart's 64-bit flag word. */
-
 void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int active)
 {
     DrawEffect *e;
@@ -4169,7 +4147,6 @@ void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int act
 
 /* Kart-attached smoke billboard (resource 1 [change_smoke.dat]) floated 5
  * units above the kart root and pulled 2.5*scale towards the camera. */
-
 void Effect_ChangeSmoke_Update(DrawEffect *self)
 {
     float m[4][4];
@@ -4261,7 +4238,6 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
 /* Star-power sparkle (resource 3) bound to one of three random joints. It
  * rises from a lagging anchor that chases the kart, spinning, and scales in
  * and out over its life. */
-
 void Effect_MutekiStarVfxA_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -4358,7 +4334,6 @@ void Effect_RefreshSpawner_Update(DrawEffect *self)
 /* A short refresh flash (resource 4 or 5 [refresh1/2.dat] by variant) that
  * fades in/out over 21 frames and sits slightly in front of the kart toward
  * the camera. */
-
 void Effect_Refresh_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4415,7 +4390,6 @@ void Effect_Refresh_Update(DrawEffect *self)
 /* The one-shot refresh band (resource 6 [refresh_obi.dat]) that grows, spins
  * around the kart yaw and rises over 45 frames, fading in over the first 10%
  * and out over the last 30%. */
-
 void Effect_RefreshBand_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4463,7 +4437,6 @@ void Effect_RefreshBand_Update(DrawEffect *self)
  * KyuusyuuFx_*) on the kart's teresa joint (KARTJOINT_TERESA) while the kart
  * has the magnet (ITEMFX_MAGNET), fading them in and out with a looping SE
  * 0x9F. */
-
 void KartFx_Kyuusyuu_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4528,7 +4501,6 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
 
 /* Flags every child effect held by a kart effect controller as finished (1,
  * or 2 for the tyre mark slots) and frees the controller. */
-
 void DrawEffect::ReleaseCallbackResources()
 {
     if (this == 0) {
@@ -4607,7 +4579,6 @@ void DrawEffect::SetPendingTireStrength(float value)
  * distance/height, spawns the swing effect and the dash lines and runs
  * the five effect dispatch groups.
  */
-
 void KartFx_Master_Update(DrawEffect *self)
 {
     float mtx[4][4];

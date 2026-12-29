@@ -129,7 +129,6 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
  * destroy helpers. It is too large to be expanded, so its one copy is emitted
  * behind its first user, clCGamePC::Update, while its two local initialisers
  * are written here, where it is parsed: ahead of the class names in .rodata. */
-
 inline void BiribiriObstacles::Update() {
     Vec nearest = { 0.0f, 0.0f, 0.0f };
     Vec camera = { 0.0f, 0.0f, 0.0f };

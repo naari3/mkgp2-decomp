@@ -164,7 +164,6 @@ clItemBox::~clItemBox() {
 
 /* Run the item box's current step function, then load the step function
  * for the state it returned. Returns 1 while the box is idle/visible. */
-
 int clItemBox::Tick() {
     state = PMF_CALL(this, step)();
     step = g_itemBoxStepTable[state];
@@ -177,7 +176,6 @@ int clItemBox::Tick() {
 /* Draw an item box: through the debris responder in channel 2, otherwise
  * as the shared box model placed, spun and faded per box, when it is on
  * screen and in front of the camera. */
-
 inline void clItemBox::DrawModel() {
     g_itemBoxModel->SetColorAlphaOnly(scale, 0);
     g_itemBoxModel->SetJObjPositionXYZ(position.x, 8.0f + position.y, position.z);

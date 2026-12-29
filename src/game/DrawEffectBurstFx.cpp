@@ -105,7 +105,6 @@ void Effect_WaterRing_Update(DrawEffect *self) {
 /* Owns two yellow aura planes (eff_tip_aura_yellow.dat) (spawned on the first
  * tick) and keeps each one pushed a fixed distance from the parent along the
  * camera->parent direction. */
-
 void Effect_YellowAura_Update(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     float dist[2] = { 6.0f, -6.0f };
@@ -167,7 +166,6 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
 
 /* A fog plane (FXMODEL_KIRI) with a random roll. It fades in over 15 frames,
  * then keeps growing and fades out once its timer runs down. */
-
 void Effect_Fog_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -235,7 +233,6 @@ void Effect_IsekiFire_Init(DrawEffect *self) {
 /* Tumbling feather (FXMODEL_FEATHER_YELLOW or FXMODEL_PEACH_FEATHER) with
  * random spin rates. It bobs by |f(yaw)|, lives 120 frames and then fades
  * out. */
-
 void Effect_Feather_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -308,7 +305,6 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
 /* Sparkle spray puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts
  * backward. Variant 0 is a small long-lived puff; other variants are large,
  * grow slowly and fade in to half opacity. */
-
 void Effect_Smoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

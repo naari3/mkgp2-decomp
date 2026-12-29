@@ -29,7 +29,6 @@ void Effect_StarBurst_Update(DrawEffect *self);
 /* A trail of sixteen glows that follow one another: by variant
  * maruboke_g.dat (0x8A), eff_tip_aura_w.dat (0x89), spark_mario.dat (0x57)
  * or spark_luigi.dat (0x58). */
-
 void Effect_GlowTrail_Update(DrawEffect *self) {
     int i;
     int shift;

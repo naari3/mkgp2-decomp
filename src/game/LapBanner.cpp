@@ -66,7 +66,6 @@ inline void clNormal3D::SetRotationY(float v) {
 /* Builds the final-lap banner
  * model (Japanese or overseas variant) used by FinalLapBanner and places
  * its root JObj. */
-
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {
     obj = 0;
