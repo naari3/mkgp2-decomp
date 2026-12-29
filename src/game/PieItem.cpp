@@ -396,9 +396,9 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
 }
 
 /* ITEM_REACT_HIT_KART: the pie sits in the face of the kart it hit (its
- * joint 15), backed up along its path to where it met the kart, turned to
- * face the head, and fades after 30 frames. Keep the selected radius in the
- * scale expression so it remains a temporary across the magnitude call. */
+ * KARTJOINT_HEAD), backed up along its path to where it met the kart, turned
+ * to face the head, and fades after 30 frames. The chosen radius stays in
+ * the scale expression, so it is a temporary across the magnitude call. */
 void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
 {
     Matrix44 world;

@@ -1106,8 +1106,8 @@ void Item_OjamaScreen_Render(ItemObject *self) {
  * (it_w_02_rabbit_jump.dat with the carrot hidden), for 600 frames. They go
  * early once the kart loses ITEMFX_USA_MIMI, or when an item strikes it
  * (ITEMFX_ITEM_STRUCK, from the third frame on), which also clears
- * ITEMFX_USA_MIMI. While visible they follow joint 15 of the kart, scaled by
- * 2 and offset per character (g_usaMimiEarsOffsets). */
+ * ITEMFX_USA_MIMI. While visible they follow the kart's KARTJOINT_HEAD,
+ * scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
 void Item_UsaMimiEars_Update(ItemObject *self) {
     float joint[4][4];
     float m[4][4];

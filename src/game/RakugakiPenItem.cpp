@@ -339,9 +339,9 @@ enum RakugakiBoundSubStep {
     RAKUGAKI_FINISH = 4    /* animation 6, then fades after 20 frames */
 };
 
-/* On the kart it hit: rides at the kart's joint 15 playing its scribble
- * animations, with hit flashes, then fades; it is knocked off when the
- * kart is struck by another item. */
+/* On the kart it hit: rides at the kart's KARTJOINT_HEAD playing its scribble
+ * animations, with hit flashes, then fades; it is knocked off when the kart
+ * is struck by another item. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     switch (item->step) {

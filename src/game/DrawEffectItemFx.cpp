@@ -1297,7 +1297,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
 }
 
 /* A column (FXMODEL_BOM_RING_ANIM) standing on the kart at the height of
- * joint 15; it stretches upwards and fades. */
+ * KARTJOINT_HEAD; it stretches upwards and fades. */
 void Effect_BombRing_Update(DrawEffect *self) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());

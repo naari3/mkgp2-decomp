@@ -3981,8 +3981,8 @@ void Effect_ItemSeal_Update(DrawEffect *self)
 }
 
 /* The Onchi Speaker's scrolling sound waves (FXMODEL_IT_J_02_ONCHI_SOUND) on
- * kart joint 15. It fades in while the driver's item-effect flag 0x02000000
- * is set and fades out otherwise. It is pulled 10 units towards the camera. */
+ * the kart's KARTJOINT_HEAD. It fades in while ITEMFX_ONCHI_HIT is set and
+ * fades out otherwise. It is pulled 10 units towards the camera. */
 void Effect_OnchiSound_Update(DrawEffect *self)
 {
     Vec d;
@@ -4028,9 +4028,9 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* Over 30 frames, spawns a burst of explosion pieces at the kart's joint 15
- * every 5 frames (four on the first wave, one afterwards), coloured by
- * variant. */
+/* Over 30 frames, spawns a burst of explosion pieces at the kart's
+ * KARTJOINT_HEAD every 5 frames (four on the first wave, one afterwards),
+ * coloured by variant. */
 void Effect_SmokePieceSpawner_Update(DrawEffect *self)
 {
     switch (self->state) {
