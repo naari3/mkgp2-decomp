@@ -327,8 +327,7 @@ clCGameDN::clCGameDN() {
 #include "game/RaceGameTeardown.h"
 
 clCGameDN::~clCGameDN() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
@@ -847,8 +846,7 @@ void clCGameDN::HandlePhysics() {
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
                 car->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                 itemSlot->SetItem(-1, 0);
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
             }
         }
         car->FrameUpdate(buttons);

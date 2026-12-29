@@ -72,8 +72,7 @@ clFlowEntryBT::clFlowEntryBT() {
 }
 
 clFlowEntryBT::~clFlowEntryBT() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     MenuInput_Disable();
     if (icon != 0) {

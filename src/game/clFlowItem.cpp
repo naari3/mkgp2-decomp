@@ -1164,8 +1164,7 @@ int clFlowItem::Update() {
         }
         break;
     case ITEMFLOW_DONE:
-        SetRumbleOutput(0, 0);
-        SetRumbleOutput(1, 0);
+        StopRumble();
         timeLeft = -1.0f;
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(hudSpr[3],

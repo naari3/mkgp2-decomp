@@ -71,8 +71,7 @@ clFlowEntry::clFlowEntry() {
 }
 
 clFlowEntry::~clFlowEntry() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     MenuInput_Disable();
     if (sprite) sprite->SetAnimParam(kPeerDigitAnims[peers], RES_VS_WAIT_DIGIT_0);

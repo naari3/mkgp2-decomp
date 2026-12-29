@@ -1308,8 +1308,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (!busy) {
                     if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
                         playerKart->AnimThrowShell()) {
-                        SetRumbleOutput(0, 0);
-                        SetRumbleOutput(1, 0);
+                        StopRumble();
                         SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
                         SoundMgr_PlaySE(SE_ITEM_ATTACK);
                         blackShell->Launch();
@@ -1413,8 +1412,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (hitFlame) {
             ss = blackShell;
             if (ss->state == BlackShell::SHELL_HELD && course->loseShellOnHit) {
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
                 ss = blackShell;
                 if (ss->state == BlackShell::SHELL_HELD) {
                     ss->state = BlackShell::SHELL_DROPPED;
@@ -1497,15 +1495,13 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (debris->AllActive()) {
             demoMode = 1;
             defeated = 1;
-            SetRumbleOutput(0, 0);
-            SetRumbleOutput(1, 0);
+            StopRumble();
         } else if (g_raceTimeRemaining >= 0.0f) {
             g_raceTimeRemaining -= 1.0f / 60.0f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 demoMode = 1;
-                SetRumbleOutput(0, 0);
-                SetRumbleOutput(1, 0);
+                StopRumble();
             }
         }
     }

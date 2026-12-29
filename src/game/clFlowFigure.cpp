@@ -48,8 +48,7 @@ clFlowFigure::clFlowFigure() {
 
 clFlowFigure::~clFlowFigure() {
     MenuInput_Disable();
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
+    StopRumble();
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(RES_PLATE_BLUE);

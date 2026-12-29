@@ -328,8 +328,7 @@ int clFlowClass::Update() {
         sprites[selection]->SetupAnim(anims.values[selection]);
         sprites[selection]->AdvanceAnim(0.0165f);
         FlowGuide_Close();
-        SetRumbleOutput(0, 0);
-        SetRumbleOutput(1, 0);
+        StopRumble();
         advance = 1;
         break;
     }
