@@ -31,14 +31,14 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     }
     if (FaceEffect_GetRes(&photo, &resource, &texture, render_->slot, render_->chara, special) == 1) {
         if (!special) {
-            texture = 0xc24;
+            texture = RES_CP_FACE_FRAME_RED;
         }
         value = FaceEffect_IsEmblemId(resource);
     } else {
         resource = FaceEffect_GetNameRes(6, render_->chara, 0);
         texture = FaceEffect_GetEmblemRes(render_->slot);
         if (!special) {
-            texture = 0xc24;
+            texture = RES_CP_FACE_FRAME_RED;
         }
     }
     PreloadResource(resource);

@@ -823,7 +823,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_SUPER_STAR:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_06_MICROPHONE].model);
-        PreloadResource(0x14AB); /* tpl2_JP_cp_itw06.tpl */
+        PreloadResource(RES_CP_LIVE_WINDOW); /* tpl2_JP_cp_itw06.tpl */
         PreloadEffectResources(FXSET_KIRA);
         break;
     case ITEM_MAGNET:

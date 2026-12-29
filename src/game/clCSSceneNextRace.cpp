@@ -141,7 +141,7 @@ finish:
     return 1;
 }
     virtual void DrawExtra() {
-    DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    DrawSprite(0, RES_SEL_PIC_INSERT_COIN, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (coinsNeeded > 0) {
         if (isEnglishVersion() == 1) {
             if (changed) {
@@ -178,7 +178,7 @@ finish:
             DrawText(0, GetLangText(LANG_CHALLENGE_YES, -1), -45.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
-    DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    DrawSprite(1, RES_SEL_PIC_WALK_AWAY, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     DrawText(1, GetLangText(LANG_CHALLENGE_NO, -1), -57.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
 }
 };

@@ -121,9 +121,9 @@ ItemShowcase::ItemShowcase(int t) {
     PreloadResource(RES_CP_DEMO_PRIZE);
     loaded = true;
     PreloadResource(RES_RESULT_SPARKLE);
-    anim = new clCSAnim(0x96A, 0, 1, sparkleA, 0);
-    anim->Append(new clCSAnim(0x96A, 0, 1, sparkleB, 0));
-    anim->Append(new clCSAnim(0x96A, 0, 1, sparkleC, 0));
+    anim = new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sparkleA, 0);
+    anim->Append(new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sparkleB, 0));
+    anim->Append(new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sparkleC, 0));
     anim->PlayTrack(-1);
 }
 

@@ -582,7 +582,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         titlePanel = new clCSPartsConquer;
         titlePanel->SetLayer(0);
     }
-    PreloadResource(0x14E5);
+    PreloadResource(RES_AWARD_BANNER);
     if (item != 0) {
         if (winnerIsLocal) {
             PreloadResource(0x14E7);
@@ -644,7 +644,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     }
     int overlaySprite = overlay >= 0 ? overlay + 0x1E1D : -1;
     ItemClassColor *col = ItemClass_GetColor(tier);
-    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
+    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER, 0);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
     Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, 0x14E8, 0);
     Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, RES_AWARD_PRIZE_WREATH, 0);
@@ -681,7 +681,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     unsigned short *name;
 
     TextRenderer *ctx = TextRenderer::GetInstance();
-    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
+    Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER, 0);
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL, 0);
     Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
@@ -1003,7 +1003,7 @@ void clCSSceneAccolade::Draw()
             if (slot->slot < 0 || slot->slot > 3) {
                 continue;
             }
-            photo = 0x2B00;
+            photo = RES_NAMCAM_PHOTO_0;
             nameplate = RES_BLANK;
             if (g_gameMode == GAMEMODE_GP) {
                 ok = FaceEffect_GetRes(&photo, &nameplate, &emblem, slot->slot, slot->character, 0);

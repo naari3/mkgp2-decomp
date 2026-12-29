@@ -53,7 +53,7 @@ static const int kCpuNameRes[30] = {
     0xC56, 0xC57, 0xC58, 0xC5D, 0xC5A, 0xC5B, 0xC60, 0xC5F, 0xC61, 0xC62
 };
 static const int kNameRes[13] = {
-    0xC32, /* CHARA_MARIO */
+    RES_CP_MARIO_CAP, /* CHARA_MARIO */
     0xC33, /* CHARA_LUIGI */
     0xC3C, /* CHARA_WARIO */
     0xC36, /* CHARA_PEACH */
@@ -68,7 +68,7 @@ static const int kNameRes[13] = {
     0xC39 /* CHARA_MAMETCH */
 };
 static const int kPhotoRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
-static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
+static const int kEmblemRes[4] = {RES_CP_FACE_FRAME_RED, RES_CP_FACE_FRAME_YELLOW, RES_CP_FACE_FRAME_GREEN, RES_CP_FACE_FRAME_BLUE};
 static const int kModeRes[10] = {
     RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };

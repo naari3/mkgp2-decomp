@@ -172,7 +172,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x186c);
     PreloadResource(0x16b0);
     PreloadResource(0x16cc);
-    PreloadResource(0x1d5c);
+    PreloadResource(RES_COIN_PRIZE_TUNE);
     for (int i = 0; i < 0xd; i++) {
         sprites[i] = 0;
         g_charaFrameParams[i].index = 0;
@@ -240,7 +240,7 @@ clFlowChara::clFlowChara() {
 
     tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS, -1));
     TexMgr_Apply(&tm);
-    resCtrl.resId = 0x1d5c;
+    resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
     resCtrl.Show(330.0f, 276.0f, 1.0f);
     {

@@ -60,8 +60,8 @@ static const int taRounds[8][2] = {
 /* Shows the two course labels, round number and course symbol of cup's
  * round on the panel. */
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
-    sprite->SetAnimParam(0xA9C, taLabels[cup][round][0]);
-    sprite->SetAnimParam(0xA9D, taLabels[cup][round][1]);
+    sprite->SetAnimParam(RES_BGIMG_MH_5A, taLabels[cup][round][0]);
+    sprite->SetAnimParam(RES_BGIMG_MH_5B, taLabels[cup][round][1]);
     sprite->SetAnimParam(0x1E5B, taRounds[cup][round]);
     sprite->SetAnimParam(0x1AB4, taSymbols[cup][round]);
 }
@@ -86,7 +86,7 @@ clFlowTaPlease::clFlowTaPlease() :
         texts[i]->SetTexture(Item_GetShortDescription(ITEM_TRIPLE_KINOKO, i));
     }
     params[0] = sprite->FindParam(RES_BLANK);
-    params[1] = sprite->FindParam(0x1ECF);
+    params[1] = sprite->FindParam(RES_SYSFONT_DIGIT_0);
     params[2] = sprite->FindParam(0x1ED1);
     params[3] = sprite->FindParam(0x1ED3);
     *params[1] = 0x2901;

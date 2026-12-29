@@ -35,7 +35,7 @@ static float interpolate(float start, float end, int frame, float duration) {
 clFlowClass::clFlowClass() {
     SetSyncTarget(FLOW_CLASS);
     SpriteSystem_EnsureInit();
-    PreloadResource(0x1B13);
+    PreloadResource(RES_VS_WAIT_TEXT);
     PreloadResource(RES_VS_WAIT_BAR);
     PreloadResource(0x1666);
     PreloadResource(0x1ADE);
@@ -103,7 +103,7 @@ clFlowClass::~clFlowClass() {
     ReleaseResource(0x1ADE);
     ReleaseResource(0x1666);
     ReleaseResource(RES_VS_WAIT_BAR);
-    ReleaseResource(0x1B13);
+    ReleaseResource(RES_VS_WAIT_TEXT);
     /* Written out one by one: the three class sprites are deleted last
          * to first, one by one.
          * not matching: for (int i = 2; i >= 0; i--) delete this->sprites[i];

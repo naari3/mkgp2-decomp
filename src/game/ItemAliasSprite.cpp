@@ -279,7 +279,7 @@ void ItemAliasSprite::Draw() {
             x = 20.0f * scaleX + this->x;
             y = -14.0f * scaleY + this->y;
         } else {
-            resource = 0xB69;
+            resource = RES_CP_COIN_DIGIT_0;
             x = 19.0f * scaleX + this->x;
             y = -13.0f * scaleY + this->y;
         }

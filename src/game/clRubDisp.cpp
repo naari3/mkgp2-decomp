@@ -81,7 +81,7 @@ clRubMark::clRubMark()
         ResCtrl rc;
         rc.Clear();
         rc.SetColor(0xFFFFFF00);
-        rc.resId = isEnglishVersion() == 0 ? 0x1557 : 0xD77;
+        rc.resId = isEnglishVersion() == 0 ? RES_POP_HIT_THE_RIVAL : RES_POP_HIT_THE_RIVAL_E;
         sprites[0] = rc.CreateHandle(3);
         sprites[2] = rc.CreateHandle(3);
         rc.mode = RESCTRL_TEV_TINT;

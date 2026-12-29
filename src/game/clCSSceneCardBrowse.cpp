@@ -383,7 +383,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             pulseAlpha = 1.0f - (t - 10.0f) / 10.0f;
         }
         Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y, pulseScale,
-                                 pulseScale, pulseAlpha * alpha, 0x67F, 0);
+                                 pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME, 0);
         t = fade54;
         if (t > 5.0f) {
             if (t < 15.0f) {
@@ -395,7 +395,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
                 pulseAlpha = 1.0f - (t - 15.0f) / 10.0f;
             }
             Draw2D_SpriteScaledAlpha(layer, rowOrigin.x + optionPositions[volume], rowOrigin.y,
-                                     pulseScale, pulseScale, pulseAlpha * alpha, 0x67F, 0);
+                                     pulseScale, pulseScale, pulseAlpha * alpha, RES_CARD_OPTION_FRAME, 0);
         }
     }
 }
@@ -434,7 +434,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                                                  Item_GetIconSprite(id, 0), 0);
                         if (special) {
                             Draw2D_SpriteScaledAlpha(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha,
-                                                     0x7c5, 0);
+                                                     RES_CARD_PLUS, 0);
                         }
                     } else {
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0, 0),
@@ -447,7 +447,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                                             Item_GetIconSprite(id, 0), 0);
                     if (special) {
                         Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f,
-                                                alpha, 0x7c5, 0);
+                                                alpha, RES_CARD_PLUS, 0);
                     }
                 } else {
                     Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
@@ -465,10 +465,10 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                     float ry = 34.0f * i + 155.0f;
                     if (i == page) {
                         Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha,
-                                                0x7d3, 0);
+                                                RES_CARD_NEW_RED, 0);
                     } else {
                         Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha,
-                                                0x7d3, 0);
+                                                RES_CARD_NEW_RED, 0);
                     }
                 }
             }
@@ -733,12 +733,12 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         if (time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
             Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + 0x76c, 0);
+            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, course[i] + RES_CARD_STAGE_MARIO, 0);
             if (kind[i] == 2) {
                 Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, 0x7b0, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
-                               0x7e4 + course[i] * 2 + mode[i], 0);
+                               RES_CARD_COURSE_NAME_0 + course[i] * 2 + mode[i], 0);
             if (reverse[i] != 0) {
                 if (isEnglishVersion() == 1) {
                     Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by, alpha, GetLangText(LANG_REVERSE, -1));

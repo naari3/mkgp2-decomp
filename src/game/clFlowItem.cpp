@@ -151,7 +151,7 @@ inline ItemGridState::~ItemGridState() {
         }
     }
     SpriteHandle_Destroy(handle);
-    ReleaseResource(0x192A);
+    ReleaseResource(RES_PLATE_GREEN);
     ReleaseResource(RES_ITEMSEL_USE_LAST);
 }
 
@@ -248,7 +248,7 @@ inline void ItemGridState::PresentationParams() {
         groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_N, resources[0]);
         groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_E, resources[1]);
         groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_W, resources[2]);
-        groups[2]->SetAnimParamCached(0x192b, 0x192c);
+        groups[2]->SetAnimParamCached(0x192b, RES_ITEMSEL_USE_LAST);
     }
 }
 inline void ItemGridState::SetTextAlpha(int alpha) {
@@ -476,8 +476,8 @@ void RefillChoice::Update() {
             if (phase == 40) {
                 PlayerData *player = ChoicePlayerData();
                 SpriteAnimSample pos;
-                PlaceText(groups[0], 0x1ecd, text[0], pos);
-                PlaceText(groups[0], 0x1ecf, text[1], pos);
+                PlaceText(groups[0], RES_BLANK, text[0], pos);
+                PlaceText(groups[0], RES_SYSFONT_DIGIT_0, text[1], pos);
                 PlaceText(groups[0], 0x1ed1, text[2], pos);
                 PlaceText(groups[0], 0x1ed3, text[3], pos);
                 int row = this->row;
@@ -487,9 +487,9 @@ void RefillChoice::Update() {
                 text[1]->SetTexture(Item_GetShortDescription(descriptor, 0));
                 text[2]->SetTexture(Item_GetShortDescription(descriptor, 1));
                 text[3]->SetTexture(Item_GetShortDescription(descriptor, 2));
-                groups[0]->SetAnimParamCached(0x1ecf, 0x1ecd);
-                groups[0]->SetAnimParamCached(0x1ed1, 0x1ecd);
-                groups[0]->SetAnimParamCached(0x1ed3, 0x1ecd);
+                groups[0]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
+                groups[0]->SetAnimParamCached(0x1ed1, RES_BLANK);
+                groups[0]->SetAnimParamCached(0x1ed3, RES_BLANK);
             }
             if (phase >= 45) phase = 45;
             float fade = (phase - 40.0f) / 5.0f;
@@ -565,9 +565,9 @@ ItemGridState::ItemGridState() {
     this->automatic=0;
     this->groups[0]=0; this->groups[1]=0; this->groups[2]=0;
     this->groups[3]=0; this->groups[4]=0; this->groups[5]=0; this->groups[6]=0;
-    PreloadResource(0x192a); PreloadResource(RES_ITEMSEL_USE_LAST);
+    PreloadResource(RES_PLATE_GREEN); PreloadResource(RES_ITEMSEL_USE_LAST);
     ResCtrl resource;
-    resource.resId=0x192a;
+    resource.resId=RES_PLATE_GREEN;
     resource.flag=1;
     resource.x=320.0f; resource.y=150.0f; resource.z=1.0f;
     this->handle=resource.CreateHandle(6);
@@ -710,17 +710,17 @@ void ItemGridState::InitSprites() {
         groups[group]->SetAnimParamCached(0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetTier(item);
         groups[group]->SetAnimParamCached(0x17a4, field < 0 ? -1 : field + 0x17a3);
-        PlaceText(groups[group], 0x1ecd, texts[i][0], pos);
-        PlaceText(groups[group], 0x1ecf, texts[i][1], pos);
+        PlaceText(groups[group], RES_BLANK, texts[i][0], pos);
+        PlaceText(groups[group], RES_SYSFONT_DIGIT_0, texts[i][1], pos);
         PlaceText(groups[group], 0x1ed1, texts[i][2], pos);
         PlaceText(groups[group], 0x1ed3, texts[i][3], pos);
         texts[i][0]->SetTexture(Item_GetLocalizedName(item));
         texts[i][1]->SetTexture(Item_GetShortDescription(item, 0));
         texts[i][2]->SetTexture(Item_GetShortDescription(item, 1));
         texts[i][3]->SetTexture(Item_GetShortDescription(item, 2));
-        groups[group]->SetAnimParamCached(0x1ecf, 0x1ecd);
-        groups[group]->SetAnimParamCached(0x1ed1, 0x1ecd);
-        groups[group]->SetAnimParamCached(0x1ed3, 0x1ecd);
+        groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
+        groups[group]->SetAnimParamCached(0x1ed1, RES_BLANK);
+        groups[group]->SetAnimParamCached(0x1ed3, RES_BLANK);
         for (int k = 0; k < 4; k++) texts[i][k]->color = 0xffffff00;
     }
     PresentationParams();
@@ -735,12 +735,12 @@ ItemSelectState::ItemSelectState() {
  for(int i=0;i<66;i++)itemSprites[i]=-1;
  for(int i=0;i<5;i++)sprites[i]=-1;
  slots[0].item=-1;slots[1].item=-1;slots[2].item=-1;
- PreloadResource(RES_ITEMSEL_PANEL);PreloadResource(RES_HEAD_MARIO);PreloadResource(RES_ITEMSEL_OWN_ITEMS);PreloadResource(0x1e3d);
+ PreloadResource(RES_ITEMSEL_PANEL);PreloadResource(RES_HEAD_MARIO);PreloadResource(RES_ITEMSEL_OWN_ITEMS);PreloadResource(RES_ITEMSEL_BAR);
  ResCtrl res;
- res.resId=0x17bb;res.flag=1;res.x=322.0f;res.y=290.0f;res.z=1.0f;
+ res.resId=RES_ITEMSEL_PANEL;res.flag=1;res.x=322.0f;res.y=290.0f;res.z=1.0f;
  sprites[0]=res.CreateHandle(5);
  res.Clear();
- res.resId=CharacterOrder(g_characterId)+0x1d23;res.flag=1;res.x=532.0f;res.y=186.0f;res.z=1.0f;
+ res.resId=CharacterOrder(g_characterId)+RES_HEAD_MARIO;res.flag=1;res.x=532.0f;res.y=186.0f;res.z=1.0f;
  sprites[1]=res.CreateHandle(6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  prompt=new TextManager;
@@ -767,11 +767,11 @@ ItemSelectState::ItemSelectState() {
  }
  res.Clear();
  res.blendMode=1;res.blendSrc=1;res.blendDst=1;
- res.resId=0x1e3d;res.flag=1;res.x=320.0f;res.y=230.0f;res.z=1.0f;
+ res.resId=RES_ITEMSEL_BAR;res.flag=1;res.x=320.0f;res.y=230.0f;res.z=1.0f;
  res.scaleX=1.1f;res.scaleY=1.0f;
  sprites[3]=res.CreateHandle(6);
  res.Clear();
- res.resId=0x17ed;res.flag=1;res.x=532.0f;res.y=207.0f;res.z=1.0f;
+ res.resId=RES_ITEMSEL_OWN_ITEMS;res.flag=1;res.x=532.0f;res.y=207.0f;res.z=1.0f;
  sprites[2]=res.CreateHandle(6);
  {ResCtrl last;
  last.mode=2;last.width=640.0f;last.height=480.0f;last.flag=1;
@@ -802,7 +802,7 @@ ItemSelectState::~ItemSelectState() {
         ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,GridItem(g_itemGridIds,i%11,i/11)),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
-    ReleaseResource(RES_ITEMSEL_PANEL);ReleaseResource(RES_HEAD_MARIO);ReleaseResource(RES_ITEMSEL_OWN_ITEMS);ReleaseResource(0x1e3d);
+    ReleaseResource(RES_ITEMSEL_PANEL);ReleaseResource(RES_HEAD_MARIO);ReleaseResource(RES_ITEMSEL_OWN_ITEMS);ReleaseResource(RES_ITEMSEL_BAR);
 }
 
 void ItemSelectState::Update() {
@@ -1013,11 +1013,11 @@ clFlowItem::clFlowItem() {
     this->bgSpr[0]->sprite->layer = 6;
     {
         ResCtrl desc;
-        desc.resId = 0x1875;
+        desc.resId = RES_JOU_CAPTION_SELECT;
         desc.Show(244.0f, 450.0f, 1.0f);
         this->hudSpr[1] = desc.CreateHandle(6);
         desc.Clear();
-        desc.resId = 0x1874;
+        desc.resId = RES_JOU_CAPTION_OK;
         desc.Show(400.0f, 450.0f, 1.0f);
         this->hudSpr[0] = desc.CreateHandle(6);
         desc.Clear();

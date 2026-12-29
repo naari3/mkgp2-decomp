@@ -696,7 +696,7 @@ static void LoadRivalResources() {
     ReleaseResource(RES_CP_MARK_DOWN);
     ReleaseResource(0xc2d);
     ReleaseResource(RES_NAM_EXPLOSION);
-    ReleaseResource(0x1cd4);
+    ReleaseResource(RES_NAM_TARGET_ALERT);
     ReleaseResource(0x1cd6);
     if (g_gameMode != GAMEMODE_TA) {
         int *p;

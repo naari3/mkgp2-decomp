@@ -72,7 +72,7 @@ struct MileageCharacterAnims {
     short icon;
 };
 static MileageCharacterAnims mileageCharacter[CHARA_COUNT] = {
-    {0x1cb7,0xc32}, /* CHARA_MARIO */
+    {0x1cb7,RES_CP_MARIO_CAP}, /* CHARA_MARIO */
     {0x1cb8,0xc33}, /* CHARA_LUIGI */
     {0x1cc1,0xc3c}, /* CHARA_WARIO */
     {0x1cbb,0xc36}, /* CHARA_PEACH */
@@ -123,7 +123,7 @@ clFlowNamcam::clFlowNamcam() {
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
             icons[i] = new Sprite(0x1b2, 0, 0);
-            icons[i]->SetAnimParam(0xc32, mileageCharacter[g_characterId].icon);
+            icons[i]->SetAnimParam(RES_CP_MARIO_CAP, mileageCharacter[g_characterId].icon);
             icons[i]->Preload();
             labels[i] = new Sprite(0x1ae, 0, 0);
             labels[i]->SetAnimParam(0x1cb7, mileageCharacter[g_characterId].title);

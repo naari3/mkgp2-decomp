@@ -688,7 +688,7 @@ NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     back.Show(320.0f, 240.0f, 1.0f);
     back.SetColor(0);
     label.Show(320.0f, 260.0f, 1.0f);
-    label.resId = 0x1E88;
+    label.resId = RES_PLATE_BLUE_LARGE;
     label.SetColor(0xFFFFFF00);
 }
 clCSSceneCoinMilage::clCSSceneCoinMilage()
@@ -943,7 +943,7 @@ void ItemWnd::ShowItem() {
         SpriteAnimSample pos;
         spr[1]->Sample(RES_BLANK, &pos);
         texts[3].SetPos(pos.x, pos.y);
-        spr[1]->Sample(0x1ECF, &pos);
+        spr[1]->Sample(RES_SYSFONT_DIGIT_0, &pos);
         texts[4].SetPos(pos.x, pos.y);
         spr[1]->Sample(0x1ED1, &pos);
         texts[5].SetPos(pos.x, pos.y);
@@ -955,7 +955,7 @@ void ItemWnd::ShowItem() {
         texts[6].SetTexture(Item_GetDescription(itemId, 2));
         SetGotItemText();
         texts[1].ApplyAlign();
-        spr[1]->SetAnimParam(0x1ECF, RES_BLANK);
+        spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0, RES_BLANK);
         spr[1]->SetAnimParam(0x1ED1, RES_BLANK);
         spr[1]->SetAnimParam(0x1ED3, RES_BLANK);
         texts[3].color = 0xE0202000;

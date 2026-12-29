@@ -169,7 +169,7 @@ clFlowRoulette::clFlowRoulette() :
     SpriteGroup_CreateOrInit(&groups[2], &sRouletteSlotRightId, 0, 524.0f, 160.0f);
     SpriteGroup_CreateOrInit(&groups[3], &sRouletteBottomId, 0, 320.0f, 360.0f);
     for (i = 0; i < 3; ++i) {
-        groups[i]->SetAnimParamCached(0x1ECF, RES_BLANK);
+        groups[i]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
         groups[i]->SetAnimParamCached(0x1ED1, RES_BLANK);
         groups[i]->SetAnimParamCached(0x1ED3, RES_BLANK);
         for (int j = 0; j < 4; ++j) {
@@ -514,7 +514,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
 
     groups[slot]->sprite->Sample(RES_BLANK, &pos);
     textures[slot][0]->SetPos(pos.x, pos.y);
-    groups[slot]->sprite->Sample(0x1ECF, &pos);
+    groups[slot]->sprite->Sample(RES_SYSFONT_DIGIT_0, &pos);
     textures[slot][1]->SetPos(pos.x, pos.y);
     groups[slot]->sprite->Sample(0x1ED1, &pos);
     textures[slot][2]->SetPos(pos.x, pos.y);
@@ -522,7 +522,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     textures[slot][3]->SetPos(pos.x, pos.y);
 
     groups[slot]->sprite->SetAnimTime(savedTime);
-    groups[slot]->SetAnimParamCached(0x1ECF, RES_BLANK);
+    groups[slot]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
     groups[slot]->SetAnimParamCached(0x1ED1, RES_BLANK);
     groups[slot]->SetAnimParamCached(0x1ED3, RES_BLANK);
 }

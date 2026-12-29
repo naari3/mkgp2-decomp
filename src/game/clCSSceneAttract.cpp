@@ -2312,33 +2312,33 @@ inline void clCSPartsRanking::Update() {
     switch (cup) {
     case 1:
         sx = 244.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 2:
         sx = 244.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 3:
         sx = 276.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 4:
         sx = 256.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 5:
         sx = 260.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     case 6:
         sx = 296.0f;
-        idL = 0x1D62;
-        idR = 0x1D62;
+        idL = RES_CREDITS;
+        idR = RES_CREDITS;
         break;
     }
     Draw2D_Sprite(0, 256.0f, 240.0f, idL, 0);

@@ -47,8 +47,8 @@ clFlowGpPlease::clFlowGpPlease() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->SetPos(320.0f, 240.0f);
-    sprite->SetAnimParam(0xa9c, Course_GetBgImage(g_cupId, g_roundIndex, 0));
-    sprite->SetAnimParam(0xa9d, Course_GetBgImage(g_cupId, g_roundIndex, 1));
+    sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, g_roundIndex, 0));
+    sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, g_roundIndex, 1));
     sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
@@ -75,7 +75,7 @@ clFlowGpPlease::clFlowGpPlease() {
     sprite->SetScale(1.05f, 1.0f);
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(320.0f, 114.0f, 0x17ae, 7, 20);
+    panel = new nsMenuUtil::clSpriteNode(320.0f, 114.0f, RES_ITEMINFO_RED_LINE, 7, 20);
     panel->tracks[1].SetAll(0.0f, 1.05f, 0.05f, 0.0f, 0.0f);
     FadeNodeIn(panel);
     list.push_back(panel);
