@@ -397,7 +397,7 @@ void KartDriver::Init()
     itemKind = ITEMTARGET_NONE;
     finished = 0;
     SetParticipantIndex(-1);
-    lap = 0x3E7;
+    lap = 999;
     rankFixed = 0;
     rank = 0;
     raceSlot = 0;
