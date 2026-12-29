@@ -1118,8 +1118,7 @@ void clGameBattle::Draw()
 {
     if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             if (g_cupId == CUP_TEST) {
                 IsTimerModeEnabled();
             }

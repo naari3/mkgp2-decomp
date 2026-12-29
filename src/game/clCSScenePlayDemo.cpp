@@ -435,8 +435,7 @@ unsigned char DemoRace::Tick() {
 void DemoRace::Draw() {
     if (done != 1 && ready) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             scene->DebugDraw();
             lakitu->RenderJObjIfWithinRange();
             flag->Render();

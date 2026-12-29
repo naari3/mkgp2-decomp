@@ -1607,8 +1607,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         }
     } else {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             playerKart->Draw();
             lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();
@@ -1625,8 +1624,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
  * black shell, items, Bowser and the effects, then the iris and shake. */
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&scene);
+        Scene_BeginDraw(scene);
         visual->DispatchEffectRenderByState();
         playerKart->Draw();
         visual->EndRenderOverride();

@@ -741,8 +741,7 @@ void clGameSingle::Draw() {
         return;
     }
     if (scene->Ready() == 1) {
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        Scene_DrawTransparentAndFog(&scene);
+        Scene_BeginDraw(scene);
         if (g_cupId == CUP_TEST) {
             IsTimerModeEnabled();
         }

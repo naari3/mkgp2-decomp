@@ -343,8 +343,7 @@ int clCGameWC::Update() {
 void clCGameWC::Draw() {
     if (started) {
         if (scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&scene);
+            Scene_BeginDraw(scene);
             Challenge_DrawKartAndCourse(car, lakitu, environment);
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
