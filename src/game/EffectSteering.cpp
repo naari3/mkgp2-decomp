@@ -312,8 +312,9 @@ clEffectSteering::~clEffectSteering() {
     }
 }
 
-/* clEffectSteering::initStandard, inlined into every Init* below: restart
-   the frame counter if it has run out, then pick the input for the mode. */
+/* clEffectSteering::InitStandard ("initStandard" in the game's own error
+   message), inlined into every Init* below: restart the frame counter if
+   it has run out, then pick the input for the mode. */
 inline unsigned char clEffectSteering::InitStandard(ESInputMode mode,
                                                         float duration) {
     if (inputMode != ESINPUT_NONE) {
