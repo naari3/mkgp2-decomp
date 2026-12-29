@@ -121,8 +121,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_LAUNCH_DISCARD:
         state->launch = 0;
         self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_DONE);
         break;
     default:
         Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, KARTJOINT_HAND));
@@ -162,9 +161,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (state->target != 0) {
         self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = ITEM_REACT_HIT_KART;
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     }
     if (self->hitState == ITEMHIT_HIT) {
@@ -175,37 +172,28 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = ITEM_REACT_ITEM_HIT;
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = ITEM_REACT_PUSHED;
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (self->CheckWallCollision(&wall, 0)) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = ITEM_REACT_WALL;
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
         Item_HitOff(self);
         self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_DONE);
         return;
     }
     if (state->timers[0] == 0) {
         Item_HitOff(self);
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = ITEM_REACT_TIMEOUT;
+        Item_React(self, ITEM_REACT_TIMEOUT);
     }
 }
 
@@ -326,8 +314,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_SetState(self, ITEM_STATE_DONE);
                 return;
             }
         }
@@ -353,8 +340,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_SetState(self, ITEM_STATE_DONE);
             }
         }
         break;
@@ -374,8 +360,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     self->EaseScale(2.0f);
     if (self->OrbitAnchorKart(&state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_DONE);
     }
 }
 
@@ -397,8 +382,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_SetState(self, ITEM_STATE_DONE);
             }
         }
         break;
