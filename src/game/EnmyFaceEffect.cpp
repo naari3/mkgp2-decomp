@@ -439,37 +439,45 @@ void clEFacePolyEffect::Update() {
     }
 }
 
+/* state in UpdDrop. */
+enum FaceDropStep {
+    FACEDROP_TIP,
+    FACEDROP_SHAKE,
+    FACEDROP_TIP_BACK,
+    FACEDROP_SETTLE
+};
+
 /* The face tips forward 60 degrees, shakes 40 frames (medium: 60) and tips back. */
 void clEFacePolyEffect::UpdDrop() {
     switch (state) {
-    case 0:
+    case FACEDROP_TIP:
         rot.x += 8.0f;
         if (rot.x >= 60.0f) {
             int n = 40;
-            state = 1;
+            state = FACEDROP_SHAKE;
             if (type == TYPE_DROP_MEDIUM) {
                 n = 60;
             }
             sub = n;
         }
         break;
-    case 1:
+    case FACEDROP_SHAKE:
         Shake();
         if (++timer >= sub) {
             pos.x = pos.y = pos.z = 0.0f;
-            state = 2;
+            state = FACEDROP_TIP_BACK;
             timer = 0;
         }
         break;
-    case 2:
+    case FACEDROP_TIP_BACK:
         rot.x -= 8.0f;
         scale += 0.07f;
         if (rot.x <= -20.0f) {
             rot.x = 0.0f;
-            state = 3;
+            state = FACEDROP_SETTLE;
         }
         break;
-    case 3:
+    case FACEDROP_SETTLE:
         if (scale > 1.0f) {
             scale -= 0.1f;
         }
@@ -496,10 +504,18 @@ void clEFacePolyEffect::UpdDrop() {
     pos.y = y;
 }
 
+/* state in UpdBounce. */
+enum FaceFlipStep {
+    FACEFLIP_ROLL,
+    FACEFLIP_ROLL_TO_TIP,
+    FACEFLIP_TIP_BACK,
+    FACEFLIP_SETTLE
+};
+
 /* Somersaults for 120 frames, then rights itself. */
 void clEFacePolyEffect::UpdBounce() {
     switch (state) {
-    case 0:
+    case FACEFLIP_ROLL:
         rot.x += 10.0f;
         if (rot.x >= 360.0f) {
             rot.x -= 360.0f;
@@ -508,27 +524,27 @@ void clEFacePolyEffect::UpdBounce() {
             if (rot.x >= 60.0f) {
                 rot.x -= 360.0f;
             }
-            state = 1;
+            state = FACEFLIP_ROLL_TO_TIP;
         }
         break;
-    case 1:
+    case FACEFLIP_ROLL_TO_TIP:
         rot.x += 10.0f;
         if (rot.x >= 360.0f) {
             rot.x -= 360.0f;
         }
         if (rot.x >= 60.0f) {
-            state = 2;
+            state = FACEFLIP_TIP_BACK;
         }
         break;
-    case 2:
+    case FACEFLIP_TIP_BACK:
         rot.x -= 8.0f;
         scale += 0.07f;
         if (rot.x <= -20.0f) {
             rot.x = 0.0f;
-            state = 3;
+            state = FACEFLIP_SETTLE;
         }
         break;
-    case 3:
+    case FACEFLIP_SETTLE:
         if (scale > 1.0f) {
             scale -= 0.1f;
         }
@@ -546,23 +562,29 @@ void clEFacePolyEffect::UpdBounce() {
     MakeMtx(mtx[1], scale, pos, rot);
 }
 
+/* state in UpdSpin. */
+enum FaceSpinStep {
+    FACESPIN_TURN,
+    FACESPIN_FINISH
+};
+
 /* Spins round for 90 frames, then to the next full turn. */
 void clEFacePolyEffect::UpdSpin() {
     switch (state) {
-    case 0:
+    case FACESPIN_TURN:
         rot.y += 10.0f;
         if (rot.y >= 360.0f) {
             rot.y -= 360.0f;
         }
         if (++timer >= 90) {
-            state = 1;
+            state = FACESPIN_FINISH;
         }
         break;
-    case 1:
+    case FACESPIN_FINISH:
         rot.y += 10.0f;
         if (rot.y >= 360.0f) {
             rot.y = 0.0f;
-            state = 0;
+            state = FACESPIN_TURN;
             type = TYPE_NONE;
         }
         break;
@@ -590,10 +612,18 @@ void clEFacePolyEffect::UpdSquash() {
     }
 }
 
+/* state in UpdStar. */
+enum FaceStarStep {
+    FACESTAR_SPIN,
+    FACESTAR_BOUNCE,
+    FACESTAR_TIP_BACK,
+    FACESTAR_SETTLE
+};
+
 /* Shrinks and spins 120 frames, then bounces 30 frames. */
 void clEFacePolyEffect::UpdStar() {
     switch (state) {
-    case 0:
+    case FACESTAR_SPIN:
         if (1.0f == scale) {
             scale = 0.8f;
             speed = 3.0f;
@@ -604,10 +634,10 @@ void clEFacePolyEffect::UpdStar() {
             sub = 0;
             speed = -0.4f;
             timer = 30;
-            state = 1;
+            state = FACESTAR_BOUNCE;
         }
         break;
-    case 1:
+    case FACESTAR_BOUNCE:
         pos.y += speed;
         speed -= 0.4f;
         if (pos.y < 1.2f) {
@@ -616,18 +646,18 @@ void clEFacePolyEffect::UpdStar() {
         if (--timer < 0) {
             pos.y = 0.0f;
             timer = 10;
-            state = 2;
+            state = FACESTAR_TIP_BACK;
         }
         break;
-    case 2:
+    case FACESTAR_TIP_BACK:
         rot.x -= 6.0f;
         scale += 0.05f;
         if (rot.x <= -30.0f) {
             rot.x = 0.0f;
-            state = 3;
+            state = FACESTAR_SETTLE;
         }
         break;
-    case 3:
+    case FACESTAR_SETTLE:
         if (scale > 1.0f) {
             scale -= 0.05f;
         }
