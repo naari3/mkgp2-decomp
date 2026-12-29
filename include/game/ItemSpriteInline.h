@@ -35,4 +35,10 @@ static inline void Item_HideInFirstPerson(ItemObject *item, struct KartDriver *k
     }
 }
 
+/* Fades the sprite in by rate, up to opaque. */
+inline void ItemObject::FadeIn(float rate) {
+    sprite.alpha += rate;
+    if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
+}
+
 #endif /* GAME_ITEMSPRITEINLINE_H */

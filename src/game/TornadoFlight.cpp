@@ -351,10 +351,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             RaceVoice_OnItemMove(&self->position);
             break;
         }
-        self->sprite.alpha += 0.1f;
-        if (1.0f < self->sprite.alpha) {
-            self->sprite.alpha = 1.0f;
-        }
+        self->FadeIn(0.1f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),

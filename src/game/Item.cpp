@@ -50,6 +50,7 @@
 #include "game/RankLog.h"
 #include "game/types/teSingleton.h"
 #include "game/types/VfxSlot.h"
+#include "game/ItemSpriteInline.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -1189,12 +1190,7 @@ void ItemObject::DecrementCategoryBudget() {
     }
 }
 
-/* ==== FadeIn and the hand joint transform (0x800dabbc) ==== */
-inline void ItemObject::FadeIn(float rate) {
-    sprite.alpha += rate;
-    if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
-}
-
+/* ==== the hand joint transform (0x800dabbc) ==== */
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
  * plus the character's hand height, turned by yaw. Mode 1 also fades it
@@ -1297,10 +1293,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
     case 0:
         break;
     case 1:
-        sprite.alpha += 0.1f;
-        if (1.0f < sprite.alpha) {
-            sprite.alpha = 1.0f;
-        }
+        FadeIn(0.1f);
         break;
     }
     float characterScale = Item_HeldScaleForChara(common.driver->chara);
@@ -1323,10 +1316,7 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     case 0:
         break;
     case 1:
-        sprite.alpha += 0.1f;
-        if (1.0f < sprite.alpha) {
-            sprite.alpha = 1.0f;
-        }
+        FadeIn(0.1f);
         break;
     }
     this->scale = scale;

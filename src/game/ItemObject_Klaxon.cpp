@@ -79,10 +79,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
 
     switch (w->launch) {
     case ITEM_LAUNCH_NONE:
-        self->sprite.alpha += 0.1f;
-        if (1.0f < self->sprite.alpha) {
-            self->sprite.alpha = 1.0f;
-        }
+        self->FadeIn(0.1f);
         break;
     case ITEM_LAUNCH_RELEASE:
         if (Item_FadeStep(self, 0.02f)) {

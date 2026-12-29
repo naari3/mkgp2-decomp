@@ -293,10 +293,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     switch (w->release) {
     case 0:
-        self->sprite.alpha += 0.1f;
-        if (1.0f < self->sprite.alpha) {
-            self->sprite.alpha = 1.0f;
-        }
+        self->FadeIn(0.1f);
         break;
     case 1:
         if (Item_FadeStep(self, 0.02f)) {
@@ -506,10 +503,7 @@ void Item_Tick_Food(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    self->sprite.alpha += 0.1f;
-    if (1.0f < self->sprite.alpha) {
-        self->sprite.alpha = 1.0f;
-    }
+    self->FadeIn(0.1f);
     self->scale =
         g_handheldItemPoses[self->variant].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
@@ -854,10 +848,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    self->sprite.alpha += 0.1f;
-    if (1.0f < self->sprite.alpha) {
-        self->sprite.alpha = 1.0f;
-    }
+    self->FadeIn(0.1f);
     rot.x = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.x);
     rot.y = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.y);
     rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
@@ -995,10 +986,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        self->sprite.alpha += 0.1f;
-        if (1.0f < self->sprite.alpha) {
-            self->sprite.alpha = 1.0f;
-        }
+        self->FadeIn(0.1f);
         Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
         rot.x = DEG_TO_RAD(g_powerupPoses[self->variant].rot.x);
         rot.y = DEG_TO_RAD(g_powerupPoses[self->variant].rot.y);
@@ -1416,10 +1404,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
             w->timers[0] = 0;
         }
         if (w->timers[0] != 0) {
-            self->sprite.alpha += 0.1f;
-            if (1.0f < self->sprite.alpha) {
-                self->sprite.alpha = 1.0f;
-            }
+            self->FadeIn(0.1f);
         } else {
             if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
@@ -1564,10 +1549,7 @@ void Item_Tick_Conga(ItemObject *self) {
         case CONGA_IN_HAND:
             switch (self->subStep) {
             case CONGA_FADE_IN:
-                self->sprite.alpha += 0.1f;
-                if (1.0f < self->sprite.alpha) {
-                    self->sprite.alpha = 1.0f;
-                }
+                self->FadeIn(0.1f);
                 if (w->blast | (w->launch == ITEM_LAUNCH_RELEASE)) {
                     if (w->sePlaying == 0) {
                         SoundMgr_PlaySE_Positional(SE_CONGA_LOOP, self->position, 0);
@@ -1598,10 +1580,7 @@ void Item_Tick_Conga(ItemObject *self) {
         case CONGA_BEAT:
             switch (self->subStep) {
             case CONGA_FADE_IN:
-                self->sprite.alpha += 0.1f;
-                if (1.0f < self->sprite.alpha) {
-                    self->sprite.alpha = 1.0f;
-                }
+                self->FadeIn(0.1f);
                 if (w->timers[0] == 0) {
                     memcpy(&hit, self, sizeof(ItemObject));
                     hit.kind = ITEM_CONGA;
