@@ -126,7 +126,6 @@ clFlowTaPlease::~clFlowTaPlease() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
 }
 
-extern "C" {
 /* The player's kart slot for the time trial. */
 static void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
@@ -155,7 +154,6 @@ inline void clFlowTaPlease::UpdateFade() {
         frames = 0;
         SetRumbleOutput(0, 0);
     }
-}
 }
 /* Keeps the texts on the panel animation's sample points; after 240 frames
  * (120 when a button is pressed) fades out over 30 frames and enters the

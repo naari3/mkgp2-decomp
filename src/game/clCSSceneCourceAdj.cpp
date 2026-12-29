@@ -19,6 +19,7 @@
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/clInputInterface.h"
 #include "game/SafeDelete.h"
+#include <dolphin/gx/GXManage.h>
 
 /* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
 /* One course of the viewer: its model and scale, and the course map sprite
@@ -34,7 +35,6 @@ struct CourseAdjModelEntry {
 };
 
 extern "C" {
-#include <dolphin/gx/GXManage.h>
 
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;

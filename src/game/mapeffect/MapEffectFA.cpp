@@ -55,7 +55,6 @@ struct EffectKey {
     int type; /* EffectKeyType */
     float duration, opacity, scale, spin; /* spin: the turn about z */
 };
-extern "C" {
 const EffectKey g_magicStickKeys[3] = {
     { EFFKEY_LERP, 46.0f, 1.0f, 0.5f, 0.0f },
     { EFFKEY_LERP, 14.0f, 1.0f, 0.5f, 0.0f },
@@ -101,7 +100,6 @@ const MapEffectDef g_magicEffectDefs[6] = {
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteKeys },
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
 };
-}
 static void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);

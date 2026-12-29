@@ -27,6 +27,13 @@
 #include "game/types/SpriteSlot.h"
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
+#include "game/BazookaBlastCurves.h"
+#include "game/AngleTurnInline.h"
+#include "game/KartJointPosition.h"
+#include "game/RandAngleInline.h"
+#include "game/KartPosition.h"
+#include "game/Lerp.h"
+#include "game/DrawEffectFreeInline.h"
 
 /* These four and the five callbacks below are defined further down. */
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *self);
@@ -36,14 +43,6 @@ extern void Effect_ExplosionRing_Update(DrawEffect *self);
 extern void Effect_ExplosionDrops_Update(DrawEffect *self);
 
 extern void Effect_TipFire_Update(DrawEffect *self);
-
-#include "game/BazookaBlastCurves.h"
-#include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/RandAngleInline.h"
-#include "game/KartPosition.h"
-#include "game/Lerp.h"
-#include "game/DrawEffectFreeInline.h"
 
 static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));

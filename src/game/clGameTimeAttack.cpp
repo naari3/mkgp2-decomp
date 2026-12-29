@@ -47,13 +47,51 @@
 #include "sysdolphin/baselib/lobj.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/RaceShadow.h"
+#include "game/clGameSingle.h"
+#include "game/types/LakituStart.h"
+#include "game/types/KartDriver.h"
+#include "game/RaceSelection.h"
+#include "game/RaceSoundInline.h"
+#include "game/clEzTop.h"
+#include "game/PlayStats.h"
+#include "game/PlayerData.h"
+#include "game/ItemObjectManager.h"
+#include "game/RankLog.h"
+#include "game/RaceSound.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/Vec.h"
+#include "game/RaceClock.h"
+#include "game/InputMgr.h"
+#include "game/QuantizeInput.h"
+#include "game/TaDemoCamera.h"
+#include <dolphin/mtx.h>
+#include "game/types/clCarObject.h"
+#include "game/types/clScreenEffect.h"
+#include "game/Tachometer.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
+#include "game/types/clYTaskManager.h"
+#include "game/HudPartMask.h"
+#include "game/types/clCamera.h"
+#include "game/KartItem.h"
+#include "game/types/ItemObject.h"
+#include "game/clDrawManager.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/SceneDrawInline.h"
+#include "game/speed_curves.h"
+#include "game/DrawManagerFrame.h"
+#include "game/RaceFrame.h"
+#include "game/RaceParamsTa.h"
+#include "game/RaceBeginInline.h"
 
 extern "C++" {
 }
 
 #define CLGAMEWORLD_VTABLE_ELSEWHERE
 
-#include "game/clGameSingle.h"
 extern "C" {
 
 extern int g_vsPeerLap;
@@ -76,29 +114,10 @@ extern ItemSelectChildSprite *g_taItemIcon;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 }
-#include "game/types/LakituStart.h"
-#include "game/types/KartDriver.h"
-#include "game/RaceSelection.h"
-#include "game/RaceSoundInline.h"
-#include "game/clEzTop.h"
-#include "game/PlayStats.h"
-#include "game/PlayerData.h"
-#include "game/ItemObjectManager.h"
-#include "game/RankLog.h"
-#include "game/RaceSound.h"
-#include "game/clsound/ClSound.h"
-#include "game/types/Vec.h"
-#include "game/RaceClock.h"
-#include "game/InputMgr.h"
-#include "game/QuantizeInput.h"
-#include "game/TaDemoCamera.h"
-#include <dolphin/mtx.h>
 
-extern "C" {
 class clScreenEffect;
 
 struct InputManager;
-}
 
 class clRankLog;
 
@@ -121,25 +140,6 @@ int __ptmf_test(const void *);
 int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 
 }
-#include "game/types/clCarObject.h"
-#include "game/types/clScreenEffect.h"
-#include "game/Tachometer.h"
-#include "game/DrawEffectPoolFns.h"
-#include "game/SceneDrawList.h"
-#include "game/clRom.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
-#include "game/types/clYTaskManager.h"
-#include "game/HudPartMask.h"
-#include "game/types/clCamera.h"
-#include "game/KartItem.h"
-#include "game/types/ItemObject.h"
-#include "game/clDrawManager.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/SceneDrawInline.h"
-#include "game/speed_curves.h"
-#include "game/DrawManagerFrame.h"
-#include "game/RaceFrame.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
@@ -162,8 +162,6 @@ struct TaGhostFrame {
     float steer, accel, brake;
     signed char started, item, coins, pad;
 };
-#include "game/RaceParamsTa.h"
-#include "game/RaceBeginInline.h"
 extern "C" TaRecord taFirstRecords[16] = {
     { 0, "ta_mr_short.bin", 7128, 117.0f },
     { 1, "ta_mr_long.bin", 7192, 118.0f },

@@ -413,9 +413,6 @@ inline void clFlowRoulette::StopSlot(int slot) {
     CommitSlotAnim(slot, selected[slot]);
 }
 
-
-
-
 /* Stops the reels one by one (button or timeout), fades the labels in, and
  * returns the next scene id (-1 = stay). */
 int clFlowRoulette::Decide() {

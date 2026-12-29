@@ -4,13 +4,13 @@
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
-struct TextManager;
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
 #include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/SpriteAnimHandle.h"
 #include "game/SafeDelete.h"
+struct TextManager;
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[4] = {
     {137, 135, 134, 136, 106, 436, 105},
@@ -50,7 +50,6 @@ extern const PopupInfo g_popupInfoEN[12] = {
 /* .sdata: the popup texts by language (Japanese first). */
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
 
-extern "C" {
 unsigned char has_title_changed(void) {
     int title;
     int titleName;
@@ -64,7 +63,6 @@ unsigned char has_title_changed(void) {
 
 clSceneInterface *clCSSceneGetTitle_Create(void) {
     return new clCSSceneGetTitle;
-}
 }
 
 void clCSSceneGetTitle::Destroy() {

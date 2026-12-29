@@ -18,7 +18,6 @@
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 
-
 #include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"

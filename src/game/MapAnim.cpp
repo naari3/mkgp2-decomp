@@ -662,7 +662,6 @@ clMapAnimManager::~clMapAnimManager() {
         buckets[i].clear();
     }
 }
-extern "C" {
 /* The course animations of Yoshi Island and Dino Dino Jungle (and their
  * challenges); 0 elsewhere. */
 int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *model) {
@@ -780,7 +779,6 @@ void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNor
         buckets[group].push_back(task);
     }
 }
-}
 
 /* clMapAnimManager's group walkers (were TaskBuckets.cpp; generated first,
  * so defined last under -inline deferred). */
@@ -795,7 +793,6 @@ void clMapAnimManager::Update() {
         }
     }
 }
-extern "C" {
 unsigned char clMapAnimManager::UpdateGroup(int group) {
     TaskBucket *bucket = &buckets[group];
     if (bucket->empty()) {
@@ -828,5 +825,4 @@ void clMapAnimManager::SeekMapAnims(int group, int value) {
             p->Seek(value);
         }
     }
-}
 }

@@ -1,12 +1,11 @@
 /* ZProbe (0x8018F088..0x8018F1B0): screen points whose depth is read back
  * after each frame (ZProbe_SampleAll); clLensFlare uses one. */
 #include "game/types/ZProbe.h"
+#include <dolphin/gx/GXCpu2Efb.h>
 
 extern "C" {
 ZProbe *g_zProbeList;
 }
-
-#include <dolphin/gx/GXCpu2Efb.h>
 
 extern "C" void ZProbe_SampleAll(void) {
     for (ZProbe *p = g_zProbeList; p != 0; p = p->next) {

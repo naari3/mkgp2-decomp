@@ -6,7 +6,6 @@
 #include <dolphin/os/OSTime.h>
 #include "dolphin/os.h"
 
-
 #include "game/OperationClockState.h"
 
 void OperationClockState::Reset() {

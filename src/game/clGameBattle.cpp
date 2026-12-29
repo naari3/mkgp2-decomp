@@ -72,10 +72,6 @@
 #include "game/types/operator_new.h"
 #include "game/RaceShadow.h"
 #include "game/SafeDelete.h"
-
-extern "C" {
-class clScreenEffect;
-}
 #include "game/types/clScreenEffect.h"
 #include "game/types/CommRing.h"
 #include "game/AIItemSlot.h"
@@ -102,6 +98,10 @@ class clScreenEffect;
 #include "game/DrawManagerFrame.h"
 #include "game/RaceFrame.h"
 #include "game/RaceSoundInline.h"
+#include "game/RaceParamsVs.h"
+#include "game/RaceBeginInline.h"
+
+class clScreenEffect;
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -140,9 +140,6 @@ clGameBattle::clGameBattle()
     g_btUnreadPcb = -1;
     g_btUnreadFlag = 0;
 }
-
-#include "game/RaceParamsVs.h"
-#include "game/RaceBeginInline.h"
 
 extern "C" {
 extern unsigned char g_vsRandSeed[CAR_SLOTS];

@@ -1,11 +1,11 @@
 /* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor, then
  * the constructor @ 0x801F9954. */
-extern "C" {
 #include "dolphin/dvd.h"
-
-}
-
 #include "game/types/CollisionFile.h"
+#include "game/OSAlloc_Game.h"
+#include "game/DVDLoad.h"
+#include "game/CollisionFile_FixupPointers.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 
@@ -28,11 +28,6 @@ extern const char *const g_collisionFileNames[] = {
     0, 0,
 };
 int g_collisionFileCount;
-#include "game/OSAlloc_Game.h"
-#include "game/DVDLoad.h"
-#include "game/CollisionFile_FixupPointers.h"
-
-#include "game/types/operator_new.h"
 
 }
 

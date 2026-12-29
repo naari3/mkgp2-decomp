@@ -8,8 +8,8 @@
 #include "game/ItemAlias.h"
 #include "game/PlayerData.h"
 #include "game/BootDispatcher.h"
-extern "C" {
 #include "src/game/ItemAliasSprite_tables.inc"
+extern "C" {
 } /* extern "C" */
 
 /* The ids the lookups below take, and the descriptor (the last) that the

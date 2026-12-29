@@ -89,11 +89,9 @@ struct clRsCard : clSceneInterface {
 #include "game/SpriteHandle.h"
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
-extern "C" {
 
 #include "sysdolphin/baselib/state.h"
 
-}
 /* The result screen's card save: "take your card" if the reader is done,
  * "saving" otherwise; starts the card session and asks for the eject. */
 inline clRsCardT1::clRsCardT1() :
@@ -349,7 +347,6 @@ inline void clRsCard::StartPrint() {
     list->Add(new clRsCardT1, 0);
     state = STATE_PRINT;
 }
-
 
 /* Picks the first step from the card in the reader: none, the buy offer
  * (or a notice when cards are off or the dispenser is empty); a card of an

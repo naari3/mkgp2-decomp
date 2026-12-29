@@ -19,6 +19,7 @@
 #include "game/TestMenuPage.h"
 #include "game/PlayStats.h"
 #include "game/PeerDigitAnims.h"
+#include "game/FlowScene.h"
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
@@ -125,8 +126,6 @@ void clFlowFigure::Draw() {
 }
 
 /* PollJoin comes first in .text: -inline deferred emits in reverse order. */
-#include "game/FlowScene.h"
-extern "C" {
 /* Start (or a coin going in) pays for a play and joins the versus entry;
  * with cancel held, or under half a second left, the player starts a GP game
  * alone instead. Back to the title when the time runs out or nobody is
@@ -181,5 +180,4 @@ int clFlowFigure::PollJoin() {
     }
     coins = (float)CreditMgr_GetCoinCount(0);
     return next;
-}
 }

@@ -6,6 +6,9 @@
 #include "game/OSAlloc_Game.h"
 #include "game/types/mem_fns.h"
 #include "dolphin/dvd.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/StreamInfo.h"
+#include "game/Debug.h"
 
 struct StreamInfo;
 
@@ -57,9 +60,6 @@ struct ClStream {
     unsigned char GetVolume();
     unsigned int GetFrequency();
 };
-#include "game/clsound/ClSound.h"
-#include "game/types/StreamInfo.h"
-#include "game/Debug.h"
 extern "C" {
 
 /* ClStream (0x80194184..0x801954F4): the streamed audio players, five

@@ -16,7 +16,6 @@
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 
-extern "C" {
 /* The background files, the wheel and pedal animation steps and the time
  * counter tables open the unit's .rodata. */
 const char *const kSelectBgFiles[4] = {
@@ -85,7 +84,6 @@ const Vec2 kCountdownDigitOffsets[2] = {
     { -16.0f, 2.0f },
     { 14.0f, 2.0f }
 };
-}
 
 /* Gauge sprite (vtable __vt__14clMnHandleFont). */
 struct clMnHandleFont {

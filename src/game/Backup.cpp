@@ -26,6 +26,7 @@
 #include "game/clInputJAMMA.h"
 #include "game/types/mem_fns.h"
 #include "game/speed_curves.h"
+#include "game/PlayStats.h"
 extern "C" {
 
 /* The speed table of the shared header opens this file's .rodata
@@ -71,7 +72,6 @@ BackupConfig g_backupReadDesc;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
-#include "game/PlayStats.h"
 } /* extern "C" */
 
 extern "C" int Backup_LoadFromMemoryOrInit(void);

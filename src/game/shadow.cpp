@@ -47,7 +47,6 @@ static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) 
     shadow->intensity = intensity;
 }
 
-extern "C" {
 /* sysdolphin's HSD_ViewingRect (shadow.c). */
 struct HSD_ViewingRect {
     Vec origin, up_v, right_v, eye_v, eye_vn;
@@ -55,7 +54,6 @@ struct HSD_ViewingRect {
     float top, bottom, left, right;
     int bits;
 };
-}
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
     m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {

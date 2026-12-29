@@ -416,7 +416,6 @@ void clCrsDisp::Start(int n) {
     }
 }
 
-extern "C" {
 const Vec2 g_crsDispPosByMode[3] = {
     { 561.0f, 260.0f },
     { 561.0f, 260.0f },
@@ -469,4 +468,3 @@ const MapInfo kCourseMapInfo[9][3] = {
         { 0.0f, 0.0f, 0.03f, 0.03f, 0.0f }
     },
 };
-}

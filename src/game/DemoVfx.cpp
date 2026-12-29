@@ -21,12 +21,9 @@
 #include "game/types/GXChannel.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
-
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Lerp.h"
-}
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
 DemoVfx::DemoVfx() {

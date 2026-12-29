@@ -100,7 +100,6 @@ struct RIRival {
 };
 } /* extern "C" */
 
-
 /* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
     { 4090.0376f, 301.0f, -1079.1754f }, { 4086.0151f, 301.0f, -1035.2985f }, { 4083.388f, 301.0f, -966.2849f },

@@ -38,7 +38,6 @@
 #include "game/SafeDelete.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
-extern "C" {
 const char *g_alertPanelKanaNames[13] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
     "クッパ", "キノピオ", "ドンキー", "ヨッシー",
@@ -51,7 +50,6 @@ const char *g_alertPanelRomanNames[13] = {
     "ＹＯＳＨＩ", "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ",
     "ＷＡＬＵ", "ＭＡＭＥ"
 };
-}
 
 static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, -10.0f }, { 44.0f, -10.0f } };
 static const Vec2 sBase = { 320.0f, 118.0f };

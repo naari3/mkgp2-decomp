@@ -21,13 +21,9 @@
 #include "game/PreviewLight.h"
 #include "game/clGame.h"
 #include "game/types/str_fns.h"
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-}
-
 #include "game/JObjInline.h"
 #include "game/types/clCSOrgKartModel.h"
-
 #include "game/KartPreviewAnims.h"
 
 static const char *drivers[CHARA_COUNT] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};

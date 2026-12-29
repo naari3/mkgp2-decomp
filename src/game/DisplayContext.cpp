@@ -1,9 +1,11 @@
 #include "game/DisplayContext.h"
-extern "C" {
 #include <dolphin/mtx.h>
-
 #include <dolphin/os/OSFont.h>
 #include <dolphin/gx.h>
+#include <dolphin/os.h>
+#include "game/OSAlloc_Game.h"
+#include "game/types/mem_fns.h"
+extern "C" {
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use
  * it); defined here although this file does not read it, the .sbss slot
@@ -25,13 +27,7 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
     {GX_VA_NULL, GX_POS_XYZ, GX_S16, 0}
 };
 
-#include <dolphin/os.h>
-
-#include "game/OSAlloc_Game.h"
-
 }
-
-#include "game/types/mem_fns.h"
 
 /* The debug text overlay: loads the IPL font (SJIS or ANSI) and allocates the
  * text entry table. Note: current is set up (colour 0xFF, scale 1) and then

@@ -32,19 +32,17 @@
 #include "game/types/ConfettiField.h"
 #include "game/clCpop.h"
 #include "game/BootDispatcher.h"
-
-struct HudResSet;
-
-extern "C" {
 #include <stdlib.h>
 #include <string.h>
+#include "game/types/ResCtrl.h"
+#include "game/types/ResTrio.h"
+#include "game/unused_zero.h"
 
-}
+struct HudResSet;
 
 /* The record panel's sprite set, as real classes: the constructor
  * (the HudResSet constructor) builds the member arrays itself and its exception table
  * names their destructors (game/types/HudResSet.h). */
-#include "game/types/ResCtrl.h"
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
 inline void ResCtrl::FillColors(unsigned int c) {
@@ -55,7 +53,6 @@ inline void ResCtrl::FillColors(unsigned int c) {
 
 /* ResTrio's destructor is this file's: its copy lies at the end of the main
  * .text, behind the HudResSet constructor that needs it. */
-#include "game/types/ResTrio.h"
 inline ResTrio::~ResTrio() {}
 
 static clCTaskInterface *CreateCpopSuccess(int layer) {
@@ -72,7 +69,6 @@ struct ScoreTextIds {
 };
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
-#include "game/unused_zero.h"
 static const Vec sRecordModelPos = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0},

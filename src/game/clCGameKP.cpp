@@ -84,6 +84,10 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeFrame.h"
 #include "game/SoundOnceInline.h"
+#include "game/types/clACamera.h"
+#include "game/CGameCoin.hpp"
+#include "game/types/clInputInterface.h"
+#include "game/RaceBeginInline.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -112,7 +116,6 @@ extern float g_koopaFireballAngleKoopa;
  * inline, so this unit emits a weak copy of its table (the linker keeps
  * clCGameDemoWC.cpp's and drops this one), which leaves the names
  * "clACamera", "clCamera" at the end of the pool as in the target. */
-#include "game/types/clACamera.h"
 
 struct DefeatDemo {
     clNormal3D *body;
@@ -318,8 +321,6 @@ inline void BossKoopa::Draw() {
     fireball->Draw();
 }
 
-#include "game/CGameCoin.hpp"
-
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
 struct InputCmd; struct KartVisual;
@@ -395,8 +396,6 @@ inline void BlackShell::AttachToJoint() {
 }
 
 /* Coin game update and its inline helpers. */
-#include "game/types/clInputInterface.h"
-#include "game/RaceBeginInline.h"
 
 inline unsigned char BlackShell::IsReady() {
     if (state == BlackShell::SHELL_HELD && t >= 60.0f) {

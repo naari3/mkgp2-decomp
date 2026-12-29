@@ -19,6 +19,22 @@
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/clCSPartsPedal.h"
 #include "game/types/clCSKartModel.h"
+#include "game/types/clInputInterface.h"
+#include "game/clMnBackTask.h"
+#include "game/SpriteHandle.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/InputMgr.h"
+#include "game/clsound/ClSound.h"
+#include "game/UISeHelpers.h"
+#include "game/GetLangText.h"
+#include "game/ItemTables.h"
+#include "game/types/ItemClassColor.h"
+#include "game/CourseTables.h"
+#include "game/RankLog.h"
+#include "game/InputButtons.h"
+#include "game/types/teSingleton.h"
+#include "game/speed_curves.h"
+#include "game/shared_param_table.h"
 /* The card browse scene: five pages of what the card in the reader holds
  * (settings, items, grand prix, versus and time attack records); the first
  * page also sets the card's BGM volume and camera. */
@@ -89,20 +105,6 @@ struct clCSSceneCardBrowse : clSceneInterface {
     void DrawBasicData(int layer, float x, float y, float alpha);
     void DrawPage(int page, int layer, float x, float y, float alpha);
 };
-#include "game/types/clInputInterface.h"
-#include "game/clMnBackTask.h"
-#include "game/SpriteHandle.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/InputMgr.h"
-#include "game/clsound/ClSound.h"
-#include "game/UISeHelpers.h"
-#include "game/GetLangText.h"
-#include "game/ItemTables.h"
-#include "game/types/ItemClassColor.h"
-#include "game/CourseTables.h"
-#include "game/RankLog.h"
-#include "game/InputButtons.h"
-#include "game/types/teSingleton.h"
 
 extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
@@ -112,18 +114,13 @@ extern "C" clSceneInterface *clCSSceneCardBrowse_Create(void) {
 
 typedef clInputInterface InputPlayer;
 
-extern "C" {
 /* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
 class clRankLog;
 
-}
-
 /* The TU .rodata 0x803678D8..0x80367F68: shared curve, color and layout
  * tables, followed by the scene text pool. */
-#include "game/speed_curves.h"
 
 /* RGB colours, three words each. */
-#include "game/shared_param_table.h"
 
 static const float optionPositions[5] = {
     -153.0f, -105.0f, -59.0f, -15.0f, 32.0f,

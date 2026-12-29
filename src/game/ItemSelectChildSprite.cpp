@@ -334,7 +334,6 @@ inline void ItemAliasSprite::SetItemScale(float scale) {
     scaleY = scale;
 }
 
-
 /* The screen position of one part of the child (childOffsets) for this
  * variant's origin, moved by (x, y). */
 inline void ItemSelectChildSprite::GetPosition(int part, float x, float y, float &outX, float &outY) const {

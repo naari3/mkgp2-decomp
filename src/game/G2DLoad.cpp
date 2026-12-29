@@ -382,7 +382,6 @@ TPLHolder::~TPLHolder() {
     SAFE_DELETE(p);
 }
 
-extern "C" {
 /* Enters the 2D pass (saves the GX state, sets the depth test and the overlay
  * view). Callers draw between it and G2D_End. */
 void G2D_Begin(unsigned int mode) {
@@ -415,7 +414,6 @@ void G2D_End(void) {
 void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
     self->z = z;
     Draw(self);
-}
 }
 
 /* The vertex format of colour and UVs (tint and silhouette use the second
@@ -537,7 +535,6 @@ inline void G2DSprite::Wrap() {
     }
 }
 
-extern "C" {
 void G2DSprite::SetPos(float x, float y, float z) {
     this->x = x;
     this->y = y;
@@ -626,7 +623,6 @@ inline void G2DSprite::SetRect(float x, float y, float w, float h, unsigned char
 
 void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY) {
     SetRect(rect->x, rect->y, rect->width, rect->height, flipX, flipY);
-}
 }
 
 /* The same for a rectangle with two leading words. */

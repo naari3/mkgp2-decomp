@@ -59,6 +59,10 @@
  * different views. */
 #include "game/MathInline.h"
 #include "game/DegToRad.h"
+#include "game/ThinkBoxCreate.h"
+#include "game/EnemyParamAux.h"
+#include "game/PathManager.h"
+#include <dolphin/mtx.h>
 extern "C" {
 
 /* A call keeps these seven initialised at startup (__sinit) instead of
@@ -217,9 +221,6 @@ void clEnemyRunInterface::UpdateSmoothing() {
 
 /* 0x801EED14..0x801EFFA4 */
 /* Grounded AI movement. */
-
-#include "game/ThinkBoxCreate.h"
-#include "game/EnemyParamAux.h"
 
 static void groundedAngle(float &a) {
     while (MTXDegToRad(180.0f) <= a) a-=MTXDegToRad(360.0f);
@@ -548,8 +549,6 @@ void clEnemyRunInterface::GroundedMovement() {
 #undef Vec3_Lerp
 
 /* 0x801EE7F0..0x801EECD8 */
-#include "game/PathManager.h"
-#include <dolphin/mtx.h>
 /* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
     int id;
@@ -1097,7 +1096,6 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 }
 
 /* 0x801ECB04..0x801ECB88 */
-extern "C" {
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
  * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
@@ -1117,14 +1115,11 @@ void clEnemyRunInterface::StartSpin() {
     }
 }
 
-}
-
 /* 0x801ECAFC */
 float clEnemyRunInterface::CalcSteering(float) {
     return 0.0f;
 }
 /* 0x801ECA14..0x801ECAFC */
-extern "C" {
 /* clEnemyRunInterface::RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
  * top of the file and the local vector initialisers. */
@@ -1138,8 +1133,6 @@ void clEnemyRunInterface::RenewLine() {
     path = this->path.get();
     Waypoint *point = path->GetWaypointAhead(path->GetWaypointIndex());
     DebugPrintf("%d %f %f %f\n", this->path->GetWaypointIndex(), point->x, point->y, point->z);
-}
-
 }
 
 /* The step along the heading, shared by the grounded movement and the
@@ -1161,7 +1154,6 @@ void clEnemyRunInterface::TravelForward() {
 }
 
 /* 0x801EC9AC..0x801ECA14 */
-extern "C" {
 /* Picks the kart's start dash, if any: its frames and its speed (the
  * table's value divided by 60 three times). */
 void clEnemyRunInterface::PickStartDash() {
@@ -1174,10 +1166,7 @@ void clEnemyRunInterface::PickStartDash() {
     }
 }
 
-}
-
 /* 0x801EC99C..0x801EC9AC */
-extern "C" {
 /*
  * PhysicsState byte-field setters.
  *
@@ -1190,10 +1179,8 @@ void clEnemyRunInterface::SetAccel(unsigned char value) {
 void clEnemyRunInterface::SetBrake(unsigned char value) {
     enabled = value;
 }
-}
 
 /* 0x801EC894..0x801EC99C */
-extern "C" {
 inline float KartTuningEntry::AccelRate() {
     return 1000.0f * accelRate;
 }
@@ -1218,8 +1205,6 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
         else maximumSpeed = maxSpeed;
     }
     targetMaximumSpeed = maxSpeed;
-}
-
 }
 
 /* 0x801EC734..0x801EC894 */
@@ -1282,7 +1267,6 @@ float clEnemyRunInterface::GetSpeed() { return speed; }
 }
 
 /* 0x801EC700..0x801EC734 */
-extern "C" {
 int clEnemyRunInterface::GetPath() {
     PathFollower *follower = path.get();
     if (follower != 0) {
@@ -1291,25 +1275,17 @@ int clEnemyRunInterface::GetPath() {
     return -1;
 }
 
-}
-
 /* 0x801EC6CC..0x801EC700 */
-extern "C" {
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
     return self->GetWaypointIndex();
 }
 
-}
-
 /* 0x801EC698..0x801EC6CC */
-extern "C" {
 int clEnemyRunInterface::GetWaypointIndex() const {
     if (path.get() != 0) {
         return path->GetWaypointIndex();
     }
     return -1;
-}
-
 }
 
 /* 0x801EC65C */

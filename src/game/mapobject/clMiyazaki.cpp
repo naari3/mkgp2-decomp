@@ -57,6 +57,8 @@
 #include "game/InputMgr.h"
 #include "game/SafeDelete.h"
 #include "game/types/Vec3c.h"
+#include "game/shared_param_table.h"
+#include "game/speed_curves.h"
 
 /* Virtual input view: axis slots 0x10/0x14 return floats here. */
 
@@ -396,8 +398,6 @@ static inline bool ListStreamFiles(Menu *&m) {
 }
 /* The shared header tables every unit that included them carries (nothing
  * here reads them), then the console's sound bank tables. */
-#include "game/shared_param_table.h"
-#include "game/speed_curves.h"
 /* Console menu tables (.data 0x80491768). */
 const char *g_miyazakiSoundBankNames[9] = {
     "SOUNDTEST",

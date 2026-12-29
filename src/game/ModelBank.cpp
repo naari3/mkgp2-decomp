@@ -28,7 +28,6 @@ extern "C" ModelBank *g_modelBank;
 /* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
  * models (item id, count) of the item boxes, ending with { -1, -1 }: three
  * sets for the service mode and three for normal play. --- */
-extern "C" {
 unsigned int g_itemIdToIndexTable[328] = {
     0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
     0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF,
@@ -72,7 +71,6 @@ unsigned int g_itemIdToIndexTable[328] = {
     0x13D, 0x13E, 0x13F, 0x140, 0x141, 0x142, 0x143, 0x144,
     0x145, 0x18, 0x1B, 0x7C, 0x7D, 0x7E, 0x7F, 0x0
 };
-}
 static ObjEntry sServiceModels0[] = { { 57, 18 }, { 43, 18 }, { 45, 16 }, { 93, 16 }, { 92, 16 }, { 91, 16 }, { -1, -1 } };
 static ObjEntry sServiceModels1[] = { { 50, 25 }, { 70, 25 }, { 74, 25 }, { 80, 25 }, { -1, -1 } };
 static ObjEntry sServiceModels2[] = { { 8, 20 }, { 61, 35 }, { 78, 35 }, { 46, 10 }, { -1, -1 } };

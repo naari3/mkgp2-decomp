@@ -42,10 +42,28 @@
 #include "game/CardReward.h"
 #include "game/clFlow.h"
 #include "game/ItemPoseInline.h"
-extern "C" {
-/* the C++ runtime's array destructor helper (no header on the game units' path) */
 #include "sysdolphin/baselib/state.h"
 #include "game/SafeDelete.h"
+#include "game/sprite/Sprite.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/RankSlot.h"
+#include "game/types/Vec.h"
+#include "game/shared_param_table.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
+#include "game/types/clCSSceneGetTitle.h"
+#include "game/types/TextManager.h"
+#include "game/types/clCSPartsPlatform.h"
+#include "game/types/clCSPartsResultStage.h"
+#include "game/types/clCSPartsWindowArrow.h"
+#include "game/types/ConfettiField.h"
+#include "game/types/clCSPartsChallenge.h"
+#include "game/types/clCSPartsConquer.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+#include "game/types/ItemHolders.h"
+extern "C" {
+/* the C++ runtime's array destructor helper (no header on the game units' path) */
 extern const char *g_accoladeWinnerText[4];
 
 }
@@ -95,22 +113,11 @@ struct ObjPair {
     }
 };
 
-#include "game/sprite/Sprite.h"
-
-#include "game/types/clInputInterface.h"
-
-#include "game/types/RankSlot.h"
-
-#include "game/types/Vec.h"
-
 /* .rodata 0x80362D90..0x80363D30 */
 struct RankVec2 {
     float x, y;
 };
 
-#include "game/shared_param_table.h"
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 /* rank board layout per kart count (13) and slot (6) */
 extern "C" const RankVec2 sRankPortraitPos[13][6] = {
     {{320.0f, 92.0f}, {208.0f, 116.0f}, {423.0f, 132.0f}, {64.0f, 181.0f}, {508.0f, 180.0f}, {590.0f, 196.0f}},
@@ -194,7 +201,6 @@ static const Vec sUnusedPumpPairVec = {0.0f, 0.0f, 0.0f};
 static const Vec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
  * cast also places its RTTI names before the prize text pool. */
-#include "game/types/clCSSceneGetTitle.h"
 static clCSSceneGetTitle *GetTitleScene() {
     return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
@@ -207,16 +213,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 };
 
 /* 0x230-byte text drawer. */
-#include "game/types/TextManager.h"
-
-#include "game/types/clCSPartsPlatform.h"
-#include "game/types/clCSPartsResultStage.h"
-#include "game/types/clCSPartsWindowArrow.h"
-#include "game/types/ConfettiField.h"
-#include "game/types/clCSPartsChallenge.h"
-#include "game/types/clCSPartsConquer.h"
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
 
 inline void GtSetPos(clCSModel *o, const Vec &p, float k) {
     o->SetPos(p.x * k, p.y * k, p.z * k);
@@ -263,8 +259,6 @@ inline ObjPair::ObjPair() {
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders. The pair
  * constructor reaches sPumpPair* and "it_w_09_pump.dat" through this
  * file's section anchor (docs/regalloc_patterns.md §13). */
-
-#include "game/types/ItemHolders.h"
 
 /* Three-model holder ctor body: one preview model per slot, placed from
  * this area's pooled layout tables (positions, rotations in degrees, scales).

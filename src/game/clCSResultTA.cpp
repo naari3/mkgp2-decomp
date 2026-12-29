@@ -14,8 +14,6 @@
 #include "game/InputMgr.h"
 #include "game/BootDispatcher.h"
 #include "game/RaceClock.h"
-struct InputManager;
-class clRankLog;
 #include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/StrPcb.h"
@@ -28,13 +26,15 @@ class clRankLog;
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clCSResultTA.h"
 #include "game/types/TaEntry.h"
+#include "game/types/clCSPartsGoal.h"
+struct InputManager;
+class clRankLog;
 /* Eight row heights nothing reads (38 apart). */
 static const float sUnusedRowY[8] = { 37.0f, 75.0f, 113.0f, 151.0f, 189.0f, 227.0f, 265.0f, 303.0f };
 
 /* clCSPartsGoal: the constructor's EH cleanup deletes through the global
  * operator delete (a class operator delete would make it call a weak one
  * the target does not have). */
-#include "game/types/clCSPartsGoal.h"
 
 struct clCSPartsAppearGhost;
 

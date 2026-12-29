@@ -64,7 +64,6 @@ struct FrameParam {
     float y;       /* 0x14 */
 };
 
-extern "C" {
 signed char g_charaStatTable[3][13][3] = {
     { /* variant 0 */
         { 3, 3, 3 }, /* CHARA_MARIO */
@@ -135,8 +134,6 @@ Vec2 g_charaArrowPos[13] = {
     { 179.0f, 203.0f }, { 243.0f, 203.0f }, { 314.0f, 203.0f }, { 378.0f, 203.0f },
     { 442.0f, 203.0f },
 };
-
-}
 
 /* -inline deferred: the definitions below come in reverse address order. */
 /* 0x801C4EA8 */

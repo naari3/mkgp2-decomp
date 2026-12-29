@@ -24,20 +24,12 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/types/ResCtrl.h"
-/* .rodata 0x8039E508..0x8039E9F8 */
-extern "C" {
-/* The shared tables come first. */
 #include "game/speed_curves.h"
 #include "game/kart_class_tables.h"
 #include "game/unused_zero.h"
 #include "game/types/Vec3c.h"
-}
-static const Vec s_position = { 10.0f, -5.5f, 3.0f };
-
-extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include <dolphin/mtx.h>
 #include "game/KartItem.h"
 #include "game/GetLangText.h"
@@ -45,11 +37,14 @@ extern "C" {
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"
-}
+/* .rodata 0x8039E508..0x8039E9F8 */
+/* The shared tables come first. */
+static const Vec s_position = { 10.0f, -5.5f, 3.0f };
+
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir; }
 struct FKParams { int v[5]; };
 
-extern "C" {
 signed char g_kartSelectStatTable[3][CHARA_COUNT][3] = {
     { /* level 0 */
         { 3, 3, 3 }, /* CHARA_MARIO */
@@ -101,8 +96,6 @@ short g_kartSelectCharaSprites[14] = {
     5759, 5760, 5769, 5763, 5771, 5768, 5770, 5764, 5761, 5766, 5765, 5762,
     5767, 0
 };
-
-}
 
 /* The kart choice (normal or original kart) for the chosen character, with
  * 20 seconds on the clock. The "tuned" mark on the original kart is drawn

@@ -308,7 +308,6 @@ inline void KPPlayerKart::HideHand(HSD_JObj *hand)
     }
 }
 
-
 /* Per frame: eases steer to target and lean after it, plays the current
  * request (the win / result pose loops, the others blend in and out of
  * the steering poses), shows the hand joint of pose, bobs the engine and

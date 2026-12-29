@@ -15,6 +15,7 @@
 #include "game/types/clCSPartsYNWindow.h"
 #include "game/FloatStep.h"
 #include <stdarg.h>
+#include <stdio.h>
 
 extern "C" {
 /* The yes and no buttons: where they rest, their colours when picked and
@@ -33,7 +34,6 @@ extern const Vec2 g_ynWindowBurstDirs[2] = {
     { 320.0f - g_ynWindowButtonOffsets[0].x, 262.0f - g_ynWindowButtonOffsets[0].y },
     { 320.0f - g_ynWindowButtonOffsets[1].x, 262.0f - g_ynWindowButtonOffsets[1].y }
 };
-#include <stdio.h>
 class clCSPartsYNWindow;
 
 }

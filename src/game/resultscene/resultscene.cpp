@@ -18,6 +18,8 @@
 #include "game/clGame.h"
 #include "game/clsound/ClSound.h"
 #include <vector>
+#include "dolphin/gx/GXManage.h"
+#include "game/types/clCSSceneEnding.h"
 
 extern "C" {
 extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
@@ -323,7 +325,6 @@ void clStaffrollTask::Draw() {
     }
 }
 
-extern "C" {
 /* Throws a shooting star every 60..159 frames until stopped; each falls
  * with gravity, leaving a sparkle every fourth frame, until it is below
  * the screen. */
@@ -403,7 +404,6 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
             Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, RES_ENDING_FONT_AMPERSAND);
         }
     }
-}
 }
 
 /* The staff roll: the slides change every 211 (192 on the second half)
@@ -504,10 +504,8 @@ clStaffrollTask::~clStaffrollTask() {
     SpriteHandle_ResetAll();
 }
 
-extern "C" {
 clSceneInterface *clCSSceneEnding_Create(int cup) {
     return new clCSSceneEnding(cup);
-}
 }
 
 void clCSSceneEnding::Destroy() {
@@ -566,7 +564,6 @@ clStaffrollTask::clStaffrollTask(int cup) {
 
 extern "C" {
 unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
-#include "dolphin/gx/GXManage.h"
 }
 /* The ending message over its plate animation: the URA cups opening on even
  * endings, the 4000-coin hint on odd ones, each with its sound. */
@@ -654,7 +651,6 @@ void clCSSceneEnding::Update() {
 }
 
 /* 0x8015BED4..0x8015BF18: draw the running task of the ending. */
-#include "game/types/clCSSceneEnding.h"
 
 void clCSSceneEnding::Draw() {
     if (!done && task) {

@@ -57,7 +57,6 @@ struct TextManager;
 
 #include "game/types/clTimerDisp.h"
 
-extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/clFlowItem.h"
 
@@ -65,11 +64,9 @@ extern "C" {
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
 
-
 #include "game/clGame.h"
 
 #include "game/Sci2CardRW.h"
-}
 
 #include "game/flowcard/menu_input.hpp"
 
@@ -160,9 +157,7 @@ struct CardRenew {
     }
 };
 
-extern "C" {
 #include "game/CardSave_Tick.h"
-}
 
 /* Shows the error of the card reader's last job (the eject jams and unknown
  * failures as a system error). False when the job succeeded. */
@@ -237,9 +232,7 @@ struct NewCardBuy {
     }
 };
 
-extern "C" {
 #include "game/InputMgr.h"
-}
 
 /* 0x30: card insert / read step (main flow +0x0C). */
 struct CardRead {
@@ -304,12 +297,10 @@ struct CardRead {
     }
 };
 
-extern "C" {
 #include "game/Sci2Card.h"
 
 #include "game/clRom.h"
 #include "game/SpriteGroupCreate.h"
-}
 
 struct NameEntry;
 

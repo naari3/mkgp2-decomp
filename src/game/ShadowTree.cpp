@@ -18,10 +18,12 @@
 #include "game/types/ShadowCaster.h"
 #include "game/JObjNav.h"
 #include "game/JObjInline.h"
-
-extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/DObjNav.h"
+
+extern "C" {
 
 /* This file's own counters and functions, defined below; the clone and
  * free walks call each other and the counters before their definitions. */
@@ -32,8 +34,6 @@ static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020
 static inline void ShadowSetupMatrix(HSD_JObj *j) {
     if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
-
-#include "game/miyazakishare/DListUtil.h"
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
@@ -75,9 +75,6 @@ struct Proxy {
     }
 };
 
-#include "game/DObjNav.h"
-
-extern "C" {
 /* Copies joint src into the newly allocated dst under parent, then its
  * children and (unless root) its siblings the same way. Each copy gets its own
  * display objects sharing src's materials and polygons, except that a joint
@@ -172,7 +169,6 @@ void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
             g_shadowJObjCount--;
         }
     }
-}
 }
 
 Proxy::~Proxy() {
@@ -344,12 +340,10 @@ void Caster::Cull() {
     sub.Visible();
 }
 
-extern "C" {
 int ShadowTree_GetJObjCount(void *renderer) {
     return g_shadowJObjCount;
 }
 
 int ShadowTree_GetDObjCount(void *renderer) {
     return g_shadowDObjCount;
-}
 }

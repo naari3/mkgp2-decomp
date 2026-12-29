@@ -17,11 +17,7 @@
 #include "game/types/Vec.h"
 #include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
-struct HSD_JObj;
-struct HSD_CObj;
-
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/GXChannel.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -35,11 +31,10 @@ struct HSD_CObj;
 #include "game/types/clRBBubble.h"
 #include "game/JObjNav.h"
 #include "sysdolphin/baselib/dobj.h"
-
-extern "C" {
 #include "sysdolphin/baselib/mobj.h"
 #include "game/SoundOnceInline.h"
-}
+struct HSD_JObj;
+struct HSD_CObj;
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.
  * A particle's type is its size (the model and parameter row); a free

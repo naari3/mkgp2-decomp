@@ -5,6 +5,23 @@
 #include "game/SpriteHandle.h"
 #include "game/Swap.h"
 #include "game/DisplayBuffer.h"
+#include "game/TlutNames.h"
+#include <dolphin/gx/GXStruct.h>
+#include "game/texPalette.h"
+#include "game/types/ResourceSlot.h"
+#include "game/ResourceTable.h"
+#include "game/types/operator_new.h"
+#include "game/types/SpriteNode.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/AccumTimer.h"
+#include "game/types/SavedGXState.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/types/Vec.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/G2DSprite.h"
+#include <dolphin/mtx.h>
+#include "game/LUT_Trig.h"
+#include <dolphin/gx/GXGet.h>
 extern "C" {
 /* Sprite handles, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
@@ -13,22 +30,12 @@ extern "C" {
  * the file is C; the parts that need classes are C++ regions. */
 /* This unit's .data, 0x804221C8..0x80422208. */
 /* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
-#include "game/TlutNames.h"
-#include <dolphin/gx/GXStruct.h>
-#include "game/texPalette.h"
-
-#include "game/types/ResourceSlot.h"
-
-#include "game/ResourceTable.h"
 
 extern ResourceSlot g_spriteResSlots[600];
 
 /* ---- resource slots ---- */
 #pragma push
 
-
-
-#include "game/types/operator_new.h"
 /*
  * 0x8011DC20..0x8011DF98: ResourceSlot, a loaded texture palette (TPL) with
  * one GXTexObj per texture, a GXTlutObj per CI texture and the TLUT slot it
@@ -62,9 +69,6 @@ extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this fi
 extern "C" {
 extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 }
-
-#include "game/types/SpriteNode.h"
-
 
 /* The ends of a chain of nodes. */
 struct SpriteChain {
@@ -145,29 +149,16 @@ signed char g_nextTlutName;
 SpriteList *g_spriteList;
 }
 
-#include "game/types/ScopedTimer.h"
-#include "game/types/AccumTimer.h"
-
 struct SpriteUVTable {
     int idx[4][4][2];
 };
 
-#include "game/types/SavedGXState.h"
-
 extern "C" {
 /* Defined below. */
 void SpriteHandle_Begin2D(unsigned char posMode);
-#include "sysdolphin/baselib/state.h"
 extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
 }
 
-#include "game/types/Vec.h"
-
-#include "game/types/ResCtrl.h"
-#include "game/types/G2DSprite.h"
-
-#include <dolphin/mtx.h>
-#include "game/LUT_Trig.h"
 extern "C" {
 /* ---- handle API ---- */
 /*
@@ -175,7 +166,6 @@ extern "C" {
  * resource preload and pool GC) and the ResCtrl resource list.
  */
 void SpriteHandle_DrawLayer(int type);
-#include <dolphin/gx/GXGet.h>
 extern unsigned int g_spriteCachedTexSlots[];
 extern int g_spriteResRefCounts[600];
 /* The definition returns unsigned char; declared as such the unit's code

@@ -20,6 +20,28 @@
 #include "game/types/Vec.h"
 #include "game/TaDemoCamera.h"
 #include "game/types/CourseObject.h"
+#include "game/types/CharacterData.h"
+#include "game/types/CourseData.h"
+#include "game/types/RankEntry.h"
+#include "game/types/RankSlot.h"
+#include "game/types/RaceContextSlot.h"
+#include "game/bitread/TaPassword.h"
+#include "game/types/RaceContextArray.h"
+#include "game/PlayerData.h"
+#include "game/types/teSingleton.h"
+#include "game/ItemAlias.h"
+#include "game/RankLog.h"
+#include "game/types/mem_fns.h"
+#include "game/types/BackupData.h"
+#include "game/types/clRankLog.h"
+#include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
+#include "game/TCPConn.h"
+#include "game/PCBCheck.h"
+#include "game/ItemSelectAllowed.h"
+#include "libc/stdlib.h"
+#include "game/Debug.h"
+#include "game/types/namecode_str.h"
 extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
@@ -441,7 +463,6 @@ const char *mametch_handle_dat[49] = {
     "mametch_hit_thunder.dat", 0, 0, 0,
     0,
 };
-#include "game/types/CharacterData.h"
 CharacterData g_characterDataTable[15] = {
     { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
     { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
@@ -3304,7 +3325,6 @@ CourseObject g_testCourseObjects[10] = {
     { 1, { 0 }, 100.0f, -1200.0f, 0, 0, "test_course_coconut.dat", "test_course_coconut_joint" },
     { 0 },
 };
-#include "game/types/CourseData.h"
 
 CourseData g_courseParamTable[17][2] = {
     {
@@ -4303,10 +4323,6 @@ struct TaBookend g_taDemoCameraBookends[17][2] = {  /* [cup][round] */
  * each part keeps its own local views of the pool behind #define/#undef
  * renames (tools/extab_user_renames.json maps X_pN back to X). */
 
-#include "game/types/RankEntry.h"
-#include "game/types/RankSlot.h"
-#include "game/types/RaceContextSlot.h"
-
 /* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
 typedef struct LatestResult {
     RankEntry entry;
@@ -4326,7 +4342,6 @@ typedef struct RaceKartSlot {
 } RaceKartSlot;
 
 }
-#include "game/bitread/TaPassword.h"
 extern "C" {
 /* The karts of a race. */
 enum { RACE_KART_SLOTS = 8 };
@@ -4378,8 +4393,6 @@ int g_rankSlotCount; /* 806D12D8 */
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
  * initializer constructs it and registers it for destruction. */
-#include "game/types/RaceContextArray.h"
-#include "game/PlayerData.h"
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
@@ -4391,7 +4404,6 @@ unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide)
 RankSlot g_rankSlots[8];
 }
 /* clGame: the race context singleton. */
-#include "game/types/teSingleton.h"
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
 inline void RankEntry::Clear(int position) {
@@ -4402,9 +4414,7 @@ inline void RankEntry::Clear(int position) {
 }
 
 static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
-extern "C" {
 /* Lazily created race context singleton. */
-}
 
 /* Generated here, after clGame_GetOrCreate, in the original (the
  * compiler alone would put it after the constructor); see
@@ -4426,10 +4436,6 @@ extern "C" clGame *clGame_GetOrCreate(void)
     return teSingleton<clGame>::GetInstance();
 }
 
-#include "game/ItemAlias.h"
-#include "game/RankLog.h"
-#include "game/types/mem_fns.h"
-#include "game/types/BackupData.h"
 extern "C" {
 extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 }
@@ -4493,16 +4499,11 @@ clGame::clGame() {
 }
 
 /* The title tracker singleton; only its virtual destructor is used here. */
-#include "game/types/clRankLog.h"
 
 clGame::~clGame()
 {
     teSingleton<clRankLog>::DeleteInstance();
 }
-#include "game/BootDispatcher.h"
-#include "game/SpriteHandle.h"
-#include "game/TCPConn.h"
-#include "game/PCBCheck.h"
 extern "C" {
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
@@ -4514,7 +4515,6 @@ extern "C" {
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-
 void ProcessSystemTick(const char *msg) {
     Frame_Begin();
     SpriteHandlePool_GC();
@@ -4525,7 +4525,6 @@ void ProcessSystemTick(const char *msg) {
     Frame_UpdatePerFrameState();
 }
 
-#include "game/ItemSelectAllowed.h"
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
@@ -4590,7 +4589,6 @@ void PlayerData_ResetForFlow(void)
     memset(&g_playerData, 0, 0x1DC);
     g_playerData.Reset(1);
 }
-
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 {
@@ -6395,8 +6393,6 @@ void *GetDisplayContext(int i)
     return g_displayContextBanks + (i << 15);
 }
 
-#include "libc/stdlib.h"
-
 static void KartSlot_Set(int i, int driver, int chr)
 {
     if (i < 0 || i >= RACE_KART_SLOTS || chr < 0 || chr >= 15) {
@@ -6592,9 +6588,6 @@ TaBookend *TaMode_GetDemoCameraBookend(void)
  * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
  */
 
-#include "game/Debug.h"
-
-#include "game/types/namecode_str.h"
 /* The bracket pairs and the separators the banned-word scan looks for. */
 NameDelimiterPair g_nameDelimiterPairs[12] = {
     { "え", "ち" },

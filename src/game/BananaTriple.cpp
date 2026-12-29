@@ -56,8 +56,6 @@ unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     0
 };
 
-extern "C" {
-
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {
@@ -67,7 +65,6 @@ char g_bananaTripleJointNames[5][3][0x40] = {
     { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
     { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" }
 };
-}
 
 /* Defined below. */
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state);

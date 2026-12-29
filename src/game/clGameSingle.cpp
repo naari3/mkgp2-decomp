@@ -45,10 +45,8 @@
 #include "game/clLineManager.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
-typedef clInputInterface InputPlayer;
 #include "game/speed_curves.h"
 #include "game/RaceSoundInline.h"
-
 #include "game/types/clGameSingle.h"
 #include "game/KartItem.h"
 #include "game/RankLog.h"
@@ -58,23 +56,9 @@ typedef clInputInterface InputPlayer;
 #include "game/SpriteHandle.h"
 #include "game/HitMessageOverlay.h"
 #include "game/clGameSingle.h"
-
-extern "C" {
 #include "sysdolphin/baselib/random.h"
-unsigned char g_rendererActivated;
-PathManager *g_pathManager;
-int g_raceEndExitTimer;
-int g_playerKartSlot;
-unsigned char g_lakituDropOrderIssued;
-HSD_LObj *g_raceLight; /* the course light set (GetCourseLightDesc); clShadow takes it too */
-int g_raceRandSeed;
-unsigned char g_fullThrottleHoldFlag;
-unsigned int g_prevFrameTimestampHi;
-unsigned int g_prevFrameTimestampLo;
 #include "game/Backup.h"
-extern int g_vsPeerLap;
 #include "game/RaceClock.h"
-
 #include "game/clGame.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
@@ -93,33 +77,42 @@ extern int g_vsPeerLap;
 #include <dolphin/os/OSTime.h>
 #include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
-
 #include "game/types/clScreenEffect.h"
-Vec g_raceCamEye;
-Vec g_raceCamInterest;
 #include "game/clEzTop.h"
-
 #include "libc/stdlib.h"
 #include "game/InputMgr.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
-
 #include "game/CoinSystem.h"
-
 #include "game/clDrawManager.h"
-
 #include "sysdolphin/baselib/state.h"
-
 #include "game/clRom.h"
 #include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/QuantizeInput.h"
 #include "game/SafeDelete.h"
-}
-
 #include "game/HsdRefInline.h"
 #include "game/SceneDrawInline.h"
+typedef clInputInterface InputPlayer;
+
+extern "C" {
+unsigned char g_rendererActivated;
+PathManager *g_pathManager;
+int g_raceEndExitTimer;
+int g_playerKartSlot;
+unsigned char g_lakituDropOrderIssued;
+HSD_LObj *g_raceLight; /* the course light set (GetCourseLightDesc); clShadow takes it too */
+int g_raceRandSeed;
+unsigned char g_fullThrottleHoldFlag;
+unsigned int g_prevFrameTimestampHi;
+unsigned int g_prevFrameTimestampLo;
+extern int g_vsPeerLap;
+
+Vec g_raceCamEye;
+Vec g_raceCamInterest;
+
+}
 
 static int CcClass_Get(void) {
     return g_ccClass;

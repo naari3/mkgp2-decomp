@@ -12,9 +12,7 @@
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
-extern "C" {
 struct clNormal3D;
-}
 
 extern const Path g_pukupukuArcs[3] = {
     { { 340.1803f, -408.622f, -3607.14f }, { 105.9669f, 12.6597f, -4003.29f }, { -79.0158f, -389.73f, -4383.93f } },

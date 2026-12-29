@@ -7,6 +7,22 @@
 #include "game/SoundIds.h"
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
+#include "dolphin/ai.h"
+#include "dolphin/ar.h"
+#include "game/types/ClSoundDef.h"
+#include "game/clsound/ClSound.h"
+#include "game/speed_curves.h"
+#include "game/Debug.h"
+#include "game/types/BackupData.h"
+#include "game/PlayerData.h"
+#include "game/Sci2CardRW.h"
+#include "game/clGame.h"
+#include "game/Profiler.h"
+#include "game/OSAlloc_Game.h"
+#include "game/DVDLoad.h"
+#include "game/types/mem_fns.h"
+#include "dolphin/mtx.h"
+#include "dolphin/os.h"
 /* MusyX, as this unit was built against it. musyx/musyx.h is another
  * MusyX version: its sndFXStartEx takes the volume as u8, where the game
  * passes it as a full register, and it needs the MSL C headers. */
@@ -39,22 +55,6 @@ extern unsigned int sndFXStartEx(unsigned short fid, unsigned int vol, unsigned 
 extern void sndFXCtrl(unsigned int vid, unsigned char ctrl, unsigned int value);
 extern void sndFXCtrl14(unsigned int vid, unsigned char ctrl, unsigned short value);
 }
-#include "dolphin/ai.h"
-#include "dolphin/ar.h"
-#include "game/types/ClSoundDef.h"
-#include "game/clsound/ClSound.h"
-#include "game/speed_curves.h"
-#include "game/Debug.h"
-#include "game/types/BackupData.h"
-#include "game/PlayerData.h"
-#include "game/Sci2CardRW.h"
-#include "game/clGame.h"
-#include "game/Profiler.h"
-#include "game/OSAlloc_Game.h"
-#include "game/DVDLoad.h"
-#include "game/types/mem_fns.h"
-#include "dolphin/mtx.h"
-#include "dolphin/os.h"
 
 /* ClSoundVec stays its own struct: written as Vec, ClSound.cpp no longer
  * builds the same (tried 2026-12-27). */

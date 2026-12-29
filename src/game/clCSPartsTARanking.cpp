@@ -25,11 +25,13 @@
 #include "game/RankLog.h"
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
-typedef nsMenuUtil::clMenuNode PanelItem;
-typedef nsMenuUtil::clSpriteNode PanelIcon;
 #include <string.h>
 #include <vector>
 #include <memory>
+#include "game/CourseNameAnims.h"
+#include "game/types/TaEntry.h"
+typedef nsMenuUtil::clMenuNode PanelItem;
+typedef nsMenuUtil::clSpriteNode PanelIcon;
 typedef std::vector<PanelItem *> EntryVec;
 struct clCSPartsTARanking;
 
@@ -41,7 +43,6 @@ class clRankLog;
 
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 
-#include "game/CourseNameAnims.h"
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
 extern const short g_taRankingColumnNodes[38] = {
@@ -105,7 +106,6 @@ static void PanelItem_Tick(PanelItem *p) {
 }
 
 /* time attack record row (TaRecord_GetEntry_Current) */
-#include "game/types/TaEntry.h"
 
 using namespace std;
 

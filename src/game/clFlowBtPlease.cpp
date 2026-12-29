@@ -21,15 +21,7 @@
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
 #include "game/types/Vec3c.h"
-
-extern "C++" {
 #include <memory>
-}
-struct RankingPlacement {
-    float x, y, z, start, field10, field14, rx, ry;
-    float RankingPlacementY() const;
-    float RankingPlacementZ() const;
-};
 #include "game/types/pcb_link.h"
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
@@ -49,15 +41,22 @@ struct RankingPlacement {
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include <list>
+#include "game/KartItem.h"
+#include "game/Lerp.h"
+#include "game/speed_curves.h"
+
+extern "C++" {
+}
+struct RankingPlacement {
+    float x, y, z, start, field10, field14, rx, ry;
+    float RankingPlacementY() const;
+    float RankingPlacementZ() const;
+};
 struct Sprite;
 
-extern "C" {
 class clRankLog;
 
 /* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
-#include "game/KartItem.h"
-#include "game/Lerp.h"
-}
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */
@@ -88,7 +87,6 @@ public:
 }
 
 /* Ranking curve samples, character names, panel placements and animation IDs. */
-#include "game/speed_curves.h"
 /* Character names for the ranking board, katakana and full-width roman, by
  * character; RankingCharacterName shows the katakana row when
  * isEnglishVersion() returns 0. */

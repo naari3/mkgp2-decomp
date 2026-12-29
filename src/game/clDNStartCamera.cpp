@@ -18,6 +18,10 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "libc/stdio.h"
 #include "libc/stdlib.h"
+#include "game/types/Rect.h"
+#include "game/ModelJointInline.h"
+#include "game/DnStartGateArea.h"
+#include "game/SafeDelete.h"
 
 /*
  * 0x8022929C..0x80229998: clDNStartCamera (Dino Dino Jungle start-line
@@ -28,12 +32,6 @@
  */
 
 struct KartDriver;
-
-
-#include "game/types/Rect.h"
-#include "game/ModelJointInline.h"
-#include "game/DnStartGateArea.h"
-#include "game/SafeDelete.h"
 
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */

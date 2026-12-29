@@ -38,6 +38,15 @@
 #include "game/kart_bounds.h"
 #include "game/SafeDelete.h"
 #include "game/Lerp.h"
+#include "game/FaceRotMtx.h"
+#include "game/types/clEFacePoly.h"
+#include "game/Debug.h"
+#include "game/ResourceTable.h"
+#include "dolphin/gx/GXVert.h"
+#include "game/clGame.h"
+#include <dolphin/gx.h>
+#include "sysdolphin/baselib/state.h"
+#include "sysdolphin/baselib/cobj.h"
 
 /* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
 static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -111,7 +120,6 @@ static PalSlot sPalSlots[10];
 static unsigned char sLoaded;
 
 /* The rotation part of a face matrix from three angles. */
-#include "game/FaceRotMtx.h"
 
 /* Scale, then rotation, then position. */
 template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r) {
@@ -135,8 +143,6 @@ static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r
     PSMTXConcat(rot, sc, out);
     PSMTXConcat(tr, out, out);
 }
-
-#include "game/types/clEFacePoly.h"
 
 /* Frees the face palettes and buffers once the last face is gone.
  * Note: a PalSlot is released only when its free flag is already set, and
@@ -169,8 +175,6 @@ static void ReleaseFacePalettes() {
         }
     }
 }
-
-#include "game/Debug.h"
 
 /* Built with -inline deferred: functions are emitted in reverse source order. */
 clEFacePolyEffect::~clEFacePolyEffect() {}
@@ -913,14 +917,6 @@ void clEFacePoly::Update() {
 typedef Vec FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
-#include "game/ResourceTable.h"
-#include "dolphin/gx/GXVert.h"
-#include "game/clGame.h"
-extern "C" {
-#include <dolphin/gx.h>
-#include "sysdolphin/baselib/state.h"
-#include "sysdolphin/baselib/cobj.h"
-}
 
 /* Transforms the two quads of the face by their two matrices: the plain
  * quads without a photo, the paletted photo's or the standard photo's. */

@@ -106,7 +106,6 @@ struct ListPos {
     ListPos(const ListPos &p) : n(p.n) {}
 };
 
-
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"
 #include "game/clDrawManager.h"

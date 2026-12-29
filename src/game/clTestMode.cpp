@@ -179,7 +179,6 @@ enum ClearLine {
     CLEARLINE_EXIT
 };
 
-extern "C" {
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
 struct TestMenuLine g_gameTestItems[16] = {
@@ -1104,8 +1103,6 @@ enum RenewStep {
     RENEWSTEP_DONE
 };
 
-}
-
 typedef clInputInterface InputPlayer;
 
 /* The staff ghost bookkeeping page (its only user): its rows, the one
@@ -1131,7 +1128,6 @@ inline unsigned int clTestMode::VersusPlayCount() {
 inline void clTestMode::DrawHMS(int y, unsigned int secs) {
     DrawText(text, 420, y, 7, 1.0f, "%04dh%02dm%02ds", secs / 3600, (secs / 60) % 60, secs % 60);
 }
-
 
 /* CardCreateState::phase. */
 enum CardCreatePhase {
@@ -1433,7 +1429,6 @@ void clTestMode::Draw()
     UI_PageDispatcher(TESTPHASE_DRAW);
     text->Flush();
 }
-extern "C" {
 
 /* Test mode: the top menu. SERVICE moves down the eleven entries (the card
  * entry is skipped when the reader is not fitted or is off, region 2 skips
@@ -1482,7 +1477,6 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
         }
     }
     return 1;
-}
 }
 
 void clTestMode::DrawSteeringPower(int y) {
@@ -1573,8 +1567,6 @@ inline void clTestMode::SaveGameSettings() {
     PcbIdToIpAndModify(0);
     next = TESTPAGE_TOP;
 }
-
-extern "C" {
 
 /* The game settings page of region 0 (JPN). */
 int clTestMode::GameSetting_Page(int phase, int startCursor)
@@ -1806,7 +1798,6 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
         }
     }
     return 1;
-}
 }
 
 /* The test pages take the line to open on (startCursor, -1 for the page's
@@ -2471,7 +2462,6 @@ void clTestMode::StepCursor(InputPlayer *input, int last) {
         if (++cursor > last) cursor = 0;
     }
 }
-extern "C" {
 
 /* Test mode: the card reader menu. On entry it sends the print font to the
  * reader once (g_printFontSent) and asks its status; a card left inside is
@@ -2564,7 +2554,6 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
         }
     }
     return 1;
-}
 }
 
 /* Entering a card test page: the cursor on the second line, no test running. */
@@ -3858,7 +3847,6 @@ int clTestMode::OperationTime_Page(int phase, int startCursor)
     }
     return 1;
 }
-extern "C" {
 
 /* Bookkeeping: card plays and the share of plays by mode and class (see
  * OperationTime_Page for the page order). */
@@ -3916,7 +3904,6 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
     }
     return 1;
 }
-}
 
 /* Bookkeeping: Grand Prix plays, the share with a card, and the all-cups
  * results by class (see OperationTime_Page). */
@@ -3968,7 +3955,6 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
     }
     return 1;
 }
-extern "C" {
 
 /* Bookkeeping: versus plays and their share by course (see
  * OperationTime_Page). */
@@ -4054,7 +4040,6 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
     }
     return 1;
 }
-}
 
 /* Bookkeeping: time trial plays and their share by course (see
  * OperationTime_Page). */
@@ -4139,7 +4124,6 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
     }
     return 1;
 }
-extern "C" {
 
 /* Bookkeeping: "STAFF GHOST PLAY NUMBER" for each course (short, long and
  * their reverses), the counts of PlayStats_IncTaBestRecord (see
@@ -4266,7 +4250,6 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
         }
     }
     return 1;
-}
 }
 
 /* Test mode: clears the high scores, the bookkeeping or the whole backup

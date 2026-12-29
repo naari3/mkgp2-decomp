@@ -18,7 +18,6 @@
 #include "game/OrthoCam.h"
 #include "game/clNormal3D.h"
 
-
 #include "game/types/operator_new.h"
 
 #include "game/types/clCSModel.h"
@@ -31,6 +30,7 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/str_fns.h"
 #include "game/SafeDelete.h"
+#include "game/KartPreviewAnims.h"
 
 typedef std::list<clCSModelInterface *> PreviewList;
 
@@ -231,11 +231,8 @@ void clCSModel::SetAlpha(float a) {
  * above.
  */
 
-extern "C" {
-
 /* .rodata 0x803600E0..0x80360440 (TU-owned): these anim ids, then the
  * model and joint name literals of the constructor. */
-#include "game/KartPreviewAnims.h"
 /* Character name stems of the preview model files (.data). */
 const char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "mario",
@@ -252,8 +249,6 @@ const char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "waluigi",
     "mametch"
 };
-
-}
 
 /* Definitions below are emitted in reverse source order. */
 

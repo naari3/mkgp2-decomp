@@ -18,15 +18,12 @@
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/SpriteHandle.h"
+#include <dolphin/gx/GXEnum.h>
 
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 
 /* Where the prompt sprites sit: the unit's first .rodata object. */
 static const Vec2 sPromptPos[3] = { { 320.0f, 250.0f }, { 275.0f, 134.0f }, { 387.0f, 240.0f } };
-
-extern "C" {
-#include <dolphin/gx/GXEnum.h>
-}
 
 static int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
 

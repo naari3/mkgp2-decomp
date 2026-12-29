@@ -14,26 +14,21 @@
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
 #include "game/clFlowCourse.h"
-
-extern "C" {
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/CardReward.h"
-}
-
 #include "game/FlowGpPleaseNodes.h"
 #include "game/types/ItemInfoPanel.h"
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/types/clFlowGpPlease.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->SetAlpha(tracks[0].value);
     holder->Draw();
 }
-
-#include "game/types/clFlowGpPlease.h"
 
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(FLOW_GP_PLEASE);

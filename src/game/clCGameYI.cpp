@@ -22,6 +22,51 @@
 #include "game/types/SpawnRow.h"
 #include "game/ChallengeFrame.h"
 #include "game/DrawManagerFrame.h"
+#include "game/types/Vec.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/KartDriver.h"
+#include "game/types/clCamera.h"
+#include "game/types/clCarObject.h"
+#include "game/types/clShadow.h"
+#include "game/CourseEnvironment.h"
+#include "game/ChallengeGoalCamera.h"
+#include "game/clDrawManager.h"
+#include "game/types/clScreenEffect.h"
+#include "game/RaceClock.h"
+#include "game/car.h"
+#include "game/TransitionEffect.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+#include "game/RaceContext.h"
+#include "game/InputMgr.h"
+#include "game/MiniGame.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/CoinMilage.h"
+#include "game/BootDispatcher.h"
+#include "game/CoinSystem.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/ItemObjectManager.h"
+#include "game/clGameMain.h"
+#include "game/PreloadEffectResources.h"
+#include "game/RaceSoundInline.h"
+#include "sysdolphin/baselib/state.h"
+#include "sound/SoundChannels.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/RaceSelection.h"
+#include "game/types/clCGame.h"
+#include "game/types/clCGameYI.h"
+#include "game/types/Vec2.h"
+#include "game/KartItem.h"
+#include "game/types/teSingleton.h"
+#include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
+#include "game/RaceBeginInline.h"
+#include "game/RaceGameTeardown.h"
+#include "game/ChallengeDrive.h"
+#include "game/SceneDrawInline.h"
 /* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */
 extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
@@ -264,51 +309,10 @@ extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass2, g_coinChallengeCoinsClass2}
 };
 
-#include "game/types/Vec.h"
-
-#include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
-#include "game/types/KartDriver.h"
-#include "game/types/clCamera.h"
-#include "game/types/clCarObject.h"
-#include "game/types/clShadow.h"
-#include "game/CourseEnvironment.h"
-#include "game/ChallengeGoalCamera.h"
-
-#include "game/clDrawManager.h"
-#include "game/types/clScreenEffect.h"
-#include "game/RaceClock.h"
-#include "game/car.h"
-#include "game/TransitionEffect.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-#include "game/RaceContext.h"
-#include "game/InputMgr.h"
-#include "game/MiniGame.h"
-#include "game/SpriteGroupCreate.h"
-#include "game/DrawEffectPoolFns.h"
-#include "game/CoinMilage.h"
-#include "game/BootDispatcher.h"
-#include "game/CoinSystem.h"
-#include "game/ClRomTable_PurgeAll.h"
-#include "game/SceneDrawList.h"
-#include "game/clRom.h"
-#include "game/ItemObjectManager.h"
-#include "game/clGameMain.h"
-#include "game/PreloadEffectResources.h"
-#include "game/RaceSoundInline.h"
-extern "C" {
-
-#include "sysdolphin/baselib/state.h"
-
-#include "sound/SoundChannels.h"
-#include "sysdolphin/baselib/lobj.h"
-
-}
 
 /* Construction views: the kart and the scene are built in place by their
  * init functions, without a vtable store of their own. */
-#include "game/RaceSelection.h"
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
 struct CoinIcons {
@@ -328,10 +332,6 @@ struct CoinIcons {
     void UpdateIcons();
 };
 
-#include "game/types/clCGame.h"
-#include "game/types/clCGameYI.h"
-
-#include "game/types/Vec2.h"
 /* The screen positions of CoinIcons' nine sprites, in icons[] order. Read
  * by CoinIcons::CoinIcons and UpdateIcons below. */
 extern "C" const Vec2 g_coinChallengeHudPos[9] = {
@@ -352,8 +352,6 @@ inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float sca
     icons[i] = rc.CreateHandle(0);
 }
 
-#include "game/KartItem.h"
-#include "game/types/teSingleton.h"
 class clScreenEffect;
 
 /* Last in .text (0x802151C8), so first under -inline deferred. */
@@ -383,10 +381,6 @@ CoinIcons::CoinIcons(int n) {
     slide = 0.0f;
 }
 
-#include "game/RaceGameSetup.h"
-#include "game/ChallengeSetup.h"
-#include "game/RaceBeginInline.h"
-
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers(); SetReverseRoundFlag(0);
@@ -412,8 +406,6 @@ clCGameYI::clCGameYI() {
     if(!g_raceSound) g_raceSound=new RaceSound(1);
     SetResourceLoadingFlag(1);
 }
-
-#include "game/RaceGameTeardown.h"
 
 clCGameYI::~clCGameYI() {
     RaceSound_Destroy();
@@ -450,8 +442,6 @@ inline void CoinIcons::UpdateIcons() {
     for (int i = 0; i < 9; ++i)
         SpriteHandle_RecomputeCull(icons[i]);
 }
-
-#include "game/ChallengeDrive.h"
 
 /* The Yoshi Island coin challenge: drive and pick up targetCoins coins before
  * the time runs out. With a card, every divisor coins earns an award (the
@@ -529,8 +519,6 @@ int clCGameYI::Update() {
     RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
 }
-
-#include "game/SceneDrawInline.h"
 
 void clCGameYI::Draw() {
     if (active) {

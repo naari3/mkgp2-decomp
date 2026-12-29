@@ -24,9 +24,7 @@
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
 #include "game/SpriteShowInline.h"
-extern "C" {
 class clRankLog;
-}
 
 clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     SetSyncTarget(SYNC_PLAY_END);

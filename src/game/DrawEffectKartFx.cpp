@@ -53,6 +53,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/KartJointPosition.h"
 #include "game/KartPosition.h"
+#include "game/BazookaBlastCurves.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -197,7 +198,6 @@ extern const char *g_mutekiStarJointNames[3];
 
 /* .data: the curves and scales of the kart effects below, then the star
  * aura joint names. */
-#include "game/BazookaBlastCurves.h"
 FlameCurve g_subFlameCurves[2] = {
     { { 0.0f, 1.0f, 10.0f, 22.0f, 29.0f }, { 100.0f, 150.0f, 120.0f, 80.0f, 0.0f } },
     { { 0.0f, 5.0f, 10.0f, 40.0f, 54.0f }, { 60.0f, 80.0f, 100.0f, 50.0f, 30.0f } }

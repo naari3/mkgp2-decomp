@@ -24,11 +24,10 @@
 #include "game/MenuInputReset.h"
 #include "game/InputMgr.h"
 #include "game/PlayStats.h"
+#include "game/PeerDigitAnims.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
-
-#include "game/PeerDigitAnims.h"
 
 clFlowFigureBT::clFlowFigureBT() {
     SetSyncTarget(FLOW_FIGURE_BT);

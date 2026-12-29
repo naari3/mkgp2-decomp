@@ -12,9 +12,9 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
+#include <dolphin/mtx.h>
 extern "C" {
 int g_deguItemIndex;
-#include <dolphin/mtx.h>
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 /* Starts empty and finds the race slot that the kart owns. */

@@ -13,6 +13,7 @@
 #include "game/CounterPop.h"
 #include "game/SpriteShowInline.h"
 #include "game/SafeDelete.h"
+#include "game/ItemEffectBusPrivate.h"
 
 extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
@@ -249,7 +250,6 @@ void clFRnkDisp::Start(int delay) {
 }
 
 /* Keep the bus test and the reaction check in the same inline operation. */
-#include "game/ItemEffectBusPrivate.h"
 
 /* Whether an item struck the kart and set a reaction. */
 inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {

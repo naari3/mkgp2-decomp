@@ -2,11 +2,9 @@
  * BootDispatcher runs as nsWakeup tasks (the steering handle, the buttons,
  * the card reader and the camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
-extern "C" {
 static const char *const g_bootCheckStateNames[6] = {
     "NG", "CHECKING...", "OK", "Error", "NG", "NG"
 };
-}
 #include "game/types/BootCheckEntry.h"
 #include "game/types/BootCheckManager.h"
 #include "game/types/BootCheckFactory.h"
@@ -20,14 +18,12 @@ static const char *const g_bootCheckStateNames[6] = {
 #include "game/nsWakeup/clButtonChecker.h"
 #include "game/nsWakeup/clCardPrinterChecker.h"
 #include "game/nsWakeup/clCameraChecker.h"
-extern "C" {
 BootCheckFactory g_bootCheckFactories[BOOTCHECK_COUNT] = {
     { clSteerChecker_New, "HANDLE" },
     { clButtonChecker_New, "BUTTON" },
     { clCardPrinterChecker_New, "CARD" },
     { CameraChecker_Alloc, "CAMERA" },
 };
-}
 inline void BootCheckManager::AddTask(clInterface *task, int kind) {
     entries[count].task = task;
     entries[count].kind = kind;

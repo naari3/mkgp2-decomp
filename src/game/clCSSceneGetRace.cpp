@@ -16,23 +16,21 @@
  */
 
 #include "game/types/ResCtrl.h"
-extern "C++" {
 #include "game/types/operator_new.h"
 #include "game/SafeDelete.h"
-}
-
 #include "game/types/clMenuInput.h"
-
 #include "game/sprite/Sprite.h"
-
 #include "game/types/SpritePairOwner.h"
-
 #include "game/types/RoundResult.h"
-
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"
 #include "game/SpriteHandle.h"
+#include "game/types/clSceneInterface.h"
+#include "game/GameIds.h"
+extern "C++" {
+}
+
 extern "C" {
 void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y); /* SpriteAnimHandle.cpp; no header declares it yet */
 }
@@ -40,8 +38,6 @@ void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabl
 static inline void DeleteSprite(Sprite *&s) {
     SAFE_DELETE(s);
 }
-
-#include "game/types/clSceneInterface.h"
 
 struct clCSSceneGetRace : clSceneInterface {
     /* state: Update's steps; a scene with nothing to show starts at
@@ -65,7 +61,6 @@ struct clCSSceneGetRace : clSceneInterface {
     void Update();
     void Draw();
 };
-#include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 

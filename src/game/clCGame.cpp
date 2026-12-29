@@ -523,7 +523,6 @@ clCGame::~clCGame() {
     SetCourseScene3D(0);
 }
 
-extern "C" {
 /* The mini-game's course data for the course, class and half, from the card
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
@@ -550,7 +549,6 @@ union CoinTable *MiniGame_GetCoinTable() {
         return 0;
     }
     return (union CoinTable *)g_miniGameCoinTables[course][cc][half];
-}
 }
 
 /* The static initializer saves r14..r31 with stmw. The step tables are const

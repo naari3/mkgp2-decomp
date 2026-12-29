@@ -33,27 +33,12 @@
 
 #include "game/ItemPoseInline.h"
 #include "game/SafeDelete.h"
-
-extern "C++" {
-}
-
 #include "game/types/TextManager.h"
-
 #include "game/types/clCSModel.h"
 #include "game/types/SpriteAnimSample.h"
-
 #include "game/types/clCSOrgKartModel.h"
-
-struct KartPose {
-    float x, y;
-    float rot[3];
-    float scale;
-};
-
 #include "game/CoinMilestone.h"
-
 #include "game/ItemDisplay.h"
-
 #include "game/types/teSingleton.h"
 #include "game/types/FlashFx.h"
 #include "game/types/math_fns.h"
@@ -71,16 +56,28 @@ struct KartPose {
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CoinMilage.h"
-extern "C" {
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include "libc/stdlib.h"
 #include "libc/string.h"
-
-}
-
-/* Coin mileage display poses and diagnostic resource pool. */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
+#include "game/types/clMenuNode.h"
+#include "game/types/clSceneInterface.h"
+#include "game/PCBCheck.h"
+#include "game/BootDispatcher.h"
+#include "game/PreviewModel.h"
+
+extern "C++" {
+}
+
+struct KartPose {
+    float x, y;
+    float rot[3];
+    float scale;
+};
+
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
+
+/* Coin mileage display poses and diagnostic resource pool. */
 static const float kOrigin[3] = {
     0.0f, 0.0f, 0.0f,
 };
@@ -110,7 +107,6 @@ static unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
 
-#include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 
 typedef nsMenuUtil::clFilterNode FilterNode;
@@ -360,8 +356,6 @@ struct MilageCoin {
     unsigned char bounced;
 };
 
-#include "game/types/clSceneInterface.h"
-
 struct clCSSceneCoinMilage : clSceneInterface {
     /* state: the step Update runs */
     enum State {
@@ -441,10 +435,6 @@ struct clCSSceneCoinMilage : clSceneInterface {
         return n;
     }
 };
-
-#include "game/PCBCheck.h"
-#include "game/BootDispatcher.h"
-#include "game/PreviewModel.h"
 
 inline void ItemWnd::SetTicketText(const char *name) {
     texts[0].SetTexture(GetLangText(LANG_GOT_FRAME), name);

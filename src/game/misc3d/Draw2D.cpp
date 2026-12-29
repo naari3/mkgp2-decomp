@@ -9,9 +9,9 @@
 #include "game/ColorPack.h"
 #include "game/SpriteHandle.h"
 #include <stdarg.h>
+#include <stdio.h>
 
 extern "C" {
-#include <stdio.h>
 /* by hand, not <wchar.h>: the wide texts here are unsigned short, which
  * MSL's vswprintf (wchar_t) does not take */
 int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
@@ -79,7 +79,6 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float rotation
     r.DrawOnce(layer);
 }
 
-extern "C" {
 void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
@@ -159,7 +158,6 @@ void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy
     }
     if (flags & DRAW2D_TINT) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
-}
 }
 
 static void DrawPlaced(TextManager &tex, int font, int layer, float x, float y, float sx, float sy) {

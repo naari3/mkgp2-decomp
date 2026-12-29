@@ -42,7 +42,6 @@ struct DebrisSpawn {
     Vec pos;
 };
 
-
 /* Castle pieces (KP_castle_hontai01..04_joint), one group each. */
 enum { DEBRIS_GROUPS = 4 };
 static const DebrisSpawn sDebrisSpawn[DEBRIS_GROUPS] = {

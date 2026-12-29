@@ -23,14 +23,13 @@
 #include "game/types/SceneLightSlot.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
+#include "sysdolphin/baselib/lobj.h"
 extern "C" {
 /* slot table row (0x14 bytes) */
 
 extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */
 extern HSD_LObj *g_sceneLightsHead;      /* .sbss: head of the current light chain */
 extern SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];  /* .bss: slot table */
-
-#include "sysdolphin/baselib/lobj.h"
 
 /* The handle release mirrors the canonical HSD ref_DEC / hsdDelete inlines
  * (object.h / class.h). */

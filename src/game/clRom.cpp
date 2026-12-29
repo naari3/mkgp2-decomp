@@ -8,7 +8,6 @@
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
 
-
 #include "game/types/SpecialFaceSource.h"
 #include "game/DVDLoad.h"
 #include "game/Debug.h"

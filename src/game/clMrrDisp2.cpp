@@ -25,6 +25,7 @@
 
 #include "game/ResourceTable.h"
 #include "game/SafeDelete.h"
+#include <dolphin/gx/GXEnum.h>
 extern "C" {
 extern const float g_itemPanelFacePartOffsets[12];
 }
@@ -51,9 +52,6 @@ struct clMrrItemEffect {
         alpha->Set(0,255,10);
     }
 };
-extern "C" {
-#include <dolphin/gx/GXEnum.h>
-}
 /* Advances a counter one frame, stopping at its duration. */
 inline void MrrTweenTick(clCounterInterface *t) {
     t->frame++;

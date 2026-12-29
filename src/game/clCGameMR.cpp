@@ -23,7 +23,6 @@
 
 #include "game/clItemBoxManager.h"
 
-
 #include "game/types/Quat.h"
 
 #include "game/types/HSD_JObj.h"
@@ -87,6 +86,9 @@
 #include "game/RaceGameTeardown.h"
 #include "game/SceneDrawInline.h"
 #include "game/ChallengeFrame.h"
+#include <dolphin/gx/GXVert.h>
+#include "game/CGameCoin.hpp"
+#include "game/RaceBeginInline.h"
 
 struct SuikaSlot {
     clNormal3D *objA;
@@ -155,8 +157,6 @@ extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
     { { 313.91f, 0.0f, 960.16f }, { 260.2f, 0.0f, 1042.56f } },
 };
-
-#include <dolphin/gx/GXVert.h>
 
 /* Red bands across the four checkpoints (y -180 to -200); drawn only while
  * the cabinet plays with cards. */
@@ -272,9 +272,6 @@ inline void clCGameMR::FreeBufs() {
         delete bufs;
     }
 }
-
-#include "game/CGameCoin.hpp"
-#include "game/RaceBeginInline.h"
 
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {

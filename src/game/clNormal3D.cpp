@@ -29,12 +29,10 @@ void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, flo
  * the same layouts as Vec and Quat. */
 void EulerToQuat(Vec *, Quat *);
 
-
 #include "sysdolphin/baselib/tobj.h"
 
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"
-
 
 typedef void (*AnimCallback)(void);
 #include "game/types/operator_new.h"

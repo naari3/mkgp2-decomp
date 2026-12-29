@@ -41,6 +41,8 @@
 #include "game/unused_zero.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SafeDelete.h"
+#include "game/NamcamWigs.h"
+#include "game/SoundOnceInline.h"
 static const int kCpuNameRes[30] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
@@ -183,9 +185,6 @@ struct RankKey {
     int type;
     int value;
 };
-
-#include "game/NamcamWigs.h"
-#include "game/SoundOnceInline.h"
 
 static RankKey sRankKeys[26] = {
     {1, 0}, {4, sRankKeys[2].value},

@@ -11,12 +11,23 @@
 #include "game/SpriteHandle.h"
 #include "game/clRom.h"
 #include "game/types/operator_new.h"
-
-extern "C++" {
-}
 #include "game/types/clResultType00.h"
 #include "game/types/clResultType02.h"
 #include "game/CardSession.h"
+#include "game/types/clMenuInput.h"
+#include "game/clMnLabel.h"
+#include "game/sprite/Sprite.h"
+#include "game/PreviewModel.h"
+#include "game/clMnSetting.h"
+#include "game/clMnPopup.h"
+#include "game/clMnYesNoWindow.h"
+#include "game/PreviewLight.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/bitread/TaPassword.h"
+#include "game/PlayStats.h"
+
+extern "C++" {
+}
 
 struct clResult : clJobRunner {
     virtual int Update();
@@ -42,17 +53,6 @@ struct clResult : clJobRunner {
         }
     }
 };
-#include "game/types/clMenuInput.h"
-#include "game/clMnLabel.h"
-#include "game/sprite/Sprite.h"
-#include "game/PreviewModel.h"
-#include "game/clMnSetting.h"
-#include "game/clMnPopup.h"
-#include "game/clMnYesNoWindow.h"
-#include "game/PreviewLight.h"
-#include "game/TextRenderer_Draw.h"
-#include "game/bitread/TaPassword.h"
-#include "game/PlayStats.h"
 
 extern "C" clJobRunner *clResult_Create() { return new clResult; }
 clResult::~clResult() {

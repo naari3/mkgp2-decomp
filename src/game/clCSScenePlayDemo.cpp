@@ -23,6 +23,9 @@
 #include "game/SceneDrawInline.h"
 #include "game/RaceFrame.h"
 #include "game/RaceShadow.h"
+#include "game/types/clCSScenePlayDemo.h"
+#include "game/RaceSoundInline.h"
+#include "game/types/RaceParams.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -51,14 +54,10 @@ static int *GetDemoItemList() {
  * addresses. The class names in .rodata show it: the first class generated
  * (clCSPartsPlayDemo) writes its names ahead of the code's strings, the next
  * one (clCSScenePlayDemo) behind them. */
-#include "game/types/clCSScenePlayDemo.h"
-#include "game/RaceSoundInline.h"
 
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
-
-#include "game/types/RaceParams.h"
 
 /* Laps, time limit and lap bonus of the attract scene's demo races:
  * [cup - 1][cc class][round] (round: short, long). */

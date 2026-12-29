@@ -46,6 +46,8 @@
 #include "game/TitleNameHudUpdate.h"
 #include "game/ItemPoseInline.h"
 #include "game/SafeDelete.h"
+#include "game/types/clCSPartsInerface.h"
+#include <dolphin/gx/GXManage.h>
 extern "C" {
 class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
@@ -56,9 +58,6 @@ struct clCSModel;
 
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
-#include "game/types/clCSPartsInerface.h"
-
-#include <dolphin/gx/GXManage.h>
 
 /* Sprite/sound id viewer (scene 3). */
 /* Auto-repeat count of the test pages: counts up while the accelerator is

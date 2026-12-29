@@ -42,6 +42,7 @@
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 #include "game/types/PcbSyncTable.h"
 #include "game/CardReward.h"
+#include "libc/stdlib.h"
 
 /* Message 1, what every cabinet sends about itself: the first 0x2C bytes of
  * its link slot and one input sample. */
@@ -67,7 +68,6 @@ struct CardPointers { CardRow *row[LINK_PCBS]; };
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
 extern "C" {
-#include "libc/stdlib.h"
 
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */

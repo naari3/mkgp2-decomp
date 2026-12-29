@@ -32,6 +32,20 @@
 /* ==== declarations ==================================================== */
 
 #include "game/EnemyItemTable.h"
+#include "game/types/KartAudioChannel.h"
+#include "game/types/Matrix44.h"
+#include "game/WarpDashMgr.h"
+#include <dolphin/mtx.h>
+#include "game/types/KartVisual.h"
+#include "game/types/clShadowManager.h"
+#include "game/Profiler.h"
+#include "game/ThinkBoxCreate.h"
+#include "game/PathManager.h"
+#include "game/Debug.h"
+#include "game/clEnemyParam.h"
+#include "game/speed_curves.h"
+#include "game/clNormal3D.h"
+#include "game/kart_bounds.h"
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
@@ -51,19 +65,6 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
     hansyaShieldTimer = 0;
     this->effectItem = effectItem;
 }
-
-#include "game/types/KartAudioChannel.h"
-
-#include "game/types/Matrix44.h"
-#include "game/WarpDashMgr.h"
-#include <dolphin/mtx.h>
-#include "game/types/KartVisual.h"
-#include "game/types/clShadowManager.h"
-#include "game/Profiler.h"
-#include "game/ThinkBoxCreate.h"
-#include "game/PathManager.h"
-#include "game/Debug.h"
-#include "game/clEnemyParam.h"
 
 /* ==== definitions, last first ============================================
  * The TU is built with -inline deferred, which generates the functions in the
@@ -155,14 +156,9 @@ void clEnemyThink::TimedUpdate() {
     Update();
 }
 
-#include "game/speed_curves.h"
-#include "game/clNormal3D.h"
-#include "game/kart_bounds.h"
-extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
-}
 
 static void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     float mtx[3][4];

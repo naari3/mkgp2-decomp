@@ -7,11 +7,13 @@
 #include "game/PathCursor.h"
 #include "game/types/PathEntry.h"
 #include "game/KartItem.h"
-extern "C" {
 #include "game/PCBCheck.h"
 #include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/types/ISESlot.h"
+#include "game/MathInline.h"
+#include "MSL_C/arith.h"
+extern "C" {
 
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
@@ -24,10 +26,6 @@ static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int t
 
 /* One sixtieth of a second: the time a frame adds to a lap. */
 #define FRAME_TIME (1.0f / 60.0f)
-
-#include "game/MathInline.h"
-
-#include "MSL_C/arith.h"
 
 }
 

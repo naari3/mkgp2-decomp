@@ -19,7 +19,6 @@
 #include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
 
-
 #include "game/types/clCSPartsPedal.h"
 
 clCSPartsPageChange::clCSPartsPageChange() {

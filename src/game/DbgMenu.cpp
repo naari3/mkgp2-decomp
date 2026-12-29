@@ -62,6 +62,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/SafeDelete.h"
 #include <dolphin/gx/GXEnum.h>
+#include "game/TlutNames.h"
 typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
@@ -92,7 +93,6 @@ int g_sprMng2TestResStopCount = 13;
 float g_dbgParticleResScale[2] = { 0.0f, 1.0f };
 int g_scrollListCount = 6;
 }
-#include "game/TlutNames.h"
 void *g_dbgLoadedTlut[16] = {
     0,
     0,

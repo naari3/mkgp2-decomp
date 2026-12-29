@@ -11,23 +11,21 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/KartDriver.h"
 #include "game/types/RankSlot.h"
+#include "game/GameIds.h"
+#include "game/CSParts.h"
+#include "game/types/clCSKartModel.h"
+#include "game/types/clCSPartsGoal.h"
+#include "game/types/clCSPartsResultRank.h"
+#include "game/clCSResultGP.h"
 extern "C" {
 extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 }
-#include "game/GameIds.h"
-#include "game/CSParts.h"
-#include "game/types/clCSKartModel.h"
 
 /* clCSPartsGoal: the constructor's EH cleanup deletes through the global
  * operator delete (a class operator delete would make it call a weak one
  * the target does not have). */
-#include "game/types/clCSPartsGoal.h"
-
-#include "game/types/clCSPartsResultRank.h"
-
-#include "game/clCSResultGP.h"
 
 extern const float g_resultGPSlotX[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
 /* Loads the result screen ahead: in versus the name plates of the human

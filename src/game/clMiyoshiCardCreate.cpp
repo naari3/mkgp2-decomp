@@ -11,6 +11,9 @@
 #include "game/DisplayContext.h"
 #include "game/Sci2CardRW.h"
 #include "game/DebugCardNames.h"
+#include "game/CardSave_Tick.h"
+#include "game/InputMgr.h"
+#include "game/WrapInRange.h"
 extern "C" {
 
 /* .rodata 0x802EE028..0x802EE320 belongs to this file (pool_audit): Draw
@@ -76,9 +79,6 @@ public:
     virtual void Draw();
     virtual ~clMiyoshi();
 };
-#include "game/CardSave_Tick.h"
-#include "game/InputMgr.h"
-#include "game/WrapInRange.h"
 extern "C" clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     delete g_miyoshiState;

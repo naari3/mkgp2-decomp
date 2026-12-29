@@ -189,9 +189,7 @@ void clWCBlossom::Update() {
 
 typedef struct HSD_DObj HSD_DObj;
 
-extern "C" {
 struct clNormal3D;
-}
 
 /* Draws each live petal in view at 0.6 size, turned by its Z, X and Y
  * angles, with its own alpha. */

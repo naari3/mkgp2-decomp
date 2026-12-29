@@ -14,13 +14,13 @@
 
 #include "game/texconfig.h"
 #include "game/DVDLoad.h"
+#include "dolphin/os/OSCache.h"
+#include <dolphin/gx/GXTexture.h>
 extern "C" {
 unsigned int g_texPaletteTotalLoadedSize;
 /* 1: palette files are compressed */
 
 void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen); /* no header declares it */
-#include "dolphin/os/OSCache.h"
-#include <dolphin/gx/GXTexture.h>
 
 }
 

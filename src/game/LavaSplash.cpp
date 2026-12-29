@@ -14,7 +14,6 @@
 
 #include "game/clNormal3D.h"
 
-
 #include "game/types/GXChannel.h"
 
 #include "game/types/clMapEffectParts.h"
@@ -25,15 +24,13 @@
 #include "game/Debug.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "libc/stdio.h"
-
-/* Six zero floats nothing reads, ahead of the resource names. */
-static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 #include <dolphin/mtx.h>
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/Vec3c.h"
-}
+
+/* Six zero floats nothing reads, ahead of the resource names. */
+static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
  * creates them and the linker drops their code and tables; what stays is

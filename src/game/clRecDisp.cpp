@@ -12,7 +12,6 @@
 #include "game/types/clCDispInterface.h"
 #include "game/SpriteShowInline.h"
 
-extern "C" {
 /* Each digit starts where the one before it ends, so the x offsets after the
  * first are computed at startup (the static initializer). */
 Vec2 g_recDigitOffsets[3][10] = {
@@ -89,7 +88,6 @@ const DigitPosition g_raceDigitPositions[2][4] = {
     { { 62.0f, 146.0f }, { 62.0f, 99.0f }, { 80.0f, 155.0f }, { 80.0f, 107.0f } },
     { { 62.0f, 106.0f }, { 75.0f, 30.0f }, { 80.0f, 115.0f }, { 105.0f, 50.0f } }
 };
-}
 
 DigitPanel::DigitPanel(int layer_)
     : layer(layer_), state(STATE_WAIT), variant(0), slide(new clFloatCounter), reveal(new clIntCounter) {

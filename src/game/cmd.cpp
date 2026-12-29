@@ -18,7 +18,6 @@
  * operator menu). */
 static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 
-
 /* `new InputCmdSample[n]` runs it for every sample. */
 InputCmdSample::InputCmdSample() {
     live = 0;

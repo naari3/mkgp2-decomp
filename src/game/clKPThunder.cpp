@@ -12,6 +12,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 #include "game/ModelJointInline.h"
+#include "game/Cull_SphereInFrustum.h"
 
 clKPThunder::clKPThunder(HSD_JObj *at) {
     DebugPrintf(" CreateMapEffect : clKPThunder\n");
@@ -95,7 +96,6 @@ void clKPThunder::Update() {
     }
 }
 
-#include "game/Cull_SphereInFrustum.h"
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
 inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
     Model_MatchJoint(thunder, j);

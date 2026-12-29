@@ -17,14 +17,12 @@
 
 /* ---- decimal digit helpers ---- */
 
-extern "C" {
 const unsigned int kYokomeDigitLimits[7] = {
     0x36EE80, 0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA
 };
 const unsigned int kYokomeDigitUnits[7] = {
     0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA, 0x1
 };
-}
 
 /* Digit pos of time (seconds) shown as mm:ss.mmm, from the tens of minutes
  * (0) to the thousandths (6). An hour or more shows 59:59.999. */

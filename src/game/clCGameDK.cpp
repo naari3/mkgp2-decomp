@@ -19,7 +19,6 @@
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
 
-
 #include "game/types/clCGame.h"
 #include "game/types/clCGameDK.h"
 #include "game/clGame.h"
@@ -76,6 +75,8 @@
 #include "game/MtxTranslationInline.h"
 #include "game/SceneDrawInline.h"
 #include "game/ChallengeFrame.h"
+#include "game/CGameCoin.hpp"
+#include "game/RaceBeginInline.h"
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 
 struct RaceSound; extern RaceSound *g_raceSound;
@@ -175,9 +176,6 @@ static bool NkShouldHoldBrake(float accel, float brake) {
     }
     return holding;
 }
-
-#include "game/CGameCoin.hpp"
-#include "game/RaceBeginInline.h"
 
 /* When the kart at pos knocks out a Koopa Troopa within radius, throws a
  * coin from it, away from the kart and along the kart's velocity. */

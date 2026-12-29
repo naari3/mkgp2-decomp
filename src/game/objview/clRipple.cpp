@@ -16,8 +16,6 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/clNormal3D.h"
 #include "game/types/gx_data.h"
-struct HSD_JObj;
-
 #include "game/types/VtxDesc.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
@@ -27,12 +25,11 @@ struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/clRipple.h"
 #include "sysdolphin/baselib/memory.h"
-
-extern "C" {
-/* HSD runtime prototypes: no shared game header declares these. */
 #include <dolphin/os/OSCache.h>
 #include <dolphin/gx/GXGeometry.h>
-}
+struct HSD_JObj;
+
+/* HSD runtime prototypes: no shared game header declares these. */
 
 /* Two joints of the same mesh; their positions are blended into output. */
 struct MorphNode {

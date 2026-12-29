@@ -10,7 +10,6 @@
  * functions are written highest address first.
  */
 
-
 clMnTaskInterface::clMnTaskInterface(int id_) : clYTaskInterface(id_) {}
 
 clMnTaskInterface::~clMnTaskInterface() {}

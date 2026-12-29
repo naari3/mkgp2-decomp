@@ -4,6 +4,21 @@
 #include "game/PlayerData.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
+#include "game/SceneRoleTransitions.h"
+#include "game/SpriteHandle.h"
+#include "game/types/FlashFx.h"
+#include "game/clFlow.h"
+#include "game/Sci2CardRW.h"
+#include "game/CardSession.h"
+#include "game/BootDispatcher.h"
+#include "game/clCSSceneNextRaceBT.h"
+#include "game/ContinueScene.h"
+#include "game/clCSSceneChangeSingle.h"
+#include "game/clCSSceneNextRaceGP.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/GameIds.h"
+#include "game/clGame.h"
+#include "game/MenuFade.h"
 struct clRsContinue : clSceneInterface {
     /* route: the scene Start creates for it, as each Start case shows. */
     enum Route {
@@ -46,21 +61,6 @@ struct clRsContinueGP : clRsContinue {
     virtual void Start(int);
     virtual void Finish(int);
 };
-#include "game/SceneRoleTransitions.h"
-#include "game/SpriteHandle.h"
-#include "game/types/FlashFx.h"
-#include "game/clFlow.h"
-#include "game/Sci2CardRW.h"
-#include "game/CardSession.h"
-#include "game/BootDispatcher.h"
-#include "game/clCSSceneNextRaceBT.h"
-#include "game/ContinueScene.h"
-#include "game/clCSSceneChangeSingle.h"
-#include "game/clCSSceneNextRaceGP.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/GameIds.h"
-#include "game/clGame.h"
-#include "game/MenuFade.h"
 extern "C" {
 struct clSceneInterface;
 clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */

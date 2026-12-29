@@ -11,6 +11,11 @@
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SafeDelete.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_RenderMode.h"
+#include "game/types/KartDriver.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
 
 /*
  * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
@@ -72,11 +77,6 @@ static inline int AreaIndexV(const Vec &p) {
     }
     return ix + iz * 3;
 }
-#include "game/types/HSD_JObj.h"
-#include "game/types/HSD_RenderMode.h"
-#include "game/types/KartDriver.h"
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 extern const float g_dnFlashScales[3] = {9.0f, 11.0f, 7.0f};
 extern const float g_dnFlashAreaX[3] = {2000.0f, 3300.0f, 10000.0f};
 extern const float g_dnFlashAreaZ[3] = {-3700.0f, -5700.0f, -15000.0f};
