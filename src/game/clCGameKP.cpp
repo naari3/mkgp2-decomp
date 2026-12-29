@@ -1549,6 +1549,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     return -2;
 }
 
+static inline void FlushWithEffects() {
+    DrawManager_FlushFrame();
+    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+}
+
 void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     DefeatDemo *demo;
 
@@ -1569,9 +1575,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             demo->effect->RenderJObjTree(7);
             demoVfx->Draw();
             particles->Draw();
-            DrawManager_FlushFrame();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            FlushWithEffects();
             defeatDemo->scene->Render();
         }
     } else {
@@ -1583,9 +1587,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             env->RenderObjects_Timed();
             env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
-            DrawManager_FlushFrame();
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
-            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            FlushWithEffects();
             scene->Render();
         }
     }
