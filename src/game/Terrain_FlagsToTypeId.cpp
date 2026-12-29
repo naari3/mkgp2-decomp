@@ -166,6 +166,8 @@ static float Terrain_TractionForFlags(unsigned int flags) {
     return 1.0f;
 }
 
+/* Terrain_TractionForFlags after the CUP_DK remap (mud as water, the slip
+ * bits as in Terrain_PatchHi). */
 float Terrain_GetTractionFactor(unsigned int flags) {
     unsigned int hi = flags;
     unsigned int f = flags & 0xFF0FFFFF;
@@ -191,6 +193,8 @@ static unsigned int Terrain_TestMask(unsigned int mask, unsigned int flags) {
     return (mask & flags) != 0;
 }
 
+/* The id of the first of the nine g_terrainTypeTable rows whose mask
+ * meets the flags; 0 when none does. */
 int Terrain_FlagsToTypeId(unsigned int flags) {
     int id = 0;
 
