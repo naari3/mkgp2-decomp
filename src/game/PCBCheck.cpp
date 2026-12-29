@@ -18,6 +18,7 @@
  * hold expanded calls of functions with a higher address. Functions marked
  * "no symbol" are expanded everywhere; their names are guesses.
  */
+#include "game/InputButtons.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/types/CourseSelectEntry.h"
@@ -1455,7 +1456,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->steering = QuantizeInput(input->GetSteering());
     slot->accelerator = QuantizeInput(input->GetAccelerator());
     slot->brake = QuantizeInput(input->GetBrake());
-    slot->buttons = input->GetPressed(0xE7FF);
+    slot->buttons = input->GetPressed(INPUT_ANY);
     unsigned char count = 0;
     int read = g_ringReadIdx;
     int write = g_ringWriteIdx;

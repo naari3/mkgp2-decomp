@@ -1,5 +1,6 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
+#include "game/InputButtons.h"
 #include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"
@@ -591,7 +592,7 @@ int clGameSingle::Update() {
         }
         steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
-        held = pad->GetPressed(0xE7FF);
+        held = pad->GetPressed(INPUT_ANY);
     } else {
         steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), g_pathManager, &accel, 0);
         brake = 0.0f;

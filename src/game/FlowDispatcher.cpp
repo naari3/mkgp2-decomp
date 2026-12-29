@@ -153,8 +153,8 @@ void FlowDispatcher::MainLoop() {
             if (g_backupData.options.debugDisplay) {
                 clInputInterface *input = GetInputManager()->GetPlayer(0);
                 int change = 0;
-                if (input->IsPressed(0x40) == 1) change = -1;
-                else if (input->IsPressed(0x80) == 1) change = 1;
+                if (input->IsPressed(INPUT_UP) == 1) change = -1;
+                else if (input->IsPressed(INPUT_DOWN) == 1) change = 1;
                 overlay = WrapInRange(overlay + change, 0, 13);
             }
         }

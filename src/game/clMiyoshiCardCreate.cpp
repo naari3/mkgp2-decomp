@@ -1,3 +1,4 @@
+#include "game/InputButtons.h"
 #include "game/types/operator_new.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/clInputInterface.h"
@@ -110,8 +111,8 @@ inline bool MiyoshiState::IsDone() const {
  * and -4 once the card is written. */
 int clMiyoshi::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
-    unsigned char decide = input->IsPressed(1);
-    unsigned char next = input->IsPressed(0x80);
+    unsigned char decide = input->IsPressed(INPUT_DECIDE);
+    unsigned char next = input->IsPressed(INPUT_DOWN);
     MiyoshiState *state = g_miyoshiState;
 
     if (state->status == MiyoshiState::STATUS_MENU) {

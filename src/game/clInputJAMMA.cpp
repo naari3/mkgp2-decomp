@@ -173,9 +173,9 @@ void clInputJAMMA::Read() {
         bits &= ~INPUT_ITEM_RED;
     }
 
-    if (mBrake > 0.7f && (bits & 1)) {
-        bits |= 0x80;
-        bits &= ~1;
+    if (mBrake > 0.7f && (bits & INPUT_DECIDE)) {
+        bits |= INPUT_DOWN;
+        bits &= ~INPUT_DECIDE;
     }
     unsigned short op = g_jvsOperatorBits[0];
     if (op & 0x4080) {

@@ -4,6 +4,7 @@
  */
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
+#include "game/InputButtons.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
@@ -248,7 +249,7 @@ int clMiyazaki::Update() {
     if (teSingleton<clMenuInput>::GetInstance() != 0) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
-        if (GetInputManager()->GetPlayer(0)->IsHeld(0x400)) {
+        if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_CANCEL)) {
             if (++g_miyazakiCloseHoldFrames >= 60) close = 1;
         } else {
             g_miyazakiCloseHoldFrames = 0;
@@ -900,14 +901,14 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
         }
     } else {
             sel = g_miyazakiPathCurrent;
-            if (input->IsPressed(2)) {
+            if (input->IsPressed(INPUT_BUTTON2)) {
                 if (sel) {
                     sel->index++;
                     if (sel->index > 3) sel->index = 0;
                     g_miyazakiViewerEye.x = sel->points[sel->index].x;
                     g_miyazakiViewerEye.z = sel->points[sel->index].z;
                 }
-            } else if (input->IsHeld(1)) {
+            } else if (input->IsHeld(INPUT_DECIDE)) {
                 if (sel) {
                     float axis = input->GetSteering();
                     if (axis > 0.2f || axis < (-0.2f)) {
@@ -943,7 +944,7 @@ void MapDebug_UpdateEdit() {
     } else g_miyazakiBrakeHeldFrames = 0;
     if (g_miyazakiViewerTool == 0) return;
     if (g_miyazakiViewerTool == 1) {
-        if (input->IsPressed(8)) g_miyazakiViewerDrawNormals = !g_miyazakiViewerDrawNormals;
+        if (input->IsPressed(INPUT_BUTTON4)) g_miyazakiViewerDrawNormals = !g_miyazakiViewerDrawNormals;
         MapDebugMoveCamera(input);
         float amount = input->GetAccelerator();
         if (amount > 0.2f) {
@@ -962,7 +963,7 @@ void MapDebug_UpdateEdit() {
             g_miyazakiViewerEye.z -= 20.0f * delta.z;
         }
     } else if (g_miyazakiViewerTool == 2) {
-        if (input->IsPressed(8)) {
+        if (input->IsPressed(INPUT_BUTTON4)) {
             if (MiyazakiConsole_AddPathNode()) {
                 clPathNode *node = g_miyazakiPathCurrent;
                 for (int i = 0; i < 4; i++) {
@@ -970,7 +971,7 @@ void MapDebug_UpdateEdit() {
                     node->points[i].z = g_miyazakiViewerEye.z;
                 }
             }
-        } else if (input->IsPressed(4)) {
+        } else if (input->IsPressed(INPUT_BUTTON3)) {
             MapDebugRemoveNode(g_miyazakiPathCurrent);
             MapDebugSelectStart();
         } else if (right) {

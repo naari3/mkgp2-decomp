@@ -45,11 +45,11 @@ int clMenu::Update() {
     blink++;
     blink &= 0x1F;
     clInputInterface *p = GetInputManager()->GetPlayer(0);
-    if (p->IsPressed(0x40) == 1) {
+    if (p->IsPressed(INPUT_UP) == 1) {
         dir = -1;
-    } else if (p->IsPressed(0x80) == 1 || p->IsPressed(INPUT_SERVICE) == 1) {
+    } else if (p->IsPressed(INPUT_DOWN) == 1 || p->IsPressed(INPUT_SERVICE) == 1) {
         dir = 1;
-    } else if (p->IsPressed(0x401) == 1) {
+    } else if (p->IsPressed(INPUT_DECIDE | INPUT_CANCEL) == 1) {
         decide = 1;
     }
 

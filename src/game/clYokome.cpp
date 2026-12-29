@@ -122,13 +122,13 @@ int clYokome::Update() {
     updateStart = OSGetTick();
     InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (task == 0) {
-        if (in->IsPressed(1) == 1) {
+        if (in->IsPressed(INPUT_DECIDE) == 1) {
             task = CreateJob(g_yokomeJobs[sel].type);
         } else if (in->IsPressed(INPUT_CANCEL) == 1) {
             return -4;
-        } else if (in->IsPressed(0x80) == 1) {
+        } else if (in->IsPressed(INPUT_DOWN) == 1) {
             sel = (sel + 1) % 14;
-        } else if (in->IsPressed(0x40) == 1) {
+        } else if (in->IsPressed(INPUT_UP) == 1) {
             sel = sel > 0 ? sel - 1 : 13;
         }
     } else if (!task->done) {

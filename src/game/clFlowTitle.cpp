@@ -90,7 +90,7 @@ int clFlowTitle::PollEntry() {
     player = GetInputManager()->GetPlayer(0);
     unsigned char confirmed = 0;
     if (g_creditReadyAtTitle == 1) {
-        if (player->IsPressed(0x2100) && CreditMgr_TryConfirmPlay(0)) {
+        if (player->IsPressed(INPUT_ITEM | INPUT_ACCEL) && CreditMgr_TryConfirmPlay(0)) {
             confirmed = 1;
         }
     } else if (CreditMgr_TryConfirmPlay(0)) {

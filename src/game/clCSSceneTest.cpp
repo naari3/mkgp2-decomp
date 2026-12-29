@@ -134,10 +134,10 @@ public:
         TickPedalRepeat(&repeat);
         unsigned char changed = 0;
         int step = 0;
-        if (GetInputManager()->GetPlayer(0)->IsPressed(1)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE)) {
             ++cursor;
             if (cursor > 2) cursor = 0;
-        } else if (GetInputManager()->GetPlayer(0)->IsPressed(2)) {
+        } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_BUTTON2)) {
             --cursor;
             if (cursor < 0) cursor = 2;
         } else if (repeat == 1) step = 1;

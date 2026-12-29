@@ -156,45 +156,45 @@ unsigned int Menu::ReadInput() {
             g_dbgMenuBlinkTimer = 0;
             return DBGMENU_KEY_RIGHT;
         }
-    } else if (in->IsPressed(0x40)) {
+    } else if (in->IsPressed(INPUT_UP)) {
         if (count != 0) {
             CursorUp();
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
             return DBGMENU_KEY_UP;
         }
-    } else if (in->IsHeld(0x40)) {
+    } else if (in->IsHeld(INPUT_UP)) {
         if (count != 0 && REPEAT()) {
             CursorUp();
             g_dbgMenuBlinkTimer = 0;
             return DBGMENU_KEY_UP;
         }
-    } else if (in->IsPressed(0x80)) {
+    } else if (in->IsPressed(INPUT_DOWN)) {
         if (count != 0) {
             CursorDown();
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
             return DBGMENU_KEY_DOWN;
         }
-    } else if (in->IsHeld(0x80)) {
+    } else if (in->IsHeld(INPUT_DOWN)) {
         if (count != 0 && REPEAT()) {
             CursorDown();
             g_dbgMenuBlinkTimer = 0;
             return DBGMENU_KEY_DOWN;
         }
-    } else if (in->IsPressed(0x1)) {
+    } else if (in->IsPressed(INPUT_DECIDE)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
         return DBGMENU_KEY_DECIDE;
-    } else if (in->IsPressed(0x2)) {
+    } else if (in->IsPressed(INPUT_BUTTON2)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
         return DBGMENU_KEY_BUTTON2;
-    } else if (in->IsPressed(0x4)) {
+    } else if (in->IsPressed(INPUT_BUTTON3)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
         return DBGMENU_KEY_BUTTON3;
-    } else if (in->IsPressed(0x8)) {
+    } else if (in->IsPressed(INPUT_BUTTON4)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
         return DBGMENU_KEY_BUTTON4;
@@ -206,7 +206,7 @@ unsigned int Menu::ReadInput() {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
         return DBGMENU_KEY_BRAKE;
-    } else if (in->IsPressed(0x400)) {
+    } else if (in->IsPressed(INPUT_CANCEL)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
         return DBGMENU_KEY_CANCEL;

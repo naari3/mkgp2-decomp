@@ -759,15 +759,15 @@ unsigned char clHidaka_test00::Update() {
         return 1;
     }
     int prev = g_dbgSprMng2TestResId;
-    if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(1))) {
+    if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(INPUT_DECIDE))) {
         if (++g_dbgSprMng2TestResId >= 0x2B00) {
             g_dbgSprMng2TestResId = 0;
         }
-    } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(1))) {
+    } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(INPUT_DECIDE))) {
         if (--g_dbgSprMng2TestResId <= -1) {
             g_dbgSprMng2TestResId = 0x2AFF;
         }
-    } else if (pad->IsPressed(4) || pad->IsPressed(2)) {
+    } else if (pad->IsPressed(INPUT_BUTTON3) || pad->IsPressed(INPUT_BUTTON2)) {
         int i;
 
         for (i = 0; i < g_sprMng2TestResStopCount; i++) {
@@ -780,7 +780,7 @@ unsigned char clHidaka_test00::Update() {
                 break;
             }
         }
-        if (pad->IsPressed(4)) {
+        if (pad->IsPressed(INPUT_BUTTON3)) {
             i++;
         } else {
             i--;
@@ -1415,18 +1415,18 @@ unsigned char clHidaka_test08::Update() {
                            { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 },
                            { "how to play", 6, 0 } } };
 
-        if (pad->IsPressed(2)) {
+        if (pad->IsPressed(INPUT_BUTTON2)) {
             sel++;
         }
-        if (pad->IsPressed(4)) {
+        if (pad->IsPressed(INPUT_BUTTON3)) {
             sel--;
         }
-        if (pad->IsPressed(0x80)) {
+        if (pad->IsPressed(INPUT_DOWN)) {
             sel++;
         }
         sel = (sel + 0x22) % 0x22;
         OverlayText(2, 0, 0, "%s", t.e[sel].name);
-        if (pad->IsPressed(1)) {
+        if (pad->IsPressed(INPUT_DECIDE)) {
             view = new clCSSceneAttract(t.e[sel].a, (void *)t.e[sel].b);
         }
     } else if (view->UpdatePage()) {
@@ -1495,7 +1495,7 @@ unsigned char clHidaka_test11::Update() {
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
-    if (pad->IsHeld(1) == 1) {
+    if (pad->IsHeld(INPUT_DECIDE) == 1) {
         for (int i = 0; i < g_scrollListCount; i++) {
             ResCtrl r;
             r.Clear();
@@ -1520,7 +1520,7 @@ clHidaka_test11::~clHidaka_test11() {}
 /* "12:Prz Test": the prize wreath with the prize model (flags bit 0) or an
  * item icon (bit 1). */
 unsigned char clHidaka_test12::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE) == 1) {
         return 1;
     }
     if (flags & 1) {
@@ -1558,7 +1558,7 @@ clHidaka_test12::~clHidaka_test12() {
 }
 
 unsigned char clHidaka_test13::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE) == 1) {
         return 1;
     }
     /* tested as the int Update returns */
@@ -1675,13 +1675,13 @@ int clHidaka::Update() {
         if (pad->IsPressed(INPUT_CANCEL) == 1) {
             return -4;
         }
-        if (pad->IsPressed(0x40) == 1) {
+        if (pad->IsPressed(INPUT_UP) == 1) {
             sel = (sel + g_dbgSceneCount - 1) % g_dbgSceneCount;
         }
-        if (pad->IsPressed(0x80) == 1) {
+        if (pad->IsPressed(INPUT_DOWN) == 1) {
             sel = (sel + g_dbgSceneCount + 1) % g_dbgSceneCount;
         }
-        if (pad->IsPressed(1) == 1) {
+        if (pad->IsPressed(INPUT_DECIDE) == 1) {
             scene = g_dbgSceneEntries[sel].ctor();
         }
         OverlayText(2, 0, sel, "->");

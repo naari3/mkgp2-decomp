@@ -7,6 +7,7 @@
  * and the landing prediction.
  */
 #include "game/DegToRad.h"
+#include "game/InputButtons.h"
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
@@ -898,8 +899,8 @@ void clCGameDN::HandlePhysics() {
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
         buttons = 0;
         if (IsRaceStarted() == 1) {
-            buttons = pad->GetPressed(0xE7FF);
-            if (Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) && car->GetDriver()->UseItem(0, 0)) {
+            buttons = pad->GetPressed(INPUT_ANY);
+            if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
                 car->ApplyBoost(5, 3.0f);
                 itemSlot->SetItem(-1, 0);
                 SetRumbleOutput(0, 0);

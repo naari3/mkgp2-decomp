@@ -2,6 +2,7 @@
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
 #include "game/DegToRad.h"
+#include "game/InputButtons.h"
 #include "game/SoundIds.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
@@ -1272,7 +1273,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 break;
             case BlackShell::SHELL_HELD:
                 if (!busy) {
-                    if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) &&
+                    if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
                         playerKart->AnimThrowShell()) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);

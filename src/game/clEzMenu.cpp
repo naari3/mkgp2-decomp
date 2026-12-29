@@ -279,7 +279,7 @@ void clEzMenu::TickSelect() {
         selection = 1;
     }
     sprites[18].SetCenter((Vec2f *)&menuSelectRects[selection], 1.0f);
-    if (input->IsPressed(2) == 1) {
+    if (input->IsPressed(INPUT_BUTTON2) == 1) {
         fade->Set(255, 0, 22);
         SetColorRange(0, 6, 0xFFFFFF00);
         state = STATE_SELECT_TO_TITLE;
@@ -332,7 +332,7 @@ void clEzMenu::TickOption() {
         option = 1;
     }
     SetOption();
-    if (input->IsPressed(2) == 1) {
+    if (input->IsPressed(INPUT_BUTTON2) == 1) {
         fade->Set(0, 255, 22);
         SetColorRange(12, 19, 0xFFFFFF00);
         state = STATE_OPTION_TO_SELECT;
@@ -414,7 +414,7 @@ void clEzMenu::TickLevel() {
     sprites[32].SetRect(&menuLevelLabel[level], 0, 0);
     sprites[33].SetPos((Vec2f *)&menuLevelGauge[level], 1.0f);
     sprites[34].SetRect(&menuLevelIcon[level], 0, 0);
-    if (input->IsPressed(2) == 1) {
+    if (input->IsPressed(INPUT_BUTTON2) == 1) {
         fade->Set(0, 255, 22);
         SetColorRange(6, 12, 0xFFFFFF00);
         SetColorRange(19, 26, 0xFFFFFF00);
