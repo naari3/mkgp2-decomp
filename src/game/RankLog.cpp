@@ -1189,7 +1189,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 /* teSingleton<clRankLog>::~teSingleton, generated right after ~clRankLog;
  * in a file of its own so that under -sym on its .text follows the main
  * file's (docs/notes/rtti_classes.md). The template's own destructor has the
- * same code, but its extab entry comes last instead of third (12-28). */
+ * same code, but its extab entry comes last instead of third. */
 #include "src/game/RankLog_singleton.inc"
 #include "game/MtxTranslationInline.h"
 
