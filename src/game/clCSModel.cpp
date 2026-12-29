@@ -240,8 +240,7 @@ extern "C" {
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned): these anim ids, then the
  * model and joint name literals of the constructor. */
-extern const int g_kartPreviewAnimIds[4];
-const int g_kartPreviewAnimIds[4] = {0, 5, 42, 43};
+#include "game/KartPreviewAnims.h"
 /* Character name stems of the preview model files (.data). */
 const char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "mario",
@@ -359,7 +358,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         HideTire("cart_punk_tire_rr_joint");
 
         for (i = 0; i < 4; i++) {
-            anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
+            anims[i] = new clNormal3D(cd->anims[kKartPreviewAnims[i]], 0);
         }
         bonePose->SetAnimLoop(30.0f, anims[0], 0.0f);
         driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);

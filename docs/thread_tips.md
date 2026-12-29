@@ -15864,3 +15864,15 @@ what the compiler makes of `type == A || type == B || type == C`. If the chain o
 a local gives other code, test the member itself each time
 (`e->type == A || e->type == B`): clCSSceneAttract, Item.cpp, PakkunFlowerItem and
 Item_FireBall all came out this way, and no such cast is left in src/game.
+
+## The same table in several units
+
+A table with the same bytes in more than one unit was a `static` of a header:
+the laps and time limits of the race modes (`RaceParamsGp.h` and its two
+siblings), the cup order (`CupOrder.h`), the course name sprites
+(`CourseNameAnims.h`), the bazooka explosion (`BazookaBlastCurves.h`) and others
+came back this way, each written out under its own name in every file before.
+`tools/helpers/same_tables.py` lists what is left. Include the header where the
+table stood. A table that the unit does not use is still emitted when the unit's
+.data is pooled, so give each table its own header. `static const` goes to
+.rodata, `static` alone to .data: the target's section says which it was.

@@ -31,7 +31,7 @@ extern "C" {
 #define CLCSORGKARTMODEL_IMPL
 #include "game/types/clCSOrgKartModel.h"
 
-static const int animIds[4] = {0, 5, 42, 43};
+#include "game/KartPreviewAnims.h"
 
 static const char *drivers[CHARA_COUNT] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
 static const char *tireFiles[CHARA_COUNT] = {"sp_tire_set_mario.dat", "sp_tire_set_luigi.dat", "sp_tire_set_wario.dat", "sp_tire_set_peach.dat", "sp_tire_set_koopa.dat", "sp_tire_set_kinopio.dat", "sp_tire_set_donkey.dat", "sp_tire_set_yoshi.dat", "sp_tire_set_pacman.dat", "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat", "sp_tire_set_mametch.dat"};
@@ -145,7 +145,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     HideTire("cart_snow_tire_rr_joint");
     if (withDriver == 1) {
         for (int i = 0; i < 4; i++) {
-            anims[i] = new clNormal3D(cd->anims[animIds[i]], 0);
+            anims[i] = new clNormal3D(cd->anims[kKartPreviewAnims[i]], 0);
         }
         driverAnim->SetAnimLoop(30.0f, anims[0], 0.0f);
         driver->BlendOrCopyTimed(driverAnim->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
