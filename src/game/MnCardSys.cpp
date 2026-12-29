@@ -24,39 +24,31 @@ extern int g_cardErrorAction;
  * printer or system error: CARDACT_ERROR_DEVICE) and returns 1; 0 for any
  * other code. */
 static int MapCommonCardError(int code) {
-    int handled;
     switch (code) {
     case CARDRW_ERR_LINK:
         g_cardErrorCode = CARDERRNO_LINK;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_LINK;
-        break;
+        return 1;
     case CARDRW_ERR_WRITE:
         g_cardErrorCode = CARDERRNO_WRITE;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
-        break;
+        return 1;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_JAM:
         g_cardErrorCode = CARDERRNO_JAM;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_LINK;
-        break;
+        return 1;
     case CARDRW_ERR_PRINTER:
         g_cardErrorCode = CARDERRNO_PRINTER;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
-        break;
+        return 1;
     case CARDRW_ERR_SYSTEM:
         g_cardErrorCode = CARDERRNO_SYSTEM;
-        handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
-        break;
+        return 1;
     default:
-        handled = 0;
-        break;
+        return 0;
     }
-    return handled;
 }
 
 extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
