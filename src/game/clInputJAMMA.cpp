@@ -175,10 +175,10 @@ void clInputJAMMA::Read() {
         bits &= ~INPUT_DECIDE;
     }
     unsigned short op = g_jvsOperatorInput.buttons.current;
-    if (op & 0x4080) {
+    if (op & (JVS_OPERATOR_BOARD_TEST | JVS_OPERATOR_IO_TEST)) {
         bits |= INPUT_TEST;
     }
-    if ((op & 0x8000) || (g_jvsPlayerButtons[mPort].current & 0x40)) {
+    if ((op & JVS_OPERATOR_BOARD_SERVICE) || (g_jvsPlayerButtons[mPort].current & JVS_PLAYER_SERVICE)) {
         bits |= INPUT_SERVICE;
     }
     if (mAccelerator > 0.7f) {

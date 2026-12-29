@@ -20,7 +20,7 @@ struct HSD_TObj {
     /* 0x48 */ unsigned char repeat_s;
     /* 0x49 */ unsigned char repeat_t;
     /* 0x4A */ unsigned short desc_id;
-    /* 0x4C */ unsigned int flags; /* the low 4 bits: texture coordinate source */
+    /* 0x4C */ unsigned int flags; /* TEX_COORD_MASK: texture coordinate source */
     /* 0x50 */ float blending;
     /* 0x54 */ int magFilt;      /* GXTexFilter */
     /* 0x58 */ void *imagedesc;  /* HSD_ImageDesc */
@@ -34,5 +34,11 @@ struct HSD_TObj {
     /* 0xA4 */ int coord;        /* GXTexCoordID */
     /* 0xA8 */ void *tev;        /* HSD_TObjTev */
 };
+
+/* HSD_TObj::flags & TEX_COORD_MASK: where the texture coordinates come from. */
+#define TEX_COORD_UV 0
+#define TEX_COORD_REFLECTION 1
+#define TEX_COORD_HILIGHT 2
+#define TEX_COORD_MASK 0xF
 
 #endif /* GAME_TYPES_HSD_TOBJ_H */

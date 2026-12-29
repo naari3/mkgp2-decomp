@@ -13,6 +13,17 @@ struct JvsButtons {
 /* The channels of JvsOperatorInput::analog. */
 enum { JVS_ANALOG_STEERING = 0, JVS_ANALOG_ACCEL = 1, JVS_ANALOG_BRAKE = 2 };
 
+/* The operator switches (JvsOperatorInput::buttons): the I/O board's own
+ * test switch in the low byte, the main board's in the high byte. */
+enum {
+    JVS_OPERATOR_IO_TEST = 0x80,
+    JVS_OPERATOR_BOARD_TEST = 0x4000,
+    JVS_OPERATOR_BOARD_SERVICE = 0x8000
+};
+
+/* The service switch among a player's switches (g_jvsPlayerButtons). */
+enum { JVS_PLAYER_SERVICE = 0x40 };
+
 /* The operator switches (test, service, cancel), the analog channels and the
  * coin counters. */
 struct JvsOperatorInput {

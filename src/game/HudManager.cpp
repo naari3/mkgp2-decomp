@@ -360,6 +360,20 @@ void HudManager::DrawAll() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
+#define HUD_PART_BIT(id) (1 << (id))
+
+/* The parts by the sprite layer they draw into. */
+enum {
+    HUD_PARTS_LAYER_0 = HUD_PART_BIT(HUD_ENEMY_FACE),
+    HUD_PARTS_LAYER_1 = HUD_PART_BIT(HUD_UNUSED_1) | HUD_PART_BIT(HUD_UNUSED_2) | HUD_PART_BIT(HUD_LAP)
+                      | HUD_PART_BIT(HUD_RANK) | HUD_PART_BIT(HUD_RECORD) | HUD_PART_BIT(HUD_TIMER)
+                      | HUD_PART_BIT(HUD_UNUSED_7) | HUD_PART_BIT(HUD_COIN) | HUD_PART_BIT(HUD_TITLE)
+                      | HUD_PART_BIT(HUD_COURSE) | HUD_PART_BIT(HUD_FACE_RANK) | HUD_PART_BIT(HUD_RIVALS)
+                      | HUD_PART_BIT(HUD_NAME) | HUD_PART_BIT(HUD_CARD_NO),
+    HUD_PARTS_LAYER_4 = HUD_PART_BIT(HUD_UNUSED_13) | HUD_PART_BIT(HUD_UNUSED_14) | HUD_PART_BIT(HUD_UNUSED_15)
+                      | HUD_PART_BIT(HUD_UNUSED_17) | HUD_PART_BIT(HUD_UNUSED_18) | HUD_PART_BIT(HUD_UNUSED_19)
+};
+
 /* Draws the HUD parts whose bit is set in mask (bit = HUD part index), then
  * the sprite layers those parts use, and with bit 16 the result task and
  * its models. */
@@ -369,18 +383,18 @@ void HudManager::DrawMasked(unsigned int mask) {
             parts[i]->Draw();
         }
     }
-    int flags = 0;
-    if (mask & 1) {
-        flags |= 1;
+    int layers = 0;
+    if (mask & HUD_PARTS_LAYER_0) {
+        layers |= 1 << 0;
     }
-    if (mask & 0x601FFE) {
-        flags |= 2;
+    if (mask & HUD_PARTS_LAYER_1) {
+        layers |= 1 << 1;
     }
-    if (mask & 0xEE000) {
-        flags |= 0x10;
+    if (mask & HUD_PARTS_LAYER_4) {
+        layers |= 1 << 4;
     }
-    SpriteHandle_DrawLayerMask(flags);
-    if (mask & 0x10000) {
+    SpriteHandle_DrawLayerMask(layers);
+    if (mask & HUD_PART_BIT(HUD_UNUSED_16)) {
         clCTaskInterface *t = list->Find(0x10);
         if (t && t->CanDraw()) {
             t->Draw();

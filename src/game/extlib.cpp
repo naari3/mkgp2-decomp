@@ -7,6 +7,7 @@
 #include "game/types/GXChannel.h"
 #include "game/types/HSD_PObj.h"
 #include "game/types/HSD_MObj.h"
+#include "game/types/HSD_TObj.h"
 #include "sysdolphin/baselib/dobj.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_CObj.h"
@@ -58,9 +59,6 @@ enum PObjSetupFlag {
     SETUP_HIGHLIGHT = 1 << 2,
     SETUP_NORMAL_PROJECTION = SETUP_REFLECTION | SETUP_HIGHLIGHT
 };
-
-#define TEX_COORD_REFLECTION 1
-#define TEX_COORD_HILIGHT 2
 
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
 extern const int g_lightingSetupFlags;

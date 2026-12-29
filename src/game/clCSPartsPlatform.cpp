@@ -68,7 +68,7 @@ int g_podiumPropRefs;
 
 static void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
-    jobj->flags |= 0x03800000;
+    jobj->flags |= JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT;
     HSD_JObjSetMtxDirty(jobj);
 }
 

@@ -30,7 +30,7 @@ extern "C" {
 extern int g_shadowJObjCount, g_shadowDObjCount;
 extern void ShadowTree_Free(HSD_JObj *j, unsigned char keep);
 extern void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root);
-static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020) result = 0; else result = 1; return result; }
+static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & (JOBJ_PTCL | JOBJ_SPLINE)) result = 0; else result = 1; return result; }
 static inline void ShadowSetupMatrix(HSD_JObj *j) {
     if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
@@ -85,7 +85,7 @@ void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsig
         return;
     }
     dst->parent = parent;
-    dst->flags = src->flags | 0x40;
+    dst->flags = src->flags | JOBJ_MTX_DIRTY;
     if (!root) {
         dst->rotate.x = src->rotate.x;
         dst->rotate.y = src->rotate.y;

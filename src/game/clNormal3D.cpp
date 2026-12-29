@@ -921,7 +921,7 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
             HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
             if (mobj != 0) {
                 for (HSD_TObj *tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
-                    if ((tobj->flags & 0xF) == 0) {
+                    if ((tobj->flags & TEX_COORD_MASK) == TEX_COORD_UV) {
                         PSMTXConcat(m, tobj->mtx, tobj->mtx);
                     }
                 }
@@ -943,7 +943,7 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
                 HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
                 if (mobj != 0) {
                     for (HSD_TObj *tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
-                        if ((tobj->flags & 0xF) == 0) {
+                        if ((tobj->flags & TEX_COORD_MASK) == TEX_COORD_UV) {
                             PSMTXConcat(m, tobj->mtx, tobj->mtx);
                         }
                     }

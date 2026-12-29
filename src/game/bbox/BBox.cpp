@@ -203,7 +203,7 @@ void BBox::EnsureChild(int oct) {
 void BBox::Visible() {
     if (Cull_SphereInFrustum(&center, radius)) {
         for (ShadowEntry *l = head; l; l = l->next) {
-            if (!(l->jobj->flags & 0x10)) { /* JOBJ_HIDDEN */
+            if (!(l->jobj->flags & JOBJ_HIDDEN)) {
                 if (Cull_SphereVisible(&l->pos, l->radius)) {
                     l->dobj->flags &= ~1; /* DOBJ_HIDDEN */
                 } else {
