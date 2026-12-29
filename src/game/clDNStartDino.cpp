@@ -87,6 +87,7 @@ extern const float lbl_806DB570; /* 0.05f */
 extern const char lbl_806DB574[7]; /* "jobj.h", the file name of jobj.h's asserts */
 extern const char lbl_806DB57C[5]; /* "jobj" */
 #include "sysdolphin/baselib/debug.h"
+#include "game/ModelJointInline.h"
 }
 #pragma pop
 
@@ -1279,9 +1280,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         anim->LoadGroup("DNA_startgate_a.dat", 0, gate, kStartGateMotions);
     }
     if (gate && at) {
-        gate->SetJObjPositionX(HSD_JObjGetTranslationX(at));
-        gate->SetJObjPositionY(HSD_JObjGetTranslationY(at));
-        gate->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
+        Model_MoveToJoint(gate, at);
     }
     gate->SetAnimLoop(lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {

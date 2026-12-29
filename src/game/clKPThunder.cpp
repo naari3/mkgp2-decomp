@@ -11,6 +11,7 @@
 #include "game/JObjNav.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
+#include "game/ModelJointInline.h"
 
 clKPThunder::clKPThunder(HSD_JObj *at) {
     DebugPrintf(" CreateMapEffect : clKPThunder\n");
@@ -96,18 +97,8 @@ extern "C" {
 }
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
 inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
-    thunder->SetJObjPositionX(HSD_JObjGetTranslationX(j));
-    thunder->SetJObjPositionY(HSD_JObjGetTranslationY(j));
-    thunder->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
-    thunder->SetJObjRotationX(HSD_JObjGetRotationX(j));
-    thunder->SetJObjRotationY(HSD_JObjGetRotationY(j));
-    thunder->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
-    volcano->SetJObjPositionX(HSD_JObjGetTranslationX(j));
-    volcano->SetJObjPositionY(HSD_JObjGetTranslationY(j));
-    volcano->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
-    volcano->SetJObjRotationX(HSD_JObjGetRotationX(j));
-    volcano->SetJObjRotationY(HSD_JObjGetRotationY(j));
-    volcano->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
+    Model_MatchJoint(thunder, j);
+    Model_MatchJoint(volcano, j);
 }
 void clKPThunder::Draw() {
     if (thunder == 0 || volcano == 0) {
