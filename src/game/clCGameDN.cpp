@@ -199,6 +199,13 @@ static void ResetDesc(ResCtrl *rc) {
         rc->Clear();
     }
 }
+inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
+    desc.resId = resId;
+    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y, 1.0f);
+    desc.scaleY = desc.scaleX = 0.7f;
+    digits[i] = desc.CreateHandle(4);
+}
+
 inline TimerDisplay::TimerDisplay(int input) {
     value = 0;
     target = input;
@@ -224,21 +231,12 @@ inline TimerDisplay::TimerDisplay(int input) {
     if (digit != 0) {
         id = digit + RES_DN_DISTANCE_DIGIT_0;
     }
-    desc.resId = id;
-    desc.Show(g_jumpDistanceHudPos[4].x, g_jumpDistanceHudPos[4].y, 1.0f);
-    desc.scaleY = desc.scaleX = 0.7f;
-    digits[4] = desc.CreateHandle(4);
+    CreateDigit(desc, 4, id);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
-    desc.resId = tens + RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[5].x, g_jumpDistanceHudPos[5].y, 1.0f);
-    desc.scaleY = desc.scaleX = 0.7f;
-    digits[5] = desc.CreateHandle(4);
+    CreateDigit(desc, 5, tens + RES_DN_DISTANCE_DIGIT_0);
     ResetDesc(&desc);
-    desc.resId = input % 10 + RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[6].x, g_jumpDistanceHudPos[6].y, 1.0f);
-    desc.scaleY = desc.scaleX = 0.7f;
-    digits[6] = desc.CreateHandle(4);
+    CreateDigit(desc, 6, input % 10 + RES_DN_DISTANCE_DIGIT_0);
 }
 
 #include "game/RaceGameSetup.h"
