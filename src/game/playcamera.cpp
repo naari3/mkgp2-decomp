@@ -520,13 +520,13 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
     return hi;
 }
 
-/* Four small functions whose constants stand between those of SetHoldMode
- * and of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
- * Mtx44S_RotY180 and PlayCam_FadeAngle are used above.
- * ASSUMED: PlayCam_YawFlipped and PlayCam_Zoom. The constants 180.0f and 15.0f are
+/* Four small functions whose constants stand between those of SetHoldMode and
+ * of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
+ * Mtx44S_RotY180 and PlayCam_FadeAngle are used above. ASSUMED:
+ * PlayCam_YawFlipped and PlayCam_Zoom. The constants 180.0f and 15.0f are
  * generated at these two places, but the functions that did it are gone from
- * the binary; using these two in the constructor and in Tick changes the
- * code there, so the originals looked different. */
+ * the binary; using these two in the constructor and in Tick changes the code
+ * there, so the originals looked different. */
 float PlayCam_FadeAngle(float t) {
     return 90.0f * t;
 }
