@@ -717,8 +717,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
                 ext->children[i]->slot.alpha = 0.0f;
             }
             ext->children[i]->slot.visible = self->slot.visible;
-            ext->children[i]->slot.SetPositionFromVec(ext->children[i]->pos);
-            ext->children[i]->slot.SetScaleUniform(ext->children[i]->scale);
+            DrawEffect_PlaceSlotUnturned(ext->children[i]);
         }
     }
 }
@@ -2885,8 +2884,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (self->work.timers[0] == 0) {
-        self->slot.alpha -= 0.015000001f;
-        if (self->slot.alpha <= 0.0f) {
+        if (DrawEffect_FadeStepToZero(self, 0.015000001f)) {
             self->Free();
             return;
         }
@@ -3010,8 +3008,7 @@ void KartFx_Star_Update(DrawEffect *self) {
         payload->children[i]->scale = 0.35f;
         payload->children[i]->slot.alpha = self->slot.alpha;
         payload->children[i]->slot.visible = self->slot.visible;
-        payload->children[i]->slot.SetPositionFromVec(payload->children[i]->pos);
-        payload->children[i]->slot.SetScaleUniform(payload->children[i]->scale);
+        DrawEffect_PlaceSlotUnturned(payload->children[i]);
     }
     ItemObject_TickTimers(payload->timers);
 }

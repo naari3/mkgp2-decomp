@@ -71,8 +71,7 @@ static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, i
             group->children[i]->scale = 0.0f;
             group->children[i]->slot.alpha = 0.0f;
         }
-        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        DrawEffect_PlaceSlotUnturned(group->children[i]);
     }
 }
 
@@ -1016,8 +1015,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
         break;
     }
     if (!self->work.timers[0]) {
-        self->slot.alpha -= 0.03f;
-        if (self->slot.alpha <= 0.0f) {
+        if (DrawEffect_FadeStepToZero(self, 0.03f)) {
             self->Free();
             return;
         }
@@ -1082,8 +1080,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     self->work.ramp.t += 1.0f / 30.0f;
     if (1.0f <= self->work.ramp.t) {
         self->work.ramp.t = 1.0f;
-        self->slot.alpha -= 0.1f;
-        if (self->slot.alpha <= 0.0f) {
+        if (DrawEffect_FadeStepToZero(self, 0.1f)) {
             self->Free();
             return;
         }

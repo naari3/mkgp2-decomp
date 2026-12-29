@@ -183,8 +183,7 @@ void Effect_Fog_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_OUT:
         self->work.scaled.grow += 0.01f;
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 1.0f / 15.0f;
-            if (self->slot.alpha <= 0.0f) {
+            if (DrawEffect_FadeStepToZero(self, 1.0f / 15.0f)) {
                 self->Free();
                 return;
             }
@@ -246,8 +245,7 @@ void Effect_Feather_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            self->slot.alpha -= 0.05f;
-            if (self->slot.alpha <= 0.0f) {
+            if (DrawEffect_FadeStepToZero(self, 0.05f)) {
                 self->Free();
                 return;
             }
@@ -337,8 +335,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
                 self->slot.alpha = self->work.sparkle.peakAlpha;
             }
         } else {
-            self->slot.alpha -= self->work.sparkle.fadeStep;
-            if (self->slot.alpha <= 0.0f) {
+            if (DrawEffect_FadeStepToZero(self, self->work.sparkle.fadeStep)) {
                 self->Free();
                 return;
             }
