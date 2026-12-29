@@ -207,6 +207,14 @@ static void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
+/* The end of a frame while the linked cabinets are served. */
+static inline void EndLinkedFrame() {
+    Timer_Decrement();
+    PCBComm_Process(1,1);
+    Frame_PostDrawOverlay();
+    Frame_UpdatePerFrameState();
+}
+
 /* The boot sequence before the main loop: the AM libraries, memory, HSD and
  * video, then waits for the system to start, loads the backup and play
  * statistics, sets up input, the steering board (calibration, power, the
@@ -362,9 +370,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         Frame_Begin();
         BootPCBCheck_Display();
         Frame_PostDraw_BackupBuffer();
-        Timer_Decrement(); PCBComm_Process(1,1);
-        Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
+        EndLinkedFrame();
         if (ServiceButton_Handler()==1) Game_Shutdown();
     }
     BootPCBCheck_Exit();
@@ -376,9 +382,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
             notice.Draw();
             for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
             Frame_PostDraw_BackupBuffer();
-            Timer_Decrement(); PCBComm_Process(1,1);
-            Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
+            EndLinkedFrame();
         }
     }
 }
@@ -520,10 +524,7 @@ extern "C" unsigned char ServiceButton_Handler() {
             clTestMode *menu=new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
             while (menu->next!=TESTPAGE_NONE) {
-                Timer_Decrement();
-                PCBComm_Process(1,1);
-                Frame_PostDrawOverlay();
-                Frame_UpdatePerFrameState();
+                EndLinkedFrame();
                 menu->Update();
                 menu->Draw();
             }
@@ -534,10 +535,7 @@ extern "C" unsigned char ServiceButton_Handler() {
     } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) {
         SetSyncTarget(SYNC_SERVICE_MENU);
         for (int i=0;i<6;i++) {
-            Timer_Decrement();
-            PCBComm_Process(1,1);
-            Frame_PostDrawOverlay();
-            Frame_UpdatePerFrameState();
+            EndLinkedFrame();
         }
         return 1;
     }
