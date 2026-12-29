@@ -14914,13 +14914,12 @@ short of staying a call), Select (23, estimate 210), the clRsCard constructor
 clRsCardT1 constructor); Result, RewriteOldCard and CheckErrors stay calls by
 themselves. In address order without `deferred` all the code is right too, but
 the class names and tables then come in the wrong order, so it is deferred.
-Also not solved: clFlowCourseBanner.h
-(`dont_inline`; solved 12-29: its two labels are set in a loop,
-`for (i < 2) labels[i].SetColor(color)`. A loop the compiler unrolls counts for
-more than the same calls written one by one, with identical code),
-DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
-DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain),
-and until 12-29 five places that carried invented compiled-out assertions
+Also not solved: DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
+DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain).
+Solved 12-29: clFlowCourseBanner.h (`dont_inline`; its two labels are set in a
+loop, `for (i < 2) labels[i].SetColor(color)`: a loop the compiler unrolls
+counts for more than the same calls written one by one, with identical code),
+and five places that carried invented compiled-out assertions
 (`((void)0);`) for the missing weight. All five fit with ordinary statements,
 so the assertions are gone; try these before inventing any:
 - one `if (x == 0) return;` per check instead of `if (a != 0 && b != 0) {`
