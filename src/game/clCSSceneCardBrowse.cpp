@@ -228,11 +228,9 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         blink = 0.0f;
         fade50 = 60.0f;
         fade54 = 25.0f;
-        {
-            i = volume;
-            if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
-            }
+        i = volume;
+        if (clStream_IsPlaying(BGM_SYS_SLT)) {
+            clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(i));
         }
         break;
     case PAGE_ITEM:

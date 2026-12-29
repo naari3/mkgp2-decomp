@@ -375,11 +375,9 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         self->EaseScale(2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
-        {
-            if (Item_FadeStep(self, 0.1f)) {
-                self->sprite.animated = 0;
-                Item_SetState(self, ITEM_STATE_DONE);
-            }
+        if (Item_FadeStep(self, 0.1f)) {
+            self->sprite.animated = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
         }
         break;
     }

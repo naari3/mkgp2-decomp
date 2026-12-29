@@ -136,15 +136,9 @@ void clMRAirShip::Update() {
             if (p->index >= p->count) {
                 p->index = 0;
             }
-            {
-                p->control[0] = *p->CyclicPoint(p->count, p->index);
-            }
-            {
-                p->control[1] = *p->CyclicPoint(p->count, p->index + 1);
-            }
-            {
-                p->control[2] = *p->CyclicPoint(p->count, p->index + 2);
-            }
+            p->control[0] = *p->CyclicPoint(p->count, p->index);
+            p->control[1] = *p->CyclicPoint(p->count, p->index + 1);
+            p->control[2] = *p->CyclicPoint(p->count, p->index + 2);
             p->BlendEnds();
         }
         Vec old = p->position;

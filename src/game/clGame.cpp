@@ -6773,11 +6773,9 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         }
         DebugPrintf("nameCheck %2d 1st : %s\n", group, first);
         DebugPrintf("nameCheck %2d 2nd : %s\n", group, second);
-        {
-            for (int word = 0; word < 1067; word++) {
-                if (NAMECODE_STRCMP(sBannedWords[word], first) == 0) return 1;
-                if (NAMECODE_STRCMP(sBannedWords[word], second) == 0) return 1;
-            }
+        for (int word = 0; word < 1067; word++) {
+            if (NAMECODE_STRCMP(sBannedWords[word], first) == 0) return 1;
+            if (NAMECODE_STRCMP(sBannedWords[word], second) == 0) return 1;
         }
     }
     for (group = 0; group < 12; group++) {
@@ -6813,11 +6811,9 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                     if (!found) { invalid = 1; break; }
                 }
                 if (invalid == 1) break;
-                {
-                    for (NameCode *p = open + 1; *p != *close; p++) {
-                        for (int j = 0; (unsigned int)j < 5; j++) {
-                            if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
-                        }
+                for (NameCode *p = open + 1; *p != *close; p++) {
+                    for (int j = 0; (unsigned int)j < 5; j++) {
+                        if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
                     }
                 }
                 break;

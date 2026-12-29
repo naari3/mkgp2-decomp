@@ -1081,15 +1081,11 @@ clCarObject::~clCarObject() {
     if (isPlayer == 1 && keepWheelState == 0) {
         ResetWheel();
     }
-    {
-        clCarObject *const me = this;
-        clCollPlayer::GetInstance()->list.remove(me);
-    }
-    {
-        if (clCollPlayer::GetInstance() != 0) {
-            if (--g_carObjectCount <= 0) {
-                clCollPlayer::DeleteInstance();
-            }
+    clCarObject *const me = this;
+    clCollPlayer::GetInstance()->list.remove(me);
+    if (clCollPlayer::GetInstance() != 0) {
+        if (--g_carObjectCount <= 0) {
+            clCollPlayer::DeleteInstance();
         }
     }
     delete probe58;

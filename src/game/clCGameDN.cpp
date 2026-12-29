@@ -430,9 +430,7 @@ void JumpGauge::Update(clCarObject *car) {
             delta.m[3][1] = step * (y - pos.y);
             delta.m[3][2] = step * (z - pos.z);
             spin = step * (car->GetVisual()->GetSpinAngle() - h);
-            {
-                car->GetDriver()->AddSway(lift);
-            }
+            car->GetDriver()->AddSway(lift);
             if (car->GetDriver()->ponytail != 0) {
                 (car->GetDriver()->ponytail)->SetAnimSpeed(step);
             }
@@ -614,10 +612,8 @@ inline void TimerDisplay::UpdateDigits() {
         SpriteLayer_SetResource(digits[2], tensRes);
         SpriteLayer_SetResource(digits[3], ones + RES_DN_DISTANCE_DIGIT_0);
     }
-    {
-        for (int j = 0; j < 7; j++) {
-            SpriteHandle_RecomputeCull(digits[j]);
-        }
+    for (int j = 0; j < 7; j++) {
+        SpriteHandle_RecomputeCull(digits[j]);
     }
 }
 

@@ -194,10 +194,8 @@ void LegacyCardData::InitDefaults(unsigned char applyVolume) {
     for (int i = 0; i < 0x3C; i++) {
         items[i] = 0;
     }
-    {
-        for (int j = 0; j < 0x64; j++) {
-            getItemList[j] = 0;
-        }
+    for (int j = 0; j < 0x64; j++) {
+        getItemList[j] = 0;
     }
     language = isEnglishVersion();
     chara = -1;
@@ -545,15 +543,13 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
             dest->gpResult[cupGroup][cupIndex] = cupRank;
         }
     }
-    {
-        for (int i = 0; i < 4; i++) {
-            bitpack_read_field_by_name(pack, "RECORD-TA", &rank, i);
-            bitpack_read_field_by_name(pack, "RECORD-STG", &wins, i);
-            bitpack_read_field_by_name(pack, "RECORD-CRS", &cleared, i);
-            bitpack_read_field_by_name(pack, "RECORD-DIR", &visited, i);
-            bitpack_read_field_by_name(pack, "RECORD-CLASS", &award, i);
-            dest->StoreRaceResult(i, rank, wins, cleared, visited, award);
-        }
+    for (int i = 0; i < 4; i++) {
+        bitpack_read_field_by_name(pack, "RECORD-TA", &rank, i);
+        bitpack_read_field_by_name(pack, "RECORD-STG", &wins, i);
+        bitpack_read_field_by_name(pack, "RECORD-CRS", &cleared, i);
+        bitpack_read_field_by_name(pack, "RECORD-DIR", &visited, i);
+        bitpack_read_field_by_name(pack, "RECORD-CLASS", &award, i);
+        dest->StoreRaceResult(i, rank, wins, cleared, visited, award);
     }
     bitpack_read_field_by_name(pack, "TA-RECORD-TA", &rank, 0);
     bitpack_read_field_by_name(pack, "TA-RECORD-STG", &wins, 0);

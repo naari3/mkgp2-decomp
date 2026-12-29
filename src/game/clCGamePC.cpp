@@ -314,35 +314,33 @@ inline BiribiriObstacles::~BiribiriObstacles() {
 /* Frees all of it again (the car through its virtual destructor) and purges
  * the ROM cache. */
 clCGamePC::~clCGamePC() {
-    {
-        if (g_raceSound) {
-            delete g_raceSound;
-            g_raceSound = 0;
-        }
-        Frame_SetHook(0, 0);
-        delete scene;
-        delete lakitu;
-        delete goalCamera;
-        SetPlayerCarObject(0);
-        delete car;
-        g_raceCamera = 0;
-        if (shadow) {
-            delete shadow;
-        }
-        if (lights) {
-            HsdRef_Unref(lights);
-        }
-        delete environment;
-        delete hud;
-        delete obstacles;
-        if (goal) {
-            delete goal;
-        }
-        RaceGame_ReleaseManagers();
-        SetResourceLoadingFlag(0);
-        clRom_PurgeAll();
-        teSingleton<clDrawManager>::DeleteInstance();
+    if (g_raceSound) {
+        delete g_raceSound;
+        g_raceSound = 0;
     }
+    Frame_SetHook(0, 0);
+    delete scene;
+    delete lakitu;
+    delete goalCamera;
+    SetPlayerCarObject(0);
+    delete car;
+    g_raceCamera = 0;
+    if (shadow) {
+        delete shadow;
+    }
+    if (lights) {
+        HsdRef_Unref(lights);
+    }
+    delete environment;
+    delete hud;
+    delete obstacles;
+    if (goal) {
+        delete goal;
+    }
+    RaceGame_ReleaseManagers();
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
+    teSingleton<clDrawManager>::DeleteInstance();
 }
 
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of

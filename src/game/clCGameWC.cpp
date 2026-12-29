@@ -272,19 +272,17 @@ int clCGameWC::Update() {
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
-    {
-        float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
-        Mtx_GetTranslation(&cur, m);
-        PSVECSubtract(&cur, &prevPos, &delta);
-        prevPos = cur;
-        banana->CheckCollision(m, &delta);
-        if (banana->hit) {
-            memset(&info, 0, sizeof(info));
-            info.position = cur;
-            info.kind = ITEM_BANANA;
-            car->HandleObstacleHit(
-                &info);
-        }
+    float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+    Mtx_GetTranslation(&cur, m);
+    PSVECSubtract(&cur, &prevPos, &delta);
+    prevPos = cur;
+    banana->CheckCollision(m, &delta);
+    if (banana->hit) {
+        memset(&info, 0, sizeof(info));
+        info.position = cur;
+        info.kind = ITEM_BANANA;
+        car->HandleObstacleHit(
+            &info);
     }
     if (finished == 0) {
         Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());

@@ -467,9 +467,7 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
     if (kartIndex >= PATH_KARTS) {
         return 0;
     }
-    {
-        iv = entries[kartIndex].maxNode + offsetDelta;
-    }
+    iv = entries[kartIndex].maxNode + offsetDelta;
     if (offsetDelta >= 0) {
         for (;;) {
             if (iv < cursor.GetTotalCount()) break;
@@ -498,9 +496,7 @@ Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
     if (kartIndex >= PATH_KARTS) {
         return 0;
     }
-    {
-        iv = entries[kartIndex].node + offsetDelta;
-    }
+    iv = entries[kartIndex].node + offsetDelta;
     if (offsetDelta >= 0) {
         for (;;) {
             if (iv < cursor.GetTotalCount()) break;

@@ -62,10 +62,8 @@ static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, i
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
         if (row[0] <= group->clock.time && group->clock.time < row[2]) {
-            {
-                for (int stage = 0; stage < 2; ++stage) {
-                    interpolate(&group->children[i], row + stage, group->clock.time);
-                }
+            for (int stage = 0; stage < 2; ++stage) {
+                interpolate(&group->children[i], row + stage, group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;

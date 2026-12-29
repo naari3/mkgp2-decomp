@@ -3975,9 +3975,7 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    {
-        self->slot.SetPositionFromVec(self->pos);
-    }
+    self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
 }
 
@@ -4337,9 +4335,7 @@ void Effect_Refresh_Update(DrawEffect *self)
         Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
     }
     self->pos.y -= 4.0f;
-    {
-        self->slot.SetPositionFromVec(self->pos);
-    }
+    self->slot.SetPositionFromVec(self->pos);
 }
 
 /* The one-shot refresh band (FXMODEL_REFRESH_OBI) that grows, spins around
@@ -4377,15 +4373,11 @@ void Effect_RefreshBand_Update(DrawEffect *self)
 
     self->rot.y = Angle_Wrap(
         DEG_TO_RAD(960.0f) * self->work.ramp.t + Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
-    {
-        self->slot.SetRotationXYZFromVec(self->rot);
-    }
+    self->slot.SetRotationXYZFromVec(self->rot);
 
     Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
     self->pos.y += (10.0f * (1.0f - self->work.ramp.t) + 5.0f) * self->scale;
-    {
-        self->slot.SetPositionFromVec(self->pos);
-    }
+    self->slot.SetPositionFromVec(self->pos);
 }
 
 /* Drives the kyuusyuu (absorb) rings (ef_9syu_ring/_uzu/_wind.dat,

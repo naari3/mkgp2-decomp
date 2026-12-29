@@ -483,10 +483,8 @@ inline void CoinIcons::UpdateIcons() {
         for (int j = 0; j < 9; ++j, ++positions, ++cursor)
             SpriteHandle_SetPos(*cursor, 640.0f * slide + positions->x, positions->y);
     }
-    {
-        for (int i = 0; i < 9; ++i)
-            SpriteHandle_RecomputeCull(icons[i]);
-    }
+    for (int i = 0; i < 9; ++i)
+        SpriteHandle_RecomputeCull(icons[i]);
 }
 
 #include "game/ChallengeInput.h"

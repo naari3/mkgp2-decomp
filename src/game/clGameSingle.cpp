@@ -325,22 +325,20 @@ clGameSingle::clGameSingle() {
     }
     ProcessSystemTick("OK sprite item!");
     SetCourseScene3D(scene);
-    {
-        g_raceEnded = 0;
-        g_raceEndExitTimer = 0;
-        g_rendererActivated = 0;
-        g_finalRacePosition = 6;
-        g_bestLapTime = 0.0f;
-        g_currentLapTime = 0.0f;
-        g_totalRaceTime = 0.0f;
-        g_currentLap = 1;
-        g_raceResultCode = -2;
-        g_finalLapBannerShown = 0;
-        g_lapChangePending = 0;
-        g_totalLaps = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
-        g_raceTimeRemaining = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
-        g_lapBonusTimeDelta = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
-    }
+    g_raceEnded = 0;
+    g_raceEndExitTimer = 0;
+    g_rendererActivated = 0;
+    g_finalRacePosition = 6;
+    g_bestLapTime = 0.0f;
+    g_currentLapTime = 0.0f;
+    g_totalRaceTime = 0.0f;
+    g_currentLap = 1;
+    g_raceResultCode = -2;
+    g_finalLapBannerShown = 0;
+    g_lapChangePending = 0;
+    g_totalLaps = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
     ProcessSystemTick("OK TIME setting!");
     AutoDrivePath_Load();
     RaceSound_Create();
@@ -425,11 +423,9 @@ clGameSingle::clGameSingle() {
     ProcessSystemTick("OK sprite cdisp()");
     DebugPrintf("---RACE ----------------------------------------\n");
     g_fullThrottleHoldFlag = 0;
-    {
-        long long t = OSGetTime();
-        g_prevFrameTimestampLo = (unsigned int)t;
-        g_prevFrameTimestampHi = (unsigned int)(t >> 32);
-    }
+    long long t = OSGetTime();
+    g_prevFrameTimestampLo = (unsigned int)t;
+    g_prevFrameTimestampHi = (unsigned int)(t >> 32);
     {
         int texSize = TEXPalette_GetTotalLoadedSize();
         DebugPrintf("spr size is %d\n", texSize);

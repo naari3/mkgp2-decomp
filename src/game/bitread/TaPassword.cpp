@@ -106,10 +106,8 @@ static void EncodeText(unsigned char *dst) {
         }
     }
     text[25] = 0;
-    {
-        for (int k = 0; k < 26; k++) {
-            dst[k] = text[k];
-        }
+    for (int k = 0; k < 26; k++) {
+        dst[k] = text[k];
     }
 }
 

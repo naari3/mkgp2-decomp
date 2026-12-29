@@ -173,11 +173,9 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    {
-        for (int i = 0; i < 8; ++i) {
-            if (group->children[i] && group->children[i]->finished) {
-                DrawEffect_FreeAndClear(&group->children[i]);
-            }
+    for (int i = 0; i < 8; ++i) {
+        if (group->children[i] && group->children[i]->finished) {
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
     }
     if (group->timers[0] == 0) {
@@ -222,19 +220,17 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
         this->scale = scale;
         DrawEffectWork *group = &work;
         slot.alpha = alpha;
-        {
-            for (int i = 0; i < 8; ++i) {
-                child = group->children[i];
-                if (child) {
-                    Vec offset;
-                    Vec3_Scale(scale, &offset, &child->work.offset);
-                    Vec3_Add_DestFirst(&child->pos, &position, &offset);
-                    child->pos.y += child->work.twinkle.yOffset;
-                    DrawEffect_PlaceSlot(child);
-                    child->slot.alpha = alpha;
-                    if (!group->children[i]->finished) {
-                        child->slot.visible = 1;
-                    }
+        for (int i = 0; i < 8; ++i) {
+            child = group->children[i];
+            if (child) {
+                Vec offset;
+                Vec3_Scale(scale, &offset, &child->work.offset);
+                Vec3_Add_DestFirst(&child->pos, &position, &offset);
+                child->pos.y += child->work.twinkle.yOffset;
+                DrawEffect_PlaceSlot(child);
+                child->slot.alpha = alpha;
+                if (!group->children[i]->finished) {
+                    child->slot.visible = 1;
                 }
             }
         }
