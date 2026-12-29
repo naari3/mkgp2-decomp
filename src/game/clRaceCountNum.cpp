@@ -9,7 +9,9 @@
 extern "C" {
 /* The sprite resource of each kind (1..5); the constructor turns any other
  * kind into 1, so entry 0 is never read. */
-extern const int kRaceCountNumResIds[6] = {RES_COUNT_1, RES_COUNT_1, 0xB1F, 0xB20, 0xB21, 0xB22};
+extern const int kRaceCountNumResIds[6] = {
+    RES_COUNT_1, RES_COUNT_1, RES_COUNT_1 + 1, RES_COUNT_1 + 2, RES_COUNT_1 + 3, RES_COUNT_1 + 4
+};
 }
 
 struct clRaceCountNum : clCTaskInterface {

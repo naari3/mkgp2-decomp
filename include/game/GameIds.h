@@ -508,7 +508,7 @@ enum SelKihonSprite {
  * bars and panels whose use the picture does not tell keep raw ids. */
 enum GameSprite {
     /* tpl2_count.tpl: the race start countdown, 1 .. 5. */
-    RES_COUNT_1 = 0xB1E, /* .. 4 = 0xB22 */
+    RES_COUNT_1 = 0xB1E, /* .. 5 = 0xB22 */
     /* tpl2_challenge_pop.tpl, tpl2_*cp_pop.tpl, tpl2_*sprite_itD_pop.tpl:
      * challenge race pop-ups. */
     RES_POP_FINISH = 0xB1A,     /* "FINISH!" */
@@ -859,6 +859,26 @@ enum FlowSprite {
     RES_ITEM_POP_BOMB_BIG_E = 0xD79,
     RES_ITEM_POP_MEMAI_KIN_E = 0xD7A,
     RES_ITEM_POP_HANDLE_KIN_E = 0xD7B,
+    /* The question or instruction at the top of a selection screen
+     * (sprite_sel_title.tpl). */
+    RES_SEL_SAVE_WHERE = 0x8AA,          /* "どこに記録しますか？" */
+    RES_SEL_SAVE_TIME = 0x8AB,           /* "タイムをマリオカードに記録しますか？" */
+    RES_SEL_ALLOW_JOIN = 0x8AC,          /* "乱入を許可しますか？" */
+    RES_SEL_CONTINUE = 0x8AD,            /* "コンティニューしますか？" */
+    RES_SEL_CHOOSE_CHARACTER = 0x8AF,    /* "キャラクターを選んでください" */
+    RES_SEL_CHOOSE_MODE = 0x8B0,         /* "ゲームモードを選んでください" */
+    RES_SEL_DECIDE_ITEMS = 0x8B1,        /* "使用するアイテムを３つ決めます" */
+    RES_SEL_CHOOSE_ROUND = 0x8B2,        /* "挑戦するラウンドを選んでください" */
+    RES_SEL_CHOOSE_COURSE = 0x8B3,       /* "コースを選んでください" */
+    RES_SEL_WHICH_CUP = 0x8B4,           /* "どのカップに挑戦しますか？" */
+    RES_SEL_WHICH_STAGE = 0x8B5,         /* "どのステージに挑戦しますか？" */
+    RES_SEL_WHICH_STAGE_RACE = 0x8B6,    /* "どのステージでレースしますか？" */
+    RES_SEL_CHECK_CARD = 0x8B7,          /* "マリオカードのデータを確認します" */
+    RES_SEL_RENEW_CARD = 0x8B8,          /* "マリオカードを更新しますか？" */
+    RES_SEL_MAKE_CARD = 0x8B9,           /* "マリオカードを作りますか？" */
+    RES_SEL_HAVE_CARD = 0x8BA,           /* "マリオカードを持っていますか？" */
+    RES_SEL_CHOOSE_ITEM_PACK = 0x8BB,    /* "アイテムパックを選んでください" */
+    RES_SEL_CHOOSE_ITEMS = 0x8BC,        /* "使うアイテムを３つ選んでください" */
     RES_POPUP_BAR = 0x157C,            /* tpl2_JP_sp_001.tpl: green bar behind a popup line */
     RES_CHARASEL_BAR = 0x16AD,         /* tpl2_JP_sp_CHARAsel02.tpl: blue bar (character / kart select) */
     RES_ITEMSEL_BAR = 0x1E3D,          /* tpl2_sp_ITEMsel_add.tpl: dark bar */
