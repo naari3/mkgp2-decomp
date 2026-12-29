@@ -218,6 +218,8 @@ struct KartDriver {
     int GetCurrentItemId();
     void ClearCurrentItem();
     void CancelCurrentItem();
+    void ShowHead(HSD_JObj *head);
+    void HideHead(HSD_JObj *head);
     void ResetOnTimeout();
     void ResetOnGoal();
     int Cheer(int victimSlot); /* JOY pose when this driver's item hits another kart (Item.cpp); victimSlot is unused */

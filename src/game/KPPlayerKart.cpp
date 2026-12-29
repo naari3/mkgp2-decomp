@@ -295,6 +295,21 @@ void KPPlayerKart::DriveLean(int set) {
         body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
     }
 }
+/* Shows or hides one of the hand models, when the kart has it. */
+inline void KPPlayerKart::ShowHand(HSD_JObj *hand)
+{
+    if (hand != 0) {
+        body->ShowJObj(hand, JOBJ_HIDDEN);
+    }
+}
+
+inline void KPPlayerKart::HideHand(HSD_JObj *hand)
+{
+    if (hand != 0) {
+        body->HideJObj(hand, JOBJ_HIDDEN);
+    }
+}
+
 
 /* Per frame: eases steer to target and lean after it, plays the current
  * request (the win / result pose loops, the others blend in and out of
@@ -406,35 +421,17 @@ int KPPlayerKart::Update(float target) {
 
     body->DriveAnimMatrix();
     if (pose == 2) {
-        if (handGoo != 0) {
-            body->HideJObj(handGoo, JOBJ_HIDDEN);
-        }
-        if (handPa != 0) {
-            body->HideJObj(handPa, JOBJ_HIDDEN);
-        }
-        if (handFin != 0) {
-            body->ShowJObj(handFin, JOBJ_HIDDEN);
-        }
+        HideHand(handGoo);
+        HideHand(handPa);
+        ShowHand(handFin);
     } else if (pose == 1) {
-        if (handGoo != 0) {
-            body->HideJObj(handGoo, JOBJ_HIDDEN);
-        }
-        if (handPa != 0) {
-            body->ShowJObj(handPa, JOBJ_HIDDEN);
-        }
-        if (handFin != 0) {
-            body->HideJObj(handFin, JOBJ_HIDDEN);
-        }
+        HideHand(handGoo);
+        ShowHand(handPa);
+        HideHand(handFin);
     } else {
-        if (handGoo != 0) {
-            body->ShowJObj(handGoo, JOBJ_HIDDEN);
-        }
-        if (handPa != 0) {
-            body->HideJObj(handPa, JOBJ_HIDDEN);
-        }
-        if (handFin != 0) {
-            body->HideJObj(handFin, JOBJ_HIDDEN);
-        }
+        ShowHand(handGoo);
+        HideHand(handPa);
+        HideHand(handFin);
     }
 
     bobPhase += 98.67f;
