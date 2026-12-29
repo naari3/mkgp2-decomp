@@ -4,6 +4,7 @@
 /* A file setting: the unit is built with an unroll budget of 16 instructions. */
 #pragma opt_unroll_instr_count 16
 #include "triforce/amjvs.h"
+#include "triforce/jvs_result.h"
 
 JvsMgr g_amJvs;
 /* MWCC emits small data in reverse order of definition. */
@@ -681,7 +682,7 @@ s32 AmJvs_InitStep(void) {
         break;
     case AMJVS_INIT_WAIT_SENSE:
         InitTimer++;
-        if (!(res[0x17] & 1)) {
+        if (!(res[JVSRES_STATUS_LO] & 1)) {
             JvsTx_Begin();
             BaseReq_GetStatus();
             JvsTx_Finish();
@@ -695,7 +696,7 @@ s32 AmJvs_InitStep(void) {
         if (InitTimer++ == 0 && InitNode == 0) {
             InitNode = 1;
         }
-        if (InitNode < 16 && (res[0x17] & 1) && *count == InitNode - 1) {
+        if (InitNode < 16 && (res[JVSRES_STATUS_LO] & 1) && *count == InitNode - 1) {
             JvsTx_Begin();
             JvsReq_Begin(0);
             JvsReq_SetAddress(InitNode);
@@ -837,13 +838,13 @@ s32 AmJvs_Init(void) {
     OSInitSemaphore(&Mgr.sem, 1);
     JvsIo_Init();
     res = Jvs_GetTxResultPtr();
-    if (res[0] != 0) {
+    if (res[JVSRES_RESULT] != 0) {
         return 2;
     }
-    if (res[3] != 0x10) {
+    if (res[JVSRES_SI_TYPE] != 0x10) {
         return 3;
     }
-    switch (res[4] >> 4) {
+    switch (res[JVSRES_SI_TYPE + 1] >> 4) {
     case 2:
         return 3;
     default:
@@ -853,13 +854,13 @@ s32 AmJvs_Init(void) {
             JvsTx_Begin();
             BaseReq_GetStatus();
             BaseReq_GetFirmVersion();
-            BaseReq_GetCmdVersion();
+            BaseReq_GetFpgaVersion();
             BaseReq_GetSerial();
             BaseReq_GetBoardInfo(0x3000);
             JvsTx_Finish();
             JvsTx_Send();
             Delay();
-        } while (res[0] != 0);
+        } while (res[JVSRES_RESULT] != 0);
         JvsTx_Begin();
         BaseReq_SetDefaultOutputs();
         BaseReq_Cmd12(1);
@@ -872,7 +873,7 @@ s32 AmJvs_Init(void) {
             JvsTx_Finish();
             JvsTx_Send();
             Delay();
-        } while (!(res[0x17] & 0x10));
+        } while (!(res[JVSRES_STATUS_LO] & 0x10));
         AmUart_Init();
         return 0;
     }

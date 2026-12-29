@@ -98,10 +98,10 @@ typedef struct JvsTx {
     /* 0x12A */ u8 statusHi; /* reply 0x10 (BaseReq_GetStatus) */
     /* 0x12B */ u8 statusLo;
     /* 0x12C */ u16 analog[4];
-    /* 0x134 */ u8 jvsVerHi;
-    /* 0x135 */ u8 jvsVerLo;
-    /* 0x136 */ u8 jvsCmdVerHi;
-    /* 0x137 */ u8 jvsCmdVerLo;
+    /* 0x134 */ u8 firmVerHi; /* reply 0x15 */
+    /* 0x135 */ u8 firmVerLo;
+    /* 0x136 */ u8 fpgaVerHi; /* reply 0x16 */
+    /* 0x137 */ u8 fpgaVerLo;
     /* 0x138 */ u32 boardInfoCode; /* reply 0x1F, before boardInfo */
     /* 0x13C */ u8 boardInfo[0x10]; /* reply 0x1F: [0] commVer, [2..3] boardId (see AmSys init) */
     /* 0x14C */ u16 packetCount;

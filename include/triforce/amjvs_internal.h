@@ -59,7 +59,7 @@ typedef struct JvsMgr {
 
 extern void JvsIo_Init(void);
 extern BOOL BaseReq_SetOutputReg(u8 a, u8 b);
-extern BOOL BaseReq_GetCmdVersion(void);
+extern BOOL BaseReq_GetFpgaVersion(void);
 extern BOOL BaseReq_GetFirmVersion(void);
 extern BOOL BaseReq_GetAnalog(void);
 extern BOOL BaseReq_Cmd12(u8 v);

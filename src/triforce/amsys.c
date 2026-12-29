@@ -603,12 +603,12 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     AmJvs_SetBaseOutput(&bk->outCfg);
     g_amSys.ready = 1;
     memcpy(info->region, bk->region, 2);
-    memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
-    memcpy(info->jvsCmdVer, Jvs_GetTxResultPtr() + 0x22, 2);
+    memcpy(info->firmVer, Jvs_GetTxResultPtr() + JVSRES_FIRM_VER, 2);
+    memcpy(info->fpgaVer, Jvs_GetTxResultPtr() + JVSRES_FPGA_VER, 2);
     memcpy(info->gameId, bk->gameId, 8);
-    info->commVer = Jvs_GetTxResultPtr()[0x28];
-    info->boardId = *(u16*)(Jvs_GetTxResultPtr() + 0x2A);
-    memcpy(info->serial, Jvs_GetTxResultPtr() + 6, 0x10);
+    info->commVer = Jvs_GetTxResultPtr()[JVSRES_BOARD_INFO];
+    info->boardId = *(u16*)(Jvs_GetTxResultPtr() + JVSRES_BOARD_INFO + 2);
+    memcpy(info->serial, Jvs_GetTxResultPtr() + JVSRES_SERIAL, 0x10);
     if (info->serial[4] != '-') {
         for (i = 16; i > 4; i--) {
             info->serial[i] = info->serial[i - 1];

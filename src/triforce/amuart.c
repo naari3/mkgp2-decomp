@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include <triforce/amuart_private.h>
+#include "triforce/jvs_result.h"
 
 /* jvsio.c's ring functions as this unit sees them: jvsio_access.h returns the rings as JvsRing *, this unit walks them as its JvsPort (checked 12-25). */
 extern u8 JvsRing_GetByte(u8 ch);
@@ -273,7 +274,7 @@ s32 AmUart_Open1(u8* rxBuf, u16 rxSize, u8* txBuf, u16 txSize, UartCfg* cfg) {
     c->tail = 0;
     memcpy(&c->cfg, cfg, sizeof(UartCfg));
     info = Jvs_GetTxResultPtr();
-    ver = (info[0x20] << 8) | info[0x21];
+    ver = (info[JVSRES_FIRM_VER] << 8) | info[JVSRES_FIRM_VER + 1];
     c->newFirm = FALSE;
     c->newFirm = (ver >= 0x37 && ver <= 0x999);
     c->cfg.enable = 1;
@@ -319,7 +320,7 @@ s32 AmUart_Open0(u8* rxBuf, u16 rxSize, u8* txBuf, u16 txSize, u8* cfg) {
     c->tail = 0;
     memcpy(&c->cfg, cfg, 3);
     info = Jvs_GetTxResultPtr();
-    ver = (info[0x20] << 8) | info[0x21];
+    ver = (info[JVSRES_FIRM_VER] << 8) | info[JVSRES_FIRM_VER + 1];
     c->newFirm = FALSE;
     c->newFirm = (ver >= 0x37 && ver <= 0x999);
     JvsRing_Init(0, rxBuf, rxSize);
