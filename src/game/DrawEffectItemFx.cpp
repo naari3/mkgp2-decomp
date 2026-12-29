@@ -1146,8 +1146,7 @@ void DrawEffect::TipSparkPair_FollowItem(Vec position, float scale, float alpha)
                 if (i != 0) {
                     group->children[i]->scale *= 0.2f * sinf(group->turn.yaw) + 1.0f;
                 } else {
-                    float pulse = sinf(Angle_Wrap(DEG_TO_RAD(90.0f) + group->turn.yaw));
-                    group->children[i]->scale *= 0.2f * pulse + 1.0f;
+                    group->children[i]->scale *= 0.2f * sinf(Angle_Wrap(DEG_TO_RAD(90.0f) + group->turn.yaw)) + 1.0f;
                 }
                 group->children[i]->slot.alpha = alpha;
                 DrawEffect_PlaceChild(group->children[i]);

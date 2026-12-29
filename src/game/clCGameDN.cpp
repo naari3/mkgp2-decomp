@@ -515,8 +515,7 @@ inline void JDCamera::UpdateJumpCamera() {
         cobj->GetInterest(&eye);
         cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
-        float len = sqrtf(Square(d.x) + Square(d.z));
-        float r = 1.4f * len;
+        float r = 1.4f * sqrtf(Square(d.x) + Square(d.z));
         pos.x = r * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
         pos.z = r * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
         pos.y = eye.y;
@@ -990,8 +989,7 @@ unsigned char clCGameDN::AddDistance() {
     int shown;
 
     Mtx_GetTranslation(&pos, mtx);
-    float len = DistXZ(&pos, &last);
-    distance += 3.6f * len / 100.0f;
+    distance += 3.6f * DistXZ(&pos, &last) / 100.0f;
     last = pos;
     TimerDisplay *display = timer;
     shown = (int)distance;

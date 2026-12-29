@@ -579,8 +579,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         if (self->work.splash.t != 1.0f) {
             Float_StepUp(&self->work.splash.t, 0.01f, 1.0f);
-            float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
-            self->scale = 4.5f * grow;
+            self->scale = 4.5f * sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
             dirty = 1;
         }
         switch (self->finished) {

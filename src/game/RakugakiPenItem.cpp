@@ -363,8 +363,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         case RAKUGAKI_MOVE_ON: {
             float yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
-            Vec rotatedPosition = work->anchor;
-            Vec3_Lerp(&work->anchor, endpoint, rotatedPosition, work->t);
+            Vec3_Lerp(&work->anchor, endpoint, work->anchor, work->t);
             Vec2_RotateY(&work->anchor, &work->anchor, Blend(yaw, 0.0f, work->t));
             work->t += work->step;
             if (1.0f < work->t) {

@@ -1327,8 +1327,7 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
     }
     if (0.0f < nextSpeed) {
         if (0.0f < speed) {
-            float inverseSpeed = 1.0f / speed;
-            Vec3_Scale(inverseSpeed * nextSpeed, &velocity, &velocity);
+            Vec3_Scale((1.0f / speed) * nextSpeed, &velocity, &velocity);
         } else {
             Vec3_Set(&velocity, 0.0f, 0.0f, nextSpeed);
             Vec2_RotateY(&velocity, &velocity, rotation.y);

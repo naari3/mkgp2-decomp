@@ -607,8 +607,7 @@ void Effect_MagnetRing_DrawCb(void *arg) {
     Vec toCamera;
 
     Vec3_Subtract_DestFirst(&toCamera, &g_drawEffectCamera.eye, &self->pos);
-    float mag = Vec3_Magnitude(&toCamera);
-    Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
+    Vec3_Scale(1.0f / Vec3_Magnitude(&toCamera), &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }

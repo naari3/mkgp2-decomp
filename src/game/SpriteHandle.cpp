@@ -554,8 +554,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     h->baseResId = baseId;
     h->resId = resId;
     int slot = ResourceTable_GetSlotIndex(baseId);
-    TEXDescriptor *d = TEXGetPaletteEntry(e->palette, slot);
-    GetTexture(e, d, slot, h->texObj, h->tlut);
+    GetTexture(e, TEXGetPaletteEntry(e->palette, slot), slot, h->texObj, h->tlut);
     h->texFmt = e->tlutNames[slot];
     h->tevMode = mode;
     h->depthTest = depthTest != 0;

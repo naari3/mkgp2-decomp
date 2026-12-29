@@ -419,8 +419,7 @@ void clRsCard::Select() {
     clMnTaskInterface *task = list->Find(TASK_SELECT);
     if (task) {
         selection = dynamic_cast<clMnCardT01 *>(task)->cursor;
-        int result = dynamic_cast<clMnCardT01 *>(task)->timer;
-        SetTimer(result);
+        SetTimer(dynamic_cast<clMnCardT01 *>(task)->timer);
     } else {
         CloseTimerTasks();
         list->Kill(TASK_SELECT);
@@ -455,8 +454,7 @@ void clRsCard::Result() {
     clMnTaskInterface *task = list->Find(TASK_RENEW);
     if (task) {
         selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
-        int result = dynamic_cast<clMnCardRenew *>(task)->timer;
-        SetTimer(result);
+        SetTimer(dynamic_cast<clMnCardRenew *>(task)->timer);
     } else {
         CloseTimerTasks();
         if (selection == 0) {

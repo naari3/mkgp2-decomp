@@ -725,8 +725,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         } else {
             self->work.inkSplat.left = 1;
         }
-        float speed = Rand_RangeFloat(0.7f, 1.3f);
-        Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
+        Vec3_Set(&self->vel, Rand_RangeFloat(0.7f, 1.3f), 0.0f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, Rand_Angle(30.0f, 60.0f));
         if (self->work.inkSplat.left) {
             self->vel.x *= -1.0f;

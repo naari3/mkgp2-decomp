@@ -311,8 +311,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
         self->work.twinkle.yOffset -= 0.1f;
         Angle_TurnBy(self->work.twinkle.phase, 30.0f);
         {
-            float oscillation = sinf(self->work.twinkle.phase);
-            self->scale = self->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
+            self->scale = self->work.twinkle.size * (((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f);
         }
         self->work.twinkle.size -= 0.02f;
         if (self->work.twinkle.size < 0.0f) {
@@ -348,8 +347,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: {
         self->work.offset.y -= 0.1f;
         Angle_TurnBy(self->work.twinkle.phase, 30.0f);
-        float pulse = ((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f;
-        self->scale = self->work.twinkle.size * pulse;
+        self->scale = self->work.twinkle.size * (((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f);
         if (self->work.driver) {
             Vec translation;
             self->StandByKart(translation);

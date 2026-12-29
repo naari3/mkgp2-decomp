@@ -135,8 +135,7 @@ inline void clFlowCup::UpdateSides() {
     showArrowRight = 0;
     spr = arrowRight;
     if (spr != 0) {
-        float x = g_cupArrowPositions[cursor].x1;
-        spr->SetPos(x, g_cupArrowPositions[cursor].y1);
+        spr->SetPos(g_cupArrowPositions[cursor].x1, g_cupArrowPositions[cursor].y1);
         TurnArrow(arrowRight, g_cupArrowPositions[cursor].rot1);
         if (cursor != 7) {
             showArrowRight = 1;

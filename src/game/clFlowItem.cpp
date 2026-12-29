@@ -191,8 +191,7 @@ inline int ItemSelectState::RecordRefill(PlayerData *playerData,
     slots[slotIndex].col = column;
     slots[slotIndex].row = row;
     slots[slotIndex].item = GridItem(g_itemGridIds, column, row);
-    int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, slots[slotIndex].item);
-    item = Item_GetIconSprite(unlocked);
+    item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData, slots[slotIndex].item));
     return column;
 }
 
@@ -965,8 +964,7 @@ void ItemSelectState::Update() {
                 Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
                 sprite->SetPos(choiceX[i], choiceY[row]);
                 SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
-                int resource = NewTile(slotIndex);
-                groups[SELECT_PACK]->SetAnimParamCached(resource, item);
+                groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
                 ++slotIndex;
                 if (slotIndex > 2) UiSE_Decide();
                 UiSE_KeyPress();
@@ -1063,15 +1061,13 @@ void ItemSelectState::InitSprites() {
 void ItemSelectState::FillRemainingSlots() {
     PlayerData *playerData = &g_playerData;
     while (slotIndex < 3) {
-        RefillChoice *pending = GetRefillChoice();
-        pending->CompletePending(slotIndex);
+        GetRefillChoice()->CompletePending(slotIndex);
         int row, item;
         int column = RecordRefill(playerData, refill, row, item);
         groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
         groups[SELECT_PICK + slotIndex]->sprite->SetPos(choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(itemSprites[row * 11 + column], 0);
-        int oldResource = NewTile(slotIndex);
-        groups[SELECT_PACK]->SetAnimParamCached(oldResource, item);
+        groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
         ++slotIndex;
     }
 }
