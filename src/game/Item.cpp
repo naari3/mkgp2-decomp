@@ -1072,14 +1072,14 @@ void ItemObject::SpawnGroundExplosionAndFX()
 }
 
 /* ==== ItemObject::KnockOffStuckOnTarget (0x800db2b0) ==== */
-/* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
- * ITEM_MEMAI_KIN) already stuck on `target`. */
+/* Another jigen bakudan or kin already stuck on `target`. */
 inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
     for (int i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
         if (item->inUse && item->released == 0 && item != this) {
             unsigned char kind = item->kind;
-            if ((unsigned char)(kind - ITEM_JIGEN_BAKUDAN_SMALL) <= ITEM_HANDLE_KIN - ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_MEMAI_KIN) {
+            if (kind == ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_JIGEN_BAKUDAN_BIG ||
+                kind == ITEM_HANDLE_KIN || kind == ITEM_MEMAI_KIN) {
                 ItemWorkCommon *homing = &item->common;
                 if (item->state == ITEM_STATE_ACTIVE && homing->target == target &&
                     homing->u00.flag != 0) {
