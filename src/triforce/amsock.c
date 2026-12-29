@@ -346,7 +346,7 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask) {
     p->result = 0;
     p->arg[0] = BSWAP32(addr);
     p->arg[1] = BSWAP32(len);
-    p->arg[2] = netmask;
+    p->arg[2] = netmask; /* as its bytes (network order), not swapped */
     p->id = id;
     p->sub = 0;
     p->flags = NETSOCK_REQUEST(NETSOCK_MODIFY_MY_IPADDR);

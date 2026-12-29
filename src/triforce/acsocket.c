@@ -37,7 +37,9 @@ s32 acSocket(s32 domain, s32 type, s32 proto) {
     return k->result;
 }
 
-/* Sets socket s's timeouts. */
+/* Sets socket s's timeouts (milliseconds). Which of the three is which is
+ * a guess: every caller passes the same value three times, and Dolphin's
+ * emulation reads them as connect, send and receive instead. */
 s32 acSetTimeOuts(s32 s, s32 sendTimeout, s32 recvTimeout, s32 connectTimeout) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
