@@ -24,6 +24,7 @@ struct clCSPartsMsgWindow : clCSPartsInerface {
 
     clCSPartsMsgWindow();
     virtual ~clCSPartsMsgWindow();
+    void SetOffset(float offset);
     virtual void Update();
     virtual void Draw();
     virtual void Render();

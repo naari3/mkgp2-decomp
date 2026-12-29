@@ -62,6 +62,13 @@ void clCSPartsMsgWindow::Print(float x, float y, float scaleX, float scaleY, flo
     Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, scaleX * sy, scaleY * sy, red, green, blue, alpha * fade, buf.c);
 }
 
+inline void clCSPartsMsgWindow::SetOffset(float offset) {
+    px2 = offset;
+    py2 = offset;
+    px = 0.0f;
+    py = 0.0f;
+}
+
 /* Opens in 15 frames (to 1.1 times size by frame 10, then back to 1) and
  * shows the pedal prompt. On the pedal, button 0x2000 or after 180 frames
  * it flashes lamp 0 and closes in 15 frames, swelling for 5 and shrinking
@@ -78,20 +85,14 @@ void clCSPartsMsgWindow::Update() {
     case STATE_OPEN:
         if (this->t < 10.0f) {
             k = 0.1f * this->t;
-            this->px2 = 20.0f * k;
-            this->py2 = 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
+            SetOffset(20.0f * k);
             this->sx2 = Lerp(1.1f, 2.0f, k);
             this->sy2 = Lerp(0.35f, 0.63f, k);
             this->sx = Lerp(0.4f, 1.1f, k);
             this->sy = Lerp(0.4f, 1.1f, k);
         } else {
             k = 0.2f * (this->t - 10.0f);
-            this->px2 = 20.0f - 20.0f * k;
-            this->py2 = 20.0f - 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
+            SetOffset(20.0f - 20.0f * k);
             this->sx2 = Lerp(2.0f, 1.8f, k);
             this->sy2 = Lerp(0.63f, 0.57f, k);
             this->sx = Lerp(1.1f, 1.0f, k);
@@ -125,20 +126,14 @@ void clCSPartsMsgWindow::Update() {
     case STATE_CLOSE:
         if (this->t < 5.0f) {
             k = 0.2f * this->t;
-            this->px2 = 20.0f * k;
-            this->py2 = 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
+            SetOffset(20.0f * k);
             this->sx2 = Lerp(1.8f, 2.0f, k);
             this->sy2 = Lerp(0.57f, 0.63f, k);
             this->sx = Lerp(1.0f, 1.1f, k);
             this->sy = Lerp(1.0f, 1.1f, k);
         } else {
             k = 0.1f * (this->t - 5.0f);
-            this->px2 = 20.0f - 20.0f * k;
-            this->py2 = 20.0f - 20.0f * k;
-            this->px = 0.0f;
-            this->py = 0.0f;
+            SetOffset(20.0f - 20.0f * k);
             this->sx2 = Lerp(2.0f, 0.0f, k);
             this->sy2 = Lerp(0.63f, 0.0f, k);
             this->sx = Lerp(1.1f, 0.0f, k);
