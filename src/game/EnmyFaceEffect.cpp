@@ -1285,8 +1285,7 @@ void clEFacePoly::DrawPoly() {
         offset.x += offset.x;
         offset.z += offset.z;
         FillFaceUVExpanded(uvBase, rect);
-        u32 color = 0xffffff00;
-        color = (color & ~0xff) | ((int)(255.0f * effect->alpha) & 0xff);
+        u32 color = 0xffffff00 | ((int)(255.0f * effect->alpha) & 0xff);
         DrawCachedQuads(vertexBase, uvBase, &offset, color);
     }
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);

@@ -234,9 +234,7 @@ inline void ItemSelectState::ApplyFade(float fade) {
     SetSpriteAlpha(sprites[SPRITE_OWN_ITEMS], alpha);
     SpriteHandle_SetActiveFlag(sprites[SPRITE_HEAD], 1);
     SpriteHandle_SetActiveFlag(sprites[SPRITE_OWN_ITEMS], 1);
-    unsigned int color = -256;
-    color = (color & ~0xffU) | (alpha & 0xff);
-    prompt->color = color;
+    prompt->color = 0xffffff00 | alpha;
 }
 
 static unsigned int MakeCell(unsigned int resource, const float *y) {

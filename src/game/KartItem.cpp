@@ -1159,7 +1159,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         bouncePhase += 10.0f;
         double bounce = __fabs(4.5f * LUT_Sin12Bit(bouncePhase));
         steering = (float)bounce;
-        HSD_JObjSetRotationX(barJoint, (float)(DEG_TO_RAD_D(steering)));
+        HSD_JObjSetRotationX(barJoint, DEG_TO_RAD_D(steering));
     }
     if (propellerJoint) baseRotZ += 0.1f;
     if (ponytailJoint && ponytail) {
@@ -1199,8 +1199,8 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             if (dot > 0.25f) dot = 0.25f;
             if (dot < (-0.25f)) dot = -0.25f;
             clMslDisp *overlay = mslDisp;
-            overlay->x = (float)((int)(560.0f * dot) + 310);
-            overlay->y = (float)((int)(120.0f * (float)__fabs(dot)) + 180);
+            overlay->x = (int)(560.0f * dot) + 310;
+            overlay->y = (int)(120.0f * (float)__fabs(dot)) + 180;
         }
         mslDisp->Update();
     }
