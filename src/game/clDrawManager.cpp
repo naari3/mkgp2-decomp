@@ -27,6 +27,11 @@ inline void DrawBucket::Dispatch() {
 
 /* Deferred code generation: the functions below are in reverse address order. */
 
+static inline void UnprojectDepth(float x, float y, float z, float *xx, float *yy, float *zz) {
+    GetCourseScene3D()->UnprojectPoint(x, y, z, xx, yy, zz);
+    *zz = -*zz;
+}
+
 /* The two no-bias variants test clipping before applying the depth bias. */
 
 int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, float x, float y, float z,
@@ -37,8 +42,7 @@ int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, flo
         return 0;
     }
     float xx, yy, zz;
-    GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
-    zz = -zz;
+    UnprojectDepth(x, y, z, &xx, &yy, &zz);
     if (zz < minClipZ || zz > maxClipZ) {
         return 0;
     }
@@ -53,8 +57,7 @@ int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, fl
         return 0;
     }
     float xx, yy, zz;
-    GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
-    zz = -zz;
+    UnprojectDepth(x, y, z, &xx, &yy, &zz);
     if (zz < minClipZ) {
         return 0;
     }
@@ -70,8 +73,7 @@ int clDrawManager::AddSorted(DrawCallback callback, void *object, float x, float
         return 0;
     }
     float xx, yy, zz;
-    GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
-    zz = -zz;
+    UnprojectDepth(x, y, z, &xx, &yy, &zz);
     zz += bias;
     if (zz < minClipZ) {
         return 0;
