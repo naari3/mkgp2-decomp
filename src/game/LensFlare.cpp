@@ -10,6 +10,7 @@
  */
 
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -182,7 +183,7 @@ void clLensFlare::Update() {
     PSMTXMultVec(proj, &edge, &edge);
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
     PSVECSubtract(&edgeNeg, &edge, &edgeNeg);
-    model->SetJObjRotationZ(4.712389f + atan2f(v.y, v.x));
+    model->SetJObjRotationZ(MTXDegToRad(270.0f) + atan2f(v.y, v.x));
     if (probe.z < 0xFFFD34) {
         alpha -= 0x20;
     } else {

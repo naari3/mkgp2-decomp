@@ -4,6 +4,7 @@
  * ball (MRO_suikaball.dat) through four checkpoints and over the goal
  * line, for coins. */
 
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/SceneFog.h"
 #include "game/MtxTranslationInline.h"
@@ -555,21 +556,21 @@ int clCGameMR::Update() {
             state = -50;
             coins += 5;
             coinBurst->Launch(&pos, kx, kz, 0.0f);
-            coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-            coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-            coinBurst->Launch(&pos, kx, kz, 1.570796f);
-            coinBurst->Launch(&pos, kx, kz, -1.570796f);
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
+            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
         }
         if (checkpoints->UpdateGates(&pos) == true) {
             if (checkpoints->next <= 3) {
-                coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-                coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
                 coins += 2;
             } else {
-                coinBurst->Launch(&pos, kx, kz, 0.5235987f);
-                coinBurst->Launch(&pos, kx, kz, -0.5235987f);
-                coinBurst->Launch(&pos, kx, kz, 1.570796f);
-                coinBurst->Launch(&pos, kx, kz, -1.570796f);
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
+                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
                 coins += 4;
             }
         }

@@ -14,6 +14,7 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/MtxTranslationInline.h"
@@ -144,14 +145,14 @@ float g_dnBressRangeDistSq[2] = {
 float g_dnBressAngleA0 = 45.0f;
 float g_dnBressAngleA1 = 60.0f;
 float g_dnBressAngleARad[2] = {
-    -(0.017453289f * g_dnBressAngleA0),
-    -(0.017453289f * g_dnBressAngleA1)
+    -(DEG_TO_RAD(g_dnBressAngleA0)),
+    -(DEG_TO_RAD(g_dnBressAngleA1))
 };
 float g_dnBressAngleB0 = 15.0f;
 float g_dnBressAngleB1 = 135.0f;
 float g_dnBressAngleBRad[2] = {
-    -(0.017453289f * g_dnBressAngleB0),
-    -(0.017453289f * g_dnBressAngleB1)
+    -(DEG_TO_RAD(g_dnBressAngleB0)),
+    -(DEG_TO_RAD(g_dnBressAngleB1))
 };
 float g_dnBressBreathDirX = 0.0f;
 float g_dnBressBreathDirY = 0.0f;
@@ -342,7 +343,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
     *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
-    float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
+    float a = 3.141592f * g_randTable48[randIdx] - DEG_TO_RAD(90.0f);
     freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
     freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
     freeSlot->dvy = -0.015f;

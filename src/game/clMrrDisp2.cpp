@@ -3,6 +3,7 @@
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
 #include "game/clMrrDisp2.h"
+#include "game/DegToRad.h"
 #include "game/types/PathManager.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/PathCursor.h"
@@ -51,7 +52,7 @@ struct clMrrItemEffect {
     clMrrItemEffect(int l) : layer(l), x(0.0f), y(0.0f), scale(1.0f),
         grow(new clFloatCounter), size(new clFloatCounter), alpha(new clIntCounter) {
         grow->Set(0.0f, 1.0f, 10);
-        size->Set(0.0f, 1.5707964f, 20);
+        size->Set(0.0f, MTXDegToRad(90.0f), 20);
         alpha->Set(0,255,10);
     }
 };

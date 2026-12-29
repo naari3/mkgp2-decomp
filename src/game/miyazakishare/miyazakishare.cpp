@@ -4,6 +4,7 @@
  * DObj/TObj/MObj tree helpers (translate, material buffers, render flags,
  * the AdjustColor MObj class), curves (sine arc, quadratic Bezier) and
  * debug line and quad drawing. */
+#include "game/DegToRad.h"
 #include "game/Scene3D.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
@@ -1834,7 +1835,7 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
     {
         GXColor color = { r, g, b, a };
         scene->GetPerspective(&fov, &aspect);
-        float h = depth * tanf(0.017453292f * (0.5f * fov));
+        float h = depth * tanf(MTXDegToRad((0.5f * fov)));
         w = h * aspect;
         GXClearVtxDesc();
         GXSetVtxDesc(GX_VA_POS, GX_DIRECT);

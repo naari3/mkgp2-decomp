@@ -6,6 +6,7 @@
  * bridged in tools/extab_user_renames.json.
  */
 
+#include "game/DegToRad.h"
 #include "game/Rumble.h"
 #include "game/PreviewModel.h"
 #include "game/clGame.h"
@@ -312,8 +313,8 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     texture = Chara_GetName(character, -1);
     Draw2D_TextF1Alpha(layer, 34.0f + x, 184.0f + y, alpha, texture);
     driver->SetViewOffset(140.0f + x, 370.0f + y);
-    driver->SetRotationY(-0.13962634f);
-    driver->SetRotationX(0.17453292f);
+    driver->SetRotationY(MTXDegToRad(-8.0f));
+    driver->SetRotationX(MTXDegToRad(10.0f));
     driver->SetScale(0.018f, 0.018f, 0.018f);
     driver->SetAlpha(alpha);
     driver->Animate();

@@ -1,6 +1,7 @@
 /* ITEM_KILLER_2_HIT: the shot ITEM_KILLER_2 (Item_Tick_Hou2) turns into
  * when fired (g_itemAliasTable). Item_Killer2Shot_Fly is its homing flight
  * step: lock on, fly at 30 (40 above 50 cc), report the hit. */
+#include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -220,5 +221,5 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

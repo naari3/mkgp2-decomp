@@ -5,6 +5,7 @@
  * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
  * order. */
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
@@ -155,8 +156,8 @@ void clKPBubble::Update() {
             PSVECScale(&d, &it->pos, it->t);
             PSVECAdd(&it->points[1], &it->pos, &it->pos);
             it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(3.1415927f * it->t);
-            it->ry = 1.5707964f - atan2f(d.z, d.x);
-            it->rx = 3.1415927f * LookupSin(1.5707964f * it->t) + 1.5707964f;
+            it->ry = MTXDegToRad(90.0f) - atan2f(d.z, d.x);
+            it->rx = 3.1415927f * LookupSin(MTXDegToRad(90.0f) * it->t) + MTXDegToRad(90.0f);
             it->t += 0.008333334f;
         }
 

@@ -1,5 +1,6 @@
 /* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
  * it_t_01_petit_monster.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -76,7 +77,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
-    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
     self->EaseScale(5.0f);
 }
 
@@ -157,7 +158,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.5f, 2.8797927f, 1.6666666f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.5f, DEG_TO_RAD(165.0f), 1.6666666f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -186,7 +187,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
-        self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+        self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
         self->EaseScale(5.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -293,13 +294,13 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
     self->EaseScale(5.0f);
     Item_HideInFirstPerson(self, sub->target);
 }
 
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.0f, 0.34906578f);
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.0f, DEG_TO_RAD(20.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -312,7 +313,7 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(5.0f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[1], 0.0f, DEG_TO_RAD(20.0f))) {
         Item_Finish(self);
     }
 }

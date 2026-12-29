@@ -14,6 +14,7 @@
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/DrawEffect.h"
@@ -945,15 +946,15 @@ inline void clMapEffectKP::Update() {
     }
     if (skydome) {
         skydomeYaw += 0.00087266444f;
-        if (skydomeYaw >= 6.283184f) {
-            skydomeYaw -= 6.283184f;
+        if (skydomeYaw >= DEG_TO_RAD(360.0f)) {
+            skydomeYaw -= DEG_TO_RAD(360.0f);
         }
         HSD_JObjSetRotationY(skydome, skydomeYaw);
     }
     if (skycloud) {
         skycloudYaw += 0.0005817763f;
-        if (skycloudYaw >= 6.283184f) {
-            skycloudYaw -= 6.283184f;
+        if (skycloudYaw >= DEG_TO_RAD(360.0f)) {
+            skycloudYaw -= DEG_TO_RAD(360.0f);
         }
         HSD_JObjSetRotationY(skycloud, skycloudYaw);
     }

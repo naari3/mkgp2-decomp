@@ -3,6 +3,7 @@
  * ItemObject::DispatchHit), the held item's size and attach transform per character,
  * ground probes, launch and flight steps, wall bounces, hits spread to the
  * karts around, and the hit registry (ItemHitRegistry_*). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
@@ -99,7 +100,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
                 float angle = Math_FAbs(Angle_Wrap(
                     Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
                 float distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
-                if (angle < 0.785398f && distance < 300.0f &&
+                if (angle < DEG_TO_RAD(45.0f) && distance < 300.0f &&
                     (bestDriver == 0 || angle < bestAngle)) {
                     bestDriver = driver;
                     bestAngle = angle;
@@ -141,16 +142,16 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,
                 probeDistances.value[index]);
             Vec2_RotateY(&avoidProbe, &avoidProbe, Angle_Wrap(
-                0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
+                DEG_TO_RAD(45.0f * turnFactors.value[index]) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
             if (ItemObject_RaycastWall(*origin, avoidProbe,
                 &avoidHit, &avoidNormal) != 0) {
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
                 float relativeYaw = Angle_Wrap(currentYaw);
                 if (0.0f < Angle_Wrap(currentYaw)) {
-                    return Angle_Wrap(1.570796f - relativeYaw);
+                    return Angle_Wrap(DEG_TO_RAD(90.0f) - relativeYaw);
                 }
-                return Angle_Wrap(-1.570796f - relativeYaw);
+                return Angle_Wrap(DEG_TO_RAD(-90.0f) - relativeYaw);
             }
         }
     }
@@ -967,7 +968,7 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
         nextSpeed = currentSpeed - 0.5f * step;
     }
     Vec3_ScaleXZ(velocity, velocity, nextSpeed);
-    Vec2_RotateY(velocity, velocity, 0.017453289f * (18.0f * step));
+    Vec2_RotateY(velocity, velocity, DEG_TO_RAD(18.0f * step));
     if (state == ITEM_STATE_REACT) return 1;
     return 0;
 }
@@ -1026,7 +1027,7 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
     }
     firstHeight = Vec3_ToYaw(&velocity);
     Vec2_RotateY(&velocity, &velocity, -firstHeight);
-    Vec2_RotateX(&velocity, &velocity, -0.26179934f);
+    Vec2_RotateX(&velocity, &velocity, DEG_TO_RAD(-15.0f));
     Vec2_RotateY(&velocity, &velocity, firstHeight);
 }
 
@@ -1049,9 +1050,9 @@ void ItemObject::SpawnGroundExplosionAndFX()
                 Vec3_Copy(&effect->pos, &position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
                 Vec2_RotateX(&effect->vel, &effect->vel,
-                    0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 Vec2_RotateY(&effect->vel, &effect->vel,
-                    0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 effect->work.flags[1] = 1;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
@@ -1514,11 +1515,11 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.z *= horizontalScale;
     float wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
     float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
-    if (1.0471973f < Math_FAbs(yawDifference)) {
+    if (DEG_TO_RAD(60.0f) < Math_FAbs(yawDifference)) {
         if (0.0f < yawDifference) {
-            yawDifference = Angle_Wrap(yawDifference - 1.0471973f);
+            yawDifference = Angle_Wrap(yawDifference - DEG_TO_RAD(60.0f));
         } else {
-            yawDifference = Angle_Wrap(1.0471973f + yawDifference);
+            yawDifference = Angle_Wrap(DEG_TO_RAD(60.0f) + yawDifference);
         }
         Vec2_RotateY(&item->velocity, &item->velocity, -yawDifference);
     }

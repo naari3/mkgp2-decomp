@@ -1,6 +1,7 @@
 /* 0x800DF56C..0x800DFC9C: how the shell-type items (barrel, eggs, Kuppa
  * shell, blocks, ...) break into flying pieces: the piece tables,
  * Item_ShellPile_Spawn and the pieces' tick. */
+#include "game/DegToRad.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
@@ -177,7 +178,7 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
             e->common.u00.kind = item->kind;
             e->variant = (unsigned char)i;
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotX(0.017453289f * cfg->pieces[i].rotX, m, m);
+            Matrix4_PreMultiplyRotX(DEG_TO_RAD(cfg->pieces[i].rotX), m, m);
             Mtx44_Translate(m, m, cfg->pieces[i].offset);
             Matrix4_Multiply(m, m, root);
             Mtx44_GetTranslation_ColMajor(&e->position, m);
@@ -195,8 +196,8 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &item->position);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             fx->work.flags[0] = 0;
             fx->work.flags[1] = 3;
             fx->work.flags[2] = 0;
@@ -250,7 +251,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         }
         self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
         self->sprite.SetMatrixSourceEnabled(1);
-        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
+        Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)));
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
         Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);

@@ -1,6 +1,7 @@
 /* 0x800F8FD8..0x800FA3D8: the tornado (ITEM_TATUMAKI, tornado_item.dat and
  * tornado.dat): held in the hand, its flight, its endings and the kart it
  * carries off (the homing child). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemDispose.h"
 #include "game/ItemHitInline.h"
@@ -154,15 +155,15 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         switch (i) {
         case 0:
             sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
-                (-0.069813155f) + sub->tornado.children[i]->common.u14.angle);
+                (DEG_TO_RAD(-4.0f)) + sub->tornado.children[i]->common.u14.angle);
             break;
         case 1:
             sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
-                0.13962631f + sub->tornado.children[i]->common.u14.angle);
+                DEG_TO_RAD(8.0f) + sub->tornado.children[i]->common.u14.angle);
             break;
         case 2:
             sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
-                0.20943946f + sub->tornado.children[i]->common.u14.angle);
+                DEG_TO_RAD(12.0f) + sub->tornado.children[i]->common.u14.angle);
             break;
         }
         Matrix4_Identity(m);
@@ -288,15 +289,15 @@ void Item_Tornado_Flight(ItemObject *self) {
         switch (j) {
         case 0:
             sub->tornado.children[j]->rotation.y =
-                Angle_Wrap(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(DEG_TO_RAD(-720.0f) * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 1:
             sub->tornado.children[j]->rotation.y =
-                Angle_Wrap(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(DEG_TO_RAD(1440.0f) * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 2:
             sub->tornado.children[j]->rotation.y =
-                Angle_Wrap(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(DEG_TO_RAD(1440.0f) * phase + sub->tornado.children[j]->rotation.y);
             break;
         }
         sub->tornado.children[j]->sprite.SetRotationQuatFromVec(sub->tornado.children[j]->rotation);
@@ -309,7 +310,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         sub->tornado.children[j]->sprite.SetScaleXYZ(scale.x, scale.y, scale.z);
         sub->tornado.children[j]->sprite.alpha = self->sprite.alpha;
         if (j != 0) {
-            sub->tornado.children[j]->sprite.alpha *= (1.0f + sinf(0.017453289f * (360.0f * phase + 270.0f))) / 2.0f;
+            sub->tornado.children[j]->sprite.alpha *= (1.0f + sinf(DEG_TO_RAD(360.0f * phase + 270.0f))) / 2.0f;
         }
     }
 

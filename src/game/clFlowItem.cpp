@@ -17,6 +17,7 @@
    here. */
 #include "game/clFlowItem.h"
 #include "game/clGame.h"
+#include "game/DegToRad.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/clTimerDisp.h"
 #include "game/GameIds.h"
@@ -632,7 +633,7 @@ void ItemGridState::Update() {
             (groups[other + 1]->sprite)->SetScale(0.8f);
             PresentationParams();
             if (selected == 0) groups[6]->sprite->rot = 0.0f;
-            else groups[6]->sprite->rot = 0.017453292f * sGridCursorFlipDeg;
+            else groups[6]->sprite->rot = MTXDegToRad(sGridCursorFlipDeg);
         }
         if (selected == 0) {
             alpha -= 0.1f;

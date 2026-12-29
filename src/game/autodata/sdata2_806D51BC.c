@@ -4,6 +4,7 @@
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
 #include "game/autodata.h"
+#include "game/DegToRad.h"
 
 
 const float lbl_806D51BC = 2.0f;
@@ -22,7 +23,7 @@ const float lbl_806D51EC = 0.6f;
 const float lbl_806D51F0 = 0.022222223f;
 const float lbl_806D51F4 = 0.7f;
 const float lbl_806D51F8 = 0.3f;
-const float lbl_806D51FC = 16.755157f;
+const float lbl_806D51FC = DEG_TO_RAD(960.0f);
 const float lbl_806D5200 = 1e+01f;
 const float lbl_806D5204 = 0.04761905f;
 const float lbl_806D5208 = 0.8f;
@@ -30,11 +31,11 @@ const float lbl_806D520C = 1.5999999f;
 const float lbl_806D5210 = -1e+01f;
 const float lbl_806D5214 = 4.0f;
 const float lbl_806D5218 = 8.0f;
-const float lbl_806D521C = 0.017453289f;
+const float lbl_806D521C = DEG_TO_RAD(1.0f);
 const float lbl_806D5220 = -1.8e+02f;
 const float lbl_806D5224 = 1.8e+02f;
 const float lbl_806D5228 = 1.2f;
-const float lbl_806D522C = 0.034906577f;
+const float lbl_806D522C = DEG_TO_RAD(2.0f);
 const float lbl_806D5230 = -1.0f;
 const float lbl_806D5234 = -2.5f;
 const float lbl_806D5238 = -0.033333335f;
@@ -54,10 +55,10 @@ const float lbl_806D526C = 0.003f;
 const float lbl_806D5270 = 6.0f;
 const float lbl_806D5274 = 0.9f;
 const float lbl_806D5278 = 0.007142857f;
-const float lbl_806D527C = -0.785398f;
+const float lbl_806D527C = DEG_TO_RAD(-45.0f);
 const float lbl_806D5280 = 0.4f;
 const float lbl_806D5284 = 0.02f;
-const float lbl_806D5288 = 0.087266445f;
+const float lbl_806D5288 = DEG_TO_RAD(5.0f);
 const float lbl_806D528C = 0.01f;
 const float lbl_806D5290 = 0.001f;
 const float lbl_806D5294 = 0.0015f;
@@ -69,10 +70,10 @@ const float lbl_806D52A8 = 2e+01f;
 const float lbl_806D52AC = 45.0f;
 const float lbl_806D52B0 = 0.065f;
 const float lbl_806D52B4 = -15.0f;
-const float lbl_806D52B8 = 1.570796f;
-const float lbl_806D52BC = 0.13962631f;
+const float lbl_806D52B8 = DEG_TO_RAD(90.0f);
+const float lbl_806D52BC = DEG_TO_RAD(8.0f);
 const float lbl_806D52C0 = 0.35f;
-const float lbl_806D52C4 = 2.356194f;
+const float lbl_806D52C4 = DEG_TO_RAD(135.0f);
 const float lbl_806D52C8 = -6.0f;
 const float lbl_806D52CC = 0.015000001f;
 const float lbl_806D52D0 = -6e+01f;

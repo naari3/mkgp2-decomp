@@ -1,6 +1,7 @@
 /* 0x800E69E8..0x800E8818: the two time bombs and the two viruses (steering
  * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
  * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/voice/RaceVoice.h"
@@ -264,16 +265,16 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         case ITEM_STEP_RUN:
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL:
-                Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
                 break;
             case ITEM_JIGEN_BAKUDAN_BIG:
-                Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, item, 1);
                 break;
             case ITEM_HANDLE_KIN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, item, 1);
                 break;
             case ITEM_MEMAI_KIN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, item, 1);
                 break;
             }
             if (context->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
@@ -437,7 +438,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
                 case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(3.141592f + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
                 }
-                item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, 0.087266445f);
+                item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, DEG_TO_RAD(5.0f));
             } else {
                 float yaw = Vec3_HorizontalYawTo(&item->position, &targetPosition);
                 yaw = progress * yaw;
@@ -582,10 +583,10 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         Mtx44_GetTranslation_RowMajor(&currentTranslation, context->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
     }
-    item->rotation.x = Angle_Wrap(-0.052359864f + item->rotation.x);
+    item->rotation.x = Angle_Wrap(DEG_TO_RAD(-3.0f) + item->rotation.x);
     switch (item->mode) {
-    case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x); break;
-    case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - 0.052359864f); break;
+    case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x); break;
+    case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(3.0f)); break;
     case ITEM_REACT_TIMEOUT: default: break;
     }
     EaseToKindScale(item);
@@ -620,9 +621,9 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                     Vec3_Copy(&effect->pos, &item->position);
                     Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&effect->vel, &effect->vel,
-                        0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+                        DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
                     Vec2_RotateY(&effect->vel, &effect->vel,
-                        0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                        DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                     effect->work.flags[0] = 1;
                     effect->work.flags[1] = 1;
                     effect->work.flags[2] = 1;
@@ -649,7 +650,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: it stays beside that kart, spinning, and fades out
@@ -664,7 +665,7 @@ static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context
     case ITEM_STEP_RUN: break;
     }
     item->EaseScale(1.0f);
-    if (item->OrbitAnchorKart(&context->anchor, context->timers[0], 0.26179934f, 0.26179934f)) {
+    if (item->OrbitAnchorKart(&context->anchor, context->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(item);
         return;
     }

@@ -1,5 +1,6 @@
 /* 0x80118858..0x80119234: the surprise box (ITEM_BIKURI_HAKO,
  * it_w_04_bikkuri.dat). */
+#include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -230,7 +231,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         self->position.z = wallPos.z;
     }
     self->AdvanceFallingDrop(0.0f, 0, &groundY);
-    float s = sinf(0.017453289f * (360.0f * sub->phase));
+    float s = sinf(DEG_TO_RAD(360.0f * sub->phase));
     self->position.y -= (1.8000000715255737 * s + 1.8000000715255737);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
@@ -240,7 +241,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
-    s = sinf(0.017453289f * (360.0f * sub->phase));
+    s = sinf(DEG_TO_RAD(360.0f * sub->phase));
     self->position.y += (1.8000000715255737 * s + 1.8000000715255737);
     if (self->RemoveHitEntry(sub->timers[0], 0)) {
         Item_HitOffAndStop(self);
@@ -250,7 +251,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {

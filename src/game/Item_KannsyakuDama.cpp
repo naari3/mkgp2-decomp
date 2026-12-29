@@ -1,5 +1,6 @@
 /* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
  * it_c_11_kansyakudama.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -41,13 +42,13 @@
  * kart or an item bursts (Effect_Kansyakudama_Update); pushed, it circles the
  * pusher; a fall or the hit registry dropping it make it fall and fade. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
-    { -0.12217302f, 0.20943946f, 0.0f },
-    { -0.14835295f, 0.13962631f, 0.0f },
-    { -0.17453289f, 0.069813155f, 0.0f },
-    { -0.069813155f, 0.0f, 0.0f },
-    { -0.017453289f, -0.069813155f, 0.0f },
-    { -0.09599309f, -0.13962631f, 0.0f },
-    { -0.043633223f, -0.20943946f, 0.0f }
+    { DEG_TO_RAD(-7.0f), DEG_TO_RAD(12.0f), 0.0f },
+    { DEG_TO_RAD(-8.5f), DEG_TO_RAD(8.0f), 0.0f },
+    { DEG_TO_RAD(-10.0f), DEG_TO_RAD(4.0f), 0.0f },
+    { DEG_TO_RAD(-4.0f), 0.0f, 0.0f },
+    { -DEG_TO_RAD(1.0f), DEG_TO_RAD(-4.0f), 0.0f },
+    { DEG_TO_RAD(-5.5f), DEG_TO_RAD(-8.0f), 0.0f },
+    { DEG_TO_RAD(-2.5f), DEG_TO_RAD(-12.0f), 0.0f }
 };
 
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */

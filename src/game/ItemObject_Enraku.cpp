@@ -1,5 +1,6 @@
 /* 0x800F091C..0x800F17F4: the smoke screen item (ITEM_ENRAKU,
  * it_b_04_enmaku.dat). */
+#include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
@@ -26,7 +27,7 @@
 #include "game/ItemTicks.h"
 
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, 0.0f, -1.570796f };
+static const Vec sHeldRotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
 
 /* Defined below. */
 static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w);
@@ -159,7 +160,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         }
         self->velocity.y += -0.1f;
         self->HomingScanAndSteer(&self->rotation.y, 1);
-        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
@@ -235,7 +236,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
         break;
     }
     self->velocity.y += -0.1f;
-    self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
     self->EaseScale(2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
@@ -280,7 +281,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self, &w->tether)) {
         Item_Finish(self);
     }
 }
@@ -296,7 +297,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
         break;
     }
     self->EaseScale(2.0f);
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }

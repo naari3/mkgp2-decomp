@@ -1,6 +1,7 @@
 /* Lakitu's start flag. Built with -inline deferred, which emits the
  * functions in reverse source order (target: SetKartDriver, Render, Tick,
  * destructor, constructor). */
+#include "game/DegToRad.h"
 #include "game/JyugemuFlag.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/clNormal3D.h"
@@ -54,7 +55,7 @@ inline int JyugemuFlag::Update() {
     HSD_JObjSetTranslateX(model->GetRootJObj(), scene->offsetX + matrix[0][3]);
     HSD_JObjSetTranslateY(model->GetRootJObj(), scene->offsetY + matrix[1][3]);
     HSD_JObjSetTranslateZ(model->GetRootJObj(), scene->offsetZ + matrix[2][3]);
-    HSD_JObjSetRotationY(model->GetRootJObj(), 0.017453292f * this->scene->yaw);
+    HSD_JObjSetRotationY(model->GetRootJObj(), MTXDegToRad(this->scene->yaw));
     model->Exec();
     model->DriveAnimMatrix();
     return 1;

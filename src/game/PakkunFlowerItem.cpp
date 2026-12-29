@@ -1,5 +1,6 @@
 /* 0x800FEE8C..0x80100284: the Piranha Plant item (ITEM_PAKKUN_FLOWER,
  * it_m_03_peach_pakun.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/PakkunFlowerWork.h"
 #include "game/ItemMotionInline.h"
@@ -191,9 +192,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, 1);
             self->rotation.y =
-                Angle_Wrap(2.8797927f + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
+                Angle_Wrap(DEG_TO_RAD(165.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
@@ -310,9 +311,9 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             break;
         }
         p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, 0.052359864f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, DEG_TO_RAD(3.0f));
         p2 = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, 0.052359864f);
+        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, DEG_TO_RAD(3.0f));
         self->EaseScale(4.5f);
         switch (hit = self->CheckCollision()) {
         case ITEMCOLL_NONE:
@@ -490,7 +491,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             hand->common.timers[0] = 30;
             hand->flowerReturn.step++;
         case 1:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
             if (dist < 100.0f) {
                 hand->sprite.SetAnim(2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
@@ -502,7 +503,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             }
             break;
         case 2:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(10.0f));
             if (hand->sprite.state == SPRITE_ANIM_DONE) {
                 ItemTracker_SetTrackPhase(hand, 0);
                 hand->flowerReturn.state = 0;

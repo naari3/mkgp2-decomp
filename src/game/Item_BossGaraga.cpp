@@ -1,5 +1,6 @@
 /* 0x8010A384..0x8010B664: the Boss Galaga item (ITEM_BOSS_GARAGA,
  * it_s_05_boss_gyaraga.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -47,7 +48,7 @@
  * or the end of its time make it fade; pushed, it circles the pusher. */
 
 static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
-static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
+static const Vec sHeldRotation = { DEG_TO_RAD(45.0f), DEG_TO_RAD(135.0f), 0.0f };
 
 /* Defined below. */
 static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -260,16 +261,16 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(0.17453289f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + self->rotation.x);
         break;
     }
     self->EaseScale(3.0f);
@@ -368,7 +369,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         if (1.0f != sub->u14.t || !sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
             Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, DEG_TO_RAD(90.0f), DEG_TO_RAD(10.0f));
         faceWeight = sub->u14.t;
         self->rotation.y = self->rotation.y * (1.0f - faceWeight) +
                            faceWeight * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
@@ -395,7 +396,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         Item_HideInFirstPerson(self, sub->target);
         if (sub->fx) {
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotX(-1.570796f, m, m);
+            Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
             Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
             Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
@@ -419,7 +420,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&carriedKartPos, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &carriedKartPos, &sub->anchor);
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     }
 }
@@ -427,10 +428,10 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 3.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

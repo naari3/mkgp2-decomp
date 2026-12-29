@@ -1,5 +1,6 @@
 /* clCrsDisp, the course minimap HUD (layout in game/types/clCrsDisp.h). */
 #include "game/clCrsDisp.h"
+#include "game/DegToRad.h"
 #include "game/types/clCrsDisp.h"
 #include "game/types/KartDriver.h"
 #include "game/types/ResCtrl.h"
@@ -183,7 +184,7 @@ inline void clCrsDisp::WorldToMap(float *ppx, float *ppz) {
     float &pz = *ppz;
     const MapInfo *mi;
     float rot = (mi = &kCourseMapInfo[CupIndex()][variant])->rot;
-    float ang = 0.017453292f * rot;
+    float ang = MTXDegToRad(rot);
     ang += rotation;
     float rx;
     float rz;

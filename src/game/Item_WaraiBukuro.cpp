@@ -1,5 +1,6 @@
 /* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
  * it_j_01_waraibukuro.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -166,7 +167,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.56f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.56f, self, 1);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -309,16 +310,16 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(0.17453289f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + self->rotation.x);
         break;
     }
 }
@@ -384,10 +385,10 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&w->offset, inv, self->position);
             w->u14.angle = 0.0f;
-            w->u18.amplitude = 0.785398f;
+            w->u18.amplitude = DEG_TO_RAD(45.0f);
             w->t = 0.0f;
             y0 = Vec3_ToYaw(&w->offset);
-            w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - y0)) / 0.17453289f;
+            w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - y0)) / DEG_TO_RAD(10.0f);
             if (0.03f < w->rate) {
                 w->rate = 0.03f;
             }
@@ -442,21 +443,21 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         switch (self->sprite.anim) {
         case 4:
-            if (0.785398f < w->u18.amplitude) {
-                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - 0.017453289f);
+            if (DEG_TO_RAD(45.0f) < w->u18.amplitude) {
+                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - DEG_TO_RAD(1.0f));
             }
             break;
         case 2:
-            if (0.785398f < w->u18.amplitude) {
-                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - 0.017453289f);
+            if (DEG_TO_RAD(45.0f) < w->u18.amplitude) {
+                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - DEG_TO_RAD(1.0f));
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4, 0.0f);
             }
             break;
         case 3:
-            if (w->u18.amplitude < 1.3089967f) {
-                w->u18.amplitude = Angle_Wrap(0.034906577f + w->u18.amplitude);
+            if (w->u18.amplitude < DEG_TO_RAD(75.0f)) {
+                w->u18.amplitude = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u18.amplitude);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4, 0.0f);
@@ -465,13 +466,13 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         switch (self->sprite.anim) {
         case 0:
-            w->u14.angle = Angle_Wrap(0.034906577f + w->u14.angle);
+            w->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u14.angle);
             break;
         case 2:
-            w->u14.angle = Angle_Wrap(0.034906577f + w->u14.angle);
+            w->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + w->u14.angle);
             break;
         case 3:
-            w->u14.angle = Angle_Wrap(0.078539796f + w->u14.angle);
+            w->u14.angle = Angle_Wrap(DEG_TO_RAD(4.5f) + w->u14.angle);
             break;
         }
         Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * sinf(w->u14.angle));
@@ -509,7 +510,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
         Vec3_Add_DestFirst(&self->position, &root, &w->offset);
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(10.0f));
         break;
     }
     self->EaseScale(0.8f * w->target->GetItemSizeFactor());
@@ -519,7 +520,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
-    Item_ReturnToOwnerAnim(self, &w->u14.tether, &w->u18.tetherScale, 0, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwnerAnim(self, &w->u14.tether, &w->u18.tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -534,7 +535,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
         break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->offset, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }

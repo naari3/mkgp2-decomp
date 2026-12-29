@@ -5,6 +5,7 @@
  * pieces (Item_ShellPile_Spawn); an item or a wall break it at once; a fall or
  * the end of its time make it tumble on and fade. */
 
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -124,7 +125,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, DEG_TO_RAD(-10.0f), &sub->anchor);
                 self->step = self->step + 1;
                 self->subStep = 0;
                 return;
@@ -153,9 +154,9 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.2f;
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
         self->rotation.y =
-            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
+            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
         self->EaseScale(3.0f);
         collision = self->CheckCollision();
         switch (collision) {
@@ -209,7 +210,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        float ratio = Math_FAbs(Angle_Wrap(self->rotation.x)) / 0.017453289f;
+        float ratio = Math_FAbs(Angle_Wrap(self->rotation.x)) / DEG_TO_RAD(1.0f);
         if (self->AdvanceFallingDrop((ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
@@ -220,11 +221,11 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->velocity.y *= -0.1f;
                 float pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                            self->position.y - groundY);
-                if (0.26179934f < Math_FAbs(pitch)) {
+                if (DEG_TO_RAD(15.0f) < Math_FAbs(pitch)) {
                     if (0.0f < pitch) {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
+                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - DEG_TO_RAD(15.0f)));
                     } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + pitch));
+                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + pitch));
                     }
                 }
                 if (sub->rollSeCh < 0) {
@@ -283,8 +284,8 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->velocity.y += -0.2f;
     Item_AccelForClass(self, 12.0f, 17.0f);
-    self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
-    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
+    self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(3.0f);
     if (self->CheckWallCollision(&wallResult, 0) != 0) {
         Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
@@ -294,11 +295,11 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y *= -0.1f;
         pitch =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < Math_FAbs(pitch)) {
+        if (DEG_TO_RAD(15.0f) < Math_FAbs(pitch)) {
             if (0.0f < pitch) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - DEG_TO_RAD(15.0f)));
             } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + pitch));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + pitch));
             }
         }
     }
@@ -327,12 +328,12 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
         self->EaseScale(3.0f);
-        self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
     }
 }
 
 /* Plain static helpers of Item_Tick_Egg, inlined there: defined
  * here, their constants open the unit's pool. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

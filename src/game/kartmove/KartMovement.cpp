@@ -6,6 +6,7 @@
  * kartmove/SpeedCurve.h: PhysicsStep is too long to expand them, so the
  * compiler generates one copy of each behind it. */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/KartMovement.h"
 #include "game/GameIds.h"
 #include "game/types/SuspParam.h"
@@ -345,7 +346,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             this->velocity.Add(velocity);
         }
     }
-    brake = Saturate<float>(spdScale * LUTTrig_SinRad(1.5707964f*(currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
+    brake = Saturate<float>(spdScale * LUTTrig_SinRad(MTXDegToRad(90.0f)*(currentSpeed/160.0f)+MTXDegToRad(270.0f))+1.0f, 0.3f, 1.0f);
     if (jumpBoost == 1 || unk2FD == 1) brake *= 0.9f*config->drag;
     else {
         Saturate<float>(0.3f+this->response, 0.0f, 1.0f);
@@ -613,7 +614,7 @@ void KartMovement::UpdateGroundContact() {
                 } else { compression = 0.0f; contact = 1; }
             } else {
                 compression = g_suspParams[i >> 1].limit;
-                float clearance = -10.0f * LUTTrig_SinRad(1.5707964f * up.y);
+                float clearance = -10.0f * LUTTrig_SinRad(MTXDegToRad(90.0f) * up.y);
                 float d = corner->y - h;
                 if (d < clearance) {
                     float delta = clearance - d;

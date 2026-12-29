@@ -1,6 +1,7 @@
 /* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
  * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
  * and others. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
@@ -66,7 +67,7 @@ static const PulseTable s_pulseTable = { {
 } };
 static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
 static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
-static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
+static const Vec s_congaHeldRotations = { 0.0f, DEG_TO_RAD(150.0f), 0.0f };
 
 /* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
 HammerPose g_hammerPoses[13][2] = {
@@ -306,9 +307,9 @@ void Item_Tick_Hammer(ItemObject *self) {
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
         Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(3.141592f * w->grow));
     }
-    rot.x = 0.017453289f * g_hammerPoses[self->variant][0].rot.x;
-    rot.y = 0.017453289f * g_hammerPoses[self->variant][0].rot.y;
-    rot.z = 0.017453289f * g_hammerPoses[self->variant][0].rot.z;
+    rot.x = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.x);
+    rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
+    rot.z = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.z);
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
@@ -465,14 +466,14 @@ void Item_Tick_Food(ItemObject *self) {
     if (g_handheldItemPoses[self->variant].onKart) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
-        rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
-        rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
-        rot.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        rot.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
+        rot.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
+        rot.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
         self->sprite.BuildJoint12EulerTransform(w->driver, ofs, rot, self->scale);
     } else {
-        rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
-        rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
-        rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        rot2.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
+        rot2.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
+        rot2.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
         self->HoldInHand(g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
@@ -617,9 +618,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        Item_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
     } else {
-        Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, 0);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         PulseTable tbl = s_pulseTable;
@@ -712,7 +713,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         }
         break;
     case ITEM_TOUMEI_KINOKO:
-        w->phase = Angle_Wrap(0.034906577f + w->phase);
+        w->phase = Angle_Wrap(DEG_TO_RAD(2.0f) + w->phase);
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
@@ -808,11 +809,11 @@ void Item_Tick_KartGear(ItemObject *self) {
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    rot.x = 0.017453289f * g_kartGearPoses[self->variant].rot.x;
-    rot.y = 0.017453289f * g_kartGearPoses[self->variant].rot.y;
-    rot.z = 0.017453289f * g_kartGearPoses[self->variant].rot.z;
+    rot.x = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.x);
+    rot.y = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.y);
+    rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
     if (self->kind == ITEM_REIKONKA) {
-        w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
+        w->u14.spin = Angle_Wrap(DEG_TO_RAD(5.0f) + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, 0,
@@ -950,12 +951,12 @@ void Item_Tick_Powerup(ItemObject *self) {
             self->sprite.alpha = 1.0f;
         }
         Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
-        rot.x = 0.017453289f * g_powerupPoses[self->variant].rot.x;
-        rot.y = 0.017453289f * g_powerupPoses[self->variant].rot.y;
-        rot.z = 0.017453289f * g_powerupPoses[self->variant].rot.z;
+        rot.x = DEG_TO_RAD(g_powerupPoses[self->variant].rot.x);
+        rot.y = DEG_TO_RAD(g_powerupPoses[self->variant].rot.y);
+        rot.z = DEG_TO_RAD(g_powerupPoses[self->variant].rot.z);
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
-            sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
+            sub->u14.angle = Angle_Wrap(DEG_TO_RAD(5.0f) + sub->u14.angle);
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y += (1.0f + sinf(sub->u14.angle)) / 2.0f;
         }
@@ -1100,7 +1101,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         work->u14.speed = 0.0f;
     }
     work->offset.y += work->u14.speed;
-    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
 
     if (work->driver != 0) {
         Mtx_TransposeToMtx44(m, work->driver->GetKartRootMtx());
@@ -1144,7 +1145,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
         }
     }
     sub->offset.y += sub->u14.angle;
-    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.y);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
@@ -1173,13 +1174,13 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         sub->timers[0] = 0;
         self->step++;
     case FAIRY_SPIRAL_OUT:
-        if (6.283184f < sub->u14.angle) {
-            sub->u14.angle -= 6.283184f;
+        if (DEG_TO_RAD(360.0f) < sub->u14.angle) {
+            sub->u14.angle -= DEG_TO_RAD(360.0f);
             self->step++;
         }
         break;
     case FAIRY_SPIRAL_IN:
-        if (6.283184f < sub->u14.angle) {
+        if (DEG_TO_RAD(360.0f) < sub->u14.angle) {
             self->step++;
         }
         break;
@@ -1203,8 +1204,8 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         Vec *p = &sub->offset;
         Vec3_ScaleXZ(p, p, h);
     }
-    Vec2_RotateY(&sub->offset, &sub->offset, 0.17453289f);
-    sub->u14.angle += 0.17453289f;
+    Vec2_RotateY(&sub->offset, &sub->offset, DEG_TO_RAD(10.0f));
+    sub->u14.angle += DEG_TO_RAD(10.0f);
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
@@ -1219,7 +1220,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
-            Angle_Wrap(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
+            Angle_Wrap(DEG_TO_RAD(90.0f) + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), DEG_TO_RAD(90.0f));
     }
     if (sub->timers[0] == 0) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
@@ -1252,7 +1253,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     case MSHIELD_GHOSTS_OUT: /* Children have been spawned; continue the orbit below. */
         break;
     case ITEM_STEP_SETUP:
-        w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
+        w->u14.angle = DEG_TO_RAD(360.0f) - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
         SoundMgr_PlaySE_Positional(SE_MONSTER_SHIELD, self->position, 0);
         self->step++;
@@ -1270,8 +1271,8 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         break;
     }
 
-    Vec2_RotateY(&w->offset, &w->offset, 0.20943946f);
-    w->u14.angle -= 0.20943946f;
+    Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(12.0f));
+    w->u14.angle -= DEG_TO_RAD(12.0f);
     if (w->u14.angle < 0.0f) {
         self->sprite.animated = 0;
         Item_SetState(self, ITEM_STATE_DONE);
@@ -1343,16 +1344,16 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         Vec3_Set(&w->offset, 0.0f, 3.0f, 5.0f);
         if (self->variant == 1) {
-            Vec2_RotateY(&w->offset, &w->offset, 2.0943947f);
+            Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(120.0f));
         }
         if (self->variant == 2) {
-            Vec2_RotateY(&w->offset, &w->offset, 4.1887894f);
+            Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(240.0f));
         }
         w->timers[0] = 600;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         self->scale = 2.0f * w->driver->GetItemSizeFactor();
-        Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
+        Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(5.0f));
         if (w->driver != 0) {
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Vec3_Scale(w->driver->GetItemSizeFactor(), &scaled, &w->offset);

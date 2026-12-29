@@ -1,4 +1,5 @@
 /* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -32,7 +33,7 @@
 #include "game/ItemTicks.h"
 
 static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, DEG_TO_RAD(-45.0f), 0.0f };
 
 /* Defined below. */
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
@@ -149,7 +150,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 sub->u00.directHit = 1;
-                Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &sub->anchor);
+                Item_InitLaunchFromKart(5.0f, DEG_TO_RAD(-10.0f), self, &sub->anchor);
                 self->step = self->step + 1;
                 self->subStep = 0;
                 return;
@@ -179,9 +180,9 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.2f;
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
         self->rotation.y =
-            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
+            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
         self->EaseScale(5.0f);
         collision = self->CheckCollision();
         switch (collision) {
@@ -255,13 +256,13 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->directHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
-                if (0.26179934f < Math_FAbs(self->rotation.z)) {
+                if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(self->rotation.z - 0.26179934f));
+                                     0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
                     } else {
                         Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(0.26179934f + self->rotation.z));
+                                     0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
                     }
                 }
                 if (sub->rollSeCh < 0) {
@@ -326,8 +327,8 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.y += -0.2f;
     self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
-    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
+    self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
     if (self->CheckWallCollision(&normal, 0)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
@@ -336,11 +337,11 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y *= -0.2f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < Math_FAbs(self->rotation.z)) {
+        if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
             } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
             }
         }
     }
@@ -368,14 +369,14 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
         item->EaseScale(5.0f);
-        item->rotation.x = Angle_Wrap(0.26179934f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + item->rotation.x);
     }
 }
 
 /* Plain static helpers of Item_Tick_Taru, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {

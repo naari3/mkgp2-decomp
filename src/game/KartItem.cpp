@@ -8,6 +8,7 @@
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/KartItem.h"
 #include "game/types/RaceContextArray.h"
@@ -2475,7 +2476,7 @@ int KartDriver::UpdateEquipped() {
 
         PSMTXCopy(matrixSource, m);
         m[0][3] = m[1][3] = m[2][3] = 0.0f;
-        PSMTXRotRad(rot, 'Y', 0.017453292f * -spinAngle);
+        PSMTXRotRad(rot, 'Y', MTXDegToRad(-spinAngle));
         PSMTXConcat(rot, m, m);
         if (spinFrame > 1 && spinFrame < 11) {
             if ((spinAngle += 20.0f) >= 200.0f) {

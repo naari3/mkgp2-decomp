@@ -1,6 +1,7 @@
 /* clWCSnow (0x80197130..0x80197F24): the falling snow particles, drawn
  * while the camera is inside one of two zones of the Wario cup's course
  * (sSnowZones) and moved with the camera. Deferred function order. */
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -229,7 +230,7 @@ void clWCSnow::Draw() {
         float aspect;
         Vec pos;
         scene->GetPerspective(&angle, &aspect);
-        float height = tan(0.5f * (0.01745329238474369f * angle));
+        float height = tan(0.5f * (MTXDegToRad(angle)));
         width = height * aspect;
         GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
         Mtx m;

@@ -131,7 +131,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     previous.z=position.z;
     angularVelocity=0.0f;
     speed=0.0f;
-    matrixYaw=0.017453292f*GetCourseStartYaw();
+    matrixYaw=MTXDegToRad(GetCourseStartYaw());
     yaw=matrixYaw;
     roll=0.0f;
     world.Identity();
@@ -230,8 +230,8 @@ extern "C" {
 }
 
 static void groundedAngle(float &a) {
-    while (3.1415927f <= a) a-=6.2831855f;
-    while (a < -3.1415927f) a+=6.2831855f;
+    while (3.1415927f <= a) a-=MTXDegToRad(360.0f);
+    while (a < -3.1415927f) a+=MTXDegToRad(360.0f);
 }
 /* The same for a value built in place. */
 static float groundedAngleOf(float a) { groundedAngle(a); return a; }
@@ -509,7 +509,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float turn=0.1f*(speedFactor*(normalized*distanceFactor));
     if (turnStep) {
         float oldTurn = angularVelocity;
-        float retainedTurn=0.017453292f*oldTurn;
+        float retainedTurn=MTXDegToRad(oldTurn);
         turn -= retainedTurn;
         turn /= turnStep;
         float fraction=turn;
@@ -521,7 +521,7 @@ void clEnemyRunInterface::GroundedMovement() {
         /* Read again: with one read the product above is reused here, and
          * the target multiplies a second time. */
         oldTurn = angularVelocity;
-        retainedTurn=0.017453292f*oldTurn;
+        retainedTurn=MTXDegToRad(oldTurn);
         turn *= turnStep;
         turn+=retainedTurn;
     }
@@ -548,7 +548,7 @@ void clEnemyRunInterface::GroundedMovement() {
     if (roll<slip) roll+=step;
     if (30.0f<roll) roll=30.0f;
     if (roll<-30.0f) roll=-30.0f;
-    float slipYaw=0.017453292f*roll;
+    float slipYaw=MTXDegToRad(roll);
     matrixYaw=this->yaw+slipYaw;
     TravelForward();
 }
@@ -589,8 +589,8 @@ static float raiseRivalAngle(float angle, float bound, float turn) {
     return angle;
 }
 static float normalizeRivalAngle(float angle) {
-    angle=reduceRivalAngle(angle,3.1415927f,6.2831855f);
-    return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
+    angle=reduceRivalAngle(angle,3.1415927f,MTXDegToRad(360.0f));
+    return raiseRivalAngle(angle,-3.1415927f,MTXDegToRad(360.0f));
 }
 /* The nearest kart, if it is within g_enemyAvoidAngle of this kart's heading. */
 inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {
@@ -656,7 +656,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
         if(b->flag<0) b=path->GetWaypointPtr(0);
         yaw=a->SegmentYaw(b);
     } else yaw=GetCourseStartYaw();
-    yaw=1.5707964f+yaw;
+    yaw=MTXDegToRad(90.0f)+yaw;
     float s=LUTTrig_SinRad(yaw);
     float c=LUTTrig_CosRad(yaw);
     float distance=1e+03f;
@@ -1057,9 +1057,9 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                 Mtx4x4_TransposeTo4x3(matrix, rotationMatrix[0]);
                 HSD_MtxGetRotation(rotationMatrix, rotation);
                 Vec angles = {0.0f, 0.0f, 0.0f};
-                angles.x = 0.017453292f * rotation[0];
-                angles.y = 0.017453292f * rotation[1];
-                angles.z = 0.017453292f * rotation[2];
+                angles.x = MTXDegToRad(rotation[0]);
+                angles.y = MTXDegToRad(rotation[1]);
+                angles.z = MTXDegToRad(rotation[2]);
                 Vec position = {0.0f, 0.0f, 0.0f};
                 position.x = matrix[12];
                 position.y = matrix[13];

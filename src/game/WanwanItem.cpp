@@ -1,4 +1,5 @@
 /* 0x800F7AFC..0x800F8FD8: the chomp item (ITEM_WANWAN, it_l_05_wanwan.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
@@ -70,11 +71,11 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         break;
     case ITEM_REACT_FELL:
         self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         break;
     case ITEM_REACT_TIMEOUT:
         self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         break;
     }
     Slow(self);
@@ -168,7 +169,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint((-2.0f), DEG_TO_RAD(30.0f), 0.2f, self, 1);
             Item_HideInFirstPerson(self, work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -220,9 +221,9 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         self->AccelClampVelocity(g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, 0.087266445f);
+        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, DEG_TO_RAD(5.0f));
         self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         self->EaseScale(1.5f);
         if (self->sprite.anim == 1 && self->sprite.state == 1) {
             Item_StartSpriteAnim(self, 2);
@@ -238,9 +239,9 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             if (work->timers[1] == 0) {
                 for (i = 0, p = probes; i < 2; i++, p++) {
                     if (i != 0) {
-                        ang = Angle_Wrap((-0.785398f) + work->u14.angle);
+                        ang = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->u14.angle);
                     } else {
-                        ang = Angle_Wrap(0.785398f + work->u14.angle);
+                        ang = Angle_Wrap(DEG_TO_RAD(45.0f) + work->u14.angle);
                     }
                     Vec3_Set(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
@@ -258,18 +259,18 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
                     for (i = 0; i < 2; i++) {
                         if (i != 0) {
-                            ang = Angle_Wrap((-1.570796f) + work->u14.angle);
+                            ang = Angle_Wrap((DEG_TO_RAD(-90.0f)) + work->u14.angle);
                         } else {
-                            ang = Angle_Wrap(1.570796f + work->u14.angle);
+                            ang = Angle_Wrap(DEG_TO_RAD(90.0f) + work->u14.angle);
                         }
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
                         Vec3_Add_DestFirst(&side, &side, &self->position);
                         if (ItemObject_RaycastWall(self->position, side, &hit2, &hit2) != 0) {
                             if (i == 0) {
-                                Vec2_RotateY(&self->velocity, &self->velocity, (-0.17453289f));
+                                Vec2_RotateY(&self->velocity, &self->velocity, (DEG_TO_RAD(-10.0f)));
                             } else {
-                                Vec2_RotateY(&self->velocity, &self->velocity, 0.17453289f);
+                                Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(10.0f));
                             }
                         }
                     }
@@ -360,11 +361,11 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                 if (self->subStep != WANWAN_RUN_LAST_HOP) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
-                                                   Vec3_Magnitude(&self->velocity), (-0.26179934f));
+                                                   Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-15.0f)));
                     return;
                 }
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
-                                               Vec3_Magnitude(&self->velocity), (-0.5235987f));
+                                               Vec3_Magnitude(&self->velocity), (DEG_TO_RAD(-30.0f)));
                 Item_HitOff(self);
                 Item_React(self, ITEM_REACT_TIMEOUT);
                 return;
@@ -382,7 +383,7 @@ static void Slow(ItemObject *self) {
 }
 
 static float TipForward(float x) {
-    return Angle_Wrap(x - 0.10471973f);
+    return Angle_Wrap(x - DEG_TO_RAD(6.0f));
 }
 
 static void Fall(ItemObject *self) {
@@ -407,7 +408,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
                                     &work->u14.tether) != 0) {
         Item_Finish(self);
     }

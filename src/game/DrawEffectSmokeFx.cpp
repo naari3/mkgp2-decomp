@@ -1,6 +1,7 @@
 /* DrawEffect callbacks, 0x800C27D4..0x800C4C30: hearts, the surprise ball,
  * star rings, Wario's gas, smoke clouds, sparkles (eff_kira2.dat), the oil
  * pool, the rakugaki pen's ink, the kakukaku smoke and Peach's feathers. */
+#include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -156,12 +157,12 @@ void Effect_StarRing_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    group->turn.yaw = Angle_Wrap(0.13962631f + group->turn.yaw);
+    group->turn.yaw = Angle_Wrap(DEG_TO_RAD(8.0f) + group->turn.yaw);
     for (i = 0; i < 3; ++i) {
         DrawEffect *child = group->children[i];
         if (child) {
-            SmokeVec angles = { { 0.0f, 2.0943947f, 4.1887894f } };
-            SmokeVec tilts = { { -0.34906578f, 0.0f, 0.34906578f } };
+            SmokeVec angles = { { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) } };
+            SmokeVec tilts = { { DEG_TO_RAD(-20.0f), 0.0f, DEG_TO_RAD(20.0f) } };
             Vec3_Set(&child->pos, 0.0f, 0.0f, 5.0f);
             Vec2_RotateY(&group->children[i]->pos, &group->children[i]->pos, group->turn.yaw + angles.v[i]);
             Vec2_RotateX(&group->children[i]->pos, &group->children[i]->pos, tilts.v[i]);
@@ -294,26 +295,26 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     Mtx44_GetTranslation_RowMajor(&translation, source);
     {
         RingVec scales = { { 0.8f, 0.6f, 0.4f } };
-        RingVec offsets = { { 0.0f, 0.5235987f, 0.87266445f } };
+        RingVec offsets = { { 0.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(50.0f) } };
         float signs[2] = { -1.0f, 1.0f };
         DrawEffectWork *ring = &work;
         Vec3_Copy(&pos, &translation);
         rot.y = angle;
         this->scale = scale;
         slot.alpha = opacity;
-        ring->turn.yaw = Angle_Wrap(0.087266445f + ring->turn.yaw);
+        ring->turn.yaw = Angle_Wrap(DEG_TO_RAD(5.0f) + ring->turn.yaw);
         for (int i = 0; i < 6; ++i) {
             if (ring->children[i]) {
                 switch (ring->flags[0]) {
                 case 0:
                     orientation = Angle_Wrap(
                         (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + rot.y);
-                    tilt *= 0.17453289f * sinf(2.0f * orientation);
+                    tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
                     break;
                 case 1:
                     orientation = Angle_Wrap(
-                        (1.570796f * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
-                    tilt *= 0.17453289f * sinf(2.0f * orientation);
+                        (DEG_TO_RAD(90.0f) * (tilt = signs[i / 3]) + rot.y) - 1.5f * offsets.value[i % 3]);
+                    tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
                     break;
                 }
                 child = ring->children[i];
@@ -354,7 +355,7 @@ void Effect_Heart_Update(DrawEffect *self) {
         break;
     }
 
-    self->work.turn.yaw = Angle_Wrap(0.10471973f + self->work.turn.yaw);
+    self->work.turn.yaw = Angle_Wrap(DEG_TO_RAD(6.0f) + self->work.turn.yaw);
     if (self->work.timers[0] != 0) {
         self->slot.alpha += 0.2f;
         if (1.0f < self->slot.alpha) {
@@ -410,7 +411,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
                     Vec3_Copy(&puff->pos, &self->pos);
-                    puff->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+                    puff->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
                     puff->slot.SetRotationZ(puff->rot.z);
                     puff->scale = Rand_RangeFloat(0.6f, 0.8f);
                     Vec3_Scale(0.15f, &puff->vel, &self->vel);
@@ -522,7 +523,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
-            self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+            self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
             if (Rand_RangeIntMax(15) % 2) {
                 self->work.pulseFan.spinDir = 1.0f;
             } else {
@@ -535,12 +536,12 @@ void Effect_Kira2_Update(DrawEffect *self) {
         }
         { self->slot.SetPositionFromVec(self->pos); }
         self->rot.z =
-            Angle_Wrap(0.017453289f * (2.0f * self->work.pulseFan.spinDir) + self->rot.z);
+            Angle_Wrap(DEG_TO_RAD(2.0f * self->work.pulseFan.spinDir) + self->rot.z);
         self->slot.SetRotationZ(self->rot.z);
         if (self->work.pulseFan.t < 0.5f) {
-            pulse = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
+            pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
         } else {
-            pulse = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
+            pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
         }
         self->slot.SetScaleUniform(pulse * (self->scale * self->work.pulseFan.size));
         self->work.pulseFan.t += 0.027777778f;
@@ -588,7 +589,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
                 self->work.splash.t = 1.0f;
             }
             {
-                float grow = sinf(0.017453289f * (90.0f * self->work.splash.t));
+                float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
                 self->scale = 4.5f * grow;
             }
             dirty = 1;
@@ -619,7 +620,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
             return;
         }
         {
-            float shrink = sinf(1.570796f * self->work.splash.t);
+            float shrink = sinf(DEG_TO_RAD(90.0f) * self->work.splash.t);
             self->scale = self->work.splash.startScale * (1.0f - shrink);
         }
         dirty = 1;
@@ -784,12 +785,12 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                         phase += 0.008333334f;
                         if (1.0f < phase) {
                             phase = 0.0f;
-                            CH->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+                            CH->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
                         }
                         CH->work.ramp.t = phase;
                         CH->pos.y += riseHeight * phase + -1.0f;
                         CH->rot.z = Angle_Wrap(0.006544983f + CH->rot.z);
-                        float wave = sinf(0.017453289f * (360.0f * phase + 270.0f));
+                        float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
                         CH->slot.alpha *= ((1.0f + wave) / 2.0f);
                     }
                     if (i != 0) {
@@ -819,12 +820,12 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         } else {
             self->work.timers[0] = 10;
         }
-        self->rot.x = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->rot.y = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.tumble.spinX = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
-        self->work.tumble.spinY = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->rot.x = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->rot.y = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.tumble.spinX = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->work.tumble.spinY = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
-        Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
         if (self->work.driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }

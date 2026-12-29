@@ -5,6 +5,7 @@
  */
 #include <dolphin/gx.h>
 
+#include "game/DegToRad.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
@@ -55,7 +56,7 @@ ConfettiField::ConfettiField() {
     PreviewLight_Acquire();
     size = 0.18f;
     spawnInterval = 10;
-    spinSpeed = 0.017453292f;
+    spinSpeed = MTXDegToRad(1.0f);
     swaySpeed = 0.1f;
     fallSpeed = 0.05f;
     pieces = new Confetti[CONFETTI_PIECES];

@@ -1,5 +1,6 @@
 /* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
  * ITEM_FIRE_BALL_L). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -152,7 +153,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    w->frame = Angle_Wrap(0.10471973f + w->frame);
+    w->frame = Angle_Wrap(DEG_TO_RAD(6.0f) + w->frame);
     float s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
@@ -404,7 +405,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart: sparks and circles it for 30 frames. */
@@ -418,7 +419,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
         break;
     }
     self->EaseScale(1.2f);
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }
@@ -446,14 +447,14 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
             case 2:
             case 3:
             case 4:
-                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                Vec2_RotateY(&dir, &dir, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
+                Vec2_RotateY(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 break;
             case 1:
             case 5:
-                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
                 Vec2_RotateY(&dir, &dir,
-                             Angle_Wrap(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
+                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + yaw));
                 break;
             case 6:
                 Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);

@@ -7,6 +7,7 @@
  * advances their frames; Draw draws those whose zone mask includes the
  * camera's zone and whose bounding sphere is in view (see clModel::Draw).
  */
+#include "game/DegToRad.h"
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
@@ -416,7 +417,7 @@ static const ModelEntry sCup1Course2Long[2] = {
     { 0, 0 }
 };
 static const ModelParam sPlace_DKA_kino = { { 1030.647f, 19.2742f, 130.6041f }, 0.0f, 0.0f, 0.0f };
-static const ModelParam sPlace_DKA_kino_2_2 = { { -25.1618f, 77.9221f, -838.114f }, 0.0f, 1.5707964f, 0.0f };
+static const ModelParam sPlace_DKA_kino_2_2 = { { -25.1618f, 77.9221f, -838.114f }, 0.0f, MTXDegToRad(90.0f), 0.0f };
 static const ModelParam sPlace_DKA_kino_2 = { { 1013.969f, 23.8873f, 541.3069f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_DKA_kino_3 = { { 126.2904f, 4.7678f, 354.2849f }, 0.0f, 0.93999946f, 0.0f };
 static const ModelParam sPlace_DKA_kino_2_3 = { { 7.6885f, 69.2606f, -724.418f }, 0.0f, 1.0920001f, 0.0f };
@@ -434,8 +435,8 @@ static const ModelDef sDefs_DKA_kino_2[4] = {
 };
 static const ModelParam sPlace_DKA_monkey_2_2 = { { 1004.685f, 19.0025f, 393.4964f }, 0.0f, -1.6099948f, 0.0f };
 static const ModelParam sPlace_DKA_monkey = { { 122.9054f, 115.9776f, 298.0747f }, 0.0f, -0.6799995f, 0.0f };
-static const ModelParam sPlace_DKA_monkey_2_3 = { { 1004.597f, 21.65f, 515.552f }, 0.0f, -1.5707964f, 0.0f };
-static const ModelParam sPlace_DKA_monkey_2 = { { 126.7017f, 5.528f, 396.0356f }, -0.07607366f, -0.87266463f, 0.08726646f };
+static const ModelParam sPlace_DKA_monkey_2_3 = { { 1004.597f, 21.65f, 515.552f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
+static const ModelParam sPlace_DKA_monkey_2 = { { 126.7017f, 5.528f, 396.0356f }, -0.07607366f, MTXDegToRad(-50.0f), MTXDegToRad(5.0f) };
 static const ModelDef sDefs_DKA_monkey[3] = {
     { "DKA_chara_monkey_B_joint", MODEL_POS_ROT, 20.0f, 100.0f, 0x9, &sPlace_DKA_monkey, -1 },
     { "DKA_chara_monkey_C_joint", MODEL_POS_ROT, 20.0f, 100.0f, 0x9, &sPlace_DKA_monkey_2, -1 },
@@ -470,14 +471,14 @@ static const ModelEntry sCup2Long[3] = {
     { "DKA_monkey.dat", sDefs_DKA_monkey_2 },
     { 0, 0 }
 };
-static const ModelParam sPlace_map_chara_crane_A = { { 2490.0f, 215.0f, -3035.0f }, 0.0f, -2.740167f, 0.0f };
-static const ModelParam sPlace_map_chara_crane_A_2 = { { 3795.0f, 195.0f, -3740.0f }, 0.0f, -0.5934119f, 0.0f };
+static const ModelParam sPlace_map_chara_crane_A = { { 2490.0f, 215.0f, -3035.0f }, 0.0f, MTXDegToRad(-157.0f), 0.0f };
+static const ModelParam sPlace_map_chara_crane_A_2 = { { 3795.0f, 195.0f, -3740.0f }, 0.0f, MTXDegToRad(-34.0f), 0.0f };
 static const ModelDef sDefs_map_chara_crane_A[3] = {
     { 0, MODEL_POS_ROT, 350.0f, 200.0f, 0xD, &sPlace_map_chara_crane_A, -1 },
     { 0, MODEL_POS_ROT, 350.0f, 200.0f, 0xD, &sPlace_map_chara_crane_A_2, -1 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_map_chara_tv_s_A = { { -276.391f, 0.0f, -4553.24f }, 0.0f, 1.0471976f, 0.0f };
+static const ModelParam sPlace_map_chara_tv_s_A = { { -276.391f, 0.0f, -4553.24f }, 0.0f, MTXDegToRad(60.0f), 0.0f };
 static const ModelParam sPlace_map_chara_tv_A = { { 3679.787f, 8.0f, -2630.81f }, -0.017674949f, 3.9829252f, 0.025658086f };
 static const ModelDef sDefs_map_chara_tv_s_A[2] = {
     { 0, MODEL_POS_ROT, 130.0f, 120.0f, 0x15, &sPlace_map_chara_tv_s_A, -1 },
@@ -533,7 +534,7 @@ static const ModelEntry sCup3Course2Long[4] = {
     { "map_chara_warigate_C.dat", sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
-static const ModelParam sPlace_pac_jr = { { 340.0f, 3.0f, -580.0f }, 0.0f, -1.5707964f, 0.0f };
+static const ModelParam sPlace_pac_jr = { { 340.0f, 3.0f, -580.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
 static const ModelDef sDefs_pac_jr[2] = {
     { 0, MODEL_POS_ROT, 26.0f, 60.0f, 0xC, &sPlace_pac_jr, -1 },
     { 0, MODEL_END },
@@ -551,7 +552,7 @@ static const ModelDef sDefs_pac_turi_2[2] = {
     { 0, MODEL_POS_ROT, 50.0f, 120.0f, 0x4, &sPlace_pac_turi, 0x2 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_pac_father = { { -4064.0f, 213.0f, -607.0f }, 0.0f, -2.5307274f, 0.0f };
+static const ModelParam sPlace_pac_father = { { -4064.0f, 213.0f, -607.0f }, 0.0f, MTXDegToRad(-145.0f), 0.0f };
 static const ModelParam sPlace_pac_father_2 = { { -4020.0f, 242.0f, -222.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelDef sDefs_pac_father[3] = {
     { "pac_chara_pac_father_goo_joint", MODEL_POS_ROT, 25.0f, 60.0f, 0x8, &sPlace_pac_father, -1 },
@@ -563,7 +564,7 @@ static const ModelDef sDefs_pac_father_2[3] = {
     { "pac_chara_father_pa_joint", MODEL_POS_ROT, 25.0f, 60.0f, 0x8, &sPlace_pac_father_2, 0x2 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_pac_friend = { { 340.0f, 3.0f, -540.0f }, 0.0f, -1.5707964f, 0.0f };
+static const ModelParam sPlace_pac_friend = { { 340.0f, 3.0f, -540.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
 static const ModelDef sDefs_pac_friend[2] = {
     { 0, MODEL_POS_ROT, 20.0f, 60.0f, 0xC, &sPlace_pac_friend, -1 },
     { 0, MODEL_END },
@@ -572,7 +573,7 @@ static const ModelDef sDefs_pac_friend_2[2] = {
     { 0, MODEL_POS_ROT, 20.0f, 60.0f, 0xC, &sPlace_pac_friend, 0x2 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_pac_lady = { { -343.0f, 4.0f, -480.0f }, 0.0f, 1.5707964f, 0.0f };
+static const ModelParam sPlace_pac_lady = { { -343.0f, 4.0f, -480.0f }, 0.0f, MTXDegToRad(90.0f), 0.0f };
 static const ModelDef sDefs_pac_lady[2] = {
     { 0, MODEL_POS_ROT, 20.0f, 60.0f, 0xC, &sPlace_pac_lady, -1 },
     { 0, MODEL_END },
@@ -760,8 +761,8 @@ static const ModelEntry sCup4Course3LongReverse[9] = {
 static const ModelParam sPlace_KPC_d_pacn = { { 1104.0f, 0.0f, 1910.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_2 = { { 885.0f, 0.0f, 1910.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_3 = { { 1000.0f, 0.0f, 2282.0f }, 0.0f, 3.1415927f, 0.0f };
-static const ModelParam sPlace_KPC_d_pacn_2_2 = { { 994.0f, 0.0f, -3304.0f }, 0.0f, -1.3962634f, 0.0f };
-static const ModelParam sPlace_KPC_d_pacn_2_3 = { { 672.0f, 0.0f, -3260.5f }, 0.0f, 1.6667894f, 0.0f };
+static const ModelParam sPlace_KPC_d_pacn_2_2 = { { 994.0f, 0.0f, -3304.0f }, 0.0f, MTXDegToRad(-80.0f), 0.0f };
+static const ModelParam sPlace_KPC_d_pacn_2_3 = { { 672.0f, 0.0f, -3260.5f }, 0.0f, MTXDegToRad(95.5f), 0.0f };
 static const ModelDef sDefs_KPC_d_pacn[4] = {
     { "KPC_chara_KPC_d_pacn_red_joint", MODEL_POS_ROT, 30.0f, 60.0f, 0x9, &sPlace_KPC_d_pacn, -1 },
     { "KPC_chara_KPC_d_pacn_gr_joint", MODEL_POS_ROT, 30.0f, 60.0f, 0x9, &sPlace_KPC_d_pacn_2, -1 },
@@ -773,12 +774,12 @@ static const ModelDef sDefs_KPC_d_pacn_2[3] = {
     { "KPC_chara_KPC_d_pacn_gr_joint", MODEL_POS_ROT, 30.0f, 60.0f, 0x9, &sPlace_KPC_d_pacn_2_3, -1 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_KPC_g_pacn = { { 720.0f, 85.0f, 2015.0f }, 0.0f, 1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_2 = { { 720.0f, 99.0f, 2125.0f }, 0.0f, 1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_3 = { { 720.0f, 86.0f, 2200.0f }, 0.0f, 1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_2_2 = { { 675.0f, 77.0f, 2009.0f }, 0.0f, -1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_2_3 = { { 675.0f, 96.0f, 2070.0f }, 0.0f, -1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_g_pacn_2_4 = { { 675.0f, 82.0f, 2204.0f }, 0.0f, -1.5707964f, 0.0f };
+static const ModelParam sPlace_KPC_g_pacn = { { 720.0f, 85.0f, 2015.0f }, 0.0f, MTXDegToRad(90.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_2 = { { 720.0f, 99.0f, 2125.0f }, 0.0f, MTXDegToRad(90.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_3 = { { 720.0f, 86.0f, 2200.0f }, 0.0f, MTXDegToRad(90.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_2_2 = { { 675.0f, 77.0f, 2009.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_2_3 = { { 675.0f, 96.0f, 2070.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
+static const ModelParam sPlace_KPC_g_pacn_2_4 = { { 675.0f, 82.0f, 2204.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_3_2 = { { 769.0f, 79.0f, -3433.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_3_3 = { { 867.0f, 88.0f, -3433.0f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_3_4 = { { 910.0f, 78.0f, -3433.0f }, 0.0f, 0.0f, 0.0f };
@@ -815,15 +816,15 @@ static const ModelDef sDefs_KPC_g_pacn_4[7] = {
     { "KPC_chara_KPC_g_pacn_red_joint", MODEL_POS_ROT, 40.0f, 60.0f, 0x1, &sPlace_KPC_g_pacn_4_3, -1 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_KPC_dosn = { { 1970.0f, 0.0f, -1220.0f }, 0.0f, -1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_2 = { { 1970.0f, 0.0f, -957.0f }, 0.0f, -1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_3 = { { 1970.0f, 0.0f, -710.0f }, 0.0f, -1.5707964f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_4 = { { -567.0f, 5.5f, -1869.5f }, 0.0f, 2.268928f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_5 = { { -567.0f, 5.5f, -1649.0f }, 0.0f, 2.268928f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_6 = { { -567.0f, 5.5f, -1437.5f }, 0.0f, 2.268928f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_7 = { { -1131.5f, 101.0f, 2742.5f }, 0.0f, 2.7925267f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_8 = { { -1157.0f, 25.5f, 2553.0f }, 0.0f, 2.7925267f, 0.0f };
-static const ModelParam sPlace_KPC_dosn_9 = { { -1079.0f, 11.2f, 2389.0f }, 0.0f, 2.7925267f, 0.0f };
+static const ModelParam sPlace_KPC_dosn = { { 1970.0f, 0.0f, -1220.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_2 = { { 1970.0f, 0.0f, -957.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_3 = { { 1970.0f, 0.0f, -710.0f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_4 = { { -567.0f, 5.5f, -1869.5f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_5 = { { -567.0f, 5.5f, -1649.0f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_6 = { { -567.0f, 5.5f, -1437.5f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_7 = { { -1131.5f, 101.0f, 2742.5f }, 0.0f, MTXDegToRad(160.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_8 = { { -1157.0f, 25.5f, 2553.0f }, 0.0f, MTXDegToRad(160.0f), 0.0f };
+static const ModelParam sPlace_KPC_dosn_9 = { { -1079.0f, 11.2f, 2389.0f }, 0.0f, MTXDegToRad(160.0f), 0.0f };
 static const ModelDef sDefs_KPC_dosn[10] = {
     { "KPC_chara_KPC_dosn_blue_joint", MODEL_POS_ROT, 80.0f, 120.0f, 0x9, &sPlace_KPC_dosn, -1 },
     { "KPC_chara_KPC_dosn_yellow_joint", MODEL_POS_ROT, 80.0f, 120.0f, 0x9, &sPlace_KPC_dosn_2, -1 },
@@ -845,7 +846,7 @@ static const ModelDef sDefs_KPC_dosn_2[7] = {
     { "KPC_chara_KPC_dosn_red_joint", MODEL_POS_ROT, 80.0f, 120.0f, 0x9, &sPlace_KPC_dosn_9, -1 },
     { 0, MODEL_END },
 };
-static const ModelParam sPlace_koopa_jr = { { -680.0f, 166.5f, -15.5f }, 0.0f, 1.5707964f, 0.0f };
+static const ModelParam sPlace_koopa_jr = { { -680.0f, 166.5f, -15.5f }, 0.0f, MTXDegToRad(90.0f), 0.0f };
 static const ModelDef sDefs_koopa_jr[2] = {
     { 0, MODEL_POS_ROT, 60.0f, 110.0f, 0xD, &sPlace_koopa_jr, -1 },
     { 0, MODEL_END },
@@ -956,21 +957,21 @@ static const ModelDef sDefs_RBA_anim_al_r[12] = {
     { 0, MODEL_END },
 };
 static const ModelParam sPlace_obj_geso = { { -5148.41f, -1994.93f, 1852.05f }, 0.0f, 3.1415927f, 0.0f };
-static const ModelParam sPlace_obj_geso_2 = { { -1690.64f, -2460.75f, 2915.615f }, 0.0f, 2.0943952f, 0.0f };
+static const ModelParam sPlace_obj_geso_2 = { { -1690.64f, -2460.75f, 2915.615f }, 0.0f, MTXDegToRad(120.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_3 = { { -7203.06f, -2678.26f, 5456.027f }, 0.0f, 0.0f, 0.0f };
-static const ModelParam sPlace_obj_geso_2_2 = { { -3830.04f, -1173.05f, 1667.792f }, 0.0f, -1.0471976f, 0.0f };
-static const ModelParam sPlace_obj_geso_2_3 = { { -5415.99f, -1463.51f, 729.767f }, 0.0f, 0.6981317f, 0.0f };
+static const ModelParam sPlace_obj_geso_2_2 = { { -3830.04f, -1173.05f, 1667.792f }, 0.0f, MTXDegToRad(-60.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_2_3 = { { -5415.99f, -1463.51f, 729.767f }, 0.0f, MTXDegToRad(40.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_2_4 = { { -3190.2f, -3112.55f, 4308.61f }, 0.0f, 0.0f, 0.0f };
-static const ModelParam sPlace_obj_geso_3_2 = { { -4238.25f, 41.0404f, 1308.0f }, 0.0f, 2.6179938f, 0.0f };
-static const ModelParam sPlace_obj_geso_3_3 = { { -3398.65f, 101.5633f, 2738.811f }, 0.0f, 4.1887903f, 0.0f };
-static const ModelParam sPlace_obj_geso_3_4 = { { -4236.25f, 103.2298f, 3668.012f }, 0.0f, 2.443461f, 0.0f };
-static const ModelParam sPlace_obj_geso_unused = { { -4261.62f, -433.46f, 610.8665f }, 0.0f, 2.268928f, 0.0f };
-static const ModelParam sPlace_obj_geso_unused_2 = { { -2995.97f, -1283.85f, 1211.873f }, 0.0f, 3.4906585f, 0.0f };
-static const ModelParam sPlace_obj_geso_unused_3 = { { -7055.93f, -2077.01f, 1679.653f }, 0.0f, 1.7453293f, 0.0f };
-static const ModelParam sPlace_obj_geso_unused_4 = { { -5146.07f, -450.817f, 572.424f }, 0.0f, 0.87266463f, 0.0f };
-static const ModelParam sPlace_obj_geso_4 = { { -3514.5f, -609.82f, 2986.171f }, 0.0f, -0.87266463f, 0.0f };
-static const ModelParam sPlace_obj_geso_4_2 = { { -3787.39f, -1831.55f, 1893.304f }, 0.0f, 3.8397243f, 0.0f };
-static const ModelParam sPlace_obj_geso_4_3 = { { -4055.43f, -2366.17f, 806.6243f }, 0.0f, 2.268928f, 0.0f };
+static const ModelParam sPlace_obj_geso_3_2 = { { -4238.25f, 41.0404f, 1308.0f }, 0.0f, MTXDegToRad(150.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_3_3 = { { -3398.65f, 101.5633f, 2738.811f }, 0.0f, MTXDegToRad(240.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_3_4 = { { -4236.25f, 103.2298f, 3668.012f }, 0.0f, MTXDegToRad(140.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused = { { -4261.62f, -433.46f, 610.8665f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused_2 = { { -2995.97f, -1283.85f, 1211.873f }, 0.0f, MTXDegToRad(200.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused_3 = { { -7055.93f, -2077.01f, 1679.653f }, 0.0f, MTXDegToRad(100.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused_4 = { { -5146.07f, -450.817f, 572.424f }, 0.0f, MTXDegToRad(50.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_4 = { { -3514.5f, -609.82f, 2986.171f }, 0.0f, MTXDegToRad(-50.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_4_2 = { { -3787.39f, -1831.55f, 1893.304f }, 0.0f, MTXDegToRad(220.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_4_3 = { { -4055.43f, -2366.17f, 806.6243f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
 static const ModelDef sDefs_obj_geso[4] = {
     { "obj_geso_joint", MODEL_POS_ROT, 120.0f, 100.0f, 0x11, &sPlace_obj_geso, 0x3FE },
     { "obj_geso_joint", MODEL_POS_ROT, 120.0f, 100.0f, 0x11, &sPlace_obj_geso_2, 0x3FE },
@@ -1003,7 +1004,7 @@ static const ModelDef sDefs_obj_geso_4[4] = {
     { 0, MODEL_END },
 };
 static const ModelParam sPlace_obj_utubo = { { -3774.02f, 444.9935f, 5895.402f }, 0.011835078f, -3.160704f, -0.19925725f };
-static const ModelParam sPlace_obj_utubo_2 = { { -4598.34f, 103.9875f, 178.5016f }, -0.21816616f, -2.6006978f, 0.26074347f };
+static const ModelParam sPlace_obj_utubo_2 = { { -4598.34f, 103.9875f, 178.5016f }, MTXDegToRad(-12.5f), -2.6006978f, 0.26074347f };
 static const ModelParam sPlace_obj_utubo_unused = { { -3447.12f, -2573.62f, 3433.146f }, -0.39673254f, -2.0587728f, 0.42558283f };
 static const ModelParam sPlace_obj_utubo_unused_2 = { { -5086.0f, -2564.47f, 3663.878f }, -3.1559217f, -3.9062562f, 3.1378732f };
 static const ModelParam sPlace_obj_utubo_2_2 = { { -3532.29f, -3123.44f, -1516.24f }, 0.019062487f, 0.80928123f, 0.12202469f };

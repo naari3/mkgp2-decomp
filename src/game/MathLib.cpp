@@ -10,6 +10,7 @@
  * in .text order those calls stayed calls and each user carried a hand copy
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
+#include "game/DegToRad.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
@@ -541,10 +542,10 @@ float Math_FAbs(float x) {
 /* angle wrapped to (-pi, pi] (by whole turns). */
 float Angle_Wrap(float angle) {
     while (angle > 3.141592f) {
-        angle -= 6.283184f;
+        angle -= DEG_TO_RAD(360.0f);
     }
     while (angle <= -3.141592f) {
-        angle += 6.283184f;
+        angle += DEG_TO_RAD(360.0f);
     }
     return angle;
 }

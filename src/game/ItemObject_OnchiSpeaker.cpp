@@ -1,5 +1,6 @@
 /* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
  * it_j_02_onchi_speaker.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/ItemReactInline.h"
@@ -125,7 +126,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             Item_BeginFadeIn(item);
             item->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
+            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(165.0f), 1.2f, item, 1);
             Item_HideInFirstPerson(item, state->driver);
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -255,16 +256,16 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     item->EaseScale(3.0f);
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_WALL:
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + item->rotation.x);
         break;
     }
     if (state->target == 0) {
@@ -340,11 +341,11 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
         }
-        state->u18.angle = Angle_Wrap(0.034906577f + state->u18.angle);
+        state->u18.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + state->u18.angle);
         Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };
-        Vec2_RotateY(&local, &local, 1.0471973f * sinf(state->u18.angle));
+        Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->u18.angle));
         Mtx44_TransformVec3(&local, m, local);
         float yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
@@ -380,7 +381,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             Item_Finish(item);
             break;
         }
-        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - DEG_TO_RAD(10.0f));
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
@@ -393,7 +394,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    Item_ReturnToOwnerStopAnim(item, &state->u14.height, &state->u18.lift, 0, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwnerStopAnim(item, &state->u14.height, &state->u18.lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives
@@ -412,7 +413,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     item->EaseScale(3.0f);
-    if (item->OrbitAnchorKart(&state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+    if (item->OrbitAnchorKart(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(item);
     }
 }

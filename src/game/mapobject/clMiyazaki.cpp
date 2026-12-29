@@ -3,6 +3,7 @@
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
 #include "game/clsound/ClSound.h"
+#include "game/DegToRad.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"
@@ -814,7 +815,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerEye.z = 0.0f;
         g_miyazakiViewerDir.y = -1.0f;
         g_miyazakiViewerDir.z = 0.0f;
-        g_miyazakiViewerRoll = 1.570796f;
+        g_miyazakiViewerRoll = DEG_TO_RAD(90.0f);
     } else {
         g_miyazakiViewerEye.x = 0.0f;
         g_miyazakiViewerEye.y = 0.0f;

@@ -9,6 +9,7 @@
  * emits the class name, RTTI, base list and vtable.
  */
 #include "sysdolphin/baselib/debug.h"
+#include "game/DegToRad.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/JObjNav.h"
 #include "game/types/HSD_JObj.h"
@@ -27,8 +28,8 @@ clRBSatellite::~clRBSatellite() {}
 
 void clRBSatellite::Update() {
     angle += 0.005f;
-    if (angle >= 6.2831855f) {
-        angle -= 6.2831855f;
+    if (angle >= MTXDegToRad(360.0f)) {
+        angle -= MTXDegToRad(360.0f);
     }
     for (HSD_JObj *j = HSD_JObjGetChild(root); j != 0; j = HSD_JObjGetNext(j)) {
         HSD_JObjSetRotationY(j, angle);

@@ -4,6 +4,7 @@
  * and propellers animated. Deferred generation emits these definitions in
  * reverse order. Class tables, RTTI records and name strings
  * are compiler-generated. */
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
@@ -152,9 +153,9 @@ void clMRAirShip::Update() {
         PSVECSubtract(&p->position, &old, &delta);
         p->yaw = atan2f(delta.x, delta.z);
     }
-    rotation += 0.2617993950843811f;
-    if (rotation >= 6.2831854820251465f) {
-        rotation -= 6.2831854820251465f;
+    rotation += MTXDegToRad(15.0f);
+    if (rotation >= MTXDegToRad(360.0f)) {
+        rotation -= MTXDegToRad(360.0f);
     }
     phase += 0.002f;
     if (phase >= 1.0f) {
@@ -187,8 +188,8 @@ void clMRAirShip::Draw() {
     if (object == 0 || paths == 0) {
         return;
     }
-    float swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);
-    float turn = 6.2831854820251465f * phase2;
+    float swing = MTXDegToRad(60.0f) * LUT_Sin12Bit(360.0f * phase);
+    float turn = MTXDegToRad(360.0f) * phase2;
     for (i = 0; i < AIRSHIPS; i++) {
         p = &paths[i];
         probe.x = p->position.x;

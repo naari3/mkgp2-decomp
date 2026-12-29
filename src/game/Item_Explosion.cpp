@@ -1,5 +1,6 @@
 /* 0x80107B00..0x80108484: the items that are only an effect and a hit area:
  * explosions, smoke clouds (the _HIT forms) and the surprise ball's burst. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"
 #include "game/voice/RaceVoice.h"
@@ -137,7 +138,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             if (w->u14.t < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(1.0f - sinf(1.570796f * w->u14.t), &d, &d);
+                Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->u14.t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
                 Vec3_Copy(&w->anchor, &t);
             }

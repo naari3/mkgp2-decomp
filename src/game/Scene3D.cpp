@@ -6,6 +6,7 @@
  * generated in the reverse of this order, the class's type-info name is
  * written ahead of them (0x802E96C4, right behind the zero vector), and the
  * string literals follow in the order the functions are generated. */
+#include "game/DegToRad.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
@@ -36,7 +37,7 @@ static Mtx *Scene3D_GetView(clCamera *self) {
 inline void clCamera::BuildFrustum() {
     if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
         float aspect = HSD_CObjGetAspect(cobj);
-        frustum.Build(0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip, farClip);
+        frustum.Build(MTXDegToRad(HSD_CObjGetFov(cobj)), aspect, nearClip, farClip);
     } else {
         DebugPrintf("************************************** \n");
         DebugPrintf("CObj ProjectionType is not PERSPECTIVE \n");

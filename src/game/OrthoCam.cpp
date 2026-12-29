@@ -1,4 +1,5 @@
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
+#include "game/DegToRad.h"
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/HSD_Obj.h"
@@ -42,7 +43,7 @@ inline CamView::CamView() {
     if (cobj) {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         float nearZ = HSD_CObjGetNear(cobj);
-        halfTan = tanf(0.5f * (0.017453292f * halfTan));
+        halfTan = tanf(0.5f * (MTXDegToRad(halfTan)));
         right = nearZ * (halfTan * aspect);
         top = nearZ * halfTan;
         left = -right;

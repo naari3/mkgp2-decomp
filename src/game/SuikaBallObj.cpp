@@ -5,6 +5,7 @@
  * the order of the source: the constructor's two zero bounds, then the two
  * zero probe sets of UpdatePhysics. All four are the images of local
  * aggregate initialisers. */
+#include "game/DegToRad.h"
 #include "game/types/SuikaBallObj.h"
 #include "game/clNormal3D.h"
 #include "game/types/size_t.h"
@@ -121,7 +122,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
                         if (side < 0.0f) {
                             ratio *= -1.0f;
                         }
-                        PSMTXRotRad(kick_rotation, 'Y', 0.017453292f * (45.0f * ratio));
+                        PSMTXRotRad(kick_rotation, 'Y', MTXDegToRad((45.0f * ratio)));
                         PSMTXConcat(kart, kick_rotation, kick_rotation);
                         velocity.x += 1.5f * (kick_rotation[0][2] * speed);
                         velocity.y += 1.5f * (kick_rotation[1][2] * speed) + 1.0f;

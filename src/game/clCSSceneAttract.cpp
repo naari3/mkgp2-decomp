@@ -24,6 +24,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
 #include "game/clstream/ClStream.h"
 #include "game/G2DLoad.h"
@@ -485,21 +486,21 @@ static const CourseSprKey kSprKeys5[5] = {
     {440.0f, 142.0f, 240.0f, 2.0f, 2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {460.0f, 142.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {495.0f, 142.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {505.0f, -90.0f, 78.0f, 0.9f, 0.9f, -0.9075712f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {505.0f, -90.0f, 78.0f, 0.9f, 0.9f, MTXDegToRad(-52.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys6[5] = {
     {450.0f, 294.0f, 240.0f, 2.0f, 2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {470.0f, 294.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {495.0f, 294.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {505.0f, 308.0f, -82.0f, 0.9f, 0.9f, -0.36651915f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {505.0f, 308.0f, -82.0f, 0.9f, 0.9f, MTXDegToRad(-21.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys7[5] = {
     {460.0f, 476.0f, 240.0f, 2.0f, 2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {480.0f, 476.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
     {495.0f, 476.0f, 240.0f, 0.9f, 0.9f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {505.0f, 702.0f, -1.0f, 0.9f, 0.9f, 1.2740903f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {505.0f, 702.0f, -1.0f, 0.9f, 0.9f, MTXDegToRad(73.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys8[5] = {
@@ -559,17 +560,17 @@ static const CourseSprKey kSprKeys15[5] = {
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys16[5] = {
-    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {899.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
+    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {899.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys17[5] = {
-    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f},
-    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f},
-    {862.0f, 180.0f, 83.0f, 1.0f, 1.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f},
+    {840.0f, -180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 0.0f},
+    {848.0f, 108.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {850.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 1.0f},
+    {862.0f, 180.0f, 83.0f, 1.0f, 1.0f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 0.0f},
     {-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 static const CourseSprKey kSprKeys18[5] = {
@@ -1619,12 +1620,12 @@ inline void clCSPartsNamcam::Update() {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x72, 0);
         Draw2D_Sprite(0, x, 95.0f, 0x71, 1);
         Draw2D_Sprite(0, y1, 288.0f, 0x71, 1);
-        Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x70, 0);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70, 0);
     } else {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x9, 0);
         Draw2D_Sprite(0, x, 95.0f, 0x8, 1);
         Draw2D_Sprite(0, y1, 288.0f, 0x8, 1);
-        Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x7, 0);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7, 0);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO, 0);
     if (noCam) {
@@ -3181,7 +3182,7 @@ void clCSPartsSales2::Update() {
                     Mtx44_GetTranslation_RowMajor(&to, mtx[i]);
                     float yaw1 = Mtx_GetYawOfPosZ(mtx[i]);
                     float dist = Vec3_Distance(&from, &to);
-                    drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
+                    drivers[i]->ItemStateMachine_Timed(0, Angle_Wrap(yaw1 - yaw0) / DEG_TO_RAD(1.0f) / 90.0f, dist);
                     int col = 0;
                     if (timer < g_salesPages[mode].tintUntil) {
                         col = 0x20;
@@ -3237,7 +3238,7 @@ void clCSPartsSales2::Update() {
             if (t >= 0 && t <= 40) {
                 rot = 0.6283184f * (float)t;
             } else if (t >= 40 && t <= 58) {
-                rot = 0.34906578f * ((float)t - 40.0f);
+                rot = DEG_TO_RAD(20.0f) * ((float)t - 40.0f);
             }
             x = 320.0f;
             if (t >= 0 && t <= 20) {
@@ -4187,7 +4188,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     confetti = new ConfettiField;
     confetti->spawnInterval = 3;
     confetti->size = 0.22f;
-    confetti->spinSpeed = 0.05235988f;
+    confetti->spinSpeed = MTXDegToRad(3.0f);
     confetti->swaySpeed = 0.05f;
     confetti->fallSpeed = 0.15f;
     pair = new VObjPair;

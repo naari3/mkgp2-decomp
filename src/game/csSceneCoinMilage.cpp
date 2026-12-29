@@ -14,6 +14,7 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is in the menu rows' header's .text, hence last.
  */
+#include "game/DegToRad.h"
 #include "game/sprite/Sprite.h"
 #include "game/clCSSceneCreators.h"
 #include "game/GameIds.h"
@@ -604,7 +605,7 @@ void clGetCoinLine::Draw() {
         if (model != 0) {
             model->SetScreenPos(x - 285.0f, 23.0f + y);
             model->SetPos(0.0f, 0.0f, -2.0f);
-            model->SetRotation(0.0f, 0.017453292f * rot, 0.0f);
+            model->SetRotation(0.0f, MTXDegToRad(rot), 0.0f);
             model->SetScale(0.015f, 0.015f, 0.015f);
             model->Draw();
         }
@@ -756,7 +757,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     if (perfectCoins > 0) {
         hasPerfect = 1;
     }
-    model->SetRotation(0.017453292f * kOrigin[0], 0.017453292f * kOrigin[1], 0.017453292f * kOrigin[2]);
+    model->SetRotation(MTXDegToRad(kOrigin[0]), MTXDegToRad(kOrigin[1]), MTXDegToRad(kOrigin[2]));
     model->SetScale(0.005f, 0.005f, 0.005f);
     model->SetAlpha(1.0f);
     model->SetScreenScale(0.0f, 1.0f);
@@ -852,7 +853,7 @@ void ItemWnd::Open() {
     }
     case OPEN_GROW: {
         float f = timer / 15.0f;
-        float c = 1.0f - cosf(0.017453292f * (90.0f * f));
+        float c = 1.0f - cosf(MTXDegToRad((90.0f * f)));
         c *= c;
         spr[0]->scaleX = c;
         spr[0]->scaleY = c;
@@ -1300,7 +1301,7 @@ void ItemWnd::Update() {
             float a = 144.0f * (f * f);
             fade.SetColor((unsigned char)(int)a);
             spr[0]->alpha = f;
-            float c = 1.0f - cosf(0.017453292f * (90.0f * f));
+            float c = 1.0f - cosf(MTXDegToRad((90.0f * f)));
             c *= c;
             spr[0]->scaleX = c;
             spr[0]->scaleY = c;
@@ -1481,7 +1482,7 @@ void clCSSceneCoinMilage::Draw() {
         for (int i = 0; i < numCoins; i++) {
             model->SetPos(0.0f, 0.0f, coins[i].z);
             model->SetScreenPos(coins[i].x, coins[i].y);
-            model->SetRotation(0.0f, 0.017453292f * coins[i].rot, 0.0f);
+            model->SetRotation(0.0f, MTXDegToRad(coins[i].rot), 0.0f);
             model->Draw();
         }
     }
@@ -1830,7 +1831,7 @@ inline void ItemWnd::LoadItem() {
     itemModel->SetScreenScale(0.0f, 1.0f);
     itemModel->SetScreenPos(200.0f, 262.0f);
     itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-    itemModel->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
+    itemModel->SetRotation(MTXDegToRad(pose->rot.x), MTXDegToRad(pose->rot.y), MTXDegToRad(pose->rot.z));
     float s = 0.02f * pose->scale;
     itemModel->SetScale(s, s, s);
     TextManager tmp;
@@ -1852,7 +1853,7 @@ inline void ItemWnd::LoadKart() {
     }
     kartModel = new clCSOrgKartModel(k, 2, 0, 1);
     kartModel->SetViewOffset(kKartPoses[k].x, kKartPoses[k].y);
-    kartModel->SetRotation(0.017453292f * kKartPoses[k].rot[0], 0.017453292f * kKartPoses[k].rot[1], 0.017453292f * kKartPoses[k].rot[2]);
+    kartModel->SetRotation(MTXDegToRad(kKartPoses[k].rot[0]), MTXDegToRad(kKartPoses[k].rot[1]), MTXDegToRad(kKartPoses[k].rot[2]));
     kartModel->SetScale(kKartPoses[k].scale, kKartPoses[k].scale, kKartPoses[k].scale);
     kartModel->SetAlpha(0.0f);
 }

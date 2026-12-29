@@ -2,6 +2,7 @@
  * particle bursts, debris, the pump's ink, the ojama screen and frame, rising
  * text, the magnet ring and item models drawn on a kart (banana train, rabbit
  * ears). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
@@ -423,11 +424,11 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
             } else {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
-            float angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
+            float angle = DEG_TO_RAD(180.0f + Rand_RangeFloat(-90.0f, 90.0f));
             self->work.particles[i].vx = speed * sinf(angle);
             self->work.particles[i].vy = speed * cosf(angle);
-            self->work.particles[i].rot = Angle_Wrap(0.017453289f * Rand_RangeFloatMax(360.0f));
-            self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
+            self->work.particles[i].rot = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(360.0f)));
+            self->work.particles[i].vrot = Rand_RangeFloat(DEG_TO_RAD(5.0f), DEG_TO_RAD(10.0f));
             if (0.0f < self->work.particles[i].vx) {
                 self->work.particles[i].vrot *= -1.0f;
             }
@@ -587,7 +588,7 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
             ring.phaseSin -= 30.0f;
         }
         ring.phaseSin /= 30.0f;
-        ring.phaseSin = sinf(6.283184f * ring.phaseSin);
+        ring.phaseSin = sinf(DEG_TO_RAD(360.0f) * ring.phaseSin);
 
         {
             float stag[3] = { 0.0f, 15.0f, 30.0f };
@@ -881,7 +882,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         c->skipDelay = 3;
         c->holdDelay = 3;
         for (int i = 0; i < 3; i++) {
-            Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
+            Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
             c->pos[i].x = 320.0f;
             c->pos[i].y = 240.0f;
             c->yaw[i] = (&yaw.x)[i];
@@ -928,41 +929,41 @@ void Item_OjamaScreen_Update(ItemObject *self) {
                 } else {
                     c->pos[i].y = 520.0f;
                 }
-                c->yaw[i] = Angle_Wrap(1.570796f + c->yaw[i]);
+                c->yaw[i] = Angle_Wrap(DEG_TO_RAD(90.0f) + c->yaw[i]);
                 c->yaw[i] *= -1.0f;
-                c->yaw[i] = Angle_Wrap(c->yaw[i] - 1.570796f);
+                c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(90.0f));
                 hit = 1;
             }
             if (hit) {
                 float a = c->yaw[i];
-                if (a < -1.570796f) {
-                    if (a < -2.356194f) {
+                if (a < -DEG_TO_RAD(90.0f)) {
+                    if (a < -DEG_TO_RAD(135.0f)) {
                         c->yaw[i] =
-                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                     }
                 } else if (a < 0.0f) {
-                    if (a < -0.785398f) {
+                    if (a < -DEG_TO_RAD(45.0f)) {
                         c->yaw[i] =
-                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                     }
-                } else if (a < 1.570796f) {
-                    if (a < 0.785398f) {
+                } else if (a < DEG_TO_RAD(90.0f)) {
+                    if (a < DEG_TO_RAD(45.0f)) {
                         c->yaw[i] =
-                            Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                     } else {
                         c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                     }
-                } else if (a < 2.356194f) {
-                    c->yaw[i] = Angle_Wrap(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                } else if (a < DEG_TO_RAD(135.0f)) {
+                    c->yaw[i] = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
                 } else {
-                    c->yaw[i] = Angle_Wrap(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                    c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
                 }
             }
         } else {
@@ -1177,9 +1178,9 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
         child = DrawEffect_SpawnDirect(Effect_InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
-        Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
-        Vec2_RotateZ(&child->vel, &child->vel, 0.017453289f * (*angle + Rand_RangeFloat(-18.0f, 18.0f)));
-        Vec2_RotateY(&child->vel, &child->vel, -1.570796f);
+        Vec2_RotateX(&child->vel, &child->vel, DEG_TO_RAD(45.0f));
+        Vec2_RotateZ(&child->vel, &child->vel, DEG_TO_RAD(*angle + Rand_RangeFloat(-18.0f, 18.0f)));
+        Vec2_RotateY(&child->vel, &child->vel, DEG_TO_RAD(-90.0f));
         Mtx44_TransformVec3(&child->vel, m, child->vel);
         child->work.driver = self->work.driver;
         angle++;
@@ -1195,8 +1196,8 @@ void Effect_InkTip_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
-        self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->work.roll.step = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
+        self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
         self->work.timers[0] = 0x14;
         self->work.timers[1] = Rand_RangeInt(5, 0xF);
         if (self->work.driver != 0) {
@@ -1334,7 +1335,7 @@ const Vec g_twinSpriteOffsets[7] = {
     {90.0f, -22.0f, 0.0f},
     {300.0f, -80.0f, 0.0f},
     {642.0f, -40.0f, 0.0f},
-    {1.7453289f, 0.0f, 3.4906578f},
+    {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)},
 };
 
 static const TwinYaws twinYaws = {{0.0f, 3.141592f}};
@@ -1397,8 +1398,8 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
         Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
-        Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
-        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+        Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-90.0f), (-45.0f))));
+        Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f)));
         if (w->target != 0) {
             Mtx44_GetTranslation_RowMajor((&w->anchor), w->target->GetKartRootMtx());
         }
@@ -1414,7 +1415,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
             return;
         }
     }
-    self->rotation.x = Angle_Wrap((-0.17453289f) + self->rotation.x);
+    self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
     self->velocity.y += (-0.1f);
     if (w->target != 0) {
         Vec kartPos;
@@ -1444,7 +1445,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->FreeToPool();
         return;
     }

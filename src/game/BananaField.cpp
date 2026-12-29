@@ -2,6 +2,7 @@
  * the reverse and WC challenges (it_a_01_banana.dat at each point of the
  * course's spawn table): drawing, the kart collision that knocks one away,
  * and the constructor. */
+#include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapobject/mapobject.h"
 #include "game/GameIds.h"
@@ -239,8 +240,8 @@ void BananaField::Render() {
         if (b->state == BANANA_HIT) {
             model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
                                             b->pos.z);
-            model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
-            model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
+            model->SetJObjRotationX(MTXDegToRad((5.0f * b->timer)) * LookupCos(b->angle));
+            model->SetJObjRotationZ(MTXDegToRad((5.0f * b->timer)) * LookupSin(b->angle));
             model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
             model->RenderJObjTree(7);
         }

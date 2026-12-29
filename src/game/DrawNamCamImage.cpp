@@ -1,5 +1,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
+#include "game/DegToRad.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/state.h"
 
@@ -26,7 +27,7 @@ extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsi
     C_MTXPerspective(projection, 90.0f, aspect, 0.1f, 65535.0f);
     GXSetProjection(projection, GX_PERSPECTIVE);
     /* as a literal argument the angle would be folded to a double */
-    float halfFovy = 0.7853982f;
+    float halfFovy = MTXDegToRad(45.0f);
     float y = tanf(halfFovy);
     float x = y * aspect;
     float s0 = (float)left / (float)(width - 1);

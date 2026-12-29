@@ -12,6 +12,7 @@
  * keeps the earlier units' copies and zero-fills these
  * (docs/notes/rtti_classes.md, "clFlowBtPlease").
  */
+#include "game/DegToRad.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
@@ -160,9 +161,9 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     PSMTXTrans(translate, self->value, self->placement->RankingPlacementY(), self->placement->RankingPlacementZ());
     PSMTXIdentity(self->matrix);
     PSMTXConcat(scale, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'x', 0.017453292f * self->placement->rx);
+    PSMTXRotRad(rotate, 'x', MTXDegToRad(self->placement->rx));
     PSMTXConcat(rotate, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'y', 0.017453292f * self->placement->ry);
+    PSMTXRotRad(rotate, 'y', MTXDegToRad(self->placement->ry));
     PSMTXConcat(rotate, self->matrix, self->matrix);
     PSMTXConcat(translate, self->matrix, self->matrix);
     self->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);

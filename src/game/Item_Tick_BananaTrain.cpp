@@ -1,3 +1,4 @@
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteInline.h"
@@ -111,7 +112,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         }
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(170.0f), 1.0f, self, 1);
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
@@ -138,7 +139,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
                     sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
                     sub->items[i]->scale = Mtx44_GetZAxisScale(m);
                     Item_BendVelocityByGroundProbe(&sub->items[i]->velocity, sub->items[i]->position,
-                                                   self->rotation.y, 5.0f, -0.5235987f);
+                                                   self->rotation.y, 5.0f, DEG_TO_RAD(-30.0f));
                 }
             }
             Item_NextStep(self);

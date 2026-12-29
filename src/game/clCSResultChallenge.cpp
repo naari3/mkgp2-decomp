@@ -5,6 +5,7 @@
  * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
+#include "game/DegToRad.h"
 #include "game/types/Vec.h"
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
@@ -366,7 +367,7 @@ void clCSResultChallenge::Draw() {
     }
     step->Draw();
     coinModel->SetScreenPos(cx, cy);
-    coinModel->SetRotationY(0.017453292f * rot);
+    coinModel->SetRotationY(MTXDegToRad(rot));
     coinModel->Draw();
     /* The live sparks shrink and fade over their 10 frames. */
     for (int i = 0; i < 5; i++) {

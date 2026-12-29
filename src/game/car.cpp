@@ -2,6 +2,7 @@
  * The functions stand in reverse: the unit is built with -inline deferred,
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/car.h"
@@ -1210,7 +1211,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             Car_VecCross(&axis, &kartUp, &up);
             axis.Normalize();
             Quatc rotation;
-            rotation.SetAxisAngle(axis, 0.08726646f);
+            rotation.SetAxisAngle(axis, MTXDegToRad(5.0f));
             Matrix44 step;
             step.Identity();
             step.SetRotation(rotation);
@@ -1460,7 +1461,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 SetVec(&forwardDir, forward.x, forward.y, forward.z);
                 forwardDir.y = 0.0f;
                 forwardDir.Normalize();
-                if (fabsf(velDir.Cross(forwardDir)) < 0.17453292f) {
+                if (fabsf(velDir.Cross(forwardDir)) < MTXDegToRad(10.0f)) {
                     flag = 1;
                 }
             }

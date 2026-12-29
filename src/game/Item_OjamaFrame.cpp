@@ -2,6 +2,7 @@
  * thrown, then homes on a kart and circles it. It carries a board
  * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
  * item always faces the camera and copies its matrix and alpha to the board. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -277,7 +278,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
+    sub->u14.angle = Angle_Wrap(DEG_TO_RAD(5.0f) + sub->u14.angle);
     v.x = 10.0f * cosf(sub->u14.angle);
     float t = sinf(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;
@@ -291,7 +292,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
 static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->rotation.z = 0.785398f;
+        self->rotation.z = DEG_TO_RAD(45.0f);
         sub->timers[0] = 10;
         self->step++;
     case ITEM_STEP_RUN:
@@ -306,7 +307,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: settles on the ground and fades. */

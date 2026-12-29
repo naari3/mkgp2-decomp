@@ -2,6 +2,7 @@
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/nokonoko/NokoNoko.h"
 #include "game/types/SpawnRow.h"
@@ -480,10 +481,10 @@ void NokoNoko::Update() {
     if (state < NOKO_KNOCKED) {
         yaw += turnRate;
         if (yaw < 0.0f) {
-            yaw += 6.283184f;
+            yaw += DEG_TO_RAD(360.0f);
         }
-        if (yaw >= 6.283184f) {
-            yaw -= 6.283184f;
+        if (yaw >= DEG_TO_RAD(360.0f)) {
+            yaw -= DEG_TO_RAD(360.0f);
         }
         pos.x += g_nokoNokoSpeedScale * (speed * LookupSin(yaw));
         pos.y -= 1.0f;

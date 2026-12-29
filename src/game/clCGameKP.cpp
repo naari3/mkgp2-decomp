@@ -1,6 +1,7 @@
 /* clCGameKP, 0x8012BF5C..0x801313D0: the Koopa coin challenge
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/Vec.h"
 #include "game/Clamp.h"
@@ -303,7 +304,7 @@ inline void KoopaFireball::Draw() {
         alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
-        PSMTXRotRad(rot, 'X', -0.7853982f);
+        PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
         PSMTXConcat(m, rot, m);
         SetTranslation(m, flames[i].pos);
         model->SetColorAlphaOnly(alpha, 0);
@@ -401,7 +402,7 @@ inline void BlackShell::AttachToJoint() {
     if (joint != 0) {
         jm = HSD_JObjGetMtxPtr(joint);
         PSMTXCopy(jm, mtx);
-        PSMTXRotRad(m, 'Z', -1.5707964f);
+        PSMTXRotRad(m, 'Z', MTXDegToRad(-90.0f));
         PSMTXConcat(mtx, m, mtx);
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(mtx, m, mtx);
@@ -590,7 +591,7 @@ inline void BlackShell::UpdateRolling() {
     Mtx_GetTranslation(&pos, mtx);
     PSMTXScale(m, 1.0f, 1.0f, 1.0f);
     PSMTXConcat(mtx, m, mtx);
-    PSMTXRotRad(m, 'Y', 0.5235988f);
+    PSMTXRotRad(m, 'Y', MTXDegToRad(30.0f));
     PSMTXConcat(mtx, m, mtx);
     pos.x += vel.x * speed;
     pos.y += vel.y * speed;
@@ -953,7 +954,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
             if (flames[i].life < 0.0f) {
                 Mtx_GetTranslation(&flames[i].pos, mtx);
                 Mtx_GetAxisZ(&flames[i].vel, mtx);
-                PSMTXRotRad(m, 'X', 0.017453292f * angle);
+                PSMTXRotRad(m, 'X', MTXDegToRad(angle));
                 PSMTXMultVec(m, &flames[i].vel, &flames[i].vel);
                 flames[i].scale = g_koopaFlameScaleRange * NextRand64(rnd64) + g_koopaFlameScaleMin;
                 flames[i].grow = g_koopaFlameGrowRange * NextRand48(rnd48) + g_koopaFlameGrowMin;
@@ -1140,12 +1141,12 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     JObjTree_TranslateTObjs(spinB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(spinC, 0.0f, -0.002f);
     wheelAngleA += 0.00087266444f;
-    if (wheelAngleA >= 6.283184f) {
-        wheelAngleA -= 6.283184f;
+    if (wheelAngleA >= DEG_TO_RAD(360.0f)) {
+        wheelAngleA -= DEG_TO_RAD(360.0f);
     }
     wheelAngleB += 0.0005817763f;
-    if (wheelAngleB >= 6.283184f) {
-        wheelAngleB -= 6.283184f;
+    if (wheelAngleB >= DEG_TO_RAD(360.0f)) {
+        wheelAngleB -= DEG_TO_RAD(360.0f);
     }
     HSD_JObjSetRotationY(wheelA, wheelAngleA);
     HSD_JObjSetRotationY(wheelB, wheelAngleB);
@@ -1242,7 +1243,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     shell.active->state = BlackShell::SHELL_DROPPING;
                     shell.active->t = 0.0f;
                     shell.active->alpha = 1.0f;
-                    PSMTXRotRad(shell.active->mtx, 'Y', -1.5707964f);
+                    PSMTXRotRad(shell.active->mtx, 'Y', MTXDegToRad(-90.0f));
                     PSMTXScale(spawnMtx, 0.8f, 0.8f, 0.8f);
                     PSMTXConcat(shell.active->mtx, spawnMtx, shell.active->mtx);
                     shell.active->mtx[0][3] = s_shellStart.x;
@@ -1365,7 +1366,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         }
 
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
-        PSMTXRotRad(stepMtx, 'Y', 0.017453292f * (180.0f + yaw));
+        PSMTXRotRad(stepMtx, 'Y', MTXDegToRad((180.0f + yaw)));
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
         PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
         PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
@@ -1448,12 +1449,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
     skydomeAngle += 0.00087266444f;
-    if (skydomeAngle >= 6.283184f) {
-        skydomeAngle -= 6.283184f;
+    if (skydomeAngle >= DEG_TO_RAD(360.0f)) {
+        skydomeAngle -= DEG_TO_RAD(360.0f);
     }
     skycloudAngle += 0.0005817763f;
-    if (skycloudAngle >= 6.283184f) {
-        skycloudAngle -= 6.283184f;
+    if (skycloudAngle >= DEG_TO_RAD(360.0f)) {
+        skycloudAngle -= DEG_TO_RAD(360.0f);
     }
     HSD_JObjSetRotationY(skydome, skydomeAngle);
     HSD_JObjSetRotationY(skycloud, skycloudAngle);

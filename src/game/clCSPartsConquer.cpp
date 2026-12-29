@@ -9,6 +9,7 @@
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero
  * tables are not referenced by any code that survives in this unit.
  */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
@@ -193,7 +194,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case STATE_SPIN:
-        trophy->SetRotationY(0.017453292f * (3.0f * t));
+        trophy->SetRotationY(MTXDegToRad((3.0f * t)));
         if (t >= 360.0f) {
             state = STATE_TO_SLOT;
             t = 0.0f;

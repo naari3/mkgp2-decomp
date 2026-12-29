@@ -75,14 +75,14 @@ protected:
      * angle n is computed but not used, in all three hit postures. */
     void LiftForRoll(float ang) {
         float n = ang;
-        while (6.2831855f <= n) {
-            n -= 6.2831855f;
+        while (MTXDegToRad(360.0f) <= n) {
+            n -= MTXDegToRad(360.0f);
         }
         while (n < 0.0f) {
-            n += 6.2831855f;
+            n += MTXDegToRad(360.0f);
         }
         float h = kEnemyKartExtent[1];
-        if (ang < 1.5707964f || 4.712389f < ang) {
+        if (ang < MTXDegToRad(90.0f) || MTXDegToRad(270.0f) < ang) {
             float sv = sinf(ang);
             trans.m[3][0] = 0.0f;
             trans.m[3][1] = fabsf(h * sv);
@@ -383,7 +383,7 @@ void clEnemyHitTornado::Update() {
         }
     } else if (phase == 1) {
         float f = (float)(e - 90) / 15.0f;
-        float a = 1.5707964f;
+        float a = MTXDegToRad(90.0f);
         a *= f;
         float c = cosf(a);
         MoveTo(0.0f, 50.0f * c, 0.0f);

@@ -9,6 +9,7 @@
  * tools/extab_user_renames.json.
  */
 #include "game/clFlow.h"
+#include "game/DegToRad.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
@@ -415,9 +416,9 @@ void clFlowKart::SetupDrivers(int character) {
     PSMTXTrans(translation, position.x, position.y, position.z);
     PSMTXIdentity(matrix);
     PSMTXConcat(scaling, matrix, matrix);
-    PSMTXRotRad(rotation, 'x', 0.17453292f);
+    PSMTXRotRad(rotation, 'x', MTXDegToRad(10.0f));
     PSMTXConcat(rotation, matrix, matrix);
-    PSMTXRotRad(rotation, 'y', 5.5850534f);
+    PSMTXRotRad(rotation, 'y', MTXDegToRad(320.0f));
     PSMTXConcat(rotation, matrix, matrix);
     PSMTXConcat(translation, matrix, matrix);
     this->drivers[0] = new KartDriver(6, character, matrix, 0, 0, KART_NORMAL);

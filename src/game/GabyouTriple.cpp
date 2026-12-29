@@ -8,6 +8,7 @@
  * (TickHitResolve) and the master dispatch (Update). The work area is
  * GabyouTripleWork.
  */
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -118,8 +119,8 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
                         Work(c)->driver = sub->driver;
                         {
                             /* launch yaw and speed of each shell */
-                            FloatTriple angles = { { 0.087266445f, 0.5235987f, -0.5235987f } };
-                            FloatTriple speeds = { { 0.0f, -0.087266445f, -0.26179934f } };
+                            FloatTriple angles = { { DEG_TO_RAD(5.0f), DEG_TO_RAD(30.0f), DEG_TO_RAD(-30.0f) } };
+                            FloatTriple speeds = { { 0.0f, DEG_TO_RAD(-5.0f), DEG_TO_RAD(-15.0f) } };
 
                             Item_InitLaunchFromKart(1.0f, speeds.v[self->variant], c, 0);
                             Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
@@ -315,7 +316,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
             switch (self->subStep) {
             case GABYOU_FALL:
-                self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
+                self->rotation.x = Angle_Wrap(DEG_TO_RAD(20.0f) + self->rotation.x);
                 if (sum.y < groundY) {
                     self->position.y = groundY;
                     self->velocity.y = 0.0f;
@@ -332,18 +333,18 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
                 slope = sinf(atanf(slope));
                 peak = 3.0f * slope;
                 angle = Math_FAbs(Angle_Wrap(self->rotation.x));
-                if (angle < 1.570796f) {
-                    rise = 3.0f * angle / 1.570796f;
-                } else if (angle < 2.356194f) {
-                    rise = 3.0f + (angle - 1.570796f) * (peak - 3.0f) / 0.785398f;
+                if (angle < DEG_TO_RAD(90.0f)) {
+                    rise = 3.0f * angle / DEG_TO_RAD(90.0f);
+                } else if (angle < DEG_TO_RAD(135.0f)) {
+                    rise = 3.0f + (angle - DEG_TO_RAD(90.0f)) * (peak - 3.0f) / DEG_TO_RAD(45.0f);
                 } else {
-                    rise = peak + (angle - 2.356194f) * (5.0f - peak) / 0.785398f;
+                    rise = peak + (angle - DEG_TO_RAD(135.0f)) * (5.0f - peak) / DEG_TO_RAD(45.0f);
                 }
                 rise *= self->scale;
                 self->position.y = groundY + rise;
                 pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
-                self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
-                if (Math_FAbs(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
+                self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, DEG_TO_RAD(10.0f));
+                if (Math_FAbs(Angle_Wrap(self->rotation.x - pitch)) < DEG_TO_RAD(1.0f)) {
                     Item_Stop(self);
                     sub->fx = DrawEffect_SpawnDirect(Effect_Kira2_Update);
                     self->subStep++;
@@ -352,9 +353,9 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             case GABYOU_STUCK:
                 self->position.y = groundY;
                 dpitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-                self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, dpitch, 0.087266445f);
+                self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, dpitch, DEG_TO_RAD(5.0f));
                 dpitchL = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-                self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, dpitchL, 0.087266445f);
+                self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, dpitchL, DEG_TO_RAD(5.0f));
                 break;
             }
         } else {
@@ -409,15 +410,15 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     self->EaseScale(1.5f);
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(5.0f));
         break;
     case ITEM_REACT_TIMEOUT:
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + self->rotation.x);
         break;
     }
     if ((unsigned char)sub->target->IsFirstPersonViewer() != 0) {
@@ -444,7 +445,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 /* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there
  * (the ITEMCOLL_HELD reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed away: circles the kart that pushed it for 30 frames, then ends. */
@@ -459,7 +460,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     self->EaseScale(1.5f);
-    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
+    if (self->OrbitAnchorKart(&sub->anchor, sub->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f)) != 0) {
         Item_Finish(self);
     }
 }

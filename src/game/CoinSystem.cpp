@@ -7,6 +7,7 @@
  * 0x80138CE4, 0.0f only from here on), and MWCC pools every 0.0f literal of
  * one TU into a single constant, so this was an original TU boundary.
  */
+#include "game/DegToRad.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/CoinSystem.h"
 #include "game/RaceSound.h"
@@ -204,11 +205,11 @@ extern "C" void CoinSystem_TimedUpdate()
 
 /* Brings the spin angle back into one turn. */
 inline void Coin::WrapSpin() {
-    if (spin < 6.283184f) {
-        spin += 6.283184f;
+    if (spin < DEG_TO_RAD(360.0f)) {
+        spin += DEG_TO_RAD(360.0f);
     }
-    if (spin >= 6.283184f) {
-        spin -= 6.283184f;
+    if (spin >= DEG_TO_RAD(360.0f)) {
+        spin -= DEG_TO_RAD(360.0f);
     }
 }
 
@@ -388,7 +389,7 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_HOMING: {
             c->StartHoming();
-            c->spin += 0.26179934f;
+            c->spin += DEG_TO_RAD(15.0f);
             c->WrapSpin();
             a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
             b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
@@ -416,7 +417,7 @@ void CoinSystem_UpdateAll() {
                 c->timer -= 1.0f;
             } else {
                 c->timer = 0.0f;
-                c->rot = 1.570796f * g_randTable48[g_coinSparkYIdx] - 0.785398f;
+                c->rot = DEG_TO_RAD(90.0f) * g_randTable48[g_coinSparkYIdx] - DEG_TO_RAD(45.0f);
                 c->scale = 0.0f;
                 c->state = (c->state == COIN_DROP_WAIT_2) ? COIN_DROP_2 : COIN_DROP;
                 if (++g_coinSparkYIdx >= 48) {
@@ -450,9 +451,9 @@ void CoinSystem_UpdateAll() {
             dir.z = c->owner->GetKartRootMtx()[2][1];
             PSVECScale(&dir, &dir, 15.0f * s + 10.0f);
             PSVECAdd(&c->cur, &dir, &c->cur);
-            c->spin += 0.5235987f;
-            if (c->spin >= 6.283184f) {
-                c->spin -= 6.283184f;
+            c->spin += DEG_TO_RAD(30.0f);
+            if (c->spin >= DEG_TO_RAD(360.0f)) {
+                c->spin -= DEG_TO_RAD(360.0f);
             }
             if ((c->timer += 1.0f) < 10.0f) {
                 c->scale = 1.0f;

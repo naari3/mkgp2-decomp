@@ -16,6 +16,7 @@
  * ~clFloatCounter, Init, ~clCounterInterface).
  */
 #include <dolphin/gx/GXEnum.h>
+#include "game/DegToRad.h"
 #include "game/HitMessageOverlay.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
@@ -113,7 +114,7 @@ inline void clFloatCounter::TickTween() {
 }
 
 static inline void DrawTurned(ResCtrl &c) {
-    c.rotation = 0.017453292f * g_hitMessageSwing;
+    c.rotation = MTXDegToRad(g_hitMessageSwing);
     c.DrawOnce(4);
 }
 

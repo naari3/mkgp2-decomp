@@ -1,6 +1,7 @@
 /* 0x80100F64..0x80103144: the jump seal missile (ITEM_JUMP_FUUIN_MISILE,
  * it_e_05_jump_seal.dat) and the cans (it_c_12_cans.dat), which clamp on a
  * kart, and the bounce of a dropped item. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
@@ -37,9 +38,9 @@
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table: where the
  * jump seal missile and the cans sit in the hand and on the kart they clamp. */
 static const Vec sJumpSealHandOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sJumpSealHandRotation = { -1.570796f, 1.570796f, 0.0f };
+static const Vec sJumpSealHandRotation = { DEG_TO_RAD(-90.0f), DEG_TO_RAD(90.0f), 0.0f };
 static const Vec sCansHandOffset = { 0.0f, 0.0f, 0.0f };
-static const Vec sCansHandRotation = { 3.141592f, 2.0943947f, -0.5235987f };
+static const Vec sCansHandRotation = { 3.141592f, DEG_TO_RAD(120.0f), DEG_TO_RAD(-30.0f) };
 static const Vec sJumpSealClampOffset = { 0.0f, 1.0f, -6.0f };
 static const Vec sCansClampOffset = { 0.0f, 3.0f, -9.0f };
 
@@ -294,16 +295,16 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - DEG_TO_RAD(3.0f));
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(DEG_TO_RAD(3.0f) + self->rotation.x);
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
@@ -351,9 +352,9 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         }
         Vec3_Lerp(&self->position, target, self->position, w->u14.pitchVel);
         self->rotation.y = AngleStepTowards_Shortest(
-            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), 0.052359864f);
+            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), DEG_TO_RAD(3.0f));
         self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), 0.052359864f);
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), DEG_TO_RAD(3.0f));
         w->u14.pitchVel += 0.3f;
         if (1.0f <= w->u14.pitchVel) {
             Item_NextStep(self);
@@ -391,16 +392,16 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             self->sprite.SetSpeed(dist / 2.0f);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
-                    self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.017453289f);
+                    self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), DEG_TO_RAD(1.0f));
                 Vec3_Copy(&w->motion, &fwd);
             }
             float yaw = Mtx44_GetYawOfPosZ(m);
             float d = Angle_Wrap(yaw - self->rotation.y);
-            if (1.0471973f < Math_FAbs(d)) {
+            if (DEG_TO_RAD(60.0f) < Math_FAbs(d)) {
                 if (0.0f < d) {
-                    self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
+                    self->rotation.y = Angle_Wrap(yaw - DEG_TO_RAD(60.0f));
                 } else {
-                    self->rotation.y = Angle_Wrap(1.0471973f + yaw);
+                    self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
                 }
             }
             if (ItemObject_GetGroundTypeAt(probe, &gy, 0)) {
@@ -419,23 +420,23 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                 }
             }
             if (Math_FAbs(self->rotation.x) < 1.5707959793508053) {
-                w->u14.pitchVel -= 0.008726644f;
+                w->u14.pitchVel -= DEG_TO_RAD(0.5f);
             } else {
-                w->u14.pitchVel += 0.008726644f;
+                w->u14.pitchVel += DEG_TO_RAD(0.5f);
             }
-            if (w->u14.pitchVel < -0.087266445f) {
-                w->u14.pitchVel = -0.087266445f;
+            if (w->u14.pitchVel < -DEG_TO_RAD(5.0f)) {
+                w->u14.pitchVel = DEG_TO_RAD(-5.0f);
             }
-            if (0.087266445f < w->u14.pitchVel) {
-                w->u14.pitchVel = 0.087266445f;
+            if (DEG_TO_RAD(5.0f) < w->u14.pitchVel) {
+                w->u14.pitchVel = DEG_TO_RAD(5.0f);
             }
             self->rotation.x = Angle_Wrap(self->rotation.x + w->u14.pitchVel);
-            if (1.0471973f < self->rotation.x) {
-                self->rotation.x = 1.0471973f;
+            if (DEG_TO_RAD(60.0f) < self->rotation.x) {
+                self->rotation.x = DEG_TO_RAD(60.0f);
                 w->u14.pitchVel = 0.0f;
             }
-            if (self->rotation.x < -2.6179934f) {
-                self->rotation.x = -2.6179934f;
+            if (self->rotation.x < -DEG_TO_RAD(150.0f)) {
+                self->rotation.x = DEG_TO_RAD(-150.0f);
                 w->u14.pitchVel = 0.0f;
             }
             break;
@@ -484,7 +485,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            self->rotation.x = Angle_Wrap(-0.087266445f + self->rotation.x);
+            self->rotation.x = Angle_Wrap(DEG_TO_RAD(-5.0f) + self->rotation.x);
             if (w->timers[0] == 0) {
                 if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);
@@ -533,9 +534,9 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         Vec3_Lerp(&self->position, target, self->position, w->u14.pitchVel);
         self->rotation.y = AngleStepTowards_Shortest(
-            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), 0.052359864f);
+            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), DEG_TO_RAD(3.0f));
         self->rotation.x =
-            AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), 0.052359864f);
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), DEG_TO_RAD(3.0f));
         w->u14.pitchVel += 0.3f;
         if (1.0f <= w->u14.pitchVel) {
             Item_NextStep(self);
@@ -580,16 +581,16 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             Vec3_Copy(&w->anchor, &self->position);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
-                    self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.052359864f);
+                    self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), DEG_TO_RAD(3.0f));
                 Vec3_Copy(&w->motion, &fwd);
             }
             float yaw = Mtx44_GetYawOfPosZ(m);
             float d = Angle_Wrap(yaw - self->rotation.y);
-            if (1.0471973f < Math_FAbs(d)) {
+            if (DEG_TO_RAD(60.0f) < Math_FAbs(d)) {
                 if (0.0f < d) {
-                    self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
+                    self->rotation.y = Angle_Wrap(yaw - DEG_TO_RAD(60.0f));
                 } else {
-                    self->rotation.y = Angle_Wrap(1.0471973f + yaw);
+                    self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
                 }
             }
             if (ItemObject_GetGroundTypeAt(pts[1], &gy, 0)) {
@@ -610,23 +611,23 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                 }
             }
             if (Math_FAbs(self->rotation.x) < 1.5707959793508053) {
-                w->u14.pitchVel -= 0.008726644f;
+                w->u14.pitchVel -= DEG_TO_RAD(0.5f);
             } else {
-                w->u14.pitchVel += 0.008726644f;
+                w->u14.pitchVel += DEG_TO_RAD(0.5f);
             }
-            if (w->u14.pitchVel < -0.087266445f) {
-                w->u14.pitchVel = -0.087266445f;
+            if (w->u14.pitchVel < -DEG_TO_RAD(5.0f)) {
+                w->u14.pitchVel = DEG_TO_RAD(-5.0f);
             }
-            if (0.087266445f < w->u14.pitchVel) {
-                w->u14.pitchVel = 0.087266445f;
+            if (DEG_TO_RAD(5.0f) < w->u14.pitchVel) {
+                w->u14.pitchVel = DEG_TO_RAD(5.0f);
             }
             self->rotation.x = Angle_Wrap(self->rotation.x + w->u14.pitchVel);
-            if (1.0471973f < self->rotation.x) {
-                self->rotation.x = 1.0471973f;
+            if (DEG_TO_RAD(60.0f) < self->rotation.x) {
+                self->rotation.x = DEG_TO_RAD(60.0f);
                 w->u14.pitchVel = 0.0f;
             }
-            if (self->rotation.x < -2.6179934f) {
-                self->rotation.x = -2.6179934f;
+            if (self->rotation.x < -DEG_TO_RAD(150.0f)) {
+                self->rotation.x = DEG_TO_RAD(-150.0f);
                 w->u14.pitchVel = 0.0f;
             }
             if (ItemObject_GetGroundTypeAt(pts[0], &gy2, 0)) {
@@ -637,7 +638,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     if (w->u18.rollVel < 0.0f) {
                         w->u18.rollVel *= -1.0f;
                     } else {
-                        w->u18.rollVel += 0.017453289f;
+                        w->u18.rollVel += DEG_TO_RAD(1.0f);
                     }
                 }
             }
@@ -649,22 +650,22 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     if (0.0f < w->u18.rollVel) {
                         w->u18.rollVel *= -1.0f;
                     } else {
-                        w->u18.rollVel += -0.017453289f;
+                        w->u18.rollVel += -DEG_TO_RAD(1.0f);
                     }
                 }
             }
-            if (w->u18.rollVel < -0.087266445f) {
-                w->u18.rollVel = -0.087266445f;
+            if (w->u18.rollVel < -DEG_TO_RAD(5.0f)) {
+                w->u18.rollVel = DEG_TO_RAD(-5.0f);
             }
-            if (0.087266445f < w->u18.rollVel) {
-                w->u18.rollVel = 0.087266445f;
+            if (DEG_TO_RAD(5.0f) < w->u18.rollVel) {
+                w->u18.rollVel = DEG_TO_RAD(5.0f);
             }
             self->rotation.z = Angle_Wrap(self->rotation.z + w->u18.rollVel);
-            if (0.785398f < Math_FAbs(self->rotation.z)) {
+            if (DEG_TO_RAD(45.0f) < Math_FAbs(self->rotation.z)) {
                 if (0.0f < self->rotation.z) {
-                    self->rotation.z = 0.785398f;
+                    self->rotation.z = DEG_TO_RAD(45.0f);
                 } else {
-                    self->rotation.z = -0.785398f;
+                    self->rotation.z = DEG_TO_RAD(-45.0f);
                 }
                 w->u18.rollVel = 0.0f;
             }
@@ -721,7 +722,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            self->rotation.x = Angle_Wrap(-0.087266445f + self->rotation.x);
+            self->rotation.x = Angle_Wrap(DEG_TO_RAD(-5.0f) + self->rotation.x);
             if (w->timers[0] == 0) {
                 if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);
@@ -736,7 +737,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
 }
 
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w) {
-    Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
@@ -755,7 +756,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     } else {
         self->EaseScale(1.5f);
     }
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         Item_Finish(self);
     }
 }

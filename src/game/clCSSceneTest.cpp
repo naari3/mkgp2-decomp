@@ -11,6 +11,7 @@
  * right after it, which gives the original's name/vtable/code interleaving
  * one page at a time (docs/notes/rtti_classes.md, "the test-mode scene").
  */
+#include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clRankLog.h"
@@ -297,7 +298,7 @@ public:
         if (model) {
             model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * p->pos.x, 0.02f * p->pos.y, 0.02f * p->pos.z);
-            model->SetRotation(0.017453292f * p->rot.x, 0.017453292f * p->rot.y, 0.017453292f * p->rot.z);
+            model->SetRotation(MTXDegToRad(p->rot.x), MTXDegToRad(p->rot.y), MTXDegToRad(p->rot.z));
             float scale = 0.02f * p->scale;
             model->SetScale(scale, scale, scale);
             Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");

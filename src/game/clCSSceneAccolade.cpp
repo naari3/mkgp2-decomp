@@ -5,6 +5,7 @@
  * coins), with the pump models it stands on (ObjTrio / ObjPair and their
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
@@ -251,7 +252,7 @@ inline ObjTrio::ObjTrio() {
         objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], pos, 0.02f);
         GtSetScale(objs[i], scale, 0.02f);
-        objs[i]->SetRotation(0.017453292f * rot.x, 0.017453292f * rot.y, 0.017453292f * rot.z);
+        objs[i]->SetRotation(MTXDegToRad(rot.x), MTXDegToRad(rot.y), MTXDegToRad(rot.z));
         objs[i]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
     }
 }
@@ -267,7 +268,7 @@ inline ObjPair::ObjPair() {
         objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], p, 0.02f);
         objs[i]->SetScale(0.02f, 0.02f, 0.02f);
-        objs[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        objs[i]->SetRotation(MTXDegToRad(sPumpPairRot.x), MTXDegToRad(sPumpPairRot.y), MTXDegToRad(sPumpPairRot.z));
     }
 }
 
@@ -373,7 +374,7 @@ TripleHolder::TripleHolder(int layer, float x, float y, float s) {
         parts[i]->SetScreenPos(x, y);
         GtSetPos(parts[i], pos, s);
         parts[i]->SetScale(scale * s, scale * s, scale * s);
-        parts[i]->SetRotation(0.017453292f * rot.x, 0.017453292f * rot.y, 0.017453292f * rot.z);
+        parts[i]->SetRotation(MTXDegToRad(rot.x), MTXDegToRad(rot.y), MTXDegToRad(rot.z));
         parts[i]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
     }
 }
@@ -404,7 +405,7 @@ PairHolder::PairHolder(int layer, float x, float y, float s) {
         parts[i]->SetScreenPos(x, y);
         GtSetPos(parts[i], p, s);
         parts[i]->SetScale(s, s, s);
-        parts[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        parts[i]->SetRotation(MTXDegToRad(sPumpPairRot.x), MTXDegToRad(sPumpPairRot.y), MTXDegToRad(sPumpPairRot.z));
     }
 }
 PairHolder::~PairHolder() {
@@ -552,7 +553,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             itemModel->SetScreenScale(0.0f, 1.0f);
             itemModel->SetScreenPos(114.0f, 358.0f);
             itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-            itemModel->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
+            itemModel->SetRotation(MTXDegToRad(pose->rot.x), MTXDegToRad(pose->rot.y), MTXDegToRad(pose->rot.z));
             {
                 float s = 0.02f * pose->scale;
                 itemModel->SetScale(s, s, s);

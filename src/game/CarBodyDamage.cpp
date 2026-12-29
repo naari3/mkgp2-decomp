@@ -21,6 +21,7 @@
  * -sym on: the four weak auto_ptr destructors are the .text of
  * <memory>, so they land behind the Tick functions. */
 #include "game/Clamp.h"
+#include "game/DegToRad.h"
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/Matrix44.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -160,7 +161,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    mtx.RotateY(0.10471976f);
+    mtx.RotateY(MTXDegToRad(6.0f));
     mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     axis.y += -0.85f;
     timer--;
@@ -206,7 +207,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    mtx.RotateY(0.20943952f);
+    mtx.RotateY(MTXDegToRad(12.0f));
     mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     timer--;
     owner->kart->SetMatrix(mtx.v);

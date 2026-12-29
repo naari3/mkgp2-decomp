@@ -6,6 +6,7 @@
  * objects; then Update, Draw, the per-frame physics, the gameplay states
  * and the landing prediction.
  */
+#include "game/DegToRad.h"
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
@@ -568,7 +569,7 @@ extern "C" {
 #include "game/MathInline.h"
 class clScreenEffect;
 
-inline float JDCamera::Wave() const { return LUTTrig_CosRad(0.017453292f * t); }
+inline float JDCamera::Wave() const { return LUTTrig_CosRad(MTXDegToRad(t)); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
 static float Square(const float &a) { return a * a; }
@@ -588,8 +589,8 @@ inline void JDCamera::UpdateJumpCamera() {
         PSVECSubtract(&eye, &at, &d);
         float len = sqrtf(Square(d.x) + Square(d.z));
         float r = 1.4f * len;
-        pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
-        pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
+        pos.x = r * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
+        pos.z = r * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
         pos.y = eye.y;
         cobj->SetEyePosition(&pos);
         break;
@@ -758,7 +759,7 @@ class clDrawManager;
 inline void LandingGrid::DrawDigit(GridCell *g) {
     GridCell *h = g;
     markers[0]->SetScreenPos(h->x, g->y);
-    markers[0]->SetRotationY(0.017453292f * h->rot);
+    markers[0]->SetRotationY(MTXDegToRad(h->rot));
     markers[0]->SetAlpha(h->alpha);
     markers[0]->Draw();
     for (int i = 0; i < 5; i++) {

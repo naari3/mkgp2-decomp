@@ -1,5 +1,6 @@
 /* 0x800FCCAC..0x800FD784: the magic hand item (ITEM_MAGIC_HAND,
  * it_e_01_magic_hand.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -91,7 +92,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(-15.0f), 1.5f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -120,7 +121,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             } else {
                 sub->timers[0] = 600;
             }
-            sub->u14.angle = -1.570796f;
+            sub->u14.angle = DEG_TO_RAD(-90.0f);
             sub->blend = 0.0f;
             for (int i = 0; i < 0x100; i++) {
                 ItemObject *it = &g_itemObjectManager.slots[i];
@@ -135,7 +136,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             self->subStep++;
         case HANDOVER_SEARCH:
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m),
-                                                               0.785398f, 70.0f);
+                                                               DEG_TO_RAD(45.0f), 70.0f);
             if (sub->target != 0) {
                 Item_NextStep(self);
             } else if (sub->timers[0] == 0) {
@@ -156,13 +157,13 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         if (1.0f < sub->blend) {
             sub->blend = 1.0f;
         }
-        sub->u14.angle = Angle_Wrap(0.034906577f + sub->u14.angle);
+        sub->u14.angle = Angle_Wrap(DEG_TO_RAD(2.0f) + sub->u14.angle);
         Vec dir = { 0.0f, 7.0f, 10.0f };
-        Vec2_RotateY(&dir, &dir, 0.785398f * sinf(sub->u14.angle));
+        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(sub->u14.angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
         float s = sinf(sub->u14.angle);
-        y = Angle_Wrap(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
+        y = Angle_Wrap(3.141592f + (DEG_TO_RAD(45.0f) * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         Item_HideInFirstPerson(self, sub->driver);

@@ -5,6 +5,7 @@
  * per-race item-list and speed tuning tables.
  */
 #include "game/clEnemyParam.h"
+#include "game/DegToRad.h"
 #include "game/types/size_t.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -4200,7 +4201,7 @@ extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float
             } else {
                 diff = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
             }
-            if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
+            if (diff < DEG_TO_RAD(g_itemTargetingTable[item].angle)) {
                 return 1;
             }
         }

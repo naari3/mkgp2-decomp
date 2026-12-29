@@ -4,6 +4,7 @@
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
 #include "game/autodata.h"
+#include "game/DegToRad.h"
 
 const double lbl_806D52E0 = 0.75;
 
@@ -21,7 +22,7 @@ const float lbl_806D5304 = 1.6f;
 
 const float lbl_806D5308 = 12.0f;
 
-const float lbl_806D530C = 0.069813155f;
+const float lbl_806D530C = DEG_TO_RAD(4.0f);
 
 const float lbl_806D5310 = 5e+01f;
 
@@ -33,13 +34,13 @@ const float lbl_806D531C = -1.1f;
 
 const float lbl_806D5320 = 1.1f;
 
-const float lbl_806D5324 = 6.283184f;
+const float lbl_806D5324 = DEG_TO_RAD(360.0f);
 
 const float lbl_806D5328 = 0.033333335f;
 
-const float lbl_806D532C = -1.570796f;
+const float lbl_806D532C = DEG_TO_RAD(-90.0f);
 
-const float lbl_806D5330 = 4.712388f;
+const float lbl_806D5330 = DEG_TO_RAD(270.0f);
 
 const float lbl_806D5334 = 0.125f;
 
@@ -57,7 +58,7 @@ const float lbl_806D534C = 135.0f;
 
 const float lbl_806D5350 = 2.2f;
 
-const float lbl_806D5354 = 0.5235987f;
+const float lbl_806D5354 = DEG_TO_RAD(30.0f);
 
 const float lbl_806D5358 = 0.060000002f;
 
@@ -95,21 +96,21 @@ const float lbl_806D53A0 = -0.02f;
 
 const double lbl_806D53A8 = 4503599627370496.0;
 
-const float lbl_806D53B0 = 1.2217302f;
+const float lbl_806D53B0 = DEG_TO_RAD(70.0f);
 
-const float lbl_806D53B4 = -1.2217302f;
+const float lbl_806D53B4 = DEG_TO_RAD(-70.0f);
 
-const float lbl_806D53B8 = 1.9198618f;
+const float lbl_806D53B8 = DEG_TO_RAD(110.0f);
 
-const float lbl_806D53BC = 2.7052598f;
+const float lbl_806D53BC = DEG_TO_RAD(155.0f);
 
-const float lbl_806D53C0 = 3.92699f;
+const float lbl_806D53C0 = DEG_TO_RAD(225.0f);
 
-const float lbl_806D53C4 = 3.5779243f;
+const float lbl_806D53C4 = DEG_TO_RAD(205.0f);
 
-const float lbl_806D53C8 = 4.3633223f;
+const float lbl_806D53C8 = DEG_TO_RAD(250.0f);
 
-const float lbl_806D53CC = 0.26179934f;
+const float lbl_806D53CC = DEG_TO_RAD(15.0f);
 
 const float lbl_806D53D0 = -25.0f;
 

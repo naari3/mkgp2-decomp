@@ -1,6 +1,7 @@
 /* DrawEffect callbacks, 0x800C9BE8..0x800CABEC: course smoke and fog, water
  * rings, drops and splashes, the yellow aura, the ruins fire (isekifire.dat)
  * and falling feathers. */
+#include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
@@ -27,15 +28,15 @@ void Effect_WaterSplash_Update(DrawEffect *self) {
     for (int i = 0; i < 8; i++) {
         e = DrawEffect_SpawnDirect(Effect_WaterTip_Update);
         if (e != 0) {
-            float yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
+            float yaw = DEG_TO_RAD(Rand_RangeFloat(-20.0f, 20.0f)) + base;
             Vec3_Set(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
             Vec2_RotateY(&e->pos, &e->pos, yaw);
             Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, -30.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, -30.0f)));
             Vec2_RotateY(&e->vel, &e->vel, yaw);
         }
-        base += 0.785398f;
+        base += DEG_TO_RAD(45.0f);
     }
     e = DrawEffect_SpawnDirect(Effect_WaterRing_Update);
     if (e != 0) {
@@ -174,7 +175,7 @@ void Effect_Fog_Update(DrawEffect *self) {
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->slot.alpha += 0.06666667f;
@@ -243,10 +244,10 @@ void Effect_Feather_Update(DrawEffect *self) {
         }
         self->scale = 0.2f;
         self->work.timers[0] = 0x78;
-        self->rot.x = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->rot.y = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.spin.x = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
-        self->work.spin.y = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->rot.x = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->rot.y = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.spin.x = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
+        self->work.spin.y = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
@@ -311,7 +312,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
         self->work.sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         if (self->variant == 0) {
             Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->work.sparkle.base = Rand_RangeFloat(1.5f, 2.5f);

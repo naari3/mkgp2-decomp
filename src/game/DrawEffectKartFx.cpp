@@ -6,6 +6,7 @@
  * Effect_X_Update below is one effect's per-frame callback. The tables
  * first: per-character scales (CHARA_* order) and the curves the effects
  * read. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/MathLib.h"
@@ -504,12 +505,12 @@ void KartFx_TipFire_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_TIP_FIRE, 0);
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
         float pitch = ItemStarAura_GetPitch(self->work.driver);
         if (0.0f != pitch) {
-            Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * pitch);
+            Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(pitch));
         }
         if (self->work.flags[0]) {
             Vec3_Scale(1.5f, &self->vel, &self->vel);
@@ -582,8 +583,8 @@ void KartFx_Tubu_Update(DrawEffect *self)
         self->scale = 0.7f * Rand_RangeFloat(0.5f, 1.5f);
         if (!self->work.flags[0]) {
             Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(0.6f, 1.0f), 1.3f);
-            Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-25.0f, 15.0f));
-            Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
+            Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-25.0f, 15.0f)));
+            Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
             Vec3_Scale(Rand_RangeFloat(1.8f, 3.0f), &self->vel, &self->vel);
             Mtx44_TransformVec3(&self->vel, root, self->vel);
             Vec3_Subtract_DestFirst(&self->vel, &self->vel, &trans);
@@ -591,8 +592,8 @@ void KartFx_Tubu_Update(DrawEffect *self)
             Vec *eye = &g_drawEffectCamera.eye;
             float yaw = Vec3_HorizontalYawTo(&self->pos, eye);
             float pitch = Vec3_PitchTo(&self->pos, eye);
-            yaw = Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
-            pitch = Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + pitch);
+            yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw);
+            pitch = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + pitch);
             Vec3_Set(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 3.0f));
             Vec2_RotateX(&self->vel, &self->vel, pitch);
             Vec2_RotateY(&self->vel, &self->vel, yaw);
@@ -761,14 +762,14 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
         if (active) {
             float angles[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-            angles[0] = Angle_Wrap(1.2217302f);
-            angles[1] = Angle_Wrap(-1.2217302f);
-            angles[2] = Angle_Wrap(2.356194f);
-            angles[3] = Angle_Wrap(1.9198618f);
-            angles[4] = Angle_Wrap(2.7052598f);
-            angles[5] = Angle_Wrap(3.92699f);
-            angles[6] = Angle_Wrap(3.5779243f);
-            angles[7] = Angle_Wrap(4.3633223f);
+            angles[0] = Angle_Wrap(DEG_TO_RAD(70.0f));
+            angles[1] = Angle_Wrap(DEG_TO_RAD(-70.0f));
+            angles[2] = Angle_Wrap(DEG_TO_RAD(135.0f));
+            angles[3] = Angle_Wrap(DEG_TO_RAD(110.0f));
+            angles[4] = Angle_Wrap(DEG_TO_RAD(155.0f));
+            angles[5] = Angle_Wrap(DEG_TO_RAD(225.0f));
+            angles[6] = Angle_Wrap(DEG_TO_RAD(205.0f));
+            angles[7] = Angle_Wrap(DEG_TO_RAD(250.0f));
             {
             RingColor color = { 0.5f, 1.0f, 1.6f };
             RingOrder order = { 1, 1 };
@@ -803,7 +804,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
                     effect->work.driver = fx->kart;
                     effect->work.turn.yaw = angle;
                 }
-                angle = Angle_Wrap(0.26179934f + angle);
+                angle = Angle_Wrap(DEG_TO_RAD(15.0f) + angle);
             } }
         }
         if (g_cupId != CUP_DN && active) {
@@ -848,7 +849,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
             Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
-        yaw = Angle_Wrap(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.driftRing.yaw);
+        yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f)) + self->work.driftRing.yaw);
         Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&dir, &dir, yaw);
         Mtx44_TransformVec3(&dir, root, dir);
@@ -863,9 +864,9 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         Vec3_Subtract_DestFirst(&d, &b, &a);
         self->rot.z = Angle_Wrap(atan2(d.x, d.y));
         if (0.0f < self->rot.z) {
-            self->rot.z = Angle_Wrap(self->rot.z - 1.570796f);
+            self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(90.0f));
         } else {
-            self->rot.z = Angle_Wrap(1.570796f + self->rot.z);
+            self->rot.z = Angle_Wrap(DEG_TO_RAD(90.0f) + self->rot.z);
         }
         self->scale = (float)(unsigned char)!self->work.flags[0] * (self->work.driftRing.size * Rand_RangeFloat(0.7f, 0.9f))
                       ? 0.4f
@@ -934,13 +935,13 @@ void KartFx_WaterTip_Update(DrawEffect *self)
         } else {
             self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
         }
-        yaw = Angle_Wrap(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.turn.yaw);
+        yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f)) + self->work.turn.yaw);
         Vec3_Set(&self->work.offset, 0.0f, 2.0f, Rand_RangeFloat(7.0f, 9.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, yaw);
         Mtx44_TransformVec3(&self->work.offset, kart, self->work.offset);
         Vec3_Subtract_DestFirst(&self->work.offset, &self->work.offset, &origin);
         Vec3_Set(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-        Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-45.0f, -20.0f));
+        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-45.0f, -20.0f)));
         Vec2_RotateY(&self->vel, &self->vel, yaw);
         Mtx44_TransformVec3(&self->vel, kart, self->vel);
         Vec3_Subtract_DestFirst(&self->vel, &self->vel, &origin);
@@ -1654,19 +1655,19 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (!self->work.flags[1]) {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-60.0f, -45.0f));
-                Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
+                Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-60.0f, -45.0f)));
+                Vec2_RotateY(&dir, &dir, DEG_TO_RAD(180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
             } else {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
-                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-45.0f, -20.0f));
-                Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
+                Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-45.0f, -20.0f)));
+                Vec2_RotateY(&dir, &dir, DEG_TO_RAD(180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
             }
         } else {
             float rel = Angle_Wrap(Vec3_ToYaw(&self->vel) - yaw);
             Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-50.0f, -45.0f));
+            Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-50.0f, -45.0f)));
             Vec2_RotateY(&dir, &dir, rel);
-            Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
+            Vec2_RotateY(&dir, &dir, DEG_TO_RAD(180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
         }
         Mtx44_TransformVec3(&dir, root, dir);
         Vec3_Subtract_DestFirst(&self->vel, &dir, &trans);
@@ -1675,8 +1676,8 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         self->work.offset.z = Rand_RangeFloat(-2.0f, 2.0f);
         self->work.timers[0] = 0;
         Vec3_Scale(0.2f, &self->vel, &self->vel);
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.spark.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.spark.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     }
     case 1:
@@ -1736,8 +1737,8 @@ void KartFx_Mud_Update(DrawEffect *self)
         self->work.offset.y = 0.0f;
         self->work.offset.z = 0.0f;
         self->work.timers[0] = 5;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.orbit.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.orbit.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         break;
@@ -1756,7 +1757,7 @@ void KartFx_Mud_Update(DrawEffect *self)
         }
     }
 
-    self->work.orbit.angle = Angle_Wrap(0.13962631f + self->work.orbit.angle);
+    self->work.orbit.angle = Angle_Wrap(DEG_TO_RAD(8.0f) + self->work.orbit.angle);
     Vec3_Set(&self->pos, 0.0f, -2.5f, 0.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     Vec3_Scale(self->work.driver->GetBoostFxSizeFactor(), &self->pos, &self->pos);
@@ -1935,7 +1936,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
         }
         self->slot.SetScaleVec3(sx, sy, self->scale);
     }
-    yaw = 0.017453289f * (45.0f * self->work.streak.t + 135.0f);
+    yaw = DEG_TO_RAD(45.0f * self->work.streak.t + 135.0f);
     if (self->work.flags[0]) {
         yaw *= -1.0f;
     }
@@ -1952,7 +1953,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     Vec3_Subtract_DestFirst(&pos, &pos, &trans);
     Vec3_Add_DestFirst(&pos, &pos, &joint);
     Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
-    Vec2_RotateX(&dir, &dir, 0.5235987f);
+    Vec2_RotateX(&dir, &dir, DEG_TO_RAD(30.0f));
     Vec2_RotateY(&dir, &dir, yaw);
     Mtx44_TransformVec3(&dir, root, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &trans);
@@ -2139,7 +2140,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Matrix4_Identity(matrix);
     Mtx44_Scale_PerAxis(matrix, matrix, 2.0f * self->scale, 2.0f * self->scale, self->scale);
     Matrix4_PreMultiplyRotY(3.141592f, matrix, matrix);
-    Matrix4_PreMultiplyRotX(1.570796f, matrix, matrix);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(90.0f), matrix, matrix);
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
     Matrix4_PreMultiplyRotZ(self->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotY(self->rot.y, matrix, matrix);
@@ -2211,10 +2212,10 @@ void KartFx_Shield_Update(DrawEffect *self) {
             float f=3.0f*self->work.charge.t-1.0f;
             if(f<0.0f) f=0.0f;
             if(1.0f<f) f=1.0f;
-            self->rot.z=Angle_Wrap(6.283184f * -f);
+            self->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f) * -f);
         }
-        if(self->work.children[1]) self->work.children[1]->rot.z=Angle_Wrap(6.283184f*self->work.charge.t+-0.785398f);
-        if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(6.283184f*self->work.charge.t+-0.785398f);
+        if(self->work.children[1]) self->work.children[1]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
+        if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
         self->work.charge.t+=0.033333335f;
         if(1.0f<self->work.charge.t) { self->state=2; self->step=0; }
         else if(self->work.flags[0] && ending) { self->state=3; self->step=0; }
@@ -2228,13 +2229,13 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if(self->work.children[1]) {
                 self->work.children[1]->slot.visible=1;
                 if(active) self->work.children[1]->slot.alpha=1.0f; else self->work.children[1]->slot.alpha=0.0f;
-                self->work.children[1]->rot.z=-0.785398f;
+                self->work.children[1]->rot.z=DEG_TO_RAD(-45.0f);
             }
             if(self->work.children[2]) self->work.children[2]->slot.visible=0;
             if(self->work.children[3]) {
                 self->work.children[3]->slot.visible=1;
                 if(active) self->work.children[3]->slot.alpha=1.0f; else self->work.children[3]->slot.alpha=0.0f;
-                self->work.children[3]->rot.z=-0.785398f;
+                self->work.children[3]->rot.z=DEG_TO_RAD(-45.0f);
             }
             if(self->work.children[4]) { self->work.children[4]->slot.visible=1; self->work.children[4]->slot.alpha=0.0f; }
             self->work.charge.scale=1.0f; self->work.charge.t=0.0f; ++self->step;
@@ -2249,7 +2250,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if(self->slot.alpha<0.0f) self->slot.alpha=0.0f;
             self->work.flags[0]=0;
         }
-        self->work.charge.t=Angle_Wrap(0.087266445f+self->work.charge.t);
+        self->work.charge.t=Angle_Wrap(DEG_TO_RAD(5.0f)+self->work.charge.t);
         if(self->variant==0) self->work.charge.scale=0.02f*sinf(self->work.charge.t)+1.0f;
         if(self->variant==0) {
             if(0.5f<=owner->tireStrength) {
@@ -2258,10 +2259,10 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 f=rotated.x/10.0f;
                 if(f<-1.0f) f=-1.0f;
                 if(1.0f<f) f=1.0f;
-                self->rot.z=1.570796f*f;
+                self->rot.z=DEG_TO_RAD(90.0f)*f;
                 if(self->work.children[4]) {
                     float yaw;
-                    if(0.0f<f) yaw=1.570796f; else yaw=-1.570796f;
+                    if(0.0f<f) yaw=DEG_TO_RAD(90.0f); else yaw=DEG_TO_RAD(-90.0f);
                     if(yaw!=self->work.children[4]->rot.y) self->work.children[4]->slot.alpha=0.0f;
                     self->work.children[4]->rot.y=yaw;
                 }
@@ -2295,8 +2296,8 @@ void KartFx_Shield_Update(DrawEffect *self) {
             break;
         case DRAWEFFECT_STATE_RUN: break;
         }
-        if(self->variant==0) self->work.charge.scale=0.2f*Math_FAbs(sinf(4.712388f*self->work.charge.t))+1.0f;
-        if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(6.283184f*self->work.charge.t+-0.785398f);
+        if(self->variant==0) self->work.charge.scale=0.2f*Math_FAbs(sinf(DEG_TO_RAD(270.0f)*self->work.charge.t))+1.0f;
+        if(self->work.children[3]) self->work.children[3]->rot.z=Angle_Wrap(DEG_TO_RAD(360.0f)*self->work.charge.t+-DEG_TO_RAD(45.0f));
         self->work.charge.t+=0.125f;
         if(1.0f<self->work.charge.t) { self->state=1; self->step=0; }
         else if(self->work.flags[0] && ending) { self->state=3; self->step=0; }
@@ -2483,7 +2484,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         self->pos.x = 1.7f * screen.x;
         self->pos.y = 1.7f * screen.y;
         self->pos.z = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         Vec3_Set(&self->vel, 0.0f, -0.1f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, self->rot.z);
         self->vel.y *= -1.0f;
@@ -2693,7 +2694,7 @@ void KartFx_Spin_Update(DrawEffect *self) {
         return;
     }
     self->work.steer.yawRate = self->work.driver->itemBus->slipYawRate;
-    if (0.069813155f < Math_FAbs(self->work.steer.yawRate)) {
+    if (DEG_TO_RAD(4.0f) < Math_FAbs(self->work.steer.yawRate)) {
         self->slot.alpha += 0.2f;
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
         self->work.steer.spin = self->work.steer.yawRate;
@@ -2790,8 +2791,8 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
         Vec3_Set(&self->work.offset, 0.0f,
             Rand_RangeFloat(5.0f, 15.0f),
             Rand_RangeFloat(10.0f, 15.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.0f);
         self->work.scaled.grow = 0.0f;
         ++self->state;
@@ -2869,13 +2870,13 @@ void KartFx_SmokePieceSpawner_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         Vec3_Set(&self->work.offset, 0.0f, 5.0f, 6.0f);
         Vec2_RotateX(&self->work.offset, &self->work.offset,
-            0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+            DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
         if (Rand_RangeIntMax(16) % 2) {
             Vec2_RotateY(&self->work.offset, &self->work.offset,
-                0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, -15.0f)));
+                DEG_TO_RAD(180.0f + Rand_RangeFloat(-90.0f, -15.0f)));
         } else {
             Vec2_RotateY(&self->work.offset, &self->work.offset,
-                0.017453289f * (180.0f + Rand_RangeFloat(15.0f, 90.0f)));
+                DEG_TO_RAD(180.0f + Rand_RangeFloat(15.0f, 90.0f)));
         }
         self->work.timers[0] = 0;
         self->work.flags[0] = 0;
@@ -2907,7 +2908,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
         Vec3_Set(&self->slot.color, 0.5f, 0.5f, 0.5f);
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         Mtx_TransposeToMtx44(matrix, self->work.driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->pos, matrix, self->work.offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
@@ -2949,8 +2950,8 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIRE_CRASH, 0);
         self->work.ramp.t = 0.0f;
-        if (self->variant == 0) self->rot.z = -0.785398f;
-        else self->rot.z = 2.356194f;
+        if (self->variant == 0) self->rot.z = DEG_TO_RAD(-45.0f);
+        else self->rot.z = DEG_TO_RAD(135.0f);
         ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3016,10 +3017,10 @@ void KartFx_Star_Update(DrawEffect *self) {
     } else self->slot.visible = 0;
     self->scale = payload->driver->GetBoostFxSizeFactor();
     self->rot.y = Mtx_GetYawOfPosZ(payload->driver->GetKartRootMtx());
-    payload->turn.yaw = Angle_Wrap(0.13962631f + payload->turn.yaw);
+    payload->turn.yaw = Angle_Wrap(DEG_TO_RAD(8.0f) + payload->turn.yaw);
     for (i = 0; i < 3; ++i) {
-        Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
-        Vec pitch = { -0.17453289f, 0.0f, 0.17453289f };
+        Vec yaw = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
+        Vec pitch = { DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(10.0f) };
         Vec offsets[11] = {
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 5.0f, 4.0f },
@@ -3076,9 +3077,9 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
                 DrawEffect *spark = DrawEffect_SpawnDirect(KartFx_KlaxonWaveNote_Update);
                 if (spark) {
                     spark->work.driver = self->work.driver;
-                    spark->rot.y = Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
+                    spark->rot.y = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw);
                 }
-                yaw = Angle_Wrap(1.570796f + yaw);
+                yaw = Angle_Wrap(DEG_TO_RAD(90.0f) + yaw);
             } }
         }
         DrawEffect *ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSpark_Update);
@@ -3110,10 +3111,10 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         }
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 3.0f);
-        Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
+        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
         self->work.timers[0] = 5;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-45.0f, 45.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f));
         self->scale = 0.5f;
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
@@ -3201,7 +3202,7 @@ void KartFx_KlaxonNote_Update(DrawEffect *self) {
         case 2: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3, 0); break;
         }
         self->slot.flags = 1;
-        self->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-45.0f, 45.0f));
+        self->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f)));
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
         ++self->state;
@@ -3294,7 +3295,7 @@ void KartFx_Cream_Update(DrawEffect *self)
         self->slot.flags = 1;
         Vec3_Copy(&self->pos, &positions[self->variant]);
         if (self->variant != 0)
-            self->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            self->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
         self->scale = 1.0f;
         if (self->variant == 0) self->scale *= 1.2f;
         else self->scale *= Rand_RangeFloat(0.6f, 1.0f);
@@ -3483,21 +3484,21 @@ void KartFx_Curse_Update(DrawEffect *self) {
         self->slot.alpha = 0.3f;
         self->work.flags[0] = Rand_RangeIntMax(15) % 2;
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
-        Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
+        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
         if (self->work.driver->itemBus->HasFlag(ITEMFX_TERESA)) {
             Vec2_RotateY(&self->vel, &self->vel,
-                0.017453289f * Rand_RangeFloat(-90.0f, 90.0f));
+                DEG_TO_RAD(Rand_RangeFloat(-90.0f, 90.0f)));
             self->work.flags[0] = 0;
         } else if (self->work.flags[0] == 0) {
             Vec2_RotateY(&self->vel, &self->vel,
-                0.017453289f * Rand_RangeFloat(-90.0f, 90.0f));
+                DEG_TO_RAD(Rand_RangeFloat(-90.0f, 90.0f)));
         } else {
             if (Rand_RangeIntMax(15) % 2 != 0) {
                 Vec2_RotateY(&self->vel, &self->vel,
-                    0.017453289f * Rand_RangeFloat(90.0f, 180.0f));
+                    DEG_TO_RAD(Rand_RangeFloat(90.0f, 180.0f)));
             } else {
                 Vec2_RotateY(&self->vel, &self->vel,
-                    0.017453289f * Rand_RangeFloat(-180.0f, -90.0f));
+                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, -90.0f)));
             }
         }
         Vec3_Scale(3.0f, &self->work.offset, &self->vel);
@@ -3506,7 +3507,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &displacement);
         Vec3_Scale(0.2f, &self->vel, &self->vel);
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         if (self->work.flags[0] == 0)
             self->work.scaled.base = Rand_RangeFloat(0.1f, 0.2f);
         else
@@ -3529,7 +3530,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         else self->slot.alpha += 0.05f;
         if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
     }
-    self->rot.z = Angle_Wrap(self->rot.z - 0.087266445f);
+    self->rot.z = Angle_Wrap(self->rot.z - DEG_TO_RAD(5.0f));
     self->work.scaled.grow += 0.05f;
     if (1.0f < self->work.scaled.grow) self->work.scaled.grow = 1.0f;
     Vec3_Scale(0.95f, &self->vel, &self->vel);
@@ -3548,7 +3549,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
  * ITEMFX_KAKUKAKU_TIYA, spins at a random rate and drives both children each
  * frame. */
 
-const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
+const PhaseTable g_wheelSpawnPhases = { { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), 3.141592f } };
 
 void Effect_KakukakuSpawner_Update(DrawEffect *self)
 {
@@ -3601,7 +3602,7 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
         }
     }
     if (d->timers[0] == 0) {
-        d->kakukaku.speed = 0.017453289f * Rand_RangeFloat(1.0f, 6.0f);
+        d->kakukaku.speed = DEG_TO_RAD(Rand_RangeFloat(1.0f, 6.0f));
         d->timers[0] = Rand_RangeInt(30, 60);
     }
     d->kakukaku.angle = Angle_Wrap(d->kakukaku.angle + d->kakukaku.speed);
@@ -3666,11 +3667,11 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         self->work.piece.grow = 1.0f;
         self->work.piece.size = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
         self->work.piece.alpha = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        self->work.piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.piece.spin = DEG_TO_RAD(Rand_RangeFloat(-2.0f, 2.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
-        Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-90.0f, 0.0f));
-        Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(90.0f, 180.0f));
+        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, 0.0f)));
+        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(90.0f, 180.0f)));
         if (self->variant != 0) {
             self->vel.x *= -1.0f;
         }
@@ -3737,8 +3738,8 @@ void Effect_OilSplash_Update(DrawEffect *self)
         self->work.fadeOut.level = 1.0f;
         self->work.fadeOut.size = 0.25f * Rand_RangeFloat(0.5f, 1.5f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.8f, 1.2f));
-        Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-50.0f, -45.0f));
-        Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * (180.0f + Rand_RangeFloat(-10.0f, 10.0f)));
+        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-50.0f, -45.0f)));
+        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f + Rand_RangeFloat(-10.0f, 10.0f)));
         Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->vel, m, self->vel);
         Mtx44_GetTranslation_ColMajor(&origin, m);
@@ -3905,7 +3906,7 @@ void Effect_FreezeKart_Update(DrawEffect *self)
             self->slot.SetUVScroll(-0.06666667f, -0.06666667f);
         }
         {
-            float k = 0.6f * sinf(0.017453289f * (180.0f * self->work.ramp.t)) + 1.0f;
+            float k = 0.6f * sinf(DEG_TO_RAD(180.0f * self->work.ramp.t)) + 1.0f;
             Vec3_Set(&self->slot.color, k, k, k);
         }
     }
@@ -4057,8 +4058,8 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
             e->pos.y += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.z += Rand_RangeFloat(-1.0f, 1.0f);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.5f);
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             e->work.flags[0] = 0;
             e->work.flags[1] = 2;
             e->work.flags[2] = 0;
@@ -4192,8 +4193,8 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
         self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->work.flash.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         self->work.flash.size = Rand_RangeFloat(0.5f, 1.2f);
         self->work.flags[0] = Rand_RangeIntMax(0xF) % 2;
         self->state++;
@@ -4208,15 +4209,15 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     }
     Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
     if (self->work.flags[0]) {
-        Vec2_RotateY(&r, &self->work.offset, 0.017453289f * (180.0f * self->work.flash.t));
+        Vec2_RotateY(&r, &self->work.offset, DEG_TO_RAD(180.0f * self->work.flash.t));
     } else {
-        Vec2_RotateY(&r, &self->work.offset, 0.017453289f * (-1.0f * (180.0f * self->work.flash.t)));
+        Vec2_RotateY(&r, &self->work.offset, DEG_TO_RAD(-1.0f * (180.0f * self->work.flash.t)));
     }
-    float s = sinf(0.017453289f * (180.0f * self->work.flash.t));
+    float s = sinf(DEG_TO_RAD(180.0f * self->work.flash.t));
     Vec3_ScaleXZ(&r, &r, 0.5f * s + 0.5f);
     r.y += 10.0f * self->work.flash.t;
     Mtx44_TransformVec3(&self->pos, root, r);
-    self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
+    self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
     t = self->work.flash.t;
     if (t < 0.2f) {
         s = t / 0.2f;
@@ -4250,8 +4251,8 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->work.starTrail.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         self->work.starTrail.size = Rand_RangeFloat(0.5f, 1.2f);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.starTrail.reach = 0.0f;
@@ -4283,7 +4284,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     Vec3_Copy(&self->work.origin, &follow);
     self->work.starTrail.reach += 2.0f;
     Vec3_Add_DestFirst(&self->pos, &follow, &self->work.offset);
-    self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
+    self->rot.z = Angle_Wrap(DEG_TO_RAD(2.0f) + self->rot.z);
     t = self->work.starTrail.t;
     if (t < 0.2f) {
         s = 0.8f * (t / 0.2f);
@@ -4417,7 +4418,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
     self->slot.SetScaleVec3(s, self->scale, s);
 
     self->rot.y = Angle_Wrap(
-        16.755157f * self->work.ramp.t + Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
+        DEG_TO_RAD(960.0f) * self->work.ramp.t + Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
     {
         self->slot.SetRotationXYZFromVec(self->rot);
     }

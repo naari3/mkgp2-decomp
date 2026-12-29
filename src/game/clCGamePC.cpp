@@ -1,6 +1,7 @@
 /* 0x801341E4..0x8013558C: clCGamePC, the challenge game of the PAC-MAN STAGE
  * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
  * obstacle gates, some with electric (biribiri) poles. */
+#include "game/DegToRad.h"
 #include "game/types/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
@@ -116,11 +117,11 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{113.0f, 0.0f, -3900.0f}, {-113.0f, 0.0f, -3900.0f}, 0.0f, 1, 0},
     {{113.0f, 0.0f, -5800.0f}, {-113.0f, 0.0f, -5800.0f}, 0.0f, 2, 0},
     {{113.0f, 0.0f, -7400.0f}, {-113.0f, 0.0f, -7400.0f}, 0.0f, 3, 0},
-    {{1450.0f, 0.0f, -8724.0f}, {1450.0f, 0.0f, -8950.0f}, -1.5707964f, 2, 0},
-    {{2735.0f, 0.0f, -8724.0f}, {2735.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
-    {{4035.0f, 0.0f, -8724.0f}, {4035.0f, 0.0f, -8950.0f}, -1.5707964f, 1, 0},
-    {{5100.0f, 0.0f, -8724.0f}, {5100.0f, 0.0f, -8950.0f}, -1.5707964f, 3, 1},
-    {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
+    {{1450.0f, 0.0f, -8724.0f}, {1450.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 2, 0},
+    {{2735.0f, 0.0f, -8724.0f}, {2735.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 0, 1},
+    {{4035.0f, 0.0f, -8724.0f}, {4035.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 1, 0},
+    {{5100.0f, 0.0f, -8724.0f}, {5100.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 3, 1},
+    {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, MTXDegToRad(-90.0f), 0, 1},
 };
 
 /* The obstacles' own update, an inline function like their Draw, hit test and

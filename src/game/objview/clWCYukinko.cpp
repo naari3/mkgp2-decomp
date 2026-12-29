@@ -4,6 +4,7 @@
  * blown from their mouth joint. Deferred definitions follow reverse target
  * address order. The compiler owns the class vtable, base list, RTTI
  * and type names. */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/DemoKartScene.h"
@@ -50,7 +51,7 @@ static const YukinkoPlacement sLongPositions[4] = {
     {{928.9713134765625f, 463.651611328125f, -2973.179931640625f}, -0.5152333974838257f},
     {{2680.0f, 295.0f, -3675.0f}, -9.155996322631836f},
     {{3530.0f, 190.0f, -3650.0f}, -9.805992126464844f},
-    {{3750.0f, 63.0f, -2830.179931640625f}, 0.9075711965560913f},
+    {{3750.0f, 63.0f, -2830.179931640625f}, MTXDegToRad(52.0f)},
 };
 
 /* Particles in the particles array. */

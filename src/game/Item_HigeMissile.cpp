@@ -1,5 +1,6 @@
 /* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
  * it_u_01_hige.dat). */
+#include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -160,7 +161,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->HoldOnItemSetHand(sub->child, 1, 1.0f, 2.6179934f, 1.5f);
+    self->HoldOnItemSetHand(sub->child, 1, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
     Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
@@ -172,8 +173,8 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
                 e->work.flags[1] = 1;
                 e->work.driver = sub->driver;
                 Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
@@ -269,7 +270,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: stops, follows the ground and fades. */
@@ -302,8 +303,8 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
+            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
             e->work.flags[0] = 1;
             e->work.flags[1] = 3;
             e->work.flags[2] = 0;

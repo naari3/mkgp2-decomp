@@ -4,6 +4,7 @@
 
 #include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
+#include "game/DegToRad.h"
 #include "game/PreviewModel.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
@@ -137,7 +138,7 @@ ScrollEntry g_scrollListEntries[6] = {
     { 2623, 147.9f, 239.5f, 0.0f },
     { 2649, 304.25f, 236.85f, 0.0f },
     { 2650, 582.4f, 236.85f, 0.0f },
-    { 2650, 419.9f, 421.5f, -1.570796f }
+    { 2650, 419.9f, 421.5f, DEG_TO_RAD(-90.0f) }
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
@@ -436,7 +437,7 @@ public:
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * v->pos.x, 0.02f * v->pos.y, 0.02f * v->pos.z);
-            model->SetRotation(0.017453292f * v->rot.x, 0.017453292f * v->rot.y, 0.017453292f * v->rot.z);
+            model->SetRotation(MTXDegToRad(v->rot.x), MTXDegToRad(v->rot.y), MTXDegToRad(v->rot.z));
             {
                 float s = 0.02f * v->scale;
                 model->SetScale(s, s, s);
@@ -624,13 +625,13 @@ inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
     if (0.1f < yawP || 0.1f < yawN) {
-        yaw = Angle_Wrap(0.017453289f * yawP + yaw);
-        yaw = Angle_Wrap(yaw - 0.017453289f * yawN);
+        yaw = Angle_Wrap(DEG_TO_RAD(yawP) + yaw);
+        yaw = Angle_Wrap(yaw - DEG_TO_RAD(yawN));
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
-        pitch = Angle_Wrap(0.017453289f * pitchP + pitch);
-        pitch = Angle_Wrap(pitch - 0.017453289f * pitchN);
+        pitch = Angle_Wrap(DEG_TO_RAD(pitchP) + pitch);
+        pitch = Angle_Wrap(pitch - DEG_TO_RAD(pitchN));
         changed = 1;
     }
     return changed;
@@ -1068,7 +1069,7 @@ void clHidaka_test02::UpdateCamera() {
         scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
         GetStartPosition(0, &pos.x, &pos.y, &pos.z);
         pos.y += 20.0f;
-        yaw = 0.017453289f * GetCourseStartYaw();
+        yaw = DEG_TO_RAD(GetCourseStartYaw());
         pitch = 0.0f;
         dist = 100.0f;
         OrbitOffset(&target, this, dist);

@@ -1,5 +1,6 @@
 /* 0x800F6F54..0x800F7AFC: the Bob-omb item (ITEM_BOM_HEI,
  * it_o_05_bom_hei.dat). */
+#include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -29,7 +30,7 @@
 #include "game/ItemTicks.h"
 
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
-static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
+static const Vec sHeldRotation = { DEG_TO_RAD(-30.0f), DEG_TO_RAD(165.0f), 0.0f };
 
 /* Defined below. */
 extern void Item_Bomb_Active(ItemObject *, BombWork *);
@@ -252,18 +253,18 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     item->EaseScale(2.0f);
     if (item->mode == ITEM_REACT_FELL) {
         item->velocity.y += -0.1f;
-        item->rotation.x = Angle_Wrap(0.087266445f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(DEG_TO_RAD(5.0f) + item->rotation.x);
     }
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
+    Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Plain static helpers of Item_Tick_Bomb, inlined there: defined here, their
  * constants open the unit's pool. */
 static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
-    Item_OrbitHitter(item, &work->anchor, &work->timers[0], 2.0f, 0.26179934f, 0.26179934f);
+    Item_OrbitHitter(item, &work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

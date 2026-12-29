@@ -2,6 +2,7 @@
  * (0x800D78FC..0x800D8840): one TU, the pieces share one float pool.
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
+#include "game/DegToRad.h"
 #include "game/types/clNormal3D.h"
 #include "game/AnimState.h"
 #include "game/JointByName.h"
@@ -154,7 +155,7 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
     slot->center.y += 1.0f;
     shadowObj->BindMatrixSource(mtx, 0);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX(-1.570796f, m, m);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
     Mtx44_Scale_Uniform(scale, m, m);
     Matrix4_PreMultiplyRotZ(lat, m, m);
     Matrix4_PreMultiplyRotX(fwd, m, m);
