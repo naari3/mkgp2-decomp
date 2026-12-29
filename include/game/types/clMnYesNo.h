@@ -114,13 +114,6 @@ struct clMnYesNoInterface : clMnTaskInterface {
     float SlidingX(float offset, float slide) const;
 };
 
-/* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */
-#define YN_PUT(c, res, col, ox, oy, lay) \
-    c.Clear();                    \
-    c.resId = res;                      \
-    Place(c, col, ox, oy);              \
-    c.DrawOnce(lay)
-
 /* Same as clMnYesNoInterface::SetSelected, with the condition re-evaluated in place. */
 #define YESNO_SET_SELECTED(b, cond)                                                     \
     do {                                                                                \

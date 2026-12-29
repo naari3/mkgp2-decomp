@@ -14,7 +14,6 @@ extern "C++" {
 extern "C" {
 extern Vec2 g_recDigitOffsets[3][10];
 extern const RecPanelPositions g_recDigitPanelPositions[2];
-extern const DigitMap g_raceDigitMap;
 /* Defined in clFloatCntScheduler.cpp, which has no header. */
 unsigned int RecTime_GetDigit(int pos, float time);
 }

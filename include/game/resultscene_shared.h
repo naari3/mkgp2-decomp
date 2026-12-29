@@ -34,87 +34,7 @@ extern const int kResultKartOrder[13];
 extern const float kResultModelPosA[3];
 extern const float kResultModelPosB[3];
 extern const float kStaffRollColors[3][4];
-extern const char lbl_80368734[];
-extern const char lbl_80368748[];
-extern const char lbl_8036875C[];
-extern const char lbl_80368768[];
-extern const char lbl_80368778[];
-extern const char lbl_80368784[];
-extern const char lbl_80368794[];
-extern const char lbl_803687A8[];
-extern const char lbl_803687BC[];
-extern const char lbl_803687CC[];
-extern const char lbl_803687E0[];
-extern const char lbl_803687F8[];
-extern const char lbl_80368808[];
-extern const char lbl_80368818[];
-extern const char lbl_80368830[];
-extern const char lbl_80368840[];
-extern const char lbl_80368854[];
-extern const char lbl_80368864[];
-extern const char lbl_80368878[];
-extern const char lbl_80368888[];
-extern const char lbl_80368898[];
-extern const char lbl_803688A8[];
-extern const char lbl_803688B4[];
-extern const char lbl_803688C4[];
-extern const char lbl_803688D4[];
-extern const char lbl_803688E0[];
-extern const char lbl_803688F0[];
-extern const char lbl_80368900[];
-extern const char lbl_80368914[];
-extern const char lbl_80368928[];
-extern const char lbl_8036893C[];
-extern const char lbl_8036894C[];
-extern const char lbl_80368958[];
-extern const char lbl_8036896C[];
-extern const char lbl_8036897C[];
 extern const unsigned char data_8048FE08_rodata_80368990[0x10];
-extern const char lbl_803689A0[];
-extern const char lbl_803689B0[];
-extern const char lbl_803689C0[];
-extern const char lbl_803689D0[];
-extern const char lbl_803689E4[];
-extern const char lbl_803689F4[];
-extern const char lbl_80368A04[];
-extern const char lbl_80368A14[];
-extern const char lbl_80368A28[];
-extern const char lbl_80368A38[];
-extern const char lbl_80368A4C[];
-extern const char lbl_80368A5C[];
-extern const char lbl_80368A6C[];
-extern const char lbl_80368A7C[];
-extern const char lbl_80368A90[];
-extern const char lbl_80368AA0[];
-extern const char lbl_80368AB0[];
-extern const char lbl_80368AC0[];
-extern const char lbl_80368AD0[];
-extern const char lbl_80368AE4[];
-extern const char lbl_80368AF0[];
-extern const char lbl_80368B00[];
-extern const char lbl_80368B10[];
-extern const char lbl_80368B24[];
-extern const char lbl_80368B34[];
-extern const char lbl_80368B48[];
-extern const char lbl_80368B54[];
-extern const char lbl_80368B64[];
-extern const char lbl_80368B74[];
-extern const char lbl_80368B84[];
-extern const char lbl_80368B90[];
-extern const char lbl_80368BA0[];
-extern const char lbl_80368BAC[];
-extern const char lbl_80368BC0[];
-extern const char lbl_80368BD0[];
-extern const char lbl_80368BE0[];
-extern const char lbl_80368BF0[];
-extern const char lbl_80368C04[];
-extern const char lbl_80368C14[];
-extern const char lbl_80368C20[];
-extern const char lbl_80368C30[];
-extern const char lbl_80368C40[];
-extern const char lbl_80368C50[];
-extern const char lbl_80368C60[];
-extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
 extern const PopupAnim g_titlePopupAnims[4];
 
@@ -216,8 +136,6 @@ extern PopupInfo *g_popupInfoByLang[2];
 
 #include "game/PopupInline.h"
 
-#define POPUP_SPR(o, i) ((o)->sprites.at(i))
-#define POPUP_TXT(o, i) ((o)->labels.at(i))
 
 }
 
