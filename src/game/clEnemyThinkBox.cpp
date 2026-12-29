@@ -1,13 +1,11 @@
 /*
- * 0x801E93AC..0x801EC404: the enemy (CPU kart) think boxes. One TU: the
- * three race kinds derive from clEnemyThinkBoxInterface and the unit emits
- * their tables and RTTI. -inline deferred, so the parts are in reverse
- * address order. The parts are the old units (tools/merge_tus.py); their
- * part suffixes are gone and each extern has one prototype. The members
- * and the helpers (CalcItemSpeedBonus, UpdateItemUseLogic,
- * DecideAndUseItem) and AISystem::Update take the
- * think box classes below; the sizes follow from ThinkBox_Create's new
- * (GrandPrix 0x30, the others 0x14).
+ * The computer karts' think boxes: once a frame they set each kart's target
+ * speed and decide when it uses its item. One class for each kind of race
+ * derives from clEnemyThinkBoxInterface (grand prix, versus as the host
+ * cabinet, versus as a client).
+ *
+ * Built with -inline deferred, so the functions stand here in reverse address
+ * order.
  */
 #include "game/PathManager.h"
 #include "game/types/clCarObject.h"
@@ -29,6 +27,19 @@
 #include "game/clNormal3D.h"
 #include "game/car.h"
 #include "game/SafeDelete.h"
+#include "game/clGame.h"
+#include "game/ThinkBoxCreate.h"
+#include "game/PathData.h"
+#include "game/PathFollowerAux.h"
+#include "game/EnemyItemTableAux.h"
+#include "game/clEnemyParam.h"
+#include "game/clGameMain.h"
+#include "game/EnemyItemTable.h"
+#include "game/RaceClock.h"
+#include "game/types/PcbLinkSlot.h"
+#include "game/Rand.h"
+#include "MSL_C/arith.h"
+#include "game/ItemUnlockGrid.h"
 class clEnemyThinkBoxInterface {
 public:
     clEnemyThinkBoxInterface();
@@ -87,13 +98,9 @@ int g_aiStartPhaseFrames = EnemyParam_GetStartPhaseSeconds() * 60;
 PathManager *g_pathSystem;
 clObjCollChecker *g_aiCollisionMgr;
 int g_pseudoRandomCounter;
-}
-
-extern "C"{
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 clEnemyThink *g_enemyThinks[8];
-#include "game/clGame.h"
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
     car = 0;
@@ -135,14 +142,6 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
     return new clEnemyThinkBoxVScli;
 }
 
-extern "C"{
-#include "game/ThinkBoxCreate.h"
-#include "game/PathData.h"
-#include "game/PathFollowerAux.h"
-#include "game/EnemyItemTableAux.h"
-#include "game/clEnemyParam.h"
-#include "game/clGameMain.h"
-}
 /* Empties the 8 pair records. */
 static void ResetPairRecords()
 {
@@ -216,8 +215,6 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     }
 }
 
-#include "game/EnemyItemTable.h"
-
 AISystem::~AISystem()
 {
     for (int i = 7; i >= 0; i--) {
@@ -235,13 +232,9 @@ AISystem::~AISystem()
     g_pathSystem = 0;
 }
 
-extern "C"{
-#include "game/RaceClock.h"
 inline void clEnemyThink::SetSpeed(float min, float max) {
     SetTargetSpeed(10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
-}
-extern "C"{
 /* The player kart in last place (FindFirst: in first place) among slots 0-3. */
 static clCarObject *FindLast() {
     clCarObject *last = 0;
@@ -305,9 +298,7 @@ void AISystem::Update() {
     }
     UpdateAll();
 }
-}
 
-extern "C" {
 /* Debug drawing of every computer kart and the path, outside time attack. */
 void AISystem::RenderAll(int arg) {
     if (g_gameMode != GAMEMODE_TA) {
@@ -320,7 +311,6 @@ void AISystem::RenderAll(int arg) {
     }
 }
 
-#include "game/types/PcbLinkSlot.h"
 /* The AI's random numbers: a fixed 16-step sequence. In a linked game every
  * call returns the seed of this frame's sync packet, so all cabinets agree
  * (and two calls in one frame give the same value). */
@@ -340,7 +330,6 @@ int PseudoRandom_NextIndex(void) {
         return SyncSlot_GetRecv()->randomSeed % 16;
     }
     return tbl[g_pseudoRandomCounter++ % 16];
-}
 }
 
 static float FrameVecSquare(const Vec *v) {
@@ -566,9 +555,6 @@ static float TuningFactor(int kart) {
 static float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
 }
-extern "C"{
-#include "game/Rand.h"
-}
 /* The kart's item list for this mode, cup and round. */
 static int *ItemList(int kart) {
     int mode;
@@ -610,8 +596,6 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
     }
 }
 
-extern "C" {
-#include "MSL_C/arith.h"
 /* The kart's speed range for this cup and round, scaled by its own factor. */
 static void SetInitialSpeed(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
@@ -658,7 +642,6 @@ static float NearPlayerBonus(AIPairRecord *record, int kart) {
         record->nearPlayerDistSq = 0.0f;
         return 0.0f;
     }
-}
 }
 static inline void AddBonus(float &min, float &max, float bonus) {
     min += bonus;
@@ -787,7 +770,6 @@ float clEnemyThinkBoxGrandPrix::HoldBackBonus(AIPairRecord *record, AIPairRecord
     return bonus;
 }
 
-extern "C" {
 /* Rubber-banding on the last player kart's state: + boost bonus while that
  * player leads, - brake penalty while it trails; slower for a while after it
  * bonks or is struck by an item (and the kart holds its items at least
@@ -837,11 +819,7 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
     }
     return bonus;
 }
-}
 
-extern "C"{
-#include "game/ItemUnlockGrid.h"
-}
 static void Decrement(int timer, int &result) {
     result = timer;
     if (timer > 0) result = timer - 1;
@@ -907,7 +885,6 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     }
 }
 
-extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
 /* FrameUpdatePairs for the linked games, without the rank difference. */
 static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
@@ -983,7 +960,6 @@ static void UpdateRecords(int &i, Vec *position, float bonus, float pz) {
     }
 }
 static float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
-}
 /* The hosting cabinet's frame: refresh the pair records and hand out the group bonus. */
 void clEnemyThinkBoxVSsvr::Update() {
     KartDriver *player;
@@ -1105,7 +1081,6 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
     }
 }
 
-extern "C"{
 /* UpdateItemUseLogic for the host: the target is the nearest kart, and the
  * use and target are published in g_aiItemSlots. */
 void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
@@ -1165,9 +1140,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
         }
     }
 }
-}
 
-extern "C" {
 typedef Vec AIVec;
 /* The nearest other kart of record (into record), with p as scratch. */
 static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
@@ -1192,7 +1165,6 @@ static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
             }
         }
     }
-}
 }
 /* A client cabinet's frame: only waypoints and nearest karts; the host decides the rest. */
 void clEnemyThinkBoxVScli::Update() {
