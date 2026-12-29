@@ -201,6 +201,8 @@ unsigned char Sci2Card::SendCmdDispense()
     return 0;
 }
 
+/* Sends the reader's options as three characters: '0' with `read` set,
+ * else '2'; '0' with `option` set, else '1'; and '0'. Only while idle. */
 unsigned char Sci2Card::SendCmdOptions(unsigned char read, unsigned char option)
 {
     unsigned char data[3];
@@ -271,6 +273,9 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     return 0;
 }
 
+/* Sends one line of text to print on the card: '0' or '1' for the last
+ * line and for highlighting, the line number, then the text (at most 243
+ * characters). Only while idle; 1 when the command went out. */
 unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, unsigned char last,
                                          unsigned char highlight)
 {
@@ -305,6 +310,7 @@ unsigned char Sci2Card::SendCmdPrintLine(const char *text, unsigned char line, u
     return ok;
 }
 
+/* Erases print lines first..last (1..23) on the card. Only while idle. */
 unsigned char Sci2Card::SendCmdErase(int last, int first)
 {
     unsigned char data[2];
@@ -339,6 +345,8 @@ unsigned char Sci2Card::SendCmdClean()
     return 0;
 }
 
+/* Registers 0x48 bytes of glyphs as font page `page` (1..150). Only while
+ * idle. */
 unsigned char Sci2Card::SendCmdRegisterFont(int page, const void *glyphs)
 {
     if (m_state != SCI2CARD_IDLE) {
