@@ -201,6 +201,11 @@ int ItemObject::IsContactActive()
     return 0;
 }
 
+static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
+    Vec2_RotateY(&probe, &probe, yaw);
+    Vec3_Add_DestFirst(&probe, &probe, &origin);
+}
+
 /* Counts the hit for the thrower's results (clRankLog), when a player kart
  * (slot 0 to 3) threw it. */
 inline void ItemObject::LogHit(int ownerSlot) {
@@ -884,16 +889,14 @@ float distance, float heightAdjustment)
     Vec probe;
     float pitch = 0.0f;
     Vec3_Set(&probe, pitch, pitch, distance);
-    Vec2_RotateY(&probe, &probe, yaw);
-    Vec3_Add_DestFirst(&probe, &probe, &origin);
+    TurnAndMove(probe, yaw, origin);
     if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, 0.0f, 0.0f, -distance);
-        Vec2_RotateY(&probe, &probe, yaw);
-        Vec3_Add_DestFirst(&probe, &probe, &origin);
+        TurnAndMove(probe, yaw, origin);
         if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
@@ -910,16 +913,14 @@ float distance, float heightAdjustment)
     Vec probe;
     float pitch = 0.0f;
     Vec3_Set(&probe, -distance, pitch, pitch);
-    Vec2_RotateY(&probe, &probe, yaw);
-    Vec3_Add_DestFirst(&probe, &probe, &origin);
+    TurnAndMove(probe, yaw, origin);
     if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, distance, 0.0f, 0.0f);
-        Vec2_RotateY(&probe, &probe, yaw);
-        Vec3_Add_DestFirst(&probe, &probe, &origin);
+        TurnAndMove(probe, yaw, origin);
         if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
