@@ -221,8 +221,8 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
     translate_dy = dy;
 }
 
-/* Pose the model from this->matrix (enabled) or from its own transform again,
- * then show the current animation frame once more (unlike
+/* Pose the model from matrix (enabled) or from its own transform again, then
+ * show the current animation frame once more (unlike
  * VfxSlot::SetMatrixSourceEnabled). */
 void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     if (enabled) {

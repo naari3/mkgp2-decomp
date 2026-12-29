@@ -1,11 +1,11 @@
 /* Scene3D and clCamera, 0x80030010..0x80030D24: the clCamera class, the
  * cached view getters, the line-path camera, and the members that reach the
  * HSD camera object (eye / interest / world matrix, projection, point
- * projection and unprojection). One file in the original (joined 12-22 from
- * Scene3D.c and clCamera.c), built with -inline deferred: the functions are
- * generated in the reverse of this order, the class's type-info name is
- * written ahead of them (0x802E96C4, right behind the zero vector), and the
- * string literals follow in the order the functions are generated. */
+ * projection and unprojection). One file in the original, built with -inline
+ * deferred: the functions are generated in the reverse of this order, the
+ * class's type-info name is written ahead of them (0x802E96C4, right behind
+ * the zero vector), and the string literals follow in the order the functions
+ * are generated. */
 #include "game/DegToRad.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/clCamera.h"
