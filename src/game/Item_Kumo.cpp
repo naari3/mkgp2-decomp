@@ -38,6 +38,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -611,8 +612,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         if (e) {
             Vec3_Copy(&e->pos, &pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_WHITE;

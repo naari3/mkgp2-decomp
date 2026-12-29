@@ -22,6 +22,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ShellPile.h"
+#include "game/DrawEffectScatter.h"
 
 /* How each shell-type item breaks into pieces (.data
  * 0x8041EEC0..0x80420808). */
@@ -197,8 +198,7 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &item->position);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(fx, -180.0f, 180.0f);
             fx->work.smoke.grows = 0;
             fx->work.smoke.size = SMOKE_LARGE;
             fx->work.smoke.kind = SMOKE_WHITE;

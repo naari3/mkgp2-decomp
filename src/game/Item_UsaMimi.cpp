@@ -34,6 +34,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
  * Held in the hand until used, then thrown (speed 10) and flying for 300
@@ -224,8 +225,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &head);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                    Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(e, -60.0f, 0.0f);
                     e->work.smoke.grows = 0;
                     e->work.smoke.size = SMOKE_SMALL;
                     e->work.driver = sub->target;

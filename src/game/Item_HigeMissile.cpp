@@ -35,6 +35,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
  * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
@@ -173,8 +174,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                DrawEffect_Scatter(e, -180.0f, 180.0f);
                 e->work.smoke.size = SMOKE_SMALL;
                 e->work.driver = sub->driver;
                 Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
@@ -295,8 +295,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -60.0f, 0.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_LARGE;
             e->work.smoke.kind = SMOKE_WHITE;

@@ -37,6 +37,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
@@ -362,8 +363,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                    Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(e, -60.0f, 0.0f);
                     e->work.smoke.grows = 1;
                     e->work.smoke.size = SMOKE_LARGE;
                     e->work.driver = sub->target;

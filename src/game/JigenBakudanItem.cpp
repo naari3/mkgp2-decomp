@@ -36,6 +36,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/DrawEffectScatter.h"
 
 /* Defined below. */
 extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
@@ -614,10 +615,7 @@ void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
                 if (effect) {
                     Vec3_Copy(&effect->pos, &item->position);
                     Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&effect->vel, &effect->vel,
-                        DEG_TO_RAD(Rand_RangeFloat(-60.0f, 0.0f)));
-                    Vec2_RotateY(&effect->vel, &effect->vel,
-                        DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                    DrawEffect_Scatter(effect, -60.0f, 0.0f);
                     effect->work.smoke.grows = 1;
                     effect->work.smoke.size = SMOKE_SMALL;
                     effect->work.smoke.kind = SMOKE_SIRATAMA;

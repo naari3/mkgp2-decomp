@@ -52,6 +52,7 @@
 #include "game/types/VfxSlot.h"
 #include "game/ItemSpriteInline.h"
 #include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -1050,10 +1051,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX(&effect->vel, &effect->vel,
-                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-                Vec2_RotateY(&effect->vel, &effect->vel,
-                    DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                DrawEffect_Scatter(effect, -180.0f, 180.0f);
                 effect->work.smoke.size = SMOKE_SMALL;
                 effect->work.driver = common.driver;
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);

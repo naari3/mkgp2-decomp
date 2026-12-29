@@ -33,6 +33,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/DrawEffectScatter.h"
 
 /* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
@@ -453,8 +454,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
                 Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-                Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+                DrawEffect_Scatter(fx, -90.0f, -30.0f);
             }
             fx->variant = HITSPLASH_OIL;
             fx->work.driver = 0;
@@ -471,8 +471,7 @@ static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-            Vec2_RotateX(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -30.0f)));
-            Vec2_RotateY(&fx->vel, &fx->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(fx, -90.0f, -30.0f);
             fx->variant = HITSPLASH_OIL;
             fx->work.driver = driver;
             fx->work.target = 0;

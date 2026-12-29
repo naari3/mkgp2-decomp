@@ -34,6 +34,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
@@ -350,8 +351,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
         if (e != 0) {
             Vec3_Copy(&e->pos, &jpos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 1;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_SIRATAMA;

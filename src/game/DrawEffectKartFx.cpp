@@ -49,6 +49,7 @@
 #include "game/DrawEffectKartFx.h"
 #include "game/types/SpriteSlot.h"
 #include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -4006,8 +4007,7 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
             e->pos.y += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.z += Rand_RangeFloat(-1.0f, 1.0f);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.5f);
-            Vec2_RotateX(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-            Vec2_RotateY(&e->vel, &e->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+            DrawEffect_Scatter(e, -180.0f, 180.0f);
             e->work.smoke.grows = 0;
             e->work.smoke.size = SMOKE_NORMAL;
             e->work.smoke.kind = SMOKE_WHITE;

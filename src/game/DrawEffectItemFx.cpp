@@ -26,6 +26,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"
 #include "game/FloatStep.h"
+#include "game/DrawEffectScatter.h"
 
 /* These four and the five callbacks below are defined further down. */
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *self);
@@ -1100,8 +1101,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_FIRE, 0);
         Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(3.0f, 5.0f), 0.0f);
-        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(0.0f, 60.0f)));
-        Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+        DrawEffect_Scatter(self, 0.0f, 60.0f);
         Vec3_Scale(self->scale, &self->vel, &self->vel);
         self->scale *= Rand_RangeFloat(3.0f, 6.0f);
         self->slot.SetScaleUniform(self->scale);
