@@ -46,7 +46,6 @@ extern void sndFXCtrl14(unsigned int vid, unsigned char ctrl, unsigned short val
 #include "game/speed_curves.h"
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
-#include "game/StrPcbDevice.h"
 #include "game/PlayerData.h"
 #include "game/Sci2CardRW.h"
 #include "game/clGame.h"

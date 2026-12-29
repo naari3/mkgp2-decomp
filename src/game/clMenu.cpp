@@ -6,7 +6,6 @@
 #include "game/InputButtons.h"
 #include "game/types/clMenu.h"
 
-#include "game/types/operator_new.h"
 
 #include "game/types/clInputInterface.h"
 

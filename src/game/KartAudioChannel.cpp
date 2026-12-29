@@ -7,7 +7,6 @@
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
 #include "game/BootDispatcher.h"
-#include "game/StrPcbDevice.h"
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/TerrainFlags.h"
 #include "game/ItemAlias.h"

@@ -65,7 +65,6 @@ extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 
 #include "game/types/SpriteNode.h"
 
-#include "game/types/size_t.h"
 
 /* The ends of a chain of nodes. */
 struct SpriteChain {

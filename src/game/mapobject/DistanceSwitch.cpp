@@ -5,7 +5,6 @@
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 
 #include "game/types/SwitchList.h"

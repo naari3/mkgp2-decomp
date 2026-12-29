@@ -3,7 +3,6 @@
 #include "game/types/hsd_desc.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
-#include "game/types/operator_new.h"
 #include "sysdolphin/baselib/archive.h"
 extern "C" {
 /* The head of the scene's light list (.sbss 0x806D1130). */

@@ -8,7 +8,6 @@
 
 #include "game/RoundResult.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/PlayerDataCard.h"
 #include "game/RaceClock.h"
 #include "game/PlayerData.h"

@@ -26,7 +26,6 @@
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/pmf.h"
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 

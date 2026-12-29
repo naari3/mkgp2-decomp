@@ -8,7 +8,6 @@
 #include "game/SoundIds.h"
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
-#include "game/Scene3D.h"
 #include "game/types/math_fns.h"
 #include "game/speed_curves.h"
 #include "game/clNormal3D.h"

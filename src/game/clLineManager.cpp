@@ -1,5 +1,4 @@
 /* Course path-table constructor; memory-table and file loading paths. */
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 #include "game/Debug.h"

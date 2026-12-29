@@ -1,7 +1,6 @@
 /* clACamera and ChallengeGoalCamera are C++ classes: declare them before
  * the C part names them. */
 #include "game/types/clACamera.h"
-#include "game/Scene3D.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
 #include "game/types/Vec.h"

@@ -5,7 +5,6 @@
  * fresh card. The decoders and the checksum keep C linkage. */
 #include "game/GameIds.h"
 #include "game/CardTrack.h"
-#include "game/types/size_t.h"
 #include "game/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 #include "game/types/Bitpack.h"

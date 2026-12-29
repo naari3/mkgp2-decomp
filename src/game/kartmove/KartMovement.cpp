@@ -23,7 +23,6 @@
 #include "game/types/Vec.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/clGame.h"
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a

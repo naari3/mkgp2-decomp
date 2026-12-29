@@ -11,7 +11,6 @@
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
-#include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include "game/clRom.h"
 #include "game/PathManager.h"

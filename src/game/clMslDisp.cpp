@@ -4,7 +4,6 @@
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
 #include "game/SpriteHandle.h"
-#include "game/types/operator_new.h"
 #include "game/types/clMslDisp.h"
 
 #include <dolphin/gx/GXEnum.h>

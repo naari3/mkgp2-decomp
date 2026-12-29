@@ -14,7 +14,6 @@
 #include "game/GameIds.h"
 #include "game/ItemTables.h"
 #include "game/clGameMain.h"
-#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/clJobRunner.h"
@@ -23,7 +22,6 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/LakituStart.h"
 #include "game/PlayerData.h"
-#include "game/types/size_t.h"
 
 /* 0x80320960: per-cup / per-class race parameter rows and a few vectors */
 #include "game/speed_curves.h"
@@ -71,7 +69,6 @@
 #include "game/clEnemyParam.h"
 #include <dolphin/os/OSTime.h>
 #include "game/RaceSelection.h"
-#include "game/LapBanner.h"
 #include "game/PathCursor.h"
 #include "game/types/operator_new.h"
 #include "game/RaceShadow.h"
@@ -81,8 +78,6 @@ extern "C" {
 class clScreenEffect;
 }
 #include "game/types/clScreenEffect.h"
-#include "game/ItemShowcase.h"
-#include "game/ClRomTable_PurgeAll.h"
 #include "game/types/CommRing.h"
 #include "game/AIItemSlot.h"
 #include "game/KartMovement.h"
@@ -98,14 +93,12 @@ class clScreenEffect;
 #include "game/TCPConn.h"
 #include "game/clObjCollChecker.h"
 #include "game/ItemSelect.h"
-#include "game/LapBanner.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/QuantizeInput.h"
 #include "game/SceneFog.h"
 #include "game/HudPartMask.h"
 #include "game/clDrawManager.h"
-#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/SceneDrawInline.h"
 #include "sysdolphin/baselib/random.h"

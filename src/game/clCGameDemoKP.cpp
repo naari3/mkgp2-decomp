@@ -25,7 +25,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/clCGameDemo.h"
 #include "game/types/clCGameDemoKP.h"
-#include "game/StrPcbDevice.h"
 #include "game/JObjInline.h"
 #include "game/types/math_fns.h"
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches

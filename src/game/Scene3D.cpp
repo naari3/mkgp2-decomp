@@ -9,7 +9,6 @@
 #include "game/DegToRad.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
-#include "game/Scene3D.h"
 
 #include "game/types/HSD_CObj.h"
 
@@ -24,7 +23,6 @@
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
 #include "sysdolphin/baselib/lobj.h"
 #include <dolphin/mtx.h>

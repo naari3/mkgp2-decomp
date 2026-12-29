@@ -13,7 +13,6 @@
  */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
@@ -22,7 +21,6 @@
 #include "game/types/TrackKey.h"
 #include "game/types/TrackGroup.h"
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 

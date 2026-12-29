@@ -14,7 +14,6 @@
 #include "game/GameIds.h"
 #include "game/KartItem.h"
 #include "game/types/KartTuningEntry.h"
-#include "game/types/size_t.h"
 #include "game/types/AIPairRecord.h"
 #include "game/AIItemSlot.h"
 #include "game/ItemEffectBusPrivate.h"

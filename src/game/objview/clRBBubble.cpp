@@ -12,7 +12,6 @@
 #include "game/SoundIds.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/HSD_DObj.h"
 

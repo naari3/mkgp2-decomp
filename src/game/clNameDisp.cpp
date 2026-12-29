@@ -18,7 +18,6 @@
 #include "game/clNameDisp.h"
 #include "game/Sci2CardRW.h"
 #include "game/clRecDisp.h"
-#include "game/RaceClock.h"
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
 #include "game/types/HudPosition.h"

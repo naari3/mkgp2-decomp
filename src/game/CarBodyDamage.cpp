@@ -28,12 +28,10 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
-#include "game/MathInline.h"
 #include "game/types/Vec3c.h"
 #include "game/types/CarDamageActions.h"
 #include "game/types/clDamageAction.h"
 
-#include "game/StrPcbDevice.h"
 #include "game/car.h"
 #include "game/types/math_fns.h"
 

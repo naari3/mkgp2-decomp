@@ -2,7 +2,6 @@
  * (0x8013BA90..0x8013BE98). HSD_CObjSetFrustum takes (cobj, top, bottom,
  * left, right) like HSD_CObjSetOrtho. */
 #include "game/DegToRad.h"
-#include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/HSD_Obj.h"
 #include "game/OrthoCam.h"

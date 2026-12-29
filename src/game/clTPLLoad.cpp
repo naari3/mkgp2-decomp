@@ -9,7 +9,6 @@
  * 0x806DA6B0..0x806DA710, .bss 0x80679698..0x806796F0), compiled with -inline deferred: the definitions
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
 #include "game/clTPLLoad.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/texPalette.h"
 #include "game/types/GXStateSaver.h"

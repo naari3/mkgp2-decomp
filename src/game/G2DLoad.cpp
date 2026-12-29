@@ -23,7 +23,6 @@
  * hoisted above the stack stores before them. */
 #include "game/DegToRad.h"
 #include "game/G2DLoad.h"
-#include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
 #include "game/types/G2DSprite.h"
 #include "game/clTPLLoad.h"

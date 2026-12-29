@@ -3,7 +3,6 @@
 #include "game/clLineManager.h"
 #include "game/PathCursor.h"
 #include "game/types/teSingleton.h"
-#include "game/types/operator_new.h"
 static float PathCursor_Sqrt(float x);
 
 /* Start the cursor on the path with the given key. */

@@ -8,7 +8,6 @@
 #include "game/DegToRad.h"
 #include "game/types/SuikaBallObj.h"
 #include "game/clNormal3D.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/Vec.h"
 #include "game/SwitchListInline.h"

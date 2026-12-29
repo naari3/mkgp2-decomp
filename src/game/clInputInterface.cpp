@@ -2,7 +2,6 @@
  * (its own vtable, name string and RTTI). Definitions in reverse order for
  * deferred emission. */
 #include "game/types/clInputInterface.h"
-#include "game/types/operator_new.h"
 clInputInterface::clInputInterface() {}
 clInputInterface::~clInputInterface() {}
 int clInputInterface::Update() {

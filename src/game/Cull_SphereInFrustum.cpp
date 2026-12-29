@@ -3,7 +3,6 @@
  * Scene3D builds the frustum and calls Cull_BeginFrame each frame;
  * CourseEnvironment collects the course's occluders and frees them.
  */
-#include "game/types/size_t.h"
 #include "game/Cull_SphereInFrustum.h"
 
 #include "game/types/Vec.h"
@@ -14,7 +13,6 @@
 #include "game/types/operator_new.h"
 #include "game/JObjNav.h"
 #include <dolphin/mtx.h>
-#include "game/PathCursor.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/math_fns.h"
 #include "game/DObjNav.h"

@@ -14,7 +14,6 @@
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
 #include "game/clFlowCourse.h"
-#include "game/FlowCardCheckScene.h"
 
 extern "C" {
 #include "game/clGame.h"

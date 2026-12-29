@@ -2,7 +2,6 @@
  * takes in a card while a yes/no lets the player stop, then the card read; an
  * unreadable or unusable card gets its message and is ejected, and the read
  * is tried again. */
-#include "game/types/size_t.h"
 #include "game/PlayerData.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/clButtonLamp.h"

@@ -2,7 +2,6 @@
  * add (g_zoneTable), built for the current cup and round. RankLog sets a
  * zone's bit in g_hazardZonesTouched when a kart is inside it at less than
  * half its top speed. */
-#include "game/MathInline.h"
 #include "game/GameIds.h"
 
 #include "game/objtable/ZoneTable.h"

@@ -38,7 +38,6 @@
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
-#include "game/types/size_t.h"
 #include <list>
 #include "game/singleton.h"
 #include "game/types/DrawEffect.h"
@@ -148,9 +147,7 @@ class clDrawManager;
 #include "game/DrawEffectPool.h"
 #include "game/LObjList.h"
 #include "game/TransparentDraw.h"
-#include "game/Scene3D.h"
 #include "game/MathLib.h"
-#include "game/shadow.h"
 #include "game/PreviewModel.h"
 #include "game/clGameMain.h"
 #include "game/CourseTables.h"

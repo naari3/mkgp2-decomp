@@ -12,7 +12,6 @@
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/Vec.h"
 #include "game/types/math_fns.h"

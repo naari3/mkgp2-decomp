@@ -21,7 +21,6 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-#include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/SoundMgr_SE.h"
 

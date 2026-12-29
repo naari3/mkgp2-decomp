@@ -15,7 +15,6 @@
 #include "game/JvsInput.h"
 
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/types/BackupData.h"
 extern "C" {
 int g_steeringMaxRange;

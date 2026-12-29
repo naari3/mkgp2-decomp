@@ -8,7 +8,6 @@
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
-#include "game/Scene3D.h"
 #include "game/types/clModelMgr.h"
 #include "game/clRom.h"
 #include "game/types/CollisionFile.h"
@@ -28,7 +27,6 @@ extern "C" {
 }
 
 #include "game/SceneFog.h"
-#include "game/types/size_t.h"
 
 struct clMapAnimManager;
 
@@ -448,9 +446,7 @@ static CourseObject g_courseObjects_vs[] = {
 
 #include "game/clPlaneHitManager.h"
 #include "game/types/operator_new.h"
-#include "game/PCBCheck.h"
 #include "game/PathManager.h"
-#include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/types/ISESlot.h"

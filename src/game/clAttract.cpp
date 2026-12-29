@@ -2,7 +2,6 @@
  * (clCSSceneAttract). A file of its own after clAreaData.cpp, built without
  * -inline deferred, so its functions follow that file's tables in address
  * order. */
-#include "game/types/size_t.h"
 #include "game/clCSSceneCreators.h"
 #include "game/types/operator_new.h"
 #include "game/types/clSceneInterface.h"

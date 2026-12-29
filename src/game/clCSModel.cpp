@@ -13,7 +13,6 @@
  * path as the C entry points.
  */
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/size_t.h"
 #include "game/PreviewLight.h"
 /* Declarations both parts use, in the one form that fits both. */
 #include "game/OrthoCam.h"

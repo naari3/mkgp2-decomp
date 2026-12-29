@@ -15,9 +15,7 @@
 #include "game/types/str_fns.h"
 #include "game/DemoKartScene.h"
 #include "game/LObjList.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/miyazakishare/DListUtil.h"
 
 

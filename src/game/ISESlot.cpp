@@ -8,7 +8,6 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/types/KartDriver.h"
-#include "game/types/operator_new.h"
 
 #include "game/ItemObjectManager.h"
 

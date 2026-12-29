@@ -31,7 +31,6 @@
 #include "game/TestMenuPage.h"
 #include "game/ItemClassTable.h"
 #include "game/InputJumpMode.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/CreditHud.h"

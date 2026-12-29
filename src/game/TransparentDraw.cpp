@@ -19,10 +19,8 @@
 #include "game/TransparentDraw.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
-#include "game/Scene3D.h"
 #include "game/types/SceneLightEntry.h"
 #include "game/types/SceneLightSlot.h"
-#include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include <dolphin/mtx.h>
 extern "C" {

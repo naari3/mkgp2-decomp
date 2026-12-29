@@ -8,7 +8,6 @@
  * builds g_playerData from them (Construct) and saves it to the card. Also
  * the card command and test-word name tables. */
 #include "game/PlayerData.h"
-#include "game/types/size_t.h"
 #include "game/DisplayContext.h"
 #include "game/Sci2CardRW.h"
 #include "game/DebugCardNames.h"

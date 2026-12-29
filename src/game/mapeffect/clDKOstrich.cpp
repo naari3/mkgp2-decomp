@@ -11,7 +11,6 @@
  */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/clNormal3D.h"
 #include "game/types/Vec.h"

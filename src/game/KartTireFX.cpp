@@ -11,7 +11,6 @@
  * parse order. That is what puts the three local {1, 1, 1} scale
  * initializers first in .rodata (SetStage, SetLeftStage, SetRightStage),
  * then the ResolveJoints strings, and the inline assert string last. */
-#include "game/types/size_t.h"
 #include "game/GameIds.h"
 
 

@@ -11,7 +11,6 @@
 #include "game/types/HSD_MObj.h"
 #include "game/types/Quat.h"
 #include "game/types/ScopedTimer.h"
-#include "game/types/size_t.h"
 #include "game/types/Vec.h"
 #include "sysdolphin/baselib/archive.h"
 #include <dolphin/gx/GXManage.h>

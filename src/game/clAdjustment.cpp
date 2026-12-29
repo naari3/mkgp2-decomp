@@ -1,6 +1,5 @@
 /* clAdjustment: compiler-owned vtable and RTTI. */
 #include "game/clAdjustment.h"
-#include "game/types/operator_new.h"
 #include "game/SpriteHandle.h"
 
 extern "C" const int g_adjustPatternRes[4] = {0, 1, 3, 2};

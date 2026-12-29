@@ -13,10 +13,8 @@
 #include "game/types/KartVisual.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
-#include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/clItemBoxManager.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
 #include "game/RaceSound.h"
@@ -25,7 +23,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/HudPartMask.h"
 
-#include "game/types/size_t.h"
 #include "game/types/Vec.h"
 #include "game/types/XZ.h"
 #include "game/MiniGame.h"
@@ -178,7 +175,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 }
 
 #include "game/types/HSD_LObj.h"
-#include "game/HsdRefInline.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 
@@ -678,7 +674,6 @@ struct DrawMan;
 struct TransitionEffect;
 struct ItemBoxManager;
 
-#include "game/TransparentDraw.h"
 #include "game/types/teSingleton.h"
 extern "C" {
 class clItemBoxManager;

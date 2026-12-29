@@ -6,8 +6,6 @@
 #include "game/types/Vec.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/types/clEnemyItemDegu.h"
 #include "game/clNormal3D.h"
 #include "game/AIItemSlot.h"

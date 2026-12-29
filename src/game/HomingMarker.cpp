@@ -6,7 +6,6 @@
 #include "game/SoundIds.h"
 #include "game/HomingMarker.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec.h"

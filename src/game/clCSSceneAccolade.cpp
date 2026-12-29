@@ -18,7 +18,6 @@
 #include "game/types/RoundResult.h"
 #include "game/ColorPack.h"
 
-#include "game/types/size_t.h"
 
 #include "game/types/clCSModel.h"
 

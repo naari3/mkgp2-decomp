@@ -16,7 +16,6 @@
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
-#include "game/types/size_t.h"
 #include "game/clCSResultChallenge.h"
 #include "game/types/clCSResultTA.h"
 #include "game/clCSResultGP.h"

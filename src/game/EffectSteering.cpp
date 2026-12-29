@@ -15,7 +15,6 @@
  * owner's constructor. Built with -sym on, the holders' destructors sit in
  * <memory>'s .text after this file's functions. */
 #include "game/Clamp.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clCarObject.h"
 #include "game/StrPcbDevice.h"

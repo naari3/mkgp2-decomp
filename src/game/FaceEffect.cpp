@@ -9,12 +9,10 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
 #include "game/types/PcbLinkSlot.h"
 
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 

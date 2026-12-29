@@ -30,7 +30,6 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
 #include <dolphin/os.h>
 
 #include "game/OSAlloc_Game.h"
-#include "game/types/operator_new.h"
 
 }
 

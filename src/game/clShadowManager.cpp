@@ -15,7 +15,6 @@
 #include "game/miyazakishare/DListUtil.h"
 
 #include "game/Debug.h"
-#include "game/MathInline.h"
 
 #include "game/DObjNav.h"
 #include "game/PObjNav.h"

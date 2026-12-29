@@ -29,7 +29,6 @@
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectAccess.h"
 #include "game/KartItem.h"
-#include "game/MathInline.h"
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
 #include "game/ItemObjectManager.h"

@@ -11,7 +11,6 @@
 #include "game/Sci2CardRW.h"
 #include "game/Sci2Card_Status.h"
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/Sci2Card.h"
 #include "game/Backup.h"
 #include "game/CardPrinterChecker_Draw.h"

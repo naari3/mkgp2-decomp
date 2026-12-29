@@ -11,7 +11,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
-#include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 #include "game/ItemAlias.h"

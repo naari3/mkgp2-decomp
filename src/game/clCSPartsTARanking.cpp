@@ -9,7 +9,6 @@
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/sjis_word.h"
-#include "game/types/size_t.h"
 
 #include "game/types/clMenuNode.h"
 #include "game/types/ReverseMark.h"

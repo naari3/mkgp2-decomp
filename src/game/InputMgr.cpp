@@ -2,7 +2,6 @@
  * g_inputManager, which reads the cabinet inputs (clInputJAMMA) each frame and
  * hands out the player's clInputInterface. */
 #include "game/InputMgr.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/InputManager.h"
 

@@ -4,7 +4,6 @@
  * and the constructor. */
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/mapobject/mapobject.h"
 #include "game/GameIds.h"
 #include "game/clNormal3D.h"
 #include "game/types/Banana.h"

@@ -10,7 +10,6 @@
 #include "game/clstream/ClStream.h"
 #include "game/StrPcbDevice.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
 #include "triforce/amsys.h"
 #include "game/types/BootTimer.h"

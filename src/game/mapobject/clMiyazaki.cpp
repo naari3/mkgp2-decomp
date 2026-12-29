@@ -6,7 +6,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
-#include "game/StrPcbDevice.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/InputManager.h"

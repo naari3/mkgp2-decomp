@@ -5,7 +5,6 @@
 
 #include "game/types/ItemClassRow.h"
 
-#include "game/types/size_t.h"
 
 #include "game/types/mem_fns.h"
 #include "game/ItemAlias.h"

@@ -4,7 +4,6 @@
  * part names them. */
 #include "game/clNormal3D.h"
 #include "game/types/FinalLapBanner.h"
-#include "game/LapBanner.h"
 #include "game/KartItem.h"
 /*
  * The final-lap banner (FinalLapBanner, types/FinalLapBanner.h),
@@ -35,7 +34,6 @@
  * front of every string of the file. */
 #include "game/JObjInline.h"
 #include "game/BootDispatcher.h"
-#include "game/types/size_t.h"
 
 /* The banner shows for 150 frames; then Lakitu's reverse sign may show
  * again. */

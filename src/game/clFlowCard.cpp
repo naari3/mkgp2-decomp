@@ -15,9 +15,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
-#include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
-#include "game/singleton.h"
 #include <new>
 #include <vector>
 #include <memory>
@@ -72,10 +70,8 @@ extern "C" {
 #include "game/GetLangText.h"
 
 #include "game/ContinueScene.h"
-#include "game/TimerDisp.h"
 
 #include "game/clGame.h"
-#include "game/PlayStats.h"
 
 #include "game/Sci2CardRW.h"
 }

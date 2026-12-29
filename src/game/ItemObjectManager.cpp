@@ -9,7 +9,6 @@
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ScopedTimer.h"
-#include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/types/ItemObjectManager.h"
 #include "game/types/operator_new.h"

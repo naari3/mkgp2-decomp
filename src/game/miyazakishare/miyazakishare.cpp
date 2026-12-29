@@ -5,7 +5,6 @@
  * the AdjustColor MObj class), curves (sine arc, quadratic Bezier) and
  * debug line and quad drawing. */
 #include "game/DegToRad.h"
-#include "game/Scene3D.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/SpecialFaceSource.h"
@@ -19,7 +18,6 @@
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
-#include "game/types/size_t.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"

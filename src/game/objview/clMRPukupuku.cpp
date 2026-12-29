@@ -7,7 +7,6 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRPukupuku.h"
 #include "game/types/Path.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
 #include "game/Debug.h"

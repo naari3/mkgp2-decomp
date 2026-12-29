@@ -7,7 +7,6 @@
 #include "game/types/KartBoost.h"
 #include "game/types/clPlayCamera.h"
 #include "game/TransitionEffect.h"
-#include "game/types/operator_new.h"
 
 #include "game/types/clScreenEffect.h"
 

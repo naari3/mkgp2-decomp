@@ -15,7 +15,6 @@
 #include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
-#include "game/Scene3D.h"
 #include "game/Terrain.h"
 #include "game/types/clCGameDemo.h"
 #include "game/types/CollisionFile.h"

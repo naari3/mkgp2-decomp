@@ -7,7 +7,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/hsd_desc.h"
 #include <dolphin/gx/GXStruct.h>
-#include "game/types/operator_new.h"
 #include "game/types/KartVisual.h"
 #include "game/clNormal3D.h"
 #include "game/DVDLoad.h"

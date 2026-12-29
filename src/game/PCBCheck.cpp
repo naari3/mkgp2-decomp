@@ -31,7 +31,6 @@
 #include "game/types/mem_fns.h"
 #include <dolphin/os/OSTime.h>
 #include "game/types/operator_new.h"
-#include "game/types/size_t.h"
 #include "game/PlayerDataCard.h"
 #include "game/Profiler.h"
 #include "game/DVDLoad.h"

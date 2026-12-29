@@ -12,7 +12,6 @@
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
-#include "game/Scene3D.h"
 #include "game/GameIds.h"
 
 #include "game/types/ZoneVolume.h"

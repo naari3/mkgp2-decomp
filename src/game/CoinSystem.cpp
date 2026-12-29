@@ -28,7 +28,6 @@
 #include "game/types/RoundResult.h"
 #include "game/clGame.h"
 #include "game/types/operator_new.h"
-#include "game/types/size_t.h"
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 

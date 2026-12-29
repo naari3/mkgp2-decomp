@@ -4,10 +4,8 @@
  */
 
 #include "game/DegToRad.h"
-#include "game/ItemShowcase.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/CreditHud.h"
 #include "game/types/operator_new.h"
 #include "game/types/clCSModel.h"
@@ -17,7 +15,6 @@
 #include "game/types/ItemShowcase.h"
 #include "game/SpriteHandle.h"
 #include "game/PreviewModel.h"
-#include "game/ItemTables.h"
 #include "game/clGame.h"
 #include "game/csAnim.h"
 #include "game/CourseTables.h"

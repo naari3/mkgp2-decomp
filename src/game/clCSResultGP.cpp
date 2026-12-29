@@ -17,7 +17,6 @@ void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 }
 #include "game/GameIds.h"
-#include "game/types/clResultTask.h"
 #include "game/CSParts.h"
 #include "game/types/clCSKartModel.h"
 

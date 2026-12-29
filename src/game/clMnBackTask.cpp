@@ -15,7 +15,6 @@
 #include "game/LObjList.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/Scene3D.h"
 
 extern "C" {
 /* The background files, the wheel and pedal animation steps and the time

@@ -15,7 +15,6 @@
 #include "game/DegToRad.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/GameIds.h"
-#include "game/Scene3D.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/PlayerData.h"
@@ -32,7 +31,6 @@ struct RankingPlacement {
     float RankingPlacementZ() const;
 };
 #include "game/types/pcb_link.h"
-#include "game/types/size_t.h"
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"

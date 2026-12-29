@@ -11,14 +11,10 @@
  */
 #include "game/Clamp.h"
 #include "game/GameIds.h"
-#include "game/types/KartModelFiles.h"
-#include "game/SceneFog.h"
 #include "game/clItemBoxManager.h"
-#include "game/Scene3D.h"
 #include "game/HudManager.h"
 #include "game/RaceSound.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/size_t.h"
 #include "game/HudPartMask.h"
 
 #include "game/types/operator_new.h"
@@ -270,7 +266,6 @@ extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
 
 #include "game/types/Vec.h"
 
-#include "game/HsdRefInline.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -278,14 +273,12 @@ typedef clInputInterface InputPlayer;
 #include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clShadow.h"
-#include "game/types/LakituStart.h"
 #include "game/CourseEnvironment.h"
 #include "game/ChallengeGoalCamera.h"
 
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/RaceClock.h"
-#include "game/TransparentDraw.h"
 #include "game/car.h"
 #include "game/TransitionEffect.h"
 #include "game/SpriteHandle.h"
@@ -369,7 +362,6 @@ inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float sca
 
 
 #include "game/KartItem.h"
-#include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
 class clScreenEffect;
 
@@ -467,7 +459,6 @@ inline void CoinIcons::UpdateIcons() {
         SpriteHandle_RecomputeCull(icons[i]);
 }
 
-#include "game/ChallengeInput.h"
 #include "game/ChallengeDrive.h"
 
 /* The Yoshi Island coin challenge: drive and pick up targetCoins coins before

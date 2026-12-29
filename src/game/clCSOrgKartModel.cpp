@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 #include "game/types/HSD_RenderMode.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "game/clNormal3D.h"

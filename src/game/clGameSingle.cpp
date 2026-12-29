@@ -1,11 +1,9 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/InputButtons.h"
-#include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"
 #include "game/clItemBoxManager.h"
-#include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/RaceSound.h"
@@ -104,22 +102,18 @@ Vec g_raceCamEye;
 Vec g_raceCamInterest;
 #include "game/clEzTop.h"
 
-#include "game/ItemShowcase.h"
 #include "libc/stdlib.h"
 #include "game/InputMgr.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-#include "game/LapBanner.h"
 
 #include "game/CoinSystem.h"
 
 #include "game/clDrawManager.h"
 
-#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/state.h"
 
-#include "game/ClRomTable_PurgeAll.h"
 #include "game/clRom.h"
 #include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"

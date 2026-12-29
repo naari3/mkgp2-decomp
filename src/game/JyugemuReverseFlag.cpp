@@ -3,9 +3,7 @@
  * destructor, constructor, SetEnable). */
 #include "game/DegToRad.h"
 #include "game/RaceSound.h"
-#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
-#include "game/MathInline.h"
 #include "game/types/Vec.h"
 
 #include "game/KartItem.h"

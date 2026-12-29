@@ -24,7 +24,6 @@
 #include <dolphin/mtx.h>
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
-#include "game/types/size_t.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/KartPosition.h"
 

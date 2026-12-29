@@ -6,11 +6,9 @@
 
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
-#include "game/SceneFog.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
 #include "game/ClRomTable_PurgeAll.h"
-#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
@@ -62,7 +60,6 @@
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
-#include "game/types/KartModelFiles.h"
 #include "game/RaceClock.h"
 #include "game/types/operator_new.h"
 #include "game/SceneDrawList.h"
@@ -76,7 +73,6 @@
 #include "game/RaceSoundInline.h"
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
-#include "game/HsdRefInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clShadow.h"
 #include "game/RaceSelection.h"

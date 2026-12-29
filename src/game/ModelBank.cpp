@@ -3,7 +3,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
-#include "game/mapobject/mapobject.h"
 #include "game/types/ObjEntry.h"
 #include "sysdolphin/baselib/aobj.h"
 #include "game/types/ItemModelSet.h"

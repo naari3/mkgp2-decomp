@@ -14,8 +14,6 @@
  */
 
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
-#include "game/Scene3D.h"
 #include "libc/stddef.h"
 #include "game/types/clCamera.h"
 #include "game/types/operator_new.h"
@@ -917,7 +915,6 @@ void clEFacePoly::Update() {
 typedef Vec FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
-#include "game/types/at_address.h"
 #include "game/ResourceTable.h"
 #include "dolphin/gx/GXVert.h"
 /* The face quads write their vertices through a float temporary `f`: with

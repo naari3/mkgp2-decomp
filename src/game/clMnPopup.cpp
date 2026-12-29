@@ -10,7 +10,6 @@
 #include "game/GameIds.h"
 #include "game/clMnPopupText.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
 #include "game/types/MsgPopupState.h"
 #include "game/types/clMnTaskManager.h"

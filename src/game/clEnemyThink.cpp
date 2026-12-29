@@ -10,7 +10,6 @@
  *
  * Most accessors are free functions with C names.
  */
-#include "game/types/size_t.h"
 #include "game/ItemTracker.h"
 #include "game/KartItem.h"
 #include "game/Terrain.h"

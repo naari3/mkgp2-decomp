@@ -1,4 +1,3 @@
-#include "game/shadow.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/HSD_JObj.h"
 #include "sysdolphin/baselib/debug.h"

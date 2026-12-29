@@ -1,7 +1,6 @@
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include <dolphin/mtx.h>
 #include "game/types/Vec.h"

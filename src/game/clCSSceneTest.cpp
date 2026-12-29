@@ -11,7 +11,6 @@
  * right after it, which gives the original's name/vtable/code interleaving
  * one page at a time (docs/notes/rtti_classes.md, "the test-mode scene").
  */
-#include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clRankLog.h"
@@ -20,7 +19,6 @@
 #include "game/GameIds.h"
 #include "game/TestMenuPage.h"
 #include "game/PlayerData.h"
-#include "game/types/size_t.h"
 
 #include "game/types/operator_new.h"
 #include "game/Debug.h"

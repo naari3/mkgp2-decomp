@@ -5,7 +5,6 @@
  * three deletes. */
 #include "game/clPlaneHitManager.h"
 #include "game/clRom.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
 

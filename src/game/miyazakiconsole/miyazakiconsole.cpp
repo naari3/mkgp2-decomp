@@ -2,7 +2,6 @@
  * Miyazaki's debug console, a character grid that DbgMenu prints into and
  * that is flushed to the overlay text each frame. */
 
-#include "game/types/va_list.h"
 #include "game/Sci2Card.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"

@@ -12,7 +12,6 @@
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/SpriteSlot.h"
-#include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 

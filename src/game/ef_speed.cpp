@@ -3,7 +3,6 @@
  * coefficient) scale an item effect puts on a kart. Stop also commits the
  * kart's item bus mask again (ClearMask(0) clears no bit). */
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clEffectSpeed.h"
 #include "game/types/clCarObject.h"

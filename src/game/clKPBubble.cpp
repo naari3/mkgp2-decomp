@@ -7,7 +7,6 @@
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_RenderMode.h"
-#include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
 #include "game/clNormal3D.h"

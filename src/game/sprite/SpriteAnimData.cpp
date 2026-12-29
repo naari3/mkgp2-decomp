@@ -10,7 +10,6 @@
 #include "game/SpriteHandle.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SprMgr.h"
-#include "game/types/operator_new.h"
 extern "C" {
 
 /* The resources that SprSlot_Create draws additively. */

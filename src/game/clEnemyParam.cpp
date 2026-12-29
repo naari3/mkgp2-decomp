@@ -6,7 +6,6 @@
  */
 #include "game/clEnemyParam.h"
 #include "game/DegToRad.h"
-#include "game/types/size_t.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/operator_new.h"

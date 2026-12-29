@@ -1,6 +1,5 @@
 #include "dolphin/os.h"
 #include "libc/stdio.h"
-#include "game/types/va_list.h"
 #include "game/types/TextManager.h"
 #include "game/BootDispatcher.h"
 #include "game/CardPrinterChecker_Draw.h"

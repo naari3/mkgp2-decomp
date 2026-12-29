@@ -15,7 +15,6 @@
 #include "game/types/CSAnimKey.h"
 #include "game/Debug.h"
 #include "game/types/clCSAnim.h"
-#include "game/types/operator_new.h"
 #include "game/ColorPack.h"
 #include "game/Lerp.h"
 

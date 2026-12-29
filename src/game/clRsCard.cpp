@@ -83,7 +83,6 @@ struct clRsCard : clSceneInterface {
 };
 #include "game/types/clMnCardRenew.h"
 #include "game/clMnBackTask.h"
-#include "game/clMnPopup.h"
 #include "game/PlayStats.h"
 #include "game/types/FlowPanel.h"
 #include "game/CardSession.h"

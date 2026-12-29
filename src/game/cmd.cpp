@@ -9,11 +9,9 @@
  * their float literals in the pool in this order (ClearSamples, DoubleAccel,
  * AccelAddBrake, AccelAndBrake) ahead of the code that uses them; mwld then
  * drops the unreferenced copies. */
-#include "game/cmd.h"
 #include "game/InputCmd.h"
 #include "game/WrapInRange.h"
 #include "game/Debug.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 /* The jump input every new command reader starts with (set from the

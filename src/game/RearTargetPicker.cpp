@@ -7,7 +7,6 @@
  * (`&RearTargetPicker::FindRangedTarget`, FindTongueTarget and
  * FindMeleeTarget) are the 12-byte records at .data 0x803FE078 (the
  * compiler writes them in the order the function names them). */
-#include "game/ItemEffectState.h"
 #include "game/types/ItemClassRow.h"
 #include "game/KartMovement.h"
 #include "game/KartItem.h"

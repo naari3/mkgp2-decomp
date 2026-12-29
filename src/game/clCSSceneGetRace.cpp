@@ -15,7 +15,6 @@
  * for up to two seconds (or until the button is pressed) and fades out.
  */
 
-#include "game/types/size_t.h"
 #include "game/types/ResCtrl.h"
 extern "C++" {
 #include "game/types/operator_new.h"

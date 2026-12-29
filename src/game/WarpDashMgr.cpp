@@ -20,7 +20,6 @@
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec.h"
-#include "game/MathInline.h"
 #include "game/types/WarpAutoRun.h"
 #include "game/types/WarpZone.h"
 #include "game/WarpDashMgr.h"

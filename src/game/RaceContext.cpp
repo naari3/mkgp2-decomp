@@ -12,7 +12,6 @@
 #include "game/ItemAlias.h"
 #include <dolphin/mtx.h>
 #include "game/ItemObjectAccess.h"
-#include "game/types/operator_new.h"
 #include "game/PathCursor.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec3c.h"

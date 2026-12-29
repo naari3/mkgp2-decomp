@@ -12,8 +12,6 @@
  * callees and cleanup destructors pending, and they are flushed in reverse
  * order of reference (docs/notes/rtti_classes.md).
  */
-#include "game/types/size_t.h"
-#include "game/MathInline.h"
 #include "game/types/SpecialFaceSource.h"
 /* This unit holds the linked copy of Vec3c's empty constructor (0x8007C5DC):
  * under -sym on it and the vector's destructor follow the unit's own

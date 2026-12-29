@@ -5,7 +5,6 @@
  * 0x803D08A8..0x803D08F0.
  */
 
-#include "game/types/size_t.h"
 #include "game/KartItem.h"
 #include "game/types/operator_new.h"
 #include "game/types/clMapEffectParts.h"

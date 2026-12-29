@@ -8,7 +8,6 @@
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/Rumble.h"
-#include "game/types/va_list.h"
 #include "game/InputMgr.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/SpriteHandle.h"

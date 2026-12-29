@@ -22,7 +22,6 @@ class clRankLog;
 #include "game/types/InputManager.h"
 #include "game/speed_curves.h"
 #include "game/CSParts.h"
-#include "game/types/clResultTask.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/types/clCSPartsResultTimeNum.h"
 #include "game/types/clCSPartsResultStage.h"

@@ -20,7 +20,6 @@
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/size_t.h"
 #include "game/PlayerData.h"
 #include "game/types/SpriteAnimSample.h"
 

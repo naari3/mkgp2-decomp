@@ -8,8 +8,6 @@
  * Built with GC/2.7: the zone ctors schedule src loads across the stores
  * to `this`, which GC/1.3.2 never does.
  */
-#include "game/ZoneList.h"
-#include "game/types/size_t.h"
 
 #include "game/types/Vec.h"
 #include "game/types/ZoneVolume.h"

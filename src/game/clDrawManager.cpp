@@ -2,14 +2,11 @@
  * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
 #include "game/clDrawManager.h"
 #include "game/types/clCamera.h"
-#include "game/types/size_t.h"
-#include "game/Scene3D.h"
 
 #include "game/types/operator_new.h"
 #include "game/types/ScopedTimer.h"
 
 #include "game/Debug.h"
-#include "game/StrPcbDevice.h"
 #include "game/clGame.h"
 
 inline void DrawBucket::Dispatch() {

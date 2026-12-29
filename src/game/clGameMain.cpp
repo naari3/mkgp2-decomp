@@ -11,7 +11,6 @@
 #include "game/types/clCarObject.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/clJobRunner.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"

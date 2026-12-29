@@ -16,7 +16,6 @@
 #include "game/clItemBox.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/GXChannel.h"
 #include "game/Terrain.h"
@@ -30,7 +29,6 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/random.h"
-#include "game/StrPcbDevice.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 
 extern "C" clItemBoxStep g_itemBoxStepTable[4];

@@ -12,7 +12,6 @@
 #include "game/types/Vec2.h"
 #include "game/types/RaceContextSlot.h"
 #include "libc/wchar.h"
-#include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/types/operator_new.h"
 #include "game/ItemEffectBusPrivate.h"

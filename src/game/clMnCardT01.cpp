@@ -4,7 +4,6 @@
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
-#include "game/ChoicePanelClass.h"
 #include "game/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
 #include "game/PlayerData.h"

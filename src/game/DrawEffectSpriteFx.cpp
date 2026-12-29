@@ -19,7 +19,6 @@
 
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
-#include "game/types/size_t.h"
 #include "game/types/DebrisResponder.h"
 
 #include "game/DrawEffectAccess.h"
