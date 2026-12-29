@@ -261,6 +261,10 @@ static void UpdateProceedLamp(clInputInterface *input) {
     }
 }
 
+/* clMnCardRenew::Update with popups in place of the message panel: the
+ * intro picks the popup and the credit slot (a test card, a card not
+ * saved, or one due), then the yes / no, the renew or rewrite, or the
+ * eject. */
 void clMnCardT02::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     int state = this->state;

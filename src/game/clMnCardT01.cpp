@@ -220,6 +220,9 @@ void clMnCardT01::ChooseNo() {
     }
 }
 
+/* The decide button flickers the lamp for 10 frames. Opens the choice,
+ * then follows the coins and the yes / no until the card is bought and
+ * written or the player leaves. */
 void clMnCardT01::Update() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == MENUCMD_DECIDE) {

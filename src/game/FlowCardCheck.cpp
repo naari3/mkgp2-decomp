@@ -142,6 +142,9 @@ static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     }
 }
 
+/* Fills group slot with row index of character page which: the character's
+ * five item tiles from pd (unknown while locked), or for the row without a
+ * character (page 1 row 5, or an empty row) the star tile; then its heads. */
 static void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index,
                                           PlayerData *pd) {
     int id = kCharaGroups[which][index];
@@ -168,6 +171,8 @@ static void SetCharaGroup(SpriteAnimHandle **groups, int slot, const int &which,
     SetCharaGroupForPlayer(groups, slot, which, index, pd);
 }
 
+/* SetCharaGroupForPlayer for the page's own row index (group index + 2)
+ * and g_playerData, written out. */
 inline void clFlowCCCharaItem::SetPageCharaGroup(int index) {
     int id = kCharaGroups[which][index];
     SpriteAnimHandle *group = grp[index + 2];
@@ -435,6 +440,8 @@ int clFlowCCDate::Update() {
     }
 }
 
+/* Draws the page's sprites, the sprite layers, its twelve text lines and
+ * the page indicator. */
 void clFlowCCDate::Draw() {
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) {
@@ -1324,6 +1331,8 @@ int clFlowCCBattle::Update() {
     }
 }
 
+/* Draws the page and its seven text lines, then a cup for each of the
+ * card's wins, 20 to a row, each on its own animation time. */
 void clFlowCCBattle::Draw() {
     for (int i = 0; i < 2; i++) {
         if (grp[i] != 0) {

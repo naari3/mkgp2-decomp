@@ -95,6 +95,8 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 
 }
+/* The result screen's card save: "take your card" if the reader is done,
+ * "saving" otherwise; starts the card session and asks for the eject. */
 inline clRsCardT1::clRsCardT1() :
     clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel),
     phase(PHASE_WAIT_START) {
@@ -503,6 +505,10 @@ void clRsCard::RewriteOldCard() {
     }
 }
 
+/* Runs the step of the card screen after a race (the notice waits for the
+ * fade or the decide button); then closes the handle, pedal and timer
+ * tasks and is done once they and the message are gone. The old card's
+ * rewrite panel is drawn here, in Update. */
 void clRsCard::Update() {
     if (!done) {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();

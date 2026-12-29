@@ -238,6 +238,11 @@ void clMnCardT00::ReadCard() {
     }
 }
 
+/* Outside the read, the proceed button flickers the lamp for 10 frames.
+ * Opens "do you have a card?" and starts the insert; an inserted card is
+ * read, a failed insert is cancelled and, with no card in the reader, ends
+ * as "no". A link or device error ends the task. The countdown stops while
+ * reading and never runs out during a card command. */
 void clMnCardT00::Update() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
