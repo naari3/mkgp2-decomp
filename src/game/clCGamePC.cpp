@@ -266,8 +266,7 @@ clCGamePC::~clCGamePC() {
     SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete obstacles;

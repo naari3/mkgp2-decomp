@@ -743,8 +743,7 @@ clCGameRB::~clCGameRB() {
     g_objCollChecker = 0;
     delete collision;
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     delete rival;
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;

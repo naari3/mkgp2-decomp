@@ -261,8 +261,7 @@ clCGameDK::~clCGameDK() {
     delete shots;
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     delete water;
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete icons;
     delete hud;

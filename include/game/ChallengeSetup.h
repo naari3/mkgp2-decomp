@@ -88,6 +88,13 @@ static inline void ChallengeGame_DeleteCameras(LakituStart *&lakitu, clCamera *&
     delete goalCamera;
 }
 
+/* Deletes the kart, no longer the player's. */
+static inline void ChallengeGame_DeleteKart(clCarObject *&car)
+{
+    SetPlayerCarObject(0);
+    delete car;
+}
+
 /* The end of the setup of the view: the wider camera and the HUD. */
 static inline void ChallengeGame_FinishView(clCamera **scene, HudManager **hud)
 {

@@ -426,8 +426,7 @@ clCGameYI::~clCGameYI() {
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(env, lights, shadow);
     delete icons;
     delete hud;

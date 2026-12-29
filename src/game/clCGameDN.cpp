@@ -331,8 +331,7 @@ clCGameDN::~clCGameDN() {
         delete jumpCam;
     }
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     delete itemSlot;
     ChallengeGame_DeleteCourse(env, lights, shadow);
     delete gauge;
