@@ -128,7 +128,7 @@ void KartAudioChannel::PlayItemConfirmSE(int itemId) {
 void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     int srcId = GetSourceItemId(itemId);
 
-    PlaySEByItemId(srcId);
+    PlayItemHitVoice(srcId);
     switch (srcId) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
@@ -265,13 +265,13 @@ void KartAudioChannel::StopTireSE(unsigned char clear)
     }
 }
 
-/* Plays a character voice line (voice base + offset) and its positional
+/* Plays a character voice line (enum CharaVoice) and its positional
  * update. */
-void KartAudioChannel::PlayVoice(int ofs)
+void KartAudioChannel::PlayVoice(int line)
 {
     if (voicesOn != 0) {
-        int se = ofs + kCharVoiceSeBase[charId];
-        if (isEnglishVersion() == 1 && charId == CHARA_BLINKY && ofs == 0) {
+        int se = line + kCharVoiceSeBase[charId];
+        if (isEnglishVersion() == 1 && charId == CHARA_BLINKY && line == 0) {
             se = 0x1BF;
         }
         PlaySE(se);
@@ -279,7 +279,7 @@ void KartAudioChannel::PlayVoice(int ofs)
     }
 }
 
-/* Plays the character voice line that goes with using an item. The voice SE
+/* Plays the character's voice line for being hit by an item. The voice SE
  * id is (per-character voice base + per-item offset); six item ids have no
  * voice. Every played voice is followed by the positional update and
  * pendingStopSE is reset to -1.
@@ -287,7 +287,7 @@ void KartAudioChannel::PlayVoice(int ofs)
  * The target addresses the voice table, the exclusion list and the zero
  * vector through one hoisted base (table, then +0x34 / +0xB4), which CW
  * emits only for objects defined in the same file: the tables at the top. */
-void KartAudioChannel::PlaySEByItemId(int itemId) {
+void KartAudioChannel::PlayItemHitVoice(int itemId) {
     signed char aliasScratch;
     int srcId;
 
@@ -319,7 +319,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_ENRAKU_HIT:
     case ITEM_KANNSYAKU_DAMA:
     case 0x137:
-        PlayVoice(0xC);
+        PlayVoice(CHARAVOICE_TROUBLE);
         break;
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
@@ -327,23 +327,23 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
      * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x121:
-        PlayVoice(0x3);
+        PlayVoice(CHARAVOICE_SLIP);
         break;
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
-        PlayVoice(0xD);
+        PlayVoice(CHARAVOICE_SHELL_HIT);
         break;
     case 0x64:
-        PlayVoice(0xE);
+        PlayVoice(CHARAVOICE_ITEM_HIT);
         break;
     case ITEM_BLACK_KOURA:
     case ITEM_TATUMAKI_HIT:
     case ITEM_BOMB_EXPLOSION:
-        PlayVoice(0xF);
+        PlayVoice(CHARAVOICE_BLOWN_UP);
         break;
     case ITEM_TARAI:
     case ITEM_DOSSUN:
-        PlayVoice(0x10);
+        PlayVoice(CHARAVOICE_CRUSHED);
         break;
     case ITEM_HIGH_BEAM_HIT:
         break;
@@ -351,7 +351,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_KINOKO_HOU_2_HIT:
     case ITEM_BOM_HEI:
     default:
-        PlayVoice(0xE);
+        PlayVoice(CHARAVOICE_ITEM_HIT);
         break;
     }
 }

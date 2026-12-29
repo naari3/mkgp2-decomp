@@ -73,7 +73,7 @@ public:
     int unk100;                           /* 0x100: 0 in the constructor; nothing reads it */
     struct ItemSelect *itemSelect;            /* 0x104: the kart's ItemSelect */
     bool autoDrive;
-    unsigned char resultSePlayed;     /* 0x108 */
+    unsigned char goalVoicePlayed;     /* 0x108 */
     float engineVolume, postFxU, postFxV;             /* 0x10c */
     unsigned char autoRunMode(int pathId) const;  /* car.cpp */
     float GetCurrentSpeed() const;
@@ -108,9 +108,9 @@ public:
     void MainUpdate(unsigned int buttons);
     void FrameUpdate(unsigned int buttons);
     void SetReverse(int v);
-    void PlayCoinResultSE(int result);
-    void PlayCoinSE();
-    void PlayCoinMissSE();
+    void PlayGoalVoice(int rank);
+    void PlayOvertakeVoice();
+    void PlayBestLapVoice();
     void PlayItemDecidedVoice();
     int CancelEffects();
     unsigned char ApplyBoost(int level, float seconds);  /* KartBoost::Apply: speed class `level` for `seconds`; 0 while damaged */

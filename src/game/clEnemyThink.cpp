@@ -493,7 +493,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     }
     posture->ApplyItemHit(item, itemObj);
     drive->QueueItemReaction(item);
-    audio->PlaySEByItemId(item);
+    audio->PlayItemHitVoice(item);
     return 1;
 }
 
@@ -581,7 +581,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
         return 0;
     }
     ItemDegu(this)->SetItem(itemId, 0);
-    audio->PlayVoice(9);
+    audio->PlayVoice(CHARAVOICE_ITEM);
     if (kyuusyuuTimer > 0) {
         driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
         visual->ClearItemVisual(ITEM_KYUUSYUU_KINOKO);

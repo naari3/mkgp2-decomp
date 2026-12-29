@@ -1296,7 +1296,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (hit == 1 || hit == 2) {
                         koopa->reqState = BossKoopa::KOOPA_DAMAGE_R;
                     }
-                    audio->PlayVoice(0xB);
+                    audio->PlayVoice(CHARAVOICE_HIT_RIVAL);
                     playerKart->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
@@ -1397,7 +1397,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             driver->itemBus->ApplyItemEventSet(0x5F, 1);
             visual->SetSecondaryItemVisual(0x5F, 1);
-            audio->PlayVoice(0xC);
+            audio->PlayVoice(CHARAVOICE_TROUBLE);
             playerKart->AnimFireballHit();
             this->hitT = 0.0f;
         }

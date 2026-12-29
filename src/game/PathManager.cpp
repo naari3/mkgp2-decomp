@@ -303,7 +303,7 @@ int PathManager::UpdateAll()
                 if (e->lap+1 < 10) e->lapTimes[e->lap+1] = FRAME_TIME*(1.0f-t);
                 if (0.0f == e->bestLap || e->lapTimes[e->lap] < e->bestLap) {
                     e->bestLap = e->lapTimes[e->lap];
-                    if (e->item) e->item->PlayCoinMissSE();
+                    if (e->item) e->item->PlayBestLapVoice();
                 }
                 e->lap++;
                 if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,e->lap);
@@ -314,7 +314,7 @@ int PathManager::UpdateAll()
                     if (e->item && !e->kart->localPlayer) {
                         e->item->OnFallOff();
                         e->item->SetIsPlayer(0);
-                        e->item->PlayCoinResultSE(e->rank);
+                        e->item->PlayGoalVoice(e->rank);
                     }
                     e->kart->SetGoalReached(1);
                 } else if (e->kart->slot >= RACESLOT_KART_FIRST && e->kart->slot <= RACESLOT_KART_LAST && e->lap-1 == bonusLap) {
@@ -400,7 +400,7 @@ int PathManager::UpdateAll()
                 /* sic: tests entry i's own rank, not entry j's */
                 if (entries[i].rank == e->rank - 1) {
                     if (Distance(i, j) > 800.0f) {
-                        e->item->PlayCoinSE();
+                        e->item->PlayOvertakeVoice();
                         e->rankImproved = 0;
                     }
                     break;

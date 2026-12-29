@@ -716,7 +716,7 @@ int clGameSingle::Update() {
                 RaceSound_OnFinish(0);
                 g_nonFirstFinishFlag = 1;
             }
-            g_carObjects[0]->PlayCoinResultSE(g_finalRacePosition);
+            g_carObjects[0]->PlayGoalVoice(g_finalRacePosition);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_raceEndExitTimer++;

@@ -515,7 +515,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
         return desc->itemId;
     }
     if (owner->stateBlock->damage->IsActive() != 1) {
-        owner->audio->PlayVoice(5);
+        owner->audio->PlayVoice(CHARAVOICE_BOOST);
         owner->audio->PlaySE(SE_BOOST);
         owner->boost->Apply(5, 3.0f);
         owner->boosting = 1;

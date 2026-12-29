@@ -79,16 +79,16 @@ float g_boostBlendScale;
 int g_carObjectCount;
 class clCollPlayer;
 extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
-int g_coinVoiceAlternate;
-signed char g_coinVoiceAlternateInit;
+int g_overtakeVoiceIndex;
+signed char g_overtakeVoiceIndexInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (its debug overlay is the one shown) */
 class clScreenEffect;
 /* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
  * order holds it, behind its own globals (see thread_tips, singleton
  * pointers) */
 class clRankLog;
-/* The two coin pickup sounds, played in turn. */
-int g_coinVoiceOffsets[2] = { 7, 8 };
+/* The two lines for overtaking a kart, played in turn. */
+int g_overtakeVoices[2] = { CHARAVOICE_OVERTAKE_1, CHARAVOICE_OVERTAKE_2 };
 
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
@@ -857,7 +857,7 @@ unsigned char clCarObject::ApplyBoost(int level,
     if (stateBlock->damage->IsActive() == 1) {
         return 0;
     }
-    audio->PlayVoice(0x5);
+    audio->PlayVoice(CHARAVOICE_BOOST);
     audio->PlaySE(SE_BOOST);
     boost->Apply(level, seconds);
     boosting = 1;
@@ -1034,7 +1034,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
     rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
-    autoDrive(autoRunMode(pathId)), resultSePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
+    autoDrive(autoRunMode(pathId)), goalVoicePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
             StrPcb_GetInstance()->ForceRunNeutral();
@@ -1124,7 +1124,7 @@ void clCarObject::ApplyInput(
             if (rocketStart == 1) {
                 movement->SetTravelProgress(10000.0f);
                 boost->Apply(4, 1.0f);
-                audio->PlayVoice(6);
+                audio->PlayVoice(CHARAVOICE_ROCKET_START);
                 audio->PlaySE(SE_ROCKET_START);
             } else {
                 movement->SetTravelProgress(0.0f);
@@ -1238,7 +1238,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         /* The hop button: TryHop(1) written out, with the voice first. */
         if (input->GetDetectedFlag() == 1) {
             if (!driver->itemBus->HasFlag(ITEMFX_JUMP_FUUIN)) {
-                audio->PlayVoice(1);
+                audio->PlayVoice(CHARAVOICE_HOP);
                 if (movement->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
                     if (t != 0) {
@@ -1273,7 +1273,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
             teSingleton<clScreenEffect>::GetInstance()->Start(1.2f, SCREENFX_ROULETTE);
         }
         if (inWarpZone == 0 && isPlayer == 1) {
-            audio->PlayVoice(0x12);
+            audio->PlayVoice(CHARAVOICE_WARP);
             audio->PlaySE(SE_BOOST);
             audio->PlaySE(SE_WARP);
         }
@@ -1423,7 +1423,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         if (wallHitCooldown <= 0) {
             if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
                 Vec3c v_pos = CarObject_GetWallPoint(movement.get());
-                audio->PlayVoice(0x11);
+                audio->PlayVoice(CHARAVOICE_BUMP);
                 audio->PlaySE(SE_WALL_HIT);
                 EndDrift();
                 LoseHitCoin();
@@ -1482,7 +1482,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         } else {
             if ((driver->itemBus->mask & ITEMFX_SHIELD) == 0) {
                 driver->itemBus->OrMask(ITEMFX_SHIELD);
-                audio->PlayVoice(2);
+                audio->PlayVoice(CHARAVOICE_DRIFT_SHIELD);
             }
         }
     }
@@ -1816,7 +1816,7 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
             return 0;
         }
     }
-    audio->PlayVoice(0x9);
+    audio->PlayVoice(CHARAVOICE_ITEM);
     return 1;
 }
 
@@ -1858,10 +1858,10 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     return 1;
 }
 
-/* The character's voice line 9, when the roulette decides its item
+/* The character's CHARAVOICE_ITEM line, when the roulette decides its item
  * (ItemSelect). */
 void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
-    audio->PlayVoice(0x9);
+    audio->PlayVoice(CHARAVOICE_ITEM);
 }
 
 int clCarObject::HandleObstacleHit(
@@ -1987,7 +1987,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
 
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 */
     if (audio->IsVoicedItem(channel) && victim != driver.get()) {
-        audio->PlayVoice(0xb);
+        audio->PlayVoice(CHARAVOICE_HIT_RIVAL);
     }
 }
 
@@ -1997,7 +1997,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     ItemEffectBus *bus = driver->itemBus;
     unsigned char ok = IsRaceStarted();
     if (ok != 0) {
-        if (resultSePlayed == 0) {
+        if (goalVoicePlayed == 0) {
             if (bus->HasFlag(ITEMFX_REIKONKA) == 1) {
                 return 0;
             }
@@ -2026,7 +2026,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         if (bus->nextTarget == 0) {
             if ((driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
                 audio->PlaySE(SE_KART_BUMP);
-                audio->PlayVoice(0x11);
+                audio->PlayVoice(CHARAVOICE_BUMP);
                 RaceVoice_SetRivalPair(driver.get(), victim);
                 if (kartHitCooldown <= 0) {
                     fresh = 1;
@@ -2046,7 +2046,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             LoseHitCoin();
         }
         ApplyImpact(1, rm[0][3], rm[1][3], rm[2][3]);
-        if (resultSePlayed == 1) {
+        if (goalVoicePlayed == 1) {
             return 1;
         }
         drv2 = driver.get();
@@ -2135,36 +2135,36 @@ extern "C" void DebugOverlay_KartPhysicsForLocalPlayer() {
     }
 }
 
-void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
-    audio->PlayVoice(0x13);
+void clCarObject::PlayBestLapVoice() { /* PlayBestLapVoice__11clCarObjectFv */
+    audio->PlayVoice(CHARAVOICE_WIN);
 }
 
-void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
-    if (g_coinVoiceAlternateInit == 0) {
-        g_coinVoiceAlternate = 0;
-        g_coinVoiceAlternateInit = 1;
+void clCarObject::PlayOvertakeVoice() { /* PlayOvertakeVoice__11clCarObjectFv */
+    if (g_overtakeVoiceIndexInit == 0) {
+        g_overtakeVoiceIndex = 0;
+        g_overtakeVoiceIndexInit = 1;
     }
-    g_coinVoiceAlternate = WrapInRange(g_coinVoiceAlternate + 1, 0, 1);
-    audio->PlayVoice(g_coinVoiceOffsets[g_coinVoiceAlternate]);
+    g_overtakeVoiceIndex = WrapInRange(g_overtakeVoiceIndex + 1, 0, 1);
+    audio->PlayVoice(g_overtakeVoices[g_overtakeVoiceIndex]);
 }
 
-void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObjectFi */
-    int se;
+void clCarObject::PlayGoalVoice(int rank) { /* PlayGoalVoice__11clCarObjectFi */
+    int line;
     if (driver->chara == CHARA_MAMETCH) {
-        if (result == 0) {
-            se = 0x13;
+        if (rank == 0) {
+            line = CHARAVOICE_WIN;
         } else {
-            se = 4;
+            line = CHARAVOICE_GOAL_MAMETCH;
         }
     } else {
-        if (result == 0) {
-            se = 0x13;
+        if (rank == 0) {
+            line = CHARAVOICE_WIN;
         } else {
-            se = 0xf;
+            line = CHARAVOICE_BLOWN_UP;
         }
     }
-    audio->PlayVoice(se);
-    resultSePlayed = 1;
+    audio->PlayVoice(line);
+    goalVoicePlayed = 1;
     losesCoins = 0;
 }
 

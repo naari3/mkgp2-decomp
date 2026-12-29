@@ -1051,7 +1051,7 @@ int clGameBattle::Update()
             } else {
                 RaceSound_OnFinish(0);
             }
-            g_carObjects[g_vsMyPcb]->PlayCoinResultSE(g_finalRacePosition);
+            g_carObjects[g_vsMyPcb]->PlayGoalVoice(g_finalRacePosition);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;
