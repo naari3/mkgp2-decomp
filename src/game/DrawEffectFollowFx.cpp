@@ -739,7 +739,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_PlaceSlot(self);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung

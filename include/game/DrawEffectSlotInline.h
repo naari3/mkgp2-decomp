@@ -24,6 +24,13 @@ static inline void DrawEffect_PlaceSlot(DrawEffect *e)
     DrawEffect_UpdateSlotRotScale(e);
 }
 
+/* The same without the rotation. */
+static inline void DrawEffect_PlaceSlotUnturned(DrawEffect *e)
+{
+    e->slot.SetPositionFromVec(e->pos);
+    e->slot.SetScaleUniform(e->scale);
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 static inline void DrawEffect_HideInFirstPerson(DrawEffect *e, struct KartDriver *kart)

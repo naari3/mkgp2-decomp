@@ -381,8 +381,7 @@ void Effect_Heart_Update(DrawEffect *self) {
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);
     }
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -493,8 +492,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
             }
         }
         puff->slot.alpha = puff->work.puff.fade * alpha;
-        puff->slot.SetPositionFromVec(puff->pos);
-        puff->slot.SetScaleUniform(puff->scale);
+        DrawEffect_PlaceSlotUnturned(puff);
         DrawEffect_TickTimers(puff->work.timers);
     }
 }

@@ -1257,8 +1257,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     self->slot.alpha = 1.0f - self->work.ramp.t;
     Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
@@ -1318,7 +1317,7 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
         self->work.children[1]->Free();
         self->Free();
     } else {
-        ItemObject_TickTimers(self->work.timers);
+        DrawEffect_TickTimers(self->work.timers);
     }
 }
 

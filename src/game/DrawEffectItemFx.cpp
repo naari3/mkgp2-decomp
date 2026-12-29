@@ -104,7 +104,7 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
@@ -185,8 +185,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     self->slot.alpha = 2.0f * (1.0f - self->work.flash.t);
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
@@ -223,8 +222,7 @@ void Effect_DossunPress_Update(DrawEffect *self) {
         self->slot.BindResource(FXMODEL_PRESS1);
         self->slot.SetAnimSpeed(1.0f);
         self->scale = 2.0f;
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        DrawEffect_PlaceSlotUnturned(self);
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -700,8 +698,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&v, g_drawEffectCamera.world, self->work.offset);
     Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->work.origin, &v);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -990,8 +987,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         break;
     }
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and
@@ -1029,7 +1025,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotX(self->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, self->pos);
     Mtx_TransposeFromMtx44(self->slot.mtx, matrix);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
@@ -1095,7 +1091,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
     if (oldJoint != self->work.flags[0]) {
         self->slot.ResolveJoint(g_driftExplosionJointNames[self->work.flags[0]]);
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* A spark (FXMODEL_TIP_FIRE) thrown up by an explosion; it falls and fades. */
@@ -1125,7 +1121,7 @@ void Effect_TipFire_Update(DrawEffect *self) {
     self->vel.y -= 0.15f;
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->slot.SetPositionFromVec(self->pos);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* Parent of two sparks (FXMODEL_TIP_SPARK) and their looping sound. */
@@ -1229,7 +1225,7 @@ void Effect_TipSparkBurst_Update(DrawEffect *self) {
     self->rot.z = DEG_TO_RAD(Rand_RangeFloatMax(360.0f));
     self->scale = Rand_RangeFloat(0.2f, 0.5f);
     DrawEffect_PlaceSlot(self);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* A sprite (FXMODEL_KANSYAKUDAMA) that keeps its offset from the kart until its
@@ -1269,11 +1265,10 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec3_Add_DestFirst(&self->pos, &position, &self->work.offset);
         }
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        DrawEffect_PlaceSlotUnturned(self);
         break;
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -1312,5 +1307,5 @@ void Effect_BombRing_Update(DrawEffect *self) {
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleVec3(self->scale, self->scale * self->work.ramp.t, self->scale);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }

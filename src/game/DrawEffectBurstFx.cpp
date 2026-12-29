@@ -72,8 +72,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -96,8 +95,7 @@ void Effect_WaterRing_Update(DrawEffect *self) {
         }
         break;
     }
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -220,8 +218,7 @@ void Effect_IsekiFire_Init(DrawEffect *self) {
             self->scale = 0.3f;
             break;
         }
-        self->slot.SetPositionFromVec(self->pos);
-        self->slot.SetScaleUniform(self->scale);
+        DrawEffect_PlaceSlotUnturned(self);
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:

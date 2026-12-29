@@ -378,8 +378,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     }
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
@@ -500,7 +499,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     DrawEffect_PlaceSlot(self);
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
@@ -608,6 +607,6 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         scale = self->scale;
         self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }

@@ -946,8 +946,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     self->vel.y -= 0.09f;
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &origin, &self->work.offset);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
@@ -1228,8 +1227,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
     }
     DrawEffect_HideInFirstPerson(self, self->work.driver);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
 }
 
 /* A tyre mark, a chain of six ribbon segments (drawn with TireSprite_Queue,
@@ -3052,8 +3050,7 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
     self->scale = 4.0f * self->work.fade.level;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -3124,8 +3121,7 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &towardCamera);
     self->scale = 3.0f * self->work.ramp.t;
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_HideInFirstPerson(self, self->work.driver);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -3438,7 +3434,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         }
         break;
     }
-    ItemObject_TickTimers(self->work.timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* One curse wisp (FXMODEL_NOROI) rising from the kart, every 15 frames
@@ -4125,8 +4121,7 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
     Vec3_Scale(self->scale * (-2.5f * (1.0f / Vec3_Magnitude(&off))), &off, &off);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
-    self->slot.SetPositionFromVec(self->pos);
-    self->slot.SetScaleUniform(self->scale);
+    DrawEffect_PlaceSlotUnturned(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
