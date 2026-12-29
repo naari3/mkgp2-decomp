@@ -122,10 +122,10 @@ int g_dbgParticleResKeys[3] = {
     0, 29, -2
 };
 AnimEntry g_dbgParticleResTree[4] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_dbgParticleResKeys },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_dbgParticleResScale },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_dbgParticleResScale },
-    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, &g_dbgParticleResKeys },
+    { ANIMTRACK_SCALE_X, &g_dbgParticleResScale },
+    { ANIMTRACK_SCALE_Y, &g_dbgParticleResScale },
+    { ANIMTRACK_END, 0 }
 };
 ScrollEntry g_scrollListEntries[6] = {
     { 2621, 63.899994f, 239.5f, 0.0f },

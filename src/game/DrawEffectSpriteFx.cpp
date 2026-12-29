@@ -97,11 +97,11 @@ float g_twinOverlayAnimA_track11[4] = {
     1.0f, 1.0f, 1.0f, 0.0f
 };
 AnimEntry g_twinOverlayAnimA[5] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_twinOverlayAnimA_track0 },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_twinOverlayAnimA_track8 },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_twinOverlayAnimA_track9 },
-    { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimA_track11 },
-    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, &g_twinOverlayAnimA_track0 },
+    { ANIMTRACK_SCALE_X, &g_twinOverlayAnimA_track8 },
+    { ANIMTRACK_SCALE_Y, &g_twinOverlayAnimA_track9 },
+    { ANIMTRACK_VALUE, &g_twinOverlayAnimA_track11 },
+    { ANIMTRACK_END, 0 }
 };
 
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
@@ -123,12 +123,12 @@ float g_twinOverlayAnimB_track11[3] = {
     1.0f, 1.0f, 0.0f
 };
 AnimEntry g_twinOverlayAnimB[6] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_twinOverlayAnimB_track0 },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_twinOverlayAnimB_track8 },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_twinOverlayAnimB_track9 },
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_twinOverlayAnimB_track0b },
-    { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimB_track11 },
-    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, &g_twinOverlayAnimB_track0 },
+    { ANIMTRACK_SCALE_X, &g_twinOverlayAnimB_track8 },
+    { ANIMTRACK_SCALE_Y, &g_twinOverlayAnimB_track9 },
+    { ANIMTRACK_KEYS, &g_twinOverlayAnimB_track0b },
+    { ANIMTRACK_VALUE, &g_twinOverlayAnimB_track11 },
+    { ANIMTRACK_END, 0 }
 };
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };

@@ -24,7 +24,6 @@ enum AnimTrackType {
 
 struct AnimEntry {
     char type;
-    unsigned char pad[3];
     union {
         const void *data;
         const int *ints;     /* KEYS, CURRENT */
