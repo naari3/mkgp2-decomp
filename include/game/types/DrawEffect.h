@@ -282,6 +282,50 @@ enum SmokeShade {
     SMOKE_THIN /* a fifth */
 };
 
+/* DrawEffect::variant of the effects that come in pairs. */
+enum DrawEffectSide { /* which muffler, wheel or side of the kart */
+    DRAWFXSIDE_LEFT,
+    DRAWFXSIDE_RIGHT
+};
+enum ShieldVariant { /* KartFx_Shield_Update and Effect_ShieldSphere_Init */
+    SHIELDFX_PLAIN,
+    SHIELDFX_REFLECT /* the shield that throws hits back (ITEMFX_HANSYA_SHIELD) */
+};
+enum DriftBlurVariant { /* the pair of tires it is under */
+    DRIFTBLUR_FRONT,
+    DRIFTBLUR_REAR
+};
+enum SideWaterVariant { SIDEWATER_IN, SIDEWATER_OUT };
+enum RefreshVariant {
+    REFRESHFX_GLOW,
+    REFRESHFX_RISE /* narrows and grows upwards */
+};
+enum ExplosionVariant {
+    EXPLOSIONFX_RED,
+    EXPLOSIONFX_WHITE /* a flash nearer to the camera */
+};
+enum WeatherVariant { /* what the cloud item lets fall */
+    WEATHERFX_RAIN,
+    WEATHERFX_SNOW
+};
+enum KyuusyuuVariant { /* what the magnet's rings are on */
+    KYUUSYUUFX_ITEM,
+    KYUUSYUUFX_KART /* with wind */
+};
+enum CourseSmokeVariant { COURSESMOKE_SMALL, COURSESMOKE_LARGE };
+enum SparkSprayVariant {
+    SPARKSPRAY_STARS,
+    SPARKSPRAY_PLAIN
+};
+enum SmokeBurstVariant { /* the smoke of ITEM_ENRAKU, ITEM_ONARA and ITEM_KINOKO_NO_KONA */
+    SMOKEBURST_PINK,
+    SMOKEBURST_YELLOW,
+    SMOKEBURST_PURPLE
+};
+
+/* Of KartFx_Cream_Update; the small blots are 1 to 6. */
+#define CREAM_BIG 0
+
 /* DrawEffect::variant of Effect_HitSplash_Update. */
 enum HitSplashVariant {
     HITSPLASH_OIL,

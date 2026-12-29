@@ -47,11 +47,26 @@ extern "C" const ViewerEntry g_itemViewerEntries[2] = {
     { "mario_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } }
 };
 
+/* What the pedals edit, in the order of the list on screen. */
+enum ViewerField {
+    FIELD_POS_X,
+    FIELD_POS_Y,
+    FIELD_POS_Z,
+    FIELD_ROT_X,
+    FIELD_ROT_Y,
+    FIELD_ROT_Z,
+    FIELD_SCALE,
+    FIELD_RED, /* of the background */
+    FIELD_GREEN,
+    FIELD_BLUE,
+    FIELD_ITEM
+};
+
 class clItemViewer : public clSceneInterface {
 public:
     int item;
     clCSModel *model;
-    int field;
+    int field; /* ViewerField */
     unsigned char showInfo;
     int printWait;
     float pos[3];
@@ -59,7 +74,7 @@ public:
     float scale;
     float color[3];
 
-    clItemViewer() : item(1), model(0), field(0), showInfo(1), printWait(0) {
+    clItemViewer() : item(1), model(0), field(FIELD_POS_X), showInfo(1), printWait(0) {
         color[0] = g_itemViewerColorR;
         color[1] = g_itemViewerColorG;
         color[2] = g_itemViewerColorB;
@@ -117,8 +132,8 @@ void clItemViewer::Update() {
     d = pad->GetAccelerator() - d;
     if (pad->IsPressed(INPUT_SERVICE)) {
         field++;
-        if (field > 10) {
-            field = 0;
+        if (field > FIELD_ITEM) {
+            field = FIELD_POS_X;
         }
     }
     if (pad->IsPressed(INPUT_ITEM)) {
@@ -132,43 +147,43 @@ void clItemViewer::Update() {
     }
     if (d != 0.0f) {
         switch (field) {
-        case 0:
+        case FIELD_POS_X:
             pos[0] += 0.1f * d;
             break;
-        case 1:
+        case FIELD_POS_Y:
             pos[1] += 0.1f * d;
             break;
-        case 2:
+        case FIELD_POS_Z:
             pos[2] += 0.1f * d;
             break;
-        case 3:
+        case FIELD_ROT_X:
             rot[0] += 3.0f * d;
             rot[0] = WrapAngle(rot[0]);
             break;
-        case 4:
+        case FIELD_ROT_Y:
             rot[1] += 3.0f * d;
             rot[1] = WrapAngle(rot[1]);
             break;
-        case 5:
+        case FIELD_ROT_Z:
             rot[2] += 3.0f * d;
             rot[2] = WrapAngle(rot[2]);
             break;
-        case 6:
+        case FIELD_SCALE:
             scale += 0.01f * d;
             break;
-        case 7:
+        case FIELD_RED:
             color[0] += 0.01f * d;
             color[0] = WrapUnit(color[0]);
             break;
-        case 8:
+        case FIELD_GREEN:
             color[1] += 0.01f * d;
             color[1] = WrapUnit(color[1]);
             break;
-        case 9:
+        case FIELD_BLUE:
             color[2] += 0.01f * d;
             color[2] = WrapUnit(color[2]);
             break;
-        case 10:
+        case FIELD_ITEM:
             if (printWait <= 0) {
                 printWait = 10;
                 PrintTrans();

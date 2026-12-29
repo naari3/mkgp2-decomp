@@ -746,7 +746,7 @@ void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
 void Effect_RainOrSnow_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->variant == 0) {
+        if (self->variant == WEATHERFX_RAIN) {
             self->slot.BindResourceEx(FXMODEL_RAINY);
             self->slot.SetAnimSpeed(2.5f);
         } else {
@@ -937,7 +937,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->variant == 0) {
+        if (self->variant == EXPLOSIONFX_RED) {
             self->slot.BindResource(FXMODEL_EXP_RED);
         } else {
             self->slot.BindResource(FXMODEL_EXP_WHITE);
@@ -946,7 +946,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         self->work.scaled.base = self->scale;
         self->work.scaled.grow = 0.0f;
         self->slot.alpha = 1.0f;
-        if (self->variant != 0) {
+        if (self->variant != EXPLOSIONFX_RED) {
             self->MoveTowardCamera(0.1f);
         }
         ++self->state;
@@ -955,13 +955,13 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
         self->work.scaled.grow += 0.2f;
         if (1.0f < self->work.scaled.grow) {
             self->work.scaled.grow = 1.0f;
-            if (self->finished != 0 || self->variant != 0) {
+            if (self->finished != 0 || self->variant != EXPLOSIONFX_RED) {
                 ++self->state;
             }
         }
         break;
     case DRAWEFFECT_STATE_OUT:
-        if (self->variant == 0) {
+        if (self->variant == EXPLOSIONFX_RED) {
             self->slot.alpha -= 0.025f;
         } else {
             self->slot.alpha -= 0.1f;

@@ -78,7 +78,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
                 }
             }
         }
-        if (self->variant) {
+        if (self->variant != KYUUSYUUFX_ITEM) {
             group->children[KYUUSYUU_WIND] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[KYUUSYUU_WIND]) {
                 group->children[KYUUSYUU_WIND]->slot.BindResourceEx(FXMODEL_9SYU_WIND);
@@ -99,7 +99,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
                 DrawEffect_FreeAndClear(&group->children[index]);
             }
         }
-        if (self->variant) {
+        if (self->variant != KYUUSYUUFX_ITEM) {
             DrawEffect_FreeAndClear(&group->children[KYUUSYUU_WIND]);
         }
         self->Free();
@@ -164,7 +164,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                 }
             }
         }
-        if (variant) {
+        if (variant != KYUUSYUUFX_ITEM) {
             child = group->children[KYUUSYUU_WIND];
             if (child) {
                 Vec delta;
@@ -375,7 +375,7 @@ void Effect_MutekiRings_Init(DrawEffect *self) {
         group->children[MUTEKI_SPRAY] = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         if (group->children[MUTEKI_SPRAY]) {
             Vec3_Copy(&group->children[MUTEKI_SPRAY]->pos, &self->pos);
-            group->children[MUTEKI_SPRAY]->variant = 1;
+            group->children[MUTEKI_SPRAY]->variant = SPARKSPRAY_PLAIN;
         }
         ++self->state;
         break;
@@ -574,7 +574,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
 void Effect_ShieldSphere_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->variant == 0) {
+        if (self->variant == SHIELDFX_PLAIN) {
             self->slot.BindResourceEx(FXMODEL_IT_G_00_SHILD_SPHERE);
         } else {
             self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_SPHERE);

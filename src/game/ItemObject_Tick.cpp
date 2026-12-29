@@ -804,7 +804,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         case ITEM_HANSYA_SHIELD:
             w->fx = DrawEffect_SpawnDirect(Effect_ShieldSphere_Init);
             if (w->fx != 0 && self->kind == ITEM_HANSYA_SHIELD) {
-                w->fx->variant = 1;
+                w->fx->variant = SHIELDFX_REFLECT;
             }
             break;
         }

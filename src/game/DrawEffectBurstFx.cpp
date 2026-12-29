@@ -265,10 +265,10 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->type) {
         case DRAWFX_SMOKE_SMALL:
-            self->variant = 0;
+            self->variant = COURSESMOKE_SMALL;
             break;
         case DRAWFX_SMOKE_LARGE:
-            self->variant = 1;
+            self->variant = COURSESMOKE_LARGE;
             break;
         }
         self->state++;
@@ -282,7 +282,7 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
             Vec3_Copy(&e->pos, &self->pos);
             e->variant = self->variant;
         }
-        if (self->variant == 0) {
+        if (self->variant == COURSESMOKE_SMALL) {
             self->work.timers[0] = (unsigned char)Rand_RangeInt(30, 50);
         } else {
             self->work.timers[0] = (unsigned char)Rand_RangeInt(90, 150);
@@ -301,7 +301,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         self->work.sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
         self->rot.z = Rand_Angle(-180.0f, 180.0f);
-        if (self->variant == 0) {
+        if (self->variant == COURSESMOKE_SMALL) {
             Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->work.sparkle.base = Rand_RangeFloat(1.5f, 2.5f);
             Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(0.15f, 0.25f), Rand_RangeFloat(0.05f, 0.15f));
@@ -321,7 +321,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        if (self->variant != 0) {
+        if (self->variant != COURSESMOKE_SMALL) {
             self->work.sparkle.grow += 0.002f;
         }
         if (self->work.timers[0] != 0) {

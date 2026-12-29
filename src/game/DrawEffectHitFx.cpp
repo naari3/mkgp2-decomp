@@ -180,10 +180,10 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
         for (freeIndex = 0; freeIndex < 8; ++freeIndex) {
             if (group->children[freeIndex] == 0) {
                 switch (self->variant) {
-                case 0:
+                case SPARKSPRAY_STARS:
                     group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_StarBurst_Update);
                     break;
-                case 1:
+                case SPARKSPRAY_PLAIN:
                     group->children[freeIndex] = DrawEffect_SpawnDirect(Effect_SparkPlain_Update);
                     break;
                 }
@@ -192,10 +192,10 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
                     group->children[freeIndex]->work.starBurst.star = group->starBurst.star;
                 }
                 switch (self->variant) {
-                case 0:
+                case SPARKSPRAY_STARS:
                     group->timers[0] = 15;
                     break;
-                case 1:
+                case SPARKSPRAY_PLAIN:
                     group->timers[0] = 10;
                     break;
                 }

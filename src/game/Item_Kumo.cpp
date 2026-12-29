@@ -364,7 +364,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
                 if (sub->fx != 0) {
                     sub->fx->work.cloud.raining = 1;
-                    sub->fx->variant = 1;
+                    sub->fx->variant = WEATHERFX_SNOW;
                 }
                 break;
             case ITEM_AMA_GUMO:
