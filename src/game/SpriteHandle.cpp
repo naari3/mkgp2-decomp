@@ -23,53 +23,19 @@
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
 #include <dolphin/gx/GXGet.h>
-extern "C" {
-/* Sprite handles, 0x8011D890..0x801223E8: texture slot loading
- * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
- * ResourceSlot::ResourceSlot), the handle pool's draw functions and the
- * handle API. One float pool (0x806D6D88..) shows they are one file. Most of
- * the file is C; the parts that need classes are C++ regions. */
-/* This unit's .data, 0x804221C8..0x80422208. */
-/* The GX TLUT names (GX_TLUT0 + n) the sprite slots load their palettes to. */
-
-extern ResourceSlot g_spriteResSlots[600];
-
-/* ---- resource slots ---- */
-#pragma push
 
 /*
- * 0x8011DC20..0x8011DF98: ResourceSlot, a loaded texture palette (TPL) with
- * one GXTexObj per texture, a GXTlutObj per CI texture and the TLUT slot it
- * was assigned. Ids from RES_NAMCAM_PHOTO_0 up name display buffers instead of files.
+ * 0x8011D890..0x801223E8, sprite handles:
+ *   - ResourceSlot, a loaded texture palette (TPL) with one GXTexObj per
+ *     texture, a GXTlutObj per CI texture and the TLUT slot it was assigned.
+ *     Ids from RES_NAMCAM_PHOTO_0 up name display buffers instead of files.
+ *   - The handle pool. Drawing a handle runs its draw callback (or the
+ *     default quad), frees a one-frame handle's pool slot and walks the
+ *     chain of linked handles. SpriteHandle_DrawLayer draws every live
+ *     handle of one type under the frame profiler.
+ *   - The handle API (creation, per-handle setters, resource preload and
+ *     pool GC) and the ResCtrl resource list.
  */
-extern unsigned char g_spriteCachedPosMode;
-extern unsigned char g_spriteCachedTevMode;
-extern unsigned int g_spriteCachedTexObj;
-extern unsigned int g_spriteCachedTexObj2;
-extern unsigned char g_spriteCachedUseTex2;
-extern signed char g_nextTlutName;
-
-/* SpriteResId_Resolve is an identity inline; ReleaseResource (below) inlines
- * this function into itself's levels and calls the stub out of line where the
- * depth runs out. */
-
-#pragma pop
-
-/*
- * 0x8011DF98..0x8011EB1C: sprite handle pool. Drawing a handle runs its draw
- * callback (or the default quad), frees a one-frame handle's pool slot and
- * walks the chain of linked handles (the self-recursion is inlined four
- * levels deep). SpriteHandle_DrawLayer draws every live handle of one type
- * under the frame profiler.
- */
-
-}
-
-extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this file */
-
-extern "C" {
-extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
-}
 
 /* The ends of a chain of nodes. */
 struct SpriteChain {
@@ -142,34 +108,18 @@ struct SpriteList {
 };
 extern "C" {
 unsigned char g_spriteCachedPosMode;
-unsigned char g_spriteCachedTevMode;
-unsigned int g_spriteCachedTexObj;
-unsigned int g_spriteCachedTexObj2;
-unsigned char g_spriteCachedUseTex2;
+signed char g_spriteCachedTevMode;
+GXTexObj *g_spriteCachedTexObj;
+GXTexObj *g_spriteCachedTexObj2;
+signed char g_spriteCachedUseTex2;
 signed char g_nextTlutName;
 SpriteList *g_spriteList;
 }
 
 void SpriteHandle_Begin2D(unsigned char posMode);
-extern "C" {
-/* Defined below. */
-extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
-}
 
 void SpriteHandle_DrawLayer(int type);
-signed char ResourceTable_GetFlagsByte(int id);
-extern "C" {
-/* ---- handle API ---- */
-/*
- * 0x8011EB1C..0x801223E8: sprite handles (creation, per-handle setters,
- * resource preload and pool GC) and the ResCtrl resource list.
- */
-extern unsigned int g_spriteCachedTexSlots[];
-extern int g_spriteResRefCounts[600];
-/* The definition returns unsigned char; declared as such the unit's code
- * changes. */
-/* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
-}
+signed char ResourceTable_GetFlagsByte(int id); /* sic: the definition returns unsigned char */
 struct SpriteListHolder {
     std::list<void *> lists[16];
     ~SpriteListHolder() {}
@@ -184,9 +134,7 @@ ResourceSlot g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
-/* Defined below; not in game/SpriteHandle.h. */
-extern "C" int SpriteResId_Resolve(int x);
-
+int SpriteResId_Resolve(int x);
 }
 
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id);
@@ -1093,7 +1041,7 @@ void SpriteHandle::DrawDefault() {
         modeChanged = 1;
     }
     g_spriteCachedPosMode = posMode;
-    if (tevMode != (signed char)g_spriteCachedTevMode) {
+    if (tevMode != g_spriteCachedTevMode) {
         tevChanged = 1;
     }
     g_spriteCachedTevMode = tevMode;
@@ -1109,7 +1057,7 @@ void SpriteHandle::DrawDefault() {
     if (hasTex2 != 0) {
         useTex2 = 1;
     }
-    if (useTex2 != (signed char)g_spriteCachedUseTex2) {
+    if (useTex2 != g_spriteCachedUseTex2) {
         tevChanged = 1;
     }
     g_spriteCachedUseTex2 = useTex2;
@@ -1198,12 +1146,12 @@ void SpriteHandle::DrawDefault() {
         }
     }
     if (useTex) {
-        if (texObj != (void *)g_spriteCachedTexObj) {
+        if (texObj != g_spriteCachedTexObj) {
             if (tlut != 0) {
-                GXLoadTlut((GXTlutObj *)tlut, GX_TLUT0);
+                GXLoadTlut(tlut, GX_TLUT0);
             }
-            GXLoadTexObj((GXTexObj *)texObj, GX_TEXMAP0);
-            g_spriteCachedTexObj = (unsigned int)texObj;
+            GXLoadTexObj(texObj, GX_TEXMAP0);
+            g_spriteCachedTexObj = texObj;
         }
         if (tevChanged || modeChanged) {
             GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
@@ -1212,10 +1160,10 @@ void SpriteHandle::DrawDefault() {
     }
     if (useTex2) {
         if (tlut2 != 0) {
-            GXLoadTlut((GXTlutObj *)tlut2, GX_TLUT1);
+            GXLoadTlut(tlut2, GX_TLUT1);
         }
-        GXLoadTexObj((GXTexObj *)texObj2, GX_TEXMAP1);
-        g_spriteCachedTexObj2 = (unsigned int)texObj2;
+        GXLoadTexObj(texObj2, GX_TEXMAP1);
+        g_spriteCachedTexObj2 = texObj2;
         GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
     }

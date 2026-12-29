@@ -4,6 +4,8 @@
 #include "game/types/ResCtrl.h"
 
 struct ResCtrl;
+struct _GXTexObj;
+struct _GXTlutObj;
 
 void ResEntry_ReleaseAll(void);
 void SpriteHandle_TeardownHook(void);
@@ -43,8 +45,8 @@ struct SpriteHandle {
     /* 0x00C */ unsigned char keep;
     /* 0x00D */ unsigned char released;
     /* 0x010 */ int resId;
-    /* 0x014 */ void *texObj;
-    /* 0x018 */ void *tlut;
+    /* 0x014 */ struct _GXTexObj *texObj;
+    /* 0x018 */ struct _GXTlutObj *tlut;  /* 0: not a CI texture */
     /* 0x01C */ unsigned char texFmt;
     /* 0x020 */ int baseResId;
     /* 0x024 */ signed char tevMode;
@@ -71,8 +73,8 @@ struct SpriteHandle {
     /* 0x0A8 */ float texUV[2][2];
     /* 0x0B8 */ unsigned char hasTex2;
     /* 0x0BC */ int resId2;
-    /* 0x0C0 */ void *texObj2;
-    /* 0x0C4 */ void *tlut2;
+    /* 0x0C0 */ struct _GXTexObj *texObj2;
+    /* 0x0C4 */ struct _GXTlutObj *tlut2;
     /* 0x0C8 */ float uv2[2][2];
     /* 0x0D8 */ unsigned char hasCallback;
     /* 0x0D9 */ unsigned char callbackOn;
