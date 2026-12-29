@@ -102,9 +102,9 @@ inline int PlayerData::CardRes(int i) {
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
     float y = kItemY[cursorRow];
-    grp[4]->sprite->SetPos(x, y);
-    grp[5]->sprite->SetPos(x, y);
-    grp[6]->sprite->SetPos(x, y);
+    for (int i = 4; i < 7; i++) {
+        grp[i]->sprite->SetPos(x, y);
+    }
     SpriteHandle_SetPos(handle, 320.0f, y);
 }
 
@@ -592,9 +592,9 @@ int clFlowCCItem::Update() {
     if (IsIdle() == 1) {
         if (first == 0) {
             first = 1;
-            grp[4]->sprite->layer = 6;
-            grp[5]->sprite->layer = 6;
-            grp[6]->sprite->layer = 6;
+            for (int j = 4; j < 7; j++) {
+                grp[j]->sprite->layer = 6;
+            }
             ResCtrl rc;
             for (int row = 0; row < 5; row++) {
                 for (int col = 0; col < 12; col++) {
@@ -986,9 +986,9 @@ void clFlowCCCharaItem::Select(int delta) {
         paramId = newParam;
         float x = slots[cursorGroup % 2][cursorSlot];
         float y = kCharaY[cursorGroup / 2];
-        grp[8]->sprite->SetPos(x, y);
-        grp[9]->sprite->SetPos(x, y);
-        grp[10]->sprite->SetPos(x, y);
+        for (int i = 8; i < 11; i++) {
+            grp[i]->sprite->SetPos(x, y);
+        }
         if (oldGroup != cursorGroup) {
             grp[oldGroup + 2]->Reload(350);
             grp[cursorGroup + 2]->Reload(351);
@@ -1067,9 +1067,9 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     for (i = 0; i < 4; i++) {
         text[i] = new TextManager();
     }
-    text[0]->font = 1;
-    text[1]->font = 1;
-    text[2]->font = 1;
+    for (int n = 0; n < 3; n++) {
+        text[n]->font = 1;
+    }
     text[3]->font = 0;
     text[0]->SetTexture("%d/8", this->cc + 5);
     text[1]->SetTexture(GetLangText(LANG_CHECK_GP_MODE));
@@ -1204,9 +1204,9 @@ void clFlowCCGP::Unused14() {}
  * losses counter is blanked. */
 clFlowCCBattle::clFlowCCBattle() : blink(0) {
     PlayerData *pd = &g_playerData;
-    grp[0] = 0;
-    grp[1] = 0;
-    grp[2] = 0;
+    for (int j = 0; j < 3; j++) {
+        grp[j] = 0;
+    }
     for (int i = 0; i < 101; i++) {
         grid[i] = 0.0f;
     }

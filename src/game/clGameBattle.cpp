@@ -700,9 +700,9 @@ int clGameBattle::Update()
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
                 float *pos = AIItemSlot_GetEntry(i)->pos;
-                rank->pos[0] = pos[0];
-                rank->pos[1] = pos[1];
-                rank->pos[2] = pos[2];
+                for (int k = 0; k < 3; k++) {
+                    rank->pos[k] = pos[k];
+                }
                 rank->speed = e->speed;
                 rank->accel = e->accel;
                 rank->grantedItem = AIItemSlot_GetGrantedItem(i);

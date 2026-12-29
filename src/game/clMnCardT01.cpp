@@ -60,9 +60,9 @@ clMnCardT01::clMnCardT01(int id) :
     cursor = 0;
     state = STATE_OPEN;
     texts = new TextManager[3];
-    texts[0].font = 1;
-    texts[1].font = 1;
-    texts[2].font = 1;
+    for (int i = 0; i < 3; i++) {
+        texts[i].font = 1;
+    }
     texts[0].SetPos(116.0f, 92.0f);
     texts[1].SetPos(116.0f, 116.0f);
     texts[2].SetPos(116.0f, 140.0f);
@@ -71,9 +71,9 @@ clMnCardT01::clMnCardT01(int id) :
     texts[1].SetTexture(g_noCardWarningText[jp][1]);
     texts[2].SetTexture(g_noCardWarningText[jp][2]);
     if (jp == 1) {
-        texts[0].advance = -2.0f;
-        texts[1].advance = -2.0f;
-        texts[2].advance = -2.0f;
+        for (int j = 0; j < 3; j++) {
+            texts[j].advance = -2.0f;
+        }
     }
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);

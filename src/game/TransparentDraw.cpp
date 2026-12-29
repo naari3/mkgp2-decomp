@@ -166,9 +166,9 @@ SceneLightEntry::SceneLightEntry() {
     desc.next = 0;
     desc.flags = 0xD;
     desc.attnflags = 0;
-    desc.color[0] = 0x7F;
-    desc.color[1] = 0x7F;
-    desc.color[2] = 0x7F;
+    for (int i = 0; i < 3; i++) {
+        desc.color[i] = 0x7F;
+    }
     desc.color[3] = 0;
     desc.position = 0;
     desc.interest = 0;
@@ -202,9 +202,9 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     if (desc->position != 0) {
         this->desc.position = &position;
         position.class_name = 0;
-        position.pos[0] = desc->position->pos[0];
-        position.pos[1] = desc->position->pos[1];
-        position.pos[2] = desc->position->pos[2];
+        for (int i = 0; i < 3; i++) {
+            position.pos[i] = desc->position->pos[i];
+        }
         position.robjdesc = 0;
     } else {
         this->desc.position = 0;
@@ -213,9 +213,9 @@ int SceneLightEntry::Init(HSD_LightDesc *desc) {
     if (desc->interest != 0) {
         this->desc.interest = &interest;
         interest.class_name = 0;
-        interest.pos[0] = desc->interest->pos[0];
-        interest.pos[1] = desc->interest->pos[1];
-        interest.pos[2] = desc->interest->pos[2];
+        for (int j = 0; j < 3; j++) {
+            interest.pos[j] = desc->interest->pos[j];
+        }
         interest.robjdesc = 0;
     } else {
         this->desc.interest = 0;

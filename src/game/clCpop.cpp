@@ -255,9 +255,9 @@ void clCpopSuccess::Hold() {
     rc.DrawOnce(layer);
     StepWord();
     alpha[2].Step();
-    scale[2].Step();
-    scale[3].Step();
-    scale[4].Step();
+    for (int i = 2; i < 5; i++) {
+        scale[i].Step();
+    }
     if (scale[2].Done()) {
         if (scale[2].Value() == 0.95f) {
             alpha[0].Set(0, 0, 1);

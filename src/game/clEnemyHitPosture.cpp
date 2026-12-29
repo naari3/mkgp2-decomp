@@ -465,9 +465,9 @@ HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     actions[8] = slip.get();
     actions[9] = tornado.get();
     actions[10] = jump.get();
-    push[0] = 0.0f;
-    push[1] = 0.0f;
-    push[2] = 0.0f;
+    for (int j = 0; j < 3; j++) {
+        push[j] = 0.0f;
+    }
 }
 
 HitPostureMgr::~HitPostureMgr() { EnemyItemTable::Release(); }
@@ -798,9 +798,9 @@ void DriveBehavior::ApplyDriveType(int item) {
         noSpin = 1;
         break;
     case DRIVE_SHRINK:
-        mtx.m[0][0] = 0.75f;
-        mtx.m[1][1] = 0.75f;
-        mtx.m[2][2] = 0.75f;
+        for (int i = 0; i < 3; i++) {
+            mtx.m[i][i] = 0.75f;
+        }
         break;
     case DRIVE_SQUASH: {
         phase += 1.0f / 120.0f;

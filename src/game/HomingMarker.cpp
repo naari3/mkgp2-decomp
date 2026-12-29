@@ -372,10 +372,9 @@ static float Approach(float from, float to, float t) {
 }
 
 inline void HomingReticleLayer::SetColor(const float *rgba) {
-    color[0] = rgba[0];
-    color[1] = rgba[1];
-    color[2] = rgba[2];
-    color[3] = rgba[3];
+    for (int i = 0; i < 4; i++) {
+        color[i] = rgba[i];
+    }
 }
 
 inline void HomingReticleLayer::ApproachSize(float size, float t) {
@@ -413,9 +412,9 @@ inline void HomingReticleLayer::SetRGBA(float scale, float rotation, const float
 inline void HomingReticleLayer::Fade(float scale, float rotation, const float *rgb, float t) {
     ApproachSize(scale, t);
     rot = rotation;
-    color[0] = Interpolate(color[0], rgb[0], t);
-    color[1] = Interpolate(color[1], rgb[1], t);
-    color[2] = Interpolate(color[2], rgb[2], t);
+    for (int i = 0; i < 3; i++) {
+        color[i] = Interpolate(color[i], rgb[i], t);
+    }
     color[3] += -color[3] * t;
 }
 
@@ -490,9 +489,9 @@ void HomingReticle::Update() {
     case PHASE_SEARCH: {
         subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(this->t));
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
-        subs[2].on = 0;
-        subs[3].on = 0;
-        subs[4].on = 0;
+        for (int i = 2; i < 5; i++) {
+            subs[i].on = 0;
+        }
         if (++this->t >= 30.0f) {
             if (active) {
                 id = PHASE_LOCKING;

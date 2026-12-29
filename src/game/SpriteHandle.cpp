@@ -644,9 +644,9 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     }
     h->hasUV = 0;
     h->uv[0] = 1.0f;
-    h->uv[1] = 0.0f;
-    h->uv[2] = 0.0f;
-    h->uv[3] = 0.0f;
+    for (int j = 1; j < 4; j++) {
+        h->uv[j] = 0.0f;
+    }
     h->uv[4] = 1.0f;
     h->uv[5] = 0.0f;
     if (blendMode == 1) {

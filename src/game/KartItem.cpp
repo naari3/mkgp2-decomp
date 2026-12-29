@@ -399,9 +399,9 @@ void KartDriver::Init()
     localPlayer = 0;
     turnTransition = 1.0f;
     turnBank = KARTANIM_TAMB_CEN;
-    velocity[0] = 0.0f;
-    velocity[1] = 0.0f;
-    velocity[2] = 0.0f;
+    for (int k = 0; k < 3; k++) {
+        velocity[k] = 0.0f;
+    }
     chargeIconPending = 0;
     itemBus = 0;
     hitReaction = 0;
@@ -1477,18 +1477,18 @@ float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
 void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx(this, idx);
     PSMTX44Identity(out);
-    out[0][0] = m[0][0];
-    out[0][1] = m[1][0];
-    out[0][2] = m[2][0];
-    out[1][0] = m[0][1];
-    out[1][1] = m[1][1];
-    out[1][2] = m[2][1];
-    out[2][0] = m[0][2];
-    out[2][1] = m[1][2];
-    out[2][2] = m[2][2];
-    out[3][0] = m[0][3];
-    out[3][1] = m[1][3];
-    out[3][2] = m[2][3];
+    for (int i = 0; i < 3; i++) {
+        out[0][i] = m[i][0];
+    }
+    for (int j = 0; j < 3; j++) {
+        out[1][j] = m[j][1];
+    }
+    for (int k = 0; k < 3; k++) {
+        out[2][k] = m[k][2];
+    }
+    for (int n = 0; n < 3; n++) {
+        out[3][n] = m[n][3];
+    }
 }
 
 void KartDriver::GetJointPosition(int idx, Vec *out) {
@@ -2457,9 +2457,9 @@ int KartDriver::UpdateEquipped() {
     } else {
         PSMTXCopy(matrixSource, m);
     }
-    m[0][3] = bodyMtx[0][3];
-    m[1][3] = bodyMtx[1][3];
-    m[2][3] = bodyMtx[2][3];
+    for (int i = 0; i < 3; i++) {
+        m[i][3] = bodyMtx[i][3];
+    }
     accessory->BindMatrixSource(m);
     accessory->DriveAnimMatrix();
     if (equipTimer != 0) {

@@ -255,9 +255,9 @@ clCGameDN::clCGameDN() {
     lights = 0;
     hud = 0;
     timer = 0;
-    lines[0] = 0;
-    lines[1] = 0;
-    lines[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        lines[i] = 0;
+    }
     gauge = 0;
     jumpCam = 0;
     ready = 0;

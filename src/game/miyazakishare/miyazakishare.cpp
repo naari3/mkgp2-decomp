@@ -1794,9 +1794,9 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     if (r != 0) {
         return r;
     }
-    mobj->ext.color[0] = 0;
-    mobj->ext.color[1] = 0;
-    mobj->ext.color[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        mobj->ext.color[i] = 0;
+    }
     mobj->ext.color[3] = 0xFF;
     return 0;
 }

@@ -213,9 +213,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     yawThresholdExceeded = 0;
     if (hitTimer > 0) --hitTimer;
     if (wheelGrounded[0] == 0) wheelsOff = 1;
-    if (wheelGrounded[1] == 0) ++wheelsOff;
-    if (wheelGrounded[2] == 0) ++wheelsOff;
-    if (wheelGrounded[3] == 0) ++wheelsOff;
+    for (int i = 1; i < 4; i++) {
+        if (wheelGrounded[i] == 0) ++wheelsOff;
+    }
     if (wheelsOff == 4) airborne = 1;
     else {
         if (airborne == 1) landed = 1;
@@ -793,9 +793,9 @@ void KartMovement::CollisionUpdate() {
                         speedCurve.SetProgress(0.7f*speedCurve.progress);
                         int count = 0;
                         if (wheelGrounded[0] == 1) count = 1;
-                        if (wheelGrounded[1] == 1) ++count;
-                        if (wheelGrounded[2] == 1) ++count;
-                        if (wheelGrounded[3] == 1) ++count;
+                        for (int i = 1; i < 4; i++) {
+                            if (wheelGrounded[i] == 1) ++count;
+                        }
                         if (count > 1 && !(liftVelocity.y > 0.0f)) {
                             liftVelocity.y = 12.5f * (1.0f-orientation.v[5]) + 18.75f;
                             supportNormal.Set(orientation.v[4],orientation.v[5],orientation.v[6]);
@@ -875,9 +875,9 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     position.x = orientation.m[3][0];
     position.y = 50.0f + orientation.m[3][1];
     position.z = orientation.m[3][2];
-    orientation.m[3][0] = 0.0f;
-    orientation.m[3][1] = 0.0f;
-    orientation.m[3][2] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        orientation.m[3][i] = 0.0f;
+    }
     orientation *= rotation;
     orientation.m[3][0] = position.x;
     orientation.m[3][1] = position.y;

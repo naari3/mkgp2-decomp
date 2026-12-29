@@ -183,9 +183,9 @@ clFlowChara::clFlowChara() {
     display = 0;
     leftArrow = new Sprite(0x9c, 1, 82.0f, 135.0f, -0.7f, 0.7f, 0.0f, 1.0f);
     rightArrow = new Sprite(0x9c, 1, 182.0f, 135.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    stats[0] = 0;
-    stats[1] = 0;
-    stats[2] = 0;
+    for (int n = 0; n < 3; n++) {
+        stats[n] = 0;
+    }
     texMgr = new TextManager;
     for (int i = 0; i < CHARA_COUNT; i++) {
         int f = CharacterAtSlot(i);
@@ -485,9 +485,9 @@ int clFlowChara::Update() {
             delete stats[0];
             delete stats[1];
             delete stats[2];
-            stats[0] = 0;
-            stats[1] = 0;
-            stats[2] = 0;
+            for (int j = 0; j < 3; j++) {
+                stats[j] = 0;
+            }
             SetRumbleOutput(0, 0);
         }
         if (frame == 14) {

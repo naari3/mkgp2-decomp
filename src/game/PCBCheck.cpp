@@ -1438,9 +1438,9 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->info.classes.bytes.kart = g_kartVariant;
     PCB_CLASS_SET_FRAME(slot->info.classes, g_namCamFrameChoice);
     slot->info.value = g_pcbSendInfoValue;
-    slot->info.items[0] = g_roundItemChoices[0];
-    slot->info.items[1] = g_roundItemChoices[1];
-    slot->info.items[2] = g_roundItemChoices[2];
+    for (int j = 0; j < 3; j++) {
+        slot->info.items[j] = g_roundItemChoices[j];
+    }
     slot->info.wins = g_playerData.wins;
     slot->info.losses = g_playerData.losses;
     slot->info.title[0] = g_playerData.title;

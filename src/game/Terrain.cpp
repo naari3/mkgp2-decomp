@@ -125,9 +125,9 @@ unsigned char TerrainStepper::StepAndResolve()
     if (lenSq <= 0.0f) {
         pos.x = 0.0f;
         pos.z = 0.0f;
-        delta[0] = 0.0f;
-        delta[1] = 0.0f;
-        delta[2] = 0.0f;
+        for (int i = 0; i < 3; i++) {
+            delta[i] = 0.0f;
+        }
         return 0;
     }
     float inv = 1.0f / sqrtf(lenSq);

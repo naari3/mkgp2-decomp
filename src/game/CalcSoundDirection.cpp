@@ -76,9 +76,9 @@ float AutoDrive_CalcInput(KartDriver *kart, PathManager *path, float *outAccel, 
     PSMTXCopy((float (*)[4])kart->GetKartRootMtx(), mtx);
     vec.x = -(vec.x - mtx[0][3]);
     vec.z -= mtx[2][3];
-    mtx[0][3] = 0.0f;
-    mtx[1][3] = 0.0f;
-    mtx[2][3] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        mtx[i][3] = 0.0f;
+    }
     PSMTXMultVec(mtx, &vec, &out);
     float steer = RAD_TO_DEG_D(atan2f(out.x, out.z));
     if (steer > 13.0f) {

@@ -73,9 +73,9 @@ clCSPartsChallenge::clCSPartsChallenge() {
     cup = g_cupId;
     pedal = 0;
     obj = 5;
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        anims[i] = 0;
+    }
     int idx = cup - 1;
     PreloadResource(g_resultCupSpriteRes[idx]);
     PreloadResource(g_resultCupModelRes[idx][0]);

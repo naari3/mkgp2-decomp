@@ -249,9 +249,9 @@ void RaceContextArray::PerFrameUpdate() {
         if (slot->IsAlive() == 1) {
             if (slot->srcMtx != 0) {
                 PSMTXCopy(*slot->srcMtx, slot->srcCopy);
-                slot->srcCopy[0][3] = 0.0f;
-                slot->srcCopy[1][3] = 0.0f;
-                slot->srcCopy[2][3] = 0.0f;
+                for (int n = 0; n < 3; n++) {
+                    slot->srcCopy[n][3] = 0.0f;
+                }
                 PSMTXTranspose(slot->srcCopy, slot->mtx);
                 slot->pos.x = (*slot->srcMtx)[0][3];
                 slot->pos.y = (*slot->srcMtx)[1][3];

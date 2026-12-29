@@ -141,9 +141,9 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     cabinetIdState = CABINETID_IDLE;
     cabinetIdTimer = 0.0f;
     cabinetIdBits = 0;
-    errorCode[0] = 0;
-    errorCode[1] = 0;
-    errorCode[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        errorCode[i] = 0;
+    }
     stickyError = 0;
     AmUart_Open0(g_strPcbUartRxBuf, 0x200, g_strPcbUartTxBuf, 0x200,
                  (u8 *)&flags); /* Open0 copies its 3 settings bytes from flags */

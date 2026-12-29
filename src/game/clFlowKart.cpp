@@ -121,14 +121,14 @@ clFlowKart::clFlowKart() {
     drivers[1] = 0;
     scene = new clCamera("cone.dat");
     lights = new LObjList("cone.dat", 0);
-    sprites[0] = 0;
-    sprites[1] = 0;
-    sprites[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        sprites[i] = 0;
+    }
     timeLeft = 20.0f;
     frame = 0;
-    sprites[3] = 0;
-    sprites[4] = 0;
-    sprites[5] = 0;
+    for (int j = 3; j < 6; j++) {
+        sprites[j] = 0;
+    }
     vector.x = 0.0f;
     vector.y = 0.0f;
     vector.z = 50.0f;
@@ -251,13 +251,13 @@ int clFlowKart::Update() {
             delete sprites[5];
             drivers[0] = 0;
             drivers[1] = 0;
-            sprites[0] = 0;
-            sprites[1] = 0;
-            sprites[2] = 0;
+            for (int i = 0; i < 3; i++) {
+                sprites[i] = 0;
+            }
             frame = 0;
-            sprites[3] = 0;
-            sprites[4] = 0;
-            sprites[5] = 0;
+            for (int j = 3; j < 6; j++) {
+                sprites[j] = 0;
+            }
             pending = 1;
             SetRumbleOutput(0, 0);
         }

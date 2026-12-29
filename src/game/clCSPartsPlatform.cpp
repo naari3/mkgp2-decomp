@@ -305,16 +305,16 @@ void PoseChar::DrawScaled() {
     model->RenderJObjTree(7);
     if ((place == 0 || place == 1) && rightHand) {
         InvWorldScale(rightHand, a);
-        a[0][0] *= 0.7f;
-        a[1][1] *= 0.7f;
-        a[2][2] *= 0.7f;
+        for (int i = 0; i < 3; i++) {
+            a[i][i] *= 0.7f;
+        }
         PSMTXConcat(HSD_JObjGetMtxPtr(rightHand), a, a);
     }
     if ((place == 0 || place == 2) && leftHand) {
         InvWorldScale(leftHand, b);
-        b[0][0] *= 0.7f;
-        b[1][1] *= 0.7f;
-        b[2][2] *= 0.7f;
+        for (int j = 0; j < 3; j++) {
+            b[j][j] *= 0.7f;
+        }
         PSMTXConcat(HSD_JObjGetMtxPtr(leftHand), b, b);
     }
     if (place == 0 && g_podiumTrophyJoint && rightHand) {

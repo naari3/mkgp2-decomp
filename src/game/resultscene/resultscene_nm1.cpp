@@ -120,9 +120,9 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     InitRumbleController(1);
     PreloadResource(RES_TITLE_NEW_TITLE_WON);
     PreloadResource(RES_TITLE_REPLACE_TITLE);
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        anims[i] = 0;
+    }
     SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, -26.0f, 45.0f);

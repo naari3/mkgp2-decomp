@@ -966,9 +966,9 @@ void ItemWnd::ShowItem() {
         spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
         spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
         texts[3].color = 0xE0202000;
-        texts[4].color = 0xFFFFFF00;
-        texts[5].color = 0xFFFFFF00;
-        texts[6].color = 0xFFFFFF00;
+        for (int i = 4; i < 7; i++) {
+            texts[i].color = 0xFFFFFF00;
+        }
         label.Clear();
         label.resId = RES_COIN_PRIZE_ITEM;
         label.Show(200.0f, 260.0f);
@@ -989,9 +989,9 @@ void ItemWnd::ShowItem() {
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
         labelColor = (labelColor & 0xFFFFFF00u) | (unsigned char)a;
         textColor = WithAlpha(textColor, a);
-        texts[4].color = textColor;
-        texts[5].color = textColor;
-        texts[6].color = textColor;
+        for (int j = 4; j < 7; j++) {
+            texts[j].color = textColor;
+        }
         SetItemLabels(labelColor);
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;

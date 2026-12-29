@@ -887,15 +887,15 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
         packed[i * 3 + 2] = corners[order].z;
     }
     QuadFrame_FromPackedCorners(packed, frame, &groundHeight);
-    orientation->m[0][0] = frame[0];
-    orientation->m[0][1] = frame[1];
-    orientation->m[0][2] = frame[2];
-    orientation->m[1][0] = frame[3];
-    orientation->m[1][1] = frame[4];
-    orientation->m[1][2] = frame[5];
-    orientation->m[2][0] = frame[6];
-    orientation->m[2][1] = frame[7];
-    orientation->m[2][2] = frame[8];
+    for (int j = 0; j < 3; j++) {
+        orientation->m[0][j] = frame[j];
+    }
+    for (int k = 0; k < 3; k++) {
+        orientation->m[1][k] = frame[k + 3];
+    }
+    for (int n = 0; n < 3; n++) {
+        orientation->m[2][n] = frame[n + 6];
+    }
     Mtx34_Orthonormalize(orientation->m);
     if (wasAirborne) {
         if (airborneHeight <= groundHeight) {

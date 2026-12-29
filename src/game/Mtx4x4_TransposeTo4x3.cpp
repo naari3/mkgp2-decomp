@@ -9,16 +9,13 @@ void Mtx4x4_TransposeTo4x3(const void *matrix, void *out) {
     float(*dst)[4] = (float(*)[4])out;
 
     PSMTXIdentity(dst);
-    dst[0][0] = src[0][0];
-    dst[0][1] = src[1][0];
-    dst[0][2] = src[2][0];
-    dst[0][3] = src[3][0];
-    dst[1][0] = src[0][1];
-    dst[1][1] = src[1][1];
-    dst[1][2] = src[2][1];
-    dst[1][3] = src[3][1];
-    dst[2][0] = src[0][2];
-    dst[2][1] = src[1][2];
-    dst[2][2] = src[2][2];
-    dst[2][3] = src[3][2];
+    for (int i = 0; i < 4; i++) {
+        dst[0][i] = src[i][0];
+    }
+    for (int i = 0; i < 4; i++) {
+        dst[1][i] = src[i][1];
+    }
+    for (int i = 0; i < 4; i++) {
+        dst[2][i] = src[i][2];
+    }
 }

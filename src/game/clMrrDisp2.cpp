@@ -632,14 +632,9 @@ void clMrrDisp2::UpdateFaces() {
                 delta[i] = 5000;
             }
         }
-        order[0] = 0;
-        order[1] = 1;
-        order[2] = 2;
-        order[3] = 3;
-        order[4] = 4;
-        order[5] = 5;
-        order[6] = 6;
-        order[7] = 7;
+        for (int k = 0; k < 8; k++) {
+            order[k] = k;
+        }
         int a, b;
         for (int i = 0; i < 7; ++i) {
             for (int j = i; j < 8; ++j) {

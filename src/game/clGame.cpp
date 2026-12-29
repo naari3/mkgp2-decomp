@@ -4487,9 +4487,9 @@ clGame::clGame() {
     g_attractKind13Seen = 0;
     g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
-    g_allCupsComplete[0] = 0;
-    g_allCupsComplete[1] = 0;
-    g_allCupsComplete[2] = 0;
+    for (int i = 0; i < 3; i++) {
+        g_allCupsComplete[i] = 0;
+    }
 }
 
 /* The title tracker singleton; only its virtual destructor is used here. */
@@ -6464,11 +6464,9 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
     if (name == 0) {
         p->name[0] = 0;
     } else {
-        p->name[0] = name->v[0];
-        p->name[1] = name->v[1];
-        p->name[2] = name->v[2];
-        p->name[3] = name->v[3];
-        p->name[4] = name->v[4];
+        for (int i = 0; i < 5; i++) {
+            p->name[i] = name->v[i];
+        }
         p->name[5] = 0;
     }
     return slot;

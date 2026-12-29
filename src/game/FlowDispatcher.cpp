@@ -73,12 +73,12 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     for (count = 0; entries[count].create != 0; count++) {
     }
     overlay = OVERLAY_NONE;
-    total[0] = 0.0f;
-    total[1] = 0.0f;
-    total[2] = 0.0f;
-    average[0] = 0.0f;
-    average[1] = 0.0f;
-    average[2] = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        total[i] = 0.0f;
+    }
+    for (int j = 0; j < 3; j++) {
+        average[j] = 0.0f;
+    }
     frames = 0;
     cleanupTag = 0;
     HeapStats_DumpForTag(g_emptyLabel, 0);
@@ -227,13 +227,13 @@ void FlowDispatcher::DrawDebugOverlay() {
         OverlayText(1, 0, 5, "SYNC        %f", other);
         OverlayText(1, 0, 6, "ALL         %f", frame);
         if (frames >= 60) {
-            average[0] = this->total[0] / frames;
-            average[1] = this->total[1] / frames;
-            average[2] = this->total[2] / frames;
+            for (int i = 0; i < 3; i++) {
+                average[i] = this->total[i] / frames;
+            }
             frames = 0;
-            this->total[0] = 0.0f;
-            this->total[1] = 0.0f;
-            this->total[2] = 0.0f;
+            for (int j = 0; j < 3; j++) {
+                this->total[j] = 0.0f;
+            }
         }
         break;
     case OVERLAY_SYSTEMS:

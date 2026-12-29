@@ -249,9 +249,9 @@ int Backup_ClearHiScores(void)
                                 rec->name[c] = g_defaultHiScoreNames[course][c];
                             }
                             rec->kart = sDefaultHiScoreKarts[course];
-                            rec->extra[0] = 0;
-                            rec->extra[1] = 0;
-                            rec->extra[2] = 0;
+                            for (int n = 0; n < 3; n++) {
+                                rec->extra[n] = 0;
+                            }
                         }
                     }
                 }

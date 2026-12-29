@@ -495,9 +495,9 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     buf[1] = 6;
     buf[1] += (unsigned char)dataLen;
     buf[2] = subCmd;
-    buf[3] = 0;
-    buf[4] = 0;
-    buf[5] = 0;
+    for (int j = 3; j < 6; j++) {
+        buf[j] = 0;
+    }
     unsigned char *p = buf + 6;
     if (dataLen > 0) {
         memcpy(p, data, dataLen);

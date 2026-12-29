@@ -69,9 +69,9 @@ inline void FlowPanel::ClearPending() {
     queued = 0;
     pending.resource[0] = 0;
     pending.resource[1] = 0;
-    pending.text[0] = "";
-    pending.text[1] = "";
-    pending.text[2] = "";
+    for (int i = 0; i < 3; i++) {
+        pending.text[i] = "";
+    }
     pending.align = 0;
     pending.iconMode = -1;
 }

@@ -205,9 +205,9 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
             ++pointCount;
         }
     } else {
-        points[0][0] = matrix[3];
-        points[1][1] = matrix[3];
-        points[2][2] = matrix[3];
+        for (int j = 0; j < 3; j++) {
+            points[j][j] = matrix[3];
+        }
     }
     return 1;
 }

@@ -400,9 +400,9 @@ inline void BlackShell::AttachToJoint() {
         PSMTXConcat(mtx, m, mtx);
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(mtx, m, mtx);
-        mtx[0][3] = 2.5f * mtx[0][1] + jm[0][3];
-        mtx[1][3] = 2.5f * mtx[1][1] + jm[1][3];
-        mtx[2][3] = 2.5f * mtx[2][1] + jm[2][3];
+        for (int i = 0; i < 3; i++) {
+            mtx[i][3] = 2.5f * mtx[i][1] + jm[i][3];
+        }
     }
 }
 
@@ -543,9 +543,9 @@ inline void BlackShell::LaunchFromJoint() {
         PSMTXRotRad(mtx, 'Y', MTXDegToRad(180.0f));
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(mtx, m, mtx);
-        mtx[0][3] = 2.5f * mtx[0][1] + j->mtx[0][3];
-        mtx[1][3] = 2.5f * mtx[1][1] + j->mtx[1][3];
-        mtx[2][3] = 2.5f * mtx[2][1] + j->mtx[2][3];
+        for (int i = 0; i < 3; i++) {
+            mtx[i][3] = 2.5f * mtx[i][1] + j->mtx[i][3];
+        }
         vel.x = aim.x - mtx[0][3];
         vel.y = aim.y - mtx[1][3];
         vel.z = aim.z - mtx[2][3];

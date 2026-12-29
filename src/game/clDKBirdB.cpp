@@ -61,9 +61,9 @@ clDKBirdB::clDKBirdB() {
     model = new clNormal3D(sModelName, 0);
     model->SetAnimLoop();
     markers = new DKBirdMarker[3];
-    markers[0].state = DKBIRD_WAIT;
-    markers[1].state = DKBIRD_WAIT;
-    markers[2].state = DKBIRD_WAIT;
+    for (int i = 0; i < 3; i++) {
+        markers[i].state = DKBIRD_WAIT;
+    }
 }
 
 clDKBirdB::~clDKBirdB() {

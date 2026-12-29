@@ -123,9 +123,9 @@ inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     HSD_JObjSetupMatrix(joint);
     PSMTXScale(matrices[index].matrix, 1.0f + NextRand48(variationIndex), 1.0f, 1.0f);
     PSMTXConcat(matrices[index].matrix, scene->GetInvViewMatrix(), matrices[index].matrix);
-    matrices[index].matrix[0][3] = joint->mtx[0][3];
-    matrices[index].matrix[1][3] = joint->mtx[1][3];
-    matrices[index].matrix[2][3] = joint->mtx[2][3];
+    for (int i = 0; i < 3; i++) {
+        matrices[index].matrix[i][3] = joint->mtx[i][3];
+    }
     delay = (int)(30.0f + 30.0f * NextRand48(variationIndex));
 }
 /* Ages the shooting stars (89 frames each); from frame 20 each drops a

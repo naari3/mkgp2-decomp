@@ -72,9 +72,9 @@ clMnSystem::~clMnSystem() {
     SetReverseRoundFlag(reverse);
     g_courseVariantIdx = variant;
     g_roundIndex = roundIndex;
-    g_roundItemChoices[0] = items[0];
-    g_roundItemChoices[1] = items[1];
-    g_roundItemChoices[2] = items[2];
+    for (int i = 0; i < 3; i++) {
+        g_roundItemChoices[i] = items[i];
+    }
     SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
     clStream_StopIfPlaying(BGM_SYS_SLT);

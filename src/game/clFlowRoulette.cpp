@@ -139,9 +139,9 @@ clFlowRoulette::clFlowRoulette() :
             textures[i][j] = new TextManager;
             textures[i][j]->SetTexture("test");
         }
-        textures[i][1]->advance = -1.0f;
-        textures[i][2]->advance = -1.0f;
-        textures[i][3]->advance = -1.0f;
+        for (int k = 1; k < 4; k++) {
+            textures[i][k]->advance = -1.0f;
+        }
     }
     MenuInput_Enable();
     InitBGM();
@@ -264,9 +264,9 @@ clFlowRoulette::~clFlowRoulette() {
         }
     }
     MenuInput_Disable();
-    g_roundItemChoices[0] = selected[0];
-    g_roundItemChoices[1] = selected[1];
-    g_roundItemChoices[2] = selected[2];
+    for (int k = 0; k < 3; k++) {
+        g_roundItemChoices[k] = selected[k];
+    }
     for (int i = 0; i < 5; ++i) {
         if (groups[i]) {
             delete groups[i];
@@ -333,13 +333,13 @@ int clFlowRoulette::Update() {
              * srawi 3), so the reels sit at 160 and jump to 205 on frame 8
              * instead of sliding down with the fade */
             float y = 160.0f + 45.0f * (float)(intro / 8);
-            groups[0]->sprite->y = y;
-            groups[1]->sprite->y = y;
-            groups[2]->sprite->y = y;
+            for (int j = 0; j < 3; j++) {
+                groups[j]->sprite->y = y;
+            }
             float alpha = (float)intro / 8.0f;
-            groups[0]->sprite->alpha = alpha;
-            groups[1]->sprite->alpha = alpha;
-            groups[2]->sprite->alpha = alpha;
+            for (int k = 0; k < 3; k++) {
+                groups[k]->sprite->alpha = alpha;
+            }
         }
         if (intro == 16) {
             groups[3]->Reload(70);
@@ -408,17 +408,17 @@ void clFlowRoulette::Draw() {
 inline void clFlowRoulette::FadeOutRow(int row, int start) {
     unsigned char alpha = (int)(255.0f * (1.0f - (float)(countdown - start) / 10.0f));
     textures[row][0]->color = 0xE0202000 | alpha;
-    textures[row][1]->color = 0xFFFFFF00 | alpha;
-    textures[row][2]->color = 0xFFFFFF00 | alpha;
-    textures[row][3]->color = 0xFFFFFF00 | alpha;
+    for (int i = 1; i < 4; i++) {
+        textures[row][i]->color = 0xFFFFFF00 | alpha;
+    }
 }
 
 /* A row's texts at full colour. */
 inline void clFlowRoulette::ShowRow(int row) {
     textures[row][0]->color = 0xE02020FF;
-    textures[row][1]->color = 0xFFFFFFFF;
-    textures[row][2]->color = 0xFFFFFFFF;
-    textures[row][3]->color = 0xFFFFFFFF;
+    for (int i = 1; i < 4; i++) {
+        textures[row][i]->color = 0xFFFFFFFF;
+    }
 }
 
 inline void clFlowRoulette::StopSlot(int slot) {

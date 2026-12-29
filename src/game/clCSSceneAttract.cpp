@@ -1241,9 +1241,9 @@ public:
 
     clCSPartsKart(int id, int slot) : clItemBoxResponder(pos) {
         PSMTXIdentity(mtx);
-        pos[0] = 0.0f;
-        pos[1] = 0.0f;
-        pos[2] = 0.0f;
+        for (int i = 0; i < 3; i++) {
+            pos[i] = 0.0f;
+        }
         robj = new KartDriver;
         robj->InitFull(0, id, mtx, slot, 0, 0);
         effect = new KartVisual(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
@@ -1657,9 +1657,9 @@ inline void clCSPartsSales::UpdateJoints() {
 
 inline void clCSPartsKart::SetMatrix(const float (*m)[4]) {
     PSMTXCopy(m, mtx);
-    pos[0] = mtx[0][3];
-    pos[1] = mtx[1][3];
-    pos[2] = mtx[2][3];
+    for (int i = 0; i < 3; i++) {
+        pos[i] = mtx[i][3];
+    }
 }
 
 /* An unscaled, unrotated, untinted layer-0 sprite of clCSPartsExplain. */

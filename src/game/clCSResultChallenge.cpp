@@ -159,9 +159,9 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     tail.res[0].Show(156.5f, 360.0f);
     tail.res[1].Show(412.5f, 360.0f);
     tail.res[2].Show(576.0f, 360.0f);
-    tail.res[0].SetScaleXY(1.0f, 0.0f);
-    tail.res[1].SetScaleXY(1.0f, 0.0f);
-    tail.res[2].SetScaleXY(1.0f, 0.0f);
+    for (int j = 0; j < 3; j++) {
+        tail.res[j].SetScaleXY(1.0f, 0.0f);
+    }
     res[0].resId = RES_MILEAGE_COIN;
     res[0].Show(535.0f, 380.0f);
     short v = coins / 10 + RES_COIN_DIGIT_0;

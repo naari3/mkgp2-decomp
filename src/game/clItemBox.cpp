@@ -374,9 +374,9 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
     m.RotateY(particle->rotation);
     m.RotateX(particle->spin);
     m.SetTranslation(particle->x, particle->y, particle->z);
-    m.v[0] *= particle->scale; m.v[4] *= particle->scale; m.v[8] *= particle->scale;
-    m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
-    m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;
+    for (int i = 0; i < 3; i++) {
+        m.v[i] *= particle->scale; m.v[i + 4] *= particle->scale; m.v[i + 8] *= particle->scale;
+    }
     Mtx4x4_TransposeTo4x3(&m, transform);
     g_itemBoxDebrisChannel->PushTransform(transform);
 }

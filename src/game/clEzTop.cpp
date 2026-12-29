@@ -128,9 +128,9 @@ clEzTop::~clEzTop() {
     RaceSlot_SetItemSlotByte(slot, 1, item);
     item = g_ezTopDefaultItems[2];
     RaceSlot_SetItemSlotByte(slot, 2, item);
-    g_roundItemChoices[0] = g_ezTopDefaultItems[0];
-    g_roundItemChoices[1] = g_ezTopDefaultItems[1];
-    g_roundItemChoices[2] = g_ezTopDefaultItems[2];
+    for (int i = 0; i < 3; i++) {
+        g_roundItemChoices[i] = g_ezTopDefaultItems[i];
+    }
     g_gameMode = mode;
     g_roundIndex = roundIndex;
     g_raceTimerOn = timerOn != 0;
@@ -174,9 +174,9 @@ int clEzTop::Update() {
             randomItem = scene->randomItem;
             role = scene->role;
             itemChoiceMode = scene->itemChoiceMode;
-            g_ezTopDefaultItems[0] = scene->items[0];
-            g_ezTopDefaultItems[1] = scene->items[1];
-            g_ezTopDefaultItems[2] = scene->items[2];
+            for (int i = 0; i < 3; i++) {
+                g_ezTopDefaultItems[i] = scene->items[i];
+            }
             mode = scene->mode;
             roundIndex = scene->roundIndex;
             timerOn = scene->timerOn;
@@ -254,9 +254,9 @@ clEzTop::clEzTop() {
         scene->randomItem = randomItem;
         scene->role = role;
         scene->itemChoiceMode = itemChoiceMode;
-        scene->items[0] = g_ezTopDefaultItems[0];
-        scene->items[1] = g_ezTopDefaultItems[1];
-        scene->items[2] = g_ezTopDefaultItems[2];
+        for (int i = 0; i < 3; i++) {
+            scene->items[i] = g_ezTopDefaultItems[i];
+        }
         scene->kart = kart;
         scene->enemyLevel = enemyLevel;
     }

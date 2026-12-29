@@ -253,9 +253,9 @@ inline void ItemGridState::SetTextAlpha(int alpha) {
     unsigned int title = 0xe0202000 | a;
     for (int i = 0; i < 3; i++) {
         texts[i][0]->color = title;
-        texts[i][1]->color = color;
-        texts[i][2]->color = color;
-        texts[i][3]->color = color;
+        for (int j = 1; j < 4; j++) {
+            texts[i][j]->color = color;
+        }
     }
 }
 inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
@@ -639,9 +639,9 @@ void ItemGridState::Update() {
             if (alpha > 1.0f) alpha = 1.0f;
         }
         if (!automatic) {
-            groups[3]->sprite->alpha = alpha;
-            groups[4]->sprite->alpha = alpha;
-            groups[5]->sprite->alpha = alpha;
+            for (int j = 3; j < 6; j++) {
+                groups[j]->sprite->alpha = alpha;
+            }
             SetTextAlpha(textAlpha);
         }
         if (input->held == MENUCMD_DECIDE || automatic == 1) {
@@ -929,9 +929,9 @@ void ItemSelectState::InitSprites() {
     SpriteGroup_CreateOrInit(&choice->groups[2], &sRefillChoiceGroup2Id, 1, 0.0f, 0.0f);
     SpriteGroup_CreateOrInit(&choice->groups[3], &sRefillChoiceGroup3Id, 1, 0.0f, 0.0f);
     SpriteGroup_CreateOrInit(&choice->groups[0], &sRefillChoiceGroup0Id, 0, -640.0f, -480.0f);
-    choice->groups[1]->sprite->layer = 6;
-    choice->groups[2]->sprite->layer = 6;
-    choice->groups[3]->sprite->layer = 6;
+    for (int i = 1; i < 4; i++) {
+        choice->groups[i]->sprite->layer = 6;
+    }
     choice->groups[0]->sprite->layer = 6;
     if (g_playerData.HasItem(63) == 1) {
         choice->groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
@@ -1139,9 +1139,9 @@ int clFlowItem::Update() {
                 subState = ITEMFLOW_DONE;
                 frameCounter = 0;
                 SpriteHandle_SetActiveFlag(hudSpr[3], 1);
-                itemSelection->slots[0].item = itemGrid->itemIndices[0];
-                itemSelection->slots[1].item = itemGrid->itemIndices[1];
-                itemSelection->slots[2].item = itemGrid->itemIndices[2];
+                for (int j = 0; j < 3; j++) {
+                    itemSelection->slots[j].item = itemGrid->itemIndices[j];
+                }
             }
             if (itemGrid) {
                 delete itemGrid;
