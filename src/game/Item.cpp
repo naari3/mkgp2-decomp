@@ -160,16 +160,16 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
     return 0.0f;
 }
 
-/* The kart the item touched (its hit-registry slot), or 0. */
+/* The kart the item's race slot caught, or 0. */
 KartDriver *ItemObject::GetContactKart()
 {
     if (this == 0) {
         return 0;
     }
-    if (common.contactState == ITEMTRACK_OFF) {
+    if (common.trackState == ITEMTRACK_OFF) {
         return 0;
     }
-    int slot = common.contactSlot;
+    int slot = common.raceSlot;
     if (slot == -1) {
         return 0;
     }
@@ -182,10 +182,10 @@ int ItemObject::IsContactActive()
     if (this == 0) {
         return 0;
     }
-    if (common.contactState == ITEMTRACK_OFF) {
+    if (common.trackState == ITEMTRACK_OFF) {
         return 0;
     }
-    int slot = common.contactSlot;
+    int slot = common.raceSlot;
     if (slot == -1) {
         return 0;
     }
@@ -194,8 +194,8 @@ int ItemObject::IsContactActive()
         r = 1.0f;
     }
     GetRaceContextPtr()->GetIfAlive(slot)->scale = r;
-    if (GetRaceContextPtr()->GetIfAlive(common.contactSlot)->phase == RACESLOT_PHASE_LOCKED) {
-        if (common.contactState == ITEMTRACK_OPEN) {
+    if (GetRaceContextPtr()->GetIfAlive(common.raceSlot)->phase == RACESLOT_PHASE_LOCKED) {
+        if (common.trackState == ITEMTRACK_OPEN) {
             return 1;
         }
         return 0;
@@ -239,7 +239,7 @@ int KartDriver::IsRacer()
     return 0;
 }
 
-/* Resolve the item's hit-registry slot to the kart it touched and classify
+/* Takes the kart the item's race slot caught and classifies
  * the contact from the kart's status flags. Returns an ItemCollisionResult
  * (never ITEMCOLL_HELD). */
 int ItemObject::CheckCollision()
@@ -408,7 +408,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     KartDriver *target = 0;
     if (kart != 0) {
         target = kart;
-    } else if (common.contactSlot != -1) {
+    } else if (common.raceSlot != -1) {
         target = GetContactKart();
     }
     if (target == 0) {

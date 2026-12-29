@@ -7,9 +7,9 @@
 /* The item's slot in the race context, through which karts and the lock-on
  * screen see it (ItemTracker.cpp). */
 enum ItemTrackState {
-    ITEMTRACK_LOCKED = -1, /* keeps its target; IsContactActive answers no */
+    ITEMTRACK_LOCKED = -1, /* keeps the kart it has and catches no other */
     ITEMTRACK_OFF = 0,     /* no slot */
-    ITEMTRACK_OPEN = 1     /* the race context may give it a target */
+    ITEMTRACK_OPEN = 1     /* catches the kart that comes into its reach */
 };
 
 /* The item work area (ItemObject::work) as the generic item code and the
@@ -93,8 +93,8 @@ struct ItemWorkCommon {
         int counter;  /* cleared when the Onchi Speaker is deflected */
     };
     /* 0x080 */ unsigned char pad_080[0x4];
-    /* 0x084 */ int contactSlot;          /* race-context slot of the kart touched, -1 = none */
-    /* 0x088 */ signed char contactState;  /* ItemTrackState */
+    /* 0x084 */ int raceSlot;          /* the item's slot in the race context, -1 = none */
+    /* 0x088 */ signed char trackState;  /* ItemTrackState */
     /* 0x089 */ unsigned char pad_089[0x3];
     /* 0x08C */ unsigned int hitCooldown;
     /* 0x090 */ signed char active;
