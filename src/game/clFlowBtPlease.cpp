@@ -69,6 +69,7 @@ public:
                   clCamera *scene_, LObjList *lights_);
     virtual void Update();
     virtual void Draw();
+    void UpdateTransform();
     const RankingPlacement *placement;
     std::auto_ptr<Sprite> back, front, mark;
     std::auto_ptr<KartDriver> driver;
@@ -173,23 +174,23 @@ inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
 /* Moves the plate's kart model along x from `from` to `to` and builds its
  * matrix: scale 0.45, the placement's x and y rotations, then the position. */
-static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
+inline void nsFlowBtPlease::clPlayerPlate::UpdateTransform() {
     Mtx scale, rotate, translate;
-    self->value = Blend(self->from, self->to, self->time);
-    self->time += self->speed;
-    if (self->time > 1.0f) {
-        self->time = 1.0f;
+    value = Blend(from, to, time);
+    time += speed;
+    if (time > 1.0f) {
+        time = 1.0f;
     }
     PSMTXScale(scale, 0.45f, 0.45f, 0.45f);
-    PSMTXTrans(translate, self->value, self->placement->RankingPlacementY(), self->placement->RankingPlacementZ());
-    PSMTXIdentity(self->matrix);
-    PSMTXConcat(scale, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'x', MTXDegToRad(self->placement->rx));
-    PSMTXConcat(rotate, self->matrix, self->matrix);
-    PSMTXRotRad(rotate, 'y', MTXDegToRad(self->placement->ry));
-    PSMTXConcat(rotate, self->matrix, self->matrix);
-    PSMTXConcat(translate, self->matrix, self->matrix);
-    self->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
+    PSMTXTrans(translate, value, placement->RankingPlacementY(), placement->RankingPlacementZ());
+    PSMTXIdentity(matrix);
+    PSMTXConcat(scale, matrix, matrix);
+    PSMTXRotRad(rotate, 'x', MTXDegToRad(placement->rx));
+    PSMTXConcat(rotate, matrix, matrix);
+    PSMTXRotRad(rotate, 'y', MTXDegToRad(placement->ry));
+    PSMTXConcat(rotate, matrix, matrix);
+    PSMTXConcat(translate, matrix, matrix);
+    driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
@@ -262,7 +263,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
     back->AdvanceAnim(0.0165f);
     front->AdvanceAnim(0.0165f);
     mark->AdvanceAnim(0.0165f);
-    UpdateRankingTransform(this);
+    UpdateTransform();
 }
 
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
@@ -350,7 +351,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     speed = 1.0f / frames;
     time = 0.0f;
     value = initial;
-    UpdateRankingTransform(this);
+    UpdateTransform();
 }
 
 /* The versus "please wait" screen: course backdrop and title, mirror mark for

@@ -4,13 +4,13 @@
 #include "game/types/Vec.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/DrawEffectParams.h"
+#include "game/types/KartFxState.h"
 
 struct KartDriver;
 struct AnimState;
 struct ItemObject;
 struct DebrisResponder;
 struct BurstParticle;
-struct KartFxState;
 struct ItemEffectBus;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
@@ -193,6 +193,7 @@ struct DrawEffect {
     /* 0x0CC */ union {
         DrawEffectWork work;
         MagnetRingWork ring;  /* MagnetRing_* (DrawEffectSpriteFx.cpp) */
+        KartFxState kartFx;   /* the kart's effect controller (KartFx_Master_Update) */
     };
 
     void ReleaseCallbackResources();

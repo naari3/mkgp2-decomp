@@ -1,18 +1,18 @@
 #ifndef GAME_TYPES_KARTFXSTATE_H
 #define GAME_TYPES_KARTFXSTATE_H
 
-#include "game/types/DrawEffect.h"
-#include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
+struct DrawEffect;
+struct KartDriver;
+
 /* The kart effect controller: a DrawEffect (KartFx_Master_Update) whose bytes
- * from 0xCC on hold this state. KartFx_Master_Update passes it to the
+ * from 0xCC on hold this state (DrawEffect::kartFx). KartFx_Master_Update passes it to the
  * dispatch groups (KartFxDispatchA/B, DrawEffect::DispatchStateBitFx, D, E),
  * which spawn the kart's effects into these slots;
  * DrawEffect::ReleaseCallbackResources ends them all. KartVisual fills
  * terrain, drawSpecial, tireStrength, dashFx and pendingTireStrength
  * through the DrawEffect setters of the same names. */
-typedef struct KartFxState KartFxState;
 struct KartFxState {
     /* 0x000 */ KartDriver *kart;
     /* 0x004 */ unsigned char pad_004[0x4];
@@ -75,9 +75,5 @@ struct KartFxState {
     /* 0x0CC */ unsigned char pad_0CC[0x34];
     void ReleaseTrailGroup();
 };
-
-/* The state of a kart effect controller; effects linked to the controller
- * (star aura, sub-flames) read it through this. */
-#define KartFx_StateOf(controller) ((KartFxState *)&(controller)->work)
 
 #endif /* GAME_TYPES_KARTFXSTATE_H */

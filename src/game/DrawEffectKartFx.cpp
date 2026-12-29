@@ -1450,8 +1450,8 @@ void KartFx_SideWater_Update(DrawEffect *self)
 
     controller = self->work.children[0];
     int active = 0;
-    if (controller != 0 && KartFx_StateOf(controller)->terrain[0] == TERRAIN_WATER_SPLASH &&
-        KartFx_StateOf(controller)->terrain[1] == TERRAIN_WATER_SPLASH && 2.0f <= KartFx_StateOf(controller)->speed) {
+    if (controller != 0 && controller->kartFx.terrain[0] == TERRAIN_WATER_SPLASH &&
+        controller->kartFx.terrain[1] == TERRAIN_WATER_SPLASH && 2.0f <= controller->kartFx.speed) {
         active = 1;
     }
     if (active && !self->work.gate.on) {
@@ -1738,15 +1738,15 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     }
 
     if (self->work.children[0] != 0) {
-        if (KartFx_StateOf(self->work.children[0])->terrain[0] == TERRAIN_GRASS ||
-            KartFx_StateOf(self->work.children[0])->terrain[1] == TERRAIN_GRASS) {
+        if (self->work.children[0]->kartFx.terrain[0] == TERRAIN_GRASS ||
+            self->work.children[0]->kartFx.terrain[1] == TERRAIN_GRASS) {
             self->FadeIn(0.1f);
             self->slot.visible = 1;
         } else if (self->FadeStep(0.1f)) {
             self->slot.alpha = 0.0f;
             self->slot.visible = 0;
         }
-        float speed = Vec3_Magnitude(&KartFx_StateOf(self->work.children[0])->travel) / 3.0f;
+        float speed = Vec3_Magnitude(&self->work.children[0]->kartFx.travel) / 3.0f;
         if (speed < 0.0f) {
             speed = 0.0f;
         }
@@ -1904,7 +1904,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     float t[4][4];
     Vec slide;
 
-    KartFxState *payload = KartFx_StateOf(self->work.children[0]);
+    KartFxState *payload = &self->work.children[0]->kartFx;
 
     KartDriver_ReadMatrix(root, self->work.driver);
 
@@ -2090,7 +2090,7 @@ static inline void Shield_HideInFirstPerson(DrawEffect *&part, KartDriver *&kart
 void KartFx_Shield_Update(DrawEffect *self) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;
-    KartFxState *owner = KartFx_StateOf(self->work.children[SHIELD_CONTROLLER]);
+    KartFxState *owner = &self->work.children[SHIELD_CONTROLLER]->kartFx;
     int active = 0;
     Vec *camera;
     ShieldChildCursor *cursor;
@@ -4427,7 +4427,7 @@ void DrawEffect::ReleaseCallbackResources()
     if (this == 0) {
         return;
     }
-    KartFxState *fx = KartFx_StateOf(this);
+    KartFxState *fx = &kartFx;
     KartFx_Release(&fx->spin, 1);
     KartFx_Release(&fx->elec, 1);
     KartFx_Release(&fx->dizzyStars, 1);
@@ -4460,36 +4460,36 @@ void DrawEffect::SetAverageTireStrength(float left, float right)
 {
     if (this != 0) {
         left += right;
-        KartFx_StateOf(this)->tireStrength = left / 2.0f;
+        kartFx.tireStrength = left / 2.0f;
     }
 }
 
 void DrawEffect::SetTerrainTypes(signed char left, signed char right)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->terrain[0] = left;
-        KartFx_StateOf(this)->terrain[1] = right;
+        kartFx.terrain[0] = left;
+        kartFx.terrain[1] = right;
     }
 }
 
 void DrawEffect::SetDrawSpecialEffect(unsigned char value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->drawSpecial = value;
+        kartFx.drawSpecial = value;
     }
 }
 
 void DrawEffect::SetDashFx(unsigned char value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->dashFx = value;
+        kartFx.dashFx = value;
     }
 }
 
 void DrawEffect::SetPendingTireStrength(float value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->pendingTireStrength = value;
+        kartFx.pendingTireStrength = value;
     }
 }
 
@@ -4504,7 +4504,7 @@ void KartFx_Master_Update(DrawEffect *self)
     ItemEffectBus *bus;
     DrawEffect *eff;
 
-    fx = KartFx_StateOf(self);
+    fx = &self->kartFx;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         Mtx44_GetTranslation_RowMajor(&fx->prevRoot, fx->kart->GetKartRootMtx());
