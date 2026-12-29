@@ -94,17 +94,21 @@ extern "C" const char *Item_GetLocalizedName(int id) {
     }
 }
 
-/* An item's short description (three lines; the item screens and
- * ItemInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
-extern "C" const char *Item_GetShortDescription(int id, int variant) {
-    int index;
+/* The row of an item in the description tables; unknown ids have the last. */
+static inline int ItemDesc_Row(int id) {
     signed char aliasScratch;
 
     if (id < 0 || id >= 0x147) {
-        index = 0x146;
-    } else {
-        index = g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
+        return 0x146;
     }
+    return g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
+}
+
+/* An item's short description (three lines; the item screens and
+ * ItemInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
+extern "C" const char *Item_GetShortDescription(int id, int variant) {
+    int index = ItemDesc_Row(id);
+
     if (variant < 0 || variant > 2) {
         variant = 0;
     }
@@ -118,14 +122,8 @@ extern "C" const char *Item_GetShortDescription(int id, int variant) {
 /* An item's description (three lines), in Japanese while
  * isEnglishVersion() is 0. Unknown ids show row 0x146. */
 extern "C" const char *Item_GetDescription(int id, int variant) {
-    int index;
-    signed char aliasScratch;
+    int index = ItemDesc_Row(id);
 
-    if (id < 0 || id >= 0x147) {
-        index = 0x146;
-    } else {
-        index = g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
-    }
     if (variant < 0 || variant > 2) {
         variant = 0;
     }

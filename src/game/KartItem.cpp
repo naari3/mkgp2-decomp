@@ -1539,34 +1539,30 @@ int KartDriver::ReactRear() {
     return 1;
 }
 
-/* The side hit KARTANIM_HIT_L. */
-int KartDriver::ReactHitL() {
-    if (animLoop == 0) {
+/* A hit from the side, from the plain driving pose only. */
+static inline int KartDriver_ReactSideHit(KartDriver *kart, int anim, const float &speed, const float &blendIn, const float &blendOut,
+                                          const float &weight) {
+    if (kart->animLoop == 0) {
         return 0;
     }
-    if (currentState != KARTANIM_HANDLE) {
+    if (kart->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (currentItemId == ITEM_ONARA) {
+    if (kart->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(this, KARTANIM_HIT_L, 0, 1, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut, g_kartAnimHitLWeight);
+    SetAnimState(kart, anim, 0, 1, speed, blendIn, blendOut, weight);
     return 1;
 }
 
-/* The side hit KARTANIM_HIT_R. */
+int KartDriver::ReactHitL() {
+    return KartDriver_ReactSideHit(this, KARTANIM_HIT_L, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut,
+                                   g_kartAnimHitLWeight);
+}
+
 int KartDriver::ReactHitR() {
-    if (animLoop == 0) {
-        return 0;
-    }
-    if (currentState != KARTANIM_HANDLE) {
-        return 0;
-    }
-    if (currentItemId == ITEM_ONARA) {
-        return 0;
-    }
-    SetAnimState(this, KARTANIM_HIT_R, 0, 1, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut, g_kartAnimHitRWeight);
-    return 1;
+    return KartDriver_ReactSideHit(this, KARTANIM_HIT_R, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut,
+                                   g_kartAnimHitRWeight);
 }
 
 /* The hop (car.cpp, clEnemyRunInterface, clCGameDemoPC): the jump pose of the
