@@ -2067,6 +2067,21 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
  * ITEMFX_HIT_BLOCKED shows that it stopped a hit. */
 enum ShieldState { SHIELD_OPENING = 1, SHIELD_HELD, SHIELD_BLOCKING };
 
+/* Its `work.children`: the kart effect that owns it, then its parts. The
+ * arrow, glow and wave belong to the shield, the other arrow to the reflect
+ * shield. */
+enum ShieldPart { SHIELD_CONTROLLER, SHIELD_ARROW, SHIELD_GLOW, SHIELD_REFLECT_ARROW, SHIELD_WAVE };
+
+/* Hides a part of the shield from the player who looks out of the kart; its
+ * own visible switch stays as it is. */
+static inline void Shield_HideInFirstPerson(DrawEffect *&part, KartDriver *&kart) {
+    if (kart->IsFirstPersonViewer()) {
+        part->slot.flags |= SPRITE_HIDDEN;
+    } else {
+        part->slot.flags &= ~SPRITE_HIDDEN;
+    }
+}
+
 /* The shield around the kart while ITEMFX_SHIELD is set (variant 0:
  * FXMODEL_SIELD_ARROW.._SIELD_WAVE) or the reflect shield while
  * ITEMFX_HANSYA_SHIELD is set (variant 1: FXMODEL_IT_G_01_REFLECT_SHIELD and
@@ -2075,7 +2090,7 @@ enum ShieldState { SHIELD_OPENING = 1, SHIELD_HELD, SHIELD_BLOCKING };
 void KartFx_Shield_Update(DrawEffect *self) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;
-    KartFxState *owner = KartFx_StateOf(self->work.children[0]); /* the kart effect controller */
+    KartFxState *owner = KartFx_StateOf(self->work.children[SHIELD_CONTROLLER]);
     int active = 0;
     Vec *camera;
     ShieldChildCursor *cursor;
@@ -2098,32 +2113,32 @@ void KartFx_Shield_Update(DrawEffect *self) {
         else self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD);
         self->slot.visible = 0;
         if (self->variant == 0) {
-            self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[1]) {
-                self->work.children[1]->slot.BindResourceEx(FXMODEL_SIELD_ARROW);
-                self->work.children[1]->slot.visible = 0;
+            self->work.children[SHIELD_ARROW] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[SHIELD_ARROW]) {
+                self->work.children[SHIELD_ARROW]->slot.BindResourceEx(FXMODEL_SIELD_ARROW);
+                self->work.children[SHIELD_ARROW]->slot.visible = 0;
             }
         }
         if (self->variant == 0) {
-            self->work.children[2] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[2]) {
-                self->work.children[2]->slot.BindResourceEx(FXMODEL_SIELD_GLOW);
-                self->work.children[2]->slot.visible = 0;
+            self->work.children[SHIELD_GLOW] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[SHIELD_GLOW]) {
+                self->work.children[SHIELD_GLOW]->slot.BindResourceEx(FXMODEL_SIELD_GLOW);
+                self->work.children[SHIELD_GLOW]->slot.visible = 0;
             }
         }
         if (self->variant != 0) {
-            self->work.children[3] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[3]) {
-                self->work.children[3]->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW);
-                self->work.children[3]->slot.visible = 0;
+            self->work.children[SHIELD_REFLECT_ARROW] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[SHIELD_REFLECT_ARROW]) {
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW);
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.visible = 0;
             }
         }
         if (self->variant == 0) {
-            self->work.children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[4]) {
-                self->work.children[4]->slot.BindResource(FXMODEL_SIELD_WAVE);
-                self->work.children[4]->slot.visible = 0;
-                self->work.children[4]->slot.SetMatrixSourceEnabled(1);
+            self->work.children[SHIELD_WAVE] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (self->work.children[SHIELD_WAVE]) {
+                self->work.children[SHIELD_WAVE]->slot.BindResource(FXMODEL_SIELD_WAVE);
+                self->work.children[SHIELD_WAVE]->slot.visible = 0;
+                self->work.children[SHIELD_WAVE]->slot.SetMatrixSourceEnabled(1);
             }
         }
         self->work.charge.scale = 1.0f;
@@ -2137,16 +2152,16 @@ void KartFx_Shield_Update(DrawEffect *self) {
             self->slot.visible = 1;
             self->slot.alpha = 1.0f;
             self->rot.z = 0.0f;
-            if (self->work.children[1]) {
-                self->work.children[1]->slot.visible = 1;
-                self->work.children[1]->slot.alpha = 1.0f;
+            if (self->work.children[SHIELD_ARROW]) {
+                self->work.children[SHIELD_ARROW]->slot.visible = 1;
+                self->work.children[SHIELD_ARROW]->slot.alpha = 1.0f;
             }
-            if (self->work.children[2]) self->work.children[2]->slot.visible = 0;
-            if (self->work.children[3]) {
-                self->work.children[3]->slot.visible = 1;
-                self->work.children[3]->slot.alpha = 1.0f;
+            if (self->work.children[SHIELD_GLOW]) self->work.children[SHIELD_GLOW]->slot.visible = 0;
+            if (self->work.children[SHIELD_REFLECT_ARROW]) {
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.visible = 1;
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha = 1.0f;
             }
-            if (self->work.children[4]) self->work.children[4]->slot.visible = 0;
+            if (self->work.children[SHIELD_WAVE]) self->work.children[SHIELD_WAVE]->slot.visible = 0;
             self->work.charge.scale = 1.0f;
             self->work.charge.t = 0.0f;
             ++self->step;
@@ -2159,8 +2174,8 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if (1.0f < f) f = 1.0f;
             self->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * -f);
         }
-        if (self->work.children[1]) self->work.children[1]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
-        if (self->work.children[3]) self->work.children[3]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
+        if (self->work.children[SHIELD_ARROW]) self->work.children[SHIELD_ARROW]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
+        if (self->work.children[SHIELD_REFLECT_ARROW]) self->work.children[SHIELD_REFLECT_ARROW]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
         self->work.charge.t += 1.0f / 30.0f;
         if (1.0f < self->work.charge.t) {
             self->GoTo(SHIELD_HELD);
@@ -2177,26 +2192,26 @@ void KartFx_Shield_Update(DrawEffect *self) {
             else
                 self->slot.alpha = 0.0f;
             self->rot.z = 0.0f;
-            if (self->work.children[1]) {
-                self->work.children[1]->slot.visible = 1;
+            if (self->work.children[SHIELD_ARROW]) {
+                self->work.children[SHIELD_ARROW]->slot.visible = 1;
                 if (active)
-                    self->work.children[1]->slot.alpha = 1.0f;
+                    self->work.children[SHIELD_ARROW]->slot.alpha = 1.0f;
                 else
-                    self->work.children[1]->slot.alpha = 0.0f;
-                self->work.children[1]->rot.z = DEG_TO_RAD(-45.0f);
+                    self->work.children[SHIELD_ARROW]->slot.alpha = 0.0f;
+                self->work.children[SHIELD_ARROW]->rot.z = DEG_TO_RAD(-45.0f);
             }
-            if (self->work.children[2]) self->work.children[2]->slot.visible = 0;
-            if (self->work.children[3]) {
-                self->work.children[3]->slot.visible = 1;
+            if (self->work.children[SHIELD_GLOW]) self->work.children[SHIELD_GLOW]->slot.visible = 0;
+            if (self->work.children[SHIELD_REFLECT_ARROW]) {
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.visible = 1;
                 if (active)
-                    self->work.children[3]->slot.alpha = 1.0f;
+                    self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha = 1.0f;
                 else
-                    self->work.children[3]->slot.alpha = 0.0f;
-                self->work.children[3]->rot.z = DEG_TO_RAD(-45.0f);
+                    self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha = 0.0f;
+                self->work.children[SHIELD_REFLECT_ARROW]->rot.z = DEG_TO_RAD(-45.0f);
             }
-            if (self->work.children[4]) {
-                self->work.children[4]->slot.visible = 1;
-                self->work.children[4]->slot.alpha = 0.0f;
+            if (self->work.children[SHIELD_WAVE]) {
+                self->work.children[SHIELD_WAVE]->slot.visible = 1;
+                self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;
             }
             self->work.charge.scale = 1.0f;
             self->work.charge.t = 0.0f;
@@ -2226,33 +2241,33 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 if (f < -1.0f) f = -1.0f;
                 if (1.0f < f) f = 1.0f;
                 self->rot.z = DEG_TO_RAD(90.0f) * f;
-                if (self->work.children[4]) {
+                if (self->work.children[SHIELD_WAVE]) {
                     float yaw;
                     if (0.0f < f)
                         yaw = DEG_TO_RAD(90.0f);
                     else
                         yaw = DEG_TO_RAD(-90.0f);
-                    if (yaw != self->work.children[4]->rot.y) self->work.children[4]->slot.alpha = 0.0f;
-                    self->work.children[4]->rot.y = yaw;
+                    if (yaw != self->work.children[SHIELD_WAVE]->rot.y) self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;
+                    self->work.children[SHIELD_WAVE]->rot.y = yaw;
                 }
             } else
                 self->rot.z *= 0.95f;
         }
-        if (self->work.children[1]) {
-            self->work.children[1]->slot.alpha -= 0.1f;
-            if (self->work.children[1]->slot.alpha < 0.0f) self->work.children[1]->slot.alpha = 0.0f;
+        if (self->work.children[SHIELD_ARROW]) {
+            self->work.children[SHIELD_ARROW]->slot.alpha -= 0.1f;
+            if (self->work.children[SHIELD_ARROW]->slot.alpha < 0.0f) self->work.children[SHIELD_ARROW]->slot.alpha = 0.0f;
         }
-        if (self->work.children[3]) {
-            self->work.children[3]->slot.alpha -= 0.1f;
-            if (self->work.children[3]->slot.alpha < 0.0f) self->work.children[3]->slot.alpha = 0.0f;
+        if (self->work.children[SHIELD_REFLECT_ARROW]) {
+            self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha -= 0.1f;
+            if (self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha < 0.0f) self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha = 0.0f;
         }
-        if (self->work.children[4]) {
+        if (self->work.children[SHIELD_WAVE]) {
             if (active && 0.5f <= owner->tireStrength) {
-                self->work.children[4]->slot.alpha += 0.1f;
-                if (1.0f < self->work.children[4]->slot.alpha) self->work.children[4]->slot.alpha = 1.0f;
+                self->work.children[SHIELD_WAVE]->slot.alpha += 0.1f;
+                if (1.0f < self->work.children[SHIELD_WAVE]->slot.alpha) self->work.children[SHIELD_WAVE]->slot.alpha = 1.0f;
             } else {
-                self->work.children[4]->slot.alpha -= 0.05f;
-                if (self->work.children[4]->slot.alpha < 0.0f) self->work.children[4]->slot.alpha = 0.0f;
+                self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
+                if (self->work.children[SHIELD_WAVE]->slot.alpha < 0.0f) self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;
             }
         }
         if (self->work.flags[0] && ending) {
@@ -2269,17 +2284,17 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 self->slot.alpha = 1.0f;
                 self->rot.z = 0.0f;
             }
-            if (self->work.children[1]) self->work.children[1]->slot.visible = 0;
-            if (self->work.children[2]) {
-                self->work.children[2]->slot.visible = 1;
-                self->work.children[2]->slot.alpha = 1.0f;
+            if (self->work.children[SHIELD_ARROW]) self->work.children[SHIELD_ARROW]->slot.visible = 0;
+            if (self->work.children[SHIELD_GLOW]) {
+                self->work.children[SHIELD_GLOW]->slot.visible = 1;
+                self->work.children[SHIELD_GLOW]->slot.alpha = 1.0f;
             }
-            if (self->work.children[3]) {
-                self->work.children[3]->slot.visible = 1;
-                self->work.children[3]->slot.alpha = 1.0f;
-                self->work.children[3]->rot.z = 0.0f;
+            if (self->work.children[SHIELD_REFLECT_ARROW]) {
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.visible = 1;
+                self->work.children[SHIELD_REFLECT_ARROW]->slot.alpha = 1.0f;
+                self->work.children[SHIELD_REFLECT_ARROW]->rot.z = 0.0f;
             }
-            if (self->work.children[4]) self->work.children[4]->slot.visible = 0;
+            if (self->work.children[SHIELD_WAVE]) self->work.children[SHIELD_WAVE]->slot.visible = 0;
             self->work.charge.scale = 1.0f;
             self->work.charge.t = 0.0f;
             if (self->variant != 0) SoundMgr_PlaySE_Positional(SE_HANSYA_SHIELD, self->pos);
@@ -2288,7 +2303,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_RUN: break;
         }
         if (self->variant == 0) self->work.charge.scale = 0.2f * Math_FAbs(sinf(DEG_TO_RAD(270.0f) * self->work.charge.t)) + 1.0f;
-        if (self->work.children[3]) self->work.children[3]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
+        if (self->work.children[SHIELD_REFLECT_ARROW]) self->work.children[SHIELD_REFLECT_ARROW]->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * self->work.charge.t + -DEG_TO_RAD(45.0f));
         self->work.charge.t += 0.125f;
         if (1.0f < self->work.charge.t) {
             self->GoTo(SHIELD_OPENING);
@@ -2298,11 +2313,11 @@ void KartFx_Shield_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        self->work.children[1]->Free(); self->work.children[2]->Free(); self->work.children[3]->Free(); self->work.children[4]->Free();
-        self->work.children[1] = 0;
-        self->work.children[2] = 0;
-        self->work.children[3] = 0;
-        self->work.children[4] = 0;
+        self->work.children[SHIELD_ARROW]->Free(); self->work.children[SHIELD_GLOW]->Free(); self->work.children[SHIELD_REFLECT_ARROW]->Free(); self->work.children[SHIELD_WAVE]->Free();
+        self->work.children[SHIELD_ARROW] = 0;
+        self->work.children[SHIELD_GLOW] = 0;
+        self->work.children[SHIELD_REFLECT_ARROW] = 0;
+        self->work.children[SHIELD_WAVE] = 0;
         if (self->work.flags[1] >= 0) self->work.flags[1] = -1;
         self->Free(); return;
     }
@@ -2332,9 +2347,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     }
     self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
-    if (self->work.driver->IsFirstPersonViewer())
-        self->slot.flags |= SPRITE_HIDDEN;
-    else self->slot.flags&=~SPRITE_HIDDEN;
+    Shield_HideInFirstPerson(self, self->work.driver);
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &self->work`, which only puts
      * the `i = 1` one instruction too early (12-27; the same with do / while
@@ -2351,17 +2364,17 @@ void KartFx_Shield_Update(DrawEffect *self) {
      * 12-29: the whole loop or its body as an inline (56 forms): 48 at best.
      * Lane 1, later 12-29: with `work`, `work` set in the loop header before
      * `i = 1` or just above the loop, `i = 1` as a statement of its own, i++:
-     * 2 off (the early `i = 1`); `i != 5` 3, `i <= 4` 4. */
+     * 2 off (the early `i = 1`); `i != 5` 3, `i <= 4` 4.
+     * Fakematch thread, 12-29: `work` as a reference, a reference local for
+     * the child, 24 forms on top of Shield_HideInFirstPerson: 4 at best. */
     cursor = (ShieldChildCursor *)((unsigned char *)self + 0xD0);
     for (i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
         if (cursor->child) {
-            if (self->work.driver->IsFirstPersonViewer())
-                cursor->child->slot.flags |= SPRITE_HIDDEN;
-            else cursor->child->slot.flags&=~SPRITE_HIDDEN;
+            Shield_HideInFirstPerson(cursor->child, self->work.driver);
             Vec3_Copy(&cursor->child->pos,&self->pos);
             cursor->child->scale = self->scale;
-            if (i == 4) cursor->child->scale *= 0.9f;
-            if (i != 4) {
+            if (i == SHIELD_WAVE) cursor->child->scale *= 0.9f;
+            if (i != SHIELD_WAVE) {
                 cursor->child->slot.SetPositionFromVec(cursor->child->pos);
                 cursor->child->slot.SetRotationZ(cursor->child->rot.z);
                 cursor->child->slot.SetScaleUniform(cursor->child->scale);
@@ -2370,13 +2383,13 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 float yaw = Vec3_HorizontalYawTo(camera, &cursor->child->pos);
                 float roll = Mtx_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
                 Matrix4_Identity(matrix);
-                Mtx44_Scale_Uniform(self->work.children[4]->scale, matrix, matrix);
+                Mtx44_Scale_Uniform(self->work.children[SHIELD_WAVE]->scale, matrix, matrix);
                 Matrix4_PreMultiplyRotY(cursor->child->rot.y, matrix, matrix);
                 Matrix4_PreMultiplyRotX(pitch, matrix, matrix);
                 Matrix4_PreMultiplyRotZ(roll, matrix, matrix);
                 Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
-                Mtx44_Translate(matrix,matrix,self->work.children[4]->pos);
-                self->work.children[4]->slot.SetMatrix(matrix);
+                Mtx44_Translate(matrix,matrix,self->work.children[SHIELD_WAVE]->pos);
+                self->work.children[SHIELD_WAVE]->slot.SetMatrix(matrix);
             }
         }
     }
