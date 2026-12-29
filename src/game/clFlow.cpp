@@ -612,7 +612,7 @@ void clFlow::Draw() {
          * alpha 1, 26, ... 126 as the level rises (original_bugs.md). */
         SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
         SprSlot_Commit();
-        SprSlot_Create(0x1B12, 6, 0, 0, 0);
+        SprSlot_Create(RES_VS_WAIT_BAR, 6, 0, 0, 0);
         SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
         SprSlot_Commit();
         SprSlot_Create(RES_VS_WAIT_TEXT, 6, 0, 0, 0);
@@ -632,16 +632,16 @@ void clFlow::Draw() {
             g_flowHintSpriteB->Draw();
         }
         if (g_flowHintVariant == 0)
-            SprSlot_Create(0x1875, 5, 0, 0, 0);
+            SprSlot_Create(RES_JOU_CAPTION_SELECT, 5, 0, 0, 0);
         else
-            SprSlot_Create(0x1875, 5, 0, 0, 0);
+            SprSlot_Create(RES_JOU_CAPTION_SELECT, 5, 0, 0, 0);
         SprSlot_SetPos(244.0f, 450.0f);
         SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
         SprSlot_Commit();
         if (g_flowHintVariant == 0)
-            SprSlot_Create(0x1874, 5, 0, 0, 0);
+            SprSlot_Create(RES_JOU_CAPTION_OK, 5, 0, 0, 0);
         else
-            SprSlot_Create(0x1874, 5, 0, 0, 0);
+            SprSlot_Create(RES_JOU_CAPTION_OK, 5, 0, 0, 0);
         SprSlot_SetPos(400.0f, 450.0f);
         SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
         SprSlot_Commit();

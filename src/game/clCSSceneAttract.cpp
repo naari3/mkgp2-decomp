@@ -1067,7 +1067,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     float scroll;
     NamCamCapture *cam;
     float alpha;
-    int japanese;
+    int english;
     unsigned char noCam;
 
     clCSPartsNamcam() {
@@ -1075,7 +1075,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
         t = 0.0f;
         scroll = 0.0f;
         alpha = 0.0f;
-        japanese = isEnglishVersion();
+        english = isEnglishVersion();
         noCam = 0;
         cam = 0;
         if (CameraOff_Get()) {
@@ -1707,16 +1707,16 @@ inline void clCSPartsNamcam::Update() {
     float u = scroll / 299.0f;
     float y1 = 758.0f - 879.0f * u;
     float y2 = 876.0f - 1120.0f * u;
-    if (japanese == 1) {
-        Draw2D_Sprite(0, 320.0f, 240.0f, 0x72);
-        Draw2D_Sprite(0, x, 95.0f, 0x71, DRAW2D_ADD);
-        Draw2D_Sprite(0, y1, 288.0f, 0x71, DRAW2D_ADD);
-        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x70);
+    if (english == 1) {
+        Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_BACK_E);
+        Draw2D_Sprite(0, x, 95.0f, RES_AT_NAMCAM_TITLE_E, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, RES_AT_NAMCAM_TITLE_E, DRAW2D_ADD);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), RES_AT_NAMCAM_STRIP_E);
     } else {
-        Draw2D_Sprite(0, 320.0f, 240.0f, 0x9);
-        Draw2D_Sprite(0, x, 95.0f, 0x8, DRAW2D_ADD);
-        Draw2D_Sprite(0, y1, 288.0f, 0x8, DRAW2D_ADD);
-        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), 0x7);
+        Draw2D_Sprite(0, 320.0f, 240.0f, RES_AT_NAMCAM_BACK);
+        Draw2D_Sprite(0, x, 95.0f, RES_AT_NAMCAM_TITLE, DRAW2D_ADD);
+        Draw2D_Sprite(0, y1, 288.0f, RES_AT_NAMCAM_TITLE, DRAW2D_ADD);
+        Draw2D_SpriteRotated(0, y2, 411.0f, DEG_TO_RAD(-90.0f), RES_AT_NAMCAM_STRIP);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, RES_NAMCAM_GUIDE_MARIO);
     if (noCam) {
@@ -2816,8 +2816,8 @@ inline void clCSPartsSales::Update() {
         float a = Saturate<float>((t - 1715.0f) / 5.0f, 0.0f, 1.0f);
         switch (variant) {
         case REGION_ENG_A:
-            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x55);
-            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, 0x56);
+            Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E2);
+            Draw2D_SpriteRGBA(0, 576.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_STRIP_E2);
             break;
         case REGION_ENG:
             Draw2D_SpriteRGBA(0, 256.0f, 240.0f, 1.0f, 1.0f, 1.0f, a, RES_TITLE_LOGO_E);

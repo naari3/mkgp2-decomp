@@ -178,6 +178,7 @@ enum SceneSprite {
     /* Card browser (sprite_card_1.tpl, sprite_sel_5_2 / 7 / 8.tpl,
      * item_setsu_1.tpl) */
     RES_CARD_ITEM_OVERLAY_0 = 0x4F3,     /* the streak behind an item picture; overlay n is + n */
+    RES_CARD_ITEM_CLASS_0 = 0x503,       /* item_setsu_1.tpl, the item class plate; class n is + n */
     RES_CARD_PAGE = 0x63F,               /* the folder page */
     RES_CARD_PAGE_TABS = 0x640,
     RES_CARD_STAR_BLUE_0 = 0x644,
@@ -206,6 +207,7 @@ enum SceneSprite {
     RES_TITLE_LINE = 0x76A,              /* the fading gold line */
     RES_TITLE_ENTER_NAME = 0x8AE,        /* "名前を入力してください" */
     RES_CEREMONY_BAND = 0x8C7,
+    RES_CEREMONY_WREATH = 0x8C9,
     RES_CEREMONY_ARROW = 0x8CD,
     RES_RESULT_RANK_0 = 0x96B,           /* the small "1st"; place n is + n */
     RES_RESULT_TIME = 0x9A4,             /* "TIME" */
@@ -221,6 +223,7 @@ enum SceneSprite {
      * tpl2_JP_res_clear_YP.tpl) */
     RES_AWARD_RANK_RING_0 = 0x14DB,      /* the winner's laurels; place n is + n */
     RES_AWARD_RANK_RING_GLOW = 0x14DE,
+    RES_AWARD_PLACE_4TH = 0x14DF,        /* "4th"; places 5 and 6 follow */
     RES_AWARD_BAR_GOLD = 0x14E6,
     RES_AWARD_WINDOW_LEFT = 0x14E7,
     RES_AWARD_WINDOW_MIDDLE = 0x14E8,
@@ -811,12 +814,20 @@ enum AttractSprite {
     RES_TITLE_STRIP = 0x9C8,
     RES_TITLE_LOGO_E = 0x3A9,
     RES_TITLE_STRIP_E = 0x3AA,
+    RES_TITLE_LOGO_E2 = 0x55, /* e2_sp_title.tpl, the second English region */
+    RES_TITLE_STRIP_E2 = 0x56,
     RES_TITLE_YEAR_2007_E = 0x2AFD, /* tpl2_E_title_logo01.tpl: "2007" */
     RES_NAMCO_LOGO = 0x50A, /* MnLogo.tpl */
     RES_NAMCAM_GUIDE_MARIO = 0x55C, /* nam_mario.tpl: the face guide */
     RES_RANK_2ND = 0x582, /* sprite01.tpl: "2nd" */
     /* tpl2_JP_at_sp_namcam.tpl: the name camera demo. */
     RES_AT_NAMCAM_FRAME = 0x1499,
+    RES_AT_NAMCAM_BACK = 0x9, /* at_sp_namcam.tpl, the first NamCam page */
+    RES_AT_NAMCAM_TITLE = 0x8, /* "MARIO KART" */
+    RES_AT_NAMCAM_STRIP = 0x7,
+    RES_AT_NAMCAM_BACK_E = 0x72, /* e_at_sp_namcam.tpl */
+    RES_AT_NAMCAM_TITLE_E = 0x71,
+    RES_AT_NAMCAM_STRIP_E = 0x70,
     RES_AT_NAMCAM_MARIO = 0x149B,
     RES_AT_NAMCAM_PACMAN = 0x149C,
     /* sprite_sel_4.tpl: the course records of the attract loop. */

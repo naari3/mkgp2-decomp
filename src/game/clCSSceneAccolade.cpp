@@ -634,7 +634,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     int overlay = Item_GetOverlayIcon(item);
     int tierSprite;
     if (tier >= 0) {
-        tierSprite = tier + 0x503;
+        tierSprite = tier + RES_CARD_ITEM_CLASS_0;
     } else {
         tierSprite = -1;
     }
@@ -1030,7 +1030,7 @@ void clCSSceneAccolade::Draw()
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, i + RES_AWARD_RANK_RING_0);
                 } else {
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, portraitAlpha, RES_AWARD_RANK_RING_GLOW);
-                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + 0x14DC);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, portraitAlpha, i + (RES_AWARD_PLACE_4TH - 3));
                 }
                 const RankVec2 *q = &sRankNamePos[kart][i];
                 Draw2D_WTextF0Alpha(0, q->x, q->y, portraitAlpha, slot->name);
