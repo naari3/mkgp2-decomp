@@ -1079,7 +1079,6 @@ bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
 extern "C" {
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
-#include "game/CardSaveParserPrivate.h"
 #include "game/BootDispatcher.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
 class clRankLog;

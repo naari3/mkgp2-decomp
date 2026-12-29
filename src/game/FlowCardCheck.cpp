@@ -6,7 +6,7 @@
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
-#include "game/FlowCardCheckPages_private.h"
+#include "game/FlowCardCheckPages.h"
 #include "game/GameIds.h"
 #include "game/unused_zero.h"
 #include "game/shared_param_table.h"

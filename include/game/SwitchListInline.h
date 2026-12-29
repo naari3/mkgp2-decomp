@@ -1,5 +1,10 @@
-#ifndef GAME_MAP_SWITCH_BOUNDS_PRIVATE_H
-#define GAME_MAP_SWITCH_BOUNDS_PRIVATE_H
+#ifndef GAME_SWITCHLISTINLINE_H
+#define GAME_SWITCHLISTINLINE_H
+
+/* The inline members of SwitchNode and SwitchList (types/SwitchList.h), for
+ * the two units that make the pairs. A header of their own: under -sym on
+ * their copies stand in this header's .text, and inside types/SwitchList.h
+ * they move (tried 12-29). */
 
 #include "game/clGame.h"
 #include "game/types/size_t.h"
@@ -10,8 +15,6 @@
 #include <dolphin/mtx.h>
 #include "game/types/operator_new.h"
 
-extern "C++" {
-}
 /* The pair starts with both models shown; the bounding sphere is the
  * high-detail model's, and the switch distance is 2860 units. */
 inline SwitchNode::SwitchNode(HSD_JObj *low,HSD_JObj *high) {

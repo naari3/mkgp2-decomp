@@ -13,7 +13,7 @@
 #include "game/Cull_SphereInFrustum.h"
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/jobj.h"
-#include "game/MapSwitchBoundsPrivate.h"
+#include "game/SwitchListInline.h"
 
 inline void SwitchList::AppendSwitchPair(HSD_JObj *lowDetail, HSD_JObj *highDetail) {
     if (lowDetail && highDetail) {

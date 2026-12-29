@@ -1,5 +1,5 @@
-#ifndef GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
-#define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
+#ifndef GAME_FLOWCARDCHECKPAGES_H
+#define GAME_FLOWCARDCHECKPAGES_H
 
 #include "game/clGame.h"
 #include "game/clFlow.h"
@@ -29,10 +29,10 @@
 #include "game/types/clFlowCardCheck.h"
 
 /* FlowCardCheck.cpp's declarations: the card check pages and what they call
- * (once shared by the scene-update and page units, now one file). */
+ * (once shared by the scene-update and page units, now one file). A header
+ * still: written into FlowCardCheck.cpp, its inline destructors move under
+ * -sym on (tried 12-29). */
 
-extern "C++" {
-}
 
 typedef clInputInterface InputPlayer;
 

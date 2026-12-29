@@ -18,11 +18,9 @@
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
 extern "C" {
-#include "game/CardSaveParserPrivate.h"
 /* Native shared card parameter tables (the field names are literals in CardSaveData_Parser.cpp). */
 #include "game/types/shared_data.h"
 #include "game/GameIds.h"
-#include "game/CardSaveParserPrivate.h"
 #include "game/speed_curves.h"
 #include "game/item_pools.h"
 SHARED_STATIC const int g_cardSlotItems[60] = {
