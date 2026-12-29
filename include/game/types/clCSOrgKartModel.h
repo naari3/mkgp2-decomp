@@ -23,8 +23,13 @@ struct clCSOrgKartModel : clCSModelInterface {
     clNormal3D *anims[4];
     clNormal3D *pony;
     HSD_JObj *ponyJoint;
-    HSD_JObj *tireJoints[4];
-    HSD_JObj *handJoints[3];
+    HSD_JObj *tireJointFL;  /* cart_tireset_fl_joint .. _rr_joint */
+    HSD_JObj *tireJointFR;
+    HSD_JObj *tireJointRL;
+    HSD_JObj *tireJointRR;
+    HSD_JObj *handGooJoint; /* chara_*_hand_goo_joint: the fist */
+    HSD_JObj *handPaJoint;  /* chara_*_hand_pa_joint: the open hand, hidden */
+    HSD_JObj *handFinJoint; /* chara_*_hand_fin_joint, hidden */
     int character;
     int animSel;
     float animTime;

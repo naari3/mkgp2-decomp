@@ -87,32 +87,32 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
             break;
         }
         sprintf(buf, "chara_%s_hand_goo_joint", drivers[character]);
-        handJoints[0] = driver->ResolveJointByName(buf);
+        handGooJoint = driver->ResolveJointByName(buf);
         sprintf(buf, "chara_%s_hand_pa_joint", drivers[character]);
-        handJoints[1] = driver->ResolveJointByName(buf);
+        handPaJoint = driver->ResolveJointByName(buf);
         sprintf(buf, "chara_%s_hand_fin_joint", drivers[character]);
-        handJoints[2] = driver->ResolveJointByName(buf);
-        HSD_JObjSetFlags(handJoints[1], JOBJ_HIDDEN);
-        HSD_JObjSetFlags(handJoints[2], JOBJ_HIDDEN);
+        handFinJoint = driver->ResolveJointByName(buf);
+        HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
     }
     if (variant >= 2) {
         tires = new clNormal3D(tireFiles[character_], flag);
     } else {
         tires = new clNormal3D("cart_tire.dat", flag);
     }
-    tireJoints[0] = tires->ResolveJointByName("cart_tireset_fl_joint");
-    tireJoints[1] = tires->ResolveJointByName("cart_tireset_fr_joint");
-    tireJoints[2] = tires->ResolveJointByName("cart_tireset_rl_joint");
-    tireJoints[3] = tires->ResolveJointByName("cart_tireset_rr_joint");
+    tireJointFL = tires->ResolveJointByName("cart_tireset_fl_joint");
+    tireJointFR = tires->ResolveJointByName("cart_tireset_fr_joint");
+    tireJointRL = tires->ResolveJointByName("cart_tireset_rl_joint");
+    tireJointRR = tires->ResolveJointByName("cart_tireset_rr_joint");
     Vec t;
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
-    PlaceTire(tireJoints[0], buf);
+    PlaceTire(tireJointFL, buf);
     sprintf(buf, "%s_cart_tire_fr_joint", drivers[character]);
-    PlaceTire(tireJoints[1], buf);
+    PlaceTire(tireJointFR, buf);
     sprintf(buf, "%s_cart_tire_rl_joint", drivers[character]);
-    PlaceTire(tireJoints[2], buf);
+    PlaceTire(tireJointRL, buf);
     sprintf(buf, "%s_cart_tire_rr_joint", drivers[character]);
-    PlaceTire(tireJoints[3], buf);
+    PlaceTire(tireJointRR, buf);
     HideTire("cart_big_tire_fl_joint");
     HideTire("cart_big_tire_fr_joint");
     HideTire("cart_big_tire_rl_joint");
