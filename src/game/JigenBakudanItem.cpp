@@ -56,11 +56,11 @@ enum JigenAnim {
 };
 
 /* Defined below. */
-extern "C" void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
+void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context);
+void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
+void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context);
 static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
 {
     item->LeaveItem(ITEM_SMALL_EXPLOSION, *context);

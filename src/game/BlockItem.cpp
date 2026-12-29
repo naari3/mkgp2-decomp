@@ -36,7 +36,7 @@
 
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
-extern "C" void Item_Block_Active(ItemObject *item, ItemWorkCommon *context);
+void Item_Block_Active(ItemObject *item, ItemWorkCommon *context);
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart

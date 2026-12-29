@@ -50,8 +50,8 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
-extern "C" void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context);
+void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
+void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context);
 void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context);
 
 /* The pie's tick: thrown and locking on, then its reaction (in the face of
