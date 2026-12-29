@@ -3527,6 +3527,12 @@ void KartFx_Cream_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
+static inline void PickColor(DrawEffect *self, int red, int green, int blue) {
+    if (red) self->work.flags[0] = 1;
+    if (green) self->work.flags[0] = 2;
+    if (blue) self->work.flags[0] = 3;
+}
+
 /* Tints the kart red (ITEMFX_ENRAKU), green (ITEMFX_ONARA) or blue
  * (ITEMFX_BIKUURI_BALL), fading in and out, and restores it at the end. */
 void KartFx_KartTint_Update(DrawEffect *self) {
@@ -3547,9 +3553,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         if (red) self->work.tint.red = 1.0f;
         if (green) self->work.tint.green = 1.0f;
         if (blue) self->work.tint.blue = 1.0f;
-        if (red) self->work.flags[0] = 1;
-        if (green) self->work.flags[0] = 2;
-        if (blue) self->work.flags[0] = 3;
+        PickColor(self, red, green, blue);
         self->work.flags[1] = 0; ++self->state; self->step = 0;
     case DRAWEFFECT_STATE_RUN:
         if (red || green || blue) {
@@ -3557,17 +3561,13 @@ void KartFx_KartTint_Update(DrawEffect *self) {
             if (red) self->work.tint.red = 1.0f;
             if (green) self->work.tint.green = 1.0f;
             if (blue) self->work.tint.blue = 1.0f;
-            if (red) self->work.flags[0] = 1;
-            if (green) self->work.flags[0] = 2;
-            if (blue) self->work.flags[0] = 3;
+            PickColor(self, red, green, blue);
             self->work.timers[3] = 0; ++self->state; self->step = 0;
         }
         break;
     case 2:
         if (self->work.timers[3] == 0 && (red || green || blue)) {
-            if (red) self->work.flags[0] = 1;
-            if (green) self->work.flags[0] = 2;
-            if (blue) self->work.flags[0] = 3;
+            PickColor(self, red, green, blue);
             self->step = 0; self->work.timers[3] = 60;
         }
         switch (self->step) {
