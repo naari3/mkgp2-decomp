@@ -5,6 +5,10 @@
  * and the attract scene's demo race) share in their frame. In their own
  * header so that only their users carry the inlines. */
 
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
+#include "game/types/FinalLapBanner.h"
+#include "game/types/LakituStart.h"
 #include "game/car.h"
 #include "game/clDrawManager.h"
 #include "game/clItemBoxManager.h"
@@ -73,6 +77,37 @@ static inline void Race_FreePlayerAndCoins()
     teSingleton<clItemBoxManager>::DeleteInstance();
     CoinSystem_Shutdown();
     g_raceCamera = 0;
+}
+
+/* The flag bearers and the lap banner over the course, and the course's
+ * objects. */
+static inline void Race_DrawCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
+                                   CourseEnvironment *&environment)
+{
+    flag->Render();
+    reverseFlag->Render();
+    banner->RenderIfActive();
+    environment->RenderObjects_Timed();
+    environment->RenderSubsystemPass2_Timed();
+}
+
+/* The same, moved on by a frame. */
+static inline void Race_UpdateCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
+                                     CourseEnvironment *&environment)
+{
+    flag->Tick();
+    reverseFlag->Tick();
+    banner->UpdateAndDriveAnim();
+    environment->UpdateAndCullZones_Timed();
+}
+
+/* Lakitu counts down, and is gone when done. */
+static inline void Race_UpdateLakitu(LakituStart *&lakitu)
+{
+    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
+        delete lakitu;
+        lakitu = 0;
+    }
 }
 
 #endif /* GAME_RACEFRAME_H */

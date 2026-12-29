@@ -368,10 +368,7 @@ unsigned char DemoRace::Tick() {
     ClSound_UpdateListenerFromCourseCamera();
     paths->UpdateAll();
     lakitu->UpdateCountdown();
-    flag->Tick();
-    reverseFlag->Tick();
-    banner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateCourse(flag, reverseFlag, banner, environment);
     scene->GetEyePosition(&g_playDemoEye);
     scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
@@ -438,11 +435,7 @@ void DemoRace::Draw() {
             Scene_BeginDraw(scene);
             scene->DebugDraw();
             lakitu->RenderJObjIfWithinRange();
-            flag->Render();
-            reverseFlag->Render();
-            banner->RenderIfActive();
-            environment->RenderObjects_Timed();
-            environment->RenderSubsystemPass2_Timed();
+            Race_DrawCourse(flag, reverseFlag, banner, environment);
             ai->RenderAll(1);
             collision->Render();
             AutoDrive_DebugDraw();

@@ -620,14 +620,8 @@ int clGameSingle::Update() {
     g_carObjects[0]->UpdateCamera(scene, 0);
     ClSound_UpdateListenerFromCourseCamera();
     g_pathManager->UpdateAll();
-    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
-        delete lakitu;
-        lakitu = 0;
-    }
-    jyugemuFlag->Tick();
-    jyugemuReverse->Tick();
-    lapBanner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateLakitu(lakitu);
+    Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
     scene->GetEyePosition(&g_raceCamEye);
     scene->GetInterest(&g_raceCamInterest);
     ItemObjectManager_Update();
@@ -749,11 +743,7 @@ void clGameSingle::Draw() {
         if (lakitu != 0) {
             lakitu->RenderJObjIfWithinRange();
         }
-        jyugemuFlag->Render();
-        jyugemuReverse->Render();
-        lapBanner->RenderIfActive();
-        environment->RenderObjects_Timed();
-        environment->RenderSubsystemPass2_Timed();
+        Race_DrawCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
         ai->RenderAll(1);
         coll->Render();
         AutoDrive_DebugDraw();

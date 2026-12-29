@@ -606,10 +606,7 @@ int clGameTimeAttack::Update()
     ClSound_UpdateListenerFromCourseCamera();
     g_taPathManager->UpdateAll();
     lakitu->UpdateCountdown();
-    jyugemuFlag->Tick();
-    jyugemuReverse->Tick();
-    lapBanner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
     scene->GetEyePosition(&g_taCamEye);
     scene->GetInterest(&g_taCamInterest);
     ItemObjectManager_Update();
@@ -723,11 +720,7 @@ void clGameTimeAttack::Draw()
             }
             scene->DebugDraw();
             lakitu->RenderJObjIfWithinRange();
-            jyugemuFlag->Render();
-            jyugemuReverse->Render();
-            lapBanner->RenderIfActive();
-            environment->RenderObjects_Timed();
-            environment->RenderSubsystemPass2_Timed();
+            Race_DrawCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();

@@ -936,14 +936,8 @@ int clGameBattle::Update()
     }
     ClSound_UpdateListenerFromCourseCamera();
     g_vsPathManager->UpdateAll();
-    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
-        delete lakitu;
-        lakitu = 0;
-    }
-    flag->Tick();
-    reverseFlag->Tick();
-    lapBanner->UpdateAndDriveAnim();
-    environment->UpdateAndCullZones_Timed();
+    Race_UpdateLakitu(lakitu);
+    Race_UpdateCourse(flag, reverseFlag, lapBanner, environment);
 
     /* rank among the humans, and the gap to the neighbours */
     for (int i = 0; i < CAR_SLOTS; i++) {
@@ -1126,11 +1120,7 @@ void clGameBattle::Draw()
             if (lakitu != 0) {
                 lakitu->RenderJObjIfWithinRange();
             }
-            flag->Render();
-            reverseFlag->Render();
-            lapBanner->RenderIfActive();
-            environment->RenderObjects_Timed();
-            environment->RenderSubsystemPass2_Timed();
+            Race_DrawCourse(flag, reverseFlag, lapBanner, environment);
             ItemObjectManager_Render();
             ai->RenderAll(1);
             collision->Render();
