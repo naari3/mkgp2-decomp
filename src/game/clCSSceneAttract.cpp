@@ -3011,10 +3011,10 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     FileLoader_Open(g_effectModelTable[ToonSmokeS].archive);
     for (i = 0; i < scriptCount; i++) {
         AttractScriptEntry *e = &script[i];
-        int type = e->type;
-        if (type == 4 || (unsigned int)(type - 5) <= 2 || type == 8) {
+        if (e->type == SCRIPT_FREE_KARTS || e->type == SCRIPT_KART || e->type == SCRIPT_FREE_CAMERA ||
+            e->type == SCRIPT_COIN || e->type == SCRIPT_LOAD_SPRITE) {
             if (e->scene < this->mode) {
-                ApplyScriptPart(type, e->arg);
+                ApplyScriptPart(e->type, e->arg);
             }
         }
     }
