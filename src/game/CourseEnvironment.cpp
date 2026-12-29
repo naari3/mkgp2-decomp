@@ -2,6 +2,7 @@
  * model, its collision archive and scene lights, and the zone objects (map
  * objects by zone), which it loads per course, culls and updates by zone
  * each frame and draws. */
+#include "game/types/SceneLightSlot.h"
 #include "game/CourseEnvironment.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
