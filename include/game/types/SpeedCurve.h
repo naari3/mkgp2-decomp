@@ -48,6 +48,15 @@ struct SpeedCurve {
         }
         return speed;
     }
+    /* Moves the kart along the table, not past its end. */
+    void SetProgress(float p)
+    {
+        /* Table() here changes four words in KartMovement::SetTravelProgress. */
+        if (p > speedTable[speedClass].maxProgress) {
+            p = speedTable[speedClass].maxProgress;
+        }
+        progress = p;
+    }
     /* The table in use. */
     const SpeedTable &Table() const { return speedTable[speedClass]; }
     /* How far the kart is along the table, 0 to 1. */

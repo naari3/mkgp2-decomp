@@ -791,10 +791,7 @@ void KartMovement::CollisionUpdate() {
                 if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
                     float height = groundHeight - cp->y;
                     if (height > 5.0f && height < 15.0f && this->currentSpeed > 100.0f) {
-                        float speed = 0.7f*this->speedCurve.progress;
-                        float maxSpeed = this->speedCurve.Table().maxProgress;
-                        if (speed > maxSpeed) speed = maxSpeed;
-                        this->speedCurve.progress = speed;
+                        this->speedCurve.SetProgress(0.7f*this->speedCurve.progress);
                         int count = 0;
                         if (this->wheelGrounded[0] == 1) count = 1;
                         if (this->wheelGrounded[1] == 1) ++count;
@@ -822,10 +819,7 @@ void KartMovement::CollisionUpdate() {
                 RemoveNormal(this->velocity, n);
                 this->hitTimer = 15;
                 if (this->speedCurve.progress > 2000.0f) {
-                    float speed = 0.99f*this->speedCurve.progress;
-                    float maxSpeed = this->speedCurve.Table().maxProgress;
-                    if (speed > maxSpeed) speed = maxSpeed;
-                    this->speedCurve.progress = speed;
+                    this->speedCurve.SetProgress(0.99f*this->speedCurve.progress);
                 }
             } else {
                 this->rearHit = 1;
@@ -927,10 +921,7 @@ unsigned char KartMovement::TryJump(float f) {
 /* ---- KartMovement::SetTravelProgress ---- */
 
 void KartMovement::SetTravelProgress(float p) {
-    if (p > speedCurve.speedTable[speedCurve.speedClass].maxProgress) {
-        p = speedCurve.speedTable[speedCurve.speedClass].maxProgress;
-    }
-    speedCurve.progress = p;
+    speedCurve.SetProgress(p);
 }
 
 /* ---- KartMovement::GetWheelDrop ---- */

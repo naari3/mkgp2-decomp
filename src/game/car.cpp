@@ -601,16 +601,8 @@ static void KartDriver_TakeCoins(KartDriver *driver, int count) {
 /* Scales the speed and the progress along the speed curve (kept within the
  * table's maximum). */
 static void Car_ScaleSpeed(KartMovement *mv, float s) {
-    float limit;
-    float progress;
-
     mv->velocity.Scale(s);
-    progress = s * mv->speedCurve.progress;
-    limit = mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
-    if (progress > limit) {
-        progress = limit;
-    }
-    mv->speedCurve.progress = progress;
+    mv->speedCurve.SetProgress(s * mv->speedCurve.progress);
 }
 
 /* The functions of the parts, in files of their own: the unit is built with
