@@ -131,8 +131,6 @@ void clCGameDemoRB::Draw() {
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         obj->RenderJObjTree(7);
-        DemoScene_DrawFade(&scene, time, 490.0f);
-        scene->Render();
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        DemoScene_EndDraw(scene, time, 490.0f);
     }
 }

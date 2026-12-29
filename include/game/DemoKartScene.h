@@ -177,4 +177,13 @@ static inline void DemoScene_DrawFade(clACamera **scene, float t, float end)
     }
 }
 
+/* The end of a demo scene's drawing: the fade over it, then the camera's
+ * part is over and the render state is left unknown. */
+static inline void DemoScene_EndDraw(clACamera *&scene, float t, float end)
+{
+    DemoScene_DrawFade(&scene, t, end);
+    scene->Render();
+    HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+}
+
 #endif

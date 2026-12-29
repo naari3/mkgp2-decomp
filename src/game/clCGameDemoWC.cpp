@@ -107,9 +107,7 @@ void clCGameDemoWC::Draw() {
         driver->RenderTimed(KART_RENDER_ALL, 1);
         blossom->Draw();
         Scene_DrawItemsAndFlush();
-        DemoScene_DrawFade(&scene, frame, 270.0f);
-        scene->Render();
-        HSD_StateInvalidate(HSD_STATE_EVERY_GROUP);
+        DemoScene_EndDraw(scene, frame, 270.0f);
     }
 }
 
