@@ -649,8 +649,8 @@ void ItemGridState::Update() {
             int other = (~selected) & 1;
             groups[selected + 1]->Reload(SPR_TAB_ITEMSEL_PACKSEL_SEL);
             groups[other + 1]->Reload(SPR_TAB_ITEMSEL_PACKSEL_NONSEL);
-            (groups[selected + 1]->sprite)->SetScale(1.0f);
-            (groups[other + 1]->sprite)->SetScale(0.8f);
+            groups[selected + 1]->sprite->SetScale(1.0f);
+            groups[other + 1]->sprite->SetScale(0.8f);
             PresentationParams();
             if (selected == 0) groups[6]->sprite->rot = 0.0f;
             else groups[6]->sprite->rot = MTXDegToRad(sGridCursorFlipDeg);
@@ -1043,7 +1043,7 @@ void ItemSelectState::FillRemainingSlots() {
         int row, item;
         int column = RecordRefill(playerData, refill, row, item);
         groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
-        (groups[slotIndex + 3]->sprite)->SetPos(choiceX[column], choiceY[row]);
+        groups[slotIndex + 3]->sprite->SetPos(choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(itemSprites[row * 11 + column], 0);
         int oldResource = RES_ITEM_TILE_NEW_N;
         if (slotIndex == 1) oldResource = RES_ITEM_TILE_NEW_E;

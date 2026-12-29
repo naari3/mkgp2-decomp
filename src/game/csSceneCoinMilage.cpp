@@ -456,7 +456,7 @@ struct clSceneInterface;
 /* The total panel: its sprite, the caption (a picture in Japanese, text in
  * English), the coin mark and the five digits with their glow. */
 void clGetCoinSum::Draw() {
-    (spr.get())->Draw();
+    spr.get()->Draw();
     if (isEnglishVersion() == 0) {
         r[0].DrawOnce(1);
     } else {
@@ -537,7 +537,7 @@ void clGetCoinSum::Update() {
     r[1].Show(215.0f + x, 8.5f + y);
     Layout();
     spr->SetPos(tracks[3].value, tracks[4].value);
-    (spr.get())->AdvanceAnim(0.0165f);
+    spr.get()->AdvanceAnim(0.0165f);
     if (timer < 240) {
         timer++;
     }
@@ -570,7 +570,7 @@ void clGetSumLine::Draw() {
     } else {
         bar->SetPos(x - 20.0f, y - 30.0f);
     }
-    (bar.get())->Draw();
+    bar.get()->Draw();
     if (isEnglishVersion() == 0) {
         label.Show(43.0f + x, y - 1.0f);
     } else {
@@ -585,7 +585,7 @@ void clGetCoinLine::Draw() {
     float x = tracks[3].value;
     float y = tracks[4].value;
     spr->SetPos(x, y);
-    (spr.get())->Draw();
+    spr.get()->Draw();
     SpriteHandle_DrawSingleLayer(1);
     if (model != 0) {
         model->SetScreenPos(x - 285.0f, 23.0f + y);
@@ -615,7 +615,7 @@ void clGetCoinLine::Update() {
     if (rot >= 360.0f) {
         rot -= 360.0f;
     }
-    (spr.get())->AdvanceAnim(0.0165f);
+    spr.get()->AdvanceAnim(0.0165f);
     if (timer < 80) {
         timer++;
     }

@@ -1000,7 +1000,7 @@ void clEnemyThinkBoxVSsvr::Update() {
     int i;
     CountFrame();
     if (GetPlayerCarObject())
-        player = (GetPlayerCarObject())->GetDriver();
+        player = GetPlayerCarObject()->GetDriver();
     else
         player = 0;
     Vec position = {0.0f, 0.0f, 0.0f};

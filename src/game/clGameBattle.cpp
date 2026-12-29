@@ -759,7 +759,7 @@ int clGameBattle::Update()
             slot->pos[0] = m[12];
             slot->pos[1] = m[13];
             slot->pos[2] = m[14];
-            slot->yaw = (g_carObjects[i])->movement->yaw;
+            slot->yaw = g_carObjects[i]->movement->yaw;
         } else {
             g_carObjects[i]->SetPosition((Vec *)slot->pos);
             g_carObjects[i]->SetYaw(slot->yaw);
@@ -837,7 +837,7 @@ int clGameBattle::Update()
     }
 
     secondCamera = 0;
-    (GetPlayerCarObject())->UpdateCamera(scene, secondCamera);
+    GetPlayerCarObject()->UpdateCamera(scene, secondCamera);
     if (!g_vsFirstFrameDone) {
         g_vsFirstFrameDone = 1;
     }
@@ -914,7 +914,7 @@ int clGameBattle::Update()
     hud->SetCurrentLap(g_currentLap);
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->SetSpeedPercent(100.0f * GetPlayerCarObject()->GetSpeedRatio());
-    hud->SetKartSpeed((GetPlayerCarObject())->GetCurrentSpeed());
+    hud->SetKartSpeed(GetPlayerCarObject()->GetCurrentSpeed());
     hud->SetLapTime(g_currentLapTime);
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);

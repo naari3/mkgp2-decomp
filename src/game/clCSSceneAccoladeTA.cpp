@@ -228,7 +228,7 @@ inline void RecordBanner::Update() {
             a = 128;
         }
         back->SetAlpha(a);
-        if (!(flash.get())->IsPlaying()) {
+        if (!flash.get()->IsPlaying()) {
             state++;
             glow->SetActive(1);
             label->SetActive(1);
@@ -248,7 +248,7 @@ inline void RecordBanner::Update() {
             timer = 0;
             glow->SetActive(0);
             label->SetActive(0);
-            (flash.get())->SetupAnim(SPR_ANI_GREEN_PLATE02_END);
+            flash.get()->SetupAnim(SPR_ANI_GREEN_PLATE02_END);
         }
         break;
     case RECORDBANNER_CLOSING: {
@@ -262,7 +262,7 @@ inline void RecordBanner::Update() {
             a = 0;
         }
         back->SetAlpha(a);
-        if (!(flash.get())->IsPlaying()) {
+        if (!flash.get()->IsPlaying()) {
             state++;
             timer = 0;
             done = 1;
@@ -275,7 +275,7 @@ inline void RecordBanner::Update() {
     label->Cull();
     glow->Cull();
     back->Cull();
-    (flash.get())->AdvanceAnim(0.0165f);
+    flash.get()->AdvanceAnim(0.0165f);
     timer++;
 }
 

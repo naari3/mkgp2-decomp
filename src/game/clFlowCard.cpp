@@ -337,14 +337,14 @@ struct SpritePair {
     SpritePair() : a(new Sprite(SPR_ANI_HANDLE_ROT)), b(new Sprite(SPR_ANI_PEDAL_A)) {
         Sprite *s = a.get();
         s->SetPos(193.0f, 450.0f);
-        (a.get())->SetLoop(1);
+        a.get()->SetLoop(1);
         s = b.get();
         s->SetPos(346.0f, 454.0f);
-        (b.get())->SetLoop(1);
+        b.get()->SetLoop(1);
     }
     void Advance() {
-        (a.get())->AdvanceAnim(0.0165f);
-        (b.get())->AdvanceAnim(0.0165f);
+        a.get()->AdvanceAnim(0.0165f);
+        b.get()->AdvanceAnim(0.0165f);
     }
 };
 
@@ -531,8 +531,8 @@ int clFlowCard::Update() {
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.get();
     if (pair->show) {
-        (pair->a.get())->Draw();
-        (pair->b.get())->Draw();
+        pair->a.get()->Draw();
+        pair->b.get()->Draw();
         ShowLabels(g_flowCardPromptLabels, 2, 5);
     }
     if (state == STATE_READ) {

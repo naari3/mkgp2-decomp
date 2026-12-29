@@ -232,7 +232,7 @@ DemoRace::DemoRace(int demo, int record) {
     RaceSlot_GetDriverPtr(slot)->SetLocalPlayer();
     ItemSelect *select = new ItemSelect(slot, 0);
     g_itemSelects[0] = select;
-    (g_carObjects[0])->itemSelect = select;
+    g_carObjects[0]->itemSelect = select;
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);

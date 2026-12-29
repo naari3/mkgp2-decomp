@@ -2140,7 +2140,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (!driver->CanReceiveItem(1)) {
         return 0;
     }
-    int effect = (secondary.get())->Handle(item);
+    int effect = secondary.get()->Handle(item);
     if (effect == 1) {
         return 0;
     }

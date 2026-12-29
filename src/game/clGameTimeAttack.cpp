@@ -493,13 +493,13 @@ int clGameTimeAttack::Update()
         steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
         if (IsRaceStarted() == 1 && g_taBoostItemsLeft > 0) {
-            KartDriver *render = (g_carObjects[0])->GetDriver();
+            KartDriver *render = g_carObjects[0]->GetDriver();
             if (render->GetCurrentItemId() != -1) {
-                if (!(g_carObjects[0])->IsInWarpZone()) {
+                if (!g_carObjects[0]->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && render->UseItem(0, 0)) {
                         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
                         if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
-                        (g_carObjects[0])->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
+                        g_carObjects[0]->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taItemIcon) {
                             if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X2, 0);
@@ -512,11 +512,11 @@ int clGameTimeAttack::Update()
             } else render->EquipItem(ITEM_DASH_KINOKO);
         }
     } else {
-        steer = AutoDrive_CalcInput((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
+        steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), g_taPathManager, &accel, 0);
         brake = 0.0f;
         started = 1;
     }
-    (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
+    g_carObjects[0]->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000)
         g_carObjects[0]->ToggleFirstPersonView();
@@ -532,30 +532,30 @@ int clGameTimeAttack::Update()
             coins = g_taGhostCursor[g_taGhostFrame].coins;
             ++g_taGhostFrame;
             if (g_taGhostCar && g_taGhostItemUses > 0) {
-                KartDriver *render = (g_taGhostCar)->GetDriver();
+                KartDriver *render = g_taGhostCar->GetDriver();
                 if (render->GetCurrentItemId() != -1) {
                     if (item == 1) {
                         render->UseItem(0, 0);
-                        (g_taGhostCar)->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
+                        g_taGhostCar->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
                         --g_taGhostItemUses;
                     }
                 } else render->EquipItem(ITEM_DASH_KINOKO);
             }
         } else if (g_taGhostCar) {
-            steer = AutoDrive_CalcInput((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
+            steer = AutoDrive_CalcInput(g_taGhostCar->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
             brake = 0.0f;
             started = IsRaceStarted();
         }
         if (g_taGhostCar) {
             if (IsRaceStarted() == 1) {
-                ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
-                if (!(g_taGhostCar)->GetDriver()->goalReached)
+                ItemEffectBus *bus = g_taGhostCar->GetDriver()->itemBus;
+                if (!g_taGhostCar->GetDriver()->goalReached)
                     bus->ClearMask(ITEMFX_INVISIBLE);
                 else bus->OrMask(ITEMFX_INVISIBLE);
             }
-            (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
+            g_taGhostCar->ApplyInput(steer, accel, brake, started != 0);
             g_taGhostCar->FrameUpdate(0);
-            ((g_taGhostCar)->GetDriver())->coins += coins;
+            g_taGhostCar->GetDriver()->coins += coins;
         }
     }
     if (g_taItemUseCooldown != 0) {
@@ -587,12 +587,12 @@ int clGameTimeAttack::Update()
         }
         camera = g_raceCamera;
         camera->SetViewport(
-            (g_carObjects[0])->GetTransformMatrix()[12],
-            (g_carObjects[0])->GetTransformMatrix()[13],
-            (g_carObjects[0])->GetTransformMatrix()[14],
-            (g_carObjects[0])->GetTransformMatrix()[8],
-            (g_carObjects[0])->GetTransformMatrix()[9],
-            (g_carObjects[0])->GetTransformMatrix()[10]);
+            g_carObjects[0]->GetTransformMatrix()[12],
+            g_carObjects[0]->GetTransformMatrix()[13],
+            g_carObjects[0]->GetTransformMatrix()[14],
+            g_carObjects[0]->GetTransformMatrix()[8],
+            g_carObjects[0]->GetTransformMatrix()[9],
+            g_carObjects[0]->GetTransformMatrix()[10]);
     } else g_carObjects[0]->UpdateCamera(scene, 0);
     clSound::updateListenerFromCourseCamera();
     g_taPathManager->UpdateAll();
@@ -613,13 +613,13 @@ int clGameTimeAttack::Update()
     }
     Tachometer_RenderDigits();
     Race_ShowStatus(hud, g_carObjects[0]);
-    hud->SetCoinCount((g_carObjects[0])->GetDriver()->coins);
+    hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     Race_CheckFinalLap(hud);
     if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
-            (g_carObjects[0])->OnGoal();
+            g_carObjects[0]->OnGoal();
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;

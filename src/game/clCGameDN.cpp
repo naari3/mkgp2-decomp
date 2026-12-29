@@ -428,7 +428,7 @@ void JumpGauge::Update(clCarObject *car) {
             mtx.v[i] += delta.v[i];
         }
         car->SetMatrix(mtx.v);
-        (car->GetDriver())->AddTireSpin(spin * count);
+        car->GetDriver()->AddTireSpin(spin * count);
     }
 }
 

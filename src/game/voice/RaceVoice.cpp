@@ -3536,8 +3536,8 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                     VOICE_PRIORITY_ANY_TIME, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z172, VOICE_PRIORITY_ANY_TIME, 0, 1);
             } else {
-                VoiceQueue_Push(Voice_LookupCharacterLine((g_voiceRankEntries[1])->character,
-                                                          (g_voiceRankEntries[1])->id, 1),
+                VoiceQueue_Push(Voice_LookupCharacterLine(g_voiceRankEntries[1]->character,
+                                                          g_voiceRankEntries[1]->id, 1),
                                 VOICE_PRIORITY_ANY_TIME, 0, 1);
                 VoiceQueue_Push(VOICE_LIVE_Z173, VOICE_PRIORITY_ANY_TIME, 0, 1);
             }
