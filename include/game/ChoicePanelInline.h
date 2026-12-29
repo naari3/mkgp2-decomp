@@ -53,7 +53,6 @@
 
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[];
-extern PopupInfo *g_popupInfoByLang[2];
 #include "game/types/teSingleton.h"
 class clMenuInput;
 #include "game/BootDispatcher.h"

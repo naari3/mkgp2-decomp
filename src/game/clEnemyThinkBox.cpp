@@ -81,16 +81,12 @@ public:
 
     float HoldBackBonus(AIPairRecord *record, AIPairRecord *other);
 };
-/* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
- * Each section is the preprocessed original TU with its names suffixed _pN
- * (tools/extab_user_renames.json maps the symbols back). */
+
 extern "C" {
-int g_aiStartPhaseFrames;
+int g_aiStartPhaseFrames = EnemyParam_GetStartPhaseSeconds() * 60;
 PathManager *g_pathSystem;
 clObjCollChecker *g_aiCollisionMgr;
 int g_pseudoRandomCounter;
-#include "game/ThinkBoxSinit.h"
-__declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
 }
 
 extern "C"{

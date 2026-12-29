@@ -125,7 +125,6 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
-extern PopupInfo *g_popupInfoByLang[2];
 #include "game/BootDispatcher.h"
 
 #include "game/PopupInline.h"
