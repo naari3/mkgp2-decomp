@@ -160,6 +160,13 @@ void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy
 }
 }
 
+static void DrawPlaced(TextManager &tex, int font, int layer, float x, float y, float sx, float sy) {
+    tex.font = font;
+    tex.SetPos(x, y);
+    tex.SetScale(sx, sy);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+}
+
 /* Every text function ends so: the text with its place, size and colour. */
 static void DrawPlaced(TextManager &tex, int font, int layer, float x, float y, float sx, float sy, unsigned int color) {
     tex.font = font;
@@ -183,10 +190,7 @@ extern "C" void Draw2D_TextF0(int layer, float x, float y, const char *fmt, ...)
     vsprintf(buf.c, fmt, args);
     va_end(args);
     tex.SetTexture(buf.c);
-    tex.font = 0;
-    tex.SetPos(x, y);
-    tex.SetScale(1.0f, 1.0f);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_TextF0Scaled(int layer, float x, float y, float sx, float sy, const char *fmt, ...) {
@@ -198,10 +202,7 @@ extern "C" void Draw2D_TextF0Scaled(int layer, float x, float y, float sx, float
     vsprintf(buf.c, fmt, args);
     va_end(args);
     tex.SetTexture(buf.c);
-    tex.font = 0;
-    tex.SetPos(x, y);
-    tex.SetScale(sx, sy);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 0, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_TextF0Alpha(int layer, float x, float y, float alpha, const char *fmt, ...) {
@@ -261,10 +262,7 @@ extern "C" void Draw2D_TextF1(int layer, float x, float y, const char *fmt, ...)
     vsprintf(buf.c, fmt, args);
     va_end(args);
     tex.SetTexture(buf.c);
-    tex.font = 1;
-    tex.SetPos(x, y);
-    tex.SetScale(1.0f, 1.0f);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_TextF1Scaled(int layer, float x, float y, float sx, float sy, const char *fmt, ...) {
@@ -276,10 +274,7 @@ extern "C" void Draw2D_TextF1Scaled(int layer, float x, float y, float sx, float
     vsprintf(buf.c, fmt, args);
     va_end(args);
     tex.SetTexture(buf.c);
-    tex.font = 1;
-    tex.SetPos(x, y);
-    tex.SetScale(sx, sy);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 1, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_TextF1Alpha(int layer, float x, float y, float alpha, const char *fmt, ...) {
@@ -339,10 +334,7 @@ extern "C" void Draw2D_WTextF0(int layer, float x, float y, const unsigned short
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     tex.SetTextureW(buf.c);
-    tex.font = 0;
-    tex.SetPos(x, y);
-    tex.SetScale(1.0f, 1.0f);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 0, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_WTextF0Scaled(int layer, float x, float y, float sx, float sy, const unsigned short *fmt, ...) {
@@ -354,10 +346,7 @@ extern "C" void Draw2D_WTextF0Scaled(int layer, float x, float y, float sx, floa
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     tex.SetTextureW(buf.c);
-    tex.font = 0;
-    tex.SetPos(x, y);
-    tex.SetScale(sx, sy);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 0, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigned short *fmt, ...) {
@@ -417,10 +406,7 @@ extern "C" void Draw2D_WTextF1(int layer, float x, float y, const unsigned short
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     tex.SetTextureW(buf.c);
-    tex.font = 1;
-    tex.SetPos(x, y);
-    tex.SetScale(1.0f, 1.0f);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 1, layer, x, y, 1.0f, 1.0f);
 }
 
 extern "C" void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, float sy, const unsigned short *fmt, ...) {
@@ -432,10 +418,7 @@ extern "C" void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, floa
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     tex.SetTextureW(buf.c);
-    tex.font = 1;
-    tex.SetPos(x, y);
-    tex.SetScale(sx, sy);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
+    DrawPlaced(tex, 1, layer, x, y, sx, sy);
 }
 
 extern "C" void Draw2D_WTextF1Alpha(int layer, float x, float y, float alpha, const unsigned short *fmt, ...) {
