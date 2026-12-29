@@ -226,7 +226,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         self->EaseScale(1.5f);
-        if (self->sprite.anim == 1 && self->sprite.state == 1) {
+        if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 2);
         }
         if (work->timers[3] == 0) {
