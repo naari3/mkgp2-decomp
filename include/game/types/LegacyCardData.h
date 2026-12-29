@@ -8,7 +8,7 @@
  * (the tag strings in CardSaveData_Parser's pool). Course order in the
  * [6] arrays is MR, DK, WC, PC, KP, RB. */
 struct AliasRow;
-typedef struct LegacyCardData {
+struct LegacyCardData {
     /* 0x000 */ unsigned short name[6]; /* NAME, five units and a terminator */
     /* 0x00C */ signed char chara; /* CHARA */
     /* 0x00D */ unsigned char volume; /* VOLUME, default 2 */
@@ -68,7 +68,7 @@ typedef struct LegacyCardData {
     void StoreTotalResult(const unsigned int &rank, const unsigned int &wins,
                           const unsigned int &cleared, const unsigned int &visited,
                           const unsigned int &award);
-} LegacyCardData;
+};
 
 typedef char LegacyCardData_size_check[sizeof(LegacyCardData) == 0x1A0 ? 1 : -1];
 

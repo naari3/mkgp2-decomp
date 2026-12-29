@@ -8,7 +8,7 @@
  * (HSD_ObjInfo, HSD_JObjInfo, ...) append their own methods. */
 struct HSD_ClassInfo;
 
-typedef struct HSD_ClassInfoHead {
+struct HSD_ClassInfoHead {
     /* 0x00 */ void (*info_init)(void);
     /* 0x04 */ unsigned int flags;
     /* 0x08 */ char *library_name;
@@ -20,15 +20,15 @@ typedef struct HSD_ClassInfoHead {
     /* 0x1C */ struct HSD_ClassInfo *child;
     /* 0x20 */ unsigned int nb_exist;
     /* 0x24 */ unsigned int nb_peak;
-} HSD_ClassInfoHead;
+};
 
-typedef struct HSD_ClassInfo {
+struct HSD_ClassInfo {
     /* 0x00 */ HSD_ClassInfoHead head;
     /* 0x28 */ void *(*alloc)(struct HSD_ClassInfo *info);
     /* 0x2C */ int (*init)(void *obj);
     /* 0x30 */ void (*release)(void *obj);
     /* 0x34 */ void (*destroy)(void *obj);
     /* 0x38 */ void (*amnesia)(struct HSD_ClassInfo *info);
-} HSD_ClassInfo;
+};
 
 #endif /* GAME_TYPES_HSD_CLASSINFO_H */

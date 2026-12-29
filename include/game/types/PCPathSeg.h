@@ -3,10 +3,10 @@
 
 #include "game/types/Vec.h"
 
-typedef struct PCPathSeg {
+struct PCPathSeg {
     Vec a;
     Vec b;
     Vec c;
-} PCPathSeg;
+};
 
 #endif /* GAME_TYPES_PCPATHSEG_H */

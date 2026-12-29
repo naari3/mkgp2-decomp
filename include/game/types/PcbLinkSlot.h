@@ -16,17 +16,17 @@ enum LinkPhase {
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
  * fills them). */
-typedef struct PcbHeadByte {
+struct PcbHeadByte {
     BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char commHost:1 /* g_isCommHost */, unsigned char flag2:1, unsigned char low:2)
-} PcbHeadByte;
-typedef struct PcbStateByte {
+};
+struct PcbStateByte {
     BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1,
                unsigned char active:1, unsigned char entryPressed:1 /* g_pcbEntryPressed */, unsigned char creditChanged:1 /* g_pcbCreditChanged */, unsigned char flag0:1)
-} PcbStateByte;
-typedef struct PcbStatusByte {
+};
+struct PcbStatusByte {
     BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the camera available and on */, unsigned char cardRw:1,
                unsigned char unused3:1, unsigned char flag2:1, unsigned char pcbHost:1 /* g_isPcbHost */, unsigned char vsBonus:1)
-} PcbStatusByte;
+};
 /* word: the scene sits in bits 22..15 (PCB_HDR_SCENE in pcb_link.h). */
 typedef union PcbLinkHeader {
     unsigned int word;
@@ -37,7 +37,7 @@ typedef union PcbLinkHeader {
 /* The 0x28 bytes after the header word, as PCBComm_BuildBroadcastSlot fills
  * them. Offsets are from the slot.
  * classes.half.frame crosses a byte: read it with PCB_SLOT_FRAME. */
-typedef struct PcbLinkInfo {
+struct PcbLinkInfo {
     /* 0x04 */ struct { BITFIELDS2(unsigned char character:4 /* g_characterId */, unsigned char screen:4 /* display buffer index */) } display;
     /* 0x05 */ struct { BITFIELDS2(unsigned char round:7 /* g_syncCupId */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
     /* 0x06 */ union {
@@ -55,7 +55,7 @@ typedef struct PcbLinkInfo {
     /* 0x24 */ unsigned short losses;
     /* 0x26 */ unsigned char title[3]; /* clRankLog::GetTitleName arguments */
     /* 0x29 */ unsigned char pad_29[3];
-} PcbLinkInfo;
+};
 
 /* The slot flags at 0xA34: byte view, and the 16-bit view the cabinet id
  * spans (PCB_FLAGS_ID / PCB_FLAGS16_ID in pcb_link.h).
@@ -76,7 +76,7 @@ typedef union PcbLinkFlags {
  * the host's outgoing one (g_pcbHostSnapshots[1], SyncSlot_GetHostSend),
  * every cabinet reads the received one (g_pcbHostSnapshots[0],
  * SyncSlot_GetRecv). choice.half.track crosses a byte: PCB_CHOICE_TRACK. */
-typedef struct PcbSyncSnapshot {
+struct PcbSyncSnapshot {
     /* 0x00 */ union {
         unsigned short value;
         struct { BITFIELDS3(unsigned short upper:5, unsigned short track:7, unsigned short lower:4) } half;
@@ -93,14 +93,14 @@ typedef struct PcbSyncSnapshot {
     /* 0x18 */ short voiceId; /* the host's time-attack voice, -1: none (RaceVoice) */
     /* 0x1A */ unsigned char sequence;
     /* 0x1B */ unsigned char randomSeed;
-} PcbSyncSnapshot;
+};
 
 /* Cabinets of a versus link (g_myPcbId 1..4). */
 enum { LINK_PCBS = 4 };
 
 /* One cabinet's link slot (g_pcbLinkSlots[LINK_PCBS]): the received
  * header, a ring of 64 input samples and the two connections to that cabinet. */
-typedef struct PcbLinkSlot {
+struct PcbLinkSlot {
     PcbLinkHeader hdr;
     PcbLinkInfo info;
     unsigned char samples[64][0x28];
@@ -114,7 +114,7 @@ typedef struct PcbLinkSlot {
     void ClearSlotData(int index);
     void InitSlot(int i);
     void ResetScratchSlot(int index);
-} PcbLinkSlot;
+};
 
 extern "C" {
 extern PcbLinkSlot g_pcbLinkSlots[LINK_PCBS]; /* one per cabinet, PCBCheck.cpp */

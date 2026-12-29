@@ -8,9 +8,9 @@
  * here are the unlock rule table's row and the bit-packed field reader that
  * card2.cpp shares with it. */
 
-typedef struct CardUnlockRule {
+struct CardUnlockRule {
     int id, category, savedFlag, group, slot;
-} CardUnlockRule;
+};
 extern "C" u8 bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 
 #endif /* GAME_CARDSAVEDATA_PARSER_H */

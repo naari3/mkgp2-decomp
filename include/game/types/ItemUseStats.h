@@ -10,7 +10,7 @@
 
 struct KartDriver;
 
-typedef struct ItemUseStats {
+struct ItemUseStats {
     struct KartDriver *owner;
     int selfUse; /* ITEMCAT_POWERUP, _FOOD, _KART_GEAR, _BURST, _DASH */
     int hammer;  /* ITEMCAT_HAMMER */
@@ -94,6 +94,6 @@ typedef struct ItemUseStats {
             break;
         }
     }
-} ItemUseStats;
+};
 
 #endif /* GAME_TYPES_ITEMUSESTATS_H */

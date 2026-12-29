@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-typedef struct Ember {
+struct Ember {
     unsigned char active;
     Vec pos;
     Vec vel;
@@ -13,6 +13,6 @@ typedef struct Ember {
     float alpha;
     Vec accel;
     void SetPosition(const Vec *position, float velocityZ);
-} Ember;
+};
 
 #endif /* GAME_TYPES_EMBER_H */

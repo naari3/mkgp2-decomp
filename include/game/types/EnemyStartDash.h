@@ -9,11 +9,11 @@
  * clEnemyRunInterface then pushes the kart forward by speed / 60^3 a frame
  * for `frames` frames of movement (180 or 300) and lets the push fade.
  * Kart 1 always dashes, kart 5 never; the versus row is off. */
-typedef struct EnemyStartDash {
+struct EnemyStartDash {
     KartCond cond;
     float chance;
     int frames;
     float speed;
-} EnemyStartDash;
+};
 
 #endif /* GAME_TYPES_ENEMYSTARTDASH_H */

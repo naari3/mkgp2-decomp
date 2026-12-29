@@ -10,7 +10,7 @@
 
 #include <dolphin/types.h>
 
-typedef struct ZProbe {
+struct ZProbe {
     unsigned char active;
     unsigned short x;
     unsigned short y;
@@ -18,7 +18,7 @@ typedef struct ZProbe {
     struct ZProbe *next;
     ZProbe();
     ~ZProbe();
-} ZProbe;
+};
 
 extern "C" {
 extern ZProbe *g_zProbeList;

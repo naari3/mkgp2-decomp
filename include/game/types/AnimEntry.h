@@ -22,7 +22,7 @@ enum AnimTrackType {
     ANIMTRACK_END = 13
 };
 
-typedef struct AnimEntry {
+struct AnimEntry {
     char type;
     unsigned char pad[3];
     union {
@@ -30,6 +30,6 @@ typedef struct AnimEntry {
         const int *ints;     /* KEYS, CURRENT */
         const float *floats; /* the other tracks */
     };
-} AnimEntry;
+};
 
 #endif

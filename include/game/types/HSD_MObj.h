@@ -8,10 +8,10 @@ typedef struct HSD_MObj HSD_MObj;
 
 /* The class record, as far as game code reads it: only the unset hook
  * (melee's HSD_MObjInfo, +0x50). */
-typedef struct HSD_MObjInfo {
+struct HSD_MObjInfo {
     /* 0x00 */ unsigned char parent[0x50]; /* HSD_ClassInfo and setup .. update */
     /* 0x50 */ void (*unset)(HSD_MObj *mobj, unsigned int rendermode);
-} HSD_MObjInfo;
+};
 
 struct HSD_MObj {
     /* 0x00 */ HSD_MObjInfo *class_info;

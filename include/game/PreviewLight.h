@@ -4,7 +4,7 @@
 /* The preview light set's functions (game/PreviewLight.cpp). */
 /* The preview light set (PreviewLight.cpp): an HSD LObj and
  * whether it is the current light list. */
-typedef struct PreviewLight {
+struct PreviewLight {
     unsigned char active;
     void *lobj; /* HSD_LObj list: ambient, then the directional light */
     PreviewLight();
@@ -12,7 +12,7 @@ typedef struct PreviewLight {
 
     void Deactivate();
     int Apply();
-} PreviewLight;
+};
 
 extern "C" {
 

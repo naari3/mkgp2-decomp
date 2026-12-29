@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_ITEMLIST_H
 #define GAME_TYPES_ITEMLIST_H
 
-typedef struct ItemList {
+struct ItemList {
     int ids[4];
-} ItemList;
+};
 
 #endif /* GAME_TYPES_ITEMLIST_H */

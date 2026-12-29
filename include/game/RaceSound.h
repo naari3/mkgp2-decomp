@@ -44,7 +44,7 @@ extern struct RaceSound *g_raceSound;
 /* The race BGM and kart-sound controller g_raceSound (0x1B4 bytes,
  * game/RaceSound.cpp). The constructor fills it, Update runs it
  * once a frame, Command takes the scene's commands. */
-typedef struct RaceSound {
+struct RaceSound {
     /* 0x000 */ unsigned char kind;     /* 0 = no BGM */
     /* 0x001 */ unsigned char volume;   /* clSound::cardVolumeLevel */
     /* 0x002 */ unsigned char pad_002[0x2];
@@ -69,6 +69,6 @@ typedef struct RaceSound {
     void FadeBgm(int i);
     void UpdateBgmVolume(int i);
     void EndMode();
-} RaceSound;
+};
 
 #endif /* GAME_RACESOUND_H */

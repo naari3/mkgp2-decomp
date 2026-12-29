@@ -6,15 +6,15 @@
 #include "game/types/ItemList.h"
 
 /* Native AI parameter tables, in original pool order. */
-typedef struct AIBaseSpeed { float min, max; } AIBaseSpeed; /* 145..180, 160..200 in the race table */
-typedef struct AICourseTuning {
+struct AIBaseSpeed { float min, max; }; /* 145..180, 160..200 in the race table */
+struct AICourseTuning {
     float speedFactor, boostBonus, leadGap, brakePenalty, trailGap;
     /* ThinkBox's bonk and hit slow-downs. The *2 set is used when
      * g_nonFirstFinishFlag is set: the player's last race ended in a time-up
      * or below first place. */
     float bonkPenalty; int bonkFrames; float hitPenalty; int hitFrames;
     float bonkPenalty2; int bonkFrames2; float hitPenalty2; int hitFrames2;
-} AICourseTuning;
+};
 /* C++ gives a namespace-scope const internal linkage: these tables are
  * read from other files. */
 #define POOL_EXTERN extern
@@ -240,10 +240,10 @@ extern ItemList g_aiBattleTaItemList20;
 extern ItemList g_aiBattleTaItemList21;
 extern ItemList g_aiBattleTaItemList22;
 extern ItemList g_aiBattleTaItemList23;
-typedef struct AINonRaceParameters {
+struct AINonRaceParameters {
     AIBaseSpeed speeds[24];
     const ItemList *itemLists[24];
-} AINonRaceParameters;
+};
 POOL_EXTERN const AINonRaceParameters kAIBaseSpeedTable_BattleTimeAttack = {
   {
     { 140.0f, 170.0f },

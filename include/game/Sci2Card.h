@@ -54,7 +54,7 @@ enum Sci2CardCmd {
 };
 
 /* The card reader link on the Triforce SCI2 port (Sci2Card.cpp). */
-typedef struct Sci2Card {
+struct Sci2Card {
     Sci2Card();
     inline ~Sci2Card(); /* Sci2Card.cpp */
     void AllocAndOpenSci2();
@@ -288,7 +288,7 @@ typedef struct Sci2Card {
     int m_retry;
     int m_sendDelay;     /* frames to wait before the next send (0 after SetState) */
     int m_replyTimeout;  /* frames left for the reply (120 after SetState) */
-} Sci2Card;
+};
 
 struct Sci2Card;
 

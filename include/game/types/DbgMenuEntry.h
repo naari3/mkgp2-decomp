@@ -6,9 +6,9 @@
 struct clHidaka_base;
 typedef struct clHidaka_base *(*DbgSceneCtor)(void);
 
-typedef struct DbgMenuEntry {
+struct DbgMenuEntry {
     /* 0x000 */ DbgSceneCtor ctor;
     /* 0x004 */ const char *name;
-} DbgMenuEntry;
+};
 
 #endif /* GAME_TYPES_DBGMENUENTRY_H */

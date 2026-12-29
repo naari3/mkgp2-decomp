@@ -16,7 +16,7 @@ enum {
     AI_PACE_HOLD_BACK = 2
 };
 
-typedef struct AIPairRecord {
+struct AIPairRecord {
     /* 0x00 */ int kartId;
     /* 0x04 */ struct KartDriver *driver;
     /* 0x08 */ int rankDifference;  /* this kart's rank minus the player's: < 0 ahead (catch-up eases off) */
@@ -32,6 +32,6 @@ typedef struct AIPairRecord {
     /* 0x30 */ unsigned char inSpeedRange;
     /* 0x31 */ unsigned char pad_31[3];
     /* 0x34 */ float speedBonus;
-} AIPairRecord;
+};
 
 #endif /* GAME_TYPES_AIPAIRRECORD_H */

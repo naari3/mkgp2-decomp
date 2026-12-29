@@ -14,17 +14,17 @@ enum FlowPanelIconMode {
 
 /* The text an open request shows (FlowPanel::Open); a request that comes in
  * while the panel is busy waits in FlowPanel::pending. */
-typedef struct FlowPanelEntry {
+struct FlowPanelEntry {
     int resource[2];
     const char *text[3];
     int align;    /* text alignment (TextManager::SetAlign); 1 centres the rows */
     int iconMode; /* enum FlowPanelIconMode */
-} FlowPanelEntry;
+};
 
 /* The 0x68-byte message panel of the flow screens (also the coin window,
  * the card texts and the print messages): ctor FlowPanel::FlowPanel
  * (FlowPanel.cpp) with its members Open, Update, Close and Draw. */
-typedef struct FlowPanel {
+struct FlowPanel {
     /* 0x00 */ int state;  /* State */
     /* 0x04 */ int layout;
     /* 0x08 */ int timer;
@@ -63,6 +63,6 @@ typedef struct FlowPanel {
     void ClearPending();
     void ClosePanel();
     unsigned char IsClosed() const { return state == STATE_CLOSED; }
-} FlowPanel;
+};
 
 #endif /* GAME_TYPES_FLOWPANEL_H */

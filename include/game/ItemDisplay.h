@@ -19,7 +19,7 @@
 
 typedef struct Sprite Sprite;
 
-typedef struct ItemDisplay {
+struct ItemDisplay {
     /* +0x00 */ Sprite *sprite;
     /* +0x04 */ int state;
     /* +0x08 */ int styleId;
@@ -41,7 +41,7 @@ typedef struct ItemDisplay {
     void Start(int item);
     void Draw();
     void Update();
-} ItemDisplay;
+};
 
 extern "C" {
 ItemDisplay *ItemDisplay_GetOrCreate(void);

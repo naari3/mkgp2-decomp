@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-typedef struct FirePuff {
+struct FirePuff {
     unsigned char active;
     Vec vel;
     Vec pos;
@@ -15,6 +15,6 @@ typedef struct FirePuff {
     float lift;
     float pad34;
     float fade;
-} FirePuff;
+};
 
 #endif /* GAME_TYPES_FIREPUFF_H */

@@ -14,12 +14,12 @@ enum CoinMilestoneType {
 /* The total coins that unlock the view change button. */
 enum { COINS_VIEW_UNLOCK = 4000 };
 
-typedef struct CoinMilestone {
+struct CoinMilestone {
     int threshold;
     int type;
     int param;
     CoinMilestone(int threshold_, int type_, int param_) : threshold(threshold_), type(type_), param(param_) {}
-} CoinMilestone;
+};
 
 extern "C" {
 extern CoinMilestone g_coinMilestones[93];

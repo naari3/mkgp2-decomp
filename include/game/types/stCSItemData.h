@@ -7,10 +7,10 @@
  * (degrees) and scale. The name is the original's: the placement editor in
  * clCSSceneTest.cpp prints its table as
  * `static const stCSItemData CSData_ItemData[ SI_END ] = {`. */
-typedef struct stCSItemData {
+struct stCSItemData {
     Vec pos;
     Vec rot;
     float scale;
-} stCSItemData;
+};
 
 #endif /* GAME_TYPES_SHOWXFORM_H */

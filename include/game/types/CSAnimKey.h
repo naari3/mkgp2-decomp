@@ -18,7 +18,7 @@
 #define CSANIM_HOLD 4
 #define CSANIM_END 5
 
-typedef struct CSAnimKey {
+struct CSAnimKey {
     int type;
     int count;
     float x;
@@ -30,6 +30,6 @@ typedef struct CSAnimKey {
     float g;
     float b;
     float a;
-} CSAnimKey;
+};
 
 #endif /* GAME_TYPES_CSANIMKEY_H */

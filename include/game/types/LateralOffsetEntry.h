@@ -3,11 +3,11 @@
 
 #include "game/types/KartCond.h"
 
-typedef struct LateralOffsetEntry {
+struct LateralOffsetEntry {
     KartCond cond;
     int rank;           /* the kart's race position, -1: any */
     float magnitude;
     int pad_10;
-} LateralOffsetEntry;
+};
 
 #endif /* GAME_TYPES_LATERALOFFSETENTRY_H */

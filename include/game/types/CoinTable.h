@@ -4,10 +4,10 @@
 /* One coin step: at or past `threshold` (a time, distance or count,
  * depending on the mini-game) the player gets `coins`. A table ends with
  * {-1, -1}. */
-typedef struct MiniGameStep {
+struct MiniGameStep {
     int threshold;
     int coins;
-} MiniGameStep;
+};
 
 /* What MiniGame_GetCoinTable points at for the current course:
  * a plain divisor (one coin every N, DK / RB / YI), the coins for 1 to 4

@@ -5,10 +5,10 @@
  * is set (the gold items, extraFlags 0-2), the unlock slot that holds item
  * baseId gives resultId instead: the green shell, banana and tarai become
  * their gold forms. */
-typedef struct UnlockRemap {
+struct UnlockRemap {
     int baseId;
     int flagIdx;
     int resultId;
-} UnlockRemap;
+};
 
 #endif /* GAME_TYPES_UNLOCKREMAP_H */

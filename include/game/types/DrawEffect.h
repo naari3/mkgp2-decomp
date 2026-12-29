@@ -24,7 +24,7 @@ typedef void (*DrawEffectCallback)(DrawEffect *);
  * `DrawEffectWork *work = &self->work;` once and go through it. The members
  * from 0x54 on mean what each callback makes of them; the names are the
  * common use. */
-typedef struct DrawEffectWork {
+struct DrawEffectWork {
     /* 0x00 */ union {
         void *target;  /* object the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
@@ -64,18 +64,18 @@ typedef struct DrawEffectWork {
         } hitSplash;
     };
     /* 0xC8 */ unsigned char pad_C8[0x38];
-} DrawEffectWork;
+};
 
 /* The work area of the rotating magnet ring that follows the magnet
  * item: its two model effects, the phases and the item's matrix. */
-typedef struct MagnetRingWork {
+struct MagnetRingWork {
     /* 0x00 */ DrawEffect *slotA;  /* model 0x90, ef_magnet_glow.dat */
     /* 0x04 */ DrawEffect *slotB;  /* model 0x91, ef_magnet_ring.dat */
     /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
     /* 0x0C */ float phaseSin;     /* sin-shaped phase */
     /* 0x10 */ float phases[3];    /* per-arm phases */
     /* 0x1C */ float mtx[16];      /* the item's matrix (4x4) */
-} MagnetRingWork;
+};
 
 struct DustCurve;
 struct DrawEffect {

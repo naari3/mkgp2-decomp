@@ -5,12 +5,12 @@
  * PlayerData::unlockFlags[flagIdx] and extraFlags[extraIdx] (-1 for none).
  * card_unpack (card2.cpp) walks the same rows to rebuild the unlock
  * flags from the extra flags read off the card. */
-typedef struct UnlockGrant {
+struct UnlockGrant {
     int id;
     int flagIdx;
     int extraIdx;
     int unused0; /* -1 in every row; nothing reads them */
     int unused1;
-} UnlockGrant;
+};
 
 #endif /* GAME_TYPES_UNLOCKGRANT_H */

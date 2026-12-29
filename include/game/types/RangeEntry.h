@@ -3,10 +3,10 @@
 
 #include "game/types/KartCond.h"
 
-typedef struct RangeEntry {
+struct RangeEntry {
     KartCond cond;
     int minValue;
     int maxValue;
-} RangeEntry;
+};
 
 #endif /* GAME_TYPES_RANGEENTRY_H */

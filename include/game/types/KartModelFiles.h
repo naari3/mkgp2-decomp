@@ -5,10 +5,10 @@
  * full, mid and low detail files ("cart_mario.dat", "cart_mario_mid.dat",
  * "cart_mario_low.dat"). KartDriver::InitFull loads the last two as its
  * lodMid/lodFar models. */
-typedef struct KartModelFiles {
+struct KartModelFiles {
     const char *full;
     const char *mid;
     const char *low;
-} KartModelFiles;
+};
 
 #endif /* GAME_TYPES_KARTMODELFILES_H */

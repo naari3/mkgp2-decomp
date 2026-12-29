@@ -6,19 +6,19 @@
 /* One sample of InputCmd's ring (InputCmd::PushSample): the steering,
  * accelerator and brake; code is passed with them (0 from the karts), live
  * is set when the sample is pushed (ClearSamples clears it). */
-typedef struct InputCmdSample {
+struct InputCmdSample {
     InputCmdSample();
     float steer, accel, brake;
     int code;
     unsigned char live;
     unsigned char pad11[3];
-} InputCmdSample;
+};
 
 extern "C"
 
 /* The input command reader of a kart (cmd.cpp; owned by clCarObject and
  * clCGameKP). */
-typedef struct InputCmd {
+struct InputCmd {
     InputCmd(int count);
     ~InputCmd();
     unsigned char pad00[0x10];
@@ -42,6 +42,6 @@ typedef struct InputCmd {
     int ScanDoubleAccel();
     int ScanAccelAddBrake();
     int ScanAccelAndBrake();
-} InputCmd;
+};
 
 #endif

@@ -11,7 +11,7 @@
  * copy of a scene light description and of everything the description points
  * at, and hands the copy to HSD_LObjLoadDesc; the members past 0x6C are not
  * accessed by name */
-typedef struct SceneLightEntry {
+struct SceneLightEntry {
     HSD_LObj *handle;                     /* 0x00 (result of HSD_LObjLoadDesc) */
     HSD_LightDesc desc;           /* 0x04 */
     HSD_WObjDesc position;        /* 0x20, desc.position -> here or 0 */
@@ -24,6 +24,6 @@ typedef struct SceneLightEntry {
     ~SceneLightEntry();
 
     int Init(HSD_LightDesc *desc);
-} SceneLightEntry;
+};
 
 #endif /* GAME_TYPES_SCENELIGHTENTRY_H */

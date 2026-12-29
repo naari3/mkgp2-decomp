@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLSOUNDDEF_H
 
 /* One sound effect's settings in g_soundDefs, by sound id (ClSound.cpp). */
-typedef struct ClSoundDef {
+struct ClSoundDef {
     unsigned int effect;
     unsigned char group;
     unsigned char mode; /* 2: SoundMgr_Play stops the other playing voices of the same group and category */
@@ -16,6 +16,6 @@ typedef struct ClSoundDef {
     unsigned char category;
     unsigned char reserved16[2];
     unsigned int attributes;
-} ClSoundDef;
+};
 
 #endif /* GAME_TYPES_CLSOUNDDEF_H */

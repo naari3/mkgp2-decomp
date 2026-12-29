@@ -14,10 +14,10 @@ enum SoundEventState {
 
 /* One queued sound request of ClSound (g_soundQueue); id 0xFFFFFFFF marks a
  * free entry. */
-typedef struct SoundEvent {
+struct SoundEvent {
     unsigned int id;
     int state; /* SoundEventState */
     int countdown;
-} SoundEvent;
+};
 
 #endif /* GAME_TYPES_SOUNDEVENT_H */

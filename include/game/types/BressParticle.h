@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-typedef struct BressParticle {
+struct BressParticle {
     unsigned char active;
     Vec v;
     Vec pos;
@@ -16,6 +16,6 @@ typedef struct BressParticle {
     float dvy;
     float dvz;
     int delay;
-} BressParticle;
+};
 
 #endif /* GAME_TYPES_BRESSPARTICLE_H */

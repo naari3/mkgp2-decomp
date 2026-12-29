@@ -3,7 +3,7 @@
 
 #include "game/types/TerrainCell.h"
 
-typedef struct TerrainGrid {
+struct TerrainGrid {
     int width;
     int height;
     float cellWidth;
@@ -13,14 +13,14 @@ typedef struct TerrainGrid {
     float offsetZ;
     TerrainCell *cells;
     int Index(int row, int col) { return row * width + col; }
-} TerrainGrid;
+};
 
 /* What Collision_SetGlobalData stores for the course: the grid and its
  * second argument (0 from every caller; nothing reads it). Terrain.cpp defines
  * the object. */
-typedef struct CollisionGlobals {
+struct CollisionGlobals {
     TerrainGrid *grid;
     int arg;
-} CollisionGlobals;
+};
 
 #endif /* GAME_TYPES_TERRAINGRID_H */

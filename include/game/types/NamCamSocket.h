@@ -14,7 +14,7 @@ enum NamCamSockState {
     NAMCAM_SOCK_SEND = 3,
     NAMCAM_SOCK_RECV = 4
 };
-typedef struct NamCamSocket {
+struct NamCamSocket {
     /* 0x00 */ unsigned char addrLen;  /* sockaddr passed to acConnect */
     /* 0x01 */ unsigned char family;
     /* 0x02 */ unsigned short port;
@@ -32,6 +32,6 @@ typedef struct NamCamSocket {
     /* 0x28 */ int timeout;
     /* 0x2C */ int countdown;      /* shutdown wait, frames */
     /* 0x30 */ int shutdownState;
-} NamCamSocket;
+};
 
 #endif /* GAME_TYPES_NAMCAMSOCKET_H */

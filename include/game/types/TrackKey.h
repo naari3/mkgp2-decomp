@@ -3,11 +3,11 @@
 
 /* One key of a joint animation track: the tracks are static data, ended by
  * a key with frame -1 (docs/notes/port_abi.md, "Word tables read as bytes"). */
-typedef struct TrackKey {
+struct TrackKey {
     short frame;
     short reserved;
     float value;
-} TrackKey;
+};
 
 /* The nine channel tracks of one joint (null where the channel does not
  * move), a joint name bound to its tracks, and a joint name bound to the

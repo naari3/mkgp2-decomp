@@ -7,13 +7,13 @@
  * at load time. A row with no filename ends the table. */
 struct clNormal3D;
 struct HSD_JObj;
-typedef struct CourseObject {
+struct CourseObject {
     unsigned char mode;
     char reserved[3];
     float nearZ, farZ;
     struct clNormal3D *model;
     struct HSD_JObj *joint;
     const char *filename, *jointName;
-} CourseObject;
+};
 
 #endif /* GAME_TYPES_COURSEOBJECT_H */
