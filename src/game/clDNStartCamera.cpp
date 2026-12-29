@@ -134,6 +134,8 @@ void clDNStartCamera::Update() {
     }
 }
 
+/* Draws the camera model, then its six flashes as copies of the flash
+ * model at their owners' positions. */
 void clDNStartCamera::Draw() {
     Mtx m;
 

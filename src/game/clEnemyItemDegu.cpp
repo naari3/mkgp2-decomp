@@ -19,6 +19,7 @@ int g_deguItemIndex;
 #include <dolphin/mtx.h>
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
+/* Starts empty and finds the race slot that the kart owns. */
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o;
     visual = a;
@@ -29,7 +30,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
     state = STATE_EMPTY;
     grantedItem = 0;
     cooldown = 0;
-    for (int i = 0; i < 0x80; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *p = GetRaceContextPtr()->GetIfAlive(i);
         if (p != 0 && (unsigned int)p->ownerKart == o) {
             selfId = i;
@@ -175,7 +176,7 @@ void clEnemyItemDegu::SetTarget(unsigned int id) {
 
     if (state == STATE_HELD) {
         targetId = -1;
-        for (int i = 0; i < 0x80; i++) {
+        for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && (unsigned int)slot->ownerKart == id) {
                 targetId = i;

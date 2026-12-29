@@ -49,6 +49,8 @@ template <class T> T Min(const T &a, const T &b) {
 }
 template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 
+/* The cell of a 3x3 grid that p is in (column by x, row by z), -1 outside
+ * the grid. */
 static inline int AreaIndexV(const Vec &p) {
     int ix = -1;
     int iz = ix;
@@ -360,6 +362,8 @@ unsigned char clDNFlash::Check() {
     return prev != 1;
 }
 
+/* Draws each of the 20 live flashes as a copy of the effect model at its
+ * owner's position, scaled and faded. */
 void clDNFlash::Draw() {
     Mtx m;
 

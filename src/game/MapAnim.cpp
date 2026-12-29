@@ -712,6 +712,8 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
     return 0;
 }
 
+/* A task per named joint of the group's track list, animating that joint;
+ * a name the model lacks is reported and skipped. */
 void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D *model) {
     const TrackBinding *cursor;
     const TrackBinding *first = entry->tracks;
@@ -723,7 +725,7 @@ void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D 
         HSD_JObj *joint = model->ResolveJointByName(cursor->name);
         if (!joint) {
             DebugPrintf("  [ Anim Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", cursor->name,
-                        0x18E);
+                        398);
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, cursor->tracks);

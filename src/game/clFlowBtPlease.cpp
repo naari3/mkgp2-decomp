@@ -161,6 +161,8 @@ inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from
 inline float RankingPlacement::RankingPlacementY() const { return y; }
 inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
+/* Moves the plate's kart model along x from `from` to `to` and builds its
+ * matrix: scale 0.45, the placement's x and y rotations, then the position. */
 static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     Mtx scale, rotate, translate;
     self->value = self->from * (1.0f - self->time) + self->to * self->time;
@@ -234,6 +236,8 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     }
 }
 
+/* Moves the plate's sprites and three text lines with the slide track and
+ * advances their animations, then the kart model. */
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
     float x = tracks[3].value;
     back->SetPos(x, y);

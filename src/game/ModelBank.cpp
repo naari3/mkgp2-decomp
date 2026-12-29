@@ -96,6 +96,7 @@ static void ItemModelList(ObjEntry **e, int i) {
     }
 }
 
+/* Deletes each set's item box and its item models. */
 inline ItemModelSet::~ItemModelSet() {
     ObjEntry *e;
     clNormal3D **o;

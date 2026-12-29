@@ -272,6 +272,8 @@ void clCSOrgKartModel::SetScale(float x, float y, float z) {
     }
 }
 
+/* Turns the kart, its tires and, if loaded, the driver and the driver's
+ * animation to the same angles. */
 void clCSOrgKartModel::SetRotation(float x, float y, float z) {
     if (kart != 0) {
         kart->SetJObjRotationX(x);

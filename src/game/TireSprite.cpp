@@ -64,6 +64,7 @@ void TireSprite_Load() {
     DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
+/* Frees the two palettes and their textures and TLUTs. */
 void TireSprite_Release() {
     for (int i = 0; i < 2; i++) {
         if (g_tireSpritePalettes[i]) {

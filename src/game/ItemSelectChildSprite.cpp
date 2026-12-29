@@ -268,6 +268,8 @@ void ItemSelectChildOverlay::SetEnabled(unsigned char enabled) {
     }
 }
 
+/* Places the two effect sprites, squashed from below by the fade, and
+ * marks the effect finished once the fade reaches 1. */
 inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
     ItemSelectChildEffect *effect = this->effect;
     float sx = effect->scale;

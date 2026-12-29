@@ -69,6 +69,9 @@ clCpopFail1::~clCpopFail1() {}
 
 void clCpopFail1::Finish() { delete this; }
 
+/* Draws the failure word ("MISS" in the rival challenge, "TIME UP!" when
+ * card play is available, else "FAILURE!") moving and stretching along its
+ * schedules; done when the movement ends. */
 void clCpopFail1::Update() {
     ResCtrl rc;
     if (g_cupId == CUP_RB_CHALLENGE) {

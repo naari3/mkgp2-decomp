@@ -20,6 +20,8 @@ static const Vec2 sTitlePos = {132.0f, 448.0f};
 static const float sCharScale[2] = {0.8f, 0.6f};
 static const float sCharWidth[2] = {16.0f, 9.96f};
 
+/* Places the title plate and its letters, slid left by the slide counter
+ * and scaled (the letters smaller, by language). */
 inline void clTitleDisp2::UpdateSprites() {
     if (title >= 0) {
         float x, y;

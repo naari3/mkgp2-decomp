@@ -85,6 +85,8 @@ void clResultInterface::Update() {
         clButtonLamp::GetInstance()->Update();
     }
 }
+/* The backdrop, the current result scene, the item roulette, the timer,
+ * the queued scenes, then sprites and models layer by layer. */
 void clResultInterface::Draw() {
     if (!done) {
         g_flashFx->Draw();

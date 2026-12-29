@@ -76,6 +76,8 @@ DisplayContext::~DisplayContext() {
     }
 }
 
+/* Formats a text line and queues it for Flush; the queue takes one line
+ * less than it has room for (count < DISPLAY_TEXT_ENTRIES - 1). */
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[sizeof(ctx->current.text)];
     va_list args;
