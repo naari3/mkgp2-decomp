@@ -416,6 +416,12 @@ inline void clFlowRoulette::ShowRow(int row) {
     textures[row][3]->color = 0xFFFFFFFF;
 }
 
+inline void clFlowRoulette::StopSlot(int slot) {
+    random[slot]->StopRoll();
+    CommitSlotAnim(slot, selected[slot]);
+}
+
+
 
 
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or
@@ -445,8 +451,7 @@ int clFlowRoulette::Decide() {
         }
         if (this->stage == STAGE_STOP1) {
             UI_StopRouletteSpinSE();
-            this->random[0]->StopRoll();
-            this->CommitSlotAnim(0, this->selected[0]);
+            StopSlot(0);
             this->countdown = 180;
         }
         if (this->stage == STAGE_HURRY2 && this->countdown > 151) {
@@ -458,12 +463,10 @@ int clFlowRoulette::Decide() {
     }
     if (this->countdown != 0) {
         if (150.0f == (float)--this->countdown) {
-            this->random[1]->StopRoll();
-            this->CommitSlotAnim(1, this->selected[1]);
+            StopSlot(1);
             ShowRow(0);
         } else if (120.0f == (float)this->countdown) {
-            this->random[2]->StopRoll();
-            this->CommitSlotAnim(2, this->selected[2]);
+            StopSlot(2);
             ShowRow(1);
             this->groups[3]->Reload(0x45);
             SpriteHandle_SetCornerAlpha(this->sprite[0], 0);
