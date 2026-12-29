@@ -208,9 +208,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {

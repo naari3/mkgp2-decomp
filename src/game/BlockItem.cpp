@@ -202,9 +202,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (context->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(item, 1);
-        }
+        Item_BackOnTrackAfter(item, context->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Item_KnockUp(item, 0.2f);

@@ -16,6 +16,7 @@
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
+#include "game/ItemMotionInline.h"
 
 /* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
  * (Item_Tick_Unibo); a use (ITEM_LAUNCH_RELEASE) spawns three ITEM_UNIBO_HIT
@@ -99,9 +100,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
     }
-    if (w->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, w->timers[1]);
     if (w->timers[3] == 0) {
         if (!w->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
             w->timers[0] = 0;

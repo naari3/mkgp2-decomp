@@ -221,9 +221,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (sub->timers[2] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, sub->timers[2]);
         if (sub->child != 0) {
             int hit2 = sub->child->CheckCollision();
             switch (hit2) {

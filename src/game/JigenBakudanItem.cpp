@@ -344,7 +344,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         }
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item, 1); break;
         }
-        if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
+        Item_BackOnTrackAfter(item, context->timers[2]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {

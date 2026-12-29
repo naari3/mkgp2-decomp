@@ -207,9 +207,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (w->timers[1] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
+    Item_BackOnTrackAfter(self, w->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
         if (self->hitSource == ITEMHIT_SRC_ITEM) {

@@ -172,9 +172,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[2] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
             w->StopRollSE();

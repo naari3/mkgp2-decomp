@@ -58,6 +58,15 @@ static inline void Item_FlyFreeFor(ItemObject *item, unsigned int *timer, unsign
     *timer = frames;
 }
 
+/* The other end of Item_FlyFreeFor: puts the item back on the track once
+ * `timer` has run out. */
+static inline void Item_BackOnTrackAfter(ItemObject *item, unsigned int timer)
+{
+    if (timer == 0) {
+        ItemTracker_SetTrackPhase(item, 1);
+    }
+}
+
 /* The item was struck: take the hit's push, then throw it up keeping
  * `keep` of its ground speed. */
 static inline void Item_KnockUp(ItemObject *item, float keep)

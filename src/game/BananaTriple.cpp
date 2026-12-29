@@ -358,9 +358,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if (w->timers[2] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
+        Item_BackOnTrackAfter(self, w->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);

@@ -191,9 +191,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (state->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(item, 1);
-        }
+        Item_BackOnTrackAfter(item, state->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {

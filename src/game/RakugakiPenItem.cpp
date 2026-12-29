@@ -209,9 +209,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (work->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(item, 1);
-        }
+        Item_BackOnTrackAfter(item, work->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
