@@ -29,11 +29,6 @@
 #include "game/types/teSingleton.h"
 #include "game/KartItem.h"
 
-struct DrawEffect;
-/* game/DrawEffectKartFx.h declares these on another view of the effect */
-/* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
-struct clNormal3D;
-
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */
 enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
@@ -43,10 +38,6 @@ void KartVisual_RenderCallback(void *e);
 
 /* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
 extern unsigned int g_kartVisualSecondaryCount;
-class clDrawManager;
-/* game/DrawEffectKartFx.h declares these on another view of the effect */
-
-/* libm's double cos and sin; the unit takes no math header */
 
 /* The pointers are const themselves, like C++ references: with plain float *
  * parameters the three stores are dropped after inlining. */
@@ -142,7 +133,6 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
     }
 }
 
-/* 0x80058DDC size:0xC */
 void KartVisual::TriggerShadowArea() {
     shadowAreaFrames = 2;
 }
@@ -435,7 +425,6 @@ void KartVisual::ClearItemVisual(int item) {
     }
 }
 
-/* 0x80058510 size:0x24 */
 void KartVisual::SetSecondaryVisualState(int v, unsigned char reset) {
     if (v == 0) {
         return;
@@ -446,7 +435,7 @@ void KartVisual::SetSecondaryVisualState(int v, unsigned char reset) {
     secondaryVisualState = v;
 }
 
-/* 0x80057A8C: the kart's model matrix: scale, lean, then the position. GC/2.6
+/* the kart's model matrix: scale, lean, then the position. GC/2.6
  * gives the const effect parameter its own alias set, allowing the three scale
  * loads to run between the identity stores. */
 void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
@@ -479,7 +468,6 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     out->m[3][2] += z;
 }
 
-/* 0x80057A4C size:0x40 */
 void KartVisual::SetScale(unsigned char now, float x, float y, float z) {
     if (now == 1) {
         scale.Set(x, y, z);
@@ -490,7 +478,6 @@ void KartVisual::SetScale(unsigned char now, float x, float y, float z) {
     }
 }
 
-/* 0x80057A18 size:0x34 */
 void KartVisual::TriggerWheelScaleAnim(float v) {
     wheelScaleMode = WHEELSCALE_TARGET;
     targetWheelScale = v;
@@ -501,25 +488,21 @@ void KartVisual::TriggerWheelScaleAnim(float v) {
     }
 }
 
-/* 0x80057A08 size:0x10 */
 void KartVisual::SetSpinAngle(float v) {
     previousSpinAngle = spinAngle;
     spinAngle = v;
 }
 
-/* 0x80057A00 size:0x8 */
 float KartVisual::GetSpinAngle() {
     return spinAngle;
 }
 
-/* 0x800579D8 size:0x28 */
 void KartVisual::SetSquashY(float y) {
     scaleMode = KARTSCALE_UNSQUASH;
     targetScale.Set(1.0f, y, 1.0f);
     scale.Set(1.0f, y, 1.0f);
 }
 
-/* 0x80057960 size:0x78 */
 void KartVisual::SpawnHitEffect(float x, float y, float z, float centerX, float centerY, float centerZ,
                                    float scale) {
     if (x14) {
@@ -528,42 +511,36 @@ void KartVisual::SpawnHitEffect(float x, float y, float z, float centerX, float 
     }
 }
 
-/* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. The pointer-to-const
+/* copies a 4x4 matrix to e+0x1C. The pointer-to-const
  * source gets its own alias set (GC/2.6), so each load runs one ahead of the
  * previous store. */
 void KartVisual::SetModelMatrix(const float *m) {
     modelMatrix.Set(*(const Matrix44 *)m);
 }
 
-/* 0x800578D4 size:0x8 */
 void KartVisual::SetSteer(float v) {
     steer = v;
 }
 
-/* 0x800578C4 size:0x10 */
 void KartVisual::SetMatrixRow(float x, float y, float z) {
     matrixRow.Set(x, y, z);
 }
 
-/* 0x8005785C size:0x68 */
 void KartVisual::ResetTireStrength(float a, float b) {
     SetTireStrengthAndRate(a, b);
     tireStrength = initialTireStrength;
 }
 
-/* 0x800577FC size:0x60 */
 void KartVisual::SetTireStrengthAndRate(float a, float b) {
     initialTireStrength = Saturate<float>(a, 0.0f, 1.0f);
     tireRate = Saturate<float>(b, 0.0f, 1.0f);
 }
 
-/* 0x800577C8 size:0x34 */
 void KartVisual::SuppressTireEffect() {
     suppressTireEffect = 1;
     effect->SetTerrainTypes(0, 0);
 }
 
-/* 0x800577B0 size:0x18 */
 void KartVisual::SetFullTireStrength(unsigned char on) {
     fullTireStrength = on;
     if (!on) {
@@ -571,12 +548,10 @@ void KartVisual::SetFullTireStrength(unsigned char on) {
     }
 }
 
-/* 0x800577A8 size:0x8 */
 void KartVisual::SetTargetLean(float v) {
     targetLean = v;
 }
 
-/* 0x8005778C size:0x1C */
 void KartVisual::ResumeTireEffect(float v) {
     if (suppressTireEffect == 1) {
         pendingTireStrength = v;
@@ -584,13 +559,11 @@ void KartVisual::ResumeTireEffect(float v) {
     suppressTireEffect = 0;
 }
 
-/* 0x80057738 size:0x54 */
 void KartVisual::SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags) {
     leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(leftFlags));
     rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(rightFlags));
 }
 
-/* 0x8005771C size:0x1C */
 void KartVisual::SetDashFx(unsigned char on) {
     dashFx = on;
     if (dashFx == 1) {
@@ -598,7 +571,6 @@ void KartVisual::SetDashFx(unsigned char on) {
     }
 }
 
-/* 0x800576D8 size:0x44 */
 void KartVisual::PulseDashFx() {
     effect->SetDashFx(0);
     dashFx = 1;
@@ -842,8 +814,7 @@ void KartVisual::Tick(int display) {
     }
 }
 
-/* KartVisual::SubmitRender @ 0x80056F40: queue KartVisual_RenderCallback
- * at the effect's joint position unless the race is seen from this kart's driver seat. */
+/* Queues KartVisual_RenderCallback at the effect's joint position unless the race is seen from this kart's driver seat. */
 void KartVisual::SubmitRender() {
     Vec pos;
 
@@ -854,12 +825,11 @@ void KartVisual::SubmitRender() {
     }
 }
 
-/* 0x80056F1C size:0x24 */
 void KartVisual_RenderCallback(void *e) {
     ((clNormal3D *)e)->RenderJObjTree(7);
 }
 
-/* KartVisual::KartVisual @ 0x80056EC0 (size 0x5C). The three Vec3c members have
+/* The three Vec3c members have
  * an empty destructor (the shared Vec3c::~Vec3c), which gives the exception
  * table its destroy-member actions. */
 KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y, int character,
@@ -875,8 +845,7 @@ KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y
     InitDetails(drv, x, y, z);
 }
 
-/* KartVisual::InitDetails @ 0x80056CB0 (size 0x210). The spawn position
- * comes in f1..f3, passed straight through from the constructor. */
+/* The spawn position comes straight through from the constructor. */
 void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     Vec pos = { x, y, z };
     effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
