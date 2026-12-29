@@ -23,47 +23,54 @@
 #include "game/CourseUiTables.h"
 #include "game/clGame.h"
 
-/* The cup id of course select slot i (each slot has a normal and a mirror row). */
-#include "game/sprite/Sprite.h"
-#include "game/CreditHud.h"
 /* One course row of the course select: the course's thumbnail, map and
- * name resources, which stand in for Mario Beach's (RES_COURSE_THUMB_,
- * _MAP_ and _NAME_MARIO_BEACH) in the row sprite's animation (SetAnimParam;
+ * name resources, which stand in for Mario Highway's (RES_COURSE_THUMB_,
+ * _MAPSEL_MR_1 and _NAMESEL_MR_2) in the row sprite's animation (SetAnimParam;
  * thumb and thumb + 6 are preloaded), then its position. */
-struct RowLayout { short thumb,map,name,pad; float x,y,alternateY; };
-struct RowAnimation { int resource; float scale; };
-extern "C" {
-extern RowLayout g_courseRowLayouts[];
-extern RowAnimation g_courseRowAnims[];
-}
+struct RowLayout {
+    short thumb, map, name;
+    float x, y;
+    float alternateY; /* selected, chosen or leaving */
+};
+/* A row state's animation, by RowState. */
+struct RowAnimation {
+    int resource;
+    float scale;
+};
 inline void SetRowScale(Sprite *p, float scale) {
     p->scaleX = scale; p->scaleY = scale;
 }
 /* === .data 0x8049B1E0 === */
 extern "C" {
 RowLayout g_courseRowLayouts[18] = {
-    {RES_COURSE_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1, RES_COURSE_NAMESEL_YI_1, 0, 92.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2, RES_COURSE_NAMESEL_YI_2, 0, 158.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_MR_1, RES_COURSE_MAPSEL_MR_1, RES_COURSE_NAMESEL_MR_1, 0, 214.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_MR_2, RES_COURSE_MAPSEL_MR_2, RES_COURSE_NAMESEL_MR_2, 0, 282.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_DN_1, RES_COURSE_MAPSEL_DN_1, RES_COURSE_NAMESEL_DN_1, 0, 336.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_DN_2, RES_COURSE_MAPSEL_DN_2, RES_COURSE_NAMESEL_DN_2, 0, 404.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_DK_1, RES_COURSE_MAPSEL_DK_1, RES_COURSE_NAMESEL_DK_1, 0, 458.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_DK_2, RES_COURSE_MAPSEL_DK_2, RES_COURSE_NAMESEL_DK_2, 0, 526.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_WC_1, RES_COURSE_MAPSEL_WC_1, RES_COURSE_NAMESEL_WC_1, 0, 742.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_WC_2, RES_COURSE_MAPSEL_WC_2, RES_COURSE_NAMESEL_WC_2, 0, 818.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_PC_1, RES_COURSE_MAPSEL_PC_1, RES_COURSE_NAMESEL_PC_1, 0, 874.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_PC_2, RES_COURSE_MAPSEL_PC_2, RES_COURSE_NAMESEL_PC_2, 0, 932.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_KP_1, RES_COURSE_MAPSEL_KP_1, RES_COURSE_NAMESEL_KP_1, 0, 986.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_KP_2, RES_COURSE_MAPSEL_KP_2, RES_COURSE_NAMESEL_KP_2, 0, 1054.0f, 260.0f, 245.0f},
-    {RES_COURSE_THUMB_RB_1, RES_COURSE_MAPSEL_RB_1, RES_COURSE_NAMESEL_RB_1, 0, 1108.0f, 168.0f, 188.0f},
-    {RES_COURSE_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2, RES_COURSE_NAMESEL_RB_2, 0, 1176.0f, 260.0f, 245.0f},
-    {0, 0, 0, 0, 0.0f, 0.0f, 0.0f},
-    {0, 0, 0, 0, 0.0f, 0.0f, 0.0f}
+    {RES_COURSE_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1, RES_COURSE_NAMESEL_YI_1, 92.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2, RES_COURSE_NAMESEL_YI_2, 158.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_MR_1, RES_COURSE_MAPSEL_MR_1, RES_COURSE_NAMESEL_MR_1, 214.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_MR_2, RES_COURSE_MAPSEL_MR_2, RES_COURSE_NAMESEL_MR_2, 282.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_DN_1, RES_COURSE_MAPSEL_DN_1, RES_COURSE_NAMESEL_DN_1, 336.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_DN_2, RES_COURSE_MAPSEL_DN_2, RES_COURSE_NAMESEL_DN_2, 404.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_DK_1, RES_COURSE_MAPSEL_DK_1, RES_COURSE_NAMESEL_DK_1, 458.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_DK_2, RES_COURSE_MAPSEL_DK_2, RES_COURSE_NAMESEL_DK_2, 526.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_WC_1, RES_COURSE_MAPSEL_WC_1, RES_COURSE_NAMESEL_WC_1, 742.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_WC_2, RES_COURSE_MAPSEL_WC_2, RES_COURSE_NAMESEL_WC_2, 818.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_PC_1, RES_COURSE_MAPSEL_PC_1, RES_COURSE_NAMESEL_PC_1, 874.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_PC_2, RES_COURSE_MAPSEL_PC_2, RES_COURSE_NAMESEL_PC_2, 932.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_KP_1, RES_COURSE_MAPSEL_KP_1, RES_COURSE_NAMESEL_KP_1, 986.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_KP_2, RES_COURSE_MAPSEL_KP_2, RES_COURSE_NAMESEL_KP_2, 1054.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_RB_1, RES_COURSE_MAPSEL_RB_1, RES_COURSE_NAMESEL_RB_1, 1108.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2, RES_COURSE_NAMESEL_RB_2, 1176.0f, 260.0f, 245.0f},
+    {0, 0, 0, 0.0f, 0.0f, 0.0f},
+    {0, 0, 0, 0.0f, 0.0f, 0.0f}
 };
 RowAnimation g_courseRowAnims[8] = {
-    {0, 1.0f}, {34, 1.0f}, {151, 1.0f}, {152, 1.0f},
-    {150, 1.0f}, {364, 0.6f}, {440, 0.6f}, {113, 0.6f}
+    { 0, 1.0f }, /* ROW_NONE */
+    { SPR_ANI_COURSEIMG_START, 1.0f }, /* ROW_APPEAR */
+    { SPR_ANI_SEL_COURSEIMG_LOOP, 1.0f }, /* ROW_SELECTED */
+    { SPR_ANI_SEL_COURSEIMG_OK, 1.0f }, /* ROW_CHOSEN */
+    { SPR_ANI_SEL_COURSEIMG_END, 1.0f }, /* ROW_LEAVE */
+    { SPR_TAB_COURSEIMG_STD, 0.6f }, /* ROW_IDLE */
+    { SPR_TAB_NONSEL_COURSEIMG_LOOP, 0.6f }, /* ROW_UNSELECTED */
+    { SPR_ANI_NONSEL_COURSEIMG_END, 0.6f }, /* ROW_DISMISS */
 };
 short g_cupMapIds[8][2] = {
     {RES_CUPSEL_ICON_YI, RES_CUPSEL_NAME_YI}, {RES_CUPSEL_ICON_MR, RES_CUPSEL_NAME_MR},
@@ -893,6 +900,17 @@ static inline void SetRowPictures(CourseSlot *row, RowLayout *layout) {
     row->sprite->Preload();
 }
 
+/* Shows the row with the course's pictures, at the start of the animation. */
+static inline void StartRow(CourseSlot *row, RowLayout *layout, const RowAnimation &anim) {
+    if (!row->sprite) {
+        row->sprite = new Sprite(anim.resource, 0, 0);
+    } else {
+        row->sprite->SetupAnim(anim.resource, 0, 0);
+    }
+    SetRowPictures(row, layout);
+    SetRowScale(row->sprite, anim.scale);
+}
+
 /* Starts a row's animation for state (see RowState) from g_courseRowAnims,
  * at its place in g_courseRowLayouts moved by scrollX; the selected,
  * chosen and leaving rows stand at the alternate height. Returns 0 when
@@ -915,26 +933,14 @@ int clFlowCourse::SetRowState(int index, int state) {
     case ROW_APPEAR: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[1].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[1].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[1].scale);
+        StartRow(row, layout, animations[ROW_APPEAR]);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         break;
     }
     case ROW_SELECTED: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[2].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[2].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[2].scale);
+        StartRow(row, layout, animations[ROW_SELECTED]);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);
         break;
@@ -942,39 +948,21 @@ int clFlowCourse::SetRowState(int index, int state) {
     case ROW_CHOSEN: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[3].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[3].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[3].scale);
+        StartRow(row, layout, animations[ROW_CHOSEN]);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         break;
     }
     case ROW_LEAVE: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[4].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[4].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[4].scale);
+        StartRow(row, layout, animations[ROW_LEAVE]);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         break;
     }
     case ROW_IDLE: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[5].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[5].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[5].scale);
+        StartRow(row, layout, animations[ROW_IDLE]);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
         break;
@@ -982,13 +970,7 @@ int clFlowCourse::SetRowState(int index, int state) {
     case ROW_UNSELECTED: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[6].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[6].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[6].scale);
+        StartRow(row, layout, animations[ROW_UNSELECTED]);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
         break;
@@ -996,13 +978,7 @@ int clFlowCourse::SetRowState(int index, int state) {
     case ROW_DISMISS: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
-        if (!row->sprite) {
-            row->sprite = new Sprite(animations[7].resource, 0, 0);
-        } else {
-            row->sprite->SetupAnim(animations[7].resource, 0, 0);
-        }
-        SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[7].scale);
+        StartRow(row, layout, animations[ROW_DISMISS]);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         break;
     }
@@ -1012,7 +988,8 @@ int clFlowCourse::SetRowState(int index, int state) {
 
 /* Steps a row's animation; when it ends, APPEAR goes on to IDLE, CHOSEN
  * to SELECTED, and LEAVE and DISMISS free the row. Returns 0 once the row
- * is empty. */
+ * is empty. The two starts are written out: with StartRow the function is
+ * small enough for the compiler to put it inside Update. */
 int clFlowCourse::AdvanceRow(int index) {
     CourseSlot *row = &slots[index];
     if (!row->sprite) {
@@ -1026,12 +1003,12 @@ int clFlowCourse::AdvanceRow(int index) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) {
-            row->sprite = new Sprite(animations[5].resource, 0, 0);
+            row->sprite = new Sprite(animations[ROW_IDLE].resource, 0, 0);
         } else {
-            row->sprite->SetupAnim(animations[5].resource, 0, 0);
+            row->sprite->SetupAnim(animations[ROW_IDLE].resource, 0, 0);
         }
         SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[5].scale);
+        SetRowScale(row->sprite, animations[ROW_IDLE].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
         break;
@@ -1042,12 +1019,12 @@ int clFlowCourse::AdvanceRow(int index) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) {
-            row->sprite = new Sprite(animations[2].resource, 0, 0);
+            row->sprite = new Sprite(animations[ROW_SELECTED].resource, 0, 0);
         } else {
-            row->sprite->SetupAnim(animations[2].resource, 0, 0);
+            row->sprite->SetupAnim(animations[ROW_SELECTED].resource, 0, 0);
         }
         SetRowPictures(row, layout);
-        SetRowScale(row->sprite, animations[2].scale);
+        SetRowScale(row->sprite, animations[ROW_SELECTED].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);
         break;
