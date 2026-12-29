@@ -83,7 +83,7 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     pos.z = layer->depth;
     PSMTXMultVec(inv, &pos, &pos);
     scale = frustum->left.z * -layer->depth / frustum->left.x / 5.0f;
-    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)HSD_DObjGetMObj(dobjs[0])), layer->u, layer->v);
+    TObjTranslate(HSD_MObjGetTObj(HSD_DObjGetMObj(dobjs[0])), layer->u, layer->v);
 }
 
 /* Draws the rain overlay at its place and size, one pass per drop layer with

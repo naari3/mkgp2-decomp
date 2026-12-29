@@ -107,7 +107,7 @@ int TCPConn::Reset() {
         ret = 0;
     } else {
         state = PCBCONN_CLOSE;
-        unsigned char timerRunning = (unsigned char)GlobalTimer_IsRunning();
+        unsigned char timerRunning = GlobalTimer_IsRunning();
         if (timerRunning) {
             closeCount = 0;
         } else {
@@ -164,13 +164,13 @@ inline unsigned short *TCPConn::PeekHeader()
     unsigned short avail = recvWritePosition - readPosition;
     unsigned short *msgPtr = (unsigned short *)(buffer + readPosition);
     if (avail < 4) {
-        return (unsigned short *)0;
+        return 0;
     }
     if (avail < msgPtr[1]) {
-        return (unsigned short *)0;
+        return 0;
     }
     if (*msgPtr == 0) {
-        return (unsigned short *)0;
+        return 0;
     }
     return msgPtr;
 }
@@ -183,7 +183,7 @@ unsigned short TCPConn::PeekRxMessage(unsigned short *out_msgType, unsigned char
         return 0;
     }
     unsigned short *msgPtr = PeekHeader();
-    if (msgPtr == (unsigned short *)0) {
+    if (msgPtr == 0) {
         return 0;
     }
     if (out_msgType) {
@@ -204,13 +204,13 @@ unsigned char TCPConn::ConsumeRxMessage() {
     unsigned int avail = (recvWritePosition - readPosition) & 0xffff;
     unsigned short *msgPtr = (unsigned short *)(buffer + readPosition);
     if (avail < 4) {
-        msgPtr = (unsigned short *)0;
+        msgPtr = 0;
     } else if (avail < msgPtr[1]) {
-        msgPtr = (unsigned short *)0;
+        msgPtr = 0;
     } else if (*msgPtr == 0) {
-        msgPtr = (unsigned short *)0;
+        msgPtr = 0;
     }
-    if (msgPtr == (unsigned short *)0) {
+    if (msgPtr == 0) {
         return 0;
     }
     readPosition += msgPtr[1];

@@ -421,7 +421,7 @@ clGameTimeAttack::~clGameTimeAttack()
     delete g_taItemIcon;
     ProcessSystemTick("map free!");
     if (g_taShadowLight != 0) {
-        HsdRef_Unref((HSD_Obj *)g_taShadowLight);
+        HsdRef_Unref(g_taShadowLight);
         g_taShadowLight = 0;
     }
     ItemObjectManager_Reset();

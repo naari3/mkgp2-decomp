@@ -158,7 +158,7 @@ void clRnkDisp::Update() {
     ScaleCounter_ContinuePop(scale);
     alpha->Step();
     if (alpha->Done()) {
-        unsigned char value = (unsigned char)alpha->Value();
+        unsigned char value = alpha->Value();
         if (value == 255) {
             alpha->Set(255, 0, 2);
         } else if (value == 0) {
