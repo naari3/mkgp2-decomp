@@ -702,6 +702,11 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     return 1;
 }
 
+/* Copies the animation pose to the drawn model. */
+inline void KartDriver::ApplyPose() {
+    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+}
+
 /* Copies the animation pose to the root `to`. */
 void KartDriver::BlendRoots(HSD_JObj *to) {
     this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), to, 0.0f, 0);
@@ -740,7 +745,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     }
     this->freezeAnim = 1;
     this->animation->DriveAnimAndSkin(30.0f, 0.0f, this->parts[0]);
-    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+    ApplyPose();
     HeapStats_DumpForTag("model", heap);
     FindModelJoints(characterId);
     FindBaseJoints(characterId);
@@ -966,7 +971,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->turnBank + this->holdPose]);
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), 1.0f - this->turnTransition, this->driver->GetRootJObj());
                     } else {
-                        this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                        ApplyPose();
                     }
                     if ((this->turnTransition -= 0.1f) <= 0.0f) {
                         this->turnTransition = 0.0f;
@@ -974,7 +979,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     }
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
-                    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                    ApplyPose();
                 }
             }
         }

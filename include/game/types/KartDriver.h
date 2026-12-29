@@ -261,6 +261,7 @@ struct KartDriver {
     void FindHandJoints(int characterId);
     void FindModelJoints(int characterId);
     void BlendRoots(struct HSD_JObj *to);
+    void ApplyPose();
     void StepLoop();
     void StepTransition();
     /* Members from free functions (tools/helpers/to_member.py). */
