@@ -6,6 +6,7 @@
 /* Updates of a draw effect's VFX slot that the effect ticks repeat. In
  * their own header so that only their users carry the inlines. */
 
+#include "game/MathLib.h"
 #include "game/types/DrawEffect.h"
 
 #include "game/types/KartDriver.h"
@@ -47,6 +48,16 @@ inline void DrawEffect::HideAndFree()
 {
     slot.visible = 0;
     Free();
+}
+
+/* Gives the effect one of two models, picked at random. */
+inline void DrawEffect::BindEither(int a, int b)
+{
+    if (Rand_RangeIntMax(16) % 2) {
+        slot.BindResourceEx(a);
+    } else {
+        slot.BindResourceEx(b);
+    }
 }
 
 /* Fades the slot out by `step`; 1 once it is gone. */

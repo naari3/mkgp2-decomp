@@ -538,8 +538,7 @@ void clCGameYI::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
-            env->RenderSubsystemPass4_Timed();
-            Challenge_DrawScreenEffects();
+            Challenge_DrawOverCourse(env);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             SpriteHandle_DrawSingleLayer(1);

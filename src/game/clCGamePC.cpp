@@ -319,8 +319,7 @@ int clCGamePC::Update() {
     if (g_raceEnded != 1) {
         DriveKart(input, car, scene);
     } else {
-        Challenge_CoastKart(car, 0.5f);
-        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
+        Challenge_RollPastGoal(car, 0.5f, goalCamera, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
     obstacles->Update();
@@ -432,8 +431,7 @@ void clCGamePC::Draw() {
         environment->RenderSubsystemPass2_Timed();
         obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();
-        environment->RenderSubsystemPass4_Timed();
-        Challenge_DrawScreenEffects();
+        Challenge_DrawOverCourse(environment);
         scene->Render();
     }
     Challenge_DrawHudAndFade(hud);

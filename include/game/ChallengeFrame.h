@@ -13,10 +13,12 @@
 #include "game/RaceClock.h"
 #include "game/clDrawManager.h"
 #include "game/clGame.h"
+#include "game/ChallengeGoalCamera.h"
 #include "game/SceneDrawInline.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
+#include "game/types/KartDriver.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/teSingleton.h"
 #include "sysdolphin/baselib/state.h"
@@ -46,6 +48,13 @@ static inline void Challenge_DrawScreenEffects()
     teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
 }
 
+/* What lies over the course: its last pass, the iris and the camera shake. */
+static inline void Challenge_DrawOverCourse(clMap *&course)
+{
+    course->RenderSubsystemPass4_Timed();
+    Challenge_DrawScreenEffects();
+}
+
 /* The end of the frame: the HUD, and the fade over everything. */
 static inline void Challenge_DrawHudAndFade(HudManager *&hud)
 {
@@ -61,6 +70,27 @@ static inline void Challenge_CoastKart(clCarObject *&car, float scale)
     car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
     car->SetSpeedScale(scale);
     car->FrameUpdate(0);
+}
+
+/* Past the goal: the kart rolls on at `scale` of its speed and the goal
+ * camera looks at it. */
+static inline void Challenge_RollPastGoal(clCarObject *&car, float scale, ChallengeGoalCamera *&goalCamera,
+                                          clCamera *&scene)
+{
+    Challenge_CoastKart(car, scale);
+    goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
+}
+
+/* One frame off the time left; when it runs out, the challenge is over
+ * (`finished`), and the driver drops the item and loses. */
+static inline void Challenge_CountDown(unsigned char &finished, clCarObject *&car)
+{
+    g_raceTimeRemaining -= 1.0f / 60.0f;
+    if (g_raceTimeRemaining < 0.0f) {
+        g_raceTimeRemaining = 0.0f;
+        finished = 1;
+        car->GetDriver()->ResetOnTimeout();
+    }
 }
 
 /* What runs each frame around the kart: the sound listener, Lakitu's

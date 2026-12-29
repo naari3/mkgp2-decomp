@@ -1151,8 +1151,7 @@ int clCGameRB::Update() {
     if (g_raceEnded != 1) {
         DriveKart(input, car, scene);
     } else {
-        Challenge_CoastKart(car, 0.5f);
-        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
+        Challenge_RollPastGoal(car, 0.5f, goalCamera, scene);
     }
     this->rival->Update();
     clSound::updateListenerFromCourseCamera();
@@ -1174,12 +1173,7 @@ int clCGameRB::Update() {
             finished = 1;
             car->GetDriver()->ResetOnTimeout();
         } else {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                finished = 1;
-                car->GetDriver()->ResetOnTimeout();
-            }
+            Challenge_CountDown(finished, car);
         }
     }
     SprSlot_ClearAll();
@@ -1222,8 +1216,7 @@ void clCGameRB::Draw() {
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            Challenge_DrawScreenEffects();
+            Challenge_DrawOverCourse(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();

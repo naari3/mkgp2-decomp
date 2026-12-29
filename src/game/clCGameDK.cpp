@@ -434,8 +434,7 @@ void clCGameDK::Draw() {
         water->Draw();
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
-        environment->RenderSubsystemPass4_Timed();
-        Challenge_DrawScreenEffects();
+        Challenge_DrawOverCourse(environment);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();

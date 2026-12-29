@@ -377,11 +377,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
-            if (Rand_RangeIntMax(16) % 2) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-            }
+            self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         } else if (Rand_RangeIntMax(16) % 4) {
             self->slot.BindResourceEx(FXMODEL_DORO_S);
         } else {

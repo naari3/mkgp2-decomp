@@ -902,11 +902,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (Rand_RangeIntMax(16) % 2) {
-            self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-        }
+        self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f)) + self->work.turn.yaw);
         Vec3_Set(&self->work.offset, 0.0f, 2.0f, Rand_RangeFloat(7.0f, 9.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, yaw);
@@ -1569,15 +1565,9 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
-            if (Rand_RangeIntMax(0x10) % 2 != 0) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-            }
-        } else if (Rand_RangeIntMax(0x10) % 2 != 0) {
-            self->slot.BindResourceEx(FXMODEL_DORO_S);
+            self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         } else {
-            self->slot.BindResourceEx(FXMODEL_DORO_L);
+            self->BindEither(FXMODEL_DORO_S, FXMODEL_DORO_L);
         }
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
@@ -4295,6 +4285,19 @@ void Effect_RefreshSpawner_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* The refresh effects' fade: in over the first tenth of their time, out over
+ * the last three. */
+static inline void Refresh_FadeInOut(DrawEffect *self)
+{
+    if (self->work.ramp.t < 0.1f) {
+        self->slot.alpha = self->work.ramp.t / 0.1f;
+    } else if (0.7f < self->work.ramp.t) {
+        self->slot.alpha = (1.0f - self->work.ramp.t) / 0.3f;
+    } else {
+        self->slot.alpha = 1.0f;
+    }
+}
+
 /* A short refresh flash (FXMODEL_REFRESH1 or _REFRESH2 by variant) that fades
  * in/out over 21 frames and sits slightly in front of the kart toward the
  * camera. */
@@ -4322,13 +4325,7 @@ void Effect_Refresh_Update(DrawEffect *self)
         self->Free();
         return;
     }
-    if (self->work.ramp.t < 0.1f) {
-        self->slot.alpha = self->work.ramp.t / 0.1f;
-    } else if (0.7f < self->work.ramp.t) {
-        self->slot.alpha = (1.0f - self->work.ramp.t) / 0.3f;
-    } else {
-        self->slot.alpha = 1.0f;
-    }
+    Refresh_FadeInOut(self);
     if (self->variant == 0) {
         self->slot.alpha *= 0.5f;
     }
@@ -4368,13 +4365,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
         self->Free();
         return;
     }
-    if (self->work.ramp.t < 0.1f) {
-        self->slot.alpha = self->work.ramp.t / 0.1f;
-    } else if (0.7f < self->work.ramp.t) {
-        self->slot.alpha = (1.0f - self->work.ramp.t) / 0.3f;
-    } else {
-        self->slot.alpha = 1.0f;
-    }
+    Refresh_FadeInOut(self);
 
     self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
     float s = self->scale * (0.5f * self->work.ramp.t + 1.0f);

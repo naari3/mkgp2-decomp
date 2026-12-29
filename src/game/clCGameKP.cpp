@@ -1556,8 +1556,7 @@ void clCGameKP::DrawRace() {
         DrawEffect_TickAndCull();
         demoVfx->Draw();
         DrawManager_FlushFrame();
-        env->RenderSubsystemPass4_Timed();
-        Challenge_DrawScreenEffects();
+        Challenge_DrawOverCourse(env);
         scene->Render();
     }
 }

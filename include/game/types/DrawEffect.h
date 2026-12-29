@@ -124,6 +124,7 @@ struct DrawEffect {
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
     void HideAndFree();
+    void BindEither(int a, int b);
     int FadeStep(float step);
     int FadeStepToZero(float step);
     void FadeIn(float step);

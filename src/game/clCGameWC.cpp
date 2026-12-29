@@ -222,8 +222,7 @@ int clCGameWC::Update() {
         scene->SetEyePosition(&eye);
         scene->SetInterest(&at);
     } else {
-        Challenge_CoastKart(car, 0.5f);
-        goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
+        Challenge_RollPastGoal(car, 0.5f, goalCam, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
     float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
@@ -252,12 +251,7 @@ int clCGameWC::Update() {
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && finished == 0) {
         if (0.0f <= g_raceTimeRemaining) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                finished = 1;
-                car->GetDriver()->ResetOnTimeout();
-            }
+            Challenge_CountDown(finished, car);
         }
     }
     Challenge_UpdateHud(hud, car);
@@ -299,8 +293,7 @@ void clCGameWC::Draw() {
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
-            environment->RenderSubsystemPass4_Timed();
-            Challenge_DrawScreenEffects();
+            Challenge_DrawOverCourse(environment);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }

@@ -437,8 +437,7 @@ int clCGameMR::Update() {
         Challenge_CoastKart(car, 0.5f);
         car->UpdateCamera(scene, 0);
     } else {
-        Challenge_CoastKart(car, 0.5f);
-        goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
+        Challenge_RollPastGoal(car, 0.5f, goalCamera, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
 
@@ -504,12 +503,7 @@ int clCGameMR::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        g_raceTimeRemaining -= 1.0f / 60.0f;
-        if (g_raceTimeRemaining < 0.0f) {
-            g_raceTimeRemaining = 0.0f;
-            finished = 1;
-            car->GetDriver()->ResetOnTimeout();
-        }
+        Challenge_CountDown(finished, car);
     }
     Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
@@ -573,8 +567,7 @@ void clCGameMR::Draw() {
         }
         coinBurst->Draw();
         DrawManager_FlushFrame();
-        environment->RenderSubsystemPass4_Timed();
-        Challenge_DrawScreenEffects();
+        Challenge_DrawOverCourse(environment);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         scene->Render();
     }

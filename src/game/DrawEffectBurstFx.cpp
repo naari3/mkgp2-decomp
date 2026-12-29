@@ -51,11 +51,7 @@ void Effect_WaterSplash_Update(DrawEffect *self) {
 void Effect_WaterTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (Rand_RangeIntMax(0x10) % 2) {
-            self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-        }
+        self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         self->slot.alpha = 1.0f;
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
