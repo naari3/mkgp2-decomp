@@ -530,11 +530,10 @@ void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
 /* ItemEffectBus::ClearByTable8's masks, one per flag bit, and the flags
  * ItemEffectBus::ApplyItemEventClear picks per item. The group names come
  * from the bits: handling (Teresa, odd and flat tyres, the dengeki stick,
- * oil), weather (clouds, the off-key speaker), buffs (shields, reikonka, heavy
- * kinoko, the star items, invisibility) and bombs (dengeki stick, fire, boss
- * garaga, item hit). Flags 0x2, 0x4,
- * 0x8 and 0x40 have empty masks; car.cpp passes 0x40. */
-
+ * oil), weather (clouds, the off-key speaker), buffs (shields, reikonka,
+ * heavy kinoko, the star items, invisibility) and bombs (dengeki stick, fire,
+ * boss garaga, item hit). Flags 0x2, 0x4, 0x8 and 0x40 have empty masks;
+ * car.cpp passes 0x40. */
 void ItemEffectBus::ClearByTable8(unsigned int flags) {
     const ItemEffectMask kHandling = (ITEMFX_TERESA | ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE
                                        | ITEMFX_DENGEKI_STICK | ITEMFX_OIL);
