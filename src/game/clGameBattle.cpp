@@ -153,51 +153,7 @@ clGameBattle::clGameBattle()
     g_btUnreadFlag = 0;
 }
 
-struct VSRaceRow { signed char laps; float remaining, bonus; };
-
-/* Laps, time limit and time bonus of a versus race: [cup][class][round]. */
-static VSRaceRow VS_MODE[8][3][2] = {
-    {
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-    },
-    {
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-    },
-    {
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-    },
-    {
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-    },
-};
+#include "game/RaceParamsVs.h"
 
 extern "C" {
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
@@ -408,9 +364,9 @@ void VSMode_Init(void* self_)
     g_vsFirstFinishPending = 1;
     g_vsFirstFrameDone = 0;
     g_vsFramesSinceFinish = 0;
-    g_totalLaps = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].laps;
-    g_raceTimeRemaining = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].remaining;
-    g_lapBonusTimeDelta = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].bonus;
+    g_totalLaps = kRaceParamsVs[GetCupId() - 1][GetCcClass()][GetLongRound()].laps;
+    g_raceTimeRemaining = kRaceParamsVs[GetCupId() - 1][GetCcClass()][GetLongRound()].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsVs[GetCupId() - 1][GetCcClass()][GetLongRound()].lapBonus;
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
     AutoDrivePath_Load();

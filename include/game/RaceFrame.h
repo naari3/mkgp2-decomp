@@ -79,8 +79,7 @@ static inline void Race_FreePlayerAndCoins()
     g_raceCamera = 0;
 }
 
-/* The flag bearers and the lap banner over the course, and the course's
- * objects. */
+/* Lakitu's flag and wrong-way sign, the lap banner and the course's objects. */
 static inline void Race_DrawCourse(JyugemuFlag *&flag, JyugemuReverseFlag *&reverseFlag, FinalLapBanner *&banner,
                                    CourseEnvironment *&environment)
 {

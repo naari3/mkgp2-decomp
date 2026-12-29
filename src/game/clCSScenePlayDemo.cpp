@@ -20,7 +20,6 @@
 
 #include "game/speed_curves.h"
 #include "game/types/clCSPartsPlayDemo.h"
-#include "game/types/DemoRaceLimits.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceFrame.h"
 
@@ -58,73 +57,50 @@ static int *GetDemoItemList() {
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
 
-/* Laps, time and lap bonus of the attract-mode demo races (.data
- * 0x80490B60): a row per cup (g_cupId 1..8, so row g_cupId - 1) and the
- * round in column g_longRoundFlag + 2 (the demos use columns 2 and 3). */
-DemoRaceLimits DEMO[8][6] = {
-    {
-        { 6, { 0, 0, 0 }, 120.0f, 15.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 6, { 0, 0, 0 }, 120.0f, 15.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 9, { 0, 0, 0 }, 90.0f, 15.0f },
-        { 6, { 0, 0, 0 }, 90.0f, 20.0f },
+#include "game/types/RaceParams.h"
+
+/* Laps, time limit and lap bonus of the attract scene's demo races:
+ * [cup - 1][cc class][round] (round: short, long). */
+static RaceParams kRaceParamsDemo[8][3][2] = {
+    { /* CUP_MR */
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
     },
-    {
-        { 8, { 0, 0, 0 }, 120.0f, 10.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 8, { 0, 0, 0 }, 120.0f, 10.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 9, { 0, 0, 0 }, 90.0f, 10.0f },
-        { 6, { 0, 0, 0 }, 90.0f, 20.0f },
+    { /* CUP_DK */
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
     },
-    {
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 20.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 6, { 0, 0, 0 }, 90.0f, 20.0f },
-        { 5, { 0, 0, 0 }, 90.0f, 30.0f },
+    { /* CUP_WC */
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
     },
-    {
-        { 3, { 0, 0, 0 }, 120.0f, 40.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 50.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 40.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 50.0f },
-        { 4, { 0, 0, 0 }, 100.0f, 40.0f },
-        { 4, { 0, 0, 0 }, 100.0f, 50.0f },
+    { /* CUP_PC */
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
     },
-    {
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 35.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 35.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 30.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 35.0f },
+    { /* CUP_KP */
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
     },
-    {
-        { 2, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 120.0f, 100.0f },
-        { 2, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 120.0f, 100.0f },
-        { 3, { 0, 0, 0 }, 100.0f, 90.0f },
-        { 3, { 0, 0, 0 }, 100.0f, 100.0f },
+    { /* CUP_RB */
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
     },
-    {
-        { 3, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 150.0f, 100.0f },
-        { 3, { 0, 0, 0 }, 120.0f, 90.0f },
-        { 2, { 0, 0, 0 }, 150.0f, 100.0f },
-        { 4, { 0, 0, 0 }, 100.0f, 90.0f },
-        { 3, { 0, 0, 0 }, 150.0f, 100.0f },
+    { /* CUP_YI */
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
     },
-    {
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 4, { 0, 0, 0 }, 120.0f, 30.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 30.0f },
-        { 5, { 0, 0, 0 }, 100.0f, 30.0f },
+    { /* CUP_DN */
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
     },
 };
 
@@ -279,9 +255,9 @@ DemoRace::DemoRace(int demo, int record) {
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
-    g_totalLaps = DEMO[g_cupId - 1][g_longRoundFlag + 2].laps;
-    g_raceTimeRemaining = DEMO[g_cupId - 1][g_longRoundFlag + 2].time;
-    g_lapBonusTimeDelta = DEMO[g_cupId - 1][g_longRoundFlag + 2].bonus;
+    g_totalLaps = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].lapBonus;
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;

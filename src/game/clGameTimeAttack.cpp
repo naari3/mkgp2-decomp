@@ -88,72 +88,24 @@ struct TaGhostFrame {
     float steer, accel, brake;
     signed char started, item, coins, pad;
 };
-/* Shared BATTLE prefix, followed by the time-attack record tables. */
-struct TaBattlePrefix {
-    RaceParams params[8][3][2];
-    TaRecord records[16];
-};
-extern "C" TaBattlePrefix BATTLE = {
-    {
-        {
-            { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-            { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-            { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-        },
-        {
-            { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-            { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-            { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-        },
-        {
-            { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-            { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-            { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-        },
-        {
-            { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-            { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-            { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-        },
-        {
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-            { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-        },
-        {
-            { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-            { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-            { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-        },
-        {
-            { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-            { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-            { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-        },
-        {
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-            { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-            { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-        },
-    },
-    {
-        { 0, "ta_mr_short.bin", 7128, 117.0f },
-        { 1, "ta_mr_long.bin", 7192, 118.0f },
-        { 6, "ta_dk_short.bin", 6653, 111.0f },
-        { 6, "ta_dk_long.bin", 6976, 120.0f },
-        { 2, "ta_wc_short.bin", 7052, 119.0f },
-        { 2, "ta_wc_long.bin", 8605, 144.0f },
-        { 8, "ta_pc_short.bin", 7793, 127.0f },
-        { 8, "ta_pc_long.bin", 8983, 150.0f },
-        { 4, "ta_kp_short.bin", 7730, 130.0f },
-        { 4, "ta_kp_long.bin", 7086, 119.0f },
-        { 3, "ta_rb_short.bin", 8575, 140.0f },
-        { 10, "ta_rb_long.bin", 8784, 147.0f },
-        { 3, "ta_yi_short.bin", 8575, 140.0f },
-        { 10, "ta_rb_long.bin", 8784, 147.0f },
-        { 3, "ta_rb_short.bin", 8575, 140.0f },
-        { 10, "ta_rb_long.bin", 8784, 147.0f },
-    }
+#include "game/RaceParamsTa.h"
+extern "C" TaRecord taFirstRecords[16] = {
+    { 0, "ta_mr_short.bin", 7128, 117.0f },
+    { 1, "ta_mr_long.bin", 7192, 118.0f },
+    { 6, "ta_dk_short.bin", 6653, 111.0f },
+    { 6, "ta_dk_long.bin", 6976, 120.0f },
+    { 2, "ta_wc_short.bin", 7052, 119.0f },
+    { 2, "ta_wc_long.bin", 8605, 144.0f },
+    { 8, "ta_pc_short.bin", 7793, 127.0f },
+    { 8, "ta_pc_long.bin", 8983, 150.0f },
+    { 4, "ta_kp_short.bin", 7730, 130.0f },
+    { 4, "ta_kp_long.bin", 7086, 119.0f },
+    { 3, "ta_rb_short.bin", 8575, 140.0f },
+    { 10, "ta_rb_long.bin", 8784, 147.0f },
+    { 3, "ta_yi_short.bin", 8575, 140.0f },
+    { 10, "ta_rb_long.bin", 8784, 147.0f },
+    { 3, "ta_rb_short.bin", 8575, 140.0f },
+    { 10, "ta_rb_long.bin", 8784, 147.0f },
 };
 
 static TaRecord taNormalRecords[16][2] = {
@@ -226,9 +178,9 @@ int g_taRandSeed;
 }
 
 static void ApplyTimeAttackRaceParams() {
-    g_totalLaps = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
-    g_raceTimeRemaining = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
-    g_lapBonusTimeDelta = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
+    g_totalLaps = kRaceParamsTa[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsTa[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsTa[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
 }
 
 /* Builds a time trial: one kart for the player's character at the course

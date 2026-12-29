@@ -17,7 +17,7 @@
 #include "game/HudPartMask.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LakituStart.h"
-#include "game/types/RaceParams.h"
+#include "game/RaceParamsGp.h"
 
 #include "game/types/CourseEnvironment.h"
 
@@ -64,51 +64,6 @@ typedef clInputInterface InputPlayer;
 #include "game/HitMessageOverlay.h"
 
 extern "C" {
-/* Laps, time limit and lap bonus by cup, cc class and round length
- * (normal, long) (.data). */
-RaceParams kRaceParamsTable[8][3][2] = {
-    { /* CUP_MR */
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-    },
-    { /* CUP_DK */
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-    },
-    { /* CUP_WC */
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-    },
-    { /* CUP_PC */
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-    },
-    { /* CUP_KP */
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-    },
-    { /* CUP_RB */
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-    },
-    { /* CUP_YI */
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-    },
-    { /* CUP_DN */
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-    },
-};
-
 #include "sysdolphin/baselib/random.h"
 unsigned char g_rendererActivated;
 PathManager *g_pathManager;
@@ -336,9 +291,9 @@ clGameSingle::clGameSingle() {
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
-    g_totalLaps = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
-    g_raceTimeRemaining = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
-    g_lapBonusTimeDelta = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
+    g_totalLaps = kRaceParamsGp[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsGp[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsGp[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
     ProcessSystemTick("OK TIME setting!");
     AutoDrivePath_Load();
     RaceSound_Create();

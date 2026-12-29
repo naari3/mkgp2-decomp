@@ -117,143 +117,9 @@ extern TitleCheckFn RankLog_BtTitleChecks[40];
 #include "game/types/OSCalendarTime.h"
 
 #include "game/types/BackupData.h"
-/* Per cup, CC class and round length: score and two floating limits. */
-typedef struct TitleTarget {
-    signed char score;
-    float limitA;
-    float limitB;
-} TitleTarget;
-
-typedef TitleTarget TargetCup[3][2];
-
-TargetCup g_targetCups[8] = {
-    {
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-    },
-    {
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-    },
-    {
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-    },
-    {
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-    },
-};
-
-static TargetCup sTimeAttackTargets[8] = {
-    {
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-    },
-    {
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-    },
-    {
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-    },
-    {
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-    },
-};
-
-static TargetCup sBattleTargets[8] = {
-    {
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
-        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
-    },
-    {
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
-        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
-    },
-    {
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
-        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
-    },
-    {
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
-        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
-    },
-    {
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
-        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
-    },
-    {
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
-        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
-    },
-};
+#include "game/RaceParamsGp.h"
+#include "game/RaceParamsVs.h"
+#include "game/RaceParamsTa.h"
 /* The title names: their file names are literals, right after the speed
  * table, ahead of the title table and of the functions' data. */
 TitleName g_titleNames[38] = {
@@ -562,7 +428,7 @@ unsigned char TaTitle_CheckAllCoursesRecorded(void);
 
 int DateTitle_GetHourSlot(void); /* defined below */
 
-/* not called, but removing it changes the build (tried 12-27) */
+/* Sets the title being awarded and the number shown with it. */
 static void SetTitle(int id, int param) {
     g_stagingTitleId = id;
     g_titleParam = param;
@@ -633,7 +499,7 @@ static int CurrentPlayerNameId(int chara) {
     return DetermineNameId(CurrentNameScore(), chara);
 }
 
-/* not called, but removing it changes the build (tried 12-27) */
+/* The place of a cup in g_cupSlotOrder. */
 static int CupSlot(int cup) {
     for (int i = 0; i < 8; i++) {
         if (cup == g_cupSlotOrder[i]) {
@@ -646,21 +512,23 @@ static int CupSlot(int cup) {
 #include "game/CoinSystem.h"
 #include "game/PlayerData.h"
 
-/* not called, but removing it changes the build (tried 12-27) */
-static int TargetScore(void) {
-    int t;
+/* How many item boxes the race's laps pass in all. The tables start at the
+ * first cup, but the cup number (from 1) is used as it is, so this reads the
+ * next cup's laps. */
+static int CountRaceItemBoxes(void) {
+    int laps;
 
     if (g_gameMode == GAMEMODE_GP) {
-        t = g_targetCups[g_cupId][g_ccClass][g_longRoundFlag].score;
+        laps = kRaceParamsGp[g_cupId][g_ccClass][g_longRoundFlag].laps;
     } else if (g_gameMode == GAMEMODE_TA) {
-        t = sBattleTargets[g_cupId][g_ccClass][g_longRoundFlag].score;
+        laps = kRaceParamsTa[g_cupId][g_ccClass][g_longRoundFlag].laps;
     } else if (g_gameMode == GAMEMODE_VS) {
-        t = sTimeAttackTargets[g_cupId][g_ccClass][g_longRoundFlag].score;
+        laps = kRaceParamsVs[g_cupId][g_ccClass][g_longRoundFlag].laps;
     } else {
-        t = 0;
+        laps = 0;
     }
-    int n = clItemboxCheck_Get() != 0 ? clItemboxCheck_Get()->count : 0;
-    return t * n;
+    int boxes = clItemboxCheck_Get() != 0 ? clItemboxCheck_Get()->count : 0;
+    return laps * boxes;
 }
 
 extern int g_rankLogPrevRank;  /* the kart's race position last frame */
