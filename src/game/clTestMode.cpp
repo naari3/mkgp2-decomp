@@ -1555,6 +1555,8 @@ void clTestMode::DrawVsBonus(int y, int line) {
     }
 }
 
+/* The CARD R/W line: a setting (its label blinking under the cursor) when
+ * a reader is fitted, else fixed text in the grey font 3. */
 void clTestMode::DrawCardRw(int y, int line) {
     if (data->options.cardRwAvailable == 1) {
         if (cursor != line || blink <= BLINK_SHOWN) {

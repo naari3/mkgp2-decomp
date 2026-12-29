@@ -163,6 +163,8 @@ int clCSModel::Exec() {
     return ret;
 }
 
+/* The model in the preview camera, shifted to (x, y) and lit by the
+ * preview light. */
 void clCSModel::Draw() {
     if (model && OrthoCam_GetView() && PreviewLight_Get()) {
         OrthoCam_GetView()->ShiftFrustum(x, y);
