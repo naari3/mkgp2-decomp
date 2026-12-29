@@ -38,6 +38,7 @@
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
+#include "game/SoundOnceInline.h"
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
@@ -128,9 +129,7 @@ inline GoalLine::GoalLine(const GoalLinePair *pair) {
 }
 
 inline JumpGauge::~JumpGauge() {
-    if (SoundMgr_IsActive(SE_AMBIENCE_DN)) {
-        SoundMgr_Stop(SE_AMBIENCE_DN);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_DN);
 }
 inline void JumpGauge::Set(int n) {
     count = n;

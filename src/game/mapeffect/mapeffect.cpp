@@ -39,6 +39,7 @@ struct DrawEffect;
 
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
+#include "game/SoundOnceInline.h"
 /* x, z corners of the quads whose crossing plays or stops the Yoshi Island
  * ambient sounds (YIState.h). */
 extern const float kYIShortRoundSoundQuad[8] = {
@@ -762,9 +763,7 @@ inline clMapEffectDK::~clMapEffectDK() {
         delete parts;
     }
     SceneFog_Release();
-    if (SoundMgr_IsActive(SE_AMBIENCE_DK)) {
-        SoundMgr_Stop(SE_AMBIENCE_DK);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_DK);
 }
 
 /* DK jungle: sound 0x27 plays at a random volume (64-127) and pan after a
@@ -812,12 +811,8 @@ inline clMapEffectWC::~clMapEffectWC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(SE_AMBIENCE_WC)) {
-        SoundMgr_Stop(SE_AMBIENCE_WC);
-    }
-    if (SoundMgr_IsActive(SE_AMBIENCE_WC_START)) {
-        SoundMgr_Stop(SE_AMBIENCE_WC_START);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_WC);
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_WC_START);
 }
 
 /* In time attack plays the start ambience once; otherwise plays the
@@ -850,12 +845,8 @@ inline clMapEffectPC::~clMapEffectPC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(SE_AMBIENCE_PC)) {
-        SoundMgr_Stop(SE_AMBIENCE_PC);
-    }
-    if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
-        SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_PC);
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_PC_ZONE);
 }
 
 /* Ambience until the start; the zone 0 ambience while in zone 0; parts 7
@@ -872,9 +863,7 @@ inline void clMapEffectPC::Update() {
     }
     if (zoneVis) {
         if (zoneVis->cur == 0) {
-            if (!SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
-                SoundMgr_PlaySE(SE_AMBIENCE_PC_ZONE);
-            }
+            SoundMgr_PlayIfStopped(SE_AMBIENCE_PC_ZONE);
         } else if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE) == 1) {
             SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
         }
@@ -1165,9 +1154,7 @@ inline clMapEffectWCC::~clMapEffectWCC() {
     if (parts) {
         delete parts;
     }
-    if (SoundMgr_IsActive(SE_AMBIENCE_WC_START)) {
-        SoundMgr_Stop(SE_AMBIENCE_WC_START);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_WC_START);
 }
 
 inline void clMapEffectWCC::Update() {
@@ -1211,9 +1198,7 @@ inline void clMapEffectKPC::Update() {
 inline void clMapEffectKPC::Draw(int mask) {}
 
 inline clMapEffectPCC::~clMapEffectPCC() {
-    if (SoundMgr_IsActive(SE_AMBIENCE_PC_ZONE)) {
-        SoundMgr_Stop(SE_AMBIENCE_PC_ZONE);
-    }
+    SoundMgr_StopIfPlaying(SE_AMBIENCE_PC_ZONE);
 }
 
 inline void clMapEffectPCC::Update() {

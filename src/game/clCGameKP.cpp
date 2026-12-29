@@ -95,6 +95,7 @@
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeFrame.h"
+#include "game/SoundOnceInline.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -1123,9 +1124,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     anims[state]->Exec();
     if (state == BossKoopa::KOOPA_FLAME && frame >= 60.0f && frame <= 150.0f) {
         fireball->SetActive(1);
-        if (!SoundMgr_IsActive(SE_KOOPA_FLAME)) {
-            SoundMgr_PlaySE(SE_KOOPA_FLAME);
-        }
+        SoundMgr_PlayIfStopped(SE_KOOPA_FLAME);
     } else {
         fireball->SetActive(0);
         if (SoundMgr_IsActive(SE_KOOPA_FLAME) == 1) {

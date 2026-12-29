@@ -76,6 +76,7 @@
 #include "game/ChallengeFrame.h"
 #include "game/ChallengeDrive.h"
 #include "game/RaceSoundInline.h"
+#include "game/SoundOnceInline.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;
@@ -173,13 +174,9 @@ inline void BiribiriObstacles::Update() {
     }
     model[6]->Exec();
     if (dist >= 0.0f) {
-        if (!SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
-            SoundMgr_PlaySE(SE_ELECTRIC_LOOP);
-        }
+        SoundMgr_PlayIfStopped(SE_ELECTRIC_LOOP);
         SoundMgr_SetPos(SE_ELECTRIC_LOOP, &nearest);
-    } else if (SoundMgr_IsActive(SE_ELECTRIC_LOOP)) {
-        SoundMgr_Stop(SE_ELECTRIC_LOOP);
-    }
+    } else SoundMgr_StopIfPlaying(SE_ELECTRIC_LOOP);
 }
 
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that

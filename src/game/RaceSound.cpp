@@ -29,6 +29,7 @@
 #include "game/RaceSound.h"
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SoundOnceInline.h"
 extern "C" {
 unsigned char g_raceSoundFirstUpdate = 1;
 RaceSound *g_raceSound;
@@ -483,9 +484,7 @@ void RaceSound::Update() {
                     SoundMgr_SetPitch(SE_KART_ENGINE | SE_CHANNEL(8), pitch);
                     SoundMgr_SetPos(SE_KART_ENGINE | SE_CHANNEL(8), &p);
                     if (speed < 0.2f) {
-                        if (SoundMgr_IsActive(SE_KART_GRIP | SE_CHANNEL(8))) {
-                            SoundMgr_Stop(SE_KART_GRIP | SE_CHANNEL(8));
-                        }
+                        SoundMgr_StopIfPlaying(SE_KART_GRIP | SE_CHANNEL(8));
                     } else {
                         Mtx_GetAxisZ(&q, matrix[nearest]);
                         PSVECNormalize(&q, &q);
@@ -496,9 +495,7 @@ void RaceSound::Update() {
                                 SoundMgr_SetVolumeScale(SE_KART_GRIP | SE_CHANNEL(8), 0.8f);
                             }
                             SoundMgr_SetPos(SE_KART_GRIP | SE_CHANNEL(8), &p);
-                        } else if (SoundMgr_IsActive(SE_KART_GRIP | SE_CHANNEL(8))) {
-                            SoundMgr_Stop(SE_KART_GRIP | SE_CHANNEL(8));
-                        }
+                        } else SoundMgr_StopIfPlaying(SE_KART_GRIP | SE_CHANNEL(8));
                     }
                 }
                 for (i = 0; i < 8; ++i) {
@@ -513,9 +510,7 @@ void RaceSound::Update() {
                 if (speakerLoopFade > 1.0f) {
                     speakerLoopFade = 1.0f;
                 }
-                if (!SoundMgr_IsActive(SE_SPEAKER_LOOP)) {
-                    SoundMgr_PlaySE(SE_SPEAKER_LOOP);
-                }
+                SoundMgr_PlayIfStopped(SE_SPEAKER_LOOP);
                 SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * speakerLoopFade);
             } else {
                 speakerLoopFade -= 0.02f;
@@ -534,22 +529,16 @@ void RaceSound::Update() {
                 if (powerUpLoopFade > 1.0f) {
                     powerUpLoopFade = 1.0f;
                 }
-                if (!SoundMgr_IsActive(SE_POWERUP_LOOP)) {
-                    SoundMgr_PlaySE(SE_POWERUP_LOOP);
-                }
+                SoundMgr_PlayIfStopped(SE_POWERUP_LOOP);
             } else {
                 powerUpLoopFade -= 0.02f;
                 if (powerUpLoopFade < 0.0f) {
                     powerUpLoopFade = 0.0f;
                 }
-                if (SoundMgr_IsActive(SE_POWERUP_LOOP)) {
-                    SoundMgr_Stop(SE_POWERUP_LOOP);
-                }
+                SoundMgr_StopIfPlaying(SE_POWERUP_LOOP);
             }
             if (level > 0) {
-                if (!SoundMgr_IsActive(SE_CONGA_LOOP)) {
-                    SoundMgr_PlaySE(SE_CONGA_LOOP);
-                }
+                SoundMgr_PlayIfStopped(SE_CONGA_LOOP);
                 loopBFFade += 0.02f;
                 if (loopBFFade > 1.0f) {
                     loopBFFade = 1.0f;
@@ -558,9 +547,7 @@ void RaceSound::Update() {
                 loopBFFade -= 0.02f;
                 if (loopBFFade < 0.0f) {
                     loopBFFade = 0.0f;
-                    if (SoundMgr_IsActive(SE_CONGA_LOOP)) {
-                        SoundMgr_Stop(SE_CONGA_LOOP);
-                    }
+                    SoundMgr_StopIfPlaying(SE_CONGA_LOOP);
                 }
             }
             if (SoundMgr_IsActive(SE_CONGA_LOOP)) {

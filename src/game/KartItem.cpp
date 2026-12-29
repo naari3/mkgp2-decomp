@@ -60,6 +60,7 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"
+#include "game/SoundOnceInline.h"
 
 extern "C" {
 /* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
@@ -2201,9 +2202,7 @@ int KartDriver::TickHonooNoMoto() {
     if (effectPhase == 1) {
         Vec pos;
 
-        if (!SoundMgr_IsActive(se)) {
-            SoundMgr_PlaySE(se);
-        }
+        SoundMgr_PlayIfStopped(se);
         GetJointPosition(-1, &pos);
         SoundMgr_SetPos(se, &pos);
     }

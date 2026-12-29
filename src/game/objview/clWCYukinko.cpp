@@ -29,6 +29,7 @@ struct HSD_DObj;
 #include "game/Debug.h"
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SoundOnceInline.h"
 struct YukinkoEntry {
     clNormal3D *model;
     HSD_JObj *scrollJoint, *sourceJoint;
@@ -208,9 +209,7 @@ void clWCYukinko::Update() {
                 entry->delay = (int)(5.0f * NextRand64(delayIndex)) + 2;
             }
         }
-        if (!SoundMgr_IsActive(SE_WC_YUKINKO)) {
-            SoundMgr_PlaySE(SE_WC_YUKINKO);
-        }
+        SoundMgr_PlayIfStopped(SE_WC_YUKINKO);
         SoundMgr_SetPos(SE_WC_YUKINKO, &nearest);
         for (i = 0; i < YUKINKO_PARTICLES; i++) {
             particles[i].UpdateParticle();

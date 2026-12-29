@@ -16,6 +16,7 @@
 #include "game/KartItem.h"
 #include <dolphin/mtx.h>
 #include "game/Cull_SphereInFrustum.h"
+#include "game/SoundOnceInline.h"
 
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
@@ -96,9 +97,7 @@ void clPacnflower::Update() {
     if (count == 0) {
         return;
     }
-    if (!SoundMgr_IsActive(SE_PACNFLOWER_LOOP)) {
-        SoundMgr_PlaySE(SE_PACNFLOWER_LOOP);
-    }
+    SoundMgr_PlayIfStopped(SE_PACNFLOWER_LOOP);
     SoundMgr_SetPosNearest(SE_PACNFLOWER_LOOP, pos, count);
     unsigned int triggered = 0;
     for (int i = 0; i < count; i++) {

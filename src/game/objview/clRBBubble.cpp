@@ -42,6 +42,7 @@ struct HSD_CObj;
 
 extern "C" {
 #include "sysdolphin/baselib/mobj.h"
+#include "game/SoundOnceInline.h"
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.
@@ -119,9 +120,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
 }
 
 clRBBubble::~clRBBubble() {
-    if (SoundMgr_IsActive(SE_RB_BUBBLE)) {
-        SoundMgr_Stop(SE_RB_BUBBLE);
-    }
+    SoundMgr_StopIfPlaying(SE_RB_BUBBLE);
     if (emitters != 0) {
         delete[] emitters;
     }
@@ -235,9 +234,7 @@ void clRBBubble::Update() {
             e->delay = 10;
         }
     }
-    if (!SoundMgr_IsActive(SE_RB_BUBBLE)) {
-        SoundMgr_PlaySE(SE_RB_BUBBLE);
-    }
+    SoundMgr_PlayIfStopped(SE_RB_BUBBLE);
     SoundMgr_SetPos(SE_RB_BUBBLE, &nearest);
     UpdateParticles();
 }

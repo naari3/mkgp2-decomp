@@ -22,6 +22,7 @@
 #include "game/types/HomingMarker.h"
 #include "game/KartItem.h"
 #include "game/MtxTranslationInline.h"
+#include "game/SoundOnceInline.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -301,9 +302,7 @@ void HomingMarker::Update() {
     reticle->Update();
     if (driver->localPlayer) {
         if (state == HomingReticle::PHASE_LOCKED) {
-            if (!SoundMgr_IsActive(SE_HOMING_LOCKED)) {
-                SoundMgr_PlaySE(SE_HOMING_LOCKED);
-            }
+            SoundMgr_PlayIfStopped(SE_HOMING_LOCKED);
         } else {
             SoundMgr_Stop(SE_HOMING_LOCKED);
         }
