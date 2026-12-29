@@ -1471,8 +1471,7 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
     Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
     if (ItemObject_RaycastWall(position, nextPosition, &hitPosition, &normal) != 0) {
         if (common.wallResponse != 0) {
-            Vec3_OrthoProjectThenScaleByLen(&velocity, velocity,
-                normal);
+            Vec3_ReflectKeepLength(&velocity, velocity, normal);
             return 0;
         }
         if (outNormal != 0) {
@@ -1490,11 +1489,10 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
 }
 
 /* An item hitting a wall: plays its sound and the hit flash, reflects its
- * velocity off the wall at the same length
- * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
- * horizontalScale, sets the vertical one to verticalVelocity, and turns it
- * back by what its heading is more than 60 degrees off the normal's
- * reverse yaw. */
+ * velocity off the wall at the same length (Vec3_ReflectKeepLength), scales
+ * the horizontal part by horizontalScale, sets the vertical one to
+ * verticalVelocity, and turns it back by what its heading is more than 60
+ * degrees off the normal's reverse yaw. */
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
     if (item == 0) {
@@ -1503,8 +1501,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     SoundMgr_PlaySE_Positional(sound, item->position, 0);
     DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
-    Vec3_OrthoProjectThenScaleByLen(&item->velocity, item->velocity,
-        normal);
+    Vec3_ReflectKeepLength(&item->velocity, item->velocity, normal);
     item->velocity.y = verticalVelocity;
     item->velocity.x *= horizontalScale;
     item->velocity.z *= horizontalScale;

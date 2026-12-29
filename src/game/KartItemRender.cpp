@@ -742,6 +742,7 @@ void KartVisual::FlushRenderIfReady() {
     }
 }
 
+/* EndRenderOverride, for the states in which FlushRenderIfReady draws. */
 void KartVisual::FlushPendingRender() {
     int state = secondaryVisualState;
 
