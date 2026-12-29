@@ -506,6 +506,8 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
     clCollPlayer() : frame(0) {}
+    void Add(clCarObject *car) { list.push_back(car); }
+    void Remove(clCarObject *const car) { list.remove(car); }
     virtual ~clCollPlayer();
     void RunCollisionSweep();
     std::list<clCarObject *> list; /* 0x4: the karts */
@@ -1044,9 +1046,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     }
     g_carObjectCount++;
     if (g_gameMode != GAMEMODE_TA) {
-        clCarObject *me = this;
-        clCollPlayer *l = clCollPlayer::GetInstance();
-        l->list.push_back(me);
+        clCollPlayer::GetInstance()->Add(this);
     }
     {
         ScopedTimer timer(METRIC_PLAYER);
@@ -1081,8 +1081,7 @@ clCarObject::~clCarObject() {
     if (isPlayer == 1 && keepWheelState == 0) {
         ResetWheel();
     }
-    clCarObject *const me = this;
-    clCollPlayer::GetInstance()->list.remove(me);
+    clCollPlayer::GetInstance()->Remove(this);
     if (clCollPlayer::GetInstance() != 0) {
         if (--g_carObjectCount <= 0) {
             clCollPlayer::DeleteInstance();
