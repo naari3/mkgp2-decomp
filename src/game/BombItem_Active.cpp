@@ -84,7 +84,7 @@ void Item_Tick_Bomb(ItemObject *item) {
         break;
     case ITEM_STATE_DONE:
         if (work->fx) {
-            ((ItemObject *)work->fx)->step = ITEM_STEP_RUN;
+            work->fx->finished = 1;
         }
         work->fx = 0;
         item->Dispose();
