@@ -164,7 +164,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ReactToHitStopping(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0) != 0) {
+        if (self->CheckWallCollision() != 0) {
             Item_Stop(self);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;

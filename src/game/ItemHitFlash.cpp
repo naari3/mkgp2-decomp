@@ -94,7 +94,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.resource = g_itemHitFlashResources[BANK][ROLE][SLOT];
-        self->slot.BindResourceEx((unsigned char)self->slot.resource, 0);
+        self->slot.BindResourceEx((unsigned char)self->slot.resource);
         if (ROLE == 1) {
             self->rot.z = 0.017453289f * hitFlashRingRoll[SLOT];
         }

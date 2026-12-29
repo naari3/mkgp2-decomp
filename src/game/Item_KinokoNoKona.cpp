@@ -180,7 +180,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
+        if (self->CheckWallCollision()) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }

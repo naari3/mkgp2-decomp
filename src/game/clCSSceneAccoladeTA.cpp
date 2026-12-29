@@ -132,22 +132,22 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     if (rank >= 0) {
         if (rank < 10) {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse, alpha,
-                              GetLangText(LANG_RANKING, -1));
+                              GetLangText(LANG_RANKING));
             Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, pulse, pulse, alpha,
-                              GetLangText(LANG_RANK_OF_50, -1), rank + 1);
+                              GetLangText(LANG_RANK_OF_50), rank + 1);
         } else {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha,
-                              GetLangText(LANG_RANKING, -1));
-            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_RANK_OF_50, -1),
+                              GetLangText(LANG_RANKING));
+            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_RANK_OF_50),
                               rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
         Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, pulse, pulse, alpha,
-                          GetLangText(LANG_OWN_RECORD, -1));
+                          GetLangText(LANG_OWN_RECORD));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_OWN_RECORD, -1));
+        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_OWN_RECORD));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != CCCLASS_50) {
@@ -155,19 +155,19 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         if (rank == 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha, TaRecord_GetTime_Current(0));
         } else {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                                  GetLangText(LANG_CABINET_RECORD, -1));
+                                  GetLangText(LANG_CABINET_RECORD));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha, TaRecord_GetTime_Current(0));
         }

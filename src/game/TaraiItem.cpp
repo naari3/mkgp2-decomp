@@ -56,7 +56,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         {
-            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
         }
         if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
         else state->timers[0] = 0;
@@ -76,7 +76,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
     {
         float height;
         Vec pos = item->position;
-        if (ItemObject_GetGroundTypeAt(pos, &height, 0)) {
+        if (ItemObject_GetGroundTypeAt(pos, &height)) {
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }
@@ -190,7 +190,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             {
-                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
             }
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
@@ -231,7 +231,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Vec wall;
-        if (item->CheckWallCollision(&wall, 0)) {
+        if (item->CheckWallCollision(&wall)) {
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
             item->rotation.x = Angle_Wrap(DEG_TO_RAD(10.0f) + item->rotation.x);

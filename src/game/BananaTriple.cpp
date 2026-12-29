@@ -270,7 +270,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_HitOnWithShadow(self);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN, 1);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[2] = 0;
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
@@ -370,7 +370,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n, 0)) {
+        if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n)) {
             if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_BounceOffWall(0.1f, 0.0f, self, n, 0, HITFX_MEDIUM);
             } else {
@@ -443,7 +443,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
         if (item->mode != ITEM_REACT_TIMEOUT) {
             state->timers[0] = 10;
         } else {
@@ -471,7 +471,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(8.0f);
     }
     if (item->mode != ITEM_REACT_TIMEOUT) {
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
+        if (ItemObject_GetGroundTypeAt(item->position, &height)) {
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }

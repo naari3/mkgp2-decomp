@@ -37,7 +37,7 @@ clFlowFigure::clFlowFigure() {
     peerCount = CountPeersWithRole(1);
     next = -1;
     timeLeft = PcbSyncTable_GetMyValue();
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     startTime = OSGetTime();
     inputDelay = 2;
     InitRumbleController(1);
@@ -150,7 +150,7 @@ int clFlowFigure::PollJoin() {
         pressed = 1;
     }
     if (g_creditReadyAtTitle == 0) {
-        if (coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+        if (coins != (float)CreditMgr_GetCoinCount(0)) {
             pressed = 1;
         }
     }
@@ -178,16 +178,16 @@ int clFlowFigure::PollJoin() {
             }
             SetSyncTarget(next);
         } else {
-            if (coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+            if (coins != (float)CreditMgr_GetCoinCount(0)) {
                 g_pcbCreditChanged = 1;
             }
         }
     } else {
-        if (coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+        if (coins != (float)CreditMgr_GetCoinCount(0)) {
             g_pcbCreditChanged = 1;
         }
     }
-    coins = (float)CreditMgr_GetCoinCount(0, -1);
+    coins = (float)CreditMgr_GetCoinCount(0);
     return next;
 }
 }

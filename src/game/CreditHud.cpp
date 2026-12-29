@@ -69,7 +69,7 @@ void CreditHud::Update() {
         if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
             free = 1;
         }
-        int coins = CreditMgr_GetCoinCount(0, -1);
+        int coins = CreditMgr_GetCoinCount(0);
         int per = CreditMgr_GetCoinsPerCredit(-1);
         if (free == 1) {
             per = 0;

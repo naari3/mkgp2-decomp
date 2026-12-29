@@ -13,7 +13,7 @@ int Chara_GetIconId(int id);
 const char *Chara_GetName(int chara, int lang);
 int Cup_GetModelResource(int cup, int mode);
 const char *Cup_GetName(int cup, int lang);
-const char *Course_GetChallengeText(int course, int line, int lang);
+const char *Course_GetChallengeText(int course, int line, int lang = -1);
 ItemClassColor *ItemClass_GetColor(int id);
 struct stCSItemData *Item_GetDisplayXform(int item);
 

@@ -104,8 +104,8 @@ void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
         sprite->SetAnimParam(params[1], a);
         params[1] = a;
     }
-    if (Item_GetIconSprite(item, 0) >= 0) {
-        a = (short)Item_GetIconSprite(item, 0);
+    if (Item_GetIconSprite(item) >= 0) {
+        a = (short)Item_GetIconSprite(item);
         sprite->SetAnimParam(params[2], a);
         params[2] = a;
     }

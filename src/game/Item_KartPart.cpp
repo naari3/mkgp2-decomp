@@ -249,7 +249,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
@@ -309,7 +309,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
+        if (self->CheckWallCollision()) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
@@ -328,7 +328,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -342,7 +342,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
         }
     }
     Item_FallUnlessTimeout(self, -0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - w->u18.groundY);
         w->u18.groundY = gy;
     }

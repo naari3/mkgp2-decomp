@@ -103,7 +103,7 @@ static inline void Item_DropAndFade(ItemObject *item, float *height, float scale
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, height, 0);
+        ItemObject_GetGroundTypeAt(item->position, height);
         *height = item->position.y - *height;
         item->step++;
     case ITEM_STEP_RUN:

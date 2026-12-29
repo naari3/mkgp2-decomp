@@ -142,7 +142,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 1.5f;
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 0;
         sub->timers[1] = 3;
@@ -190,7 +190,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         Item_StopAndReact(self, ITEM_REACT_ITEM_HIT);
         return;
     }
-    if (self->CheckWallCollision(0, 0) != 0) {
+    if (self->CheckWallCollision() != 0) {
         Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }

@@ -51,7 +51,7 @@ clFlowFigureBT::clFlowFigureBT() {
     state = -1;
     peerCount = CountPeersInBattleWithRole(role);
     sync = PcbSyncTable_GetMyValue();
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     wait = 2;
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
@@ -146,7 +146,7 @@ void clFlowFigureBT::Draw() {
 }
 
 inline void clFlowFigureBT::CheckCoins() {
-    if (coins != CreditMgr_GetCoinCount(0, -1)) {
+    if (coins != CreditMgr_GetCoinCount(0)) {
         g_pcbCreditChanged = 1;
     }
 }
@@ -170,7 +170,7 @@ int clFlowFigureBT::Step() {
         go = 1;
     }
     if (!g_creditReadyAtTitle) {
-        if (coins != CreditMgr_GetCoinCount(0, -1)) {
+        if (coins != CreditMgr_GetCoinCount(0)) {
             go = 1;
         }
     }
@@ -206,6 +206,6 @@ int clFlowFigureBT::Step() {
     } else {
         CheckCoins();
     }
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     return state;
 }

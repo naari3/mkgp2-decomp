@@ -142,7 +142,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             }
         }
         Vec3_Scale(0.8f, &self->velocity, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
             if (self->position.y - gy < 10.0f) {
                 self->velocity.y += 0.05f;
             } else {

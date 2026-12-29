@@ -151,7 +151,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_HitOnWithShadow(self);
             self->sprite.SetAnim(0, 0.0f);
             self->sprite.SetSpeed(1.5f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -205,7 +205,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0) != 0) {
+        if (self->CheckWallCollision() != 0) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }

@@ -456,7 +456,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;

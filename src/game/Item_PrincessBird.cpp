@@ -137,7 +137,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
             Item_StartSpriteAnim(self, 0);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -196,7 +196,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);

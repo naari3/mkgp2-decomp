@@ -150,7 +150,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             w->timers[0] = 10;
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->u18.height = 0.0f;
             self->subStep++;
         case DOSSUN_RISE_DIP:
@@ -176,11 +176,11 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             break;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_LARGE);
         }
         Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(p, &gy, 0)) {
+        if (ItemObject_GetGroundTypeAt(p, &gy)) {
             self->position.y += gy - w->groundY;
             w->groundY = gy;
             if (p.y < gy && self->velocity.y < 0.0f) {
@@ -191,7 +191,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         if (60.0f < w->u18.height) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
-            if (ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0)) {
+            if (ItemObject_GetGroundTypeAt(self->position, &w->groundY)) {
                 Item_SetStep(self, DOSSUN_STOMP);
             } else {
                 self->hitState = ITEMHIT_OFF;
@@ -356,7 +356,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != ITEM_REACT_FELL) {
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
         } else {
             w->groundY = self->position.y - 60.0f;
         }

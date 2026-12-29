@@ -49,7 +49,7 @@ struct VfxSlot {
     void Release();
     void TickAnim(int update);
     void BindResource(int resource);
-    void BindResourceEx(unsigned int resource, int noBillboard);
+    void BindResourceEx(unsigned int resource, int noBillboard = 0);
     void StartVisible();
 
     void SetPositionFromVec(Vec pos);

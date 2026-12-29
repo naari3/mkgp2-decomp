@@ -197,7 +197,7 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     for (i = 0; i < 11; i++) {
         res[i].FillColors(0xFFFFFF00);
     }
-    texts[0].SetTexture(GetLangText(LANG_CHALLENGE_COINS, -1));
+    texts[0].SetTexture(GetLangText(LANG_CHALLENGE_COINS));
     texts[0].SetPos(80.0f, 380.0f);
     if (idx == 1 || idx == 6) {
         skipCheck = 0;
@@ -215,8 +215,8 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     } else {
         float w = isEnglishVersion() == 0 ? 12.0f : 20.0f;
         skipCheck = 1;
-        int len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
-        int len2 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
+        int len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before));
+        int len2 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].after));
         int n = 1;
         if (score / 10 > 0) {
             n = 2;
@@ -246,8 +246,8 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         texts[2].SetPos(x, 330.0f);
-        texts[1].SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
-        texts[2].SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
+        texts[1].SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before));
+        texts[2].SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].after));
     }
     if (isEnglishVersion() == 1) {
         texts[0].advance = -4.0f;
@@ -541,13 +541,13 @@ extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(RES_MILEAGE_PLATE_END);
     TextManager tm;
     tm.font = 1;
-    tm.SetTexture(GetLangText(LANG_CHALLENGE_COINS, -1));
+    tm.SetTexture(GetLangText(LANG_CHALLENGE_COINS));
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
-        tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
+        tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
+        tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].after));
         TexMgr_Apply(&tm);
     }
 }

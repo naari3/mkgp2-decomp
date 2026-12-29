@@ -151,7 +151,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u14.height, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u14.height);
             w->u14.height = self->position.y - w->u14.height;
             Item_StartSpriteAnim(self, 1);
             w->timers[0] = 300;
@@ -221,7 +221,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_HitOff(self);
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_LAND, HITFX_MEDIUM);
@@ -247,7 +247,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
@@ -273,7 +273,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     if (w->target == 0) {
         float groundY;
         Item_FallUnlessTimeout(self, -0.2f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
             self->position.y += groundY - w->u14.groundY;
             w->u14.groundY = groundY;
         }
@@ -395,7 +395,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
                 }
             }
-            if (ItemObject_GetGroundTypeAt(probe, &gy, 0)) {
+            if (ItemObject_GetGroundTypeAt(probe, &gy)) {
                 if (probe.y < gy) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;
@@ -584,7 +584,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     self->rotation.y = Angle_Wrap(DEG_TO_RAD(60.0f) + yaw);
                 }
             }
-            if (ItemObject_GetGroundTypeAt(pts[1], &gy, 0)) {
+            if (ItemObject_GetGroundTypeAt(pts[1], &gy)) {
                 if (pts[1].y < gy) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;
@@ -621,7 +621,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                 self->rotation.x = DEG_TO_RAD(-150.0f);
                 w->u14.pitchVel = 0.0f;
             }
-            if (ItemObject_GetGroundTypeAt(pts[0], &gy2, 0)) {
+            if (ItemObject_GetGroundTypeAt(pts[0], &gy2)) {
                 if (pts[0].y < gy2) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;
@@ -633,7 +633,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                 }
             }
-            if (ItemObject_GetGroundTypeAt(pts[2], &gy2, 0)) {
+            if (ItemObject_GetGroundTypeAt(pts[2], &gy2)) {
                 if (pts[2].y < gy2) {
                     if (w->u14.pitchVel < 0.0f) {
                         w->u14.pitchVel = -1.0f * w->u14.pitchVel;

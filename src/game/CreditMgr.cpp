@@ -72,7 +72,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         return;
     }
     if (event == INSERT_COIN) {
-        int coins = CreditMgr_GetCoinCount(1, -1);
+        int coins = CreditMgr_GetCoinCount(1);
         int per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
             event = INSERT_CREDIT;
@@ -359,7 +359,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         int tens = credits / 10 + RES_BANNER_JP_DIGIT_0;
         int ones = credits % 10 + RES_BANNER_JP_DIGIT_0;
         if (g_backupData.options.coin == 0) {
-            if (CreditMgr_GetCoinCount(0, -1) == 0) {
+            if (CreditMgr_GetCoinCount(0) == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
@@ -381,7 +381,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
                 DrawBannerSprite(0x1B51, 421.0f, 345.0f, color);
             }
         } else {
-            if (CreditMgr_GetCoinCount(0, -1) == 0) {
+            if (CreditMgr_GetCoinCount(0) == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
@@ -414,7 +414,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         int enCredits = CreditMgr_GetCoinsNeeded(slot);
         int enTens = enCredits / 10 + RES_BANNER_EN_DIGIT_0;
         int enOnes = enCredits % 10 + RES_BANNER_EN_DIGIT_0;
-        if (CreditMgr_GetCoinCount(0, -1) == 0) {
+        if (CreditMgr_GetCoinCount(0) == 0) {
             if (sBlinkOn) {
                 DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
                 DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);

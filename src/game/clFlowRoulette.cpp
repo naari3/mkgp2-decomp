@@ -239,7 +239,7 @@ clFlowRoulette::clFlowRoulette() :
     for (i = 0; i < 3; ++i) {
         for (j = 0; j < g_itemReelSizes[i]; ++j) {
             int id = g_itemSelectWeights[i][j].id;
-            PreloadResource(Item_GetIconSprite(id, 0));
+            PreloadResource(Item_GetIconSprite(id));
             PreloadResource(Item_GetOverlayIcon(id) + RES_ITEM_OVERLAY_0);
             PreloadResource(Item_GetTier(id) + RES_ITEMINFO_PANEL_RED);
         }
@@ -347,7 +347,7 @@ int clFlowRoulette::Update() {
     for (int i = 0; i < 3; ++i) {
         random[i]->Step();
         int item = random[i]->last;
-        groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));
+        groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
         int value = Item_GetOverlayIcon(item);
         groups[i]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
         value = Item_GetTier(item);
@@ -494,7 +494,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
 
     groups[slot]->Reload(0x53);
     groups[slot]->sprite->Preload();
-    groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));
+    groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
     int n = Item_GetOverlayIcon(item);
     n = n < 0 ? -1 : n + 0x1E1D;
     groups[slot]->SetKey(0x1E1D, n);

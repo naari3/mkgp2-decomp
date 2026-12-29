@@ -27,7 +27,7 @@ struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int);
-struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int kart = -1);
 int GetKartSlotCharId(int i);
 struct KartDriver *RaceSlot_GetDriverPtr(int i);
 int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver);

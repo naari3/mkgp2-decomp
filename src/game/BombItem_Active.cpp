@@ -197,7 +197,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }

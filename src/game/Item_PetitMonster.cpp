@@ -52,7 +52,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[1] = 10;
         } else {
@@ -72,7 +72,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     Item_FallUnlessTimeout(self, -0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
@@ -177,7 +177,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[1] = 300;
             sub->timers[2] = 0;
@@ -232,7 +232,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.1f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;

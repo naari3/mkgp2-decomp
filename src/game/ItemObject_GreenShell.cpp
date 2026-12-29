@@ -200,7 +200,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->groundY = self->position.y - w->groundY;
             if (self->kind != ITEM_BLACK_KOURA) {
                 w->bounces = 8;
@@ -293,7 +293,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             if (w->bounces != 0) {
                 w->bounces--;
             }
@@ -338,7 +338,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -351,7 +351,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
         }
     }
     Item_FallUnlessTimeout(self, -0.2f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += gy - w->groundY;
         w->groundY = gy;
     }

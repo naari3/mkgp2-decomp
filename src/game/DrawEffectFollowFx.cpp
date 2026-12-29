@@ -49,9 +49,9 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
                 group->children[index] = DrawEffect_SpawnDirect(Effect_Noop_Update);
                 if (group->children[index]) {
                     if (i == 0) {
-                        group->children[index]->slot.BindResourceEx(FXMODEL_9SYU_UZU, 0);
+                        group->children[index]->slot.BindResourceEx(FXMODEL_9SYU_UZU);
                     } else {
-                        group->children[index]->slot.BindResourceEx(FXMODEL_9SYU_RING, 0);
+                        group->children[index]->slot.BindResourceEx(FXMODEL_9SYU_RING);
                     }
                     group->children[index]->slot.visible = 0;
                     switch (index) {
@@ -74,7 +74,7 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
         if (self->variant) {
             group->children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[4]) {
-                group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND, 0);
+                group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND);
                 group->children[4]->slot.SetUVScroll(0.0f, -(1.0f / 30.0f));
                 group->children[4]->slot.visible = 0;
                 group->kyuusyuu.spin = 0.0f;
@@ -211,7 +211,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
         }
     }
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
-    if (ItemObject_GetGroundTypeAt(self->pos, &self->pos.y, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->pos, &self->pos.y)) {
         self->rot.x = Item_ProbeForwardGroundPitch(self->pos, 0.0f, 10.0f, 0.0f);
         self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 10.0f, 0.0f);
         self->pos.y += 5.0f;
@@ -252,16 +252,16 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
             if (group->children[i]) {
                 switch (i) {
                 case 0:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_BALLOON, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_BALLOON);
                     break;
                 case 1:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_BURST_SMALL, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_BURST_SMALL);
                     break;
                 case 2:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_BURST_LARGE, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_BURST_LARGE);
                     break;
                 case 3:
-                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_EXPLOSION, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_S_01_POOKA_EXPLOSION);
                     break;
                 }
             }
@@ -361,9 +361,9 @@ void Effect_MutekiRings_Init(DrawEffect *self) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
-                    group->children[i]->slot.BindResourceEx(FXMODEL_MUTEKI_RING1, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_MUTEKI_RING1);
                 } else {
-                    group->children[i]->slot.BindResourceEx(FXMODEL_MUTEKI_RING2, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_MUTEKI_RING2);
                 }
                 group->children[i]->slot.visible = 0;
             }
@@ -531,9 +531,9 @@ void Effect_GuruSwirl_Init(DrawEffect *self) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
-                    group->children[i]->slot.BindResourceEx(FXMODEL_GURU2, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_GURU2);
                 } else {
-                    group->children[i]->slot.BindResourceEx(FXMODEL_K_GURU2, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_K_GURU2);
                 }
                 group->children[i]->slot.visible = 0;
             }
@@ -595,9 +595,9 @@ void Effect_ShieldSphere_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
-            self->slot.BindResourceEx(FXMODEL_IT_G_00_SHILD_SPHERE, 0);
+            self->slot.BindResourceEx(FXMODEL_IT_G_00_SHILD_SPHERE);
         } else {
-            self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_SPHERE, 0);
+            self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_SPHERE);
         }
         self->slot.visible = 0;
         ++self->state;
@@ -651,7 +651,7 @@ void Effect_UsoAlarmLights_Init(DrawEffect *self) {
                 if (i == 0) {
                     group->children[i]->slot.BindResource(FXMODEL_IT_E_04_USO_ALARM_LIGHT1);
                 } else {
-                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_E_04_USO_ALARM_LIGHT2, 0);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_IT_E_04_USO_ALARM_LIGHT2);
                 }
                 if (i == 0) {
                     group->children[i]->slot.SetMatrixSourceEnabled(1);
@@ -701,10 +701,10 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->variant) {
         case ITEM_MIDORI_KOURA:
-            self->slot.BindResourceEx(g_greenShellShardResIds[Rand_RangeIntMax(4)], 0);
+            self->slot.BindResourceEx(g_greenShellShardResIds[Rand_RangeIntMax(4)]);
             break;
         case ITEM_GOLD_KOURA:
-            self->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)], 0);
+            self->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)]);
             break;
         }
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
@@ -766,15 +766,15 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         int even = ((Rand_RangeIntMax(15) % 2) == 0) ? 1 : 0;
         if (even) {
             if (!self->work.flags[0]) {
-                self->slot.BindResourceEx(FXMODEL_INK_PL, 0);
+                self->slot.BindResourceEx(FXMODEL_INK_PL);
             } else {
-                self->slot.BindResourceEx(FXMODEL_INK_PR, 0);
+                self->slot.BindResourceEx(FXMODEL_INK_PR);
             }
         } else {
             if (!self->work.flags[0]) {
-                self->slot.BindResourceEx(FXMODEL_INK_YL, 0);
+                self->slot.BindResourceEx(FXMODEL_INK_YL);
             } else {
-                self->slot.BindResourceEx(FXMODEL_INK_YR, 0);
+                self->slot.BindResourceEx(FXMODEL_INK_YR);
             }
         }
         self->work.scaled.base = 0.4f * Rand_RangeFloat(0.7f, 1.3f);

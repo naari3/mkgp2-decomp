@@ -866,11 +866,11 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     float probeY;
     Vec3_Set(vel, 0.0f, 0.0f, speed);
     Vec2_RotateY(vel, vel, yaw);
-    if (ItemObject_GetGroundTypeAt(pos, &groundY, 0)) {
+    if (ItemObject_GetGroundTypeAt(pos, &groundY)) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &pos, &probe);
-        if (ItemObject_GetGroundTypeAt(probe, &probeY, 0)) {
+        if (ItemObject_GetGroundTypeAt(probe, &probeY)) {
             groundY = pos.y - groundY;
             probe.y = probeY + groundY;
             Vec3_Subtract_DestFirst(vel, &probe, &pos);
@@ -890,14 +890,14 @@ float distance, float heightAdjustment)
     float pitch = 0.0f;
     Vec3_Set(&probe, pitch, pitch, distance);
     TurnAndMove(probe, yaw, origin);
-    if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, 0.0f, 0.0f, -distance);
         TurnAndMove(probe, yaw, origin);
-        if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
             pitch = Vec3_ToPitch(&probe);
@@ -914,14 +914,14 @@ float distance, float heightAdjustment)
     float pitch = 0.0f;
     Vec3_Set(&probe, -distance, pitch, pitch);
     TurnAndMove(probe, yaw, origin);
-    if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
         probe.y += heightAdjustment;
         Vec3_Subtract_DestFirst(&probe, &probe, &origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
         Vec3_Set(&probe, distance, 0.0f, 0.0f);
         TurnAndMove(probe, yaw, origin);
-        if (ItemObject_GetGroundTypeAt(probe, &probe.y, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &probe.y) != 0) {
             probe.y += heightAdjustment;
             Vec3_Subtract_DestFirst(&probe, &origin, &probe);
             pitch = Vec3_ToPitch(&probe);
@@ -1016,11 +1016,11 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
 
     Vec3_Set(&velocity, 0.0f, 0.0f, 10.0f);
     Vec2_RotateY(&velocity, &velocity, yaw);
-    if (ItemObject_GetGroundTypeAt(*origin, &firstHeight, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(*origin, &firstHeight) != 0) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, origin, &probe);
-        if (ItemObject_GetGroundTypeAt(probe, &secondHeight, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &secondHeight) != 0) {
             firstHeight = origin->y - firstHeight;
             probe.y = secondHeight + firstHeight;
             Vec3_Subtract_DestFirst(&velocity, &probe, origin);
@@ -1336,11 +1336,11 @@ float yaw, float length, float bend)
     float heightA, heightB;
     Vec3_Set(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
-    if (ItemObject_GetGroundTypeAt(position, &heightA, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(position, &heightA) != 0) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
-        if (ItemObject_GetGroundTypeAt(probe, &heightB, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &heightB) != 0) {
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
@@ -1535,7 +1535,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
         return 0;
     }
     Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
-    if (ItemObject_GetGroundTypeAt(nextPosition, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
         if (*height < targetHeight) {
             *height += heightStep;
             if (targetHeight < *height) {
@@ -1575,7 +1575,7 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
             position.z) != -1) {
             return 0;
         }
-        if (ItemObject_GetGroundTypeAt(position, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(position, &groundY) != 0) {
             if (position.y + velocity.y <
                 (minimumY = clearance * scale + groundY)) {
                 position.y = minimumY;
@@ -1615,7 +1615,7 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
             return 0;
         }
         Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
-        if (ItemObject_GetGroundTypeAt(nextPosition, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
             if (*height < targetHeight) {
                 *height += heightStep;
                 if (targetHeight < *height) {

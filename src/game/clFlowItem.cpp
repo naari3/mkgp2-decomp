@@ -166,7 +166,7 @@ inline void RefillChoice::SelectChoice(int slot, const int *resources) {
     timer = 0;
     groups[1]->Reload(slot + 0x4e);
     short resource = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
-        GridItem(g_itemGridIds, column, row)), 0);
+        GridItem(g_itemGridIds, column, row)));
     groups[1]->SetAnimParamCached(resources[slot], resource);
     groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resource);
     slots[slot][0] = column;
@@ -195,7 +195,7 @@ inline int ItemSelectState::RecordRefill(PlayerData *playerData,
     slots[slotIndex].row = row;
     slots[slotIndex].item = GridItem(g_itemGridIds, column, row);
     int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, slots[slotIndex].item);
-    item = Item_GetIconSprite(unlocked, 0);
+    item = Item_GetIconSprite(unlocked);
     return column;
 }
 
@@ -282,7 +282,7 @@ inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
     } else id=player->selected[i];
     ids[i]=id;
     itemIndices[i]=id;
-    resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
+    resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id));
 }
 inline unsigned char RefillChoice::ChoiceOccupied() {
     unsigned char occupied = 0;
@@ -309,7 +309,7 @@ int RefillChoice::AdvanceRow() {
     PlayerData *player = ChoicePlayerData();
     done = player->unlockFlags[GridItem(g_itemGridIds, column, row)];
     int resource = (short)Item_GetIconSprite(
-        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row)), 0);
+        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row)));
     if (!done) resource = RES_ITEM_TILE_UNKNOWN;
     groups[1]->SetAnimParamCached(this->resource, resource);
     groups[1]->sprite->SetLoop(1);
@@ -546,7 +546,7 @@ void RefillChoice::MoveCursor(int step) {
         } while (occupied == 1);
         done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
         int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
-            GridItem(g_itemGridIds, this->column, this->row)), 0);
+            GridItem(g_itemGridIds, this->column, this->row)));
         if (!done) resource = RES_ITEM_TILE_UNKNOWN;
         groups[1]->SetAnimParamCached(this->resource, resource);
         groups[1]->sprite->SetLoop(1);
@@ -759,7 +759,7 @@ ItemSelectState::ItemSelectState() {
    if(character<0)character=0;if(character >= CHARA_COUNT)character=0;
    int index;
    if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
-   if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
+   if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index));
    itemSprites[idx]=MakeCell(resource,ys);
  }
  }
@@ -797,7 +797,7 @@ ItemSelectState::~ItemSelectState() {
     for(int i=0;i<9;i++) if(groups[i]) {delete groups[i];groups[i]=0;}
     for(int i=0;i<66;i++) {
         SpriteHandle_Destroy(itemSprites[i]);
-        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,GridItem(g_itemGridIds,i%11,i/11)),0));
+        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,GridItem(g_itemGridIds,i%11,i/11))));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
     ReleaseResource(RES_ITEMSEL_PANEL);ReleaseResource(RES_HEAD_MARIO);ReleaseResource(RES_ITEMSEL_OWN_ITEMS);ReleaseResource(RES_ITEMSEL_BAR);
@@ -870,7 +870,7 @@ void ItemSelectState::Update() {
                 slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
                 refill->SelectChoice(slotIndex, choiceResources);
                 int item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
-                    slots[slotIndex].item), 0);
+                    slots[slotIndex].item));
                 groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
                 Sprite *sprite = groups[slotIndex + 3]->sprite;
                 sprite->SetPos(choiceX[i], choiceY[row]);

@@ -301,7 +301,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         return;
     }
     {
-        km = GetKartModelNameEntry(chara, -1);
+        km = GetKartModelNameEntry(chara);
         cd = GetCharacterDataEntry(chara);
         kart = new clNormal3D(km->full, flag);
         driver = new clNormal3D(cd->driver_model, flag);

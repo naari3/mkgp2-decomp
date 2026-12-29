@@ -201,7 +201,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -253,7 +253,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (self->CheckWallCollision(&wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.05f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -324,11 +324,11 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         break;
     }
     Item_BackOnTrackAfter(self, w->timers[1]);
-    if (self->CheckWallCollision(&n, 0)) {
+    if (self->CheckWallCollision(&n)) {
         Item_BounceOffWall(0.05f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &y, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &y)) {
         if (self->position.y < y) {
             self->position.y = y;
             self->velocity.y = 1.5f;
@@ -410,7 +410,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
         Float_StepUp(&self->rotation.x, DEG_TO_RAD(2.0f), DEG_TO_RAD(90.0f));
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
             if (self->position.y < groundY) {
                 self->rotation.x = DEG_TO_RAD(90.0f);
                 self->position.y = 1.0f + groundY;

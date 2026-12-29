@@ -226,7 +226,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(&wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult) != 0) {
             if (sub->bounces != 0) {
                 sub->bounces--;
             }
@@ -328,7 +328,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     self->rotation.x = Angle_Wrap(DEG_TO_RAD(15.0f) + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
     self->EaseScale(5.0f);
-    if (self->CheckWallCollision(&normal, 0)) {
+    if (self->CheckWallCollision(&normal)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(1.6f, &landed, &groundY) && landed != 0) {

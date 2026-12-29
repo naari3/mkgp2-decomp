@@ -92,13 +92,13 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(RES_INVITE_LETTER);
     {
         TextManager tm;
-        tm.SetTexture(GetLangText(LANG_INVITE_CLEARED, -1), Cup_GetName(cup, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_CLEARED), Cup_GetName(cup, -1));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_FROM, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_FROM));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_LETTER, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_LETTER));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED));
         TexMgr_Apply(&tm);
     }
 }
@@ -264,7 +264,7 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     TextRenderer *ctx = TextRenderer::GetInstance();
     TextManager tm;
     tm.SetAlign(1);
-    tm.SetTexture(GetLangText(LANG_INVITE_CLEARED, -1), Cup_GetName(cup, -1));
+    tm.SetTexture(GetLangText(LANG_INVITE_CLEARED), Cup_GetName(cup, -1));
     tm.advance = -2.0f;
     tm.SetPos(320.0f, 340.0f);
     unsigned char alpha = (int)(255.0f * fade);
@@ -277,55 +277,55 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     tm.font = 1;
     tm.advance = -3.0f;
     if (isEnglishVersion() == 0) {
-        sprintf(buf, "%s%s%s", GetLangText(LANG_INVITE_FROM, -1), GetLangText(LANG_INVITE_LETTER, -1),
-                GetLangText(LANG_INVITE_ARRIVED, -1));
+        sprintf(buf, "%s%s%s", GetLangText(LANG_INVITE_FROM), GetLangText(LANG_INVITE_LETTER),
+                GetLangText(LANG_INVITE_ARRIVED));
         len = strlen(buf);
         x = 320.0f - 10.5f * (0.5f * (len - 1));
         tm.SetPos(x, 377.0f);
-        tm.SetTexture(GetLangText(LANG_INVITE_FROM, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_FROM));
         tm.color = color;
         ctx->Draw(&tm, obj);
-        len = strlen(GetLangText(LANG_INVITE_FROM, -1));
+        len = strlen(GetLangText(LANG_INVITE_FROM));
         x += 10.5f * len;
         tm.SetPos(x, 377.0f);
-        tm.SetTexture(GetLangText(LANG_INVITE_LETTER, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_LETTER));
         tm.color = alpha | 0xE0E02000;
         ctx->Draw(&tm, obj);
-        len = strlen(GetLangText(LANG_INVITE_LETTER, -1));
+        len = strlen(GetLangText(LANG_INVITE_LETTER));
         x += 10.5f * len;
         tm.SetPos(x, 377.0f);
-        tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE_ARRIVED));
         tm.color = color;
         ctx->Draw(&tm, obj);
     } else {
         tm.SetPos(320.0f, 370.0f);
-        tm.SetTexture(GetLangText(LANG_INVITE2_FROM, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE2_FROM));
         tm.color = color;
         tm.SetAlign(1);
         tm.ApplyAlign();
         ctx->Draw(&tm, obj);
         tm.SetAlign(0);
-        sprintf(buf, "%s%s", GetLangText(LANG_INVITE2_LETTER, -1), GetLangText(LANG_INVITE2_ARRIVED, -1));
+        sprintf(buf, "%s%s", GetLangText(LANG_INVITE2_LETTER), GetLangText(LANG_INVITE2_ARRIVED));
         len = strlen(buf);
         x = 320.0f - 15.5f * (0.5f * (len - 1));
         tm.SetPos(x, 400.0f);
-        tm.SetTexture(GetLangText(LANG_INVITE2_LETTER, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE2_LETTER));
         tm.color = color;
         tm.ApplyAlign();
         ctx->Draw(&tm, obj);
-        len = strlen(GetLangText(LANG_INVITE2_LETTER, -1));
+        len = strlen(GetLangText(LANG_INVITE2_LETTER));
         x += 15.5f * len;
         tm.SetPos(x, 400.0f);
-        tm.SetTexture(GetLangText(LANG_INVITE2_ARRIVED, -1));
+        tm.SetTexture(GetLangText(LANG_INVITE2_ARRIVED));
         tm.color = alpha | 0xE0E02000;
         ctx->Draw(&tm, obj);
     }
 }
 
 static inline void SetTexts(TextManager &line0, TextManager &line1, TextManager &line2, int &cup) {
-    line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-    line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-    line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+    line0.SetTexture(Course_GetChallengeText(cup, 0));
+    line1.SetTexture(Course_GetChallengeText(cup, 1));
+    line2.SetTexture(Course_GetChallengeText(cup, 2));
 }
 
 static inline void PlaceThreeLines(TextManager &line0, TextManager &line1, TextManager &line2, float &scale) {
@@ -353,8 +353,8 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextManager line2;
     float scale = 0.1f * (1.0f - fade) + 1.0f;
     if (g_backupData.options.region == REGION_JPN) {
-        line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-        line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+        line0.SetTexture(Course_GetChallengeText(cup, 0));
+        line1.SetTexture(Course_GetChallengeText(cup, 1));
         line2.SetTexture("");
         line0.SetPos(330.0f, 340.0f);
         line1.SetPos(330.0f, 374.0f);
@@ -369,14 +369,14 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         switch (g_cupId) {
         case CUP_MR:
         case CUP_WC:
-            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-            line2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
+            line0.SetTexture(Course_GetChallengeText(cup, 0));
+            line1.SetTexture(Course_GetChallengeText(cup, 1));
+            line2.SetTexture(Course_GetChallengeText(cup, 2), MiniGame_GetTimerValue());
             break;
         case CUP_PC:
-            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            line1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
-            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0));
+            line1.SetTexture(Course_GetChallengeText(cup, 1), MiniGame_GetTimerValue());
+            line2.SetTexture(Course_GetChallengeText(cup, 2));
             break;
         case CUP_DK: {
             const DKCourseData *cd = (const DKCourseData *)MiniGame_GetCourseData();
@@ -385,9 +385,9 @@ void clCSPartsChallenge::DrawCaption(float fade) {
             } else {
                 count = 15;
             }
-            line0.SetTexture(Course_GetChallengeText(cup, 0, -1), count);
-            line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-            line2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
+            line0.SetTexture(Course_GetChallengeText(cup, 0), count);
+            line1.SetTexture(Course_GetChallengeText(cup, 1));
+            line2.SetTexture(Course_GetChallengeText(cup, 2), MiniGame_GetTimerValue());
             break;
         }
         case CUP_YI: {
@@ -397,9 +397,9 @@ void clCSPartsChallenge::DrawCaption(float fade) {
             } else {
                 limit = 75.0f;
             }
-            line0.SetTexture(Course_GetChallengeText(cup, 0, -1), (int)limit);
-            line1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
-            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0), (int)limit);
+            line1.SetTexture(Course_GetChallengeText(cup, 1), MiniGame_GetTimerValue());
+            line2.SetTexture(Course_GetChallengeText(cup, 2));
             break;
         }
         case CUP_DN: {
@@ -409,9 +409,9 @@ void clCSPartsChallenge::DrawCaption(float fade) {
             } else {
                 limit = 70.0f;
             }
-            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            line1.SetTexture(Course_GetChallengeText(cup, 1, -1), (int)limit);
-            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0));
+            line1.SetTexture(Course_GetChallengeText(cup, 1), (int)limit);
+            line2.SetTexture(Course_GetChallengeText(cup, 2));
             break;
         }
         case CUP_KP:

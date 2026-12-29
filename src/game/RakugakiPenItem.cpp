@@ -147,7 +147,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         case ITEM_STEP_SETUP: {
             Item_HitOnWithShadow(item);
             Vec groundPos = item->position;
-            ItemObject_GetGroundTypeAt(groundPos, &work->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(groundPos, &work->u14.groundY);
             work->u14.groundY = item->position.y - work->u14.groundY;
             item->sprite.SetAnim(1, 0.0f);
             item->sprite.SetSpeed(2.0f);
@@ -263,7 +263,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         Vec initialPosition = item->position;
-        ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY);
         Item_BeginFallFade(item, &work->timers[0]);
         if (work->target != 0) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, work->target->GetKartRootMtx());
@@ -286,7 +286,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     if (work->target == 0) {
         Item_FallUnlessTimeout(item, -0.1f);
         Vec groundPosition = item->position;
-        if (ItemObject_GetGroundTypeAt(groundPosition, &ground, 0)) {
+        if (ItemObject_GetGroundTypeAt(groundPosition, &ground)) {
             item->position.y += ground - work->u14.groundY;
             work->u14.groundY = ground;
         }

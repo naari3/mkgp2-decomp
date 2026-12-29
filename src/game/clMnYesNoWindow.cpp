@@ -538,12 +538,12 @@ void clMnSelYes::DrawCredits() {
         if (!creditReady) {
             if (!isEnglishVersion()) {
                 if (g_backupData.options.coin == 0) {
-                    if (CreditMgr_GetCoinCount(0, -1) == 0) {
+                    if (CreditMgr_GetCoinCount(0) == 0) {
                         texts[0].SetTexture("　コインを%d枚", coinsNeeded);
                     } else {
                         texts[0].SetTexture("　コインをあと%d枚", coinsNeeded);
                     }
-                } else if (CreditMgr_GetCoinCount(0, -1) == 0) {
+                } else if (CreditMgr_GetCoinCount(0) == 0) {
                     texts[0].SetTexture("　%d00円", coinsNeeded);
                 } else {
                     texts[0].SetTexture("　あと%d00円", coinsNeeded);

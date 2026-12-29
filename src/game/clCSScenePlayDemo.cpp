@@ -235,7 +235,7 @@ DemoRace::DemoRace(int demo, int record) {
     float *matrix = g_carObjects[0]->GetTransformMatrix();
     SceneFlow_SetPlayDemoActive(1);
     paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
-    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot), -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot))->full);
     float nearPlane, farPlane;
     scene->GetPerspective(&nearPlane, &farPlane);
     scene->SetPerspective(10.0f + nearPlane, farPlane);

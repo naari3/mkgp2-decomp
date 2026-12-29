@@ -646,9 +646,9 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, RES_AWARD_PLATE_SILVER, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, tierSprite, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, overlaySprite, 0);
-    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item), 0);
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, RES_AWARD_BAR_GOLD, 0);
-    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(LANG_GOT_NEW_ITEM, -1));
+    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(LANG_GOT_NEW_ITEM));
     if (col != 0) {
         Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
     } else {
@@ -679,7 +679,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER, 0);
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL, 0);
-    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item), 0);
     if (!isEnglishVersion()) {
         if (col != 0) {
             Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
@@ -720,7 +720,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
         ctx->Draw(&tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE, -1), Chara_GetName(slot->character, -1));
+        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(LANG_WINNER_GOT_PRIZE), Chara_GetName(slot->character, -1));
     }
     itemFader->alpha = alpha;
 }

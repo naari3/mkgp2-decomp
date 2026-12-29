@@ -306,7 +306,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             Item_StartSpriteAnim(item, 5);
-            ItemObject_GetGroundTypeAt(item->position, &context->u14.t, 0);
+            ItemObject_GetGroundTypeAt(item->position, &context->u14.t);
             context->u14.t = item->position.y - context->u14.t;
             context->timers[0] = 0;
             context->timers[1] = 300;
@@ -351,7 +351,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             Item_ReactToHitStopping(item);
             return;
         }
-        if (item->CheckWallCollision(0, 0)) {
+        if (item->CheckWallCollision()) {
             Item_HitOffAndStop(item);
             Recover(item, ITEM_REACT_WALL);
             return;
@@ -542,7 +542,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
     float groundY;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY);
         if (item->mode != ITEM_REACT_TIMEOUT) context->timers[1] = 10;
         else context->timers[1] = 0;
         if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
@@ -568,7 +568,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
     }
     if (!context->target) {
         if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
-        if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(item->position, &groundY)) {
             item->position.y += groundY - context->u14.groundY;
             context->u14.groundY = groundY;
         }

@@ -149,7 +149,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             Item_StartSpriteAnim(item, 1);
-            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY);
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
             state->timers[1] = 0;
@@ -204,7 +204,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             }
             return;
         }
-        if (item->CheckWallCollision(&wall, 0)) {
+        if (item->CheckWallCollision(&wall)) {
             Item_HitOff(item);
             BounceSpeaker(item, &wall);
             Item_React(item, ITEM_REACT_WALL);
@@ -231,7 +231,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(item, 0);
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.height, 0);
+        ItemObject_GetGroundTypeAt(item->position, &state->u14.height);
         Item_BeginFallFade(item, &state->timers[0]);
         if (state->target) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
@@ -267,7 +267,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     }
     if (state->target == 0) {
         Item_FallUnlessTimeout(item, -0.1f);
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
+        if (ItemObject_GetGroundTypeAt(item->position, &height)) {
             item->position.y += height - state->u14.height;
             state->u14.height = height;
         }

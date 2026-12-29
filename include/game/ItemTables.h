@@ -8,7 +8,7 @@ extern "C" {
 
 char *ItemRes_GetModelPathByKey(int key);
 int ItemUnlock_Get(int row, int column);
-int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte);
+int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte = 0);
 const char *Item_GetShortDescription(int item, int variant);
 const char *Item_GetLocalizedName(int item);
 const char *Item_GetDescription(int item, int line);

@@ -74,7 +74,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         return;
     }
     Vec3_Copy(&p, &pos);
-    signed char ground = ItemObject_GetGroundTypeAt(p, &p.y, 0);
+    signed char ground = ItemObject_GetGroundTypeAt(p, &p.y);
     if (ground == TERRAIN_NONE) {
         return;
     }
@@ -217,7 +217,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         return;
     }
     Vec3_Copy(&p, &pos);
-    signed char ground = ItemObject_GetGroundTypeAt(p, &p.y, 0);
+    signed char ground = ItemObject_GetGroundTypeAt(p, &p.y);
     if (ground == TERRAIN_NONE) {
         return;
     }
@@ -302,7 +302,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
         return;
     }
     Vec3_Copy(&pos, &at);
-    signed char ground = ItemObject_GetGroundTypeAt(pos, &pos.y, 0);
+    signed char ground = ItemObject_GetGroundTypeAt(pos, &pos.y);
     if (ground == TERRAIN_NONE) {
         return;
     }
@@ -338,7 +338,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 void Effect_ShellHit_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_KOURA_HIT, 0);
+        self->slot.BindResourceEx(FXMODEL_KOURA_HIT);
         switch (self->work.impact.strength) {
         case HITFX_SMALL:
             self->work.flash.size = 1.5f;
@@ -377,14 +377,14 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(16) % 2) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1, 0);
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
             } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(FXMODEL_DORO_S, 0);
+            self->slot.BindResourceEx(FXMODEL_DORO_S);
         } else {
-            self->slot.BindResourceEx(FXMODEL_DORO_L, 0);
+            self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         if ((int)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
@@ -511,7 +511,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
+        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         switch (self->work.flags[0]) {
         case TERRAIN_ROAD:
             Vec3_Copy(&self->slot.color, &g_groundTintRoad);
@@ -564,14 +564,14 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
         }
         if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(15) < 10) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1, 0);
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
             } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
+                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(FXMODEL_DORO_S, 0);
+            self->slot.BindResourceEx(FXMODEL_DORO_S);
         } else {
-            self->slot.BindResourceEx(FXMODEL_DORO_L, 0);
+            self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         self->slot.visible = 1;
         if ((int)self->work.flags[0] == TERRAIN_WATER_SPLASH) {

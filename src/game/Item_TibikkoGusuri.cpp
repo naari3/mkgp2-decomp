@@ -148,7 +148,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -188,7 +188,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_ReactToHitStopping(self);
         return;
     }
-    if (self->CheckWallCollision(&wallResult, 0) != 0) {
+    if (self->CheckWallCollision(&wallResult) != 0) {
         Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }

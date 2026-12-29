@@ -37,7 +37,7 @@ clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
     resumeState = STATE_MAIN;
     mode = mode_;
     waitTimer = 0;
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     firstTry = 1;
     slot = CREDIT_SLOT_CARD_RENEW;
     readyShown = 0;
@@ -79,7 +79,7 @@ void clMnCardT02::Select() {
         cursor = 1;
     }
     YesNo_SetChoice(cursor);
-    int coins = CreditMgr_GetCoinCount(0, -1);
+    int coins = CreditMgr_GetCoinCount(0);
     if (this->coins != coins) {
         timer = 1201;
     }
@@ -348,7 +348,7 @@ void clMnCardT02::Update() {
     case STATE_START:
         fader->Step();
         if (fader->frame >= fader->duration) {
-            int coins = CreditMgr_GetCoinCount(0, -1);
+            int coins = CreditMgr_GetCoinCount(0);
             if (this->coins != coins) {
                 timer = 1201;
             }

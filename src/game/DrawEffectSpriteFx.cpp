@@ -1196,7 +1196,7 @@ void Effect_PompSplat_Spawn(DrawEffect *self) {
 void Effect_InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
+        self->slot.BindResourceEx(FXMODEL_TIP_INK);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
         self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
@@ -1239,7 +1239,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_POMP_SQUASH, 0);
+        self->slot.BindResourceEx(FXMODEL_POMP_SQUASH);
         self->work.ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.offset);
@@ -1562,9 +1562,9 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (celebAnim[self->variant] == 0) {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE, 0);
+            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
         } else {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S, 0);
+            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
         }
         self->work.timers[0] = celebDelay[self->variant] - 1;
         self->slot.alpha = 1.0f;

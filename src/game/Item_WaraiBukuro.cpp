@@ -186,7 +186,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY);
             w->u14.groundY = self->position.y - w->u14.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
@@ -242,7 +242,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n, 0)) {
+        if (self->CheckWallCollision(&n)) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             Item_React(self, ITEM_REACT_WALL);
@@ -265,7 +265,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY);
         Item_BeginFallFade(self, &w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
@@ -289,7 +289,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     if (w->target == 0) {
         float groundY;
         Item_FallUnlessTimeout(self, -0.1f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
             self->position.y += groundY - w->u14.groundY;
             w->u14.groundY = groundY;
         }

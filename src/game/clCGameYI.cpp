@@ -421,7 +421,7 @@ clCGameYI::clCGameYI() {
     {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
-    scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
+    scene=new clCamera(GetKartModelNameEntry(g_characterId)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);
     ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;

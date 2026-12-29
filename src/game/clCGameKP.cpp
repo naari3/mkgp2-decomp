@@ -835,7 +835,7 @@ clCGameKP::clCGameKP() {
     audio->StopEngineSE(1);
     playerKart = new KPPlayerKart(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     ChallengeGame_CreateHud(&hud);

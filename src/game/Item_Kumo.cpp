@@ -207,7 +207,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             Item_StartSpriteAnim(self, 1);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow);
             sub->u14.grow = self->position.y - sub->u14.grow;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -267,7 +267,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_ReactToHitStopping(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
+        if (self->CheckWallCollision()) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
@@ -286,7 +286,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow);
         Item_BeginFallFade(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -299,7 +299,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
         }
     }
     Item_FallUnlessTimeout(self, -0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - sub->u14.grow);
         sub->u14.grow = gy;
     }

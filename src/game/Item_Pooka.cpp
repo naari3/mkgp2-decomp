@@ -201,7 +201,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOnWithShadow(self);
             self->sprite.SetAnim(1, 0.0f);
             self->sprite.SetSpeed(2.0f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY);
             sub->u18.groundY = self->position.y - sub->u18.groundY;
             sub->u1C.scaleRatio = self->scale / sub->u14.size;
             sub->timers[0] = 300;
@@ -254,7 +254,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_ReactToHitStopping(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
+        if (self->CheckWallCollision()) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }
@@ -274,7 +274,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY);
         Item_BeginFallFade(self, &sub->timers[0]);
         sub->u1C.scaleRatio = self->scale / sub->u14.size;
         self->step++;
@@ -289,7 +289,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_FallUnlessTimeout(self, -0.1f);
     if (sub->u00.directHit != 0) {
-        if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
             self->position.y += (gy - sub->u18.groundY);
             sub->u18.groundY = gy;
         }

@@ -181,7 +181,7 @@ struct clCoinPerfect : FadeObj {
         r[2].resId = RES_DK_COIN_PLUS;
         r[2].Show(560.5f, 138.0f, 1.0f);
         r[2].SetScale(0.4f);
-        text.SetTexture("%s ", GetLangText(LANG_PERFECT, -1));
+        text.SetTexture("%s ", GetLangText(LANG_PERFECT));
         text.font = 1;
         text.SetScale(0.833f, 0.833f);
         text.SetPos(544.5f, 138.0f);
@@ -467,7 +467,7 @@ struct clCSSceneCoinMilage : clSceneInterface {
 #include "game/PreviewModel.h"
 
 inline void ItemWnd::SetTicketText(const char *name) {
-    texts[0].SetTexture(GetLangText(LANG_GOT_FRAME, -1), name);
+    texts[0].SetTexture(GetLangText(LANG_GOT_FRAME), name);
 }
 
 inline void ItemWnd::SetItemLabels(unsigned int color) {
@@ -769,19 +769,19 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     next = new NextWnd;
     TextManager tmp;
     tmp.font = 1;
-    tmp.SetTexture(GetLangText(LANG_COINS_RECEIVED, -1));
+    tmp.SetTexture(GetLangText(LANG_COINS_RECEIVED));
     TexMgr_Apply(&tmp);
-    tmp.SetTexture(GetLangText(LANG_PERFECT, -1));
+    tmp.SetTexture(GetLangText(LANG_PERFECT));
     TexMgr_Apply(&tmp);
     if (g_gameMode == GAMEMODE_TA) {
-        tmp.SetTexture(GetLangText(LANG_GHOST_BONUS, -1));
+        tmp.SetTexture(GetLangText(LANG_GHOST_BONUS));
         TexMgr_Apply(&tmp);
-        tmp.SetTexture(GetLangText(LANG_TIME_BONUS, -1));
+        tmp.SetTexture(GetLangText(LANG_TIME_BONUS));
         TexMgr_Apply(&tmp);
     } else {
-        tmp.SetTexture(GetLangText(LANG_RANK_BONUS, -1));
+        tmp.SetTexture(GetLangText(LANG_RANK_BONUS));
         TexMgr_Apply(&tmp);
-        tmp.SetTexture(GetLangText(LANG_CHALLENGE_BONUS, -1));
+        tmp.SetTexture(GetLangText(LANG_CHALLENGE_BONUS));
         TexMgr_Apply(&tmp);
     }
     InitRumbleController(1);
@@ -831,9 +831,9 @@ inline void ItemWnd::SetGotItemText() {
         break;
     }
     if (kind == -1) {
-        texts[1].SetTexture(GetLangText(LANG_GOT_ITEM, -1));
+        texts[1].SetTexture(GetLangText(LANG_GOT_ITEM));
     } else {
-        texts[1].SetTexture(GetLangText(LANG_GOT_CHARA_ITEM, -1), buf);
+        texts[1].SetTexture(GetLangText(LANG_GOT_CHARA_ITEM), buf);
     }
 }
 
@@ -936,7 +936,7 @@ void ItemWnd::ShowItem() {
         spr[1]->SetPos(386.0f, 256.0f);
         spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
         spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
-        spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId, 0));
+        spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
         SpriteAnimSample pos;
@@ -1053,7 +1053,7 @@ void ItemWnd::ShowTicket() {
         spr[1]->alpha = 0.0f;
         SetTicketText(CoinTicket_GetText(entry->param));
         texts[0].ApplyAlign();
-        texts[1].SetTexture(GetLangText(LANG_FRAME_NOTE, -1));
+        texts[1].SetTexture(GetLangText(LANG_FRAME_NOTE));
         texts[1].ApplyAlign();
         sub++;
         timer = 0;
@@ -1112,12 +1112,12 @@ void ItemWnd::ShowKart() {
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
         if (entry->type == MILESTONE_ORIGINAL_KART) {
-            texts[0].SetTexture(GetLangText(LANG_GOT_KART_1, -1), name);
-            texts[1].SetTexture(GetLangText(LANG_GOT_KART_2, -1));
+            texts[0].SetTexture(GetLangText(LANG_GOT_KART_1), name);
+            texts[1].SetTexture(GetLangText(LANG_GOT_KART_2));
             label.resId = RES_BLANK;
         } else {
-            texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1, -1), name);
-            texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2, -1));
+            texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1), name);
+            texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2));
             label.resId = RES_COIN_PRIZE_TUNE;
             if (spr[1] != 0) {
                 delete spr[1];
@@ -1220,9 +1220,9 @@ void ItemWnd::ShowViewUnlock() {
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f, 1.0f);
         labelLayer = 5;
-        texts[0].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_1, -1));
+        texts[0].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_1));
         texts[0].ApplyAlign();
-        texts[1].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_2, -1));
+        texts[1].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_2));
         texts[1].ApplyAlign();
         sub++;
         timer = 0;
@@ -1631,7 +1631,7 @@ void clCSSceneCoinMilage::StateLines() {
     switch (sub) {
     case LINES_EARNED:
         if (timer == 10) {
-            lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED, -1), earned, kLineY[0], model);
+            lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
         }
         if (timer >= 140) {
@@ -1660,7 +1660,7 @@ void clCSSceneCoinMilage::StateLines() {
                 sub = hasBonus2 == 1 ? 3 : 4;
                 break;
             }
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_TIME_BONUS, -1) : GetLangText(LANG_RANK_BONUS, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_TIME_BONUS) : GetLangText(LANG_RANK_BONUS);
             lines[1] = new clGetCoinLine(tex, bonus1, kLineY[1], model);
             lines[1]->rot = ((clGetCoinLine *)nodes.at(1))->rot;
             nodes.push_back((FadeObj *&)lines[1]);
@@ -1672,7 +1672,7 @@ void clCSSceneCoinMilage::StateLines() {
         break;
     case LINES_BONUS2:
         if (timer == 1) {
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_GHOST_BONUS, -1) : GetLangText(LANG_CHALLENGE_BONUS, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_GHOST_BONUS) : GetLangText(LANG_CHALLENGE_BONUS);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
             lines[2]->rot = ((clGetCoinLine *)nodes.at(1))->rot;
             nodes.push_back((FadeObj *&)lines[2]);
@@ -1704,7 +1704,7 @@ void clCSSceneCoinMilage::StateLines() {
     }
     if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         if (lines[0] == 0) {
-            lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED, -1), earned, kLineY[0], model);
+            lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
         }
         if (hasPerfect == 1) {
@@ -1715,13 +1715,13 @@ void clCSSceneCoinMilage::StateLines() {
             }
         }
         if (hasBonus1 == 1 && lines[1] == 0) {
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_TIME_BONUS, -1) : GetLangText(LANG_RANK_BONUS, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_TIME_BONUS) : GetLangText(LANG_RANK_BONUS);
             lines[1] = new clGetCoinLine(tex, bonus1, kLineY[1], model);
             lines[1]->rot = lines[0]->rot;
             nodes.push_back((FadeObj *&)lines[1]);
         }
         if (hasBonus2 == 1 && lines[2] == 0) {
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_GHOST_BONUS, -1) : GetLangText(LANG_CHALLENGE_BONUS, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_GHOST_BONUS) : GetLangText(LANG_CHALLENGE_BONUS);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
             lines[2]->rot = lines[0]->rot;
             nodes.push_back((FadeObj *&)lines[2]);

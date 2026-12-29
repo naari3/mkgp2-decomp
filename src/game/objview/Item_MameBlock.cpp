@@ -148,7 +148,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_SETUP:
         self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY);
         state->u14.groundY = self->position.y - state->u14.groundY;
         state->timers[0] = 300;
         state->timers[1] = 0;
@@ -181,7 +181,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
-    if (self->CheckWallCollision(&wall, 0)) {
+    if (self->CheckWallCollision(&wall)) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, HITFX_NONE);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position, 0);
@@ -369,7 +369,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
 static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY);
         state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:

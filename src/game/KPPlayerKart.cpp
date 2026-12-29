@@ -204,7 +204,7 @@ KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     if (characterId < 0 || characterId >= CHARA_COUNT) {
         return;
     }
-    KartModelFiles *files = GetKartModelNameEntry(characterId, -1);
+    KartModelFiles *files = GetKartModelNameEntry(characterId);
     CharacterData *chara = GetCharacterDataEntry(characterId);
     kart = new clNormal3D(files->full, 0);
     body = new clNormal3D(chara->driver_model, 0);

@@ -114,7 +114,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 /* Deferred generation: definitions in reverse target order. */
 
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
-    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), creditReady(0), started(0), unused38(0),
+    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0)), creditReady(0), started(0), unused38(0),
       waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
       prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(PCBROLE_ENTRY_BT);
@@ -181,7 +181,7 @@ void clRsContinueTaskBT::Select() {
         cursor = 1;
     }
     if (timeLeft > 0.5f) {
-        c = CreditMgr_GetCoinCount(0, -1);
+        c = CreditMgr_GetCoinCount(0);
         if (coins != c) {
             if (coins < CreditMgr_GetCoinsPerCredit(-1)) {
                 g_pcbCreditChanged = 1;
@@ -194,7 +194,7 @@ void clRsContinueTaskBT::Select() {
             }
         }
     }
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
@@ -308,7 +308,7 @@ void clRsContinueTaskBT::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
-            coins = CreditMgr_GetCoinCount(0, -1);
+            coins = CreditMgr_GetCoinCount(0);
             creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();

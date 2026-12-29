@@ -51,9 +51,9 @@ void Effect_WaterTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(0x10) % 2) {
-            self->slot.BindResourceEx(FXMODEL_TIP_WATER1, 0);
+            self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
         } else {
-            self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
+            self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
         }
         self->slot.alpha = 1.0f;
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
@@ -114,7 +114,7 @@ void Effect_YellowAura_Update(DrawEffect *self) {
         for (i = 0; i < 2; i++) {
             links->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (links->children[i] != 0) {
-                links->children[i]->slot.BindResourceEx(FXMODEL_TIP_AURA_YELLOW, 0);
+                links->children[i]->slot.BindResourceEx(FXMODEL_TIP_AURA_YELLOW);
                 links->children[i]->slot.alpha = alpha[i];
                 links->children[i]->scale = scale[i];
                 links->children[i]->slot.SetScaleUniform(links->children[i]->scale);
@@ -166,7 +166,7 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
 void Effect_Fog_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_KIRI, 0);
+        self->slot.BindResourceEx(FXMODEL_KIRI);
         Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
@@ -206,7 +206,7 @@ void Effect_Fog_Update(DrawEffect *self) {
 void Effect_IsekiFire_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_ISEKIFIRE, 0);
+        self->slot.BindResourceEx(FXMODEL_ISEKIFIRE);
         switch (self->variant) {
         case 0:
             self->scale = 0.6f;
@@ -304,7 +304,7 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
 void Effect_Smoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
+        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         self->work.sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));

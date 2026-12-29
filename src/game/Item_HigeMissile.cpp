@@ -203,7 +203,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -245,7 +245,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_ReactToHitStopping(self);
         return;
     }
-    if (self->CheckWallCollision(0, 0) != 0) {
+    if (self->CheckWallCollision() != 0) {
         Item_StopAndReact(self, ITEM_REACT_WALL);
         return;
     }
@@ -270,7 +270,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         self->velocity.y = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
@@ -280,7 +280,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         Item_Finish(self);
         return;
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
         self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }

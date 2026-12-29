@@ -278,12 +278,12 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal, 0) != 0) {
+        if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, SE_OIL_HIT, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
             switch (self->subStep) {
             case NEBANEBA_FALL:
                 if (sum.y < 1.2f * self->scale + groundY) {
@@ -384,7 +384,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         if (sub->target != 0) {
             Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
@@ -421,7 +421,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         if (self->mode != ITEM_REACT_TIMEOUT) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
             self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }

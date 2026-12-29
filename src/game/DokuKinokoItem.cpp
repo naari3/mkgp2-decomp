@@ -158,7 +158,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -237,7 +237,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         Vec wallResult;
-        if (self->CheckWallCollision(&wallResult, 0) != 0) {
+        if (self->CheckWallCollision(&wallResult) != 0) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -270,7 +270,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY);
         if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
@@ -293,7 +293,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     if (self->mode != ITEM_REACT_TIMEOUT) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
         self->position.y += (groundY - sub->u14.groundY);
         sub->u14.groundY = groundY;
     }

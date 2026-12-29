@@ -97,7 +97,7 @@ void CoinCounter::Draw() {
 }
 
 clRsContinueTask::clRsContinueTask(int id)
-    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), creditReady(0), started(0), counter(0),
+    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0)), creditReady(0), started(0), counter(0),
       detail(0), prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)) {
     state = STATE_INIT;
     timer = g_continueTimerStart + 1;
@@ -144,7 +144,7 @@ void clRsContinueTask::Select() {
     } else if (cursor > 1) {
         cursor = 1;
     }
-    int c = CreditMgr_GetCoinCount(0, -1);
+    int c = CreditMgr_GetCoinCount(0);
     if (coins != c) {
         timer = g_continueTimerStart + 1;
     }
@@ -284,7 +284,7 @@ void clRsContinueTask::Update() {
     case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
-            int coins = CreditMgr_GetCoinCount(0, -1);
+            int coins = CreditMgr_GetCoinCount(0);
             if (this->coins != coins) {
                 timer = g_continueTimerStart + 1;
             }

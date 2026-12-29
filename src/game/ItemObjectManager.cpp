@@ -132,7 +132,7 @@ void ItemObjectManager::TickActiveItems() {
 }
 /* The ground type and height under pos, for the shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {
-    return ItemObject_GetGroundTypeAt(pos, height, 0);
+    return ItemObject_GetGroundTypeAt(pos, height);
 }
 
 /* Ground pitch along the slot's forward and lateral axes. */

@@ -67,7 +67,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     PreloadResource(RES_CP_ITEM_SHINE_1);
     PreloadResource(RES_CP_ITEM_SHINE_2);
     for (int i = 0; i < 3; ++i) {
-        PreloadResource(Item_GetIconSprite(g_roundItemChoices[i], 0));
+        PreloadResource(Item_GetIconSprite(g_roundItemChoices[i]));
     }
     slide->Set(220.0f, 0.0f, 7);
     mode = mode_;
@@ -91,7 +91,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
 ItemSelectChildSprite::~ItemSelectChildSprite() {
     SpriteHandle_Destroy(handle);
     for (int i = 0; i < 3; ++i) {
-        ReleaseResource(Item_GetIconSprite(g_roundItemChoices[i], 0));
+        ReleaseResource(Item_GetIconSprite(g_roundItemChoices[i]));
     }
     delete overlay;
     delete effect;

@@ -92,7 +92,7 @@ enum LangTextId {
 
 extern "C" {
 
-const char *GetLangText(unsigned int id, int lang);
+const char *GetLangText(unsigned int id, int lang = -1);
 
 }
 

@@ -107,7 +107,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         t.advance = -2.0f;                                       \
         t.color = 0xFFFFFFFF;                                           \
         t.SetPos(320.0f, 240.0f);                    \
-        t.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));         \
+        t.SetTexture(GetLangText(LANG_CALL_ATTENDANT));         \
         t.ApplyAlign();                                                \
         TextRenderer::GetInstance()->Draw(&t, 7);                              \
         t.SetPos(320.0f, 270.0f);                    \
@@ -167,7 +167,7 @@ struct CardRenew {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
 };
@@ -242,7 +242,7 @@ struct NewCardBuy {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
 };
@@ -301,7 +301,7 @@ struct CardRead {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetLangText(tex, -1);
+        errTex = GetLangText(tex);
         state = STATE_ERROR;
     }
     void Eject(int text) {

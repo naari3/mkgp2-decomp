@@ -162,7 +162,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             break;
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
-            ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY,0);
+            ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY);
             context->u14.groundY=item->position.y-context->u14.groundY;
             context->timers[0]=30;
             context->timers[1]=0;
@@ -244,7 +244,7 @@ extern "C" void Item_Pie_FlightAndLockOn(ItemObject *item,ItemWorkCommon *contex
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
         }
-        if(item->CheckWallCollision(&wall,0)) {
+        if(item->CheckWallCollision(&wall)) {
             Item_Stop(item);
             if(item->subStep==PIE_FLY || item->subStep==PIE_FALL) {
                 Item_HitOff(item);
@@ -336,7 +336,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
-        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY);
         if (item->mode != ITEM_REACT_TIMEOUT)
             context->timers[0] = 10;
         else
@@ -364,7 +364,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
     if (!context->target) {
         if (item->mode != ITEM_REACT_LANDED)
             item->velocity.y += -0.1f;
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(item->position, &height) != 0) {
             item->position.y += height - context->u14.groundY;
             context->u14.groundY = height;
         }

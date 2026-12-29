@@ -716,7 +716,7 @@ clCGameRB::clCGameRB() {
     rival = new RIRival(participants, 1, course);
     rival->player = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     ChallengeGame_WidenView(&scene);

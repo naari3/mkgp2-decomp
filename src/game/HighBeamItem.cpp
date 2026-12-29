@@ -306,7 +306,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     e = w->fx[2];
     if (e != 0) {
-        if (ItemObject_GetGroundTypeAt(hit, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(hit, &groundY)) {
             reachRatio = reach / dist;
             heightLimit = 5.0f * reachRatio;
             height = hit.y - groundY;
@@ -358,7 +358,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
             Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);
             Vec3_Add_DestFirst(&p, &center, &ring2Offset);
-            if (ItemObject_GetGroundTypeAt(p, &ring2GroundY, 0)) {
+            if (ItemObject_GetGroundTypeAt(p, &ring2GroundY)) {
                 float heightLimit;
                 float height;
                 float reachRatio = ring2Reach / dist;

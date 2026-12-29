@@ -239,7 +239,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
             w->bounces = 8;
             w->timers[0] = 300;
             w->timers[1] = 0;
@@ -321,7 +321,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             return;
         }
         if (self->subStep == FIREBALL_BOUNCE) {
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(1.0f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&n);
                 if (w->bounces != 0) {
@@ -383,7 +383,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY);
         Item_SetFadeDelay(self, &w->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:

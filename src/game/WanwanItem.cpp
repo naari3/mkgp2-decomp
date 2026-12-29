@@ -45,7 +45,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY);
         Item_SetFadeDelay(self, &work->timers[0]);
         self->step++;
         /* fall through */
@@ -60,7 +60,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         }
     }
     Fall(self);
-    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
         self->position.y += (groundY - work->u14.groundY);
         work->u14.groundY = groundY;
     }
@@ -336,7 +336,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(&wallNormal, 0) != 0) {
+        if (self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);

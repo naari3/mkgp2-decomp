@@ -388,7 +388,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             Item_HitOffAndReact(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(0, 0) != 0) {
+        if (self->CheckWallCollision() != 0) {
             Item_HitOff(self);
             Item_Stop(self);
             Item_React(self, ITEM_REACT_WALL);

@@ -302,7 +302,7 @@ clCGameDN::clCGameDN() {
     SetPlayerCarObject(car);
     g_playerRenderObj = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
+    scene = new clCamera(GetKartModelNameEntry(g_characterId)->full);
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*car->GetMovement());
     jumpCam = new JDCamera(scene);

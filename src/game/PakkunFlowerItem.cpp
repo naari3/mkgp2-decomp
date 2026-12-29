@@ -247,7 +247,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 break;
             }
-            if (self->CheckWallCollision(&n, 0)) {
+            if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_SMALL);
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {

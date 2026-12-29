@@ -198,7 +198,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Item_ReactToHit(self);
             return;
         }
-        if (self->CheckWallCollision(0, 0)) {
+        if (self->CheckWallCollision()) {
             Item_StopAndReact(self, ITEM_REACT_WALL);
             return;
         }

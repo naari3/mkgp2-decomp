@@ -23,7 +23,7 @@ clMnCardRenew::clMnCardRenew(int mode_, int id) : clMnCardT0Interface(id) {
     resumeState = STATE_MAIN;
     mode = mode_;
     delay = 0;
-    coins = CreditMgr_GetCoinCount(0, -1);
+    coins = CreditMgr_GetCoinCount(0);
     first = 1;
     slot = CREDIT_SLOT_CARD_RENEW;
     readyShown = 0;
@@ -81,7 +81,7 @@ void clMnCardRenew::Select() {
     if (cursor > 1) {
         this->cursor = 1;
     }
-    int coins = CreditMgr_GetCoinCount(0, -1);
+    int coins = CreditMgr_GetCoinCount(0);
     if (this->coins != coins) {
         timer = 1201;
     }
@@ -409,7 +409,7 @@ void clMnCardRenew::Update() {
     case STATE_START:
         fader->Step();
         if (fader->Done()) {
-            int coins = CreditMgr_GetCoinCount(0, -1);
+            int coins = CreditMgr_GetCoinCount(0);
             if (this->coins != coins) {
                 timer = 1201;
             }

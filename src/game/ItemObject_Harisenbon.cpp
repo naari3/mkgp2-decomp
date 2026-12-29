@@ -55,7 +55,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         Item_SetFadeDelay(self, &sub->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -71,7 +71,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     if (self->mode == ITEM_REACT_TIMEOUT) {
         return;
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
         self->position.y += (groundY - sub->groundY);
         sub->groundY = groundY;
     }
@@ -253,7 +253,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_HitOnWithShadow(self);
             self->sprite.SetAnim(1, 0.0f);
             self->sprite.SetSpeed(2.0f);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u18.height);
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -384,7 +384,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             return;
         }
-        if (sub->phase != HARISENBON_PHASE_PLANTED && self->CheckWallCollision(&normal, 0) != 0) {
+        if (sub->phase != HARISENBON_PHASE_PLANTED && self->CheckWallCollision(&normal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
                 self->subStep = HARISENBON_FALL;
