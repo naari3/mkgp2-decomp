@@ -160,6 +160,8 @@ inline void clMessageTask::SetAlpha(float t) {
     message.SetColor(c);
 }
 
+/* The ending message: fades in over 30 frames, holds up to 600 frames or
+ * until the item button or the pedal, fades out over 30. */
 void clMessageTask::Update() {
     if (done == 1) {
         return;
@@ -204,6 +206,8 @@ clMessageTask::~clMessageTask() {
     }
 }
 
+/* Draws the podium, confetti, dim and fade, and from the accolade on its
+ * animation, once per Update. */
 void clAccoladeTask::Draw() {
     if (drawPending) {
         platform->Render();
@@ -221,6 +225,9 @@ void clAccoladeTask::Draw() {
     }
 }
 
+/* Plays the fanfare, fades in (30 frames), holds up to 90 (or decide),
+ * dims (30), plays the accolade animation, shows it up to 60 more (or
+ * decide) and fades out over 80. */
 void clAccoladeTask::Update() {
     if (stage == STAGE_DONE) {
         return;
@@ -315,6 +322,9 @@ void clStaffrollTask::Draw() {
 }
 
 extern "C" {
+/* Throws a shooting star every 60..159 frames until stopped; each falls
+ * with gravity, leaving a sparkle every fourth frame, until it is below
+ * the screen. */
 void ResultFlakes::Update() {
     if (!stopped) {
         if (++timer >= interval) {
@@ -348,6 +358,9 @@ void ResultFlakes::Update() {
     }
 }
 
+/* Draws a staff roll line in the ending font, 15 apart, fading out below
+ * 300; letters (either case), digits 2, . < > ( ) + - & and ? for the
+ * copyright sign. */
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
@@ -391,6 +404,11 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 }
 }
 
+/* The staff roll: the slides change every 211 (192 on the second half)
+ * frames after 150, the karts drive in at 60 and 2575, the stars stop at
+ * 2842, the credits scroll up, and from 3042 the closing notices rise into
+ * place. The item button or the pedal fades the music and the screen out
+ * early. */
 void clStaffrollTask::Update() {
     float a;
     timer += 1.0f;
@@ -567,13 +585,15 @@ inline clMessageTask::clMessageTask(int i) :
     }
     message.SetColor(0xffffff00);
 }
+/* The accolade for ending i: the fanfare, confetti, the player's
+ * character on the podium and ending i's intro animation, starting black. */
 inline clAccoladeTask::clAccoladeTask(int i) {
     SpriteHandle_ResetAll();
     idx = i;
     stage = STAGE_FADE_IN;
     timer = 0.0f;
     drawPending = 0;
-    sound = 0x1f;
+    sound = SE_FANFARE;
     soundStarted = 0;
     confetti = new ConfettiField;
     platform = new clCSPartsPlatform(0);

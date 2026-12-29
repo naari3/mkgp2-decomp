@@ -195,6 +195,11 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
 }
 
+/* The new title screen: fades the panel in over 15 frames and shows "new
+ * title won" for up to 300 frames or until pressed. Without an earlier
+ * title it fades out and saves; with one it moves the panel up, asks
+ * "replace the title?" with a 10 second countdown (time out keeps the
+ * old one), saves the answer and fades out. */
 void clCSPartsGetTitle::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = RSInput_Pressed(in);
@@ -348,6 +353,8 @@ int g_titleResultGroup0Id[1] = { 155 };
 int g_titleResultGroup1Id[1] = { 153 };
 int g_titleResultGroup2Id[1] = { 200 };
 
+/* Draws the panels, the prompt, the title text at the panel's text place,
+ * the choice and the fade to black. */
 void clCSPartsGetTitle::Draw() {
     if (state == STATE_DONE) {
         return;
