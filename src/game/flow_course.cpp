@@ -48,22 +48,22 @@ using course_rows::RowLayout;
 using course_rows::RowAnimation;
 extern "C" {
 RowLayout g_courseRowLayouts[18] = {
-    {0x19DC, 0x19E0, 0x19DE, 0, 92.0f, 260.0f, 245.0f},
-    {0x19DD, 0x19E1, 0x19DF, 0, 158.0f, 168.0f, 188.0f},
-    {0x19AC, 0x19B0, 0x19AF, 0, 214.0f, 260.0f, 245.0f},
-    {0x19AD, 0x19B1, 0x19AE, 0, 282.0f, 168.0f, 188.0f},
-    {0x19D1, 0x19D4, 0x19D2, 0, 336.0f, 260.0f, 245.0f},
-    {0x19D0, 0x19D5, 0x19D3, 0, 404.0f, 168.0f, 188.0f},
-    {0x1994, 0x1998, 0x1996, 0, 458.0f, 260.0f, 245.0f},
-    {0x1995, 0x1999, 0x1997, 0, 526.0f, 168.0f, 188.0f},
-    {0x1988, 0x198C, 0x198A, 0, 742.0f, 168.0f, 188.0f},
-    {0x1989, 0x198D, 0x198B, 0, 818.0f, 260.0f, 245.0f},
-    {0x19B8, 0x19BC, 0x19BA, 0, 874.0f, 168.0f, 188.0f},
-    {0x19B9, 0x19BD, 0x19BB, 0, 932.0f, 260.0f, 245.0f},
-    {0x19A0, 0x19A4, 0x19A2, 0, 986.0f, 168.0f, 188.0f},
-    {0x19A1, 0x19A5, 0x19A3, 0, 1054.0f, 260.0f, 245.0f},
-    {0x19C4, 0x19C8, 0x19C6, 0, 1108.0f, 168.0f, 188.0f},
-    {0x19C5, 0x19C9, 0x19C7, 0, 1176.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1, RES_COURSE_NAMESEL_YI_1, 0, 92.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2, RES_COURSE_NAMESEL_YI_2, 0, 158.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_MR_1, RES_COURSE_MAPSEL_MR_1, RES_COURSE_NAMESEL_MR_1, 0, 214.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_MR_2, RES_COURSE_MAPSEL_MR_2, RES_COURSE_NAMESEL_MR_2, 0, 282.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_DN_1, RES_COURSE_MAPSEL_DN_1, RES_COURSE_NAMESEL_DN_1, 0, 336.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_DN_2, RES_COURSE_MAPSEL_DN_2, RES_COURSE_NAMESEL_DN_2, 0, 404.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_DK_1, RES_COURSE_MAPSEL_DK_1, RES_COURSE_NAMESEL_DK_1, 0, 458.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_DK_2, RES_COURSE_MAPSEL_DK_2, RES_COURSE_NAMESEL_DK_2, 0, 526.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_WC_1, RES_COURSE_MAPSEL_WC_1, RES_COURSE_NAMESEL_WC_1, 0, 742.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_WC_2, RES_COURSE_MAPSEL_WC_2, RES_COURSE_NAMESEL_WC_2, 0, 818.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_PC_1, RES_COURSE_MAPSEL_PC_1, RES_COURSE_NAMESEL_PC_1, 0, 874.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_PC_2, RES_COURSE_MAPSEL_PC_2, RES_COURSE_NAMESEL_PC_2, 0, 932.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_KP_1, RES_COURSE_MAPSEL_KP_1, RES_COURSE_NAMESEL_KP_1, 0, 986.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_KP_2, RES_COURSE_MAPSEL_KP_2, RES_COURSE_NAMESEL_KP_2, 0, 1054.0f, 260.0f, 245.0f},
+    {RES_COURSE_THUMB_RB_1, RES_COURSE_MAPSEL_RB_1, RES_COURSE_NAMESEL_RB_1, 0, 1108.0f, 168.0f, 188.0f},
+    {RES_COURSE_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2, RES_COURSE_NAMESEL_RB_2, 0, 1176.0f, 260.0f, 245.0f},
     {0, 0, 0, 0, 0.0f, 0.0f, 0.0f},
     {0, 0, 0, 0, 0.0f, 0.0f, 0.0f}
 };
@@ -72,8 +72,10 @@ RowAnimation g_courseRowAnims[8] = {
     {150, 1.0f}, {364, 0.6f}, {440, 0.6f}, {113, 0.6f}
 };
 short g_cupMapIds[8][2] = {
-    {0x1777, 0x1780}, {0x1778, 0x1781}, {0x1779, 0x1782}, {0x177A, 0x1783},
-    {0x177B, 0x1784}, {0x177C, 0x1785}, {0x177D, 0x1786}, {0x177E, 0x1787}
+    {RES_CUPSEL_ICON_YI, RES_CUPSEL_NAME_YI}, {RES_CUPSEL_ICON_MR, RES_CUPSEL_NAME_MR},
+    {RES_CUPSEL_ICON_DN, RES_CUPSEL_NAME_DN}, {RES_CUPSEL_ICON_DK, RES_CUPSEL_NAME_DK},
+    {RES_CUPSEL_ICON_WC, RES_CUPSEL_NAME_WC}, {RES_CUPSEL_ICON_PC, RES_CUPSEL_NAME_PC},
+    {RES_CUPSEL_ICON_KP, RES_CUPSEL_NAME_KP}, {RES_CUPSEL_ICON_RB, RES_CUPSEL_NAME_RB}
 };
 }
 }
@@ -90,7 +92,10 @@ struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
 /* .rodata 8039B990..8039BF3C: the shared curves, then the tables below. */
 #include "game/speed_curves.h"
 static const Vec2 iconOffsets[4] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
-static const short animIds[8] = { 6511, 6512, 6513, 6514, 6515, 6516, 6517, 6518 };
+static const short animIds[8] = {
+    RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,
+    RES_ROUND_BANNER_PC, RES_ROUND_BANNER_KP, RES_ROUND_BANNER_RB
+};
 static const ArrowLayout courseArrows[16] = {
         { 0.0f, 0.0f, 0.0f, 145.0f, 185.0f, -50.0f },
         { 115.0f, 225.0f, 130.0f, 205.0f, 225.0f, 50.0f },
@@ -184,7 +189,7 @@ static inline void SetupExitSprites(clFlowCourse *self) {
     if (self->right) self->right->SetupAnim(SPR_ANI_COURSESEL_HBG_END, 1, 0);
     if (self->cupName) {
         self->cupName->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 1, 0);
-        self->cupName->SetAnimParam(0x1970, animIds[self->selection / 2]);
+        self->cupName->SetAnimParam(RES_ROUND_BANNER_MR, animIds[self->selection / 2]);
     }
 }
 
@@ -279,9 +284,9 @@ clFlowCourse::clFlowCourse() {
         PreloadResource(course_data::g_courseRowLayouts[i].thumb);
         PreloadResource(course_data::g_courseRowLayouts[i].thumb + 6);
     }
-    PreloadResource(RES_ROUND_BANNER_YOSHI);
+    PreloadResource(RES_ROUND_BANNER_YI);
     PreloadResource(RES_ROUND_BANNER_GLOW);
-    PreloadResource(RES_CUPSEL_ICON_YOSHI);
+    PreloadResource(RES_CUPSEL_ICON_YI);
     PreloadResource(RES_CUPSEL_ICON_GLOW);
     PreloadResource(RES_COURSESEL_BG_E);
     PreloadResource(RES_COURSESEL_BG_E_GLOW);
@@ -326,8 +331,8 @@ clFlowCourse::clFlowCourse() {
     left->SetPos(320.0f, 213.0f);
     right->SetPos(960.0f, 213.0f);
     map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
-    mapIdA = map->FindParam(0x1777);
-    mapIdB = map->FindParam(0x1780);
+    mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
+    mapIdB = map->FindParam(RES_CUPSEL_NAME_YI);
     sel = selection;
     cup = sel / 2;
     mapIds = course_data::g_cupMapIds;
@@ -482,7 +487,7 @@ int clFlowCourse::Update() {
         }
         if (timer == 25) {
             cupName = new Sprite(SPR_ANI_ROUNDINFO_BASE_START, 0, 320.0f, 386.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            cupName->SetAnimParam(0x1970, RES_ROUND_BANNER_YOSHI);
+            cupName->SetAnimParam(RES_ROUND_BANNER_MR, RES_ROUND_BANNER_YI);
         }
         if (timer >= 54) {
             float a = (float)(timer - 50) / 10.0f;
@@ -549,7 +554,7 @@ int clFlowCourse::Update() {
             if (cupName) {
                 delete cupName;
                 cupName = new Sprite(SPR_TAB_ROUNDINFO_BASE, 0, 0);
-                cupName->SetAnimParam(0x1970, animIds[selection / 2]);
+                cupName->SetAnimParam(RES_ROUND_BANNER_MR, animIds[selection / 2]);
                 cupName->Preload();
                 cupName->SetPos(320.0f, 386.0f);
                 cupName->SetLoop(1);
@@ -771,7 +776,7 @@ int clFlowCourse::Update() {
     }
     if (cupName && !cupName->AdvanceAnim(0.0165f) && !exiting) {
         cupName->SetupAnim(SPR_TAB_ROUNDINFO_BASE, 0, 0);
-        cupName->SetAnimParam(0x1970, RES_ROUND_BANNER_YOSHI);
+        cupName->SetAnimParam(RES_ROUND_BANNER_MR, RES_ROUND_BANNER_YI);
         cupName->Preload();
         cupName->SetLoop(1);
     }
@@ -939,9 +944,9 @@ void clFlowCourse::Draw() {
 }
 /* Puts the course's picture, map and name into the row sprite. */
 static inline void SetRowPictures(CourseSlot *row, course_rows::RowLayout *layout) {
-    row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->thumb);
-    row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->map);
-    row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->name);
+    row->sprite->SetAnimParam(RES_COURSE_THUMB_MR_1, layout->thumb);
+    row->sprite->SetAnimParam(RES_COURSE_MAPSEL_MR_1, layout->map);
+    row->sprite->SetAnimParam(RES_COURSE_NAMESEL_MR_2, layout->name);
     row->sprite->Preload();
 }
 

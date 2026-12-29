@@ -68,17 +68,21 @@ static int s_roundB0[4] = { 0, 0, 0, 0 };
 static int s_roundAnim[18] = {
     401, 446, 442, 60, 128, 60, 62, 130, 62, 61, 129, 61, 59, 127, 114, 400, 445, 441
 };
-static short s_roundTitle[10] = { 6511, 6512, 6513, 6514, 6515, 6516, 6517, 6518, 0, 0 };
+static short s_roundTitle[10] = {
+    RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,
+    RES_ROUND_BANNER_PC, RES_ROUND_BANNER_KP, RES_ROUND_BANNER_RB, 0, 0
+};
 short g_cupRoundResRow[10] = {
     -1, 1, 3, 4, 5, 6, 7, 0,
     2, 0
 };
 short g_cupBannerRes[8] = {
-    5869, 5870, 5871, 5872, 5893, 5894, 5895, 5896
+    RES_CUP_LOGO_YI, RES_CUP_LOGO_MR, RES_CUP_LOGO_DN, RES_CUP_LOGO_DK, RES_CUP_LOGO_WC, RES_CUP_LOGO_PC,
+    RES_CUP_LOGO_KP, RES_CUP_LOGO_RB
 };
 
 /* === .sdata 0x806CFDF0 (RTTI objects follow) === */
-short g_roundMirrorLabels[4] = { 0x1977, 0x1978, 0x1979, 0x197A };
+short g_roundMirrorLabels[4] = { RES_ROUND_MIRROR_1, RES_ROUND_MIRROR_2, RES_ROUND_MIRROR_3, RES_ROUND_MIRROR_4 };
 
 /* === .rodata 0x8039B308..0x8039B3C8 (class names and the debug string follow) === */
 extern const short kCupPanelResIds[8][3];
@@ -93,14 +97,14 @@ struct RoundArrow {
 extern const RoundArrow kRoundArrows[4];
 /* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked, completed). */
 const short kCupPanelResIds[8][3] = {
-    { 0x1A24, 0x1A25, 0x1A26 }, /* CUP_MR */
-    { 0x1A00, 0x1A01, 0x1A02 }, /* CUP_DK */
-    { 0x19EE, 0x19EF, 0x19F0 }, /* CUP_WC */
-    { 0x1A36, 0x1A37, 0x1A38 }, /* CUP_PC */
-    { 0x1A12, 0x1A13, 0x1A14 }, /* CUP_KP */
-    { 0x1A48, 0x1A49, 0x1A4A }, /* CUP_RB */
-    { 0x1A6C, 0x1A6D, 0x1A6E }, /* CUP_YI */
-    { 0x1A5A, 0x1A5B, 0x1A5C } /* CUP_DN */
+    { RES_ROUND_CHALLENGE_MR_LOCKED, RES_ROUND_CHALLENGE_MR_OPEN, RES_ROUND_CHALLENGE_MR_CLEARED }, /* CUP_MR */
+    { RES_ROUND_CHALLENGE_DK_LOCKED, RES_ROUND_CHALLENGE_DK_OPEN, RES_ROUND_CHALLENGE_DK_CLEARED }, /* CUP_DK */
+    { RES_ROUND_CHALLENGE_WC_LOCKED, RES_ROUND_CHALLENGE_WC_OPEN, RES_ROUND_CHALLENGE_WC_CLEARED }, /* CUP_WC */
+    { RES_ROUND_CHALLENGE_PC_LOCKED, RES_ROUND_CHALLENGE_PC_OPEN, RES_ROUND_CHALLENGE_PC_CLEARED }, /* CUP_PC */
+    { RES_ROUND_CHALLENGE_KP_LOCKED, RES_ROUND_CHALLENGE_KP_OPEN, RES_ROUND_CHALLENGE_KP_CLEARED }, /* CUP_KP */
+    { RES_ROUND_CHALLENGE_RB_LOCKED, RES_ROUND_CHALLENGE_RB_OPEN, RES_ROUND_CHALLENGE_RB_CLEARED }, /* CUP_RB */
+    { RES_ROUND_CHALLENGE_YI_LOCKED, RES_ROUND_CHALLENGE_YI_OPEN, RES_ROUND_CHALLENGE_YI_CLEARED }, /* CUP_YI */
+    { RES_ROUND_CHALLENGE_DN_LOCKED, RES_ROUND_CHALLENGE_DN_OPEN, RES_ROUND_CHALLENGE_DN_CLEARED } /* CUP_DN */
 };
 /* Left and right arrow position and angle around each round tile. */
 const RoundArrow kRoundArrows[4] = {
@@ -135,7 +139,7 @@ inline void clFlowRound::SetTitle(int idx) {
     if (title != 0 && titleState == 1) {
         titleIndex = idx;
         title->SetupAnim(SPR_TAB_ROUNDINFO_BASE, 0, 0);
-        title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         title->Preload();
         title->SetLoop(1);
     }
@@ -191,7 +195,7 @@ clFlowRound::clFlowRound() {
     PreloadResource(kCupPanelResIds[cup][0] + 9);
     PreloadResource(RES_ROUND_1);
     PreloadResource(RES_ROUND_1_GLOW);
-    PreloadResource(RES_ROUND_BANNER_YOSHI);
+    PreloadResource(RES_ROUND_BANNER_YI);
     PreloadResource(RES_ROUND_BANNER_GLOW);
     PreloadResource(RES_RING_GLOW);
     PreloadResource(RES_ROUND_BAR_CYAN);
@@ -465,7 +469,7 @@ int clFlowRound::Update() {
             if (title != 0 && titleState == 1) {
                 titleState = 2;
                 title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
-                title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+                title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
                 title->Preload();
             }
             phaseTimer = 0;
@@ -705,18 +709,18 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     switch (slot->variant) {
     case 0:
         slot->spr->SetAnimParam(RES_ROUND_1_SELECTED, pos->id0);
-        slot->spr->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, res->b);
+        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
         break;
     case 1:
         slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
-        slot->spr->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, res->b);
+        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
         break;
     case 2:
         slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
-        slot->spr->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, res->b);
+        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
         break;
     }
-    slot->spr->SetAnimParam(0x1A1E, res->a);
+    slot->spr->SetAnimParam(RES_ROUND_THUMB_MR_1, res->a);
     slot->spr->Preload();
     slot->spr->SetPos(pos->x, pos->y + dy);
     slot->spr->SetScale(scale, scale);
@@ -758,7 +762,7 @@ void clFlowRound::CreateTitle() {
         titleState = 0;
         titleIndex = 0;
         title = new Sprite(SPR_ANI_ROUNDINFO_BASE_START, 0, 0);
-        title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         title->Preload();
         title->SetPos(320.0f, 388.0f);
     }

@@ -63,22 +63,22 @@ CupCourseEntry g_cupCourseEntries[9][8] = {
 };
 
 CourseSelectEntry g_courseSelectEntries[16] = {
-    { CUP_YI, 0, 0, 0x1B4F, 0x1B4F, 0x1729 },
-    { CUP_YI, 1, 0, 0x1B4F, 0x1B4F, 0x1729 },
-    { CUP_MR, 0, 0, 0x1B4F, 0x1B4F, 0x172A },
-    { CUP_MR, 1, 0, 0x1B4F, 0x1B4F, 0x172A },
-    { CUP_DN, 0, 0, 0x1B4F, 0x1B4F, 0x172B },
-    { CUP_DN, 1, 0, 0x1B4F, 0x1B4F, 0x172B },
-    { CUP_DK, 0, 0, 0x1B4F, 0x1B4F, 0x172C },
-    { CUP_DK, 1, 0, 0x1B4F, 0x1B4F, 0x172C },
-    { CUP_WC, 0, 0, 0x1B4F, 0x1B4F, 0x172D },
-    { CUP_WC, 1, 0, 0x1B4F, 0x1B4F, 0x172D },
-    { CUP_PC, 0, 0, 0x1B4F, 0x1B4F, 0x172E },
-    { CUP_PC, 1, 0, 0x1B4F, 0x1B4F, 0x172E },
-    { CUP_KP, 0, 0, 0x1B4F, 0x1B4F, 0x172F },
-    { CUP_KP, 1, 0, 0x1B4F, 0x1B4F, 0x172F },
-    { CUP_RB, 0, 0, 0x1B4F, 0x1B4F, 0x1730 },
-    { CUP_RB, 1, 0, 0x1B4F, 0x1B4F, 0x1730 }
+    { CUP_YI, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_YI },
+    { CUP_YI, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_YI },
+    { CUP_MR, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_MR },
+    { CUP_MR, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_MR },
+    { CUP_DN, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_DN },
+    { CUP_DN, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_DN },
+    { CUP_DK, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_DK },
+    { CUP_DK, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_DK },
+    { CUP_WC, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_WC },
+    { CUP_WC, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_WC },
+    { CUP_PC, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_PC },
+    { CUP_PC, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_PC },
+    { CUP_KP, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_KP },
+    { CUP_KP, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_KP },
+    { CUP_RB, 0, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_RB },
+    { CUP_RB, 1, 0, RES_TITLE_COIN_TEXT, RES_TITLE_COIN_TEXT, RES_CUP_NAME_RB }
 };
 
 #include "game/clJobRunner.h"
@@ -260,10 +260,10 @@ clFlow::clFlow() {
     g_flowTimerDigitSprites[0] = new Sprite(SPR_ANI_TIMER_NUMBER_XX, 1, 0);
     g_flowTimerDigitSprites[1] = new Sprite(SPR_ANI_TIMER_NUMBER_X, 1, 0);
     g_flowTimerDigitSprites[2] = new Sprite(SPR_ANI_TIMER_NUMBER_LAST, 1, 0);
-    g_flowTimerDigitParams[0] = g_flowTimerDigitSprites[0]->FindParam(0x1842);
-    g_flowTimerDigitParams[1] = g_flowTimerDigitSprites[0]->FindParam(0x1843);
-    g_flowTimerDigitParams[2] = g_flowTimerDigitSprites[1]->FindParam(0x1842);
-    g_flowTimerDigitParams[4] = g_flowTimerDigitSprites[2]->FindParam(0x184C);
+    g_flowTimerDigitParams[0] = g_flowTimerDigitSprites[0]->FindParam(RES_JOU_DIGIT_0);
+    g_flowTimerDigitParams[1] = g_flowTimerDigitSprites[0]->FindParam(RES_JOU_DIGIT_1);
+    g_flowTimerDigitParams[2] = g_flowTimerDigitSprites[1]->FindParam(RES_JOU_DIGIT_0);
+    g_flowTimerDigitParams[4] = g_flowTimerDigitSprites[2]->FindParam(RES_JOU_RED_DIGIT_0);
     g_flowTimerRingSprites[0] = new Sprite(SPR_ANI_TIMER_RING_START, 1, 0);
     g_flowTimerRingSprites[1] = new Sprite(SPR_ANI_TIMER_RING_LOOP, 1, 0);
     g_flowTimerRingSprites[2] = new Sprite(SPR_ANI_TIMER_RING_LAST5_START, 1, 0);
@@ -552,17 +552,17 @@ int clFlow::Update() {
         int costUnits = cost % 10;
         if (cost != -1) {
             if (coinTens != 0) {
-                *g_flowCoinTensDigit = 0x1D63 + coinTens;
-                *g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
+                *g_flowCoinTensDigit = RES_CREDITS_DIGIT_0 + coinTens;
+                *g_flowCoinUnitsDigit = RES_CREDITS_DIGIT_0 + coinUnits;
             } else {
                 *g_flowCoinTensDigit = -1;
-                *g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
+                *g_flowCoinUnitsDigit = RES_CREDITS_DIGIT_0 + coinUnits;
             }
             if (costTens != 0) {
-                *g_flowCostTensDigit = 0x1D63 + costTens;
-                *g_flowCostUnitsDigit = 0x1D63 + costUnits;
+                *g_flowCostTensDigit = RES_CREDITS_DIGIT_0 + costTens;
+                *g_flowCostUnitsDigit = RES_CREDITS_DIGIT_0 + costUnits;
             } else {
-                *g_flowCostTensDigit = 0x1D63 + costUnits;
+                *g_flowCostTensDigit = RES_CREDITS_DIGIT_0 + costUnits;
                 *g_flowCostUnitsDigit = -1;
             }
         }
@@ -976,14 +976,14 @@ int FlowTimer_UpdateDigits(void) {
         digit = (int)g_flowTimerValue;
         if ((float)digit >= 10.0f) {
             g_flowTimerDigitStyle = 0;
-            *g_flowTimerDigitParams[1] = 0x1842 + digit / 10;
-            *g_flowTimerDigitParams[0] = 0x1842 + digit % 10;
+            *g_flowTimerDigitParams[1] = RES_JOU_DIGIT_0 + digit / 10;
+            *g_flowTimerDigitParams[0] = RES_JOU_DIGIT_0 + digit % 10;
         } else if ((float)digit >= 6.0f) {
             g_flowTimerDigitStyle = 1;
-            *g_flowTimerDigitParams[2] = 0x1842 + digit % 10;
+            *g_flowTimerDigitParams[2] = RES_JOU_DIGIT_0 + digit % 10;
         } else {
             g_flowTimerDigitStyle = 2;
-            *g_flowTimerDigitParams[4] = 0x184C + digit % 10;
+            *g_flowTimerDigitParams[4] = RES_JOU_RED_DIGIT_0 + digit % 10;
         }
         phase = modf(g_flowTimerValue, &integral);
         if ((signed char)integral != g_flowTimerSecond) {
@@ -1025,7 +1025,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         int costTens = cost / 10;
         int costUnits = cost % 10;
         g_flowCoinSprite = new Sprite(SPR_TAB_CREDIT, 1, 0);
-        g_flowCoinTensDigit = g_flowCoinSprite->FindParam(0x1D63);
+        g_flowCoinTensDigit = g_flowCoinSprite->FindParam(RES_CREDITS_DIGIT_0);
         g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
         g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
         g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
@@ -1034,21 +1034,21 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         g_flowCoinSprite->layer = 7;
         if (cost != -1) {
             if (coinsTens != 0) {
-                *g_flowCoinTensDigit = coinsTens + 0x1D63;
-                *g_flowCoinUnitsDigit = coinsUnits + 0x1D63;
+                *g_flowCoinTensDigit = coinsTens + RES_CREDITS_DIGIT_0;
+                *g_flowCoinUnitsDigit = coinsUnits + RES_CREDITS_DIGIT_0;
             } else {
                 *g_flowCoinTensDigit = -1;
-                *g_flowCoinUnitsDigit = coinsUnits + 0x1D63;
+                *g_flowCoinUnitsDigit = coinsUnits + RES_CREDITS_DIGIT_0;
             }
             if (costTens != 0) {
-                *g_flowCostTensDigit = costTens + 0x1D63;
-                *g_flowCostUnitsDigit = costUnits + 0x1D63;
+                *g_flowCostTensDigit = costTens + RES_CREDITS_DIGIT_0;
+                *g_flowCostUnitsDigit = costUnits + RES_CREDITS_DIGIT_0;
             } else {
-                *g_flowCostTensDigit = costUnits + 0x1D63;
+                *g_flowCostTensDigit = costUnits + RES_CREDITS_DIGIT_0;
                 *g_flowCostUnitsDigit = -1;
             }
         } else {
-            g_flowCoinSprite->SetAnimParam(RES_CREDITS, 0x1D6D);
+            g_flowCoinSprite->SetAnimParam(RES_CREDITS, RES_CREDITS_FREE_PLAY);
             *g_flowCoinTensDigit = -1;
             *g_flowCoinUnitsDigit = -1;
             *g_flowCostTensDigit = -1;
