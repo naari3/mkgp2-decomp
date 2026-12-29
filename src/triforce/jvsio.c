@@ -249,7 +249,8 @@ BOOL BaseReq_Cmd12(u8 v) {
     return FALSE;
 }
 
-/* Command 0x1F: board info for code v (the reply fills boardInfo). */
+/* Command 0x1F: board info for code v (the reply fills boardInfo). Like
+ * 0x21 it gives a wrong length: 0, for the 4 bytes of v that follow. */
 BOOL BaseReq_GetBoardInfo(u32 v) {
     if (tx.len < 0x7A) {
         PUT(0x1F);
@@ -448,6 +449,8 @@ void JvsRx_DecodeReplies(void) {
             if ((command & 0xE0) != 0x40) break;
             packetLength = packet->length;
             lengthPtr = &packet->length;
+            /* An empty reply marks status[node] with node left from the previous
+             * packet (or never set), not this packet's node (original_bugs.md). */
             if (packetLength != 0) { node = command & 0x1F; bank = cmd.cur[node]; }
             else status[node] = 1;
             if (packetLength == 0) break;
@@ -474,6 +477,9 @@ void JvsRx_DecodeReplies(void) {
                     if (cmd.req[bank][node].rlen[replyIndex] & 0x80) {
                         while (count <= cmd.req[bank][node].response[0] && cmd.req[bank][node].response[count] != 0) count -= (s8)cmd.req[bank][node].rlen[replyIndex];
                         count++;
+                    /* A reply with report 2 (parameter error) is only its report
+                     * byte, but the test reads rlen[count], indexed by the byte
+                     * offset, not rlen[replyIndex] (original_bugs.md). */
                     } else if (cmd.req[bank][node].rlen[count] != 0 && cmd.req[bank][node].response[count] == 2) count++;
                     else count += cmd.req[bank][node].rlen[replyIndex];
                 }
