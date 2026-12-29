@@ -216,6 +216,18 @@ agreed yet.
 | non-void function returning nothing (clang -Wreturn-type) | 11 | lane 1 |
 | the same test nested twice (an inline written out) | 3 in 2 | lane 1 |
 
+Lane 1 results so far (12-29 18:15Z): the inline helpers taking `this` in
+clTestMode, the result parts, PathCursor, clCSPartsGetTitle, clEnemyThink and
+clCSSceneNextRace are members; 9 unused locals are gone. Kept, with reasons:
+the 11 non-void functions without a return are the original's (adding
+`return 1;` to PcbRole_PromoteToClientConfirmed adds an instruction); the
+`this` null tests (75 by clang) change code when removed; unused static
+tables and initialized local arrays (CoinMilage's fwd100/rev100,
+CourseEnvironment's zone lists, sDebugModeLabels) hold strings the image
+has; `FLOW_X + 1` is each flow step's second sync wait, which has no name
+of its own yet; DrawText(this, ..) in clMiyoshiCardCreate is the
+DisplayContext text API, an out-of-line function with many callers.
+
 Seen in the sample but not counted by a script: a raw number assigned where
 the enum has the name (clTestMode `pageCursor = 7` beside `TOPLINE_*`),
 sibling helpers with two prefixes in one file (`Item_RakugakiPen_*` and
