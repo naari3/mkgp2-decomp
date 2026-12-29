@@ -16051,7 +16051,8 @@ Three zero floats at the start of .rodata, or behind sSpeedCurves, are
 
 Helpers for a clean-up that must not change the code (all build each edit in a
 temporary directory and keep it only when the object is the same):
-`tools/helpers/simplify.py` (redundant casts, `this->`; read its pointer-cast
+`tools/helpers/local_initializers.py` (lists the constants that match as
+locals), `simplify.py` (redundant casts, `this->`; read its pointer-cast
 changes, a host compiler may need them), `space_operators.py`,
 `gather_includes.py`, `header_alone.py`.
 
