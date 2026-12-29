@@ -1127,8 +1127,6 @@ unsigned char g_vsIdleAutoSteer[CAR_SLOTS];
  * scene is running, and draws the other karts before the local one. */
 void clGameBattle::Draw()
 {
-    int i;
-
     if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
@@ -1136,7 +1134,7 @@ void clGameBattle::Draw()
             if (g_cupId == CUP_TEST) {
                 IsTimerModeEnabled();
             }
-            clCamera_DebugDraw(scene);
+            scene->DebugDraw();
             if (lakitu != 0) {
                 lakitu->RenderJObjIfWithinRange();
             }
@@ -1150,7 +1148,7 @@ void clGameBattle::Draw()
             collision->Render();
             AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();
-            for (i = 0; i < CAR_SLOTS; i++) {
+            for (int i = 0; i < CAR_SLOTS; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {
                     g_carObjects[i]->Render(0);
                 }

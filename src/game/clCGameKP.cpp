@@ -516,7 +516,6 @@ inline void BlackShell::Arm(const float *target) {
  * test reads d.y after it was zeroed, so it compares pos.y itself with 5. */
 inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
     Vec d;
-    float dy;
     for (int i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) {
             continue;
@@ -526,7 +525,7 @@ inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
         if (!(PSVECSquareMag(&d) < 400.0f)) {
             continue;
         }
-        dy = pos.y - d.y;
+        float dy = pos.y - d.y;
         if (dy < 0.0f) {
             dy = -dy;
         }
@@ -598,9 +597,9 @@ inline void BlackShell::UpdateRolling() {
     PSMTXConcat(mtx, m, mtx);
     PSMTXRotRad(m, 'Y', 0.5235988f);
     PSMTXConcat(mtx, m, mtx);
-    pos.x = vel.x * speed + pos.x;
-    pos.y = vel.y * speed + pos.y;
-    pos.z = vel.z * speed + pos.z;
+    pos.x += vel.x * speed;
+    pos.y += vel.y * speed;
+    pos.z += vel.z * speed;
     mtx[0][3] = pos.x;
     mtx[1][3] = pos.y;
     mtx[2][3] = pos.z;
@@ -921,7 +920,7 @@ inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
     case BlackShell::SHELL_FADING:
         if (t < 30.0f) {
             t += 1.0f;
-            alpha = -alpha * (t / 30.0f) + alpha;
+            alpha += -alpha * (t / 30.0f);
         } else {
             state = BlackShell::SHELL_NONE;
             t = 0.0f;
@@ -932,7 +931,7 @@ inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
         if (t < 30.0f) {
             t += 1.0f;
             AttachToJoint();
-            alpha = -alpha * (t / 30.0f) + alpha;
+            alpha += -alpha * (t / 30.0f);
         } else {
             state = BlackShell::SHELL_NONE;
             t = 0.0f;
@@ -947,7 +946,6 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     float(*mtx)[4];
     float m[3][4];
     Vec d;
-    float dot;
 
     if (this->jobj == 0) {
         return;
@@ -979,7 +977,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
                     } else {
                         Mtx_GetAxisZ(&d, mtx);
                         PSVECNormalize(&d, &d);
-                        dot = PSVECDotProduct(&d, &this->dir);
+                        float dot = PSVECDotProduct(&d, &this->dir);
                         if (dot < 0.0f) {
                             dot = -dot;
                         }

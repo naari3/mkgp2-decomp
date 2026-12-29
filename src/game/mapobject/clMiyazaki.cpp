@@ -820,7 +820,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerDir.z = -1.0f;
         g_miyazakiViewerRoll = 0.0f;
     }
-    struct HSD_CObj *cobj = g_miyazakiViewerCamera->cobj;
+    HSD_CObj *cobj = g_miyazakiViewerCamera->cobj;
     if (cobj != 0) {
         Vec at;
         at.x = 200.0f * g_miyazakiViewerDir.x + g_miyazakiViewerEye.x;
@@ -917,10 +917,8 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
 
 void MapDebug_UpdateEdit() {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) return;
-    unsigned char right;
-    unsigned char left;
-    right = 0;
-    left = 0;
+    unsigned char right = 0;
+    unsigned char left = 0;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (input->GetAccelerator() > 0.2f) {
         if (g_miyazakiAccelHeldFrames == 0) right = 1;
@@ -980,7 +978,7 @@ void MapDebug_UpdateEdit() {
             MapDebugEditOrPrint(input, left);
         }
     }
-    struct HSD_CObj *camera = g_miyazakiViewerCamera->cobj;
+    HSD_CObj *camera = g_miyazakiViewerCamera->cobj;
     if (camera) {
         Vec interest;
         interest.x = 200.0f * g_miyazakiViewerDir.x + g_miyazakiViewerEye.x;
@@ -1224,7 +1222,6 @@ static inline void SelectCharacterMenu() {
 }
 
 static inline int SelectSubmenu(int item, int selection) {
-    int mode;
     switch (item) {
     case 3: clCSSceneEnding_Create(selection)->SetScene(); return 0;
     case 4:
@@ -1240,7 +1237,7 @@ static inline int SelectSubmenu(int item, int selection) {
             break;
         }
         case 1: {
-            mode = selection == 1 ? 1 : 0;
+            int mode = selection == 1 ? 1 : 0;
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
             clCSScenePlayDemo_Create(g_miyazakiDemoSelection, mode)->SetScene();

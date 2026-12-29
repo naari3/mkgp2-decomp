@@ -41,7 +41,6 @@ void clMnCardT00::InsertCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char busy = YesNo_GetPromptActive();
     int prev = cursor;
-    unsigned char done;
     unsigned char retry;
 
     if (MsgPopup_GetCurrent() == -1) {
@@ -53,7 +52,7 @@ void clMnCardT00::InsertCard() {
         cursor = 1;
     }
     YesNo_SetChoice(cursor);
-    done = card_insert_state_machine();
+    unsigned char done = card_insert_state_machine();
     if (input->IsPressed(g_mnProceedButtons[0])) {
         if (cursor == 1) {
             state = STATE_FINISH_INSERT;

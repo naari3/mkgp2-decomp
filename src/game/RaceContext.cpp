@@ -240,14 +240,10 @@ inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float ra
  * units or a CPU kart within 24. Then each slot's modeTimer runs down to
  * RACESLOT_PHASE_NONE. */
 void RaceContextArray::PerFrameUpdate() {
-    int k;
-    int i;
     int type;
-    int otherType;
     RaceContextSlot *slot;
-    RaceContextSlot *other;
 
-    for (k = 0; k < RACE_CONTEXT_SLOTS - 1; k++) {
+    for (int k = 0; k < RACE_CONTEXT_SLOTS - 1; k++) {
         slot = &this->slots[k];
         if (slot->IsAlive() == 1) {
             if (slot->srcMtx != 0) {
@@ -277,15 +273,15 @@ void RaceContextArray::PerFrameUpdate() {
         return;
     }
 
-    for (i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
+    for (int i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
         slot = &this->slots[i];
         if (slot->IsAlive() == 1) {
             for (int j = 0; j < RACE_CONTEXT_SLOTS; j++) {
-                other = &this->slots[j];
+                RaceContextSlot *other = &this->slots[j];
                 if (i == j || other->IsAlive() != 1) {
                     continue;
                 }
-                otherType = other->type;
+                int otherType = other->type;
                 type = slot->type;
                 if (type >= RACESLOT_KART_FIRST && type <= RACESLOT_KART_LAST &&
                     otherType == RACESLOT_CPU_KART) {

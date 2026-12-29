@@ -45,8 +45,7 @@ extern const int g_continueTimerStart = g_countdownFrames;
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     window = new FlowPanel;
     window->showBg = 1;
-    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    in->SetEnabled(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
 CoinCounter::~CoinCounter() {
@@ -71,11 +70,10 @@ void CoinCounter::Show() {
 
 void CoinCounter::Update() {
     char buf[0x80];
-    int idx;
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
     window->Update(teSingleton<clMenuInput>::GetInstance()->held == 1);
     if (done != 1) {
-        idx = g_backupData.options.coin ? 1 : 0;
+        int idx = g_backupData.options.coin ? 1 : 0;
         if (isEnglishVersion() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], coinsNeeded);
             window->SetText(buf, 1);
@@ -219,8 +217,7 @@ confirmed:
     {
         RoundResult *res = RoundResult_GetInstance();
         if (g_gameMode == GAMEMODE_GP) {
-            int cup;
-            cup = g_cupId;
+            int cup = g_cupId;
             bool clear = 0;
             DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
             if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
@@ -334,8 +331,7 @@ void clRsContinueTask::Update() {
         if (state == STATE_COIN_COUNT) {
             this->detail->Update(0, 0);
         } else {
-            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-            this->detail->Update(in->dir, 0);
+            this->detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();

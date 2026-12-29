@@ -88,7 +88,6 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
 /* The egg's states: held, thrown and homing; a kart hit, an item hit or a
  * push open it, a fall or a time-out make it fall and fade. */
 void Item_Tick_NazoNoTamago(ItemObject *self) {
-    int i;
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
@@ -143,7 +142,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     }
     Item_Move(self);
     { self->sprite.SetTransform(self->position, self->rotation, self->scale); }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);
     }
 }

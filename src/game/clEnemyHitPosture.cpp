@@ -68,14 +68,13 @@ protected:
      * angle n is computed but not used, in all three hit postures. */
     void LiftForRoll(float ang) {
         float n = ang;
-        float h;
         while (6.2831855f <= n) {
             n -= 6.2831855f;
         }
         while (n < 0.0f) {
             n += 6.2831855f;
         }
-        h = kEnemyKartExtent[1];
+        float h = kEnemyKartExtent[1];
         if (ang < 1.5707964f || 4.712389f < ang) {
             float sv = sinf(ang);
             trans.m[3][0] = 0.0f;
@@ -168,13 +167,12 @@ unsigned char clEnemyHitSmall::IsDone() { return 0; }
 void clEnemyHitSmall::Update() {
     float x = (float)(30 - timer);
     float f;
-    float ang;
     if (x < 15.0f) {
         f = x / 15.0f;
     } else {
         f = (15.0f - (x - 15.0f)) / 15.0f;
     }
-    ang = g_enemyHitSmallAngle * f;
+    float ang = g_enemyHitSmallAngle * f;
     rot.RotateX(ang);
     LiftForRoll(ang);
 }
@@ -227,14 +225,11 @@ unsigned char clEnemyHitFuttobi::IsDone() { return 0; }
 
 /* Thrown up in an arc 70 high while rolling a full turn, over 60 frames. */
 void clEnemyHitFuttobi::Update() {
-    float angle;
-    float f;
-    angle = g_enemyHitFuttobiAngle;
-    f = (1.0f / 60.0f) * (float)(60 - timer);
+    float angle = g_enemyHitFuttobiAngle;
+    float f = (1.0f / 60.0f) * (float)(60 - timer);
     rot.RotateX(angle * f);
     {
-        float s = sinf(Scaled(f, 3.1415927f));
-        trans.SetTranslation(0.0f, Scaled(s, 70.0f), 0.0f);
+        trans.SetTranslation(0.0f, Scaled(sinf(Scaled(f, 3.1415927f)), 70.0f), 0.0f);
     }
 }
 
@@ -367,20 +362,15 @@ unsigned char clEnemyHitTornado::IsDone() { return 0; }
 void clEnemyHitTornado::Update() {
     int e = 120 - timer;
     if (phase == 0) {
-        float sn;
         float f;
-        float spin;
-        float r;
-        float cs;
-        float a;
         f = (float)e / 90.0f;
-        a = 3.1415927f;
+        float a = 3.1415927f;
         a *= f;
-        spin = 37.699112f;
+        float spin = 37.699112f;
         spin *= f;
-        r = 20.0f * sinf(a);
-        sn = sinf(spin);
-        cs = cosf(spin);
+        float r = 20.0f * sinf(a);
+        float sn = sinf(spin);
+        float cs = cosf(spin);
         trans.m[3][0] = r * sn;
         trans.m[3][1] = 50.0f * f;
         trans.m[3][2] = r * cs;
@@ -433,12 +423,10 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
-    float s = sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f));
-    trans.SetTranslation(0.0f, Scaled(s, 5.0f), 0.0f);
+    trans.SetTranslation(0.0f, Scaled(sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f)), 5.0f), 0.0f);
 }
 
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
-    int i;
     EnemyItemTable::Get();
     this->kart = kart;
     this->effect = effect;
@@ -465,7 +453,7 @@ HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     slip.reset(new clEnemyHitSlip);
     tornado.reset(new clEnemyHitTornado);
     jump.reset(new clEnemyHitJump);
-    for (i = 0; i < 11; i++) {
+    for (int i = 0; i < 11; i++) {
         actions[i] = 0;
     }
     actions[0] = normal.get();
@@ -490,7 +478,6 @@ HitPostureMgr::~HitPostureMgr() { EnemyItemTable::Release(); }
  * item effect when the item's timer does. A kart that was hit while held
  * (POSTURE_AIR) is pressed flat once it is let go, for the item's duration + 30. */
 void HitPostureMgr::Update() {
-    clEnemyHitPostureInterface *a;
     rot.Identity();
     trans.Identity();
     if (state == POSTURE_AIR && !hold) {
@@ -501,7 +488,7 @@ void HitPostureMgr::Update() {
         timer += 30;
         savedItem = 0;
     }
-    a = cur;
+    clEnemyHitPostureInterface *a = cur;
     if (a) {
         int active = 0;
         a->rot.Identity();
@@ -585,10 +572,6 @@ void HitPostureMgr::ForcePosture(int state) {
  * object's velocity. While held the kart only waits in POSTURE_AIR.
  * Ignored unless the kart is in POSTURE_NORMAL. */
 void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
-    ItemEffectBus *bus;
-    EnemyItemTable *tbl;
-    int st;
-    int t;
     if (state != POSTURE_NORMAL) {
         return;
     }
@@ -600,7 +583,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         this->item = 0;
         return;
     }
-    bus = kart->itemBus;
+    ItemEffectBus *bus = kart->itemBus;
     bus->ApplyItemEventSet(this->item, 0);
     effect->SetSecondaryItemVisual(this->item, 1);
     /* 0x102 is ITEM_BOSS_GARAGA's third value in g_itemAliasTable */
@@ -614,7 +597,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         cur->Start(0);
         return;
     }
-    tbl = EnemyItemTable::Get();
+    EnemyItemTable *tbl = EnemyItemTable::Get();
     if (tbl->HasPushBack(this->item) && other) {
         Vec v;
         Vec3_Copy(&v, &other->velocity);
@@ -625,10 +608,10 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         push[1] = -v.y;
         push[2] = -v.z;
     }
-    st = tbl->GetPosture(this->item);
+    int st = tbl->GetPosture(this->item);
     state = st;
     cur = actions[st];
-    t = cur->Start(this->item);
+    int t = cur->Start(this->item);
     if (st == POSTURE_SLIP) {
         bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
@@ -790,13 +773,10 @@ inline float DriveBehavior::Weave(float limit, float step) {
  * (the weave steps build on it). */
 void DriveBehavior::ApplyDriveType(int item) {
     float yaw;
-    float turnStep;
-    float limit;
-    float step;
-    turnStep = g_enemyDriveTurnStep;
+    float turnStep = g_enemyDriveTurnStep;
     yaw = 0.0f;
-    limit = g_enemyWeaveLimit;
-    step = g_enemyWeaveStep;
+    float limit = g_enemyWeaveLimit;
+    float step = g_enemyWeaveStep;
     switch (EnemyItemTable::Get()->GetDriveType(item)) {
     case DRIVE_WEAVE: 
         yaw = Weave(limit, step);
@@ -825,14 +805,12 @@ void DriveBehavior::ApplyDriveType(int item) {
         mtx.m[2][2] = 0.75f;
         break;
     case DRIVE_SQUASH: {
-        float wave;
-        float first;
         phase += 0.008333334f;
         if (phase > 1.0f) {
             phase -= 1.0f;
         }
-        wave = sinf(3.1415927f * phase);
-        first = 1.1f * wave + 0.1f;
+        float wave = sinf(3.1415927f * phase);
+        float first = 1.1f * wave + 0.1f;
         wave = 1.0f - wave;
         wave = 1.1f * wave + 0.1f;
         mtx.m[0][0] = first;

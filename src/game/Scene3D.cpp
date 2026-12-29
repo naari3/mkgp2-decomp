@@ -29,7 +29,7 @@
 #include "sysdolphin/baselib/lobj.h"
 #include <dolphin/mtx.h>
 
-static Mtx *Scene3D_GetView(struct clCamera *self) {
+static Mtx *Scene3D_GetView(clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
@@ -70,7 +70,8 @@ clCamera::~clCamera() {
     }
 }
 
-extern "C" void clCamera_DebugDraw(struct clCamera *) {}
+/* Empty in this build (the debug camera drawing was left out). */
+void clCamera::DebugDraw() {}
 
 unsigned char clCamera::Ready() {
     if (archive == 0) {
@@ -240,14 +241,12 @@ int clCamera::SetInterest(const Vec *value) {
 /* Sets the CObj's fov and aspect and rebuilds the frustum (perspective
  * cameras only; others print a warning). */
 int clCamera::SetPerspective(float fov, float aspectIn) {
-    float aspect;
-
     if (this->archive == 0) {
         return 0;
     }
     HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
     if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
-        aspect = HSD_CObjGetAspect(this->cobj);
+        float aspect = HSD_CObjGetAspect(this->cobj);
         this->frustum.Build(0.017453292f * HSD_CObjGetFov(this->cobj), aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the
@@ -315,13 +314,12 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
 /* Sets the far plane and rebuilds the frustum (perspective cameras only;
  * others print a warning). */
 int clCamera::SetFarClip(float farPlane) {
-    float aspect;
     if (!this->archive) {
         return 0;
     }
     this->farClip = farPlane;
     if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
-        aspect = HSD_CObjGetAspect(this->cobj);
+        float aspect = HSD_CObjGetAspect(this->cobj);
         this->frustum.Build(0.017453292f * HSD_CObjGetFov(this->cobj), aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the

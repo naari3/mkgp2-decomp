@@ -236,7 +236,6 @@ static int ClampSlot(int slot) {
  * cabinet's); for a computer kart its CPU name, with the special names 13 and
  * 14 in the Rainbow challenge. */
 int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
-    int res;
     int who = chara;
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
@@ -245,7 +244,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
         who = CHARA_MARIO;
     }
     if (slot >= 0 && slot <= 3) {
-        res = kNameRes[who];
+        int res = kNameRes[who];
         int tier;
         if (useSlotWins == 1) {
             tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);

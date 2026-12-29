@@ -2,7 +2,7 @@
 #define GAME_TESTMENUPAGE_H
 
 #include "game/types/clInputInterface.h"
-#include "game/types/TestPage.h"
+#include "game/types/clTestMode.h"
 #include "game/InputMgr.h"
 #include "game/DisplayContext.h"
 
@@ -17,7 +17,7 @@ struct InputManager;
 }
 
 /* Draws a menu table; entry `sel` blinks. */
-static inline void TestPage_DrawItems(TestPage *self, TestMenuLine *it, int sel)
+static inline void TestPage_DrawItems(clTestMode *self, TestMenuLine *it, int sel)
 {
     int i;
 

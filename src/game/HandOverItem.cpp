@@ -79,9 +79,6 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];
     Vec pos;
-    ItemObject *it;
-    int i;
-    float s;
     float y;
 
     switch (self->step) {
@@ -126,8 +123,8 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             }
             sub->u14.angle = -1.570796f;
             sub->blend = 0.0f;
-            for (i = 0; i < 0x100; i++) {
-                it = &g_itemObjectManager.slots[i];
+            for (int i = 0; i < 0x100; i++) {
+                ItemObject *it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
                     if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == ITEM_STEP_THROWN &&
@@ -165,7 +162,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         Vec2_RotateY(&dir, &dir, 0.785398f * sinf(sub->u14.angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
-        s = sinf(sub->u14.angle);
+        float s = sinf(sub->u14.angle);
         y = Angle_Wrap(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = Angle_Wrap(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();

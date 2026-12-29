@@ -214,13 +214,12 @@ void clItemBox::Draw() {
 /* Starts the burst: every piece at pos, flying as described at
  * TransitionToDebris. */
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
-    unsigned int i;
     float rx;
     float ry;
     float rz;
 
     this->active = 1;
-    for (i = 0; i < DEBRIS_PIECES; i++) {
+    for (unsigned int i = 0; i < DEBRIS_PIECES; i++) {
         BoxParticle &particle = this->particles[i];
         particle.x = pos->x;
         particle.y = pos->y;
@@ -290,10 +289,8 @@ int clItemBox::PopOut() {
 /* Float 1.8 units up and down around 3 above baseHeight (one cycle per 100
  * frames) and keep turning. */
 int clItemBox::Bobbing() {
-    float wave;
-
     phase += 0.01f;
-    wave = sinf(0.017453292519943295 * (360.0f * phase));
+    float wave = sinf(0.017453292519943295 * (360.0f * phase));
     position.y = 3.0f + baseHeight;
     position.y += 0.6f * (3.0f * wave);
     if (phase >= 1.0f) {
@@ -329,16 +326,15 @@ BoxParticle::BoxParticle() : age(0.0f) {}
 
 /* Burst with the hit direction given as a vector (DebrisResponder). */
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
-    unsigned int i;
-    float bz, by, bx, x, y, dz, dy, dx;
+    float bz, by, bx, x, y, dz, dy;
     dz = direction.z;
     dy = direction.y;
-    dx = direction.x;
+    float dx = direction.x;
     this->active = 1;
     bz = 1.5f * dz;
     by = 1.5f * dy;
     bx = 1.5f * dx;
-    for (i = 0; i < DEBRIS_PIECES; ++i) {
+    for (unsigned int i = 0; i < DEBRIS_PIECES; ++i) {
         BoxParticle &p = this->particles[i];
         p.x = pos.x;
         p.y = pos.y;
@@ -387,12 +383,10 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 }
 
 int DebrisBurst::Draw() {
-    unsigned int i;
-
     if (active == 0) {
         return 0;
     }
-    for (i = 0; i < DEBRIS_PIECES; i++) {
+    for (unsigned int i = 0; i < DEBRIS_PIECES; i++) {
         ItemBoxDebris_DrawParticle(&particles[i]);
     }
     return 1;

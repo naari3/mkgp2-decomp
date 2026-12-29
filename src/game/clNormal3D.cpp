@@ -151,7 +151,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
         clModelM_Construct(this->row, &this->model, &this->root);
         this->SetFlags(0x40000000, 0);
     } else {
-        this->root = HSD_JObjLoadJoint((struct HSD_Joint *)this->row->descriptor);
+        this->root = HSD_JObjLoadJoint((HSD_Joint *)this->row->descriptor);
     }
     this->count = CountJObjs(this->root, 0);
     this->table = new HSD_JObj*[this->count];
@@ -289,8 +289,8 @@ inline void clNormal3D::Attach(AnimRow *row) {
     void *joint = FirstAnimation(row->joint);
     void *material = FirstAnimation(row->material);
     void *shape = FirstAnimation(row->shape);
-    HSD_JObjAddAnimAll(root, (struct HSD_AnimJoint *)joint, (struct HSD_MatAnimJoint *)material,
-                       (struct HSD_ShapeAnimJoint *)shape);
+    HSD_JObjAddAnimAll(root, (HSD_AnimJoint *)joint, (HSD_MatAnimJoint *)material,
+                       (HSD_ShapeAnimJoint *)shape);
 }
 
 static void RequestJoints(HSD_JObj **table, int count, float frame) {
@@ -870,7 +870,7 @@ void clNormal3D::SetColorAlphaOnly(float a, HSD_JObj *model)
         this->colorG = 1.0f;
         this->colorB = 1.0f;
         this->colorA = a;
-        MJObj_SetColorRGBA_Float((struct MJObj *)model, 1.0f, 1.0f, 1.0f, a);
+        MJObj_SetColorRGBA_Float((MJObj *)model, 1.0f, 1.0f, 1.0f, a);
     }
 }
 
@@ -884,7 +884,7 @@ void clNormal3D::SetColorRGBA(HSD_JObj *model, float r, float g, float b, float 
         if (model == 0) {
             model = this->model ? this->model : this->root;
         }
-        MJObj_SetColorRGBA_Float((struct MJObj *)model, r, g, b, a);
+        MJObj_SetColorRGBA_Float((MJObj *)model, r, g, b, a);
     }
 }
 

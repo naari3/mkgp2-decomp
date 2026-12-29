@@ -54,8 +54,7 @@ extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsi
     GXLoadPosMtxImm(model, GX_PNMTX0);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
-        float negX;
-        negX = -x;
+        float negX = -x;
         float z = -1.0f;
         float negY = -y;
         GXPosition3f32(negX, y, z);

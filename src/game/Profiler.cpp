@@ -60,10 +60,9 @@ void OverlayText_SetColor(unsigned int color) {
 
 void OverlayText(int layer, int x, int y, const char *fmt, ...) {
     va_list args;
-    int enabled;
 
     if (IsDisplayModeEnabled(layer) && g_backupData.options.debugDisplay != 0) {
-        enabled = OSDisableInterrupts();
+        int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(g_debugTextBuffer, fmt, args);
         va_end(args);
@@ -75,10 +74,9 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
  * mode and the debug display option are on (formats into g_debugTextBuffer). */
 void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
-    int enabled;
 
     if (IsDisplayModeEnabled(channel) && g_backupData.options.debugDisplay != 0) {
-        enabled = OSDisableInterrupts();
+        int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(g_debugTextBuffer, fmt, args);
         va_end(args);

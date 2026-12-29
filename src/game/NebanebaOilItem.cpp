@@ -128,8 +128,6 @@ enum NebanebaSubStep {
  * off walls (sound 0x8E), and turns into the reaction its collision gives. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
-    int hit2;
-    DrawEffect *fx;
     ItemObject *child;
     float groundY;
     float pitch;
@@ -230,7 +228,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if (sub->child != 0) {
-            hit2 = ItemCollision_Check(sub->child);
+            int hit2 = ItemCollision_Check(sub->child);
             switch (hit2) {
             case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -265,7 +263,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            fx = sub->effect;
+            DrawEffect *fx = sub->effect;
             if (fx != 0) {
                 fx->finished = 1;
             }
@@ -455,11 +453,8 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 /* The same burst, bound to a kart when there is one; only a burst without a
  * kart flies apart. */
 static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
-    int i;
-    DrawEffect *fx;
-
-    for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+    for (int i = 0; i < 8; i++) {
+        DrawEffect *fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
@@ -477,11 +472,8 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
 /* Eight oil drops (Effect_HitSplash_Update variant 0) thrown up from pos,
  * belonging to driver. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
-    int i;
-    DrawEffect *fx;
-
-    for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+    for (int i = 0; i < 8; i++) {
+        DrawEffect *fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));

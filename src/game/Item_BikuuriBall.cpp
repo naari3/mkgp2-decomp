@@ -40,9 +40,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 /* The ball bursts: its cloud takes over the alias, place and owner, and
  * the ball is done. */
 static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o;
-
-    o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
+    ItemObject *o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
     if (o) {
         *(unsigned char *)&o->common.aliased =
             sub->aliased; /* stored as a plain byte: the target reloads after it */
@@ -57,7 +55,6 @@ static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
 /* The surprise ball's tick: held and thrown, then its reaction (circle back
  * when pushed, else burst). */
 void Item_Tick_BikuuriBall(ItemObject *self) {
-    int i;
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
@@ -99,7 +96,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);
     }
 }

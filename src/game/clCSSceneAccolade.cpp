@@ -71,8 +71,7 @@ struct ObjTrio {
         }
     }
     void Apply() {
-        int i;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             PreviewModel_Queue(objs[i], layer);
         }
     }
@@ -355,8 +354,8 @@ public:
     /* 0x05C */ float titleFade;
     float portraitAlpha;
     /* 0x064 */ Sprite *itemFader;      /* the item name sprite */
-    /* 0x068 */ struct ObjTrio *itemTrio;
-    /* 0x06C */ struct ObjPair *pumpPair;
+    /* 0x068 */ ObjTrio *itemTrio;
+    /* 0x06C */ ObjPair *pumpPair;
     /* 0x070 */ unsigned char titleChanged;
     /* 0x071 */ unsigned char pad_071[0x3];
 };
@@ -423,7 +422,7 @@ void PairHolder::SetAlpha(float t) {
         parts[i]->SetAlpha(t);
     }
 }
-extern "C" struct clSceneInterface *clCSSceneAccolade_Create(void) {
+extern "C" clSceneInterface *clCSSceneAccolade_Create(void) {
     return new clCSSceneAccolade();
 }
 void clCSSceneAccolade::Destroy() {

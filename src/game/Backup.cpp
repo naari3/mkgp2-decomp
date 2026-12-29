@@ -225,8 +225,6 @@ int Backup_ClearHiScores(void)
 {
     int course;
     int j;
-    int k;
-    int rank;
 
     if (g_backupAvailable == 0) {
         return 0;
@@ -237,10 +235,10 @@ int Backup_ClearHiScores(void)
     for (int i = 0; i < 2; i++) {
         for (course = 0; course < 9; course++) {
             for (j = 0; j < 2; j++) {
-                for (k = 0; k < 2; k++) {
+                for (int k = 0; k < 2; k++) {
                     HiScoreName *names = g_backupData.names[i][course][j][k];
                     float *times = g_backupData.times[i][course][j][k];
-                    for (rank = 0; rank < 50; rank++) {
+                    for (int rank = 0; rank < 50; rank++) {
                         times[rank] = 599.999f;
                         if (rank < 10) {
                             HiScoreName *rec = &names[rank];
@@ -356,7 +354,7 @@ float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int re
     return g_backupData.times[cc - 1][cup][longRound][reverse][index];
 }
 
-struct TaEntry *TaRecord_GetEntry_Current(int index) {
+TaEntry *TaRecord_GetEntry_Current(int index) {
     int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
@@ -364,14 +362,14 @@ struct TaEntry *TaRecord_GetEntry_Current(int index) {
     return TaRecord_GetEntry_Indexed(index, cc, cup, longRound, reverse);
 }
 
-struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
+TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
     if (cc == CCCLASS_50) return 0;
     if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0;
     if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0;
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return (struct TaEntry *)&g_backupData.names[cc - 1][cup][longRound][reverse][index];
+    return (TaEntry *)&g_backupData.names[cc - 1][cup][longRound][reverse][index];
 }
 
 /* Captures the calendar time into the record, then publishes it. */

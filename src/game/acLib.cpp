@@ -150,7 +150,6 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     unsigned char b;
     unsigned char players;
     unsigned char bits;
-    unsigned int coin;
 
     board = (unsigned char)board;
     if (AmJvs_GetCoins(board, &a, &b)) {
@@ -160,7 +159,7 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         return 1;
     }
     bits = (bits + 7) / 8;
-    coin = 0;
+    unsigned int coin = 0;
     unsigned int service = 0;
     for (unsigned int u = 0; u < players; u++) {
         unsigned char v = data[u * bits + 1];

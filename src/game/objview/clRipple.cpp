@@ -266,11 +266,9 @@ clRipple::clRipple() {
 }
 
 clRipple::~clRipple() {
-    MorphNode *n;
-    MorphNode *cur;
-    n = head;
+    MorphNode *n = head;
     while (n != 0) {
-        cur = n;
+        MorphNode *cur = n;
         n = n->next;
         delete cur;
     }

@@ -227,7 +227,6 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
-            DrawEffect *effect;
             Item_HitOff(item);
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) *
@@ -239,7 +238,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->sprite.SetSpeed(0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
-            effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
+            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
                 Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
@@ -343,7 +342,6 @@ enum RakugakiBoundSubStep {
  * kart is struck by another item. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
-    float yaw;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->sprite.castShadow = 0;
@@ -370,7 +368,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             item->subStep++;
         }
         case RAKUGAKI_MOVE_ON: {
-            yaw = Vec3_ToYaw(&work->anchor);
+            float yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
             Vec rotatedPosition = work->anchor;
             Vec rotatedEndpoint = endpoint;
@@ -510,15 +508,13 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
     DrawEffect *effect;
     int count = 1;
-    int signedKind;
-    int i;
     Vec velocity;
 
     if (kind != 3) {
         count = 5;
     }
-    signedKind = kind;
-    for (i = 0; i < count; i++) {
+    int signedKind = kind;
+    for (int i = 0; i < count; i++) {
         if (signedKind != 2) {
             effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {

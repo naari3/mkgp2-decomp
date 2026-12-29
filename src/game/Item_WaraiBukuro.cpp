@@ -71,13 +71,9 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
  * plays, and keeps its laughing effect at the effect joint. */
 void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *w = (StickyItemWork *)self->work;
-    WaraiBukuroScaleKeys *key;
-    float *out;
     float x;
-    float t0, v0, t1, v1;
+    float t1;
     unsigned char vis;
-    int i;
-    int j;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -124,14 +120,14 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     Vec scale = sScaleInit;
     if (self->sprite.anim == 1) {
         x = 680.0f + self->sprite.frame;
-        for (i = 0; i < 2; i++) {
-            key = &g_waraiBukuroScaleKeys[i];
-            out = &(&scale.x)[i];
-            for (j = 0; j < 8; j++) {
-                t0 = key->t[j];
-                v0 = key->v[j];
+        for (int i = 0; i < 2; i++) {
+            WaraiBukuroScaleKeys *key = &g_waraiBukuroScaleKeys[i];
+            float *out = &(&scale.x)[i];
+            for (int j = 0; j < 8; j++) {
+                float t0 = key->t[j];
+                float v0 = key->v[j];
                 t1 = key->t[j + 1];
-                v1 = key->v[j + 1];
+                float v1 = key->v[j + 1];
                 if (t0 <= x && x <= t1) {
                     *out = (x - t0) * ((v1 - v0) / (t1 - t0)) + v0;
                 }
@@ -150,7 +146,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         }
         Effect_WaraiLine_FollowItem(w->fx, jp, vis, self->scale, self->sprite.alpha);
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
@@ -356,10 +352,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec root;
     Vec rot;
     Vec fw;
-    ItemEffectBus *bus;
     unsigned long long flags;
-    int boost;
-    int mode;
     float y0;
     float t;
     float startMag;
@@ -367,13 +360,13 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&root, m);
-    boost = 0;
-    bus = w->target->itemBus;
+    int boost = 0;
+    ItemEffectBus *bus = w->target->itemBus;
     if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         boost = 1;
     }
     flags = bus->mask;
-    mode = 0;
+    int mode = 0;
     if (flags & ITEMFX_RANK_LOST) {
         mode = 1;
     }

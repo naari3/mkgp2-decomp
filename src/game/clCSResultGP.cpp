@@ -23,8 +23,7 @@
 extern const float g_resultGPSlotX[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
 extern "C" void clCSResultGP_Load(void) {
     if (g_gameMode == GAMEMODE_VS) {
-        int i;
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             KartDriver *k = RaceSlot_GetDriverPtr(i);
             if (k != 0) {
                 int kind = k->slot;
@@ -40,7 +39,6 @@ extern "C" void clCSResultGP_Load(void) {
 }
 
 clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
-    int i;
     layer = ly;
     t = 0.0f;
     goal = new clCSPartsGoal(ly, 0);
@@ -48,7 +46,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     rank->SetLayer(ly);
     rank->Start();
     unused28 = 0;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         e[i].phase = clCSResultGPEntry::PHASE_NONE;
         e[i].t = 0.0f;
         e[i].obj = 0;
@@ -58,12 +56,11 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
 }
 
 clCSResultGP::~clCSResultGP() {
-    int i;
     if (goal != 0) {
         goal->Finish();
     }
     delete rank;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         if (e[i].obj != 0) {
             delete e[i].obj;
         }
@@ -77,13 +74,12 @@ clCSResultGP::~clCSResultGP() {
  * name. The rank parts (clCSPartsResultRank) and the goal logo are updated
  * after. */
 void clCSResultGP::Update() {
-    int i;
     if (this->goal != 0 && this->goal->finishState >= 2) {
         this->goal->Finish();
         this->goal = 0;
     }
     if (this->on) {
-        for (i = 0; i < 6; i++) {
+        for (int i = 0; i < 6; i++) {
             RankSlot *slot = RankSlot_GetByIndex(i);
             if (slot->character >= 0 && this->e[i].phase == clCSResultGPEntry::PHASE_NONE) {
                 this->e[i].phase = clCSResultGPEntry::PHASE_WAIT;
@@ -99,18 +95,16 @@ void clCSResultGP::Update() {
             }
         }
         if (this->t > 300.0f) {
-            for (i = 0; i < 6; i++) {
-                RankSlot *slot;
+            for (int i = 0; i < 6; i++) {
                 float x;
                 float y;
                 float sy;
                 float sx;
-                float off;
                 if (this->e[i].phase == clCSResultGPEntry::PHASE_NONE) {
                     continue;
                 }
-                slot = RankSlot_GetByIndex(i);
-                off = 0.0f;
+                RankSlot *slot = RankSlot_GetByIndex(i);
+                float off = 0.0f;
                 if (i < this->highlight) {
                     off = -25.0f;
                 }
@@ -171,7 +165,6 @@ void clCSResultGP::Update() {
                     break;
                 }
                 case clCSResultGPEntry::PHASE_STAND: {
-                    float nx;
                     this->e[i].t += 1.0f;
                     y = 350.0f;
                     x = off + g_resultGPSlotX[i];
@@ -185,7 +178,7 @@ void clCSResultGP::Update() {
                                             FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
                     }
                     Draw2D_WTextF0(this->layer + 1, -30.0f + x, 408.0f, slot->name);
-                    nx = -20.0f + x;
+                    float nx = -20.0f + x;
                     Draw2D_Sprite(this->layer + 1, nx, 380.0f, i + 0x96B, 0);
                     if (slot->localPlayer) {
                         Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
@@ -222,8 +215,7 @@ void clCSResultGP::Draw() {
 
 void clCSResultGP::DrawModels() {
     if (this->on) {
-        int i;
-        for (i = 0; i < 6; i++) {
+        for (int i = 0; i < 6; i++) {
             if (this->e[i].phase > clCSResultGPEntry::PHASE_WAIT) {
                 this->e[i].obj->Draw();
             }

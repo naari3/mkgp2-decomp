@@ -318,7 +318,6 @@ void RandomState::Step() {
 
 /* clFlowRoulette::Update @ 0x801CBD58 */
 int clFlowRoulette::Update() {
-    int i;
     RumbleUpdate();
     ++this->ticks;
     if (this->intro <= 15) {
@@ -326,13 +325,12 @@ int clFlowRoulette::Update() {
             SpriteHandle_SetActiveFlag(this->sprite[0], 1);
             SpriteHandle_SetCornerAlpha(this->sprite[0], 255.0f * (((float)this->intro - 9.0f) / 6.0f));
         } else {
-            float alpha, y;
             UI_PlayRouletteSpinSE();
-            y = 160.0f + 45.0f * (float)(this->intro / 8);
+            float y = 160.0f + 45.0f * (float)(this->intro / 8);
             this->groups[0]->sprite->y = y;
             this->groups[1]->sprite->y = y;
             this->groups[2]->sprite->y = y;
-            alpha = (float)this->intro / 8.0f;
+            float alpha = (float)this->intro / 8.0f;
             this->groups[0]->sprite->alpha = alpha;
             this->groups[1]->sprite->alpha = alpha;
             this->groups[2]->sprite->alpha = alpha;
@@ -349,17 +347,16 @@ int clFlowRoulette::Update() {
             SetRumbleOutput(0, 1);
         }
     }
-    for (i = 0; i < 3; ++i) {
+    for (int i = 0; i < 3; ++i) {
         this->random[i]->Step();
-        int item, value;
-        item = this->random[i]->last;
+        int item = this->random[i]->last;
         this->groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));
-        value = Item_GetOverlayIcon(item);
+        int value = Item_GetOverlayIcon(item);
         this->groups[i]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
         value = Item_GetTier(item);
         this->groups[i]->SetKey(0x17a4, value < 0 ? -1 : value + 0x17a3);
     }
-    for (i = 0; i < 5; ++i) {
+    for (int i = 0; i < 5; ++i) {
         if (this->groups[i]) {
             this->groups[i]->sprite->AdvanceAnim(0.0165f);
         }
@@ -386,7 +383,6 @@ void clFlowRoulette::Draw() {
     int k;
     void *ctx;
     int i;
-    int j;
 
     for (k = 0; k < 5; k++) {
         if (this->groups[k]) {
@@ -395,7 +391,7 @@ void clFlowRoulette::Draw() {
     }
     ctx = TextRenderer_GetInstance();
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) {
+        for (int j = 0; j < 4; j++) {
             TextRenderer_Draw(ctx, this->textures[i][j], 5);
         }
     }
@@ -495,27 +491,24 @@ int clFlowRoulette::Decide() {
    then the anim time is restored). */
 void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     Sprite *sprite;
-    float savedTime;
     SpriteAnimSample pos;
-    int n;
-    int i;
 
     this->groups[slot]->Reload(0x53);
     this->groups[slot]->sprite->Preload();
     this->groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item, 0));
-    n = Item_GetOverlayIcon(item);
+    int n = Item_GetOverlayIcon(item);
     n = n < 0 ? -1 : n + 0x1E1D;
     this->groups[slot]->SetKey(0x1E1D, n);
     n = Item_GetTier(item);
     n = n < 0 ? -1 : n + 0x17A3;
     this->groups[slot]->SetKey(0x17A4, n);
 
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         this->textures[slot][i]->color = 0xFFFFFF00;
     }
     this->textures[slot][0]->color = 0xE0202000;
 
-    savedTime = this->groups[slot]->sprite->GetTime();
+    float savedTime = this->groups[slot]->sprite->GetTime();
     sprite = this->groups[slot]->sprite;
     sprite->SetAnimTime(sprite->GetLength());
 

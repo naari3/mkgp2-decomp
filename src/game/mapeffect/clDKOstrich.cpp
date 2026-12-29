@@ -97,10 +97,8 @@ clDKOstrich::~clDKOstrich() {
  * the camera's backward axis, so the test is only exact for a camera
  * looking along the z axis, and there it means "in front of the camera". */
 void clDKOstrich::Update() {
-    const OstrichDesc *d;
     int i;
-    unsigned char hit;
-    hit = 0;
+    unsigned char hit = 0;
     for (i = 0; i < 8; ++i) {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {
@@ -115,7 +113,7 @@ void clDKOstrich::Update() {
     }
     for (i = 0; i < 2; ++i) {
         Ostrich *m = &birds[i];
-        d = &sDescs[i];
+        const OstrichDesc *d = &sDescs[i];
         switch (m->state) {
         case Ostrich::STATE_WAIT:
             if (hit) {

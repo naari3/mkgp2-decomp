@@ -69,10 +69,6 @@ void Item_Tick_KartPart(ItemObject *self) {
     float m[4][4];
     float mA[4][4];
     float mB[4][4];
-    KartPartScaleKeys *key;
-    float *out;
-    int j;
-    int k;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -158,10 +154,10 @@ void Item_Tick_KartPart(ItemObject *self) {
             w->frame = 0.0f;
         }
         Vec scale = sKartPartBaseScale;
-        for (j = 0; j < 3; j++) {
-            key = &g_kartPartScaleKeys[j];
-            out = &(&scale.x)[j];
-            for (k = 0; k < 11; k++) {
+        for (int j = 0; j < 3; j++) {
+            KartPartScaleKeys *key = &g_kartPartScaleKeys[j];
+            float *out = &(&scale.x)[j];
+            for (int k = 0; k < 11; k++) {
                 if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
                     *out =
                         (w->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +
@@ -378,12 +374,11 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
                        { 1.0f, 1.0f, 1.0f },
                        { 1.0f, 1.0f, 0.0f },
                        { 0.4f, 0.4f, 0.8f } } };
-    DrawEffect *e;
     int i;
     unsigned char k;
 
     for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

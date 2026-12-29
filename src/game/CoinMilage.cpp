@@ -280,17 +280,14 @@ void CheckEarnedCoinMilestones(PlayerData *playerData) { CheckCoinMilestones(pla
  * each item milestone passed, gives the card an item for the character.
  * The items given are listed in g_coinMilestoneRewards, ended by -1. */
 void CheckCoinMilestones(PlayerData *playerData, int add) {
-    int count;
-    CoinMilestone *m;
-
     for (int i = 0; i < 57; i++) {
         g_coinMilestoneRewards[i] = -1;
     }
     g_coinMilestoneRewardPos = 0;
-    count = 0;
+    int count = 0;
     int end = add + GetCoinMilage(playerData);
     int index = CoinMilestone_FindIndex(GetCoinMilage(playerData));
-    m = CoinMilestone_Get(index);
+    CoinMilestone *m = CoinMilestone_Get(index);
     if (m == 0) {
         return;
     }

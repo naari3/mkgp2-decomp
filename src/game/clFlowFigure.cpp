@@ -71,11 +71,8 @@ clFlowFigure::~clFlowFigure() {
  * linked one waits for opponents (role 1). Plays sound 0x271 every 4 seconds
  * and shows how many have joined and the time left. */
 int clFlowFigure::Update() {
-    OSTime now;
-    int peers;
-
     RumbleUpdate();
-    now = OSGetTime();
+    OSTime now = OSGetTime();
     if ((float)OSTicksToMilliseconds(now - startTime) / 1000.0f >= 4.0f) {
         startTime = now;
         PlaySoundDSP(0x271);
@@ -90,7 +87,7 @@ int clFlowFigure::Update() {
     if (sprites[4] != 0) {
         sprites[4]->AdvanceAnim(0.0165f);
     }
-    peers = CountPeersWithRole(1);
+    int peers = CountPeersWithRole(1);
     if (peerCount != peers) {
         if (sprites[1] != 0) {
             sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], g_figurePeerAnimIds[peers]);

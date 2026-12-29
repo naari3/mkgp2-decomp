@@ -124,8 +124,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             w->u14.t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
-        Vec se = self->position;
-        SoundMgr_PlaySE_Positional(0xBC, se, 0);
+        SoundMgr_PlaySE_Positional(0xBC, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
@@ -245,7 +244,6 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
  * the karts it touches. */
 void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    DrawEffect *e;
     int hit;
 
     switch (self->state) {
@@ -254,12 +252,11 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         w->timers[0] = 10;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
         }
-        Vec se = self->position;
-        SoundMgr_PlaySE_Positional(0xC4, se, 0);
+        SoundMgr_PlaySE_Positional(0xC4, self->position, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:

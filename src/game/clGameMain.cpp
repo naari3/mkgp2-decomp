@@ -62,7 +62,7 @@ int g_tamagoPickCursor;
 int g_vsSharedSeed;
 unsigned char g_finalLapBannerShown;
 unsigned char g_lapChangePending;
-struct clObjCollChecker *g_objCollChecker;
+clObjCollChecker *g_objCollChecker;
 
 /* The built-in light GetCourseLightDesc() returns and HSD_LObjLoadDesc() reads:
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in
@@ -125,7 +125,7 @@ extern "C" HSD_LightDesc *GetCourseLightDesc() {
     return &g_courseLightDesc;
 }
 
-extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
+extern "C" Waypoint *CourseData_GetDefaultPathKey_Safe() {
     return teSingleton<clLineManager>::GetInstance()->GetDefaultPathKey();
 }
 
@@ -170,7 +170,7 @@ extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
  * (ChallengeDemo_Create); otherwise it starts the title tracker's race
  * counters and creates clGameMain, whose constructor picks clGameBattle,
  * clGameTimeAttack or clGameSingle for the game mode. */
-extern "C" struct clJobRunner *GameMode_DispatchSceneInit() {
+extern "C" clJobRunner *GameMode_DispatchSceneInit() {
     clRankLog *rec;
 
     RoundResult_Destroy();

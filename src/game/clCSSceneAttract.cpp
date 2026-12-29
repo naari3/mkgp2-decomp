@@ -3216,9 +3216,9 @@ void clCSPartsSales2::Update() {
         } else if (this->mode == 17) {
             int t = this->timer;
             if (t >= 0 && t <= 20) {
-                x = -13.3f * (float)t + x;
+                x += -13.3f * (float)t;
                 y = 6.4f * (float)t + 188.0f;
-                s = -3.25f * (float)t + s;
+                s += -3.25f * (float)t;
             } else if (t >= 20) {
                 x = 54.0f;
                 y = 316.0f;
@@ -3638,8 +3638,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     if (!CameraOff_Get()) {
         logo = 0;
         cam = new NamCamCapture;
-        NamCamCapture *c = cam;
-        c->Start();
+        cam->Start();
     } else {
         logo = 1;
         cam = 0;
@@ -3786,7 +3785,7 @@ extern const AttractStep g_attractStatusEntries[12] = {
     {16, 0, 0},
 };
 
-extern "C" struct clSceneInterface *clCSSceneAttract_Create(void) {
+extern "C" clSceneInterface *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
 extern "C" void clCSSceneAttract_DebugPrint(void) {

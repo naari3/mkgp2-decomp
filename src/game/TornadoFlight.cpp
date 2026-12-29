@@ -70,7 +70,6 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     float m[4][4];
     TornadoFlightWork *sub = (TornadoFlightWork *)&self->common;
     int i;
-    ItemObject *shot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -121,7 +120,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
 
     if (sub->common.launch != 0) {
         if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
-            shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
+            ItemObject *shot = ItemObject_AllocFromPool(Item_Tornado_Flight);
             if (shot != 0) {
                 shot->common.aliased = sub->common.aliased;
                 shot->common.aliasKind = sub->common.aliasKind;
@@ -308,8 +307,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         sub->tornado.children[j]->sprite.SetScaleXYZ(scale.x, scale.y, scale.z);
         sub->tornado.children[j]->sprite.alpha = self->sprite.alpha;
         if (j != 0) {
-            float k = sinf(0.017453289f * (360.0f * phase + 270.0f));
-            sub->tornado.children[j]->sprite.alpha *= (1.0f + k) / 2.0f;
+            sub->tornado.children[j]->sprite.alpha *= (1.0f + sinf(0.017453289f * (360.0f * phase + 270.0f))) / 2.0f;
         }
     }
 
@@ -449,7 +447,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
-            self->step = self->step + 1;
+            self->step += 1;
             break;
         }
         Vec3_Scale(0.9f, &self->velocity, &self->velocity);
@@ -484,7 +482,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
             0) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
-            self->step = self->step + 1;
+            self->step += 1;
         }
         break;
     case TORNADO_HIDDEN:

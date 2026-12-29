@@ -179,9 +179,8 @@ void clMessageTask::Update() {
         break;
     case 2: {
         float t = 1.0f - (float)timer / 30.0f;
-        unsigned int c;
         sprite->alpha = t;
-        c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
+        unsigned int c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.SetColor(c);
         if (timer >= 30) {
             timer = 0;

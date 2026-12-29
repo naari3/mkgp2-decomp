@@ -90,7 +90,6 @@ struct LastSecondsDigit {
     }
     void Update() {
         if (active) {
-            float px;
             scale->Step();
             fade->Step();
             if (scale->Done()) {
@@ -105,7 +104,7 @@ struct LastSecondsDigit {
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
             int side = g_gameMode == GAMEMODE_TA ? 1 : 0;
-            px = x + sTimerDigitPos[side][6].x;
+            float px = x + sTimerDigitPos[side][6].x;
             float s = scale->Value();
             SpriteHandle_SetPos(sprite, px, sTimerDigitPos[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
@@ -227,7 +226,6 @@ void clTimDisp::Update() {
     {
         float off, x;
         float v = timeLeft;
-        float ds;
         if (v > 6.0f) {
             lastSeconds = 0;
             if (v >= 100.0f) {
@@ -248,7 +246,7 @@ void clTimDisp::Update() {
         } else {
             off = -slide->Value();
         }
-        ds = digitScale->Value();
+        float ds = digitScale->Value();
         float is = iconScale->Value();
         {
             int res = RES_TIME_ICON;

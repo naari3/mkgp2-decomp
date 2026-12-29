@@ -354,12 +354,10 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
  * ends. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
     Vec jpos;
-    DrawEffect *e;
-    int i;
 
     JointByName_GetWorldPosition(&jpos, &self->sprite, "teresa_4_center_joint");
-    for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+    for (int i = 0; i < 6; i++) {
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &jpos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

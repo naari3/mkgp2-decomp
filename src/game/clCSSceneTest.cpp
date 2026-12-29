@@ -350,8 +350,6 @@ public:
     virtual void Finish() { delete this; }
     virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
-        clRankLog *db;
-
         if (quit == 1) {
             finishState = 1;
             return;
@@ -377,7 +375,7 @@ public:
         if (titleId > 255) {
             titleId = 0;
         }
-        db = teSingleton<clRankLog>::GetInstance();
+        clRankLog *db = teSingleton<clRankLog>::GetInstance();
         if (db) {
             Draw2D_TextF1(layer, 20.0f, 20.0f, db->GetTitleName(titleId, variant, 0, 0));
         }
@@ -451,7 +449,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" struct clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
+extern "C" clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 

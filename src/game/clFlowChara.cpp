@@ -152,9 +152,7 @@ extern "C" {
 
 /* 0x801C4EA8 */
 clFlowChara::clFlowChara() {
-    int i;
     int j;
-    int mileage;
 
     SpriteSystem_EnsureInit();
     SetSyncTarget(FLOW_CHARA);
@@ -165,7 +163,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x16ae);
     PreloadResource(RES_CHARASEL_BAR);
     PreloadResource(0x16af);
-    for (i = 0; i < 0xd; i++) {
+    for (int i = 0; i < 0xd; i++) {
         PreloadResource((int)g_charaFrameParams[i].animA);
         PreloadResource((int)g_charaFrameParams[i].animB);
     }
@@ -177,7 +175,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x16b0);
     PreloadResource(0x16cc);
     PreloadResource(0x1d5c);
-    for (i = 0; i < 0xd; i++) {
+    for (int i = 0; i < 0xd; i++) {
         sprites[i] = 0;
         g_charaFrameParams[i].index = 0;
     }
@@ -198,7 +196,7 @@ clFlowChara::clFlowChara() {
     stats[1] = 0;
     stats[2] = 0;
     texMgr = new TextManager;
-    for (i = 0; i < 0xd; i++) {
+    for (int i = 0; i < 0xd; i++) {
         int f = CharacterAtSlot(i);
         if (f == (signed char)g_playerData.lastCharacter) {
             selection = i;
@@ -221,7 +219,7 @@ clFlowChara::clFlowChara() {
         spr->SetPos(x, y);
         rightArrow->layer = 5;
     }
-    mileage = GetCoinMilage(&g_playerData);
+    int mileage = GetCoinMilage(&g_playerData);
     for (int k = 0; k < 0xd; k++) {
         normals[k] = 0;
         alternateNormals[k] = 0;
@@ -262,8 +260,6 @@ clFlowChara::clFlowChara() {
 }
 
 clFlowChara::~clFlowChara() {
-    int i;
-
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
@@ -276,7 +272,7 @@ clFlowChara::~clFlowChara() {
     delete stats[1];
     delete stats[2];
     delete texMgr;
-    for (i = 0; i < CHARA_COUNT; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         delete normals[i];
         delete alternateNormals[i];
         delete models[i];
@@ -295,7 +291,7 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(0x16AF);
     ReleaseResource(0x16A8);
     {
-        for (i = 0; i < CHARA_COUNT; i++) {
+        for (int i = 0; i < CHARA_COUNT; i++) {
             delete sprites[i];
         }
     }
@@ -624,7 +620,6 @@ int clFlowChara::Update() {
  * and the selected kart in 3D. Last the second CHARAsel02 part, the weight
  * class text and, for a kart at level 2, the Coin_prize badge. */
 void clFlowChara::Draw() {
-    int i;
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
         SprSlot_Create(0x16ac, 4, 0, 0, 0);
         SprSlot_SetPos(428.0f, 214.0f);
@@ -633,7 +628,7 @@ void clFlowChara::Draw() {
         SprSlot_SetPos(207.0f, 276.0f);
         SprSlot_Commit();
     }
-    for (i = 0; i < CHARA_COUNT; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         if (i != selection && sprites[i]) {
             sprites[i]->Draw();
         }
@@ -690,7 +685,6 @@ void clFlowChara::Draw() {
 
 /* The confirm press: picks the next flow state. */
 int clFlowChara::HandleConfirm() {
-    clMenuInput *input;
     PlayerData *pd;
     unsigned char toNamcam;
 
@@ -699,7 +693,7 @@ int clFlowChara::HandleConfirm() {
     }
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    input = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         pd = &g_playerData;
@@ -819,10 +813,6 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     signed char *stat3;
     signed char *stat;
     const int *cursor2;
-    int j;
-    const int *anims;
-    int i;
-    int k;
     if (character <= -1 || character >= CHARA_COUNT) {
         this->cursor = 0;
     } else {
@@ -841,10 +831,10 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     this->stats[0] = new Sprite(0x16B, 1, 240.0f, 314.0f);
     this->stats[1] = new Sprite(0x16B, 1, 240.0f, 337.0f);
     this->stats[2] = new Sprite(0x16B, 1, 240.0f, 360.0f);
-    anims = statAnims;
+    const int *anims = statAnims;
     cursor = anims;
     stat = g_charaStatTable[this->variants[this->cursor]][character];
-    i = 0;
+    int i = 0;
     while (i < 5 - stat[0]) {
         this->stats[0]->SetAnimParam((short)*cursor, -1);
         ++cursor;
@@ -852,13 +842,13 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     }
     cursor2 = anims;
     stat2 = stat + 1;
-    j = 0;
+    int j = 0;
     while (j < 5 - *stat2) {
         this->stats[1]->SetAnimParam((short)*cursor2, -1);
         ++cursor2;
         ++j;
     }
-    k = 0;
+    int k = 0;
     stat3 = stat + 2;
     while (k < 5 - *stat3) {
         this->stats[2]->SetAnimParam((short)*anims, -1);

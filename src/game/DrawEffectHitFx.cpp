@@ -16,8 +16,7 @@
 struct StarJoints { const char *joints[3]; };
 
 inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
-    int index;
-    for (index = 0; index < 8; ++index) {
+    for (int index = 0; index < 8; ++index) {
         DrawEffect_FreeAndClear(&group->children[index]);
     }
     Free();
@@ -35,11 +34,9 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
     int i;
     int shift;
     DrawEffectWork *group = &self->work;
-    float ordinal;
-    int spawn;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        for (spawn = 0; spawn < 16; ++spawn) {
+        for (int spawn = 0; spawn < 16; ++spawn) {
             group->children[spawn] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[spawn]) {
                 switch (self->variant) {
@@ -75,14 +72,14 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
         if (group->children[0]) {
             Vec3_Copy(&group->children[0]->pos, &self->pos);
         }
-        ordinal = 0.0f;
+        float ordinal = 0.0f;
         for (i = 0; i < 16; ++i, ordinal += 1.0f) {
             if (group->children[i]) {
                 Vec delta;
-                float magnitude, limit, scale, alpha;
+                float alpha;
                 Vec3_Subtract_DestFirst(&delta, &group->children[i]->pos, &self->pos);
-                magnitude = Vec3_Magnitude(&delta);
-                limit = 10.0f * ((1.0f + ordinal) * (self->scale * group->ramp.t));
+                float magnitude = Vec3_Magnitude(&delta);
+                float limit = 10.0f * ((1.0f + ordinal) * (self->scale * group->ramp.t));
                 if (limit < magnitude) {
                     Vec3_Scale(1.0f / limit, &delta, &delta);
                     Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, &delta);
@@ -91,7 +88,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                 if (self->variant == 2 || self->variant == 3) {
                     group->children[i]->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 }
-                scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
+                float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
                 if (1.0f < scale) {
                     scale = 1.0f;
                 }
@@ -180,8 +177,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
         break;
     }
     {
-        int i;
-        for (i = 0; i < 8; ++i) {
+        for (int i = 0; i < 8; ++i) {
             if (group->children[i] && group->children[i]->finished) {
                 DrawEffect_FreeAndClear(&group->children[i]);
             }
@@ -224,15 +220,13 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
 /* Moves the spray to position with scale and alpha. */
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
-        DrawEffectWork *group;
         DrawEffect *child;
         Vec3_Copy(&effect->pos, &position);
         effect->scale = scale;
-        group = &effect->work;
+        DrawEffectWork *group = &effect->work;
         effect->slot.alpha = alpha;
         {
-            int i;
-            for (i = 0; i < 8; ++i) {
+            for (int i = 0; i < 8; ++i) {
                 child = group->children[i];
                 if (child) {
                     Vec offset;
@@ -367,11 +361,10 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         self->work.twinkle.phase = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN: {
-        float wave, pulse;
         self->work.offset.y -= 0.1f;
         self->work.twinkle.phase = Angle_Wrap(0.5235987f + self->work.twinkle.phase);
-        wave = sinf(self->work.twinkle.phase);
-        pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
+        float wave = sinf(self->work.twinkle.phase);
+        float pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
         self->scale = self->work.twinkle.size * pulse;
         if (self->work.driver) {
             Vec translation;
@@ -448,17 +441,15 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         ++self->state;
         break;
     case DRAWEFFECT_STATE_RUN: {
-        float limit;
         self->work.piece.grow += 0.3f;
-        limit = 1.0f;
+        float limit = 1.0f;
         if (limit <= self->work.piece.grow) {
             self->work.piece.grow = limit;
         }
     }
         {
-            float limit;
             self->work.piece.alpha += 0.3f;
-            limit = 1.0f;
+            float limit = 1.0f;
             if (limit <= self->work.piece.alpha) {
                 self->work.piece.alpha = limit;
             }
@@ -622,8 +613,8 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationZ(self->rot.z);
     {
-        float anisotropy, scale;
-        anisotropy = self->work.hitBurst.stretch;
+        float scale;
+        float anisotropy = self->work.hitBurst.stretch;
         scale = self->scale;
         self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }

@@ -105,8 +105,6 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     float groundY;
     int collision;
-    float pitch;
-    float ratio;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -211,7 +209,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
+        float ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
         if (Item_AdvanceFallingDrop(self, (ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
@@ -220,8 +218,8 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     sub->timers[1] = 3;
                 }
                 self->velocity.y *= -0.1f;
-                pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
-                                                     self->position.y - groundY);
+                float pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
+                                                           self->position.y - groundY);
                 if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
                     if (0.0f < pitch) {
                         Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));

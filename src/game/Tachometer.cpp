@@ -189,19 +189,16 @@ static int Tach_GlyphRes(int glyph) {
 
 /* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 int Tachometer_RenderDigits() {
-    int speed;
     float onesY;
     float onesX;
     float tensX;
-    float tensY;
     float hundredsX;
-    float hundredsY;
 
     if (!g_tachometer_isInitialized) {
         return 0;
     }
     if (g_gameMode != GAMEMODE_VS) {
-        speed = Tach_GetDigitSpeed();
+        int speed = Tach_GetDigitSpeed();
 
         onesX = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
         onesY = g_tachometer_offsetY + s_tachPos[2].y;
@@ -210,13 +207,13 @@ int Tachometer_RenderDigits() {
         SpriteHandle_SetActiveFlag(g_tachSprites[2], 1);
 
         tensX = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
-        tensY = g_tachometer_offsetY + s_tachPos[1].y;
+        float tensY = g_tachometer_offsetY + s_tachPos[1].y;
         SpriteLayer_SetResource(g_tachSprites[3], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
         SpriteHandle_SetPos(g_tachSprites[3], tensX, tensY);
         SpriteHandle_SetActiveFlag(g_tachSprites[3], 1);
 
         hundredsX = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
-        hundredsY = g_tachometer_offsetY + s_tachPos[0].y;
+        float hundredsY = g_tachometer_offsetY + s_tachPos[0].y;
         SpriteLayer_SetResource(g_tachSprites[4], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
         SpriteHandle_SetPos(g_tachSprites[4], hundredsX, hundredsY);
         SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
@@ -235,12 +232,10 @@ int Tachometer_RenderDigits() {
  * (docs/thread_tips.md, "the 30 statement rule"). */
 int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
     int coins;
-    float step;
-    float newMax;
     if (!g_tachometer_isInitialized) {
         return 0;
     }
-    step = (1.08f * maxSpeed - maxSpeed) / 15.0f;
+    float step = (1.08f * maxSpeed - maxSpeed) / 15.0f;
     if ((int)g_tachometer_coinCount > 15) {
         coins = 15;
     } else {
@@ -254,7 +249,7 @@ int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
         } else {
             coins = g_tachometer_coinCount;
         }
-        newMax = maxSpeed;
+        float newMax = maxSpeed;
         newMax += step * coins;
         if (newMax > 0.0f) {
             g_tachometer_maxDisplaySpeed = newMax;

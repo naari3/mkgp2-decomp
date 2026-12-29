@@ -232,7 +232,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         return;
     }
     sub->u18.angle = Angle_Wrap(0.26179934f + sub->u18.angle);
-    self->position.y = 1.5f * sinf(sub->u18.angle) + self->position.y;
+    self->position.y += 1.5f * sinf(sub->u18.angle);
     if (sub->timers[0] != 0) {
         return;
     }
@@ -267,8 +267,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     float dist;
     float startYaw;
     float targetYaw;
-    int i;
-    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -310,8 +308,8 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->anchor.y -= 1.0f;
         if (sub->timers[0] == 0) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
-            for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            for (int i = 0; i < 6; i++) {
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

@@ -43,7 +43,7 @@ void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     PSVECNormalize((Vec *)m[0], (Vec *)m[0]);
     PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
     PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
-    struct clACamera *a = scene;
+    clACamera *a = scene;
     {
         float f = a->frame;
         float t = this->t;

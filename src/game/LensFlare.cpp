@@ -159,7 +159,6 @@ void clLensFlare::Update() {
     float(*view)[4];
     float(*proj)[4];
     Vec v;
-    float halfW;
     int a;
 
     if (model == 0) {
@@ -182,7 +181,7 @@ void clLensFlare::Update() {
         alpha = a < 0 ? 0 : (a > 0xFF ? 0xFF : a);
         return;
     }
-    halfW = -v.z * pp->right.z / pp->right.x;
+    float halfW = -v.z * pp->right.z / pp->right.x;
     float halfH = -v.z * pp->bottom.z / pp->bottom.y;
     edge.x = pp->right.z / pp->right.x * (v.x / halfW);
     edge.y = pp->bottom.z / pp->bottom.y * (v.y / halfH);
@@ -219,11 +218,10 @@ void clLensFlare::Update() {
 }
 
 void clLensFlare::Draw() {
-    unsigned char frame;
     float t;
 
     if (model != 0 && alpha != 0) {
-        frame = (float)alpha * spread;
+        unsigned char frame = (float)alpha * spread;
         for (int i = 0; i < dobjCount; i++) {
             if (dobjs[i]) {
                 for (int j = 0; j < dobjCount; j++) {

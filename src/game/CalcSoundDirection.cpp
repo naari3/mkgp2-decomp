@@ -53,7 +53,7 @@ void AutoDrivePath_Free(void) {
  * nodes ahead. Returns the steering (-1..1, full lock beyond 13 degrees)
  * and writes the accelerator (0.9 less 0.6 per unit of steering) to
  * *outAccel. */
-float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, float *outAccel, int index) {
+float AutoDrive_CalcInput(KartDriver *kart, PathManager *path, float *outAccel, int index) {
     Vec out;
     Vec vec;
     float mtx[3][4];

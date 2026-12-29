@@ -105,6 +105,7 @@ struct RIRival {
     float accelScale;          /* 0x4C */
     KartDriver *render;        /* 0x50: the player's kart */
     RIRival(PathManager *path, int startSlot, const RIRivalInfo *course);
+    ~RIRival();
     void Update();
     void Tactics();
 };
@@ -757,16 +758,13 @@ clCGameRB::clCGameRB() {
     SetResourceLoadingFlag(1);
 }
 
-static void RR_DestroyRival(RIRival *rival) {
-    if (rival) {
-        if (rival->path && rival->pathSlot >= 0) {
-            rival->path->ResetCursorForKart(rival->pathSlot);
-        }
-        delete rival->car;
-        if (rival->follower) {
-            delete rival->follower;
-        }
-        delete rival;
+inline RIRival::~RIRival() {
+    if (path && pathSlot >= 0) {
+        path->ResetCursorForKart(pathSlot);
+    }
+    delete car;
+    if (follower) {
+        delete follower;
     }
 }
 
@@ -785,7 +783,7 @@ clCGameRB::~clCGameRB() {
         delete goalCamera;
         SetPlayerCarObject(0);
         delete car;
-        RR_DestroyRival(rival);
+        delete rival;
         g_raceCamera = 0;
         if (shadow) {
             delete shadow;
@@ -1073,8 +1071,8 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
         if (seg == last) {
             if (dot < endDist) {
                 float t = 150.0f - dot;
-                target.x = dir.x * t + target.x;
-                target.z = dir.z * t + target.z;
+                target.x += dir.x * t;
+                target.z += dir.z * t;
             }
             return;
         }

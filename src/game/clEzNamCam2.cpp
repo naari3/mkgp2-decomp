@@ -49,8 +49,8 @@ static void NamCamDrawBorders() {
         rc.DrawOnce(0);
         rc.Clear();
         rc.resId = RES_NAMCAM_BG_SQUARE;
-        float y, x;
-        x = b[0][0];
+        float y;
+        float x = b[0][0];
         y = b[0][1];
         rc.Show(x, y, 1.0f);
         rc.DrawOnce(0);
@@ -128,8 +128,7 @@ void NamCamImage::Draw() {
     GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
     GXSetArray(GX_VA_TEX0, g_namCamTexCoords, 4);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    short halfWidth;
-    halfWidth = (short)(160.0f * g_namCamFrameScale);
+    short halfWidth = (short)(160.0f * g_namCamFrameScale);
     halfHeight = (short)(120.0f * g_namCamFrameScale);
     short x = g_namCamPhotoPosX;
     y = g_namCamPhotoPosY;

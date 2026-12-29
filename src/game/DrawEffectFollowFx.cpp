@@ -106,10 +106,8 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
         float particleScale = 1.8f * scale;
         DrawEffectWork *group = &effect->work;
         DrawEffect *child;
-        int i;
-        int j;
-        for (i = 0; i < 2; ++i) {
-            for (j = 0; j < 2; ++j) {
+        for (int i = 0; i < 2; ++i) {
+            for (int j = 0; j < 2; ++j) {
                 int index = i * 2 + j;
                 if (group->children[index]) {
                     child = group->children[index];
@@ -135,13 +133,12 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
                         }
                     } else {
                         Vec delta;
-                        float inv;
                         group->kyuusyuu.childPhase[index] += 0.5f;
                         if (60.0f < group->kyuusyuu.childPhase[index]) {
                             group->kyuusyuu.childPhase[index] -= 60.0f;
                         }
                         Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                        inv = 1.0f / Vec3_Magnitude(&delta);
+                        float inv = 1.0f / Vec3_Magnitude(&delta);
                         Vec3_Scale(scale * (5.0f * inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
@@ -166,7 +163,6 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
             child = group->children[4];
             if (child) {
                 Vec delta;
-                float inv;
                 Vec3_Copy(&child->pos, &position);
                 child->scale = 1.2f * scale;
                 child->slot.alpha = alpha;
@@ -175,7 +171,7 @@ void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, f
                     group->kyuusyuu.spin -= 360.0f;
                 }
                 Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                inv = 1.0f / Vec3_Magnitude(&delta);
+                float inv = 1.0f / Vec3_Magnitude(&delta);
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                 child->rot.z = Angle_Wrap(0.017453289f * (-group->kyuusyuu.spin));
@@ -366,10 +362,9 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
  * by Effect_MutekiRings_FollowItem (ItemObject_Tick.cpp). */
 void Effect_MutekiRings_Init(DrawEffect *self) {
     DrawEffectWork *group = &self->work;
-    int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
@@ -409,8 +404,7 @@ void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale
         effect->scale = 0.6f * scale;
         effect->slot.alpha = alpha;
         {
-            int i;
-            for (i = 0; i < 2; ++i) {
+            for (int i = 0; i < 2; ++i) {
                 if (group->children[i]) {
                     Vec3_Copy(&group->children[i]->pos, &effect->pos);
                     group->children[i]->scale = effect->scale;
@@ -450,10 +444,8 @@ void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float sc
     if (effect) {
         float matrix[4][4];
         Vec delta;
-        Vec *camera;
-        float yaw;
         Vec3_Copy(&effect->pos, &position);
-        camera = &g_drawEffectCamera.eye;
+        Vec *camera = &g_drawEffectCamera.eye;
         Vec3_Subtract_DestFirst(&delta, camera, &effect->pos);
         Vec3_Scale(0.5f * (1.0f / Vec3_Magnitude(&delta)), &delta, &delta);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
@@ -461,7 +453,7 @@ void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float sc
         effect->slot.alpha = alpha;
         effect->slot.visible = 1;
         effect->work.turn.yaw = Angle_Wrap(0.10471973f + effect->work.turn.yaw);
-        yaw = Angle_Wrap(-0.5235987f + Vec3_HorizontalYawTo(&effect->pos, camera));
+        float yaw = Angle_Wrap(-0.5235987f + Vec3_HorizontalYawTo(&effect->pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
         Matrix4_PreMultiplyRotY(effect->work.turn.yaw, matrix, matrix);
@@ -540,10 +532,9 @@ void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float 
  * Effect_GuruSwirl_FollowItem. */
 void Effect_GuruSwirl_Init(DrawEffect *self) {
     DrawEffectWork *group = &self->work;
-    int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        for (i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
@@ -591,8 +582,7 @@ void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, 
             group->guruSwirl.turn -= 1.0f;
         }
         {
-            int i;
-            for (i = 0; i < 2; ++i) {
+            for (int i = 0; i < 2; ++i) {
                 if (group->children[i]) {
                     Vec3_Copy(&group->children[i]->pos, &position);
                     if (i == 0) {
@@ -636,7 +626,6 @@ void Effect_ShieldSphere_Init(DrawEffect *self) {
 /* Puts the shield sphere at position with scale and alpha. */
 void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     Vec offset;
-    float reciprocal;
     if (!effect) {
         return;
     }
@@ -654,7 +643,7 @@ void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scal
     effect->scale = scale;
     Vec3_Copy(&effect->pos, &position);
     Vec3_Subtract_DestFirst(&offset, &g_drawEffectCamera.eye, &effect->pos);
-    reciprocal = 1.0f / Vec3_Magnitude(&offset);
+    float reciprocal = 1.0f / Vec3_Magnitude(&offset);
     Vec3_Scale((2.0f * scale) * reciprocal, &offset, &offset);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &offset);
     effect->slot.alpha = alpha;
@@ -775,8 +764,6 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         Vec cameraPoint;
-        float speed;
-        int even;
         Vec3_Add_DestFirst(&cameraPoint, &g_drawEffectCamera.eye, &self->vel);
         Mtx44_TransformVec3(&cameraPoint, g_drawEffectCamera.view, cameraPoint);
         if (0.0f < cameraPoint.x) {
@@ -784,7 +771,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         } else {
             self->work.flags[0] = 1;
         }
-        speed = Rand_RangeFloat(0.7f, 1.3f);
+        float speed = Rand_RangeFloat(0.7f, 1.3f);
         Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(30.0f, 60.0f));
         if (self->work.flags[0]) {
@@ -792,7 +779,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         }
         Vec3_Copy(&self->work.offset, &self->pos);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
-        even = ((Rand_RangeIntMax(15) % 2) == 0) ? 1 : 0;
+        int even = ((Rand_RangeIntMax(15) % 2) == 0) ? 1 : 0;
         if (even) {
             if (!self->work.flags[0]) {
                 self->slot.BindResourceEx(FXMODEL_INK_PL, 0);

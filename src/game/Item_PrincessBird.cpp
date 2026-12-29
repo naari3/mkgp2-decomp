@@ -220,8 +220,6 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
  * fades out after 60 frames. */
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
-    int i;
-    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -251,8 +249,8 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_REBOUND_FADE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(Effect_PeachFeather_Update);
+            for (int i = 0; i < 6; i++) {
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_PeachFeather_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);
                     e->work.driver = sub->target;

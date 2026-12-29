@@ -310,8 +310,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     front->SetPos(-640.0f, 0.0f);
     front->layer = 7;
     float initial;
-    float destination;
-    destination = placement->x;
+    float destination = placement->x;
     initial = placement->start;
     from = initial;
     to = destination;
@@ -416,8 +415,7 @@ clFlowBtPlease::~clFlowBtPlease() {
  * Waits 300 frames, then for every cabinet to sync, then fades out and
  * starts the race timer. */
 int clFlowBtPlease::Update() {
-    int i;
-    for (i = 0; i < 4; ++i) {
+    for (int i = 0; i < 4; ++i) {
         PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
         if ((int)slot->hdr.bytes.head.role == g_localPcbRole &&
             (PCB_HDR_SCENE(slot->hdr.word) == FLOW_BT_PLEASE || PCB_HDR_SCENE(slot->hdr.word) == FLOW_BT_PLEASE + 1)) {

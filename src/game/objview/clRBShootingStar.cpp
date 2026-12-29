@@ -162,18 +162,16 @@ inline void clRBShootingStar::UpdateMatrices(int &i) {
  * finds one with no star falling, launches it and waits 30 to 60 frames
  * again. Then ages the stars (they drop their sparkles) and the sparkles. */
 void clRBShootingStar::Update() {
-    int index;
     int i;
-    clCamera *scene;
     if (count == 0) {
         return;
     }
     if (delay > 0) {
         delay--;
     } else {
-        index = (int)(count * NextRand64(randomIndex));
+        int index = (int)(count * NextRand64(randomIndex));
         if (-1.0f == matrices[index].age) {
-            scene = GetCourseScene3D();
+            clCamera *scene = GetCourseScene3D();
             InitializeMatrix(scene, index);
         }
     }
@@ -187,8 +185,6 @@ void clRBShootingStar::Update() {
 
 void clRBShootingStar::Draw() {
     int i;
-    ShootingStar *p;
-    StarSparkle *q;
     float(*view)[4];
     Vec pos;
     if (count == 0) {
@@ -196,7 +192,7 @@ void clRBShootingStar::Draw() {
     }
     view = GetCourseScene3D()->GetInvViewMatrix();
     for (i = 0; i < count; i++) {
-        p = &matrices[i];
+        ShootingStar *p = &matrices[i];
         if (!(p->age < 0.0f)) {
             Mtx_GetTranslation(&pos, p->matrix);
             if (Cull_SphereVisible(&pos, 50.0f)) {
@@ -211,7 +207,7 @@ void clRBShootingStar::Draw() {
     GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), 0x40000000, 1);
     Mtx m;
     for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
-        q = Particle(i);
+        StarSparkle *q = Particle(i);
         if (!(Particle(i)->age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, view, m);

@@ -141,8 +141,7 @@ clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
 
 bool clFloatCntScheduler::Done() {
     if (!loop) {
-        clFloatCounter *t = tween.get();
-        return t->Done() && cur == 0;
+        return tween->Done() && cur == 0;
     }
     return false;
 }

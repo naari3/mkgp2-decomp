@@ -65,11 +65,8 @@ unsigned char KartBoost::CheckDriftShake(float driftTime) {
  * ends the boost: speed class 0 (the speed curve kept from going below 0),
  * the dash effect off and the camera's zoom faded out. */
 void KartBoost::Tick() {
-    KartMovement *owner;
-    float limit;
-
     if ((this->level != 0) && (this->elapsed < this->duration)) {
-        limit = 8.0f / 60.0f;
+        float limit = 8.0f / 60.0f;
         this->elapsed += 1.0f / 60.0f;
         if (this->elapsed <= limit) {
             this->camera->SetHeightOffset(-3.0f * ((limit - this->elapsed) / limit));
@@ -78,7 +75,7 @@ void KartBoost::Tick() {
             this->camera->SetHeightOffset(0.0f);
             Clear();
 
-            owner = this->kart;
+            KartMovement *owner = this->kart;
             if (owner->speedCurve.numSpeedCurves > 0) {
                 if (owner->speedCurve.progress < 0.0f) {
                     owner->speedCurve.progress = 0.0f;

@@ -112,20 +112,14 @@ CSAnimKey *clCSAnim::NextKey() {
  * draws it as the key says and marks the animation done, the end key
  * resets it. alpha scales the keys' alpha. */
 void clCSAnim::update(float x, float y, float alpha) {
-    CSAnimKey *key;
-    CSAnimKey *nextKey;
-    float progress;
     unsigned int color;
     float px;
-    float py;
-    float holdScaleX;
-    float holdScaleY;
 
     if (this->next) {
         this->next->update(x, y, alpha);
     }
     if (this->keys && (this->flags & 1)) {
-        key = &this->keys[this->index];
+        CSAnimKey *key = &this->keys[this->index];
         for (;;) {
             if (key->type == CSANIM_LABEL) {
                 key = NextKey();
@@ -157,12 +151,12 @@ void clCSAnim::update(float x, float y, float alpha) {
             } else if (key->type == CSANIM_HOLD) {
                 this->flags |= kCSAnimFlagDone;
                 px = key->x;
-                py = key->y;
+                float py = key->y;
                 px += x;
                 py += y;
                 this->res.Show(px, py, 1.0f);
-                holdScaleX = key->scaleX;
-                holdScaleY = key->scaleY;
+                float holdScaleX = key->scaleX;
+                float holdScaleY = key->scaleY;
                 this->res.SetScaleXY(holdScaleX, holdScaleY);
                 color = Color_PackRGBA((int)(255.0f * key->r), (int)(255.0f * key->g), (int)(255.0f * key->b), (int)(255.0f * key->a * alpha));
                 this->res.SetColor(color);
@@ -173,8 +167,8 @@ void clCSAnim::update(float x, float y, float alpha) {
             }
         }
         this->flags |= kCSAnimFlagDone;
-        nextKey = &this->keys[this->index + 1];
-        progress = (float)this->frame / (float)key->count;
+        CSAnimKey *nextKey = &this->keys[this->index + 1];
+        float progress = (float)this->frame / (float)key->count;
         {
             /* What the float registers and the conversion slots of the target fix
              * (docs/regalloc_patterns.md, csAnim section): the colour start values are
@@ -186,8 +180,7 @@ void clCSAnim::update(float x, float y, float alpha) {
             float g0;
             float b0;
             float a0;
-            float qx;
-            qx = key->x + progress * (nextKey->x - key->x);
+            float qx = key->x + progress * (nextKey->x - key->x);
             float qy = key->y + progress * (nextKey->y - key->y);
             r0 = key->r;
             g0 = key->g;

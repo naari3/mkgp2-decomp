@@ -237,8 +237,7 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     if (zone == -1) {
         return 0;
     }
-    WarpDashMgr *mgr = WarpDashMgr_GetInstance(this->mgrId);
-    if (mgr != 0) {
+    if (WarpDashMgr_GetInstance(this->mgrId) != 0) {
         this->vel.x += sinf(0.017453292519943295 * this->yawTarget);
         this->vel.z += cosf(0.017453292519943295 * this->yawTarget);
     } else {

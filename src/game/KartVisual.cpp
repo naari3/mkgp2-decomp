@@ -84,13 +84,12 @@ inline void KartVisual::SetVisualState2(int r, int restart) {
 inline void KartVisual::ReapplyCompact(int item, int restart) {
     int prev = primaryItem;
     unsigned char same = item == prev;
-    int r;
 
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     primaryItem = item;
-    r = 0;
+    int r = 0;
     int r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
@@ -156,13 +155,12 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     int prev = this->primaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
-    int r;
 
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     this->primaryItem = item;
-    r = 0;
+    int r = 0;
     int r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
@@ -322,7 +320,6 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
 void KartVisual::ClearItemVisual(int item) {
     int r = 0;
     int r2 = 0;
-    int prev;
 
     switch (item) {
     case ITEM_DOKU_BANANA_HOU_2_HIT:
@@ -430,7 +427,7 @@ void KartVisual::ClearItemVisual(int item) {
     } else {
         this->secondaryItem = -1;
     }
-    prev = this->primaryItem;
+    int prev = this->primaryItem;
     if (prev != -1) {
         ReapplyCompact(prev, 1);
     } else if (this->secondaryItem != -1) {
@@ -814,9 +811,8 @@ void KartVisual::Tick(int display) {
     case KARTSCALE_PER_AXIS: {
         float *tgt[3] = { &this->targetScale.x, &this->targetScale.y, &this->targetScale.z };
         float *cur[3] = { &this->scale.x, &this->scale.y, &this->scale.z };
-        float **tp;
         int done = 0;
-        tp = tgt;
+        float **tp = tgt;
         float **cp = cur;
         for (int i = 0; i < 3; i++) {
             float t = **tp;
@@ -860,7 +856,7 @@ void KartVisual::SubmitRender() {
 
 /* 0x80056F1C size:0x24 */
 void KartVisual_RenderCallback(void *e) {
-    ((struct clNormal3D *)e)->RenderJObjTree(7);
+    ((clNormal3D *)e)->RenderJObjTree(7);
 }
 
 /* KartVisual::KartVisual @ 0x80056EC0 (size 0x5C). The three Vec3c members have

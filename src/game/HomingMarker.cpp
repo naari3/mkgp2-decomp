@@ -126,8 +126,6 @@ inline void HomingReticle::SetPos(float x, float y, float z) {
 }
 
 inline HomingReticle::HomingReticle() {
-    int i;
-
     if (g_homingSharedEffect == 0) {
         g_homingSharedEffect = new SharedEffect();
     }
@@ -136,7 +134,7 @@ inline HomingReticle::HomingReticle() {
     t = 0.0f;
     active = 0;
     SetPos(0.0f, 0.0f, 0.0f);
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         subs[i].on = 0;
     }
 }
@@ -238,22 +236,20 @@ void HomingMarker::SetTarget(KartDriver *kart) {
  * locked follow the target. For a local player sound 0x6B loops while
  * locked. */
 void HomingMarker::Update() {
-    clCamera *scene;
-    int state;
     float depth;
 
-    scene = GetCourseScene3D();
+    clCamera *scene = GetCourseScene3D();
     if (scene && this->kart) {
         float(*m)[4] = this->kart->GetKartRootMtx();
 
         Mtx_GetTranslation(&this->target, m);
-        this->target.x = 5.0f * m[0][1] + this->target.x;
-        this->target.y = 5.0f * m[1][1] + this->target.y;
-        this->target.z = 5.0f * m[2][1] + this->target.z;
+        this->target.x += 5.0f * m[0][1];
+        this->target.y += 5.0f * m[1][1];
+        this->target.z += 5.0f * m[2][1];
         scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth, this->target.x,
                             this->target.y, this->target.z);
     }
-    state = this->reticle->id;
+    int state = this->reticle->id;
     switch (state) {
     case HomingReticle::PHASE_APPEAR:
         this->cur.x = 320.0f;
@@ -290,8 +286,8 @@ void HomingMarker::Update() {
                     this->wobble = 0;
                 }
             }
-            this->cur.x = kWobbleAmplitude[this->wobble].x * LUT_Sin12Bit(6.0f * this->phase) + this->cur.x;
-            this->cur.y = kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase) + this->cur.y;
+            this->cur.x += kWobbleAmplitude[this->wobble].x * LUT_Sin12Bit(6.0f * this->phase);
+            this->cur.y += kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase);
         }
         break;
     case HomingReticle::PHASE_LOCKING:
@@ -483,8 +479,7 @@ void HomingReticle::Update() {
         break;
     }
     case PHASE_SEARCH: {
-        float t = Pulse(this->t);
-        subs[0].Set(32.0f, 0.0f, kColorCyan, t);
+        subs[0].Set(32.0f, 0.0f, kColorCyan, Pulse(this->t));
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
         subs[2].on = 0;
         subs[3].on = 0;
@@ -601,11 +596,10 @@ void HomingReticle::Update() {
 
 /* Projects the world anchor to the screen and eases the marker toward it. */
 void EffectHandle::Update() {
-    clCamera *scene;
     Vec screen = { 0.0f, 0.0f, 0.0f };
     float depth;
 
-    scene = GetCourseScene3D();
+    clCamera *scene = GetCourseScene3D();
     if (scene) {
         scene->ProjectPoint(&screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y, anchor.z);
     }
@@ -650,7 +644,6 @@ inline void SharedEffect::DrawLayer(HomingReticleLayer *sub, int marker, int slo
  * or behind the camera: layer 0 from slot 0, layers 1 and 2
  * from slot 1, 3 from slot 2 and 4 from slot 3. */
 void HomingReticle::Draw() {
-    SharedEffect *fx;
     float x;
     float y;
 
@@ -660,7 +653,7 @@ void HomingReticle::Draw() {
     if (pos.z > 0.0f) {
         return;
     }
-    fx = g_homingSharedEffect;
+    SharedEffect *fx = g_homingSharedEffect;
     if (fx == 0) {
         return;
     }

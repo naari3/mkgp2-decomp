@@ -142,9 +142,8 @@ void clEnemyFace::Sort() {
     order[3] = 3;
     int t;
     int i;
-    int j;
     for (i = 0; i < 3; i++) {
-        for (j = i + 1; j < 4; j++) {
+        for (int j = i + 1; j < 4; j++) {
             if (dist[i] < dist[j]) {
                 t = order[i];
                 order[i] = order[j];
@@ -170,8 +169,7 @@ void clEnemyFace::Update() {
     if (state >= 3) {
         return;
     }
-    int i;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (g_enemyFaceRequests[i].kart) {
             for (int k = 0; k < 4; k++) {
                 if (faces[k] && karts[k] == g_enemyFaceRequests[i].kart) {
@@ -182,7 +180,7 @@ void clEnemyFace::Update() {
             g_enemyFaceRequests[i].kart = 0;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         int k = order[i];
         clEFace3D *f = faces[k];
         if (f) {
@@ -191,8 +189,7 @@ void clEnemyFace::Update() {
                 f->model->Update();
             } else {
                 f->model->FacePosition(f);
-                float s = 1.2240002f * f->scale;
-                f->model->FaceScale(s);
+                f->model->FaceScale(1.2240002f * f->scale);
                 f->model->Update();
             }
             names[k]->Draw();

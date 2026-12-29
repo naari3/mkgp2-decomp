@@ -116,9 +116,6 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     Vec wallNormal;
     int landed;
     float groundHeight;
-    int collision;
-    float groundPitch;
-    float lateralPitch;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ++item->step;
@@ -172,7 +169,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         }
         item->velocity.y += -0.1f;
         Item_EaseScale(item, 3.0f);
-        collision = ItemCollision_Check(item);
+        int collision = ItemCollision_Check(item);
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
@@ -228,9 +225,9 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                     item->subStep = ITEM_TOSS_LANDED;
                 }
                 Item_Stop(item);
-                groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
+                float groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
                 item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, 0.087266445f);
-                lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
+                float lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
                 item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, 0.087266445f);
             }
         } else {

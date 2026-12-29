@@ -32,12 +32,12 @@ static CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
 void *CollisionFile_FixupPointers(void *data) {
     CollisionFileHeader *file = (CollisionFileHeader *)data;
     unsigned int base = (unsigned int)(size_t)data;
-    unsigned int triangles, walls;
+    unsigned int triangles;
 
     file->cellsAddress += base;
     for (unsigned int i = 0; (triangles = GetFileCells(file)[i].triangleAddress) != 0; ++i) {
         GetFileCells(file)[i].triangleAddress = triangles + base;
-        walls = GetFileCells(file)[i].wallAddress;
+        unsigned int walls = GetFileCells(file)[i].wallAddress;
         GetFileCells(file)[i].wallAddress = walls + base;
     }
     return data;

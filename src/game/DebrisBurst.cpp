@@ -117,12 +117,11 @@ float CastleDebris::Rand() {
  * its pieces and throws them out at random. Returns the group, -1 when none
  * is near. */
 int CastleDebris::TriggerNear(Vec *at, float radius) {
-    unsigned int g;
     Vec d;
 
     float range = 10.0f + radius;
     range *= range;
-    for (g = 0; g < DEBRIS_GROUPS; g++) {
+    for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         if (!this->groups[g].active) {
             PSVECSubtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;

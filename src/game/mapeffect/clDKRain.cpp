@@ -63,17 +63,15 @@ clDKRain::~clDKRain() {
 }
 
 void clDKRain::Update() {
-    clCamera *cam;
-    float *view;
     Vec p;
 
-    cam = GetCourseScene3D();
+    clCamera *cam = GetCourseScene3D();
     if (cam) {
         cam->GetEyePosition(&p);
-        view = cam->GetViewMatrix_Cached()[0];
-        p.x = 30.0f * view[2] + p.x;
-        p.y = 30.0f * view[6] + p.y;
-        p.z = 30.0f * view[10] + p.z;
+        float *view = cam->GetViewMatrix_Cached()[0];
+        p.x += 30.0f * view[2];
+        p.y += 30.0f * view[6];
+        p.z += 30.0f * view[10];
         inZone = zone->Contains(&p);
         if (inZone) {
             if (!SoundMgr_IsActive(0x3A)) {

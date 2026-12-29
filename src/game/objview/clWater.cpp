@@ -177,13 +177,11 @@ static const float sBounds[4] = { 2000.0f, 5000.0f, -8000.0f, -2000.0f };
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
 clWater::clWater() {
-    int count;
-
     DebugPrintf(" CreateMapEffect : clWater\n");
     groups = 0;
     type = g_cupId;
     const WaterModelParams *params = 0;
-    count = 0;
+    int count = 0;
     switch (g_cupId) {
     case 0:
         break;
@@ -237,9 +235,8 @@ clWater::~clWater() {
  * player's kart is within sBounds on x and z; Draw then skips the water.
  * The loops over the items do nothing. */
 void clWater::Update() {
-    struct KartDriver *kart;
+    KartDriver *kart;
     float(*m)[4];
-    WaterGroup *g;
 
     if (type == CUP_DN) {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
@@ -259,7 +256,7 @@ void clWater::Update() {
             }
         }
         inside = 0;
-        for (g = groups; g != 0; g = g->next) {
+        for (WaterGroup *g = groups; g != 0; g = g->next) {
             for (WaterItem *e = g->items; e != 0; e = e->next) {
             }
         }

@@ -151,11 +151,10 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
         Item_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
             float y;
-            float z;
             AnimState *const anim = w->anim;
             anim->Step();
             Matrix4_Identity(scale);
-            z = anim->GetTotalScaleZ();
+            float z = anim->GetTotalScaleZ();
             y = anim->GetTotalScaleY();
             Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
             Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -274,7 +273,6 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     Vec n;
     float y;
-    int hit;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -291,16 +289,14 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     Item_EaseScale(self, 2.0f);
     self->velocity.y += -0.1f;
     {
-        float s = sinf(w->u14.groundY);
-        self->scale /= (0.2f * s + 1.0f);
+        self->scale /= (0.2f * sinf(w->u14.groundY) + 1.0f);
     }
     w->u14.groundY = Angle_Wrap(0.34906578f + w->u14.groundY);
     {
-        float s = sinf(w->u14.groundY);
-        self->scale *= (0.1f * s + 1.0f);
+        self->scale *= (0.1f * sinf(w->u14.groundY) + 1.0f);
     }
 
-    hit = ItemCollision_Check(self);
+    int hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_NONE:
         break;
@@ -349,8 +345,6 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
-    int i;
-    DrawEffect *e;
 
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
@@ -363,8 +357,8 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
-            for (i = 0; i < 3; i++) {
-                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            for (int i = 0; i < 3; i++) {
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

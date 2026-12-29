@@ -156,7 +156,6 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
  * size) and places a banana at each point of spawn table course (0 or 1),
  * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
-    SpawnRow *spawn;
     float height;
 
     model = 0;
@@ -169,7 +168,7 @@ BananaField::BananaField(int course) {
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     model->SetAnimFrame(153.0f);
     model->Exec();
-    spawn = g_bananaSpawnTables[course];
+    SpawnRow *spawn = g_bananaSpawnTables[course];
     count = 0;
     while (1) {
         if (spawn[count].IsEnd()) {

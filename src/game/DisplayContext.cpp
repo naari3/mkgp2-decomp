@@ -77,10 +77,9 @@ DisplayContext::~DisplayContext() {
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[sizeof(ctx->current.text)];
     va_list args;
-    int enabled;
 
     if (ctx->count < DISPLAY_TEXT_ENTRIES - 1) {
-        enabled = OSDisableInterrupts();
+        int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);
         va_end(args);
@@ -100,7 +99,6 @@ void DisplayContext::Flush()
     Mtx position;
     Mtx44 projection;
     OSFontHeader *font;
-    int count;
 
     if (this->count > 0) {
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
@@ -138,7 +136,7 @@ void DisplayContext::Flush()
         GXSetVtxDescv(sDebugVtxDesc);
         GXSetVtxAttrFmtv(GX_VTXFMT0, sDebugVtxFmt);
         GXSetArray(GX_VA_CLR0, (void *)sDebugColors, sizeof(sDebugColors[0]));
-        count = EntryCount();
+        int count = EntryCount();
         for (int i = 0; i < count; i++) {
             DrawEntry(&entries[i]);
         }
@@ -160,11 +158,10 @@ void DisplayContext::DrawEntry(TextEntry *entry)
     char *text;
     int dx;
     int dy;
-    int height;
 
     OSFontHeader *font = this->font;
     if (entry->color > 8) entry->color = 8;
-    height = font->cellHeight;
+    int height = font->cellHeight;
     text = entry->text;
     dx = 0;
     dy = 0;
@@ -173,7 +170,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
         switch (*text) {
         case '\n':
             dx = 0;
-            dy = height * entry->scale + dy;
+            dy += height * entry->scale;
             text++;
             break;
         case ' ':
@@ -181,7 +178,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
             /* The int * arguments: this code is C at heart, where they pass
              * for s32 * (long *); s32 locals change the register use. */
             text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
-            dx = width * entry->scale + dx;
+            dx += width * entry->scale;
             break;
         default:
             text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
@@ -193,7 +190,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
                 loaded = image;
             }
             DrawGlyph(entry, s, t, dx, dy);
-            dx = width * entry->scale + dx;
+            dx += width * entry->scale;
             break;
         }
     }

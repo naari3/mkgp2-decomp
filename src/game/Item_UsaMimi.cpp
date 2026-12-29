@@ -207,9 +207,6 @@ static void SetForward(Vec *p, float z) {
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
     Vec head;
-    int i;
-    ItemObject *ears;
-    DrawEffect *e;
 
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
@@ -220,12 +217,12 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
+                ItemObject *ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
                 ears->common.target = sub->target;
             }
             Mtx44_GetTranslation_RowMajor(&head, KartDriver_GetJointByIdx(sub->target, KARTJOINT_HEAD));
-            for (i = 0; i < 5; i++) {
-                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            for (int i = 0; i < 5; i++) {
+                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &head);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -298,7 +295,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case USAMIMI_DROP_FALL_OFF:
         self->velocity.y += -0.1f;
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

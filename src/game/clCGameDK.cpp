@@ -346,12 +346,11 @@ clCGameDK::~clCGameDK() {
  * fired at hit shells (CGameCoin.hpp inline), the defeated counter icons and
  * the nearest-shell arrow. */
 int clCGameDK::Update() {
-    float accel, brake;
+    float accel;
     float(*mtx)[4];
     Vec pos;
     Vec hit;
     Vec dir;
-    int defeated;
 
     if (active == 0) {
         active = 1;
@@ -364,7 +363,7 @@ int clCGameDK::Update() {
         } else {
             accel = 0.8f;
         }
-        brake = input->GetBrake();
+        float brake = input->GetBrake();
         bool holding = NkShouldHoldBrake(accel, brake);
         if (HandleBrakeInput(holding) == 1) {
             accel = 1.0f;
@@ -412,7 +411,7 @@ int clCGameDK::Update() {
 
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
-        defeated = NokoNoko_CountDefeated();
+        int defeated = NokoNoko_CountDefeated();
         icons->SetCounter(Clamp<int>(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();

@@ -37,7 +37,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 /* DrawEffectPool.h is not included: its inline functions renumber this
  * unit's compiler labels. */
-struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
+DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
 #include "game/RaceSound.h"
 #include "game/clGame.h"
 }
@@ -218,10 +218,8 @@ struct clMoveTex : clMapEffectParts {
                 count++;
             }
             if (count) {
-                int i;
-
                 joints = new HSD_JObj *[count];
-                for (i = 0; i < count; i++) {
+                for (int i = 0; i < count; i++) {
                     joints[i] = root->ResolveJointByName(table[i].name);
                 }
             }
@@ -492,11 +490,8 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     skycloud = root->ResolveJointByName("KP_castle_kp03_skycloud_joint");
     zone = NewKPZone();
     {
-        HSD_JObj *j;
-        HSD_JObj *p;
-
-        p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
-        for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
+        HSD_JObj *p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
+        for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
             DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j));
         }
     }
@@ -601,9 +596,8 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
         break;
     }
     HSD_JObj *j;
-    HSD_JObj *p;
 
-    p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
+    HSD_JObj *p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
         (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, HSD_JObjGetMtxPtr(j)))->SetVariant(0);
     }
@@ -765,12 +759,9 @@ inline void clMapEffectDK::Update() {
     if (seDelay > 0) {
         seDelay--;
     } else if (!SoundMgr_IsActive(0x27)) {
-        unsigned char vol;
-        unsigned char pan;
-
         seDelay = (int)(1000.0f * g_randTable64[volumeRand]) + 60;
-        vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
-        pan = 127.0f * g_randTable48[panRand];
+        unsigned char vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
+        unsigned char pan = 127.0f * g_randTable48[panRand];
         SoundMgr_PlaySE(0x27);
         SoundMgr_SetVolume(0x27, vol);
         SoundMgr_SetPan(0x27, pan);
@@ -939,18 +930,14 @@ inline void clMapEffectKP::Update() {
         parts->Update();
     }
     if (fragJoint) {
-        float s;
-        float sx;
-        HSD_JObj *j;
-
         fragPhase += 30.0f;
         if (fragPhase >= 360.0f) {
             fragPhase = 0.0f;
         }
-        s = LUT_Sin12Bit(fragPhase);
-        sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
+        float s = LUT_Sin12Bit(fragPhase);
+        float sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
         HSD_JObj *p = fragJoint;
-        for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
+        for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
             HSD_JObjSetScaleZ(j, s);
             HSD_JObjSetScaleX(j, sx);
         }
@@ -1140,9 +1127,7 @@ inline clMoveTex::~clMoveTex() {
 }
 
 inline void clMoveTex::Update() {
-    int i;
-
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (joints[i]) {
             JObjTranslateDObjs(joints[i], table[i].u, table[i].v);
         }
@@ -1232,12 +1217,9 @@ inline void clMapEffectDKC::Update() {
         if (wait > 0) {
             wait--;
         } else if (!SoundMgr_IsActive(0x27)) {
-            unsigned char vol;
-            unsigned char pan;
-
             wait = (int)(1000.0f * g_randTable64[volIdx]) + 60;
-            vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
-            pan = 127.0f * g_randTable48[panIdx];
+            unsigned char vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
+            unsigned char pan = 127.0f * g_randTable48[panIdx];
             SoundMgr_PlaySE(0x27);
             SoundMgr_SetVolume(0x27, vol);
             SoundMgr_SetPan(0x27, pan);

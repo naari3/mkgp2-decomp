@@ -96,10 +96,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);
-    HarisenbonScaleKey *k;
-    float s;
     int i;
-    int j;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -161,8 +158,8 @@ void Item_Tick_Harisenbon(ItemObject *self) {
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;
             if (sub->children[i]->sprite.animated) {
-                k = &g_harisenbonScaleKeys[i];
-                s = 1.0f;
+                HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
+                float s = 1.0f;
                 switch (self->sprite.anim) {
                 case 0:
                 case 1:
@@ -174,7 +171,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                     } else if (k->t[3] <= self->sprite.frame) {
                         s = k->v[3];
                     } else {
-                        for (j = 0; j < 3; j++) {
+                        for (int j = 0; j < 3; j++) {
                             if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
                                 s = (self->sprite.frame - k->t[j]) *
                                         ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
@@ -224,7 +221,6 @@ enum HarisenbonBoundStep {
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub) {
     Vec normal;
     int landed;
-    int res;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -322,7 +318,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
 
         Item_EaseScale(self, 1.0f);
-        res = ItemCollision_Check(self);
+        int res = ItemCollision_Check(self);
         switch (res) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),

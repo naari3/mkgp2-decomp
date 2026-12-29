@@ -469,7 +469,7 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect
 struct WarpDashMgr;
 #include "game/WarpDashMgr.h"
 #include "game/ShadowAreaMgr.h"
-extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
+extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 
@@ -488,8 +488,6 @@ enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
-/* Defined below. */
-extern "C" void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi, float lo);
 
 CourseEnvironment::CourseEnvironment() {
     ZeroInit();
@@ -1101,7 +1099,7 @@ void CourseEnvironment::RenderObjects() {
                 HSD_JObj *joint = o->model->GetFirstChildJObj(o->joint);
                 if (joint) {
                     o = &this->objects[j];
-                    ObjectChain_RenderInZRange(this, (void *)o->mode, joint, o->model,
+                    RenderChainInZRange((void *)o->mode, joint, o->model,
                                                o->nearZ, o->farZ);
                 }
             }
@@ -1113,7 +1111,7 @@ void CourseEnvironment::RenderObjects() {
             if (s->references && s->model) {
                 HSD_JObj *joint = s->model->GetFirstChildJObj(s->joint);
                 if (joint) {
-                    ObjectChain_RenderInZRange(this, 0, joint, s->model, -1.0f, -1.0f);
+                    RenderChainInZRange(0, joint, s->model, -1.0f, -1.0f);
                 }
                 this->zoneManager->DrawGroup(i);
             }
@@ -1142,15 +1140,14 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
  * itself four levels deep; the accessor has to return the matrix as a
  * `float (*)[4]` (as jobj.h does) and hold no cast, or the register numbers
  * of the outermost level change. */
-void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi,
-                                float lo) {
+void CourseEnvironment::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
     if (hi >= 0.0f) {
-        pos.x = mtx[0][3] - env->eye.x;
-        pos.y = mtx[1][3] - env->eye.y;
-        pos.z = mtx[2][3] - env->eye.z;
-        PSMTXMultVec(env->view, &pos, &pos);
+        pos.x = mtx[0][3] - eye.x;
+        pos.y = mtx[1][3] - eye.y;
+        pos.z = mtx[2][3] - eye.z;
+        PSMTXMultVec(view, &pos, &pos);
     } else {
         pos.z = hi - 1.0f;
         lo = hi - 2.0f;
@@ -1162,12 +1159,12 @@ void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *nod
     }
     HSD_JObj *next = obj->GetFirstChildJObj(node);
     if (next) {
-        ObjectChain_RenderInZRange(env, arg, next, obj, hi, lo);
+        RenderChainInZRange(arg, next, obj, hi, lo);
     }
 }
 
 /* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
- * in front of the "jobj.h" strings, but ObjectChain_RenderInZRange reaches
+ * in front of the "jobj.h" strings, but RenderChainInZRange reaches
  * the strings first. Something generated in front of it used 0.0f; its name
  * and body are not known. */
 extern "C" void ObjectChain_Unused(float *out) {

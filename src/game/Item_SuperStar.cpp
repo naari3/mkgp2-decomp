@@ -125,7 +125,6 @@ enum SuperStarStep {
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;
-    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -153,7 +152,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
             e->work.driver = sub->driver;

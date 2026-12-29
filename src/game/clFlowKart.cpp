@@ -115,7 +115,6 @@ short g_kartSelectCharaSprites[14] = {
  * tinted until the card's coin mileage reaches the character's second level. */
 clFlowKart::clFlowKart() {
     Vec vector;
-    int character;
     SetSyncTarget(FLOW_KART);
     PreloadResource(RES_CHARA_NAME);
     selection = 1;
@@ -142,7 +141,7 @@ clFlowKart::clFlowKart() {
     vector.y = 0.0f;
     vector.z = 0.0f;
     scene->SetInterest(&vector);
-    character = g_characterId;
+    int character = g_characterId;
     SetupDrivers(character);
     if (teSingleton<clMenuInput>::GetInstance()) {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
@@ -352,7 +351,6 @@ void clFlowKart::Draw() {
  * in a linked game, without a card or when the card keeps a photo, else the
  * cup or course choice. -1 until then. */
 int clFlowKart::HandleConfirm() {
-    clMenuInput *state;
     PlayerData *pd;
     unsigned char flag;
 
@@ -361,7 +359,7 @@ int clFlowKart::HandleConfirm() {
     }
     timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    state = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *state = teSingleton<clMenuInput>::GetInstance();
     if (state->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (selection == 0) {

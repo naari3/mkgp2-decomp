@@ -81,7 +81,6 @@ fail:
 
 /* MusyX calls: see ClStream_Init. */
 extern "C" void ClStream_Shutdown(void) {
-    int i;
     if (!g_ClStream_Initialized) {
         return;
     }
@@ -89,7 +88,7 @@ extern "C" void ClStream_Shutdown(void) {
         OSFreeToHeap(__OSCurrHeap, g_clStreamReadBuffer);
         g_clStreamReadBuffer = 0;
     }
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         sndStreamFree(g_ClStreams[i].handle);
         OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].info);
         OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].base);
@@ -149,8 +148,7 @@ static void Unlock(void) {
 /* Takes the first idle of the five stream slots and clears it. -1 when all
  * are in use. */
 static unsigned int AllocStream(void) {
-    unsigned int i;
-    for (i = 0; i < 5; i++) {
+    for (unsigned int i = 0; i < 5; i++) {
         if (g_ClStreams[i].state == CLSTREAM_IDLE) {
             g_ClStreams[i].state = CLSTREAM_OPEN;
             g_ClStreams[i].pair = 0;
@@ -169,18 +167,16 @@ static unsigned int AllocStream(void) {
 /* Opens a mono stream, centred, on mix bus 0 or 1; returns its slot or -1.
  * ClStream_UpdateAll starts it. */
 extern "C" int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
-    unsigned int i;
-    ClStream *s;
     if (!g_ClStream_Initialized) {
         return -1;
     }
     Lock();
-    i = AllocStream();
+    unsigned int i = AllocStream();
     Unlock();
     if (i == -1) {
         return -1;
     }
-    s = &g_ClStreams[i];
+    ClStream *s = &g_ClStreams[i];
     if (!DVDOpen(path, &s->file)) {
         s->state = CLSTREAM_IDLE;
         return -1;
@@ -202,27 +198,25 @@ static ClStream *GetStream(unsigned int i) {
  * slot, the right's pair2 the left). Returns the left slot, or -1. When
  * only one slot is free, the -1 of the other indexes g_ClStreams[-1]. */
 extern "C" int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate) {
-    unsigned int i, j;
-    ClStream *s, *t;
     DVDFileInfo *file;
     if (!g_ClStream_Initialized) return -1;
     Lock();
-    i = AllocStream();
-    j = AllocStream();
+    unsigned int i = AllocStream();
+    unsigned int j = AllocStream();
     Unlock();
     if (i == -1 || j == -1) {
         g_ClStreams[i].state = CLSTREAM_IDLE;
         g_ClStreams[j].state = CLSTREAM_IDLE;
         return -1;
     }
-    s = GetStream(i);
+    ClStream *s = GetStream(i);
     file = &s->file;
     if (!DVDOpen(left, file)) {
         s->state = CLSTREAM_IDLE;
         g_ClStreams[j].state = CLSTREAM_IDLE;
         return -1;
     }
-    t = GetStream(j);
+    ClStream *t = GetStream(j);
     if (!DVDOpen(right, &t->file)) {
         DVDClose(file);
         s->state = CLSTREAM_IDLE;
@@ -245,16 +239,14 @@ extern "C" int ClStream_PlayStereo(const char *left, const char *right, unsigned
 }
 
 extern "C" unsigned char ClStream_FadeOut(unsigned int index, unsigned char speed) {
-    unsigned int bits;
-    ClStream *p;
     if (!g_ClStream_Initialized) {
         return 1;
     }
     if (index > 5) {
         return 0;
     }
-    bits = Clamp<unsigned char>(speed, 1, 7) << 3;
-    p = &g_ClStreams[index];
+    unsigned int bits = Clamp<unsigned char>(speed, 1, 7) << 3;
+    ClStream *p = &g_ClStreams[index];
     if (p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
@@ -281,14 +273,13 @@ inline void ClStream::Stop() {
 }
 
 extern "C" unsigned char ClStream_Stop(unsigned int i) {
-    ClStream *s;
     if (!g_ClStream_Initialized) {
         return 1;
     }
     if (i > 5) {
         return 0;
     }
-    s = &g_ClStreams[i];
+    ClStream *s = &g_ClStreams[i];
     s->Stop();
     s = g_ClStreams[i].pair;
     if (s != 0) {
@@ -302,16 +293,14 @@ extern "C" unsigned char ClStream_Stop(unsigned int i) {
 }
 
 extern "C" unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
-    ClStream *s;
-    ClStream *p;
     if (!g_ClStream_Initialized) {
         return 1;
     }
     if (i > 5) {
         return 0;
     }
-    s = &g_ClStreams[i];
-    p = s->pair;
+    ClStream *s = &g_ClStreams[i];
+    ClStream *p = s->pair;
     if (p != 0) {
         if (s->state != CLSTREAM_IDLE) {
             s->volume = vol;
@@ -347,19 +336,16 @@ extern "C" unsigned char ClStream_IsActive(unsigned int i) {
  * file it goes back to the loop start, or, without a loop, fills the
  * buffer with silence and counts it. */
 void ClStream::FillChunk() {
-    unsigned int rem;
-    unsigned int n;
     unsigned int aligned;
     unsigned int len;
-    int r;
     if (((this->mask >> (this->head * 2)) & 3) != 0) return;
-    rem = 0x35a0 - this->fill;
-    n = rem;
+    unsigned int rem = 0x35a0 - this->fill;
+    unsigned int n = rem;
     if (this->pos + rem > this->size) n = this->size - this->pos;
     if (n != 0) {
         aligned = this->pos & ~3;
         len = (this->pos + n - aligned + 0x1f) & ~0x1f;
-        r = DVDReadPrio(&this->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
+        int r = DVDReadPrio(&this->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
         if (r < len) {
             if (r < 0) {
                 memset(g_clStreamReadBuffer, 0, len);
@@ -418,11 +404,10 @@ inline unsigned int ClStream::GetFrequency() {
 extern "C" void ClStream_UpdateAll(void) {
     DVDFileInfo *firstFile;
     ClStream *end;
-    ClStream *s;
     unsigned int loopEnd;
     if (g_ClStream_Initialized) {
         if (g_ClStream_LockDepth++ == 0) g_ClStream_SavedInterruptLevel = OSDisableInterrupts();
-        s = g_ClStreams;
+        ClStream *s = g_ClStreams;
         firstFile = &g_ClStreams[0].file;
         end = &g_ClStreams[4];
         for (; s <= end; s++) {
@@ -515,13 +500,11 @@ extern "C" void ClStream_UpdateAll(void) {
 int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
     unsigned int total = avail + extra;
     int freed = 0;
-    int i;
-    int idx;
     if (total < 0x5dd8) {
         return 0;
     }
-    for (i = 0; i < 4 && total >= 0x5dd8; i++) {
-        idx = s->head + i;
+    for (int i = 0; i < 4 && total >= 0x5dd8; i++) {
+        int idx = s->head + i;
         if (idx >= 4) {
             idx -= 4;
         }

@@ -94,14 +94,11 @@ clFlowEntryBT::~clFlowEntryBT() {
  * group and goes on as a GP player, and under 1.5 seconds left the popup is
  * answered no and closed. Returns the next flow once Step decides it. */
 int clFlowEntryBT::Update() {
-    InputPlayer *in;
-    int n;
-
     RumbleUpdate();
     if (takeCard) {
         card_insert_state_machine();
     }
-    n = CountPeersInBattleWithRole(g_localPcbRole);
+    int n = CountPeersInBattleWithRole(g_localPcbRole);
     if (peerCount != n) {
         if (icon != 0) {
             icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], g_entryBTPeerAnimIds[n]);
@@ -125,7 +122,7 @@ int clFlowEntryBT::Update() {
             return state;
         }
     }
-    in = GetInputManager()->GetPlayer(0);
+    InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (waiting) {
         int st = state;
         if (st == -1) {

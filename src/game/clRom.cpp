@@ -36,13 +36,11 @@ unsigned char g_resourceLoadingFlag;
  * plane hit manager as a face; returns how many (-1 without the manager). */
 extern "C" int Collision_RegisterSpecialFaces()
 {
-    TerrainGrid *cd;
-
     if (teSingleton<clPlaneHitManager>::GetInstance() == 0) {
         return -1;
     }
     clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
-    cd = g_collisionData.grid;
+    TerrainGrid *cd = g_collisionData.grid;
     int count = 0;
     for (int i = 0; cd->cells[i].tris != 0; i++) {
         TerrainTri *f = cd->cells[i].tris;

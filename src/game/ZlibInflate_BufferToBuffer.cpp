@@ -9,7 +9,6 @@ extern unsigned char g_zlibOutBuf[0x6000];  /* output staging buffer */
 extern "C" void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
 {
     int remain;
-    unsigned char *out;
     z_stream strm;
 
     strm.zalloc = 0;
@@ -22,7 +21,7 @@ extern "C" void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcL
     }
     strm.next_out = g_zlibOutBuf;
     strm.avail_out = 0x6000;
-    out = (unsigned char *)dst;
+    unsigned char *out = (unsigned char *)dst;
     remain = srcLen - 8;
     const unsigned char *input = (const unsigned char *)src + 8;
     int err = 0;

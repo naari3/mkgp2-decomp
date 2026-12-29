@@ -165,8 +165,6 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     int i;
     RaceContextSlot *slot;
-    KartDriver *kart;
-    DrawEffect *eff;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -181,12 +179,10 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         for (i = 0; i < 0x80; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
-                kart = slot->ownerKart;
+                KartDriver *kart = slot->ownerKart;
                 if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
-                    int j;
-
-                    for (j = 0; j < 6; j++) {
-                        eff = DrawEffect_SpawnDirect(Effect_Heart_Update);
+                    for (int j = 0; j < 6; j++) {
+                        DrawEffect *eff = DrawEffect_SpawnDirect(Effect_Heart_Update);
                         eff->work.turn.yaw = 1.0471973f * j;
                         eff->work.timers[0] = 0x28;
                         eff->work.driver = kart;

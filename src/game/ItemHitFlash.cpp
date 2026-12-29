@@ -49,8 +49,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self);
 /* Splits a hit flash (green, red or bio bank by type) into its parts, one
  * effect per resource of the bank's three roles, and frees itself. */
 void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
-    int bank, role, slot;
-    DrawEffect *child;
+    int bank;
     switch (self->type) {
     case DRAWFX_HIT_FLASH_GREEN:
         bank = 0;
@@ -62,10 +61,10 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
         bank = 2;
         break;
     }
-    for (role = 0; role < 3; role++) {
-        for (slot = 0; slot < 3; slot++) {
+    for (int role = 0; role < 3; role++) {
+        for (int slot = 0; slot < 3; slot++) {
             if (g_itemHitFlashResources[bank][role][slot]) {
-                child = DrawEffect_SpawnDirect(Effect_ItemHitFlashPart_Update);
+                DrawEffect *child = DrawEffect_SpawnDirect(Effect_ItemHitFlashPart_Update);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);
                     child->work.flags[0] = bank;
@@ -84,7 +83,6 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
 void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, t2, s0, s1, s2, a0, a1, a2, phase, blend;
-    Vec *camera;
     if (self->work.driver) {
         Mtx44_GetTranslation_RowMajor(&parent, self->work.driver->GetKartRootMtx());
     }
@@ -154,7 +152,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     if (self->work.driver) {
         Vec3_Add_DestFirst(&self->pos, &parent, &self->work.offset);
     }
-    camera = &g_drawEffectCamera.eye;
+    Vec *camera = &g_drawEffectCamera.eye;
     phase = Vec3_DistanceSqrt(&self->pos, camera);
     if (100.0f < phase) {
         self->scale *= 0.002f * (phase - 100.0f) + 1.0f;

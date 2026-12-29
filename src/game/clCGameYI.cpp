@@ -485,7 +485,6 @@ inline void CoinIcons::SetIcons(int shown) {
 
 inline void CoinIcons::UpdateIcons() {
     int *cursor;
-    int i;
     if (exiting != 0) {
         if (slide >= 1.0f) return;
         const Vec2 *positions = g_coinChallengeHudPos;
@@ -495,7 +494,7 @@ inline void CoinIcons::UpdateIcons() {
             SpriteHandle_SetPos(*cursor, 640.0f * slide + positions->x, positions->y);
     }
     {
-        for (i = 0; i < 9; ++i)
+        for (int i = 0; i < 9; ++i)
             SpriteHandle_RecomputeCull(icons[i]);
     }
 }
@@ -556,8 +555,7 @@ int clCGameYI::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
-        float remaining;
-        remaining = g_raceTimeRemaining;
+        float remaining = g_raceTimeRemaining;
         if (remaining >= 0.0f) {
             g_raceTimeRemaining = remaining - 0.016666668f;
             if (g_raceTimeRemaining < 0.0f) {

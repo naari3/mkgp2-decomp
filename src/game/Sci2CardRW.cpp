@@ -265,10 +265,9 @@ static const char *CardFace_RankText(unsigned char flag, unsigned char mode, int
 static char *CardFace_Digits(int wins)
 {
     char number[4];
-    int i;
     memset(g_cardFaceNumberText, 0, 7);
     sprintf(number, "%3d", wins > 999 ? 999 : wins);
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (number[i] != ' ')
             strcat(g_cardFaceNumberText, g_cardFaceDigitGlyphs[number[i] - '0']);
         else
@@ -351,8 +350,7 @@ static int CardFace_ItemClass(int item)
 {
     signed char alias;
     int source = ItemAlias_DestToSource(item, &alias);
-    int i;
-    for (i = 0; i < 67; i++) {
+    for (int i = 0; i < 67; i++) {
         if (source == sCardFaceClassedItems[i]) return alias;
     }
     if (alias == 1) return 2;
@@ -361,8 +359,7 @@ static int CardFace_ItemClass(int item)
 
 static unsigned char CardFace_IsSpecialItem(int item)
 {
-    int i;
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < 12; i++) {
         if (item == (int)sCardFaceSpecialItems[i]) return 1;
     }
     return 0;
@@ -378,9 +375,8 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
     if (g_gameMode != GAMEMODE_GP) {
         int k = alt->lastClearCupClass;
         unsigned char m = alt->lastClearCupUra;
-        int r;
         *key = k;
-        for (r = 1; r <= 8; r++) {
+        for (int r = 1; r <= 8; r++) {
             if (PlayerData_HasReachedRound(alt, k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
@@ -389,9 +385,8 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
     } else {
         int k = data->lastClearCupClass;
         unsigned char m = data->lastClearCupUra;
-        int r;
         *key = k;
-        for (r = 1; r <= 8; r++) {
+        for (int r = 1; r <= 8; r++) {
             if (PlayerData_HasReachedRound(data, k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
@@ -403,27 +398,22 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
 /* The card-face line with the item count. */
 char *Sci2Card_BuildItemGetCardFaceLine(void)
 {
-    int count;
-    unsigned char extra;
     unsigned char ordinary;
-    unsigned char special;
-    int remaining;
-    PlayerData *player;
     const char *hundreds;
     const char *tens;
     const char *ones;
-    player = &g_playerData;
-    count = player->CountItems();
+    PlayerData *player = &g_playerData;
+    int count = player->CountItems();
     if (count >= g_playerData.GetItemTotal()) {
         if (isEnglishVersion() == 0)
             return (char *)sItemGetLinesJa[6];
         else
             return (char *)sItemGetLinesEn[6];
     }
-    extra = player->HasExtraItem();
+    unsigned char extra = player->HasExtraItem();
     ordinary = 0;
-    special = 0;
-    remaining = player->GetItemTotal() - count;
+    unsigned char special = 0;
+    int remaining = player->GetItemTotal() - count;
     if (player->lastGetItem != PLAYERDATA_NO_LAST_ITEM) {
         int itemClass = CardFace_ItemClass(g_playerData.lastGetItem);
         if (itemClass >= 0 && itemClass <= 1) ordinary = 1;
@@ -503,14 +493,13 @@ int Sci2Card_GetJobResult(void)
 /* 2 while a card command is under way, else 0 (see Sci2CardRW.h). */
 int Sci2Card_GetCommandRunning(void)
 {
-    Sci2Card *card;
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
     if (!CardRw_IsOn()) {
         return 0;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (card->IsIdleOrExhausted() == 1) {
         return 0;
     }
@@ -572,7 +561,6 @@ unsigned char card_eject_init(void)
  * g_cardJobResult, as every poll below. */
 unsigned char card_eject_state_machine(void)
 {
-    Sci2Card *card;
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
@@ -580,7 +568,7 @@ unsigned char card_eject_state_machine(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardEjected == 0) {
         if (g_cardCmdResult == 0) {
             g_cardCmdResult = card_eject_init();
@@ -651,7 +639,6 @@ unsigned char card_send_insert_cmd_init(void)
  * retries of a bad reply run out. */
 unsigned char card_insert_state_machine(void)
 {
-    Sci2Card *card;
     if (!CardRw_IsOn()) {
         g_cardInReader = 0;
         g_cardUnpackStatus = CARDREAD_NONE;
@@ -662,7 +649,7 @@ unsigned char card_insert_state_machine(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
         g_cardCmdResult = CardInsert_Begin();
         return 0;
@@ -723,7 +710,6 @@ unsigned char card_send_cancel_cmd_init(void)
 /* Polls the cancel; with a card already in there is nothing to cancel. */
 unsigned char card_cancel_state_machine(void)
 {
-    Sci2Card *card;
     if (!CardRw_IsOn() || g_cardInReader == 1) {
         g_cardJobResult = CARDRW_OK;
         g_cardInReader = 0;
@@ -732,7 +718,7 @@ unsigned char card_cancel_state_machine(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
         g_cardCmdResult = card_send_cancel_cmd_init();
     }
@@ -775,8 +761,6 @@ unsigned char card_send_read_cmd_start(void)
  * g_cardUnpackStatus; the result says whether the card can be played. */
 unsigned char card_read_state_machine(void)
 {
-    Sci2Card *card;
-
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
@@ -784,7 +768,7 @@ unsigned char card_read_state_machine(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
         g_cardCmdResult = card->SendCmdOptions(1, 0);
         return 0;
@@ -1064,7 +1048,6 @@ unsigned char Sci2Card_WriteTrackData_StartFlow(void)
 /* Polls the track write. */
 unsigned char Sci2Card_WriteTrackData_PollState(void)
 {
-    Sci2Card *card;
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
@@ -1072,7 +1055,7 @@ unsigned char Sci2Card_WriteTrackData_PollState(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
         g_cardCmdResult = card->SendTrackData(g_cardTrackBuf, CARD_TRACK_BYTES, 0);
         return 0;
@@ -1095,7 +1078,6 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     char row[0x200];
     char scratch[0x200];
     int key7;
-    int key8;
     unsigned char final = 0;
     unsigned char highlight = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
@@ -1151,13 +1133,10 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
         line++;
     case 4:
         if (g_playerData.wins != 0) {
-            const char *label;
-            const char *digits;
-            const char *suffix;
             memset(row, 0, sizeof(row));
-            label = CardFace_WinLabel();
-            digits = CardFace_Digits(g_playerData.wins);
-            suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
+            const char *label = CardFace_WinLabel();
+            const char *digits = CardFace_Digits(g_playerData.wins);
+            const char *suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
             sprintf(row, sScoreCardFaceFormats[line].format, label, digits, suffix);
             if (g_cardFaceHighlightLine == line) highlight = 1;
             strcat(output, row);
@@ -1170,7 +1149,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
         memset(row, 0, sizeof(row));
         if (g_cardFaceHighlightLine == line) highlight = 1;
         {
-            struct clRankLog *title = teSingleton<clRankLog>::GetInstance();
+            clRankLog *title = teSingleton<clRankLog>::GetInstance();
             const char *text;
             if (title == 0)
                 text = "";
@@ -1192,21 +1171,15 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     case 7:
         memset(row, 0, sizeof(row));
         {
-            unsigned char mode;
             unsigned char ranks[8];
-            const char *a;
-            const char *b;
-            const char *c;
-            const char *d;
-            int i;
             key7 = 0;
-            mode = 0;
-            for (i = 0; i < 8; i++) ranks[i] = 0;
+            unsigned char mode = 0;
+            for (int i = 0; i < 8; i++) ranks[i] = 0;
             Sci2Card_PopulateRankRowByMode(&key7, ranks, &mode);
-            a = CardFace_RankText(ranks[6], mode, 6);
-            b = CardFace_RankText(ranks[0], mode, 0);
-            c = CardFace_RankText(ranks[7], mode, 7);
-            d = CardFace_RankText(ranks[1], mode, 1);
+            const char *a = CardFace_RankText(ranks[6], mode, 6);
+            const char *b = CardFace_RankText(ranks[0], mode, 0);
+            const char *c = CardFace_RankText(ranks[7], mode, 7);
+            const char *d = CardFace_RankText(ranks[1], mode, 1);
             sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key7 * 2 + 16), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
@@ -1217,21 +1190,15 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     case 8:
         memset(row, 0, sizeof(row));
         {
-            unsigned char mode;
             unsigned char ranks[8];
-            const char *a;
-            const char *b;
-            const char *c;
-            const char *d;
-            int i;
-            key8 = 0;
-            mode = 0;
-            for (i = 0; i < 8; i++) ranks[i] = 0;
+            int key8 = 0;
+            unsigned char mode = 0;
+            for (int i = 0; i < 8; i++) ranks[i] = 0;
             Sci2Card_PopulateRankRowByMode(&key8, ranks, &mode);
-            a = CardFace_RankText(ranks[2], mode, 2);
-            b = CardFace_RankText(ranks[3], mode, 3);
-            c = CardFace_RankText(ranks[4], mode, 4);
-            d = CardFace_RankText(ranks[5], mode, 5);
+            const char *a = CardFace_RankText(ranks[2], mode, 2);
+            const char *b = CardFace_RankText(ranks[3], mode, 3);
+            const char *c = CardFace_RankText(ranks[4], mode, 4);
+            const char *d = CardFace_RankText(ranks[5], mode, 5);
             sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key8 * 2 + 17), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
@@ -1242,13 +1209,11 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     case 9:
         final = 1;
         if (g_cardSaveRewrite == 0) {
-            PlayerData *player;
-            char *record;
             memset(row, 0, sizeof(row));
             if (g_cardFaceHighlightLine == line) highlight = 1;
-            player = &g_playerData;
+            PlayerData *player = &g_playerData;
             TaPassword_Clear();
-            record = TaPassword_GetSavedText();
+            char *record = TaPassword_GetSavedText();
             if (record == 0) {
                 TaPassword_Build(player->name, player->character, player->kart, player->ccClass,
                     player->cup, player->longRound, player->reverse, GetCoinMilage(player),
@@ -1323,13 +1288,10 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         strcat(output, "\r");
         ++line;
     case 4: {
-        const char *label;
-        char *digits;
-        const char *suffix;
         memset(scratch, 0, sizeof(scratch));
-        label = CardFace_WinLabel();
-        digits = CardFace_Digits(999);
-        suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
+        const char *label = CardFace_WinLabel();
+        char *digits = CardFace_Digits(999);
+        const char *suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
         sprintf(scratch, sScoreCardFaceFormats[line].format, label, digits, suffix);
         if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
@@ -1353,12 +1315,11 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         ++line;
         break;
     case 7: {
-        const char *a, *b, *c, *d;
         memset(scratch, 0, sizeof(scratch));
-        a = CardFace_String(6);
-        b = CardFace_String(0);
-        c = CardFace_String(7);
-        d = CardFace_String(1);
+        const char *a = CardFace_String(6);
+        const char *b = CardFace_String(0);
+        const char *c = CardFace_String(7);
+        const char *d = CardFace_String(1);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(18), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
@@ -1367,12 +1328,11 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         break;
     }
     case 8: {
-        const char *a, *b, *c, *d;
         memset(scratch, 0, sizeof(scratch));
-        a = CardFace_String(2);
-        b = CardFace_String(3);
-        c = CardFace_String(4);
-        d = CardFace_String(5);
+        const char *a = CardFace_String(2);
+        const char *b = CardFace_String(3);
+        const char *c = CardFace_String(4);
+        const char *d = CardFace_String(5);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(19), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
@@ -1435,8 +1395,6 @@ unsigned char Sci2Card_PrintCardFace_StartFlow(int mode, bool header, unsigned c
 /* poll the card printer; returns 1 once the job is over. */
 unsigned char Sci2Card_PrintCardFace_PollState(void)
 {
-    Sci2Card *card;
-
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
@@ -1444,7 +1402,7 @@ unsigned char Sci2Card_PrintCardFace_PollState(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     CardSM_ReadAndDropStatus();
     if (card->IsIdleOrExhausted() == 1) {
         if (!card->IsReplyOk()) {
@@ -1479,9 +1437,6 @@ unsigned char CardPrintJob_KickFontTransfer(void)
 /* send the card-face font to the printer one page at a time. */
 unsigned char CardPrintJob_TickFontTransfer(void)
 {
-    Sci2Card *card;
-    void *payload;
-
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
@@ -1489,8 +1444,8 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
-    payload = CardPrintJob_GetFontPagePayload(g_printFontPage);
+    Sci2Card *card = Sci2Card_Singleton_Get();
+    void *payload = CardPrintJob_GetFontPagePayload(g_printFontPage);
     switch (g_cardCmdStep) {
     case 0:
         card->SendCmdInit(0);
@@ -1538,14 +1493,12 @@ unsigned char CardPrintJob_TickFontTransfer(void)
  * item. */
 unsigned char card_save_trigger(unsigned char rewrite)
 {
-    Sci2Card *card;
-
     Command_Begin();
     if (!CardRw_IsOn()) {
         g_cardJobResult = CARDRW_OK;
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     g_cardSaveRewrite = rewrite;
     g_cardSaveRestock = 0;
     if (rewrite == 1) {
@@ -1555,14 +1508,13 @@ unsigned char card_save_trigger(unsigned char rewrite)
         g_cardSaveStep = CARDSAVE_START;
         g_cardFaceSkipHeader = 1;
     } else {
-        unsigned char goldTarai, goldKoura, goldBanana;
         g_cardCmdResult = card->SendCmdDispense();
         g_cardSaveStep = CARDSAVE_DISPENSE;
         g_cardCmdSubStep = CARDCMD_DISPENSE;
         g_cardFaceSkipHeader = 1;
-        goldTarai = OneIn(20);
-        goldKoura = OneIn(20);
-        goldBanana = OneIn(20);
+        unsigned char goldTarai = OneIn(20);
+        unsigned char goldKoura = OneIn(20);
+        unsigned char goldBanana = OneIn(20);
         if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {
             SoundMgr_PlaySE(0xab);
         }
@@ -1616,7 +1568,6 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
  * (g_cardSaveRestock) whose failure only marks the dispenser empty. */
 unsigned char CardSave_Tick_PollDispenseResult(void)
 {
-    Sci2Card *card;
     unsigned char status3;
     unsigned char status2;
     unsigned char status1;
@@ -1625,7 +1576,7 @@ unsigned char CardSave_Tick_PollDispenseResult(void)
         g_cardJobResult = CARDRW_OK;
         return 1;
     }
-    card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardJobResult != CARDRW_PENDING) {
         return 1;
     }

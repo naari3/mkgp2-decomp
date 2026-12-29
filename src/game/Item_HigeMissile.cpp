@@ -151,9 +151,6 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 /* Waits for the driver: fired (launch 1, with a puff of smoke) it starts
  * homing, dropped (launch 2) it is gone. */
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
-    int i;
-    DrawEffect *e;
-
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
@@ -170,8 +167,8 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
-        for (i = 0; i < 6; i++) {
-            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        for (int i = 0; i < 6; i++) {
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
@@ -300,11 +297,8 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Bursts into smoke with sound 0x87 and is gone. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
-    int i;
-    DrawEffect *e;
-
-    for (i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+    for (int i = 0; i < 3; i++) {
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

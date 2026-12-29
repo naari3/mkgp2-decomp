@@ -114,7 +114,6 @@ inline void clFloatCounter::TickTween() {
 extern "C" int HitMessageOverlay_FrameUpdate()
 {
     ResCtrl c;
-    float off;
 
     if (!g_hitMessageEnabled) {
         return 0;
@@ -186,7 +185,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
 
     if (g_hitMessageNameRes != -1) {
         c.Clear();
-        off = 0.0f;
+        float off = 0.0f;
         c.resId = g_hitMessageNameRes;
         if (g_hitMessageScaleIndex == 1) {
             off = -10.0f;

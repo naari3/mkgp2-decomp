@@ -94,11 +94,9 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
  * thrown, bouncing along the ground; its reaction decides how it ends. It
  * pulses in size, and its glow trail follows it. */
 void Item_Tick_FireBall(ItemObject *self) {
-    int i;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float mA[4][4];
     float mB[4][4];
-    float s;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -155,7 +153,7 @@ void Item_Tick_FireBall(ItemObject *self) {
     }
     Item_Move(self);
     w->frame = Angle_Wrap(0.10471973f + w->frame);
-    s = 0.15f * sinf(w->frame) + 1.0f;
+    float s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
@@ -175,7 +173,7 @@ void Item_Tick_FireBall(ItemObject *self) {
             self->sprite.animated; /* stored as a plain byte: the target reloads after it */
         w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
@@ -193,7 +191,6 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     Vec n;
     int landed;
     float gy;
-    int hit;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -268,7 +265,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             break;
         }
         Item_EaseScale(self, 1.2f);
-        hit = ItemCollision_Check(self);
+        int hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
@@ -434,9 +431,8 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
  * 6 pushed; 3, 4 and 5 are the end bursts. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
-    int i;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (e != 0) {
             if (src->kind == ITEM_FIRE_BALL_M) {

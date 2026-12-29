@@ -169,23 +169,23 @@ struct ItemEffectLane {
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     unsigned char HasItem() const { return itemId >= 0; }
-    inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
-    inline void Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
-                      struct clEffectSpeed *speedEffect, const struct ItemEffectDesc *desc, int itemId,
+    inline void Clear(clCarObject *owner, clEffectSteering *steering, clEffectSpeed *speed);
+    inline void Start(clCarObject *owner, unsigned char kind, clEffectSteering *steering,
+                      clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId,
                       ItemObject *itemObj, int duration, float intensity);
     inline int Tick(); /* returns an ItemLaneState */
-    inline void ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
-                             struct clEffectSpeed *speed, unsigned char kind, int isPrimary);
-    inline void Resume(clCarObject *owner, struct clEffectSteering *steering,
-                       struct clEffectSpeed *speed, unsigned char kind);
+    inline void ApplyEffects(clCarObject *owner, clEffectSteering *steering,
+                             clEffectSpeed *speed, unsigned char kind, int isPrimary);
+    inline void Resume(clCarObject *owner, clEffectSteering *steering,
+                       clEffectSpeed *speed, unsigned char kind);
 };
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
  * steering and speed effects they drive. */
 struct ItemEffectTable {
     clCarObject *owner;                /* 0x0 */
-    struct clEffectSteering *steering;   /* 0x4 */
-    struct clEffectSpeed *speed;      /* 0x8 */
+    clEffectSteering *steering;   /* 0x4 */
+    clEffectSpeed *speed;      /* 0x8 */
     unsigned char laneKindC;           /* 0xc: the kart is a human player's */
     float intensity10;                 /* 0x10 */
     int hitGuardFrames;                /* 0x14: counts down; no item hits the kart while it is above 0 */
@@ -196,7 +196,7 @@ struct ItemEffectTable {
     ItemEffectLane lanes[2];           /* 0x28 */
     int Apply(int itemId, ItemObject *itemObj, int duration);
     int SelectAndDispatch(int itemId, ItemObject *itemObj, int duration);
-    int OnHit(const struct ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration);
+    int OnHit(const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration);
     void TickLanes();
     void TickStatus();
     int ApplyTableEffect(int itemId, ItemObject *itemObj, int duration);
@@ -232,7 +232,7 @@ struct ItemEffectDesc;
 
 /* per-desc apply hook at +0x50, invoked by ItemEffectLane::Start
  * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
-typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
+typedef void (*ItemEffectApplyFn)(const ItemEffectDesc *desc, clCarObject *owner,
                                   void *steering, void *speedEffect, ItemObject *itemObj,
                                   unsigned char kind, int isPrimary);
 
@@ -544,8 +544,8 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
 }
 
 /* Taking a running item effect off the kart. */
-inline void ItemEffectLane::Clear(clCarObject *owner, struct clEffectSteering *steering,
-                                  struct clEffectSpeed *speed) {
+inline void ItemEffectLane::Clear(clCarObject *owner, clEffectSteering *steering,
+                                  clEffectSpeed *speed) {
     const int id = itemId;
     if (id >= 0) {
         owner->visual->ClearItemVisual(id);
@@ -637,8 +637,7 @@ inline void KartMovement::AddImpactClamped(const Vec3c &v) {
     movementOffset.Add(v);
     float len = movementOffset.Length();
     if (len > movementOffset.scale) {
-        float k = movementOffset.scale / len;
-        movementOffset.Scale(k);
+        movementOffset.Scale(movementOffset.scale / len);
     }
 }
 
@@ -663,7 +662,6 @@ inline float clCarObject::GetTopSpeed() {
  * after more than 1/15 s in the air), clamped to 0..engineVolume. */
 inline float clCarObject::GetEngineVolume() {
     float vol;
-    float best;
 
     unsigned char gate = raceStarted;
     float drift = engineVolume;
@@ -675,7 +673,7 @@ inline float clCarObject::GetEngineVolume() {
                                            mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
-            best = GetTopSpeed();
+            float best = GetTopSpeed();
             if (mv->speedCurve.clamp == 1) {
                 if (best >= 55.555557f) {
                     best = 55.555557f;
@@ -1015,9 +1013,6 @@ int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
 }
 
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
-    KartMovement *mv;
-    ItemEffectBus *bus;
-    clPlayCamera *cam;
     float keySpeed;
     float ratio;
     float trainBonus;
@@ -1026,10 +1021,10 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     if (this->stateBlock->damage->IsActive() == 1) {
         this->camera->StepSimple(lineCam, worldObj);
     } else {
-        mv = this->movement.get();
+        KartMovement *mv = this->movement.get();
         keySpeed = mv->CalcKeySpeedFromTable();
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
-        bus = this->driver->itemBus;
+        ItemEffectBus *bus = this->driver->itemBus;
         trainBonus = 0.0f;
         if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
             bananaTrain = 0;
@@ -1039,7 +1034,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         if (bananaTrain == 1) {
             trainBonus = 1.5f;
         }
-        cam = this->camera.get();
+        clPlayCamera *cam = this->camera.get();
         cam->SetTargetSaturation(Saturate<float>(trainBonus + (float)this->coinCount / 15.0f, 0.0f, ratio + trainBonus));
         this->camera->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(this->movement->orientation.m[3][0], this->movement->orientation.m[3][1],
@@ -1331,8 +1326,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
                                                    mv->orientation.m[3][2], this->movement->yaw);
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
-        KartMovement *m = this->movement.get();
-        m->ClearVelocity();
+        this->movement->ClearVelocity();
         this->autoRun->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         this->movement->SetWarpVelocity(vel);
@@ -1873,8 +1867,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         audio->PlaySE(0x4c);
     }
     KartMovement *mv = movement.get();
-    float sq = mv->velocity.Length();
-    if (sq > 0.0f) {
+    if (mv->velocity.Length() > 0.0f) {
         *ox = 10.0f * (0.016666668f * mv->velocity.x);
         *oy = 10.0f * (0.016666668f * mv->velocity.y);
         *oz = 10.0f * (0.016666668f * mv->velocity.z);

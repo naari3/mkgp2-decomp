@@ -33,9 +33,7 @@
  * `id` is an alias; `id` itself when it is not. */
 static inline int ItemAlias_FindSource(int id, signed char *found)
 {
-    int i;
-
-    for (i = 0; i < 155; i++) {
+    for (int i = 0; i < 155; i++) {
         if (id == g_itemAliasTable[i].alias) {
             if (found) {
                 *found = 1;
@@ -71,11 +69,8 @@ int g_itemPoolCursor;
  * radius, then test every live pair once for item/item or item/kart hits. */
 void ItemObjectManager::TickActiveItems() {
     ItemObject *a;
-    ItemObject *b;
-    int i;
-    int j;
 
-    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &this->slots[i];
         if (a->inUse) {
             if (a->tick) {
@@ -90,7 +85,7 @@ void ItemObjectManager::TickActiveItems() {
         }
     }
 
-    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &this->slots[i];
         if (a->inUse) {
             const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
@@ -108,13 +103,13 @@ void ItemObjectManager::TickActiveItems() {
         }
     }
 
-    for (i = 0; i < 255; i++) {
+    for (int i = 0; i < 255; i++) {
         a = &this->slots[i];
         if (!a->inUse || !a->hitPriority || !a->hitState) {
             continue;
         }
-        for (j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
-            b = &this->slots[j];
+        for (int j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
+            ItemObject *b = &this->slots[j];
             if (!b->inUse || !b->hitPriority || !b->hitState) {
                 continue;
             }
@@ -187,14 +182,11 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
  * the higher it is (none past 200). */
 void ItemObjectManager::RenderImpl() {
     ItemObject *slot = this->slots;
-    int i;
-    float fwd;
-    float lat;
     float scale;
     float alpha;
     float y;
 
-    for (i = 0; i < ITEM_OBJECT_SLOTS; i++, slot++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; i++, slot++) {
         if (!slot->inUse) {
             continue;
         }
@@ -221,8 +213,8 @@ void ItemObjectManager::RenderImpl() {
                 if (0.0f < scale) {
                     alpha = 1.0f - 0.005f * (y - slot->center.y);
                     if (0.0f < alpha) {
-                        fwd = slot->ProbeForward();
-                        lat = slot->ProbeLateral();
+                        float fwd = slot->ProbeForward();
+                        float lat = slot->ProbeLateral();
                         DrawShadow(slot, scale, alpha, fwd, lat);
                     }
                 }
@@ -256,9 +248,8 @@ extern "C" void ItemObjectManager_Update() {
 
 inline void ItemObject::DestroySlots() {
     ItemObject *slot = this;
-    int i;
 
-    for (i = 0; i < ITEM_OBJECT_SLOTS; ++i, ++slot) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS; ++i, ++slot) {
         ItemPool_Release(slot);
     }
 }
@@ -306,12 +297,9 @@ static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
 /* Creates an item of id (an alias id becomes its source item, the item
  * marked as aliased), keeping aliasKind. */
 static ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
-    ItemObject *obj;
-    signed char found;
-
-    found = 0;
+    signed char found = 0;
     id = ItemAlias_FindSource(id, &found);
-    obj = ItemObject_Create(g_itemClassTable[id].tick);
+    ItemObject *obj = ItemObject_Create(g_itemClassTable[id].tick);
     if (obj) {
         obj->released = 0;
         obj->kind = id;
@@ -409,9 +397,6 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     float y;
     float scale;
     float radiusScale;
-    float itemY;
-    float top;
-    float dist;
 
     if (this == 0 || item == 0) {
         return;
@@ -427,8 +412,8 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
 
     kartY = kartPos.y;
     itemR = item->radius;
-    itemY = itemPos.y;
-    top = kartY + height;
+    float itemY = itemPos.y;
+    float top = kartY + height;
     if (top < itemY - itemR) {
         return;
     }
@@ -443,7 +428,7 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
         y = itemY;
     }
 
-    dist = Vec3_HorizontalDistance(&kartPos, &itemPos);
+    float dist = Vec3_HorizontalDistance(&kartPos, &itemPos);
     if (0.0f < dist - ((topR - baseR) / height * (y - kartY) + baseR) - itemR) {
         return;
     }

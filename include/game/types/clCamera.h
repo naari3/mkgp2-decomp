@@ -16,6 +16,7 @@ enum clCameraMode {
 struct clCamera {
     virtual ~clCamera();
     virtual unsigned char Ready();
+    void DebugDraw();  /* empty in this build */
     virtual void Render();
     void DebugFlush();
     clCamera(const char *name);

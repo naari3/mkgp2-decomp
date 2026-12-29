@@ -1192,13 +1192,11 @@ extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
 inline void Ember::SetPosition(const Vec *position, float velocityZ) {
-    float half;
     float vx, vy, vz;
-    float sx, sy, sz;
-    half = lbl_806DB508;
-    sx = g_emberScale.x;
-    sy = g_emberScale.y;
-    sz = g_emberScale.z;
+    float half = lbl_806DB508;
+    float sx = g_emberScale.x;
+    float sy = g_emberScale.y;
+    float sz = g_emberScale.z;
     vel.z = velocityZ;
     /* fakematch (register allocation): the cast changes nothing in the value,
      * but the product then gets a register of its own (the scale's) instead
@@ -1236,13 +1234,11 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
 }
 
 inline void Hinoko::DrawHinoko() {
-    int c;
-    int i;
     if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
-        for (c = 0; c < 3; c++) {
+        for (int c = 0; c < 3; c++) {
             Mtx em;
             GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), 0x40000000, 1);
-            for (i = 0; i < 20; i++) {
+            for (int i = 0; i < 20; i++) {
                 if (embers[i].active && embers[i].color == c) {
                     PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
                     em[0][3] = embers[i].pos.x;
@@ -1463,9 +1459,9 @@ void clDNStartDino::SpawnFire() {
  * as literals (docs/thread_tips.md, "Reading the source structure from the
  * float pool"); the names are ours. */
 void clDNStartDino::MovePuff(FirePuff *p) {
-    p->pos.x = p->vel.x * p->speed + p->pos.x;
-    p->pos.y = p->vel.y * p->speed + p->pos.y;
-    p->pos.z = p->vel.z * p->speed + p->pos.z;
+    p->pos.x += p->vel.x * p->speed;
+    p->pos.y += p->vel.y * p->speed;
+    p->pos.z += p->vel.z * p->speed;
     p->scale += p->dscale;
     p->vel.y += p->lift;
     p->speed -= lbl_806DB514;
@@ -1515,7 +1511,6 @@ void clDNStartDino::UpdateVisible() {
 
 void clDNStartDino::Draw() {
     Mtx m;
-    int i;
 
     if (hideGate == 1) {
         return;
@@ -1528,7 +1523,7 @@ void clDNStartDino::Draw() {
     }
     if (fire) {
         GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), 0x40000000, 1);
-        for (i = 0; i < 20; i++) {
+        for (int i = 0; i < 20; i++) {
             if (puffs[i].active) {
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
                 m[0][3] = puffs[i].pos.x;

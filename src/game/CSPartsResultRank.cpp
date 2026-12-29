@@ -128,9 +128,8 @@ static const int sRankSpriteIds[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
 
 extern "C" void clCSPartsResultRank_Preload(void) {
     int cup;
-    int mode;
 
-    mode = (unsigned)(-g_gameMode | g_gameMode) >> 31; /* g_gameMode != GAMEMODE_GP */
+    int mode = (unsigned)(-g_gameMode | g_gameMode) >> 31; /* g_gameMode != GAMEMODE_GP */
     cup = g_cupId;
 
     PreloadResource(RES_RESULT_LAUREL);

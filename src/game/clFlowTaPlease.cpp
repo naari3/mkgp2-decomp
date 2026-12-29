@@ -146,14 +146,12 @@ clFlowTaPlease::clFlowTaPlease() :
 }
 
 clFlowTaPlease::~clFlowTaPlease() {
-    int i;
-
     DestroyRumbleController();
     PcbSlot_ResetScratchAreas();
     CommBroadcast_ClearTable();
     delete sprite;
     delete text;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         delete texts[i];
     }
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
@@ -220,15 +218,12 @@ int clFlowTaPlease::Update() {
 }
 
 void clFlowTaPlease::Draw() {
-    void *mgr;
-    int i;
-
     this->sprite->Draw();
     this->prompt->Draw();
     this->reverseMark->Draw();
-    mgr = TextRenderer_GetInstance();
+    void *mgr = TextRenderer_GetInstance();
     TextRenderer_Draw(mgr, this->text, 5);
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         TextRenderer_Draw(mgr, this->texts[i], 5);
     }
     if (this->leaving == 1) {

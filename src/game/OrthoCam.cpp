@@ -37,12 +37,11 @@ CamView *g_orthoCamView;
 inline CamView::CamView() {
     float halfTan; /* first the fovy in degrees, then tan(fovy / 2) */
     float aspect;
-    float nearZ;
     active = 0;
     cobj = HSD_CObjLoadDesc(&g_orthoCamDesc);
     if (cobj) {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
-        nearZ = HSD_CObjGetNear(cobj);
+        float nearZ = HSD_CObjGetNear(cobj);
         halfTan = tanf(0.5f * (0.017453292f * halfTan));
         right = nearZ * (halfTan * aspect);
         top = nearZ * halfTan;
@@ -116,11 +115,9 @@ void CamView::End() {
 }
 
 void CamView::ShiftFrustum(float x, float y) {
-    float dx;
-    float dy;
     if (this->cobj) {
-        dx = ((x - 320.0f) / 640.0f) * (this->left - this->right);
-        dy = ((y - 240.0f) / 480.0f) * (this->top - this->bottom);
+        float dx = ((x - 320.0f) / 640.0f) * (this->left - this->right);
+        float dy = ((y - 240.0f) / 480.0f) * (this->top - this->bottom);
         HSD_CObjSetFrustum(this->cobj, this->top + dy, this->bottom + dy, this->left + dx, this->right + dx);
     }
 }

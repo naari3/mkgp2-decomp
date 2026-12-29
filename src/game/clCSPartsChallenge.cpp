@@ -51,8 +51,6 @@ int sResultFxGroup1Id = 335;
 /* Deferred unit: the definitions run from the last function in the binary
  * (the constructor) to the first (Draw). */
 clCSPartsChallenge::clCSPartsChallenge() {
-    int idx;
-
     cup = -1;
     state = CHALLENGE_TITLE_IN;
     stateTimer = 0.0f;
@@ -65,7 +63,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     anims[0] = 0;
     anims[1] = 0;
     anims[2] = 0;
-    idx = cup - 1;
+    int idx = cup - 1;
     PreloadResource(g_resultCupSpriteRes[idx]);
     PreloadResource(g_resultCupModelRes[idx][0]);
     PreloadResource(g_resultCupModelRes[idx][1]);
@@ -95,12 +93,10 @@ clCSPartsChallenge::clCSPartsChallenge() {
 /* Closes the pedal prompt, frees the sprite groups and gives back the
  * cup's and the banner's resources. */
 clCSPartsChallenge::~clCSPartsChallenge() {
-    int i;
-
     if (pedal) {
         pedal->Finish();
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (anims[i]) {
             delete anims[i];
             anims[i] = 0;
@@ -123,14 +119,12 @@ clCSPartsChallenge::~clCSPartsChallenge() {
  * (15), and waits for the pedal again (up to 600) before the challenge music
  * fades out. */
 void clCSPartsChallenge::Update() {
-    unsigned char pressed;
-    int i;
     float u;
 
     if ((loopTimer += 1.0f) > 120.0f) {
         loopTimer = 0.0f;
     }
-    pressed = 0;
+    unsigned char pressed = 0;
     if (state == CHALLENGE_TITLE_WAIT || state == CHALLENGE_CARD_WAIT) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
             GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
@@ -227,7 +221,7 @@ void clCSPartsChallenge::Update() {
         break;
     }
     letterTimer += 1.0f;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (anims[i]) {
             anims[i]->sprite->AdvanceAnim(0.0165f);
         }
@@ -238,17 +232,14 @@ void clCSPartsChallenge::Update() {
 /* The award banner with "cleared" and the cup's name, and the invitation
  * letter with the line saying it has arrived. */
 void clCSPartsChallenge::DrawTitle(float fade) {
-    unsigned char alpha;
     unsigned int color;
-    float letterGlow;
-    void *ctx;
     float x;
     char buf[0x80];
     int len;
 
     Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, RES_AWARD_BANNER, 0);
     Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, RES_INVITE_LETTER, 0);
-    letterGlow = 0.0f;
+    float letterGlow = 0.0f;
     if (letterTimer >= 90.0f) {
         letterTimer = 0.0f;
     } else if (letterTimer >= 60.0f) {
@@ -258,13 +249,13 @@ void clCSPartsChallenge::DrawTitle(float fade) {
         }
     }
     Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, letterGlow, RES_INVITE_LETTER, 2);
-    ctx = TextRenderer_GetInstance();
+    void *ctx = TextRenderer_GetInstance();
     TextManager tm;
     tm.SetAlign(1);
     tm.SetTexture(GetLangText(LANG_INVITE_CLEARED, -1), Cup_GetName(cup, -1));
     tm.advance = -2.0f;
     tm.SetPos(320.0f, 340.0f);
-    alpha = (int)(255.0f * fade);
+    unsigned char alpha = (int)(255.0f * fade);
     color = alpha | 0xFFFFFF00;
     tm.SetColor(color);
     tm.ApplyAlign();
@@ -322,13 +313,11 @@ void clCSPartsChallenge::DrawTitle(float fade) {
 /* The cup's challenge card and its rule lines (the time limit or the count
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
-    int alpha;
-    float scale;
     void *ctx;
     int count;
     float limit;
 
-    alpha = (int)(255.0f * fade);
+    int alpha = (int)(255.0f * fade);
     ResCtrl rc;
     rc.resId = g_resultCupSpriteRes[cup - 1];
     rc.Show(320.0f, 238.0f, 1.0f);
@@ -337,7 +326,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextManager line0;
     TextManager line1;
     TextManager line2;
-    scale = 0.1f * (1.0f - fade) + 1.0f;
+    float scale = 0.1f * (1.0f - fade) + 1.0f;
     if (g_backupData.options.region == 0) {
         line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
@@ -468,8 +457,7 @@ void clCSPartsChallenge::Draw() {
 }
 
 void clCSPartsChallenge::Render() {
-    int i;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (anims[i]) {
             anims[i]->sprite->Draw();
         }

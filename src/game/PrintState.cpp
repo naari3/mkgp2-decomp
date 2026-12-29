@@ -120,7 +120,7 @@ bool PrintState::StateCleaningWait()
     if (!Sci2Card_WaitCleanComplete()) {
         return false;
     }
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (!card->IsIdleOrExhausted()) {
         return false;
     }

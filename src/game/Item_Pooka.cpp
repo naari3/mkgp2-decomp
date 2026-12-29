@@ -156,8 +156,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    DrawEffect *e;
-    e = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
+    DrawEffect *e = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
     if (e != 0) {
         JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
         e->scale = self->scale;
@@ -171,8 +170,6 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
  * at its target for 300 frames, swelling, and turns into the reaction its
  * collision gives. */
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    int hit;
-
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
@@ -229,7 +226,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->u1C.scaleRatio = 0.9f * sub->u1C.scaleRatio + 0.1f;
         self->scale = sub->u1C.scaleRatio * sub->u14.size;
-        hit = ItemCollision_Check(self);
+        int hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),

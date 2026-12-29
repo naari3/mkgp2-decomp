@@ -90,9 +90,7 @@ static unsigned int RoundUp32(unsigned int x) {
 }
 
 inline void Archive::Relocate() {
-    u32 i;
-
-    for (i = 0; i < header.nb_reloc; i++) {
+    for (u32 i = 0; i < header.nb_reloc; i++) {
         *(u32 *)(data + reloc_info[i]) += (u32)data;
     }
 }
@@ -214,14 +212,11 @@ float DVDLoad_GetLastReadSec(void) {
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {
     DVDFileInfo info;
-    u32 end;
-    int count;
-    s64 start;
 
     if (DVDOpen(path, &info) == 0) {
         return 0;
     }
-    end = info.startAddr + info.length - 1;
+    u32 end = info.startAddr + info.length - 1;
     if (g_dvdLastReadPage == info.startAddr >> 10) {
         while (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) < 66) {
         }
@@ -229,8 +224,8 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
     if (DVDReadAsyncPrio(&info, buf, len, offset, 0, 2) == 0) {
         return 0;
     }
-    count = 16;
-    start = OSGetTime();
+    int count = 16;
+    s64 start = OSGetTime();
     while (DVDGetCommandBlockStatus(&info.cb) == DVD_STATE_BUSY) {
         if (--count < 0) {
             g_dvdLoadCallback(stage);
@@ -251,12 +246,11 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
 extern "C" int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, s32 length, s32 offset, int stage)
 {
     u32 end = file->startAddr + file->length - 1;
-    int countdown;
     if (g_dvdLastReadPage == (file->startAddr >> 10)) {
         while (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) < 66) {}
     }
     if (!DVDReadAsyncPrio(file, dst, length, offset, 0, 2)) return 0;
-    countdown = 16;
+    int countdown = 16;
     while (DVDGetCommandBlockStatus(&file->cb) == DVD_STATE_BUSY) {
         if (--countdown < 0) {
             g_dvdLoadCallback(stage);

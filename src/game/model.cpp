@@ -124,9 +124,8 @@ void MObj1_ClassInit() {
 extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
     HSD_JObj *jobj;
     void *heap;
-    char *model;
 
-    model = hsdNew(&g_mjobjClassInfo);
+    char *model = hsdNew(&g_mjobjClassInfo);
     heap = HSD_MObjGetDefaultClass();
     HSD_MObjSetDefaultClass(&g_mobj1ClassInfo);
     unsigned char *saved = g_mobjLoadOwner;

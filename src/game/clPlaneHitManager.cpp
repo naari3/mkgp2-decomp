@@ -126,8 +126,8 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     int count = this->source.count;
     while (count-- > 0) {
         const Vec *vertex = &this->source.vertices[count];
-        float originY, originZ, dirX, dirZ;
-        dirZ = ray->delta.z;
+        float originY, originZ, dirX;
+        float dirZ = ray->delta.z;
         dirX = ray->delta.x;
         float dirY = ray->delta.y;
         originZ = ray->endpoints[0].z;
@@ -142,10 +142,10 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
         }
     }
 
-    float ny, nx;
+    float ny;
     const Vec3c &planeNormal = this->normal;
     const Vec &direction = ray->delta;
-    nx = planeNormal.x;
+    float nx = planeNormal.x;
     ny = planeNormal.y;
     float nz = planeNormal.z;
     float dx = direction.x;
@@ -153,7 +153,6 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float dz = direction.z;
     float xx = nx * dx, yy = ny * dy, zz = nz * dz;
     float denom = zz + (xx + yy);
-    float offsetY;
     float reciprocal = denom;
     if (denom != 0.0f) {
         reciprocal = 1.0f / denom;
@@ -165,7 +164,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     float planeZ = nz * origin.z;
     reciprocal *= -(planeZ + (planeX + planeY) - this->distance);
     Vec3c offset;
-    offsetY = ray->delta.y;
+    float offsetY = ray->delta.y;
     float offsetX = ray->delta.x;
     float offsetZ = ray->delta.z;
     offset.Set(offsetX, offsetY, offsetZ);
@@ -216,10 +215,10 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     ray.delta.y -= ((Vec *)from)->y;
     ray.delta.z -= ((Vec *)from)->z;
 
-    float minX, minZ, firstX;
+    float minX, minZ;
     float maxZ = endZ;
     SortBounds(startZ, minZ, maxZ);
-    firstX = ray.End(0).x;
+    float firstX = ray.End(0).x;
     float maxX = ray.End(1).x;
     SortBounds(firstX, minX, maxX);
 

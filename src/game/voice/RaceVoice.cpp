@@ -934,7 +934,7 @@ typedef struct RaceEntry {
     int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie or dropped, 3 a swung
                     * item (hammers, the pan, the stick, the punch ...), 5 anything else */
     int state; /* 0x0C: enum RaceVoiceEvent, the kart's last item event */
-    struct KartDriver *driver; /* 0x10 */
+    KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
     int homingTarget; /* 0x28: race slot of the kart this entry's homing item locked on to */
     unsigned char pad2C[0x4];
@@ -948,14 +948,14 @@ typedef struct RaceEntry {
     int32_t id; /* 0x38: the RaceSlotType the kart was made for (0-3 the race karts, 6 a CPU
                  * kart); MWCC converts its long to int in voice lookups. */
     int character; /* 0x3C */
-    struct clCarObject *car; /* 0x40 */
+    clCarObject *car; /* 0x40 */
     KartDriver *kart; /* 0x44 */
     float lastX, lastZ; /* 0x48 */
     int distance; /* 0x50 */
     unsigned char overtaken; /* 0x54 */
     unsigned char pad55[0x3];
     long long lastTime; /* 0x58 */
-    struct KartDriver *rival; /* 0x60 */
+    KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
     unsigned char pad65[0x3];
 } RaceEntry;
@@ -1133,7 +1133,7 @@ float g_voiceSoundOptionLevel;
 OSTime g_coinStreakLastTime;
 OSTime g_voiceOpeningTime;
 OSTime g_goalFanfareStartTime;
-struct PathManager *g_raceRankingPathObject;
+PathManager *g_raceRankingPathObject;
 signed char g_goalFanfarePhase;
 int g_goalFanfarePlayerIndex;
 int g_goalTriggerPlayerIndex;
@@ -1189,8 +1189,7 @@ int RaceVoice_OnSuperStarUse(int kart);
 
 /* Empties the voice queue. */
 static void ResetVoiceQueue(void) {
-    int i;
-    for (i = 0; i < 64; i++) {
+    for (int i = 0; i < 64; i++) {
         g_voiceQueue[i].id = 0;
         g_voiceQueue[i].priority = -1;
         g_voiceQueue[i].samePriorityOnly = 0;
@@ -1202,9 +1201,8 @@ static void ResetVoiceQueue(void) {
 /* The priority test of VoiceQueue_Push against the last line queued (see
  * there); with flush, a last line that loses empties the queue. */
 static unsigned char VoiceQueue_CanPush(short priority, unsigned char flush) {
-    VoiceQueueEntry *last;
     if (priority > 0 && g_voiceQueueHead != 0) {
-        last = &g_voiceQueue[g_voiceQueueHead - 1];
+        VoiceQueueEntry *last = &g_voiceQueue[g_voiceQueueHead - 1];
         if (last->samePriorityOnly) {
             if (last->priority != priority) {
                 return 0;
@@ -1222,8 +1220,7 @@ static unsigned char VoiceQueue_CanPush(short priority, unsigned char flush) {
 }
 /* 1 when a line of this priority waits in the queue. */
 static unsigned char RaceVoice_Queued(short priority) {
-    int i;
-    for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
+    for (int i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
         if (g_voiceQueue[i].priority == priority) {
             return 1;
         }
@@ -1257,8 +1254,7 @@ static float *GetGoalLine(void) {
 }
 /* 1 when clip id waits in the queue. */
 static unsigned char RaceEvent_Queued(short id) {
-    int i;
-    for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
+    for (int i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
         if (g_voiceQueue[i].id == id) {
             return 1;
         }
@@ -1272,8 +1268,7 @@ static int CourseVoiceId(int base, int round) {
 /* The voice clip an item is announced with (g_voiceItemMap, ended by item
  * -1): the response clip or the attack clip; -1 when the item has none. */
 static short ItemVoice(int item, int response) {
-    int i;
-    for (i = 0; g_voiceItemMap[i].item != -1; i++) {
+    for (int i = 0; g_voiceItemMap[i].item != -1; i++) {
         if (item == g_voiceItemMap[i].item) {
             if (response) {
                 return g_voiceItemMap[i].response;
@@ -1288,8 +1283,7 @@ static short ItemVoice(int item, int response) {
  * the clip through this one; with ItemVoice in both places the object
  * differs). */
 static short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
-    int i;
-    for (i = 0; map->item != -1; map++, i++) {
+    for (int i = 0; map->item != -1; map++, i++) {
         if (item == map->item) {
             if (response) {
                 return g_voiceItemMap[i].response;
@@ -1354,8 +1348,7 @@ static signed char RankOf(const RaceEntry *entry) {
 /* RaceVoice_FindEntryByPlayer(0) with the caller's table pointer; the call
  * itself reads the array through another register. */
 static RaceEntry *FindLeader(RaceEntry *entries) {
-    int i;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (entries[i].id != -1 && entries[i].rank == 0) {
             return &g_raceEntryArray[i];
         }
@@ -1415,15 +1408,12 @@ static unsigned char CheckGoalLine(void) {
 /* Resets the queue and the call state for a new race. Returns 1, or 0 when
  * it already ran. */
 int VoiceSystem_Init(void) {
-    OSTime now;
-    int cup;
-    int i;
     if (g_voiceSystemInitDone == 1) {
         return 0;
     }
     ResetVoiceQueue();
-    now = OSGetTime();
-    cup = g_cupId;
+    OSTime now = OSGetTime();
+    int cup = g_cupId;
     g_voiceStreamStartTime = 0;
     g_voiceStreamLastPollTime = 0;
     g_goalFanfareVariant = 0;
@@ -1496,7 +1486,7 @@ int VoiceSystem_Init(void) {
     if (cup == CUP_RB && g_longRoundFlag == 1) {
         g_voiceCupLongRoundTable = g_voiceLinesCup6Long;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         RaceEntry *entry = g_raceEntryArray + i;
         entry->id = -1;
         entry->character = -1;
@@ -1526,8 +1516,7 @@ int VoiceSystem_Init(void) {
         entry->announced = 0;
     }
     {
-        int j;
-        for (j = 0; j < 0x282; j++) {
+        for (int j = 0; j < 0x282; j++) {
             g_voiceClipTable[j].playCount = 0;
         }
     }
@@ -1550,11 +1539,9 @@ int VoiceSystem_Shutdown(void) {
  * state (opening, laps, items, hits, goal), and plays the next queued voice
  * when the stream is free. Returns 0 before VoiceSystem_Init, else 1. */
 int RaceVoice_Update(void) {
-    RaceEntry *entries;
     RaceEntry *entry;
     int scalar, minRank, minIndex;
-    int i, j;
-    unsigned char goal;
+    int i;
     if (!g_voiceRaceStartLatched) {
         if (IsRaceStarted()) {
             g_voiceRaceStartLatched = 1;
@@ -1567,7 +1554,7 @@ int RaceVoice_Update(void) {
     g_voiceTickCounter++;
     g_voiceLeaderLapsLeft = -1;
     g_voiceLeaderEntry = -1;
-    entries = g_raceEntryArray;
+    RaceEntry *entries = g_raceEntryArray;
     scalar = g_voiceTotalLaps;
     minRank = 10;
     minIndex = -1;
@@ -1595,7 +1582,7 @@ int RaceVoice_Update(void) {
     if (g_raceRankingPathObject) {
         for (i = 0, entry = entries; i < 8; entry++, i++) {
             if (entry->id != -1 && entry->rank != 0) {
-                for (j = 0; j < 8; j++) {
+                for (int j = 0; j < 8; j++) {
                     if (entries[j].id != -1 && entries[j].rank == RankOf(entry) - 1) {
                         entry->distance = g_raceRankingPathObject->CompareKartProgress(
                             g_raceEntryArray[j].kart->participantIndex, entry->kart->participantIndex);
@@ -1672,7 +1659,7 @@ int RaceVoice_Update(void) {
             }
         }
     } else {
-        goal = CheckGoalLine();
+        unsigned char goal = CheckGoalLine();
         if (!goal) {
             if (!VoiceEvent_PushRace()) {
                 if (g_voiceCallState != VOICECALL_NONE) {
@@ -1728,8 +1715,7 @@ int RaceVoice_Update(void) {
     g_voiceSpeaker.kart = 0;
     g_voiceSpeaker.shielded = 0;
     {
-        int k;
-        for (k = 0; k < 8; entries++, k++) {
+        for (int k = 0; k < 8; entries++, k++) {
             entry = entries;
             if (entry->id != -1) {
                 float(*matrix)[4] = entry->kart->GetKartRootMtx();
@@ -1788,11 +1774,10 @@ int RaceVoice_Update(void) {
  * cutting off the one that plays. Returns 0 before VoiceSystem_Init, else 1.
  * */
 int RaceVoice_PlaySyncRecvVoice(void) {
-    int id;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
-    id = SyncSlot_GetRecv()->voiceId;
+    int id = SyncSlot_GetRecv()->voiceId;
     if (id != -1) {
         StopVoice();
     }
@@ -1836,7 +1821,7 @@ int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriv
     return 1;
 }
 
-int VoiceSystem_BindKartCarObject(int kart, struct clCarObject *carObject) {
+int VoiceSystem_BindKartCarObject(int kart, clCarObject *carObject) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -1871,12 +1856,10 @@ int RaceVoice_SilenceEntry(int kart) {
  * kart, else 1; the paths that start a call return no value (an int
  * function ending in a bare return, as the original). */
 int RaceVoice_OnItemUse(int kart, int item) {
-    RaceEntry *active;
     VoiceItemMap *maps;
     int nearest;
     int category;
     int i;
-    short voice;
     unsigned int variant;
     OSTime now;
     if (!g_voiceSystemInitDone) {
@@ -1885,7 +1868,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (kart < 0 || kart >= 8) {
         return 0;
     }
-    active = MarkItemEntry(kart, item);
+    RaceEntry *active = MarkItemEntry(kart, item);
     category = GetItemDataEntry_Bounded(item)->category;
     if (category == ITEMCAT_THROW) {
         g_raceEntryArray[kart].itemClass = 1;
@@ -1938,14 +1921,12 @@ int RaceVoice_OnItemUse(int kart, int item) {
         return 1;
     }
     if (kart == g_voiceTopParticipantEntry && (signed char)ItemClass_GetCategory(item) == ITEMCAT_DROP) {
-        int i;
-        float distance;
         float best = 10000.0f;
         nearest = -1;
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].id != -1) {
-                distance = RaceVoice_KartDistanceBehind(g_raceEntryArray[g_voiceTopParticipantEntry].kart,
-                                                        g_raceEntryArray[i].kart);
+                float distance = RaceVoice_KartDistanceBehind(g_raceEntryArray[g_voiceTopParticipantEntry].kart,
+                                                              g_raceEntryArray[i].kart);
                 if (0.0f <= distance && distance <= best) {
                     nearest = i;
                     best = distance;
@@ -1983,7 +1964,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             if (g_raceEntryArray[i].id != -1 &&
                 RaceVoice_KartDistanceAhead(g_raceEntryArray[g_voiceTopParticipantEntry].kart,
                                             g_raceEntryArray[i].kart) > 0.0f) {
-                voice = ItemVoiceCharacterForEntry(active);
+                short voice = ItemVoiceCharacterForEntry(active);
                 if (VoiceQueue_Push(voice, 11, 1, 1)) {
                     variant = g_voiceTickCounter % 3;
                     if (variant == 0) {
@@ -2167,8 +2148,6 @@ int RaceVoice_OnItemUse(int kart, int item) {
  * for their rank (first, second, or the rank number); after the goal only
  * the name and Z215. */
 int RaceVoice_OnSuperStarUse(int kart) {
-    OSTime now;
-    int player;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2183,14 +2162,14 @@ int RaceVoice_OnSuperStarUse(int kart) {
         return 1;
     }
     g_currentRaceEventPlayer = kart;
-    now = OSGetTime();
+    OSTime now = OSGetTime();
     g_raceEventStartTime = now;
     now = OSGetTime();
     g_lastRaceEventVoiceTime = now;
     if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) {
         return 1;
     }
-    player = g_raceEntryArray[kart].rank;
+    int player = g_raceEntryArray[kart].rank;
     switch (player) {
     case 0:
         VoiceQueue_Push(VOICE_LIVE_Z216, -1, 0, 1);
@@ -2234,14 +2213,13 @@ int RaceVoice_SetHomingTarget(int idx, int target) {
 /* After 30 seconds without a call on kart, counts down its pending count; at
  * 0 it marks kart overtaken and starts the count again at -76. */
 int RaceVoice_TickOvertakeTimer(int kart) {
-    OSTime now;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
     if (kart < 0 || kart >= 8) {
         return 0;
     }
-    now = OSGetTime();
+    OSTime now = OSGetTime();
     if ((float)(OSTicksToMilliseconds(now - g_raceEntryArray[kart].lastTime)) / 1000.0f >= 30.0f) {
         if (--g_raceEntryArray[kart].pending == 0) {
             g_raceEntryArray[kart].overtaken = 1;
@@ -2296,7 +2274,6 @@ void RaceVoice_LiveTestButton(void) {}
 /* Plays clip id in place of the one that plays, at the announcer's volume,
  * and counts the play. */
 int VoiceStream_Play(int id) {
-    OSTime now;
     if (g_currentVoiceStreamHandle != -1) {
         StopCurrentVoice();
     }
@@ -2305,7 +2282,7 @@ int VoiceStream_Play(int id) {
     if (g_currentVoiceStreamHandle != -1) {
         ClStream_SetVolume(g_currentVoiceStreamHandle, g_voiceStreamVolume);
     }
-    now = OSGetTime();
+    OSTime now = OSGetTime();
     g_voiceStreamStartTime = now;
     g_voiceStreamLastPollTime = now;
     g_voiceClipTable[id].playCount++;
@@ -2346,9 +2323,8 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
 
 /* Counts coins taken less than 0.8 seconds apart. */
 void VoiceSystem_CountCoinStreak(void) {
-    OSTime now;
     if (g_voiceSystemInitDone) {
-        now = OSGetTime();
+        OSTime now = OSGetTime();
         if ((float)(OSTicksToMilliseconds(now - g_coinStreakLastTime)) / 1000.0f <= 0.8f) {
             g_coinStreakCount++;
         } else {
@@ -2362,14 +2338,13 @@ void VoiceSystem_CountCoinStreak(void) {
  * waiting for what the item does (no target yet), the announcer remarks on
  * the miss (Z083, Z084, X011 or X012) and the call ends. */
 int RaceVoice_OnItemHitWall(KartDriver *kart) {
-    int entryIndex;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
     if (kart == 0) {
         return 0;
     }
-    entryIndex = kart->raceSlot;
+    int entryIndex = kart->raceSlot;
     g_raceEntryArray[entryIndex].state = RACEVOICE_WALL;
     if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) {
         return 1;
@@ -2399,8 +2374,6 @@ int RaceVoice_OnItemHitWall(KartDriver *kart) {
 /* childHit: the item's child made the hit (NebanebaOil's spill); the call
  * then uses lines 0x1ED/0x1EE and RaceVoice_TickChildHitCall. */
 int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bool childHit) {
-    short voice;
-    clCarObject *held;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2410,12 +2383,12 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
     if (!target) {
         return 0;
     }
-    held = g_raceEntryArray[target->raceSlot].car;
+    clCarObject *held = g_raceEntryArray[target->raceSlot].car;
     if (held && held->IsInWarpZone()) {
         g_voiceCallState = VOICECALL_NONE;
         return 0;
     }
-    voice = RaceVoice_SingleItemOf(item);
+    short voice = RaceVoice_SingleItemOf(item);
     g_raceEntryArray[target->raceSlot].state = RACEVOICE_HIT_BY;
     g_raceEntryArray[kart->raceSlot].state = RACEVOICE_HIT;
     g_raceEntryArray[kart->raceSlot].driver = target;
@@ -2653,10 +2626,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
  * says Z085 or Z086, and the call ends. A target in a warp zone or
  * unhittable (ITEMFX_UNHITTABLE) ends the call silently. */
 int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
-    int priority;
     int selectedEntry;
-    short voice;
-    clCarObject *item;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2666,7 +2636,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     if (target == 0) {
         return 0;
     }
-    item = g_raceEntryArray[target->raceSlot].car;
+    clCarObject *item = g_raceEntryArray[target->raceSlot].car;
     if (item != 0 && item->IsInWarpZone()) {
         g_voiceCallState = VOICECALL_NONE;
         return 0;
@@ -2683,7 +2653,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
         g_voiceCallState = VOICECALL_NONE;
         return 1;
     }
-    priority = -1;
+    int priority = -1;
     if (g_voiceCallState == VOICECALL_ITEM_ATTACK) {
         if (g_itemCallAttacker == kart->raceSlot && g_itemCallTarget == target->raceSlot) {
             selectedEntry = g_itemCallTarget;
@@ -2701,8 +2671,8 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
         }
     }
     if (priority != -1) {
-        voice = Voice_LookupCharacterLine(g_raceEntryArray[selectedEntry].character,
-                                          g_raceEntryArray[selectedEntry].id, 1);
+        short voice = Voice_LookupCharacterLine(g_raceEntryArray[selectedEntry].character,
+                                                g_raceEntryArray[selectedEntry].id, 1);
         VoiceQueue_Push(voice, priority, 1, 1);
         if ((g_voiceTickCounter & 1) == 0) {
             VoiceQueue_Push(VOICE_LIVE_Z085, priority, 1, 1);
@@ -2719,7 +2689,6 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
 /* kart's item was blocked by target; no call when target is in a warp zone.
  * */
 int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target) {
-    clCarObject *item;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2729,7 +2698,7 @@ int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target) {
     if (target == 0) {
         return 0;
     }
-    item = g_raceEntryArray[target->raceSlot].car;
+    clCarObject *item = g_raceEntryArray[target->raceSlot].car;
     if (item != 0 && item->IsInWarpZone()) {
         g_voiceCallState = VOICECALL_NONE;
         return 0;
@@ -2741,7 +2710,6 @@ int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target) {
 
 /* target took hold of kart's item; no call when target is in a warp zone. */
 int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target) {
-    clCarObject *item;
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2751,7 +2719,7 @@ int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target) {
     if (target == 0) {
         return 0;
     }
-    item = g_raceEntryArray[target->raceSlot].car;
+    clCarObject *item = g_raceEntryArray[target->raceSlot].car;
     if (item != 0 && item->IsInWarpZone()) {
         g_voiceCallState = VOICECALL_NONE;
         return 0;
@@ -2824,12 +2792,11 @@ void RaceVoice_OnItemMove(void *pos) {}
 /* 1 while the clip still plays and has not run past its length; otherwise
  * stops it and returns 0. */
 int VoiceStream_Poll(void) {
-    OSTime now;
     if (g_currentVoiceStreamHandle == -1) {
         return 0;
     }
     if (ClStream_IsActive(g_currentVoiceStreamHandle)) {
-        now = OSGetTime();
+        OSTime now = OSGetTime();
         g_voiceStreamLastPollTime = now;
         if (g_voiceClipTable[g_countdownVoiceId].length >
             (float)(OSTicksToMilliseconds(now - g_voiceStreamStartTime)) / 1000.0f) {
@@ -2888,9 +2855,8 @@ int VoiceQueue_PushSimple(short id, short priority) {
  * has played. */
 float VoiceQueue_GetRemainingSeconds(void) {
     float total = 0.0f;
-    int i;
     if (g_voiceQueueHead != 0) {
-        for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
+        for (int i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
             total += g_voiceClipTable[g_voiceQueue[i].id].length;
         }
         total -= (float)(OSTicksToMilliseconds(g_voiceStreamLastPollTime - g_voiceStreamStartTime)) / 1000.0f;
@@ -2938,13 +2904,11 @@ short Voice_LookupCharacterLine(int character, int player, short variant) {
  * course's name (clip (cup - 1) * 2 + long round), then the course line of
  * the Grand Prix or versus intro. */
 void VoiceIntro_PushRaceStart(void) {
-    int cup;
-    int longRound;
     if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) {
         return;
     }
-    cup = g_cupId;
-    longRound = g_longRoundFlag;
+    int cup = g_cupId;
+    int longRound = g_longRoundFlag;
     VoiceQueue_Push(VOICE_MUON_08, -1, 0, 0);
     VoiceQueue_Push(VOICE_LIVE_Z001, -1, 0, 0);
     VoiceQueue_Push(VOICE_MUON_08, -1, 0, 0);
@@ -3153,8 +3117,6 @@ void RaceVoice_PushVsCourseIntro(void) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
-    int participants;
-    int i;
     if (cup == CUP_MR) {
         VoiceQueue_Push(VOICE_LIVE_B01 + longRound * 3 + variant % 3, -1, 0, 1);
     }
@@ -3182,8 +3144,8 @@ void RaceVoice_PushVsCourseIntro(void) {
         int voice = CourseVoiceId(0x32, longRound);
         VoiceQueue_Push(voice, -1, 0, 1);
     }
-    participants = 0;
-    for (i = 0; i < 8; i++) {
+    int participants = 0;
+    for (int i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].participant) {
             participants++;
         }
@@ -3195,7 +3157,7 @@ void RaceVoice_PushVsCourseIntro(void) {
             VoiceQueue_Push(VOICE_LIVE_X001, 0, 0, 0);
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].participant) {
             VoiceQueue_Push(
                 Voice_LookupCharacterLine(g_raceEntryArray[i].character, g_raceEntryArray[i].id, 0), 0, 0, 0);
@@ -3241,7 +3203,6 @@ void RaceVoice_PushVsCourseIntro(void) {
  * the goal fanfare call, picked by the top player's rank and lead. 1 from
  * then on. */
 unsigned char RaceVoice_CheckGoalTrigger(void) {
-    int rankIndex;
     signed char rank;
     if (g_voiceGoalTriggered) {
         return 1;
@@ -3270,7 +3231,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
         OSTime time = OSGetTime();
         g_goalCloseCallTime = time;
     }
-    for (rankIndex = 0; rankIndex < 8; rankIndex++) {
+    for (int rankIndex = 0; rankIndex < 8; rankIndex++) {
         g_voiceRankEntries[rankIndex] = RaceVoice_FindEntryByPlayer(rankIndex);
     }
     rank = g_raceEntryArray[g_voiceTopParticipantEntry].rank;
@@ -3439,12 +3400,10 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
  * 7 s one of Z227-Z229. Lines are queued only while less than 3 s of voice
  * waits. Returns 0 when no star kart is followed (or its 10 s are up). */
 unsigned char VoiceEvent_PushRace(void) {
-    OSTime now;
-    int i;
     if (g_currentRaceEventPlayer == -1) {
         return 0;
     }
-    now = OSGetTime();
+    OSTime now = OSGetTime();
     if ((float)(OSTicksToMilliseconds(now - g_raceEventStartTime)) / 1000.0f >= 10.0f) {
         g_currentRaceEventPlayer = -1;
         return 0;
@@ -3469,7 +3428,7 @@ unsigned char VoiceEvent_PushRace(void) {
         g_lastRaceEventVoiceTime = now;
         return 1;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].homingTarget == g_currentRaceEventPlayer) {
             if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
                 if ((float)(OSTicksToMilliseconds(now - g_raceEventRepeatTime)) / 1000.0f >= 6.0f) {
@@ -3485,7 +3444,7 @@ unsigned char VoiceEvent_PushRace(void) {
             return 1;
         }
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].state == RACEVOICE_BLOCKED &&
             g_raceEntryArray[i].driver ==
                 g_raceEntryArray[g_currentRaceEventPlayer].kart) {
@@ -3550,7 +3509,7 @@ unsigned char VoiceEvent_PushRace(void) {
  * anything else gets Z021. Once a race. */
 void RaceVoice_TickOpeningCall(void) {
     OSTime now = OSGetTime();
-    int count, boosted, i;
+    int count;
     if (!g_voiceOpeningCallDone) {
         if (!IsRaceStarted()) {
             g_voiceOpeningTime = now;
@@ -3594,8 +3553,8 @@ void RaceVoice_TickOpeningCall(void) {
                 }
             } else if (g_gameMode == GAMEMODE_VS) {
                 count = 0;
-                boosted = 0;
-                for (i = 0; i < 8; i++) {
+                int boosted = 0;
+                for (int i = 0; i < 8; i++) {
                     if (g_raceEntryArray[i].participant) {
                         count++;
                         if (g_raceEntryArray[i].car->GetBoostLevel() == 4) {
@@ -3604,7 +3563,7 @@ void RaceVoice_TickOpeningCall(void) {
                     }
                 }
                 if (boosted == 1 || boosted == 2) {
-                    for (i = 0; i < 8; i++) {
+                    for (int i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() == 4) {
                             VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
@@ -3624,7 +3583,7 @@ void RaceVoice_TickOpeningCall(void) {
                         break;
                     }
                 } else if (count == 4 && boosted == 3) {
-                    for (i = 0; i < 8; i++) {
+                    for (int i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() != 4) {
                             VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].character,
@@ -3651,8 +3610,6 @@ void RaceVoice_TickOpeningCall(void) {
  * stays 0, so the count test only ends it when no kart is active. */
 void RaceVoice_TickFirstLapCall(void) {
 
-    int count;
-    int i;
     if (!g_voiceFirstLapCallDone && IsRaceStarted()) {
         if (g_gameMode == GAMEMODE_GP) {
             if (RaceVoice_EntryCrossedSegment(GetGoalLine(), &g_raceEntryArray[g_voiceTopParticipantEntry])) {
@@ -3676,8 +3633,8 @@ void RaceVoice_TickFirstLapCall(void) {
                 g_voiceFirstLapCallDone = 1;
             }
         } else {
-            count = 0;
-            for (i = 0; i < 8; i++) {
+            int count = 0;
+            for (int i = 0; i < 8; i++) {
                 if (g_raceEntryArray[i].active) {
                     count++;
                     if (RaceVoice_EntryCrossedSegment(GetGoalLine(), &g_raceEntryArray[i]) &&
@@ -3719,8 +3676,6 @@ void RaceVoice_TickFinalLapCall(void) {
     RaceEntry *byRank[8];
     int first;
     int second;
-    int i;
-    int gap;
     RaceEntry *entry;
     if (!g_voiceFinalLapPlayed && g_currentVoiceSubId == -1 && IsRaceStarted() &&
         g_voiceFinalLapCheckpoint != -1) {
@@ -3756,7 +3711,7 @@ void RaceVoice_TickFinalLapCall(void) {
                 g_voiceFinalLapPlayed = 1;
             }
         } else {
-            for (i = 0; i < 8; i++) {
+            for (int i = 0; i < 8; i++) {
                 byRank[i] = RaceVoice_FindEntryByPlayer(i);
             }
             if (byRank[0]->lapsLeft == g_voiceFinalLapCheckpoint) {
@@ -3784,7 +3739,7 @@ void RaceVoice_TickFinalLapCall(void) {
                     VoiceQueue_PushSimple(VOICE_LIVE_Z032, 4);
                     g_voiceFinalLapPlayed = 1;
                 } else {
-                    gap = -1;
+                    int gap = -1;
                     if (byRank[1]->active && byRank[2]->active) {
                         gap = byRank[2]->distance;
                         first = 1;
@@ -3846,8 +3801,6 @@ void RaceVoice_TickMidRaceCall(void) {
     RaceEntry *byRank[8];
     int first;
     int second;
-    int count;
-    int i;
     int j;
     int gap;
     RaceEntry *other;
@@ -4024,8 +3977,8 @@ void RaceVoice_TickMidRaceCall(void) {
             }
         } else {
             trigger = &g_voiceMidRaceTriggers[g_voiceMidRaceCheckpoint][g_voiceMidRaceIndex];
-            count = 0;
-            for (i = 0; i < 8; i++) {
+            int count = 0;
+            for (int i = 0; i < 8; i++) {
                 byRank[i] = RaceVoice_FindEntryByPlayer(i);
                 if (byRank[i] && byRank[i]->active) {
                     count++;
@@ -4079,14 +4032,10 @@ void RaceVoice_TickMidRaceCall(void) {
                 }
             }
             if (count == 3) {
-                int first;
-                int second;
-                int third;
-                int j;
-                first = -1;
-                second = -1;
-                third = -1;
-                for (j = 0; j < 8; j++) {
+                int first = -1;
+                int second = -1;
+                int third = -1;
+                for (int j = 0; j < 8; j++) {
                     if (byRank[j] && byRank[j]->active) {
                         if (first == -1) {
                             first = j;
@@ -4224,11 +4173,8 @@ unsigned char RaceVoice_TickLeaderCall(void) {
     RaceEntry *byRank[8];
     int second;
     int third;
-    int i;
     int gap;
-    int mode;
     RaceEntry *other;
-    float remaining;
 
     if (g_raceAnnouncerDone) {
         return 1;
@@ -4242,12 +4188,12 @@ unsigned char RaceVoice_TickLeaderCall(void) {
     if (g_voiceLeaderEntry == -1) {
         return 0;
     }
-    mode = g_gameMode;
+    int mode = g_gameMode;
     if (mode == 0) {
         if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
             return 0;
         }
-        remaining = VoiceQueue_GetRemainingSeconds();
+        float remaining = VoiceQueue_GetRemainingSeconds();
         if (remaining < 3.0f) {
             switch (g_raceEntryArray[g_voiceTopParticipantEntry].rank) {
             case 0:
@@ -4309,7 +4255,7 @@ unsigned char RaceVoice_TickLeaderCall(void) {
     if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
         return 0;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         byRank[i] = RaceVoice_FindEntryByPlayer(i);
     }
     if (byRank[0]->active && byRank[1]->active && byRank[2]->active &&
@@ -4392,7 +4338,6 @@ unsigned char RaceVoice_TickLeaderCall(void) {
  * kart is in a warp zone. No bomb, or one with more than 300 frames left,
  * clears the call. */
 void RaceVoice_TickCountdownCall(void) {
-    unsigned char available;
     if ((g_currentVoiceSubId == -1 || g_currentVoiceSubId == 2) && IsRaceStarted()) {
         if (VoiceQueue_CanPush(8, 0)) {
             if (g_voiceSpeaker.bombTimer == -1 || g_voiceSpeaker.bombTimer > 300) {
@@ -4417,7 +4362,7 @@ void RaceVoice_TickCountdownCall(void) {
                     if (VoiceQueue_Push(Voice_LookupCharacterLine(g_voiceSpeaker.kart->chara,
                                                                   g_voiceSpeaker.kart->slot, 1),
                                         8, 1, 1)) {
-                        available = 1;
+                        unsigned char available = 1;
                         if (g_voiceSpeaker.shielded) {
                             available = 0;
                         }
@@ -4445,19 +4390,15 @@ void RaceVoice_TickCountdownCall(void) {
  * blocked (RACEVOICE_BLOCKED); 0x11, at most every 3 s, the rivals running
  * close to the top cabinet player; then the calls at 0x12 to 0x1F. */
 void RaceVoice_TickReactionCalls(void) {
-    int count;
     OSTime now = OSGetTime();
     unsigned char pushed;
     RaceEntry *entry;
     RaceEntry *first;
-    unsigned char cond;
-    unsigned char pushed2;
     float timer;
     VoiceList3 backCur;
     if (!RaceVoice_Queued(0x10)) {
-        int i;
         pushed = 0;
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].state == RACEVOICE_BLOCKED) {
                 if (VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[i].driver->GetChara(),
                                                               g_raceEntryArray[i].driver->GetSlot(), 1),
@@ -4479,10 +4420,9 @@ void RaceVoice_TickReactionCalls(void) {
         return;
     }
     if (((float)(OSTicksToMilliseconds(now - (g_voiceTickTime))) / 1000.0f) >= 3.0f) {
-        count = 0;
+        int count = 0;
         {
-            int i;
-            for (i = 0; i < 8; i++) {
+            for (int i = 0; i < 8; i++) {
                 if (g_raceEntryArray[i].rival != 0 &&
                     (g_voiceTopParticipantEntry == i ||
                      g_voiceTopParticipantEntry == g_raceEntryArray[i].rival->raceSlot)) {
@@ -4499,8 +4439,7 @@ void RaceVoice_TickReactionCalls(void) {
             g_voiceRivalNearWindowStart = now;
             g_voiceRivalNearCount = 0;
             {
-                int i;
-                for (i = 0; i < 8; i++) {
+                for (int i = 0; i < 8; i++) {
                     g_voiceRivalNearFlags[i] = 0;
                 }
             }
@@ -4508,8 +4447,7 @@ void RaceVoice_TickReactionCalls(void) {
         if (g_voiceRivalNearCount >= 4) {
             count = 0;
             {
-                int i;
-                for (i = 0; i < 8; i++) {
+                for (int i = 0; i < 8; i++) {
                     if (g_voiceRivalNearFlags[i]) {
                         count++;
                     }
@@ -4644,7 +4582,7 @@ void RaceVoice_TickReactionCalls(void) {
             entry = &g_raceEntryArray[i];
             pushed = 0;
             if (entry->participant) {
-                cond = 0;
+                unsigned char cond = 0;
                 if (g_gameMode == GAMEMODE_VS) {
                     if (entry->rank >= 2 && entry->hits >= 2) {
                         cond = 1;
@@ -4680,7 +4618,7 @@ void RaceVoice_TickReactionCalls(void) {
         }
     }
     if (g_gameMode == GAMEMODE_GP) {
-        struct clCarObject *item = g_raceEntryArray[g_voiceTopParticipantEntry].car;
+        clCarObject *item = g_raceEntryArray[g_voiceTopParticipantEntry].car;
         if (item != 0 && CarObject_GetDrift(item, &timer)) {
             if (!g_voiceBoostCallPlayed && timer >= 3.0f &&
                 VoiceQueue_Push(
@@ -4710,12 +4648,11 @@ void RaceVoice_TickReactionCalls(void) {
         }
     }
     if (((float)(OSTicksToMilliseconds(now - (g_voiceTickTime))) / 1000.0f) >= 5.0f) {
-        const RaceEntry *entry;
         if (!(((float)(OSTicksToMilliseconds(now - (g_voiceLastTime))) / 1000.0f) >= 12.0f)) {
             return;
         }
-        entry = &g_raceEntryArray[g_voiceTopParticipantEntry];
-        pushed2 = 0;
+        const RaceEntry *entry = &g_raceEntryArray[g_voiceTopParticipantEntry];
+        unsigned char pushed2 = 0;
         if (entry == 0) {
             return;
         }
@@ -4726,9 +4663,8 @@ void RaceVoice_TickReactionCalls(void) {
                 {
                     int i;
                     for (i = 0; i < 6; i++) {
-                        short voice;
                         short farCur[6] = { 609, 610, 611, 381, 382, 383 };
-                        voice = farCur[(g_voicePhraseRotation + i) % 6];
+                        short voice = farCur[(g_voicePhraseRotation + i) % 6];
                         if (g_voiceClipTable[voice].playCount == 0) {
                             VoiceQueue_Push(Voice_LookupCharacterLine((entry)->character, (entry)->id, 1),
                                             0x1F, 0, 1);
@@ -4741,9 +4677,8 @@ void RaceVoice_TickReactionCalls(void) {
                 {
                     int i;
                     for (i = 0; i < 5; i++) {
-                        short voice;
                         short nearCur[5] = { 612, 613, 614, 384, 385 };
-                        voice = nearCur[(g_voicePhraseRotation + i) % 5];
+                        short voice = nearCur[(g_voicePhraseRotation + i) % 5];
                         if (g_voiceClipTable[voice].playCount == 0) {
                             VoiceQueue_Push(Voice_LookupCharacterLine((entry)->character, (entry)->id, 1),
                                             0x1F, 0, 1);
@@ -4756,9 +4691,8 @@ void RaceVoice_TickReactionCalls(void) {
                 {
                     int i;
                     for (i = 0; i < 5; i++) {
-                        short voice;
                         short closeCur[5] = { 615, 616, 617, 386, 620 };
-                        voice = closeCur[(g_voicePhraseRotation + i) % 5];
+                        short voice = closeCur[(g_voicePhraseRotation + i) % 5];
                         if (g_voiceClipTable[voice].playCount == 0) {
                             if (voice == 0x267 || voice == 0x268) {
                                 VoiceQueue_Push(Voice_LookupCharacterLine((entry)->character, (entry)->id, 1),
@@ -4843,11 +4777,8 @@ void RaceVoice_TickReactionCalls(void) {
 void RaceVoice_TickFinalStretchCall(void) {
     unsigned char pushed = 0;
     OSTime now = OSGetTime();
-    int i;
-    signed char phase;
-    int next, distance;
     if (g_currentVoiceStreamHandle == -1) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].state == RACEVOICE_HIT_BY) {
                 if (g_voiceTickCounter % 3 == 0) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_X026, -1, 0, 1);
@@ -4861,7 +4792,7 @@ void RaceVoice_TickFinalStretchCall(void) {
         }
     }
     if (!pushed && g_currentVoiceStreamHandle == -1) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].present) {
                 if (g_raceEntryArray[g_goalFanfarePlayerIndex].lastItem == ITEM_STAR) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z186, -1, 0, 1);
@@ -4880,7 +4811,7 @@ void RaceVoice_TickFinalStretchCall(void) {
         }
     }
     if (!pushed && g_currentVoiceStreamHandle == -1) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].state == RACEVOICE_BLOCKED) {
                 if (g_voiceTickCounter % 2 == 0) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z187, -1, 0, 1);
@@ -4891,7 +4822,7 @@ void RaceVoice_TickFinalStretchCall(void) {
             }
         }
     }
-    phase = g_goalFanfarePhase;
+    signed char phase = g_goalFanfarePhase;
     if (phase == 0 || phase == 1) {
         if (g_goalFanfarePlayerId != g_raceEntryArray[g_goalFanfarePlayerIndex].rank) {
             if ((float)(OSTicksToMilliseconds(now - g_goalFanfarePhaseTime)) / 1000.0f >= 1.0f) {
@@ -4921,7 +4852,7 @@ void RaceVoice_TickFinalStretchCall(void) {
         }
     }
     if (!pushed && g_currentVoiceStreamHandle == -1) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].rival) {
                 if (g_voiceTickCounter % 3 == 0) {
                     pushed = VoiceQueue_Push(VOICE_LIVE_Z194, -1, 0, 1);
@@ -4935,7 +4866,7 @@ void RaceVoice_TickFinalStretchCall(void) {
         }
     }
     if (!pushed && g_currentVoiceStreamHandle == -1) {
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].announced) {
                 VoiceQueue_Push(
                     Voice_LookupCharacterLine(g_raceEntryArray[i].character, g_raceEntryArray[i].id, 2), -1,
@@ -4949,7 +4880,7 @@ void RaceVoice_TickFinalStretchCall(void) {
             }
         }
     }
-    next = g_raceEntryArray[g_goalFanfarePlayerIndex].rank + 1;
+    int next = g_raceEntryArray[g_goalFanfarePlayerIndex].rank + 1;
     if (g_gameMode == GAMEMODE_GP) {
         if (next > 4) {
             next = -1;
@@ -4957,7 +4888,7 @@ void RaceVoice_TickFinalStretchCall(void) {
     } else if (next > 6) {
         next = -1;
     }
-    distance = 0;
+    int distance = 0;
     if (g_raceEntryArray[g_goalFanfarePlayerIndex].rank != 0) {
         distance = g_raceEntryArray[g_goalFanfarePlayerIndex].distance;
     }
@@ -4990,7 +4921,6 @@ void RaceVoice_TickFinalStretchCall(void) {
  * (Z210 with Z212 for 2nd-3rd, Z213 below; not in versus). */
 void RaceVoice_TickGoalFanfare(void) {
     RaceEntry *entry;
-    int player, comparison;
     OSTime now = OSGetTime();
     if (g_goalFanfareSubState != 0) {
         return;
@@ -5034,7 +4964,7 @@ void RaceVoice_TickGoalFanfare(void) {
         }
         return;
     }
-    player = g_raceEntryArray[g_goalFanfarePlayerIndex].rank;
+    int player = g_raceEntryArray[g_goalFanfarePlayerIndex].rank;
     if (g_goalFanfarePlayerIndex == g_goalTriggerPlayerIndex && player != 0) {
         VoiceQueue_Push(VOICE_LIVE_Z202, -2, 0, 1);
         VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceLeaderEntry].character,
@@ -5076,7 +5006,7 @@ void RaceVoice_TickGoalFanfare(void) {
                 VoiceQueue_Push(VOICE_LIVE_Z207, -2, 0, 1);
             }
         } else if (g_gameMode != GAMEMODE_VS) {
-            comparison = g_raceRankingPathObject->CompareKartProgress(
+            int comparison = g_raceRankingPathObject->CompareKartProgress(
                 g_raceEntryArray[g_voiceLeaderEntry].kart->GetParticipantIndex(),
                 g_raceEntryArray[g_goalFanfarePlayerIndex].kart->GetParticipantIndex());
             if (player != 0 && comparison <= 0) {
@@ -5136,9 +5066,8 @@ static int VoiceCallTimedOut(void) {
  * lower got ahead of the target (Z114/Z092 with the user's name, Z115/Z116
  * with the target's). Nothing without a target. */
 void RaceVoice_TickItemUseCall(void) {
-    RaceEntry *current;
     g_voiceCallState = VOICECALL_NONE;
-    current = &g_raceEntryArray[g_itemCallAttacker];
+    RaceEntry *current = &g_raceEntryArray[g_itemCallAttacker];
     if (g_itemCallTarget != -1) {
         if (g_itemCallAttackerRank != 0 && current->rank == 0) {
             VoiceQueue_Push(ItemVoiceCharacterForEntry(current), 11, 1, 1);
@@ -5234,8 +5163,7 @@ void RaceVoice_TickChildHitCall(void) {
 
 /* The entry of the kart in place player (0 the leader), or 0. */
 RaceEntry *RaceVoice_FindEntryByPlayer(int player) {
-    int i;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].id != -1 && player == g_raceEntryArray[i].rank) {
             return &g_raceEntryArray[i];
         }
@@ -5251,25 +5179,25 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     float pz = m[2][3];
     float qx = entry->lastX;
     float qz = entry->lastZ;
-    float sx, dx, sz, dz, den, ox, oz, t, u;
+    float sx, sz;
     if (s->x1 == s->x2 && s->z1 == s->z2) {
         return 0;
     }
     if (px == qx && pz == qz) {
         return 0;
     }
-    dx = qx - px;
+    float dx = qx - px;
     sx = s->x2 - s->x1;
-    dz = qz - pz;
+    float dz = qz - pz;
     sz = s->z2 - s->z1;
-    den = sx * dz - dx * sz;
+    float den = sx * dz - dx * sz;
     if (0.0f == den) {
         return 0;
     }
-    ox = s->x1 - px;
-    oz = s->z1 - pz;
-    t = sx * oz - sz * ox;
-    u = dx * oz - dz * ox;
+    float ox = s->x1 - px;
+    float oz = s->z1 - pz;
+    float t = sx * oz - sz * ox;
+    float u = dx * oz - dz * ox;
     if (WITHIN_SPAN(u, den)) {
         if (WITHIN_SPAN(t, den)) {
             return 1;
@@ -5284,9 +5212,6 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
  * in front, within 900. */
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     float(*m)[4];
-    float dist;
-    float sideDot;
-    float fwdDot;
     Vec side;
     Vec fwd;
     Vec v;
@@ -5304,13 +5229,13 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     v.x -= m[0][3];
     v.y = 0.0f;
     v.z -= m[2][3];
-    dist = PSVECMag(&v);
+    float dist = PSVECMag(&v);
     if (PSVECMag(&v) > 500.0f) {
         return -1.0f;
     }
     GetFlatAxes(m, v, side, fwd);
-    sideDot = PSVECDotProduct(&side, &v);
-    fwdDot = PSVECDotProduct(&fwd, &v);
+    float sideDot = PSVECDotProduct(&side, &v);
+    float fwdDot = PSVECDotProduct(&fwd, &v);
     if (fwdDot > 0.0f) {
         return -1.0f;
     }
@@ -5327,9 +5252,6 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
  * and for an invisible kart. */
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     float(*m)[4];
-    float dist;
-    float sideDot;
-    float fwdDot;
     Vec side;
     Vec fwd;
     Vec v;
@@ -5347,13 +5269,13 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     v.x -= m[0][3];
     v.y = 0.0f;
     v.z -= m[2][3];
-    dist = PSVECMag(&v);
+    float dist = PSVECMag(&v);
     if (PSVECMag(&v) > 900.0f) {
         return -1.0f;
     }
     GetFlatAxes(m, v, side, fwd);
-    sideDot = PSVECDotProduct(&side, &v);
-    fwdDot = PSVECDotProduct(&fwd, &v);
+    float sideDot = PSVECDotProduct(&side, &v);
+    float fwdDot = PSVECDotProduct(&fwd, &v);
     if (fwdDot < 0.0f) {
         return -1.0f;
     }

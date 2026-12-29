@@ -272,10 +272,8 @@ void KartAudioChannel::StopTireSE(unsigned char clear)
  */
 void KartAudioChannel::PlayVoice(int ofs)
 {
-    int se;
-
     if (this->voicesOn != 0) {
-        se = ofs + kCharVoiceSeBase[this->charId];
+        int se = ofs + kCharVoiceSeBase[this->charId];
         if (isEnglishVersion() == 1 && this->charId == CHARA_BLINKY && ofs == 0) {
             se = 0x1BF;
         }
@@ -370,8 +368,6 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
  * at the kart when the channel has a source and is not muted). */
 void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
 {
-    int idx0;
-    int idx1;
     SoundSource *src;
 
     if (this->enabled == 0) {
@@ -384,8 +380,8 @@ void KartAudioChannel::SetSurfaceSE(int ground0, int ground1, float speed)
     unsigned int type0 = Terrain_ApplyCup2FlagPatch(ground0);
     unsigned int type1 = Terrain_ApplyCup2FlagPatch(ground1);
 
-    idx0 = 12;
-    idx1 = 12;
+    int idx0 = 12;
+    int idx1 = 12;
     for (int i = 0; i < 13; i++) {
         if (type0 == kSurfaceSeTable[i].ground) {
             idx0 = i;
@@ -484,8 +480,6 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
  */
 void KartAudioChannel::Update()
 {
-    int pitch;
-
     if (this->pendingStopSE >= 0) {
         if (--this->stopTimer <= 0) {
             SoundMgr_Stop(this->pendingStopSE | ((this->channel & 0xF) << 27));
@@ -564,7 +558,7 @@ void KartAudioChannel::Update()
     if (!SoundMgr_IsActive(ChannelSe(0x50)) && this->enabled == 1) {
         PlaySE(0x50);
     }
-    pitch = Clamp<int>((int)(8192.0f * this->engineLevel) + 0x2000, 0x2000, 0x3F80);
+    int pitch = Clamp<int>((int)(8192.0f * this->engineLevel) + 0x2000, 0x2000, 0x3F80);
     if (SoundMgr_IsActive(ChannelSe(0x50)) == 1 && this->enabled == 1) {
         SoundMgr_SetPitch(ChannelSe(0x50), (unsigned short)pitch);
     }

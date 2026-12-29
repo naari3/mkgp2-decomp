@@ -169,15 +169,11 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     Vec diff;
     Vec save;
     Mtx44 m;
-    float dist;
-    int i;
-    int j;
-    int hit;
     ItemObject *n;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        for (i = 0; i < TRIPLE_ITEMS; i++) {
+        for (int i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 ItemTracker_AcquireLock(sub->items[i]);
                 ItemTracker_SetTrackPhase(sub->items[i], 1);
@@ -195,12 +191,12 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
 
     Item_HideInFirstPerson(self, sub->driver);
 
-    for (i = 0; i < TRIPLE_ITEMS; i++) {
+    for (int i = 0; i < TRIPLE_ITEMS; i++) {
         if (sub->items[i] == 0) {
             continue;
         }
         sub->items[i]->sprite.animated = self->sprite.animated;
-        hit = ItemCollision_Check(sub->items[i]);
+        int hit = ItemCollision_Check(sub->items[i]);
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
@@ -211,7 +207,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             }
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             ItemHit_Dispatch(sub->items[i], 0, 0, 0);
-            for (j = 0; j < TRIPLE_ITEMS; j++) {
+            for (int j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
@@ -246,7 +242,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         if (sub->items[i]->hitState == ITEMHIT_HIT) {
-            for (j = 0; j < TRIPLE_ITEMS; j++) {
+            for (int j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     if (sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
@@ -292,7 +288,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);
-        dist = Vec3_Magnitude(&diff);
+        float dist = Vec3_Magnitude(&diff);
         if (25.0f < dist) {
             Vec3_Copy(&save, &sub->items[i]->position);
 
@@ -315,7 +311,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     }
 
     if (sub->timers[0] == 0) {
-        for (j = 0; j < TRIPLE_ITEMS; j++) {
+        for (int j = 0; j < TRIPLE_ITEMS; j++) {
             if (sub->items[j] != 0) {
                 if (!Kart_IsFirstPersonViewer(sub->driver)) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);

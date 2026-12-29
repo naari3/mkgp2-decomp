@@ -120,9 +120,8 @@ clItemBoxManager::clItemBoxManager(const SpawnRow *table)
 {
     active = 1;
     if (table != 0) {
-        const SpawnRow *entry;
         clItemBoxManager_LoadAssets();
-        for (entry = table; !entry->IsEnd(); ++entry) {
+        for (const SpawnRow *entry = table; !entry->IsEnd(); ++entry) {
             boxes.push_back(entry->CreateItemBox());
         }
         clItemboxCheck_Create(table);

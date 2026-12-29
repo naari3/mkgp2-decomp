@@ -119,7 +119,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
     this->obj->SetPositionY(28.0f + mtx[1][3]);
     this->obj->SetPositionZ(mtx[2][3]);
 
-    struct clCamera *cobj = GetCourseScene3D();
+    clCamera *cobj = GetCourseScene3D();
     if (cobj != 0) {
         cobj->GetEyePosition(&eye);
         cobj->GetInterest(&at);
@@ -135,7 +135,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
 }
 
 int FinalLapBanner::RenderIfActive() {
-    struct clNormal3D *obj = this->obj;
+    clNormal3D *obj = this->obj;
 
     if (obj == 0) {
         return 0;

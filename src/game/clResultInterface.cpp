@@ -28,7 +28,7 @@ struct RaceHudScene : clSceneInterface, FlowSceneHost {
 };
 extern "C" {
 struct FlashFx;
-struct FlashFx *FlashFx_GetInstance(void);
+FlashFx *FlashFx_GetInstance(void);
 
 }
 static inline void CreateHudInput() {
@@ -61,8 +61,7 @@ clResultInterface::~clResultInterface() {
  * a card eject request cuts in and takes over (RESULT_CARD_EJECT). */
 void clResultInterface::Update() {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        clMenuInput *in = teSingleton<clMenuInput>::ms_instance;
-        SINGLETON_INSTANCE(in)->ProcessInput();
+        SINGLETON_INSTANCE(teSingleton<clMenuInput>::ms_instance)->ProcessInput();
     }
     if (!done) {
         g_flashFx->Update();

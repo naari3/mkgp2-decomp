@@ -125,9 +125,6 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float scale[4][4];
     Vec center;
     ShellPileConfig *cfg;
-    ItemObject *e;
-    DrawEffect *fx;
-    int i;
 
     if (item == 0) {
         return;
@@ -174,8 +171,8 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
         Mtx_TransposeToMtx44(root, item->sprite.matrix);
     }
     Mtx44_GetTranslation_ColMajor(&center, root);
-    for (i = 0; i < cfg->count; i++) {
-        e = ItemObject_AllocFromPool(Item_ShellPilePiece_Tick);
+    for (int i = 0; i < cfg->count; i++) {
+        ItemObject *e = ItemObject_AllocFromPool(Item_ShellPilePiece_Tick);
         if (e != 0) {
             e->common.u00.kind = item->kind;
             e->variant = (unsigned char)i;
@@ -193,8 +190,8 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
             e->common.target = owner->target;
         }
     }
-    for (i = 0; i < 0; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+    for (int i = 0; i < 0; i++) {
+        DrawEffect *fx = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &item->position);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
@@ -221,7 +218,6 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     Vec delta;
     Vec half;
     ShellPileConfig *cfg;
-    int i;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -249,7 +245,7 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
         }
         self->sprite.Init(cfg->modelIndex);
         self->sprite.SetJointVisibilityByName(cfg->mainJoint, JOBJ_HIDDEN, 1);
-        for (i = 0; i < cfg->count; i++) {
+        for (int i = 0; i < cfg->count; i++) {
             self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
         }
         self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);

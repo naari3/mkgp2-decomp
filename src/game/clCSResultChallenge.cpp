@@ -57,8 +57,7 @@ struct InputManager;
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
 inline void ResCtrl::FillColors(unsigned int c) {
-    int j;
-    for (j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
         colors[j] = c;
     }
 }
@@ -146,17 +145,9 @@ inline void HudResSet::Draw() {
  * the linker. The names are ours. */
 
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
-    int idx;
     int i;
-    short v;
-    /* The record digits go through an int: a short temporary would add a sign
-     * extension after each table load, the backend's constant propagation
-     * would then run its dead-load pass, and the loop counter's unused
-     * "li 0" would be gone before scheduling (docs/regalloc_patterns.md,
-     * HudResSet section). */
-    int t;
     DebugPrintf("Param : %d, Coin : %d\n", score, coins);
-    idx = g_cupId - 8;
+    int idx = g_cupId - 8;
     tail.res[0].resId = 0x1D56;
     tail.res[1].resId = 0x1D57;
     tail.res[2].resId = 0x1D58;
@@ -168,7 +159,7 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     tail.res[2].SetScaleXY(1.0f, 0.0f);
     res[0].resId = 0x16D8;
     res[0].Show(535.0f, 380.0f, 1.0f);
-    v = coins / 10 + RES_COIN_DIGIT_0;
+    short v = coins / 10 + RES_COIN_DIGIT_0;
     if (coins / 10 == 0) {
         v = RES_BLANK;
     }
@@ -183,7 +174,12 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[4].resId = v;
     res[4].Show(450.0f, 375.0f, 1.0f);
     res[4].mode = RESCTRL_TEV_TINT;
-    t = sRecordDigitTex[score / 100];
+    /* The record digits go through an int: a short temporary would add a sign
+     * extension after each table load, the backend's constant propagation
+     * would then run its dead-load pass, and the loop counter's unused
+     * "li 0" would be gone before scheduling (docs/regalloc_patterns.md,
+     * HudResSet section). */
+    int t = sRecordDigitTex[score / 100];
     if (score / 100 == 0) {
         t = RES_BLANK;
     }
@@ -221,25 +217,23 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         res[0].Show(535.0f, 360.0f, 1.0f);
     } else {
         float w = isEnglishVersion() == 0 ? 12.0f : 20.0f;
-        int len1, len2, n, m;
-        float x0, x;
         skipCheck = 1;
-        len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
-        len2 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
-        n = 1;
+        int len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));
+        int len2 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].after, -1));
+        int n = 1;
         if (score / 10 > 0) {
             n = 2;
         }
         if (score / 100 > 0) {
             n = 3;
         }
-        m = n;
+        int m = n;
         if (!isEnglishVersion()) {
             m = n * 2;
         }
-        x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
+        float x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
         texts[1].SetPos(x0, 330.0f);
-        x = (float)(len1 + 1) * w + x0;
+        float x = (float)(len1 + 1) * w + x0;
         switch (n) {
         case 3:
             res[5].Show(x, 330.0f, 1.0f);
@@ -273,7 +267,6 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, i
     coinModel(new clCSModel("mario_coin.dat", 0)),
     sparkModel(new clCSModel("k_kira13.dat", 1)), confetti(new ConfettiField), counter(0),
     step(new HudResSet(Clamp<int>(GetChallengeCoins(), 0, 15), score, ly)) {
-    int i;
     glow = 0;
     if (active == 1) {
         counter = CreateCpopSuccess(layer);
@@ -290,7 +283,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, i
     cy = 700.0f;
     rot = 0.0f;
     rotSpeed = 0.0f;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         sparks[i].life = -1;
     }
 }
@@ -306,7 +299,6 @@ clCSResultChallenge::~clCSResultChallenge() {
 }
 
 void clCSResultChallenge::Update() {
-    int i;
     switch (this->state) {
     case STATE_COUNT:
         if (this->counter->CanUpdate() == 1) {
@@ -343,7 +335,7 @@ void clCSResultChallenge::Update() {
     if (this->rot > 360.0f) {
         this->rot -= 360.0f;
     }
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         if (this->sparks[i].life >= 0) {
             this->sparks[i].y += 4.0f;
             if (++this->sparks[i].life > 10) {
@@ -470,10 +462,8 @@ inline void HudResSet::AnimResult() {
         if (a > 255) {
             a = 255;
         }
-        float s = 0.2f * t + 1.1f;
-        SetScale(1, 5, s);
-        unsigned int color;
-        color = HudColor_SetAlpha(0xFFFFFF00, a);
+        SetScale(1, 5, 0.2f * t + 1.1f);
+        unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
         SetColor(1, 5, color);
     } else if (timer >= 30) {
         if (timer < 45) {
@@ -582,8 +572,7 @@ void clCSResultChallenge::WaitRecordExit() {
 /* Starts a spark at a random point 90 from the coin, in the first free of the
  * five. */
 void clCSResultChallenge::SpawnRecordSpark() {
-    int i;
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         if (sparks[i].life < 0) {
             float ang = rand() % 360;
             sparks[i].x = 90.0f * LUTTrig_SinDeg(ang) + cx;

@@ -12,6 +12,14 @@ struct ItemSelectChildEffect {
     int handles[2];
     std::auto_ptr<clFloatCounter> fade;
     ItemSelectChildEffect();
+    void SetPos(float y_, float x_) {
+        float px;
+        float py;
+        px = x_;
+        py = y_;
+        x = px;
+        y = py;
+    }
     ~ItemSelectChildEffect() {
         for (int i=0; i<2; ++i) SpriteHandle_Destroy(handles[i]);
     }
@@ -23,6 +31,14 @@ struct ItemSelectChildOverlay {
     std::auto_ptr<clFloatCounter> fade;
     std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
+    void SetPos(float y_, float x_) {
+        float px;
+        float py;
+        px = x_;
+        py = y_;
+        x = px;
+        y = py;
+    }
     ~ItemSelectChildOverlay();
 
     void SetEnabled(unsigned char enabled);

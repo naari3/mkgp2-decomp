@@ -216,6 +216,8 @@ struct KartDriver {
     unsigned char EquipItem(int item);
     int CancelHeldItem();
     int GetCurrentItemId();
+    void ClearCurrentItem();
+    void CancelCurrentItem();
     void ResetOnTimeout();
     void ResetOnGoal();
     int Cheer(int victimSlot); /* JOY pose when this driver's item hits another kart (Item.cpp); victimSlot is unused */

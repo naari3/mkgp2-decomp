@@ -93,7 +93,7 @@ inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
         q->depth += motion;
     }
     speed = q->speed;
-    q->x = q->amplitude * LUT_Sin12Bit(q->angle) + q->x;
+    q->x += q->amplitude * LUT_Sin12Bit(q->angle);
     if (q->x < 0.0f) {
         q->x += 1.0f;
     }
@@ -137,9 +137,8 @@ inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
 void clWCSnow::Update() {
     int i;
     SnowParticle *p;
-    unsigned char wasEnabled;
     float motion = 0.0f;
-    wasEnabled = enabled;
+    unsigned char wasEnabled = enabled;
     clCamera *scene = GetCourseScene3D();
     if (scene == 0) {
         return;
@@ -222,7 +221,6 @@ void clWCSnow::Draw() {
     int i;
     float(*view)[4];
     float width;
-    float height;
     scene = GetCourseScene3D();
     if (scene != 0) {
         view = scene->GetInvViewMatrix();
@@ -230,7 +228,7 @@ void clWCSnow::Draw() {
         float aspect;
         Vec pos;
         scene->GetPerspective(&angle, &aspect);
-        height = tan(0.5f * (0.01745329238474369f * angle));
+        float height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;
         GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
         Mtx m;

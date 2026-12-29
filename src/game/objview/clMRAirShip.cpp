@@ -94,8 +94,7 @@ clMRAirShip::clMRAirShip() {
         paths[i].time = 0.0f;
         AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
-            const Vec *v = p->CyclicPoint(p->count, p->index + control);
-            p->control[control] = *v;
+            p->control[control] = *p->CyclicPoint(p->count, p->index + control);
         }
         p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
         p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
@@ -118,13 +117,11 @@ clMRAirShip::~clMRAirShip() {
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
 void clMRAirShip::Update() {
-    int i;
-    AirShipPathState *p;
     if (object == 0 || paths == 0) {
         return;
     }
-    for (i = 0; i < AIRSHIPS; i++) {
-        p = &paths[i];
+    for (int i = 0; i < AIRSHIPS; i++) {
+        AirShipPathState *p = &paths[i];
         p->time += 0.0033333334140479565f;
         if (p->time > 1.0f) {
             p->time -= 1.0f;
@@ -133,16 +130,13 @@ void clMRAirShip::Update() {
                 p->index = 0;
             }
             {
-                const Vec *v = p->CyclicPoint(p->count, p->index);
-                p->control[0] = *v;
+                p->control[0] = *p->CyclicPoint(p->count, p->index);
             }
             {
-                const Vec *v = p->CyclicPoint(p->count, p->index + 1);
-                p->control[1] = *v;
+                p->control[1] = *p->CyclicPoint(p->count, p->index + 1);
             }
             {
-                const Vec *v = p->CyclicPoint(p->count, p->index + 2);
-                p->control[2] = *v;
+                p->control[2] = *p->CyclicPoint(p->count, p->index + 2);
             }
             p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
             p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
@@ -189,11 +183,10 @@ void clMRAirShip::Draw() {
     int i;
     HSD_JObj *joint;
     Vec probe;
-    float swing;
     if (object == 0 || paths == 0) {
         return;
     }
-    swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);
+    float swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);
     float turn = 6.2831854820251465f * phase2;
     for (i = 0; i < AIRSHIPS; i++) {
         p = &paths[i];

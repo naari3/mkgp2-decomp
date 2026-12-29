@@ -23,13 +23,11 @@ void Effect_WaterTip_Update(DrawEffect *self);
 void Effect_WaterSplash_Update(DrawEffect *self) {
     DrawEffect *e;
     float base = 0.0f;
-    float yaw;
-    int i;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         e = DrawEffect_SpawnDirect(Effect_WaterTip_Update);
         if (e != 0) {
-            yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
+            float yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
             Vec3_Set(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
             Vec2_RotateY(&e->pos, &e->pos, yaw);
             Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
@@ -146,15 +144,13 @@ void Effect_YellowAura_Update(DrawEffect *self) {
 /* Course fog: every 5 frames puts a fog puff (Effect_Fog_Update) at
  * random in a box around it, turned by its yaw. */
 void Effect_FogSpawner_Update(DrawEffect *self) {
-    DrawEffect *e;
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.timers[0] = 0;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            e = DrawEffect_SpawnDirect(Effect_Fog_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_Fog_Update);
             if (e != 0) {
                 e->pos.x = Rand_RangeFloat(-20.0f, 20.0f);
                 e->pos.y = Rand_RangeFloat(2.0f, 5.0f);
@@ -281,8 +277,6 @@ void Effect_Feather_Update(DrawEffect *self) {
 /* Course smoke: lets out a puff (Effect_Smoke_Update) every 30 to 50
  * frames when small (DRAWFX_SMOKE_SMALL), every 90 to 150 when large. */
 void Effect_SmokeSpawner_Update(DrawEffect *self) {
-    DrawEffect *e;
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->type) {
@@ -299,7 +293,7 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(Effect_Smoke_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_Smoke_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->variant = self->variant;

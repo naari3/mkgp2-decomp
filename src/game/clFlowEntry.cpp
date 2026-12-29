@@ -168,14 +168,11 @@ typedef clInputInterface InputPlayer;
 /* Update calls this and does not inline it: the unit is built with
  * -inline deferred,noauto, so only functions marked inline are inlined. */
 int clFlowEntry::Poll() {
-    InputPlayer *pad;
-    int peers;
-
     if (this->next != -1) {
         return this->next;
     }
-    pad = GetInputManager()->GetPlayer(0);
-    peers = CountPeersWithRole(1);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
+    int peers = CountPeersWithRole(1);
     if (PcbSync_CountJoinedPcbsAdvancedKarts() <= peers) {
         this->done = 1;
     } else if (PcbSyncTable_GetMyValue() <= 0.0f) {

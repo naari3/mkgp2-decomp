@@ -69,7 +69,6 @@ struct Vec;
  * and frees itself. */
 void Item_Tick_GabyouTriple(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
-    ItemObject *c;
     int i;
 
     switch (self->state) {
@@ -110,7 +109,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         if (sub->launch) {
             if (sub->launch == ITEM_LAUNCH_RELEASE) {
                 for (i = 0; i < TRIPLE_ITEMS; i++) {
-                    c = ItemObject_AllocFromPool(Item_GabyouTripleChild_Update);
+                    ItemObject *c = ItemObject_AllocFromPool(Item_GabyouTripleChild_Update);
                     if (c != 0) {
                         c->variant = i;
                         Work(c)->aliased = sub->aliased;
@@ -146,11 +145,10 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
  * launch tables: deferred inlining emits those first). */
 
 void Item_GabyouTripleChild_Update(ItemObject *self) {
-    ItemWorkCommon *sub;
     Mtx44 m44;
     Mtx44 m44b;
 
-    sub = &self->common;
+    ItemWorkCommon *sub = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;

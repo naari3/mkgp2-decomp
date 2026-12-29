@@ -32,14 +32,12 @@ ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
  * first corner and its normal (from the first three corners) and copies the
  * faces. 1 when done now, 0 when the entry was set up already. */
 int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
-    ShadowAreaEdge *edge;
-
     if (this->valid == 1) {
         return 0;
     }
     for (int i = 0; i < 6; i++) {
         const DListQuad *s = &src->quads[i];
-        edge = &this->edges[i];
+        ShadowAreaEdge *edge = &this->edges[i];
         edge->point.Set(s->vertex[0].x, s->vertex[0].y, s->vertex[0].z);
         Vec3c a(s->vertex[1].x - s->vertex[0].x, s->vertex[1].y - s->vertex[0].y,
                 s->vertex[1].z - s->vertex[0].z);
@@ -107,7 +105,6 @@ int clShadowManager::BuildFromArchive(const char *archive) {
     HSD_JObj *root;
     int count;
     HSD_DObj *node;
-    HSD_PObj *it;
 
     if (archive == 0) {
         return 0;
@@ -118,7 +115,7 @@ int clShadowManager::BuildFromArchive(const char *archive) {
     while (root != 0) {
         node = HSD_JObjGetDObj(root);
         while (node != 0) {
-            it = HSD_DObjGetPObj(node);
+            HSD_PObj *it = HSD_DObjGetPObj(node);
             while (it != 0) {
                 if (DList_GetPObjWorldQuads(root, it, faces.quads) == 1) {
                     entries[count].ComputeEdgeNormals(&faces);

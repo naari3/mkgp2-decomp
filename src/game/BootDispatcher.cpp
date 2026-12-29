@@ -463,7 +463,7 @@ extern "C" void Frame_PostDrawOverlay(void)
  * backup write and frame counters (FrameUpdate) and the coins. */
 extern "C" void Frame_UpdatePerFrameState(void)
 {
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
         unsigned char active;
         if (!g_cardRwAvailable) active=0;
@@ -474,7 +474,7 @@ extern "C" void Frame_UpdatePerFrameState(void)
     RefreshBootState();
     InputManager *input=GetInputManager();
     if (input) input->TickAndDispatch();
-    struct StrPcb *pcb=StrPcb_GetInstance();
+    StrPcb *pcb=StrPcb_GetInstance();
     if (pcb) pcb->OutputTick();
     ClSound_Update();
     FrameUpdate();
@@ -512,14 +512,14 @@ extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
 extern "C" unsigned char ServiceButton_Handler() {
     if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
     if (g_serviceMenuOpen==1) return 0;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !card->IsIdleOrExhausted()) return 0;
     if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_SERVICE)) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) {
             AcLib_DisableCoinInput();
             clTestMode *menu=new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
-            while (menu->pageId!=0x20) {
+            while (menu->next!=TESTPAGE_NONE) {
                 Timer_Decrement();
                 PCBComm_Process(1,1);
                 Frame_PostDrawOverlay();

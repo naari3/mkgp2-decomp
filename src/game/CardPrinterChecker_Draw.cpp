@@ -46,12 +46,11 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, cons
     va_list args;
     char buf[0x200];
     TextManager tm;
-    int enabled;
 
     tm.font = mode;
     tm.color = -1;
     tm.SetPos(x, y);
-    enabled = OSDisableInterrupts();
+    int enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
@@ -70,7 +69,7 @@ extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, uns
 
 extern "C" int Sci2Card_ClassifyStatusToCode(void)
 {
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
 
     if (card->IsReplyOk() == 1) {
         return PRINTERSTAT_OK;
@@ -89,13 +88,10 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
 
 extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
 {
-    int x;
-    const char *label;
-
     if (code != PRINTERSTAT_OK) {
         code--;
-        x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
-        label = g_printerErrorLabels[code][isEnglishVersion()][0];
+        int x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
+        const char *label = g_printerErrorLabels[code][isEnglishVersion()][0];
         TexMgr_DrawText_Format_Variant4(0, x, 200.0f, "%s", label);
         TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isEnglishVersion()][1]);
     }
@@ -106,12 +102,11 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, cons
     va_list args;
     char buf[0x200];
     TextManager tm;
-    int enabled;
 
     tm.font = mode;
     tm.color = -1;
     tm.SetPos(x, y);
-    enabled = OSDisableInterrupts();
+    int enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);

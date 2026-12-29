@@ -61,7 +61,7 @@ struct clCab : clJobRunner {
     virtual ~clCab();
 };
 
-extern "C" struct clJobRunner *VolumeCalibration_Ctor()
+extern "C" clJobRunner *VolumeCalibration_Ctor()
 {
     return new clCab;
 }

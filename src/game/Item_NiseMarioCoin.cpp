@@ -112,7 +112,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
         }
-        self->rotation.y = 0.2f * sinf(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
+        self->rotation.y += 0.2f * sinf(0.017453289f * (360.0f * sub->phase));
         if (self->rotation.y < 6.283184f) {
             self->rotation.y += 6.283184f;
         }
@@ -143,8 +143,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
 }
 
 inline float BobItemWork::Bob() {
-    float s = sinf(0.017453289f * (720.0f * phase));
-    return 5.0f + 5.0f * s;
+    return 5.0f + 5.0f * sinf(0.017453289f * (720.0f * phase));
 }
 
 /* The fake coin let go: slides on for 10 frames and stops, then hovers 8
@@ -250,10 +249,8 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
 
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
-    float s;
-
     Item_EaseScale(self, 0.8f);
-    s = sinf(0.017453289f * (720.0f * sub->phase));
+    float s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y -= (5.0f * s + 5.0f);
     sub->phase += 0.004166667f;
     if (1.0f <= sub->phase) {
@@ -262,7 +259,7 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y += (5.0f * s + 5.0f);
     s = sinf(0.017453289f * (360.0f * sub->phase));
-    self->rotation.y = 0.2f * s + self->rotation.y;
+    self->rotation.y += 0.2f * s;
     if (self->rotation.y < 6.283184f) {
         self->rotation.y += 6.283184f;
     }

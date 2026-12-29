@@ -524,16 +524,13 @@ static float StepTrack(const TrackKey *keys, TrackState *state);
 /* Steps the joint's nine key tracks (translation, rotation in degrees, scale). */
 void clMapAnim::Update() {
     if (tracks->channels[0]) {
-        float v = StepTrack(tracks->channels[0], &state[0]);
-        HSD_JObjSetTranslateX(joint, v);
+        HSD_JObjSetTranslateX(joint, StepTrack(tracks->channels[0], &state[0]));
     }
     if (tracks->channels[1]) {
-        float v = StepTrack(tracks->channels[1], &state[1]);
-        HSD_JObjSetTranslateY(joint, v);
+        HSD_JObjSetTranslateY(joint, StepTrack(tracks->channels[1], &state[1]));
     }
     if (tracks->channels[2]) {
-        float v = StepTrack(tracks->channels[2], &state[2]);
-        HSD_JObjSetTranslateZ(joint, v);
+        HSD_JObjSetTranslateZ(joint, StepTrack(tracks->channels[2], &state[2]));
     }
     if (tracks->channels[3]) {
         float v = StepTrack(tracks->channels[3], &state[3]);
@@ -551,16 +548,13 @@ void clMapAnim::Update() {
         HSD_JObjSetRotationZ(joint, v);
     }
     if (tracks->channels[6]) {
-        float v = StepTrack(tracks->channels[6], &state[6]);
-        HSD_JObjSetScaleX(joint, v);
+        HSD_JObjSetScaleX(joint, StepTrack(tracks->channels[6], &state[6]));
     }
     if (tracks->channels[7]) {
-        float v = StepTrack(tracks->channels[7], &state[7]);
-        HSD_JObjSetScaleY(joint, v);
+        HSD_JObjSetScaleY(joint, StepTrack(tracks->channels[7], &state[7]));
     }
     if (tracks->channels[8]) {
-        float v = StepTrack(tracks->channels[8], &state[8]);
-        HSD_JObjSetScaleZ(joint, v);
+        HSD_JObjSetScaleZ(joint, StepTrack(tracks->channels[8], &state[8]));
     }
 }
 
@@ -719,8 +713,7 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
 
 void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D *model) {
     const TrackBinding *cursor;
-    const TrackBinding *first;
-    first = entry->tracks;
+    const TrackBinding *first = entry->tracks;
     if (!first) {
         return;
     }
@@ -741,11 +734,10 @@ void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D 
 void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNormal3D *model) {
     const char *const *name;
     const ChildBinding *cursor;
-    TaskBucket *bucket;
     if (!binding) {
         return;
     }
-    bucket = &buckets[group];
+    TaskBucket *bucket = &buckets[group];
     cursor = binding;
     for (; cursor->name; ++cursor) {
         HSD_JObj *joint = model->ResolveJointByName(cursor->name);

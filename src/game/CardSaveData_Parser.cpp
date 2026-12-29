@@ -188,17 +188,14 @@ extern "C" int Card_VerifyChecksum(void *unused, u8 *raw);
 
 /* Resets the in-memory card record to a fresh card. */
 void LegacyCardData::InitDefaults(unsigned char applyVolume) {
-    int i;
-
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         this->name[i] = 0;
     }
-    for (i = 0; i < 0x3C; i++) {
+    for (int i = 0; i < 0x3C; i++) {
         this->items[i] = 0;
     }
     {
-        int j;
-        for (j = 0; j < 0x64; j++) {
+        for (int j = 0; j < 0x64; j++) {
             this->getItemList[j] = 0;
         }
     }
@@ -212,7 +209,7 @@ void LegacyCardData::InitDefaults(unsigned char applyVolume) {
     this->camera = 1;
     {
         unsigned char *item = this->items;
-        for (i = 0; i < 12; i++) {
+        for (int i = 0; i < 12; i++) {
             *item++ = 1;
         }
     }
@@ -279,12 +276,11 @@ unsigned char LegacyCardData::OwnsAnyAlias(int wanted, unsigned char aliasMode) 
 int LegacyCardData::ResolveOwnedAlias(int slot) {
     if (slot < 0 || (unsigned int)slot >= 60) return 0;
     int item = g_cardSlotItems[slot];
-    int i;
     if (item >= 277 && item <= 282) {
         item -= 277;
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
-    for (i = 0; i < 104; ++i) {
+    for (int i = 0; i < 104; ++i) {
         int alias = this->OwnedAlias(&g_ownedItemAliasRows[i], item);
         if (alias >= 0) { item = alias; break; }
     }
@@ -313,8 +309,6 @@ int LegacyCardData::Pack(u8 *out) {
 }
 
 u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
-    u8 result;
-    int version;
     Bitpack *pack;
     u8 copy[CARD_TRACK_BYTES];
 
@@ -323,9 +317,9 @@ u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
         DebugPrintf("memory null\n");
         return 0;
     }
-    result = 0;
+    u8 result = 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
-    version = Card_VerifyChecksum(this, copy);
+    int version = Card_VerifyChecksum(this, copy);
     if (version < 0) return 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
     if (version >= 0) {
@@ -366,18 +360,14 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     Bitpack pack;
     u32 checksum;
     u32 signature;
-    u32 version;
-    u32 sum;
     int j;
-    int i;
-    u8 *p;
     bitpack_init(&pack, g_cardHeaderFields, 3, raw, 0);
-    p = raw;
+    u8 *p = raw;
     checksum = 0;
-    sum = 0;
+    u32 sum = 0;
     bitpack_read_field_by_name(&pack, "CHECKSUM", &checksum, 0);
     bitpack_write_field(&pack, 0, "CHECKSUM", 0);
-    for (i = 0; i < CARD_TRACK_BYTES; i++) {
+    for (int i = 0; i < CARD_TRACK_BYTES; i++) {
         sum += *p++;
     }
     bitpack_write_field(&pack, checksum, "CHECKSUM", 0);
@@ -393,7 +383,7 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
         if (kAppCode[j] != signature) return -1;
     }
     DebugPrintf("\n");
-    version = -1;
+    u32 version = -1;
     bitpack_read_field_by_name(&pack, "VERSION", &version, 0);
     DebugPrintf("version %d\n", version);
     return version;
@@ -410,20 +400,17 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
     u32 locale = 0;
     u32 name_value;
     u32 value;
-    u32 flag_value;
     u8 flag0 = 0;
     u8 flag1 = 0;
     u8 flag2 = 0;
     u16 *cursor;
-    int i;
-    int unlock_index;
 
     bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
     if (locale != isEnglishVersion()) {
         return 0;
     }
     memset(this, 0, 12);
-    i = 0;
+    int i = 0;
     cursor = this->name;
     for (; i < 5; i++, cursor++) {
         bitpack_read_field_by_name(pack, "NAME", &name_value, i);
@@ -448,8 +435,8 @@ u8 LegacyCardData::UnpackV1(void *pack, u8 publish_character) {
     this->remain = value;
     bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
     this->update = CardFlag(value);
-    flag_value = 0;
-    for (unlock_index = 0; unlock_index < 100; unlock_index++) {
+    u32 flag_value = 0;
+    for (int unlock_index = 0; unlock_index < 100; unlock_index++) {
         bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &flag_value, unlock_index);
         if (flag_value == 1) {
             if (unlock_index == 0) flag0 = 1;
@@ -499,13 +486,11 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     u32 cupRank;
     u32 rank, wins, cleared, visited, award;
     u32 grid, extra, unlock, counter, enabled, selection, selectedFlag;
-    u32 mileage, total;
+    u32 mileage;
     unsigned int cupGroup;
     int nameIndex;
     const char *const *fields;
-    int cupIndex;
     int i;
-    const CardUnlockRule *rule;
     bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
     if (locale != isEnglishVersion()) return 0;
     memset(dest, 0, 12);
@@ -542,14 +527,13 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0);
     dest->camera = CardFlag(value);
     for (cupGroup = 0; cupGroup < 6; cupGroup++) {
-        for (cupIndex = 0; cupIndex < 4; cupIndex++) {
+        for (int cupIndex = 0; cupIndex < 4; cupIndex++) {
             bitpack_read_field_by_name(pack, kCupResultFields[cupGroup], &cupRank, cupIndex);
             dest->gpResult[cupGroup][cupIndex] = cupRank;
         }
     }
     {
-        int i;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             bitpack_read_field_by_name(pack, "RECORD-TA", &rank, i);
             bitpack_read_field_by_name(pack, "RECORD-STG", &wins, i);
             bitpack_read_field_by_name(pack, "RECORD-CRS", &cleared, i);
@@ -587,13 +571,12 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     unlock = 0;
     {
-    int unlockIndex;
-    for (unlockIndex = 0; unlockIndex < 100; unlockIndex++) {
+    for (int unlockIndex = 0; unlockIndex < 100; unlockIndex++) {
         bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &unlock, unlockIndex);
         dest->getItemList[unlockIndex] = CardFlag(unlock);
     }
     }
-    rule = sCardUnlockTable.rules;
+    const CardUnlockRule *rule = sCardUnlockTable.rules;
     for (i = 0; i < 203; i++, rule++) {
         if (rule->savedFlag >= 0 && dest->getItemList[rule->savedFlag] == 1 && rule->category >= 0)
             dest->items[rule->category] = 1;
@@ -632,7 +615,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "PLAY-SUNDAYCOUNT-TAG", &mileage, 0);
     dest->playSundayCount = mileage;
     dest->playTotal = dest->playSundayCount + dest->playCount;
-    total = 0;
+    u32 total = 0;
     bitpack_read_field_by_name(pack, "ITEMPACK-LAST-TAG", &total, 0);
     dest->itemPackLast = total;
     if (publish == 1) g_characterId = (CharacterId)dest->chara;

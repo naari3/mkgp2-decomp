@@ -33,10 +33,7 @@ static unsigned char HasText(short v);
  * and three text lines from the layout's anchor keys at the end of its
  * animation, then blanks those keys (the text is drawn separately). */
 ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanelEntries[k].res, 1, 0)) {
-    int t;
-    int i;
     SpriteAnimSample pos;
-    Sprite *spr;
 
     params[0] = g_itemInfoPanelEntries[kind].v[0];
     params[1] = g_itemInfoPanelEntries[kind].v[1];
@@ -47,8 +44,8 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
     y = 0.0f;
     sprite->SetPos(x, y);
     ResetAlpha();
-    t = sprite->GetTime();
-    spr = sprite.get();
+    int t = sprite->GetTime();
+    Sprite *spr = sprite.get();
     spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_itemInfoPanelEntries[kind].name) == 1) {
@@ -57,7 +54,7 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
             name.y = pos.y;
         }
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(g_itemInfoPanelEntries[kind].text[i]) == 1) {
             if (sprite->Sample((int)g_itemInfoPanelEntries[kind].text[i], &pos) == 1) {
@@ -93,11 +90,9 @@ void ItemInfoPanel::SetLayer(int v) { layer = v; }
  * icon, swapping each anim key for the new picture; with loadText also its
  * name and three short description lines. */
 void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
-    short v;
     int a;
-    int i;
 
-    v = Item_GetTier(item);
+    short v = Item_GetTier(item);
     if (v >= 0) {
         a = v + 0x17A3;
         sprite->SetAnimParam(params[0], a);
@@ -116,7 +111,7 @@ void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
     }
     if (loadText) {
         name.text = Item_GetLocalizedName(item);
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             subs[i].text = Item_GetShortDescription(item, i);
         }
     }

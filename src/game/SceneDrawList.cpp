@@ -73,7 +73,7 @@ static SceneLightSlot *FindSlot() {
  * one new owner id, which it returns (-1 if nothing fitted; the owner goes to
  * SceneLights_RemoveByOwner). With state 4 the ambient lights (type 0) get
  * state 0; with any other state they are skipped. */
-extern "C" int SceneLights_RegisterArchive(struct clRom *archive, int mode) {
+extern "C" int SceneLights_RegisterArchive(clRom *archive, int mode) {
     if (!archive) return -1;
     BuiltinSceneDesc *desc = (BuiltinSceneDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
     if (!desc) return -1;

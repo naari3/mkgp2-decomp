@@ -15696,6 +15696,19 @@ at a time and then all together. What is left as a private helper:
   `(BackupData *)&g_backupData` were there to keep a value in a register of its
   own; `const int cup = g_cupId;` and `BackupData *const calibration =
   &g_backupData;` do the same and say so.
+- **Locals declared where they get their first value.** `KartMovement *mv; ...
+  mv = movement.get();` and `int i; for (i = 0; ...)` came from the time when
+  each function was matched as C. `tools/helpers/source_sweep.py decl` moves the
+  declarations down one at a time and keeps what leaves the object identical:
+  about three of four. A declaration still at the top of its block was tried
+  and is there for the register order, or has a goto below it.
+- The same script has more modes (12-29): `compound` (`a = b + a;` is
+  `a += b;`, 59 of 109 places), `struct`, `get`, `once` (one-use temporaries)
+  and `alias`. Its docstring says which results have to be read.
+- **`goto fail` stays.** A constructor that jumps to a shared clean-up tail
+  (clRipple, clSea, CoinSystem, ClStream) is not an inlined `if (!Init(..))
+  { free; }`: MWCC keeps the result of an inlined function with several
+  returns in a register and tests it (206 words in clRipple's MorphNode).
 - Locals loaded in a chosen order (`z = ..; y = ..; x = ..; pos.Set(x, y, z);`)
   are often just `pos.Set(m[3][0], m[3][1], m[3][2]);`.
 

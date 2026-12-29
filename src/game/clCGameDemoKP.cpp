@@ -204,8 +204,7 @@ int clCGameDemoKP::Update() {
     }
     if (effectJoints[3] && effectJoints[4]) {
         if (time >= 90.0f || time <= 125.0f) {
-            float k = Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
-            unsigned char level = 255.0f * k;
+            unsigned char level = 255.0f * Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
             JObjTree_SetAdjustColorAlpha(effectJoints[3], 255 - level);
             JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);
         }

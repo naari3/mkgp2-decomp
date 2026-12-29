@@ -38,6 +38,10 @@ typedef struct InputCmd {
     void PushSample(int code, float steer, float accel, float brake);
     void SetCooldown(int cooldown);
     unsigned char GetDetectedFlag();
+    /* The three gestures DetectGesturePattern looks for (by the jump mode). */
+    int ScanDoubleAccel();
+    int ScanAccelAddBrake();
+    int ScanAccelAndBrake();
 } InputCmd;
 
 #endif

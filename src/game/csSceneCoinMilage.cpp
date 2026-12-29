@@ -1182,8 +1182,7 @@ void ItemWnd::ShowKart() {
     case KARTSHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
-        unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
-        SetItemLabels(c);
+        SetItemLabels(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (kartModel != 0) {
             if (entry->type == MILESTONE_KART_TUNE) {
                 kartModel->SetColor(0.6f, 0.6f, 0.6f, f);
@@ -1230,8 +1229,7 @@ void ItemWnd::ShowViewUnlock() {
     case SHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
-        unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
-        SetItemLabels(c);
+        SetItemLabels(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             label.SetColor(0xFFFFFFFF);
             spr[2]->alpha = 1.0f;
@@ -1249,8 +1247,7 @@ void ItemWnd::ShowViewUnlock() {
     case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
-        unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
-        SetItemLabels(c);
+        SetItemLabels(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 10) {
             state = STATE_CLOSE;
             sub = 0;
@@ -1304,7 +1301,7 @@ void ItemWnd::Update() {
             fade.SetColor((unsigned char)(int)a);
             spr[0]->alpha = f;
             float c = 1.0f - cosf(0.017453292f * (90.0f * f));
-            c = c * c;
+            c *= c;
             spr[0]->scaleX = c;
             spr[0]->scaleY = c;
             if (timer >= 20) {
@@ -1553,8 +1550,7 @@ inline void clGetCoinLine::Flash(int &a) {
             v = 0xFF;
         }
         a = v & 255;
-        float s = 0.4f * f + 0.8f;
-        SetDigitScale(s);
+        SetDigitScale(0.4f * f + 0.8f);
     } else if (flashTimer <= 23) {
         a = 0xFF;
         SetDigitScale(1.2f);
@@ -1565,8 +1561,7 @@ inline void clGetCoinLine::Flash(int &a) {
             v = 0xFF;
         }
         a = v & 255;
-        float s = 0.2f * (1.0f - f) + 0.8f;
-        SetDigitScale(s);
+        SetDigitScale(0.2f * (1.0f - f) + 0.8f);
     }
     if (flashTimer == 19) {
         value += add;

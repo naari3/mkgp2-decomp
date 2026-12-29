@@ -37,8 +37,7 @@ inline float PathCursor::Distance(float x, float y, float z) {
     if (points == 0) {
         return -1.0f;
     }
-    Waypoint *p = &points[cursor];
-    return p->WaypointDistance(x, y, z);
+    return points[cursor].WaypointDistance(x, y, z);
 }
 
 inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
@@ -54,7 +53,6 @@ inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
  * leaves where it was. */
 int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
     int i;
-    float dist;
 
     if (this->points == 0) {
         return -1;
@@ -64,7 +62,7 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     int best = -1;
     this->cursor = 0;
     for (i = 0; this->points[i].flag >= 0; i++) {
-        dist = Distance(x, y, z);
+        float dist = Distance(x, y, z);
         if (dist < maxDist && dist < bestDist) {
             best = i;
             bestDist = dist;

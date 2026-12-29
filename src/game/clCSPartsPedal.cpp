@@ -44,14 +44,13 @@ void clCSPartsPageChange::Update() {
  * the lit frame fading in and out), and the PAGE caption beside it pulsing
  * in size and opacity. */
 void clCSPartsPageChange::Draw() {
-    float t;
     float u;
     float dx;
     float dy;
     float sx;
     float opacity;
 
-    t = timer;
+    float t = timer;
     if (t < 10.0f) {
         DrawPartSprite(this, RES_SEL_RED_BUTTON_0, alpha);
     } else if (t < 15.0f) {
@@ -126,14 +125,13 @@ void clCSPartsHandle::Update() {
  * frames, and the SELECT caption pulsing every 60 frames on the side flag 4
  * picks. */
 void clCSPartsHandle::Draw() {
-    float t;
     float u;
     float dx;
     float dy;
     float sx;
     float opacity;
 
-    t = timer;
+    float t = timer;
     if (t < 24.0f) {
         DrawPartSprite(this, RES_SEL_WHEEL_0 + 2, alpha);
     } else if (t < 28.0f) {
@@ -244,14 +242,13 @@ void clCSPartsPedal::Update() {
  * lit picture fading in and out over it, and its caption pulsing. */
 void clCSPartsPedal::Draw() {
     float s;
-    float t;
     float sx;
     float opacity;
     float dx;
     float dy;
     float u;
 
-    t = timer;
+    float t = timer;
     if (t < 10.0f) {
         DrawPartSprite(this, RES_SEL_PEDALS_0, alpha);
     } else if (t < 14.0f) {

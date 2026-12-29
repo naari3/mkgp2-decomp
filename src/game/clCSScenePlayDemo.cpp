@@ -437,7 +437,7 @@ void DemoRace::Draw() {
         if (this->scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&this->scene);
-            clCamera_DebugDraw(this->scene);
+            this->scene->DebugDraw();
             this->lakitu->RenderJObjIfWithinRange();
             this->flag->Render();
             this->reverseFlag->Render();
@@ -544,7 +544,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" struct clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
+extern "C" clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
     return new clCSScenePlayDemo(demo, record);
 }
 

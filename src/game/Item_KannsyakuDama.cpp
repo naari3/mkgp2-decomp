@@ -73,8 +73,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self);
  * (Item_KannsyakuDama_PieceTick, variants 0..4) and is gone. */
 void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    int i;
-    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -98,8 +96,8 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         if (w->launch) {
             self->sprite.animated = 1;
             if (w->launch == ITEM_LAUNCH_RELEASE) {
-                for (i = 0; i < 5; i++) {
-                    o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
+                for (int i = 0; i < 5; i++) {
+                    ItemObject *o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
                         *(unsigned char *)&o->common.aliased =
@@ -120,7 +118,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         break;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
@@ -178,10 +176,8 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with sound 0x94
  * and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    DrawEffect *e;
-
     SoundMgr_PlaySE_Positional(0x94, self->position, 0);
-    e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
+    DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         e->work.driver = sub->target;
@@ -198,7 +194,6 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     float gy;
     int hit;
-    float pitch;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -289,8 +284,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {
                 if (self->position.y < 1.5f * self->scale + gy) {
                     self->position.y = 1.5f * self->scale + gy;
-                    pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
-                                                         1.5f * self->scale);
+                    float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
+                                                               1.5f * self->scale);
                     Vec3_Set(&n, 0.0f, 1.0f, 0.0f);
                     Vec2_RotateX(&n, &n, pitch);
                     Vec2_RotateY(&n, &n, self->rotation.y);

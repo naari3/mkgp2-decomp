@@ -1424,15 +1424,13 @@ void clModelGroup::Append(clModelGroup *node) {
  * cull scale becomes -20 on Rainbow, -50 elsewhere, when a list is found.
  * model is only tested for null. */
 clModelMgr::clModelMgr(clNormal3D *model) {
-    const ModelEntry *e;
-    float scale;
     zones = 0;
     groups = 0;
     if (model == 0) {
         return;
     }
-    e = 0;
-    scale = -50.0f;
+    const ModelEntry *e = 0;
+    float scale = -50.0f;
     switch (g_cupId) {
     case CUP_MR:
         switch (g_courseVariantIdx) {

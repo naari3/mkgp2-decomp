@@ -51,14 +51,13 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
  * 10 frames, then the nine digits one after another, 2 frames apart; the
  * banner is drawn over them. */
 inline void clCSResultTA::DrawRank(float alpha) {
-    int i;
     float t;
     LUT_Sin12Bit(3.0f * this->blinkT);
     if (this->slideT > 10.0f) {
         t = 1.0f - Saturate<float>((this->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
         Draw2D_SpriteRGBA(this->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, 0x9A4, 0);
     }
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         if (!(this->slideT < 10.0f + 2.0f * (float)i)) {
             t = Saturate<float>((this->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
             if (0.0f == t) {
@@ -81,7 +80,6 @@ inline void clCSResultTA::DrawRank(float alpha) {
 }
 
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
-    int i;
     layer = ly;
     timer = 0.0f;
     slideT = 0.0f;
@@ -93,10 +91,10 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     cardInReader = Card_IsCardInReader();
     ghostAppeared = RoundResult_GetInstance()->firstClear;
     ghostMsg = 0;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         name[i] = 0;
     }
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         int res = Time_GetClockDigit(8 - i, time) + 0x998;
         digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->SetLayer(ly);
@@ -116,7 +114,6 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
 }
 
 clCSResultTA::~clCSResultTA() {
-    int i;
     StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
     if (goal != 0) {
         goal->Finish();
@@ -126,7 +123,7 @@ clCSResultTA::~clCSResultTA() {
     if (ghostMsg != 0) {
         delete ghostMsg;
     }
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         delete digits[i];
     }
 }
@@ -200,8 +197,6 @@ void clCSResultTA::Update() {
         }
         break;
     case STATE_RECORD_IN: {
-        TaEntry *e;
-        clRankLog *p;
         this->timer += 1.0f;
         DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         t = this->timer;
@@ -215,9 +210,9 @@ void clCSResultTA::Update() {
         }
         Draw2D_Sprite(this->layer, x, 60.0f, 0x8AE, 0);
         this->unused6C = 0;
-        e = TaRecord_GetEntry_Current(this->rank);
+        TaEntry *e = TaRecord_GetEntry_Current(this->rank);
         wcscpy((unsigned short *)e, (const unsigned short *)this->name);
-        p = teSingleton<clRankLog>::GetInstance();
+        clRankLog *p = teSingleton<clRankLog>::GetInstance();
         if (p != 0) {
             int ra;
             int rb;

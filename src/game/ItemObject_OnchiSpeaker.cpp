@@ -297,9 +297,6 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     float m[4][4];
     Vec root;
     Vec kart;
-    DrawEffect *smoke;
-    ItemEffectBus *input;
-    float yaw;
 
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -333,7 +330,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
                 break;
             }
         } else if (state->timers[2] == 0) {
-            smoke = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
+            DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
                 smoke->work.driver = state->target;
@@ -351,13 +348,13 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Vec local = { 0.0f, 20.0f, 15.0f };
         Vec2_RotateY(&local, &local, 1.0471973f * sinf(state->u18.angle));
         Mtx44_TransformVec3(&local, m, local);
-        yaw = Vec3_HorizontalYawTo(&item->position, &root);
+        float yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
         item->rotation.x = Angle_Wrap(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
         item->rotation.y =
             Angle_Wrap(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
-            input = state->target->itemBus;
+            ItemEffectBus *input = state->target->itemBus;
             if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
                 state->timers[0] = 0;
             }

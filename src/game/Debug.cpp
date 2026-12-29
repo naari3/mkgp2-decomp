@@ -12,10 +12,9 @@
 void DebugPrintf(const char *fmt, ...) {
     char buf[1028];
     va_list args;
-    int enabled;
 
     if (g_backupData.options.debugDisplay != 0) {
-        enabled = OSDisableInterrupts();
+        int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);
         va_end(args);
