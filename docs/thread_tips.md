@@ -15730,6 +15730,27 @@ at a time and then all together. What is left as a private helper:
   `(BackupData *)&g_backupData` were there to keep a value in a register of its
   own; `const int cup = g_cupId;` and `BackupData *const calibration =
   &g_backupData;` do the same and say so.
+  The same holds for a pointer that was made untyped so that converting it
+  gives a copy (12-29: `void *db`, `static CupIndexAt(const void *cup)`,
+  `TexMgr_Apply(void *)`): write `T *const p = ..;`, or make the parameter of
+  an inlined function const itself (`T *const p`). For a function of its own
+  the const parameter is not enough, the copy has to be a local.
+- **A cast to `unsigned char` for one store is a setter.** `*(unsigned char
+  *)&o->common.aliased = w->aliased;` (seven items) is
+  `o->common.SetAliased(w->aliased)` with an `unsigned char` parameter on a
+  signed char member; the parameter's type gives the store without `extsb`.
+- **`x = 0; x = 1;` in the target is `x = 0; x++;`.** The compiler drops the
+  first of two plain stores, but not one that a `++` reads back and folds.
+  clEzTop had a volatile declaration of g_raceCounter for this, and with it
+  its own copy of clGame.h.
+- **`p = new T; if (p) { p->a = ..; }` is a constructor,** and
+  `T *self = g; if (self) { if (self->sprite) delete self->sprite; delete
+  self; }` a destructor (ItemDisplay, RumbleState, CardCreateState). In the
+  shadow boxes (BBox::Insert) a constructor changes what is inlined.
+- Finding such casts: take each cast out and compile. "Does not compile" is a
+  real conversion, "same object" is one too many, "compiles but differs" is a
+  hand form worth a look (about 110 in src/game on 12-29, half of them int
+  conversions that belong there).
 - **Locals declared where they get their first value.** `KartMovement *mv; ...
   mv = movement.get();` and `int i; for (i = 0; ...)` came from the time when
   each function was matched as C. `tools/helpers/source_sweep.py decl` moves the
