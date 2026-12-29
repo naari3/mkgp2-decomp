@@ -16,7 +16,7 @@ typedef struct BackupSchedule {
 } BackupSchedule;
 
 /* What the backup keeps for the card reader and printer. One struct: the test
- * pages copy it whole (TestPage::keptCard), and the capture code addresses
+ * pages copy it whole (clTestMode::keptCard), and the capture code addresses
  * `player` from it (CardBackup_Capture). Padding stays unnamed so that a
  * copy leaves it out. */
 typedef struct CardBackup {

@@ -519,7 +519,7 @@ extern "C" unsigned char ServiceButton_Handler() {
             AcLib_DisableCoinInput();
             clTestMode *menu=new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
-            while (menu->pageId!=0x20) {
+            while (menu->next!=TESTPAGE_NONE) {
                 Timer_Decrement();
                 PCBComm_Process(1,1);
                 Frame_PostDrawOverlay();
