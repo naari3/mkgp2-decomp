@@ -413,9 +413,9 @@ void Backup_PublishShadowCopy(void) {
 }
 
 /* Fills the backup working copy with the factory settings: game options,
- * calibration defaults and the coin/credit counters read back from the
- * coin unit, then stamps it with the current time.  Returns 0 when the
- * backup is unavailable or busy. */
+ * calibration defaults and the coin/credit counters read back from the coin
+ * unit, then stamps it with the current time. Returns 0 when the backup is
+ * unavailable or busy. */
 int Backup_LoadFromMemoryOrInit(void)
 {
     CoinStats coins;

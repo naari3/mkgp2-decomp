@@ -528,8 +528,8 @@ int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
     return count;
 }
 
-/* Blend two JObj transforms into a third one.  Position and scale are
- * linearly interpolated; the rotation is lerped along the shorter arc (src's
+/* Blend two JObj transforms into a third one. Position and scale are linearly
+ * interpolated; the rotation is lerped along the shorter arc (src's
  * quaternion is compared against dst's and dst's is negated when the sum is
  * shorter than the difference). */
 void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,

@@ -89,7 +89,7 @@ GXChannel::~GXChannel() {
  * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
  * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
  * setupArrayDesc/setupVtxDesc loops without the "previous list" cache) and
- * applies its cull mode.  Returns 0 when the channel is already bound.
+ * applies its cull mode. Returns 0 when the channel is already bound.
  */
 int GXChannel::Bind() {
     if (bound == 1) {
