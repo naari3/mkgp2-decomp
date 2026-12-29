@@ -32,6 +32,10 @@ public:
     Vec offset;
     virtual void Update();
     virtual void Draw();
+    void Animate() {
+        HSD_JObjReqAnimAll(jobj, frame);
+        HSD_JObjAnimAll(jobj);
+    }
 
     clModel(clNormal3D *obj, ModelDef *d) {
         next = 0;
@@ -117,8 +121,7 @@ public:
         }
         if (def->flags & 2) {
             if (def->flags & 1) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
@@ -129,8 +132,7 @@ public:
         PSVECAdd(&p, &offset, &p);
         if (Cull_SphereVisibleEx(&p, &view, def->height)) {
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
@@ -172,8 +174,7 @@ public:
         }
         if (def->flags & 2) {
             if (def->flags & 1) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, &param->pos);
             HSD_JObjSetRotationX(jobj, param->rotX);
@@ -186,8 +187,7 @@ public:
         PSVECAdd(&pos, &offset, &pos);
         if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, &param->pos);
             HSD_JObjSetRotationX(jobj, param->rotX);
@@ -237,8 +237,7 @@ public:
         }
         if (def->flags & 2) {
             if (def->flags & 1) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
@@ -248,8 +247,7 @@ public:
         PSVECAdd(&pos, &offset, &pos);
         if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
             if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-                HSD_JObjReqAnimAll(jobj, frame);
-                HSD_JObjAnimAll(jobj);
+                Animate();
             }
             HSD_JObjSetTranslate(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
@@ -1701,8 +1699,7 @@ inline void clModel::Draw() {
     PSVECAdd(&pos, &offset, &pos);
     if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
         if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-            HSD_JObjReqAnimAll(jobj, frame);
-            HSD_JObjAnimAll(jobj);
+            Animate();
         }
         HSD_JObjDispAll(jobj, 0, 7, 0);
     }
