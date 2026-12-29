@@ -35,7 +35,6 @@
  * and ITEM_SMALL_EXPLOSION, a third of its size, which hits nothing), the
  * smoke clouds (Item_Tick_SmokeCloud) and the surprise ball's burst
  * (ITEM_BIKUURI_BALL_HIT, 10 frames). */
-#define EFFECT (w->fx)
 
 /* An explosion (SE_EXPLOSION and its effect): the bomb's (ITEM_BOMB_EXPLOSION,
  * radius 65) hits every kart in reach for one frame; the smaller one (19.5)
@@ -112,10 +111,10 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->hitPriority = 1;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
-        EFFECT = DrawEffect_SpawnDirect(Effect_ItemSmokeSwarm_Update);
-        if (EFFECT) {
-            EFFECT->variant = self->kind;
-            Vec3_Copy(&EFFECT->pos, &self->position);
+        w->fx = DrawEffect_SpawnDirect(Effect_ItemSmokeSwarm_Update);
+        if (w->fx) {
+            w->fx->variant = self->kind;
+            Vec3_Copy(&w->fx->pos, &self->position);
         }
         w->timers[0] = 900;
         self->AddHitEntry();
@@ -181,8 +180,8 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         }
         if (self->RemoveHitEntry(w->timers[0])) {
             self->HitOff();
-            EFFECT->finished = 1;
-            EFFECT = 0;
+            w->fx->finished = 1;
+            w->fx = 0;
             self->FreeToPool();
             return;
         }
@@ -194,21 +193,21 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             case ITEM_REACT_HIT_KART:
             case ITEM_REACT_ITEM_HIT:
             case ITEM_REACT_TIMEOUT:
-                Vec3_Copy(&EFFECT->vel, &self->velocity);
-                EFFECT->work.driver = w->target;
-                EFFECT->finished = 1;
-                EFFECT = 0;
+                Vec3_Copy(&w->fx->vel, &self->velocity);
+                w->fx->work.driver = w->target;
+                w->fx->finished = 1;
+                w->fx = 0;
                 break;
             case ITEM_REACT_TETHER:
-                EFFECT->work.driver = w->target;
-                EFFECT->finished = 2;
-                EFFECT = 0;
+                w->fx->work.driver = w->target;
+                w->fx->finished = 2;
+                w->fx = 0;
                 self->sprite.alpha = 0.0f;
                 break;
             case ITEM_REACT_PUSHED:
-                EFFECT->work.target = self->hitBy;
-                EFFECT->finished = 3;
-                EFFECT = 0;
+                w->fx->work.target = self->hitBy;
+                w->fx->finished = 3;
+                w->fx = 0;
                 self->sprite.alpha = 0.0f;
                 break;
             }
@@ -227,8 +226,8 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         return;
     }
     self->Move();
-    if (EFFECT) {
-        Vec3_Copy(&EFFECT->pos, &self->position);
+    if (w->fx) {
+        Vec3_Copy(&w->fx->pos, &self->position);
     }
     ItemObject_TickTimers(w->timers);
 }

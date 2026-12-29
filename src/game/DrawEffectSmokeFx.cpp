@@ -28,8 +28,6 @@
 #include "game/KartPosition.h"
 #include "game/Lerp.h"
 
-#define CH (d->children[i])
-
 /* The offset and child-size products are separate: each rounds to float. */
 static float ChildLineScale(float inverseLength, float offset, float childScale, float factor) {
     offset *= inverseLength;
@@ -740,20 +738,20 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         riseHeight = 3.0f * scale;
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
-            if (CH != 0) {
-                CH->slot.alpha = alpha;
+            if (d->children[i] != 0) {
+                d->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:
-                    CH->scale = scale;
+                    d->children[i]->scale = scale;
                     break;
                 case ITEM_ONBORO_HANDLE:
-                    CH->scale = childScaleA;
+                    d->children[i]->scale = childScaleA;
                     break;
                 case ITEM_DEKATIBI_TIYA:
-                    CH->scale = childScaleB;
+                    d->children[i]->scale = childScaleB;
                     break;
                 case ITEM_KAKUKAKU_TIYA:
-                    CH->scale = childScaleB;
+                    d->children[i]->scale = childScaleB;
                     break;
                 }
                 switch (variant) {
@@ -771,28 +769,28 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
                 len = Vec3_Magnitude(&dir);
                 len = 1.0f / len;
-                Vec3_Scale(ChildLineScale(len, offs[i], CH->scale, lineFactor), &dir, &dir);
-                Vec3_Add_DestFirst(&CH->pos, &this->pos, &dir);
+                Vec3_Scale(ChildLineScale(len, offs[i], d->children[i]->scale, lineFactor), &dir, &dir);
+                Vec3_Add_DestFirst(&d->children[i]->pos, &this->pos, &dir);
                 if (i != 0) {
-                    float phase = CH->work.ramp.t;
+                    float phase = d->children[i]->work.ramp.t;
                     phase += 1.0f / 120.0f;
                     if (1.0f < phase) {
                         phase = 0.0f;
-                        CH->rot.z = Rand_Angle(-180.0f, 180.0f);
+                        d->children[i]->rot.z = Rand_Angle(-180.0f, 180.0f);
                     }
-                    CH->work.ramp.t = phase;
-                    CH->pos.y += riseHeight * phase + -1.0f;
-                    CH->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + CH->rot.z);
+                    d->children[i]->work.ramp.t = phase;
+                    d->children[i]->pos.y += riseHeight * phase + -1.0f;
+                    d->children[i]->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + d->children[i]->rot.z);
                     float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
-                    CH->slot.alpha *= (1.0f + wave) / 2.0f;
+                    d->children[i]->slot.alpha *= (1.0f + wave) / 2.0f;
                 }
                 if (i != 0) {
-                    CH->slot.alpha = 0.0f;
+                    d->children[i]->slot.alpha = 0.0f;
                 }
-                CH->slot.SetPositionFromVec(CH->pos);
-                CH->slot.SetRotationZ(CH->rot.z);
-                CH->slot.SetScaleUniform(CH->scale);
-                CH->slot.visible = 1;
+                d->children[i]->slot.SetPositionFromVec(d->children[i]->pos);
+                d->children[i]->slot.SetRotationZ(d->children[i]->rot.z);
+                d->children[i]->slot.SetScaleUniform(d->children[i]->scale);
+                d->children[i]->slot.visible = 1;
             }
         }
     }
