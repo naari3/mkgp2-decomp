@@ -5,6 +5,7 @@
  * (Course_GetChallengeText), each waiting for the pedal. Built with -RTTI on
  * -inline deferred: the unit emits the base list, vtable, names and records
  * of the class. */
+#include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
@@ -169,7 +170,7 @@ void clCSPartsChallenge::Update() {
         break;
     case CHALLENGE_TITLE_WAIT:
         if (stateTimer == 0.0f) {
-            anims[0]->Reload(444);
+            anims[0]->Reload(SPR_TAB_RES_MSG_TOCH);
             OpenPedal();
         }
         if ((stateTimer += 1.0f) > 300.0f || pressed) {

@@ -697,8 +697,11 @@ unsigned char KartDriver::IsFirstPersonViewer()
     return 0;
 }
 
+/* The kart (race or CPU, not `exclude`) within `radius` of pos and `cone` to
+ * either side of yaw: the nearest with byDistance, else the one closest to the
+ * direction. 0 when there is none. */
 KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, int byDistance,
-float yaw, float cone, float radius)
+    float yaw, float cone, float radius)
 {
     KartDriver *best = 0;
     float bestAngle;
@@ -872,7 +875,7 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
  * (raised by heightAdjustment), or from the ground as far behind when there
  * is none ahead; 0 with neither. */
 float Item_ProbeForwardGroundPitch(Vec origin, float yaw,
-float distance, float heightAdjustment)
+    float distance, float heightAdjustment)
 {
     Vec probe;
     float pitch = 0.0f;
@@ -894,8 +897,10 @@ float distance, float heightAdjustment)
     return pitch;
 }
 
+/* The same across yaw: the slope from origin to the ground `distance` to one
+ * side, or to the other side when there is none. */
 float Item_ProbeLateralGroundPitch(Vec origin, float yaw,
-float distance, float heightAdjustment)
+    float distance, float heightAdjustment)
 {
     Vec probe;
     float pitch = 0.0f;
@@ -961,7 +966,7 @@ int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
 }
 
 void Item_ComputeYawRelativeApproach(Vec *out, KartDriver *kart,
-Vec position, Vec direction)
+    Vec position, Vec direction)
 {
     Vec approach;
     Vec kartPosition;
@@ -1299,8 +1304,10 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
 }
 
+/* A launch velocity of `length` along yaw, following the slope of the ground 20
+ * units ahead, then tipped by `bend`. */
 static void BendLaunchVelocity(Vec *velocity, Vec position,
-float yaw, float length, float bend)
+    float yaw, float length, float bend)
 {
     Vec probe;
     float heightA, heightB;
@@ -1324,7 +1331,7 @@ float yaw, float length, float bend)
 }
 
 inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
-float matrix[4][4], float inverse[4][4]) {
+    float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
     KartDriver_ReadMatrix(matrix, kart);
@@ -1364,6 +1371,8 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     }
 }
 
+/* Speeds the item up by `increment` to at most maxSpeed, keeping its direction
+ * (its own heading when it stands still); it stops when the speed falls to 0. */
 void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
 {
     if (this == 0) {
@@ -1379,16 +1388,16 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
             float inverseSpeed = 1.0f / speed;
             Vec3_Scale(inverseSpeed * nextSpeed, &velocity, &velocity);
         } else {
-            Vec3_Set(&velocity, 0.0f, 0.0f,
-                nextSpeed);
+            Vec3_Set(&velocity, 0.0f, 0.0f, nextSpeed);
             Vec2_RotateY(&velocity, &velocity, rotation.y);
         }
     } else {
-        Vec3_Set(&velocity, 0.0f, 0.0f,
-            0.0f);
+        Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
     }
 }
 
+/* Turns the velocity towards the target HomingSteerAngle finds. The heading
+ * steered from is *yaw, which gets the new one, or without it the velocity's. */
 void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
 {
     float currentYaw;
@@ -1410,6 +1419,7 @@ void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
     }
 }
 
+/* Moves the scale a tenth of the way to `scalar`. */
 void ItemObject::EaseScale(float scalar)
 {
     if (this != 0) {
@@ -1521,12 +1531,10 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
     float minimumY;
     if (this != 0) {
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
-        if (manager->FindWarpZone(position.x, position.y,
-            position.z) != -1) {
+        if (manager->FindWarpZone(position.x, position.y, position.z) != -1) {
             return 0;
         }
-        if (manager->FindDashZone(position.x, position.y,
-            position.z) != -1) {
+        if (manager->FindDashZone(position.x, position.y, position.z) != -1) {
             return 0;
         }
         if (ItemObject_GetGroundTypeAt(position, &groundY) != 0) {
@@ -1547,22 +1555,24 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
         return 0;
     }
     /* No this: the target returns what it was given (r3 untouched), as a
- * function that ends without a return statement does. */
+     * function that ends without a return statement does. */
     return (int)this;
 }
 
+/* A thrown item's step over the ground: *height moves to targetHeight by
+ * heightStep, and the velocity follows the ground at that height, or falls
+ * by gravity where the ground drops away. 0 in a warp or dash zone and
+ * where there is no ground. */
 int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity)
 {
     Vec nextPosition;
     float groundY;
     if (this != 0) {
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
-        if (manager->FindWarpZone(position.x, position.y,
-            position.z) != -1) {
+        if (manager->FindWarpZone(position.x, position.y, position.z) != -1) {
             return 0;
         }
-        if (manager->FindDashZone(position.x, position.y,
-            position.z) != -1) {
+        if (manager->FindDashZone(position.x, position.y, position.z) != -1) {
             return 0;
         }
         Vec3_Add_DestFirst(&nextPosition, &position, &velocity);
@@ -1586,7 +1596,7 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
         return 0;
     }
     /* No this: the target returns what it was given (r3 untouched), as a
- * function that ends without a return statement does. */
+     * function that ends without a return statement does. */
     return (int)this;
 }
 
@@ -1670,6 +1680,7 @@ void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *
     }
 }
 
+/* Moves pos half a unit along dir, on the ground plane. */
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 {
     Vec step;

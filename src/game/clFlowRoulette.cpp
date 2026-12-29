@@ -380,7 +380,7 @@ int clFlowRoulette::Update() {
             }
         }
         if (intro == 16) {
-            groups[3]->Reload(70);
+            groups[3]->Reload(SPR_ANI_GREEN_PLATE01_LOOP);
             groups[3]->sprite->SetLoop(1);
             if (stage == STAGE_SPIN) {
                 SpriteGroup_CreateOrInit(&groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
@@ -481,7 +481,7 @@ int clFlowRoulette::Decide() {
         ++stage;
         if (stage == STAGE_PRESSED) {
             if (groups[4]) {
-                groups[4]->Reload(84);
+                groups[4]->Reload(SPR_ANI_ITEMRU_MSG01_END);
                 groups[4]->sprite->layer = 6;
                 groups[4]->sprite->SetLoop(0);
             }
@@ -506,7 +506,7 @@ int clFlowRoulette::Decide() {
         } else if (120.0f == (float)countdown) {
             StopSlot(2);
             ShowRow(1);
-            groups[3]->Reload(69);
+            groups[3]->Reload(SPR_ANI_GREEN_PLATE01_END);
             SpriteHandle_SetCornerAlpha(sprite[0], 0);
         } else if (countdown == 0) {
             SetRumbleOutput(0, 0);
@@ -534,7 +534,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     Sprite *sprite;
     SpriteAnimSample pos;
 
-    groups[slot]->Reload(83);
+    groups[slot]->Reload(SPR_ANI_ITEMINFO_CARD_OK);
     groups[slot]->sprite->Preload();
     groups[slot]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
     int n = Item_GetOverlayIcon(item);

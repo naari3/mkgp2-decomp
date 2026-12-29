@@ -214,9 +214,9 @@ void clCSPartsGetTitle::run() {
             texts[0]->color = 0xFFFFFF00 | (unsigned char)((int)(255.0f * a));
         }
         if (timer >= 15.0f) {
-            anims[2]->Reload(0x1dd);
+            anims[2]->Reload(SPR_TAB_TITLE_FONT_LOOP);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
-            anims[0]->Reload(0x1c1);
+            anims[0]->Reload(SPR_TAB_SGPLATE);
             anims[1]->sprite->alpha = 1.0f;
             texts[0]->color = 0xFFFFFFFF;
             state = STATE_RUMBLE;
@@ -235,7 +235,7 @@ void clCSPartsGetTitle::run() {
                 state = STATE_ASK_IN;
                 SpriteHandle_SetCornerAlpha(sprite, 0);
                 SpriteHandle_SetActiveFlag(sprite, 1);
-                anims[2]->Reload(0xc7);
+                anims[2]->Reload(SPR_ANI_TITLE_FONT_END);
                 anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
                 prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
                 Prompt_PlaceAtBottom(prompt);
@@ -265,7 +265,7 @@ void clCSPartsGetTitle::run() {
             anims[1]->sprite->y = y;
         }
         if (timer == 15.0f) {
-            anims[2]->Reload(0xc8);
+            anims[2]->Reload(SPR_ANI_TITLE_FONT_START);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
         }
         if (timer >= 20.0f) {
@@ -276,7 +276,7 @@ void clCSPartsGetTitle::run() {
         if (timer >= 30.0f) {
             state = STATE_ASK;
             timer = 0.0f;
-            anims[2]->Reload(0x1dd);
+            anims[2]->Reload(SPR_TAB_TITLE_FONT_LOOP);
             anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_REPLACE_TITLE);
             detail = new ChoicePanel(0, 1, 0);
             detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
