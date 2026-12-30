@@ -3077,11 +3077,7 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
 void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(15) % 3) {
-        case 0: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1); break;
-        case 1: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2); break;
-        case 2: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3); break;
-        }
+        self->BindNote();
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 3.0f);
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
@@ -3163,11 +3159,7 @@ void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self) {
 void KartFx_KlaxonNote_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(15) % 3) {
-        case 0: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1); break;
-        case 1: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2); break;
-        case 2: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3); break;
-        }
+        self->BindNote();
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f)));
         self->slot.alpha = 1.0f;

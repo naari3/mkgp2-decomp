@@ -137,17 +137,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     default:
         break;
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(15) % 3) {
-        case 0:
-            self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1);
-            break;
-        case 1:
-            self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2);
-            break;
-        case 2:
-            self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
-            break;
-        }
+        self->BindNote();
         self->work.driver->GetRootMatrix44(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);

@@ -230,6 +230,7 @@ struct DrawEffect {
     void GoTo(int state);
     void MoveTowardCamera(float distance);
     void BindEither(int a, int b);
+    void BindNote();
     void FadeOut(float step);
     int FadeStep(float step);
     int FadeStepToZero(float step);

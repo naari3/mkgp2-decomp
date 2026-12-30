@@ -1,6 +1,7 @@
 #ifndef GAME_DRAWEFFECTSLOTINLINE_H
 #define GAME_DRAWEFFECTSLOTINLINE_H
 
+#include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/Item.h"
 
@@ -127,6 +128,22 @@ inline void DrawEffect::BindEither(int a, int b)
         slot.BindResourceEx(a);
     } else {
         slot.BindResourceEx(b);
+    }
+}
+
+/* One of the three musical notes, at random. */
+inline void DrawEffect::BindNote()
+{
+    switch (Rand_RangeIntMax(15) % 3) {
+    case 0:
+        slot.BindResourceEx(FXMODEL_KLAXON_NOTE1);
+        break;
+    case 1:
+        slot.BindResourceEx(FXMODEL_KLAXON_NOTE2);
+        break;
+    case 2:
+        slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
+        break;
     }
 }
 
