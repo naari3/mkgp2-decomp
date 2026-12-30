@@ -5,9 +5,9 @@
 
 struct ItemSuppressionEntry {
     KartCond cond;
-    int item;
-    int minValue;
-    int maxValue;
+    int remainingLaps; /* laps left + 1, -1 for any */
+    int minWaypoint;   /* the waypoint index range */
+    int maxWaypoint;
 };
 
 #endif /* GAME_TYPES_ITEMSUPPRESSIONENTRY_H */

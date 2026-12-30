@@ -854,9 +854,9 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int rank;
     int laps = g_totalLaps - ctrl->GetDriver()->lap;
-    int difference = ctrl->GetWaypointIndex();
+    int waypoint = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
-    if (!AI_CheckItemSuppression(kart, laps, difference)) return;
+    if (!AI_CheckItemSuppression(kart, laps, waypoint)) return;
     int hitTimer;
     Decrement(ctrl->hitTimer, hitTimer);
     ctrl->hitTimer = hitTimer;
@@ -1109,11 +1109,11 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
         ctrl->itemTimer = timer;
         if (decisionValue <= 0) {
             int laps = g_totalLaps - ctrl->GetDriver()->lap;
-            int difference = ctrl->GetWaypointIndex();
+            int waypoint = ctrl->GetWaypointIndex();
             decisionValue = ctrl->GetDriver()->rank;
             int use = 0;
             KartDriver *target = ctrl->GetDriver();
-            if (AI_CheckItemSuppression(kart, laps, difference)) {
+            if (AI_CheckItemSuppression(kart, laps, waypoint)) {
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {
