@@ -3084,6 +3084,8 @@ void KartFx_Star_Update(DrawEffect *self) {
     for (i = 0; i < 3; ++i) {
         float yaw[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
         float pitch[3] = { DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(10.0f) };
+        /* Per character; the last two have no entry
+         * (docs/notes/original_bugs.md). */
         Vec offsets[11] = {
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 5.0f, 4.0f },

@@ -7,7 +7,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 
-struct PakkunFlowerReturnState {
+struct PakkunFlowerHunt {
     unsigned char state;
     unsigned char step;
 };
@@ -81,7 +81,7 @@ struct ItemObject {
         unsigned char work[0x100];
         ItemWorkCommon common;
         PakkunFlowerWork pakkunFlower;
-        struct PakkunFlowerReturnState flowerReturn;  /* hand part of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
+        struct PakkunFlowerHunt flowerHunt;  /* head of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
         struct {
             unsigned char pad_00[0x20];
             float radiusScale;  /* scales both ends of the kart collision cone */

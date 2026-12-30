@@ -5599,3 +5599,9 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `ambienceOn`; clCGamePC `visible` -> `started`, `resultTimer` -> `resultFrame`; `RIRivalInfo::driftBoost` ->
   `startBoost`; clCGameDemo* `normal` -> `map`; clCGameDemoKP `extra` -> `boss`, `joint` -> `bossJoint`, `anchor` ->
   `playerJoint`.
+- 2026-12-30 (fable thread), item files re-read: `Item_JigenBakudan_OnHitFlush` -> `_GoOff`, `Item_JigenBakudan_OnImpact`
+  -> `_FallAndFade`, `Item_PakkunFlower_ReturnAndAcquireTarget` -> `_Hunt`, `Item_PakkunFlower_LaunchAndTickStateMachine`
+  -> `_HeldThrownPlanted`, `Item_SpawnHitBurstParticles` -> `Item_RakugakiPen_SplashInk`. Data: `g_pumpAnimA/B...` ->
+  `g_pumpBody/NozzleScale...` (Ch8/9/10 are X/Y/Z). Members: `PakkunFlowerWork::hand` -> `head` (the plant's head),
+  `pace` -> `headScale`; `ItemObject::flowerReturn` -> `flowerHunt`; `HarisenbonWork::smoke` -> `starRing`;
+  `KPPlayerKart` `hand` -> `pose`, `effect` -> `blendPose`, `parts` -> `anims`. Type `PaceKey` -> `ScaleCurve4`.

@@ -160,7 +160,7 @@ static inline void TickInHand(ItemObject *self, ItemWorkCommon *work) {
  * hit or a wall, and reacts to each; a reflector shield turns it aside. */
 void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
 {
-    Vec hand, wall;
+    Vec head, wallNormal;
     int alive, hitGround;
     float height, angle;
     switch (self->step) {
@@ -218,8 +218,8 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             self->HitOff();
             SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
             SplashCream(self, work, PIESPLASH_UP, 0.0f);
-            work->target->GetJointTranslation(KARTJOINT_HEAD, &hand);
-            if (Vec3_Distance(&self->position, &hand) < 20.0f) {
+            work->target->GetJointTranslation(KARTJOINT_HEAD, &head);
+            if (Vec3_Distance(&self->position, &head) < 20.0f) {
                 PieItem_React(self, ITEM_REACT_HIT_KART);
                 return;
             }
@@ -265,11 +265,11 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             PieItem_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&wall)) {
+        if (self->CheckWallCollision(&wallNormal)) {
             self->Stop();
             if (self->subStep == PIE_FLY || self->subStep == PIE_FALL) {
                 self->HitOff();
-                work->wallYaw = Vec3_ToYaw(&wall);
+                work->wallYaw = Vec3_ToYaw(&wallNormal);
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
                 angle = work->wallYaw;
                 SplashCream(self, work, PIESPLASH_BACK, angle);
@@ -406,14 +406,14 @@ void Item_Pie_SplatOnFace(ItemObject *self, ItemWorkCommon *work)
 {
     Matrix44 world;
     Matrix44 inverse;
-    Vec hand;
+    Vec head;
     work->target->GetJointMatrix44(KARTJOINT_HEAD, world.m);
-    Mtx44_GetTranslation_ColMajor(&hand, world.m);
+    Mtx44_GetTranslation_ColMajor(&head, world.m);
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         float yaw = Vec3_ToYaw(&self->velocity);
         for (;;) {
-            if (Math_FAbs(Vec3_HorizontalYawTo(&self->position, &hand) - yaw) < DEG_TO_RAD(90.0f))
+            if (Math_FAbs(Vec3_HorizontalYawTo(&self->position, &head) - yaw) < DEG_TO_RAD(90.0f))
                 break;
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
         }
@@ -430,6 +430,8 @@ void Item_Pie_SplatOnFace(ItemObject *self, ItemWorkCommon *work)
     }
     case ITEM_STEP_RUN: break;
     }
+    /* How far from the head joint, per character; the last two have no entry
+     * (docs/notes/original_bugs.md). */
     float radius[11] = { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f };
     Vec3_Scale((1.0f / Vec3_Magnitude(&work->anchor)) *
         radius[work->target->GetCharaIndex()], &work->anchor, &work->anchor);
@@ -440,9 +442,9 @@ void Item_Pie_SplatOnFace(ItemObject *self, ItemWorkCommon *work)
     self->EaseScale(work->target->GetItemSizeFactor());
     Mtx44_TransformVec3(&self->position, world.m, work->anchor);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y,
-        Vec3_HorizontalYawTo(&self->position, &hand), DEG_TO_RAD(10.0f));
+        Vec3_HorizontalYawTo(&self->position, &head), DEG_TO_RAD(10.0f));
     self->rotation.x = AngleStepTowards_Shortest(self->rotation.x,
-        Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_PitchTo(&self->position, &hand)), DEG_TO_RAD(10.0f));
+        Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_PitchTo(&self->position, &head)), DEG_TO_RAD(10.0f));
     self->HideInFirstPerson(work->target);
 }
 
@@ -456,8 +458,8 @@ static void PieItem_OrbitBack(ItemObject *self, ItemWorkCommon *work)
     self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-/* The pie's end: it tips onto its side and turns towards angle more
- * and more slowly, its scale easing to 2, and fades after 10 frames. */
+/* Against a wall: it tips onto its side and turns to the way the wall faces
+ * more and more slowly, its scale easing to 2, and fades after 10 frames. */
 static void PieItem_SpinDown(ItemObject *self, ItemWorkCommon *work)
 {
     switch (self->step) {
@@ -475,7 +477,7 @@ static void PieItem_SpinDown(ItemObject *self, ItemWorkCommon *work)
     }
     work->turnRate *= 0.8f;
     self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, DEG_TO_RAD(90.0f), DEG_TO_RAD(10.0f));
-    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->angle, work->turnRate);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->wallYaw, work->turnRate);
     self->EaseScale(2.0f);
 }
 

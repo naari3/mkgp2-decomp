@@ -48,7 +48,7 @@ enum SealMissileAnim {
     SEALANIM_LET_GO = 4
 };
 
-/* Swings the can to and fro about its joint, between 60 and -150 degrees. */
+/* Swings the item to and fro about its joint, between 60 and -150 degrees. */
 static inline void SealMissile_SwayPitch(ItemObject *self, SealMissileWork *work) {
     if (Math_FAbs(self->rotation.x) < DEG_TO_RAD(90.0)) {
         work->pitchVel -= DEG_TO_RAD(0.5f);
@@ -70,7 +70,7 @@ static inline void SealMissile_SwayPitch(ItemObject *self, SealMissileWork *work
     }
 }
 
-/* Lets the can fall from the joint at rootPos, turning. */
+/* Lets the item fall from the joint at rootPos, turning. */
 static inline void SealMissile_SwingOff(ItemObject *self, SealMissileWork *work, const Vec &rootPos) {
     work->motion.y += -0.2f;
     Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->motion);
@@ -78,7 +78,7 @@ static inline void SealMissile_SwingOff(ItemObject *self, SealMissileWork *work,
     Angle_TurnBy(self->rotation.x, -5.0f);
 }
 
-/* Turns the can's yaw and pitch toward target, 3 degrees a frame. */
+/* Turns the item's yaw and pitch toward target, 3 degrees a frame. */
 static inline void SealMissile_TurnToward(ItemObject *self, const Vec &target) {
     self->rotation.y = AngleStepTowards_Shortest(
         self->rotation.y, Vec3_HorizontalYawTo(&self->position, &target), DEG_TO_RAD(3.0f));
@@ -335,7 +335,8 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *work) {
 
 /* Bounce-off/settle motion of a dropped item. Bound to a kart it keeps its
  * offset and falls; free it settles on the ground. It fades out after 10
- * frames (at once after ITEM_REACT_TIMEOUT) and spins by kind. */
+ * frames (at once after ITEM_REACT_TIMEOUT) and tumbles by
+ * its reaction. */
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -386,11 +387,10 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *work) {
     EaseToFlightScale(self);
 }
 
-/* The steps of the cans on the kart they hit (0 is ITEM_STEP_SETUP), in
- * both clamp ticks. */
+/* The steps of either item on the kart it hit (0 is ITEM_STEP_SETUP). */
 enum SealMissileClampStep {
     SEALMISSILE_MOVE_ON = 1, /* drawn onto the clamp point */
-    SEALMISSILE_CLAMPED = 2, /* held there for 1200 frames */
+    SEALMISSILE_CLAMPED = 2, /* held there, the jump seal for up to 1200 frames, the cans for 10 */
     SEALMISSILE_DROP = 3     /* dropped and faded out */
 };
 
@@ -518,8 +518,8 @@ static inline void SwingUp(SealMissileWork *work) {
     }
 }
 
-/* 10 frames in, the clamp ends either way (sic); a kart struck by another
- * item throws the seal off. */
+/* 10 frames in, the cans come off, whether the kart was struck by another item
+ * or not (docs/notes/original_bugs.md). */
 static inline void CheckShakenOff(SealMissileWork *work) {
     if (work->timers[2] == 0) {
         if (work->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
@@ -530,7 +530,7 @@ static inline void CheckShakenOff(SealMissileWork *work) {
     }
 }
 
-/* Clamped to the kart: the seal lies still from here on. */
+/* The cans hang on the kart from here on. */
 static inline void StartClamped(ItemObject *self, SealMissileWork *work, Vec &fwd) {
     self->sprite.HideJoint("item_null2_joint");
     self->sprite.SetMatrixSourceEnabled(1);
@@ -549,7 +549,7 @@ static inline void StartClamped(ItemObject *self, SealMissileWork *work, Vec &fw
     self->subStep++;
 }
 
-/* The seal leans no further than 45 degrees to either side. */
+/* The cans lean no further than 45 degrees to either side. */
 static inline void LimitRoll(ItemObject *self, SealMissileWork *work) {
     if (DEG_TO_RAD(45.0f) < Math_FAbs(self->rotation.z)) {
         if (0.0f < self->rotation.z) {
@@ -562,8 +562,8 @@ static inline void LimitRoll(ItemObject *self, SealMissileWork *work) {
 }
 
 /* The cans on the kart they hit: drawn onto the clamp point, then held there,
- * sparking from the coloured joints and playing SE_SEAL_MISSILE_CLAMP while
- * they last, then dropped and faded out. Sized by the kart's item size. */
+ * sparking from the coloured joints and playing SE_SEAL_MISSILE_CLAMP, for 10
+ * frames (CheckShakenOff), then dropped and faded out. Sized by the kart's item size. */
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
     float m[4][4];
     Vec pts[3];

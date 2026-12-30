@@ -327,10 +327,10 @@ enum KumoStep {
     KUMO_FADE = 3
 };
 
-static inline void ScaleCloud(ItemObject *self, const char *body, float scaleA, Vec &scaleB, float scaleC) {
-    self->sprite.SetJointScaleByName("item_model_joint", scaleA, scaleA, scaleA);
-    self->sprite.SetJointScaleByName(body, scaleB.x, scaleB.y, scaleB.z);
-    self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
+static inline void ScaleCloud(ItemObject *self, const char *body, float modelScale, Vec &bodyScale, float chn6Scale) {
+    self->sprite.SetJointScaleByName("item_model_joint", modelScale, modelScale, modelScale);
+    self->sprite.SetJointScaleByName(body, bodyScale.x, bodyScale.y, bodyScale.z);
+    self->sprite.SetJointScaleByName("item_me_chn6_joint", chn6Scale, chn6Scale, 1.0f);
 }
 
 inline void VecCurve5::GetKey(int i, Vec *out) {
@@ -399,10 +399,10 @@ static inline void Grow(ItemObject *self, CloudItemWork *work) {
 
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
  * (ITEMFX_THUNDER_SHOCK, SE_THUNDER_SHOCK), the snow and rain clouds start
- * their weather effect, with their looping sounds; it leaves when the kart's
+ * their weather effect (thunder and rain with a looping sound); it leaves when the kart's
  * item effect bit ends or the kart is struck. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *work) {
-    float scaleC;
+    float chn6Scale;
     ItemEffectBus *bus;
 
     switch (self->step) {
@@ -492,49 +492,49 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *work) {
         self->StartSpriteAnim(KUMOANIM_HELD);
     }
 
-    ScalarCurve4 curveA = { { 0.0f, 10.0f, 20.0f, 30.0f }, { 1.0f, 0.5f, 1.4f, 1.0f } };
-    VecCurve5 curveB = {
+    ScalarCurve4 modelCurve = { { 0.0f, 10.0f, 20.0f, 30.0f }, { 1.0f, 0.5f, 1.4f, 1.0f } };
+    VecCurve5 bodyCurve = {
         { 0.0f, 8.0f, 15.0f, 23.0f, 30.0f },
         { 1.0f, 1.3458f, 1.7f, 1.8f, 2.0f },
         { 1.0f, 0.8496f, 1.1158f, 0.9f, 1.0f },
         { 1.0f, 1.0817f, 0.9843f, 0.984f, 1.0f },
     };
-    Vec scaleB = { 1.0f, 1.0f, 1.0f };
-    float scaleA = 1.0f;
+    Vec bodyScale = { 1.0f, 1.0f, 1.0f };
+    float modelScale = 1.0f;
     if (self->sprite.anim == KUMOANIM_OVER_KART) {
         float x = self->sprite.frame;
-        curveA.Eval(x, &scaleA);
-        if (x <= curveB.t[0]) {
-            curveB.GetKey(0, &scaleB);
-        } else if (curveB.t[4] <= x) {
-            curveB.GetKey(4, &scaleB);
+        modelCurve.Eval(x, &modelScale);
+        if (x <= bodyCurve.t[0]) {
+            bodyCurve.GetKey(0, &bodyScale);
+        } else if (bodyCurve.t[4] <= x) {
+            bodyCurve.GetKey(4, &bodyScale);
         } else {
             for (int i = 0; i < 4; i++) {
-                if (curveB.t[i] <= x && x <= curveB.t[i + 1]) {
-                    float blend = (x - curveB.t[i]) * (1.0f / (curveB.t[i + 1] - curveB.t[i]));
-                    scaleB.x = blend * (curveB.x[i + 1] - curveB.x[i]) + curveB.x[i];
-                    scaleB.y = blend * (curveB.y[i + 1] - curveB.y[i]) + curveB.y[i];
-                    scaleB.z = blend * (curveB.z[i + 1] - curveB.z[i]) + curveB.z[i];
+                if (bodyCurve.t[i] <= x && x <= bodyCurve.t[i + 1]) {
+                    float blend = (x - bodyCurve.t[i]) * (1.0f / (bodyCurve.t[i + 1] - bodyCurve.t[i]));
+                    bodyScale.x = blend * (bodyCurve.x[i + 1] - bodyCurve.x[i]) + bodyCurve.x[i];
+                    bodyScale.y = blend * (bodyCurve.y[i + 1] - bodyCurve.y[i]) + bodyCurve.y[i];
+                    bodyScale.z = blend * (bodyCurve.z[i + 1] - bodyCurve.z[i]) + bodyCurve.z[i];
                 }
             }
         }
-        scaleC = (1.4f - 1.0f) * (x / 30.0f) + 1.0f;
+        chn6Scale = (1.4f - 1.0f) * (x / 30.0f) + 1.0f;
     } else {
-        curveB.GetKey(4, &scaleB);
-        scaleA = curveA.v[3];
-        scaleC = 1.4f;
+        bodyCurve.GetKey(4, &bodyScale);
+        modelScale = modelCurve.v[3];
+        chn6Scale = 1.4f;
     }
-    scaleB.x *= 0.85f;
+    bodyScale.x *= 0.85f;
 
     switch (self->kind) {
     case ITEM_RAI_UN:
-        ScaleCloud(self, "item_raiun_joint", scaleA, scaleB, scaleC);
+        ScaleCloud(self, "item_raiun_joint", modelScale, bodyScale, chn6Scale);
         break;
     case ITEM_YUKI_GUMO:
-        ScaleCloud(self, "item_yukigumo_joint", scaleA, scaleB, scaleC);
+        ScaleCloud(self, "item_yukigumo_joint", modelScale, bodyScale, chn6Scale);
         break;
     case ITEM_AMA_GUMO:
-        ScaleCloud(self, "item_amagumo_joint", scaleA, scaleB, scaleC);
+        ScaleCloud(self, "item_amagumo_joint", modelScale, bodyScale, chn6Scale);
         break;
     }
 
@@ -588,7 +588,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *work) {
 /* Bursts into four puffs of smoke tinted for the kind, with SE_ITEM_BURST. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work) {
     Vec pos;
-    Vec vel;
+    Vec tint;
 
     switch (self->kind) {
     case ITEM_RAI_UN:
@@ -603,13 +603,13 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work) {
     }
     switch (self->kind) {
     case ITEM_RAI_UN:
-        Vec3_Set(&vel, 0.6f, 0.6f, 0.7f);
+        Vec3_Set(&tint, 0.6f, 0.6f, 0.7f);
         break;
     case ITEM_YUKI_GUMO:
-        Vec3_Set(&vel, 1.0f, 1.2f, 1.5f);
+        Vec3_Set(&tint, 1.0f, 1.2f, 1.5f);
         break;
     case ITEM_AMA_GUMO:
-        Vec3_Set(&vel, 0.7f, 0.8f, 1.0f);
+        Vec3_Set(&tint, 0.7f, 0.8f, 1.0f);
         break;
     }
     for (int i = 0; i < 4; i++) {
@@ -622,7 +622,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work) {
             smoke->work.smoke.size = SMOKE_NORMAL;
             smoke->work.smoke.kind = SMOKE_WHITE;
             smoke->work.driver = work->target;
-            Vec3_Copy(&smoke->work.offset, &vel);
+            Vec3_Copy(&smoke->work.offset, &tint);
             smoke->work.smoke.shade = SMOKE_FULL;
         }
     }

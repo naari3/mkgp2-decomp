@@ -59,8 +59,8 @@ enum JigenAnim {
 void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work);
 static void JigenBakudanItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
 static void JigenBakudanItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
-void Item_JigenBakudan_OnHitFlush(ItemObject *self, ItemWorkCommon *work);
-void Item_JigenBakudan_OnImpact(ItemObject *self, ItemWorkCommon *work);
+void Item_JigenBakudan_GoOff(ItemObject *self, ItemWorkCommon *work);
+void Item_JigenBakudan_FallAndFade(ItemObject *self, ItemWorkCommon *work);
 static void SpawnSmallExplosion(ItemObject *self, ItemWorkCommon *work)
 {
     self->LeaveItem(ITEM_SMALL_EXPLOSION, *work);
@@ -123,18 +123,18 @@ void Item_Tick_JigenBakudan(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case ITEM_REACT_BLOCKED: Item_JigenBakudan_OnHitFlush(self, work); break;
+        case ITEM_REACT_BLOCKED: Item_JigenBakudan_GoOff(self, work); break;
         case ITEM_REACT_TETHER: JigenBakudanItem_TetherToKart(self, work); break;
-        case ITEM_REACT_ITEM_HIT: Item_JigenBakudan_OnHitFlush(self, work); break;
+        case ITEM_REACT_ITEM_HIT: Item_JigenBakudan_GoOff(self, work); break;
         case ITEM_REACT_PUSHED: JigenBakudanItem_OrbitBack(self, work); break;
-        case ITEM_REACT_WALL: Item_JigenBakudan_OnHitFlush(self, work); break;
-        case ITEM_REACT_FELL: Item_JigenBakudan_OnImpact(self, work); break;
-        case ITEM_REACT_TIMEOUT: Item_JigenBakudan_OnImpact(self, work); break;
+        case ITEM_REACT_WALL: Item_JigenBakudan_GoOff(self, work); break;
+        case ITEM_REACT_FELL: Item_JigenBakudan_FallAndFade(self, work); break;
+        case ITEM_REACT_TIMEOUT: Item_JigenBakudan_FallAndFade(self, work); break;
         case ITEM_REACT_HIT_KART:
-            if (!work->attached) Item_JigenBakudan_OnHitFlush(self, work);
+            if (!work->attached) Item_JigenBakudan_GoOff(self, work);
             else if (self->kind == ITEM_JIGEN_BAKUDAN_SMALL || self->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                Item_JigenBakudan_OnImpact(self, work);
-            else Item_JigenBakudan_OnHitFlush(self, work);
+                Item_JigenBakudan_FallAndFade(self, work);
+            else Item_JigenBakudan_GoOff(self, work);
             break;
         case ITEM_REACT_UNUSED: break;
         case ITEM_REACT_LANDED: break;
@@ -251,7 +251,8 @@ enum JigenStep {
     JIGEN_ON_KART = 3
 };
 
-/* Where the item sits on the target's head. `heights`: per character, in y. */
+/* Where the item sits on the target's head. `heights`: per character, in y,
+ * scaled by the size of the kart that threw it, not of the target. */
 static inline void GetPlaceOnHead(ItemWorkCommon *work, const Vec *heights, Vec *at)
 {
     work->target->GetJointTranslation(KARTJOINT_HEAD, at);
@@ -279,7 +280,7 @@ static inline void SayWarning(ItemObject *self, ItemWorkCommon *work, KartDriver
     }
 }
 
-/* Turns to the way the hit kart faces, the medals to its back. */
+/* The bombs turn to the way the hit kart faces, the viruses the other way. */
 static inline void FaceWithKart(ItemObject *self, ItemWorkCommon *work, Vec &targetPosition) {
     float progress;
     if (0.9f < (progress = work->t)) {
@@ -425,8 +426,9 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
         break;
     }
     case JIGEN_ON_KART: {
-        /* Copied whole (132 bytes) before the subphase dispatch. */
-        Vec radii[11] = {
+        /* Per character, in y. The last two characters have no entry
+         * (docs/notes/original_bugs.md). */
+        Vec headHeights[11] = {
             { 0.0f, 2.5f, 0.0f },
             { 0.0f, 3.0f, 0.0f },
             { 0.0f, 1.5f, 0.0f },
@@ -446,7 +448,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
             work->t = 0.0f;
             work->attached = 0;
             Vec initialPosition;
-            GetPlaceOnHead(work, radii, &initialPosition);
+            GetPlaceOnHead(work, headHeights, &initialPosition);
             Vec3_Subtract_DestFirst(&work->anchor, &self->position, &initialPosition);
             switch (self->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL: work->timers[0] = 900; break;
@@ -472,7 +474,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
             else work->t += 1.0f / 30.0f;
             KeepAtMost(work->t, 1.0f);
             Vec targetPosition;
-            GetPlaceOnHead(work, radii, &targetPosition);
+            GetPlaceOnHead(work, headHeights, &targetPosition);
             Vec scaledOffset;
             Vec3_Scale(1.0f - work->t, &scaledOffset, &work->anchor);
             Vec3_Add_DestFirst(&self->position, &targetPosition, &scaledOffset);
@@ -518,7 +520,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
                     work->t = 0.0f;
                     work->attached = 0;
                     Vec newPosition;
-                    GetPlaceOnHead(work, radii, &newPosition);
+                    GetPlaceOnHead(work, headHeights, &newPosition);
                     Vec3_Subtract_DestFirst(&work->anchor, &self->position, &newPosition);
                     work->target->GetRootPosition(&newPosition);
                     float difference = Angle_Wrap(Vec3_HorizontalYawTo(&self->position,
@@ -552,10 +554,10 @@ static void BeginImpact(ItemObject *self, ItemWorkCommon *work, float brightness
     Vec3_Set(&self->sprite.color, brightness, brightness, brightness);
 }
 
-/* Impact state of the four kinds: falls (off the kart it rode, if any)
- * spinning and fades out after 10 frames, at once on the time-out. The
+/* The end of the four kinds without a bang: falls (off the kart it rode, if
+ * any), tumbling, and fades out after 10 frames, at once on the time-out. The
  * ground and sound positions are passed by value. */
-void Item_JigenBakudan_OnImpact(ItemObject *self, ItemWorkCommon *work)
+void Item_JigenBakudan_FallAndFade(ItemObject *self, ItemWorkCommon *work)
 {
     Vec initialTranslation;
     switch (self->step) {
@@ -602,7 +604,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *self, ItemWorkCommon *work)
 /* Goes off where it is and is gone: the small bomb explodes in place, the
  * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (SE_ITEM_BURST), or
  * when aliased explodes like the small bomb and hits its kart. */
-void Item_JigenBakudan_OnHitFlush(ItemObject *self, ItemWorkCommon *work)
+void Item_JigenBakudan_GoOff(ItemObject *self, ItemWorkCommon *work)
 {
     switch (self->kind) {
     case ITEM_JIGEN_BAKUDAN_SMALL: {

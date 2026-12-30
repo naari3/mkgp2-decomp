@@ -314,7 +314,8 @@ void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work)
         work->lift += work->gravity;
         if (work->lift <= 0.0f) work->lift = 0.0f;
         {
-            /* How far above the head joint it rides, by character. */
+            /* How far above the head joint it rides, by character; the last
+             * two have no entry (docs/notes/original_bugs.md). */
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
