@@ -65,7 +65,8 @@
 #include "game/types/ItemHolders.h"
 #include "game/sprite/OptionalSprite.h"
 extern "C" {
-/* the C++ runtime's array destructor helper (no header on the game units' path) */
+/* the C++ runtime's array destructor helper (no header on the game units'
+ * path) */
 extern const char *g_accoladeWinnerText[4];
 
 }
@@ -183,17 +184,17 @@ extern "C" const RankVec2 sRankNameOnlyPos[13][6] = {
 };
 
 /* the three pump models' placement (ObjTrio) */
-static const Vec sPumpTrioPos[3] = {
+static const Vec sBananaTrioPos[3] = {
     {2.28f, -2.6f, -8.0f},
     {0.71f, -3.3f, 0.0f},
     {-1.39f, -3.8f, 6.0f},
 };
-static const Vec sPumpTrioRot[3] = {
+static const Vec sBananaTrioRot[3] = {
     {9.5f, 340.5f, 358.0f},
     {9.5f, 340.5f, 358.0f},
     {9.5f, 340.5f, 358.0f},
 };
-static const float sPumpTrioScale[3] = {0.65f, 0.83f, 1.13f};
+static const float sBananaTrioScale[3] = {0.65f, 0.83f, 1.13f};
 /* No code reads this or sUnusedPumpPairVec; the names are ours. */
 static const Vec sUnusedPumpTrioVec = {0.0f, 1.0f, 1.0f};
 static const Vec sPumpPairPos[2] = {
@@ -232,9 +233,9 @@ inline void GtSetScale(clCSModel *o, float s, float k) {
 inline ObjTrio::ObjTrio() {
     layer = 1;
     for (int i = 0; i < 3; i++) {
-        const float &scale = sPumpTrioScale[i];
-        const Vec &pos = sPumpTrioPos[i];
-        const Vec &rot = sPumpTrioRot[i];
+        const float &scale = sBananaTrioScale[i];
+        const Vec &pos = sBananaTrioPos[i];
+        const Vec &rot = sBananaTrioRot[i];
         objs[i] = new clCSModel(ItemRes_GetModelPathByKey(ITEM_BANANA), 1);
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
@@ -338,9 +339,9 @@ public:
 TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     this->layer = layer;
     for (int i = 0; i < 3; i++) {
-        const float &scale = sPumpTrioScale[i];
-        const Vec &pos = sPumpTrioPos[i];
-        const Vec &rot = sPumpTrioRot[i];
+        const float &scale = sBananaTrioScale[i];
+        const Vec &pos = sBananaTrioPos[i];
+        const Vec &rot = sBananaTrioRot[i];
         parts[i] = new clCSModel(ItemRes_GetModelPathByKey(ITEM_BANANA), 1);
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);

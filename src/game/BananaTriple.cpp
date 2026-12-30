@@ -352,7 +352,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(w->timers[2]);
+        self->TrackAgainAfter(w->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             Banana_SetIdleAnim(self);

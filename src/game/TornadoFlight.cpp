@@ -374,7 +374,7 @@ void Item_Tornado_Fly(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[2]);
+        self->TrackAgainAfter(work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOffAndReact(ITEM_REACT_ITEM_HIT);
             return;

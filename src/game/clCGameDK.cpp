@@ -236,14 +236,14 @@ clCGameDK::clCGameDK() {
     PreloadEffectResources(FXSET_CUP_DK);
     PreloadRaceEffects();
     const DKCourseData *course = (const DKCourseData *)MiniGame_GetCourseData();
-    count = 15;
+    targetCount = 15;
     float speed = 1.0f;
     if (course != 0) {
         speed = course->nokoSpeed;
-        count = course->targetCount;
+        targetCount = course->targetCount;
     }
     NokoNoko_Init(speed);
-    icons = new IconSet(count, s_iconPos);
+    icons = new IconSet(targetCount, s_iconPos);
     shots = new clCGameDKCoin("mario_coin.dat", "k_kira13.dat");
     RaceSound_Create();
     SetResourceLoadingFlag(1);
@@ -281,12 +281,12 @@ inline void clCGameDK::CountTimeDown() {
 inline void clCGameDK::ShowResult() {
     if (won) {
         hud->ShowChallengeResult(1, RecordResult(1, 0),
-                                 Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+                                 Clamp<int>(NokoNoko_CountDefeated(), 0, targetCount));
         icons->exiting = 1;
         car->GetDriver()->ResetOnGoal();
     } else {
         hud->ShowChallengeResult(0, RecordResult(0, 0),
-                                 Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+                                 Clamp<int>(NokoNoko_CountDefeated(), 0, targetCount));
         icons->exiting = 1;
         car->GetDriver()->ResetOnTimeout();
     }
@@ -298,8 +298,8 @@ inline void clCGameDK::EndGame() {
     CoinTable *divisor = MiniGame_GetCoinTable();
     if (divisor != 0) {
         coins = NokoNoko_CountDefeated();
-        if (coins > count) {
-            coins = count;
+        if (coins > targetCount) {
+            coins = targetCount;
         }
         coins /= divisor->divisor;
         SetChallengeCoins(coins);
@@ -368,8 +368,8 @@ int clCGameDK::Update() {
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
         int defeated = NokoNoko_CountDefeated();
-        icons->SetCounter(Clamp<int>(defeated, 0, count));
-        if (defeated >= count) {
+        icons->SetCounter(Clamp<int>(defeated, 0, targetCount));
+        if (defeated >= targetCount) {
             NokoNoko_StopAllAlive();
             won = true;
             endDelay = 30;

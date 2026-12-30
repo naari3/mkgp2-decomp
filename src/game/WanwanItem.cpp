@@ -323,7 +323,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[2]);
+        self->TrackAgainAfter(work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);

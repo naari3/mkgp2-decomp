@@ -5,15 +5,16 @@
 
 struct ItemObject;
 
-/* Work area (ItemObject::work) of the handheld food, mushrooms and kart gear (ITEM_CAKE..ITEM_HANSYA_SHIELD)
- * (Item_Tick_Food, _Mushroom, _KartGear): held
- * by the character's hand or the kart's hand joint (KARTJOINT_HAND) until `release` is set. */
+/* Work area (ItemObject::work) of the handheld food, mushrooms and kart gear
+ * (ITEM_CAKE..ITEM_HANSYA_SHIELD) (Item_Tick_Food, _Mushroom, _KartGear): held
+ * by the character's hand or the kart's hand joint (KARTJOINT_HAND) until
+ * `launch` is set. */
 typedef struct HeldPropWork HeldPropWork;
 struct HeldPropWork {
     /* 0x000 */ unsigned char pad_000[0x4];
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
-        float fade;  /* 0x16..0x1D: fade-in alpha, 0..1 */
+        float fade;  /* the mushrooms: fade-in alpha, 0..1 */
         float spin;  /* ITEM_REIKONKA: yaw added to the hand pose */
     };
     /* 0x018 */ float phase;  /* ITEM_KYODAIKA_KINOKO: pulse frame, ITEM_TOUMEI_KINOKO: flicker angle */

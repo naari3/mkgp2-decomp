@@ -195,7 +195,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOffAndStop();
         self->ReactToHit();

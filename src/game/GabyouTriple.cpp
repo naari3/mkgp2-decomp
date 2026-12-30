@@ -287,7 +287,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(sub->timers[2]);
+        self->TrackAgainAfter(sub->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             DrawEffect_FreeAndClear(&sub->fx);

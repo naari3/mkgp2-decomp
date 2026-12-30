@@ -5668,3 +5668,6 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `HandOverWork::takerState` -> `takenItem`.
 
 2026-12-30 (fakematch thread): `clRsCard::Result` -> `clRsCard::Renew`; `g_demoDNWaluigiJointName` -> `g_demoDNPlayerJointName`.
+
+2026-12-30 (fakematch thread): `ItemObject::BackOnTrackAfter` -> `TrackAgainAfter`, `FaceVelocityOffTrack` -> `FaceVelocityUntracked`
+  (the item's tracker, not the road); `clCGameDK::count` -> `targetCount`; `sPumpTrio*` -> `sBananaTrio*` (clCSSceneAccolade.cpp).

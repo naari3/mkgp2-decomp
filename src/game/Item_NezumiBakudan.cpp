@@ -200,7 +200,7 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *work)
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOffAndStop();
         self->ReactToHit();

@@ -7,8 +7,7 @@
 
 unsigned char IsItemSelectAllowed(void);
 
-/* The original rodata block combines eight cups, four rounds, three slots,
- * the default slot IDs, and two diagnostic format strings. */
+
 
 /* The rounds whose items the player picks with a card in (the debug string
  * calls it IsItemSelect): every fourth round, the Koopa cup, and the first

@@ -97,7 +97,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 0);
         work->timers[1] = 5;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (work->timers[3] == 0 && !work->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
         work->timers[0] = 0;
     }

@@ -242,7 +242,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -314,7 +314,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->CheckWallCollision(&normal)) {
         Item_BounceOffWall(0.05f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
         self->FaceVelocity();

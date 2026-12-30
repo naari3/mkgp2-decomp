@@ -243,7 +243,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
             break;
         }
 
-        work->items[i]->BackOnTrackAfter(work->items[i]->common.timers[0]);
+        work->items[i]->TrackAgainAfter(work->items[i]->common.timers[0]);
         Timer_Tick(&work->items[i]->common.timers[0]);
 
         if (work->items[i]->hitState == ITEMHIT_HIT) {

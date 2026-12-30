@@ -182,9 +182,9 @@ struct ItemObject {
     void SlowAndThrowUp(float keep, float up);
     void PopUp(float keep);
     void FaceVelocity();
-    void FaceVelocityOffTrack();
+    void FaceVelocityUntracked();
     void FlyFreeFor(unsigned int *timer, unsigned int frames);
-    void BackOnTrackAfter(unsigned int timer);
+    void TrackAgainAfter(unsigned int timer);
     void KnockUp(float keep);
     void AccelForClass(float cap50, float cap);
     void RollOn();

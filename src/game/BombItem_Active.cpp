@@ -174,7 +174,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(w->timers[1]);
+        self->TrackAgainAfter(w->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();

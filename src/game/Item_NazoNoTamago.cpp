@@ -217,7 +217,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             break;
         }
 
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();

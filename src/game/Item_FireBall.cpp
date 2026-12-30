@@ -317,7 +317,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[3]);
+        self->TrackAgainAfter(work->timers[3]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {

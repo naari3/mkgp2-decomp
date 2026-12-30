@@ -179,7 +179,7 @@ static inline void CheckPool(ItemObject *self, ItemWorkCommon *work) {
         work->child->common.timers[0] = 5;
         break;
     }
-    work->child->BackOnTrackAfter(work->child->common.timers[0]);
+    work->child->TrackAgainAfter(work->child->common.timers[0]);
 }
 
 /* In the hand, until it is thrown or taken away. */
@@ -283,7 +283,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[2]);
+        self->TrackAgainAfter(work->timers[2]);
         if (work->child != 0) {
             CheckPool(self, work);
         }

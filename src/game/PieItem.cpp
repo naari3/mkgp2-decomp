@@ -240,7 +240,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            self->FaceVelocityOffTrack();
+            self->FaceVelocityUntracked();
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
@@ -251,7 +251,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             return;
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(self, 1); break;
         }
-        self->BackOnTrackAfter(work->timers[2]);
+        self->TrackAgainAfter(work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
