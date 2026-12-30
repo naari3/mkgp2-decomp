@@ -849,10 +849,8 @@ int clFlowCourse::SetRowState(int index, int state) {
             if (row->state != ROW_NONE) {
                 return 0;
             }
-        } else {
-            if (row->state == ROW_NONE) {
-                return 0;
-            }
+        } else if (row->state == ROW_NONE) {
+            return 0;
         }
     }
     row->state = state;

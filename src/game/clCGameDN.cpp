@@ -939,11 +939,9 @@ void clCGameDN::UpdateGameplay() {
             if (IsLeaving() != 1) {
                 CheckLeap();
             }
-        } else {
-            if (pastGoal == 0 && HasPassed(lines[0], car->GetDriver()) == 1) {
-                if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                    StartFlight();
-                }
+        } else if (pastGoal == 0 && HasPassed(lines[0], car->GetDriver()) == 1) {
+            if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                StartFlight();
             }
         }
         break;

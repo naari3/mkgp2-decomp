@@ -752,10 +752,8 @@ int clFlowCup::SetTileState(int index, int state) {
         if (slot->state != TILE_NONE) {
             return 0;
         }
-    } else {
-        if (slot->state == TILE_NONE) {
-            return 0;
-        }
+    } else if (slot->state == TILE_NONE) {
+        return 0;
     }
     slot->state = state;
     slot->phase = 0;

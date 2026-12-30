@@ -16204,9 +16204,9 @@ plain resets; look at the others first (`| grep -v ': 0$'`).
 120 columns and puts the body of a long one-line `if` on its own line.
 
 `python3 -I tools/helpers/merge_ifs.py [--write] FILE.cpp ...` joins an `if` that
-holds only another `if` (`if (a && b)`) where the object stays the same: 82 of
-about 110 in the item, effect, challenge and flow files. Joining `case` labels
-with equal bodies never matched there (44 tried): the source wrote them out.
+holds only another `if` (`if (a && b)`) where the object stays the same: 84 of
+95 in the item, effect, challenge and flow files. Joining `case` labels
+with equal bodies never matched there (77 tried): the source wrote them out.
 
 ## Naming locals (12-30)
 
