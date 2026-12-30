@@ -26,7 +26,7 @@ struct KartDriver;
 struct ItemEffectBus;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
-    clEnemyThink(int chara, int id, int character, int slot);
+    clEnemyThink(int chara, int id, int flag, int slot);
     virtual int Respond(float *x, float *y, float *z);
     virtual ~clEnemyThink();
     virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
@@ -39,7 +39,7 @@ public:
     void PickStartDash();
     int GetPathId();
     KartDriver *GetDriver();
-    CollisionObject *GetCollidedObject();
+    CollisionObject *GetBody();
     unsigned char HasItemBoxHit();
     bool HasItem();
     void *GetPosition();
@@ -69,7 +69,8 @@ public:
     Vec3c previous;                  /* 0x3C */
     float matrix[3][4];                   /* 0x48 */
     PathManager *path;                    /* 0x78 */
-    int pathId, kartId, characterId;
+    int pathId, kartId;
+    int unusedFlag; /* flag % 10: the manager's flag, 0 from all three callers; never read */
     int slot;                             /* 0x88: the kart slot again (clEnemyThinkBox passes i twice) */
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */
@@ -82,7 +83,9 @@ public:
     int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, kyodaikaTimer; /* 0xC0 */
     int specialCoinTimer, starTimer, magnetTimer, uniboTimer, bananaTrainTimer, pumpTimer; /* 0xD4 */
     int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
-    int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (clEnemyThinkBox) */
+    int holdTimer;                        /* 0xF0: frames the kart keeps its item: 120 after a
+                                           * failed use roll, at least AI_GetHitCooldown after the
+                                           * last player kart is struck (clEnemyThinkBox) */
 
 public:
     unsigned int GetItemType() const;

@@ -23,7 +23,7 @@ static inline void Timers_Tick(unsigned int *timers)
 }
 
 /* Start a work struct's timers for a new step: `frames` until the item gives
- * up (timers[0]) and no wait before it is put back on the track (timers[1]). */
+ * up (timers[0]) and no wait before it tracks karts again (timers[1]). */
 static inline void Timers_Start(unsigned int *timers, unsigned int frames)
 {
     timers[0] = frames;

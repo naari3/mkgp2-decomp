@@ -84,13 +84,13 @@ public:
     virtual void CalcTargetSpeed(int kart);
     float CalcItemSpeedBonus(int kart, float min, float max);
     int followDistance;      /* a tenth of the path, in waypoints */
-    unsigned char useBoost;  /* Update: a kart is behind the player */
-    unsigned char useBrake;  /* Update: a kart is ahead */
-    int boostTimer;          /* CalcItemSpeedBonus: bonk penalty frames left */
-    float boostPenalty;
+    unsigned char useBoost;  /* Update: the last player kart leads 2nd place by GetLeadGap or more */
+    unsigned char useBrake;  /* Update: it is 6th and GetTrailGap or more behind 5th */
+    int bonkTimer;           /* CalcItemSpeedBonus: bonk penalty frames left */
+    float bonkPenalty;
     int hitTimer;            /* hit penalty frames left */
     float hitPenalty;
-    int selectedKart;
+    int firstPlayerSlot;     /* the first slot with a player kart, -1 = none; its waypoint stands for car's in Update */
 
     float CatchUpBonus(AIPairRecord *record, AIPairRecord *other);
 
@@ -119,15 +119,15 @@ inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
     followDistance = g_pathSystem->cursor.GetTotalCount() / 10;
     useBoost = 0;
     useBrake = 0;
-    boostTimer = 0;
-    boostPenalty = 0.0f;
+    bonkTimer = 0;
+    bonkPenalty = 0.0f;
     hitTimer = 0;
     hitPenalty = 0.0f;
-    selectedKart = -1;
+    firstPlayerSlot = -1;
     for (int i = 0; i < 8; ++i) {
         KartDriver *driver = g_aiPairRecords[i].driver;
         if (driver && driver->slot >= 0 && driver->slot <= 3) {
-            selectedKart = i;
+            firstPlayerSlot = i;
             break;
         }
     }
@@ -150,7 +150,7 @@ clEnemyThinkBoxInterface *ThinkBox_Create() {
 static void ResetPairRecords()
 {
     for (int i = 0; i < 8; i++) {
-        g_aiPairRecords[i].kartId = -1;
+        g_aiPairRecords[i].pathId = -1;
         g_aiPairRecords[i].driver = 0;
         g_aiPairRecords[i].rankDifference = 0;
         g_aiPairRecords[i].waypoint = 0;
@@ -183,7 +183,7 @@ static void InitializeSlot(int i, int flag) {
         if (g_pathSystem && !g_enemyThinks[i]) {
             clEnemyThink *ctrl = new clEnemyThink(character, i, flag, i);
             g_enemyThinks[i] = ctrl;
-            g_aiPairRecords[i].kartId = ctrl->GetPathId();
+            g_aiPairRecords[i].pathId = ctrl->GetPathId();
             g_aiPairRecords[i].driver = ctrl->GetDriver();
             if (g_gameMode == GAMEMODE_GP) {
                 if (GetSlotTuning(i)->avoidMode == 1)
@@ -195,13 +195,15 @@ static void InitializeSlot(int i, int flag) {
             ctrl->PickStartDash();
         }
     } else if (driver >= 0 && driver <= 3) {
-        g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].kartId);
+        g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].pathId);
     }
     g_aiPairRecords[i].paceState = AI_PACE_FREE;
     g_aiPairRecords[i].paceTimer = -1;
 }
 
-/* No computer karts in time attack: then nothing is loaded and box stays empty. */
+/* No computer karts in time attack: then nothing is loaded and box stays
+ * empty. flag (0 from all three callers) is passed to every clEnemyThink,
+ * which only stores it. */
 clEnemyThinkManager::clEnemyThinkManager(PathManager *path, clObjCollChecker *coll, int flag) {
     g_pseudoRandomCounter = 0;
     g_pathSystem = path;
@@ -279,7 +281,7 @@ static clCarObject *FindFirst() {
 
 inline void clEnemyThink::Notify() {
     clObjCollChecker *coll = g_aiCollisionMgr;
-    if (coll) coll->Add(GetCollidedObject(), 0);
+    if (coll) coll->Add(GetBody(), 0);
 }
 
 /* One computer kart's frame, then its collision object is registered. */
@@ -411,13 +413,13 @@ static void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPairRecor
     }
 }
 
-/* Both karts' progress as waypoint + (total laps - lap) * waypoints per lap. */
+/* Both karts' progress as waypoint + laps done * waypoints per lap. */
 static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
     AIPairRecord *record, int &playerProgress, int &rivalProgress) {
     int count = g_pathSystem->cursor.GetTotalCount();
-    int playerLap = player->lap;
+    int playerLap = player->lapsLeft;
     int total = g_totalLaps;
-    int rivalLap = rival->lap;
+    int rivalLap = rival->lapsLeft;
     playerProgress = waypoint;
     int playerRemaining = total - playerLap;
     rivalProgress = record->waypoint;
@@ -449,10 +451,10 @@ void clEnemyThinkBoxGrandPrix::Update() {
     int pairIndex;
     FrameUpdatePairs(pairIndex, player, px, py, pz);
     int waypoint;
-    if (selectedKart < 0)
+    if (firstPlayerSlot < 0)
         waypoint = g_pathSystem->cursor.FindNearest(0, px, py, pz, 400.0f);
     else
-        waypoint = g_aiPairRecords[selectedKart].waypoint;
+        waypoint = g_aiPairRecords[firstPlayerSlot].waypoint;
     {
         int nearest = -1;
         Vec3c pos(mtx[0][3], mtx[1][3], mtx[2][3]);
@@ -625,12 +627,12 @@ static void SetInitialSpeed(int kart) {
     ctrl->SetSpeed(min, max);
 }
 
-/* The speed bonus for the laps left, the waypoint and the rank. */
+/* The speed bonus for the laps done, the waypoint and the rank. */
 inline float clEnemyThink::LapBonus(int kart) {
-    int lap;
+    int lapsLeft;
     int rank = GetDriver()->rank;
-    lap = GetDriver()->lap;
-    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, GetWaypointIndex(), rank);
+    lapsLeft = GetDriver()->lapsLeft;
+    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lapsLeft, GetWaypointIndex(), rank);
 }
 
 inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kart) {
@@ -793,7 +795,7 @@ float clEnemyThinkBoxGrandPrix::HoldBackBonus(AIPairRecord *record, AIPairRecord
 /* Rubber-banding on the last player kart's state: + boost bonus while that
  * player leads, - brake penalty while it trails; slower for a while after it
  * bonks or is struck by an item (and the kart holds its items at least
- * AI_GetHitCooldown frames). Note: boostTimer and hitTimer belong to the think
+ * AI_GetHitCooldown frames). Note: bonkTimer and hitTimer belong to the think
  * box, so with several computer karts they count down once per kart a frame. */
 float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float max) {
     ItemEffectBus *status;
@@ -807,16 +809,16 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
     if (useBrake) {
         bonus -= param->GetBrakePenalty();
     }
-    if (status->bonkPending && boostTimer <= 0) {
-        boostTimer = param->GetBonkPenaltyFrames();
-        boostPenalty = param->GetBonkPenalty();
+    if (status->bonkPending && bonkTimer <= 0) {
+        bonkTimer = param->GetBonkPenaltyFrames();
+        bonkPenalty = param->GetBonkPenalty();
     }
-    if (boostTimer > 0) {
-        bonus -= boostPenalty;
-        boostTimer--;
-        if (boostTimer <= 0) {
-            boostTimer = 0;
-            boostPenalty = 0.0f;
+    if (bonkTimer > 0) {
+        bonus -= bonkPenalty;
+        bonkTimer--;
+        if (bonkTimer <= 0) {
+            bonkTimer = 0;
+            bonkPenalty = 0.0f;
         }
     }
     if (status->HasOrHadFlag(ITEMFX_ITEM_STRUCK) && hitTimer <= 0) {
@@ -825,8 +827,8 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
     }
     if (status->HasOrHadFlag(ITEMFX_ITEM_STRUCK)) {
         int cooldown = AI_GetHitCooldown(kart);
-        if (cooldown > 0 && kartObj->hitTimer < cooldown) {
-            kartObj->hitTimer = cooldown;
+        if (cooldown > 0 && kartObj->holdTimer < cooldown) {
+            kartObj->holdTimer = cooldown;
         }
     }
     if (hitTimer > 0) {
@@ -848,23 +850,23 @@ static void Decrement(int timer, int &result) {
 /* Whether a GP computer kart uses its item now: when its item timer has run
  * out (any target), or when the last player kart is in the item's reach and the
  * rank's chance roll succeeds (a failed roll waits 120 frames). Nothing while
- * a rule (laps left, waypoint index) forbids items or after a hit. Item
+ * a rule (lap, waypoint index) forbids items or while holdTimer runs. Item
  * categories 1-4 are used on the kart itself. */
 void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int rank;
-    int laps = g_totalLaps - ctrl->GetDriver()->lap;
-    int difference = ctrl->GetWaypointIndex();
+    int lapsDone = g_totalLaps - ctrl->GetDriver()->lapsLeft;
+    int waypoint = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
-    if (!AI_CheckItemSuppression(kart, laps, difference)) return;
-    int hitTimer;
-    Decrement(ctrl->hitTimer, hitTimer);
-    ctrl->hitTimer = hitTimer;
+    if (!AI_CheckItemSuppression(kart, lapsDone, waypoint)) return;
+    int holdTimer;
+    Decrement(ctrl->holdTimer, holdTimer);
+    ctrl->holdTimer = holdTimer;
     if (!ctrl->HasItem()) return;
     int timer;
     Decrement(ctrl->itemTimer, timer);
     ctrl->itemTimer = timer;
-    if (hitTimer > 0) return;
+    if (holdTimer > 0) return;
     int use = 0;
     KartDriver *target = ctrl->GetDriver();
     if (timer <= 0) {
@@ -880,7 +882,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
                 use = 1;
                 target = car->GetDriver();
             } else {
-                ctrl->hitTimer = 120;
+                ctrl->holdTimer = 120;
                 return;
             }
         }
@@ -1034,8 +1036,8 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     AIItemSlot_SetItemUse(kart, -1);
     UpdateTargetSpeed(kart, ctrl);
     AIItemSlot_SetPosition(kart, ctrl->GetPosition());
-    g_aiItemSlots[kart].speed = ctrl->GetYawF();
-    g_aiItemSlots[kart].accel = ctrl->GetMatrixYaw();
+    g_aiItemSlots[kart].yaw = ctrl->GetYawF();
+    g_aiItemSlots[kart].matrixYaw = ctrl->GetMatrixYaw();
     ctrl->TimedUpdate();
     int item = -1;
     if (ctrl->HasItemBoxHit()) {
@@ -1101,19 +1103,19 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];
     int decisionValue;
-    Decrement(ctrl->hitTimer, decisionValue);
-    ctrl->hitTimer = decisionValue;
+    Decrement(ctrl->holdTimer, decisionValue);
+    ctrl->holdTimer = decisionValue;
     if (ctrl->HasItem()) {
         int timer;
         Decrement(ctrl->itemTimer, timer);
         ctrl->itemTimer = timer;
         if (decisionValue <= 0) {
-            int laps = g_totalLaps - ctrl->GetDriver()->lap;
-            int difference = ctrl->GetWaypointIndex();
+            int lapsDone = g_totalLaps - ctrl->GetDriver()->lapsLeft;
+            int waypoint = ctrl->GetWaypointIndex();
             decisionValue = ctrl->GetDriver()->rank;
             int use = 0;
             KartDriver *target = ctrl->GetDriver();
-            if (AI_CheckItemSuppression(kart, laps, difference)) {
+            if (AI_CheckItemSuppression(kart, lapsDone, waypoint)) {
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {
@@ -1126,7 +1128,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
                             use = 1;
                             target = record->nearestDriver;
                         } else {
-                            ctrl->hitTimer = 120;
+                            ctrl->holdTimer = 120;
                             return;
                         }
                     }
@@ -1207,8 +1209,8 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     }
     UpdateTargetSpeed(kart, ctrl);
     ctrl->SetPosition(AIItemSlot_GetEntry(kart)->pos);
-    ctrl->SetYaw(g_aiItemSlots[kart].speed);
-    ctrl->SetMatrixYaw(g_aiItemSlots[kart].accel);
+    ctrl->SetYaw(g_aiItemSlots[kart].yaw);
+    ctrl->SetMatrixYaw(g_aiItemSlots[kart].matrixYaw);
     ctrl->TimedUpdate();
     int target = AIItemSlot_GetGrantedItem(kart);
     if (target != -1) {

@@ -1,5 +1,5 @@
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
@@ -136,14 +136,16 @@ static int resolve_item(int id, const int *unlocked) {
     return id;
 }
 
-/* One reel: `selected` is the item it will stop on, `last` the one shown. */
-struct RandomState {
+/* One reel: `selected` is the item it will stop on, `last` the one shown;
+ * while it spins, choose shows a random entry of its table other than the
+ * last (uniformly, not by weight). */
+struct RouletteReel {
     unsigned char active, pad1[3];
     int selected, last, counter;
     WeightedEntry *table;
     int count;
     int unlocked[5];
-    RandomState(WeightedEntry *entries, int num, const int *source)
+    RouletteReel(WeightedEntry *entries, int num, const int *source)
     {
         active = 0;
         counter = 0;
@@ -152,7 +154,7 @@ struct RandomState {
         for (int i = 0; i < 5; ++i) unlocked[i] = source[i];
         choose();
     }
-    ~RandomState() {}
+    ~RouletteReel() {}
     void Step();
     void choose()
     {
@@ -168,7 +170,7 @@ struct RandomState {
     void StopRoll();
 };
 
-inline void RandomState::StopRoll() {
+inline void RouletteReel::StopRoll() {
     UI_PlayRouletteStopSE(0);
     active = 1;
     last = selected;
@@ -195,8 +197,8 @@ clFlowRoulette::clFlowRoulette() :
     MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
-    ItemDisplay_GetOrCreate();
-    ItemDisplay_GetOrCreate()->Start(RES_TITLE_ROULETTE);
+    TitleDisplay_GetOrCreate();
+    TitleDisplay_GetOrCreate()->Start(RES_TITLE_ROULETTE);
     PreloadResource(RES_ITEMINFO_HOW_TO_GET);
     ticks = 0;
     stage = STAGE_SPIN;
@@ -240,7 +242,7 @@ clFlowRoulette::clFlowRoulette() :
     resource.resId = RES_ITEMINFO_PANEL_RED;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {
-        random[i] = new RandomState(g_itemSelectWeights[i], g_itemReelSizes[i], unlocked);
+        reels[i] = new RouletteReel(g_itemSelectWeights[i], g_itemReelSizes[i], unlocked);
         /* Each table's weights add up to 100. An own item (id < 0) that
          * does not resolve to a real item passes its share on to the next
          * entry; the last entries are plain items, so a pick is always made
@@ -252,24 +254,24 @@ clFlowRoulette::clFlowRoulette() :
             if (roll <= sum) {
                 selected[i] = g_itemSelectWeights[i][j].id;
                 switch (selected[i]) {
-                case -2:
+                case ROULETTE_OWN_ITEM_1:
                     selected[i] = unlocked[1];
                     break;
-                case -3:
+                case ROULETTE_OWN_ITEM_2:
                     selected[i] = unlocked[2];
                     break;
-                case -4:
+                case ROULETTE_OWN_ITEM_0:
                     selected[i] = unlocked[0];
                     break;
-                case -5:
+                case ROULETTE_OWN_ITEM_3:
                     selected[i] = unlocked[3];
                     break;
-                case -6:
+                case ROULETTE_OWN_ITEM_4:
                     selected[i] = unlocked[4];
                     break;
                 }
                 if (selected[i] >= 0 && selected[i] < ITEM_COUNT) {
-                    random[i]->selected = selected[i];
+                    reels[i]->selected = selected[i];
                     break;
                 }
             }
@@ -300,8 +302,8 @@ clFlowRoulette::clFlowRoulette() :
 clFlowRoulette::~clFlowRoulette() {
     DestroyRumbleController();
     FlowTimer_Set(-1.0f);
-    ItemDisplay_GetOrCreate()->Stop();
-    ItemDisplay_Destroy();
+    TitleDisplay_GetOrCreate()->Stop();
+    TitleDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
             SAFE_DELETE(textures[i][j]);
@@ -318,7 +320,7 @@ clFlowRoulette::~clFlowRoulette() {
         SpriteHandle_Destroy(sprite[i]);
     }
     for (int i = 0; i < 3; ++i) {
-        SAFE_DELETE(random[i]);
+        SAFE_DELETE(reels[i]);
     }
     SpriteHandle_ResetAll();
 }
@@ -326,25 +328,25 @@ clFlowRoulette::~clFlowRoulette() {
 /* While the reel spins, every 6 frames shows another entry of its table,
  * never the same item twice running. The entries are drawn evenly: the
  * weights only decide the item the reel stops on (the constructor). */
-void RandomState::Step() {
+void RouletteReel::Step() {
     if (--counter == 0 && active != 1) {
         int item;
         do {
             item = table[Rand15() % count].id;
             switch (item) {
-            case -2:
+            case ROULETTE_OWN_ITEM_1:
                 item = unlocked[1];
                 break;
-            case -3:
+            case ROULETTE_OWN_ITEM_2:
                 item = unlocked[2];
                 break;
-            case -4:
+            case ROULETTE_OWN_ITEM_0:
                 item = unlocked[0];
                 break;
-            case -5:
+            case ROULETTE_OWN_ITEM_3:
                 item = unlocked[3];
                 break;
-            case -6:
+            case ROULETTE_OWN_ITEM_4:
                 item = unlocked[4];
                 break;
             }
@@ -363,7 +365,7 @@ int clFlowRoulette::Update() {
     ++ticks;
     if (intro <= 15) {
         if (++intro >= 9) {
-            SpriteHandle_SetActiveFlag(sprite[0], 1);
+            SpriteHandle_SetVisible(sprite[0], 1);
             SpriteHandle_SetCornerAlpha(sprite[0], 255.0f * (((float)intro - 9.0f) / 6.0f));
         } else {
             UI_PlayRouletteSpinSE();
@@ -392,8 +394,8 @@ int clFlowRoulette::Update() {
         }
     }
     for (int i = 0; i < 3; ++i) {
-        random[i]->Step();
-        int item = random[i]->last;
+        reels[i]->Step();
+        int item = reels[i]->last;
         groups[i]->SetKey(RES_ITEM_TILE_MIDORI_KOURA, Item_GetIconSprite(item));
         int value = Item_GetOverlayIcon(item);
         groups[i]->SetKey(RES_ITEM_OVERLAY_0, value < 0 ? -1 : value + RES_ITEM_OVERLAY_0);
@@ -417,7 +419,7 @@ int clFlowRoulette::Update() {
     }
     FlowTimer_Set(timeLeft);
     FlowTimer_UpdateDigits();
-    ItemDisplay_GetOrCreate()->Update();
+    TitleDisplay_GetOrCreate()->Update();
     return Decide();
 }
 
@@ -436,7 +438,7 @@ void clFlowRoulette::Draw() {
         }
     }
     child->Draw();
-    ItemDisplay_GetOrCreate()->Draw();
+    TitleDisplay_GetOrCreate()->Draw();
 }
 
 /* Fades the texts of a row out over the 10 frames that end at start. */
@@ -457,7 +459,7 @@ inline void clFlowRoulette::ShowRow(int row) {
 }
 
 inline void clFlowRoulette::StopSlot(int slot) {
-    random[slot]->StopRoll();
+    reels[slot]->StopRoll();
     CommitSlotAnim(slot, selected[slot]);
 }
 

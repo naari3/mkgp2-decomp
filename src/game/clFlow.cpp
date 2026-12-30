@@ -2,7 +2,7 @@
  * clFlow, the menu flow, and clFlowProcess, the base of the menu steps. One TU
  * (the data puts the course tables, clFlow's table, the jump tables and
  * clFlowProcess's table in that order). -inline deferred, so the functions are
- * in reverse address order; the ==== markers give each function's address.
+ * in reverse address order.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
@@ -493,7 +493,8 @@ static inline void LoopCaption() {
     g_flowCaptionSprite->SetLoop(1);
 }
 
-/* What was chosen last (driver, cup, round), kept on screen by the next panel. */
+/* What was chosen last (driver, cup, round), kept on screen by the next
+ * panel. */
 static inline void TickCaption() {
     if (g_flowCaptionSprite) {
         unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
@@ -516,14 +517,14 @@ static inline void TickCaption() {
 /* Fades the button hint in or out and runs its two sprites. */
 static inline void TickHint() {
     if (g_flowHintFade > 0) {
-        g_flowHintAlpha += 0.125;
+        g_flowHintAlpha += 1.0 / 8.0;
         if (g_flowHintAlpha >= 1.0f) {
             g_flowHintAlpha = 1.0f;
             g_flowHintFade = 0;
         }
     }
     if (g_flowHintFade < 0) {
-        g_flowHintAlpha -= 0.08333333333333333;
+        g_flowHintAlpha -= 1.0 / 12.0;
         if (g_flowHintAlpha <= 0.0f) {
             g_flowHintAlpha = 0.0f;
             g_flowHintFade = 0;
@@ -626,9 +627,9 @@ inline void clFlow::OpenChild(int next) {
  * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
  * steps leave running: the background banner, the guide and caption sprites,
  * the countdown digits, the coin and credit counts and the hint's fade.
- * Returns 4 once finished, else -2. */
+ * Returns SCENE_GAME_MAIN (the race) once finished, else FLOWJUMP_STAY. */
 int clFlow::Update() {
-    if (finished) return 4;
+    if (finished) return SCENE_GAME_MAIN;
     if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     SprSlot_ClearAll();
     CardSession_Step();
@@ -653,7 +654,7 @@ int clFlow::Update() {
     }
     TickHint();
     TickScreenFade();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws one of the hint lines, if it is up. */
@@ -813,7 +814,7 @@ int FlowGuide_SetText(int value) {
     return 1;
 }
 
-/* Starts the open guide bar's closing animation with its text (state 2). */
+/* Starts the open guide bar's closing animation with its text. */
 int FlowGuide_Close(void) {
     if (g_flowGuideSprite == 0) {
         return 0;

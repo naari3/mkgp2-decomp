@@ -24,12 +24,12 @@ struct clStartGo : clCTaskInterface {
     int layer;
     int state;
     int sprites[2];
-    std::auto_ptr<clIntCounter> scale;
-    std::auto_ptr<clIntCounter> fade1;
-    std::auto_ptr<clIntCounter> fade2;
+    std::auto_ptr<clIntCounter> scale;  /* in STATE_FLASH the flash's alpha */
+    std::auto_ptr<clIntCounter> unusedFade; /* set once, never read */
+    std::auto_ptr<clIntCounter> alpha;
     clStartGo(int layer_, int id_);
     ~clStartGo();
-    void SetVisible(int i, int on) { SpriteHandle_SetActiveFlag(sprites[i], on); }
+    void SetVisible(int i, int on) { SpriteHandle_SetVisible(sprites[i], on); }
     void Finish() { delete this; }
     void run();
     void Draw();
@@ -48,23 +48,23 @@ struct clStartNum : clCTaskInterface {
     int layer;
     int state;
     int sprites[3];
-    int kind;
+    int number;
     std::auto_ptr<clIntCounter> fade;   /* in STATE_SLIDE_IN the halves' distance, then the alpha */
     std::auto_ptr<clIntCounter> scale;
-    clStartNum(int kind_, int layer_, int id_)
-        : clCTaskInterface(id_), layer(layer_), state(0), kind(kind_), fade(new clIntCounter),
+    clStartNum(int number_, int layer_, int id_)
+        : clCTaskInterface(id_), layer(layer_), state(0), number(number_), fade(new clIntCounter),
           scale(new clIntCounter) {
-        if (kind > 3 && kind < 1) { /* never true; the target tests it so */
-            kind = 3;
+        if (number > 3 && number < 1) { /* never true; the target tests it so */
+            number = 3;
         }
         fade->Set(0x190, 0, 10);
         ResCtrl rc;
-        rc.resId = kind + RES_START_NUMBER_0;
+        rc.resId = number + RES_START_NUMBER_0;
         sprites[0] = rc.CreateHandle(layer);
         sprites[1] = rc.CreateHandle(layer);
         rc.mode = RESCTRL_TEV_TINT;
         sprites[2] = rc.CreateHandle(layer);
-        SpriteHandle_SetActiveFlag(sprites[2], 0);
+        SpriteHandle_SetVisible(sprites[2], 0);
     }
     ~clStartNum();
     void Finish() { delete this; }

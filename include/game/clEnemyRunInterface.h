@@ -21,32 +21,34 @@ struct Matrix44;
 struct RivalAvoidanceCandidate;
 class clEnemyRunInterface {
 public:
-    clEnemyRunInterface(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
+    clEnemyRunInterface(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag);
     virtual ~clEnemyRunInterface();
     virtual float CalcSteering(float input);
 
     std::auto_ptr<PathFollower> path;
     KartDriver *owner;
     KartVisual *visual;
-    int kartId,pathId,characterId;
+    int kartId,pathId;
+    int unusedFlag; /* clEnemyThink's flag, 0 from every caller; never read */
     Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
-    unsigned char active;
+    unsigned char driving;  /* 0 while a hit posture holds the kart: no movement or pushes */
     float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
-    unsigned char enabled;
+    unsigned char steering; /* 0 while slipping: the turn is not applied to the yaw */
     float angularVelocity,yawBias,turnStep,slipStrength;
     unsigned char avoidanceEnabled,avoiding;
     int cooldown;
-    unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
+    unsigned char spinAllowed; /* StartSpin starts a spin only when set (normal posture) */
+    unsigned char spinning;    /* set by clEnemyRunInterface::StartSpin */
     Vec3c spinLift,spinFall; /* StartSpin hop: upward speed, and the fall that gravity adds each frame */
     int collisionTimer;
     int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
     int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
     Vec3c push,collision;
     Matrix44 world;
-    CollisionObject *collidedObject; /* 0x124: the kart collision shape that hit this kart */
+    CollisionObject *body;       /* 0x124: this kart's own collision shape (clEnemyThink::body); its other is the kart that hit */
     KartDriver *collidedKart;    /* 0x128: driver of the kart hit this frame */
-    Vec3c vector12C;
+    Vec3c unused12C; /* cleared by the constructor, never read */
     unsigned char wallHit;       /* 0x138 */
     float scale,lateralPosition,lateralWander;
     int wanderTimer,avoidanceMode,avoidanceTimer;
@@ -57,30 +59,30 @@ public:
     float fallingVelocity;
     unsigned char airborne;
     Vec targetPosition,velocity;
-    unsigned char warped;
+    unsigned char warped; /* set for the frame of a warp; never read */
     int currentPath,previousPath;
     float pathBlend;
 
     void StartSpin();
-    void SetAccel(unsigned char value);
-    void SetBrake(unsigned char value);
+    void SetDriving(unsigned char value);
+    void SetSteering(unsigned char value);
     void AccelInterpolate(float minSpeed, float maxSpeed);
     void SetSpeedImmediate(float minSpeed, float maxSpeed);
     void SetYawBias(float v);
     void SetTurnStep(float v);
-    void SetGrounded(unsigned char v);
+    void SetSpinAllowed(unsigned char v);
     void SetPosition(float *pos);
     void AddYaw(float v);
     void SetYaw(float v);
     void SetMatrixYaw(float v);
-    void SetCollidedObject(CollisionObject *obj);
+    void SetBody(CollisionObject *obj);
     void SetAvoidance(unsigned char v);
     void SetItemBoost(unsigned char flag);
     void SetScale(float v);
     void AddPush(const float *v);
     void SetWarped(unsigned char v);
     int IsColliding();
-    CollisionObject *GetCollidedObject();
+    CollisionObject *GetBody();
     KartDriver *GetCollidedKart();
     float GetHeading();
     float GetYaw();
@@ -110,14 +112,14 @@ public:
 
 class clEnemyRunType1 : public clEnemyRunInterface {
 public:
-    clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
+    clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag);
     virtual ~clEnemyRunType1() {}
     virtual float CalcSteering(float input);
 };
 
 class clEnemyRunType2 : public clEnemyRunInterface {
 public:
-    clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
+    clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag);
     virtual ~clEnemyRunType2();
     virtual float CalcSteering(float input);
 };

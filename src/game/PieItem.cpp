@@ -49,14 +49,14 @@ enum PieSplash {
 
 static void InitializeParticle(DrawEffect *effect, ItemObject *self, ItemWorkCommon *work, int kind, float angle);
 static void PieItem_SpinDown(ItemObject *self, ItemWorkCommon *work);
-static void PieItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void PieItem_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void PieItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_Pie_SplatOnFace(ItemObject *self, ItemWorkCommon *work);
 void Item_Pie_FallRecovery(ItemObject *self, ItemWorkCommon *work);
 void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work);
 
 /* The pie's tick: thrown and locking on, then its reaction (in the face of
- * the kart it hit, spin down at a wall, circle back when pushed, else fall
+ * the kart it hit, spin down at a wall, whirl round a tornado, else fall
  * and fade). */
 void Item_Tick_Pie(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -75,8 +75,8 @@ void Item_Tick_Pie(ItemObject *self) {
             PieItem_TetherToKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT: Item_Pie_FallRecovery(self, work); break;
-        case ITEM_REACT_PUSHED:
-            PieItem_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            PieItem_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             PieItem_SpinDown(self, work);
@@ -240,7 +240,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            self->FaceVelocityOffTrack();
+            self->FaceVelocityUntracked();
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
@@ -251,7 +251,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             return;
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(self, 1); break;
         }
-        self->BackOnTrackAfter(work->timers[2]);
+        self->TrackAgainAfter(work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -262,7 +262,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
                 return;
             }
             SplashCream(self, work, PIESPLASH_STILL, 0.0f);
-            PieItem_React(self, ITEM_REACT_PUSHED);
+            PieItem_React(self, ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&wallNormal)) {
@@ -453,9 +453,9 @@ static void PieItem_TetherToKart(ItemObject *self, ItemWorkCommon *work)
     self->ReturnToOwner(&work->angle, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-static void PieItem_OrbitBack(ItemObject *self, ItemWorkCommon *work)
+static void PieItem_Whirl(ItemObject *self, ItemWorkCommon *work)
 {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Against a wall: it tips onto its side and turns to the way the wall faces

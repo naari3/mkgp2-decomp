@@ -5,10 +5,10 @@
 
 struct ItemObject;
 
-/* Work area (ItemObject::work) of the launcher item ticked by Item_Tick_Pump:
+/* Work area (ItemObject::work) of the pump (Item_Tick_Pump):
  * held in the hand (Item_Pump_Held), then mounted on the kart where it swings
- * left and right, aims at the nearest kart in its cone and fires item
- * 0x9E (Item_Pump_MountedAimFire). */
+ * left and right, aims at the nearest kart in its cone and fires
+ * ITEM_PUMP_HIT (Item_Pump_MountedAimFire). */
 typedef struct LauncherItemWork LauncherItemWork;
 struct LauncherItemWork {
     /* 0x000 */ unsigned char swingRight;  /* swing direction */

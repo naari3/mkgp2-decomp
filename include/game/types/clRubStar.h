@@ -10,8 +10,8 @@ struct SpriteBox;
 struct TextManager;
 struct KartDriver;
 
-/* The star shown when the roulette hands the kart an item,
- * KartDriver::rubStar (clRubStar.cpp). */
+/* The "super star" alert, naming the driver who has one: KartDriver::rubStar
+ * (clRubStar.cpp). */
 struct clRubStar {
     virtual ~clRubStar();
     unsigned char active;

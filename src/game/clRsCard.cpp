@@ -8,7 +8,7 @@
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
@@ -91,8 +91,8 @@ struct clRsCard : clSceneInterface {
     void CloseTasks();
     virtual void Draw();
     void RewriteOldCard();
-    void Result();
-    void SetTimer(int result);
+    void Renew();
+    void SetTimer(int seconds);
     void CloseTimerTasks();
     void Name();
     void Select();
@@ -371,7 +371,7 @@ void clRsCard::Initial() {
         } else {
             g_cardMenuStep = 5;
             list->Add(clMnCardT01_Create(TASK_SELECT), 40);
-            ItemDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
+            TitleDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
             state = STATE_SELECT;
         }
     } else if (g_playerData.cardState != CARDVER_CURRENT) {
@@ -405,11 +405,11 @@ inline void clRsCard::CloseTimerTasks() {
     }
 }
 
-/* Shows result on the prompt's timer. */
-inline void clRsCard::SetTimer(int result) {
+/* Shows the seconds left on the prompt's clock. */
+inline void clRsCard::SetTimer(int seconds) {
     clMnTaskInterface *task = list->Find(TASK_TIMER);
     if (task) {
-        task->SetTaskTimer(result);
+        task->SetTaskTimer(seconds);
     }
 }
 
@@ -426,7 +426,7 @@ void clRsCard::Select() {
         PlayStats_CountCardPlay(1);
         if (selection == 0) {
             state = STATE_NAME;
-            ItemDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
+            TitleDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
         } else {
             state = STATE_CLOSE;
         }
@@ -441,7 +441,7 @@ void clRsCard::Name() {
     if (name->IsDone() == 1) {
         StartPrint();
         card_force_backup_now();
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
         CardSession_PrintResults();
     }
 }
@@ -450,7 +450,7 @@ void clRsCard::Name() {
  * closes: renewed, the print; declined, close, except that a card of an
  * older version gets its backed-up data (g_playerDataBackup) back and is
  * printed. */
-void clRsCard::Result() {
+void clRsCard::Renew() {
     clMnTaskInterface *task = list->Find(TASK_RENEW);
     if (task) {
         selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
@@ -509,7 +509,7 @@ inline void clRsCard::CloseTasks() {
     }
     list->Kill(TASK_TIMER);
     state = STATE_CLOSING;
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 /* Runs the step of the card screen after a race (the notice waits for the
@@ -537,7 +537,7 @@ void clRsCard::Update() {
             Name();
             break;
         case STATE_RENEW:
-            Result();
+            Renew();
             break;
         case STATE_PRINT:
             if (!list->Find(TASK_PRINT)) {

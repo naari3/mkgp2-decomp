@@ -49,13 +49,13 @@ enum GummiAnim {
 };
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
- * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
- * homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it bounces on
- * the spot (Item_GunyaGummi_BounceInPlace) until it lands or falls. A kart
- * it hits or that blocks it gets the hit as it bounces off
- * (Item_GunyaGummi_ReboundOffKart); an item, landing, a fall or the end of
- * its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
- * circles the pusher. */
+ * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown
+ * and homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it
+ * bounces on the spot (Item_GunyaGummi_BounceInPlace) until it lands or
+ * falls. It bounces off a kart (Item_GunyaGummi_ReboundOffKart), which
+ * gets the hit unless it blocked it; an item, landing, a fall or the end
+ * of its time squash it (Item_GunyaGummi_SquashOnLanding); caught by a
+ * tornado, it whirls round it. */
 
 int g_gunyaGummiHeldScaleXKeys[6] = { 0, 1, 12, 42, 60, -2 };
 float g_gunyaGummiHeldScaleXValues[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
@@ -74,7 +74,7 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 };
 
 /* Defined below. */
-static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *work);
+static void Item_GunyaGummi_Whirl(ItemObject *self, BounceItemWork *work);
 void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *work);
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *work);
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work);
@@ -97,8 +97,8 @@ static inline void TickReact(ItemObject *self, BounceItemWork *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_GunyaGummi_SquashOnLanding(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Item_GunyaGummi_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_GunyaGummi_Whirl(self, work);
         break;
     case ITEM_REACT_FELL:
         Item_GunyaGummi_SquashOnLanding(self, work);
@@ -116,7 +116,8 @@ static inline void TickReact(ItemObject *self, BounceItemWork *work) {
 }
 
 /* The gummy's states: held, thrown, then bouncing; it rebounds off the kart it
- * hits, circles a kart that pushes it, and else tips over flat and fades. */
+ * hits, whirls round a tornado that catches it, and else tips over flat and
+ * fades. */
 void Item_Tick_GunyaGummi(ItemObject *self) {
     BounceItemWork *work = (BounceItemWork *)self->work;
 
@@ -241,7 +242,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -250,7 +251,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
@@ -313,7 +314,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->CheckWallCollision(&normal)) {
         Item_BounceOffWall(0.05f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
         self->FaceVelocity();
@@ -433,7 +434,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *work) {
     self->sprite.SetMatrix(m);
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_GunyaGummi_Whirl(ItemObject *self, BounceItemWork *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

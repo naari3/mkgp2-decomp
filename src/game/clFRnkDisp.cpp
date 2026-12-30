@@ -1,9 +1,9 @@
-/* The face-rank HUD: clFaceRank (the player's face with the mark shown while
+/* The face-rank HUD: clFaceRank (the player's face, with the crown while
  * leading) and clFRnkDisp, which slides it in and, when the item bus reports a
- * hit or an item reaction, moves it to the centre while clFaceEffect plays
- * that reaction. Built with -inline deferred, so the functions come out in
- * reverse source order: clFRnkDisp::UpdateReaction, the first in .text, is the
- * last function of the file. */
+ * hit or an item reaction, moves it to the centre while clFaceEffect plays that
+ * reaction. Built with -inline deferred, so the functions come out in reverse
+ * source order: clFRnkDisp::UpdateReaction, the first in .text, is the last
+ * function of the file. */
 #include "game/types/Vec2.h"
 #include "game/types/clFRnkDisp.h"
 #include "game/types/ResCtrl.h"
@@ -26,45 +26,45 @@ extern "C" const Vec2 g_faceRankHudPos[2] = {
  * literals). */
 extern "C" const Vec2 g_faceRankCenterPos = { 320.0f, 100.0f };
 
-clFaceRank::clFaceRank(KartDriver *render_, int layer_)
-    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(RES_CP_FACE_FRAME_RED), photo(-1),
+clFaceRank::clFaceRank(KartDriver *kart_, int layer_)
+    : hidden(0), kart(kart_), layer(layer_), x(0.0f), y(0.0f), slot(kart_->slot), frame(RES_CP_FACE_FRAME_RED), photo(-1),
       scale(1.0f) {
     unsigned char special = 0;
     if (g_gameMode == GAMEMODE_VS) {
         special = 1;
     }
-    if (FaceEffect_GetRes(&photo, &resource, &texture, render_->slot, render_->chara, special) == 1) {
+    if (FaceEffect_GetRes(&photo, &face, &frame, kart_->slot, kart_->chara, special) == 1) {
         if (!special) {
-            texture = RES_CP_FACE_FRAME_RED;
+            frame = RES_CP_FACE_FRAME_RED;
         }
-        value = FaceEffect_IsEmblemId(resource);
+        isWig = FaceEffect_IsWigRes(face);
     } else {
-        resource = FaceEffect_GetNameRes(6, render_->chara, 0);
-        texture = FaceEffect_GetEmblemRes(render_->slot);
+        face = FaceEffect_GetNameRes(6, kart_->chara, 0);
+        frame = FaceEffect_GetSlotFrameRes(kart_->slot);
         if (!special) {
-            texture = RES_CP_FACE_FRAME_RED;
+            frame = RES_CP_FACE_FRAME_RED;
         }
     }
-    PreloadResource(resource);
+    PreloadResource(face);
     PreloadResource(RES_CP_CROWN);
-    PreloadResource(texture);
+    PreloadResource(frame);
     ResCtrl res;
     res.Clear();
     res.resId = photo;
     sprites[0] = res.CreateHandle(layer);
     if (photo < 0) {
         res.Clear();
-        res.resId = resource;
+        res.resId = face;
         sprites[1] = res.CreateHandle(layer);
         res.Clear();
-        res.resId = texture;
+        res.resId = frame;
         sprites[2] = res.CreateHandle(layer);
     } else {
         res.Clear();
-        res.resId = texture;
+        res.resId = frame;
         sprites[2] = res.CreateHandle(layer);
         res.Clear();
-        res.resId = resource;
+        res.resId = face;
         sprites[1] = res.CreateHandle(layer);
     }
     res.Clear();
@@ -98,7 +98,7 @@ void clFaceRank::Draw() {
         SpriteHandle_SetCornerAlpha(sprites[0], 255);
         active = 1;
     }
-    SpriteHandle_SetActiveFlag(sprites[0], active);
+    SpriteHandle_SetVisible(sprites[0], active);
     SpriteHandle_RecomputeCull(sprites[0]);
     float width = 310.0f / (450.0f / 1.4f) * scale;
     float scale = this->scale;
@@ -109,25 +109,25 @@ void clFaceRank::Draw() {
     float size = this->scale;
     if (photo < 0) {
         size *= 1.4f;
-    } else if (value == 0) {
+    } else if (isWig == 0) {
         offset = -10;
     }
     SpriteHandle_SetPos(sprites[1], x, y + offset);
     SpriteHandle_SetScale(sprites[1], size, size);
     SpriteHandle_Show(sprites[1]);
     active = 0;
-    if (g_gameMode != GAMEMODE_TA && render->rank == 0) {
+    if (g_gameMode != GAMEMODE_TA && kart->rank == 0) {
         SpriteHandle_SetPos(sprites[3], x, y - 57.7f);
         SpriteHandle_SetScale(sprites[3], this->scale, this->scale);
         active = 1;
     }
-    SpriteHandle_SetActiveFlag(sprites[3], active);
+    SpriteHandle_SetVisible(sprites[3], active);
     SpriteHandle_RecomputeCull(sprites[3]);
 }
 
 clFRnkDisp::clFRnkDisp(int layer_)
     : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), slide(new clFloatCounter),
-      scale(new clFloatCounter), render(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
+      scale(new clFloatCounter), kart(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
     PreloadResource(RES_CP_SWIRL);
     PreloadResource(RES_CP_SPLASH);
     PreloadResource(RES_CP_DROP);
@@ -138,9 +138,9 @@ clFRnkDisp::clFRnkDisp(int layer_)
     }
     clCarObject *car = GetPlayerCarObject();
     if (car) {
-        render = car->GetDriver();
-        faceRank = new clFaceRank(render, layer_);
-        faceEffect = new clFaceEffect(render, layer_);
+        kart = car->GetDriver();
+        faceRank = new clFaceRank(kart, layer_);
+        faceEffect = new clFaceEffect(kart, layer_);
     }
 }
 
@@ -158,8 +158,8 @@ inline void clFaceRank::HideFaceRank() {
     }
 }
 
-/* The player's face with the rank in the HUD: slides in during the countdown,
- * pops at "GO". A slide-out just hides it at once (the slide set for it is
+/* The player's face in the HUD: slides in at 3 of the start countdown, pops
+ * at 2. A slide-out just hides it at once (the slide set for it is
  * never shown). */
 void clFRnkDisp::Update() {
     switch (phase) {
@@ -260,7 +260,7 @@ inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
  * back; another hit on the way back sends it in again. A rain, thunder or
  * snow cloud cancels the reaction and hides the face effect. */
 void clFRnkDisp::UpdateReaction() {
-    ItemEffectBus *status = render->itemBus;
+    ItemEffectBus *status = kart->itemBus;
     int reaction = clFaceEffect::FACEMARK_NONE;
     if (status->HasFlag(ITEMFX_RAKUGAKI)) {
         reaction = clFaceEffect::FACEMARK_PEN;
@@ -275,7 +275,7 @@ void clFRnkDisp::UpdateReaction() {
     } else if (status->HasFlag(ITEMFX_DODEKA_ENPITU)) {
         reaction = clFaceEffect::FACEMARK_PENCIL;
     } else if (status->HasFlag(ITEMFX_KAMEN)) {
-        int n = render->GetMaskVariant();
+        int n = kart->GetMaskVariant();
         if (n < 0) {
             reaction = clFaceEffect::FACEMARK_MASK;
         } else {

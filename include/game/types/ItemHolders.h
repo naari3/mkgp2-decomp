@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_ITEMHOLDERS_H
 #define GAME_TYPES_ITEMHOLDERS_H
 
-/* The two multi-model items of the accolade and showcase screens: the three
- * shells and the pump with its stand. clCSSceneAccolade.cpp has their
- * members. */
+/* The two multi-model items of the accolade and showcase screens: the banana
+ * train (three bananas) and the pump with its stand. clCSSceneAccolade.cpp has
+ * their members. */
 struct clCSModel;
 
 struct PairHolder {

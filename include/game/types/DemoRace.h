@@ -25,12 +25,17 @@ struct DemoInput {
     int buttons;
 };
 
+enum {
+    DEMO_FRAMES = 2700, /* 45 seconds */
+    DEMO_LOG_SIZE = DEMO_FRAMES * sizeof(DemoInput)
+};
+
 struct DemoRace {
     unsigned long randSeed;   /* 0x00 the demo's own random seed: HSD_RandSeedPtr points here while it runs */
-    unsigned int seed;        /* 0x04 HSD_RandSeedPtr to put back */
-    unsigned char random;     /* 0x08 RandSeedDebug enable to put back */
+    unsigned int savedSeedPtr; /* 0x04 HSD_RandSeedPtr to put back */
+    unsigned char savedRandDebug; /* 0x08 RandSeedDebug enable to put back */
     unsigned char recording;  /* 0x09 1: record the inputs, else replay */
-    DemoInput *inputs;        /* 0x0C 2700 frames */
+    DemoInput *inputs;        /* 0x0C DEMO_FRAMES of them */
     int inputIndex;           /* 0x10 */
     clMap *environment; /* 0x14 */
     HSD_LObj *lights;         /* 0x18 */
@@ -45,7 +50,7 @@ struct DemoRace {
     clEnemyThinkManager *ai;                    /* 0x3C */
     unsigned char done;       /* 0x40 */
     unsigned char ready;      /* 0x41 */
-    float time;               /* 0x44 frames left after the goal */
+    float time;               /* 0x44 frames left; cut to 60 at the goal or when the time is out */
     float fade;               /* 0x48 */
     clCamera *scene;     /* 0x4C the course clCamera */
     int pad50;

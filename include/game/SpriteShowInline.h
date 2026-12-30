@@ -7,12 +7,12 @@
  * holds it). */
 
 static inline void SpriteHandle_Hide(const int &sprite) {
-    SpriteHandle_SetActiveFlag(sprite, 0);
+    SpriteHandle_SetVisible(sprite, 0);
     SpriteHandle_RecomputeCull(sprite);
 }
 
 static inline void SpriteHandle_Show(const int &sprite) {
-    SpriteHandle_SetActiveFlag(sprite, 1);
+    SpriteHandle_SetVisible(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
 }
 

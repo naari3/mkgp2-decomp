@@ -178,7 +178,7 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     sheet.resId = RES_ITEM_TILE_UNKNOWN;
     for (int i = 0; i < 2; ++i) {
         handles[i] = sheet.CreateHandle(layer);
-        SpriteHandle_SetActiveFlag(handles[i], 0);
+        SpriteHandle_SetVisible(handles[i], 0);
     }
 }
 
@@ -217,12 +217,13 @@ static inline void PlaceIcon(int &handle, int resource, float &x, float &y, floa
 
 inline void ItemAliasSprite::DrawPrimary() {
     PlaceIcon(handles[0], resource, x, y, scaleX, scaleY, color);
-    SpriteHandle_SetActiveFlag(handles[0], active);
+    SpriteHandle_SetVisible(handles[0], active);
     SpriteHandle_RecomputeCull(handles[0]);
 }
 
-/* The item icon, and while alias is set a small mark at its top right: the "+" in style 0, picture 0xB69 (the first
- * of the yellow coin digits) in style 1. */
+/* The item icon, and while alias is set a small mark at its top right: the
+ * "+" in style 0, picture 0xB69 (the first of the yellow coin digits) in
+ * style 1. */
 void ItemAliasSprite::Draw() {
     DrawPrimary();
     unsigned char show = 0;
@@ -245,7 +246,7 @@ void ItemAliasSprite::Draw() {
     if (active && show) {
         on = 1;
     }
-    SpriteHandle_SetActiveFlag(handles[1], on);
+    SpriteHandle_SetVisible(handles[1], on);
     SpriteHandle_RecomputeCull(handles[1]);
 }
 

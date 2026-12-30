@@ -4,7 +4,7 @@
 
 struct clCTaskInterface;
 
-struct clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id);
+struct clCTaskInterface *clRaceCountNum_Create(int number, int layer, int id);
 void clRaceCountNum_Load(void);
 void clRaceCountNum_Unload(void);
 

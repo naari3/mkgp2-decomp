@@ -3,10 +3,10 @@
  * item-set effect, then thrown ahead (speed 10) and roll for 300 frames, the
  * genkaku one homing and slower. ITEM_KINOKO_HOU_2_HIT
  * (it_f_00_dash_kinoko.dat, the dash mushroom cannon's shot) starts already
- * rolling, homing and slowing as it nears its kart. A kart hit rides along
- * with the kart and hits it (Item_DokuKinoko_ReboundOrCarry); an item, a wall,
- * a fall or the end of its time make it fall and fade; pushed, it circles the
- * pusher. */
+ * rolling, homing and slowing as it nears its kart. A kart hit rides along with
+ * the kart and hits it (Item_DokuKinoko_ReboundOrCarry); an item, a wall, a
+ * fall or the end of its time make it fall and fade; caught by a tornado, it
+ * whirls round it. */
 
 #include "game/ItemLaunchInline.h"
 #include "game/DrawEffectCallbacks.h"
@@ -40,7 +40,7 @@
 #include "game/AngleTurnInline.h"
 
 /* Defined below. */
-static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void DokuKinokoItem_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *work);
 void Item_DokuKinoko_FallAndFade(ItemObject *self, ItemWorkCommon *work);
@@ -58,8 +58,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_DokuKinoko_FallAndFade(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        DokuKinokoItem_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        DokuKinokoItem_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_DokuKinoko_FallAndFade(self, work);
@@ -220,7 +220,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -229,7 +229,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         Vec wallResult;
@@ -361,7 +361,7 @@ static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *work) 
     self->ReturnToOwner(&work->t, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void DokuKinokoItem_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

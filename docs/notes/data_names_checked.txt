@@ -321,8 +321,8 @@ kDinoMotionFiles
 kDinoMotionFilesDNA
 kDummyOnePointPath
 kEmberScaleBase
-kEmblemRes
-kEnemyFaceUVs
+kSlotFrameRes
+kTireSpriteUVs
 kEnemyItemVariants
 kEnemyKartExtent
 kEnemyPostureDurations
@@ -398,8 +398,8 @@ kTimesRevShort
 kWork
 kYesLabelOffsetX
 kYesLabelOffsetY
-kYokomeDigitLimits
-kYokomeDigitUnits
+kTimeDigitLimits
+kTimeDigitUnits
 sAliasSpriteIds
 sBannerSprite
 sBase

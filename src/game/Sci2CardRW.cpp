@@ -205,7 +205,7 @@ static void Sci2Card_SetFailCode(void)
         unsigned char status2;
         unsigned char status3;
         card->GetResponseStatus(&status1, &status2, &status3);
-        if (status3 == 50) {
+        if (status3 == 0x32) { /* '2' */
             g_cardJobResult = CARDRW_ERR_EJECT_JAM;
         } else {
             g_cardJobResult = CARDRW_OK;

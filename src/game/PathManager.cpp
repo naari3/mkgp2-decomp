@@ -258,8 +258,9 @@ int PathManager::UpdateAll()
                 else if (RANGE(129,135)) node = FindNode(cursor, e, e->node,0,4);
                 else if (RANGE(50,120)) node = FindNode(cursor, e, e->node,0,5);
                 else NORMAL();
-                if (node >= e->node) { if (node == 0x64) node++; }
-                else { if (node == 0x64) node--; }
+                /* node 100 is stepped over, in the direction of travel */
+                if (node >= e->node) { if (node == 100) node++; }
+                else { if (node == 100) node--; }
             }
         } else if (g_cupId == CUP_KP) {
             if (g_longRoundFlag == 0) {

@@ -8,10 +8,10 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemSpriteAnim.h"
 
-/* Circle the kart that hit the item until `keep` runs out, then end. */
-inline void ItemObject::OrbitThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY)
+/* Whirl round the tornado until `keep` runs out, then end. */
+inline void ItemObject::WhirlThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY)
 {
-    if (OrbitAnchorKart(anchor, keep, spinX, spinY)) {
+    if (WhirlInTornado(anchor, keep, spinX, spinY)) {
         Finish();
     }
 }
@@ -24,19 +24,19 @@ inline void ItemObject::PullBackThenFinish(float *tether, float tetherScale, flo
     }
 }
 
-/* A reaction to being pushed: circles the kart that hit it for 30 frames,
+/* A reaction to being caught by a tornado: whirls round it for 30 frames,
  * spinning by spinX and spinY, then ends. */
-inline void ItemObject::OrbitHitter(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY)
+inline void ItemObject::WhirlReaction(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY)
 {
     switch (step) {
     case ITEM_STEP_SETUP:
-        BeginOrbitHitterFor(anchor, timer, 30);
+        BeginWhirlFor(anchor, timer, 30);
         step++;
     case ITEM_STEP_RUN:
         break;
     }
     EaseScale(scale);
-    OrbitThenFinish(anchor, *timer, spinX, spinY);
+    WhirlThenFinish(anchor, *timer, spinX, spinY);
 }
 
 /* A reaction to meeting the owner's kart: pulled back to it, then ends. */

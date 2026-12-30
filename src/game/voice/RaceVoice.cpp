@@ -1828,7 +1828,7 @@ int RaceVoice_Update(void) {
     entry = entries;
     for (i = 0; i < 8; entry++, i++) {
         if (entry->id != -1) {
-            entry->lapsLeft = scalar - entry->kart->lap;
+            entry->lapsLeft = scalar - entry->kart->lapsLeft;
             entry->rank = entry->kart->rank;
             KeepAtLeast(entry->lapsLeft, -1);
             if (entry->rank < minRank && entry->participant) {

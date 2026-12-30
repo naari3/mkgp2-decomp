@@ -165,7 +165,7 @@ int Tachometer_Init()
         }
     }
     for (int i = 0; i < TACHSPR_COUNT; i++) {
-        SpriteHandle_SetActiveFlag(g_tachSprites[i], 0);
+        SpriteHandle_SetVisible(g_tachSprites[i], 0);
         SpriteHandle_RecomputeCull(g_tachSprites[i]);
     }
     return 1;
@@ -192,7 +192,8 @@ static int Tach_GlyphRes(int glyph) {
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
-/* The speed's three digits, the unit and the panel, placed and scaled (not in VS). */
+/* The speed's three digits, the unit and the panel, placed and scaled (not in
+ * VS). */
 int Tachometer_RenderDigits() {
     float onesY;
 
@@ -206,19 +207,19 @@ int Tachometer_RenderDigits() {
         onesY = g_tachometer_offsetY + s_tachPos[2].y;
         SpriteLayer_SetResource(g_tachSprites[TACHSPR_ONES], Tach_GlyphRes(s_tachGlyph[speed % 10]));
         SpriteHandle_SetPos(g_tachSprites[TACHSPR_ONES], onesX, onesY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_ONES], 1);
+        SpriteHandle_SetVisible(g_tachSprites[TACHSPR_ONES], 1);
 
         float tensX = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
         float tensY = g_tachometer_offsetY + s_tachPos[1].y;
         SpriteLayer_SetResource(g_tachSprites[TACHSPR_TENS], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
         SpriteHandle_SetPos(g_tachSprites[TACHSPR_TENS], tensX, tensY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_TENS], 1);
+        SpriteHandle_SetVisible(g_tachSprites[TACHSPR_TENS], 1);
 
         float hundredsX = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
         float hundredsY = g_tachometer_offsetY + s_tachPos[0].y;
         SpriteLayer_SetResource(g_tachSprites[TACHSPR_HUNDREDS], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
         SpriteHandle_SetPos(g_tachSprites[TACHSPR_HUNDREDS], hundredsX, hundredsY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_HUNDREDS], 1);
+        SpriteHandle_SetVisible(g_tachSprites[TACHSPR_HUNDREDS], 1);
 
         Tach_PlaceFrame();
         for (int i = 0; i < TACHSPR_COUNT; i++) {
@@ -273,10 +274,10 @@ int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
 void Tach_PlaceFrame() {
     SpriteHandle_SetPos(g_tachSprites[TACHSPR_UNIT], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
                         443.0f + g_tachometer_offsetY);
-    SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_UNIT], 1);
+    SpriteHandle_SetVisible(g_tachSprites[TACHSPR_UNIT], 1);
     SpriteHandle_SetPos(g_tachSprites[TACHSPR_PANEL], 559.0f + g_tachometer_offsetX - g_tachometer_slideX,
                         427.0f + g_tachometer_offsetY);
-    SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_PANEL], 1);
+    SpriteHandle_SetVisible(g_tachSprites[TACHSPR_PANEL], 1);
 }
 
 /* Two steps of Tachometer_RenderDigits as ordinary functions, which it

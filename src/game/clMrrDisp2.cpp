@@ -45,12 +45,12 @@ struct clMrrItemEffect {
     float x,y,scale;
     bool Draw(unsigned char);
     void SetPosition(float px, float py) { x=px; y=py; }
-    std::auto_ptr<clFloatCounter> grow, size;
+    std::auto_ptr<clFloatCounter> grow, turn;
     std::auto_ptr<clIntCounter> alpha;
     clMrrItemEffect(int l) : layer(l), x(0.0f), y(0.0f), scale(1.0f),
-        grow(new clFloatCounter), size(new clFloatCounter), alpha(new clIntCounter) {
+        grow(new clFloatCounter), turn(new clFloatCounter), alpha(new clIntCounter) {
         grow->Set(0.0f, 1.0f, 10);
-        size->Set(0.0f, MTXDegToRad(90.0f), 20);
+        turn->Set(0.0f, MTXDegToRad(90.0f), 20);
         alpha->Set(0,255,10);
     }
 };
@@ -84,7 +84,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     float y = this->y;
     c.Show(x, y);
     c.SetScale(scale);
-    c.rotation = size->Value();
+    c.rotation = turn->Value();
     c.blendMode = GX_BM_BLEND;
     c.blendSrc = GX_BL_ONE;
     c.blendDst = GX_BL_ONE;
@@ -94,7 +94,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
         c.DrawOnce(layer);
     }
     MrrTweenTick(grow.get());
-    MrrTweenTick(size.get());
+    MrrTweenTick(turn.get());
     MrrTweenTick(alpha.get());
     if (grow->frame >= grow->duration) {
         if (grow->Value() == 1.0f) {
@@ -350,13 +350,13 @@ void clMrrItem::Draw(unsigned char visible) {
  * is gone, and draws it at x, y. */
 inline void clMrrFace::DrawPanelItem(float x, float y, float scale) {
     unsigned char visible = active;
-    int item = render->itemStats->GetEquippedItemId();
+    int item = kart->itemStats->GetEquippedItemId();
     if (item > -1) {
         if (this->item) {
             delete this->item;
         }
-        this->item = new clMrrItem(render, item, layer);
-    } else if (render->GetCurrentItemId() == -1) {
+        this->item = new clMrrItem(kart, item, layer);
+    } else if (kart->GetCurrentItemId() == -1) {
         delete this->item;
         this->item = 0;
     }
@@ -392,7 +392,7 @@ void clMrrFace::DrawCaution(float x, float y, float scale) {
     unsigned char visible = active;
     if (scale <= 1.0f && scale >= 0.95f) {
         if (!caution) {
-            caution = new clMrrCaution((int)render, layer);
+            caution = new clMrrCaution((int)kart, layer);
         }
     } else {
         SAFE_DELETE(caution);
@@ -404,16 +404,16 @@ void clMrrFace::DrawCaution(float x, float y, float scale) {
     }
 }
 
-/* A rival's face in the mirror: the arrow, the NamCam photo or emblem, the
- * character, the caution mark (drawn twice, original_bugs.md), the face
- * mark and the item icon, all scaled with the face; nothing while the rival
- * is invisible. */
+/* A rival's face in the mirror: the arrow, the NamCam photo in its frame, the
+ * driver's face or headgear, the caution mark (drawn twice, original_bugs.md),
+ * the face mark and the item icon, all scaled with the face; nothing while the
+ * rival is invisible. */
 void clMrrFace::DrawItemPanel() {
     unsigned char saved = active;
     unsigned char visible = saved;
     float x = this->x, y = this->y, scale = this->scale;
     float itemX, px, itemY, py, size;
-    if (render->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
+    if (kart->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
         active = 0;
         visible = 0;
     }
@@ -436,9 +436,9 @@ void clMrrFace::DrawItemPanel() {
             overlay.DrawOnce(layer);
         }
     }
-    if (texture != -1) {
+    if (frame != -1) {
         ResCtrl extra;
-        extra.resId = texture;
+        extra.resId = frame;
         extra.Show(g_itemPanelFacePartOffsets[5].x * scale + x, g_itemPanelFacePartOffsets[5].y * scale + y);
         extra.SetScaleXY(320.0f / 450.0f * scale, 390.0f / 545.0f * scale);
         if (visible) {
@@ -449,14 +449,14 @@ void clMrrFace::DrawItemPanel() {
     py = g_itemPanelFacePartOffsets[2].y * this->scale + y;
     if (photo < 0) {
         size = this->scale;
-    } else if (flip == 0) {
+    } else if (isWig == 0) {
         size = 320.0f / 450.0f * this->scale;
         py -= 10.0f * this->scale;
     } else {
         size = 320.0f / 450.0f * this->scale;
     }
     rc.Clear();
-    rc.resId = resource;
+    rc.resId = face;
     rc.Show(px, py);
     rc.SetScale(size);
     if (visible) {
@@ -474,7 +474,7 @@ void clMrrFace::DrawItemPanel() {
     itemX = g_itemPanelFacePartOffsets[4].x * scale + x;
     itemY = g_itemPanelFacePartOffsets[4].y * scale + y;
     DrawPanelItem(itemX, itemY, scale);
-    if (render->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
+    if (kart->itemBus->HasFlag(ITEMFX_INVISIBLE) == 1) {
         active = saved;
     }
 }
@@ -559,7 +559,8 @@ static float ScaleFromOffset(float offset, float range, float factor, float bias
 
 /* Places each rival's face: x by how far it is to the side of the course
  * from the player, size by how many waypoints it is behind (1..30 shown;
- * a kart a lap down counts a lap further), and sorts the faces farthest
+ * a kart in a lower place that the waypoints
+ * put ahead counts as a lap behind), and sorts the faces farthest
  * first so the nearest draws on top. */
 void clMrrDisp2::UpdateFaces() {
     float slide = this->slide->Value();
@@ -593,7 +594,7 @@ void clMrrDisp2::UpdateFaces() {
                 while (delta[i] <= -total) {
                     delta[i] += total;
                 }
-                /* 0x23C (KartDriver::rank) compared as a lap count */
+                /* ahead by waypoints but in a lower place: a lap behind */
                 if (player->GetDriver()->rank < karts[i]->rank && delta[i] < 0) {
                     delta[i] += total;
                 }
@@ -720,8 +721,8 @@ static void ReleaseRivalResources() {
     }
 }
 
-/* Slides in when the countdown starts, counts hideTimer down to slide out,
- * releases the pictures at the end, and draws the faces. */
+/* Slides in when the start countdown reaches 3, counts hideTimer down to slide
+ * out, releases the pictures at the end, and draws the faces. */
 void clMrrDisp2::Update() {
     switch (state) {
     case STATE_WAIT:

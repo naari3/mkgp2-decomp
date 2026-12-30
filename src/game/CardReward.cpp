@@ -11,11 +11,6 @@
 #include "game/CardReward.h"
 #include "game/clGame.h"
 
-/*
- * game/CardReward.cpp: the card reward item pickers, which pick an item the
- * player does not own yet in a shuffled order, and the reward tables they
- * read.
- */
 
 /* One reward table: g_rewardItemLists[0] for rounds 0..3, [1] for 4..7. */
 struct RewardItemList {
@@ -96,19 +91,20 @@ int g_cardRewardCharaItems[65] = {
     /* CHARA_WALUIGI */ ITEM_HIGE_MISSILE, ITEM_SPANNER, ITEM_NISE_MARIO_COIN, ITEM_EIYO_DRINK, ITEM_UNIBO,
     /* CHARA_MAMETCH */ ITEM_MAME_BLOCK, ITEM_DODEKA_ENPITU, ITEM_BAGUBAGUTI, ITEM_MAME_DRINK, ITEM_TIBIKKO_GUSURI
 };
-static int specialItems[4] = {
+static int sSpecialItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_NEZUMI_BAKUDAN, ITEM_HANDLE_KIN, ITEM_DOKU_BANANA_HOU_2
 };
 
 /* The cup (CupId) and round that unlock each special item. */
-static int specialRows[4] = {
-    2, 4, 4, 5
+static int sSpecialItemCups[4] = {
+    CUP_DK, CUP_PC, CUP_PC, CUP_KP
 };
-static int specialCols[4] = {
+static int sSpecialItemRounds[4] = {
     2, 1, 3, 1
 };
 
-/* Drawn from instead of the round items from round 5 on (g_roundIndex >= ROUND_INDEX_URA_FIRST). */
+/* Drawn from instead of the round items in the ura rounds (g_roundIndex >=
+ * ROUND_INDEX_URA_FIRST). */
 int g_cardRewardLateRoundItems[14] = {
     ITEM_TRIPLE_SHELL, ITEM_TRIPLE_BANANA, ITEM_TRIPLE_TARAI, ITEM_TRIPLE_ENMAKU,
     ITEM_TRIPLE_TERESA, ITEM_TRIPLE_PIE, ITEM_TRIPLE_GABYOU, ITEM_TRIPLE_KAKUKAKU_TIYA,
@@ -133,11 +129,13 @@ RewardItemList g_rewardItemLists[2] = {
 };
 }
 
-/* Rolls g_cardRewardRandomItem for the current round: an item not yet
- * owned, drawn from the late list from round 5 on, else from the round
- * items in 150cc, else from the four special items whose round the player
- * has reached in both 50cc and 100cc; -1 when none is left. Also sets
- * g_cardRewardCommonItems from this card alone. */
+/* Rolls g_cardRewardRandomItem for the current round: an item not yet owned,
+ * drawn from the late list in the ura rounds, else from the round items in
+ * 150cc, else from the four special items whose round the player has reached in
+ * both 50cc and 100cc. The places of special items that do not qualify stay 0
+ * and are drawn too, so the roll is then often 0 (no reward). -1 when every
+ * item of the other lists is owned. Also sets g_cardRewardCommonItems from this
+ * card alone. */
 void CardReward_RollRandomItem(void) {
     CardRow buf;
     CardRow *cards[4] = { 0, 0, 0, 0 };
@@ -151,24 +149,24 @@ void CardReward_RollRandomItem(void) {
     int n;
     int round = g_roundIndex;
     if (g_ccClass == CCCLASS_150) {
-        if (round >= 4) {
+        if (round >= ROUND_INDEX_URA_FIRST) {
             tbl = g_cardRewardLateRoundItems;
             n = 14;
         } else {
             tbl = g_cardRewardRoundItems;
             n = 32;
         }
-    } else if (round >= 4) {
+    } else if (round >= ROUND_INDEX_URA_FIRST) {
         tbl = g_cardRewardLateRoundItems;
         n = 14;
     } else {
         PlayerData *pd = &g_playerData;
         int k = 0;
         for (int i = 0; i < 4; i++) {
-            if (!pd->HasItem(specialItems[i]) &&
-                pd->HasReachedRound(0, specialRows[i], specialCols[i]) &&
-                pd->HasReachedRound(1, specialRows[i], specialCols[i])) {
-                list[k++] = specialItems[i];
+            if (!pd->HasItem(sSpecialItems[i]) &&
+                pd->HasReachedRound(0, sSpecialItemCups[i], sSpecialItemRounds[i]) &&
+                pd->HasReachedRound(1, sSpecialItemCups[i], sSpecialItemRounds[i])) {
+                list[k++] = sSpecialItems[i];
             }
         }
         tbl = list;
@@ -206,7 +204,7 @@ int CardReward_Pick(int cup, int round) {
     int cls = g_ccClass;
     /* 0: 50/100cc, 1: 50/100cc reverse (ura) rounds, 2: 150cc, 3: 150cc ura */
     int table = cls == CCCLASS_150 ? 2 : 0;
-    table += round >= 4 ? 1 : 0;
+    table += round >= ROUND_INDEX_URA_FIRST ? 1 : 0;
     switch (table) {
     case 0:
         if (g_playerData.HasReachedRound(cls, cup, round) == 1) {
@@ -272,7 +270,7 @@ static int CountOwners(PlayerData **snaps, int item) {
 
 /* Loads each of the up to four cards into a scratch PlayerData and drops
  * the unreadable ones and those that own every reward item. Of the round
- * items (the late list from round 5 on), in random order, returns one that
+ * items (the late list in the ura rounds), in random order, returns one that
  * the fewest of the remaining cards own and at least one lacks; -1 when no
  * card remains or none qualifies, 0 when the card system is not usable. */
 int CardSnapshot_ResolveCommonItems(CardRow **cards) {

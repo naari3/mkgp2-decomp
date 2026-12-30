@@ -53,7 +53,7 @@ public:
     virtual ~clEnemyHitPostureInterface();
     virtual int Start(int item) = 0;
     virtual unsigned char IsBlocking() = 0;
-    virtual unsigned char IsDone() = 0;
+    virtual unsigned char LocksSteering() = 0;
     virtual void Update() = 0;
 
     Matrix44 rot;
@@ -102,7 +102,7 @@ protected:
         virtual ~name();                      \
         virtual int Start(int item);          \
         virtual unsigned char IsBlocking();             \
-        virtual unsigned char IsDone();                 \
+        virtual unsigned char LocksSteering();                 \
         virtual void Update();                \
     };
 
@@ -122,7 +122,7 @@ class clEnemyHitTornado : public clEnemyHitPostureInterface {
     virtual ~clEnemyHitTornado();
     virtual int Start(int item);
     virtual unsigned char IsBlocking();
-    virtual unsigned char IsDone();
+    virtual unsigned char LocksSteering();
     virtual void Update();
 
     int phase;
@@ -155,7 +155,7 @@ int clEnemyHitNormal::Start(int item) { return 0; }
 
 unsigned char clEnemyHitNormal::IsBlocking() { return 0; }
 
-unsigned char clEnemyHitNormal::IsDone() { return 0; }
+unsigned char clEnemyHitNormal::LocksSteering() { return 0; }
 
 void clEnemyHitNormal::Update() {}
 
@@ -168,7 +168,7 @@ int clEnemyHitSmall::Start(int item) {
 
 unsigned char clEnemyHitSmall::IsBlocking() { return 0; }
 
-unsigned char clEnemyHitSmall::IsDone() { return 0; }
+unsigned char clEnemyHitSmall::LocksSteering() { return 0; }
 
 /* Rolls to g_enemyHitSmallAngle and back over 30 frames. */
 void clEnemyHitSmall::Update() {
@@ -193,7 +193,7 @@ int clEnemyHitMedium::Start(int item) {
 
 unsigned char clEnemyHitMedium::IsBlocking() { return 0; }
 
-unsigned char clEnemyHitMedium::IsDone() { return 0; }
+unsigned char clEnemyHitMedium::LocksSteering() { return 0; }
 
 /* One roll of g_enemyHitMediumAngle over 60 frames (Large: 720 degrees over 90). */
 void clEnemyHitMedium::Update() {
@@ -211,7 +211,7 @@ int clEnemyHitLarge::Start(int item) {
 
 unsigned char clEnemyHitLarge::IsBlocking() { return 0; }
 
-unsigned char clEnemyHitLarge::IsDone() { return 0; }
+unsigned char clEnemyHitLarge::LocksSteering() { return 0; }
 
 void clEnemyHitLarge::Update() {
     float ang = g_enemyHitLargeAngle * ((float)(90 - timer) / 90.0f);
@@ -228,7 +228,7 @@ int clEnemyHitFuttobi::Start(int item) {
 
 unsigned char clEnemyHitFuttobi::IsBlocking() { return 1; }
 
-unsigned char clEnemyHitFuttobi::IsDone() { return 0; }
+unsigned char clEnemyHitFuttobi::LocksSteering() { return 0; }
 
 /* Thrown up in an arc 70 high while rolling a full turn, over 60 frames. */
 void clEnemyHitFuttobi::Update() {
@@ -248,7 +248,7 @@ int clEnemyHitGaraga::Start(int item) {
 
 unsigned char clEnemyHitGaraga::IsBlocking() { return 1; }
 
-unsigned char clEnemyHitGaraga::IsDone() { return 0; }
+unsigned char clEnemyHitGaraga::LocksSteering() { return 0; }
 
 /* Spins and shrinks (to 0.2) while lifted up to 16 for the item's duration;
  * the last 10 frames set it down again. */
@@ -287,7 +287,7 @@ int clEnemyHitPress::Start(int item) {
 
 unsigned char clEnemyHitPress::IsBlocking() { return 1; }
 
-unsigned char clEnemyHitPress::IsDone() { return 0; }
+unsigned char clEnemyHitPress::LocksSteering() { return 0; }
 
 /* Pressed flat (height 0.2 growing back to 1, a little wider) over 30 frames.
  * Only the first stage can run: the timer starts at 30, so e never reaches 30,
@@ -321,7 +321,7 @@ int clEnemyHitAir::Start(int item) {
 
 unsigned char clEnemyHitAir::IsBlocking() { return 1; }
 
-unsigned char clEnemyHitAir::IsDone() { return 0; }
+unsigned char clEnemyHitAir::LocksSteering() { return 0; }
 
 void clEnemyHitAir::Update() {}
 
@@ -334,7 +334,7 @@ int clEnemyHitSlip::Start(int item) {
 
 unsigned char clEnemyHitSlip::IsBlocking() { return 0; }
 
-unsigned char clEnemyHitSlip::IsDone() { return 1; }
+unsigned char clEnemyHitSlip::LocksSteering() { return 1; }
 
 /* Spins round g_enemyHitSlipAngle over 60 frames. */
 void clEnemyHitSlip::Update() {
@@ -355,7 +355,7 @@ int clEnemyHitTornado::Start(int item) {
 
 unsigned char clEnemyHitTornado::IsBlocking() { return 1; }
 
-unsigned char clEnemyHitTornado::IsDone() { return 0; }
+unsigned char clEnemyHitTornado::LocksSteering() { return 0; }
 
 /* Carried up in a spiral to 50 over 90 frames, dropped in 15, then grows
  * from half height back to full in 15. */
@@ -405,7 +405,7 @@ int clEnemyHitJump::Start(int item) {
 
 unsigned char clEnemyHitJump::IsBlocking() { return 0; }
 
-unsigned char clEnemyHitJump::IsDone() { return 0; }
+unsigned char clEnemyHitJump::LocksSteering() { return 0; }
 
 /* --- steering actions --- */
 
@@ -519,9 +519,9 @@ unsigned char HitPostureMgr::IsBlocking() const {
     return 0;
 }
 
-unsigned char HitPostureMgr::IsDone() const {
+unsigned char HitPostureMgr::LocksSteering() const {
     if (cur) {
-        return cur->IsDone();
+        return cur->LocksSteering();
     }
     return 0;
 }

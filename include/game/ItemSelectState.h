@@ -1,12 +1,12 @@
 #ifndef GAME_ITEMSELECTSTATE_H
 #define GAME_ITEMSELECTSTATE_H
 
-#include "game/types/RefillChoice.h"
+#include "game/types/ItemPicker.h"
 
 struct PlayerData;
 struct ResCtrl;
 struct ItemSelectState {
-    RefillChoice *refill;  /* the item chooser (cursor and the items picked) */
+    ItemPicker *picker;  /* the cursor and the items picked */
     /* groups[]; SELECT_PICK is the first of the three picked items. */
     enum Group {
         SELECT_OPENING, SELECT_MESSAGE, SELECT_FRAME, SELECT_PICK,
@@ -38,8 +38,8 @@ struct ItemSelectState {
     void MoveArrows();
     void InitSprites();
     void FillRemainingSlots();
-    RefillChoice *GetRefillChoice() const { return refill; }
-    int RecordRefill(PlayerData *playerData, const RefillChoice *choice, int &row, int &item);
+    ItemPicker *GetPicker() const { return picker; }
+    int RecordPick(PlayerData *playerData, const ItemPicker *choice, int &row, int &item);
     void ApplyFade(float fade);
     void DrawItems();
     void Begin();

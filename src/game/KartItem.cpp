@@ -454,7 +454,7 @@ void KartDriver::Init()
     itemKind = ITEMTARGET_NONE;
     finished = 0;
     SetParticipantIndex(-1);
-    lap = 999;
+    lapsLeft = 999;
     rankFixed = 0;
     rank = 0;
     raceSlot = 0;
@@ -1211,7 +1211,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     if (wallHitTimer != 0) --wallHitTimer;
     if (fAllDisp) fAllDisp->Draw();
     if (mslDisp) {
-        if (mslDisp->flag == 1) {
+        if (mslDisp->visible == 1) {
             float(*matrix)[4] = GetKartRootMtx();
             Vec forward;
             forward.x = matrix[0][0];
@@ -1767,7 +1767,7 @@ void KartDriver::ClearCurrentItem()
         fAllDisp->visible = 0;
     }
     if (mslDisp != 0) {
-        mslDisp->flag = 0;
+        mslDisp->visible = 0;
     }
     homingMarker->Stop();
 }
@@ -1956,7 +1956,7 @@ unsigned char KartDriver::EquipItem(int item) {
     if (mslDisp != 0) {
         if ((GetItemCategory(currentItemId) == ITEMCAT_THROW || GetItemCategory(currentItemId) == ITEMCAT_CANNON) &&
             currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
-            mslDisp->flag = 1;
+            mslDisp->visible = 1;
         }
     }
     swingPending = 0;
@@ -2204,7 +2204,7 @@ float KartDriver::GetVelocityMagnitude() {
 
 /* The laps still to go (never below 0). */
 void KartDriver::SetRemainingLaps(int laps) {
-    lap = (laps < 0) ? 0 : laps;
+    lapsLeft = (laps < 0) ? 0 : laps;
 }
 
 /* Adds the driver to the ranking once; later calls return the same rank. */

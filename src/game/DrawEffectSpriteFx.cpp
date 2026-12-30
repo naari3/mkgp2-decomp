@@ -1031,7 +1031,7 @@ void Item_OjamaScreen_Render(void *arg) {
                        { 1.58029f, 5.03625f, 0.087359995f }, { -1.61452f, 5.03625f, 0.087359995f } };
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         if (screen->pictures[1] != -1) {
-            if (!FaceEffect_IsEmblemId(screen->pictures[0])) {
+            if (!FaceEffect_IsWigRes(screen->pictures[0])) {
                 for (corner = 0; corner < 4; corner++) {
                     pts[corner].y += 0.47f;
                 }
@@ -1389,10 +1389,10 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* A car of the banana train that stays with the kart the train hit
- * (Item_Tick_BananaTrain): it circles that kart around the offset it had when
- * it was hit, and is freed when the orbit ends. */
-void Item_BananaTrainOrbit_Update(ItemObject *self) {
+/* A car of the banana train caught by a tornado (Item_Tick_BananaTrain): it
+ * whirls round the tornado from the offset it had when it was caught, and is
+ * freed when that ends. */
+void Item_BananaTrainWhirl_Update(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
@@ -1404,7 +1404,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (self->OrbitAnchorKart(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
+    if (self->WhirlInTornado(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->FreeToPool();
         return;
     }
@@ -1628,12 +1628,12 @@ void Effect_FireMovie_Update(DrawEffect *self)
             movie.blendSrc = GX_BL_SRCALPHA;
             movie.blendDst = GX_BL_ONE;
             self->work.handle[0] = movie.CreateHandle(6);
-            SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
+            SpriteHandle_SetVisible(self->work.handle[0], 0);
         }
         ResCtrl overlay;
         FillScreenBlack(overlay);
         self->work.handle[1] = overlay.CreateHandle(0);
-        SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
+        SpriteHandle_SetVisible(self->work.handle[1], 0);
 
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 0;
@@ -1648,7 +1648,7 @@ void Effect_FireMovie_Update(DrawEffect *self)
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_Show(self->work.handle[0]);
         } else {
-            SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
+            SpriteHandle_SetVisible(self->work.handle[0], 0);
         }
         if (ahead >= 0 && ahead < FIRE_MOVIE_FRAMES) {
             PreloadResource(g_fireMovieFrames[ahead]);

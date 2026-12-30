@@ -1,5 +1,5 @@
 /*
- * clDNLensflare (Dino Dino Jungle halation).
+ * clDNLensflare (Waluigi Stadium halation).
  * Four lens flares ("halation.dat") that only draw while the player is
  * inside one rectangle of the course. The TU owns .rodata
  * 0x803D08A8..0x803D08F0.

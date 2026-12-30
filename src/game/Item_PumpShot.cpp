@@ -45,20 +45,20 @@
 /* The animations of the pump's model. */
 enum PumpAnim {
     PUMPANIM_READY = 0,
-    PUMPANIM_SWING = 1,
+    PUMPANIM_STROKE = 1,
     PUMPANIM_HELD = 2
 };
 
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
  * frames while the kart carries ITEMFX_PUMP (Item_Pump_MountedAimFire): it
- * swings from side to side and fires a ball 10 frames after each pump
- * stroke, aimed at the nearest kart within 100 units and 15 degrees of its
+ * swings from side to side for 10 frames, then fires a ball with a stroke of
+ * the pump, aimed at the nearest kart within 100 units and 15 degrees of its
  * aim if there is one (ITEM_PUMP_HIT, Item_Tick_PumpShot;
  * it_w_09_pump_ball.dat), then fades. A ball flies
  * homing for 300 frames; it splats ink on a kart or an item it hits
  * (Item_PumpShot_InkSplat), bursts sideways at a wall, fades at the end of
- * its time and, pushed, circles the pusher. */
+ * its time and, caught by a tornado, whirls round it. */
 
 int g_pumpModelIndex = ITEMMODEL_IT_W_09_PUMP;
 float g_pumpHandHeight = 1.0f;
@@ -118,7 +118,7 @@ Vec g_pumpMountOffsets[CHARA_COUNT] = {
 /* Defined below. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *work);
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *work);
-static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_PumpShot_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *work);
 void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work);
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work);
@@ -171,9 +171,8 @@ void Item_Tick_Pump(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* The pump in the driver's hand: shows it when the driver uses it
- * (ITEM_LAUNCH_RELEASE) and goes on to mounting, or drops it when it is taken
- * away (ITEM_LAUNCH_DISCARD). */
+/* The pump in the driver's hand: used (ITEM_LAUNCH_RELEASE) it goes on to
+ * the kart, taken away (ITEM_LAUNCH_DISCARD) it is gone. */
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *work) {
     float rotMtx[4][4];
     float spriteMtx[4][4];
@@ -270,9 +269,9 @@ static inline void SplashAtNozzle(ItemObject *self, LauncherItemWork *work) {
 /* The sub steps of the mounted pump (0 is ITEM_STEP_SETUP). */
 enum PumpMountSubStep {
     PUMP_MOUNT = 1,     /* moves from where it was onto the kart */
-    PUMP_RELOAD = 2,    /* restarts the swing animation */
+    PUMP_RELOAD = 2,    /* ready for the next shot */
     PUMP_SWING = 3,     /* swings and aims; fires after 10 frames */
-    PUMP_FIRE_ANIM = 4, /* until the firing animation ends */
+    PUMP_FIRE_ANIM = 4, /* until the stroke's animation ends */
     PUMP_FADE_OUT = 5
 };
 
@@ -337,7 +336,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
                 work->target = 0;
             }
             work->fire = 1;
-            self->sprite.SetAnim(PUMPANIM_SWING);
+            self->sprite.SetAnim(PUMPANIM_STROKE);
             self->subStep++;
         } else if (work->timers[0] == 0) {
             self->subStep = PUMP_FADE_OUT;
@@ -396,7 +395,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
     Mtx44_Translate(r, r, self->position);
     self->sprite.SetMatrix(r);
 
-    if (self->sprite.anim == PUMPANIM_SWING && work->animA && work->animB) {
+    if (self->sprite.anim == PUMPANIM_STROKE && work->animA && work->animB) {
         AnimState *const a = work->animA;
         AnimState *const b = work->animB;
         ScaleJointsByAnim(self, a, b);
@@ -418,7 +417,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
 }
 
 /* One pump shot (ITEM_PUMP_HIT, it_w_09_pump_ball.dat): homes in, and
- * splashes on a kart or an item, bounces round the kart that pushed it,
+ * splashes on a kart or an item, whirls round a tornado that catches it,
  * bursts on a wall or sinks when its time is up. */
 void Item_Tick_PumpShot(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -441,8 +440,8 @@ void Item_Tick_PumpShot(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_PumpShot_InkSplat(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_PumpShot_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_PumpShot_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_PumpShot_SideBurst(self, work);
@@ -512,7 +511,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -521,7 +520,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
@@ -562,8 +561,8 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *work) {
     self->state = ITEM_STATE_DONE;
 }
 
-/* Pushed by a kart: splashes and circles that kart for 30 frames. */
-static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+/* Caught by a tornado: splashes and whirls round it for 30 frames. */
+static void Item_PumpShot_Whirl(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         for (int i = 0; i < 5; i++) {
@@ -574,14 +573,14 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
                 splash->work.item = self->hitBy;
             }
         }
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
         self->step++;
     }
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(3.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* On a wall: five ink blots flung back from it and an ink mark on the

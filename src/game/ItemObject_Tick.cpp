@@ -210,7 +210,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self);
 enum MonsterShieldGhost { MSHIELD_GHOST_PINK, MSHIELD_GHOST_ORANGE, MSHIELD_GHOST_LIGHT_BLUE, MSHIELD_GHOSTS };
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *work);
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *work);
-static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *work);
+static void SpinUp_Tick(ItemObject *self, HandheldItemWork *work);
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work);
 
 /* A placeholder item: it waits for the launch request, then frees itself. */
@@ -229,10 +229,11 @@ void Item_Tick_AwaitInitThenFree(ItemObject *self) {
 
 /* The hammers and other swung items held on the kart
  * (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH, ITEM_SPANNER, ITEM_DODEKA_ENPITU). The
- * item is attached to the kart's hand joint (KARTJOINT_HAND), grows in with a
- * sine pulse after being fired, hits the kart that touches it and fades out
- * on the hold flag 0x18C. ITEM_DENGEKI_STICK also drives a trail effect with
- * a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
+ * item is attached to the kart's hand joint (KARTJOINT_HAND), swings over 22
+ * frames when it is fired (there and back, up to twice its size), hits the kart
+ * that touches it and fades out when it is let go. ITEM_DENGEKI_STICK also
+ * drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its
+ * chain. */
 void Item_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *work = (ShellHoldWork *)self->work;
     Vec jointPos;
@@ -286,7 +287,7 @@ void Item_Tick_Hammer(ItemObject *self) {
         self->ShowTransparent();
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
-        work->grow = 1.0f;
+        work->swing = 1.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
             self->sprite.SetJointScaleByName("item_chn96_joint", 1.5f, 1.6f, 1.0f);
         }
@@ -307,7 +308,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position);
         }
     }
-    if (work->grow < 1.0f) {
+    if (work->swing < 1.0f) {
         ItemTracker_SetTrackPhase(self, 1);
     } else {
         ItemTracker_SetTrackPhase(self, 0);
@@ -336,7 +337,7 @@ void Item_Tick_Hammer(ItemObject *self) {
         return;
     }
     if (work->fired != 0) {
-        work->grow = 0.0f;
+        work->swing = 0.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
             SoundMgr_PlaySE_Positional(SE_BIYOYON_PUNCH, self->position);
             work->timers[0] = 0;
@@ -347,24 +348,24 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     if (self->kind == ITEM_BIYOYON_PUNCH) {
         if (work->timers[0] == 0) {
-            work->grow += 0.05f;
+            work->swing += 0.05f;
         }
     } else {
-        work->grow += 1.0f / 22.0f;
+        work->swing += 1.0f / 22.0f;
     }
-    KeepAtMost(work->grow, 1.0f);
-    if (work->grow < 1.0f) {
+    KeepAtMost(work->swing, 1.0f);
+    if (work->swing < 1.0f) {
         self->sprite.animated = 1;
     } else self->HideInFirstPerson(work->driver);
     self->scale =
         g_hammerPoses[self->variant][0].scale * work->driver->GetItemSizeFactor() * work->driver->GetHeldItemScale();
-    if (work->grow < 1.0f) {
-        self->scale *= 1.0f + sinf(DEG_TO_RAD(180.0f) * work->grow);
+    if (work->swing < 1.0f) {
+        self->scale *= 1.0f + sinf(DEG_TO_RAD(180.0f) * work->swing);
     }
     Vec3_Lerp(&jointPos, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
-              sinf(DEG_TO_RAD(180.0f) * work->grow));
+              sinf(DEG_TO_RAD(180.0f) * work->swing));
     if (work->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp(&jointPos, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(DEG_TO_RAD(180.0f) * work->grow));
+        Vec3_Lerp(&jointPos, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(DEG_TO_RAD(180.0f) * work->swing));
     }
     rot.x = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.x);
     rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
@@ -372,7 +373,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     self->sprite.BuildJoint12EulerTransform(work->driver, jointPos, rot, self->scale);
     self->PositionFromMatrix();
     if (self->kind == ITEM_BIYOYON_PUNCH) {
-        self->sprite.SetAnim(1, 20.0f * work->grow);
+        self->sprite.SetAnim(1, 20.0f * work->swing);
         self->sprite.SetSpeed(0.0f);
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
@@ -388,11 +389,11 @@ void Item_Tick_Hammer(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either
- * by the character's hand or by the kart's hand joint (KARTJOINT_HAND) with a
- * per-kind offset/rotation, scaled by the driver's boost bonus, and drives a
- * child effect until the holder lets go of it (ITEM_NIKU and
- * ITEM_PRINCESS_DRINK play an SE when dropped). */
+/* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by
+ * the character's hand or by the kart's hand joint (KARTJOINT_HAND) with a
+ * per-kind offset/rotation (on the hand joint also scaled by the driver's item
+ * size), and drives a child effect until the holder lets go of it (ITEM_NIKU
+ * and ITEM_PRINCESS_DRINK play an SE when dropped). */
 void Item_Tick_Food(ItemObject *self) {
     HeldPropWork *work = (HeldPropWork *)self->work;
     float m[4][4];
@@ -900,10 +901,10 @@ static inline void Powerup_React(ItemObject *self, HandheldItemWork *work) {
         ItemObject_Tick_Star(self, work);
         break;
     case ITEM_SPECIAL_COIN_L:
-        SpinDrop_Tick(self, work);
+        SpinUp_Tick(self, work);
         break;
     case ITEM_SPECIAL_COIN_M:
-        SpinDrop_Tick(self, work);
+        SpinUp_Tick(self, work);
         break;
     case ITEM_FAIRY:
         ItemObject_Tick_Fairy(self, work);
@@ -1103,8 +1104,9 @@ void Item_Tick_Powerup(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* The star (ITEM_STAR) once released. Falls with decaying speed, follows the
- * owner kart's root matrix, and drops an orbit spark every 5 frames. */
+/* The star (ITEM_STAR) once released. Rises off the kart for three frames,
+ * spins above it while following it, and leaves a sparkle every 5 frames; it
+ * fades out after 20. */
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
 
     switch (self->step) {
@@ -1157,7 +1159,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
 
 /* With the coin sound, spins up off the kart (rising more slowly each frame),
  * then fades out; kept at its offset from the kart. */
-static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *work) {
+static void SpinUp_Tick(ItemObject *self, HandheldItemWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1191,7 +1193,7 @@ enum FairyStep {
 
 /* The fairy (ITEM_FAIRY) once released circles the kart for two turns,
  * spiralling outward and then back in, with a bob that dips on both turns and
- * rises as it fades out. It leaves an orbit spark every other frame. */
+ * rises as it fades out. It leaves a sparkle every other frame. */
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *work) {
     float root[4][4];
 
@@ -1424,9 +1426,9 @@ static inline void StartRinging(ItemObject *self, HandheldItemWork *work) {
 }
 
 /* The fake alarm (ITEM_USO_ALARM) once released, attached over the kart. It
- * hits all drivers, then on the trigger flag switches to its second animation
- * for 180 frames with a child effect, and fades out. Its offset eases toward
- * a rest point and its scale pulses along a 4-segment keyframe curve. */
+ * hits all drivers at once, plays its first animation with its scale following
+ * a 4-segment curve, then the second for 180 frames with its lights, and fades
+ * out. All the while it eases toward a point above and behind the kart. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *work) {
 
     switch (self->step) {
@@ -1506,7 +1508,7 @@ static inline void EndConga(ItemObject *self, HornWork *work) {
 /* The conga's steps, and the sub steps of both. */
 enum CongaStep {
     CONGA_IN_HAND = 0,
-    CONGA_BEAT = 1 /* the ring over the kart */
+    CONGA_BEAT = 1 /* above and behind the kart */
 };
 enum CongaSubStep {
     CONGA_FADE_IN = 0,
@@ -1530,9 +1532,9 @@ static inline void Conga_HitAround(ItemObject *self, HornWork *work) {
 
 /* The conga (ITEM_CONGA, it_r_05_conga.dat), a drum whose beat hits karts
  * around the holder. CONGA_IN_HAND shows the conga in the character's hand and
- * fades it in, starting its SE once it is triggered. CONGA_BEAT grows the ring
- * over the kart (scaled by the Kinopio boost bonus) and hits drivers in
- * range every 30 frames, then fades out. */
+ * fades it in, starting its SE once it is triggered. CONGA_BEAT shows it above
+ * and behind the kart and hits the drivers in range every 30 frames, then fades
+ * out. */
 void Item_Tick_Conga(ItemObject *self) {
     HornWork *work = (HornWork *)self->work;
     float root[4][4];

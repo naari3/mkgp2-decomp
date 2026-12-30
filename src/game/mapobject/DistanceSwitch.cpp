@@ -1,8 +1,9 @@
 /* 0x8017A52C..0x8017AA80. Course joints that swap between a low- and a
  * high-detail model by camera distance (SwitchList): only the Mario
  * highway's jungle and sea house, and only on the long round; the short
- * round keeps their low-detail models. Both are hidden while out of view. A unit of its own: the clModel code after it
- * (mapobject.cpp) reaches its .rodata from its own section start. */
+ * round keeps their low-detail models. Both are hidden while out of view.
+ * A unit of its own: the clModel code after it (mapobject.cpp) reaches its
+ * .rodata from its own section start. */
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/GameIds.h"

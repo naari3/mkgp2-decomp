@@ -54,7 +54,7 @@ HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
 };
 
 /* Defined below. */
-static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *work);
+static void Harisenbon_Whirl(ItemObject *self, HarisenbonWork *work);
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *work);
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *work);
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *work);
@@ -115,7 +115,7 @@ static inline void GetPuffUpSize(ItemObject *self, float &size, HarisenbonScaleK
 /* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
  * and _C). ITEM_STATE_ACTIVE runs ItemObject_Harisenbon_Tick_HeldAndHoming;
  * ITEM_STATE_REACT plays the ending picked by the ItemReaction in mode
- * (orbit the bound kart, tether back, fall and fade out). Every frame the
+ * (whirl round a tornado, tether back, fall and fade out). Every frame the
  * children follow the parent's null joint, scaled by a keyframe curve of
  * the parent's animation. */
 void Item_Tick_Harisenbon(ItemObject *self) {
@@ -155,8 +155,8 @@ void Item_Tick_Harisenbon(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Harisenbon_FallAndFade(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Harisenbon_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Harisenbon_Whirl(self, work);
             break;
         case ITEM_REACT_FELL:
             Harisenbon_FallAndFade(self, work);
@@ -249,7 +249,8 @@ static inline void TickHeld(ItemObject *self, HarisenbonWork *work) {
     }
 }
 
-/* Stuck in the ground for 900 frames under a ring of stars. */
+/* Stuck in the ground under a ring of stars, until the hit registry drops
+ * it. */
 static inline void TickPlanted(ItemObject *self, HarisenbonWork *work) {
     switch (self->mode) {
     case ITEM_STEP_SETUP:
@@ -381,7 +382,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             DrawEffect_FinishAndClear(&work->starRing);
@@ -390,7 +391,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 self->KnockUp(0.2f);
                 self->React(ITEM_REACT_ITEM_HIT);
             } else {
-                self->React(ITEM_REACT_PUSHED);
+                self->React(ITEM_REACT_TORNADO);
             }
             return;
         }
@@ -495,8 +496,8 @@ static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *work) {
     self->ReturnToOwnerStopAnim(&work->groundY, &work->tetherScale, 3, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Harisenbon_Whirl(ItemObject *self, HarisenbonWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
@@ -508,5 +509,5 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *work) {
         break;
     }
     self->EaseScale(1.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }

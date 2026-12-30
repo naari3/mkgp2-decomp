@@ -17,9 +17,9 @@ public:
     Vec3c pos;
     float scale;
     int prio;
-    int big;
-    TextManager *tex;
-    class TextRenderer *list;
+    int battle; /* 1 in a linked battle: the name moves right to make room for the badge */
+    TextManager *text;
+    class TextRenderer *renderer;
 
     clEName3D(KartDriver *k, int p);
     void Update();

@@ -1,7 +1,7 @@
 #ifndef GAME_COINCONTINUEINLINE_H
 #define GAME_COINCONTINUEINLINE_H
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 
 /*
  * CoinContinue (the coin continue panel of the time attack result scene;
@@ -15,7 +15,7 @@ inline CoinContinue::CoinContinue()
     : state(STATE_OPENING), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5)) {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     detail->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
-    ItemDisplay_GetOrCreate()->Start(0x1AE8);
+    TitleDisplay_GetOrCreate()->Start(0x1AE8);
     Prompt_PlaceAtBottom(prompt);
     prompt->Reset();
     prompt->FadeIn();
@@ -77,7 +77,7 @@ inline void CoinContinue::Update() {
         break;
     case STATE_CLOSING:
         if (detail->state == ChoicePanel::STATE_CLOSED) {
-            ItemDisplay_GetOrCreate()->Hide();
+            TitleDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
             o->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
             o = objs.at(1);

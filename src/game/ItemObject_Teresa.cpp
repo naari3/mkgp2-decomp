@@ -48,7 +48,7 @@ enum TeresaAnim {
 
 /* Defined below. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *work);
-static void Teresa_OrbitBack(ItemObject *self, TeresaWork *work);
+static void Teresa_Whirl(ItemObject *self, TeresaWork *work);
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *work);
 void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *work);
 static void Teresa_Fade(ItemObject *self, TeresaWork *work);
@@ -57,7 +57,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work);
 /* Teresa (Boo) item. ITEM_STATE_ACTIVE runs
  * ItemObject_Teresa_Tick_HeldAndHoming; ITEM_STATE_REACT plays the ending
  * picked by the ItemReaction in mode: track the robbed kart, burst into
- * pieces, tether back to the owner, orbit the kart or fade away. */
+ * pieces, tether back to the owner, whirl round a tornado or fade away. */
 void Item_Tick_Teresa(ItemObject *self) {
     TeresaWork *work = (TeresaWork *)self->work;
 
@@ -82,8 +82,8 @@ void Item_Tick_Teresa(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Teresa_Burst(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Teresa_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Teresa_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Teresa_Burst(self, work);
@@ -201,7 +201,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOffAndStop();
             self->ReactToHit();
@@ -320,8 +320,8 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *work) {
     self->ReturnToOwnerStopAnim(&work->tether, &work->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Teresa_OrbitBack(ItemObject *self, TeresaWork *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Teresa_Whirl(ItemObject *self, TeresaWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
@@ -333,7 +333,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *work) {
         break;
     }
     self->EaseScale(1.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], 0.0f, DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], 0.0f, DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into six smoke puffs from the centre joint with SE_ITEM_BURST and

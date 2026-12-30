@@ -14,9 +14,9 @@
 #include "game/clMnYesNoWindow.h"
 #include "game/Debug.h"
 #include "game/SafeDelete.h"
-/* clMnCdAllow's start position, and the x / y offsets of the two button
- * sprites (RES_SEL3_SHADOW, then RES_SEL3_WINDOW): named objects, the head of the .sdata2 pool
- * (0x806DAAF8..0x806DAB10). */
+/* clMnCdAllow's start position, and the x / y offsets of the two button sprites
+ * (RES_SEL3_SHADOW, then RES_SEL3_WINDOW): named objects, the head of the
+ * .sdata2 pool (0x806DAAF8..0x806DAB10). */
 const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
 const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
 const float g_yesNoButtonSpriteY[2] = { 10.0f, 0.0f };
@@ -133,10 +133,9 @@ inline void clMnSelYes::DrawBackground() {
     c.DrawOnce(lay);
 }
 
-/*
- * clMnYesNoInterface base ctor and the yes/no popup service (0x80207324..0x80207E3C):
- * open/close entry points, option queries and service init/shutdown.
- */
+/* clMnYesNoInterface base ctor and the yes/no popup service
+ * (0x80207324..0x80207E3C): open/close entry points, option queries and service
+ * init/shutdown. */
 
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 extern "C" {
@@ -198,7 +197,8 @@ int YesNo_SetChoice(int choice) {
     return 0;
 }
 
-/* Whether the yes button's glowing prompt is shown (see clMnSelYes::FadePrompt). */
+/* Whether the yes button's glowing prompt is shown (see
+ * clMnSelYes::FadePrompt). */
 unsigned char YesNo_GetPromptActive(void) {
     if (g_yesNoTasks == 0) {
         return 0;
@@ -711,7 +711,8 @@ clMnCdAllow::~clMnCdAllow() {
 
 void clMnCdAllow::Finish() { delete this; }
 
-/* The arrows beside the yes button: a new one every 15 frames. */
+/* The arrows between the two buttons: every 15 frames a new one sets off
+ * towards the button that is not chosen. */
 void clMnCdAllow::run() {
     int t = timer->Value();
     if (t % 15 == 0) {
@@ -720,7 +721,7 @@ void clMnCdAllow::run() {
         float px;
         clMnTaskManager *l = list.get();
         int lay = layer;
-        f = visible;
+        f = toRight;
         float py = y;
         px = x;
         l->SpawnSpark(id, lay, px, py, f);
@@ -767,15 +768,15 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     clMnTaskInterface *c = list->Find(0xA);
     if (c) {
         bool v = choice == 0;
-        CastYesNoCursor(c)->visible = v;
+        CastYesNoCursor(c)->toRight = v;
     }
 }
 
-/* Fades the yes button's "insert card" prompt in or out (YesNo_SetPromptActive).
- * Defined here, between the constructor and the destructor: -inline deferred
- * generates it just before the constructor, which is where the target pools
- * its 2.5 / 2.65 / 2.6 / 0.5; it is inlined, and the out-of-line copy is
- * dropped at link. */
+/* Fades the yes button's "insert card" prompt in or out
+ * (YesNo_SetPromptActive). Defined here, between the constructor and the
+ * destructor: -inline deferred generates it just before the constructor, which
+ * is where the target pools its 2.5 / 2.65 / 2.6 / 0.5; it is inlined, and the
+ * out-of-line copy is dropped at link. */
 void clMnSelYes::FadePrompt(unsigned char on) {
     if (on) {
         glowAlpha->Set(0, 0xFF, 0x14);
@@ -808,7 +809,7 @@ void clMnYesNoWindow::run() {
     }
     clMnTaskInterface *c = list->Find(0xA);
     if (c) {
-        CastYesNoCursor(c)->visible = sel == 0;
+        CastYesNoCursor(c)->toRight = sel == 0;
     }
     if (list->Count() <= 0) {
         finishState = 1;

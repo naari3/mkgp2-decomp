@@ -1,5 +1,5 @@
 /*
- * clDNStartDino (Dino Dino Jungle start gate). The start gate model (or the
+ * clDNStartDino (Waluigi Stadium start gate). The start gate model (or the
  * challenge variant) with two fire-breathing dinosaur heads: fire puffs spawn
  * from the DNA_FIRE joints while the player is near the gate, and a small
  * ember emitter (Hinoko) follows them. The TU owns .rodata
@@ -1226,7 +1226,8 @@ inline void Hinoko::DrawHinoko() {
     }
 }
 
-/* Members in reverse address order: -inline deferred generates them last to first. */
+/* Members in reverse address order: -inline deferred generates them last to
+ * first. */
 clDNStartDino::clDNStartDino(HSD_JObj *at) {
     gate = 0;
     anim = 0;
@@ -1285,8 +1286,8 @@ clDNStartDino::~clDNStartDino() {
 }
 
 /* Before the start only the gate animates. After it, outside linked games,
- * the start dinosaur breathes fire from both nostrils while the camera can
- * see it: 180 frames of fire, then a rest of 125. */
+ * the gate's two dinosaur heads breathe fire while the camera can see
+ * them: 180 frames of fire, then a rest of 125. */
 void clDNStartDino::Update() {
     if (gate == 0 || fire == 0) {
         return;
@@ -1368,7 +1369,7 @@ void clDNStartDino::Update() {
     hinoko->Update();
 }
 
-/* Puts a fire puff at each free nozzle with a random spread from the
+/* Puts a fire puff at each head's mouth with a random spread from the
  * table, its speed, growth and fade following the spread; then waits 5
  * frames. */
 void clDNStartDino::SpawnFire() {
@@ -1431,8 +1432,8 @@ void clDNStartDino::MovePuff(FirePuff *p) {
 }
 
 /* Whether the camera is where the fire and the gate can be seen. In the
- * challenge cups both always show, and the fire joints switch by the camera's z.
- * Note: jointSet is never written, so the joints are looked up by name every
+ * challenge cups both always show, and the fire joints switch by the camera's
+ * z. Note: jointSet is never written, so the joints are looked up by name every
  * frame. */
 void clDNStartDino::UpdateVisible() {
     Vec eye;
@@ -1512,7 +1513,7 @@ void Hinoko::Update() {
     }
 }
 
-/* Starts an ember at each of the two nozzles with random speed, colour and
+/* Starts an ember at each of the two mouths with random speed, colour and
  * drift; then waits 15 frames. */
 void Hinoko::Spawn() {
     int k = 0;
@@ -1567,7 +1568,8 @@ Hinoko::Hinoko() {
     }
 }
 
-/* ASSUMED boundary, see MovePuff: compiled first, its literals open the float pool. */
+/* ASSUMED boundary, see MovePuff: compiled first, its literals open the float
+ * pool. */
 void Hinoko::MoveEmber(Ember *e) {
     e->pos.x += e->vel.x * e->speed * (kEmberRandSpan * Rand() + kEmberRandCenter);
     e->pos.y += e->vel.y * e->speed + -0.5f * Rand();

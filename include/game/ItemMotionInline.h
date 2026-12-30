@@ -61,25 +61,25 @@ inline void ItemObject::FaceVelocity()
     rotation.y = Vec3_ToYaw(&velocity);
 }
 
-/* Turn the item to face where it is going and take it off the track
- * phase (it now flies freely). */
-inline void ItemObject::FaceVelocityOffTrack()
+/* Turn the item to face where it is going and stop its tracker looking for a
+ * kart (it now flies freely). */
+inline void ItemObject::FaceVelocityUntracked()
 {
     rotation.y = Vec3_ToYaw(&velocity);
     ItemTracker_SetTrackPhase(this, 0);
 }
 
-/* Face the velocity, off the track, for `frames` frames counted down in
- * `*timer` (the tick puts the item back on the track when it runs out). */
+/* Face the velocity and track no kart for `frames` frames, counted down in
+ * `*timer` (the tick calls TrackAgainAfter with it). */
 inline void ItemObject::FlyFreeFor(unsigned int *timer, unsigned int frames)
 {
-    FaceVelocityOffTrack();
+    FaceVelocityUntracked();
     *timer = frames;
 }
 
-/* The other end of FlyFreeFor: puts the item back on the track once
- * `timer` has run out. */
-inline void ItemObject::BackOnTrackAfter(unsigned int timer)
+/* The other end of FlyFreeFor: the tracker looks for a kart again once `timer`
+ * has run out. */
+inline void ItemObject::TrackAgainAfter(unsigned int timer)
 {
     if (timer == 0) {
         ItemTracker_SetTrackPhase(this, 1);
@@ -127,7 +127,7 @@ inline void ItemObject::FallAndSteer()
     HomingScanAndSteer(&rotation.y, 1);
 }
 
-/* Locks the item's tracker on its target and puts the item on the track. */
+/* Gives the item a tracker (a race slot) and lets it look for a kart. */
 inline void ItemObject::BeginTracking()
 {
     ItemTracker_AcquireLock(this);

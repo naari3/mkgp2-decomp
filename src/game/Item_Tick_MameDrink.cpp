@@ -24,7 +24,8 @@ float g_mameDrinkFxHeight = 2.0f;
 float g_mameDrinkFxScale = 2.0f;
 float g_mameDrinkHandHeight; /* .sbss: never set, so 0 */
 
-/* The drink in the hand with its refresh effect above it, until used. */
+/* The drink in the hand with its refresh effect (2 above its origin), until
+ * used. */
 void Item_Tick_MameDrink(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 

@@ -32,14 +32,14 @@
 #include "game/ItemHitVoice.h"
 
 /* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat), the
- * item-seal missile. Held until used, then thrown (speed 5) and flying for
- * 300 frames, steering by ItemObject::HomingScanAndSteer
- * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
- * the hit (the seal) when the rebound ends if it struck directly
- * (directHit), then pops up and fades (Item_ItemFuuinMisile_HitRebound);
- * pushed, it circles the pusher; an item, a wall, a fall or the end of its
- * time make it drop and fade (Item_TickFallFade). */
-static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+ * item-seal missile. Held until used, then thrown (speed 5) and flying for 300
+ * frames, steering by ItemObject::HomingScanAndSteer
+ * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers the
+ * hit (the seal) when the rebound ends if it struck directly (directHit), then
+ * pops up and fades (Item_ItemFuuinMisile_HitRebound); caught by a tornado, it
+ * whirls round it; an item, a wall, a fall or the end of its time make it drop
+ * and fade (Item_TickFallFade). */
+static void Item_ItemFuuinMisile_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *work);
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *work);
@@ -68,8 +68,8 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(0.6f);
 }
 
-/* The missile's states: held and thrown at its target; it rebounds off the
- * kart it hits, circles a kart that pushes it, and else falls and fades. */
+/* The missile's states: held and thrown at its target; it rebounds off the kart
+ * it hits, whirls round a tornado that catches it, and else falls and fades. */
 void Item_Tick_ItemFuuinMisile(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -91,8 +91,8 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_TickFallFade(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_ItemFuuinMisile_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_ItemFuuinMisile_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_TickFallFade(self, work);
@@ -137,8 +137,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
+/* In the hand until thrown or dropped, then flies at its target until a kart,
+ * an item, a wall (it bounces off once, SE_ITEM_HIT), a fall or its time ends
+ * the flight. */
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     Vec normal;
     int hit;
@@ -187,7 +188,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -197,7 +198,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&normal)) {
@@ -267,7 +268,7 @@ static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 0.6f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_ItemFuuinMisile_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 0.6f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

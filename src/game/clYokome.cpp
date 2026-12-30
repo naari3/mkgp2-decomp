@@ -38,7 +38,6 @@ JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
 
 /* ---- clJobRunner debug mode ---- */
 
-/* The scenes the mode select menu starts. */
 
 /* .rodata 0x803C2840, the first object of this unit: the speed table every
  * includer of the shared header carries. Nothing here reads it; Draw
@@ -65,7 +64,8 @@ enum YokomeJob {
 };
 
 /* The mode select menu: scene type and the name it is listed under. */
-static const JobEntry g_yokomeJobs[14] = {
+enum { YOKOME_JOB_COUNT = 14 };
+static const JobEntry g_yokomeJobs[YOKOME_JOB_COUNT] = {
     { YOKOME_MENU_DISP, "Menu Disp" },
     { YOKOME_MENU, "Menu test." },
     { YOKOME_RESULT_DISP, "Result Disp" },
@@ -90,7 +90,7 @@ public:
     unsigned int drawStart;
     unsigned int drawEnd;
     int sel;
-    clYokome() : task(0), sel(3) {}
+    clYokome() : task(0), sel(3) {} /* starts on "Item Setting" */
     virtual int Update();
     virtual void Draw();
     virtual ~clYokome();
@@ -137,9 +137,10 @@ static inline void ReleaseScene(clSceneInterface *&s) {
     }
 }
 
-/* The debug job list ("Select ID Number"): button 1 starts the selected job,
- * cancel leaves (-4), bits 0x80/0x40 move down/up. A finished job is
- * destroyed and the ROM cache purged. Times itself for Draw's readout. */
+/* The debug job list ("Select ID Number"): INPUT_DECIDE starts the selected
+ * job, INPUT_CANCEL leaves to the debug menu, up and down move the cursor. A
+ * finished job is destroyed and the ROM cache purged. Times itself for Draw's
+ * readout. */
 int clYokome::Update() {
     updateStart = OSGetTick();
     InputPlayer *in = GetInputManager()->GetPlayer(0);
@@ -149,9 +150,9 @@ int clYokome::Update() {
         } else if (in->IsPressed(INPUT_CANCEL) == 1) {
             return FLOWJUMP_MENU;
         } else if (in->IsPressed(INPUT_DOWN) == 1) {
-            sel = (sel + 1) % 14;
+            sel = (sel + 1) % YOKOME_JOB_COUNT;
         } else if (in->IsPressed(INPUT_UP) == 1) {
-            sel = sel > 0 ? sel - 1 : 13;
+            sel = sel > 0 ? sel - 1 : YOKOME_JOB_COUNT - 1;
         }
     } else if (!task->done) {
         task->Update();
@@ -165,14 +166,14 @@ int clYokome::Update() {
     return FLOWJUMP_STAY;
 }
 
-/* Lists the 14 jobs with a cursor while none runs, otherwise draws the
+/* Lists the jobs with a cursor while none runs, otherwise draws the
  * running one; then the time Update and Draw took, in microseconds. */
 void clYokome::Draw() {
     drawStart = OSGetTick();
     if (task == 0) {
         OverlayText(1, 3, 5, "Select ID Number %d", sel);
         OverlayText(1, 3, sel + 7, ">");
-        for (int i = 0; i < 14; i++) {
+        for (int i = 0; i < YOKOME_JOB_COUNT; i++) {
             char buf[0x40];
             sprintf(buf, "%2d. %s", i, g_yokomeJobs[i].name);
             OverlayText(1, 5, i + 7, buf);

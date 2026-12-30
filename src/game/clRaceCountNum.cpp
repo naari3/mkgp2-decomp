@@ -7,8 +7,8 @@
 #include "game/GameIds.h"
 
 extern "C" {
-/* The sprite resource of each kind (1..5); the constructor turns any other
- * kind into 1, so entry 0 is never read. */
+/* The sprite of each number (1..5); the constructor turns any other number into
+ * 1, so entry 0 is never read. */
 extern const int kRaceCountNumResIds[6] = {
     RES_COUNT_1, RES_COUNT_1, RES_COUNT_1 + 1, RES_COUNT_1 + 2, RES_COUNT_1 + 3, RES_COUNT_1 + 4
 };
@@ -16,14 +16,14 @@ extern const int kRaceCountNumResIds[6] = {
 
 struct clRaceCountNum : clCTaskInterface {
     int layer;
-    int kind;
+    int number;
     std::auto_ptr<clIntCounter> alpha;
     std::auto_ptr<clFloatCounter> scale;
-    clRaceCountNum(int kind_, int layer_, int id_)
-        : clCTaskInterface(id_), layer(layer_), kind(kind_), alpha(new clIntCounter),
+    clRaceCountNum(int number_, int layer_, int id_)
+        : clCTaskInterface(id_), layer(layer_), number(number_), alpha(new clIntCounter),
           scale(new clFloatCounter) {
-        if (kind_ < 1 || kind_ > 5) {
-            kind = 1;
+        if (number_ < 1 || number_ > 5) {
+            number = 1;
         }
         alpha->Set(0, 0xFF, 15);
         scale->Set(0.25f, 1.1f, 15);
@@ -36,8 +36,8 @@ struct clRaceCountNum : clCTaskInterface {
 
 clRaceCountNum::~clRaceCountNum() {}
 
-clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id) {
-    return new clRaceCountNum(kind, layer, id);
+clCTaskInterface *clRaceCountNum_Create(int number, int layer, int id) {
+    return new clRaceCountNum(number, layer, id);
 }
 
 void clRaceCountNum::Finish() { delete this; }
@@ -58,13 +58,14 @@ void clRaceCountNum_Unload(void) {
     ReleaseResource(RES_COUNT_1 + 4);
 }
 
-/* One countdown number: settles from 1.1 to 1.0, holds 20 frames, shrinks,
- * then grows to 1.5 while it fades out; finishState is set at the end. */
+/* One last-seconds number: grows in to 1.1 in 15 frames, settles to 1.0, holds
+ * 20 frames, shrinks, then grows to 1.5 while it fades out; finishState is set
+ * at the end. */
 void clRaceCountNum::run() {
     ResCtrl rc;
     unsigned int c = alpha->Value() | 0xFFFFFF00;
     float s = scale->Value();
-    rc.resId = kRaceCountNumResIds[kind];
+    rc.resId = kRaceCountNumResIds[number];
     rc.Show(320.0f, 160.0f);
     rc.SetColor(c);
     rc.SetScale(s);

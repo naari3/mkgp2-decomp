@@ -13,7 +13,7 @@
  */
 #include "game/ContinueScene.h"
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
@@ -111,11 +111,11 @@ void CoinCounter::Draw() {
 }
 
 clRsContinueTask::clRsContinueTask(int id)
-    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0)), creditReady(0), started(0), counter(0),
-      detail(0), prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)) {
+    : clMnCardT0Interface(id), timerRestarts(0), coins(CreditMgr_GetCoinCount(0)), creditReady(0), readyShown(0), counter(0),
+      choice(0), prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)) {
     state = STATE_INIT;
     timer = g_continueTimerStart + 1;
-    detail = new ChoicePanel(0, 0, 7);
+    choice = new ChoicePanel(0, 0, 7);
     fader->Set(0, 0x1E, 0x1E);
     state = STATE_FADE_IN;
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
@@ -128,8 +128,8 @@ clRsContinueTask::clRsContinueTask(int id)
 clRsContinueTask::~clRsContinueTask() {
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
     delete counter;
-    if (detail) {
-        delete detail;
+    if (choice) {
+        delete choice;
     }
 }
 
@@ -140,13 +140,14 @@ void clRsContinueTask::Finish() { delete this; }
 /* The continue choice (cursor 0 yes, 1 no) under a countdown that restarts
  * when a coin goes in. Yes with credit plays on; yes without credit shows the
  * coin count (and the first time gives the countdown once more); no closes.
- * When the countdown ends on yes the play is confirmed, on no it closes. In GP
+ * When the countdown ends on yes the choice
+ * moves to no (ChooseNo) and the screen closes, as it does on no. In GP
  * a continue makes this round the next one (clRsInfomation::SetNext) while the
  * card has not reached the cup's last round (the URA rounds count once
  * unlocked). */
 void clRsContinueTask::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    bool active = detail->Choice() != 0;
+    bool active = choice->Choice() != 0;
 
     Menu_MoveYesNo(cursor, in->dir);
     Menu_RestartTimerOnCoin(coins, timer, g_continueTimerStart + 1);
@@ -156,10 +157,10 @@ void clRsContinueTask::Select() {
     }
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
     UiSE_CountdownTick(timer);
-    if (ready && creditReady != ready && !started && cursor > 0) {
+    if (ready && creditReady != ready && !readyShown && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
-        started = 1;
-        state = STATE_CANCEL;
+        readyShown = 1;
+        state = STATE_CHOOSE_YES;
     }
     if (in->held == MENUCMD_DECIDE) {
         if (cursor == 0) {
@@ -172,11 +173,11 @@ void clRsContinueTask::Select() {
                 state = STATE_COIN_COUNT;
                 counter->Show();
                 if (!active) {
-                    if (retries < 1) {
-                        retries++;
+                    if (timerRestarts < 1) {
+                        timerRestarts++;
                         timer = g_continueTimerStart + 1;
                     }
-                    detail->Choose(0, 0);
+                    choice->Choose(0, 0);
                 }
             }
         } else {
@@ -189,10 +190,10 @@ void clRsContinueTask::Select() {
         g_continueChosen = 0;
         if (cursor == 0) {
             fader->Set(0, 0xF, 0xF);
-            state = STATE_CONFIRM;
+            state = STATE_CHOOSE_NO;
         } else {
             state = STATE_CLOSE;
-            detail->Close();
+            choice->Close();
         }
         RankLog_DropRace();
     }
@@ -210,7 +211,7 @@ void clRsContinueTask::Select() {
  * targets, and main.dol differs; the decide branch as
  * `cursor != 0 / !ready / TryConfirmPlay` with the block last is 10 off. */
 confirmed:
-    detail->Close();
+    choice->Close();
     g_continueChosen = 1;
     clRsInfomation *res = RoundResult_GetInstance();
     if (g_gameMode == GAMEMODE_GP) {
@@ -235,11 +236,13 @@ confirmed:
     }
     state = STATE_CLOSE;
     RankLog_FinishRound();
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
-void clRsContinueTask::Cancel() {
-    detail->Choose(0, 0);
+/* The credit is complete: the cursor moves to yes while the fader runs, then
+ * the choice goes on. */
+void clRsContinueTask::ChooseYes() {
+    choice->Choose(0, 0);
     fader->Step();
     if (fader->Done()) {
         cursor = 0;
@@ -247,15 +250,17 @@ void clRsContinueTask::Cancel() {
     }
 }
 
-void clRsContinueTask::Confirm() {
-    detail->Choose(1, 0);
-    detail->Close();
+/* The countdown ran out on yes: the cursor moves to no and the screen
+ * closes. */
+void clRsContinueTask::ChooseNo() {
+    choice->Choose(1, 0);
+    choice->Close();
     fader->Step();
     if (fader->Done()) {
         cursor = 1;
         state = STATE_CLOSE;
     }
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 /* The continue screen's states; the start button lamp flickers while held. */
@@ -283,11 +288,11 @@ void clRsContinueTask::run() {
     case STATE_SELECT:
         Select();
         break;
-    case STATE_CANCEL:
-        Cancel();
+    case STATE_CHOOSE_YES:
+        ChooseYes();
         break;
-    case STATE_CONFIRM:
-        Confirm();
+    case STATE_CHOOSE_NO:
+        ChooseNo();
         break;
     case STATE_COIN_COUNT:
         if (counter->done == 1) {
@@ -297,12 +302,12 @@ void clRsContinueTask::run() {
     case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
         prompt->FadeOut();
-        detail->Close();
+        choice->Close();
         state = STATE_FINISH;
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
         break;
     case STATE_FINISH:
-        if (list->Count() <= 0 && detail->Closed() == 1) {
+        if (list->Count() <= 0 && choice->Closed() == 1) {
             finishState = 1;
             state = -1;
         }
@@ -310,11 +315,11 @@ void clRsContinueTask::run() {
     }
     list->Update();
     prompt->Tick();
-    if (detail) {
+    if (choice) {
         if (state == STATE_COIN_COUNT) {
-            detail->Update(0, 0);
+            choice->Update(0, 0);
         } else {
-            detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
+            choice->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();
@@ -323,8 +328,8 @@ void clRsContinueTask::run() {
 void clRsContinueTask::Draw() {
     list->Draw();
     prompt->Draw();
-    if (detail) {
-        detail->Draw();
+    if (choice) {
+        choice->Draw();
     }
     if (counter) {
         counter->Draw();
@@ -337,16 +342,16 @@ struct clRsContinue00 : clSceneInterface {
     virtual void Update();
     virtual void Draw();
     std::auto_ptr<clMnTaskManager> list;
-    int result;
-    unsigned char missing;
+    int result;            /* the task's cursor; never read */
+    unsigned char missing; /* the task is gone; never read */
     clRsContinue00();
 };
 
-struct ItemDisplay;
+struct TitleDisplay;
 class clRankLog;
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
-    ItemDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);
+    TitleDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     CardSession_PrintResults();
     CardSession_Start(0);
@@ -362,7 +367,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
 
 clRsContinue00::~clRsContinue00() {
     list->KillAll();
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
@@ -376,12 +381,12 @@ void clRsContinue00::Update() {
         if (task) {
             result = dynamic_cast<clMnCardT0Interface *>(task)->cursor;
         } else {
-            ItemDisplay_GetOrCreate()->Hide();
+            TitleDisplay_GetOrCreate()->Hide();
             missing = 1;
         }
         if (list->Count() <= 0) {
             done = 1;
-            ItemDisplay_GetOrCreate()->Hide();
+            TitleDisplay_GetOrCreate()->Hide();
             clRankLog *log = teSingleton<clRankLog>::GetInstance();
             if (log) {
                 if (g_continueChosen == 1) {

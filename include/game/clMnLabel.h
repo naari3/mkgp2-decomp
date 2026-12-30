@@ -6,7 +6,8 @@ enum MnLabel {
     MNLABEL_CHECK_CARD = 15,  /* "マリオカードのデータを確認します" (the card browser) */
     MNLABEL_RENEW_CARD = 16,  /* "マリオカードを更新しますか？" */
     MNLABEL_MAKE_CARD = 17,   /* "マリオカードを作りますか？" */
-    MNLABEL_HAVE_CARD = 18    /* "マリオカードを持っていますか？" */
+    MNLABEL_HAVE_CARD = 18,   /* "マリオカードを持っていますか？" */
+    MNLABEL_COUNT = 22
 };
 
 void clMnLabelManager_Draw(void);

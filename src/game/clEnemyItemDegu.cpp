@@ -22,7 +22,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
     kart = (KartDriver *)o;
     visual = a;
     kartId = b;
-    characterId = c;
+    unusedFlag = c;
     targetId = -1;
     pendingItem = 0;
     state = STATE_EMPTY;

@@ -120,7 +120,7 @@ struct KartDriver {
     /* 0x234 */ struct ItemClassRow *animItem;  /* the item the animation uses; never read */
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first */
-    /* 0x240 */ int lap;
+    /* 0x240 */ int lapsLeft;  /* counting the one being driven: 1 on the final lap (SetRemainingLaps) */
     /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver::RecordRank) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (CUP_YI) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */

@@ -1,11 +1,9 @@
 #ifndef GAME_TYPES_CLCSPARTSCONTPLAYERBT_H
 #define GAME_TYPES_CLCSPARTSCONTPLAYERBT_H
 
-/*
- * clCSPartsContPlayerBT (RTTI): a row of four player icons, one per linked
- * cabinet slot, on the battle continue / next race screens; they wait on it
- * until no slot is still flagged. game/clCSPartsContPlayerBT.cpp.
- */
+/* clCSPartsContPlayerBT (RTTI): a row of four player icons, one per linked
+ * cabinet slot, on the battle continue / next race screens; they go on once
+ * CountPreparing is 0. game/clCSPartsContPlayerBT.cpp. */
 #include "game/types/clCSPartsInerface.h"
 
 struct SlotIcon;
@@ -29,7 +27,7 @@ struct clCSPartsContPlayerBT : clCSPartsInerface {
     clCSPartsContPlayerBT();
     virtual ~clCSPartsContPlayerBT();
     virtual void Draw();
-    int CountFlagged();  /* slots still in state 1 or 3 */
+    int CountPreparing();  /* slots shown as "preparing" */
     void BeginClose();   /* starts the closing animation */
     void SetLayer(int layer);
 };

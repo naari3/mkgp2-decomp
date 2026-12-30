@@ -36,10 +36,10 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     sheet.Clear();
     sheet.resId = RES_CP_ITEM_SHINE_1;
     handles[0] = sheet.CreateHandle(3);
-    SpriteHandle_SetActiveFlag(handles[0], 0);
+    SpriteHandle_SetVisible(handles[0], 0);
     sheet.resId = RES_CP_ITEM_SHINE_2;
     handles[1] = sheet.CreateHandle(3);
-    SpriteHandle_SetActiveFlag(handles[1], 0);
+    SpriteHandle_SetVisible(handles[1], 0);
 }
 
 /* The lock mark over a child: a plain copy and a tinted copy for the
@@ -55,10 +55,10 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     sheet.Clear();
     sheet.resId = RES_ITEM_LOCK_X;
     handles[0] = sheet.CreateHandle(3);
-    SpriteHandle_SetActiveFlag(handles[0], 0);
+    SpriteHandle_SetVisible(handles[0], 0);
     sheet.mode = RESCTRL_TEV_TINT;
     handles[1] = sheet.CreateHandle(3);
-    SpriteHandle_SetActiveFlag(handles[1], 0);
+    SpriteHandle_SetVisible(handles[1], 0);
 }
 
 ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
@@ -152,10 +152,10 @@ static inline unsigned char StepTo(std::auto_ptr<clFloatCounter> &slide, float &
     return slide->Done();
 }
 
-/* The held-item frame: slides in during the countdown, pops at "GO", slides
- * out at the end of the race. A new item blinks three times (25-frame
- * rounds, darker for the first 5 frames of each); it is larger while the
- * roulette runs; the seal overlay shows while the item seal (ITEMFX_ITEM_FUUIN) is on. */
+/* The held-item frame: slides in at 3 of the start countdown, pops at 2, slides
+ * out at the end of the race. A new item blinks three times (25-frame rounds,
+ * darker for the first 5 frames of each); it is larger while the roulette runs;
+ * the seal overlay shows while the item seal (ITEMFX_ITEM_FUUIN) is on. */
 void ItemSelectChildSprite::Update(unsigned char active) {
     switch (state) {
     case STATE_WAIT:
@@ -278,8 +278,9 @@ void ItemSelectChildSprite::OnItemDecided() {
     grow->Set(grow->Value(), 0.0f, 10);
 }
 
-/* Expanded inside ItemSelectChildSprite::Update; the stand-alone copy is emitted
- * here (its 2.0f sits second in the float pool) and dropped by the linker. */
+/* Expanded inside ItemSelectChildSprite::Update; the stand-alone copy is
+ * emitted here (its 2.0f sits second in the float pool) and dropped by the
+ * linker. */
 void ItemSelectChildOverlay::SetEnabled(unsigned char enabled) {
     if (!active && enabled) {
         active = 1;
@@ -302,7 +303,7 @@ inline void ItemSelectChildEffect::Draw(unsigned char shown) {
                             shift * childEffectPositions[i].y +
                                 (scale * childEffectPositions[i].y + y));
         SpriteHandle_SetScale(handles[i], sx, sy);
-        SpriteHandle_SetActiveFlag(handles[i], shown);
+        SpriteHandle_SetVisible(handles[i], shown);
         SpriteHandle_RecomputeCull(handles[i]);
     }
     fade->Step();
@@ -319,7 +320,7 @@ inline void ItemSelectChildOverlay::Place(int &handle, float size,
     SpriteHandle_SetPos(handle, x, y);
     SpriteHandle_SetScale(handle, size, size);
     SpriteHandle_SetCornerAlpha(handle, alpha->Value());
-    SpriteHandle_SetActiveFlag(handle, shown);
+    SpriteHandle_SetVisible(handle, shown);
     SpriteHandle_RecomputeCull(handle);
 }
 
@@ -389,7 +390,7 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     GetPosition(0, x, y, posX, posY);
     SpriteHandle_SetPos(handle, posX, posY);
     SpriteHandle_SetScale(handle, scale, scale);
-    SpriteHandle_SetActiveFlag(handle, active);
+    SpriteHandle_SetVisible(handle, active);
     SpriteHandle_RecomputeCull(handle);
     GetPosition(0, x, y, posX, posY);
     overlay->SetPos(posX, posY);

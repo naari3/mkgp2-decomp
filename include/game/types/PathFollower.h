@@ -15,14 +15,15 @@ struct KartDriver;
 struct PathFollower {
     /* mode: the kind of the course path rule (PathRule_GetKind) the kart
      * follows now; it drops back to RULE_NONE when the condition ends.
-     * Laps count from 1; "behind" and "ahead" compare with the player. */
+     * The lap rules go by laps done (g_totalLaps - KartDriver::lapsLeft);
+     * "behind" and "ahead" compare the rank with the player's. */
     enum Rule {
         RULE_NONE = -1,
         RULE_BEHIND_PLAYER = 0,
         RULE_AHEAD_OF_PLAYER = 1,
-        RULE_FINAL_LAP = 2,
-        RULE_FIRST_LAP = 3,
-        RULE_SECOND_TO_LAST_LAP = 4
+        RULE_FIRST_LAP = 2,
+        RULE_FINAL_LAP = 3,
+        RULE_SECOND_LAP = 4
     };
     KartDriver *driver;
     int index;

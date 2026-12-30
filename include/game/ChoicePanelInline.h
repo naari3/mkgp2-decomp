@@ -8,8 +8,8 @@
  * those of game/resultscene/resultscene_nm1.cpp.
  *
  * The units that own a panel include the bodies: resultscene_nm1,
- * clCSSceneAccoladeTA, clFlowCard, clCSSceneNextRaceBT, BattleContinueScene,
- * ContinueScene, clFlowEntry, clFlowEntryBT, clMnCardT01, CardCreditFlow.
+ * clCSSceneAccoladeTA, clFlowCard, clCSSceneNextRaceBT,  clRsContinueTaskBT,
+ *  clRsContinueTask, clFlowEntry, clFlowEntryBT, clMnCardT01, CardCreditFlow.
  * What a unit needs:
  *   - game/ChoicePanelClass.h as its first include (the class with its
  *     std::vector lists and TextManager's inline destructor), then

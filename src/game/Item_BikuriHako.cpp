@@ -33,15 +33,14 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 
-/* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
- * held in the hand, then thrown or dropped. It hovers 8 units above the
- * ground, bobbing. A kart that runs into it is hit and gets the surprise:
- * the rising text and screen burst when that kart draws effects, else the
- * box's shards. A blocking kart or an item shatters it; pushed, it circles
- * the kart that pushed it and goes; it also goes when the hit registry
- * drops it. */
+/* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box held
+ * in the hand, then thrown or dropped. It hovers 8 units above the ground,
+ * bobbing. A kart that runs into it is hit and gets the surprise: the rising
+ * text and screen burst when that kart draws effects, else the box's shards. A
+ * blocking kart or an item shatters it; caught by a tornado, it whirls round it
+ * and goes; it also goes when the hit registry drops it. */
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *work);
-static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *work);
+static void Item_BikuriHako_Whirl(ItemObject *self, BobItemWork *work);
 void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work);
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *work);
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *work);
@@ -60,8 +59,8 @@ static inline void TickHeld(ItemObject *self, BobItemWork *work) {
 }
 
 /* The surprise box's tick: in the hand, then dropped on the course; its
- * reaction to a kart opens it, to a block or an item shatters it, a push
- * makes it circle back, its time-out fades it. */
+ * reaction to a kart opens it, to a block or an item shatters it, a tornado
+ * whirls it round, its time-out fades it. */
 void Item_Tick_BikuriHako(ItemObject *self) {
     BobItemWork *work = (BobItemWork *)self->work;
 
@@ -94,8 +93,8 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_BikuriHako_Shatter(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_BikuriHako_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_BikuriHako_Whirl(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_BikuriHako_Fade(self, work);
@@ -196,7 +195,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOffAndStop();
         self->ReactToHit();
@@ -223,9 +222,9 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work) {
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_BikuriHako_Whirl(ItemObject *self, BobItemWork *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *work) {

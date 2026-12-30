@@ -59,7 +59,7 @@
 /* The items currently registered against a kart, with per-kind counters. */
 struct ItemHitEntry {
     ItemObject *item;       /* 0x0 */
-    unsigned char flag;  /* 0x4 */
+    unsigned char marked;  /* 0x4: the item has to go */
     int kind;            /* 0x8 */
 };
 
@@ -177,7 +177,8 @@ KartDriver *ItemObject::GetContactKart()
     return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
-/* ---- ItemObject::CheckCollision ---- */
+/* Whether the item can meet a kart now; keeps its race slot's reach at the
+ * item's size. */
 int ItemObject::IsContactActive()
 {
     if (this == 0) {
@@ -286,9 +287,10 @@ int ItemObject::CheckCollision()
 }
 
 /* Apply a hit item's effect to its target kart by the collision result:
- * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
- * by ITEMFX_SHIELD also plays SE_SHIELD_BLOCK); ITEMCOLL_HIT knocks the
- * target down, plays the owner's hit SE and logs the hit (clRankLog). */
+ * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block by
+ * ITEMFX_SHIELD also plays SE_SHIELD_BLOCK); ITEMCOLL_HIT, for a hit
+ * CheckCollision has not reported, makes the owner cheer, plays its hit SE and
+ * logs the hit (clRankLog). */
 void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
 {
     if (this == 0 || target == 0) {
@@ -376,7 +378,8 @@ unsigned char KartDriver::InFirstPersonView()
     return 0;
 }
 
-/* Out of the kart, to the side the camera sees. */
+/* Puts `out` before the kart, on the line from KARTJOINT_TERESA to the
+ * camera. The first point, where the hit was, is overwritten. */
 inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
     if (target != 0) {
         Vec fromKart;
@@ -407,10 +410,11 @@ inline void ItemObject::GetCenter(Vec &itemPos) {
     }
 }
 
-/* Deliver an item hit to the kart it touched (explicit kart, or the one in
- * the item's hit-registry slot), show the hit message, work out the impact
- * point and spawn the hit effect there. */
-void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
+/* Deliver an item hit to the kart it touched (explicit kart, or the one in the
+ * item's hit-registry slot), show the hit message and, unless noEffect is set,
+ * spawn the hit effect in front of the kart. The impact point (pos, or worked
+ * out here) is not used in the end: MoveToKartFront replaces it. */
+void ItemObject::DispatchHit(signed char noEffect, Vec *pos, KartDriver *kart)
 {
     Vec out;
     int hit;
@@ -478,7 +482,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     if (target->InFirstPersonView()) {
         return;
     }
-    if (kind != 0) {
+    if (noEffect != 0) {
         return;
     }
     DrawEffect *fx = 0;
@@ -869,45 +873,46 @@ float Item_ProbeLateralGroundPitch(Vec origin, float yaw,
     return pitch;
 }
 
-inline float ItemObject::GetGain() { return common.gain; }
+inline float ItemObject::GetTornadoWidth() { return common.tornadoWidth; }
 
-/* One step of a circling flight: the climb speed moves by `step` towards
- * 50 x scale, the ground speed by step / 2 towards a speed that grows with
- * the climb (10 to 40 x scale, times the gain), and the heading turns
- * 18 x step degrees. 1 once the item is reacting (or without one). */
-int ItemObject::AdvanceTrackedHomingState(Vec *velocity, float step)
+/* Called on a tornado: one step of the whirl of something it has caught, which
+ * is at `offset` from it. The offset turns 18 x step degrees, rises by `step`
+ * towards 50 x scale and its distance moves by step / 2 towards the funnel's
+ * radius at that height (10 to 40 x scale, times its width). 1 once the
+ * tornado is ending (or without one). */
+int ItemObject::AdvanceWhirl(Vec *offset, float step)
 {
     Vec position;
-    float targetY;
-    float lowProduct;
-    float highSpeed;
-    float nextSpeed;
-    if (this == 0 || velocity == 0) {
+    float topY;
+    float lowRadius;
+    float highRadius;
+    float nextRadius;
+    if (this == 0 || offset == 0) {
         return 1;
     }
     Vec3_Copy(&position, &this->position);
-    targetY = 50.0f * scale;
-    lowProduct = 10.0f * scale * GetGain();
-    highSpeed = 40.0f * scale * GetGain();
-    if (Math_FAbs(targetY - velocity->y) < step) {
-        velocity->y = targetY;
-    } else if (velocity->y < targetY) {
-        velocity->y += step;
+    topY = 50.0f * scale;
+    lowRadius = 10.0f * scale * GetTornadoWidth();
+    highRadius = 40.0f * scale * GetTornadoWidth();
+    if (Math_FAbs(topY - offset->y) < step) {
+        offset->y = topY;
+    } else if (offset->y < topY) {
+        offset->y += step;
     } else {
-        velocity->y -= step;
+        offset->y -= step;
     }
-    float desiredSpeed = velocity->y * ((highSpeed - lowProduct) / targetY) + lowProduct;
-    float currentSpeed = Vec3_HorizontalMagnitude(velocity);
-    Vec3_ScaleXZ(velocity, velocity, 1.0f / currentSpeed);
-    if (Math_FAbs(desiredSpeed - currentSpeed) < 0.5f * step) {
-        nextSpeed = desiredSpeed;
-    } else if (currentSpeed < desiredSpeed) {
-        nextSpeed = currentSpeed + 0.5f * step;
+    float targetRadius = offset->y * ((highRadius - lowRadius) / topY) + lowRadius;
+    float radius = Vec3_HorizontalMagnitude(offset);
+    Vec3_ScaleXZ(offset, offset, 1.0f / radius);
+    if (Math_FAbs(targetRadius - radius) < 0.5f * step) {
+        nextRadius = targetRadius;
+    } else if (radius < targetRadius) {
+        nextRadius = radius + 0.5f * step;
     } else {
-        nextSpeed = currentSpeed - 0.5f * step;
+        nextRadius = radius - 0.5f * step;
     }
-    Vec3_ScaleXZ(velocity, velocity, nextSpeed);
-    Vec2_RotateY(velocity, velocity, DEG_TO_RAD(18.0f * step));
+    Vec3_ScaleXZ(offset, offset, nextRadius);
+    Vec2_RotateY(offset, offset, DEG_TO_RAD(18.0f * step));
     if (state == ITEM_STATE_REACT) return 1;
     return 0;
 }
@@ -1302,8 +1307,9 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     }
 }
 
-/* Speeds the item up by `increment` to at most maxSpeed, keeping its direction
- * (its own heading when it stands still); it stops when the speed falls to 0. */
+/* Speeds the item up by `increment` to at most maxSpeed, keeping its
+ * direction (its own heading when it stands still); it stops when the
+ * speed falls to 0. */
 void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
 {
     if (this == 0) {
@@ -1324,8 +1330,9 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
     }
 }
 
-/* Turns the velocity towards the target HomingSteerAngle finds. The heading
- * steered from is *yaw, which gets the new one, or without it the velocity's. */
+/* Turns the velocity towards the target HomingSteerAngle finds. The
+ * heading steered from is *yaw, which gets the new one, or without it the
+ * velocity's. */
 void ItemObject::HomingScanAndSteer(float *yaw, int scanEnabled)
 {
     float currentYaw;
@@ -1530,10 +1537,10 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
     return (int)this;
 }
 
-/* Rides along with the item that hit this one (hitBy) at *off, which
- * ItemObject::AdvanceTrackedHomingState swings round it, spinning by spinX and
- * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
-int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY)
+/* Whirls with the tornado that caught this item (hitBy) at *off from it (see
+ * AdvanceWhirl), spinning by spinX and spinY; once the tornado is ending or
+ * keep is 0 it fades out, and 1 means it has. */
+int ItemObject::WhirlInTornado(Vec *off, unsigned int keep, float spinX, float spinY)
 {
     if (this == 0) {
 #ifdef __MWERKS__
@@ -1542,7 +1549,7 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
         return 0;
 #endif
     }
-    int lost = hitBy->AdvanceTrackedHomingState(off, 1.0f);
+    int lost = hitBy->AdvanceWhirl(off, 1.0f);
     if ((lost || keep == 0) && FadeStep(0.05f)) {
         sprite.alpha = 0.0f;
         return 1;
@@ -1583,8 +1590,8 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     return 0;
 }
 
-/* The item hit its target kart and rebounds: steps it back two frames, stops
- * it (its velocity goes to oldVelocity) and puts it 13 units from the kart, where
+/* The item hit its target kart and rebounds: steps it back two frames, stops it
+ * (its velocity goes to oldVelocity) and puts it 13 units from the kart, where
  * it slides for 6 frames (not on a CPU kart, nor in first person view). */
 void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *slideTimer)
 {
@@ -1649,7 +1656,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 void ItemHitRegistry_Reset(void) {
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         g_itemHitRegistry[i].item = 0;
-        g_itemHitRegistry[i].flag = 0;
+        g_itemHitRegistry[i].marked = 0;
         g_itemHitRegistry[i].kind = -1;
     }
     g_itemHitTotal = 0;
@@ -1666,7 +1673,8 @@ static inline void CountHit(int &count, int group) {
     }
 }
 
-/* The same for an item that goes. */
+/* The same for an item that goes. Original bug: of 4 the first to go takes the
+ * group's hit with it, and a group never filled still gives one back. */
 static inline void UncountHit(int &count, int group) {
     count--;
     if (count % group == 0) {
@@ -1676,8 +1684,10 @@ static inline void UncountHit(int &count, int group) {
 
 /* Marks entries whose item is gone (and drops them), and marks the oldest ones
  * while more than 3 are counted, so that their items go (RemoveHitEntry then
- * answers 1). Three tacks or Rally-X shots, or five firecrackers, count as
- * one. */
+ * answers 1). Three tacks or Rally-X shots, or five firecrackers, count as one.
+ * Original bugs: the counts are kept by the kind the slot's item has now, also
+ * when that is another item in a reused slot; and see UncountHit
+ * (original_bugs.md). */
 void ItemHitRegistry_PruneStale(void) {
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         ItemObject *other = g_itemHitRegistry[i].item;
@@ -1690,7 +1700,7 @@ void ItemHitRegistry_PruneStale(void) {
             stale = 0;
         }
         if (g_itemHitTotal > 3 || stale == 1) {
-            g_itemHitRegistry[i].flag = 1;
+            g_itemHitRegistry[i].marked = 1;
             if (other->kind == ITEM_GABYOU || other->kind == ITEM_TRIPLE_GABYOU) {
                 UncountHit(g_registeredGabyouCount, 3);
             } else if (other->kind == ITEM_RARRY_X_HIT) {
@@ -1758,7 +1768,7 @@ int ItemObject::AddHitEntry() {
         }
         if (g_itemHitRegistry[i].item == 0) {
             g_itemHitRegistry[i].item = this;
-            g_itemHitRegistry[i].flag = 0;
+            g_itemHitRegistry[i].marked = 0;
             g_itemHitRegistry[i].kind = kind;
             if (kind == ITEM_GABYOU || kind == ITEM_TRIPLE_GABYOU) {
                 CountHit(g_registeredGabyouCount, 3);
@@ -1785,17 +1795,17 @@ unsigned char ItemObject::RemoveHitEntry(int unused, int *outTotal) {
 
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         if (g_itemHitRegistry[i].item == this) {
-            if (g_itemHitRegistry[i].flag == 0) {
+            if (g_itemHitRegistry[i].marked == 0) {
                 return 0;
             }
-            for (int j = i; j < 63; j++) {
+            for (int j = i; j < ITEM_HIT_SLOTS - 1; j++) {
                 g_itemHitRegistry[j].item = g_itemHitRegistry[j + 1].item;
-                g_itemHitRegistry[j].flag = g_itemHitRegistry[j + 1].flag;
+                g_itemHitRegistry[j].marked = g_itemHitRegistry[j + 1].marked;
                 g_itemHitRegistry[j].kind = g_itemHitRegistry[j + 1].kind;
             }
-            g_itemHitRegistry[63].item = 0;
-            g_itemHitRegistry[63].flag = 0;
-            g_itemHitRegistry[63].kind = -1;
+            g_itemHitRegistry[ITEM_HIT_SLOTS - 1].item = 0;
+            g_itemHitRegistry[ITEM_HIT_SLOTS - 1].marked = 0;
+            g_itemHitRegistry[ITEM_HIT_SLOTS - 1].kind = -1;
             return 1;
         }
     }

@@ -178,7 +178,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
         Angle_TurnBy(work->angle, 10.0f);
         self->position.x = wallPos.x;

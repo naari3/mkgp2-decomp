@@ -8,9 +8,9 @@
  * ITEM_DODEKA_ENPITU (Item_Tick_Hammer). */
 typedef struct ShellHoldWork ShellHoldWork;
 struct ShellHoldWork {
-    /* 0x000 */ unsigned char fired;  /* set through ItemObject_SetWorkByte: pulse again */
+    /* 0x000 */ unsigned char fired;  /* set through ItemObject_SetWorkByte: swing again */
     /* 0x004 */ unsigned int timers[4];
-    /* 0x014 */ float grow;  /* 0 -> 1 while it pops in, pulsing the scale */
+    /* 0x014 */ float swing;  /* 0 -> 1 over one swing, 1 at rest */
     /* 0x018 */ unsigned char pad_018[0x18];
     /* 0x030 */ int seCh;
     /* 0x034 */ unsigned char pad_034[0x18];

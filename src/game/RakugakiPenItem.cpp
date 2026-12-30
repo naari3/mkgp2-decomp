@@ -72,7 +72,7 @@ enum PenBurst {
 
 void Item_RakugakiPen_SplashInk(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw);
 static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work);
-static void RakugakiPenItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void RakugakiPenItem_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void RakugakiPenItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 
 /* The scribble pen: held and thrown, then by its reaction it scribbles on
@@ -102,8 +102,8 @@ void Item_Tick_RakugakiPen(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_RakugakiPen_FallRecovery(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            RakugakiPenItem_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            RakugakiPenItem_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             RakugakiPenItem_SpinDownTick(self, work);
@@ -235,7 +235,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             StopAt(self, joint);
@@ -247,7 +247,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
                 return;
             }
             Item_RakugakiPen_SplashInk(self, work, PENBURST_STILL, 0.0f);
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&wallNormal, &wallPoint)) {
@@ -446,9 +446,9 @@ static void RakugakiPenItem_TetherToKart(ItemObject *self, ItemWorkCommon *work)
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void RakugakiPenItem_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void RakugakiPenItem_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* The steps of the pen's spin-down (0 is ITEM_STEP_SETUP). */

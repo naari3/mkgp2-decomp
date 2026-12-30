@@ -43,16 +43,16 @@ enum PookaAnim {
 };
 
 /* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
- * (speed 5); once its opening animation is done it rolls along for 300
- * frames, swelling up to five times its size (size), slower at 50 cc
- * (Item_Pooka_HeldThrown). On a kart it rides along it and, when the
- * rebound ends, delivers the hit if it struck directly and bursts
- * (Effect_PookaBalloon_Update); an item or a wall burst it too. Pushed,
- * it circles the pusher; a fall or its time running out make it fall and
+ * (speed 5); once its opening animation is done it rolls along for 300 frames,
+ * swelling up to five times its size (size), slower at 50 cc
+ * (Item_Pooka_HeldThrown). On a kart it rides along it and, when the rebound
+ * ends, delivers the hit if it struck directly and bursts
+ * (Effect_PookaBalloon_Update); an item or a wall burst it too. Caught by a
+ * tornado, it whirls round it; a fall or its time running out make it fall and
  * fade. */
 
 /* Defined below. */
-static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_Pooka_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *work);
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *work);
@@ -88,8 +88,8 @@ void Item_Tick_Pooka(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_Pooka_HitByItem(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_Pooka_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_Pooka_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_Pooka_HitWall(self, work);
@@ -251,7 +251,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHitStopping();
@@ -318,17 +318,17 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
     Item_CheckOpenAnim(self);
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_Pooka_Whirl(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
         work->growRatio = self->scale / work->size;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (self->OrbitAnchorKart(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
+    if (self->WhirlInTornado(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->Finish();
         return;
     }

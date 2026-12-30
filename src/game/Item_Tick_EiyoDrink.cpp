@@ -26,7 +26,8 @@ float g_eiyoDrinkHandScale = 1.0f;
 float g_eiyoDrinkFxHeight = -2.0f;
 float g_eiyoDrinkFxScale = 2.0f;
 
-/* The drink in the hand with its refresh effect above it, until used. */
+/* The drink in the hand with its refresh effect (2 below its origin), until
+ * used. */
 void Item_Tick_EiyoDrink(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 

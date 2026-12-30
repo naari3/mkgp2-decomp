@@ -30,7 +30,9 @@ static void Col_Normalize(Vec *v) {
     }
 }
 
-/* Box support offset along dir, with ext added to the half extents. */
+/* ext becomes the half sizes with ext added; out is each of them times how far
+ * dir points along that side of the box: the size of the box that way (a
+ * point of the ellipsoid in it, not a corner), in the box's own axes. */
 inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) {
     Mtx s;
     Mtx r;
@@ -60,8 +62,8 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
  * other code): with type compared directly it goes (tried 12-28). */
 static int Col_GetType(const CollisionObject *o) { return o->type; }
 
-/* The farthest point of the box (its half size grown by margin) in
- * direction dir; the origin for other shapes. */
+/* BoxSupport for a box (its half size grown by margin); the origin for other
+ * shapes. */
 inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     if (Col_GetType(this) != COLL_BOX) {
         out->x = 0.0f;
@@ -75,8 +77,8 @@ inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     }
 }
 
-/* The shape's farthest point in direction dir: the sphere's radius along
- * dir, the box's corner, else the origin. */
+/* The shape's surface point in direction dir: the sphere's radius along dir,
+ * BoxSupport for the box, else the origin. */
 inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
     switch (type) {
     case COLL_SPHERE:
@@ -115,7 +117,9 @@ inline void CollisionObject::ClearHit() {
     other = 0;
 }
 
-/* Writes o's contact against other, pushing out from `from` toward `to`. */
+/* Writes o's contact against other, pushing out from `from` toward `to`. For a
+ * box the support is in its own axes, so contact is off when it is turned;
+ * nothing reads contact. */
 #define COL_RESOLVE(o, oth, from, to, dep)              \
     do {                                                \
         PSVECSubtract(from, to, &dir);                  \
@@ -247,8 +251,8 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     }
 }
 
-/* The overlap of sphere a and box b along the line between their centres
- * (the box's extent that way plus the radius, minus the distance); -1 if apart. */
+/* The overlap of sphere a and box b along the line between their centres (the
+ * box's extent that way plus the radius, minus the distance); -1 if apart. */
 float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     float dist = Sqrt(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;

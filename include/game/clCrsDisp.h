@@ -16,8 +16,7 @@ struct clCrsDisp;
 clCrsDisp *clCrsDisp_Create(int unused, int layer);
 
 /*
- * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base
- * __vt__16clCDispInterface shared with the start countdown in clRaceCountNum.cpp).
+ * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp).
  *
  * sprites[0] is the course map, [1] the blinking own-kart ring, [2] the
  * own-kart marker and [3..10] the other karts in path order.
@@ -33,8 +32,8 @@ extern const MapInfo kCourseMapInfo[][3];
 
 static inline int CupIndex() {
     int cup;
-    if ((cup = g_cupId) >= 9) {
-        cup -= 8;
+    if ((cup = g_cupId) >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE - CUP_MR;
     }
     return cup;
 }
@@ -45,7 +44,7 @@ struct clCrsDisp : clCDispInterface {
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
         STATE_POP = 2,
         STATE_SHOWN = 3,
         STATE_SLIDE_OUT = 4,

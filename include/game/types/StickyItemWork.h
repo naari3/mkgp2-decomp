@@ -4,10 +4,11 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x5D (Item_Tick_WaraiBukuro):
- * held and thrown (Item_WaraiBukuro_HeldThrown), then it clings to the kart it hit and
- * sways and laughs there (Item_WaraiBukuro_ClingToKart) until it jumps off; after a bounce
- * it settles on the ground (Item_WaraiBukuro_SettleOnGround). */
+/* Work area (ItemObject::work) of the laughing bag (Item_Tick_WaraiBukuro):
+ * held and thrown (Item_WaraiBukuro_HeldThrown), then it clings to the kart it
+ * hit and sways and laughs there (Item_WaraiBukuro_ClingToKart) until its time
+ * is up or an item knocks it off; stopped by anything else it settles on the
+ * ground (Item_WaraiBukuro_SettleOnGround). */
 typedef struct StickyItemWork StickyItemWork;
 struct StickyItemWork {
     /* 0x000 */ unsigned char pad_000[0x4];

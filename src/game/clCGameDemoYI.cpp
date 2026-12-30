@@ -32,7 +32,7 @@ const char *g_demoYIDatName = "challenge_demo_YI.dat";
 const char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
 const char *g_demoYICoinJointPrefix = "YI_challengete_coin";
 
-/* The intro of the Yoshi Island challenge game: the camera run with the
+/* The intro of the Yoshi Park challenge game: the camera run with the
  * player's kart on a joint, and the 50 coins placed on the
  * g_demoYICoinJointPrefix joints. */
 clCGameDemoYI::clCGameDemoYI() {

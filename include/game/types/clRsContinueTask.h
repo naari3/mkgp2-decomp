@@ -4,7 +4,7 @@
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/PlayerDataCard.h"
 #include "game/types/clRankLog.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/FlowScene.h"
 #include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
@@ -19,15 +19,14 @@
 #include "game/types/str_fns.h"
 #include "game/types/clMnCardClasses.h"
 
-/*
- * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
+/* Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
  *
- * RsContinue00 derives from clMnCardT0Interface (vtable __vt__16clRsContinueTask). CoinCounter
- * (0x10 bytes) is defined first so CW auto-inlines its methods into the
- * scene; its out-of-line copies are the functions at the end of the range.
- */
+ * clRsContinueTask derives from clMnCardT0Interface (vtable
+ * __vt__16clRsContinueTask). CoinCounter (0x10 bytes) is defined first so CW
+ * auto-inlines its methods into the scene; its out-of-line copies are the
+ * functions at the end of the range. */
 
-struct ItemDisplay;
+struct TitleDisplay;
 class clRankLog;
 
 extern "C" {
@@ -36,22 +35,6 @@ extern const char *g_continueCreditFormats[2];
 
 struct PlayerData;
 }
-
-struct ContinueScene : clMnCardT0Interface {
-    int retries;
-    int coins;
-    unsigned char creditReady;
-    unsigned char started;
-    CoinCounter *counter;
-    ChoicePanel *detail;
-    std::auto_ptr<SpritePairOwner> prompt;
-    ContinueScene(int id);
-    ~ContinueScene();
-    virtual void _key4();
-    void run();
-    void Confirm();
-    void Cancel();
-};
 
 // The task of the continue screen (RsContinue00.cpp). The destructor is
 // its key function.
@@ -62,8 +45,8 @@ struct clRsContinueTask : clMnCardT0Interface {
         STATE_INIT = 0,
         STATE_FADE_IN = 1,
         STATE_SELECT = 2,       /* Select: continue or quit */
-        STATE_CANCEL = 3,       /* Cancel */
-        STATE_CONFIRM = 4,      /* Confirm */
+        STATE_CHOOSE_YES = 3,   /* ChooseYes: move the choice to yes once the credit is in */
+        STATE_CHOOSE_NO = 4,    /* ChooseNo: the countdown ran out on yes: move to no and close */
         STATE_COIN_COUNT = 5,   /* Continue without enough credit: the "N more coins" panel */
         STATE_CLOSE = 7,
         STATE_FINISH = 8        /* until the list and the panel are closed */
@@ -72,16 +55,16 @@ struct clRsContinueTask : clMnCardT0Interface {
     virtual void Finish();
     virtual void run();
     virtual void Draw();
-    int retries;
-    int coins;
-    unsigned char creditReady;
-    unsigned char started;
+    int timerRestarts;          /* 1 once yes without credit has given the countdown again */
+    int coins;                  /* the coin count last seen */
+    unsigned char creditReady;  /* the credit was enough last frame */
+    unsigned char readyShown;   /* the choice has already jumped to yes once */
     CoinCounter *counter;
-    ChoicePanel *detail;
+    ChoicePanel *choice;
     std::auto_ptr<SpritePairOwner> prompt;
     clRsContinueTask(int id);
     void Select();
-    void Confirm();
-    void Cancel();
+    void ChooseNo();
+    void ChooseYes();
 };
 #endif

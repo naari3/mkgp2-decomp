@@ -171,7 +171,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[0]);
+    self->TrackAgainAfter(work->timers[0]);
     if (work->timers[1] == 0 && self->hitState == ITEMHIT_OFF) {
         self->hitState = ITEMHIT_ACTIVE;
     }

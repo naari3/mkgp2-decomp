@@ -25,12 +25,11 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
 /* The banana train (ITEM_BANANA_TRAIN, it_k_03_triple_banana.dat): three
  * bananas (ITEM_BANANA_TRAIN_CAR) on strings, held in the hand
  * (Item_BananaTrain_Held), then dragged behind the kart for up to 600 frames,
- * each kept within 25 units of the one in front (Item_BananaTrain_Trail).
- * When one hits or is hit, all three come loose
- * (Item_BananaTrainScatter_Update, or Item_BananaTrainOrbit_Update around the
- * kart that hit them) and the kart gets ITEMFX_BANANA_TRAIN_DONE; at the end
- * of the time, or once the kart loses ITEMFX_BANANA_TRAIN, they just
- * scatter. */
+ * each kept within 25 units of the one in front (Item_BananaTrain_Trail). When
+ * one hits or is hit, all three come loose (Item_BananaTrainScatter_Update, or
+ * Item_BananaTrainWhirl_Update round the tornado that caught them) and the kart
+ * gets ITEMFX_BANANA_TRAIN_DONE; at the end of the time, or once the kart loses
+ * ITEMFX_BANANA_TRAIN, they just scatter. */
 
 /* Defined below. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work);
@@ -244,7 +243,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
             break;
         }
 
-        work->items[i]->BackOnTrackAfter(work->items[i]->common.timers[0]);
+        work->items[i]->TrackAgainAfter(work->items[i]->common.timers[0]);
         Timer_Tick(&work->items[i]->common.timers[0]);
 
         if (work->items[i]->hitState == ITEMHIT_HIT) {
@@ -256,7 +255,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
                             PlaceAt(n, work->items[j]);
                         }
                     } else {
-                        n = ItemObject_AllocFromPool(Item_BananaTrainOrbit_Update);
+                        n = ItemObject_AllocFromPool(Item_BananaTrainWhirl_Update);
                         if (n != 0) {
                             PlaceAt(n, work->items[j]);
                             n->hitBy = work->items[i]->hitBy;

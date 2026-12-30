@@ -40,7 +40,7 @@ public:
     int result;                     /* 0x060 */
     unsigned char complete;         /* 0x064 */
     unsigned char display;          /* 0x065 */
-    int cursor;                  /* 0x068 */
+    int shownChara;              /* 0x068: the character SetupCharacterDisplay shows */
     float timeLeft;               /* 0x06C */
     clCamera* owner;                /* 0x070 the 3D scene camera */
     LObjList* lightList;            /* 0x074 */

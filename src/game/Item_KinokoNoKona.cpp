@@ -24,17 +24,17 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 
-/* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
- * mushroom powder. Held over the kart's item-set effect, then tossed
- * (ITEM_LAUNCH_RELEASE; ITEM_LAUNCH_DISCARD takes it away) and falling while
- * it spins, steering by ItemObject::HomingScanAndSteer
+/* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat): mushroom
+ * powder. Held over the kart's item-set effect, then tossed
+ * (ITEM_LAUNCH_RELEASE; ITEM_LAUNCH_DISCARD takes it away) and falling while it
+ * spins, steering by ItemObject::HomingScanAndSteer
  * (Item_KinokoNoKona_HeldThrown). Whatever it meets (a kart, an item, a wall,
  * the ground) or its time running out turns it into its powder cloud
- * (ITEM_KINOKO_NO_KONA_HIT) where it is, and it fades; pushed, it circles the
- * pusher; off the course it falls and fades. */
+ * (ITEM_KINOKO_NO_KONA_HIT) where it is, and it fades; caught by a tornado, it
+ * whirls round it; off the course it falls and fades. */
 
 /* Defined below. */
-static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_KinokoNoKona_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *work);
 static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *work);
@@ -63,8 +63,8 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_KinokoNoKona_SpawnAndFade(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_KinokoNoKona_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_KinokoNoKona_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_KinokoNoKona_SpawnAndFade(self, work);
@@ -169,7 +169,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();
@@ -229,7 +229,7 @@ static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *wor
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_KinokoNoKona_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

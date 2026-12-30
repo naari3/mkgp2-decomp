@@ -31,7 +31,7 @@
 #include "game/DrawEffectFreeInline.h"
 
 /* Defined below. */
-static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *work);
+static void Enraku_Whirl(ItemObject *self, EnrakuWork *work);
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *work);
 static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *work);
 static void Enraku_Fall(ItemObject *self, EnrakuWork *work);
@@ -44,7 +44,7 @@ inline void EnrakuWork::KillSmoke() {
 /* Per-frame tick of the Enraku item. While ITEM_STATE_ACTIVE it is held or
  * flying; ITEM_STATE_REACT goes by how it stopped flying: most endings
  * spawn its hit form (ITEM_ENRAKU_HIT) and fade out, others tether it back
- * to the kart or orbit the hit kart. Its smoke cloud effect follows the
+ * to the kart or whirl round a tornado. Its smoke cloud effect follows the
  * item's "enraku_smoke" joint. */
 void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *work = (EnrakuWork *)(self->work);
@@ -68,8 +68,8 @@ void Item_Tick_Enraku(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Enraku_SpawnAndFade(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Enraku_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Enraku_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Enraku_SpawnAndFade(self, work);
@@ -183,7 +183,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();
@@ -257,16 +257,16 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *work) {
     self->PullBackThenFinish(&work->tether, work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Enraku_Whirl(ItemObject *self, EnrakuWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
         work->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

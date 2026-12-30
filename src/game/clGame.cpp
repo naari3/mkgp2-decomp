@@ -6932,7 +6932,7 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     buf[NAME_CHARS] = 0;
     unsigned short *cursor = buf;
     for (leading = 0; leading < NAME_CHARS; leading++) {
-        if (buf[leading] != 0x8140) break;
+        if (buf[leading] != 0x8140) break; /* the full-width space (Shift JIS) */
     }
     if (leading > 0) {
         for (int i = leading; i < 6; i++) buf[i - leading] = buf[i];

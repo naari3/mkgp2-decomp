@@ -273,7 +273,7 @@ static inline void CountBite(PakkunFlowerWork *work, int hit) {
     }
 }
 
-/* Settled on the ground: hunts for 900 frames. */
+/* Settled on the ground: starts to hunt. */
 static inline void StartHunting(ItemObject *self, PakkunFlowerWork *work) {
     if (work->timers[0] == 0) {
         work->timers[0] = 900;
@@ -287,9 +287,9 @@ static inline void StartHunting(ItemObject *self, PakkunFlowerWork *work) {
 }
 
 /* In the hand until used, then thrown until it lands (ITEM_STEP_THROWN), then
- * planted: the head grows, its size following a curve, and hunts karts for 900
- * frames or three bites. Karts that touch the pot lose their item too; an item
- * that hits either part knocks the plant away. */
+ * planted: the head grows, its size following a curve, and hunts karts until
+ * the hit registry drops it or for three bites. Karts that touch the pot lose
+ * their item too; an item that hits either part knocks the plant away. */
 void Item_PakkunFlower_HeldThrownPlanted(ItemObject *self, PakkunFlowerWork *work) {
     Vec normal;
     int hit;

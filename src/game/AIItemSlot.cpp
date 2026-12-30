@@ -1,5 +1,5 @@
 /* The CPU drivers' item slots (item to use, target, granted item, position
- * and speed for each kart) and the enemy parameter table variant. */
+ * and yaw for each kart) and the enemy parameter table variant. */
 #include "game/ThinkBoxCreate.h"
 #include "game/AIItemSlot.h"
 #include "game/types/mem_fns.h"
@@ -25,7 +25,7 @@ void AIItemSlot_ResetAll(void) {
         g_aiItemSlots[i].pos[0] = 0.0f;
         g_aiItemSlots[i].pos[1] = 0.0f;
         g_aiItemSlots[i].pos[2] = 0.0f;
-        g_aiItemSlots[i].speed = 0.0f;
+        g_aiItemSlots[i].yaw = 0.0f;
         g_aiItemSlots[i].grantedItem = -1;
         g_aiItemSlots[i].itemTarget = -1;
         g_aiItemSlots[i].itemUse = -1;

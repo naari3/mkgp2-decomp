@@ -23,7 +23,7 @@ struct SpriteBox {
     }
     void SetActive(unsigned char on) {
         if (handle >= 0) {
-            SpriteHandle_SetActiveFlag(handle, on);
+            SpriteHandle_SetVisible(handle, on);
         }
     }
     void SetAlpha(unsigned char a) {

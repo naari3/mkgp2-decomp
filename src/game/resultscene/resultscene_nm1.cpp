@@ -160,7 +160,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     ResCtrl r;
     r.resId = RES_TITLE_PLATE;
     sprite = r.CreateHandle(1);
-    SpriteHandle_SetActiveFlag(sprite, 0);
+    SpriteHandle_SetVisible(sprite, 0);
     SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);
     prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 5);
@@ -236,7 +236,7 @@ void clCSPartsGetTitle::run() {
             if (hasTitle) {
                 state = STATE_ASK_IN;
                 SpriteHandle_SetCornerAlpha(sprite, 0);
-                SpriteHandle_SetActiveFlag(sprite, 1);
+                SpriteHandle_SetVisible(sprite, 1);
                 anims[2]->Reload(SPR_ANI_TITLE_FONT_END);
                 anims[2]->SetAnimParamCached(RES_TITLE_CARD_QUESTION, RES_TITLE_NEW_TITLE_WON);
                 prompt = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5);
@@ -313,7 +313,7 @@ void clCSPartsGetTitle::run() {
     case STATE_ASK_FADE_OUT:
         alpha = timer / 20.0f;
         if (timer >= 20.0f) {
-            SpriteHandle_SetActiveFlag(sprite, 0);
+            SpriteHandle_SetVisible(sprite, 0);
             state = STATE_DONE;
             timer = 0.0f;
             g_flashFx->Hide();

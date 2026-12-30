@@ -43,7 +43,7 @@
 extern void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work);
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *work);
-static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *work);
+static void GreenShell_Whirl(ItemObject *self, GreenShellWork *work);
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *work);
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work);
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work);
@@ -71,8 +71,8 @@ static inline void Spawn(ItemObject *self, GreenShellWork *work) {
 
 /* Per-frame tick of the thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA,
  * ITEM_GOLD_KOURA). While ITEM_STATE_ACTIVE it is held or flying;
- * ITEM_STATE_REACT goes by how the shell stopped flying: hit rebound,
- * tether back to the kart, shatter, orbit, or a fade on the ground.
+ * ITEM_STATE_REACT goes by how the shell stopped flying: hit rebound, tether
+ * back to the kart, shatter, whirl round a tornado, or a fade on the ground.
  * ITEM_GOLD_KOURA also drives a spark spray, and the shell's trail effect
  * follows it. */
 void Item_Tick_Shell(ItemObject *self) {
@@ -95,8 +95,8 @@ void Item_Tick_Shell(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             GreenShell_Break(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            GreenShell_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            GreenShell_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             GreenShell_Break(self, work);
@@ -283,7 +283,7 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -293,7 +293,7 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
                 return;
             }
             work->StopRollSE();
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&normal)) {
@@ -417,9 +417,9 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *work) {
     self->ReturnToOwner(&work->groundY, &work->spin, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *work) {
-    self->OrbitHitter(&work->launchPos, &work->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void GreenShell_Whirl(ItemObject *self, GreenShellWork *work) {
+    self->WhirlReaction(&work->launchPos, &work->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *work) {

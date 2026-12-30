@@ -1,7 +1,8 @@
 /* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the hand,
- * thrown, then homes on a kart and circles it. It carries a board
- * (Effect_OjamaFrameBoard_Update) that shows the thrower's pictures; the
- * item always faces the camera and copies its matrix and alpha to the board. */
+ * thrown, then homes on a kart; it covers the driver's screen with its pictures
+ * or circles the kart. It carries a board (Effect_OjamaFrameBoard_Update) that
+ * shows the thrower's pictures; the item always faces the camera and copies its
+ * matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
@@ -45,7 +46,7 @@
 
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *work);
-static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_OjamaFrame_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work);
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work);
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work);
@@ -89,7 +90,7 @@ static inline void PlaceBoard(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* The frame's states: in the hand until thrown (speed 5) or dropped, then
- * homing; on a kart it circles it, else it spins down or sinks and fades. */
+ * homing; on a kart it circles it, else it falls tilted or sinks and fades. */
 void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     Mtx44 m;
@@ -125,8 +126,8 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_OjamaFrame_SpinDown(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_OjamaFrame_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_OjamaFrame_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_OjamaFrame_SpinDown(self, work);
@@ -152,8 +153,10 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* Flies at its target, bouncing off walls, and turns into the reaction its
- * collision gives (SE_ITEM_HIT on a hit). */
+/* Flies at its target. A hit kart that draws effects gets the thrower's
+ * pictures over its screen (Item_OjamaScreen_Update) and the frame is gone; any
+ * other is circled by the frame (Item_OjamaFrame_OrbitKart). A block, an item,
+ * a wall (it bounces off once, SE_ITEM_HIT) or its time end the flight too. */
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
 
@@ -204,7 +207,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -214,7 +217,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
@@ -279,7 +282,8 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(2.0f);
 }
 
-/* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
+/* Blocked, hit by an item or against a wall: falls, tilted 45 degrees, and
+ * fades after 10 frames. */
 static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -296,9 +300,9 @@ static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_OjamaFrame_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: settles on the ground and fades. */

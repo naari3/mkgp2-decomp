@@ -68,7 +68,7 @@ enum BananaAnim {
 };
 
 /* Defined below. */
-static void Banana_OrbitBack(ItemObject *item, BananaWork *state);
+static void Banana_Whirl(ItemObject *item, BananaWork *state);
 static void Banana_TetherToKart(ItemObject *item, BananaWork *state);
 void Item_Banana_ReboundOffKart(ItemObject *item, BananaWork *state);
 void Item_Banana_FallAndFade(ItemObject *item, ItemWorkCommon *state);
@@ -136,8 +136,8 @@ void Item_Tick_Banana(ItemObject *item) {
         case ITEM_REACT_ITEM_HIT:
             Item_Banana_FallAndFade(item, (ItemWorkCommon *)state);
             break;
-        case ITEM_REACT_PUSHED:
-            Banana_OrbitBack(item, state);
+        case ITEM_REACT_TORNADO:
+            Banana_Whirl(item, state);
             break;
         case ITEM_REACT_FELL:
             Item_Banana_FallAndFade(item, (ItemWorkCommon *)state);
@@ -352,7 +352,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(w->timers[2]);
+        self->TrackAgainAfter(w->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             Banana_SetIdleAnim(self);
@@ -361,7 +361,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->subStep != BANANA_ON_GROUND && self->CheckWallCollision(&n)) {
@@ -539,11 +539,11 @@ static void Banana_TetherToKart(ItemObject *item, BananaWork *state) {
     item->ReturnToOwner(&state->height, &state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Banana_OrbitBack(ItemObject *item, BananaWork *state) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Banana_Whirl(ItemObject *item, BananaWork *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        item->BeginOrbitHitter(&state->delta);
+        item->BeginWhirl(&state->delta);
         state->timers[0] = 30;
         item->step++;
         break;
@@ -555,5 +555,5 @@ static void Banana_OrbitBack(ItemObject *item, BananaWork *state) {
     } else {
         item->EaseScale(8.0f);
     }
-    item->OrbitThenFinish(&state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    item->WhirlThenFinish(&state->delta, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

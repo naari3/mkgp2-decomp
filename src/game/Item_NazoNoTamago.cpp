@@ -42,15 +42,16 @@ enum {
 };
 
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
- * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
- * steering by ItemObject::HomingScanAndSteer (Item_NazoNoTamago_HeldThrown).
- * On a kart or an item it opens (Item_ResolveHit): a kart it struck directly
- * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or an
- * explosion (ITEM_BOMB_EXPLOSION). Pushed, it circles the pusher; a fall or
- * the hit registry dropping it make it fall and fade. */
+ * mystery egg. Held until used, then thrown; it rolls and bounces off
+ * walls, steering by ItemObject::HomingScanAndSteer
+ * (Item_NazoNoTamago_HeldThrown). On a kart or an item it opens
+ * (Item_ResolveHit): a kart it struck directly takes the hit and, by what
+ * the egg holds, also a teresa (ITEM_TERESA) or an explosion
+ * (ITEM_BOMB_EXPLOSION). Caught by a tornado, it whirls round it; a fall
+ * makes it fall and fade; when the hit registry drops it, it is just gone. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work);
 
-static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_NazoNoTamago_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *work);
 
@@ -86,8 +87,8 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *work) {
     self->Finish();
 }
 
-/* The egg's states: held, thrown and homing; a kart hit, an item hit or a
- * push open it, a fall or a time-out make it fall and fade. */
+/* The egg's states: held, thrown and homing; a kart hit or an item hit open
+ * it, a tornado whirls it round, a fall makes it fall and fade. */
 void Item_Tick_NazoNoTamago(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -125,8 +126,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_ResolveHit(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_NazoNoTamago_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_NazoNoTamago_Whirl(self, work);
             break;
         case ITEM_REACT_FELL:
             Item_TickFall(self, work);
@@ -216,7 +217,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             break;
         }
 
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();
@@ -274,7 +275,7 @@ static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *wor
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_NazoNoTamago_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

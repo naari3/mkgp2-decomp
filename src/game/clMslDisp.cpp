@@ -9,7 +9,7 @@
 #include <dolphin/gx/GXEnum.h>
 
 clMslDisp::clMslDisp() {
-    flag = 0;
+    visible = 0;
     x = 0.0f;
     y = 0.0f;
     PreloadResource(RES_MISSILE_TARGET);
@@ -17,11 +17,11 @@ clMslDisp::clMslDisp() {
 
 clMslDisp::~clMslDisp() { ReleaseResource(RES_MISSILE_TARGET); }
 
-/* Draws the marker while flag is set: in this class Update does the
+/* Draws the marker while visible is set: in this class Update does the
  * drawing and Draw is empty (clFAllDisp is the other way round). */
 void clMslDisp::Update() {
     ResCtrl c;
-    if (flag) {
+    if (visible) {
         c.resId = RES_MISSILE_TARGET;
         float px = x;
         float py = y;

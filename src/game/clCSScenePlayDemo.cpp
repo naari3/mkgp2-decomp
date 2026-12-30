@@ -145,7 +145,8 @@ inline void DemoRace::CreateItemSelect() {
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
 }
 
-/* Laps and time limit of the course at 100cc. */
+/* Laps and time limit of the course, from the 100 cc row although the race is
+ * set to 50 cc; the two rows are equal. */
 static inline void SetRaceLimits() {
     g_totalLaps = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].laps;
     g_raceTimeRemaining = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].timeLimit;
@@ -169,11 +170,11 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     unsigned long *oldSeed = HSD_RandSeedPtr;
     HSD_RandSeedPtr = &randSeed;
-    seed = (unsigned int)oldSeed;
+    savedSeedPtr = (unsigned int)oldSeed;
     srand(1);
     Rand_SetSeedDebug(1);
     *HSD_RandSeedPtr = 1;
-    random = RandSeedDebug_SetEnable(0);
+    savedRandDebug = RandSeedDebug_SetEnable(0);
     SetTimerModeEnabled(1);
     g_gameMode = GAMEMODE_GP;
     g_ccClass = CCCLASS_50;
@@ -187,9 +188,9 @@ DemoRace::DemoRace(int demo, int record) {
     g_roundItemChoices[2] = ITEM_BANANA;
     recording = record;
     ProcessSystemTick(0);
-    DebugPrintf("PLAYDEMO    logsize:%d\n", 43200);
-    inputs = new DemoInput[2700];
-    memset(inputs, 0, 43200);
+    DebugPrintf("PLAYDEMO    logsize:%d\n", DEMO_LOG_SIZE);
+    inputs = new DemoInput[DEMO_FRAMES];
+    memset(inputs, 0, DEMO_LOG_SIZE);
     if (!recording) {
         DVDFileInfo file;
         if (DVDOpen(demoEntries[demo].file, &file)) {
@@ -204,8 +205,8 @@ DemoRace::DemoRace(int demo, int record) {
                     int count = DVDReadPrio(&file, buffer, size, 0, 2);
                     DVDLoad_RecordOpStart(end);
                     DebugPrintf("PLAYDEMO    readsize:%d\n", count);
-                    KeepAtMost(count, 43200);
-                    count -= (unsigned int)count % 16;
+                    KeepAtMost(count, (int)DEMO_LOG_SIZE);
+                    count -= (unsigned int)count % sizeof(DemoInput);
                     if (count > 0) memcpy(inputs, buffer, count);
                     OSFreeToHeap(__OSCurrHeap, buffer);
                 }
@@ -301,7 +302,7 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     done = 0;
     ready = 0;
-    time = 2700.0f;
+    time = (float)DEMO_FRAMES;
     fade = 0.0f;
     heldItemFrames = 0;
     unused58 = 0;
@@ -368,7 +369,7 @@ unsigned char DemoRace::Tick() {
     pedal = inputs[inputIndex].pedal;
     float brake = inputs[inputIndex].brake;
     int buttons = inputs[inputIndex].buttons;
-    if (inputIndex < 2699) inputIndex++;
+    if (inputIndex < DEMO_FRAMES - 1) inputIndex++;
     if (g_raceEnded) {
         steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), paths, &pedal, 0);
         brake = 0.0f;
@@ -411,7 +412,7 @@ unsigned char DemoRace::Tick() {
     RaceSound_UpdateFrame();
     if (time > 0.0f) time -= 1.0f;
     float duration = g_attractFadeFrames;
-    float threshold = 2700.0f - duration;
+    float threshold = (float)DEMO_FRAMES - duration;
     float remaining = time;
     if (remaining > threshold)
         fade = Saturate<float>((remaining - threshold) / duration, 0.0f, 1.0f);
@@ -462,7 +463,7 @@ void DemoRace::Draw() {
 DemoRace::~DemoRace() {
     if (recording == 1 && time <= 0.0f) {
         DebugPrintf("//====================================================\n");
-        for (int i = 0; i < 2700; i++) {
+        for (int i = 0; i < DEMO_FRAMES; i++) {
             DemoInput *p = &inputs[i];
             DebugPrintf("  { %ff, %ff, %ff, %d },\n", p->steer, p->pedal, p->brake, p->buttons);
         }
@@ -507,8 +508,8 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);
-    HSD_RandSeedPtr = (unsigned long *)seed;
-    RandSeedDebug_SetEnable(random);
+    HSD_RandSeedPtr = (unsigned long *)savedSeedPtr;
+    RandSeedDebug_SetEnable(savedRandDebug);
     ProcessSystemTick(0);
     teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();

@@ -5631,3 +5631,56 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `flameDelay`, `flashIndex` -> `flamePlace`, `landDelay` -> `smolderTime`, `boostPrevious` -> `flatPrevious`,
   `auxDelay` -> `curseDelay`, `wheelPrevious` -> `tiyaPrevious`, `wheelDelay` -> `oilDelay`, `hitCooldown` ->
   `ringCooldown`, `starCooldown` -> `grassCooldown`, `exhaustGrowth` -> `blurGrowth`, `sparkAccum` -> `dashLineAccum`.
+- 2026-12-30 lane 3: `clEnemyRunInterface::SetAccel` -> `SetDriving` (SetDriving__19clEnemyRunInterfaceFUc) and `SetBrake` -> `SetSteering` (SetSteering__19clEnemyRunInterfaceFUc); members `active` -> `driving`, `enabled` -> `steering`. `HitPostureMgr::IsDone` and the twelve `clEnemyHit*::IsDone` -> `LocksSteering` (only clEnemyHitSlip returns 1, and clEnemyThink::Update then stops the turn); `CoinMilestone::param` -> `index`; `FaceRequest::arg` -> `item`. The old names said accelerate/brake and done; the code switches movement and turning.
+- 2026-12-30 lane 3: `clEnemyRunInterface::SetGrounded` -> `SetSpinAllowed` (member `grounded` -> `spinAllowed`; only StartSpin reads it). `clEnemyRunInterface::SetAccel` -> `SetDriving` (SetDriving__19clEnemyRunInterfaceFUc) and `SetBrake` -> `SetSteering` (SetSteering__19clEnemyRunInterfaceFUc); members `active` -> `driving`, `enabled` -> `steering`. `HitPostureMgr::IsDone` and the twelve `clEnemyHit*::IsDone` -> `LocksSteering` (only clEnemyHitSlip returns 1, and clEnemyThink::Update then stops the turn); `CoinMilestone::param` -> `index`; `FaceRequest::arg` -> `item`. The old names said accelerate/brake and done; the code switches movement and turning.
+- 2026-12-30 lane 3: `GetCollidedObject`/`SetCollidedObject` of clEnemyThink and clEnemyRunInterface -> `GetBody`/`SetBody` (member `collidedObject` -> `body`: the kart's own collision shape, not the one that hit it). `clEnemyRunInterface::SetGrounded` -> `SetSpinAllowed` (member `grounded` -> `spinAllowed`; only StartSpin reads it). `clEnemyRunInterface::SetAccel` -> `SetDriving` (SetDriving__19clEnemyRunInterfaceFUc) and `SetBrake` -> `SetSteering` (SetSteering__19clEnemyRunInterfaceFUc); members `active` -> `driving`, `enabled` -> `steering`. `HitPostureMgr::IsDone` and the twelve `clEnemyHit*::IsDone` -> `LocksSteering` (only clEnemyHitSlip returns 1, and clEnemyThink::Update then stops the turn); `CoinMilestone::param` -> `index`; `FaceRequest::arg` -> `item`. The old names said accelerate/brake and done; the code switches movement and turning.
+- 2026-12-30 (fable thread), the tornado: the item pair test's fifth priority is only ever the tornado, so what was named
+  after karts is about it. `ItemObject::CheckKartCollision` -> `CheckTornadoCollision`, `ItemObject::OrbitAnchorKart` ->
+  `WhirlInTornado`, `ItemObject::AdvanceTrackedHomingState` -> `AdvanceWhirl`, `Item_Tornado_HomingChildTick` ->
+  `Item_Tornado_CarryKart_Tick`, `Item_Tornado_LockOnHoming` -> `Item_Tornado_Fly`, `Item_BananaTrainOrbit_Update` ->
+  `Item_BananaTrainWhirl_Update`; inline `BeginOrbitHitter(For)` -> `BeginWhirl(For)`, `OrbitHitter` -> `WhirlReaction`,
+  `OrbitThenFinish` -> `WhirlThenFinish`; every `*_OrbitBack` -> `*_Whirl`. Enums `ITEMPRI_KART`, `ITEMHIT_SRC_KART`,
+  `ITEM_REACT_PUSHED` -> `ITEMPRI_TORNADO`, `ITEMHIT_SRC_TORNADO`, `ITEM_REACT_TORNADO`. Members:
+  `ItemWorkCommon::gain` (and `ItemObject::kartCollision.radiusScale`, gone) -> `tornadoWidth`,
+  `DrawEffectParams::hitBurst.homing` -> `whirlRate`. `ItemSelect::active` -> `stopSoundDue`, `cooldown` ->
+  `blinkFrames`. `ItemHitEntry::flag` -> `marked`.
+
+2026-12-30 (fakematch thread): `SpriteHandle_SetActiveFlag` -> `SpriteHandle_SetVisible`; `SpriteHandle` members
+  `hasCallback` -> `visible`, `callbackOn` -> `onScreen`, `released` -> `drawn`, `texFmt` -> `tlutName`.
+  `Item_SuperStar_OrbitKart` -> `Item_SuperStar_SpinAndRise`, `g_superStarOrbitScale` -> `g_superStarUsedScale`,
+  `SpinDrop_Tick` -> `SpinUp_Tick`. `DemoRace::seed` -> `savedSeedPtr`, `random` -> `savedRandDebug`;
+  `ShellHoldWork::grow` -> `swing`.
+  `CloudItemWork::grow` in flight -> union member `groundY`; `ThrownItemWork::bounces` after a kart hit -> union
+  member `directHit`; Item_PumpShot.cpp's `PUMPANIM_SWING` -> `PUMPANIM_STROKE`.
+
+2026-12-30 (fakematch thread), clFlowItem.cpp: `RefillChoice` -> `ItemPicker` (header moved to
+  include/game/types/ItemPicker.h; `phase` -> `stillFrames`, `timer` -> `pickedFrames`, `selected` -> `picked`,
+  `done` -> `owned`, `slots` -> `picks`, `resource` -> `shownTile`), `ItemGridState` -> `LastItemsPrompt`,
+  `ItemSelectState::refill` -> `picker`, `clFlowItem::itemGrid` -> `lastItems`, `bgSpr` -> `controlSpr`,
+  `ITEMFLOW_GRID` -> `ITEMFLOW_ASK_LAST`, `g_itemGridFallbackIds` -> `g_lastItemFallbackIds`; the sprite ids
+  `sItemGridGroup0Id`.. -> `sAskPlateId`.., `sRefillChoiceGroup0Id`.. -> `sPickerInfoId`..,
+  `sItemSelectGroup1Id`.. -> `sSelectMessageId`.., `sFlowItemBg0Id`/`1` -> `sPedalIconId`/`sHandleIconId`.
+
+2026-12-30 (fakematch thread): `ItemDisplay` -> `TitleDisplay` (src/game/ItemDisplay.cpp and include/game/ItemDisplay.h ->
+  TitleDisplay.*): it shows the title captions of the menu screens (RES_TITLE_*), not items. `ItemDisplay_GetOrCreate` ->
+  `TitleDisplay_GetOrCreate`, `ItemDisplay_Destroy` -> `TitleDisplay_Destroy`, `g_pItemDisplay` -> `g_pTitleDisplay`,
+  `styleId` -> `layer`, `SetStyle` -> `SetLayer`, `currentItemId` -> `title`, `pendingItemId` -> `pendingTitle`.
+  `HandOverWork::takerState` -> `takenItem`.
+
+2026-12-30 (fakematch thread): `clRsCard::Result` -> `clRsCard::Renew`; `g_demoDNWaluigiJointName` -> `g_demoDNPlayerJointName`.
+
+2026-12-30 (fakematch thread): `ItemObject::BackOnTrackAfter` -> `TrackAgainAfter`, `FaceVelocityOffTrack` -> `FaceVelocityUntracked`
+  (the item's tracker, not the road); `clCGameDK::count` -> `targetCount`; `sPumpTrio*` -> `sBananaTrio*` (clCSSceneAccolade.cpp).
+- 2026-12-30 lane 3: `KartDriver::lap` (0x240) -> `lapsLeft`: it counts down (SetRemainingLaps; 1 on the final lap), so `g_totalLaps - lapsLeft` is the laps done. Following from it: `PathFollower::Rule` 2/3/4 are `RULE_FIRST_LAP`/`RULE_FINAL_LAP`/`RULE_SECOND_LAP` (were FINAL/FIRST/SECOND_TO_LAST); `AILapRule::remainingLaps` and `ItemSuppressionEntry::remainingLaps` -> `lap` (the lap counted from 1); `AI_CalcLapSpeedBonus`/`AI_CheckItemSuppression` parameter `laps` -> `lapsDone`; `AIPairRecord::kartId` -> `pathId`; clEnemyThink/clEnemyRunInterface/clEnemyItemInterface `characterId` -> `unusedFlag` (the manager's flag, 0 from every caller).
+- 2026-12-30 (fable thread), files of 0x80200000 and up re-read: `Hold__13clCpopSuccessFv` -> `Leave`. Data:
+  `g_raceDigitPositions` -> `g_recSpritePositions`, `kYokomeDigitLimits/Units` -> `kTimeDigitLimits/Units`,
+  `kEnemyFaceUVs` -> `kTireSpriteUVs`. Members: `HudManager::phase` -> `nextCount`, `style` -> `resultKind`;
+  `HUD_CARD_NO` -> `HUD_PLAYER_NO` (the badge is the kart slot, not a card number); `clTimDisp::mark` ->
+  `lastSecondsDigit`; `clMslDisp::flag` -> `visible`; `clMrrFace` / `clFaceRank` `render` -> `kart`, `resource` -> `face`,
+  `texture` -> `frame`, `variant` -> `slot`, `flip` / `value` -> `isWig`; `clFRnkDisp::render` -> `kart`;
+  `clEName3D::big` -> `battle`, `tex` -> `text`, `list` -> `renderer`; `DigitPanel::variant` -> `isTotal`.
+  `CountFlagged__21clCSPartsContPlayerBTFv` -> `CountPreparing`; `clFlowEntryBT::active` -> `asking`, `finished` -> `askDone`.
+  `FaceEffect_IsEmblemId` -> `FaceEffect_IsWigRes`, `FaceEffect_EmblemIndex` -> `FaceEffect_WigIndex`, `FaceEffect_GetEmblemId` -> `FaceEffect_GetWigRes`, `FaceEffect_GetEmblemRes` -> `FaceEffect_GetSlotFrameRes` (it is the coloured frame of the slot, and the "emblems" are wigs).
+  `clRsContinueTask` and `clRsContinueTaskBT`: `Cancel` -> `ChooseYes`, `Confirm` -> `ChooseNo` (they move the choice to yes and to no, as in clMnCardRenew); members `detail` -> `choice`, `started` -> `readyShown`, `retries` -> `timerRestarts`.
+- File: `src/game/BananaTriple.cpp` -> `src/game/BananaItem.cpp` (it holds every banana item, not only the triple one).
+- 2026-12-30 lane 1: `RingBuffer_GetRankSlot` -> `RingBuffer_GetCpuSlot` (PCBCheck.cpp, 0x80085280): it returns the ring entry's computer-kart slot (`CommRingEntry::cpus[n]`), not a rank.

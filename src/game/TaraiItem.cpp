@@ -33,18 +33,18 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 
-/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
- * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used, then
- * thrown (ITEMORIGIN_LOOSE: put straight on the road) and homing for 300
- * frames (Item_Tarai_Active). The first kart within 30 units and 45 degrees of
- * its heading gets it on the head (Item_Tarai_DropOnKart): it rises above the
- * kart, spinning, and drops on it once (three times for the gold one), then
- * slides off and fades; a kart that catches it pulls it in. An item, a wall, a
- * fall or the end of its time make it fall and fade; pushed, it circles the
- * pusher. */
+/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat; ITEM_GOLD_TARAI,
+ * it_b_05_gold_tarai.dat), wash basins. Held until used, then thrown
+ * (ITEMORIGIN_LOOSE: put straight on the road) and homing for 300 frames
+ * (Item_Tarai_Active). The first kart within 30 units and 45 degrees of its
+ * heading gets it on the head (Item_Tarai_DropOnKart): it rises above the kart,
+ * spinning, and drops on it once (three times for the gold one), then slides
+ * off and fades; a kart that catches it pulls it in. An item, a wall, a fall or
+ * the end of its time make it fall and fade; caught by a tornado, it whirls
+ * round it. */
 
 /* Defined below. */
-static void TaraiItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void TaraiItem_Whirl(ItemObject *self, ItemWorkCommon *work);
 void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work);
 void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work);
 
@@ -80,8 +80,8 @@ static void TaraiItem_FallAndFade(ItemObject *self, ItemWorkCommon *work)
 }
 
 /* The tub's (and gold tub's) frame: _Active while it is active; on a kart it
- * drops onto it, pushed it orbits back, anything else makes it fall and fade.
- */
+ * drops onto it, caught by a tornado it whirls round it, anything else makes it
+ * fall and fade. */
 void Item_Tick_Tarai(ItemObject *self)
 {
     ItemWorkCommon *work = &self->common;
@@ -101,8 +101,8 @@ void Item_Tick_Tarai(ItemObject *self)
         case ITEM_REACT_ITEM_HIT:
             TaraiItem_FallAndFade(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            TaraiItem_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            TaraiItem_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             TaraiItem_FallAndFade(self, work);
@@ -126,7 +126,7 @@ void Item_Tick_Tarai(ItemObject *self)
 
 /* Held at the hand until used (with variant set it skips the hand and
  * starts running); thrown, it homes in on karts for 300 frames
- * (17 at 50cc, else 22) and reacts to a kart hit, an item, a push, a wall,
+ * (17 at 50cc, else 22) and reacts to a kart hit, an item, a tornado, a wall,
  * falling off the course or the time-out. */
 void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work)
 {
@@ -206,7 +206,7 @@ void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work)
                 self->KnockUp(0.1f);
                 self->React(ITEM_REACT_ITEM_HIT);
             } else {
-                self->React(ITEM_REACT_PUSHED);
+                self->React(ITEM_REACT_TORNADO);
             }
             break;
         }
@@ -388,8 +388,8 @@ void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work)
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void TaraiItem_OrbitBack(ItemObject *self, ItemWorkCommon *work)
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void TaraiItem_Whirl(ItemObject *self, ItemWorkCommon *work)
 {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlReaction(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

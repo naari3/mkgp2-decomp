@@ -68,7 +68,7 @@ struct VecCurve5 {
 
 /* Defined below. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work);
-static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *work);
+static void Item_Kumo_Whirl(ItemObject *self, CloudItemWork *work);
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *work);
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *work);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *work);
@@ -93,7 +93,7 @@ static inline void Spawn(ItemObject *self) {
 
 /* The cloud missile: held and thrown, then by its reaction it follows the
  * kart it hit, bursts on a block, item or wall, is caught (tether),
- * circles the kart that pushed it, or falls and fades. */
+ * whirls round the tornado that caught it, or falls and fades. */
 void Item_Tick_Kumo(ItemObject *self) {
     CloudItemWork *work = (CloudItemWork *)self->work;
 
@@ -119,8 +119,8 @@ void Item_Tick_Kumo(ItemObject *self) {
             Item_Kumo_Burst(self, work);
             self->Finish();
             break;
-        case ITEM_REACT_PUSHED:
-            Item_Kumo_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_Kumo_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_Kumo_Burst(self, work);
@@ -216,8 +216,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
             self->StartSpriteAnim(KUMOANIM_WIND_UP);
-            ItemObject_GetGroundTypeAt(self->position, &work->grow);
-            work->grow = self->position.y - work->grow;
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
             Timers_Start(work->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
@@ -259,7 +259,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHitStopping();
@@ -269,7 +269,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->grow) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -284,7 +284,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &work->grow);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
         self->BeginFallFade(&work->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -296,7 +296,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-        self->RideGround(groundY, work->grow);
+        self->RideGround(groundY, work->groundY);
     }
     self->EaseScale(3.0f);
 }
@@ -339,7 +339,8 @@ inline void VecCurve5::GetKey(int i, Vec *out) {
     out->z = z[i];
 }
 
-/* The weather's looping sound: its last pass, and a cut at once. */
+/* Two ways to end the weather's looping sound: on its channel, and by its
+ * id. */
 static inline void EndLoop(CloudItemWork *work, int id) {
     SoundMgr_EndSE(id, work->seCh);
     work->seLoop = 0;
@@ -570,19 +571,19 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *work) {
     self->ReturnToOwnerAnimFirst(&work->grow, &work->tetherScale, 2, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart: circles it for 30 frames. */
-static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *work) {
+/* Caught by a tornado: whirls round it for 30 frames. */
+static void Item_Kumo_Whirl(ItemObject *self, CloudItemWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StartSpriteAnim(KUMOANIM_FLY);
-        self->BeginOrbitHitter(&work->offset);
+        self->BeginWhirl(&work->offset);
         work->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(3.0f);
-    self->OrbitThenFinish(&work->offset, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->offset, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into four puffs of smoke tinted for the kind, with SE_ITEM_BURST. */

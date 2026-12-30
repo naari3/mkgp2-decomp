@@ -4,9 +4,9 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the item with model 0x8F (Item_Tick_NezumiBakudan):
- * held, thrown, then circling a fixed point on the ground (Item_NezumiBakudan_CircleOnGround);
- * on a hit it orbits the kart it hit. */
+/* Work area (ItemObject::work) of the mouse bomb (Item_Tick_NezumiBakudan):
+ * held, thrown, then circling a fixed point on the ground
+ * (Item_NezumiBakudan_CircleOnGround); on a hit it blows up. */
 typedef struct OrbitItemWork OrbitItemWork;
 struct OrbitItemWork {
     /* 0x000 */ unsigned char pad_000[0x4];

@@ -247,8 +247,8 @@ int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playS
         if (set != RACESLOT_CPU_KART && g_namCamPhotoTaken == 1) {
             nameRes = FaceEffect_GetNameRes(set, src->chara, 1);
             g_hitMessagePhotoRes = photos[set];
-            g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);
-            g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
+            g_hitMessageEmblemRes = FaceEffect_GetSlotFrameRes(set);
+            g_hitMessageScaleIndex = (FaceEffect_IsWigRes(nameRes) == 1 ? 1 : 0) + 1;
         } else {
             nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);
             ShowNoPhoto();
@@ -259,10 +259,10 @@ int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playS
             if (FaceEffect_GetSlotRes(&g_hitMessagePhotoRes, &nameRes, &g_hitMessageEmblemRes, set,
                                       src->chara) == 0) {
                 nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 0);
-                g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->slot);
+                g_hitMessageEmblemRes = FaceEffect_GetSlotFrameRes(src->slot);
                 g_hitMessageScaleIndex = 0;
             } else {
-                g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
+                g_hitMessageScaleIndex = (FaceEffect_IsWigRes(nameRes) == 1 ? 1 : 0) + 1;
             }
         } else {
             nameRes = FaceEffect_GetNameRes(RACESLOT_CPU_KART, src->chara, 1);

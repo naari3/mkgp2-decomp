@@ -1,5 +1,5 @@
-/* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
- * special channel instead. Id 0 is "no sound". */
+/* Stop an SE id (tagged with its channel in bits 27..30); SE_CONGA_LOOP stops
+ * the special channel instead. Id 0 is "no sound". */
 #include "game/RaceSound.h"
 #include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
@@ -39,7 +39,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     if (se == 0) {
         return;
     }
-    if (se == 0xBF) {
+    if (se == SE_CONGA_LOOP) {
         RaceSound_CountDuckLoopBF(1);
         return;
     }
@@ -65,9 +65,9 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
 }
 
 /* Moves a playing SE id, tagged with a channel number in bits 27..30, to
- * `pos`. Ids 0 and 0xBF are "no sound". */
+ * `pos`. Id 0 is "no sound"; SE_CONGA_LOOP is RaceSound's and stays. */
 void SoundMgr_SetPos_WithChannel(unsigned int id, Vec pos, int channel) {
-    if (id != 0 && id != 0xbf) {
+    if (id != 0 && id != SE_CONGA_LOOP) {
         if (channel > 0) {
             id |= SE_CHANNEL(channel);
         }

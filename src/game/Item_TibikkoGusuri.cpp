@@ -36,15 +36,15 @@
 #include "game/ItemHitVoice.h"
 #include "game/RandAngleInline.h"
 
-/* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
- * shrinking potion. Held in the hand until used, then thrown (speed 5) and
- * flying for 300 frames, steering by ItemObject::HomingScanAndSteer
+/* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the shrinking
+ * potion. Held in the hand until used, then thrown (speed 5) and flying for 300
+ * frames, steering by ItemObject::HomingScanAndSteer
  * (Item_TibikkoGusuri_Homing). On a kart it rides along it and, when the
  * rebound ends, bursts in smoke and delivers the hit if it struck directly
- * (Item_TibikkoGusuri_HitRebound); an item or a wall make it burst; pushed,
- * it circles the pusher; its time up, it fades on the ground. */
+ * (Item_TibikkoGusuri_HitRebound); an item or a wall make it burst; caught by a
+ * tornado, it whirls round it; its time up, it fades on the ground. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *work);
-static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_TibikkoGusuri_Whirl(ItemObject *self, ItemWorkCommon *work);
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *work);
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *work);
 
@@ -93,8 +93,8 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The shrinking medicine: homes in; it rebounds off and shrinks the kart
- * it hits, bursts on an item or a wall, circles a kart that pushes it, or
+/* The shrinking medicine: homes in; it rebounds off and shrinks the kart it
+ * hits, bursts on an item or a wall, whirls round a tornado that catches it, or
  * sinks when its time is up. */
 void Item_Tick_TibikkoGusuri(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -122,8 +122,8 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_Explode(self);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_TibikkoGusuri_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_TibikkoGusuri_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_Explode(self);
@@ -178,7 +178,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *work) {
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(work->timers[1]);
+    self->TrackAgainAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         self->ReactToHitStopping();
@@ -241,9 +241,9 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_TibikkoGusuri_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: settles on the ground and fades. */

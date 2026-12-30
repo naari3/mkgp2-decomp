@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLMSLDISP_H
 #define GAME_TYPES_CLMSLDISP_H
 
-/* Missile lock-on marker (resource 0x1CB6), KartDriver::mslDisp. Update
+/* Missile lock-on marker (RES_MISSILE_TARGET), KartDriver::mslDisp. Update
  * places and draws the sprite; Draw is empty. */
 class clMslDisp {
 public:
@@ -9,7 +9,7 @@ public:
     clMslDisp();
     void Draw();
     void Update();
-    unsigned char flag; /* visible */
+    unsigned char visible;
     float x, y;
     void SetPos(float x_, float y_) {
         x = x_;

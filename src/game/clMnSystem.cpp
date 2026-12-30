@@ -451,7 +451,8 @@ void clMnSystem01Single::Draw() {
     DrawTasks(list, task);
 }
 
-/* Same menuFactory machine for the battle menu. */
+/* The battle menu starts with the card, or without a card reader with the
+ * character. */
 
 clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);

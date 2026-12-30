@@ -30,7 +30,7 @@ struct clCGameDK : clCGame {
     bool won;               /* every NokoNoko defeated */
     int endDelay;           /* frames left after the race ends before the result */
     int resultFrames;       /* frames since the result was shown */
-    int count;
+    int targetCount;        /* shells to defeat, from the course data (15 without) */
     clCGameDKCoin *shots;
     clCGameDK();
     KartDriver *GetRender();

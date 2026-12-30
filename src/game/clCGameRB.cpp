@@ -1188,8 +1188,8 @@ inline void clCGameRB::ShowResult() {
 /* The first of the two over the goal ends the race. */
 inline void clCGameRB::CheckGoal() {
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        int mine = car->GetDriver()->lap;
-        int rival = this->rival->car->GetDriver()->lap;
+        int mine = car->GetDriver()->lapsLeft;
+        int rival = this->rival->car->GetDriver()->lapsLeft;
         if (mine <= 0) {
             finished = 1;
             won = true;

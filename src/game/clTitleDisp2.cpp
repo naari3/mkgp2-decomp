@@ -1,5 +1,5 @@
-/* clTitleDisp2, the HUD part that shows the player's title: its mark and its
- * name (clRankLog::GetTitleNameGlobal), not the player's own name. */
+/* clTitleDisp2, the HUD part that shows the player's title: a bar and the
+ * title's name (clRankLog::GetTitleNameGlobal), not the player's own name. */
 #include "game/TitleNameHudUpdate.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
@@ -9,7 +9,7 @@
 #include "game/CounterPop.h"
 
 /* FlowScene.h sees the TextManager destructor out of line; the stack
- * TextManager in Update emits it. */
+ * TextManager in the constructor emits it. */
 #include "game/GlyphTable.h"
 #include "libc/string.h"
 #include "game/SpriteShowInline.h"
@@ -20,7 +20,7 @@ static const Vec2 sTitlePos = {132.0f, 448.0f};
 static const float sCharScale[2] = {0.8f, 0.6f};
 static const float sCharWidth[2] = {16.0f, 9.96f};
 
-/* Places the title plate and its letters, slid left by the slide counter
+/* Places the title bar and its letters, slid left by the slide counter
  * and scaled (the letters smaller, by language). */
 inline void clTitleDisp2::UpdateSprites() {
     if (title >= 0) {
@@ -31,13 +31,13 @@ inline void clTitleDisp2::UpdateSprites() {
         float s = scale->Value();
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetPos(sprites[0], x, y);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
+        SpriteHandle_SetVisible(sprites[0], 1);
         s *= sCharScale[isEnglishVersion()];
         for (int i = 1; i < count; i++) {
             x = xs[i - 1] - off;
             SpriteHandle_SetScale(sprites[i], s, s);
             SpriteHandle_SetPos(sprites[i], x, sTitlePos.y);
-            SpriteHandle_SetActiveFlag(sprites[i], 1);
+            SpriteHandle_SetVisible(sprites[i], 1);
         }
     }
 }
@@ -117,8 +117,8 @@ clTitleDisp2 *clTitleDisp2_Create(int layer) { return new clTitleDisp2(layer); }
 void clTitleDisp2_Load() { PreloadResource(RES_CP_TITLE_BAR); }
 void clTitleDisp2_Unload() { ReleaseResource(RES_CP_TITLE_BAR); }
 
-/* The player's title in the race HUD (none when title < 0): slides in during
- * the countdown, pops at "GO", slides out when hideTimer runs out. */
+/* The player's title in the race HUD (none when title < 0): slides in at 3 of
+ * the start countdown, pops at 2, slides out when hideTimer runs out. */
 void clTitleDisp2::Update() {
     if (title < 0) {
         return;

@@ -4,15 +4,16 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the cloud items, kinds 0x71..0x73
- * (thunder cloud "raiun", snow cloud "yukigumo"; Item_Tick_Kumo): it rides
- * over a kart with its effect until the timer runs out. */
+/* Work area (ItemObject::work) of the cloud missiles (Item_Tick_Kumo:
+ * ITEM_RAI_UN thunder, ITEM_YUKI_GUMO snow, ITEM_AMA_GUMO rain): thrown, then
+ * over the kart it hit with its weather until the timer runs out. */
 typedef struct CloudItemWork CloudItemWork;
 struct CloudItemWork {
     /* 0x000 */ unsigned char seLoop;  /* keep the cloud's SE playing */
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
-        float grow;  /* 0 -> 1 while it appears */
+        float grow;  /* over the kart: 0 -> 1 while it takes its place */
+        float groundY;  /* thrown: height above the ground */
         float tether;  /* pulled back to the kart */
     };
     /* 0x018 */ float tetherScale;

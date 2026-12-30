@@ -21,13 +21,13 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 
-/* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
- * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown
- * ahead (speed 10) and falling (Item_HanakusoBakudan_HeldAndThrown). On a
- * kart it hits or on an item, a wall or the ground it sticks and fades out
- * after 10 frames (Item_HanakusoBakudan_StickAndFade), and pushed it circles
- * the pusher. */
-static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+/* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat). Held
+ * at the kart's hand joint (KARTJOINT_HAND) until used, then thrown ahead
+ * (speed 10) and falling (Item_HanakusoBakudan_HeldAndThrown). On a kart it
+ * hits or on an item, a wall or the ground it sticks and fades out after 10
+ * frames (Item_HanakusoBakudan_StickAndFade), and caught by a tornado it whirls
+ * round it. */
+static void Hanakuso_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *work);
@@ -44,8 +44,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_HanakusoBakudan_StickAndFade(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Hanakuso_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Hanakuso_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_HanakusoBakudan_StickAndFade(self, work);
@@ -59,8 +59,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The nose bomb's tick: held and thrown, then its reaction (circle back
- * when pushed, else stick and fade); moves and places the sprite. */
+/* The nose bomb's tick: held and thrown, then its reaction (whirl round a
+ * tornado, else stick and fade); moves and places the sprite. */
 void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -107,9 +107,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed
- * 10) or discarded; then it falls in an arc and reacts to a kart, a block, an
- * item, a push, a wall, landing or a fall. */
+/* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed 10)
+ * or discarded; then it falls in an arc and reacts to a kart, a block, an item,
+ * a tornado, a wall, landing or a fall. */
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *work) {
     int landed;
     int collision;
@@ -161,7 +161,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *work) 
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[0]);
+        self->TrackAgainAfter(work->timers[0]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHitStopping();
@@ -235,7 +235,7 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
     self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, 0.0f);
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, 0.0f, 0.0f);
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Hanakuso_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 1.0f, 0.0f, 0.0f);
 }

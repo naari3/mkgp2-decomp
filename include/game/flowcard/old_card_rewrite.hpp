@@ -1,6 +1,6 @@
 #ifndef GAME_FLOWCARD_OLD_CARD_REWRITE_HPP
 #define GAME_FLOWCARD_OLD_CARD_REWRITE_HPP
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 
 /* OldCardRewrite, the offer to rewrite a GP 1 card. Members are inline: the
  * target has them in a .text group of their own behind clFlowCard's (a
@@ -44,7 +44,7 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
         FlowGuide_Open(RES_TITLE_RENEW_CARD);
         FlowTimer_Set(timeLeft);
     } else {
-        ItemDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
+        TitleDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
         GetFader()->SetTime(timeLeft);
     }
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
@@ -157,7 +157,7 @@ inline void OldCardRewrite::Finish() {
     if (withItems == 0) {
         FlowGuide_Close();
     } else {
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
     }
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         FadeObj *n = *it;
@@ -244,7 +244,7 @@ inline void OldCardRewrite::Update() {
         FlowTimer_Set(timeLeft);
     } else {
         GetFader()->SetTime(timeLeft);
-        ItemDisplay_GetOrCreate()->Update();
+        TitleDisplay_GetOrCreate()->Update();
     }
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Tick();
@@ -256,7 +256,7 @@ inline OldCardRewrite::~OldCardRewrite() {
         FlowGuide_Close();
         FlowTimer_Set(-1.0f);
     } else {
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
         GetFader()->SetTime(-1.0f);
     }
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
@@ -281,7 +281,7 @@ inline void OldCardRewrite::Draw() {
         }
         if (withItems == 1) {
             GetFader()->Draw();
-            ItemDisplay_GetOrCreate()->Draw();
+            TitleDisplay_GetOrCreate()->Draw();
         }
     }
 }

@@ -1,13 +1,11 @@
-/*
- * clCSPartsContPlayerBT: a row of four player icons, one per linked
- * cabinet slot. Update reads each slot's state from the
- * PCB sync table and switches the icon's sprite keys.
+/* clCSPartsContPlayerBT: a row of four player icons, one per linked cabinet
+ * slot. Update reads each slot's state from the PCB sync table and switches the
+ * icon's sprite keys.
  *
- * One unit with its class data: base list and vtable in .data, the RTTI
- * names in .rodata after g_contPlayerIconKeyByState, the typeinfos in .sdata. The base
- * clCSPartsInerface's own table is clCSPartsPedal.cpp's.
- * -inline deferred: the functions are written in reverse address order.
- */
+ * One unit with its class data: base list and vtable in .data, the RTTI names
+ * in .rodata after g_contPlayerIconKeyByState, the typeinfos in .sdata. The
+ * base clCSPartsInerface's own table is clCSPartsPedal.cpp's. -inline deferred:
+ * the functions are written in reverse address order. */
 #include "game/SpriteAnimIds.h"
 #include "game/CSParts.h"
 #include "game/clGame.h"
@@ -216,8 +214,8 @@ void clCSPartsContPlayerBT::BeginClose() {
     }
 }
 
-/* The slots waiting or at the entry figure. */
-int clCSPartsContPlayerBT::CountFlagged() {
+/* The slots shown as "preparing": waiting or on the figure screen. */
+int clCSPartsContPlayerBT::CountPreparing() {
     int n = 0;
     for (int i = 0; i < 4; i++) {
         if (slotState[i] == SLOT_WAITING || slotState[i] == SLOT_FIGURE) {

@@ -46,7 +46,8 @@ void TextRow::Draw() {
 }
 
 /* Adds a text piece in the row's position, scale, font, alignment and
- * alpha; the row is laid out again on the next draw. */
+ * alpha; call Layout when all are added (nothing reads
+ * dirty). */
 void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
     dirty = 1;
     TextManager *t = new TextManager;
@@ -61,7 +62,8 @@ void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsign
 }
 
 /* Lays the pieces out side by side from (x, y), left, centred (align 1) or
- * right (align 2) as a whole; pieces are spaced by Advance(16 or 24 by font). */
+ * right (align 2) as a whole; pieces are spaced by Advance(16 or 24 by
+ * font). */
 void TextRow::Layout() {
     float gap;
     float width = 0.0f;

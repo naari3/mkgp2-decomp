@@ -61,7 +61,7 @@ KartPartScaleKeys g_kartPartScaleKeys[3] = {
 };
 
 static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *work);
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *work);
+static void Item_KartPart_Whirl(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work);
@@ -104,7 +104,8 @@ static inline void GetWheelScale(float *out, KartPartScaleKeys *key, ThrownItemW
     }
 }
 
-/* The wheel grows and shrinks over 140 frames once it is off the hand. */
+/* The tyre swells and shrinks in a cycle of 70 frames (140 steps, two a frame),
+ * but keeps its size while it winds up to fly. */
 static inline void TickWheelFrame(ItemObject *self, ThrownItemWork *work) {
     if (self->sprite.anim != PARTANIM_WIND_UP) {
         work->frame += 2.0f;
@@ -116,10 +117,10 @@ static inline void TickWheelFrame(ItemObject *self, ThrownItemWork *work) {
     }
 }
 
-/* A thrown kart part: held and thrown at its target; it rebounds off the
- * kart it hits, breaks up on an item or a wall, circles a kart that pushes
- * it, or falls and fades. Its effects (Effect_Kakukaku_SpawnChildren and,
- * once thrown, a glow trail) are placed at the part's joint. */
+/* A thrown kart part: held and thrown at its target; it rebounds off the kart
+ * it hits, breaks up on an item or a wall, whirls round a tornado that catches
+ * it, or falls and fades. Its effects (Effect_Kakukaku_SpawnChildren and, once
+ * thrown, a glow trail) are placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *work = (ThrownItemWork *)self->work;
 
@@ -140,8 +141,8 @@ void Item_Tick_KartPart(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_KartPart_Explode(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_KartPart_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_KartPart_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_KartPart_Explode(self, work);
@@ -285,7 +286,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             self->SayHit(work->driver);
         case ITEMCOLL_BLOCKED:
             self->SayIfBlocked(work, hit);
-            self->EndHit(&work->target, &work->bounces, hit);
+            self->EndHit(&work->target, &work->directHit, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -302,7 +303,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();
@@ -394,7 +395,8 @@ static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *work) {
     Item_KartPart_SpawnPieces(self, work);
 }
 
-/* After a kart hit: bounces off that kart, hits it and fades. */
+/* After a kart hit: bounces off that kart; if it struck it, hits it and fades,
+ * else breaks up. */
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
     Vec kartPos;
 
@@ -405,10 +407,10 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
         if (work->timers[0] == 0) {
-            if (work->bounces) {
+            if (work->directHit) {
                 self->DispatchHit(0, &self->position, work->target);
             }
-            if (work->bounces) {
+            if (work->directHit) {
                 self->step++;
             } else {
                 Item_KartPart_Burst(self, work);
@@ -434,9 +436,9 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work) {
     self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_KartPart_Whirl(ItemObject *self, ThrownItemWork *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *work) {

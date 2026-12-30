@@ -24,8 +24,8 @@ struct CommKartSlot {
 /* one CPU kart's state, copied from g_aiItemSlots (0x18 bytes) */
 struct CommCpuSlot {
     /* 0x00 */ float pos[3];
-    /* 0x0C */ float speed;
-    /* 0x10 */ float accel;
+    /* 0x0C */ float yaw;
+    /* 0x10 */ float matrixYaw;
     /* 0x14 */ short grantedItem;
     /* 0x16 */ signed char itemTarget;
     /* 0x17 */ signed char itemUse;

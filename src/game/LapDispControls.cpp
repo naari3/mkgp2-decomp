@@ -69,7 +69,7 @@ void clLapDisp::SetTotalLaps(int totalLaps) {
     SpriteLayer_SetResource(sprites[2], this->totalLaps + RES_CP_LAP_TOTAL_0);
 }
 
-/* The lap counter: slides in during the countdown, pops at "GO", slides out
+/* The lap counter: slides in at 3 of the start countdown, pops at 2, slides out
  * when hideTimer runs out. Positions are only refreshed while it moves. */
 void clLapDisp::Update() {
     switch (state) {

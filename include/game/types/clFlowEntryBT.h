@@ -4,15 +4,15 @@
 #include "game/types/clFlowProcess.h"
 #include <dolphin/os/OSTime.h>
 
-struct Sprite
-;struct ChoicePanel;
+struct Sprite;
+struct ChoicePanel;
 
 struct clFlowEntryBT : clFlowProcess {
     int peerCount;
-    unsigned char waiting;
-    unsigned char active;
-    unsigned char finished;
-    unsigned char takeCard;
+    unsigned char waiting;  /* 1 until no cabinet is entering any more */
+    unsigned char asking;   /* the "play by yourself?" dialog is up */
+    unsigned char askDone;  /* it is answered and closing */
+    unsigned char takeCard; /* the card reader is in use */
     float sync;
     OSTime startTime;
     int state;

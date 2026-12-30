@@ -180,7 +180,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[2]);
+        self->TrackAgainAfter(work->timers[2]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOffAndStop();
             work->StopRollSE();

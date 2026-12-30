@@ -13,7 +13,8 @@ struct CamFlash {
     int timer;
 };
 
-/* The DN course's start-line cameramen and their flashes (clDNStartCamera.cpp). */
+/* Waluigi Stadium's start-line cameramen and their flashes
+ * (clDNStartCamera.cpp). */
 class clDNStartCamera : public clMapEffectParts {
 public:
     clNormal3D *flash;

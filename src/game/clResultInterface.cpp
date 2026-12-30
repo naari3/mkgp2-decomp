@@ -1,6 +1,6 @@
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/types/clTimerDisp.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/types/clMenuInput.h"
@@ -15,33 +15,20 @@
 #include "game/clFlowItem.h"
 #include "game/MenuInputReset.h"
 
-struct FlowSceneHost {
-    virtual ~FlowSceneHost();
-    virtual void HostUpdate()=0;
-    virtual void HostDraw()=0;
-    std::auto_ptr<clMnTaskManager> list;
-    FlowSceneHost();
-};
-struct RaceHudScene : clSceneInterface, FlowSceneHost {
-    int position,state;
-    RaceHudScene();
-    virtual ~RaceHudScene();
-};
-
-static inline void CreateHudInput() {
+static inline void CreateMenuInput() {
     new clMenuInput;
 }
 
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
-        CreateHudInput();
+        CreateMenuInput();
     }
     MenuInput_Enable();
     clButtonLamp::GetInstance();
     clButtonLamp::GetInstance()->SetEnabled(1);
     clButtonLamp::GetInstance()->SetStatus(1);
     FlashFx_GetInstance();
-    ItemDisplay_GetOrCreate();
+    TitleDisplay_GetOrCreate();
     TimerDisp_GetOrCreate();
 }
 clResultInterface::~clResultInterface() {
@@ -50,7 +37,7 @@ clResultInterface::~clResultInterface() {
     clButtonLamp::GetInstance()->SetStatus(0);
     clButtonLamp::Destroy();
     FlashFx_Destroy();
-    ItemDisplay_Destroy();
+    TitleDisplay_Destroy();
 }
 
 /* Runs the current child scene, entering the next one from Leave's choice;
@@ -61,7 +48,7 @@ void clResultInterface::Update() {
     }
     if (!done) {
         g_flashFx->Update();
-        ItemDisplay_GetOrCreate()->Update();
+        TitleDisplay_GetOrCreate()->Update();
         if (!child) {
             if (state == RESULT_NONE) {
                 done = 1;
@@ -87,7 +74,7 @@ void clResultInterface::Update() {
     }
 }
 
-/* The backdrop, the current result scene, the item roulette, the timer,
+/* The backdrop, the current result scene, the title caption, the timer,
  * the queued scenes, then sprites and models layer by layer. */
 void clResultInterface::Draw() {
     if (!done) {
@@ -95,7 +82,7 @@ void clResultInterface::Draw() {
         if (child && !child->done) {
             child->Draw();
         }
-        ItemDisplay_GetOrCreate()->Draw();
+        TitleDisplay_GetOrCreate()->Draw();
         clTimerDisp *msg = TimerDisp_GetOrCreate();
         msg->Draw();
         DrawScenes();

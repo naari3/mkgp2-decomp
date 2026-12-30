@@ -2,19 +2,19 @@
 #define GAME_TYPES_SPRITEPAIROWNER_H
 
 /*
- * Two animated sprites (back and front) with a sprite handle each, faded
- * together: the coin / credit prompt of the card, continue and result
- * screens (0x74, 0x4A with handles 0x1874, 0x1875). 0x20 bytes, no
+ * The button prompt of the menu and result screens: up to two animated button
+ * icons (front and back) with a caption each, faded together, such as the
+ * pedal with "OK" and the turning wheel with "select". 0x20 bytes, no
  * virtuals; the code is game/SpritePairOwner.cpp.
  */
 struct Sprite;
 
 struct SpritePairOwner {
     Sprite *sprites[2];  /* back, front */
-    int handles[2];      /* sprite handles of the two */
-    int resources[2];
+    int handles[2];      /* the captions' sprite handles, -1: none */
+    int resources[2];    /* the captions' pictures; never read */
     float alpha, speed;
-    SpritePairOwner(int back, int front, int backHandle, int frontHandle, int layer);
+    SpritePairOwner(int front, int back, int frontCaption, int backCaption, int layer);
     ~SpritePairOwner();
     void Tick();
     void Draw();

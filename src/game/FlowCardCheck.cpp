@@ -349,12 +349,12 @@ clFlowCCDate::~clFlowCCDate() {
     ReleaseResource(RES_BLANK);
 }
 
-/* Page 1, the basic data (name, plays left, coins, title) and two
- * settings: the brake (pressed past half, let go below 0.1) turns the
- * NamCam photo on or off, steering left / right the voice stream (live);
- * a live change shows "setting changed" (text 11) for 120 frames, fading
- * in and out over 15. The destructor writes both back to g_playerData. While the
- * page slides, its parts follow the slide. */
+/* Page 1, the basic data (name, plays left, coins, title) and two settings: the
+ * brake (pressed past half, let go below 0.1) turns the NamCam photo on or off,
+ * steering left / right the voice stream (live); a live change shows "setting
+ * changed" (text 11) for 120 frames, fading in and out over 15. The destructor
+ * writes both back to g_playerData. While the page slides, its parts follow the
+ * slide. */
 int clFlowCCDate::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
@@ -711,9 +711,9 @@ void clFlowCCItem::Select(int delta) {
 /* Shows the 60 item icons and the cursor glow. */
 void clFlowCCItem::SlideIn() {
     for (int i = 0; i < 60; i++) {
-        SpriteHandle_SetActiveFlag(handles[i], 1);
+        SpriteHandle_SetVisible(handles[i], 1);
     }
-    SpriteHandle_SetActiveFlag(handle, 1);
+    SpriteHandle_SetVisible(handle, 1);
 }
 
 void clFlowCCItem::OnHidden() {}
@@ -1112,8 +1112,8 @@ clFlowCCGP::~clFlowCCGP() {
 }
 
 /* Nothing to choose on this page: while it slides, every sprite and text
- * follows `slide`, the ura cup labels included when the card has opened them.
- * */
+ * follows `slide`, the ura cup labels included when the card has opened
+ * them. */
 int clFlowCCGP::Update() {
     PlayerData *pd = &g_playerData;
     InputPlayer *pl = GetInputManager()->GetPlayer(0);

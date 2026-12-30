@@ -103,7 +103,7 @@ BOOL AmCoin_StartGame(u32 slot, u32 game) {
     OSSemaphore* sem;
     CoinSlot* s;
 
-    if (AmCoin_CanStart(slot, game) == 2) {
+    if (AmCoin_CanStart(slot, game) == AMCOIN_START_OK) {
         sem = &Coin.sem;
         OSWaitSemaphore(sem);
         if (cfg->separate == 0) {
@@ -121,8 +121,7 @@ BOOL AmCoin_StartGame(u32 slot, u32 game) {
     return FALSE;
 }
 
-/* 2 when slot has enough credits for game (or free play), 1 when it has
- * some credit or coins but not enough, 0 when empty or out of range. */
+/* Whether slot has enough credits for game: AMCOIN_START_*. */
 u32 AmCoin_CanStart(u32 slot, u32 game) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
@@ -136,11 +135,11 @@ u32 AmCoin_CanStart(u32 slot, u32 game) {
         }
         s = &Coin.slot[slot];
         if (cfg->freePlay == 1 || s->credit >= cfg->startCost[game]) {
-            ret = 2;
+            ret = AMCOIN_START_OK;
         } else if (s->credit != 0 || s->coin != 0) {
-            ret = 1;
+            ret = AMCOIN_START_PARTIAL;
         } else {
-            ret = 0;
+            ret = AMCOIN_START_EMPTY;
         }
     }
     OSSignalSemaphore(sem);

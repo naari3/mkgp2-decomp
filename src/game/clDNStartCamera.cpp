@@ -24,7 +24,7 @@
 #include "game/SafeDelete.h"
 
 /*
- * clDNStartCamera (Dino Dino Jungle start-line cameramen). Ten cameramen turn
+ * clDNStartCamera (Waluigi Stadium start-line cameramen). Ten cameramen turn
  * to face the player while the player is in the start area, and six of them
  * fire flashes (the clDNFlash FlashPart helpers) at random intervals. The TU
  * owns .rodata 0x803D08F0..0x803D0DB0, addressed off one hoisted base.
@@ -95,8 +95,8 @@ void clDNStartCamera::UpdateFlash(int i) {
     }
 }
 
-/* The press photographers at the Dino stadium start: while the player's kart
- * is inside kDnStartGateArea they are shown and all ten turn to face it,
+/* The press photographers at the start of Waluigi Stadium: while the player's
+ * kart is inside kDnStartGateArea they are shown and all ten turn to face it,
  * and their cameras flash. */
 void clDNStartCamera::Update() {
     KartDriver *k;

@@ -4,9 +4,9 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the seal missile, kinds 0x58 / 0x59
- * ("jump fuuin misile"): it rides on the thrower's kart, flies homing,
- * then clamps onto the kart it hits and drags along until it falls off. */
+/* Work area (ItemObject::work) of the jump seal missile
+ * (ITEM_JUMP_FUUIN_MISILE) and the cans (Item_Tick_SealMissile): held,
+ * thrown and homing, then clamped onto the kart it hit until it falls off. */
 typedef struct SealMissileWork SealMissileWork;
 struct SealMissileWork {
     /* 0x000 */ unsigned char sparkPoint;  /* which skid point sparks next */

@@ -1,9 +1,9 @@
 #ifndef GAME_ITEMORBITINLINE_H
 #define GAME_ITEMORBITINLINE_H
 
-/* The setup steps of an item that circles back round the kart that hit it or
- * flies back to its owner. In their own header so that only their users carry
- * the inlines. StopNoShadow is also the first step of other reactions. */
+/* The setup steps of an item that a tornado whirls round or that flies back to
+ * its owner. In their own header so that only their users carry the inlines.
+ * StopNoShadow is also the first step of other reactions. */
 
 #include "game/types/ItemObject.h"
 #include "game/MathLib.h"
@@ -15,19 +15,19 @@ inline void ItemObject::StopNoShadow()
     sprite.castShadow = 0;
 }
 
-/* Stop the item, hide its shadow and keep its offset from the kart that
- * hit it in `anchor`. */
-inline void ItemObject::BeginOrbitHitter(Vec *anchor)
+/* Stop the item, hide its shadow and keep its offset from the tornado in
+ * `anchor`. */
+inline void ItemObject::BeginWhirl(Vec *anchor)
 {
     StopNoShadow();
     Vec3_Subtract_DestFirst(anchor, &position, &hitBy->position);
 }
 
-/* Begin circling back round the hitter for `frames` frames, counted down
+/* Begin whirling round the tornado for `frames` frames, counted down
  * in `*timer`. */
-inline void ItemObject::BeginOrbitHitterFor(Vec *anchor, unsigned int *timer, unsigned int frames)
+inline void ItemObject::BeginWhirlFor(Vec *anchor, unsigned int *timer, unsigned int frames)
 {
-    BeginOrbitHitter(anchor);
+    BeginWhirl(anchor);
     *timer = frames;
 }
 

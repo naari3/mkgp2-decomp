@@ -44,12 +44,12 @@ public:
     virtual void run();
     virtual void Draw();
 
-    std::auto_ptr<clFloatCntSchedule> key1;
-    std::auto_ptr<clFloatCntScheduler> seq1;
-    std::auto_ptr<clFloatCntSchedule> key2;
-    std::auto_ptr<clFloatCntScheduler> seq2;
-    std::auto_ptr<clFloatCntSchedule> key3;
-    std::auto_ptr<clFloatCntScheduler> seq3;
+    std::auto_ptr<clFloatCntSchedule> yKeys;
+    std::auto_ptr<clFloatCntScheduler> yAnim;
+    std::auto_ptr<clFloatCntSchedule> scaleXKeys;
+    std::auto_ptr<clFloatCntScheduler> scaleXAnim;
+    std::auto_ptr<clFloatCntSchedule> scaleYKeys;
+    std::auto_ptr<clFloatCntScheduler> scaleYAnim;
 };
 
 inline clTimeupDisp::clTimeupDisp(int layer_, int id_)
@@ -63,25 +63,24 @@ inline clTimeupDisp::clTimeupDisp(int layer_, int id_)
  * still expands it in ~clTimeupTime. */
 clTimeupInterface::~clTimeupInterface() {}
 
-/* The time-up word's motion: key1 moves it from -5 to 310 with a bounce back
- * to 280, key2/key3 squash and stretch it as it lands, then all hold 90
- * frames. */
+/* The time-up word's motion: it drops from y -5 to 310 and bounces back to 280,
+ * squashing and stretching as it lands, then stays for 90 frames. */
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
-    key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
-    key1->Append(8, 280.0f);
-    key1->Append(7, 310.0f);
-    key1->Append(0x5A, 310.0f);
-    key2.reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
-    key2->Append(8, 0.8f);
-    key2->Append(7, 1.0f);
-    key2->Append(0x5A, 1.0f);
-    key3.reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
-    key3->Append(8, 1.25f);
-    key3->Append(7, 1.0f);
-    key3->Append(0x5A, 1.0f);
-    seq1.reset(new clFloatCntScheduler(key1.get(), false));
-    seq2.reset(new clFloatCntScheduler(key2.get(), false));
-    seq3.reset(new clFloatCntScheduler(key3.get(), false));
+    yKeys.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
+    yKeys->Append(8, 280.0f);
+    yKeys->Append(7, 310.0f);
+    yKeys->Append(0x5A, 310.0f);
+    scaleXKeys.reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
+    scaleXKeys->Append(8, 0.8f);
+    scaleXKeys->Append(7, 1.0f);
+    scaleXKeys->Append(0x5A, 1.0f);
+    scaleYKeys.reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
+    scaleYKeys->Append(8, 1.25f);
+    scaleYKeys->Append(7, 1.0f);
+    scaleYKeys->Append(0x5A, 1.0f);
+    yAnim.reset(new clFloatCntScheduler(yKeys.get(), false));
+    scaleXAnim.reset(new clFloatCntScheduler(scaleXKeys.get(), false));
+    scaleYAnim.reset(new clFloatCntScheduler(scaleYKeys.get(), false));
 }
 
 /* The key function, in a file of its own: under -sym on its .text section
@@ -95,13 +94,13 @@ void clTimeupTime::Finish() { delete this; }
 void clTimeupTime::run() {
     ResCtrl rc;
     rc.resId = RES_TIMEUP_LOGO;
-    rc.Show(320.0f, seq1->tween->Value());
-    rc.SetScaleXY(seq2->tween->Value(), seq3->tween->Value());
+    rc.Show(320.0f, yAnim->tween->Value());
+    rc.SetScaleXY(scaleXAnim->tween->Value(), scaleYAnim->tween->Value());
     rc.DrawOnce(layer);
-    seq1->Update();
-    seq2->Update();
-    seq3->Update();
-    if (seq1->Done()) {
+    yAnim->Update();
+    scaleXAnim->Update();
+    scaleYAnim->Update();
+    if (yAnim->Done()) {
         finishState = 1;
     }
 }

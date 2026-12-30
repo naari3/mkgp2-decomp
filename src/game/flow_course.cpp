@@ -259,7 +259,8 @@ static inline void PreloadTextures() {
     PreloadResource(RES_VS_WAIT_BAR_GLOW);
 }
 
-/* The cup map and the first course's name, transparent until the intro is over. */
+/* The cup map and the first course's name, transparent until the intro is
+ * over. */
 inline void clFlowCourse::CreateMap() {
     map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
     mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
@@ -438,7 +439,8 @@ inline void clFlowCourse::ScrollFrames() {
     }
 }
 
-/* Two cabinets: waits for the other, then takes the course they agreed on. */
+/* Linked cabinets: waits for the others, then takes the course they agreed
+ * on. */
 inline void clFlowCourse::TickVsSync() {
     SetSyncTarget(FLOW_COURSE_BT + 1);
     if (IsSyncReached()) {
@@ -477,7 +479,7 @@ inline void clFlowCourse::ShowCupName() {
     }
 }
 
-/* The lever moves the selection, on the first page alone while the second is
+/* The wheel moves the selection, on the first page alone while the second is
  * locked. */
 inline void clFlowCourse::MoveSelection() {
     if (teSingleton<clMenuInput>::GetInstance()) {

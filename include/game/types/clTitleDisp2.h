@@ -9,20 +9,20 @@
 #include "game/SpriteHandle.h"
 #include "game/types/clCDispInterface.h"
 
-/*
- * Player title name HUD part @ 0x802529C8..0x80253294 (vtable __vt__12clTitleDisp2).
+/* Player title name HUD part @ 0x802529C8..0x80253294 (vtable
+ * __vt__12clTitleDisp2).
  *
- * Shows a badge (resource 0xBC7, or 0xBC7 + display buffer in mode 2)
- * followed by one glyph sprite per character of the player's title name.
- * The glyph codes come from laying the name out in a temporary TextManager.
- */
+ * Shows the title bar (RES_CP_TITLE_BAR; in a battle the one of this cabinet's
+ * player number) and on it one glyph sprite per character of the player's title
+ * name. The glyph codes come from laying the name out in a temporary
+ * TextManager. */
 
 struct clTitleDisp2 : clCDispInterface {
     /* state: the race HUD panel's steps, as in clCrsDisp */
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
         STATE_POP = 2,
         STATE_SHOWN = 3,
         STATE_SLIDE_OUT = 4,

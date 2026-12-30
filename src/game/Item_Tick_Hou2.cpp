@@ -1,5 +1,4 @@
-/* The held second shot of the banana, poison banana and mushroom cannons
- * (ITEM_*_HOU_2) and of ITEM_KILLER_2. */
+
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/Item.h"

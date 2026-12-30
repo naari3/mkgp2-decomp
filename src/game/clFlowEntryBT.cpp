@@ -38,8 +38,8 @@ clFlowEntryBT::clFlowEntryBT() {
     SetLocalPcbRole(PCBROLE_ENTRY_BT);
     waiting = 1;
     startTime = OSGetTime();
-    active = 0;
-    finished = 0;
+    asking = 0;
+    askDone = 0;
     dialog = 0;
     sync = PcbSyncTable_GetMyValue();
     peerCount = CountPeersInBattleWithRole(g_localPcbRole);
@@ -109,21 +109,21 @@ int clFlowEntryBT::Update() {
     InputPlayer *in = GetInputManager()->GetPlayer(0);
     if (waiting) {
         if (state == -1) {
-            if (active) {
+            if (asking) {
                 int dir = 0;
                 bool edge = false;
-                if (finished) {
+                if (askDone) {
                     if (dialog != 0 && dialog->state == ChoicePanel::STATE_CLOSED) {
                         delete dialog;
                         dialog = 0;
-                        active = 0;
+                        asking = 0;
                     }
                 } else if (sync < 1.5f) {
                     if (dialog != 0) {
                         dialog->Choose(1, 0);
                         dialog->Close();
                     }
-                    finished = 1;
+                    askDone = 1;
                 } else {
                     clMenuInput *ip = teSingleton<clMenuInput>::GetInstance();
                     if (ip != 0) {
@@ -137,13 +137,13 @@ int clFlowEntryBT::Update() {
                 }
                 if (dialog != 0) {
                     dialog->Update(dir, edge);
-                    if (!finished) {
+                    if (!askDone) {
                         if (dialog->Choice() == 1) {
                             dialog->Close();
-                            finished = 1;
+                            askDone = 1;
                         } else if (dialog->Choice() == 0) {
                             dialog->Close();
-                            finished = 1;
+                            askDone = 1;
                             g_gameMode = GAMEMODE_GP;
                             SetTimerModeEnabled(0);
                             SetLocalPcbRole(PCBROLE_NONE);
@@ -153,8 +153,8 @@ int clFlowEntryBT::Update() {
                 }
             } else if (sync > 3.0f && in->GetPressed(INPUT_CANCEL)) {
                 SetRumbleMode(1, RUMBLE_FLASH, 1);
-                active = 1;
-                finished = 0;
+                asking = 1;
+                askDone = 0;
                 dialog = new ChoicePanel(1, 0, 9);
                 dialog->showFrame = 1;
             }
@@ -194,8 +194,8 @@ int clFlowEntryBT::Step() {
             delete dialog;
             waiting = 0;
             startTime = OSGetTime();
-            active = 0;
-            finished = 0;
+            asking = 0;
+            askDone = 0;
             dialog = 0;
         }
     } else if (OSTicksToMilliseconds(OSGetTime() - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {

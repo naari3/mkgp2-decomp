@@ -17,11 +17,13 @@
 
 /* ---- decimal digit helpers ---- */
 
-const unsigned int kYokomeDigitLimits[7] = {
-    0x36EE80, 0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA
+/* For the digits of mm:ss.mmm from the tens of minutes on, in milliseconds:
+ * where each wraps round, and what one step of it is worth. */
+const unsigned int kTimeDigitLimits[7] = {
+    3600000, 600000, 60000, 10000, 1000, 100, 10
 };
-const unsigned int kYokomeDigitUnits[7] = {
-    0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA, 0x1
+const unsigned int kTimeDigitUnits[7] = {
+    600000, 60000, 10000, 1000, 100, 10, 1
 };
 
 /* Digit pos of time (seconds) shown as mm:ss.mmm, from the tens of minutes
@@ -29,22 +31,22 @@ const unsigned int kYokomeDigitUnits[7] = {
 unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
 
-    if ((pos | (6 - pos)) >= 0) {
+    if ((pos | (6 - pos)) >= 0) { /* 0 <= pos <= 6 */
         unsigned int v = 1000.0f * time;
-        if (v >= kYokomeDigitLimits[0]) {
-            if (pos & ~2) {
+        if (v >= kTimeDigitLimits[0]) {
+            if (pos & ~2) { /* all but the tens of minutes and seconds */
                 r = 9;
             } else {
                 r = 5;
             }
         } else {
             for (int i = 0; i <= pos; i++) {
-                unsigned int u = kYokomeDigitLimits[i];
+                unsigned int u = kTimeDigitLimits[i];
                 while (v >= u) {
                     v -= u;
                 }
             }
-            r = v / kYokomeDigitUnits[pos];
+            r = v / kTimeDigitUnits[pos];
         }
     }
     return r;

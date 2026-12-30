@@ -1,8 +1,10 @@
 /* The L and M blocks (ITEM_BLOCK_L / ITEM_BLOCK_M, it_l_03_l_block.dat and
- * it_l_03_m_block.dat): held in the hand, thrown ahead, they home on a kart
- * and bounce off walls; a kart or item hit breaks them into pieces
- * (Item_ShellPile_Spawn); at the end of their time they fade out, and one that
- * drops off the course falls on while it fades. */
+ * it_l_03_m_block.dat): held in the hand, thrown ahead, they home on a kart and
+ * bounce off walls; a kart or item hit breaks them into pieces
+ * (Item_ShellPile_Spawn). One that drops off the course falls on while it
+ * fades; one that lands stays until the hit registry drops it (RemoveHitEntry;
+ * the 900-frame timer passed there is not used). ITEM_REACT_TIMEOUT is never
+ * set for a block. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -192,7 +194,7 @@ void Item_Block_Active(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(work->timers[1]);
+        self->TrackAgainAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->KnockUp(0.2f);
@@ -240,7 +242,7 @@ static void ApplyGravityAndTurn(ItemObject *self, float turn) {
     self->rotation.x = Angle_Wrap(turn + self->rotation.x);
 }
 
-/* Fades out (after 10 frames unless it timed out) at three times its size,
+/* Fades out (after 10 frames) at three times its size,
  * tumbling down when it fell off the course. */
 static void TickExpiry(ItemObject *self, ItemWorkCommon *work, int reactMode) {
     switch (self->step) {

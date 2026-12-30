@@ -10,7 +10,7 @@ struct clNormal3D;
 struct clMapAnimManager;
 struct Hinoko;
 
-/* The DN course's start gate dinosaur and its fire (clDNStartDino.cpp). */
+/* Waluigi Stadium's start gate dinosaur and its fire (clDNStartDino.cpp). */
 struct clDNStartDino : clMapEffectParts {
     clNormal3D *gate;
     clMapAnimManager *anim;
