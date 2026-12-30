@@ -1,11 +1,7 @@
 /*
  * playcamera.cpp of the original (the name in its own strings): a kart's race
- * camera, 0x8006178C..0x80064D28.
- * The unit owns .rodata 0x802EE320..0x802EE510 (camera table, lerp weights,
- * zero vectors, "playcamera.cpp") and .sdata2 0x806D2B68..0x806D2C18
- * (-rostr: "cobj.h" and "cobj" lie among the floats).
- * Mtx34_Orthonormalize is an inline function of a header, too long to be
- * expanded, so its body follows this file's functions.
+ * camera. Mtx34_Orthonormalize is an inline function of a header, too long to
+ * be expanded, so its body follows this file's functions.
  */
 #include "game/CObjInline.h"
 #include "game/Clamp.h"
@@ -32,10 +28,9 @@
 #include "game/GameIds.h"
 #include "game/KeepWithin.h"
 
-/* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
- * type row: the height looked at above the kart, the eye height, the near
- * distance and how much farther the far distance is (all scaled by
- * 0.8333333). */
+/* The chase camera per character and kart type row: the height looked at above
+ * the kart, the eye height, the near distance and how much farther the far
+ * distance is (all scaled by 0.8333333). */
 extern const float g_playCamCharaTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
@@ -448,7 +443,9 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         KartMovement *src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec shaken = shake.GetOffset();
-            view.m->SetTranslation( shaken.x + src->cameraOrientation.v[12], shaken.y + src->cameraOrientation.v[13], shaken.z + src->cameraOrientation.v[14]);
+            view.m->SetTranslation(shaken.x + src->cameraOrientation.v[12],
+                                   shaken.y + src->cameraOrientation.v[13],
+                                   shaken.z + src->cameraOrientation.v[14]);
             dist = FadedDistance(nearDist, dist);
             float out[3][4];
             Mtx4x4_TransposeTo4x3(view.m, out);
@@ -565,10 +562,12 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             lineCam->SetInterest(&at);
             if (rem < 20) {
                 Float_StepDown(&courseCamWeight, 0.05f, 0.0f);
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
+                    0.0f, courseCamWeight);
             } else if (100.0f < (float)rem) {
                 Float_StepUp(&courseCamWeight, 0.05f, 1.0f);
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
+                    0.0f, courseCamWeight);
             }
         } else if (firstPersonView == 0) {
             ClearFade(courseCamWeight);
@@ -581,7 +580,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             }
             float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] +
+                (5.0f / 6.0f) * (15.0f * saturation);
             float dist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist;
             dist = FadedDistance(nearDist, dist);
             Matrix44 m;
@@ -641,7 +641,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[2][0] += shaken.z;
             float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] +
+                (5.0f / 6.0f) * (15.0f * saturation);
             float dist = FadedDistance(nearDist, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist);
             lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist);
             PSMTXInverse(out, out);
@@ -681,12 +682,12 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
 }
 
 /* Four small functions whose constants stand between those of SetHoldMode and
- * of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
- * Mtx44S_RotY180 and PlayCam_FadeAngle are used above. ASSUMED:
- * PlayCam_YawFlipped and PlayCam_Zoom. The constants 180.0f and 15.0f are
- * generated at these two places, but the functions that did it are gone from
- * the binary; using these two in the constructor and in Tick changes the code
- * there, so the originals looked different. */
+ * of Tick (.sdata2: 180.0f, pi, 15.0f, 90.0f). Mtx44S_RotY180 and
+ * PlayCam_FadeAngle are used above. ASSUMED: PlayCam_YawFlipped and
+ * PlayCam_Zoom. The constants 180.0f and 15.0f are generated at these two
+ * places, but the functions that did it are gone from the binary; using these
+ * two in the constructor and in Tick changes the code there, so the originals
+ * looked different. */
 float PlayCam_FadeAngle(float t) {
     return 90.0f * t;
 }
@@ -724,13 +725,13 @@ unsigned char clPlayCamera::IsRenderReady()
     return introFade > 0.0f;
 }
 
-/* Small setters, 0x80061918..0x80061954. */
+/* Small setters. */
 void clPlayCamera::SetHeightOffset(float value)
 {
     heightOffset = value;
 }
 
-/* Matrix blend toward a target, 0x8006181C..0x80061918. */
+/* Matrix blend toward a target. */
 inline void clPlayCamera::LerpRow(const float *target, float t, float scale, int row) {
     for (int j = 0; j < 3; j++) {
         int cell = row + j;
@@ -799,11 +800,10 @@ void PlayCamShake::SetFromView(float dir) {
 }
 
 /* Shake, spin and angle helpers. They are ordinary (not `inline`) functions:
- * the compiler expands them into their callers by itself and still generates
- * a copy of each one here, which the linker then drops because nobody calls
- * it. Those copies are what puts 0.5, 1.0, -1.0, 0.0, 0.1 and the
- * degree-to-radian factor at the head of the file's constants
- * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
+ * the compiler expands them into their callers by itself and still generates a
+ * copy of each one here, which the linker then drops because nobody calls it.
+ * Those copies are what puts 0.5, 1.0, -1.0, 0.0, 0.1 and the degree-to-radian
+ * factor at the head of the file's constants, in front of the ones of
  * LerpView. */
 unsigned char PlayCamShake::IsActive() const {
     return timer > 0;
