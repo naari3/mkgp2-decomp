@@ -113,12 +113,11 @@ int InputCmd::ScanAccelAndBrake() {
     int index = WrapInRange(writeIndex - 1, 0, capacity - 1);
     while (index != readIndex) {
         InputCmdSample *sample = &samples[index];
-        float accel, brake;
         if (!sample->live) {
             return 0;
         }
-        accel = sample->accel;
-        brake = sample->brake;
+        float accel = sample->accel;
+        float brake = sample->brake;
         switch (phase) {
         case 0:
             if (accel > 0.7f && brake > 0.8f) {
@@ -150,12 +149,11 @@ int InputCmd::ScanAccelAddBrake() {
     int index = WrapInRange(writeIndex - 1, 0, capacity - 1);
     while (index != readIndex) {
         InputCmdSample *sample = &samples[index];
-        float accel, brake;
         if (!sample->live) {
             return 0;
         }
-        accel = sample->accel;
-        brake = sample->brake;
+        float accel = sample->accel;
+        float brake = sample->brake;
         switch (phase) {
         case 0:
             if (accel > 0.7f && brake > 0.8f) {

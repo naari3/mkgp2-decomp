@@ -69,8 +69,6 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w);
  * banana cannon's two shots): set up, then run the state, then place the
  * model. */
 void Item_Tick_BananaTriple(ItemObject *item) {
-    float matrix[4][4];
-    Vec position;
     BananaWork *state = (BananaWork *)item->work;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
@@ -152,6 +150,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
     }
     item->Move();
     if (state->applyTransform) {
+        float matrix[4][4];
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_RotateZXY(matrix, item->rotation);
@@ -160,6 +159,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
     }
     item->sprite.TickAnim();
     if (item->kind == ITEM_GOLD_BANANA) {
+        Vec position;
         JointByName_GetWorldPosition(&position, &item->sprite, "it_a_01_banana_banana_atari_joint");
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (item->sprite.animated) {
@@ -425,7 +425,6 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
 /* Hit by an item, off the course or out of time: falls (not on a time-out),
  * tumbling, and fades after 10 frames (at once on a time-out). */
 void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
-    float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &state->groundY);
@@ -456,6 +455,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(8.0f);
     }
     if (item->mode != ITEM_REACT_TIMEOUT) {
+        float height;
         if (ItemObject_GetGroundTypeAt(item->position, &height)) {
             item->position.y += height - state->groundY;
             state->groundY = height;

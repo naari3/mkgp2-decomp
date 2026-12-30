@@ -110,13 +110,13 @@ CSAnimKey *clCSAnim::NextKey() {
  * draws it as the key says and marks the animation done, the end key
  * resets it. alpha scales the keys' alpha. */
 void clCSAnim::update(float x, float y, float alpha) {
-    unsigned int color;
     float px;
 
     if (next) {
         next->update(x, y, alpha);
     }
     if (keys && (flags & 1)) {
+        unsigned int color;
         CSAnimKey *key = &keys[index];
         for (;;) {
             if (key->type == CSANIM_LABEL) {

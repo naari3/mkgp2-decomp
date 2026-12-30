@@ -199,12 +199,9 @@ inline void FlowDispatcher::DrawFrameTimes() {
     /* Declared in this order: declared as they are first set, the code
      * changes. */
     float other;
-    float draw;
-    float update;
-    float frame;
-    frame = MetricsTable_Get(METRIC_SYSTEM);
-    update = MetricsTable_Get(METRIC_NOWJOB);
-    draw = MetricsTable_Get(METRIC_DRAW);
+    float frame = MetricsTable_Get(METRIC_SYSTEM);
+    float update = MetricsTable_Get(METRIC_NOWJOB);
+    float draw = MetricsTable_Get(METRIC_DRAW);
     other = MetricsTable_Get(METRIC_BACKUPBUFFER);
     ++frames;
     this->total[0] += update;

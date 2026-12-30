@@ -141,8 +141,6 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
  * Each frame its matrix follows its scale, rotation and position, with the
  * trail effect 4 above it. */
 void Item_GabyouTripleChild_Update(ItemObject *self) {
-    Mtx44 m44;
-    Mtx44 m44b;
 
     ItemWorkCommon *sub = &self->common;
     switch (self->state) {
@@ -189,6 +187,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
     }
     self->Move();
     if (sub->matrixEnabled != 0) {
+        Mtx44 m44;
         Matrix4_Identity(m44);
         Mtx44_Scale_Uniform(self->scale, m44, m44);
         Matrix4_RotateZXY(m44, self->rotation);
@@ -196,6 +195,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         self->sprite.SetMatrix(m44);
     }
     if (sub->fx != 0) {
+                                                                   Mtx44 m44b;
         /* The trail effect, 4 above the tack in its own space (the
          * initialiser comes after the parent's launch tables in .rodata:
          * deferred inlining emits those first). */
@@ -376,8 +376,6 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
  * first-person view. */
 void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
-    Vec kartPos2;
-    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -417,12 +415,14 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
     if (sub->target == 0) {
+        float groundY;
         self->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
             self->position.y += groundY - sub->groundY;
             sub->groundY = groundY;
         }
     } else {
+        Vec kartPos2;
         sub->vel.y += -0.1f;
         self->MoveWithKart(sub, &kartPos2);
     }

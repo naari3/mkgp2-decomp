@@ -227,9 +227,6 @@ static inline void TurnAlong(float &x, float &y, float &z, float dx, float dy, f
 /* Starts the burst: every piece at pos, flying as described at
  * TransitionToDebris. */
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
-    float rx;
-    float ry;
-    float rz;
 
     active = 1;
     for (unsigned int i = 0; i < DEBRIS_PIECES; i++) {
@@ -237,9 +234,9 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
         particle.x = pos->x;
         particle.y = pos->y;
         particle.z = pos->z;
-        rx = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
-        ry = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
-        rz = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
+        float rx = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
+        float ry = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
+        float rz = 6.0f * (2.0f * (HSD_Randf() - 0.5f));
         TurnAlong(rx, ry, rz, dx, dy, dz);
         particle.vx = rx + 1.5f * dx;
         particle.vy = ry + 1.5f * dy;

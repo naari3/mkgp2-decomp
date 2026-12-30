@@ -411,8 +411,8 @@ void clCSKartModel::PlayPlacedAnim() {
 /* Poses the driver from the current animation's frame (looping at its
  * end) and runs the ponytail. */
 void clCSKartModel::Animate() {
-    clNormal3D *anim;
     if (driver) {
+        clNormal3D *anim;
         if (anim_state == CSKART_ANIM_WIN) {
             anim = anims[2];
         } else if (anim_state == CSKART_ANIM_PLACED) {

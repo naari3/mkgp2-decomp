@@ -793,9 +793,9 @@ void KartVisual::Tick(int display) {
 /* Queues KartVisual_RenderCallback at the effect's joint position unless the
  * race is seen from this kart's driver seat. */
 void KartVisual::SubmitRender() {
-    Vec pos;
 
     if (driver->IsFirstPersonViewer() == 0 && renderFrames > 0) {
+        Vec pos;
         model->GetJObjPositionVec(&pos);
         teSingleton<clDrawManager>::GetInstance()
             ->AddSorted(KartVisual_RenderCallback, model, pos.x, pos.y, pos.z, 30.0f);

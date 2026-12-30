@@ -1579,16 +1579,15 @@ inline void clTestMode::SaveGameSettings() {
 /* The test button changes the setting under the cursor; on EXIT the settings
  * are applied and saved. */
 inline void clTestMode::ChangeSetting() {
-    BackupData *cs;
     if (cursor == OPTION_PCB_ID) {
-        cs = data;
+        BackupData *cs = data;
         if (++cs->options.cabinet > 4) data->options.cabinet = 1;
     }
     if (cursor == OPTION_CARD_RW) {
         ToggleSetting(&data->options.cardRw);
     }
     if (cursor == OPTION_STEERING_POWER) {
-        cs = data;
+        BackupData *cs = data;
         cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
     }
     if (cursor == OPTION_CAMERA) {
@@ -1658,9 +1657,8 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
 /* The test button changes the setting under the cursor; on EXIT the settings
  * are applied and saved. */
 inline void clTestMode::ChangeSettingEngA() {
-    BackupData *cs;
     if (cursor == OPTION_ENGA_PCB_ID) {
-        cs = data;
+        BackupData *cs = data;
         if (++cs->options.cabinet > 4) data->options.cabinet = 1;
     }
     if (cursor == OPTION_ENGA_GAME_MODE && data->options.cabinet == 1) {
@@ -1670,7 +1668,7 @@ inline void clTestMode::ChangeSettingEngA() {
         ToggleSetting(&data->options.cardRw);
     }
     if (cursor == OPTION_ENGA_STEERING_POWER) {
-        cs = data;
+        BackupData *cs = data;
         cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
     }
     if (cursor == OPTION_ENGA_CAMERA) {
@@ -1753,13 +1751,12 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
 /* The test button changes the setting under the cursor; on EXIT the settings
  * are applied and saved. */
 inline void clTestMode::ChangeSettingEng() {
-    BackupData *cs;
     if (cursor == OPTION_ENG_PCB_ID) {
-        cs = data;
+        BackupData *cs = data;
         if (++cs->options.cabinet > 4) data->options.cabinet = 1;
     }
     if (cursor == OPTION_ENG_STEERING_POWER) {
-        cs = data;
+        BackupData *cs = data;
         cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
     }
     if (cursor == OPTION_ENG_CAMERA) {
@@ -1879,8 +1876,6 @@ int clTestMode::IoTest_Page(int phase, int startCursor)
  * switch test. */
 int clTestMode::HandleInitialize_Page(int phase, int startCursor)
 {
-    int steer;
-    int accel;
     if (phase == TESTPHASE_ENTER) {
         if (ready == 0) {
             StrPcb_GetInstance()->BeginTimedNeutral();
@@ -1897,8 +1892,8 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
             }
             return 1;
         }
-        steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING];
-        accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL];
+        int steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING];
+        int accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL];
         int brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE];
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_SERVICE)) {
             data->steerCalib = steer;
@@ -1952,11 +1947,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
  * undivided accelerator value forward and the pedals trade registers. */
 int clTestMode::SwitchTest_Page(int phase, int startCursor)
 {
-    InputPlayer *pl;
     unsigned short coin = g_jvsOperatorInput.coins[0];
-    s32 steer;
-    s32 accel;
-    s32 brake;
     if (phase == TESTPHASE_ENTER) {
         this->steer = data->steerCalib;
         this->accel = data->accelCalib;
@@ -1966,7 +1957,7 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
         flash = 0;
     }
     if (phase == TESTPHASE_INPUT) {
-        pl = GetInputManager()->GetPlayer(0);
+        InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (coin == lastCoin + 1) {
             lastCoin = coin;
             coins = (coins + 1) % 1000;
@@ -1981,10 +1972,10 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        pl = GetInputManager()->GetPlayer(0);
-        steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
-        accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
-        brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - this->brake;
+        InputPlayer *pl = GetInputManager()->GetPlayer(0);
+        s32 steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
+        s32 accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
+        s32 brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - this->brake;
         if (accel < 0) {
             accel = 0;
         }
@@ -2132,8 +2123,8 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
         } else if (sub == 0) {
             if (CameraAvailable_Get() && img->active) {
                 char *handle;
-                char info[0x10];
                 if (NamCam_PollImage(&handle, 0) == 1) {
+                    char info[0x10];
                     NamCam_LoadImage(handle, img->tex, info);
                     img->ready = 1;
                 }
@@ -3660,15 +3651,12 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
 {
 
     CardCreateState *st;
-    unsigned char up;
-    DisplayContext *text;
     int coins;
-    int y;
     if (phase == TESTPHASE_ENTER) {
         createState = new CardCreateState;
     }
     if (phase == TESTPHASE_INPUT) {
-        up = 0;
+        unsigned char up = 0;
         unsigned char ok = 0;
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
@@ -3740,8 +3728,9 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        text = this->text;
+        DisplayContext *text = this->text;
         if (text != 0) {
+            int y;
             st = createState;
             DrawText(text, 14, 24, 7, 1.0f, "CARD CREATE");
             DrawText(text, 28, 72, 7, 1.0f, "CHR           %s", sDebugCardCharacterNames[st->character]);
@@ -3774,7 +3763,6 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
  * freeCard.renew). */
 int clTestMode::CardCostSetting_Page(int phase, int startCursor)
 {
-    BackupData *cs;
     if (phase == TESTPHASE_ENTER) {
         cursor = COSTLINE_EXIT;
     }
@@ -3788,7 +3776,7 @@ int clTestMode::CardCostSetting_Page(int phase, int startCursor)
         }
         if (pl->IsPressed(INPUT_TEST)) {
             if (cursor == COSTLINE_BUY) {
-                cs = data;
+                BackupData *cs = data;
                 if (cs->freeCard.buy != 0) {
                     cs->freeCard.buy = 0;
                 } else {
@@ -3796,7 +3784,7 @@ int clTestMode::CardCostSetting_Page(int phase, int startCursor)
                 }
             }
             if (cursor == COSTLINE_RENEW) {
-                cs = data;
+                BackupData *cs = data;
                 if (cs->freeCard.renew != 0) {
                     cs->freeCard.renew = 0;
                 } else {
@@ -3835,7 +3823,6 @@ int clTestMode::CardCostSetting_Page(int phase, int startCursor)
  * value. EXIT saves. */
 int clTestMode::CloseSetting_Page(int phase, int startCursor)
 {
-    OSCalendarTime t;
     int y;
     if (phase == TESTPHASE_ENTER) {
         cursor = CLOSELINE_EXIT;
@@ -3881,6 +3868,7 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
         const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
         DrawLines(g_closeSettingItems, -1);
         if (text != 0) {
+            OSCalendarTime t;
             for (int i = 0; i < 7; i++) {
                 if (i != cursor || sub != 0 || blink <= BLINK_SHOWN) {
                     DrawText(text, 42, (i + 5) * 24, 7, 1.0f, "%s", days[i]);
@@ -3938,7 +3926,6 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
  * staff ghost, character, then back here). */
 int clTestMode::OperationTime_Page(int phase, int startCursor)
 {
-    unsigned int play;
     if (phase == TESTPHASE_ENTER) {
         cursor = 0;
     }
@@ -3965,7 +3952,7 @@ int clTestMode::OperationTime_Page(int phase, int startCursor)
         if (text != 0) {
             unsigned int life = OperationClock_GetLifetimeSeconds();
             PlayStats *st = &data->stats;
-            play = st->playSeconds;
+            unsigned int play = st->playSeconds;
             /* Divides before the zero checks below: with no play counted
              * yet (a fresh backup memory) this is divwu by zero, whose
              * result the PowerPC leaves undefined; avg is then set to 0.
@@ -4051,7 +4038,6 @@ int clTestMode::Bookkeeping_CardPage(int phase, int startCursor)
  * results by class (see OperationTime_Page). */
 int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
 {
-    int row;
     if (phase == TESTPHASE_ENTER) {
         cursor = 0;
     }
@@ -4073,6 +4059,7 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
+        int row;
         PlayStats *st = &data->stats;
         unsigned int total = st->gpByCc[0] + st->gpByCc[1] + st->gpByCc[2];
         float ratio = (float)st->gpCardPlays / (float)total;
@@ -4543,8 +4530,6 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
  * with the date's fields read in the DrawText call it has 22. */
 int clTestMode::SystemInfo_UI(int phase, int startCursor)
 {
-    OSCalendarTime t;
-    int year, hour;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_TEST)) {
@@ -4554,16 +4539,17 @@ int clTestMode::SystemInfo_UI(int phase, int startCursor)
     if (phase == TESTPHASE_DRAW) {
         DrawLines(g_systemInfoItems, 4);
         if (text != 0) {
+            OSCalendarTime t;
             const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
             const char *regions[3] = {"JPN", "ENG(A)", "ENG"};
             void *boot = BootStateStruct_Get();
             OSTime now = OSGetTime();
             OSTicksToCalendarTime(now, &t);
-            year = t.year;
+            int year = t.year;
             int month = t.mon + 1;
             int day = t.mday;
             const char *weekday = days[t.wday];
-            hour = t.hour;
+            int hour = t.hour;
             int minute = t.min;
             int second = t.sec;
             DrawText(text, 182, 72, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", year, month, day,

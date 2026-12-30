@@ -95,18 +95,15 @@ unsigned char clShadowManager::QueryPoint(float x, float y, float z) const {
  * moves on only after a success). */
 int clShadowManager::BuildFromArchive(const char *archive) {
     ShadowAreaFaces faces;
-    HSD_JObj *root;
-    int count;
-    HSD_DObj *node;
 
     if (archive == 0) {
         return 0;
     }
     std::auto_ptr<clNormal3D> model(new clNormal3D(archive, 0));
-    root = model->GetRootJObj();
-    count = 0;
+    HSD_JObj *root = model->GetRootJObj();
+    int count = 0;
     while (root != 0) {
-        node = HSD_JObjGetDObj(root);
+        HSD_DObj *node = HSD_JObjGetDObj(root);
         while (node != 0) {
             HSD_PObj *it = HSD_DObjGetPObj(node);
             while (it != 0) {

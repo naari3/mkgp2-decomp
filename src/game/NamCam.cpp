@@ -70,8 +70,6 @@ int NamCam_Init() {
  * until the socket state is CLOSE, then while it stays CLOSE (each wait
  * times out after 120 frames), then free the receiver. */
 int NamCam_End() {
-    char *handle1;
-    char *handle2;
 
     DebugPrintf("namcam end\n");
     if (g_namCam == 0) {
@@ -81,6 +79,7 @@ int NamCam_End() {
     g_namCam->sock.countdown = 120;
     unsigned char ok = 1;
     while (g_namCam->sock.state != NAMCAM_SOCK_CLOSE) {
+        char *handle1;
         Frame_PostDrawOverlay();
         NamCam_PollImage(&handle1, 0);
         Frame_UpdatePerFrameState();
@@ -93,6 +92,7 @@ int NamCam_End() {
     if (ok == 1) {
         g_namCam->sock.countdown = 120;
         while (g_namCam->sock.state == NAMCAM_SOCK_CLOSE) {
+            char *handle2;
             Frame_PostDrawOverlay();
             NamCam_PollImage(&handle2, 0);
             Frame_UpdatePerFrameState();

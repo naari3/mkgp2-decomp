@@ -138,14 +138,13 @@ void TEXBindPaletteEntry_RGB(TEXPalette *pal, GXTexObj *obj, int id)
 {
     TEXDescriptor *descriptors = pal->descriptorArray;
     unsigned char mipMap;
-    TEXHeader *tex;
 
     if (descriptors[id].tex->minLOD == descriptors[id].tex->maxLOD) {
         mipMap = 0;
     } else {
         mipMap = 1;
     }
-    tex = descriptors[id].tex;
+    TEXHeader *tex = descriptors[id].tex;
     GXInitTexObj(obj, tex->data, tex->width, tex->height, (GXTexFmt)tex->format, tex->wrapS, tex->wrapT, mipMap);
     tex = descriptors[id].tex;
     GXInitTexObjLOD(obj, tex->minFilter, tex->magFilter, tex->minLOD, tex->maxLOD, tex->lodBias, GX_FALSE,
@@ -157,17 +156,15 @@ void TEXBindPaletteEntry_CI(TEXPalette *pal, GXTexObj *obj, GXTlutObj *tlutObj, 
 {
     TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
-    TEXHeader *tex;
-    CLUTHeader *clut;
 
     if (tdp->tex->minLOD == tdp->tex->maxLOD) {
         mipMap = 0;
     } else {
         mipMap = 1;
     }
-    clut = tdp->clut;
+    CLUTHeader *clut = tdp->clut;
     GXInitTlutObj(tlutObj, clut->data, clut->format, clut->numEntries);
-    tex = tdp->tex;
+    TEXHeader *tex = tdp->tex;
     GXInitTexObjCI(obj, tex->data, tex->width, tex->height, (GXCITexFmt)tex->format, tex->wrapS, tex->wrapT,
                    mipMap, tlutName);
     tex = tdp->tex;

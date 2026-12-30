@@ -72,7 +72,6 @@ enum TornadoEndStep {
 /* The three funnel sprites orbit the hand joint until the item is launched. */
 void Item_Tick_TornadoHold(ItemObject *self) {
     float handMtx[4][4];
-    float m[4][4];
     TornadoFlightWork *sub = (TornadoFlightWork *)&self->common;
     int i;
 
@@ -148,6 +147,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < TORNADO_CHILDREN; i++) {
+        float m[4][4];
         if (sub->tornado.children[i] == 0) {
             continue;
         }
@@ -181,8 +181,6 @@ void Item_Tick_TornadoHold(ItemObject *self) {
 void Item_Tornado_Flight(ItemObject *self) {
     int j;
     TornadoFlightWork *sub;
-    float phase;
-    Vec scale;
     int i;
 
     sub = (TornadoFlightWork *)&self->common;
@@ -269,12 +267,13 @@ void Item_Tornado_Flight(ItemObject *self) {
 
     j = 0;
     for (; j < TORNADO_CHILDREN; j++) {
+        Vec scale;
         if (sub->tornado.children[j] == 0) {
             continue;
         }
         Vec3_Copy(&sub->tornado.children[j]->position, &self->position);
         sub->tornado.children[j]->sprite.SetPositionFromVec(sub->tornado.children[j]->position);
-        phase = sub->tornado.phase;
+        float phase = sub->tornado.phase;
         if (j == 2) {
             phase += 0.5f;
             if (1.0f < phase) {

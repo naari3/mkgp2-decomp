@@ -60,7 +60,6 @@ bool SceneLights_SelectNearest() {
     HSD_LObj *chain;
     float mtx[3][4];
     Vec cam;
-    Vec v;
 
     if (g_sceneLightsActive == 0) {
         return 0;
@@ -92,6 +91,7 @@ bool SceneLights_SelectNearest() {
         HSD_WObj *pos;
         if (g_sceneLightSlots[i].owner != -1 &&
             (pos = g_sceneLightSlots[i].entry->handle->position) != 0) {
+            Vec v;
             v.x = pos->pos_x - cam.x;
             v.y = 0.0f;
             v.z = pos->pos_z - cam.z;

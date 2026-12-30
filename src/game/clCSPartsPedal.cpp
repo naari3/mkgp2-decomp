@@ -41,7 +41,6 @@ void clCSPartsPageChange::Update() {
  * the lit frame fading in and out), and the PAGE caption beside it pulsing
  * in size and opacity. */
 void clCSPartsPageChange::Draw() {
-    float u;
     float dx;
     float dy;
     float sx;
@@ -54,11 +53,11 @@ void clCSPartsPageChange::Draw() {
         DrawSprite(RES_SEL_RED_BUTTON_0 + 1, alpha);
     } else if (t < 25.0f) {
         DrawSprite(RES_SEL_RED_BUTTON_0 + 2, alpha);
-        u = (t - 15.0f) / 10.0f;
+        float u = (t - 15.0f) / 10.0f;
         DrawSprite(RES_SEL_RED_BUTTON_0 + 3, u * alpha);
     } else if (t < 35.0f) {
         DrawSprite(RES_SEL_RED_BUTTON_0 + 2, alpha);
-        u = (t - 25.0f) / 10.0f;
+        float u = (t - 25.0f) / 10.0f;
         DrawSprite(RES_SEL_RED_BUTTON_0 + 3, (1.0f - u) * alpha);
     } else if (t < 40.0f) {
         DrawSprite(RES_SEL_RED_BUTTON_0 + 1, alpha);
@@ -70,25 +69,25 @@ void clCSPartsPageChange::Draw() {
 
     t = timer;
     if (t < 10.0f) {
-        u = t / 10.0f;
+        float u = t / 10.0f;
         sx = 0.8f - 0.1f * u;
         opacity = 0.8f;
         dx = 71.0f - 7.0f * u;
         dy = -4.0f;
     } else if (t < 26.0f) {
-        u = (t - 10.0f) / 16.0f;
+        float u = (t - 10.0f) / 16.0f;
         sx = 0.5f * u + 0.7f;
         opacity = 0.2f * u + 0.8f;
         dx = 32.0f * u + 64.0f;
         dy = -4.0f;
     } else if (t < 40.0f) {
-        u = (t - 26.0f) / 14.0f;
+        float u = (t - 26.0f) / 14.0f;
         sx = 1.2f - 0.5f * u;
         opacity = 1.0f - 0.2f * u;
         dx = 96.0f - 32.0f * u;
         dy = -4.0f;
     } else if (t < 50.0f) {
-        u = (t - 40.0f) / 10.0f;
+        float u = (t - 40.0f) / 10.0f;
         sx = 0.1f * u + 0.7f;
         dx = 7.0f * u + 64.0f;
         opacity = 0.8f;
@@ -241,7 +240,6 @@ void clCSPartsPedal::Draw() {
     float opacity;
     float dx;
     float dy;
-    float u;
 
     float t = timer;
     if (t < 10.0f) {
@@ -276,25 +274,25 @@ void clCSPartsPedal::Draw() {
 
     t = timer;
     if (t < 10.0f) {
-        u = t / 10.0f;
+        float u = t / 10.0f;
         opacity = 0.8f;
         sx = opacity - 0.1f * u;
         dx = 7.0f * u + -54.0f;
         dy = -2.0f;
     } else if (t < 26.0f) {
-        u = (t - 10.0f) / 16.0f;
+        float u = (t - 10.0f) / 16.0f;
         sx = 0.5f * u + 0.7f;
         opacity = 0.2f * u + 0.8f;
         dx = -47.0f - 27.0f * u;
         dy = -2.0f;
     } else if (t < 40.0f) {
-        u = (t - 26.0f) / 14.0f;
+        float u = (t - 26.0f) / 14.0f;
         sx = 1.2f - 0.5f * u;
         opacity = 1.0f - 0.2f * u;
         dx = 27.0f * u + -74.0f;
         dy = -2.0f;
     } else if (t < 50.0f) {
-        u = (t - 40.0f) / 10.0f;
+        float u = (t - 40.0f) / 10.0f;
         sx = 0.1f * u + 0.7f;
         opacity = 0.8f;
         dx = -47.0f - 7.0f * u;

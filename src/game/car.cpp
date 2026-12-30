@@ -978,18 +978,15 @@ int clCarObject::GetBoostLevel() const {
  * the top speed, and 1.5 more on the banana train; then the race camera's
  * viewport follows the kart. */
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
-    float keySpeed;
-    float ratio;
-    float trainBonus;
 
     if (stateBlock->damage->IsActive() == 1) {
         camera->StepSimple(lineCam, worldObj);
     } else {
         KartMovement *mv = movement.get();
-        keySpeed = mv->speedCurve.ClampedTopSpeed();
-        ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
+        float keySpeed = mv->speedCurve.ClampedTopSpeed();
+        float ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         ItemEffectBus *bus = driver->itemBus;
-        trainBonus = 0.0f;
+        float trainBonus = 0.0f;
         if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
@@ -1326,8 +1323,6 @@ void clCarObject::ProcessWarp() {
  * the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
  * event 0x40 is cleared when the boost ends. */
 void clCarObject::UpdateCoinBonus() {
-    float outA;
-    float outB;
 
     ItemEffectBus *bus = driver->itemBus;
     if (goalReached == 1) {
@@ -1337,6 +1332,8 @@ void clCarObject::UpdateCoinBonus() {
     movement->wallDamping = 0.7f;
     float bonus = Saturate<float>(0.4f / 15.0f * (float)coinCount, 0.0f, 0.4f);
     if (g_gameMode == GAMEMODE_VS) {
+        float outA;
+        float outB;
         KartMovement_UpdateBoostVisualBlend(driver.get(), movement.get(), &outA, &outB,
                                             &boostBlend);
         bonus += outA;
@@ -1389,7 +1386,6 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     Matrix44 previous;
     Matrix44 mtxC;
     Vec v_scaled = { 0.0f, 0.0f, 0.0f };
-    clRankLog *t;
 
     v_scaled.x = (1.0f / 60.0f) * movement->velocity.x;
     v_scaled.y = (1.0f / 60.0f) * movement->velocity.y;
@@ -1440,7 +1436,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
                 EndDrift();
                 LoseHitCoin();
                 RaceVoice_MarkAnnounced(driver.get());
-                t = teSingleton<clRankLog>::GetInstance();
+                clRankLog *t = teSingleton<clRankLog>::GetInstance();
                 if (t != 0) {
                     t->OnWallHit(kartSlot);
                 }
@@ -1518,7 +1514,6 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
  * back to 0.78 after a boost, and the tyre sound for growing, shrinking or
  * broken tyres. */
 void clCarObject::Tick() {
-    unsigned char cond;
 
     const Matrix44 &matrix = movement->previous;
     if (GetCourseScene3D() != 0 && GetCourseScene3D()->GetViewMatrix_Cached() != 0) {
@@ -1569,7 +1564,7 @@ void clCarObject::Tick() {
             ShakeWheel();
         }
         KartMovement *mv4 = movement.get();
-        cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
+        unsigned char cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
         if (cond == 1) {
             audio->SetLoopVolume(1.0f);
             visual->SetTireStrengthAndRate(1.0f, 0.0f);
@@ -1661,11 +1656,10 @@ inline void ItemSecondaryLane::Confirm() {
 /* A drift ends: the title statistics count it, then the tires, the engine sound
  * and the second lane's item go back to normal. */
 void clCarObject::EndDrift() {
-    clRankLog *t;
 
     if (drifting != 0) {
         if (driftTime >= 5.0f) {
-            t = teSingleton<clRankLog>::GetInstance();
+            clRankLog *t = teSingleton<clRankLog>::GetInstance();
             if (t != 0) {
                 t->OnDriftEnd(kartSlot, driftTime);
             }
@@ -2017,7 +2011,6 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) {
  * 0x122 and 0x123) on a kart, a green shell on anything else. Returns
  * whether the race has started. */
 unsigned char clCarObject::Collide(KartDriver *victim) {
-    KartDriver *drv2;
 
     ItemEffectBus *bus = driver->itemBus;
     unsigned char ok = IsRaceStarted();
@@ -2072,7 +2065,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) {
         if (goalVoicePlayed == 1) {
             return 1;
         }
-        drv2 = driver.get();
+        KartDriver *drv2 = driver.get();
         unsigned char invincible = drv2->itemBus->HasFlag(ITEMFX_INVINCIBLE);
         unsigned char victimInvincible = victim->itemBus->HasFlag(ITEMFX_INVINCIBLE);
         unsigned char heavy = driver->itemBus->HasFlag(ITEMFX_HEAVY_KINOKO);

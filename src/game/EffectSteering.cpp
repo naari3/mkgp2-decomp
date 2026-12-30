@@ -435,11 +435,10 @@ int clEffectSteering::InitForSplit(int value, float duration) {
 /* Rocks the wheel back and forth by value a frame, turning every 2 x cycle
  * seconds (the first time after cycle), with force final_value. */
 int clEffectSteering::InitForShake(float duration, float value, float cycle, float final_value) {
-    clActionShake *shake;
     if (!initStandard(ESINPUT_SHAKE, duration)) {
         return 0;
     }
-    shake = this->shake.get();
+    clActionShake *shake = this->shake.get();
     shake->Reset();
     shake->amp = value;
     shake->out = final_value;

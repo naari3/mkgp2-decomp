@@ -252,13 +252,12 @@ clNormal3DNodeManager::~clNormal3DNodeManager() {
  * first time; 0 for a bad index or when no slot is free (that is checked
  * only once the model is loaded). */
 cLNormal3DWrap_Slot *clNormal3DNodeManager::AcquireSlot(int index, unsigned char flags) {
-    const char *archive;
     cLNormal3DWrap_Slot *slot;
 
     if (index < 0 || index >= 0x98) {
         return 0;
     }
-    archive = g_effectModelTable[index].archive;
+    const char *archive = g_effectModelTable[index].archive;
     if (m_handles[index]->GetInstance() != 0) {
         slot = PopFreeSlot();
         if (slot == 0) {

@@ -31,8 +31,8 @@
 #include "game/BootDispatcher.h"
 #include "game/OSAlloc_Game.h"
 static void MemoryManager_CheckReady(void) {
-    char buf[0x200];
     if (g_memoryManagerReady == 0) {
+        char buf[0x200];
         snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
@@ -118,9 +118,9 @@ void operator delete[](void *ptr) throw() {
 /* As operator new, with tag in the not-ready message. */
 void *operator new(size_t size, const char *tag, int) {
     ScopedTimer timer(METRIC_ALLOC);
-    char buf[0x200];
 
     if (g_memoryManagerReady == 0) {
+        char buf[0x200];
         snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
@@ -151,9 +151,9 @@ void *operator new(size_t size, const char *tag, int) {
  * delete's message). Its name and exact body are not known. */
 void *MemoryManager_AllocMessage(unsigned long size, char *tag) {
     ScopedTimer timer(METRIC_ALLOC);
-    char buf[0x200];
 
     if (g_memoryManagerReady == 0) {
+        char buf[0x200];
         snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
         DebugPrintf(buf);
         DebugPrintf("stop request\n");

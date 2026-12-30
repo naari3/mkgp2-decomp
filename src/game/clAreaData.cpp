@@ -77,7 +77,6 @@ struct clAreaDataExact : clAreaData {
     float minX, minZ;
     virtual ~clAreaDataExact() {}
     virtual unsigned char Contains(Vec *pos) {
-        Vec d;
         if (pos->x < minX || pos->x > maxX || pos->z < minZ || pos->z > maxZ) {
             return 0;
         }
@@ -88,6 +87,7 @@ struct clAreaDataExact : clAreaData {
             return 0;
         }
         for (int i = 0; i < 4; i++) {
+            Vec d;
             PSVECSubtract(pos, &p[i], &d);
             if (PSVECDotProduct(&n[i], &d) < 0.0f) {
                 return 0;

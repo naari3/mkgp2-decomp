@@ -360,11 +360,11 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
  * value). Leaves dst partially reduced if src is singular. */
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
-    int k;
 
     PSMTX44Copy(src, gjm);
     PSMTX44Identity(inv);
     for (int i = 0; i < 4; i++) {
+        int k;
         float max = 0.0f;
         int swp = i;
 

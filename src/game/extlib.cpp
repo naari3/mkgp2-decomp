@@ -215,7 +215,6 @@ int GXChannel::Unbind() {
  * pool at 0x80311C68, -rostr).
  */
 void GXChannel_PushChannelColors(HSD_TECnst *clist) {
-    int i;
     GXColor reg[8];
 
     u32 changed = 0;
@@ -322,6 +321,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
         clist = clist->next;
     }
     if (changed != 0) {
+        int i;
         GXPixModeSync();
         for (i = 0; i < 4; i++) {
             if (changed & (1 << i)) {
@@ -347,9 +347,7 @@ void GXChannel_PushChannelColors(HSD_TECnst *clist) {
  * Returns 0 if the channel is not bound (no value otherwise).
  */
 int GXChannel::PushTransform(Mtx mtx) {
-    HSD_JObj *jobj;
     Mtx pmtx;
-    Mtx n;
 
     if (!bound) {
         return 0;
@@ -357,7 +355,7 @@ int GXChannel::PushTransform(Mtx mtx) {
 
     PSMTXCopy(mtx, this->jobj->mtx);
     HSD_JObjMakePositionMtx(this->jobj, viewMtx, pmtx);
-    jobj = this->jobj;
+    HSD_JObj *jobj = this->jobj;
     if (jobj->flags & JOBJ_SPECULAR) {
         HSD_LObjSetupSpecularInit(pmtx);
     }
@@ -377,6 +375,7 @@ int GXChannel::PushTransform(Mtx mtx) {
     }
 
     if (flags & SETUP_NORMAL) {
+        Mtx n;
         if (!PSMTXInvXpose(pmtx, n)) {
             PSMTXCopy(pmtx, n);
         }

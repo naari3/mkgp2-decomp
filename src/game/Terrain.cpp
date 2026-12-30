@@ -375,7 +375,6 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outH
                                                                 unsigned int *outAttr, float penetration)
 {
     ScopedTimer timer(METRIC_GRCHK);
-    TerrainGrid *grid;
     unsigned char found;
     float bestHeight;
     float bestNormal[3];
@@ -386,7 +385,7 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outH
     }
     float x = GetX(*pos);
     *outHeight = -100000.0f; /* no ground */
-    grid = g_collisionData.grid;
+    TerrainGrid *grid = g_collisionData.grid;
     int col = (x + grid->offsetX) / grid->cellWidth;
     int row = (pos->z + grid->offsetZ) / grid->cellDepth;
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {

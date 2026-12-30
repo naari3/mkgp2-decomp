@@ -247,9 +247,7 @@ void clCSPartsChallenge::Update() {
  * letter with the line saying it has arrived. */
 void clCSPartsChallenge::DrawTitle(float fade) {
     unsigned int color;
-    float x;
     char buf[0x80];
-    int len;
 
     Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, RES_AWARD_BANNER, 0);
     Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, RES_INVITE_LETTER);
@@ -281,8 +279,8 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     if (isEnglishVersion() == 0) {
         sprintf(buf, "%s%s%s", GetLangText(LANG_INVITE_FROM), GetLangText(LANG_INVITE_LETTER),
                 GetLangText(LANG_INVITE_ARRIVED));
-        len = strlen(buf);
-        x = 320.0f - 10.5f * (0.5f * (len - 1));
+        int len = strlen(buf);
+        float x = 320.0f - 10.5f * (0.5f * (len - 1));
         tm.SetPos(x, 377.0f);
         tm.SetTexture(GetLangText(LANG_INVITE_FROM));
         tm.color = color;
@@ -308,8 +306,8 @@ void clCSPartsChallenge::DrawTitle(float fade) {
         ctx->Draw(&tm, obj);
         tm.SetAlign(0);
         sprintf(buf, "%s%s", GetLangText(LANG_INVITE2_LETTER), GetLangText(LANG_INVITE2_ARRIVED));
-        len = strlen(buf);
-        x = 320.0f - 15.5f * (0.5f * (len - 1));
+        int len = strlen(buf);
+        float x = 320.0f - 15.5f * (0.5f * (len - 1));
         tm.SetPos(x, 400.0f);
         tm.SetTexture(GetLangText(LANG_INVITE2_LETTER));
         tm.color = color;
@@ -340,8 +338,6 @@ static inline void PlaceThreeLines(TextManager &line0, TextManager &line1, TextM
 /* The cup's challenge card and its rule lines (the time limit or the count
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
-    int count;
-    float limit;
 
     int alpha = (int)(255.0f * fade);
     ResCtrl rc;
@@ -367,6 +363,8 @@ void clCSPartsChallenge::DrawCaption(float fade) {
         SetTexts(line0, line1, line2, cup);
         PlaceThreeLines(line0, line1, line2, scale);
     } else {
+        float limit;
+        int count;
         switch (g_cupId) {
         case CUP_MR:
         case CUP_WC:

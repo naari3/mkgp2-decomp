@@ -49,7 +49,6 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
  * and raises it out of view otherwise, facing the camera. */
 int JyugemuReverseFlag::Tick() {
     float(*matrix)[4];
-    Vec target, eye, direction;
     if (!model) {
         return 0;
     }
@@ -77,6 +76,9 @@ int JyugemuReverseFlag::Tick() {
     HSD_JObjSetTranslateZ(model->GetRootJObj(), matrix[2][3]);
     clCamera *camera = GetCourseScene3D();
     if (camera) {
+        Vec target;
+        Vec eye;
+        Vec direction;
         camera->GetEyePosition(&eye);
         camera->GetInterest(&target);
         PSVECSubtract(&target, &eye, &direction);
