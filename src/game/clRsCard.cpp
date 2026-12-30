@@ -301,7 +301,7 @@ void clRsCardT1::run() {
         break;
     case PHASE_NO_PLAYS:
         fader->Step();
-        if (fader->Done() || input->held == MENUCMD_DECIDE) {
+        if (fader->Done() || input->command == MENUCMD_DECIDE) {
             message->Close();
             phase = PHASE_CLOSE;
         }
@@ -525,7 +525,7 @@ void clRsCard::Update() {
             break;
         case STATE_NOTICE:
             fader->Step();
-            if (fader->Done() || input->held == MENUCMD_DECIDE) {
+            if (fader->Done() || input->command == MENUCMD_DECIDE) {
                 message->Close();
                 state = STATE_CLOSE;
             }

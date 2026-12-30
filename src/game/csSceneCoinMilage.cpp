@@ -901,7 +901,7 @@ static unsigned int WithAlpha(unsigned int color, int alpha) {
  * 15 frames, stay 200 frames (or until decide), fade out over 10. */
 void ItemWnd::ShowItem() {
     float f = 0.0f;
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
         int a = Item_GetTier(itemId);
@@ -1015,7 +1015,7 @@ void ItemWnd::ShowItem() {
 
 /* A ticket milestone, shown like ShowItem. */
 void ItemWnd::ShowTicket() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
         SAFE_DELETE(spr[1]);
@@ -1073,7 +1073,7 @@ void ItemWnd::ShowTicket() {
 /* An original kart or a kart tune: the kart fades in, then the "tuned"
  * label (a tuned kart darkens to 0.6), stays and fades out. */
 void ItemWnd::ShowKart() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case KARTSHOW_SETUP: {
         SAFE_DELETE(spr[1]);
@@ -1176,7 +1176,7 @@ void ItemWnd::ShowKart() {
 
 /* A viewer unlock: the label and two lines, shown like ShowItem. */
 void ItemWnd::ShowViewUnlock() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP:
         label.Clear();
@@ -1289,7 +1289,7 @@ void ItemWnd::Update() {
  * 250 (decide skips there); the fade-out is never seen (original_bugs.md),
  * and at 260 the closing animation starts. */
 void NextWnd::Count() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     if (timer <= 10) {
         float f = timer / 10.0f;
         spr[1]->alpha = f;
@@ -1430,7 +1430,7 @@ void clCSSceneCoinMilage::Update() {
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Tick();
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
@@ -1503,7 +1503,7 @@ void clCSSceneCoinMilage::StateCoins() {
             }
         }
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         end = 1;
     }
     if (end == 1) {
@@ -1608,7 +1608,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
  * into the first line), the two bonuses and the total; decide adds every
  * missing line at once and goes to the total. */
 void clCSSceneCoinMilage::StateLines() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case LINES_EARNED:
         if (timer == 10) {
@@ -1683,7 +1683,7 @@ void clCSSceneCoinMilage::StateLines() {
         }
         return;
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         if (lines[0] == 0) {
             lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
@@ -1755,7 +1755,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_B
 /* Shows the mileage total and counts it up from the old mileage, faster
  * as it goes (decide jumps to the end), then flashes it. */
 void clCSSceneCoinMilage::StateSum() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SUM_SETUP:
         sum = new clGetCoinSum;

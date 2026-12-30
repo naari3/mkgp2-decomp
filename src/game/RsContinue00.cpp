@@ -83,7 +83,7 @@ void CoinCounter::Show() {
  * operator setting); closes when enough are in or the panel closed. */
 void CoinCounter::Update() {
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
-    window->Update(teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE);
+    window->Update(teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE);
     if (done != 1) {
         char buf[0x80];
         int idx = g_backupData.options.coin ? 1 : 0;
@@ -162,7 +162,7 @@ void clRsContinueTask::Select() {
         readyShown = 1;
         state = STATE_CHOOSE_YES;
     }
-    if (in->held == MENUCMD_DECIDE) {
+    if (in->command == MENUCMD_DECIDE) {
         if (cursor == 0) {
             if (ready) {
                 if (CreditMgr_TryConfirmPlay(1)) {
@@ -266,7 +266,7 @@ void clRsContinueTask::ChooseNo() {
 /* The continue screen's states; the start button lamp flickers while held. */
 void clRsContinueTask::run() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    if (in->held == MENUCMD_DECIDE) {
+    if (in->command == MENUCMD_DECIDE) {
         ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
         ButtonLamp_SetMode(LAMP_ON);

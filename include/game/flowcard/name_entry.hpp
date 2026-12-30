@@ -297,7 +297,7 @@ inline bool KeyBoard::Navigate() {
         return false;
     }
     int dx = GetInput()->dir;
-    int btn = GetInput()->held;
+    int btn = GetInput()->command;
     int vert;
     if (dx != 0) {
         vert = 0;
@@ -554,7 +554,7 @@ inline void NameEntry::Update() {
         state = STATE_DONE;
     }
     if (state == STATE_KEYS || state == STATE_MENU) {
-        if (GetInput()->held == MENUCMD_BRAKE) {
+        if (GetInput()->command == MENUCMD_BRAKE) {
             name.Back();
             UiSE_Backspace();
         }

@@ -42,7 +42,7 @@ inline CoinContinue::CoinContinue()
 inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
     clMenuInput *in = GetInput();
-    detail->Update(dir, in->held == 1);
+    detail->Update(dir, in->command == 1);
     timer -= 1.0f / 60.0f;
     if (timer < 0.0f) {
         timer = 0.0f;

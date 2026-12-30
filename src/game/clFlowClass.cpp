@@ -466,7 +466,7 @@ int clFlowClass::TickConfirm() {
     if (result != -1) return result;
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE || timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         MenuInput_Disable();
         if (selection == CCCLASS_50) {

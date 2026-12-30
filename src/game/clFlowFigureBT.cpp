@@ -145,7 +145,7 @@ int clFlowFigureBT::Step() {
     unsigned char go = 0;
     if (wait != 0) {
         wait--;
-    } else if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    } else if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         go = 1;
     }
     if (!g_creditReadyAtTitle && coins != CreditMgr_GetCoinCount(0)) {

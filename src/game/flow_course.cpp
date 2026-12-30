@@ -784,7 +784,7 @@ int clFlowCourse::Update() {
 void clFlowCourse::TickDecision() {
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         MenuInput_Disable();
         CourseSelectEntry *params = GetCourseSelectEntry(selection);

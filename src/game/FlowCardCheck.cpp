@@ -1415,7 +1415,7 @@ int clFlowCardCheck::Update() {
         }
         break;
     case STATE_BROWSE:
-        if (in->held == MENUCMD_CANCEL) {
+        if (in->command == MENUCMD_CANCEL) {
             SetRumbleMode(1, RUMBLE_FLASH, 1);
             UiSE_SelectChange();
             if (prevPage < 0) {

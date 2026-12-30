@@ -315,7 +315,7 @@ int clFlowKart::HandleConfirm() {
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *state = teSingleton<clMenuInput>::GetInstance();
-    if (state->held == MENUCMD_DECIDE || timeLeft < 0.0f) {
+    if (state->command == MENUCMD_DECIDE || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (selection == 0) {
             SetKartVariant(0);

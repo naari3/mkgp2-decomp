@@ -131,16 +131,16 @@ inline void clMenuInput::ProcessInput() {
     } else if (pl->GetHeld(INPUT_CANCEL)) {
         cmd = MENUCMD_CANCEL;
     }
-    if (cmd == edge) {
-        edge = cmd;
+    if (cmd == prevCommand) {
+        prevCommand = cmd;
         if (cmd != MENUCMD_DECIDE) {
             cmd = MENUCMD_NONE;
         }
     } else {
-        edge = cmd;
+        prevCommand = cmd;
     }
     prevButtons = buttons;
-    held = cmd;
+    command = cmd;
 }
 
 #endif /* GAME_TYPES_COININPUT_H */

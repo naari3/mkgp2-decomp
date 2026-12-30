@@ -243,7 +243,7 @@ inline void RecordBanner::Update() {
             rows[0].SetAlpha(alpha);
             rows[1].SetAlpha(alpha);
         }
-        if (in->held == MENUCMD_DECIDE || timer >= 240) {
+        if (in->command == MENUCMD_DECIDE || timer >= 240) {
             state++;
             timer = 0;
             glow->SetActive(0);
@@ -291,7 +291,7 @@ void clCSSceneAccoladeTA::Update() {
         done = 1;
         return;
     }
-    if (GetInput()->held == MENUCMD_DECIDE) {
+    if (GetInput()->command == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         pressed = 1;
     }

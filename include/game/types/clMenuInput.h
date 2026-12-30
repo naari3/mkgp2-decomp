@@ -19,7 +19,7 @@ enum MenuCommand {
 
 /* The menu input singleton (RTTI name), 0x28 bytes. The flow
  * steps read the stick direction and the button edges through it and set
- * `enabled` (with held/edge cleared) while they take input. */
+ * `enabled` (with the commands cleared) while they take input. */
 
 class clMenuInput : public teSingleton<clMenuInput> {
 public:
@@ -29,26 +29,26 @@ public:
     }
     virtual ~clMenuInput() {}
     unsigned char enabled; /* 0x04: the per-frame update (clMenuInput::ProcessInput) runs only while set */
-    unsigned char flag5;   /* 0x05: 1 after construction */
+    unsigned char flag5;   /* 0x05: 1 after construction; nothing reads it */
     unsigned char armed;   /* 0x06: the wheel went back towards the centre since the last step */
     int notch;             /* 0x08: wheel position in steps, -3..3 */
     int idleTimer;         /* 0x0C: frames until the PCB commands are reset */
     int cooldown;          /* 0x10: frames before the next step counts */
     InputStep dir;         /* 0x14: the step taken this frame */
-    int held;              /* 0x18: enum MenuCommand, the button command this frame */
-    int edge;              /* 0x1C: the previous frame's command; a repeated command other than
-                            * MENUCMD_DECIDE reads as MENUCMD_NONE */
+    int command;           /* 0x18: enum MenuCommand, the button command this frame; a repeated
+                            * command other than MENUCMD_DECIDE reads as MENUCMD_NONE */
+    int prevCommand;       /* 0x1C: the previous frame's command before that filtering */
     unsigned int buttons;  /* 0x20: button bits this frame */
     unsigned int prevButtons; /* 0x24 */
     /* The decide button is down. ASSUMED name; the byte result is seen: the
      * flow screens truncate the comparison before they keep it in a bool
      * (clFlowEntry, clFlowEntryBT, clFlowCard's card and coin states). */
-    unsigned char Decided() { return held == MENUCMD_DECIDE; }
+    unsigned char Decided() { return command == MENUCMD_DECIDE; }
     /* Switches the input on or off; either way the command bits are dropped. */
     void SetEnabled(unsigned char on) {
         enabled = on;
-        held = MENUCMD_NONE;
-        edge = MENUCMD_NONE;
+        command = MENUCMD_NONE;
+        prevCommand = MENUCMD_NONE;
     }
 
     void ProcessInput();

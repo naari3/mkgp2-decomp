@@ -504,7 +504,7 @@ void ItemPicker::Update() {
     } else {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         horizontal = input->dir;
-        if (input->held == MENUCMD_CANCEL) {
+        if (input->command == MENUCMD_CANCEL) {
             vertical = AdvanceRow();
         }
         if (horizontal + vertical) UiSE_CursorMove();
@@ -692,7 +692,7 @@ void LastItemsPrompt::Update() {
             }
             SetTextAlpha(textAlpha);
         }
-        if (input->held == MENUCMD_DECIDE || automatic == 1) {
+        if (input->command == MENUCMD_DECIDE || automatic == 1) {
             UiSE_Decide2();
             groups[ASK_NEW + selected]->Reload(SPR_ANI_ITEMSEL_PACKSEL_OK);
             if (selected == 1) PresentationParams();
@@ -994,7 +994,7 @@ void ItemSelectState::Update() {
         SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
-        if (input->held == MENUCMD_DECIDE && picker->picked == 0 && picker->owned == 1) {
+        if (input->command == MENUCMD_DECIDE && picker->picked == 0 && picker->owned == 1) {
             i = picker->GetColumn();
             row = picker->row;
             slots[slotIndex].col = i;
@@ -1227,10 +1227,10 @@ int clFlowItem::Update() {
     unsigned char ok;
     int id;
 
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_CANCEL && subState == ITEMFLOW_SELECT) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_CANCEL && subState == ITEMFLOW_SELECT) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
