@@ -96,7 +96,6 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     float scroll;
     unsigned char joined;
     float scrollMin;
-    char pad2C[4];
     OSTime t0;
     unsigned char timing;
     int count;

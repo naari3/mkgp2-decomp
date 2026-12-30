@@ -7,6 +7,7 @@
  * host PCB through a clCSPartsContPlayerBT.
  */
 #include "game/ItemDisplay.h"
+#include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
@@ -109,7 +110,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
     : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0)), creditReady(0), started(0), unused38(0),
       waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
-      prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)), panel(new CourseBanner) {
+      prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(PCBROLE_ENTRY_BT);
     cursor = 0;
     state = STATE_INIT;

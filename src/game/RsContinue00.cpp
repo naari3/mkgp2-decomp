@@ -12,6 +12,7 @@
  * between the two in .data.
  */
 #include "game/ContinueScene.h"
+#include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
@@ -111,7 +112,7 @@ void CoinCounter::Draw() {
 
 clRsContinueTask::clRsContinueTask(int id)
     : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0)), creditReady(0), started(0), counter(0),
-      detail(0), prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)) {
+      detail(0), prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3)) {
     state = STATE_INIT;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);

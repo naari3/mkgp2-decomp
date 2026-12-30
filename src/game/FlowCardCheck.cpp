@@ -2,6 +2,7 @@
  * holds: clFlowCCDate, clFlowCCGP (GP results), clFlowCCBattle,
  * clFlowCCItem and clFlowCCCharaItem (items). */
 #include "game/InputButtons.h"
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
@@ -253,7 +254,7 @@ static inline void PlaceItemTexts(TextManager *(&text)[8], const Vec2 (&pos)[8])
 
 clFlowCCDate::clFlowCCDate() : camera(1), live(1), brakeLatched(0), flashTimer(0), indicator(0) {
     int i;
-    indicator = new SpritePairOwner(0x75, 0x4A, RES_JOU_CAPTION_SELECT, RES_JOU_CAPTION_SELECT, 6);
+    indicator = new SpritePairOwner(SPR_ANI_PEDAL_B, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_SELECT, RES_JOU_CAPTION_SELECT, 6);
     indicator->SetFrontPos(525.0f, 290.0f);
     indicator->SetBackPos(525.0f, 378.0f);
     indicator->SetFrontHandlePos(576.0f, 286.0f);
@@ -1367,7 +1368,7 @@ clFlowCardCheck::clFlowCardCheck() :
     for (int i = 0; i < 60; i++) {
         PreloadResource(pd->CardRes(i));
     }
-    indicator = new SpritePairOwner(0x74, 0x14, RES_JOU_CAPTION_CANCEL_WIDE, RES_JOU_CAPTION_PAGE, 5);
+    indicator = new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_CANSEL_BUTTON, RES_JOU_CAPTION_CANCEL_WIDE, RES_JOU_CAPTION_PAGE, 5);
     indicator->SetFrontPos(383.0f, 450.0f);
     indicator->SetBackPos(193.0f, 454.0f);
     indicator->SetFrontHandlePos(451.0f, 450.0f);

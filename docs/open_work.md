@@ -217,6 +217,32 @@ agreed yet.
 | non-void function returning nothing (clang -Wreturn-type) | 11 | lane 1 |
 | the same test nested twice (an inline written out) | 3 in 2 | lane 1 |
 
+Recount (lane 3, 12-30 00:40Z, `python3 -I tools/oddity_census.py` over
+src/game and include/game; the tables above keep their first counts). "Lane 3
+range" is what is in the units from 0x801D0000 on (minus the asm thread's
+files), the range lane 3 reads.
+
+| kind | now | lane 3 range | state |
+|---|---|---|---|
+| names carrying an offset | 262 in 38 | 15 | settled in lane 3's range: none are offsets (CoinMilage `fwd100/rev100` and CreditHud `coin10/per10` are 100-coin and 10-coin steps, FlowCardCheck `kCharaGrp10` group 10, clEnemyRunInterface `vector12C` never used) |
+| padding written as members | 236 in 106 (204 in headers) | 6, 4 removed 12-30 (clEzNamCam2 x3, clCSSceneNextRaceBT) | acLib `pad10[0x1C]` is the slot's real size; clFlashViewer `pad_C` an unread int |
+| enum name plus a number | 135 in 30 | 31 | settled: a series base plus an index (`RES_CARDINFO_CUP_CHALLENGE + 2 * cup`, `RES_CHARASEL_STAR + n`, `RES_VS_INFO_PANEL + 1..3`, `TACOL_TITLE + 10`) or a flow's second sync wait (`FLOW_X + 1`, see below); naming each member would only repeat the arithmetic |
+| members named unk/unused/field + offset | 109 in 50 | 10 | settled in lane 3's range: all `unusedNN` members no code reads (RsContinueTaskBT, clCSSceneChangeSingle, clCSSceneNextRaceBT, clMnBackTask, csSceneCoinMilage); they keep the layout |
+| `#include` after code | 59 in 25 | 9 (+9 in headers) | settled: see the first table, each move breaks the build or changes the object |
+| free function called with `this` | 44 in 17 | 8 | open: FlowCardCheck/card2 PlayerData_* (lane 2's card code), clEnemyThink, clEzMenu, clObjCollChecker, KartVariantBindings |
+| `typedef struct X {} X;` | 31 in 16 | 2 (+1 header) | open |
+| `this` compared with 0 | 24 in 7 | 0 | settled: removing the test changes code (lane 1, below) |
+| enum variable vs bare number | 20 in 4 | 2 | settled: clEnemyParam `ccClass != -1` is "not set", unnamed |
+| bare number with the enum in a comment | 19 in 3 | 0 | settled: Draw2D.cpp/clMenuNode.h cannot include GXEnum.h |
+| sprite/resource ids as hex | 15 in 7 | 5, all named 12-30 (`SPR_ANI_PEDAL_A/B`, `SPR_ANI_HANDLE_ROT`, `SPR_ANI_CANSEL_BUTTON` in FlowCardCheck, RsContinue00, RsContinueTaskBT, clMnCardT01) | asm thread for the rest |
+| module state as prefixed globals | 13 in 6 | 0 | lane 1 |
+| float literals with 7+ digits | 6 in 5 | 1 | clEnemyFace `1.2240002f` (two float steps above 1.224f) left: not traced to a source value |
+| functions defined `extern "C"` | 9 in 2 | 0 | settled: see docs/notes/extern_c_functions.md |
+| same test nested twice | 6 in 3 | 3, 2 done 12-30 (clResult, clYokome: `ReleaseScene`) | clYokome JobRunner_Destroy left (the inner test guards a memset of the storage) |
+| handle cast to unsigned int | 3 in 1 | 0 | Tachometer (lane 1's range): `g_tachSprites` could be `int[]` |
+| non-void function without a return | 2 in 2 | 0 | settled: the original's (lane 1, below) |
+| one-statement scope blocks | 0 | 0 | done |
+
 Lane 1 results so far (12-29 18:15Z): the inline helpers taking `this` in
 clTestMode, the result parts, PathCursor, clCSPartsGetTitle, clEnemyThink and
 clCSSceneNextRace are members; 9 unused locals are gone. Kept, with reasons:

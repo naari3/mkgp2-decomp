@@ -129,6 +129,14 @@ clJobRunner *clYokome_Create(void) { return new clYokome; }
 
 clYokome::~clYokome() {}
 
+/* Destroys the scene, if there is one, and clears the pointer. */
+static inline void ReleaseScene(clSceneInterface *&s) {
+    if (s != 0) {
+        s->Destroy();
+        s = 0;
+    }
+}
+
 /* The debug job list ("Select ID Number"): button 1 starts the selected job,
  * cancel leaves (-4), bits 0x80/0x40 move down/up. A finished job is
  * destroyed and the ROM cache purged. Times itself for Draw's readout. */
@@ -149,10 +157,7 @@ int clYokome::Update() {
         task->Update();
     } else {
         if (task != 0) {
-            if (task != 0) {
-                task->Destroy();
-                task = 0;
-            }
+            ReleaseScene(task);
         }
         clRom_PurgeAll();
     }
