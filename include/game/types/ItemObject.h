@@ -176,6 +176,7 @@ struct ItemObject {
     void DetachAndLaunch(float distance, float bend, const Vec *origin);
     void LetGo(signed char *launch);
     void Throw(signed char *launch, float distance, float bend, const Vec *origin);
+    void ThrowOrDiscard(signed char *launch, float distance, float bend);
     void Launch(float distance, float bend, Vec &origin);
     /* game/ItemMotionInline.h */
     void Stop();

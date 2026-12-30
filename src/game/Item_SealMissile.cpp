@@ -119,6 +119,25 @@ static inline float SealMissile_DistanceMoved(ItemObject *self, SealMissileWork 
     return dist;
 }
 
+/* The clamp lets go: the missile jumps up, away from the kart. */
+static inline void LetGo(ItemObject *self, SealMissileWork *w, const Vec &rootPos, const char *joint) {
+    Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
+    Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
+    self->StartSpriteAnim(SEALANIM_LET_GO);
+    self->sprite.ShowJoint(joint);
+    w->timers[0] = 10;
+    Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
+    Vec3_Copy(&w->motion, &self->velocity);
+    self->Stop();
+}
+
+/* Turns the way it moves, at most `step` a frame. */
+static inline void TurnWithMotion(ItemObject *self, SealMissileWork *w, const Vec &fwd, float step) {
+    self->rotation.y = AngleStepTowards_Shortest(
+        self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), step);
+    Vec3_Copy(&w->motion, &fwd);
+}
+
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
@@ -437,9 +456,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             dist = SealMissile_DistanceMoved(self, w);
             self->sprite.SetSpeed(dist / 2.0f);
             if (0.1f < dist) {
-                self->rotation.y = AngleStepTowards_Shortest(
-                    self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), DEG_TO_RAD(1.0f));
-                Vec3_Copy(&w->motion, &fwd);
+                TurnWithMotion(self, w, fwd, DEG_TO_RAD(1.0f));
             }
             SealMissile_LimitTurn(self, m);
             if (ItemObject_GetGroundTypeAt(probe, &gy)) {
@@ -481,14 +498,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
-            Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
-            self->StartSpriteAnim(SEALANIM_LET_GO);
-            self->sprite.ShowJoint("item_kase_joint");
-            w->timers[0] = 10;
-            Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
-            Vec3_Copy(&w->motion, &self->velocity);
-            self->Stop();
+            LetGo(self, w, rootPos, "item_kase_joint");
             self->subStep++;
         case ITEM_STEP_RUN:
             SealMissile_SwingOff(self, w, rootPos);
@@ -582,9 +592,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         case ITEM_STEP_RUN:
             dist = SealMissile_DistanceMoved(self, w);
             if (0.1f < dist) {
-                self->rotation.y = AngleStepTowards_Shortest(
-                    self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), DEG_TO_RAD(3.0f));
-                Vec3_Copy(&w->motion, &fwd);
+                TurnWithMotion(self, w, fwd, DEG_TO_RAD(3.0f));
             }
             SealMissile_LimitTurn(self, m);
             if (ItemObject_GetGroundTypeAt(pts[1], &gy)) {
@@ -662,14 +670,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             self->sprite.animated = 1;
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.flags = 0;
-            Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
-            Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
-            self->StartSpriteAnim(SEALANIM_LET_GO);
-            self->sprite.ShowJoint("item_null2_joint");
-            w->timers[0] = 10;
-            Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
-            Vec3_Copy(&w->motion, &self->velocity);
-            self->Stop();
+            LetGo(self, w, rootPos, "item_null2_joint");
             self->subStep++;
         case ITEM_STEP_RUN:
             SealMissile_SwingOff(self, w, rootPos);

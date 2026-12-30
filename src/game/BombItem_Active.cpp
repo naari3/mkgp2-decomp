@@ -121,14 +121,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             self->HoldInHand(offset, rotation, ITEMHOLD_FADE_IN, 1.0f);
         }
             self->HideInFirstPerson(w->driver);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&w->launch, 1.0f, 0.0f, 0);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            }
+            self->ThrowOrDiscard(&w->launch, 1.0f, 0.0f);
             break;
         }
         break;

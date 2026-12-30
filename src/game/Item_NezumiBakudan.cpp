@@ -58,14 +58,7 @@ static inline void TickHeld(ItemObject *self, OrbitItemWork *sub) {
         self->subStep++;
     case ITEM_STEP_RUN:
         self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(120.0f), 1.0f);
-        switch (sub->launch) {
-        case ITEM_LAUNCH_RELEASE:
-            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-            break;
-        case ITEM_LAUNCH_DISCARD:
-            self->Discard(&sub->launch);
-            break;
-        }
+        self->ThrowOrDiscard(&sub->launch, 1.0f, 0.0f);
         break;
     }
 }
