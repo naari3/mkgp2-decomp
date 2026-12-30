@@ -176,7 +176,7 @@ clJobRunner *GameMode_DispatchSceneInit() {
     clRankLog *rec = teSingleton<clRankLog>::GetInstance();
     if (rec != 0) {
         rec->initStartRace();
-        rec->RefreshDerivedStats();
+        rec->CountPlay();
     }
     return new clGameMain;
 }

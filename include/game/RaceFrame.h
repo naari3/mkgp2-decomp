@@ -233,7 +233,7 @@ static inline void Race_FreeEffects() {
 static inline void Race_StartLapCounters() {
     clRankLog *stats = teSingleton<clRankLog>::GetInstance();
     if (stats != 0) {
-        stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
+        stats->StartLap(GetDisplayBufferIndex(), g_currentLap - 1);
     }
 }
 
