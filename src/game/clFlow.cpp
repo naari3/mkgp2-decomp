@@ -627,9 +627,9 @@ inline void clFlow::OpenChild(int next) {
  * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
  * steps leave running: the background banner, the guide and caption sprites,
  * the countdown digits, the coin and credit counts and the hint's fade.
- * Returns 4 once finished, else -2. */
+ * Returns SCENE_GAME_MAIN (the race) once finished, else FLOWJUMP_STAY. */
 int clFlow::Update() {
-    if (finished) return 4;
+    if (finished) return SCENE_GAME_MAIN;
     if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     SprSlot_ClearAll();
     CardSession_Step();
@@ -654,7 +654,7 @@ int clFlow::Update() {
     }
     TickHint();
     TickScreenFade();
-    return -2;
+    return FLOWJUMP_STAY;
 }
 
 /* Draws one of the hint lines, if it is up. */
