@@ -36,10 +36,10 @@ extern u8 g_strPcbRxLog[0x24];
 extern long AmJvs_GetNodeCount();
 extern void AmJvs_GetErrorStats(long node, JvsStats *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
-/* The output bits (status 0x70) that give the cabinet number (options.cabinet
+/* The output bits (STRPCB_OUT_CABINET) that give the cabinet number (options.cabinet
  * 1 to 4, index 0 to 3), set by StateTick 20 seconds after
  * BeginCabinetIdOutput. */
-const int g_strPcbCabinetIdBits[4] = { 16, 80, 48, 112 };
+const int g_strPcbCabinetIdBits[4] = { 0x10, 0x50, 0x30, 0x70 };
 /* Output scale of the three intensity settings (weak, normal, strong). */
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 /* The class part: constructor, destructor and accessors. */
@@ -269,7 +269,7 @@ inline void StrPcb::ForceRun() {
     if (linkState != STRPCB_READY) {
         linkState = STRPCB_STARTING;
     }
-    status |= 0x80;
+    status |= STRPCB_OUT_RUN;
     gainStep = 1.0f / 60.0f;
     g_strPcbLastResponseTick.m_start = OSGetTick();
     SetNeutralCommands();
@@ -484,12 +484,12 @@ void StrPcb::OutputTick() {
     if (IsIdle()) {
         gain += gainStep;
         if (gainStep < 0.0f && gain <= 0.0f) {
-            status &= 0x7F;
+            status &= ~STRPCB_OUT_RUN;
             linkState = STRPCB_STARTING;
         }
     }
     if (IsRunning()) {
-        status &= 0x7F;
+        status &= ~STRPCB_OUT_RUN;
     }
     gain = Saturate<float>(gain, 0.0f, 1.0f);
     g_strPcbOutputPacket[4] = forceLevel * gain * intensityScale;
@@ -670,7 +670,7 @@ void StrPcb::StateTick() {
     JvsStats chanStatus;
 
     if (linkState == STRPCB_ERROR) {
-        status &= 0x7F;
+        status &= ~STRPCB_OUT_RUN;
     }
     if (cabinetIdState == CABINETID_START) {
         cabinetIdTimer = 20.0f;
@@ -689,7 +689,7 @@ void StrPcb::StateTick() {
         }
     }
     if (intensityMode == 0) {
-        status &= 0x7F;
+        status &= ~STRPCB_OUT_RUN;
     }
     statusSent = status;
     long node = AmJvs_GetNodeCount();

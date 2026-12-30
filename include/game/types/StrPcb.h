@@ -10,6 +10,12 @@ enum StrPcbLamp {
     STRPCB_LAMP_RED = 0x08   /* the CANCEL button (g_backupData.panel.itemButtonRed) */
 };
 
+/* StrPcb::status's other bits. */
+enum {
+    STRPCB_OUT_CABINET = 0x70, /* the cabinet number (g_strPcbCabinetIdBits) */
+    STRPCB_OUT_RUN = 0x80      /* the wheel board is driven (ForceRun) */
+};
+
 /* StrPcb: the steering wheel board (force feedback), driven over the serial
  * port and the JVS outputs (StrPcbDevice.cpp). */
 
@@ -68,7 +74,7 @@ public:
     u8 dirty;                  /* set by every command setter; OutputTick sends only then */
     u8 pad_19[7];
     int linkState;             /* enum StrPcbLinkState */
-    u8 status;                 /* the JVS output byte (StateTick): 0x80 run, enum StrPcbLamp, 0x70 cabinet number */
+    u8 status;                 /* the JVS output byte (StateTick): STRPCB_OUT_*, enum StrPcbLamp */
     u8 statusSent;
     u8 commError;              /* the JVS output failed or counted 10 errors */
     u8 positionAck;            /* an H response came since the last output; else position falls back */
