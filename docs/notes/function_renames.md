@@ -5576,3 +5576,4 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `stateBlend` -> `inBlend`, `speed` -> `outBlendStep`, `returnBlend` -> `outBlend`; `SetTimeStep` -> `SetAnimSpeed`,
   `GetSpeed`/`SetSpeed` -> `GetOutBlendStep`/`SetOutBlendStep`.
 - 2026-12-30 lane 2: `SpriteAnim_SampleTree` (0x8019F5BC) and `SpriteAnim_DrawFrames` (0x8019FA30) are C++ too since 626f2270f (SpriteAnimTraversal.h); symbols.txt has their mangled names now.
+- 2026-12-30 lane 3: symbols.txt follows 626f2270f for two functions its SpriteAnimTraversal.h change made C++: `SpriteAnim_SampleTree` -> `SpriteAnim_SampleTree__FP6SpriteP15SpriteAnimFramessssiP16SpriteAnimSampleffffff`, `SpriteAnim_DrawFrames` -> `SpriteAnim_DrawFrames__FP6SpriteP15SpriteAnimFramePfssssf`. No mkgp2-pc file names them. land.sh now stops while tools/helpers/missing_names.sh lists any name.

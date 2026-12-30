@@ -8,7 +8,8 @@
 #   1. fetches origin/main and rebases onto it (stops on conflict);
 #   2. builds (incremental when tools/extab_slices.py exists, i.e. ninja
 #      tracks the extab jsons; otherwise or with --clean: rm -rf build/GNLJ82/src);
-#   3. checks ninja's exit code AND "main.dol: OK";
+#   3. checks ninja's exit code AND "main.dol: OK", and that every function
+#      name in symbols.txt is defined by an object (tools/helpers/missing_names.sh);
 #      on failure prints the first differing DOL bytes;
 #   4. prints matched-function / complete-unit totals and every changed TU's
 #      functions with their %, ready to paste into the report;
@@ -77,6 +78,16 @@ for i in range(min(len(a),len(b))):
 PY
       echo "(hint: DOL larger by a weak fn's size = unrenamed weak copy; off by 4/0x20 = a section that starts at 4 mod 8, so the unit is not whole; see TIPS.md)"
     fi
+    return 1
+  fi
+  # symbols.txt names that no object defines any more (a declaration whose
+  # linkage or parameter types changed): main.dol still matches, but objdiff
+  # and the report lose the function. Fix symbols.txt before landing.
+  local lost
+  lost=$(bash tools/helpers/missing_names.sh)
+  if [ -n "$lost" ]; then
+    echo "land: NAMES MISSING: symbols.txt names that no object defines (use the mangled names from powerpc-eabi-nm):"
+    echo "$lost" | head -20
     return 1
   fi
   return 0
