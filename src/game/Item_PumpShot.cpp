@@ -335,7 +335,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
             Angle_Turn(yaw, work->swing);
             work->driver->GetRootPosition(&pos);
             work->target = FindNearestDriverWithinConeAndRadius(pos, work->driver, 1, yaw, g_pumpAimCone,
-                                                               g_pumpAimRadius);
+                                                                g_pumpAimRadius);
             if (work->target != 0 && work->target->itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
                 work->target = 0;
             }

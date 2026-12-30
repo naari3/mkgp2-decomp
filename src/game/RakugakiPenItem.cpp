@@ -333,7 +333,7 @@ static float RakugakiPenItem_Add(float a, float b) {
 
 /* The sub steps of the pen on the kart it hit (0 is ITEM_STEP_SETUP). */
 enum RakugakiBoundSubStep {
-    RAKUGAKI_MOVE_ON = 1,  /* slides onto the kart's joint 15 */
+    RAKUGAKI_MOVE_ON = 1,  /* slides onto the kart's head */
     RAKUGAKI_BEGIN = 2,    /* animation 4 */
     RAKUGAKI_SCRIBBLE = 3, /* animation 5, with hit flashes */
     RAKUGAKI_FINISH = 4    /* animation 6, then fades after 20 frames */

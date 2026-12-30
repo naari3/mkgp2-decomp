@@ -155,7 +155,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
             self->subStep++;
         case HANDOVER_SEARCH:
             work->target = FindNearestDriverWithinConeAndRadius(pos, work->driver, 1, Mtx44_GetYawOfPosZ(m),
-                                                               DEG_TO_RAD(45.0f), 70.0f);
+                                                                DEG_TO_RAD(45.0f), 70.0f);
             if (work->target != 0) {
                 self->NextStep();
             } else if (work->timers[0] == 0) {
