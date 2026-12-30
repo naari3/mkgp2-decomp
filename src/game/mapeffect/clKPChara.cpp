@@ -128,10 +128,10 @@ static const CoursePropData **SelectCourseProps() {
 inline void clKPCharaData_NokoPata::Update() {
     KartDriver *k;
     unsigned char near = 0;
-    Vec v;
     for (int i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
+            Vec v;
             KartDriver_ReadPosition(k, &v);
             PSVECSubtract(&v, (const Vec *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) {

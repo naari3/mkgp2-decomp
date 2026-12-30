@@ -159,10 +159,9 @@ static void SetSlotBlend(int id) {
 /* addR, addG, addB: any above 0 makes the slot additive (RESCTRL_TEV_ADD);
  * the values themselves are not kept. */
 void SprSlot_Create(int id, int layer, short addR, short addG, short addB) {
-    ResCtrl *rc;
     if (g_sprSlotCount < 199) {
         g_sprSlotState.id = id;
-        rc = &g_sprSlotState.rc;
+        ResCtrl *rc = &g_sprSlotState.rc;
         rc->Clear();
         rc->resId = id;
         if (addR > 0 || addG > 0 || addB > 0) {

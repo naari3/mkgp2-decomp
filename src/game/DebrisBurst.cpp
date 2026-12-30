@@ -50,11 +50,11 @@ static const DebrisSpawn sDebrisSpawn[DEBRIS_GROUPS] = {
 };
 
 CastleDebris::CastleDebris() {
-    char name[0x100];
 
     model = new clNormal3D("KP_challenge_ashi.dat", 0);
     groups = new DebrisGroup[DEBRIS_GROUPS];
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
+        char name[0x100];
         sprintf(name, "KP_castle_hontai%02d_joint", g + 1);
         groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
@@ -108,12 +108,12 @@ float CastleDebris::Rand() {
  * its pieces and throws them out at random. Returns the group, -1 when none
  * is near. */
 int CastleDebris::TriggerNear(Vec *at, float radius) {
-    Vec d;
 
     float range = 10.0f + radius;
     range *= range;
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         if (!groups[g].active) {
+            Vec d;
             PSVECSubtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;
             if (PSVECSquareMag(&d) < range) {
@@ -138,12 +138,12 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
 /* Lets each live piece of the castle fall (gravity 0.2 a frame, at most
  * 10); below -110 it splashes into the lava and hides. */
 void CastleDebris::Update() {
-    Vec pos;
 
     for (unsigned int g = 0; g < DEBRIS_GROUPS; g++) {
         if (groups[g].active) {
             for (int i = 0; i < sDebrisSpawn[g].count; i++) {
                 if (groups[g].items[i].alive) {
+                    Vec pos;
                     HSD_JObjGetTranslation(groups[g].items[i].jobj, &pos);
                     if (groups[g].items[i].vel.y > -10.0f) {
                         groups[g].items[i].vel.y -= 0.2f;

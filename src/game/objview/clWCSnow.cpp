@@ -93,12 +93,11 @@ inline float clWCSnow::RandomParam(float lo, float hi) {
  * range and fades over the next 5; past an end it wraps to the other end
  * while snowing and dies otherwise. It also dies below the screen. */
 inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
-    float speed;
     q->angle += q->angularSpeed;
     if (motion > 0.0f) {
         q->depth += motion;
     }
-    speed = q->speed;
+    float speed = q->speed;
     q->x += q->amplitude * LUT_Sin12Bit(q->angle);
     if (q->x < 0.0f) {
         q->x += 1.0f;
@@ -151,7 +150,6 @@ inline void clWCSnow::StartParticle(SnowParticle *p) {
  * and 0.3 outside. */
 void clWCSnow::Update() {
     int i;
-    SnowParticle *p;
     float motion = 0.0f;
     unsigned char wasEnabled = enabled;
     clCamera *scene = GetCourseScene3D();
@@ -185,6 +183,7 @@ void clWCSnow::Update() {
         }
     }
     if (enabled) {
+        SnowParticle *p;
         if (!wasEnabled) {
             randomX = 0;
             randomY = 0;
@@ -238,15 +237,15 @@ void clWCSnow::Draw() {
         view = scene->GetInvViewMatrix();
         float angle;
         float aspect;
-        Vec pos;
         scene->GetPerspective(&angle, &aspect);
         float height = tan(0.5f * (MTXDegToRad(angle)));
         width = height * aspect;
         GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
-        Mtx m;
         for (i = 0; i < SNOW_PARTICLES; i++) {
             p = &particles[i];
             if (p->active != 0 && p->alpha != 0.0f) {
+                Mtx m;
+                Vec pos;
                 float y = -p->depth * height;
                 float x = p->depth * width;
                 pos.x = Lerp(x, -x, p->x);
@@ -255,10 +254,9 @@ void clWCSnow::Draw() {
                 PSMTXMultVec(view, &pos, &pos);
                 PSMTXScale(m, 0.1f, 0.1f, 0.1f);
                 PSMTXConcat(m, view, m);
-                float z;
                 float px = pos.x;
                 float py = pos.y;
-                z = pos.z;
+                float z = pos.z;
                 m[0][3] = px;
                 m[1][3] = py;
                 m[2][3] = z;

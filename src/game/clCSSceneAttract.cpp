@@ -1770,8 +1770,8 @@ inline unsigned char clCSPartsNamcam::IsDone() {
 /* Takes the camera's next picture, if there is one, into its texture. */
 static inline void TakePicture(NamCamCapture *cam) {
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
-    char *handle;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
+        char *handle;
         if (NamCam_PollImage(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
@@ -1880,9 +1880,6 @@ inline unsigned char clCSPartsExplain::IsDone() {
  * marker, coins) with their captions fading in and out over each, the
  * blinking corner prompt, and a fade at both ends of the 900 frames. */
 inline void clCSPartsExplain::Update() {
-    unsigned int n;
-    HSD_JObj *jobj;
-    float t;
     float fade;
     float s;
 
@@ -1922,7 +1919,7 @@ inline void clCSPartsExplain::Update() {
     for (int i = 0; i < 2; i++) {
         objs[i]->robj->itemBus->SnapshotAndFullReset();
         jobjs[i] = scene->ResolveJointByName(g_dkDemoJointNames[i]);
-        jobj = jobjs[i];
+        HSD_JObj *jobj = jobjs[i];
         if (jobj != 0) {
             HSD_JObjSetupMatrix(jobj);
             objs[i]->SetMatrix(jobj->mtx);
@@ -1943,7 +1940,7 @@ inline void clCSPartsExplain::Update() {
         objs[i]->robj->itemBus->TickStruckFrames();
     }
 
-    t = this->t;
+    float t = this->t;
     if (t >= 300.0f && t < 600.0f) {
         if (t == 300.0f) {
             marker->SetTarget(objs[1]->robj);
@@ -1989,7 +1986,7 @@ inline void clCSPartsExplain::Update() {
     t = this->t;
     if (t >= 370.0f && t < 530.0f) {
         Demo_FadeInOut(fade, t, 370.0f, 500.0f);
-        n = (unsigned int)(t - 370.0f) % 9;
+        unsigned int n = (unsigned int)(t - 370.0f) % 9;
         if (n >= 5) {
             n = 9 - n;
         }
@@ -2414,7 +2411,6 @@ inline unsigned char clCSPartsRanking::IsDone() {
  * normal row (original_bugs.md). */
 inline void clCSPartsRanking::Update() {
     int i;
-    const char *name;
     float slideL;
     float sx;
     if (state == STATE_DONE) {
@@ -2490,7 +2486,7 @@ inline void clCSPartsRanking::Update() {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + RES_SEL4_CLOCK_DIGIT_0);
     }
     if (db != 0) {
-        name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
+        const char *name = db->GetTitleName(e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);
@@ -3198,7 +3194,6 @@ static inline void LoadSprite(Sprite **sprites, int *spriteOn, int idx) {
  * flying in on cuts 16 and 17. */
 void clCSPartsSales2::Update() {
     int i;
-    Vec scissor;
 
     if (!done) {
         timer++;
@@ -3255,6 +3250,7 @@ void clCSPartsSales2::Update() {
         }
         SetCourseScene3D(objs[mode]);
         if (objs[mode] != 0 && camera != 0) {
+            Vec scissor;
             objs[mode]->GetInterest(&scissor);
             camera->SetViewport(scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
@@ -3352,8 +3348,6 @@ void clCSPartsSales2::Update() {
             drivers[i]->itemBus->SnapshotAndFullReset();
         }
     }
-    Vec from;
-    Vec to;
     for (i = 0; i < 11; i++) {
         if (drivers[i] != 0) {
             HSD_JObj *jobj = 0;
@@ -3361,6 +3355,8 @@ void clCSPartsSales2::Update() {
                 jobj = models[mode]->ResolveJointByName((char *)g_salesKarts[i].joint);
             }
             if (jobj != 0) {
+                Vec from;
+                Vec to;
                 Mtx44_GetTranslation_RowMajor(&from, mtx[i]);
                 float yaw0 = Mtx_GetYawOfPosZ(mtx[i]);
                 HSD_JObjSetupMatrix(jobj);

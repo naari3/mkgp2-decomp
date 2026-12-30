@@ -153,7 +153,6 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
  * size) and places a banana at each point of spawn table course (0 or 1),
  * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
-    float height;
 
     model = 0;
     items = 0;
@@ -179,6 +178,7 @@ BananaField::BananaField(int course) {
     }
     items = new Banana[count];
     for (int i = 0; i < count; i++) {
+        float height;
         items[i].state = BANANA_IDLE;
         items[i].pos.x = spawn[i].x;
         items[i].pos.y = spawn[i].y;
@@ -191,7 +191,6 @@ BananaField::BananaField(int course) {
 
 /* Tests each idle banana against the kart and starts its hit animation. */
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
-    Vec pos;
 
     if (model == 0 || items == 0 || count == 0) {
         return;
@@ -199,6 +198,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     hit = 0;
     for (Banana *b = items; b < items + count; b++) {
         if (b->state == BANANA_IDLE) {
+            Vec pos;
             pos.x = b->pos.x;
             pos.y = 5.0f + b->pos.y;
             pos.z = b->pos.z;

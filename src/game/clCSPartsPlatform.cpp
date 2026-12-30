@@ -262,8 +262,6 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
  * the winner's right hand (smaller for Toad), a flower in the right hand
  * of 2nd place and in the left hand of 1st and 3rd. */
 void PoseChar::Draw() {
-    Mtx m;
-    Mtx s;
 
     if (kind < 0 || kind >= CHARA_COUNT) {
         return;
@@ -274,8 +272,10 @@ void PoseChar::Draw() {
     }
     model->RenderJObjTree(7);
     if (place == 0 && g_podiumTrophyJoint && rightHand) {
+        Mtx m;
         PSMTXCopy(HSD_JObjGetMtxPtr(rightHand), m);
         if (kind == CHARA_TOAD) {
+            Mtx s;
             PSMTXIdentity(s);
             PSMTXScale(s, 0.7f, 0.7f, 0.7f);
             PSMTXConcat(m, s, m);
@@ -422,12 +422,6 @@ static inline void EyeOnArc(Vec &p0, Vec &p1, Vec &p2, Vec &eye, float t) {
  * eye over the arc and holds (see CamPhase). */
 void clCSPartsPlatform::Update() {
     PoseChar *c;
-    float t;
-    Vec p0;
-    Vec p1;
-    Vec p2;
-    Vec eye;
-    Vec viewport;
 
     stage->Exec();
     for (int i = 0; i < 6; i++) {
@@ -452,6 +446,12 @@ void clCSPartsPlatform::Update() {
         }
     }
     if (started) {
+        Vec p0;
+        Vec p1;
+        Vec p2;
+        Vec eye;
+        Vec viewport;
+        float t;
         cam->GetEyePosition(&eye);
         cam->GetInterest(&viewport);
         switch (state) {
@@ -502,16 +502,13 @@ void clCSPartsPlatform::Update() {
 /* Draws the podium's back half, then the characters, then its front half
  * over them. */
 void clCSPartsPlatform::Render() {
-    HSD_JObj *root;
-    HSD_JObj *front;
-    HSD_JObj *back;
 
     if (cam->Ready()) {
         lights->ApplyForCObj();
         cam->DebugFlush();
-        root = stage->GetRootJObj();
-        front = !root ? 0 : root->child;
-        back = !front ? 0 : front->next;
+        HSD_JObj *root = stage->GetRootJObj();
+        HSD_JObj *front = !root ? 0 : root->child;
+        HSD_JObj *back = !front ? 0 : front->next;
         stage->RenderJObjTree(1);
         stage->RenderJObjEx(back, 6);
         for (int i = 5; i >= 0; i--) {

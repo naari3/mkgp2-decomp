@@ -232,8 +232,6 @@ void clRBBubble::Update() {
  * scale and alpha, pushed sideways along the camera's x by its offset. */
 void clRBBubble::Draw() {
     Mtx inv;
-    Mtx m;
-    Mtx sc;
 
     if (count == 0) {
         return;
@@ -251,6 +249,8 @@ void clRBBubble::Draw() {
         for (int j = 0; j < BUBBLE_PARTICLES; j++) {
             BubbleParticle *p = &parts[j];
             if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {
+                Mtx m;
+                Mtx sc;
                 PSMTXScale(sc, p->scale, p->scale, p->scale);
                 PSMTXConcat(sc, inv, m);
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;

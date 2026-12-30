@@ -216,7 +216,6 @@ clFlowNamcam::~clFlowNamcam() {
  * the cabinets are synchronised first (FLOW_COURSE_BT). Otherwise moves the
  * choice over the open frames and runs the countdown (Confirm). */
 int clFlowNamcam::Update() {
-    int prev;
 
     RumbleUpdate();
     if (ticks != 0) {
@@ -251,7 +250,7 @@ int clFlowNamcam::Update() {
     namcam->Pump();
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input != 0) {
-        prev = selection;
+        int prev = selection;
         if (teSingleton<clMenuInput>::GetInstance()->dir > 0) {
             for (int n = NAMCAM_FRAMES; n != 0; n--) {
                 if (++selection >= NAMCAM_FRAMES) {

@@ -188,7 +188,6 @@ void clCSPartsTARanking::AdjustColumns()
 void clCSPartsTARanking::Show() {
     float time;
     TaEntry *entry;
-    int res;
 
     if (visible == 1) {
         return;
@@ -200,6 +199,7 @@ void clCSPartsTARanking::Show() {
     int rank = TaRecord_GetLastInsertedRank();
     float y = 90.0f;
     for (int row = 0; row < 10; row++) {
+        int res;
         time = TaRecord_GetTime_Current(row);
         entry = TaRecord_GetEntry_Current(row);
         vec.push_back(new PanelIcon(960.0f + xs[0], y, RES_TARANK_PLACE_1ST + row, 7));

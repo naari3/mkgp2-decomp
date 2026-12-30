@@ -176,9 +176,9 @@ inline void YukinkoParticle::UpdateParticle() {
  * blows a particle from its mouth every 2-7 frames. Sound 0x2D loops at the
  * nearest spirit. Then the 60 particles move on. */
 void clWCYukinko::Update() {
-    int i;
     Vec eye, pos, diff;
     if (count != 0) {
+        int i;
         GetCourseScene3D()->GetEyePosition(&eye);
         float nearestDist = -1.0f;
         Vec nearest = { 0.0f, 0.0f, 0.0f };
@@ -218,10 +218,10 @@ void clWCYukinko::Update() {
  * alpha. */
 inline void clWCYukinko::DrawParticles(float (*view)[4], int &i) {
     GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
-    Mtx m;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
         YukinkoParticle *p = &particles[i];
         if (p->alpha != -1.0f && Cull_SphereVisible(&p->pos, 5.0f)) {
+            Mtx m;
             PSMTXScale(m, p->scale, p->scale, p->scale);
             PSMTXConcat(m, view, m);
             Mtx_SetTranslation(m, p->pos);
@@ -235,15 +235,14 @@ inline void clWCYukinko::DrawParticles(float (*view)[4], int &i) {
  * advances its animation only within 1500 units of depth; then the live
  * particles, scaled and faded. */
 void clWCYukinko::Draw() {
-    int i;
     float(*view)[4];
-    YukinkoEntry *items;
-    Vec pos;
-    Vec projected;
     if (count != 0) {
+        int i;
         view = GetCourseScene3D()->GetInvViewMatrix();
         for (i = 0; i < count; i++) {
-            items = this->items;
+            Vec pos;
+            Vec projected;
+            YukinkoEntry *items = this->items;
             items[i].model->GetJObjPositionVec(&pos);
             pos.y += 40.0f;
             if (Cull_SphereVisibleEx(&pos, &projected, 100.0f)) {

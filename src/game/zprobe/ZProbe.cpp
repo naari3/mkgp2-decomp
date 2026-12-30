@@ -33,10 +33,10 @@ ZProbe::ZProbe() {
 }
 
 ZProbe::~ZProbe() {
-    ZProbe *it;
     if (g_zProbeList == this) {
         g_zProbeList = next;
     } else {
+        ZProbe *it;
         for (it = g_zProbeList; it->next != this; it = it->next) {
         }
         it->next = next;

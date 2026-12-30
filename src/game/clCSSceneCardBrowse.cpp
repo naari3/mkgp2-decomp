@@ -199,8 +199,6 @@ void clCSSceneCardBrowse::Destroy() {
 
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
     int i;
-    int itemId;
-    int extra;
     SpriteHandle_ResetAll();
     PreviewModel_InitLists();
     active = 0;
@@ -260,8 +258,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     PreloadResource(Item_GetIconSprite(0));
     PreloadResource(RES_CARD_PLUS);
     for (i = 0; i < 60; ++i) {
-        itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
-        extra = Item_GetOverlayIcon(itemId);
+        int itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
+        int extra = Item_GetOverlayIcon(itemId);
         PreloadResource(Item_GetIconSprite(itemId));
         if (extra >= 0) {
             PreloadResource(extra + RES_CARD_ITEM_OVERLAY_0);
@@ -483,7 +481,6 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
  * unknown tile, stronger items with a plus), a mark on the last item won,
  * and the selected item large with its name and three description lines. */
 void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha) {
-    float rowY2;
 
     if (isEnglishVersion() == 1) {
         Draw2D_TextF0Alpha(layer, 35.0f + x, 112.0f + y, alpha, "Number of item(s) received %02d/%d",
@@ -491,6 +488,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         Draw2D_TextF1Alpha(layer, 388.0f + x, 112.0f + y, alpha, "2/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
     } else {
+        float rowY2;
         Draw2D_TextF1Alpha(layer, 35.0f + x, 112.0f + y, alpha, "アイテム獲得数%02d", count);
         Draw2D_TextF0Alpha(layer, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, "／%d個中", 60);
         Draw2D_TextF1Alpha(layer, 366.0f + x, 112.0f + y, alpha, "2/5");
@@ -715,7 +713,6 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     float colX;
     float gridY;
     float rowY;
-    int id;
 
     if (isEnglishVersion() == 1) {
         float rowY;
@@ -747,7 +744,7 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
         int row = i / 20;
         float px = 30.0f * col + colX;
         float py = 32.0f * row + gridY;
-        id = RES_CARD_WIN_EMPTY;
+        int id = RES_CARD_WIN_EMPTY;
         if (i < wins) {
             int k = col + row;
             id = RES_CARD_WIN_CUP;
@@ -796,8 +793,6 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
  * 1144); that form was held by `#pragma opt_loop_invariants off` until
  * 12-24. */
 void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float alpha) {
-    float by;
-    float px;
     float dy;
 
     if (isEnglishVersion() == 1) {
@@ -812,8 +807,8 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "ページ");
     }
     for (int i = 0; i < 4; i++) {
-        px = 60.0f + (120.0f * (float)i + (80.0f + x));
-        by = 238.0f + y;
+        float px = 60.0f + (120.0f * (float)i + (80.0f + x));
+        float by = 238.0f + y;
         Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, RES_CARD_STAGE_PANEL);
         if (time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT);

@@ -77,15 +77,14 @@ clDKBirdB::~clDKBirdB() {
  * arc start - middle - end in 180 frames, facing along its motion; a
  * landed bird waits again once the kart is farther away than that. */
 void clDKBirdB::Update() {
-    KartDriver *kart;
-    Vec kp;
-    Vec d;
 
     for (int i = 0; i < 8; i++) {
-        kart = RaceSlot_GetDriverPtr(i);
+        KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart && kart->localPlayer) {
+            Vec kp;
             KartDriver_ReadPosition(kart, &kp);
             for (i = 0; i < 3; i++) {
+                Vec d;
                 PSVECSubtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
                     if (markers[i].state == DKBIRD_WAIT) {

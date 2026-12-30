@@ -58,21 +58,18 @@ clKPThunder::~clKPThunder() {
  * strike point not already struck, then waits 0..9 frames (from the same
  * random value) before the next. */
 void clKPThunder::Update() {
-    int v;
-    unsigned char found;
-    CourseSpark *s;
     if (thunder == 0) {
         return;
     }
     for (int i = 0; i < 5; i++) {
-        s = &sparks[i];
+        CourseSpark *s = &sparks[i];
         if (s->active) {
             if (++s->timer > 80) {
                 s->active = 0;
             }
         } else if (cooldown == 0) {
-            v = (int)((float)count * g_randTable64[randomIndex]);
-            found = 0;
+            int v = (int)((float)count * g_randTable64[randomIndex]);
+            unsigned char found = 0;
             for (int j = 0; j < 5; j++) {
                 if (sparks[j].active && sparks[j].index == v) {
                     found = 1;

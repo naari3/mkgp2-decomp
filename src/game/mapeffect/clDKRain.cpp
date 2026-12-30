@@ -68,10 +68,10 @@ clDKRain::~clDKRain() {
  * the rain sound at 70 and the jungle drip shown; outside, the sound at 100
  * and the screen rain. The drip texture scrolls down. */
 void clDKRain::Update() {
-    Vec p;
 
     clCamera *cam = GetCourseScene3D();
     if (cam) {
+        Vec p;
         cam->GetEyePosition(&p);
         float *view = cam->GetViewMatrix_Cached()[0];
         p.x += 30.0f * view[2];

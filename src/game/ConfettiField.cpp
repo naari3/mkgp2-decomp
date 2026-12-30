@@ -79,12 +79,6 @@ ConfettiField::~ConfettiField() {
  * just above the top of the view, at a random depth 10 to 25 in front of
  * the camera and a random x across the view, in one of the six colours. */
 void ConfettiField::Update() {
-    Mtx rot;
-    Vec v;
-    Vec up;
-    float z;
-    float y;
-    float lo;
 
     if (OrthoCam_GetView() == 0) {
         return;
@@ -101,6 +95,9 @@ void ConfettiField::Update() {
     float tx = t * aspect;
     for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
+            Vec v;
+            Vec up;
+            Mtx rot;
             float bottom = t * pieces[i].mtx[2][3];
             PSMTXRotRad(rot, 'X', spinSpeed * pieces[i].rot[0]);
             PSMTXConcat(pieces[i].mtx, rot, pieces[i].mtx);
@@ -131,10 +128,10 @@ void ConfettiField::Update() {
             pieces[i].active = 1;
             PSMTXIdentity(pieces[i].mtx);
             pieces[i].mtx[2][3] = 15.0f * Rand48() + (-25.0f);
-            z = -pieces[i].mtx[2][3];
+            float z = -pieces[i].mtx[2][3];
             float x = z * tx;
-            y = t * z;
-            lo = -x;
+            float y = t * z;
+            float lo = -x;
             float range = x - lo;
             float r = Rand64();
             pieces[i].mtx[0][3] = range * r + lo;
@@ -152,8 +149,6 @@ void ConfettiField::Update() {
  * with the preview light and the orthographic camera. */
 void ConfettiField::Draw() {
     Mtx view;
-    Mtx m;
-    ConfettiColor c;
     float z = 0.0f;
 
     if (OrthoCam_GetView() == 0) {
@@ -173,6 +168,8 @@ void ConfettiField::Draw() {
     GXSetCurrentMtx(GX_PNMTX0);
     for (int i = 0; i < CONFETTI_PIECES; i++) {
         if (pieces[i].active) {
+            ConfettiColor c;
+            Mtx m;
             PSMTXConcat(view, pieces[i].mtx, m);
             GXLoadPosMtxImm(m, GX_PNMTX0);
             c.rgba = kConfettiColors[pieces[i].color];

@@ -44,11 +44,11 @@ void DbgConsole_Clear(void) {
 /* Draws the grid, one overlay text row a line. */
 void DbgConsole_Flush(void) {
     unsigned int x;
-    char line[256];
     if (g_dbgConsoleBuf == 0) {
         return;
     }
     for (unsigned int y = 0; y < g_dbgConsoleRows; y++) {
+        char line[256];
         line[0] = 0;
         for (x = 0; x < g_dbgConsoleCols; x++) {
             strncat(line, &g_dbgConsoleBuf[y * g_dbgConsoleCols + x], 1);

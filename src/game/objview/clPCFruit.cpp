@@ -37,12 +37,12 @@ void clPCFruit::Update() {
 
 /* Draws each fruit joint within view (radius 200). */
 void clPCFruit::Draw() {
-    Vec v;
 
     if (model == 0 || joint == 0) {
         return;
     }
     for (HSD_JObj *jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
+        Vec v;
         HSD_JObjGetTranslation(jobj, &v);
         if (Cull_SphereVisible(&v, 200.0f)) {
             model->RenderJObjEx(jobj, 7);
