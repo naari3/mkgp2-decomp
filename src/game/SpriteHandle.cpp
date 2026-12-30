@@ -873,6 +873,16 @@ void SpriteHandle_RecomputeCull(int h) {
     }
 }
 
+/* Widens the range min to max so that it holds v. */
+static inline void Extend(float &min, float &max, float v) {
+    if (v < min) {
+        min = v;
+    }
+    if (max < v) {
+        max = v;
+    }
+}
+
 /* Draws nothing (callbackOn 0) when all four corners lie off one side of the
  * 640 x 480 screen. */
 void SpriteHandle::UpdateCull() {
@@ -882,19 +892,9 @@ void SpriteHandle::UpdateCull() {
     float maxY = corner[0][1];
     for (int i = 0; i < 4; i++) {
         float x = corner[i][0];
-        if (x < minX) {
-            minX = x;
-        }
-        if (maxX < x) {
-            maxX = x;
-        }
+        Extend(minX, maxX, x);
         float y = corner[i][1];
-        if (y < minY) {
-            minY = y;
-        }
-        if (maxY < y) {
-            maxY = y;
-        }
+        Extend(minY, maxY, y);
     }
     callbackOn = 1;
     if (640.0f < minX) {

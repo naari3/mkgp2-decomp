@@ -183,6 +183,13 @@ static const char *sHandleFiles[CHARA_COUNT][4] = {
     "mametch_b_tamb_r.dat"
 };
 
+/* A count that went below 0 starts from 0 again. */
+static inline void KeepPositive(int &count) {
+    if (count < 0) {
+        count = 0;
+    }
+}
+
 /* The robot driver's motion models (s_specialCharacterEntries). */
 static const char *sRoboMarioMotionFiles[49] = {
     "robo_mario_handle.dat",
@@ -360,18 +367,10 @@ void ItemUseStats::Decrement(int category)
         dropped--;
         break;
     }
-    if (selfUse < 0) {
-        selfUse = 0;
-    }
-    if (hammer < 0) {
-        hammer = 0;
-    }
-    if (thrown < 0) {
-        thrown = 0;
-    }
-    if (dropped < 0) {
-        dropped = 0;
-    }
+    KeepPositive(selfUse);
+    KeepPositive(hammer);
+    KeepPositive(thrown);
+    KeepPositive(dropped);
 }
 
 ItemClassRow *GetItemDataEntry_Bounded(int id)
