@@ -764,6 +764,61 @@ void ItemGridState::InitSprites() {
     phase = ItemGridState::PHASE_OPEN;
 }
 
+/* The panel and the head of the player's character. */
+inline void ItemSelectState::CreatePanel(ResCtrl &plate) {
+    plate.resId = RES_ITEMSEL_PANEL;
+    plate.centered = 1;
+    plate.x = 322.0f;
+    plate.y = 290.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_PANEL] = plate.CreateHandle(5);
+    plate.Clear();
+    plate.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
+    plate.centered = 1;
+    plate.x = 532.0f;
+    plate.y = 186.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_HEAD] = plate.CreateHandle(6);
+}
+
+/* The line that asks for three items, transparent at first. */
+inline void ItemSelectState::CreatePrompt() {
+    prompt = new TextManager;
+    if (!isEnglishVersion())
+        prompt->SetTexture("アイテムを３つ選んで下さい");
+    else {
+        prompt->advance = -4.7f;
+        prompt->SetTexture("3 items will be selected");
+    }
+    prompt->font = 1;
+    prompt->SetPos(123.0f, 194.0f);
+    prompt->ApplyAlign();
+    prompt->color = 0xffffff00;
+}
+
+/* The bar over the cursor's row and the heading of the own items. */
+inline void ItemSelectState::CreateBar(ResCtrl &plate) {
+    plate.Clear();
+    plate.blendMode = GX_BM_BLEND;
+    plate.blendSrc = GX_BL_ONE;
+    plate.blendDst = GX_BL_ONE;
+    plate.resId = RES_ITEMSEL_BAR;
+    plate.centered = 1;
+    plate.x = 320.0f;
+    plate.y = 230.0f;
+    plate.z = 1.0f;
+    plate.scaleX = 1.1f;
+    plate.scaleY = 1.0f;
+    sprites[SPRITE_BAR] = plate.CreateHandle(6);
+    plate.Clear();
+    plate.resId = RES_ITEMSEL_OWN_ITEMS;
+    plate.centered = 1;
+    plate.x = 532.0f;
+    plate.y = 207.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_OWN_ITEMS] = plate.CreateHandle(6);
+}
+
 /* Makes the panel, the table of 6 x 11 item tiles (unknown until owned), the
  * character's head and the dimming sprite, all hidden. */
 ItemSelectState::ItemSelectState() {
@@ -786,34 +841,12 @@ ItemSelectState::ItemSelectState() {
     PreloadResource(RES_ITEMSEL_OWN_ITEMS);
     PreloadResource(RES_ITEMSEL_BAR);
     ResCtrl plate;
-    plate.resId = RES_ITEMSEL_PANEL;
-    plate.centered = 1;
-    plate.x = 322.0f;
-    plate.y = 290.0f;
-    plate.z = 1.0f;
-    sprites[SPRITE_PANEL] = plate.CreateHandle(5);
-    plate.Clear();
-    plate.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
-    plate.centered = 1;
-    plate.x = 532.0f;
-    plate.y = 186.0f;
-    plate.z = 1.0f;
-    sprites[SPRITE_HEAD] = plate.CreateHandle(6);
+    CreatePanel(plate);
     for (int i = 0; i < SPRITE_COUNT; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    prompt = new TextManager;
-    if (!isEnglishVersion())
-        prompt->SetTexture("アイテムを３つ選んで下さい");
-    else {
-        prompt->advance = -4.7f;
-        prompt->SetTexture("3 items will be selected");
-    }
-    prompt->font = 1;
-    prompt->SetPos(123.0f, 194.0f);
-    prompt->ApplyAlign();
-    prompt->color = 0xffffff00;
+    CreatePrompt();
     PlayerData *player = &g_playerData;
     for (int row = 0; row < 6; row++) {
         for (int col = 0; col < 11; col++) {
@@ -824,25 +857,7 @@ ItemSelectState::ItemSelectState() {
             itemSprites[idx] = MakeCell(resource, &choiceY[row]);
         }
     }
-    plate.Clear();
-    plate.blendMode = GX_BM_BLEND;
-    plate.blendSrc = GX_BL_ONE;
-    plate.blendDst = GX_BL_ONE;
-    plate.resId = RES_ITEMSEL_BAR;
-    plate.centered = 1;
-    plate.x = 320.0f;
-    plate.y = 230.0f;
-    plate.z = 1.0f;
-    plate.scaleX = 1.1f;
-    plate.scaleY = 1.0f;
-    sprites[SPRITE_BAR] = plate.CreateHandle(6);
-    plate.Clear();
-    plate.resId = RES_ITEMSEL_OWN_ITEMS;
-    plate.centered = 1;
-    plate.x = 532.0f;
-    plate.y = 207.0f;
-    plate.z = 1.0f;
-    sprites[SPRITE_OWN_ITEMS] = plate.CreateHandle(6);
+    CreateBar(plate);
     {
         ResCtrl last;
         last.mode = RESCTRL_TEV_COLOR;

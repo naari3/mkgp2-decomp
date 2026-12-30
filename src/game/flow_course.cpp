@@ -238,21 +238,8 @@ int FlowCourse_GetCup(int i) {
     }
 }
 
-/* The repeated sprite arguments are float literals: a named constant read
- * twice is merged before the arguments are ordered, a literal is not. */
-clFlowCourse::clFlowCourse() {
-    int cup;
-    int sel;
-    int i;
-    short(*mapIds)[2];
-    SpriteSystem_EnsureInit();
-    if (!PCBComm_PackAndTriggerCardSnapshot()) {
-        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 161);
-    }
-    for (i = 0; i < 9; i++) {
-        PreloadResource(g_courseRowLayouts[i].thumb);
-        PreloadResource(g_courseRowLayouts[i].thumb + 6);
-    }
+/* Loads the pictures the course select shows besides the thumbnails. */
+static inline void PreloadTextures() {
     PreloadResource(RES_ROUND_BANNER_YI);
     PreloadResource(RES_ROUND_BANNER_GLOW);
     PreloadResource(RES_CUPSEL_ICON_YI);
@@ -270,6 +257,37 @@ clFlowCourse::clFlowCourse() {
     PreloadResource(RES_VS_ID_ICON_GLOW);
     PreloadResource(RES_VS_WAIT_BAR);
     PreloadResource(RES_VS_WAIT_BAR_GLOW);
+}
+
+/* The cup map and the first course's name, transparent until the intro is over. */
+inline void clFlowCourse::CreateMap() {
+    map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
+    mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
+    mapIdB = map->FindParam(RES_CUPSEL_NAME_YI);
+    int sel = selection;
+    int cup = sel / 2;
+    short(*mapIds)[2] = g_cupMapIds;
+    *mapIdA = mapIds[cup][0];
+    *mapIdB = mapIds[cup][1];
+    preview.Clear();
+    preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), sel % 2);
+    preview.Show(265.0f, 388.0f, 1.0f);
+    preview.SetColor(0xFFFFFF00);
+}
+
+/* The repeated sprite arguments are float literals: a named constant read
+ * twice is merged before the arguments are ordered, a literal is not. */
+clFlowCourse::clFlowCourse() {
+    int i;
+    SpriteSystem_EnsureInit();
+    if (!PCBComm_PackAndTriggerCardSnapshot()) {
+        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 161);
+    }
+    for (i = 0; i < 9; i++) {
+        PreloadResource(g_courseRowLayouts[i].thumb);
+        PreloadResource(g_courseRowLayouts[i].thumb + 6);
+    }
+    PreloadTextures();
     if (g_gameMode == GAMEMODE_TA) {
         SetSyncTarget(FLOW_COURSE);
     } else {
@@ -299,18 +317,7 @@ clFlowCourse::clFlowCourse() {
     timeLeft = 20.0f;
     left->SetPos(320.0f, 213.0f);
     right->SetPos(960.0f, 213.0f);
-    map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
-    mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
-    mapIdB = map->FindParam(RES_CUPSEL_NAME_YI);
-    sel = selection;
-    cup = sel / 2;
-    mapIds = g_cupMapIds;
-    *mapIdA = mapIds[cup][0];
-    *mapIdB = mapIds[cup][1];
-    preview.Clear();
-    preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), sel % 2);
-    preview.Show(265.0f, 388.0f, 1.0f);
-    preview.SetColor(0xFFFFFF00);
+    CreateMap();
     leftFrame = new Sprite(SPR_TAB_COURSESEL_EBG_LINE, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     rightFrame = new Sprite(SPR_TAB_COURSESEL_HBG_LINE, 1, 960.0f, 215.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     reverseMark = new ReverseMark;

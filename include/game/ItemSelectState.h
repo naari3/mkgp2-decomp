@@ -4,6 +4,7 @@
 #include "game/types/RefillChoice.h"
 
 struct PlayerData;
+struct ResCtrl;
 struct ItemSelectState {
     RefillChoice *refill;  /* the item chooser (cursor and the items picked) */
     /* groups[]; SELECT_PICK is the first of the three picked items. */
@@ -29,6 +30,9 @@ struct ItemSelectState {
     unsigned char doneFlag,shownFlag,pad15a[2];
     struct Slot { int col, row, item; } slots[3];
     ItemSelectState();
+    void CreatePanel(ResCtrl &plate);
+    void CreatePrompt();
+    void CreateBar(ResCtrl &plate);
     ~ItemSelectState();
     void Update();
     void MoveArrows();
