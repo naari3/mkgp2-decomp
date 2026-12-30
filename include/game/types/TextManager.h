@@ -4,7 +4,7 @@
 /*
  * A line of glyph text drawn by TextRenderer_Draw. The setters are the
  * members below (SetPos, SetPosZ, SetScale, SetAngle, SetAlign, SetMode,
- * SetTexture / SetTextureW = glyphs).
+ * SetText / SetTextW: the glyphs, from a printf format).
  *
  * The constructor is inline: Init (0x801F93F8, a plain member: it does not
  * return this) fills the fields. Where a unit needs it out of line
@@ -38,8 +38,8 @@ struct TextManager {
     void ApplyAlign();
     void SetAlign(int align);
     void SetMode(int mode);
-    void SetTextureW(const void *format, ...); /* callers pass SJIS strings and UTF-16 names alike */
-    void SetTexture(const char *format, ...);
+    void SetTextW(const void *format, ...); /* callers pass SJIS strings and UTF-16 names alike */
+    void SetText(const char *format, ...);
     void SetAngle(float angle);
     void SetScale(float sx, float sy);
     void SetPosZ(float x, float y, float z);
@@ -51,7 +51,6 @@ struct TextManager {
     }
     void PositionOffsetText(const Vec2 &position, float offset, float slide);
     void DecodeText(char *cursor);
-    void SetText(const char *s);
     float Advance(float gap);
 };
 

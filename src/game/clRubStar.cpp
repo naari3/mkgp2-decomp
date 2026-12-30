@@ -68,7 +68,7 @@ clRubStar::clRubStar()
     rc.Clear();
     CreateBox(sprites[1], rc, sOffsets[1]);
     text = new TextManager;
-    text->SetTexture("");
+    text->SetText("");
     text->SetPos(sBase.x + sOffsets[2].x, sBase.y + sOffsets[2].y);
 }
 
@@ -202,9 +202,9 @@ void clRubStar::Refresh() {
             sprites[1]->SetResource(RES_BLANK);
         }
         if (name[0] != 0xFFFF) {
-            text->SetTextureW(name);
+            text->SetTextW(name);
         } else {
-            text->SetTexture(tex);
+            text->SetText(tex);
         }
         fader->Set(0.0f, 1.0f, 10);
         DebugPrintf("Super Star Start!!\n");

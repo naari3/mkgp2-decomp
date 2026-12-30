@@ -85,16 +85,16 @@ typedef nsMenuUtil::clStringNode TextNode;
         t.advance = -2.0f;                                       \
         t.color = 0xFFFFFFFF;                                           \
         t.SetPos(320.0f, 240.0f);                    \
-        t.SetTexture(GetLangText(LANG_CALL_ATTENDANT));         \
+        t.SetText(GetLangText(LANG_CALL_ATTENDANT));         \
         t.ApplyAlign();                                                \
         TextRenderer::GetInstance()->Draw(&t, 7);                              \
         t.SetPos(320.0f, 270.0f);                    \
-        t.SetTexture(TEX);                                     \
+        t.SetText(TEX);                                     \
         t.ApplyAlign();                                                \
         TextRenderer::GetInstance()->Draw(&t, 7);                              \
         if (COND) {                                                     \
             t.SetPos(320.0f, 300.0f);                \
-            t.SetTexture("E%d", CODE);                         \
+            t.SetText("E%d", CODE);                         \
             t.ApplyAlign();                                            \
             TextRenderer::GetInstance()->Draw(&t, 7);                          \
         }                                                               \

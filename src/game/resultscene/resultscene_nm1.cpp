@@ -136,7 +136,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     anims[1]->sprite->SetLoop(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
-    texts[0]->SetTexture(teSingleton<clRankLog>::GetInstance()->GetTitleName(title, rank, charId, character));
+    texts[0]->SetText(teSingleton<clRankLog>::GetInstance()->GetTitleName(title, rank, charId, character));
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
     texts[0]->SetAlign(1);
@@ -146,7 +146,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     }
     texts[0]->ApplyAlign();
     texts[1] = new TextManager;
-    texts[1]->SetTexture(teSingleton<clRankLog>::GetInstance()->GetTitleNameGlobal());
+    texts[1]->SetText(teSingleton<clRankLog>::GetInstance()->GetTitleNameGlobal());
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
     texts[1]->advance = -1.0f;

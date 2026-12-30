@@ -668,7 +668,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             Draw2D_TextF1Alpha(0, 287.0f, 395.0f, alpha, Item_GetLocalizedName(item));
         }
     } else {
-        tm.SetTexture(Item_GetLocalizedName(item));
+        tm.SetText(Item_GetLocalizedName(item));
         if (col != 0) {
             unsigned char r = (int)(255.0f * col->r);
             unsigned char g = (int)(255.0f * col->g);
@@ -692,9 +692,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         tm.Init();
         if (!isEnglishVersion()) {
-            tm.SetTexture("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
+            tm.SetText("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {
-            tm.SetTexture("%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
+            tm.SetText("%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
         }
         tm.font = 1;
         tm.SetPos(44.0f, 325.0f);

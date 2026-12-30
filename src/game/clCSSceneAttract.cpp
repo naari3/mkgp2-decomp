@@ -3701,8 +3701,8 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     text[0].font = 0;
     text[1].font = 0;
     AmInfo *info = AmSys_GetInfo();
-    text[0].SetTexture("MAIN  BD ID %s", info->serial);
-    text[1].SetTexture("MEDIA BD ID %s", info->mbSerial);
+    text[0].SetText("MAIN  BD ID %s", info->serial);
+    text[1].SetText("MEDIA BD ID %s", info->mbSerial);
     state = st;
     timer = 0;
     switch (st) {
@@ -4320,8 +4320,8 @@ inline clCSPartsSales::clCSPartsSales(int playBgm)
     arr[0].font = 0;
     arr[1].font = 0;
     AmInfo *info = AmSys_GetInfo();
-    arr[0].SetTexture("MAIN  BD ID %s", info->serial);
-    arr[1].SetTexture("MEDIA BD ID %s", info->mbSerial);
+    arr[0].SetText("MAIN  BD ID %s", info->serial);
+    arr[1].SetText("MEDIA BD ID %s", info->mbSerial);
     list = new SprScene;
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {

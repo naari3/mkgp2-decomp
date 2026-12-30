@@ -286,7 +286,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text = new TextManager;
     text->font = 1;
     text
-        ->SetTexture(GetLangText(
+        ->SetText(GetLangText(
             LANG_WAIT_OTHERS)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(SPR_ANI_OK_BUTTON, SPR_ANI_CANSEL_BUTTON, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);

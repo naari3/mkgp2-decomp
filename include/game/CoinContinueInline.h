@@ -33,9 +33,9 @@ inline CoinContinue::CoinContinue()
     objs.push_back(o);
     TextManager tmp;
     tmp.font = 1;
-    tmp.SetTexture((const char *)GetLangText(LANG_SAVE_PASSWORD));
+    tmp.SetText((const char *)GetLangText(LANG_SAVE_PASSWORD));
     TexMgr_Apply(&tmp);
-    tmp.SetTexture((const char *)TaPassword_GetText());
+    tmp.SetText((const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);
 }
 

@@ -119,9 +119,9 @@ clEName3D::clEName3D(KartDriver *k, int p) {
         }
     }
     if (wname[0] == 0xFFFF) {
-        text->SetTexture(name);
+        text->SetText(name);
     } else {
-        text->SetTextureW(wname);
+        text->SetTextW(wname);
     }
     if (g_gameMode == GAMEMODE_VS) {
         battle = 1;

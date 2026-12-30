@@ -327,17 +327,17 @@ int DrawLinkErrorOverlay(void)
     tex.SetColor(-1);
     tex.SetPos(202.0f, 210.0f);
     if (isEnglishVersion() == 0) {
-        tex.SetTexture("係員を呼んでください");
+        tex.SetText("係員を呼んでください");
     } else {
-        tex.SetTexture("Please call an attendant.");
+        tex.SetText("Please call an attendant.");
         tex.SetPos(102.0f, 210.0f);
     }
     TextRenderer::GetInstance()->Draw(&tex, 0);
     tex.SetPos(178.0f, 242.0f);
     if (isEnglishVersion() == 0) {
-        tex.SetTexture("通信エラーが発生しました");
+        tex.SetText("通信エラーが発生しました");
     } else {
-        tex.SetTexture("   Link error occurred.");
+        tex.SetText("   Link error occurred.");
         tex.SetPos(128.0f, 242.0f);
     }
     TextRenderer::GetInstance()->Draw(&tex, 0);

@@ -219,7 +219,7 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS));
+    tm.SetText(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS));
     TexMgr_Apply(&tm);
     resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
@@ -813,7 +813,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
         ++anims;
         ++k;
     }
-    texMgr->SetTexture(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS));
+    texMgr->SetText(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS));
     texMgr->SetPos(100.0f, 389.0f);
     texMgr->advance = isEnglishVersion() == 0 ? -2.0f : -2.5f;
 }

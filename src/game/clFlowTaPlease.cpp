@@ -75,11 +75,11 @@ clFlowTaPlease::clFlowTaPlease() :
     selection = -1;
     SetupBgSprites(0);
     text = new C8Text;
-    text->SetTexture(Item_GetLocalizedName(ITEM_TRIPLE_KINOKO));
+    text->SetText(Item_GetLocalizedName(ITEM_TRIPLE_KINOKO));
     text->color = 0xE02020FF;
     for (int i = 0; i < 3; i++) {
         texts[i] = new C8Text;
-        texts[i]->SetTexture(Item_GetShortDescription(ITEM_TRIPLE_KINOKO, i));
+        texts[i]->SetText(Item_GetShortDescription(ITEM_TRIPLE_KINOKO, i));
     }
     params[0] = sprite->FindParam(RES_BLANK);
     params[1] = sprite->FindParam(RES_SYSFONT_DIGIT_0);

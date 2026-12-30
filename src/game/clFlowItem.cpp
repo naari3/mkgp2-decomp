@@ -442,9 +442,9 @@ ItemPicker::ItemPicker() {
             else id = g_itemGridIds[row][column];
             if (player->unlockFlags[id] == 1) {
                 int descriptor = player->ResolveUnlockedIdByIndex(id);
-                text.SetTexture(Item_GetShortDescription(descriptor, 0));
+                text.SetText(Item_GetShortDescription(descriptor, 0));
                 TexMgr_Apply(&text);
-                text.SetTexture(Item_GetShortDescription(descriptor, 1));
+                text.SetText(Item_GetShortDescription(descriptor, 1));
             }
         }
     }
@@ -522,10 +522,10 @@ void ItemPicker::Update() {
                 int row = this->row;
                 int column = this->column;
                 int descriptor = player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, column, row));
-                text[0]->SetTexture(Item_GetLocalizedName(descriptor));
-                text[1]->SetTexture(Item_GetShortDescription(descriptor, 0));
-                text[2]->SetTexture(Item_GetShortDescription(descriptor, 1));
-                text[3]->SetTexture(Item_GetShortDescription(descriptor, 2));
+                text[0]->SetText(Item_GetLocalizedName(descriptor));
+                text[1]->SetText(Item_GetShortDescription(descriptor, 0));
+                text[2]->SetText(Item_GetShortDescription(descriptor, 1));
+                text[3]->SetText(Item_GetShortDescription(descriptor, 2));
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
@@ -608,7 +608,7 @@ LastItemsPrompt::LastItemsPrompt() {
     for (int row = 0; row < 3; ++row) {
         for (int col = 0; col < 4; ++col) {
             texts[row][col] = new TextManager;
-            texts[row][col]->SetTexture("");
+            texts[row][col]->SetText("");
             texts[row][col]->advance = -1.0f;
         }
     }
@@ -760,10 +760,10 @@ void LastItemsPrompt::InitSprites() {
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0, texts[i][1], pos);
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0 + 2, texts[i][2], pos);
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0 + 4, texts[i][3], pos);
-        texts[i][0]->SetTexture(Item_GetLocalizedName(item));
-        texts[i][1]->SetTexture(Item_GetShortDescription(item, 0));
-        texts[i][2]->SetTexture(Item_GetShortDescription(item, 1));
-        texts[i][3]->SetTexture(Item_GetShortDescription(item, 2));
+        texts[i][0]->SetText(Item_GetLocalizedName(item));
+        texts[i][1]->SetText(Item_GetShortDescription(item, 0));
+        texts[i][2]->SetText(Item_GetShortDescription(item, 1));
+        texts[i][3]->SetText(Item_GetShortDescription(item, 2));
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
@@ -795,10 +795,10 @@ inline void ItemSelectState::CreatePanel(ResCtrl &plate) {
 inline void ItemSelectState::CreatePrompt() {
     prompt = new TextManager;
     if (!isEnglishVersion())
-        prompt->SetTexture("アイテムを３つ選んで下さい");
+        prompt->SetText("アイテムを３つ選んで下さい");
     else {
         prompt->advance = -4.7f;
-        prompt->SetTexture("3 items will be selected");
+        prompt->SetText("3 items will be selected");
     }
     prompt->font = 1;
     prompt->SetPos(123.0f, 194.0f);
@@ -1038,7 +1038,7 @@ void ItemSelectState::Update() {
 inline void ItemPicker::InitTexts() {
     for (int i = 0; i < 4; ++i) {
         text[i] = new TextManager;
-        text[i]->SetTexture("");
+        text[i]->SetText("");
         text[i]->advance = -1.0f;
         text[i]->ApplyAlign();
     }

@@ -95,7 +95,7 @@ FlowPanel::FlowPanel() {
     FlowPanel_GetTextStyle(advance, scale);
     for (int i = 0; i < 3; i++) {
         texts[i] = new TextManager;
-        texts[i]->SetTexture("");
+        texts[i]->SetText("");
         texts[i]->advance = advance;
         texts[i]->font = 1;
         texts[i]->SetScale(scale, scale);
@@ -137,7 +137,7 @@ inline void FlowPanel::ClosePanel() {
         frame->SetAnimTime(0.0f);
         frame->layer = layer;
         for (int i = 0; i < 3; i++) {
-            texts[i]->SetTexture("");
+            texts[i]->SetText("");
             texts[i]->color = 0xFFFFFF00;
         }
         icons[1]->Clear();
@@ -373,9 +373,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     }
     frame->SetPos(g_flowPanelOffsets[PANEL_ORIGIN].x, g_flowPanelOffsets[PANEL_ORIGIN].y);
     frame->layer = layer;
-    texts[0]->SetTexture(entry->text[0]);
-    texts[1]->SetTexture(entry->text[1]);
-    texts[2]->SetTexture(entry->text[2]);
+    texts[0]->SetText(entry->text[0]);
+    texts[1]->SetText(entry->text[1]);
+    texts[2]->SetText(entry->text[2]);
     for (i = 0; i < 3; ++i) {
         texts[i]->SetAlign(entry->align);
     }
@@ -458,7 +458,7 @@ void FlowPanel::Close() {
     frame->SetAnimTime(0.0f);
     frame->layer = layer;
     for (int i = 0; i < 3; i++) {
-        texts[i]->SetTexture("");
+        texts[i]->SetText("");
         texts[i]->color = -0x100;
     }
     icons[1]->Clear();
@@ -513,7 +513,7 @@ void FlowPanel::SetPos(float x, float y) {
     }
 }
 
-void FlowPanel::SetText(const char *text, int idx) { texts[idx]->SetTexture(text); }
+void FlowPanel::SetText(const char *text, int idx) { texts[idx]->SetText(text); }
 
 void FlowPanel_GetTextStyle(float &advance, float &scale) {
     scale = 0.9f;

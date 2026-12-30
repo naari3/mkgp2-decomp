@@ -188,7 +188,7 @@ clFlowRoulette::clFlowRoulette() :
     for (i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
             textures[i][j] = new TextManager;
-            textures[i][j]->SetTexture("test");
+            textures[i][j]->SetText("test");
         }
         for (int k = 1; k < 4; k++) {
             textures[i][k]->advance = -1.0f;
@@ -278,10 +278,10 @@ clFlowRoulette::clFlowRoulette() :
         }
     }
     for (i = 0; i < 3; ++i) {
-        textures[i][0]->SetTexture(Item_GetLocalizedName(selected[i]));
-        textures[i][1]->SetTexture(Item_GetShortDescription(selected[i], 0));
-        textures[i][2]->SetTexture(Item_GetShortDescription(selected[i], 1));
-        textures[i][3]->SetTexture(Item_GetShortDescription(selected[i], 2));
+        textures[i][0]->SetText(Item_GetLocalizedName(selected[i]));
+        textures[i][1]->SetText(Item_GetShortDescription(selected[i], 0));
+        textures[i][2]->SetText(Item_GetShortDescription(selected[i], 1));
+        textures[i][3]->SetText(Item_GetShortDescription(selected[i], 2));
         for (int j = 0; j < 4; ++j) {
             TexMgr_Apply(textures[i][j]);
         }

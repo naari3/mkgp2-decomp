@@ -245,13 +245,13 @@ void clRsCardT1::DrawError() {
     text.advance = -2.0f;
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
-    text.SetTexture(GetLangText(LANG_CALL_ATTENDANT));
+    text.SetText(GetLangText(LANG_CALL_ATTENDANT));
     DrawAligned(text);
     text.SetPos(320.0f, 270.0f);
-    text.SetTexture(GetLangText(g_printErrorCaptions[error].texture));
+    text.SetText(GetLangText(g_printErrorCaptions[error].texture));
     DrawAligned(text);
     text.SetPos(320.0f, 300.0f);
-    text.SetTexture("E%d", g_printErrorCaptions[error].code);
+    text.SetText("E%d", g_printErrorCaptions[error].code);
     DrawAligned(text);
 }
 

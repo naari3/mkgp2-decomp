@@ -131,7 +131,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(RES_TITLE_KART_SELECT);
     classText = new TextManager;
-    classText->SetTexture(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS));
+    classText->SetText(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS));
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     enhancedMark.resId = RES_COIN_PRIZE_TUNE;

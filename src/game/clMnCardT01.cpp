@@ -66,9 +66,9 @@ clMnCardT01::clMnCardT01(int id) :
     texts[1].SetPos(116.0f, 116.0f);
     texts[2].SetPos(116.0f, 140.0f);
     int jp = isEnglishVersion() != 0;
-    texts[0].SetTexture(g_noCardWarningText[jp][0]);
-    texts[1].SetTexture(g_noCardWarningText[jp][1]);
-    texts[2].SetTexture(g_noCardWarningText[jp][2]);
+    texts[0].SetText(g_noCardWarningText[jp][0]);
+    texts[1].SetText(g_noCardWarningText[jp][1]);
+    texts[2].SetText(g_noCardWarningText[jp][2]);
     if (jp == 1) {
         for (int i = 0; i < 3; i++) {
             texts[i].advance = -2.0f;

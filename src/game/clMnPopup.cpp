@@ -265,7 +265,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     texts = new TextManager[4];
     for (int i = 0; i < 4; i++) {
         texts[i].font = 1;
-        texts[i].SetTexture(MsgPopup_GetText(msg, i));
+        texts[i].SetText(MsgPopup_GetText(msg, i));
     }
 }
 
@@ -403,7 +403,7 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::run() {
-    texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.options.coin != 0), 1), g_popupCoinValue);
+    texts[1].SetText(MsgPopup_GetText(msgId + (g_backupData.options.coin != 0), 1), g_popupCoinValue);
     clMnPopup::run();
 }
 

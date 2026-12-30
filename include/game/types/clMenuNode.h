@@ -145,7 +145,7 @@ public:
         tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
         text.font = 1;
         text.SetAlign(1);
-        text.SetTextureW(str);
+        text.SetTextW(str);
         text.ApplyAlign();
         red = 255;
         green = 255;
@@ -158,7 +158,7 @@ public:
         tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
         text.font = 1;
         text.SetAlign(1);
-        text.SetTexture(str);
+        text.SetText(str);
         text.ApplyAlign();
         red = 255;
         green = 255;

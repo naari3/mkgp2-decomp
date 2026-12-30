@@ -161,9 +161,9 @@ struct clMnSelYes : clMnYesNoInterface {
         glowScaleY->Set(0.5f, 0.5f, 1);
         texts = new TextManager[2];
         texts[0].font = 1;
-        texts[0].SetTexture(text0);
+        texts[0].SetText(text0);
         texts[1].font = 1;
-        texts[1].SetTexture(text1);
+        texts[1].SetText(text1);
         creditReady = 0;
     }
     ~clMnSelYes();
@@ -182,9 +182,9 @@ struct clMnSelNo : clMnYesNoInterface {
         PreloadResource(RES_SEL3_NO);
         texts = new TextManager[2];
         texts[0].font = 1;
-        texts[0].SetTexture(text0);
+        texts[0].SetText(text0);
         texts[1].font = 1;
-        texts[1].SetTexture(text1);
+        texts[1].SetText(text1);
     }
     ~clMnSelNo();
     virtual void Finish();

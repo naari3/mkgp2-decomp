@@ -23,11 +23,11 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     texts[0].font = 1;
     if (isEnglishVersion() == 0) {
         x = 200.0f;
-        texts[0].SetTexture("係員を呼んでください");
+        texts[0].SetText("係員を呼んでください");
     } else {
         x = 320.0f;
         texts[0].SetAlign(1);
-        texts[0].SetTexture("Please call an attendant");
+        texts[0].SetText("Please call an attendant");
         texts[0].ApplyAlign();
     }
     texts[0].SetPos(x, 200.0f);
@@ -35,22 +35,22 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     if (g_cardErrorAction == CARDACT_CARD_EMPTY) {
         if (isEnglishVersion() == 0) {
             x = 212.0f;
-            texts[1].SetTexture("カードがありません");
+            texts[1].SetText("カードがありません");
         } else {
             x = 320.0f;
             texts[1].SetAlign(1);
-            texts[1].SetTexture("CARD EMPTY");
+            texts[1].SetText("CARD EMPTY");
             texts[1].ApplyAlign();
         }
         texts[1].SetPos(x, 260.0f);
     } else {
         if (isEnglishVersion() == 0) {
             x = 200.0f;
-            texts[1].SetTexture("エラーコード：E%02d", g_cardErrorCode);
+            texts[1].SetText("エラーコード：E%02d", g_cardErrorCode);
         } else {
             x = 320.0f;
             texts[1].SetAlign(1);
-            texts[1].SetTexture("ERROR CODE：E%02d", g_cardErrorCode);
+            texts[1].SetText("ERROR CODE：E%02d", g_cardErrorCode);
             texts[1].ApplyAlign();
         }
         texts[1].SetPos(x, 260.0f);

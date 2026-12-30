@@ -133,7 +133,7 @@ inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsig
     float x = this->x + part->x;
     const char *label = part->text;
     TextManager t;
-    t.SetTexture(label);
+    t.SetText(label);
     t.SetPos(x, y);
     unsigned char bits = (int)(255.0f * alpha);
     t.advance = -1.0f;

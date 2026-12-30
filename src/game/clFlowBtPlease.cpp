@@ -280,7 +280,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     mark->SetLoop(1);
     mark->layer = 7;
     front->SetPos(0.0f, 0.0f);
-    text0.SetTextureW(name);
+    text0.SetTextW(name);
     SpriteAnimSample pos;
     front->Sample(RES_BLANK, &pos);
     labelPos[0][0] = pos.x;
@@ -291,7 +291,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 6, RES_BLANK);
-    text2.SetTextureW(title);
+    text2.SetTextW(title);
     text2.advance = -2.0f;
     front->Sample(RES_SYSFONT_DIGIT_0 + 8, &pos);
     labelPos[1][0] = pos.x;
@@ -299,7 +299,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     text2.SetPos(pos.x, pos.y);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 8, RES_BLANK);
     text1.SetAlign(0);
-    text1.SetTexture("%03d", wins);
+    text1.SetText("%03d", wins);
     front->Sample(RES_SYSFONT_DIGIT_0 + 10, &pos);
     labelPos[2][0] = pos.x + PlateNameOffset();
     labelPos[2][1] = pos.y;

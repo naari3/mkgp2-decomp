@@ -1055,7 +1055,7 @@ inline void TextManager::DecodeText(char *cursor) {
 }
 
 /* Sets the text from a printf format. */
-void TextManager::SetTexture(const char *format, ...) {
+void TextManager::SetText(const char *format, ...) {
     char buffer[0x200];
     va_list args;
     int enabled = OSDisableInterrupts();
@@ -1068,7 +1068,7 @@ void TextManager::SetTexture(const char *format, ...) {
 
 /* The same from a card-name string (two-byte SJIS characters in shorts),
  * which is read back as bytes. */
-void TextManager::SetTextureW(const void *format, ...) {
+void TextManager::SetTextW(const void *format, ...) {
     unsigned short wideCopy[0x200];
     char buffer[0x200];
     va_list args;
