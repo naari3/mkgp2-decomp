@@ -59,9 +59,9 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
  * contents holds nothing (0), lets out a Boo (1, ITEM_TERESA) or
  * blows up (2, ITEM_BOMB_EXPLOSION). */
 static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *teresa;
 
     if (self->mode == ITEM_REACT_HIT_KART && sub->reboundHit != 0) {
+        ItemObject *teresa;
         self->DispatchHit(0, &self->position, sub->target);
         switch (sub->contents) {
         case EGG_EMPTY:

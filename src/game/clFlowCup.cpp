@@ -671,7 +671,6 @@ inline void clFlowCup::DrawChosenCup() {
 void clFlowCup::Draw() {
     int i;
     int j;
-    int k;
 
     DrawSprite(pageTitle);
     DrawSprite(pageBack);
@@ -712,6 +711,7 @@ void clFlowCup::Draw() {
     }
     DrawSprite(message);
     if (state == STATE_PAGE_TURN) {
+        int k;
         switchTitle->Draw();
         switchBack->Draw();
         switchCaption->Draw();

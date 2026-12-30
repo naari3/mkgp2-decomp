@@ -1177,7 +1177,6 @@ void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
     Vec2 uv[8];
-    FaceMtx copy;
     float rect[4];
     FaceDrawVec offset, eye;
     if (!kart) {
@@ -1287,6 +1286,7 @@ void clEFacePoly::DrawPoly() {
     }
     int kind = effect->anim;
     if (kind != -1) {
+        FaceMtx copy;
         BuildOverlayQuads(vertexBase, alternateBase, scale, translation, temporary, copy);
         Resource_LoadTexUV(sFaceSprites[kind], rect);
         offset.x += offset.x;

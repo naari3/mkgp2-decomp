@@ -222,7 +222,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Vec kpos;
     Vec root;
-    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -242,6 +241,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->target == 0) {
+        float groundY;
         self->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
             self->RideGround(groundY, sub->groundY);
@@ -277,8 +277,8 @@ enum GaragaCaptureSubStep {
 };
 
 static inline void PlaceMouth(ItemObject *self, ItemWorkCommon *sub) {
-    Mtx44 m;
     if (sub->fx) {
+        Mtx44 m;
         Matrix4_Identity(m);
         Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);

@@ -88,7 +88,6 @@ static inline void TickReact(ItemObject *self, OrbitItemWork *sub) {
  * ground; a kart that runs into it sets off a small explosion there. */
 void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
-    Vec wp;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -119,6 +118,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (sub->fx) {
+        Vec wp;
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         sub->fx->TipSparkPair_FollowItem(wp, self->scale, self->sprite.alpha);
         DrawEffect *fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);

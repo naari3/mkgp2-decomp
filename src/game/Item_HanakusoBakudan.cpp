@@ -190,7 +190,6 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     float kartMtx[4][4];
     float inv[4][4];
-    float m[4][4];
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -221,6 +220,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.y += -0.1f;
         }
     } else {
+        float m[4][4];
         if (sub->target->IsFirstPersonViewer()) {
             self->sprite.animated = 0;
         } else {

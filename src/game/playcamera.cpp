@@ -435,7 +435,6 @@ inline Vec ZeroVec()
 void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     float y;
     float x;
-    float lo;
     KartMovement *src;
 
     if (shake.IsActive() != 0) {
@@ -445,7 +444,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     if (lineCam != 0) {
         y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
         x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
-        lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
+        float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
         float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
         src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
@@ -674,10 +673,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 
 /* Steps the distance fade and returns the camera distance between lo and hi. */
 float clPlayCamera::FadedDistance(float lo, float hi) {
-    float ease;
     if (fadeMode == CAMFADE_NONE) {
         hi = lo;
     } else {
+        float ease;
         Float_StepDown(&fade, fadeStep, 0.0f);
         if (fadeMode == CAMFADE_TO_NEAR) {
             ease = 1.0f - sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));

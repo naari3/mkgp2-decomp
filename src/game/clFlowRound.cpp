@@ -203,12 +203,12 @@ inline void SprFlag::Hide() {
 
 /* Runs the fade, then the sprite. */
 inline void SprFlag::Update() {
-    float t;
 
     if (visible == 0) {
         return;
     }
     if (fadeFrame <= 8) {
+        float t;
         if (fadingOut == 0) {
             t = (float)fadeFrame / 8.0f;
         } else {

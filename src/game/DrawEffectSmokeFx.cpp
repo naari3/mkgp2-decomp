@@ -86,7 +86,6 @@ void Effect_HeartChild_Update(DrawEffect *self);
  * and a sphere (FXMODEL_SURPRISEBALL_*) growing and fading on their own
  * timings. */
 void Effect_SurpriseBall_Update(DrawEffect *self) {
-    Vec delta;
     int i;
     DrawEffectWork *group = &self->work;
     switch (self->state) {
@@ -128,6 +127,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
         return;
     }
     for (i = 0; i < 4; ++i) {
+        Vec delta;
         self->UpdateChild(group, &delta, i, &g_dustBurstCurves[i], &g_drawEffectCamera.eye);
     }
 }
@@ -291,7 +291,6 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     Vec childPos;
     float orientation;
     float tilt;
-    DrawEffect *child;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
     float scales[3] = { 0.8f, 0.6f, 0.4f };
@@ -317,7 +316,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
                 tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
                 break;
             }
-            child = ring->children[i];
+            DrawEffect *child = ring->children[i];
             Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
             Vec3_Scale(this->scale, &childPos, &childPos);
             Vec2_RotateX(&childPos, &childPos, tilt);
@@ -340,7 +339,6 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
 
 /* Spawned by HeartCompoundItem.cpp. */
 void Effect_Heart_Update(DrawEffect *self) {
-    float m[4][4];
     Vec pos;
 
     switch (self->state) {
@@ -362,6 +360,7 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
 
     if (self->work.driver != 0) {
+        float m[4][4];
         self->work.driver->GetRootMatrix44(m);
         Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
@@ -439,7 +438,6 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
  * and shows its live puffs at alpha. */
 void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     Vec anchor;
-    Vec offset;
     DrawEffect *puff;
 
     if (this == 0) {
@@ -449,6 +447,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     Vec3_Copy(&vel, &dir);
     DrawEffectWork *set = &work;
     for (int i = 0; i < 8; i++) {
+        Vec offset;
         puff = set->children[i];
         if (puff == 0 || !puff->work.puffState.active) {
             continue;
@@ -551,7 +550,6 @@ enum { OILPOOL_SHRINK = 2, OILPOOL_FADE = 3 };
  * overshoot, re-aligns to the ground slope whenever it moves, and shrinks or
  * fades on finish. */
 void Effect_OilPool_Update(DrawEffect *self) {
-    float m[4][4];
     int dirty = 0;
 
     switch (self->state) {
@@ -619,6 +617,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
     }
 
     if (dirty) {
+        float m[4][4];
         Matrix4_FromScale(m, self->scale);
         self->LayOnGround(m);
     }
@@ -713,7 +712,6 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     float childScaleA;
     float childScaleB;
     float riseHeight;
-    float lineFactor;
 
     if (this != 0) {
         DrawEffectWork *group = &work;
@@ -730,6 +728,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
             if (group->children[i] != 0) {
+                float lineFactor;
                 group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:

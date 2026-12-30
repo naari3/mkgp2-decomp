@@ -336,7 +336,6 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
     Vec currentKartPosition;
-    float height;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         ItemObject_GetGroundTypeAt(item->position, &context->groundY);
@@ -362,6 +361,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
+        float height;
         if (item->mode != ITEM_REACT_LANDED)
             item->velocity.y += -0.1f;
         item->FollowGround(height, context->groundY);

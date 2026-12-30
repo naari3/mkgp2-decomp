@@ -232,7 +232,6 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
-    float pitch;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -263,6 +262,7 @@ void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
     }
     Math_FAbs(Angle_Wrap(self->rotation.x));
     if (self->AdvanceFallingDrop(3.0f, &landed, &groundY) != 0 && landed != 0) {
+        float pitch;
         self->velocity.y *= -0.1f;
         pitch =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);

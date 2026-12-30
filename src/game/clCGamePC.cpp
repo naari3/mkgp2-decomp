@@ -122,7 +122,6 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
 inline void BiribiriObstacles::Update() {
     Vec nearest = { 0.0f, 0.0f, 0.0f };
     Vec camera = { 0.0f, 0.0f, 0.0f };
-    Vec away;
     float best = -1.0f;
     float dist;
 
@@ -146,6 +145,7 @@ inline void BiribiriObstacles::Update() {
         obstacles[i].center.y = 0.5f * (obstacles[i].a.y + obstacles[i].b.y) + 5.8f;
         obstacles[i].center.z = 0.5f * (obstacles[i].a.z + obstacles[i].b.z);
         if (obstacles[i].hit == 0) {
+            Vec away;
             if (best < 0.0f) {
                 nearest = obstacles[i].center;
                 PSVECSubtract(&nearest, &camera, &away);
@@ -275,10 +275,10 @@ clCGamePC::~clCGamePC() {
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of
  * its line; marks that gate touched and plays its sound. */
 inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
-    Vec offset;
 
     for (unsigned int i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         if (obstacles[i].hit == 0) {
+            Vec offset;
             PSVECSubtract(pos, &obstacles[i].a, &offset);
             float dot = PSVECDotProduct(&offset, &obstacles[i].direction);
             if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {

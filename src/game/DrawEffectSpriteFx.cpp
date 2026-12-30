@@ -494,7 +494,6 @@ void Effect_ParticleBurst_Draw(void *arg) {
     float y;
     float z;
     int red;
-    int green;
 
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
@@ -509,7 +508,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
             z = p->z - 1.0f;
             const unsigned char *color = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
             red = color[0];
-            green = color[1];
+            int green = color[1];
             int blue = color[2];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotZ(self->work.particles[i].rot, m, m);
@@ -619,18 +618,17 @@ void Effect_MagnetRing_DrawCb(void *arg) {
 void Effect_MagnetRing_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
     float m[4][4];
-    float xf[3][4];
     MagnetRingWork *fx;
     int i;
-    cLNormal3DWrap_Slot *slot;
 
     DrawEffect *actor = self->ring.slotB;
     fx = &self->ring;
     if (actor != 0) {
-        slot = actor->slot.slot;
+        cLNormal3DWrap_Slot *slot = actor->slot.slot;
         slot->SetColor(1.0f, 1.0f, 1.0f, self->slot.alpha);
         for (i = 0; i < 3; i++) {
-            float scale = 0.4f * fx->phases[i];
+                      float xf[3][4];
+  float scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
@@ -758,7 +756,6 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
         ctr[1].x = (pts[4].x + pts[5].x) / 2.0f;
         ctr[1].y = (pts[5].y + pts[6].y) / 2.0f;
         float uv0[2][2];
-        Vec out[4];
         int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
         Vec corner;
         if (self->work.handle[1] != -1) {
@@ -775,6 +772,7 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
         }
 
         if (self->work.handle[0] != -1) {
+            Vec out[4];
             int id = self->work.handle[0];
             int kind = Ribbon_GetKind(id);
 
@@ -1022,7 +1020,6 @@ void Item_OjamaScreen_Render(void *arg) {
     int i;
     int corner;
     Carrots *carrots = (Carrots *)self->work;
-    Vec out[2][3][4];
     float m34[3][3][4];
     float m[3][4][4];
 
@@ -1042,12 +1039,12 @@ void Item_OjamaScreen_Render(void *arg) {
     }
 
     if (SpriteFx_SetupGX()) {
+        Vec out[2][3][4];
         Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f }, { 1.58029f, 1.54501f, 0.18735999f },
                        { 1.58029f, 5.03625f, 0.18735999f },   { -1.61452f, 5.03625f, 0.18735999f },
                        { -1.61452f, 1.54501f, 0.087359995f }, { 1.58029f, 1.54501f, 0.087359995f },
                        { 1.58029f, 5.03625f, 0.087359995f }, { -1.61452f, 5.03625f, 0.087359995f } };
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
-        float uv[2][2];
         if (carrots->names[1] != -1) {
             if (!FaceEffect_IsEmblemId(carrots->names[0])) {
                 for (corner = 0; corner < 4; corner++) {
@@ -1070,6 +1067,7 @@ void Item_OjamaScreen_Render(void *arg) {
         }
         for (i = 1; i >= 0; i--) {
             if (carrots->names[i] != -1) {
+                float uv[2][2];
                 if (!Resource_LoadTexUV(carrots->names[i], uv[0])) {
                     return;
                 }
@@ -1095,7 +1093,6 @@ void Item_OjamaScreen_Render(void *arg) {
  * scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
 void Item_UsaMimiEars_Update(ItemObject *self) {
     float joint[4][4];
-    float m[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1130,6 +1127,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     }
 
     if (self->sprite.animated) {
+        float m[4][4];
         self->common.target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
@@ -1327,7 +1325,6 @@ void PompInkDrip_Render(void *arg) {
         float oldYaws[3] = {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)};
         float yaws[2] = {0.0f, DEG_TO_RAD(180.0f)};
         float m[4][4];
-        float m34[3][4];
         cLNormal3DWrap_Slot *wrap = self->work.children[1]->slot.slot;
         float sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
@@ -1337,6 +1334,7 @@ void PompInkDrip_Render(void *arg) {
         alpha *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, alpha);
         for (int i = 0; i < 2; i++) {
+            float m34[3][4];
             Vec pos;
             float pitch;
             float yaw;

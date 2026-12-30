@@ -828,7 +828,6 @@ inline void CourseBanner::Draw() {
  * banner of the course they picked. */
 void clFlowCourse::Draw() {
     int i;
-    int j;
 
     DrawSprite(left);
     DrawSprite(right);
@@ -855,6 +854,7 @@ void clFlowCourse::Draw() {
         nextArrow->Draw();
     }
     if (g_gameMode == GAMEMODE_VS) {
+        int j;
         for (j = 0; j < 4; j++) {
             icons[j]->ctrl.DrawOnce(icons[j]->layer);
         }

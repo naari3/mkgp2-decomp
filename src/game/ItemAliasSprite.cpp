@@ -29,7 +29,6 @@ static inline int ItemDesc_Row(int id) {
  * that ItemAlias_DestToSource writes (0 for item id 0). */
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
-    signed char aliasScratch;
 
     if (outAliasByte != 0) {
         *outAliasByte = 0;
@@ -37,6 +36,7 @@ int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
         descriptorIndex = ITEM_DESC_UNKNOWN;
     } else {
+        signed char aliasScratch;
         int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         if ((outAliasByte != 0) && (itemDestId != 0)) {
             *outAliasByte = aliasScratch;

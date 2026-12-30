@@ -418,7 +418,6 @@ static inline void SmokePiece_Setup(DrawEffect *self) {
  * and drifting with the kart it belongs to. */
 void Effect_SmokePiece_Update(DrawEffect *self) {
     Vec translation;
-    Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         SmokePiece_Setup(self);
@@ -446,6 +445,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     self->vel.y += 0.01f;
     self->Move();
     if (self->work.driver) {
+        Vec delta;
         self->work.driver->GetRootPosition(&translation);
         Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
         Vec3_Scale(self->work.piece.pull, &delta, &delta);
@@ -540,7 +540,6 @@ static inline void HitSplash_Setup(DrawEffect *self) {
  * work.hitSplash.big), spinning, thrown out along vel and moving with the kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *self) {
     Vec translation;
-    Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         HitSplash_Setup(self);
@@ -568,6 +567,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     }
     self->Move();
     if (self->work.driver) {
+        Vec delta;
         self->MoveWithKart(translation, delta);
     }
     if (self->work.item) {

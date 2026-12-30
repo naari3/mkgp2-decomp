@@ -272,7 +272,6 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
-    float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -291,6 +290,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (sub->directHit != 0) {
+        float gy;
         if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
             self->RideGround(gy, sub->floorY);
         }

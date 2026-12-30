@@ -253,7 +253,6 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     float root[4][4];
     Vec trans;
     Vec target;
-    Vec diff;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -308,6 +307,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         if (sub->blend == 1.0f) {
             Vec3_Copy(&self->position, &target);
         } else {
+            Vec diff;
             Vec3_Subtract_DestFirst(&diff, &target, &self->position);
             Vec3_Scale(sub->blend, &diff, &diff);
             Vec3_Add_DestFirst(&self->position, &self->position, &diff);

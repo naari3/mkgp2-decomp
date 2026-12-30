@@ -245,7 +245,6 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     float height;
     float stretchZ;
     float groundY;
-    float ring2GroundY;
 
     if (self == 0) {
         return;
@@ -354,6 +353,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     if (beam != 0) {
         float ring2Reach = reach - 5.0f;
         if (0.0f < ring2Reach) {
+            float ring2GroundY;
             Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
             Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);
             Vec3_Add_DestFirst(&place, &center, &ring2Offset);

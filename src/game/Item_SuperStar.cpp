@@ -119,7 +119,6 @@ enum SuperStarStep {
  * ITEM_LAUNCH_DISCARD removes it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
-    Vec place;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -156,6 +155,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
+        Vec place;
         Vec3_Copy(&place, &sub->anchor);
         place.y += sub->height;
         sub->driver->GetRootMatrix44(m);

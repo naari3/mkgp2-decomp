@@ -317,9 +317,9 @@ inline void DrawEffect::ChainBuildMatrix(float m[4][4])
 inline void DrawEffect::ChainUpdateEnds()
 {
     Vec edge;
-    Vec ends[2];
 
     if (this != 0) {
+        Vec ends[2];
         edge.z = 0.0f;
         edge.y = 0.0f;
         edge.x = -work.tireMark.halfWidth;
@@ -1149,7 +1149,6 @@ void KartFx_Smoke_Update(DrawEffect *self)
 {
     float root[4][4];
     Vec kartPos;
-    Vec diff;
     Vec pos;
 
     if (self->work.driver != 0) {
@@ -1178,6 +1177,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
     }
 
     if (self->work.driver != 0) {
+        Vec diff;
         Vec3_Subtract_DestFirst(&diff, &self->work.offset, &kartPos);
         float len = Vec3_Magnitude(&diff);
         if (len && self->work.smokeSpark.reach < len) {
@@ -1432,7 +1432,6 @@ static inline void SideWater_Setup(DrawEffect *self) {
 void KartFx_SideWater_Update(DrawEffect *self)
 {
     float root[4][4];
-    float scale[4][4];
     DrawEffect *controller;  /* the kart effect controller (KartFx_Master_Update) */
 
     switch (self->state) {
@@ -1472,6 +1471,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
     }
 
     if (self->slot.visible) {
+        float scale[4][4];
         int idx = self->variant;
 
         float height = g_subFlameCurves[idx].Evaluate(self->work.flame.frame);
@@ -1726,7 +1726,6 @@ void KartFx_Mud_Update(DrawEffect *self)
 void KartFx_GrassAhead_Update(DrawEffect *self)
 {
     float root[4][4];
-    float rot[4][4];
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1769,6 +1768,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     } else self->HideInFirstPerson();
 
     if (self->slot.visible && self->work.driver != 0) {
+        float rot[4][4];
         self->work.driver->GetRootMatrix44(root);
         Matrix4_Identity(rot);
         Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rot, rot);
@@ -1783,7 +1783,6 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
 void KartFx_GrassBehind_Update(DrawEffect *self)
 {
     float root[4][4];
-    float local[4][4];
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1805,6 +1804,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
         return;
     }
     if (self->work.driver != 0) {
+        float local[4][4];
         float x;
         float y;
 
@@ -1937,7 +1937,6 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     float root[4][4];
     float m[4][4];
     float t[4][4];
-    Vec slide;
 
     KartFxState *payload = &self->work.children[0]->kartFx;
 
@@ -1960,6 +1959,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
 
     if (self->slot.visible) {
+        Vec slide;
         Vec2_RotateY(&slide, &payload->travel, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
             Float_StepUp(&self->work.trail.scroll, 0.05f, 1.0f);
@@ -3928,7 +3928,6 @@ void Effect_FreezeKart_Update(DrawEffect *self)
  * kart's effect state frees it with `finished`. */
 void Effect_ItemSeal_Update(DrawEffect *self)
 {
-    float root[4][4];
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3957,6 +3956,7 @@ void Effect_ItemSeal_Update(DrawEffect *self)
         self->slot.visible = 0;
     }
     if (self->slot.visible) {
+        float root[4][4];
         self->work.driver->GetRootMatrix44(root);
         FollowMatrix(self, root);
     }
@@ -4216,7 +4216,6 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     float root[4][4];
     Vec trans;
     Vec follow;
-    Vec diff;
     Vec pos;
     float size;
 
@@ -4246,6 +4245,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     if (self->work.starTrail.reach == 0.0f) {
         Vec3_Copy(&follow, &trans);
     } else {
+        Vec diff;
         Vec3_Subtract_DestFirst(&diff, &self->work.origin, &trans);
         float len = Vec3_Magnitude(&diff);
         if (self->work.starTrail.reach < len) {

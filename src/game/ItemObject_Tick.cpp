@@ -765,7 +765,6 @@ void Item_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec rot;
-    Vec v;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -852,6 +851,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     self->sprite.TickAnim();
     self->GetMatrix44(m);
     if (w->fx != 0) {
+        Vec v;
         switch (self->kind) {
         case ITEM_WARIO_CAR:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
@@ -996,7 +996,6 @@ void Item_Tick_Powerup(ItemObject *self) {
     float jm[4][4];
     Vec ofs;
     Vec rot;
-    Vec v;
     HandheldItemWork *sub = (HandheldItemWork *)self->work;
 
     switch (self->state) {
@@ -1049,6 +1048,7 @@ void Item_Tick_Powerup(ItemObject *self) {
     self->sprite.TickAnim();
     self->GetMatrix44(m);
     if (sub->fx != 0) {
+        Vec v;
         switch (self->kind) {
         case ITEM_STAR:
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
@@ -1103,7 +1103,6 @@ void Item_Tick_Powerup(ItemObject *self) {
 /* The star (ITEM_STAR) once released. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
-    float m[4][4];
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1132,6 +1131,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     Angle_TurnBy(self->rotation.y, 20.0f);
 
     if (work->driver != 0) {
+        float m[4][4];
         work->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
@@ -1155,7 +1155,6 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
 /* With the coin sound, spins up off the kart (rising more slowly each frame),
  * then fades out; kept at its offset from the kart. */
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
-    float root[4][4];
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1175,6 +1174,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     sub->offset.y += sub->angle;
     Angle_TurnBy(self->rotation.y, 20.0f);
     if (sub->driver != 0) {
+        float root[4][4];
         sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
@@ -1193,7 +1193,6 @@ enum FairyStep {
  * rises as it fades out. It leaves an orbit spark every other frame. */
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
-    Vec place;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1233,6 +1232,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     Vec2_RotateY(&sub->offset, &sub->offset, DEG_TO_RAD(10.0f));
     sub->angle += DEG_TO_RAD(10.0f);
     if (sub->driver != 0) {
+        Vec place;
         Vec3_Copy(&place, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
             place.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
@@ -1421,7 +1421,6 @@ enum UsoAlarmStep {
  * a rest point and its scale pulses along a 4-segment keyframe curve. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
-    Vec scale;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1468,6 +1467,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
+        Vec scale;
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuatFromVec(self->rotation);
         t = 80.0f + self->sprite.frame;
@@ -1515,8 +1515,8 @@ enum CongaSubStep {
 
 /* Every 30 frames the drums reach the karts within 200. */
 static inline void Conga_HitAround(ItemObject *self, HornWork *w) {
-    ItemObject hit;
     if (w->timers[0] == 0) {
+        ItemObject hit;
         memcpy(&hit, self, sizeof(ItemObject));
         hit.kind = ITEM_CONGA;
         hit.sprite.modelIndex = ITEMMODEL_NONE_9B;

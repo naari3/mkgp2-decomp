@@ -478,12 +478,11 @@ inline void clCGameYI::ShowResult() {
 int clCGameYI::Update() {
     int before;
     int after;
-    InputPlayer *input;
     Vec eye, interest;
     if (active == 0) active = 1;
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
-        input = GetInputManager()->GetPlayer(0);
+        InputPlayer *input = GetInputManager()->GetPlayer(0);
         DriveKart(input, car, scene);
     } else {
         Challenge_CoastKart(car, 0.2f);

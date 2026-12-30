@@ -142,9 +142,9 @@ clCGameWC::clCGameWC() {
 
 /* `m`, `cur`: where the kart is, `delta`: how far it moved in this frame. */
 inline void clCGameWC::CheckBanana(float (*m)[4], Vec &cur, Vec &delta) {
-    ItemObject info;
     banana->CheckCollision(m, &delta);
     if (banana->hit) {
+        ItemObject info;
         memset(&info, 0, sizeof(info));
         info.position = cur;
         info.kind = ITEM_BANANA;
@@ -169,11 +169,8 @@ int clCGameWC::Update() {
     Vec off;
     Vec delta;
     Vec cur;
-    Vec p;
     float accel;
     float brake;
-    float steer;
-    float pedal;
 
     if (started == 0) {
         started = 1;
@@ -181,6 +178,7 @@ int clCGameWC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
+        float pedal;
         if (g_autoAccelerate == 0) {
             pedal = input->GetAccelerator();
         } else {
@@ -188,7 +186,7 @@ int clCGameWC::Update() {
         }
         accel = pedal;
         brake = input->GetBrake();
-        steer = input->GetSteering();
+    float     steer = input->GetSteering();
         if (HandleBrakeInput(Challenge_HoldsBrake(pedal, brake)) == 1) {
             accel = 1.0f;
         }
@@ -232,7 +230,8 @@ int clCGameWC::Update() {
     prevPos = cur;
     CheckBanana(m, cur, delta);
     if (finished == 0) {
-        car->GetDriver()->GetRootPosition(&p);
+               Vec p;
+ car->GetDriver()->GetRootPosition(&p);
         if (dirLine->IsPassed(&p)) {
             cleared = true;
             finished = 1;

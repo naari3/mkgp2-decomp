@@ -789,7 +789,6 @@ void clCGameDN::HandlePhysics() {
     float steer;
     float brake;
     float accel;
-    float goalSteer;
     float (*mtx)[4];
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
@@ -844,7 +843,7 @@ void clCGameDN::HandlePhysics() {
             speed += 0.02f;
         }
     } else if (state == STATE_STOPPING) {
-        goalSteer = 0.0f;
+        float goalSteer = 0.0f;
         if (HasPassed(lines[2], car->GetDriver()) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;

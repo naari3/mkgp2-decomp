@@ -103,10 +103,10 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
  * its Effect_OnchiSoundWave_Update effect: places it between the item and
  * the camera, scales it and fades it in. */
 void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha) {
-    Vec delta;
     Vec pos;
 
     if (this != 0) {
+        Vec delta;
         Vec3_Subtract_DestFirst(&delta, &origin, &g_drawEffectCamera.eye);
         Vec3_SetLength(&delta, &delta, 2.0f, speed);
         Vec3_Add_DestFirst(&this->pos, &origin, &delta);
@@ -370,9 +370,9 @@ void Effect_DengekiStickGlow_Init(DrawEffect *self) {
 void DrawEffect::DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha) {
     float m[4][4];
     float inv[4][4];
-    Vec local;
 
     if (this != 0) {
+        Vec local;
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_Inverse_GaussJordan(inv, m);
         Mtx44_TransformVec3(&local, inv, g_drawEffectCamera.eye);
@@ -649,7 +649,6 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         "raly_x_smoke__T_T_3_joint",
     };
     Vec cur;
-    Vec delta;
     Vec pos;
 
     switch (self->state) {
@@ -681,6 +680,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Vec3_Scale(0.8f, &self->vel, &self->vel);
     self->MoveOffset();
     if (self->work.driver != 0) {
+        Vec delta;
         self->work.driver->GetRootPosition(&cur);
         Vec3_Subtract_DestFirst(&delta, &cur, &self->work.kartPos);
         Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &delta);
@@ -718,9 +718,9 @@ void Effect_KillerFire_Init(DrawEffect *self) {
  * effect. */
 void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
     float world[4][4];
-    float spin[4][4];
 
     if (this != 0) {
+        float spin[4][4];
         Angle_TurnBy(rot.z, 10.0f);
         Angle_TurnBy(work.wave.phase, 30.0f);
         float pulse = sinf(work.wave.phase);
@@ -864,8 +864,8 @@ static inline void PlaceChild(DrawEffect *child, DrawEffect *self) {
 
 /* When it is over, six pieces fly off in a ring. */
 static inline void ThrowPieces(DrawEffect *self) {
-    int i;
     if (self->finished) {
+        int i;
         DrawEffect_FinishAndClear(&self->work.children[0]);
         float angle = 0.0f;
         for (i = 0; i < 6; ++i) {

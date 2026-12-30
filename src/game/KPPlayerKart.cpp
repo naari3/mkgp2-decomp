@@ -390,7 +390,6 @@ inline void KPPlayerKart::Lean() {
  * the steering poses), shows the hand joint of pose, bobs the engine and
  * body joints and swings the attachment faster with a higher vel. */
 int KPPlayerKart::Update(float target) {
-    float end;
 
     if (kart == 0 || body == 0) {
         return 0;
@@ -403,6 +402,7 @@ int KPPlayerKart::Update(float target) {
 
     float leanFrame = 30.0f * (2.0f - (1.0f + lean));
     if (animNext == KARTANIM_WIN || animNext == KARTANIM_LOSES) {
+        float end;
         hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
         body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
         if (animNext == KARTANIM_WIN) {

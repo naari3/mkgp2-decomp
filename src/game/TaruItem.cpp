@@ -76,7 +76,6 @@ static inline void TickReact(ItemObject *item, ItemWorkCommon *state) {
  * break on an item or a wall, drift on the ground). */
 void Item_Tick_Taru(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
-    float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_R_01_TARU);
@@ -97,6 +96,7 @@ void Item_Tick_Taru(ItemObject *item) {
     }
     item->Move();
     if (state->matrixEnabled) {
+        float matrix[4][4];
         Matrix4_FromScale(matrix, item->scale);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);

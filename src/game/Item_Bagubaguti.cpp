@@ -102,7 +102,6 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
 /* Walks in curves around the spot where it fell, at most 100 away. */
 static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
     float sn;
-    Vec dir;
     Angle_TurnBy(sub->angle, 3.0f);
     Angle_TurnBy(sub->phase, 3.0f);
     self->rotation.y = sub->angle;
@@ -112,6 +111,7 @@ static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.z = 0.5f * (3.0f * sn);
     float distance = Vec3_HorizontalDistance(&self->position, &sub->anchor);
     if (100.0f < distance) {
+        Vec dir;
         dir.x = self->position.x - sub->anchor.x;
         dir.z = self->position.z - sub->anchor.z;
         dir.x = 100.0f * (dir.x / distance);

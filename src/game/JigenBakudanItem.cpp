@@ -278,8 +278,8 @@ static inline void SayWarning(ItemObject *item, ItemWorkCommon *context, KartDri
 /* Turns to the way the hit kart faces, the medals to its back. */
 static inline void FaceWithKart(ItemObject *item, ItemWorkCommon *context, Vec &targetPosition) {
     float progress;
-    float targetValue;
     if (0.9f < (progress = context->t)) {
+        float targetValue;
         switch (item->kind) {
         case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
         case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
@@ -540,7 +540,6 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;
-    float groundY;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->groundY);
@@ -568,6 +567,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
+        float groundY;
         item->FallUnlessTimeout(-0.1f);
         item->FollowGround(groundY, context->groundY);
     } else {

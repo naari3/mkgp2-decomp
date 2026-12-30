@@ -983,10 +983,9 @@ extern "C" double modf(double, double *);
 int FlowTimer_UpdateDigits(void) {
     double integral;
     double phase;
-    int digit;
     if (g_flowTimerValue < 0.0f) return 0;
     if (g_flowTimerShown != g_flowTimerValue) {
-        digit = (int)g_flowTimerValue;
+        int digit = (int)g_flowTimerValue;
         if ((float)digit >= 10.0f) {
             g_flowTimerDigitStyle = TIMER_TWO_DIGITS;
             *g_flowTimerDigitParams[1] = RES_JOU_DIGIT_0 + digit / 10;

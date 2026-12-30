@@ -1012,7 +1012,6 @@ void SpriteHandle::DrawDefault() {
     int tevChanged = 0;
     int tbl[4][4][2] = { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } };
     GXTexCoordID coord;
-    GXTexMapID map;
 
     if (g_spriteCachedDepthTest != depthTest) {
         modeChanged = 1;
@@ -1066,6 +1065,7 @@ void SpriteHandle::DrawDefault() {
         }
     }
     if (tevChanged) {
+        GXTexMapID map;
         if (useTex2) {
             GXSetNumTevStages(2);
         } else {

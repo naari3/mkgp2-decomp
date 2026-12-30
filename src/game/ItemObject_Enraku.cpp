@@ -50,7 +50,6 @@ inline void EnrakuWork::KillSmoke() {
 void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
-    Vec drift;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -97,6 +96,7 @@ void Item_Tick_Enraku(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (w->eff != 0) {
+        Vec drift;
         JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
         Vec3_Subtract_DestFirst(&drift, &jp, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude(&drift), &drift, &drift);

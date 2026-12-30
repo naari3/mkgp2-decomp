@@ -88,7 +88,6 @@ static float ItemHoming_GetTargetYaw(const Vec *origin, KartDriver *driver)
 static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
     float bestAngle;
-    Vec candidatePosition;
     KartDriver *bestDriver = 0;
     int index = 0;
     for (; index < RACE_CONTEXT_SLOTS; index++) {
@@ -96,6 +95,7 @@ static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, floa
         if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
             KartDriver *driver = slot->ownerKart;
             if (owner == 0 || owner != driver) {
+                Vec candidatePosition;
                 Mtx44_GetTranslation_RowMajor(&candidatePosition,
                     driver->GetKartRootMtx());
                 float angle = Math_FAbs(Angle_Wrap(
@@ -382,15 +382,14 @@ unsigned char KartDriver::InFirstPersonView()
 /* Out of the kart, to the side the camera sees. */
 inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
     float dist;
-    float scale;
     Vec fromKart;
-    Vec kartCenter;
     if (target != 0) {
+        Vec kartCenter;
         target->GetRootPosition(&kartCenter);
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
         dist = Vec3_HorizontalMagnitude(&fromKart);
-        scale = 10.0f * target->GetBoostFxSizeFactor();
+    float     scale = 10.0f * target->GetBoostFxSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
         KartDriver_GetJoint13_WorldPos(&kartCenter, target);
@@ -424,7 +423,6 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     Vec toKart;
     int hit;
     float radius;
-    float dist;
 
     if (this == 0) {
         return;
@@ -469,7 +467,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
             radius = 1.0f;
         }
         Vec3_Subtract_DestFirst(&toKart, &kartPos, &itemPos);
-        dist = Vec3_Magnitude(&toKart);
+        float dist = Vec3_Magnitude(&toKart);
         /* Both branches put the point on the item's radius toward the kart. */
         if (dist < radius) {
             Vec3_Scale((1.0f / dist) * radius, &toKart, &toKart);
@@ -657,10 +655,10 @@ KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, i
     KartDriver *best = 0;
     float bestAngle;
     float bestDist;
-    Vec kartPos;
     for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
+            Vec kartPos;
             KartDriver *driver = slot->ownerKart;
             if (exclude != 0 && exclude == driver) {
                 continue;
@@ -726,7 +724,6 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     float scale;
     float frame;
     float a;
-    float b;
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
         kart->GetJointTranslation(KARTJOINT_HAND, &pos);
@@ -766,7 +763,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         frame = kart->animFrame;
         a = 78.0f * (frame / 60.0f);
         float x = item->sprite.frame;
-        b = a;
+        float b = a;
         float t = x;
         if (39.0f < a) {
             b = a - 39.0f;
@@ -809,10 +806,10 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
 {
     Vec probe;
     float groundY;
-    float probeY;
     Vec3_Set(vel, 0.0f, 0.0f, speed);
     Vec2_RotateY(vel, vel, yaw);
     if (ItemObject_GetGroundTypeAt(pos, &groundY)) {
+        float probeY;
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &pos, &probe);
@@ -957,12 +954,12 @@ void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
 
 /* Set the item off along `yaw`, following the slope of the ground ahead. */
 inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
-    Vec probe;
     float firstHeight, secondHeight;
 
     Vec3_Set(&velocity, 0.0f, 0.0f, 10.0f);
     Vec2_RotateY(&velocity, &velocity, yaw);
     if (ItemObject_GetGroundTypeAt(*origin, &firstHeight) != 0) {
+        Vec probe;
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, origin, &probe);
@@ -986,8 +983,8 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
 void ItemObject::SpawnGroundExplosionAndFX()
 {
     float inverseMatrix[4][4];
-    DrawEffect *effect;
     if (this != 0) {
+        DrawEffect *effect;
         rotation.y = Vec3_ToYaw(&common.dir);
         float yaw = rotation.y;
         Vec origin = position;
@@ -1055,7 +1052,6 @@ static int ClassifyHit(const KartDriver *kart)
  * within the item's radius + 5. */
 void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
 {
-    Matrix44 matrix;
     if (this == 0) {
         return;
     }
@@ -1067,6 +1063,7 @@ void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
             continue;
         }
         if (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART) {
+            Matrix44 matrix;
             KartDriver *driver = slot->ownerKart;
             if (excluded != 0 && excluded == driver) {
                 continue;
@@ -1136,7 +1133,6 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     float local[4][4];
     float adjust[4][4];
     float factor;
-    float offset;
     if (item) {
         switch (mode) {
         case ITEMHOLD_AS_IS: break;
@@ -1153,7 +1149,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         item->common.driver->GetJointTranslation(KARTJOINT_HAND, &handPos);
         MoveRootTo(local, root, rootPos, handPos);
         Matrix4_Identity(adjust);
-        offset = item->common.driver->GetVfxBindHeightOffset();
+        float offset = item->common.driver->GetVfxBindHeightOffset();
         Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
@@ -1251,11 +1247,11 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
 static void BendLaunchVelocity(Vec *velocity, Vec position,
     float yaw, float length, float bend)
 {
-    Vec probe;
     float heightA, heightB;
     Vec3_Set(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
     if (ItemObject_GetGroundTypeAt(position, &heightA) != 0) {
+        Vec probe;
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
@@ -1290,11 +1286,11 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
 {
     float inverse[4][4];
     float matrix[4][4];
-    Vec jointRelative;
     if (self != 0) {
         self->sprite.alpha = 1.0f;
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         if (origin != 0) {
+            Vec jointRelative;
             Mtx44_GetTranslation_RowMajor(&jointRelative,
                 self->common.driver->GetJointByIdx(KARTJOINT_HAND));
             Vec3_Subtract_DestFirst(&jointRelative, &jointRelative, origin);
@@ -1466,7 +1462,6 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroundY)
 {
     float groundY;
-    float minimumY;
     if (this != 0) {
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
         if (manager->FindWarpZone(position.x, position.y, position.z) != -1) {
@@ -1476,6 +1471,7 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
             return 0;
         }
         if (ItemObject_GetGroundTypeAt(position, &groundY) != 0) {
+            float minimumY;
             if (position.y + velocity.y <
                 (minimumY = clearance * scale + groundY)) {
                 position.y = minimumY;
@@ -1504,8 +1500,8 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
 int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity)
 {
     Vec nextPosition;
-    float groundY;
     if (this != 0) {
+        float groundY;
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
         if (manager->FindWarpZone(position.x, position.y, position.z) != -1) {
             return 0;

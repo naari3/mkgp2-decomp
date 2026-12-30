@@ -99,7 +99,6 @@ void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float m[4][4];
     float mA[4][4];
-    float mB[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -146,6 +145,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->sprite.SetMatrix(m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
+        float mB[4][4];
         if (self->sprite.anim != PARTANIM_WIND_UP) {
             w->frame += 2.0f;
             if (140.0f <= w->frame) {
@@ -349,11 +349,11 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
                        { 1.0f, 1.0f, 0.0f },
                        { 0.4f, 0.4f, 0.8f } };
     int i;
-    unsigned char part;
 
     for (i = 0; i < 6; i++) {
         DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (smoke != 0) {
+            unsigned char part;
             smoke->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
             smoke->work.smoke.grows = 1;
             smoke->work.smoke.size = SMOKE_NORMAL;

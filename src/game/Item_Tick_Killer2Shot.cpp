@@ -91,7 +91,6 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
 /* After a kart hit: rides along with that kart for the rebound, then hits
  * it if it struck directly and shatters. */
 static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
-    Vec kartPos;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -105,6 +104,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
         self->HitIfDirect(sub);
         Item_Killer2Shot_Shatter(self, sub);
     } else {
+        Vec kartPos;
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         sub->target->GetRootPosition(&kartPos);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);

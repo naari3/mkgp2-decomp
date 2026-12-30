@@ -585,7 +585,6 @@ void RefillChoice::MoveCursor(int step) {
 /* Makes the plate and the card texts, both hidden, and looks up the last items. */
 ItemGridState::ItemGridState() {
     int row;
-    int col;
     selected = 0;
     phase = PHASE_IDLE;
     done = 0;
@@ -610,6 +609,7 @@ ItemGridState::ItemGridState() {
     SpriteHandle_RecomputeCull(handle);
 
     for (row = 0; row < 3; ++row) {
+        int col;
         for (col = 0; col < 4; ++col) {
             texts[row][col] = new TextManager;
             texts[row][col]->SetTexture("");
@@ -747,9 +747,9 @@ void ItemGridState::InitSprites() {
     groups[GRID_CARD]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[0]);
     groups[GRID_CARD + 1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[1]);
     groups[GRID_CARD + 2]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[2]);
-    SpriteAnimSample pos;
     PlayerData *player = &g_playerData;
     for (int i = 0; i < 3; i++) {
+        SpriteAnimSample pos;
         int group = i + 3;
         groups[group]->sprite->alpha = 0.0f;
         groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[i]);
@@ -829,9 +829,9 @@ ItemSelectState::ItemSelectState() {
     prompt->color = 0xffffff00;
     PlayerData *player;
     int row;
-    int col;
     player = &g_playerData;
     for (row = 0; row < 6; row++) {
+        int col;
         for (col = 0; col < 11; col++) {
             int idx = row * 11 + col;
             unsigned int resource = RES_ITEM_TILE_UNKNOWN;

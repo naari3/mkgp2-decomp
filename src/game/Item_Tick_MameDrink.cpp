@@ -30,7 +30,6 @@ float g_mameDrinkHandHeight; /* .sbss: never set, so 0 */
 void Item_Tick_MameDrink(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];
-    Vec pos;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -43,6 +42,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
     }
     self->HoldOnHandJoint(w->driver, g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale);
     if (w->fx) {
+        Vec pos;
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);

@@ -104,13 +104,13 @@ void VfxSlotMgr_Shutdown() {
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
  * draw hook. */
 static void TickDrawEffectPool() {
-    Vec view;
 
     for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active) {
             if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
+                Vec view;
                 g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter,
                                                                    &view, g_drawEffectSlots[i].cullRadius);
                 if (g_drawEffectSlots[i].inView && view.z < (-1000.0f)) {
@@ -182,9 +182,9 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
 /* Spawns an effect of `type` at the matrix's position, facing along its z
  * axis. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
-    float m[4][4];
     DrawEffect *effect = DrawEffect_SpawnByType(type);
     if (effect != 0) {
+        float m[4][4];
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_GetTranslation_ColMajor(&effect->pos, m);
         Mtx44_GetYawPitchOfPosZ(m, &effect->rot.x, &effect->rot.y);

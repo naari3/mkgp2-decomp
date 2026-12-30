@@ -279,7 +279,6 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
  * by the reaction) and fades. */
 void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     Vec initialRoot, followingRoot;
-    float ground;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         ItemObject_GetGroundTypeAt(item->position, &work->groundY);
@@ -300,6 +299,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
         }
     }
     if (work->target == 0) {
+        float ground;
         item->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &ground)) {
             item->RideGround(ground, work->groundY);
@@ -502,7 +502,6 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
     DrawEffect *effect;
     int count = 1;
-    Vec velocity;
 
     if (kind != PENBURST_ONE) {
         count = 5;
@@ -515,6 +514,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         }
         if (effect != 0) {
+            Vec velocity;
             effect->variant = HITSPLASH_INK;
             Vec3_Copy(&effect->pos, &item->position);
             Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));

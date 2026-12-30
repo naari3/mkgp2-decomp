@@ -106,7 +106,6 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
  * the parent's animation. */
 void Item_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
-    float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);
     int i;
 
@@ -170,6 +169,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;
             if (sub->children[i]->sprite.animated) {
+                float s44[4][4];
                 HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
                 float size = 1.0f;
                 switch (self->sprite.anim) {

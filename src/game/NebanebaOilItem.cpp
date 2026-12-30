@@ -74,7 +74,6 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
  * reaction: a kart hit, an item hit, a fall or a time-out end in
  * TickHitResolve; pushed, it circles the pusher. */
 void Item_Tick_NebanebaOil(ItemObject *self) {
-    float mtx[4][4];
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
@@ -97,6 +96,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     }
     self->Move();
     if (sub->matrixEnabled != 0) {
+        float mtx[4][4];
         self->Place(mtx);
     }
     Timers_Tick(sub->timers);
@@ -384,7 +384,6 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
 void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
     Vec kartTrans;
-    Vec anchorTrans;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -426,6 +425,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             self->RideGround(groundY, sub->groundY);
         }
     } else {
+        Vec anchorTrans;
         NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
         self->MoveWithKart(sub, &anchorTrans);
     }

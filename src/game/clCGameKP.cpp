@@ -289,9 +289,7 @@ inline void BlackShell::Draw() {
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
     float scale;
-    float alpha;
     float m[3][4];
-    float rot[3][4];
 
     if (jobj == 0) {
         return;
@@ -299,11 +297,12 @@ inline void KoopaFireball::Draw() {
     proj = GetCourseScene3D()->GetInvViewMatrix();
     GXChannel channel(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 64; i++) {
+        float rot[3][4];
         if (flames[i].life < 0.0f) {
             continue;
         }
         scale = flames[i].scale * g_koopaFlameOuterScale;
-        alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
+    float     alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
         PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
@@ -376,9 +375,9 @@ float g_koopaFlameInnerAlpha = 1.0f;
  * quarter round Z, 2.5 along its Y axis. */
 inline void BlackShell::AttachToJoint() {
     float(*jm)[4];
-    float m[3][4];
 
     if (joint != 0) {
+        float m[3][4];
         jm = HSD_JObjGetMtxPtr(joint);
         PSMTXCopy(jm, mtx);
         PSMTXRotRad(m, 'Z', MTXDegToRad(-90.0f));
@@ -448,8 +447,8 @@ inline void BlackShell::Arm(const float *target) {
 /* Whether a live flame is within 20 of pos across the ground. The height
  * test reads d.y after it was zeroed, so it compares pos.y itself with 5. */
 inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
-    Vec offset;
     for (int i = 0; i < 64; i++) {
+        Vec offset;
         if (flames[i].life < 0.0f) {
             continue;
         }
@@ -480,9 +479,9 @@ inline void BlackShell::EndFlight() {
 
 /* Starts the throw from the hand joint, heading for aim. */
 inline void BlackShell::LaunchFromJoint() {
-    float m[3][4];
     HSD_JObj *j = joint;
     if (j != 0) {
+        float m[3][4];
         HSD_JObjSetupMatrix(j);
         PSMTXRotRad(mtx, 'Y', MTXDegToRad(180.0f));
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
@@ -875,8 +874,6 @@ inline void BlackShell::Update() {
  * a little more each frame, grows, and dies after 64 frames. */
 inline void KoopaFireball::Update() {
     float(*mtx)[4];
-    float m[3][4];
-    Vec facing;
 
     if (jobj == 0) {
         return;
@@ -888,7 +885,8 @@ inline void KoopaFireball::Update() {
         mtx = HSD_JObjGetMtxPtr(jobj);
         for (int i = 0; i < 64; i++) {
             if (flames[i].life < 0.0f) {
-                Mtx_GetTranslation(&flames[i].pos, mtx);
+                                float m[3][4];
+Mtx_GetTranslation(&flames[i].pos, mtx);
                 Mtx_GetAxisZ(&flames[i].vel, mtx);
                 PSMTXRotRad(m, 'X', MTXDegToRad(angle));
                 PSMTXMultVec(m, &flames[i].vel, &flames[i].vel);
@@ -906,6 +904,7 @@ inline void KoopaFireball::Update() {
                         Mtx_GetAxisZ(&dir, mtx);
                         PSVECNormalize(&dir, &dir);
                     } else {
+                        Vec facing;
                         Mtx_GetAxisZ(&facing, mtx);
                         PSVECNormalize(&facing, &facing);
                         float dot = PSVECDotProduct(&facing, &dir);
@@ -1098,7 +1097,6 @@ static inline void AnimateScenery(HSD_JObj *&lavaA, HSD_JObj *&lavaB, HSD_JObj *
  * animations at the frame, the lava scrolling and the sky turning as in
  * the race, and the flash from frame 192 to 230. */
 inline void DefeatDemo::Update() {
-    float size;
 
     if (first == 1) {
         first = 0;
@@ -1124,7 +1122,7 @@ inline void DefeatDemo::Update() {
         HSD_JObjSetFlagsAll(flash, JOBJ_HIDDEN);
     } else {
         HSD_JObjClearFlagsAll(flash, JOBJ_HIDDEN);
-        size = Saturate<float>((frame - 192.0f) / 3.0f, 0.0f, 1.0f);
+        float size = Saturate<float>((frame - 192.0f) / 3.0f, 0.0f, 1.0f);
         HSD_JObjSetScaleX(flash, 0.5f * size + 0.5f);
         HSD_JObjSetScaleZ(flash, 0.5f * size + 0.5f);
         if (frame < 198.0f) {
@@ -1161,8 +1159,8 @@ inline void clCGameKP::MoveKart(Mtx step, const Vec &at) {
 
 /* A new shell drops in from above the player's kart. */
 inline void BlackShell::Appear() {
-    float spawnMtx[3][4];
     if (state == SHELL_NONE) {
+        float spawnMtx[3][4];
         state = SHELL_DROPPING;
         t = 0.0f;
         alpha = 1.0f;
@@ -1322,8 +1320,6 @@ int clCGameKP::Update() {
     Vec fwd;
     Vec eye;
     Vec at;
-    Vec shellPos;
-    Vec coinPos;
     float stepMtx[3][4];
     float steer;
     float accel;
@@ -1335,7 +1331,6 @@ int clCGameKP::Update() {
     int debrisCount;
     int coins;
     CoinTable *divisor;
-    int dir;
 
     if (!active) {
         active = 1;
@@ -1354,7 +1349,8 @@ int clCGameKP::Update() {
         bus->SnapshotAndFullReset();
         if (IsRaceStarted()) {
             busy = 0;
-            if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
+                    Vec shellPos;
+    if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
                 busy = 1;
             }
             brake = pad->GetBrake();
@@ -1429,7 +1425,7 @@ int clCGameKP::Update() {
             if (!busy) {
                 clMenuInput *const laneInput = teSingleton<clMenuInput>::ms_instance;
                 if (SINGLETON_INSTANCE(laneInput) != 0) {
-                    dir = SINGLETON_INSTANCE(laneInput)->dir;
+                    int dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {
                         if (lane < 4) {
                             StartLaneChange(lane + 1);
@@ -1529,7 +1525,8 @@ int clCGameKP::Update() {
         }
         demoFrame++;
         if (demoFrame == 200 && defeated == true) {
-            defeatDemo->scene->GetInterest(&coinPos);
+                     Vec coinPos;
+   defeatDemo->scene->GetInterest(&coinPos);
             particles->Spawn(COINSHOT_HIGH, coinPos, 10.0f);
             particles->Spawn(COINSHOT_HIGH, coinPos, 25.0f);
             particles->Spawn(COINSHOT_HIGH, coinPos, 50.0f);

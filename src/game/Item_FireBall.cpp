@@ -123,7 +123,6 @@ static inline void Spawn(ItemObject *self) {
 void Item_Tick_FireBall(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float mA[4][4];
-    float mB[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -179,6 +178,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
         self->sprite.SetScaleUniform(self->scale * pulse);
     } else {
+        float mB[4][4];
         self->GetMatrix44(mA);
         Matrix4_Identity(mB);
         Mtx44_Scale_Uniform(pulse, mB, mB);
@@ -434,11 +434,11 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
  * and round, back from a wall at yaw (SPLASH_WALL_*) or held on the kart that
  * pushed it (SPLASH_PUSHED). */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
-    Vec dir;
 
     for (int i = 0; i < 8; i++) {
         DrawEffect *splash = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (splash != 0) {
+            Vec dir;
             if (src->kind == ITEM_FIRE_BALL_M) {
                 splash->variant = HITSPLASH_MARIO_SPARK;
             } else {

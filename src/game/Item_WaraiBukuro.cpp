@@ -115,7 +115,6 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *w = (StickyItemWork *)self->work;
     float x;
     float t1;
-    unsigned char vis;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -154,6 +153,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     self->sprite.SetJointScaleByName("item_chn6_joint", scale[0], scale[1], scale[2]);
     self->sprite.TickAnim();
     if (w->fx != 0) {
+        unsigned char vis;
         Vec jp;
         JointByName_GetWorldPosition(&jp, &self->sprite, "item_warai_effect_joint");
         if (self->sprite.anim == WARAIANIM_LAUGH || self->sprite.anim == WARAIANIM_LAUGH_LOUD) {

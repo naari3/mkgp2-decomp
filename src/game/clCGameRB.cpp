@@ -859,10 +859,10 @@ inline void RIRival::PickAccel(float dist) {
 
 /* A banana for a player behind, something to throw at one ahead. */
 inline void RIRival::PickItem(float dist) {
-    int roll;
         if (dist < -50.0f) {
             item = ITEM_BANANA;
         } else if (dist > 50.0f) {
+            int roll;
             if (dist < 500.0f) {
                 roll = (int)OSTicksToMilliseconds(OSGetTick()) %
                     (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
@@ -906,7 +906,6 @@ void RIRival::Tactics() {
     Vec n;
     Vec fwd;
     Vec hit;
-    Vec nrm;
     float (*mtx)[4];
     RRPathFollower *path;
 
@@ -999,6 +998,7 @@ void RIRival::Tactics() {
         if (PSVECDotProduct(&n, &fwd) > 0.98f) {
             aimFrames = 0;
         } else if (item != ITEM_BANANA && dist > 50.0f) {
+            Vec nrm;
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
                 aim = other;
             }
@@ -1068,7 +1068,6 @@ void RIRival::Update() {
     float accel;
     float (*mtx)[4];
     float side;
-    float t;
     Vec toAim;
     Vec fwd;
     Vec right;
@@ -1103,7 +1102,7 @@ void RIRival::Update() {
             }
         }
         steer = Saturate<float>(-side * g_rivalAiSteerGain, -1.0f, 1.0f);
-        t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
+        float t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
         if (steer > g_rivalAiSteerDeadzone) {
             accel = Saturate<float>(1.0f - t * (steer - g_rivalAiSteerDeadzone), 0.0f, 1.0f);
         } else if (steer < -g_rivalAiSteerDeadzone) {
@@ -1164,9 +1163,8 @@ inline void clCGameRB::ShowResult() {
 /* The first of the two over the goal ends the race. */
 inline void clCGameRB::CheckGoal() {
     int rival;
-    int mine;
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        mine = car->GetDriver()->lap;
+        int mine = car->GetDriver()->lap;
         rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;

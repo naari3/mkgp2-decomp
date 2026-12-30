@@ -65,7 +65,6 @@ inline void ScaleKey::Eval(float x, float *out) {
 void Item_Tick_Klaxon(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
-    Vec pos;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -97,6 +96,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
     Vec rotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
     self->HoldInHandEuler(offset, rotation, ITEMHOLD_AS_IS, 1.3f);
     if (w->blast != 0) {
+        Vec pos;
         Vec3_Copy(&pos, &self->position);
         self->StartSpriteAnim(KLAXONANIM_HONK);
         memset(&hit, 0, sizeof(ItemObject));

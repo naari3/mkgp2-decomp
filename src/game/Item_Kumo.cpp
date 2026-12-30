@@ -96,7 +96,6 @@ static inline void Spawn(ItemObject *self) {
  * circles the kart that pushed it, or falls and fades. */
 void Item_Tick_Kumo(ItemObject *self) {
     CloudItemWork *sub = (CloudItemWork *)self->work;
-    Vec jp;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -143,6 +142,7 @@ void Item_Tick_Kumo(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (sub->fx) {
+        Vec jp;
         switch (self->kind) {
         case ITEM_RAI_UN:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");

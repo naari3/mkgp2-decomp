@@ -116,7 +116,6 @@ static inline void Spawn(ItemObject *self, PakkunFlowerWork *w) {
  * the partner follows the item's top joint, scaled by the spin pace. */
 void Item_Tick_PakkunFlower(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;
-    float m[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -147,6 +146,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     }
     self->Move();
     if (w->thrown != 0) {
+        float m[4][4];
         Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);

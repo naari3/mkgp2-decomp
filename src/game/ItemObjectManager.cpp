@@ -176,7 +176,6 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
 void ItemObjectManager::RenderImpl() {
     float scale;
     float alpha;
-    float y;
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         ItemObject *slot = &slots[i];
@@ -200,7 +199,7 @@ void ItemObjectManager::RenderImpl() {
             }
         }
         if (shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
-            y = slot->center.y;
+            float y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
                 if (0.0f < scale) {
@@ -345,7 +344,6 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
     Vec push;
     Vec pos[2];
     float rad[2];
-    int hit[2];
     int i;
 
     if (this == 0 || other == 0) {
@@ -363,6 +361,7 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
     }
 
     if (Vec3_Distance(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
+        int hit[2];
         if (obj[0]->hitPriority < obj[1]->hitPriority) {
             hit[0] = 1;
             hit[1] = 0;

@@ -235,7 +235,6 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
 void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     Vec initialRoot;
     Vec root;
-    float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->StartSpriteAnim(ONCHIANIM_IDLE);
@@ -271,6 +270,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     if (state->target == 0) {
+        float height;
         item->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &height)) {
             item->RideGround(height, state->height);

@@ -316,7 +316,6 @@ inline void clCGameDK::EndGame() {
  * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
  * arrow. */
 int clCGameDK::Update() {
-    float accel;
     float(*mtx)[4];
     Vec pos;
     Vec hit;
@@ -328,6 +327,7 @@ int clCGameDK::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
+        float accel;
         if (g_autoAccelerate == 0) {
             accel = input->GetAccelerator();
         } else {
@@ -359,7 +359,6 @@ int clCGameDK::Update() {
     mtx = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
     Vec3c vel;
-    Vec target;
     CheckHit(&pos, 12.0f, hit, dir, vel);
 
     ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
@@ -384,6 +383,7 @@ int clCGameDK::Update() {
             GetRender()->usesLeft = 0;
             g_raceEnded = 1;
         } else {
+            Vec target;
             mtx = car->GetDriver()->GetKartRootMtx();
             Mtx_GetTranslation(&pos, mtx);
             if (NokoNoko_FindNearest(&pos, &target)) {

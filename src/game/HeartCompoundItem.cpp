@@ -46,7 +46,6 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub);
 /* The heart's tick: carried, then released; keeps its heart effect at
  * the centre joint. When done, the holder may get items again. */
 void Item_Tick_HeartCompound(ItemObject *self) {
-    Mtx jm;
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
@@ -81,6 +80,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (sub->fx != 0) {
+        Mtx jm;
         JointByName_GetMatrix(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
             sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, self->sprite.alpha);
@@ -158,7 +158,6 @@ enum HeartCompoundSubStep {
 /* Used: six hearts circle every other kart that holds an item, and 20
  * frames later those karts lose their items; the heart then rises away. */
 void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
-    Mtx44 m;
     int i;
     RaceContextSlot *slot;
 
@@ -220,6 +219,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->EaseScale(0.8f);
     if (sub->driver != 0) {
+        Mtx44 m;
         sub->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
         self->position.y += sub->height;

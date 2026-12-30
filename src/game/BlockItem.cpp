@@ -43,7 +43,6 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
  * or item, else fade). */
 void Item_Tick_Block(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
-    float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         context->active = 1;
@@ -91,6 +90,7 @@ void Item_Tick_Block(ItemObject *item) {
     }
     item->Move();
     if (context->matrixEnabled != 0) {
+        float matrix[4][4];
         Matrix4_FromScale(matrix, item->scale);
         Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
