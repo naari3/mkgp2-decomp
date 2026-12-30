@@ -1,11 +1,11 @@
 /*
  * 0x8014219C..0x8014388C: clCSPartsPlatform, the podium of the result
- * screen. A camera fly-in over a stage
- * model with up to six posed character models (PoseChar). Vtable
- * clCSPartsPlatform uses the canonical CSParts base. The compiler emits its
- * vtable (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
- * prop models (g_podiumTrophy/g_podiumFlower) are reference-counted across PoseChars and
- * have their matrices copied from character joints each frame.
+ * screen: a camera fly-in over a stage model with up to six posed
+ * character models (PoseChar). clCSPartsPlatform uses the canonical CSParts
+ * base; the compiler emits its vtable (__vt__17clCSPartsPlatform), base list
+ * and RTTI. Two shared prop models (g_podiumTrophy, g_podiumFlower) are
+ * reference-counted across the PoseChars and have their matrices copied
+ * from character joints each frame.
  * Built with -inline deferred, so the functions stand in reverse text order:
  * the RTTI names are made when the first member function is read, before the
  * file names the constructor and Spawn pool when they are generated.
@@ -90,7 +90,8 @@ static void InvWorldScale(HSD_JObj *jobj, Mtx m) {
 
 /* .rodata 0x803608D0..0x80360C70 (TU-owned). The PoseChar ctor addresses the
  * scale table (+0x164), the joint-name format table (+0x2B4) and the two
- * prop file names (+0x384/+0x394) from the section start, so they are statics. */
+ * prop file names (+0x384/+0x394) from the section start, so they are
+ * statics. */
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
@@ -171,7 +172,7 @@ struct PoseChar {
     Vec pos;
     Vec rot;
     clNormal3D *model;
-    HSD_JObj *head;
+    HSD_JObj *pose; /* the place's pose joint (chara_<name>_<n>st_joint); not read */
     HSD_JObj *leftHand;
     HSD_JObj *rightHand;
     float frame;
@@ -194,7 +195,7 @@ void clCSPartsPlatform::Start() {
 }
 
 inline void PoseChar::FindJoints(const char *name, int prop) {
-    head = model->ResolveJointByName(name);
+    pose = model->ResolveJointByName(name);
     leftHand = model->ResolveJointByName(sPoseJointFmt[prop]);
     rightHand = model->ResolveJointByName(sPoseJointFmt[prop + 1]);
 }
@@ -204,7 +205,7 @@ inline void PoseChar::HideJoint(const char *name) {
 }
 
 /* Loads the character's podium model at its own scale times *scale and
- * keeps the pose for the place (head joint and hand joints), hiding the
+ * keeps the pose for the place (pose joint and hand joints), hiding the
  * other three. Place 1 (2nd) takes the "3st" pose and place 2 (3rd) the
  * "2st" one; anything else the "other" pose. Nothing is loaded for a kind
  * out of range. */
@@ -220,7 +221,7 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     this->pos = *pos;
     this->rot = *rot;
     model = 0;
-    head = 0;
+    pose = 0;
     leftHand = 0;
     rightHand = 0;
     frame = 0.0f;
@@ -258,7 +259,7 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     }
 }
 
-/* Draws the posed character (Mametch scaled) and its props: the trophy in
+/* Draws the posed character (Mametchi scaled) and its props: the trophy in
  * the winner's right hand (smaller for Toad), a flower in the right hand
  * of 2nd place and in the left hand of 1st and 3rd. */
 void PoseChar::Draw() {
