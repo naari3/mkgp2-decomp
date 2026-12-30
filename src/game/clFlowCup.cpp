@@ -240,18 +240,23 @@ inline void clFlowCup::CreatePage() {
     }
 }
 
-clFlowCup::clFlowCup() {
-    int count;
-    SpriteSystem_EnsureInit();
-    PCBComm_PackAndTriggerCardSnapshot();
-    SetSyncTarget(FLOW_CUP);
-    PreloadTextures();
+/* Nothing in the nine cups' places yet. */
+inline void clFlowCup::ResetSlots() {
     for (int i = 0; i < 9; i++) {
         slots[i].state = TILE_NONE;
         slots[i].phase = 0;
         slots[i].ticks = 0;
         slots[i].sprite = 0;
     }
+}
+
+clFlowCup::clFlowCup() {
+    int count;
+    SpriteSystem_EnsureInit();
+    PCBComm_PackAndTriggerCardSnapshot();
+    SetSyncTarget(FLOW_CUP);
+    PreloadTextures();
+    ResetSlots();
     ResetState();
     lastCupOpen = g_allCupsComplete[g_ccClass];
     if (mode == PAGE_SECOND) {
@@ -545,6 +550,15 @@ inline void clFlowCup::TickPageTurn() {
     SlideCaption();
 }
 
+/* Goes from the opening animation to the page's title. */
+inline void clFlowCup::ShowPageTitle() {
+    if (mode == PAGE_SECOND) {
+        SetSecondTitle(pageTitle, pageCaption);
+    } else {
+        SetFirstTitle(pageTitle, pageCaption);
+    }
+}
+
 /* One frame of the cup select: STATE_OPEN brings the eight cup tiles in one
  * after another and at frame 60 starts the timer, arrows and lamp;
  * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
@@ -588,11 +602,7 @@ int clFlowCup::Update() {
             SetTileState(7, TILE_APPEAR);
         }
         if (timer == 30) {
-            if (mode == PAGE_SECOND) {
-                SetSecondTitle(pageTitle, pageCaption);
-            } else {
-                SetFirstTitle(pageTitle, pageCaption);
-            }
+            ShowPageTitle();
         }
         if (timer == 40) {
             CreatePageBack();
@@ -897,6 +907,20 @@ unsigned char clFlowCup::TickSlot(int index) {
     return 1;
 }
 
+/* The laurel: gold with the gold trophy from the page's last round on. */
+inline void clFlowCup::RefreshLaurel() {
+    if (message) {
+        /* Gold from the page's last round on, with the gold trophy. */
+        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
+            *labelParam = RES_CUPSEL_LAUREL_GOLD;
+            *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
+        } else {
+            *labelParam = RES_CUPSEL_LAUREL_BLUE;
+            *valueParam = g_figureCupLabelIds[cursor];
+        }
+    }
+}
+
 /* Sets the course to the cursor's cup and works out its rounds: open (1),
  * the first locked one (0, shown as the next) and hidden (-1); then the
  * message shows the fourth round's label or the cup's. The argument is
@@ -940,16 +964,7 @@ void clFlowCup::RefreshUnlocks(int) {
             roundState[i] = ROUND_MARK_HIDDEN;
         }
     }
-    if (message) {
-        /* Gold from the page's last round on, with the gold trophy. */
-        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
-            *labelParam = RES_CUPSEL_LAUREL_GOLD;
-            *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
-        } else {
-            *labelParam = RES_CUPSEL_LAUREL_BLUE;
-            *valueParam = g_figureCupLabelIds[cursor];
-        }
-    }
+    RefreshLaurel();
 }
 
 /* Generated first (see StopTimer): their constants open the pool. */

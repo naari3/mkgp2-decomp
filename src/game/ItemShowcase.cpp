@@ -70,6 +70,25 @@ static const CSAnimKey sparkleC[11] = {
     { CSANIM_GOTO, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
 };
 
+/* The item's model; the banana train and the pump are several. */
+inline void ItemShowcase::CreateModel() {
+    if (itemId == ITEM_BANANA_TRAIN) {
+        triple = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
+        triple->SetAlpha(alpha);
+    } else if (itemId == ITEM_PUMP) {
+        pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
+        pair->SetAlpha(alpha);
+    } else {
+        stCSItemData *xform = Item_GetDisplayXform(itemId);
+        Item_ShowModel(model, itemId, xform, 320.0f, 150.0f, 0.028f);
+        if (itemId == ITEM_TRIPLE_TERESA) {
+            model->SetColor(1.3f, 1.3f, 1.3f, alpha);
+        } else {
+            model->SetAlpha(alpha);
+        }
+    }
+}
+
 /* Shows the item won this race (g_raceRewardItem) as a turning 3D model
  * with sparkles for t frames; nothing if no item was won. Banana train and
  * pump have their own multi-model holders. */
@@ -90,21 +109,7 @@ ItemShowcase::ItemShowcase(int t) {
     timer = t;
     glow = 0.0f;
     PreviewModel_InitLists();
-    if (itemId == ITEM_BANANA_TRAIN) {
-        triple = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
-        triple->SetAlpha(alpha);
-    } else if (itemId == ITEM_PUMP) {
-        pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
-        pair->SetAlpha(alpha);
-    } else {
-        stCSItemData *xform = Item_GetDisplayXform(itemId);
-        Item_ShowModel(model, itemId, xform, 320.0f, 150.0f, 0.028f);
-        if (itemId == ITEM_TRIPLE_TERESA) {
-            model->SetColor(1.3f, 1.3f, 1.3f, alpha);
-        } else {
-            model->SetAlpha(alpha);
-        }
-    }
+    CreateModel();
     PreloadResource(RES_CP_DEMO_PRIZE);
     loaded = true;
     PreloadResource(RES_RESULT_SPARKLE);

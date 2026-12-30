@@ -86,8 +86,10 @@ public:
     unsigned char lastCupOpenSecond;
 
     clFlowCup();
+    void ResetSlots();
     virtual ~clFlowCup();
     virtual int Update();
+    void ShowPageTitle();
     void ResetState();
     void CreateRoundMarks();
     void CreatePage();
@@ -107,6 +109,7 @@ public:
     int SetTileState(int index, int state);
     unsigned char TickSlot(int index);
     void RefreshUnlocks(int round);
+    void RefreshLaurel();
     void DrawSide();
     void SetMarkAlpha(float a);
     void ShowCupBanner(int sel);

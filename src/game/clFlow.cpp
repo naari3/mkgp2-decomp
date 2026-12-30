@@ -101,6 +101,7 @@ public:
     void DrawScreenFade();
     void DrawHint();
     virtual ~clFlow();
+    void StopMenuBGM();
     unsigned char finished;
     clFlowProcess *child;
 };
@@ -355,6 +356,17 @@ clFlow::clFlow() {
     clButtonLamp::GetInstance()->SetStatus(1);
 }
 
+/* Ends the menu music. */
+inline void clFlow::StopMenuBGM() {
+    if (g_flowBgmStarted) {
+        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
+            clSound::stopStream(BGM_SYS_SLT);
+        }
+        clSound::stopAllStreams();
+        g_flowBgmStarted = 0;
+    }
+}
+
 clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_CANCEL);
     ReleaseResource(RES_JOU_CAPTION_CANCEL_WIDE);
@@ -364,13 +376,7 @@ clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_ERASE);
     ReleaseResource(RES_JOU_CAPTION_OK);
     ReleaseResource(RES_JOU_CAPTION_SELECT);
-    if (g_flowBgmStarted) {
-        if (clSound::isStreamPlaying(BGM_SYS_SLT)) {
-            clSound::stopStream(BGM_SYS_SLT);
-        }
-        clSound::stopAllStreams();
-        g_flowBgmStarted = 0;
-    }
+    StopMenuBGM();
     FlowCoinDisplay_Show(-1);
     delete g_flowCoinSprite;
     delete g_flowBgSprite;
@@ -443,43 +449,53 @@ static inline void TickGuide() {
     }
 }
 
+/* The chosen driver's plate, or the cup's and the round's as they stretch. */
+static inline void TickDecidedCaption(unsigned char active) {
+    ++g_flowCaptionTimer;
+    if (g_flowCaptionKind == FLOW_CHARA && !active) {
+        g_flowCaptionSprite->SetupAnim(SPR_TAB_BLUE_PLATE_03, 1, 0);
+        g_flowCaptionSprite->SetPos(320.0f, 265.0f);
+        g_flowCaptionSprite->SetLoop(1);
+    }
+    if (g_flowCaptionKind == FLOW_CUP) {
+        int frame = g_flowCaptionTimer;
+        float y = 1.8f * (float)frame;
+        float scale = 0.01f * (float)frame;
+        g_flowCaptionSprite->y = 210.0f + y;
+        g_flowCaptionSprite->scaleY = 1.0f + scale;
+        if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
+    }
+    if (g_flowCaptionKind == FLOW_ROUND) {
+        g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
+        if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
+    }
+}
+
+/* The opening animation is over: the caption's loop. */
+static inline void LoopCaption() {
+    if (g_flowCaptionKind == FLOW_CHARA) {
+        g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 1, 0);
+        g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
+    }
+    if (g_flowCaptionKind == FLOW_CUP) {
+        if (g_flowCaptionAlt)
+            g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+        else
+            g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+    }
+    g_flowCaptionSprite->SetLoop(1);
+}
+
 /* What was chosen last (driver, cup, round), kept on screen by the next panel. */
 static inline void TickCaption() {
     if (g_flowCaptionSprite) {
         unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
         if (g_flowCaptionState == CAPTION_OPENING && !active) {
-            if (g_flowCaptionKind == FLOW_CHARA) {
-                g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 1, 0);
-                g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
-            }
-            if (g_flowCaptionKind == FLOW_CUP) {
-                if (g_flowCaptionAlt)
-                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
-                else
-                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
-            }
-            g_flowCaptionSprite->SetLoop(1);
+            LoopCaption();
             ++g_flowCaptionState;
         }
         if (g_flowCaptionState == CAPTION_DECIDED) {
-            ++g_flowCaptionTimer;
-            if (g_flowCaptionKind == FLOW_CHARA && !active) {
-                g_flowCaptionSprite->SetupAnim(SPR_TAB_BLUE_PLATE_03, 1, 0);
-                g_flowCaptionSprite->SetPos(320.0f, 265.0f);
-                g_flowCaptionSprite->SetLoop(1);
-            }
-            if (g_flowCaptionKind == FLOW_CUP) {
-                int frame = g_flowCaptionTimer;
-                float y = 1.8f * (float)frame;
-                float scale = 0.01f * (float)frame;
-                g_flowCaptionSprite->y = 210.0f + y;
-                g_flowCaptionSprite->scaleY = 1.0f + scale;
-                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
-            }
-            if (g_flowCaptionKind == FLOW_ROUND) {
-                g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
-                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
-            }
+            TickDecidedCaption(active);
         }
         if (g_flowCaptionState == CAPTION_CLOSING && !active) {
             delete g_flowCaptionSprite;

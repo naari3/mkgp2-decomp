@@ -11,6 +11,7 @@ struct clCGameMR : clCGame {
     void ReactToMelon();
     virtual void Draw();
     virtual ~clCGameMR();
+    void CreateSuikaBall();
     const struct MRCourseData *courseData;
     struct clCarObject *car;
     LakituStart *lakitu;

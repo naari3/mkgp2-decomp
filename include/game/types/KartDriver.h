@@ -319,6 +319,7 @@ struct KartDriver {
     void SpendUse();
     void EnterRace(int id, int characterId, float (*matrix)[4], int slot);
     void FindSpecialJoints(int characterId, int kartType);
+    void FindPonytail();
     void FindBaseJoints(int characterId);
     void FindHandJoints(int characterId);
     void FindModelJoints(int characterId);

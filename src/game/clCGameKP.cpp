@@ -140,6 +140,7 @@ struct DefeatDemo {
     ~DefeatDemo();
     void DrawModels();
     void Update();
+    void GrowFlash();
 };
 
 struct KoopaFlame {
@@ -185,6 +186,7 @@ struct KoopaFireball {
     unsigned char HitsPlayer(const Vec &pos);
     void SetActive(unsigned char on);
     void Update();
+    void MoveFlames();
 };
 
 /* How Bowser breathes fire (BossKoopa::attack). */
@@ -215,6 +217,7 @@ struct BossKoopa {
     int attackRndIdx;
 
     BossKoopa(int waitMin, int waitMax);
+    void LoadAnims();
     ~BossKoopa();
     void Draw();
     void UpdateAnim();
@@ -655,6 +658,25 @@ void clCGameKP::InitFields() {
     skycloudAngle = 0.0f;
 }
 
+/* Bowser's models, or the robot's when the player is Bowser. */
+inline void BossKoopa::LoadAnims() {
+    if (g_characterId == CHARA_BOWSER) {
+        anims[KOOPA_IDLE] = new clNormal3D("boss_meka_koopa_tamb.dat", 0);
+        anims[KOOPA_FLAME] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
+        anims[KOOPA_DAMAGE_L] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
+        anims[KOOPA_DAMAGE_R] = new clNormal3D("boss_meka_koopa_damage_r.dat", 0);
+        fireball->jobj = anims[KOOPA_FLAME]->ResolveJointByName("_2challenge_meka_koopa_flame_null_joint");
+        fireball->angle = g_koopaFireballAngleKoopa;
+    } else {
+        anims[KOOPA_IDLE] = new clNormal3D("boss_koopa_tamb.dat", 0);
+        anims[KOOPA_FLAME] = new clNormal3D("boss_koopa_frame.dat", 0);
+        anims[KOOPA_DAMAGE_L] = new clNormal3D("boss_koopa_damage_l.dat", 0);
+        anims[KOOPA_DAMAGE_R] = new clNormal3D("boss_koopa_damage_r.dat", 0);
+        fireball->jobj = anims[KOOPA_FLAME]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
+        fireball->angle = g_koopaFireballAngleOther;
+    }
+}
+
 /* Bowser's four animations (idle, fire, recoil left and right; the
  * mechanical Bowser when the player is Bowser), the fire breath on the
  * fire animation's flame joint, and random table positions from the clock
@@ -676,21 +698,7 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) {
     this->waitMin = waitMin;
     this->waitMax = waitMax;
     fireball = new KoopaFireball("koopa_fire.dat");
-    if (g_characterId == CHARA_BOWSER) {
-        anims[KOOPA_IDLE] = new clNormal3D("boss_meka_koopa_tamb.dat", 0);
-        anims[KOOPA_FLAME] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
-        anims[KOOPA_DAMAGE_L] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
-        anims[KOOPA_DAMAGE_R] = new clNormal3D("boss_meka_koopa_damage_r.dat", 0);
-        fireball->jobj = anims[KOOPA_FLAME]->ResolveJointByName("_2challenge_meka_koopa_flame_null_joint");
-        fireball->angle = g_koopaFireballAngleKoopa;
-    } else {
-        anims[KOOPA_IDLE] = new clNormal3D("boss_koopa_tamb.dat", 0);
-        anims[KOOPA_FLAME] = new clNormal3D("boss_koopa_frame.dat", 0);
-        anims[KOOPA_DAMAGE_L] = new clNormal3D("boss_koopa_damage_l.dat", 0);
-        anims[KOOPA_DAMAGE_R] = new clNormal3D("boss_koopa_damage_r.dat", 0);
-        fireball->jobj = anims[KOOPA_FLAME]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
-        fireball->angle = g_koopaFireballAngleOther;
-    }
+    LoadAnims();
     /* fakematch (unrolled): one call per model.
      * natural: `for (i = 0; i < 4; i++) StartAnim(anims[i]);`, which stays a
      * loop (12-29). */
@@ -867,6 +875,27 @@ inline void BlackShell::Update() {
     effect->Update();
 }
 
+/* Moves the flames up and makes them grow until their 64 frames are over. */
+inline void KoopaFireball::MoveFlames() {
+    for (int i = 0; i < 64; i++) {
+        if (flames[i].life >= 0.0f) {
+            flames[i].pos.x += flames[i].vel.x * g_koopaFlameVelScale;
+            flames[i].pos.y += flames[i].vel.y * g_koopaFlameVelScale;
+            flames[i].pos.z += flames[i].vel.z * g_koopaFlameVelScale;
+            if (flames[i].vel.y < 0.5f) {
+                flames[i].vel.y += 0.01f;
+                if (flames[i].vel.y > 0.5f) {
+                    flames[i].vel.y = 0.5f;
+                }
+            }
+            flames[i].scale += flames[i].grow;
+            if ((flames[i].life += 1.0f) >= 64.0f) {
+                flames[i].life = -1.0f;
+            }
+        }
+    }
+}
+
 /* The fire breath: while live, one of the 64 flames starts each frame at
  * the mouth joint, aimed by `angle`, at a random size, growth and alpha
  * (half alpha during the cooldown, which starts once the breath's
@@ -923,23 +952,7 @@ inline void KoopaFireball::Update() {
             }
         }
     }
-    for (int i = 0; i < 64; i++) {
-        if (flames[i].life >= 0.0f) {
-            flames[i].pos.x += flames[i].vel.x * g_koopaFlameVelScale;
-            flames[i].pos.y += flames[i].vel.y * g_koopaFlameVelScale;
-            flames[i].pos.z += flames[i].vel.z * g_koopaFlameVelScale;
-            if (flames[i].vel.y < 0.5f) {
-                flames[i].vel.y += 0.01f;
-                if (flames[i].vel.y > 0.5f) {
-                    flames[i].vel.y = 0.5f;
-                }
-            }
-            flames[i].scale += flames[i].grow;
-            if ((flames[i].life += 1.0f) >= 64.0f) {
-                flames[i].life = -1.0f;
-            }
-        }
-    }
+    MoveFlames();
 }
 
 inline void BossKoopa::BlowFire() {
@@ -1092,6 +1105,17 @@ static inline void AnimateScenery(HSD_JObj *&lavaA, HSD_JObj *&lavaB, HSD_JObj *
     HSD_JObjSetRotationY(clouds, cloudAngle);
 }
 
+/* The flash shoots up in 6 frames and shrinks in 32. */
+inline void DefeatDemo::GrowFlash() {
+    if (frame < 198.0f) {
+        HSD_JObjSetScaleY(flash,
+                          8.0f * Saturate<float>((frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
+    } else {
+        HSD_JObjSetScaleY(flash,
+                          9.0f - 8.8f * Saturate<float>((frame - 198.0f) / 32.0f, 0.0f, 1.0f));
+    }
+}
+
 /* The defeat demo after a win, 270 frames: Bowser's defeat sound at 180
  * (not when the player is Bowser), the scene, body, hand and effect
  * animations at the frame, the lava scrolling and the sky turning as in
@@ -1124,13 +1148,7 @@ inline void DefeatDemo::Update() {
         float size = Saturate<float>((frame - 192.0f) / 3.0f, 0.0f, 1.0f);
         HSD_JObjSetScaleX(flash, 0.5f * size + 0.5f);
         HSD_JObjSetScaleZ(flash, 0.5f * size + 0.5f);
-        if (frame < 198.0f) {
-            HSD_JObjSetScaleY(flash,
-                              8.0f * Saturate<float>((frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
-        } else {
-            HSD_JObjSetScaleY(flash,
-                              9.0f - 8.8f * Saturate<float>((frame - 198.0f) / 32.0f, 0.0f, 1.0f));
-        }
+        GrowFlash();
     }
 }
 

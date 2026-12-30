@@ -399,6 +399,16 @@ inline void clFlowRound::FadeOut() {
     }
 }
 
+/* Starts the title's closing animation. */
+inline void clFlowRound::CloseTitle() {
+    if (title != 0 && titleState == FLOWBANNER_SHOWN) {
+        titleState = FLOWBANNER_CLOSING;
+        title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
+        title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        title->Preload();
+    }
+}
+
 /* One frame of the round select: PHASE_OPEN slides the cup and mode panels in
  * over 12 frames and fades in the rest, and at frame 30 starts the timer and
  * the lamp; PHASE_SELECT moves the choice with the wheel over the unlocked
@@ -500,12 +510,7 @@ int clFlowRound::Update() {
             guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
             SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
-            if (title != 0 && titleState == FLOWBANNER_SHOWN) {
-                titleState = FLOWBANNER_CLOSING;
-                title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
-                title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-                title->Preload();
-            }
+            CloseTitle();
             phaseTimer = 0;
             nextPhase = 1;
             if (reverseMark != 0) {

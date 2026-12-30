@@ -61,6 +61,7 @@ struct clFlowRound : clFlowProcess {
     clFlowRound();
     virtual ~clFlowRound();
     virtual int Update();
+    void CloseTitle();
     void MoveSelection();
     void UpdateReverseMark();
     void ResetState();

@@ -31,6 +31,7 @@ struct clCGameDemoKP : clCGameDemo {
     float skyDomeYaw;
     float skyCloudYaw;
     clCGameDemoKP();
+    void CreateBoss();
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameDemoKP();

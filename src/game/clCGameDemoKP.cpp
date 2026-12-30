@@ -40,6 +40,17 @@ float g_demoKPEffectTexU = 1.0f;
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
 
+/* The boss of the scene: the robot when the player is Bowser. */
+inline void clCGameDemoKP::CreateBoss() {
+    if (g_characterId == CHARA_BOWSER) {
+        extra = new clNormal3D("boss_meka_koopa.dat", 0);
+        joint = extra->ResolveJointByName("challenge_meka_koopa_effect_set_joint");
+    } else {
+        extra = new clNormal3D("boss_koopa.dat", 0);
+        joint = extra->ResolveJointByName("challenge_koopa_effect_set_joint");
+    }
+}
+
 /* Loads the demo scene and camera (challenge_demo_KP.dat), the player's
  * kart, Bowser (Mecha Bowser when the player is Bowser), the wind effects
  * (ef_cm5_02_opening.dat) and the scene's lava and sky joints. */
@@ -68,13 +79,7 @@ clCGameDemoKP::clCGameDemoKP() {
     DemoScene_Load(scene, normal, g_demoKPDatName);
     DemoScene_CreateKart(driver, visual, matrix, 0);
     anchor = normal->ResolveJointByName(g_demoKPPlayerJointName);
-    if (g_characterId == CHARA_BOWSER) {
-        extra = new clNormal3D("boss_meka_koopa.dat", 0);
-        joint = extra->ResolveJointByName("challenge_meka_koopa_effect_set_joint");
-    } else {
-        extra = new clNormal3D("boss_koopa.dat", 0);
-        joint = extra->ResolveJointByName("challenge_koopa_effect_set_joint");
-    }
+    CreateBoss();
     extra->SetAnimLoop();
     ProcessSystemTick(0);
     MObjDefaultClass_Override();

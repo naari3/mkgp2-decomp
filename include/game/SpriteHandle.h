@@ -91,6 +91,8 @@ struct SpriteHandle {
     void UpdateCull();
 
     void DrawDefault();
+    void LoadFirstTexture();
+    void LoadSecondTexture();
 };
 
 #endif /* GAME_SPRITEHANDLE_H */

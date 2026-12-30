@@ -163,7 +163,7 @@ def owner(s, line):
     """the function that holds a line: (class or None, name)"""
     L = s.split('\n')
     for k in range(line - 1, -1, -1):
-        m = re.match(r'^[A-Za-z][^;=]*?\b(?:(\w+)::)?(~?\w+)\([^;]*$', L[k])
+        m = re.match(r'^(?:[A-Za-z][^;=]*?\b)??(?:(\w+)::)?(~?\w+)\([^;]*$', L[k])
         if m: return m[1], m[2]
 
 def as_member(path, cls, fn, name, out):

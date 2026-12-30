@@ -88,6 +88,7 @@ struct clRsCard : clSceneInterface {
     void StartPrint();
     virtual void Destroy();
     virtual void Update();
+    void CloseTasks();
     virtual void Draw();
     void RewriteOldCard();
     void Result();
@@ -496,6 +497,21 @@ void clRsCard::RewriteOldCard() {
     }
 }
 
+/* Closes the wheel and pedal hints and stops the timer. */
+inline void clRsCard::CloseTasks() {
+    clMnTaskInterface *task = list->Find(TASK_HANDLE);
+    if (task) {
+        task->CloseHandleTask();
+    }
+    task = list->Find(TASK_PEDAL);
+    if (task) {
+        task->ClosePedalTask();
+    }
+    list->Kill(TASK_TIMER);
+    state = STATE_CLOSING;
+    ItemDisplay_GetOrCreate()->Hide();
+}
+
 /* Runs the step of the card screen after a race (the notice waits for the
  * fade or the decide button); then closes the handle, pedal and timer
  * tasks and is done once they and the message are gone. The old card's
@@ -532,17 +548,7 @@ void clRsCard::Update() {
             RewriteOldCard();
             break;
         case STATE_CLOSE: {
-            clMnTaskInterface *task = list->Find(TASK_HANDLE);
-            if (task) {
-                task->CloseHandleTask();
-            }
-            task = list->Find(TASK_PEDAL);
-            if (task) {
-                task->ClosePedalTask();
-            }
-            list->Kill(TASK_TIMER);
-            state = STATE_CLOSING;
-            ItemDisplay_GetOrCreate()->Hide();
+            CloseTasks();
             break;
         }
         case STATE_CLOSING:
