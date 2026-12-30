@@ -31,9 +31,9 @@ inline void ItemObject::BeginWhirlFor(Vec *anchor, unsigned int *timer, unsigned
     *timer = frames;
 }
 
-/* Stop the item, hide its shadow and start its way back to the owner's
- * hand: no progress yet, at the item's present scale. */
-inline void ItemObject::BeginReturnToOwner(float *tether, float *tetherScale)
+/* Stop the item, hide its shadow and start its way into the kart it
+ * reached: no progress yet, at the item's present scale. */
+inline void ItemObject::BeginPullIntoKart(float *tether, float *tetherScale)
 {
     StopNoShadow();
     *tether = 0.0f;

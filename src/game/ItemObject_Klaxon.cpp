@@ -20,7 +20,6 @@
 #include "game/MathLib.h"
 #include "game/DrawEffectPool.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"

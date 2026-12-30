@@ -3,10 +3,9 @@
  * the kart and thrown in a spread, each an ITEM_GABYOU (Item_Tick_GabyouTriple
  * at the end of the text).
  *
- * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines
- * for the homing phase (TickActive), the post-hit / anchored-follow resolve
- * (TickHitResolve) and the master dispatch (Update). The work area is
- * GabyouTripleWork.
+ * The thrown tack (Item_GabyouTripleChild_Update) has one function for its
+ * flight and its time on the ground (Active) and one for what follows a hit
+ * (HitResolve). The work area is GabyouTripleWork.
  */
 #include "game/DegToRad.h"
 #include "game/ItemTimer.h"
@@ -24,7 +23,6 @@
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/types/DrawEffect.h"
 
@@ -423,7 +421,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 /* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there
  * (the ITEMCOLL_HELD reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    self->ReturnToOwner(&sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&sub->tether, &sub->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado: whirls round it for 30 frames, then ends. */

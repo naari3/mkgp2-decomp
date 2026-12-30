@@ -17,7 +17,6 @@
 #include "game/DrawEffectPoolFns.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
-#include "game/car.h"
 #include "game/TransitionEffect.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/speed_curves.h"

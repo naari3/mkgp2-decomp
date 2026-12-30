@@ -699,7 +699,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
 }
 
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

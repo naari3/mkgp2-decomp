@@ -433,7 +433,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work) {
-    self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

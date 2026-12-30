@@ -18,7 +18,6 @@
 #include "game/types/Vec.h"
 #include <dolphin/mtx.h>
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -196,7 +195,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *work) {
         self->SayDeflected(work->driver);
         work->homing = 0;
         Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                        self->velocity);
+                             self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:

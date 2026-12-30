@@ -311,7 +311,7 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
     if (Item_PullIntoTeresaJoint(work->scaleRatio, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
-                                    &work->pull)) {
+                                 &work->pull)) {
         self->Finish();
         return;
     }

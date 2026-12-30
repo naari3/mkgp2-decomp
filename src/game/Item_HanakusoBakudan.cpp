@@ -232,7 +232,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *work) {
 }
 
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, 0.0f);
+    self->PullIntoKart(&work->tether, &work->tetherScale, 0.0f, 0.0f);
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

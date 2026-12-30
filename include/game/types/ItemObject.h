@@ -164,7 +164,7 @@ struct ItemObject {
     void HitOffKeepTarget(struct KartDriver **target);
     void ReportHitKeepTarget(struct KartDriver **driver, struct KartDriver **target);
     void EndHit(struct KartDriver **target, unsigned char *directHit, int hit);
-    void StrikeAndEnd(int hit, struct KartDriver **target, signed char kind = 0, Vec *pos = 0);
+    void StrikeAndEnd(int hit, struct KartDriver **target, signed char noEffect = 0, Vec *pos = 0);
     /* game/ItemKartHoldInline.h */
     void HoldToKart(ItemWorkCommon *work, Vec *root);
     void MoveWithKart(ItemWorkCommon *work, Vec *root);
@@ -204,15 +204,15 @@ struct ItemObject {
     void StopNoShadow();
     void BeginWhirl(Vec *anchor);
     void BeginWhirlFor(Vec *anchor, unsigned int *timer, unsigned int frames);
-    void BeginReturnToOwner(float *tether, float *tetherScale);
+    void BeginPullIntoKart(float *tether, float *tetherScale);
     /* game/ItemReactInline.h */
     void WhirlThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY);
-    void PullBackThenFinish(float *tether, float tetherScale, float spinX, float spinY);
+    void PullInThenFinish(float *tether, float tetherScale, float spinX, float spinY);
     void WhirlReaction(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY);
-    void ReturnToOwner(float *tether, float *tetherScale, float spinX, float spinY);
-    void ReturnToOwnerAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
-    void ReturnToOwnerAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY);
-    void ReturnToOwnerStopAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
+    void PullIntoKart(float *tether, float *tetherScale, float spinX, float spinY);
+    void PullIntoKartAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
+    void PullIntoKartAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY);
+    void PullIntoKartStopAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
     void DropAndFade(float *height, float scale, float targetHeight);
     /* game/ItemSpriteAnim.h */
     void StartSpriteAnim(int anim);

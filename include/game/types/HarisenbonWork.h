@@ -24,7 +24,7 @@ struct HarisenbonWork {
     /* 0x014 */ float groundY;
     /* 0x018 */ union {
         float height;  /* flying: height above the ground */
-        float tetherScale;  /* pulled back to the kart */
+        float tetherScale;  /* being pulled into the kart hit */
     };
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ union {

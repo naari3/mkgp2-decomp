@@ -16,8 +16,9 @@ inline void ItemObject::WhirlThenFinish(Vec *anchor, unsigned int keep, float sp
     }
 }
 
-/* Pull the item back to its owner's kart, then end. */
-inline void ItemObject::PullBackThenFinish(float *tether, float tetherScale, float spinX, float spinY)
+/* Pull the item into the kart it reached (Item_PullIntoTeresaJoint), then
+ * end. */
+inline void ItemObject::PullInThenFinish(float *tether, float tetherScale, float spinX, float spinY)
 {
     if (Item_PullIntoTeresaJoint(tetherScale, spinX, spinY, this, tether)) {
         Finish();
@@ -39,50 +40,51 @@ inline void ItemObject::WhirlReaction(Vec *anchor, unsigned int *timer, float sc
     WhirlThenFinish(anchor, *timer, spinX, spinY);
 }
 
-/* A reaction to meeting the owner's kart: pulled back to it, then ends. */
-inline void ItemObject::ReturnToOwner(float *tether, float *tetherScale, float spinX, float spinY)
+/* The reaction ITEM_REACT_TETHER (never reached): pulled into the kart, which
+ * gets the item, then ends. */
+inline void ItemObject::PullIntoKart(float *tether, float *tetherScale, float spinX, float spinY)
 {
     switch (step) {
     case ITEM_STEP_SETUP:
-        BeginReturnToOwner(tether, tetherScale);
+        BeginPullIntoKart(tether, tetherScale);
         step++;
     case ITEM_STEP_RUN:
         break;
     }
-    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
+    PullInThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
-/* ReturnToOwner that also starts the item's sprite animation `anim`. */
-inline void ItemObject::ReturnToOwnerAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
+/* PullIntoKart that also starts the item's sprite animation `anim`. */
+inline void ItemObject::PullIntoKartAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
     switch (step) {
     case ITEM_STEP_SETUP:
-        BeginReturnToOwner(tether, tetherScale);
+        BeginPullIntoKart(tether, tetherScale);
         StartSpriteAnim(anim);
         step++;
     case ITEM_STEP_RUN:
         break;
     }
-    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
+    PullInThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* The same with the animation started first. */
-inline void ItemObject::ReturnToOwnerAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY)
+inline void ItemObject::PullIntoKartAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
     switch (step) {
     case ITEM_STEP_SETUP:
         StartSpriteAnim(anim);
-        BeginReturnToOwner(tether, tetherScale);
+        BeginPullIntoKart(tether, tetherScale);
         step++;
     case ITEM_STEP_RUN:
         break;
     }
-    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
+    PullInThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* The same with the animation started between stopping the item and
  * clearing the tether. */
-inline void ItemObject::ReturnToOwnerStopAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
+inline void ItemObject::PullIntoKartStopAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
     switch (step) {
     case ITEM_STEP_SETUP:
@@ -94,7 +96,7 @@ inline void ItemObject::ReturnToOwnerStopAnim(float *tether, float *tetherScale,
     case ITEM_STEP_RUN:
         break;
     }
-    PullBackThenFinish(tether, *tetherScale, spinX, spinY);
+    PullInThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
 /* A reaction that drops the item to `targetHeight` above the ground while it

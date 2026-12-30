@@ -13,7 +13,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 
 #include "game/ItemFinish.h"
 #include "game/Item.h"
@@ -466,5 +465,5 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *work) {
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item.
  * Defined after its user: its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *work) {
-    self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

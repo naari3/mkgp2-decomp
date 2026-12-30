@@ -146,10 +146,10 @@ inline void ItemObject::EndHit(struct KartDriver **target, unsigned char *direct
 
 /* The item reached a kart: hits it (unless what the kart held stopped it),
  * keeps the kart in `target` and stops hitting. */
-inline void ItemObject::StrikeAndEnd(int hit, struct KartDriver **target, signed char kind, Vec *pos)
+inline void ItemObject::StrikeAndEnd(int hit, struct KartDriver **target, signed char noEffect, Vec *pos)
 {
     if (hit == ITEMCOLL_HIT) {
-        DispatchHit(kind, pos, 0);
+        DispatchHit(noEffect, pos, 0);
     }
     HitOffKeepTarget(target);
 }

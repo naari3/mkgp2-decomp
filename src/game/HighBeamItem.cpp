@@ -30,7 +30,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/types/math_fns.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

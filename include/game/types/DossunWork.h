@@ -16,7 +16,7 @@ struct DossunWork {
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float groundY;
     /* 0x018 */ union {
-        float tetherScale;  /* pulled back to the kart */
+        float tetherScale;  /* being pulled into the kart hit */
         float spinDir;      /* knocked by an item: -1 or 1, tumbles about X */
         float height;       /* flying: height risen since the ground */
         float yaw;          /* dropping: the heading it turns to */

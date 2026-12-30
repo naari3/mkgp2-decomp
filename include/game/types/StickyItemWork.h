@@ -16,7 +16,7 @@ struct StickyItemWork {
     /* 0x014 */ union {
         float groundY;  /* thrown or dropped: height above the ground */
         float angle;    /* clinging: sway angle */
-        float tether;   /* returning to the owner */
+        float tether;   /* being pulled into the kart hit */
     };
     /* 0x018 */ union {
         float amplitude;  /* clinging: sway amplitude */

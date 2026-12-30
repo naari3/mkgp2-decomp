@@ -521,7 +521,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *work) {
-    self->ReturnToOwnerAnim(&work->tether, &work->tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKartAnim(&work->tether, &work->tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

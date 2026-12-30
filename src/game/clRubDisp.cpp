@@ -1,5 +1,5 @@
 /* In-race item banner, for the local player's kart only: KartVisual::Tick
- * passes itemBus->stuckItemKind through KartDriver::BroadcastParamToCarAndISE
+ * passes itemBus->stuckItemKind through KartDriver::ReportStuckItem
  * to Show, and the banner appears for a time bomb (ITEM_JIGEN_BAKUDAN_SMALL /
  * _BIG), ITEM_HANDLE_KIN or ITEM_MEMAI_KIN.
  *

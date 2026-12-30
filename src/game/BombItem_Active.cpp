@@ -235,7 +235,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    item->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    item->PullIntoKart(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Plain static helpers of Item_Tick_Bomb, inlined there: defined here, their

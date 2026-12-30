@@ -14,7 +14,7 @@ struct CloudItemWork {
     /* 0x014 */ union {
         float grow;  /* over the kart: 0 -> 1 while it takes its place */
         float groundY;  /* thrown: height above the ground */
-        float tether;  /* pulled back to the kart */
+        float tether;  /* being pulled into the kart hit */
     };
     /* 0x018 */ float tetherScale;
     /* 0x01C */ unsigned char pad_01C[0x14];

@@ -13,7 +13,7 @@ struct TeresaWork {
     /* 0x014 */ union {
         float groundY;  /* thrown: height above the ground */
         float blend;    /* tracking: approach to the target joint, 0..1 */
-        float tether;   /* returning to the owner */
+        float tether;   /* being pulled into the kart hit */
     };
     /* 0x018 */ float tetherScale;
     /* 0x01C */ unsigned char pad_01C[0x18];

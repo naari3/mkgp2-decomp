@@ -34,7 +34,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemKartHoldInline.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
@@ -450,7 +449,7 @@ void Item_Pie_SplatOnFace(ItemObject *self, ItemWorkCommon *work)
 
 static void PieItem_TetherToKart(ItemObject *self, ItemWorkCommon *work)
 {
-    self->ReturnToOwner(&work->angle, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->angle, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void PieItem_Whirl(ItemObject *self, ItemWorkCommon *work)

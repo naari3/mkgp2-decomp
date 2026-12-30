@@ -4539,9 +4539,9 @@ static void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 }
 
 /* RaceFlow_ResetState_FullColdInit: cold reset of the race flow state. Clears
- * player data, the eight rank slots and the flow flags, then applies the
- * default course (SetDefaultCourseParameters), which on the first call also
- * resets the ranking table. */
+ * player data, the eight rank slots and the flow flags, then sets the
+ * default course (CUP_MR's first), which on the first call also resets the
+ * ranking table. */
 void RaceFlow_ResetState_FullColdInit(void)
 {
     PlayerData_ResetForFlow();

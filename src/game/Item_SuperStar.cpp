@@ -16,7 +16,6 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemStateInline.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectFreeInline.h"

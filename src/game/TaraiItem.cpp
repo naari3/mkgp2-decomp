@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -273,7 +272,7 @@ static inline void TickTether(ItemObject *self, ItemWorkCommon *work) {
     default:
         break;
     }
-    self->PullBackThenFinish(&work->t, work->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullInThenFinish(&work->t, work->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* On the kart it hit: wobbles over the driver's head for 20 frames and

@@ -25,7 +25,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemAlias.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
 #include "game/ItemMotionInline.h"
@@ -398,7 +397,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
     if (Item_PullIntoTeresaJoint(work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
-                                    &work->tether) != 0) {
+                                 &work->tether) != 0) {
         self->Finish();
     }
 }

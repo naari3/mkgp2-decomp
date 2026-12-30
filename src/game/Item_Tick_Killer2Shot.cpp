@@ -164,7 +164,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *work) {
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
         Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                        self->velocity);
+                             self->velocity);
         self->FlyFreeFor(&work->timers[0], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -205,5 +205,5 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

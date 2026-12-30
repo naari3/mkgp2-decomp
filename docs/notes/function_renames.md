@@ -5881,3 +5881,4 @@ Files:
 - 2026-12-30 lane 1: `StrPcb::WaitForState1` -> `StrPcb::WaitUntilRunning` (`WaitUntilRunning__6StrPcbFv` 0x80037CC0; it waits for STRPCB_RUNNING).
 - 2026-12-30 lane 1: `clFlowCourse::AdvanceRow` -> `clFlowCourse::TickRow` (`TickRow__12clFlowCourseFi` 0x801CE918; it steps a row's animation and state each frame, as clFlowCup::TickSlot does for the cup tiles).
 - 2026-12-30 lane 3: `clEnemyRunInterface::UpdateSmoothing` -> `UpdateMovement` (the computer kart's frame of movement, no smoothing).
+- 2026-12-30 fable thread, inline members of ItemObject (no code of their own in the target): `ReturnToOwner`, `ReturnToOwnerAnim`, `...AnimFirst`, `...StopAnim`, `BeginReturnToOwner`, `PullBackThenFinish` -> `PullIntoKart`, `PullIntoKartAnim`, `...AnimFirst`, `...StopAnim`, `BeginPullIntoKart`, `PullInThenFinish`: the item goes into the kart it reached (`common.target`), not back to the one that used it.

@@ -62,7 +62,6 @@
 #include "game/HideJointInline.h"
 #include "game/Lerp.h"
 #include "game/FloatStep.h"
-#include "game/types/List.h"
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"
 #include "game/clDrawManager.h"

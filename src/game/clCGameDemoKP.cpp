@@ -8,7 +8,6 @@
  * the end of the pool as in the target. */
 #include "game/types/SceneLightSlot.h"
 #include "game/Clamp.h"
-#include "game/DegToRad.h"
 #include "game/CastleScenery.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/SoundIds.h"

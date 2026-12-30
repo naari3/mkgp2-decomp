@@ -15,7 +15,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemTracker.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/clGame.h"
 
 #include "game/Item.h"
@@ -343,7 +342,7 @@ static void TaruItem_ReboundHit(ItemObject *self, ItemWorkCommon *work) {
 /* Plain static helpers of Item_Tick_Taru, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 static void TaruItem_Shatter(ItemObject *self, ItemWorkCommon *work) {

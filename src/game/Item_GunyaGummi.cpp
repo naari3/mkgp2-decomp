@@ -19,7 +19,6 @@
 #include "game/types/Vec.h"
 #include "game/types/AnimEntry.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -235,7 +234,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
         self->SayDeflected(work->driver);
         work->homing = 0;
         Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                        self->velocity);
+                             self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -307,7 +306,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work) {
     case ITEMCOLL_DEFLECTED:
         work->homing = 0;
         Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                        self->velocity);
+                             self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:

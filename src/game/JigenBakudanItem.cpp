@@ -636,7 +636,7 @@ void Item_JigenBakudan_GoOff(ItemObject *self, ItemWorkCommon *work)
 
 static void JigenBakudanItem_TetherToKart(ItemObject *self, ItemWorkCommon *work)
 {
-    self->ReturnToOwner(&work->angle, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->angle, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado: whirls round it for 30 frames, spinning, and fades

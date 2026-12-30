@@ -14,7 +14,6 @@
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"

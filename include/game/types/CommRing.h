@@ -3,8 +3,8 @@
 
 #include "game/types/bitfields.h"
 
-/* One entry of the PCB communication ring (0xDC bytes; see
- * RingBuffer_Getters in src/game/PCBCheck.cpp). The host writes entry 0,
+/* One entry of the PCB communication ring (0xDC bytes; see the
+ * RingBuffer_Get* functions in src/game/PCBCheck.cpp). The host writes entry 0,
  * the clients read the entry at g_ringReadIdx. */
 
 /* one human kart's inputs and published state (0x28 bytes) */

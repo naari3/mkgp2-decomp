@@ -504,7 +504,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work) {
         self->SayDeflected(work->driver);
         work->homing = 0;
         Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                        self->velocity);
+                             self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:

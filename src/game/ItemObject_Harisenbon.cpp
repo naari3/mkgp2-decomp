@@ -298,7 +298,7 @@ static inline void Chase(ItemObject *self, HarisenbonWork *work) {
 
 /* Harisenbon held in the character's hand, then thrown. Thrown it homes in and
  * lunges; work->phase is its HarisenbonPhase. Hits steal or knock the target
- * per the ItemCollision result, walls bounce it, and a planted one ends when
+ * per the ItemCollisionResult, walls bounce it, and a planted one ends when
  * its hit entry expires. */
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *work) {
     Vec normal;
@@ -493,7 +493,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *work) {
-    self->ReturnToOwnerStopAnim(&work->groundY, &work->tetherScale, 3, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKartStopAnim(&work->groundY, &work->tetherScale, 3, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

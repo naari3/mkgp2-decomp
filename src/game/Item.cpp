@@ -1439,7 +1439,7 @@ static inline void TurnAlong(Vec &velocity, Vec &direction) {
 /* Bends the item's velocity to follow the ground: aims it, at the same
  * speed, at the point *height above the ground under its next position,
  * with *height easing towards targetHeight by heightStep a frame. 0 (the
- * velocity unchanged) in a warp zone or with no ground ahead. */
+ * velocity unchanged) in a warp or dash zone or with no ground ahead. */
 int Item_FollowGround(float targetHeight, float heightStep, ItemObject *self, float *height)
 {
     Vec nextPosition;

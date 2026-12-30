@@ -23,7 +23,6 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
@@ -408,7 +407,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *work) {
-    self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado: sparks and whirls round it for 30 frames. */

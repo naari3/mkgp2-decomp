@@ -17,7 +17,6 @@
 #include "game/ItemTracker.h"
 
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 #include "game/ItemObjectManager.h"
@@ -203,7 +202,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_TETHER:
-            self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, 0.0f);
+            self->PullIntoKart(&work->tether, &work->tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_ITEM_HIT:
             Item_RarryX_Smoke(self);

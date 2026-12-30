@@ -12,7 +12,6 @@
 #include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
-#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PrintErrorCaption.h"

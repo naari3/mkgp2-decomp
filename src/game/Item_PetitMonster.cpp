@@ -18,7 +18,6 @@
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -285,7 +284,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *work) {
 }
 
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, DEG_TO_RAD(20.0f));
+    self->PullIntoKart(&work->tether, &work->tetherScale, 0.0f, DEG_TO_RAD(20.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

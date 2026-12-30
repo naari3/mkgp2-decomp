@@ -57,7 +57,7 @@ struct HudManager {
     std::auto_ptr<clCTaskManager> list;
     int nextCount; /* the start countdown number FrameUpdate shows next, 3..0 (0 is "GO") */
     int warnSecond; /* the last-seconds number FrameUpdate shows next, 5..1; 0 when all were shown */
-    struct PathManager *path; /* HUDInitView's constructor argument; the course and mirror
+    struct PathManager *path; /* the constructor's argument; the course and mirror
                                * displays are pointed at it */
     clCDispInterface *parts[HUD_PART_COUNT];
     int lap;

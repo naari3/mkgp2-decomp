@@ -76,7 +76,7 @@ static inline void TickTether(ItemObject *self, PakkunFlowerWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->PullBackThenFinish(&work->tether, work->tetherScale, 0.0f, 0.0f);
+    self->PullInThenFinish(&work->tether, work->tetherScale, 0.0f, 0.0f);
 }
 
 /* Sets up the flower as two objects with one part of the model each: this one

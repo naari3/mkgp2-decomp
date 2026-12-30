@@ -25,7 +25,6 @@
 #include "game/ItemAlias.h"
 #include "game/clGame.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/types/math_fns.h"
@@ -463,8 +462,6 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
     }
 }
 
-/* HoldTick addresses the five joint names relative to the start of this
- * pool. */
 static void Tornado_SetBusPosition(float *v, float x, float y, float z) {
     v[0] = x;
     v[1] = y;

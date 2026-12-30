@@ -137,7 +137,7 @@ static inline void TickHeld(ItemObject *self, TeresaWork *work) {
 
 /* Teresa (Boo) item held in the character's hand, then thrown. Once thrown it
  * homes in on the tracked target and, on a hit, steals that kart's item (the
- * ItemCollision result picks the outcome) and switches to the track-to-kart
+ * ItemCollisionResult picks the outcome) and switches to the track-to-kart
  * state. A wall, a fall or the end of its 300 frames end it, each with its own
  * reaction in mode. */
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work) {
@@ -317,7 +317,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *work) {
-    self->ReturnToOwnerStopAnim(&work->tether, &work->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKartStopAnim(&work->tether, &work->tetherScale, 1, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

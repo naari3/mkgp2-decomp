@@ -17,11 +17,11 @@ struct SealMissileWork {
         float pitchVel;  /* clamped on */
         float height;  /* flying: height above the ground */
         float groundY;  /* falling off */
-        float tether;  /* pulled back to the kart */
+        float tether;  /* being pulled into the kart hit */
     };
     /* 0x018 */ union {
         float rollVel;  /* clamped on */
-        float tetherScale;  /* pulled back to the kart */
+        float tetherScale;  /* being pulled into the kart hit */
     };
     /* 0x01C */ unsigned char pad_01C[0x14];
     /* 0x030 */ int seCh;

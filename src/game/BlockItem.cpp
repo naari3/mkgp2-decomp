@@ -270,5 +270,5 @@ static void TickExpiry(ItemObject *self, ItemWorkCommon *work, int reactMode) {
 /* Plain static helpers of Item_Tick_Block, inlined there: defined here,
  * in front of Item_Block_Active, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

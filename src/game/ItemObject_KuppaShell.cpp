@@ -18,7 +18,6 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/Item.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCallbacks.h"
@@ -249,5 +248,5 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *work) {
 /* Plain static helpers of Item_Tick_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

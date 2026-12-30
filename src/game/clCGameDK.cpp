@@ -5,7 +5,6 @@
 #include "game/Clamp.h"
 #include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
-#include "game/SoundIds.h"
 #include "game/clItemBoxManager.h"
 #include "game/types/clCarObject.h"
 #include "game/RaceSound.h"
@@ -55,7 +54,6 @@
 #include "game/InputMgr.h"
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
-#include "game/Debug.h"
 #include <dolphin/mtx.h>
 #include "game/RaceSoundInline.h"
 #include "game/CoinMilage.h"

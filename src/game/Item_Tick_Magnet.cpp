@@ -10,7 +10,6 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectPool.h"

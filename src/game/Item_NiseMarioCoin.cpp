@@ -10,7 +10,6 @@
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 
 #include "game/voice/RaceVoice.h"

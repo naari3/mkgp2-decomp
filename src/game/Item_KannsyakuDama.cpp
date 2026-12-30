@@ -16,7 +16,6 @@
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -316,7 +315,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *work) {
 }
 
 static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, 0.0f);
+    self->PullIntoKart(&work->tether, &work->tetherScale, 0.0f, 0.0f);
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

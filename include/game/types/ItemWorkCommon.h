@@ -39,7 +39,7 @@ struct ItemWorkCommon {
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ union {
         float groundY;  /* thrown or dropped: height above the ground */
-        float tether;   /* returning to the owner: progress */
+        float tether;   /* being pulled into the kart hit: progress */
         float t;        /* blend, 0..1 */
         float angle;
         float spin;     /* shell pile piece: tumble speed */
@@ -62,7 +62,7 @@ struct ItemWorkCommon {
         /* Pooka, which keeps its size in 0x14 */
         float floorY;      /* height of the ground below it */
         float flown;       /* Item_FollowGround: current height */
-        float pull;        /* returning to the owner: progress */
+        float pull;        /* being pulled into the kart hit: progress */
         float growRatio;   /* scale relative to size */
     };
     /* 0x01C */ union {

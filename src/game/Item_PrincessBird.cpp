@@ -19,7 +19,6 @@
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -274,7 +273,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwnerAnimFirst(&work->tether, &work->tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->PullIntoKartAnimFirst(&work->tether, &work->tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

@@ -14,7 +14,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
 
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
@@ -434,7 +433,7 @@ void Item_NebanebaOil_FallAndFade(ItemObject *self, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
-    self->ReturnToOwner(&work->t, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullIntoKart(&work->t, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */

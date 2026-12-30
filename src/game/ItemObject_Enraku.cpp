@@ -43,9 +43,9 @@ inline void EnrakuWork::KillSmoke() {
 
 /* Per-frame tick of the Enraku item. While ITEM_STATE_ACTIVE it is held or
  * flying; ITEM_STATE_REACT goes by how it stopped flying: most endings
- * spawn its hit form (ITEM_ENRAKU_HIT) and fade out, others tether it back
- * to the kart or whirl round a tornado. Its smoke cloud effect follows the
- * item's "enraku_smoke" joint. */
+ * spawn its hit form (ITEM_ENRAKU_HIT) and fade out, others pull it into the
+ * kart it reached or whirl round a tornado. Its smoke cloud effect follows the
+ * item's "enmaku_effect_joint". */
 void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *work = (EnrakuWork *)(self->work);
 
@@ -254,7 +254,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->PullBackThenFinish(&work->tether, work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullInThenFinish(&work->tether, work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
