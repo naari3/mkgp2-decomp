@@ -267,8 +267,6 @@ struct clMoveTex : clMapEffectParts {
 
 }
 
-/* The effect classes the factory creates. */
-
 #include "game/types/YIState.h"
 
 #include "game/types/clMapEffectYI.h"
@@ -495,7 +493,8 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
     return next ? next->Find(kind) : 0;
 }
 
-/* Pac-Man stage: the grass, on the long round the fruit, and the reverb. */
+/* Pac-Man stage: the grass, on the long round the fruit, and the reverb of
+ * the round. */
 inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     parts = 0;
     zoneVis = 0;
@@ -608,8 +607,8 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
 }
 
 /* Mario highway: the sun's lens flare (variants 0 and 1) or the lighthouse
- * (2), the sea, ripples, the airship, on the long round the Piranha
- * Plants and the puffer fish, scrolling textures, the reverb and the
+ * (2), the sea, ripples, the two airships, on the long round the Piranha
+ * Plants and the Cheep Cheeps, scrolling textures, the reverb and the
  * volcano's smoke. */
 inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     parts = 0;
@@ -740,9 +739,9 @@ inline clMapEffectDK::~clMapEffectDK() {
     SoundMgr_StopIfPlaying(SE_AMBIENCE_DK);
 }
 
-/* A random jungle call (SE_DK_RANDOM_AMBIENCE) at a random volume and pan once delay
- * has run out and the last one has ended. pan is declared first: the other
- * order swaps the two registers. */
+/* A random jungle call (SE_DK_RANDOM_AMBIENCE) at a random volume and pan
+ * once delay has run out and the last one has ended. pan is declared
+ * first: the other order swaps the two registers. */
 static inline void DK_TickRandomCall(int &delay, int &volIdx, int &panIdx) {
     if (delay > 0) {
         delay--;
