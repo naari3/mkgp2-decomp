@@ -1,6 +1,7 @@
-/* clDKRain (0x8016ACD4..0x8016B0A0): the rain on the DK course. Inside its
- * zones the camera gets the RainScreen streaks and the rain sound; on the
- * long round DK_jungle_rain.dat scrolls down and fades with them. */
+/* clDKRain (0x8016ACD4..0x8016B0A0): the rain on the DK course. The rain
+ * sound always plays (softer inside the jungle zones); outside the zones
+ * the camera gets the RainScreen streaks, inside them, on the long round,
+ * DK_jungle_rain.dat shows and scrolls down instead. */
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
 #include "game/clNormal3D.h"
