@@ -9,6 +9,7 @@
 #include "game/types/SceneLightSlot.h"
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
+#include "game/CastleScenery.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/SoundIds.h"
 #include "game/clJobRunner.h"
@@ -117,6 +118,23 @@ clCGameDemoKP::~clCGameDemoKP() {
     DemoScene_ReleaseManagers();
 }
 
+/* A ring of the landing grows and fades; open goes from 0 to 1. */
+static inline void SpreadRing(HSD_JObj *&ring, float open) {
+    HSD_JObjSetScaleX(ring, 1.2f * open + 1.0f);
+    HSD_JObjSetScaleY(ring, 0.5f * open + 1.0f);
+    HSD_JObjSetScaleZ(ring, 1.2f * open + 1.0f);
+    JObjTree_SetAdjustColorAlpha(ring, 255 - (int)(255.0f * open));
+}
+
+/* The two effect parts fade out from frame 120 to 125. */
+static inline void FadeParts(HSD_JObj *&a, HSD_JObj *&b, float &time) {
+    if (a && b && (time >= 90.0f || time <= 125.0f)) {
+        unsigned char level = 255.0f * Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
+        JObjTree_SetAdjustColorAlpha(a, 255 - level);
+        JObjTree_SetAdjustColorAlpha(b, 255 - level);
+    }
+}
+
 /* One frame (380 in all): plays scene, camera, Bowser and the effects at
  * the frame (SE_HEAVY_LAND at 75), grows and fades the wind rings (85-100,
  * 90-105) and the wind sphere under Bowser (to 80), fades the winds out at
@@ -146,10 +164,7 @@ int clCGameDemoKP::Update() {
         } else {
             HSD_JObjClearFlagsAll(effectJoints[0], JOBJ_HIDDEN);
             float open = Saturate<float>((time - 85.0f) / 15.0f, 0.0f, 1.0f);
-            HSD_JObjSetScaleX(effectJoints[0], 1.2f * open + 1.0f);
-            HSD_JObjSetScaleY(effectJoints[0], 0.5f * open + 1.0f);
-            HSD_JObjSetScaleZ(effectJoints[0], 1.2f * open + 1.0f);
-            JObjTree_SetAdjustColorAlpha(effectJoints[0], 255 - (int)(255.0f * open));
+            SpreadRing(effectJoints[0], open);
         }
     }
     if (effectJoints[1]) {
@@ -158,10 +173,7 @@ int clCGameDemoKP::Update() {
         } else {
             HSD_JObjClearFlagsAll(effectJoints[1], JOBJ_HIDDEN);
             float open = Saturate<float>((time - 90.0f) / 15.0f, 0.0f, 1.0f);
-            HSD_JObjSetScaleX(effectJoints[1], 1.2f * open + 1.0f);
-            HSD_JObjSetScaleY(effectJoints[1], 0.5f * open + 1.0f);
-            HSD_JObjSetScaleZ(effectJoints[1], 1.2f * open + 1.0f);
-            JObjTree_SetAdjustColorAlpha(effectJoints[1], 255 - (int)(255.0f * open));
+            SpreadRing(effectJoints[1], open);
         }
     }
     if (effectJoints[2] && joint) {
@@ -182,29 +194,13 @@ int clCGameDemoKP::Update() {
             JObjTree_TranslateTObjs(effectJoints[2], g_demoKPEffectTexU, g_demoKPEffectTexV);
         }
     }
-    if (effectJoints[3] && effectJoints[4] && (time >= 90.0f || time <= 125.0f)) {
-        unsigned char level = 255.0f * Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
-        JObjTree_SetAdjustColorAlpha(effectJoints[3], 255 - level);
-        JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);
-    }
-    JObjTree_TranslateTObjs(sceneJoints[0], 0.0f, 0.002f);
-    JObjTree_TranslateTObjs(sceneJoints[1], 0.0f, -0.002f);
-    JObjTree_TranslateTObjs(sceneJoints[2], 0.0f, -0.002f);
-    skyDomeYaw += DEG_TO_RAD(1.0f) / 20.0f;
-    if (skyDomeYaw >= DEG_TO_RAD(360.0f)) {
-        skyDomeYaw -= DEG_TO_RAD(360.0f);
-    }
-    skyCloudYaw += DEG_TO_RAD(1.0f) / 30.0f;
-    if (skyCloudYaw >= DEG_TO_RAD(360.0f)) {
-        skyCloudYaw -= DEG_TO_RAD(360.0f);
-    }
-    HSD_JObjSetRotationY(sceneJoints[3], skyDomeYaw);
-    HSD_JObjSetRotationY(sceneJoints[4], skyCloudYaw);
+    FadeParts(effectJoints[3], effectJoints[4], time);
+    AnimateScenery(sceneJoints[0], sceneJoints[1], sceneJoints[2], sceneJoints[3], skyDomeYaw,
+                   sceneJoints[4], skyCloudYaw);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
-    PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    PSMTXConcat(HSD_JObjGetMtxPtr(anchor), matrix, matrix);
+    DemoScene_PlaceOnJoint(anchor, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec heading;
