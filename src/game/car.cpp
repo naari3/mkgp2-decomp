@@ -1510,6 +1510,40 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     boost->Tick();
 }
 
+/* Counts the air time; past its limit the kart may fall at 80 instead of 35. */
+inline void clCarObject::StepAirTime() {
+    if (movement->airborne == 1) {
+        airTime += 1.0f / 60.0f;
+        if (airTimeLimit > 0.0f && airTime > airTimeLimit) {
+            movement->maxFallSpeed = 80.0f;
+        }
+    } else {
+        airTime = 0.0f;
+        movement->maxFallSpeed = 35.0f;
+    }
+}
+
+/* The tyre sound: growing or shrinking tyres, or broken ones. */
+inline void clCarObject::PlayTireSound() {
+    int st = visual->wheelScaleChange;
+    int mode = TIRESE_NONE;
+    if (st != 0) {
+        if (st == 1) {
+            mode = TIRESE_GROW;
+        } else {
+            mode = TIRESE_SHRINK;
+        }
+    }
+    if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE) == 1) {
+        mode = TIRESE_BROKEN;
+    }
+    if (mode == TIRESE_NONE) {
+        audio->StopTireSE(1);
+    } else {
+        audio->PlayTireSE(mode);
+    }
+}
+
 /* The kart's look and sound for the frame: the post-effect texture scroll
  * from the speed seen in view space, the shadow areas, the model matrix and
  * steering, the surface sounds and tyre marks on the ground (none in the
@@ -1585,38 +1619,14 @@ void clCarObject::Tick() {
         visual->ResetTireStrength(0.0f, 0.0f);
         visual->SuppressTireEffect();
     }
-    if (movement->airborne == 1) {
-        airTime += 1.0f / 60.0f;
-        if (airTimeLimit > 0.0f && airTime > airTimeLimit) {
-            movement->maxFallSpeed = 80.0f;
-        }
-    } else {
-        airTime = 0.0f;
-        movement->maxFallSpeed = 35.0f;
-    }
+    StepAirTime();
     if (boost->IsActive() == 0 && engineVolume > 0.78f) {
         engineVolume -= 0.002f;
         KeepAtLeast(engineVolume, 0.78f);
     }
     float volume = GetEngineVolume();
     audio->SetEngineVolume(volume);
-    int st = visual->wheelScaleChange;
-    int mode = TIRESE_NONE;
-    if (st != 0) {
-        if (st == 1) {
-            mode = TIRESE_GROW;
-        } else {
-            mode = TIRESE_SHRINK;
-        }
-    }
-    if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE) == 1) {
-        mode = TIRESE_BROKEN;
-    }
-    if (mode == TIRESE_NONE) {
-        audio->StopTireSE(1);
-    } else {
-        audio->PlayTireSE(mode);
-    }
+    PlayTireSound();
     visual->Tick(kartSlot);
     audio->Update();
 }
