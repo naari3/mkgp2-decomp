@@ -1153,6 +1153,41 @@ void clCarObject::FrameUpdate(
     UpdateTachometer(isPlayer, movement, coinCount);
 }
 
+/* The hit cooldowns: ITEMFX_UNHITTABLE while an item hit's cooldown runs or
+ * body damage plays, ITEMFX_KART_HIT_COOLDOWN after a kart hit. */
+inline void clCarObject::StepHitCooldowns(ItemEffectBus *bus) {
+    if (itemHitCooldown > 0 || stateBlock->damage->IsActive() == 1) {
+        if (itemHitCooldown > 0) {
+            itemHitCooldown--;
+        }
+        bus->OrMask(ITEMFX_UNHITTABLE);
+    } else {
+        bus->ClearMask(ITEMFX_UNHITTABLE);
+    }
+    if (kartHitCooldown > 0) {
+        kartHitCooldown--;
+        bus->OrMask(ITEMFX_KART_HIT_COOLDOWN);
+    } else {
+        bus->ClearMask(ITEMFX_KART_HIT_COOLDOWN);
+    }
+    if (wallHitCooldown > 0) {
+        wallHitCooldown--;
+    }
+}
+
+/* While body damage plays: no inputs, no surface sounds or tyre marks, and
+ * 45 frames of item hit cooldown after it. */
+inline void clCarObject::HoldForDamage() {
+    steerInput = 0.0f;
+    accelInput = 0.0f;
+    brakeInput = 0.0f;
+    audio->SetLoopVolume(0.0f);
+    audio->SetSurfaceSE(0, 0.0f, 0);
+    visual->SetTerrainTypes(0, 0);
+    visual->ResetTireStrength(0.0f, 0.0f);
+    itemHitCooldown = 45;
+}
+
 /* A kart's frame: warps, the dash pulse when coins came in, steering, the
  * speed effect's timer and the hit cooldowns (ITEMFX_UNHITTABLE while hit or
  * damaged, ITEMFX_KART_HIT_COOLDOWN after a kart hit). While a body-damage
@@ -1173,33 +1208,10 @@ void clCarObject::MainUpdate(unsigned int buttons) {
     steerInput = steering->TickAndGet();
     steerInput = Saturate<float>(steerInput, -1.0f, 1.0f);
     speed->TickTimer();
-    if (itemHitCooldown > 0 || stateBlock->damage->IsActive() == 1) {
-        if (itemHitCooldown > 0) {
-            itemHitCooldown--;
-        }
-        bus->OrMask(ITEMFX_UNHITTABLE);
-    } else {
-        bus->ClearMask(ITEMFX_UNHITTABLE);
-    }
-    if (kartHitCooldown > 0) {
-        kartHitCooldown--;
-        bus->OrMask(ITEMFX_KART_HIT_COOLDOWN);
-    } else {
-        bus->ClearMask(ITEMFX_KART_HIT_COOLDOWN);
-    }
-    if (wallHitCooldown > 0) {
-        wallHitCooldown--;
-    }
+    StepHitCooldowns(bus);
     switch (stateBlock->UpdateCurItem()) {
     case CAR_EFFECT_RUNNING:
-        steerInput = 0.0f;
-        accelInput = 0.0f;
-        brakeInput = 0.0f;
-        audio->SetLoopVolume(0.0f);
-        audio->SetSurfaceSE(0, 0.0f, 0);
-        visual->SetTerrainTypes(0, 0);
-        visual->ResetTireStrength(0.0f, 0.0f);
-        itemHitCooldown = 45;
+        HoldForDamage();
         break;
     case CAR_EFFECT_ENDED:
         ApplyWaitingItem(bus, effectTable->Apply(stateBlock->effect.itemId, 0, stateBlock->effect.duration));
