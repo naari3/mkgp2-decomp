@@ -21,20 +21,20 @@
 #define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))
 #define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))
 
-/* The reply's result word, then the channel is freed. -5 no reply yet, -3
- * the board failed the request. NetReplyRaw leaves the word as the board
- * wrote it (byte-swapped). */
+/* The reply's result word, then the channel is freed. NETSOCK_ERR_PENDING
+ * when there is no reply yet, NETSOCK_ERR_FAILED when the board failed it.
+ * NetReplyRaw leaves the word as the board wrote it (byte-swapped). */
 static inline s32 NetReply(u8 id) {
     NetPacket* p;
     s32 ret;
 
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     ret = BSWAP32(p->result);
     NetChan_Free(id);
@@ -46,12 +46,12 @@ static inline s32 NetReplyRaw(u8 id) {
     s32 ret;
 
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     ret = p->result;
     NetChan_Free(id);
@@ -88,12 +88,12 @@ s32 NetSys_Request106(void) {
     u8 id = NetRequest0(NET_DEV_SOCKETS, 0x106);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -109,12 +109,12 @@ s32 NetSock_Socket(u32 domain, u32 type, u32 protocol) {
     u8 id = NetSock_SocketRequest(NET_DEV_SOCKETS, domain, type, protocol);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -126,12 +126,12 @@ s32 NetSock_PollReply(u8 id) {
     s32 ret;
 
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     ret = BSWAP32(p->result);
     NetChan_Free(id);
@@ -173,12 +173,12 @@ s32 NetSock_SetTimeOuts(u32 s, u32 sendTimeout, u32 recvTimeout, u32 connectTime
     u8 id = NetSock_SetTimeOutsRequest(NET_DEV_SOCKETS, s, sendTimeout, recvTimeout, connectTimeout);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -245,12 +245,12 @@ s32 NetSock_Select(u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv) {
     u8 id = NetSock_SelectRequest(NET_DEV_SOCKETS, nfds, readfds, writefds, exceptfds, tv);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -318,12 +318,12 @@ s32 NetSock_ModifyMyIPaddr(u32 addr, u32 len, u32 netmask) {
     u8 id = NetSock_ModifyMyIPaddrRequest(NET_DEV_SOCKETS, addr, len, netmask);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -362,12 +362,12 @@ s32 NetSock_Listen(u32 s, u32 backlog) {
     u8 id = NetSock_ListenRequest(NET_DEV_SOCKETS, s, backlog);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -405,12 +405,12 @@ s32 NetSock_InetAddr(u32 str, u32 len) {
     u8 id = NetSock_InetAddrRequest(NET_DEV_SOCKETS, str, len);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReplyRaw(id);
@@ -446,12 +446,12 @@ s32 NetSock_PollReplyRaw(u8 id) {
     s32 ret;
 
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     ret = p->result;
     NetChan_Free(id);
@@ -466,12 +466,12 @@ s32 NetSock_GetLastError(u32 s) {
     u8 id = NetSock_GetLastErrorRequest(NET_DEV_SOCKETS, s);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -534,12 +534,12 @@ s32 NetSock_Closesocket(u32 s) {
     u8 id = NetSock_ClosesocketRequest(NET_DEV_SOCKETS, s);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -576,12 +576,12 @@ s32 NetSock_Bind(u32 s, u32 addr, u32 addrlen) {
     u8 id = NetSock_BindRequest(NET_DEV_SOCKETS, s, addr, addrlen);
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
         if (timeout-- <= 0) {
             NetChan_Free(id);
-            return -6;
+            return NETSOCK_ERR_TIMEOUT;
         }
     }
     return NetReply(id);
@@ -646,20 +646,20 @@ s32 NetSys_GetNetSerial(char* out) {
     NetPacket* p;
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
     }
     if (out == NULL) {
-        return -4;
+        return NETSOCK_ERR_NO_BUFFER;
     }
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     memcpy(out, &p->result, 0x10);
     out[0x10] = 0;
@@ -673,20 +673,20 @@ s32 NetSys_GetMediaSerial(char* out) {
     NetPacket* p;
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
     }
     if (out == NULL) {
-        return -4;
+        return NETSOCK_ERR_NO_BUFFER;
     }
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     memcpy(out, &p->result, 0x10);
     out[0x10] = 0;
@@ -700,20 +700,20 @@ s32 NetSys_GetNetVersion(u16* a, u16* b) {
     NetPacket* p;
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
     }
     if (a == NULL && b == NULL) {
-        return -4;
+        return NETSOCK_ERR_NO_BUFFER;
     }
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     if (a != NULL) {
         *a = BSWAP16(((u16*)&p->result)[0]);
@@ -731,20 +731,20 @@ s32 NetSys_GetMediaVersion(u16* a, u16* b) {
     NetPacket* p;
 
     if (id == 0) {
-        return -2;
+        return NETSOCK_ERR_NO_CHANNEL;
     }
     while (!NetChan_HasReply(id)) {
     }
     if (a == NULL && b == NULL) {
-        return -4;
+        return NETSOCK_ERR_NO_BUFFER;
     }
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     if (a != NULL) {
         *a = BSWAP16(((u16*)&p->result)[0]);
@@ -761,12 +761,12 @@ s32 NetSys_PollIpReply(u8 id, u32* out) {
     NetPacket* p;
 
     if (!NetChan_HasReply(id)) {
-        return -5;
+        return NETSOCK_ERR_PENDING;
     }
     p = NetChan_GetRx(id);
     if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
-        return -3;
+        return NETSOCK_ERR_FAILED;
     }
     if (out != NULL) {
         *out = BSWAP32(p->result);

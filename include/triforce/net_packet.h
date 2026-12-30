@@ -48,4 +48,12 @@ enum NetSockCommand {
 /* A reply whose flags, read back byte-swapped, are this value failed. */
 #define NET_REPLY_FAILED 0x8000
 
+/* The NetSock_* functions' own errors (amsock.c); anything else is the
+ * board's result word. */
+#define NETSOCK_ERR_NO_CHANNEL -2 /* no free channel for the request */
+#define NETSOCK_ERR_FAILED -3     /* the board failed the request (NET_REPLY_FAILED) */
+#define NETSOCK_ERR_NO_BUFFER -4  /* the caller gave no buffer for the reply */
+#define NETSOCK_ERR_PENDING -5    /* no reply yet */
+#define NETSOCK_ERR_TIMEOUT -6    /* the wait for the reply ran out */
+
 #endif
