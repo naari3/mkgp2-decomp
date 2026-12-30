@@ -264,15 +264,15 @@ inline void Coin::Rise() {
 }
 
 void CoinSystem_UpdateAll() {
-    Vec d0;
-    float range;
-    Vec d7;
+    Vec toKart;
+    float distSq;
+    Vec toKartHoming;
     Vec dir;
     Vec eye;
     Vec at;
     Coin *c;
-    Vec d10;
-    float k;
+    Vec toKartNear;
+    float remaining;
     /* a and b are reused across the loops and switch cases (range, phase,
      * homing target x/y); the saved FPRs only match with this sharing. */
     float a;
@@ -295,9 +295,9 @@ void CoinSystem_UpdateAll() {
             if (p->state != COIN_IDLE) {
                 continue;
             }
-            d0.x = kart->GetKartRootMtx()[0][3] - p->cur.x;
-            d0.y = kart->GetKartRootMtx()[1][3] - p->cur.y;
-            d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
+            toKart.x = kart->GetKartRootMtx()[0][3] - p->cur.x;
+            toKart.y = kart->GetKartRootMtx()[1][3] - p->cur.y;
+            toKart.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             /* Through the getter the pointer stays a late temp, so the
              * sparkle pointer in case 3 reuses its saved register. */
@@ -305,7 +305,7 @@ void CoinSystem_UpdateAll() {
             if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
             }
-            if (PSVECSquareMag(&d0) < a) {
+            if (PSVECSquareMag(&toKart) < a) {
                 p->state = COIN_COLLECT;
                 if (flags->HasFlag(ITEMFX_MAGNET)) {
                     p->state = COIN_HOMING;
@@ -403,20 +403,20 @@ void CoinSystem_UpdateAll() {
             a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
             b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
             float tz = c->owner->GetKartRootMtx()[2][3] + 60.0f * c->owner->GetVelocityPtr()->z;
-            k = 1.0f - c->timer / 60.0f;
-            c->cur.x = a - k * (a - c->cur.x);
-            c->cur.y = b - k * (b - c->cur.y);
-            c->cur.z = tz - k * (tz - c->cur.z);
-            d7.x = c->owner->GetKartRootMtx()[0][3] - c->cur.x;
-            d7.y = c->owner->GetKartRootMtx()[1][3] - c->cur.y;
-            d7.z = c->owner->GetKartRootMtx()[2][3] - c->cur.z;
-            range = PSVECSquareMag(&d7);
-            c->timer += 1.2f - k;
+            remaining = 1.0f - c->timer / 60.0f;
+            c->cur.x = a - remaining * (a - c->cur.x);
+            c->cur.y = b - remaining * (b - c->cur.y);
+            c->cur.z = tz - remaining * (tz - c->cur.z);
+            toKartHoming.x = c->owner->GetKartRootMtx()[0][3] - c->cur.x;
+            toKartHoming.y = c->owner->GetKartRootMtx()[1][3] - c->cur.y;
+            toKartHoming.z = c->owner->GetKartRootMtx()[2][3] - c->cur.z;
+            distSq = PSVECSquareMag(&toKartHoming);
+            c->timer += 1.2f - remaining;
             if (c->timer < 30.0f) {
                 c->cur.y += 1.5f;
             }
             c->scale -= 0.012f;
-            if (range < 576.0f) {
+            if (distSq < 576.0f) {
                 c->StartCollect();
             }
         } break;
@@ -471,17 +471,17 @@ void CoinSystem_UpdateAll() {
             b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
             a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;
             float tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
-            k = 1.0f - c->timer / 30.0f;
-            c->cur.x = b - k * (b - c->cur.x);
-            c->cur.y = a - k * (a - c->cur.y);
-            c->cur.z = tz - k * (tz - c->cur.z);
-            d10.x = c->owner->GetKartRootMtx()[0][3] - c->cur.x;
-            d10.y = c->owner->GetKartRootMtx()[1][3] - c->cur.y;
-            d10.z = c->owner->GetKartRootMtx()[2][3] - c->cur.z;
-            range = PSVECSquareMag(&d10);
-            c->timer += 1.2f - k;
+            remaining = 1.0f - c->timer / 30.0f;
+            c->cur.x = b - remaining * (b - c->cur.x);
+            c->cur.y = a - remaining * (a - c->cur.y);
+            c->cur.z = tz - remaining * (tz - c->cur.z);
+            toKartNear.x = c->owner->GetKartRootMtx()[0][3] - c->cur.x;
+            toKartNear.y = c->owner->GetKartRootMtx()[1][3] - c->cur.y;
+            toKartNear.z = c->owner->GetKartRootMtx()[2][3] - c->cur.z;
+            distSq = PSVECSquareMag(&toKartNear);
+            c->timer += 1.2f - remaining;
             c->scale -= 0.012f;
-            if (range < 225.0f) {
+            if (distSq < 225.0f) {
                 c->StartCollect();
             }
         } break;
