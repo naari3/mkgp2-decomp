@@ -5652,3 +5652,11 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `ShellHoldWork::grow` -> `swing`.
   `CloudItemWork::grow` in flight -> union member `groundY`; `ThrownItemWork::bounces` after a kart hit -> union
   member `directHit`; Item_PumpShot.cpp's `PUMPANIM_SWING` -> `PUMPANIM_STROKE`.
+
+2026-12-30 (fakematch thread), clFlowItem.cpp: `RefillChoice` -> `ItemPicker` (header moved to
+  include/game/types/ItemPicker.h; `phase` -> `stillFrames`, `timer` -> `pickedFrames`, `selected` -> `picked`,
+  `done` -> `owned`, `slots` -> `picks`, `resource` -> `shownTile`), `ItemGridState` -> `LastItemsPrompt`,
+  `ItemSelectState::refill` -> `picker`, `clFlowItem::itemGrid` -> `lastItems`, `bgSpr` -> `controlSpr`,
+  `ITEMFLOW_GRID` -> `ITEMFLOW_ASK_LAST`, `g_itemGridFallbackIds` -> `g_lastItemFallbackIds`; the sprite ids
+  `sItemGridGroup0Id`.. -> `sAskPlateId`.., `sRefillChoiceGroup0Id`.. -> `sPickerInfoId`..,
+  `sItemSelectGroup1Id`.. -> `sSelectMessageId`.., `sFlowItemBg0Id`/`1` -> `sPedalIconId`/`sHandleIconId`.
