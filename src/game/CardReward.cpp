@@ -296,12 +296,10 @@ int CardSnapshot_ResolveCommonItems(CardRow **cards) {
         }
     }
     for (int i = 0; i < 4; i++) {
-        if (snaps[i]) {
-            if (snaps[i]->HasAllItems() == 1) {
-                delete snaps[i];
-                valid--;
-                snaps[i] = 0;
-            }
+        if (snaps[i] && snaps[i]->HasAllItems() == 1) {
+            delete snaps[i];
+            valid--;
+            snaps[i] = 0;
         }
     }
     if (valid <= 0) {

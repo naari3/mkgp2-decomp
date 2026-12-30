@@ -178,10 +178,8 @@ void clRsContinueTaskBT::Select() {
     if (in->held == MENUCMD_DECIDE) {
         if (cursor == 0) {
             if (ready) {
-                if (timeLeft > 0.5f) {
-                    if (CreditMgr_TryConfirmPlay(1)) {
-                        goto confirmed_;
-                    }
+                if (timeLeft > 0.5f && CreditMgr_TryConfirmPlay(1)) {
+                    goto confirmed_;
                 }
             } else if (!ready) {
                 g_continueChosen = 0;

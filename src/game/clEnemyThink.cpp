@@ -389,10 +389,8 @@ void clEnemyThink::SetPendingItem(int item) {
 
 /* Aims the held item at target unless the drive has locked it. */
 void clEnemyThink::SetItemTarget(KartDriver *target) {
-    if (item.get() != 0) {
-        if (!drive->IsItemLocked()) {
-            item->SetTarget((unsigned int)target);
-        }
+    if (item.get() != 0 && !drive->IsItemLocked()) {
+        item->SetTarget((unsigned int)target);
     }
 }
 

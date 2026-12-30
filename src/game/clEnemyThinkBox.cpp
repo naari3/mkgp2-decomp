@@ -1040,18 +1040,16 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     int item = -1;
     if (ctrl->HasItemBoxHit()) {
         ctrl->SetItemBoxHit(0);
-        if (ctrl->IsItemIdle()) {
-            if (ctrl->GetDriver()->CanReceiveItem(1)) {
-                int *items = ItemList(0);
-                int *p = items;
-                int count = 0;
-                while (*p > -1) {
-                    ++p;
-                    ++count;
-                }
-                item = ItemAt(items, ReplayRandCursor_Advance(items, count, 0));
-                ctrl->SetPendingItem(item);
+        if (ctrl->IsItemIdle() && ctrl->GetDriver()->CanReceiveItem(1)) {
+            int *items = ItemList(0);
+            int *p = items;
+            int count = 0;
+            while (*p > -1) {
+                ++p;
+                ++count;
             }
+            item = ItemAt(items, ReplayRandCursor_Advance(items, count, 0));
+            ctrl->SetPendingItem(item);
         }
     }
     AIItemSlot_SetGrantedItem(kart, item);
@@ -1078,10 +1076,8 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         usePrimary = 1;
         for (int i = 0; i < 8; ++i) {
             clEnemyThink *other = g_enemyThinks[i];
-            if (other && ctrl != other) {
-                if (other->GetDriver()->chara == CHARA_DK) {
-                    if (drank < ctrl->GetDriver()->rank) usePrimary = 0;
-                }
+            if (other && ctrl != other && other->GetDriver()->chara == CHARA_DK) {
+                if (drank < ctrl->GetDriver()->rank) usePrimary = 0;
             }
         }
         if (usePrimary)

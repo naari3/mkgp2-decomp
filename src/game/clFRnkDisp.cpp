@@ -234,10 +234,8 @@ void clFRnkDisp::Update() {
 }
 
 void clFRnkDisp::Draw() {
-    if (phase < PHASE_HIDDEN) {
-        if (faceEffect) {
-            faceEffect->Dummy(1);
-        }
+    if (phase < PHASE_HIDDEN && faceEffect) {
+        faceEffect->Dummy(1);
     }
 }
 

@@ -138,10 +138,8 @@ int clFlowFigure::PollJoin() {
     } else if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         pressed = 1;
     }
-    if (g_creditReadyAtTitle == 0) {
-        if (coins != (float)CreditMgr_GetCoinCount(0)) {
-            pressed = 1;
-        }
+    if (g_creditReadyAtTitle == 0 && coins != (float)CreditMgr_GetCoinCount(0)) {
+        pressed = 1;
     }
     if (timeLeft <= 0.0f || CountPeersWithRole(1) == 0) {
         next = FLOW_TITLE;

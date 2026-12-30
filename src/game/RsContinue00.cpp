@@ -302,11 +302,9 @@ void clRsContinueTask::run() {
         ItemDisplay_GetOrCreate()->Hide();
         break;
     case STATE_FINISH:
-        if (list->Count() <= 0) {
-            if (detail->Closed() == 1) {
-                finishState = 1;
-                state = -1;
-            }
+        if (list->Count() <= 0 && detail->Closed() == 1) {
+            finishState = 1;
+            state = -1;
         }
         break;
     }

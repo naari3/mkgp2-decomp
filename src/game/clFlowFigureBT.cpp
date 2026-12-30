@@ -79,11 +79,9 @@ int clFlowFigureBT::Update() {
         PlaySoundDSP(0x271);
     }
     AdvanceSprite(background);
-    if (openingAnim != 0) {
-        if (!openingAnim->AdvanceAnim(0.0165f)) {
-            delete openingAnim;
-            openingAnim = 0;
-        }
+    if (openingAnim != 0 && !openingAnim->AdvanceAnim(0.0165f)) {
+        delete openingAnim;
+        openingAnim = 0;
     }
     AdvanceSprite(skipButton);
     int n = CountPeersInBattleWithRole(role);
@@ -150,10 +148,8 @@ int clFlowFigureBT::Step() {
     } else if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         go = 1;
     }
-    if (!g_creditReadyAtTitle) {
-        if (coins != CreditMgr_GetCoinCount(0)) {
-            go = 1;
-        }
+    if (!g_creditReadyAtTitle && coins != CreditMgr_GetCoinCount(0)) {
+        go = 1;
     }
     if (sync <= 0.0f || PcbSync_CountConfirmedAtEntryOrBattle() == 0) {
         state = FLOW_TITLE;
