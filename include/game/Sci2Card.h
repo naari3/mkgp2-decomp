@@ -133,10 +133,10 @@ struct Sci2Card {
     }
 
     /* Sends n bytes, each repeated until the port takes it. */
-    inline void SendRaw(int n, unsigned char *p)
+    inline void SendRaw(int n, unsigned char *bytes)
     {
         for (int i = 0; n > 0;) {
-            if (SendByte(p[i]) == 0) {
+            if (SendByte(bytes[i]) == 0) {
                 i++;
                 n--;
             }

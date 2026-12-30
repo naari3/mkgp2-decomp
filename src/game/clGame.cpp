@@ -5989,7 +5989,7 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
     return 1;
 }
 
-int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
+int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char item)
 {
     if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
@@ -5997,7 +5997,7 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
     if (slot < 0 || slot >= 3) {
         return 0;
     }
-    g_raceKartSlots[i].items[slot] = v;
+    g_raceKartSlots[i].items[slot] = item;
     return 1;
 }
 

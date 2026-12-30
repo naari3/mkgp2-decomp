@@ -45,7 +45,7 @@ float GetCourseFarPlane(void);
 int RaceSlot_GetDriverId(int);
 int RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
-int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v);
+int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char item);
 struct RankSlotName;
 int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int character, struct RankSlotName *name,
                             unsigned char flag18, unsigned char flag19, int icon, unsigned char finished,

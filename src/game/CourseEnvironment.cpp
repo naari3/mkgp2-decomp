@@ -1095,7 +1095,7 @@ void clMap::RenderSubsystemPass4_Timed() {
  * compiler expands the function into itself four levels deep; the accessor
  * has to return the matrix as a `float (*)[4]` (as jobj.h does) and hold no
  * cast, or the register numbers of the outermost level change. */
-void clMap::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
+void clMap::RenderChainInZRange(void *mode, HSD_JObj *node, clNormal3D *obj, float hi, float lo) {
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
     if (hi >= 0.0f) {
@@ -1114,7 +1114,7 @@ void clMap::RenderChainInZRange(void *arg, HSD_JObj *node, clNormal3D *obj, floa
     }
     HSD_JObj *next = obj->GetFirstChildJObj(node);
     if (next) {
-        RenderChainInZRange(arg, next, obj, hi, lo);
+        RenderChainInZRange(mode, next, obj, hi, lo);
     }
 }
 

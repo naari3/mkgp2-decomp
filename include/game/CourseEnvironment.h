@@ -42,7 +42,7 @@ public:
     void RenderSubsystemPass4_Timed();
     void RenderSubsystemPass2_Timed();
     void RenderObjects();
-    void RenderChainInZRange(void *arg, struct HSD_JObj *node, struct clNormal3D *obj, float hi, float lo);
+    void RenderChainInZRange(void *mode /* the object's mode, passed down and not read */, struct HSD_JObj *node, struct clNormal3D *obj, float hi, float lo);
     void RenderObjects_Timed();
     void UpdateAndCullZones();
     void UpdateAndCullZones_Timed();
