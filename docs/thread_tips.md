@@ -16230,6 +16230,13 @@ named, and leave it when it needs a loop counter by reference. In a unit with
 `-inline deferred` (clFlowItem.cpp) every added inline changes the numbers of
 the exception tables, so `find` prints nothing there: check by a real build.
 
+A helper whose body passes two `Vec` by value to a call does not match: the
+copies for the call change places on the stack. Seen in every file tried for
+`sprite.SetTransform(position, rotation, scale)` (47 places),
+`Item_ComputeYawRelativeApproach` (30) and `VfxSlotMgr_Update(eye, target)`
+(8), with the item by pointer or by reference, the Vecs by reference or taken
+from the item. Leave such calls written out.
+
 ### Signs of a written-out inline (12-30)
 
 A local that is reused for unrelated things, a `T *const` local or a struct
