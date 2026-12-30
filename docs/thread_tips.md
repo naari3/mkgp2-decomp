@@ -10324,6 +10324,10 @@ or a macro); nothing in the three units shows which.
   register above the parameters means a user variable set before the
   parameter stores, so the byte offset was a variable of the original; the
   marked form may simply be how it was written.
+  Wrong, as it turned out on 12-30: the plain loop matches when the size comes
+  from an inline that takes `&self->schema[i]`. The inline's parameter is the
+  user variable, and the compiler's induction variable takes its place. Try
+  this for every byte offset or byte cursor that seems to be a variable.
 
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 

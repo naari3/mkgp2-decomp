@@ -131,26 +131,24 @@ int bitpack_get_used_bits(Bitpack *self) {
     return self->total_bits;
 }
 
-/* The byte offset is a variable of its own in the original: the target keeps
- * it in r8 beside `bits` and `i`, a register above the parameters, while the
- * compiler's own induction variable for `self->schema[i]` takes r4 (six loop
- * forms tried, docs/open_work.md). Not a fakematch (naari3, 2026-12-23). */
-#define BITPACK_ENTRY_AT(self, ofs) ((BitpackEntry *)((char *)(self)->schema + (ofs)))
+/* The bits a field takes in the record, all its slots together. */
+static inline int bitpack_entry_bits(const BitpackEntry *entry) {
+    return entry->width * entry->slots;
+}
+
+/* Lays the fields of the schema out one after another in dest, and clears dest
+ * when asked to. */
 Bitpack *bitpack_init(Bitpack *self, BitpackEntry *schema, int count, unsigned char *dest, unsigned char clear) {
-    int ofs;
-    int bits;
+    int bits = 0;
     int i;
 
-    bits = 0;
-    i = 0;
-    ofs = 0;
     self->schema = schema;
     self->count = count;
     self->dest = dest;
     self->options = clear;
-    for (; i < self->count; i++, ofs += sizeof(BitpackEntry)) {
-        BITPACK_ENTRY_AT(self, ofs)->offset = bits;
-        bits += BITPACK_ENTRY_AT(self, ofs)->width * BITPACK_ENTRY_AT(self, ofs)->slots;
+    for (i = 0; i < self->count; i++) {
+        self->schema[i].offset = bits;
+        bits += bitpack_entry_bits(&self->schema[i]);
     }
     self->total_bits = bits;
     self->total_bytes = self->total_bits / 8 + (self->total_bits != 0 ? 1 : 0);

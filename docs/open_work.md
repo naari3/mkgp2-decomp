@@ -59,13 +59,9 @@ work: naari3/mkgp2-pc, `docs/port/open_work.md`.
   there breaks the next upstream sync of the port unless it is needed. Look
   for the file in the port's patches first.
 - **Marks we recommend keeping; naari3 has not decided**: LavaSplash's
-  stand-in classes. If a natural form matches, the mark may go. naari3
-  answered only for `bitpack_init` (src/util/bitpack.c, 12-23
-  「bitpack_init外して良さそう」): it is unmarked, the byte offset is a variable
-  of the original. Six natural `self->schema[i]` loops differ only by
-  register numbers; the compiler's own induction variable takes r4, the
-  target has the offset in r8 beside `bits` and `i`, a register above the
-  parameters.
+  stand-in classes. If a natural form matches, the mark may go.
+  (`bitpack_init` is settled: since 12-30 the plain `self->schema[i]` loop
+  matches, with the field's size in an inline of its own.)
 
 ## A. Matching
 
