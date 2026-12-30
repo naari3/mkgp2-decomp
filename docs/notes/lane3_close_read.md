@@ -13,6 +13,20 @@ the fable thread those from 0x80200000 on.
   acLib, clResult, FlashFx, clEnemyFace, clCSSceneAccoladeTA,
   clCSSceneNextRaceBT, clCSSceneGetRace, CupRoundTable, csSceneCoinMilage,
   FlowPanel, clFlowKart, clMnSetting, clEnemyThinkBox, clEnemyThink
+- 12-30, 0x80200000 and up (fable thread; that half is finished):
+  clMnLabel, clMnTaskInterface, clObjCollChecker, CardReward, clYokome,
+  clFloatCntScheduler, clMnSystem, clFlowFigureBT, clFlowEntryBT, clTimeupDisp,
+  clCTaskManager, CardSession, clRaceCountNum, clCoinDisp, CoinMilage, TextRow,
+  clCpop, CreditHud, clCrsDisp, clCSOrgKartModel, clCSPartsContPlayerBT,
+  clCSSceneChangeSingle, clCSSceneNextRaceGP, dnBress, clDNFlash, DNLensflare,
+  clDNStartCamera, clDNStartDino, TireSprite, EName3D, FaceEffect, FAllDisp,
+  TimerDisp, clFRnkDisp, clGameOver, SpritePairOwner, KartVariantBindings,
+  SpriteAnimHandle, LapDispControls, MapAnim, MnCardRenew, clMrrDisp2,
+  clMslDisp, clNameDisp, clRecDisp, clResultType00, clResultType01,
+  clResultType02, clResultInterface, clRnkDisp, clRsCard, clRsContinue,
+  RsContinue00, RsContinueTaskBT, RoundResult, clRubDisp, clRubStar, clStartNum,
+  clTimDisp, clTitleDisp2, HudManager,
+  clMnPopupText, clMnPopup, clMnYesNoWindow
 
 ## To read, below 0x80200000 (lane 3)
 
@@ -23,18 +37,3 @@ clMnCardT02, clMnCardT00, clMnCardT01, clMnCardT0, MnCardSys, DisplayContext,
 clFlowFigure, clTPLLoad, clSpriteViewer, clFlashViewer, CourseUiTables,
 UISeHelpers, clMnCardErr, DisplayBuffer, clFloatCntSchedule, clAdjustmentDraw,
 clMnCardT0Interface, clButtonLamp, clAdjustment
-
-## To read, 0x80200000 and up (fable thread)
-
-clMnLabel, clMnTaskInterface, clObjCollChecker, CardReward, clYokome,
-clFloatCntScheduler, clMnSystem, clFlowFigureBT, clFlowEntryBT, clTimeupDisp,
-clCTaskManager, CardSession, clRaceCountNum, clCoinDisp, CoinMilage, TextRow,
-clCpop, CreditHud, clCrsDisp, clCSOrgKartModel, clCSPartsContPlayerBT,
-clCSSceneChangeSingle, clCSSceneNextRaceGP, dnBress, clDNFlash, DNLensflare,
-clDNStartCamera, clDNStartDino, TireSprite, EName3D, FaceEffect, FAllDisp,
-TimerDisp, clFRnkDisp, clGameOver, SpritePairOwner, KartVariantBindings,
-SpriteAnimHandle, LapDispControls, MapAnim, MnCardRenew, clMrrDisp2,
-clMslDisp, clNameDisp, clRecDisp, clResultType00, clResultType01,
-clResultType02, clResultInterface, clRnkDisp, clRsCard, clRsContinue,
-RsContinue00, RsContinueTaskBT, RoundResult, clRubDisp, clRubStar, clStartNum,
-clTimDisp, clTitleDisp2, HudManager
