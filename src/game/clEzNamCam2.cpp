@@ -478,8 +478,8 @@ extern float g_namCamFrameScale;
 
 /* Vertex texture coordinates and positions of the photo quad (written by
  * NamCamImage::Draw), and the photo position and scale. */
-/* GX vertex arrays (GXSetArray in NamCamImage::Draw): 32-byte aligned,
- * which puts the unit's .data on a 32-byte boundary (0x804E52C0). */
+/* GX vertex arrays (GXSetArray in NamCamImage::Draw): 32-byte aligned, which
+ * puts the unit's .data on a 32-byte boundary. */
 short g_namCamTexCoords[16] __attribute__((aligned(32))) = {0};
 short g_namCamQuadPos[8] __attribute__((aligned(32))) = {0};
 static const float kNamCamNamePos[2] = {100.0f, 98.0f};

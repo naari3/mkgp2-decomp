@@ -213,10 +213,8 @@ void clCSResultGP::run() {
 }
 
 void clCSResultGP::Draw() {
-    if (goal != 0) {
-        if (goal->CanDraw()) {
-            goal->Draw();
-        }
+    if (goal != 0 && goal->CanDraw()) {
+        goal->Draw();
     }
 }
 

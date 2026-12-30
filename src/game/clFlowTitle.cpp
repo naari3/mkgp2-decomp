@@ -33,7 +33,7 @@ clFlowTitle::clFlowTitle() {
     g_continueChosen = 0;
     g_continueAsBattleGuest = 0;
     g_continueAfterGpClear = 0;
-    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
+    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME) <= 0;
     if (teSingleton<clMenuInput>::GetInstance()) {
         StrPcb_GetInstance()->ResetCommandsZero(1);
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
@@ -78,10 +78,10 @@ int clFlowTitle::PollEntry() {
     clInputInterface *player = GetInputManager()->GetPlayer(0);
     unsigned char confirmed = 0;
     if (g_creditReadyAtTitle == 1) {
-        if (player->IsPressed(INPUT_ITEM | INPUT_ACCEL) && CreditMgr_TryConfirmPlay(0)) {
+        if (player->IsPressed(INPUT_ITEM | INPUT_ACCEL) && CreditMgr_TryConfirmPlay(CREDIT_SLOT_GAME)) {
             confirmed = 1;
         }
-    } else if (CreditMgr_TryConfirmPlay(0)) {
+    } else if (CreditMgr_TryConfirmPlay(CREDIT_SLOT_GAME)) {
         confirmed = 1;
     }
     if (confirmed) {

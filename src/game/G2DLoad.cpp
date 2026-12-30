@@ -38,7 +38,7 @@
 #include "game/SafeDelete.h"
 #include <dolphin/gx.h>
 
-/* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
+/* ---- GX vertex descriptor and attribute format tables ---- */
 /* Vertex descriptions and attribute formats: position and colour, position
  * and texture coordinates, or all three; xy (flat) or xyz (depth). The
  * terminators' count and type words are leftovers. mix*S56 hold the list
@@ -312,8 +312,8 @@ void clSprite::Draw() {
     }
 }
 
-/* Default sprite description (0x801F7E98): at the origin, unit size and
- * scale, full UV, white, blend 1 with GX factors 4/5 and logic op 15. */
+/* Default sprite description: at the origin, unit size and scale, full UV,
+ * white, blend 1 with GX factors 4/5 and logic op 15. */
 G2DSprite::G2DSprite() {
     drawMode = 0;
     angle = 0.0f;
@@ -339,7 +339,7 @@ G2DSprite::G2DSprite() {
     PSMTXIdentity(matrix);
 }
 
-/* Copy-assignment of a sprite description (0x801F7DAC). */
+/* Copy-assignment of a sprite description. */
 G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
     drawMode = o.drawMode;
     angle = o.angle;
@@ -435,9 +435,8 @@ inline void TPLHolder::LoadTexture(G2DSprite *s) {
     }
 }
 
-/* Draws one sprite description with the node for its blend mode (4 coloured,
- * 3 textured, else mixed). ~clLightSpr (0x801F7A74), ~clTile (0x801F7AD0) and
- * ~clSprInterface (0x801F7B2C) follow it. */
+/* Draws one sprite description with the node for its blend mode (4 coloured, 3
+ * textured, else mixed). ~clLightSpr, ~clTile and ~clSprInterface follow it. */
 void TPLHolder::Draw(G2DSprite *s) {
     unsigned char changed = 0;
     if (g_g2dCachedDraw.mode != s->drawMode) {
@@ -505,7 +504,7 @@ void TPLHolder::SelectTexture(G2DSprite *s, unsigned int grp) {
     s->SetRect(0.0f, 0.0f, s->texWidth, s->texHeight, 0, 0);
 }
 
-/* Scroll offsets, wrapped into the screen extent (0x801F6F7C..0x801F7198). */
+/* Scroll offsets, wrapped into the screen extent. */
 inline void G2DSprite::Wrap() {
     float w;
     float h;
@@ -581,7 +580,7 @@ void G2DSprite::SetBlend(int src, int dst) {
     this->dst = dst;
 }
 
-/* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
+/* Set a pixel-space texture rectangle, optionally reversing either axis. */
 inline void G2DSprite::SetRect(float x, float y, float w, float h, unsigned char flipX, unsigned char flipY) {
     float invW = 1.0f / texWidth;
     float invH = 1.0f / texHeight;

@@ -73,7 +73,7 @@ struct MorphNode {
                 VtxDesc *d = &original[i][j];
                 if (attr == 9) {
                     if (d->count != 1) goto fail;
-                    if (d->format != 4) goto fail;
+                    if (d->format != GX_TF_RGB565) goto fail;
                     sizes[i] = j;
                     input[i] = (Vec *)original[i][j].array;
                 }

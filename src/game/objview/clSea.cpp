@@ -120,7 +120,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
             if (a->count != 1) {
                 goto fail;
             }
-            if (a->format != 4) {
+            if (a->format != GX_TF_RGB565) {
                 goto fail;
             }
             attrIndex = i;

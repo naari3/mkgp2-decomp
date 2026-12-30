@@ -13,6 +13,7 @@ struct TimerDisplay {
     float slide;            /* 0x0C */
     int digits[7];          /* 0x10 sprite handles */
     TimerDisplay(int target);
+    void CreatePart(ResCtrl &desc, int i);
     void CreateDigit(ResCtrl &desc, int i, int resId);
     ~TimerDisplay();
     void UpdateDigits();

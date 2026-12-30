@@ -67,6 +67,68 @@ static inline void TickHeld(ItemObject *self) {
     }
 }
 
+/* The lamp goes onto the kart, shines until its time is up and fades out. */
+static inline void TickThrown(ItemObject *self) {
+    Mtx m34;
+    Mtx44 local;
+    Mtx44 root;
+    Mtx44 m;
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->common.tether = 0.0f;
+        if (self->common.aliased) {
+            self->common.timers[0] = 900;
+        } else {
+            self->common.timers[0] = 600;
+        }
+        SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position);
+        self->subStep++;
+    case HIGHBEAM_MOUNT:
+        self->common.tether += 0.1f;
+        if (1.0f < self->common.tether) {
+            self->common.tether = 1.0f;
+            self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
+            if (self->common.child != 0) {
+                self->common.child->common.SetAliased(self->common.aliased);
+                self->common.child->common.driver = self->common.driver;
+                self->common.child->common.ownerSlot = self->common.ownerSlot;
+            }
+            self->subStep++;
+        }
+        break;
+    case HIGHBEAM_SHINE:
+        if (!self->common.driver->itemBus->HasFlag(ITEMFX_HIGH_BEAM)) {
+            self->common.timers[0] = 0;
+        }
+        if (self->common.timers[0] == 0) {
+            if (self->common.child != 0) {
+                self->common.child->common.launch = ITEM_LAUNCH_RELEASE;
+                Item_HighBeam_InitOrDestroyBeam(self->common.child);
+                self->common.child = 0;
+            }
+            self->subStep++;
+        }
+        break;
+    case HIGHBEAM_FADE:
+        self->FadeOut(0.1f);
+        break;
+    }
+    self->HideInFirstPerson(self->common.driver);
+    self->common.driver->GetRootMatrix44(root);
+    Matrix4_Identity(local);
+    Matrix4_PreMultiplyRotX(DEG_TO_RAD(5.0f), local, local);
+    Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
+    Matrix4_Multiply(m, local, root);
+    Matrix4_Identity(local);
+    Mtx44_Scale_Uniform(1.5f, local, local);
+    Matrix4_Multiply(m, local, m);
+    Mtx_TransposeFromMtx44(m34, m);
+    Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.tether);
+    self->PositionFromMatrix();
+    self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
+    Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
+}
+
 /* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat). Held on the hand
  * joint until it is used (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD). Once used it rides in front of the kart, lerped
@@ -75,10 +137,6 @@ static inline void TickHeld(ItemObject *self) {
  * timer runs out or the kart loses the item flag (HIGHBEAM_SHINE) and fades
  * out (HIGHBEAM_FADE). */
 void Item_Tick_HighBeam(ItemObject *self) {
-    Mtx44 m;
-    Mtx44 root;
-    Mtx44 local;
-    Mtx m34;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -94,60 +152,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             TickHeld(self);
             break;
         case ITEM_STEP_THROWN:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->common.tether = 0.0f;
-                if (self->common.aliased) {
-                    self->common.timers[0] = 900;
-                } else {
-                    self->common.timers[0] = 600;
-                }
-                SoundMgr_PlaySE_Positional(SE_HIGH_BEAM, self->position);
-                self->subStep++;
-            case HIGHBEAM_MOUNT:
-                self->common.tether += 0.1f;
-                if (1.0f < self->common.tether) {
-                    self->common.tether = 1.0f;
-                    self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
-                    if (self->common.child != 0) {
-                        self->common.child->common.SetAliased(self->common.aliased);
-                        self->common.child->common.driver = self->common.driver;
-                        self->common.child->common.ownerSlot = self->common.ownerSlot;
-                    }
-                    self->subStep++;
-                }
-                break;
-            case HIGHBEAM_SHINE:
-                if (!self->common.driver->itemBus->HasFlag(ITEMFX_HIGH_BEAM)) {
-                    self->common.timers[0] = 0;
-                }
-                if (self->common.timers[0] == 0) {
-                    if (self->common.child != 0) {
-                        self->common.child->common.launch = ITEM_LAUNCH_RELEASE;
-                        Item_HighBeam_InitOrDestroyBeam(self->common.child);
-                        self->common.child = 0;
-                    }
-                    self->subStep++;
-                }
-                break;
-            case HIGHBEAM_FADE:
-                self->FadeOut(0.1f);
-                break;
-            }
-            self->HideInFirstPerson(self->common.driver);
-            self->common.driver->GetRootMatrix44(root);
-            Matrix4_Identity(local);
-            Matrix4_PreMultiplyRotX(DEG_TO_RAD(5.0f), local, local);
-            Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
-            Matrix4_Multiply(m, local, root);
-            Matrix4_Identity(local);
-            Mtx44_Scale_Uniform(1.5f, local, local);
-            Matrix4_Multiply(m, local, m);
-            Mtx_TransposeFromMtx44(m34, m);
-            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.tether);
-            self->PositionFromMatrix();
-            self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
-            Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
+            TickThrown(self);
             break;
         }
         break;

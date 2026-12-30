@@ -17,7 +17,7 @@ sig=re.compile(r'^(?:extern "C" )?(?:static |inline )?[\w\s\*&:]*?\b(\w+)\s*\(([
 def pn(args):
     out=[]
     for a in args.split(','):
-        a=a.strip()
+        a=a.split('=')[0].strip()
         if not a or a=='void' or a=='...': continue
         m=re.search(r'(\w+)\s*(\[[^\]]*\])*$',a)
         toks=re.findall(r'\w+',a)
@@ -76,7 +76,7 @@ if '--fix' in sys.argv:
                 if not arg.strip() or arg.strip()=='void': out.append(arg); continue
                 old=pp[k]; new=ps[k]; k+=1
                 if old and new and old!=new:
-                    arg=re.sub(r'\b%s\b(?=\s*(\[[^\]]*\])*\s*$)'%re.escape(old),new,arg)
+                    arg=re.sub(r'\b%s\b(?=\s*(\[[^\]]*\])*\s*(=.*)?$)'%re.escape(old),new,arg)
                 out.append(arg)
             L[pi-1]=l[:a]+','.join(out)+l[b:]
         open(pf,'w').write('\n'.join(L)); print(len(ed),pf)

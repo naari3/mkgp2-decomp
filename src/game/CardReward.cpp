@@ -1,7 +1,7 @@
-/* Card reward pickers and their tables (0x80209330..0x80209FA4): which item
- * a race or a character's card earns (CardReward_Pick, _PickForCharacter,
- * _RollRandomItem, CardSnapshot_ResolveCommonItems), and the last pick
- * (CardReward_GetPicked, _GetItem). */
+/* Card reward pickers and their tables: which item a race or a character's
+ * card earns (CardReward_Pick, _PickForCharacter, _RollRandomItem,
+ * CardSnapshot_ResolveCommonItems), and the last pick (CardReward_GetPicked,
+ * _GetItem). */
 #include "game/PlayerDataCard.h"
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
@@ -12,9 +12,9 @@
 #include "game/clGame.h"
 
 /*
- * game/CardReward.cpp (0x80209330..0x80209FA4): the card reward item
- * pickers, which pick an item the player does not own yet in a shuffled
- * order, and the reward tables they read.
+ * game/CardReward.cpp: the card reward item pickers, which pick an item the
+ * player does not own yet in a shuffled order, and the reward tables they
+ * read.
  */
 
 /* One reward table: g_rewardItemLists[0] for rounds 0..3, [1] for 4..7. */
@@ -296,12 +296,10 @@ int CardSnapshot_ResolveCommonItems(CardRow **cards) {
         }
     }
     for (int i = 0; i < 4; i++) {
-        if (snaps[i]) {
-            if (snaps[i]->HasAllItems() == 1) {
-                delete snaps[i];
-                valid--;
-                snaps[i] = 0;
-            }
+        if (snaps[i] && snaps[i]->HasAllItems() == 1) {
+            delete snaps[i];
+            valid--;
+            snaps[i] = 0;
         }
     }
     if (valid <= 0) {

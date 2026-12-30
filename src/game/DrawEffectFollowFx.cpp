@@ -105,6 +105,26 @@ void Effect_Kyuusyuu_Init(DrawEffect *self) {
     }
 }
 
+/* A ring at its place in the 90 frames of its phase: it turns, shrinks, and
+ * fades in and out at the ends. */
+static inline void SpinRing(DrawEffect *child, float &phase) {
+    phase += 0.5f;
+    if (90.0f < phase) {
+        phase -= 90.0f;
+    }
+    child->rot.z = Angle_Wrap(DEG_TO_RAD(-6.0f * phase));
+    child->scale *= -(1.0f / 150.0f) * phase + 1.0f;
+    if (0.0f <= phase &&
+        phase <= 15.0f) {
+        child->slot.alpha *= (1.0f / 15.0f) * phase;
+    } else if (15.0f <= phase &&
+               phase <= 70.0f) {
+    } else if (70.0f <= phase &&
+               phase <= 90.0f) {
+        child->slot.alpha *= -0.05f * (phase - 70.0f) + 1.0f;
+    }
+}
+
 /* Places, scales and fades the kyuusyuu rings Effect_Kyuusyuu_Init spawned
  * (FXMODEL_9SYU_RING, _UZU and, for the kart variant, _WIND). */
 void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
@@ -121,21 +141,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                     child->scale = particleScale;
                     child->slot.alpha = alpha;
                     if (i == 0) {
-                        group->kyuusyuu.childPhase[index] += 0.5f;
-                        if (90.0f < group->kyuusyuu.childPhase[index]) {
-                            group->kyuusyuu.childPhase[index] -= 90.0f;
-                        }
-                        child->rot.z = Angle_Wrap(DEG_TO_RAD(-6.0f * group->kyuusyuu.childPhase[index]));
-                        child->scale *= -(1.0f / 150.0f) * group->kyuusyuu.childPhase[index] + 1.0f;
-                        if (0.0f <= group->kyuusyuu.childPhase[index] &&
-                            group->kyuusyuu.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= (1.0f / 15.0f) * group->kyuusyuu.childPhase[index];
-                        } else if (15.0f <= group->kyuusyuu.childPhase[index] &&
-                                   group->kyuusyuu.childPhase[index] <= 70.0f) {
-                        } else if (70.0f <= group->kyuusyuu.childPhase[index] &&
-                                   group->kyuusyuu.childPhase[index] <= 90.0f) {
-                            child->slot.alpha *= -0.05f * (group->kyuusyuu.childPhase[index] - 70.0f) + 1.0f;
-                        }
+                        SpinRing(child, group->kyuusyuu.childPhase[index]);
                     } else {
                         Vec delta;
                         group->kyuusyuu.childPhase[index] += 0.5f;

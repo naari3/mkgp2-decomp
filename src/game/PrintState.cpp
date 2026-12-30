@@ -64,7 +64,8 @@ void PrintState::DrawCleaningScreen()
     switch (stage) {
     case CLEANSTAGE_INSERT:
         TexMgr_DrawText_Format_Variant3(0, 180.0f, 184.0f, "STARTING CARD R/W CLEANING");
-        TexMgr_DrawText_Format_Variant3(0, (isEnglishVersion() == 1 ? 16 : 0) + 164, 216.0f, "PLASE INSERT CLEANING CARD");
+        TexMgr_DrawText_Format_Variant3(0, (isEnglishVersion() == 1 ? 16 : 0) + 164, 216.0f,
+                                        "PLASE INSERT CLEANING CARD");
         break;
     case CLEANSTAGE_CLEANING:
         TexMgr_DrawText_Format_Variant3(0, 260.0f, 184.0f, "NOW CLEANING");

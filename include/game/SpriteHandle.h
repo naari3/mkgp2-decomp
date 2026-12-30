@@ -9,25 +9,25 @@ struct _GXTlutObj;
 
 void ResEntry_ReleaseAll(void);
 void SpriteHandle_TeardownHook(void);
-void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b);
-void SpriteHandle_SetScale(int h, float x, float y);
-void SpriteLayer_SetResource(int h, int id);
+void SpriteHandle_SetRGB(int handle, unsigned char r, unsigned char g, unsigned char b);
+void SpriteHandle_SetScale(int handle, float x, float y);
+void SpriteLayer_SetResource(int handle, int id);
 void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
-void SpriteHandle_SetRot(int h, float r);
-void SpriteHandle_SetUV(int h, float *uv);
+void SpriteHandle_SetRot(int handle, float r);
+void SpriteHandle_SetUV(int handle, float *uv);
 void SpriteHandlePool_GC(void);
 void SpriteHandle_InitSystem(void);
 unsigned char PreloadResource(int id);
 int ReleaseResource(int id);
-void SpriteHandle_Destroy(int h);
+void SpriteHandle_Destroy(int handle);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawSingleLayer(int);
-void SpriteHandle_RecomputeCull(int h);
+void SpriteHandle_RecomputeCull(int handle);
 void SpriteHandle_ResetAll(void);
-void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-void SpriteHandle_SetCornerAlpha(int h, unsigned char a);
-void SpriteHandle_SetPos(int h, float x, float y);
+void SpriteHandle_SetActiveFlag(int handle, unsigned char on);
+void SpriteHandle_SetCornerAlpha(int handle, unsigned char a);
+void SpriteHandle_SetPos(int handle, float x, float y);
 
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
 
@@ -91,6 +91,9 @@ struct SpriteHandle {
     void UpdateCull();
 
     void DrawDefault();
+    void SetupTexGens(int tevChanged, int useTex2, int useTex);
+    void SetupChannels(int tevChanged, int useColor);
+    void SetupVertexFormat(int tevChanged, int modeChanged, int useColor, int is3D);
     void LoadFirstTexture();
     void LoadSecondTexture();
 };

@@ -545,11 +545,9 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 /* As clMnSystem01Single::Update, starting the menu music once the link
  * reaches the menu phase. */
 void clMnSystem01Battle::Update() {
-    if (!bgmStarted) {
-        if (SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
-            clSound::playBgm(BGM_SYS_SLT);
-            bgmStarted = true;
-        }
+    if (!bgmStarted && SyncSlot_GetRecv()->choice.bytes.phase == LINKPHASE_MENU) {
+        clSound::playBgm(BGM_SYS_SLT);
+        bgmStarted = true;
     }
     clMnLabelManager_Update();
     list->Update();

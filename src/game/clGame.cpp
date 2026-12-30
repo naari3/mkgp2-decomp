@@ -6402,6 +6402,9 @@ typedef struct RankSlotName {
     unsigned short v[5];
 } RankSlotName;
 
+/* Fills a rank slot: the next free one, or slot `index` when that is 0 or
+ * more, and counts the slots up to it. The name is up to 5 characters.
+ * Returns the slot, or -1 past the 8 slots. */
 int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int character, RankSlotName *name,
                             unsigned char flag18, unsigned char flag19, int icon, unsigned char finished,
                             float value20, float value24, int index)

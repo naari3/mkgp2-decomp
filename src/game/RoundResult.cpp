@@ -1,5 +1,5 @@
 /*
- * Round result record @ 0x8024F40C..0x8024F618.
+ * Round result record.
  *
  * A single clRsInfomation lives in the static buffer g_roundResultBuffer (the
  * class's operator new returns it, operator delete clears it); g_roundResult

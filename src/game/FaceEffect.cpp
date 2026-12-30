@@ -1,8 +1,8 @@
 /*
- * 0x80230644..0x80231D4C: clFaceEffect, the reaction icon (tears, sweat,
- * pencil scribble, ...) drawn on a rival's face icon, plus the helper
- * functions that pick a player's emblem / name plate resources.
- * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
+ * clFaceEffect, the reaction icon (tears, sweat, pencil scribble, ...) drawn
+ * on a rival's face icon, plus the helper functions that pick a player's
+ * emblem / name plate resources. Owns .rodata 0x803DAF98..0x803DB6D0 and .data
+ * 0x804EE248..0x804EE398.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"

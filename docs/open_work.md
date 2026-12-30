@@ -59,13 +59,9 @@ work: naari3/mkgp2-pc, `docs/port/open_work.md`.
   there breaks the next upstream sync of the port unless it is needed. Look
   for the file in the port's patches first.
 - **Marks we recommend keeping; naari3 has not decided**: LavaSplash's
-  stand-in classes. If a natural form matches, the mark may go. naari3
-  answered only for `bitpack_init` (src/util/bitpack.c, 12-23
-  「bitpack_init外して良さそう」): it is unmarked, the byte offset is a variable
-  of the original. Six natural `self->schema[i]` loops differ only by
-  register numbers; the compiler's own induction variable takes r4, the
-  target has the offset in r8 beside `bits` and `i`, a register above the
-  parameters.
+  stand-in classes. If a natural form matches, the mark may go.
+  (`bitpack_init` is settled: since 12-30 the plain `self->schema[i]` loop
+  matches, with the field's size in an inline of its own.)
 
 ## A. Matching
 
@@ -503,3 +499,29 @@ in Item.cpp (Item_OrbitAnchorKart) and KartItem.cpp (ItemHandler_Star): any
 `return` with a value adds a branch or a `li` (tried 12-24: `return 0;`,
 `return (int)self;`).
 
+
+## Shared steps in the item, effect, menu and challenge files (12-30)
+
+`extract_blocks.py find` over every function of 45 lines or more in these
+files, and helpers for the runs `repeated_shapes.py --across` shows. What was
+tried and does not keep the object, so try it again only in a new form:
+
+- clFlowCup.cpp the number of cups, CreateIcons, Decide; clFlowRound.cpp the
+  tiles, StartSelection, Decide; flow_course.cpp PlaceRows, StartRow while the
+  rows appear, TickIntro.
+- clCSScenePlayDemo.cpp LoadInputs, PlaceKart, CreateCamera; the demo scenes'
+  steering angle and effect tick.
+- clCGameMR.cpp loading, copying and drawing the joints of a SuikaSlot;
+  clCGameDK.cpp through clCGame::DriveKart (it has its own NkShouldHoldBrake
+  in the target).
+- KartItem.cpp the three held turns of ItemStateMachine; the item bus's
+  "raise this effect" (`itemBus->OrMask`) as a helper.
+- DrawEffectKartFx.cpp the pair Mtx44_TransformVec3 + subtract the origin: a
+  helper matches in 2 of its 10 places.
+- SpriteHandle.cpp the TEV stages of DrawDefault (the texture generators, the
+  channels and the vertex format do match as steps).
+- mapobject.cpp clModelPR's placed drawing.
+- The deflected item (`SayDeflected`, Item_ComputeYawRelativeApproach on its
+  own position and velocity, `FlyFreeFor`) in 30 item files: as a helper the
+  two Vec copies for the call change places on the stack (20 or more lines
+  everywhere, ten forms tried).

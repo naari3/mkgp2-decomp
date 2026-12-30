@@ -371,6 +371,29 @@ void Effect_Heart_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
+/* A new puff of the cloud: near the cloud's place and drifting along with it. */
+static inline void StartPuff(DrawEffect *self, DrawEffect *puff) {
+    puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
+    Vec3_Copy(&puff->pos, &self->pos);
+    puff->TiltAtRandom(180.0f);
+    puff->slot.SetRotationZ(puff->rot.z);
+    puff->scale = Rand_RangeFloat(0.6f, 0.8f);
+    Vec3_Scale(0.15f, &puff->vel, &self->vel);
+    puff->vel.x += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
+    puff->vel.y += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
+    puff->vel.z += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
+    puff->slot.visible = 0;
+    puff->slot.alpha = 1.0f;
+    Vec3_Set(&puff->slot.color, 1.0f, 0.3f, 0.5f);
+    puff->work.offset.x = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+    puff->work.offset.y = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+    puff->work.offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+    puff->work.puff.reach = 0.01f;
+    puff->work.timers[0] = 10;
+    puff->work.puffState.active = 1;
+    puff->work.puff.fade = 1.0f;
+}
+
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
  * the timers. */
 void Effect_SmokeCloud_Update(DrawEffect *self) {
@@ -399,25 +422,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                 group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
                 puff = group->children[i];
                 if (puff != 0) {
-                    puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
-                    Vec3_Copy(&puff->pos, &self->pos);
-                    puff->TiltAtRandom(180.0f);
-                    puff->slot.SetRotationZ(puff->rot.z);
-                    puff->scale = Rand_RangeFloat(0.6f, 0.8f);
-                    Vec3_Scale(0.15f, &puff->vel, &self->vel);
-                    puff->vel.x += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
-                    puff->vel.y += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
-                    puff->vel.z += 0.045f * Rand_RangeFloat(-1.0f, 1.0f);
-                    puff->slot.visible = 0;
-                    puff->slot.alpha = 1.0f;
-                    Vec3_Set(&puff->slot.color, 1.0f, 0.3f, 0.5f);
-                    puff->work.offset.x = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
-                    puff->work.offset.y = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
-                    puff->work.offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
-                    puff->work.puff.reach = 0.01f;
-                    puff->work.timers[0] = 10;
-                    puff->work.puffState.active = 1;
-                    puff->work.puff.fade = 1.0f;
+                    StartPuff(self, puff);
                 }
                 group->timers[0] = 10;
                 break;
@@ -483,11 +488,44 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
 /* Effect_Kira2_Update's third state; in the second it waits hidden. */
 enum { KIRA2_PULSE = 2 };
 
+/* One swell and shrink of the glint, 36 frames long, turning all the while. */
+static inline void TickPulse(DrawEffect *self) {
+    float pulse;
+    switch (self->step) {
+    case DRAWEFFECT_STATE_SETUP:
+        self->slot.visible = 1;
+        self->work.pulseFan.t = 0.0f;
+        self->TiltAtRandom(180.0f);
+        if (Rand_RangeIntMax(15) % 2) {
+            self->work.pulseFan.spinDir = 1.0f;
+        } else {
+            self->work.pulseFan.spinDir = -1.0f;
+        }
+        self->work.pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
+        self->step++;
+    case DRAWEFFECT_STATE_RUN:
+        break;
+    }
+    self->slot.SetPositionFromVec(self->pos);
+    self->rot.z =
+        Angle_Wrap(DEG_TO_RAD(2.0f * self->work.pulseFan.spinDir) + self->rot.z);
+    self->slot.SetRotationZ(self->rot.z);
+    if (self->work.pulseFan.t < 0.5f) {
+        pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
+    } else {
+        pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
+    }
+    self->slot.SetScaleUniform(self->scale * self->work.pulseFan.size * pulse);
+    self->work.pulseFan.t += 1.0f / 36.0f;
+    if (1.0f < self->work.pulseFan.t) {
+        self->GoTo(DRAWEFFECT_STATE_RUN);
+    }
+}
+
 /* Pulsing sparkle (FXMODEL_KIRA2). It waits a random 0..119 frames hidden,
  * then plays one 36-frame pulse (scale 1 + sin over a full turn) while
  * spinning in a random direction, and goes back to waiting. */
 void Effect_Kira2_Update(DrawEffect *self) {
-    float pulse;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -509,35 +547,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         }
         break;
     case KIRA2_PULSE:
-        switch (self->step) {
-        case DRAWEFFECT_STATE_SETUP:
-            self->slot.visible = 1;
-            self->work.pulseFan.t = 0.0f;
-            self->TiltAtRandom(180.0f);
-            if (Rand_RangeIntMax(15) % 2) {
-                self->work.pulseFan.spinDir = 1.0f;
-            } else {
-                self->work.pulseFan.spinDir = -1.0f;
-            }
-            self->work.pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
-            self->step++;
-        case DRAWEFFECT_STATE_RUN:
-            break;
-        }
-        self->slot.SetPositionFromVec(self->pos);
-        self->rot.z =
-            Angle_Wrap(DEG_TO_RAD(2.0f * self->work.pulseFan.spinDir) + self->rot.z);
-        self->slot.SetRotationZ(self->rot.z);
-        if (self->work.pulseFan.t < 0.5f) {
-            pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
-        } else {
-            pulse = 1.0f + sinf(DEG_TO_RAD(90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
-        }
-        self->slot.SetScaleUniform(self->scale * self->work.pulseFan.size * pulse);
-        self->work.pulseFan.t += 1.0f / 36.0f;
-        if (1.0f < self->work.pulseFan.t) {
-            self->GoTo(DRAWEFFECT_STATE_RUN);
-        }
+        TickPulse(self);
         break;
     }
     self->TickTimers();

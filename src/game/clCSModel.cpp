@@ -261,6 +261,10 @@ inline void clCSKartModel::HideTire(const char *joint) {
     HSD_JObjSetFlagsAll(tires->ResolveJointByName(joint), JOBJ_HIDDEN);
 }
 
+/* Loads character ch's kart, driver, bone pose (and Peach's ponytail),
+ * finds the three hand joints and shows the "goo" one, puts the standard
+ * tyres on the kart's tyre joints and hides the other tyre sets, and loads
+ * the four preview animations. flag loads the models translucent. */
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
     int i;

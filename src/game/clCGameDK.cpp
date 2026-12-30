@@ -1,6 +1,7 @@
 /* clCGameDK, the challenge game of the DK STAGE (CUP_DK_CHALLENGE): the Noko
  * Noko challenge and time trial scene. */
 
+#include "game/ChallengeDrive.h"
 #include "game/Clamp.h"
 #include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
@@ -325,15 +326,9 @@ int clCGameDK::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        float accel;
-        if (g_autoAccelerate == 0) {
-            accel = input->GetAccelerator();
-        } else {
-            accel = 0.8f;
-        }
+        float accel = Challenge_Accelerator(input);
         float brake = input->GetBrake();
-        bool holding = NkShouldHoldBrake(accel, brake);
-        if (HandleBrakeInput(holding) == 1) {
+        if (HandleBrakeInput(NkShouldHoldBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());

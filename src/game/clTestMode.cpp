@@ -1355,6 +1355,9 @@ clJobRunner *OpenFullServiceMenu(void)
     return new clTestMode(-1);
 }
 
+/* Stops the sound and resets the links for the test menu. pageId_ -1 opens
+ * the menu itself; any other page opens that page directly (the extra
+ * service pages). */
 clTestMode::clTestMode(int pageId_)
 {
     g_testModeActive = 1;
@@ -3198,7 +3201,8 @@ inline void clTestMode::DrawDataRepair() {
         BackupData *backup = GetBackup();
         if (backup->card.captured == 1) {
             DrawText(text, 252, 96, 7, 1.0f, "%04d/%02d/%02d %02d:%02d", backup->card.savedAt.year,
-                backup->card.savedAt.mon + 1, backup->card.savedAt.mday, backup->card.savedAt.hour, backup->card.savedAt.min);
+                backup->card.savedAt.mon + 1, backup->card.savedAt.mday, backup->card.savedAt.hour,
+                backup->card.savedAt.min);
         } else if (blink <= BLINK_SHOWN) {
             DrawText(text, 252, 96, 7, 1.0f, "NO DATA");
         }
@@ -4147,14 +4151,22 @@ int clTestMode::Bookkeeping_VersusPage(int phase, int startCursor)
             DrawText(text, 420, 72, 7, 1.0f, "%08d", total);
             row = 6;
         }
-        DrawText(text, 126, (row) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio25, 100.0f * ratio26, 100.0f * ratio27, 100.0f * ratio28);
-        DrawText(text, 126, (row + 1) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio1, 100.0f * ratio2, 100.0f * ratio3, 100.0f * ratio4);
-        DrawText(text, 126, (row + 2) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio29, 100.0f * ratio30, 100.0f * ratio31, 100.0f * ratio32);
-        DrawText(text, 126, (row + 3) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio5, 100.0f * ratio6, 100.0f * ratio7, 100.0f * ratio8);
-        DrawText(text, 126, (row + 4) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio9, 100.0f * ratio10, 100.0f * ratio11, 100.0f * ratio12);
-        DrawText(text, 126, (row + 5) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio13, 100.0f * ratio14, 100.0f * ratio15, 100.0f * ratio16);
-        DrawText(text, 126, (row + 6) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio17, 100.0f * ratio18, 100.0f * ratio19, 100.0f * ratio20);
-        DrawText(text, 126, (row + 7) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio21, 100.0f * ratio22, 100.0f * ratio23, 100.0f * ratio24);
+        DrawText(text, 126, (row) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio25, 100.0f * ratio26, 100.0f * ratio27, 100.0f * ratio28);
+        DrawText(text, 126, (row + 1) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio1, 100.0f * ratio2, 100.0f * ratio3, 100.0f * ratio4);
+        DrawText(text, 126, (row + 2) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio29, 100.0f * ratio30, 100.0f * ratio31, 100.0f * ratio32);
+        DrawText(text, 126, (row + 3) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio5, 100.0f * ratio6, 100.0f * ratio7, 100.0f * ratio8);
+        DrawText(text, 126, (row + 4) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio9, 100.0f * ratio10, 100.0f * ratio11, 100.0f * ratio12);
+        DrawText(text, 126, (row + 5) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio13, 100.0f * ratio14, 100.0f * ratio15, 100.0f * ratio16);
+        DrawText(text, 126, (row + 6) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio17, 100.0f * ratio18, 100.0f * ratio19, 100.0f * ratio20);
+        DrawText(text, 126, (row + 7) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio21, 100.0f * ratio22, 100.0f * ratio23, 100.0f * ratio24);
     }
     return 1;
 }
@@ -4231,14 +4243,22 @@ int clTestMode::Bookkeeping_TimeAttackPage(int phase, int unused)
             row = 6;
         }
         DrawText(text, 420, 72, 7, 1.0f, "%08d", (int)total);
-        DrawText(text, 126, (row) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio25, 100.0f * ratio26, 100.0f * ratio27, 100.0f * ratio28);
-        DrawText(text, 126, (row + 1) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio1, 100.0f * ratio2, 100.0f * ratio3, 100.0f * ratio4);
-        DrawText(text, 126, (row + 2) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio29, 100.0f * ratio30, 100.0f * ratio31, 100.0f * ratio32);
-        DrawText(text, 126, (row + 3) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio5, 100.0f * ratio6, 100.0f * ratio7, 100.0f * ratio8);
-        DrawText(text, 126, (row + 4) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio9, 100.0f * ratio10, 100.0f * ratio11, 100.0f * ratio12);
-        DrawText(text, 126, (row + 5) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio13, 100.0f * ratio14, 100.0f * ratio15, 100.0f * ratio16);
-        DrawText(text, 126, (row + 6) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio17, 100.0f * ratio18, 100.0f * ratio19, 100.0f * ratio20);
-        DrawText(text, 126, (row + 7) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", 100.0f * ratio21, 100.0f * ratio22, 100.0f * ratio23, 100.0f * ratio24);
+        DrawText(text, 126, (row) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio25, 100.0f * ratio26, 100.0f * ratio27, 100.0f * ratio28);
+        DrawText(text, 126, (row + 1) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio1, 100.0f * ratio2, 100.0f * ratio3, 100.0f * ratio4);
+        DrawText(text, 126, (row + 2) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio29, 100.0f * ratio30, 100.0f * ratio31, 100.0f * ratio32);
+        DrawText(text, 126, (row + 3) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio5, 100.0f * ratio6, 100.0f * ratio7, 100.0f * ratio8);
+        DrawText(text, 126, (row + 4) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio9, 100.0f * ratio10, 100.0f * ratio11, 100.0f * ratio12);
+        DrawText(text, 126, (row + 5) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio13, 100.0f * ratio14, 100.0f * ratio15, 100.0f * ratio16);
+        DrawText(text, 126, (row + 6) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio17, 100.0f * ratio18, 100.0f * ratio19, 100.0f * ratio20);
+        DrawText(text, 126, (row + 7) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%",
+                 100.0f * ratio21, 100.0f * ratio22, 100.0f * ratio23, 100.0f * ratio24);
     }
     return 1;
 }
@@ -4356,19 +4376,34 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
                 DrawLines(g_bookkeepingCharaItemsJpn, cursor + 12);
             else
                 DrawLines(g_bookkeepingCharaItemsEngA, cursor + 12);
-            DrawText(text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar0, 100.0f * cardChar1, 100.0f * cardChar2, 100.0f * cardChar3);
-            DrawText(text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar4, 100.0f * cardChar5, 100.0f * cardChar6, 100.0f * cardChar7);
-            DrawText(text, 98, 168, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar8, 100.0f * cardChar9, 100.0f * cardChar10, 100.0f * cardChar11);
+            DrawText(text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * cardChar0, 100.0f * cardChar1, 100.0f * cardChar2, 100.0f * cardChar3);
+            DrawText(text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * cardChar4, 100.0f * cardChar5, 100.0f * cardChar6, 100.0f * cardChar7);
+            DrawText(text, 98, 168, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * cardChar8, 100.0f * cardChar9, 100.0f * cardChar10, 100.0f * cardChar11);
             DrawText(text, 98, 192, 7, 1.0f, "%05.1f%%", 100.0f * cardChar12);
-            DrawText(text, 98, 240, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2, 100.0f * noCardChar3);
-            DrawText(text, 98, 264, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6, 100.0f * noCardChar7);
-            DrawText(text, 98, 288, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
+            DrawText(text, 98, 240, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2,
+                     100.0f * noCardChar3);
+            DrawText(text, 98, 264, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6,
+                     100.0f * noCardChar7);
+            DrawText(text, 98, 288, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10,
+                     100.0f * noCardChar11);
             DrawText(text, 98, 312, 7, 1.0f, "%05.1f%%", 100.0f * noCardChar12);
         } else {
             DrawLines(g_bookkeepingCharaItemsEng, cursor + 6);
-            DrawText(text, 98, 96, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2, 100.0f * noCardChar3);
-            DrawText(text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6, 100.0f * noCardChar7);
-            DrawText(text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
+            DrawText(text, 98, 96, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2,
+                     100.0f * noCardChar3);
+            DrawText(text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6,
+                     100.0f * noCardChar7);
+            DrawText(text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%",
+                     100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10,
+                     100.0f * noCardChar11);
             DrawText(text, 98, 168, 7, 1.0f, "%05.1f%%", 100.0f * noCardChar12);
         }
     }

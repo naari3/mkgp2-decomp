@@ -1,5 +1,4 @@
-/* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor, then
- * the constructor @ 0x801F9954. */
+/* CollisionFile: the destructor, then the constructor. */
 #include "dolphin/dvd.h"
 #include "game/types/CollisionFile.h"
 #include "game/OSAlloc_Game.h"

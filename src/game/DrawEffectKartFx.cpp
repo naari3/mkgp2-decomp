@@ -2784,6 +2784,26 @@ void KartFx_Spin_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
+/* Sparks now and then; the aura ends with the animation in which the item's
+ * effect ran out, and begins again with the effect. */
+static inline void TickAura(DrawEffect *self, ItemEffectBus *kartState) {
+    if (self->work.gate.on) {
+        if (self->work.timers[0] == 0) {
+            DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_ElecSpark_Update);
+            if (piece) piece->work.driver = self->work.driver;
+            self->work.timers[0] = Rand_RangeInt(10, 30);
+        }
+        if (self->slot.AnimState() == SPRITE_ANIM_WRAP) {
+            if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) == 0 &&
+                !kartState->HasFlag(ITEMFX_THUNDER_SHOCK))
+                self->work.gate.on = 0;
+        }
+    } else {
+        if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) != 0 || kartState->HasFlag(ITEMFX_THUNDER_SHOCK))
+            self->work.gate.on = 1;
+    }
+}
+
 /* The shock around a kart hit by the dengeki stick or the thunder
  * (ITEMFX_DENGEKI_STICK, ITEMFX_THUNDER_SHOCK), eff_kart_elec.dat facing the
  * camera, with a KartFx_ElecSpark_Update every 10 to 30 frames while it
@@ -2804,21 +2824,7 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (self->finished) { self->Free(); return; }
-    if (self->work.gate.on) {
-        if (self->work.timers[0] == 0) {
-            DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_ElecSpark_Update);
-            if (piece) piece->work.driver = self->work.driver;
-            self->work.timers[0] = Rand_RangeInt(10, 30);
-        }
-        if (self->slot.AnimState() == SPRITE_ANIM_WRAP) {
-            if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) == 0 &&
-                !kartState->HasFlag(ITEMFX_THUNDER_SHOCK))
-                self->work.gate.on = 0;
-        }
-    } else {
-        if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) != 0 || kartState->HasFlag(ITEMFX_THUNDER_SHOCK))
-            self->work.gate.on = 1;
-    }
+    TickAura(self, kartState);
     if (self->work.gate.on) {
         self->HideInFirstPerson();
     } else self->slot.visible = 0;

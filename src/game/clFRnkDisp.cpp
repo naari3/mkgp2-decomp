@@ -1,9 +1,9 @@
-/* The face-rank HUD @ 0x8023B318..0x8023C394: clFaceRank (the player's face
- * with the mark shown while leading) and clFRnkDisp, which slides it in and, when the
- * item bus reports a hit or an item reaction, moves it to the centre while
- * clFaceEffect plays that reaction. Built with -inline deferred, so the
- * functions come out in reverse source order: clFRnkDisp::UpdateReaction,
- * the first in .text, is the last function of the file. */
+/* The face-rank HUD: clFaceRank (the player's face with the mark shown while
+ * leading) and clFRnkDisp, which slides it in and, when the item bus reports a
+ * hit or an item reaction, moves it to the centre while clFaceEffect plays
+ * that reaction. Built with -inline deferred, so the functions come out in
+ * reverse source order: clFRnkDisp::UpdateReaction, the first in .text, is the
+ * last function of the file. */
 #include "game/types/Vec2.h"
 #include "game/types/clFRnkDisp.h"
 #include "game/types/ResCtrl.h"
@@ -234,10 +234,8 @@ void clFRnkDisp::Update() {
 }
 
 void clFRnkDisp::Draw() {
-    if (phase < PHASE_HIDDEN) {
-        if (faceEffect) {
-            faceEffect->Dummy(1);
-        }
+    if (phase < PHASE_HIDDEN && faceEffect) {
+        faceEffect->Dummy(1);
     }
 }
 

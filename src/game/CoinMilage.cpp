@@ -1,9 +1,9 @@
 /*
- * imamura/CoinMilage.cpp (by its own debug string), 0x802161C4..
- * 0x802170F0: the coin bonus getters and the coin milestone unlock check
- * (each milestone is a mileage threshold that can unlock an item for the
- * current character), the post-race coin reward calculation, the coin
- * ticket / milestone table lookups and their static initializer.
+ * imamura/CoinMilage.cpp (by its own debug string): the coin
+ * bonus getters and the coin milestone unlock check (each milestone is a
+ * mileage threshold that can unlock an item for the current character), the
+ * post-race coin reward calculation, the coin ticket / milestone table lookups
+ * and their static initializer.
  *
  * One unit: the static initializer ends it, and the debug string of
  * CheckCoinMilestones comes after the reward tables in .rodata.

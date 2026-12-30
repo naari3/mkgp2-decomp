@@ -44,7 +44,8 @@ Occluder *g_activeOccluders;
 Vec g_cullViewCenter;
 
 /* miyazakishare.cpp; no header declares it. */
-unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1,
+                                 Vec *corner2, Vec *corner3);
 
 static inline void Vec_Max(Vec *v, const Vec *p) {
     if (p->x > v->x) {
@@ -256,7 +257,8 @@ unsigned char OccluderShape::ProjectToView() {
  * (z, then x, then y), testing near and far, then the side planes, then
  * bottom and top. */
 static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float radius) {
-    viewCenter->z = g_cullViewMtx[2][0] * center->x + g_cullViewMtx[2][1] * center->y + g_cullViewMtx[2][2] * center->z +
+    viewCenter->z = g_cullViewMtx[2][0] * center->x + g_cullViewMtx[2][1] * center->y +
+        g_cullViewMtx[2][2] * center->z +
            g_cullViewMtx[2][3];
     if (viewCenter->z - radius > g_cullFrustum->nearZ) {
         return 0;
@@ -264,7 +266,8 @@ static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float rad
     if (viewCenter->z + radius < g_cullFrustum->farZ) {
         return 0;
     }
-    viewCenter->x = g_cullViewMtx[0][0] * center->x + g_cullViewMtx[0][1] * center->y + g_cullViewMtx[0][2] * center->z +
+    viewCenter->x = g_cullViewMtx[0][0] * center->x + g_cullViewMtx[0][1] * center->y +
+        g_cullViewMtx[0][2] * center->z +
            g_cullViewMtx[0][3];
     if (viewCenter->x * g_cullFrustum->right.x + viewCenter->z * g_cullFrustum->right.z > radius) {
         return 0;
@@ -272,7 +275,8 @@ static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float rad
     if (viewCenter->x * g_cullFrustum->left.x + viewCenter->z * g_cullFrustum->left.z > radius) {
         return 0;
     }
-    viewCenter->y = g_cullViewMtx[1][0] * center->x + g_cullViewMtx[1][1] * center->y + g_cullViewMtx[1][2] * center->z +
+    viewCenter->y = g_cullViewMtx[1][0] * center->x + g_cullViewMtx[1][1] * center->y +
+        g_cullViewMtx[1][2] * center->z +
            g_cullViewMtx[1][3];
     if (viewCenter->y * g_cullFrustum->bottom.y + viewCenter->z * g_cullFrustum->bottom.z > radius) {
         return 0;

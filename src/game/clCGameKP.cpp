@@ -222,6 +222,7 @@ struct BossKoopa {
     ~BossKoopa();
     void Draw();
     void UpdateAnim();
+    void WaitToAttack();
     void ChangeState();
     void TickIdle();
     void TickFlame();
@@ -1029,6 +1030,26 @@ inline void BossKoopa::ChangeState() {
     }
 }
 
+/* Once the wait is over, Bowser breathes fire, in one of three ways at random. */
+inline void BossKoopa::WaitToAttack() {
+    float roll;
+    if (IsRaceStarted()) {
+        if (wait > 0) {
+            wait--;
+        } else {
+            reqState = BossKoopa::KOOPA_FLAME;
+            roll = NextRand48(attackRndIdx);
+            if (roll < 0.5f) {
+                attack = KOOPA_ATTACK_NORMAL;
+            } else if (roll < 0.75f) {
+                attack = KOOPA_ATTACK_QUICK;
+            } else {
+                attack = KOOPA_ATTACK_SLOW;
+            }
+        }
+    }
+}
+
 /* Bowser's animation and attacks. Idle, he waits a random time once the
  * race is on, then breathes fire: the normal attack (half the time), a
  * quicker one or a slower one. Hit on either side, he recoils for 69 frames
@@ -1036,7 +1057,6 @@ inline void BossKoopa::ChangeState() {
  * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
  * to 150 of an attack. KOOPA_STOPPED freezes him. */
 inline void BossKoopa::UpdateAnim() {
-    float roll;
 
     ChangeState();
     if (state == BossKoopa::KOOPA_STOPPED) {
@@ -1051,21 +1071,7 @@ inline void BossKoopa::UpdateAnim() {
     case BossKoopa::KOOPA_IDLE:
         TickIdle();
         frame = timer;
-        if (IsRaceStarted()) {
-            if (wait > 0) {
-                wait--;
-            } else {
-                reqState = BossKoopa::KOOPA_FLAME;
-                roll = NextRand48(attackRndIdx);
-                if (roll < 0.5f) {
-                    attack = KOOPA_ATTACK_NORMAL;
-                } else if (roll < 0.75f) {
-                    attack = KOOPA_ATTACK_QUICK;
-                } else {
-                    attack = KOOPA_ATTACK_SLOW;
-                }
-            }
-        }
+        WaitToAttack();
         break;
     case BossKoopa::KOOPA_FLAME:
         TickFlame();

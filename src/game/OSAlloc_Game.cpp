@@ -99,6 +99,8 @@ static Cell *DLInsert(Cell *list, Cell *cell)
     return cell;
 }
 
+/* Unlike the SDK's first fit, takes the smallest free cell that fits, and
+ * splits it when the rest is big enough to be a cell of its own. */
 void *OSAllocFromHeap(int heap, unsigned long size)
 {
     HeapDesc *hd;

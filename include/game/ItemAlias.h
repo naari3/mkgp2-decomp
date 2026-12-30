@@ -4,7 +4,7 @@
 struct ItemObject;
 
 int ItemAlias_DestToSource(int destId, signed char *foundOut);
-int ItemAlias_HitRemapLookup(int srcId);
+int ItemAlias_HitRemapLookup(int hitId);
 signed char ItemClass_GetCategory(int id);
 void Item_Tick_Null(ItemObject *self);
 

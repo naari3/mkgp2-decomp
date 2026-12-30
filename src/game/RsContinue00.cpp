@@ -24,9 +24,9 @@
 #include "game/RankLog.h"
 #include "game/clGame.h"
 #include "game/ChoicePanelInline.h"
-/* The tables of the shared headers, in the order MnCardRenew.cpp has
- * them too. Nothing here reads them; they open the file's .rodata
- * (0x803EFEA0), and the short texts of the popup tables open its .sdata2. */
+/* The tables of the shared headers, in the order MnCardRenew.cpp has them too.
+ * Nothing here reads them; they open the file's .rodata, and the short texts
+ * of the popup tables open its .sdata2. */
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 #include "game/shared_param_table.h"
@@ -302,11 +302,9 @@ void clRsContinueTask::run() {
         ItemDisplay_GetOrCreate()->Hide();
         break;
     case STATE_FINISH:
-        if (list->Count() <= 0) {
-            if (detail->Closed() == 1) {
-                finishState = 1;
-                state = -1;
-            }
+        if (list->Count() <= 0 && detail->Closed() == 1) {
+            finishState = 1;
+            state = -1;
         }
         break;
     }

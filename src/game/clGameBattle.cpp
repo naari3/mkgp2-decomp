@@ -218,7 +218,9 @@ void VSMode_Init(void* self_)
             DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->info.display.character);
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
-            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), GetCcClass(), peer->info.classes.bytes.kart, human, -1, 1, 0);
+            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(),
+                                              GetCcClass(), peer->info.classes.bytes.kart, human,
+                                              -1, 1, 0);
             g_carObjects[i]->GetDriver()->SetPlayerName(peer->info.name);
             if (g_namCamPhotoTaken)
                 g_carObjects[i]->GetDriver()->SetRankIcon(cameraPeer);
@@ -858,7 +860,8 @@ int clGameBattle::Update()
     if (!g_isCommHost) {
         for (int i = 0; i < CAR_SLOTS; i++) {
             if (g_carObjects[i] != 0 && g_carObjects[i]->GetDriver()->goalReached == 0) {
-                g_itemSelects[i]->StartRouletteSpin(g_carObjects[i]->GetDriver(), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
+                g_itemSelects[i]->StartRouletteSpin(g_carObjects[i]->GetDriver(), 0,
+                                                    RingBuffer_GetKartSlot(i)->rouletteSlot);
             }
         }
     }
@@ -1045,16 +1048,7 @@ void clGameBattle::Draw()
             g_carObjects[g_vsMyPcb]->Render(0);
             Race_DrawCoinsAndTransparent(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
-            if (IsRaceStarted() == 1) {
-                hud->DrawMasked(g_hudPartMask0);
-            }
-            hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
-            if (g_currentLap < g_totalLaps + 1) {
-                g_itemSelects[g_vsMyPcb]->DrawHud();
-            }
-            hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
-                                       g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
-            hud->DrawMasked(g_hudPartMask12);
+            Race_DrawHud(hud, g_vsMyPcb);
             Race_FinishScene(scene);
         }
         hud->DrawMasked(g_hudPartMask16);

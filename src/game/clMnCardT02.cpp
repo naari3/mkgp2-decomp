@@ -1,6 +1,5 @@
-/* clMnCardT02 (0x801FC614..0x801FD320): the card menu's renew screen, the
- * same steps as clMnCardRenew with popups: renew or rewrite the card in the
- * reader, or eject it. */
+/* clMnCardT02: the card menu's renew screen, the same steps as clMnCardRenew
+ * with popups: renew or rewrite the card in the reader, or eject it. */
 #include "game/types/clMnCardT02.h"
 #include "game/types/clButtonLamp.h"
 #include "game/PlayerData.h"

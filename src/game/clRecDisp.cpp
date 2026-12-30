@@ -1,8 +1,7 @@
 /* clRecDisp: the race HUD's lap-time panel (total time and one line per lap)
- * and its digit panels. One TU from clRecDisp::Start (0x80246460) to
- * the static initializer of the digit tables (0x80248028), with the
- * std::list<float> functions between. Deferred inlining: functions are
- * defined in reverse address order. */
+ * and its digit panels. One TU from clRecDisp::Start to the static initializer
+ * of the digit tables, with the std::list<float> functions between. Deferred
+ * inlining: functions are defined in reverse address order. */
 #include "game/types/Vec2.h"
 #include "game/clRecDisp.h"
 #include "game/types/ResCtrl.h"

@@ -95,6 +95,23 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *work) {
     }
 }
 
+/* The size at this frame of the puff-up animation, between the keys of k. */
+static inline void GetPuffUpSize(ItemObject *self, float &size, HarisenbonScaleKey *k) {
+    if (self->sprite.frame <= k->t[0]) {
+        size = k->v[0];
+    } else if (k->t[3] <= self->sprite.frame) {
+        size = k->v[3];
+    } else {
+        for (int j = 0; j < 3; j++) {
+            if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
+                size = (self->sprite.frame - k->t[j]) *
+                        ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
+                    k->v[j];
+            }
+        }
+    }
+}
+
 /* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
  * and _C). ITEM_STATE_ACTIVE runs ItemObject_Harisenbon_Tick_HeldAndHoming;
  * ITEM_STATE_REACT plays the ending picked by the ItemReaction in mode
@@ -175,19 +192,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                     size = k->v[0];
                     break;
                 case HARISENANIM_PUFF_UP:
-                    if (self->sprite.frame <= k->t[0]) {
-                        size = k->v[0];
-                    } else if (k->t[3] <= self->sprite.frame) {
-                        size = k->v[3];
-                    } else {
-                        for (int j = 0; j < 3; j++) {
-                            if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
-                                size = (self->sprite.frame - k->t[j]) *
-                                        ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
-                                    k->v[j];
-                            }
-                        }
-                    }
+                    GetPuffUpSize(self, size, k);
                     break;
                 default:
                     size = k->v[3];

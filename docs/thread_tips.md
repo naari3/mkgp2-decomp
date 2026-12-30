@@ -10324,6 +10324,10 @@ or a macro); nothing in the three units shows which.
   register above the parameters means a user variable set before the
   parameter stores, so the byte offset was a variable of the original; the
   marked form may simply be how it was written.
+  Wrong, as it turned out on 12-30: the plain loop matches when the size comes
+  from an inline that takes `&self->schema[i]`. The inline's parameter is the
+  user variable, and the compiler's induction variable takes its place. Try
+  this for every byte offset or byte cursor that seems to be a variable.
 
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 
@@ -16229,6 +16233,13 @@ of 30 items (`TickHeld`). Take a block only when it is one step that can be
 named, and leave it when it needs a loop counter by reference. In a unit with
 `-inline deferred` (clFlowItem.cpp) every added inline changes the numbers of
 the exception tables, so `find` prints nothing there: check by a real build.
+
+A helper whose body passes two `Vec` by value to a call does not match: the
+copies for the call change places on the stack. Seen in every file tried for
+`sprite.SetTransform(position, rotation, scale)` (47 places),
+`Item_ComputeYawRelativeApproach` (30) and `VfxSlotMgr_Update(eye, target)`
+(8), with the item by pointer or by reference, the Vecs by reference or taken
+from the item. Leave such calls written out.
 
 ### Signs of a written-out inline (12-30)
 

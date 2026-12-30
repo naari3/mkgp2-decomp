@@ -59,15 +59,11 @@ void MnPromptPair::Update() {
 
 /* Draws the pedal and handle prompts that are ready. */
 void MnPromptPair::Draw() {
-    if (pedal) {
-        if (pedal->CanDraw()) {
-            pedal->Draw();
-        }
+    if (pedal && pedal->CanDraw()) {
+        pedal->Draw();
     }
-    if (handle) {
-        if (handle->CanDraw()) {
-            handle->Draw();
-        }
+    if (handle && handle->CanDraw()) {
+        handle->Draw();
     }
 }
 

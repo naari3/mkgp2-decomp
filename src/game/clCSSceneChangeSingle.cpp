@@ -1,7 +1,7 @@
 /*
- * 0x8021ED88..0x8021F088: clCSSceneChangeSingle (vtable __vt__21clCSSceneChangeSingle, base
- * clSceneInterface __vt__16clSceneInterface). Shows one FlowPanel message, then drops
- * the local PCB role back to 0.
+ * clCSSceneChangeSingle (vtable __vt__21clCSSceneChangeSingle, base
+ * clSceneInterface __vt__16clSceneInterface). Shows one FlowPanel message,
+ * then drops the local PCB role back to 0.
  */
 #include "game/clCSSceneChangeSingle.h"
 #include "game/FlowPanelMsg.h"

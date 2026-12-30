@@ -244,15 +244,13 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
             self->StartSpriteAnim(0);
-            sub->timers[0] = 900;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 900);
             sub->timers[2] = 0;
             self->subStep++;
             self->AddHitEntry();
             /* fall through */
         case GABYOU_FALL:
-            self->velocity.y += -0.1f;
-            self->HomingScanAndSteer(&self->rotation.y, 1);
+            self->FallAndSteer();
             break;
         case GABYOU_SETTLE:
             break;
@@ -405,11 +403,7 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         Angle_TurnBy(self->rotation.x, 5.0f);
         break;
     }
-    if (sub->target->IsFirstPersonViewer() != 0) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    self->HideInFirstPerson(sub->target);
     if (sub->target == 0) {
         float groundY;
         self->FallUnlessTimeout(-0.1f);

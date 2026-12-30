@@ -202,11 +202,13 @@ struct KartDriver {
     int SetRearTireSpin(float value);
     int SetFrontTireSpinAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int kartType);
+    void FindDriverJoints(int characterId, int special);
     void FindCannonJoints();
     void CreateItemDisplays();
     unsigned char IsBehind(struct Vec *from, struct Vec *to);
     int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
+    void GetBazookaShot(int &alias, int &id);
     void SpinCannon();
     int TickKlaxon(int buttons);
     int TickBeroAttack();
@@ -269,7 +271,8 @@ struct KartDriver {
     ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
     float (*GetJointByIdx(int idx))[4]; /* a KARTJOINT_* joint's matrix, 0 when the kart has none */
-    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed, float inStep, float outStep, float frameEnd);
+    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed,
+                      float inStep, float outStep, float frameEnd);
     void PlayJumpAnim(int anim);
     void PlaySurpriseAnim(int anim, float frameEnd);
     void PlayItemAnim(int anim, struct ItemClassRow *item, float frameEnd);

@@ -93,6 +93,7 @@ struct clPlayCamera {
     void SetFixedPosition(const Vec *v);
     void SetHoldMode(int value); /* PlayCamHold */
     void Tick(struct clCamera *lineCam, struct clCamera *worldObj);
+    void FadeAtCut(int rem);
     void EaseView(Matrix44 &m2);
     void StepSpin();
     void EaseSaturation();

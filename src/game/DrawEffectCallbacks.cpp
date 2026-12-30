@@ -69,6 +69,57 @@ static inline void SetSlope(float (*m)[4], float pitch, float roll) {
     Matrix4_PreMultiplyRotZ(roll, m, m);
 }
 
+/* One puff of dust in the colour of the ground, outwards along the slope m. */
+static inline void ThrowDust(DrawEffect *self, Vec &place, float (*m)[4], signed char strength, signed char ground,
+                             float yaw, float speed) {
+    if (self != 0) {
+        Vec3_Copy(&self->pos, &place);
+        self->pos.y += 1.5f;
+        Vec3_Set(&self->vel, 0.0f, 0.0f, speed * Rand_RangeFloat(0.8f, 1.2f));
+        Vec2_RotateY(&self->vel, &self->vel,
+                     Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw));
+        TransformVelocity(&self->vel, m);
+        switch (strength) {
+        case HITFX_SMALL:
+            self->work.smoke.size = SMOKE_SMALL;
+            break;
+        case HITFX_MEDIUM:
+            self->work.smoke.size = SMOKE_SMALL;
+            break;
+        case HITFX_LARGE:
+            self->work.smoke.size = SMOKE_NORMAL;
+            break;
+        }
+        self->work.smoke.shade = SMOKE_THIN;
+        switch (ground) {
+        case TERRAIN_ROAD:
+            Vec3_Copy(&self->work.offset, &g_groundTintRoad);
+            break;
+        case TERRAIN_SAND:
+            Vec3_Copy(&self->work.offset, &g_groundTintSand);
+            break;
+        case TERRAIN_MUD:
+            Vec3_Copy(&self->work.offset, &g_groundTintMud);
+            break;
+        }
+    }
+}
+
+/* One splash of water or mud, outwards along the slope m. */
+static inline void ThrowWater(DrawEffect *self, Vec &place, float (*m)[4], signed char strength, signed char ground,
+                              float yaw, float speed) {
+    if (self != 0) {
+        Vec3_Copy(&self->pos, &place);
+        Vec3_Set(&self->vel, 0.0f, 0.0f, speed * Rand_RangeFloat(0.8f, 1.2f));
+        Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
+        Vec2_RotateY(&self->vel, &self->vel,
+                     Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw));
+        TransformVelocity(&self->vel, m);
+        self->work.impact.strength = strength;
+        self->work.impact.ground = ground;
+    }
+}
+
 /* Debris burst when an item hits the ground near the camera. Ground types
  * 1..3 throw explosion pieces tinted per ground type; types 4..5 throw spark
  * tiers, and type 4 also leaves a timed smoke ring. `strength` (HitFxStrength) sets
@@ -119,37 +170,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         spread = 0.5f * speed;
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-            if (self != 0) {
-                Vec3_Copy(&self->pos, &place);
-                self->pos.y += 1.5f;
-                Vec3_Set(&self->vel, 0.0f, 0.0f, spread * Rand_RangeFloat(0.8f, 1.2f));
-                Vec2_RotateY(&self->vel, &self->vel,
-                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw));
-                TransformVelocity(&self->vel, m);
-                switch (strength) {
-                case HITFX_SMALL:
-                    self->work.smoke.size = SMOKE_SMALL;
-                    break;
-                case HITFX_MEDIUM:
-                    self->work.smoke.size = SMOKE_SMALL;
-                    break;
-                case HITFX_LARGE:
-                    self->work.smoke.size = SMOKE_NORMAL;
-                    break;
-                }
-                self->work.smoke.shade = SMOKE_THIN;
-                switch (ground) {
-                case TERRAIN_ROAD:
-                    Vec3_Copy(&self->work.offset, &g_groundTintRoad);
-                    break;
-                case TERRAIN_SAND:
-                    Vec3_Copy(&self->work.offset, &g_groundTintSand);
-                    break;
-                case TERRAIN_MUD:
-                    Vec3_Copy(&self->work.offset, &g_groundTintMud);
-                    break;
-                }
-            }
+            ThrowDust(self, place, m, strength, ground, yaw, spread);
             switch (strength) {
             case HITFX_SMALL:
                 Angle_TurnBy(yaw, 180.0f);
@@ -181,16 +202,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         waterSpread = 0.5f * speed;
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
-            if (self != 0) {
-                Vec3_Copy(&self->pos, &place);
-                Vec3_Set(&self->vel, 0.0f, 0.0f, waterSpread * Rand_RangeFloat(0.8f, 1.2f));
-                Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
-                Vec2_RotateY(&self->vel, &self->vel,
-                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + waterYaw));
-                TransformVelocity(&self->vel, m);
-                self->work.impact.strength = strength;
-                self->work.impact.ground = ground;
-            }
+            ThrowWater(self, place, m, strength, ground, waterYaw, waterSpread);
             switch (strength) {
             case HITFX_SMALL:
                 Angle_TurnBy(waterYaw, 90.0f);
@@ -208,6 +220,42 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         }
         break;
     }
+    }
+}
+
+/* The dust of a hit on sand or mud: its place, size and colour. */
+static inline void SetDust(DrawEffect *effect, Vec &place, signed char kind, signed char ground) {
+    if (effect != 0) {
+        Vec3_Copy(&effect->pos, &place);
+        effect->pos.y += 1.5f;
+        Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.0f);
+        switch (kind) {
+        case HITFX_SMALL:
+            effect->work.smoke.size = SMOKE_SMALL;
+            break;
+        case HITFX_MEDIUM:
+            effect->work.smoke.size = SMOKE_SMALL;
+            break;
+        case HITFX_LARGE:
+            effect->work.smoke.size = SMOKE_NORMAL;
+            break;
+        }
+        switch (ground) {
+        case TERRAIN_SAND:
+            effect->work.smoke.shade = SMOKE_THIN;
+            break;
+        case TERRAIN_MUD:
+            effect->work.smoke.shade = SMOKE_HALF;
+            break;
+        }
+        switch (ground) {
+        case TERRAIN_SAND:
+            Vec3_Copy(&effect->work.offset, &g_groundTintSand);
+            break;
+        case TERRAIN_MUD:
+            Vec3_Copy(&effect->work.offset, &g_groundTintMud);
+            break;
+        }
     }
 }
 
@@ -236,38 +284,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     case TERRAIN_SAND:
     case TERRAIN_MUD:
         effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (effect != 0) {
-            Vec3_Copy(&effect->pos, &place);
-            effect->pos.y += 1.5f;
-            Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.0f);
-            switch (kind) {
-            case HITFX_SMALL:
-                effect->work.smoke.size = SMOKE_SMALL;
-                break;
-            case HITFX_MEDIUM:
-                effect->work.smoke.size = SMOKE_SMALL;
-                break;
-            case HITFX_LARGE:
-                effect->work.smoke.size = SMOKE_NORMAL;
-                break;
-            }
-            switch (ground) {
-            case TERRAIN_SAND:
-                effect->work.smoke.shade = SMOKE_THIN;
-                break;
-            case TERRAIN_MUD:
-                effect->work.smoke.shade = SMOKE_HALF;
-                break;
-            }
-            switch (ground) {
-            case TERRAIN_SAND:
-                Vec3_Copy(&effect->work.offset, &g_groundTintSand);
-                break;
-            case TERRAIN_MUD:
-                Vec3_Copy(&effect->work.offset, &g_groundTintMud);
-                break;
-            }
-        }
+        SetDust(effect, place, kind, ground);
         break;
     case TERRAIN_WATER_SPLASH:
         SpawnWaterRing(place, kind);
@@ -552,6 +569,21 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
+/* A drop of water or a lump of mud, each in two sizes. */
+static inline void BindSplashModel(DrawEffect *self) {
+    if ((int)(unsigned char)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (Rand_RangeIntMax(15) < 10) {
+            self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
+        } else {
+            self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
+        }
+    } else if (Rand_RangeIntMax(16) % 4) {
+        self->slot.BindResourceEx(FXMODEL_DORO_S);
+    } else {
+        self->slot.BindResourceEx(FXMODEL_DORO_L);
+    }
+}
+
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
  * TERRAIN_WATER_SPLASH ground, work.spray.ground) trailing a tracked item at a
  * random offset; it fades once the item stops homing or its 10..40-frame
@@ -563,17 +595,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        if ((int)(unsigned char)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
-            if (Rand_RangeIntMax(15) < 10) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-            }
-        } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(FXMODEL_DORO_S);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_DORO_L);
-        }
+        BindSplashModel(self);
         self->slot.visible = 1;
         if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;

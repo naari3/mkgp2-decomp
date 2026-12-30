@@ -12,15 +12,15 @@
  * the name entry of game/flowcard/name_entry.hpp, which clFlowCard.cpp
  * shares: its weak copies made here are dropped by the linker.
  *
- * CoinContinue's members are inline functions of game/CoinContinueInline.h
- * and RecordBanner::Update is inline in this file; with `-sym on` each is
- * generated right behind its first user, as in the target's exception
- * table, and none is expanded because the yes/no panel's inline functions
+ * CoinContinue's members are inline functions of game/CoinContinueInline.h and
+ * RecordBanner::Update is inline in this file; with `-sym on` each is
+ * generated right behind its first user, as in the target's exception table,
+ * and none is expanded because the yes/no panel's inline functions
  * (game/ChoicePanelInline.h) put their estimates above the inline limit
- * (docs/thread_tips.md, "Why a header function is generated behind its
- * user and not expanded"). The copies of the panel's functions made here
- * are dropped by the linker. FadeTrack's inline constructor (0x8021ED0C)
- * is emitted after them as in the target.
+ * (docs/thread_tips.md, "Why a header function is generated behind its user
+ * and not expanded"). The copies of the panel's functions made here are
+ * dropped by the linker. FadeTrack's inline constructor is emitted after them
+ * as in the target.
  */
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */

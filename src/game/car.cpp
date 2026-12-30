@@ -312,9 +312,15 @@ struct KartDriver;
 
 struct clCarObject;
 /* defined further down in this unit */
-int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner,
+                                      void *steering, void *speedEffect, ItemObject *itemObj,
+                                      unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering,
+                                  void *speedEffect, ItemObject *itemObj, unsigned char kind,
+                                  unsigned char isPrimary);
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner,
+                                         void *steering, void *speedEffect, ItemObject *itemObj,
+                                         unsigned char kind, unsigned char isPrimary);
 
 /* This TU owns its .rodata: the tables are file-local, so functions that touch
  * two or more of them address them off one section anchor (lis/addi rBase,

@@ -223,10 +223,8 @@ void MapEffectFA::Update() {
         yaw = atan2f(delta.x, delta.z);
     }
     if (state == STATE_CAST && phase > 30.0f && !soundPlayed) {
-        if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
-            if (SoundMgr_PlaySE(SE_FA_CAST)) {
-                soundPlayed = 1;
-            }
+        if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f && SoundMgr_PlaySE(SE_FA_CAST)) {
+            soundPlayed = 1;
         }
     }
     for (int i = 0; i < 6; i++) {

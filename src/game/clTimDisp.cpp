@@ -1,7 +1,6 @@
 /*
- * clTimDisp, the race HUD's time-left display @ 0x80251CD0..0x802529C8
- * (vtable __vt__9clTimDisp; HudManager feeds it the seconds left through
- * SetValue).
+ * clTimDisp, the race HUD's time-left display (vtable __vt__9clTimDisp;
+ * HudManager feeds it the seconds left through SetValue).
  *
  * clCDispInterface (vtable __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The
  * display slides in once the countdown reaches phase 2 and shows the seconds

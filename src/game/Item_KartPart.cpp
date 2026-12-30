@@ -91,6 +91,29 @@ static inline void Spawn(ItemObject *self, ThrownItemWork *work) {
     self->SetState(ITEM_STATE_ACTIVE);
 }
 
+/* The scale at this frame, between the two keys around it, times 0.7. */
+static inline void GetWheelScale(float *out, KartPartScaleKeys *key, ThrownItemWork *work) {
+    for (int k = 0; k < 11; k++) {
+        if (key->t[k] <= work->frame && work->frame <= key->t[k + 1]) {
+            *out = (work->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +
+                   key->v[k];
+            *out *= 0.7f;
+        }
+    }
+}
+
+/* The wheel grows and shrinks over 140 frames once it is off the hand. */
+static inline void TickWheelFrame(ItemObject *self, ThrownItemWork *work) {
+    if (self->sprite.anim != PARTANIM_WIND_UP) {
+        work->frame += 2.0f;
+        if (140.0f <= work->frame) {
+            work->frame -= 140.0f;
+        }
+    } else {
+        work->frame = 0.0f;
+    }
+}
+
 /* A thrown kart part: held and thrown at its target; it rebounds off the
  * kart it hits, breaks up on an item or a wall, circles a kart that pushes
  * it, or falls and fades. The kakukaku tyre carries its smoke and glow
@@ -146,26 +169,10 @@ void Item_Tick_KartPart(ItemObject *self) {
     if (self->kind == ITEM_DEKATIBI_TIYA) {
         float base[4][4];
         float scaled[4][4];
-        if (self->sprite.anim != PARTANIM_WIND_UP) {
-            work->frame += 2.0f;
-            if (140.0f <= work->frame) {
-                work->frame -= 140.0f;
-            }
-        } else {
-            work->frame = 0.0f;
-        }
+        TickWheelFrame(self, work);
         float scale[3] = { 1.0f, 1.0f, 1.0f };
         for (int j = 0; j < 3; j++) {
-            KartPartScaleKeys *key = &g_kartPartScaleKeys[j];
-            float *out = &scale[j];
-            for (int k = 0; k < 11; k++) {
-                if (key->t[k] <= work->frame && work->frame <= key->t[k + 1]) {
-                    *out =
-                        (work->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +
-                        key->v[k];
-                    *out *= 0.7f;
-                }
-            }
+            GetWheelScale(&scale[j], &g_kartPartScaleKeys[j], work);
         }
         self->Stretch(base, scaled, scale);
     }

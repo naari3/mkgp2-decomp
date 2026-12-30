@@ -42,7 +42,7 @@ void PlayKeyPressSE(void);
 void PlayNameDecideSE(void);
 void PlayCharacterNameVoice(unsigned int chara);
 
-void StartScreenFade(float duration);
+void StartScreenFade(float y);
 void EndScreenFade(unsigned char reset);
 
 extern unsigned char g_continueAfterGpClear;

@@ -237,16 +237,20 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
  * its edge vectors corner to next corner. */
 inline void SpecialFaceNative::BuildPlaneAndEdges(const SpecialFaceSource *src) {
     Vec3c a, b;
-    a.Set(src->vertices[1].x - src->vertices[0].x, src->vertices[1].y - src->vertices[0].y, src->vertices[1].z - src->vertices[0].z);
+    a.Set(src->vertices[1].x - src->vertices[0].x, src->vertices[1].y - src->vertices[0].y,
+          src->vertices[1].z - src->vertices[0].z);
     a.Normalize();
-    b.Set(src->vertices[2].x - src->vertices[0].x, src->vertices[2].y - src->vertices[0].y, src->vertices[2].z - src->vertices[0].z);
+    b.Set(src->vertices[2].x - src->vertices[0].x, src->vertices[2].y - src->vertices[0].y,
+          src->vertices[2].z - src->vertices[0].z);
     b.Normalize();
     CrossVec(&b, &a, &b);
     normal = b;
     distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
         int next = (i + 1) % src->count;
-        edges[i].Set(src->vertices[next].x - src->vertices[i].x, src->vertices[next].y - src->vertices[i].y, src->vertices[next].z - src->vertices[i].z);
+        edges[i].Set(src->vertices[next].x - src->vertices[i].x,
+                     src->vertices[next].y - src->vertices[i].y,
+                     src->vertices[next].z - src->vertices[i].z);
     }
 }
 

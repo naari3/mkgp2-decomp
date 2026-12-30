@@ -1,4 +1,4 @@
-/* clEnemyThink: the controller of one computer kart (0x801E5A84..0x801E8CB8).
+/* clEnemyThink: the controller of one computer kart.
  *
  * GC/2.6, -inline deferred, -sym on. The class derives from clHitReaction
  * too, hence the `this -= 12` thunks at the end of the file
@@ -59,10 +59,10 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
 }
 
 /* The TU is built with -inline deferred, which generates the functions in the
- * reverse of their source order; so they are written here from the end of
- * the TU (0x801E8C7C) back to its start (0x801E5A84). */
+ * reverse of their source order; so they are written here from the end of the
+ * TU back to its start. */
 
-/* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
+/* __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
 static float Tuned(float v) { return v; }
 extern "C" {
 float g_enemyThinkFarDistance = Tuned(1000000.0f);
@@ -283,16 +283,16 @@ void clEnemyThink::Update() {
     }
 }
 
-/* 0x801E6E4C..0x801E6B0C: Render, PickStartDash and the accessors */
+/* Render, PickStartDash and the accessors */
 extern "C" {
 /* Draws the kart and its effects (the driver in two passes). */
 void clEnemyThink::Render(int arg) {
     if (path != 0) {
         visual->DispatchEffectRenderByState();
-        driver->RenderTimed(1, arg);
+        driver->RenderTimed(KART_RENDER_KART_AND_DRIVER, arg);
         visual->EndRenderOverride();
         visual->FlushRenderIfReady();
-        driver->RenderTimed(2, arg);
+        driver->RenderTimed(KART_RENDER_TIRES, arg);
         visual->FlushPendingRender();
         visual->SubmitRender();
     }
@@ -389,10 +389,8 @@ void clEnemyThink::SetPendingItem(int item) {
 
 /* Aims the held item at target unless the drive has locked it. */
 void clEnemyThink::SetItemTarget(KartDriver *target) {
-    if (item.get() != 0) {
-        if (!drive->IsItemLocked()) {
-            item->SetTarget((unsigned int)target);
-        }
+    if (item.get() != 0 && !drive->IsItemLocked()) {
+        item->SetTarget((unsigned int)target);
     }
 }
 
@@ -507,8 +505,7 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
     return 1;
 }
 
-/* The item effect helpers of CancelItem (0x801E6670), GrantItem
- * (0x801E65B8) and UpdateItemEffects. */
+/* The item effect helpers of CancelItem, GrantItem and UpdateItemEffects. */
 /* Start an item effect for `duration` frames: confirm it on the item bus
  * and show it on the tornado visuals. */
 inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id) {
@@ -696,11 +693,10 @@ void clEnemyThink::UpdateItemEffects() {
     Expire(bus, pumpTimer, ITEM_PUMP);
 }
 
-/* 0x801E5A84: the key function; the class data come out here */
-/* clEnemyThink::Update's helpers. They are plain statics that the
- * deferred inliner expands into their caller, but each is still compiled
- * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
- * after Respond's, as in the target. */
+/* the key function; the class data come out here */
+/* clEnemyThink::Update's helpers. The deferred inliner expands them into their
+ * caller, but each is still compiled here, so their literals (0.5f, then 1.0f
+ * and 10.0f) are pooled right after Respond's, as in the target. */
 KartVisual *clEnemyThink::UpdateTerrainColors(const Matrix44 &mat) {
     Vec left, right, normal;
     unsigned int color;

@@ -1,7 +1,7 @@
-/* clSpriteViewer: sprite resource browser of the debug menu ("[SPRITE TEST MODE]").
- * One original deferred translation unit (0x801D3A70..0x801D4118): the
- * factory, destructor, Update and Draw, written in reverse address order
- * because -inline deferred emits functions last-to-first. */
+/* clSpriteViewer: sprite resource browser of the debug menu ("[SPRITE TEST
+ * MODE]"). One original deferred translation unit: the factory, destructor,
+ * Update and Draw, written in reverse address order because -inline deferred
+ * emits functions last-to-first. */
 #include "game/SpriteAnimIds.h"
 #include "game/clSpriteViewer.h"
 #include "game/InputButtons.h"

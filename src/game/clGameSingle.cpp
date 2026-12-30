@@ -356,10 +356,7 @@ clGameSingle::~clGameSingle() {
     }
     delete environment;
     ProcessSystemTick("car shadow map free!");
-    if (g_raceLight != 0) {
-        HsdRef_Unref(g_raceLight);
-        g_raceLight = 0;
-    }
+    Race_FreeShadowLight(g_raceLight);
     Race_FreeObjects();
     lakitu = 0;
     jyugemuFlag = 0;

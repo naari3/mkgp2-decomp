@@ -1,9 +1,8 @@
 /*
- * 0x8020D1C0..0x8020DAA0: the join screen of a linked battle, the battle
- * twin of clFlowFigure: the "versus entry open" banner (RES_VS_ENTRY_OPEN),
- * the number of joined cabinets (kPeerDigitAnims) and the countdown
- * of the sync table; a coin inserted meanwhile sets g_pcbCreditChanged.
- * Step picks the next sync target.
+ * the join screen of a linked battle, the battle twin of clFlowFigure: the
+ * "versus entry open" banner (RES_VS_ENTRY_OPEN), the number of joined
+ * cabinets (kPeerDigitAnims) and the countdown of the sync table; a coin
+ * inserted meanwhile sets g_pcbCreditChanged. Step picks the next sync target.
  */
 
 #include "game/SpriteAnimIds.h"
@@ -79,11 +78,9 @@ int clFlowFigureBT::Update() {
         PlaySoundDSP(0x271);
     }
     AdvanceSprite(background);
-    if (openingAnim != 0) {
-        if (!openingAnim->AdvanceAnim(0.0165f)) {
-            delete openingAnim;
-            openingAnim = 0;
-        }
+    if (openingAnim != 0 && !openingAnim->AdvanceAnim(0.0165f)) {
+        delete openingAnim;
+        openingAnim = 0;
     }
     AdvanceSprite(skipButton);
     int n = CountPeersInBattleWithRole(role);
@@ -150,10 +147,8 @@ int clFlowFigureBT::Step() {
     } else if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
         go = 1;
     }
-    if (!g_creditReadyAtTitle) {
-        if (coins != CreditMgr_GetCoinCount(0)) {
-            go = 1;
-        }
+    if (!g_creditReadyAtTitle && coins != CreditMgr_GetCoinCount(0)) {
+        go = 1;
     }
     if (sync <= 0.0f || PcbSync_CountConfirmedAtEntryOrBattle() == 0) {
         state = FLOW_TITLE;

@@ -1,5 +1,5 @@
 /*
- * Network battle continue scene @ 0x8024E344..0x8024F40C.
+ * Network battle continue scene.
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
  * its vtable (__vt__18clRsContinueTaskBT) and RTTI. It
@@ -178,10 +178,8 @@ void clRsContinueTaskBT::Select() {
     if (in->held == MENUCMD_DECIDE) {
         if (cursor == 0) {
             if (ready) {
-                if (timeLeft > 0.5f) {
-                    if (CreditMgr_TryConfirmPlay(1)) {
-                        goto confirmed_;
-                    }
+                if (timeLeft > 0.5f && CreditMgr_TryConfirmPlay(1)) {
+                    goto confirmed_;
                 }
             } else if (!ready) {
                 g_continueChosen = 0;

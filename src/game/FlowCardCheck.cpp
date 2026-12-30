@@ -1,6 +1,6 @@
-/* The card check pages (0x80232884..0x802379F8), which show what the card
- * holds: clFlowCCDate, clFlowCCGP (GP results), clFlowCCBattle,
- * clFlowCCItem and clFlowCCCharaItem (items). */
+/* The card check pages, which show what the card holds: clFlowCCDate,
+ * clFlowCCGP (GP results), clFlowCCBattle, clFlowCCItem and clFlowCCCharaItem
+ * (items). */
 #include "game/InputButtons.h"
 #include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
@@ -362,13 +362,13 @@ int clFlowCCDate::Update() {
             if (camera == 0) {
                 camera = 1;
                 changed = 1;
-                grp[2]->Reload(358);
-                grp[3]->Reload(355);
+                grp[2]->Reload(SPR_TAB_CARDINFO_MSG_YESB);
+                grp[3]->Reload(SPR_TAB_CARDINFO_MSG_NOA);
             } else {
                 camera = 0;
                 changed = 1;
-                grp[2]->Reload(357);
-                grp[3]->Reload(356);
+                grp[2]->Reload(SPR_TAB_CARDINFO_MSG_YESA);
+                grp[3]->Reload(SPR_TAB_CARDINFO_MSG_NOB);
             }
         }
         if (changed) {
@@ -493,7 +493,7 @@ clFlowCCItem::clFlowCCItem() :
     for (int i = 0; i < 7; i++) {
         grp[i] = 0;
     }
-    indicator = new SpritePairOwner(-1, 0x4A, -1, RES_JOU_CAPTION_SELECT, 4);
+    indicator = new SpritePairOwner(-1, SPR_ANI_HANDLE_ROT, -1, RES_JOU_CAPTION_SELECT, 4);
     indicator->SetBackPos(597.0f + slide, 344.0f);
     indicator->SetBackHandlePos(597.0f + slide, 380.0f);
     SpriteGroup_CreateOrInit(&grp[0], kItemGrp0, 0, kItemGrpPos[0].x, kItemGrpPos[0].y);
@@ -975,8 +975,8 @@ void clFlowCCCharaItem::Select(int delta) {
             grp[i]->sprite->SetPos(x, y);
         }
         if (oldGroup != cursorGroup) {
-            grp[oldGroup + 2]->Reload(350);
-            grp[cursorGroup + 2]->Reload(351);
+            grp[oldGroup + 2]->Reload(SPR_TAB_CARDINFO_ITEMBASE_NONSEL);
+            grp[cursorGroup + 2]->Reload(SPR_TAB_CARDINFO_ITEMBASE_SEL);
             SetPageCharaGroup(oldGroup);
             SetPageCharaGroup(cursorGroup);
         }

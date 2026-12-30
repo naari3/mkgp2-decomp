@@ -95,7 +95,9 @@ struct RIRival {
     RIRival(PathManager *path, int startSlot, const RIRivalInfo *course);
     ~RIRival();
     void Update();
+    void TickDrift(float speed, float steer);
     void Tactics();
+    void PickLane(int &lane, RRPathFollower *path, float dot, float dist);
     void ChangeLane(int lane);
     void TakeItem();
     void ItemDone();
@@ -739,7 +741,7 @@ inline RIRival::~RIRival() {
 
 /* Frees everything the constructor made and the race managers. */
 clCGameRB::~clCGameRB() {
-    SAFE_DELETE(g_raceSound);
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     g_objCollChecker = 0;
     delete collision;
@@ -917,6 +919,33 @@ inline void RIRival::ChangeLane(int lane) {
     }
 }
 
+/* More than 300 from the player (dist) the rival goes back to lane 1, at most
+ * once in 120 frames; nearer, with the player close beside its line (dot), it
+ * moves over by a lane. */
+inline void RIRival::PickLane(int &lane, RRPathFollower *path, float dot, float dist) {
+    if (dist > 300.0f || dist < -300.0f) {
+        if (laneCooldown == 0) {
+            RR_SetLane(path, 1);
+            laneCooldown = 120;
+        }
+    } else if (dist > 0.0f) {
+        if (dot > 0.0f && dot < 50.0f) {
+            if (path->lane == 2) {
+                lane = path->lane - 1;
+            } else {
+                lane = path->lane + 1;
+            }
+        }
+        if (dot < 0.0f && dot > -50.0f) {
+            if (lane == 0) {
+                lane++;
+            } else {
+                lane--;
+            }
+        }
+    }
+}
+
 /* The rival's plan for this frame: scales its accelerator by how far the
  * player is ahead or behind (info->accelBehind / Level / Ahead), changes lane to
  * get in front of or round the player, and picks, aims and fires an item
@@ -959,27 +988,7 @@ void RIRival::Tactics() {
     PickAccel(dist);
     RRPathFollower *path = follower;
     int lane = path->lane;
-    if (dist > 300.0f || dist < -300.0f) {
-        if (laneCooldown == 0) {
-            RR_SetLane(path, 1);
-            laneCooldown = 120;
-        }
-    } else if (dist > 0.0f) {
-        if (dot > 0.0f && dot < 50.0f) {
-            if (path->lane == 2) {
-                lane = path->lane - 1;
-            } else {
-                lane = path->lane + 1;
-            }
-        }
-        if (dot < 0.0f && dot > -50.0f) {
-            if (lane == 0) {
-                lane++;
-            } else {
-                lane--;
-            }
-        }
-    }
+    PickLane(lane, path, dot, dist);
     ChangeLane(lane);
 
     if (g_raceEnded) {
@@ -1070,6 +1079,30 @@ inline void RRPathFollower::NextRoute() {
     seg = 0;
 }
 
+/* Hops into a drift at a steer near the full one, and ends it when the steer
+ * turns back. */
+inline void RIRival::TickDrift(float speed, float steer) {
+    if (driftDir == 0) {
+        if (speed > 80.0f && !car->IsAirborne()) {
+            if (steer >= g_rivalAiSteerFull || steer <= -g_rivalAiSteerFull) {
+                car->TryHop(1);
+                if (steer > 0.0f) {
+                    driftDir = 1;
+                } else {
+                    driftDir = -1;
+                }
+            }
+        }
+    } else {
+        if (driftDir == 1 && steer <= 0.0f) {
+            driftDir = 0;
+        }
+        if (driftDir == -1 && steer >= 0.0f) {
+            driftDir = 0;
+        }
+    }
+}
+
 /* Steers the rival toward its aim point, eases off in sharp turns, hops
  * into a drift above speed 80, drives the kart and moves the follower on
  * (to the next route after a warp zone). */
@@ -1119,25 +1152,7 @@ void RIRival::Update() {
             accel = 1.0f;
         }
         accel *= accelScale;
-        if (driftDir == 0) {
-            if (speed > 80.0f && !car->IsAirborne()) {
-                if (steer >= g_rivalAiSteerFull || steer <= -g_rivalAiSteerFull) {
-                    car->TryHop(1);
-                    if (steer > 0.0f) {
-                        driftDir = 1;
-                    } else {
-                        driftDir = -1;
-                    }
-                }
-            }
-        } else {
-            if (driftDir == 1 && steer <= 0.0f) {
-                driftDir = 0;
-            }
-            if (driftDir == -1 && steer >= 0.0f) {
-                driftDir = 0;
-            }
-        }
+        TickDrift(speed, steer);
     }
 
     if (holdFrames != 0) {

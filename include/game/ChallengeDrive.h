@@ -14,23 +14,21 @@
  * nothing. */
 static inline bool Challenge_HoldsBrake(float accel, float brake)
 {
-    bool holding = false;
-    if (Input_IsIdle(accel, brake) && IsRaceStarted()) {
-        holding = true;
-    }
-    return holding;
+    return Input_IsIdle(accel, brake) && IsRaceStarted();
+}
+
+/* How far the player steps on the accelerator; with automatic acceleration
+ * the kart drives by itself. */
+static inline float Challenge_Accelerator(clInputInterface *input)
+{
+    return g_autoAccelerate == 0 ? input->GetAccelerator() : 0.8f;
 }
 
 /* The player drives the kart, and the camera follows it. */
 inline void clCGame::DriveKart(clInputInterface *input, clCarObject *&car, clCamera *&scene)
 {
     float brake;
-    float accel;
-    if (g_autoAccelerate == 0) {
-        accel = input->GetAccelerator();
-    } else {
-        accel = 0.8f;
-    }
+    float accel = Challenge_Accelerator(input);
     brake = input->GetBrake();
     if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
         accel = 1.0f;

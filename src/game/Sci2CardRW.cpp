@@ -1175,7 +1175,8 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             const char *b = CardFace_RankText(ranks[0], mode, 0);
             const char *c = CardFace_RankText(ranks[7], mode, 7);
             const char *d = CardFace_RankText(ranks[1], mode, 1);
-            sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key7 * 2 + 16), a, b, c, d);
+            sprintf(row, sScoreCardFaceFormats[line].format,
+                    Sci2Card_GetCardFaceStringEntry(key7 * 2 + 16), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
         AddLine(output, row, "\r", line);
@@ -1192,7 +1193,8 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             const char *b = CardFace_RankText(ranks[3], mode, 3);
             const char *c = CardFace_RankText(ranks[4], mode, 4);
             const char *d = CardFace_RankText(ranks[5], mode, 5);
-            sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key8 * 2 + 17), a, b, c, d);
+            sprintf(row, sScoreCardFaceFormats[line].format,
+                    Sci2Card_GetCardFaceStringEntry(key8 * 2 + 17), a, b, c, d);
         }
         if (g_cardFaceHighlightLine == line) highlight = 1;
         AddLine(output, row, "\r", line);

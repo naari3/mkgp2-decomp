@@ -139,10 +139,8 @@ void clTitleDisp2::Update() {
         HudPart_PopAtCountdown(state, STATE_POP, scale);
         break;
     case STATE_POP:
-        if (scale->Done()) {
-            if (scale->Value() == 1.0f) {
-                state = STATE_SHOWN;
-            }
+        if (scale->Done() && scale->Value() == 1.0f) {
+            state = STATE_SHOWN;
         }
         break;
     case STATE_SHOWN:

@@ -232,12 +232,10 @@ void clCSSceneCourceAdj::Update() {
 
 /* The course model being adjusted, then the sprites. */
 void clCSSceneCourceAdj::Draw() {
-    if (g_adjViewerScene != 0 && g_adjViewerModel != 0) {
-        if (g_adjViewerScene->Ready() == 1) {
-            g_adjViewerScene->DebugFlush();
-            g_adjViewerModel->RenderJObjTree(7);
-            g_adjViewerScene->Render();
-        }
+    if (g_adjViewerScene != 0 && g_adjViewerModel != 0 && g_adjViewerScene->Ready() == 1) {
+        g_adjViewerScene->DebugFlush();
+        g_adjViewerModel->RenderJObjTree(7);
+        g_adjViewerScene->Render();
     }
     SpriteHandle_DrawAllLayersThunk2();
     HSD_StateInvalidate(HSD_STATE_ALL);

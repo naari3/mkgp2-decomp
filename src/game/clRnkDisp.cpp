@@ -1,8 +1,8 @@
 /*
- * clRnkDisp (0x802494BC..0x80249E0C), the race HUD's place display at the
- * top right: the place (0..7, sprite RES_RANK_0 + place) slides in with the
- * countdown, grows for a moment when it changes, and spins out when Finish
- * is called. Deferred: definitions follow reverse target address order.
+ * clRnkDisp, the race HUD's place display at the top right: the place (0..7,
+ * sprite RES_RANK_0 + place) slides in with the countdown, grows for a moment
+ * when it changes, and spins out when Finish is called. Deferred: definitions
+ * follow reverse target address order.
  */
 #include "game/clRnkDisp.h"
 #include "game/DegToRad.h"

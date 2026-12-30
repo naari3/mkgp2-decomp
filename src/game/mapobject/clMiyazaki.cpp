@@ -268,8 +268,8 @@ clMiyazaki::clMiyazaki() {
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
-        clButtonLamp::GetInstance()->SetEnabled(1);
-    }
+    clButtonLamp::GetInstance()->SetEnabled(1);
+}
 
 clMiyazaki::~clMiyazaki() {
     clButtonLamp::Destroy();
@@ -936,42 +936,42 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
     clPathNode *node;
     if (left) {
         if (g_miyazakiPathHead) {
-                DebugPrintf("//=================================================\n");
-                DebugPrintf("static const stAreaData Area[] = {\n");
-                node = g_miyazakiPathHead;
-                while (node) {
-                    DebugPrintf("  {\n");
-                    for (int i = 0; i < 4; i++) {
-                        DebugPrintf("    { %ff, %ff, %ff },\n", node->points[i].x, node->points[i].y, node->points[i].z);
-                    }
-                    DebugPrintf("    AREA_FLAG_EXACT, 0.0f, 0.0f\n");
-                    DebugPrintf("  },\n");
-                    node = node->next;
+            DebugPrintf("//=================================================\n");
+            DebugPrintf("static const stAreaData Area[] = {\n");
+            node = g_miyazakiPathHead;
+            while (node) {
+                DebugPrintf("  {\n");
+                for (int i = 0; i < 4; i++) {
+                    DebugPrintf("    { %ff, %ff, %ff },\n", node->points[i].x, node->points[i].y, node->points[i].z);
                 }
-                DebugPrintf("};\n");
-                DebugPrintf("//=================================================\n");
+                DebugPrintf("    AREA_FLAG_EXACT, 0.0f, 0.0f\n");
+                DebugPrintf("  },\n");
+                node = node->next;
+            }
+            DebugPrintf("};\n");
+            DebugPrintf("//=================================================\n");
         }
     } else {
-            sel = g_miyazakiPathCurrent;
-            if (input->IsPressed(INPUT_BUTTON2)) {
-                if (sel) {
-                    sel->index++;
-                    if (sel->index > 3) sel->index = 0;
-                    g_miyazakiViewerEye.x = sel->points[sel->index].x;
-                    g_miyazakiViewerEye.z = sel->points[sel->index].z;
+        sel = g_miyazakiPathCurrent;
+        if (input->IsPressed(INPUT_BUTTON2)) {
+            if (sel) {
+                sel->index++;
+                if (sel->index > 3) sel->index = 0;
+                g_miyazakiViewerEye.x = sel->points[sel->index].x;
+                g_miyazakiViewerEye.z = sel->points[sel->index].z;
+            }
+        } else if (input->IsHeld(INPUT_DECIDE)) {
+            if (sel) {
+                float axis = input->GetSteering();
+                if (axis > 0.2f || axis < (-0.2f)) {
+                    sel->points[sel->index].x += 0.5f * (20.0f * axis);
                 }
-            } else if (input->IsHeld(INPUT_DECIDE)) {
-                if (sel) {
-                    float axis = input->GetSteering();
-                    if (axis > 0.2f || axis < (-0.2f)) {
-                        sel->points[sel->index].x += 0.5f * (20.0f * axis);
-                    }
-                    axis = input->GetDefaultFloat();
-                    if (axis > 0.2f || axis < (-0.2f)) {
-                        sel->points[sel->index].z -= 0.5f * (20.0f * axis);
-                    }
+                axis = input->GetDefaultFloat();
+                if (axis > 0.2f || axis < (-0.2f)) {
+                    sel->points[sel->index].z -= 0.5f * (20.0f * axis);
                 }
-            } else MapDebugMoveCamera(input);
+            }
+        } else MapDebugMoveCamera(input);
     }
 }
 

@@ -101,7 +101,8 @@ struct KartDriver;
 
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
 extern "C" {
-extern int g_taRandSeed, g_taKartSlot, g_taGhostFrame, g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown;
+extern int g_taRandSeed, g_taKartSlot, g_taGhostFrame, g_taGhostHandle, g_taGhostItemUses,
+    g_taBoostItemsLeft, g_taItemUseCooldown;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern class clCarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;
@@ -284,7 +285,9 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_taKartSlot;
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
-    g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), GetCcClass(), GetKartVariant(), 1, -1, 0, 0);
+    g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot),
+                                      startX, startY, GetCourseStartYaw(), GetCcClass(),
+                                      GetKartVariant(), 1, -1, 0, 0);
     g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     if (CameraAvailable_Get() && !g_playerData.camera) g_carObjects[0]->GetDriver()->SetRankIcon(0);
@@ -305,7 +308,8 @@ clGameTimeAttack::clGameTimeAttack() {
         const TaGhostSource &ghost = !g_reverseRoundFlag
             ? *(const TaGhostSource *)&taNormalRecords[cup][g_longRoundFlag]
             : *(const TaGhostSource *)&taReverseRecords[cup][g_longRoundFlag];
-        g_taGhostCar = new clCarObject(RACESLOT_TA_GHOST, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
+        g_taGhostCar = new clCarObject(RACESLOT_TA_GHOST, ghost.character, startX, startY,
+                                       GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
         float *matrix = g_taGhostCar->GetTransformMatrix();
         g_taGhostHandle = g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar,
                                                              g_taGhostCar->GetDriver(), 1);
@@ -661,7 +665,9 @@ int clGameTimeAttack::Update()
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;
-            int rank = TaRecord_InsertResult(g_playerData.name, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
+            int rank = TaRecord_InsertResult(g_playerData.name, g_playerData.title,
+                                             g_playerData.titleParam, g_playerData.titleName,
+                                             GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
             jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
             RecordCourseResult(rank);
             hud->ShowFinish();

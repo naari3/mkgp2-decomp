@@ -1,11 +1,12 @@
 /*
- * 0x8021A430..0x8021B568: clCSOrgKartModel, the kart + driver model shown
- * on the character select (clFlowChara) and coin mileage screens (vtable __vt__16clCSOrgKartModel, base
- * __vt__18clCSModelInterface). One TU, built with -inline deferred and -RTTI on, so the
- * functions are written in reverse address order (ctor, dtor, Update, Draw).
- * The class action (RTTI + vtable) runs before the deferred ctor is
- * generated, so the ctor reaches the vtable through the .data section anchor
- * (g_orgKartCharaNames + 0x74), like TaMode (docs/matching_rules.md section 6).
+ * clCSOrgKartModel, the kart + driver model shown on the character select
+ * (clFlowChara) and coin mileage screens (vtable __vt__16clCSOrgKartModel,
+ * base __vt__18clCSModelInterface). One TU, built with -inline deferred and
+ * -RTTI on, so the functions are written in reverse address order (ctor, dtor,
+ * Update, Draw). The class action (RTTI + vtable) runs before the deferred
+ * ctor is generated, so the ctor reaches the vtable through the .data section
+ * anchor (g_orgKartCharaNames + 0x74), like TaMode (docs/matching_rules.md
+ * section 6).
  */
 
 #include "game/GameIds.h"

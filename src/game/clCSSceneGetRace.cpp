@@ -1,18 +1,17 @@
-/* clCSSceneGetRace (0x80224ECC..0x802253EC): the "new race" banner (sprite
- * animation 0x68; clResultType00 runs it after the coin mileage), shown after
- * a Grand Prix race whose result improved the rank, except after rounds 3
- * and 7. A black screen fades in, the banner fades in and is held for 120
- * frames or until the button, then it fades out and the black screen is
- * taken away; in every other case the scene is done at once.
- * One TU with RTTI, so it owns the vtable __vt__16clCSSceneGetRace, the base list
- * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings.
- * Built with -inline deferred: the functions stand in the reverse of their
- * .text order. */
+/* clCSSceneGetRace: the "new race" banner (sprite animation 0x68;
+ * clResultType00 runs it after the coin mileage), shown after a Grand Prix
+ * race whose result improved the rank, except after rounds 3 and 7. A black
+ * screen fades in, the banner fades in and is held for 120 frames or until the
+ * button, then it fades out and the black screen is taken away; in every other
+ * case the scene is done at once. One TU with RTTI, so it owns the vtable
+ * __vt__16clCSSceneGetRace, the base list clCSSceneGetRace_data_804EDF08, the
+ * type_info objects and the class-name strings. Built with -inline deferred:
+ * the functions stand in the reverse of their .text order. */
 #include "game/Rumble.h"
 /*
- * 0x80224ECC..0x802253EC: fade-in/out banner scene (vtable __vt__16clCSSceneGetRace,
- * base clSceneInterface __vt__16clSceneInterface). Fades the screen in, shows a sprite
- * for up to two seconds (or until the button is pressed) and fades out.
+ * fade-in/out banner scene (vtable __vt__16clCSSceneGetRace, base
+ * clSceneInterface __vt__16clSceneInterface). Fades the screen in, shows a
+ * sprite for up to two seconds (or until the button is pressed) and fades out.
  */
 
 #include "game/types/ResCtrl.h"

@@ -549,6 +549,18 @@ static inline void StartClamped(ItemObject *self, SealMissileWork *work, Vec &fw
     self->subStep++;
 }
 
+/* The seal leans no further than 45 degrees to either side. */
+static inline void LimitRoll(ItemObject *self, SealMissileWork *work) {
+    if (DEG_TO_RAD(45.0f) < Math_FAbs(self->rotation.z)) {
+        if (0.0f < self->rotation.z) {
+            self->rotation.z = DEG_TO_RAD(45.0f);
+        } else {
+            self->rotation.z = DEG_TO_RAD(-45.0f);
+        }
+        work->rollVel = 0.0f;
+    }
+}
+
 /* The cans on the kart they hit: drawn onto the clamp point, then held there,
  * sparking from the coloured joints and playing SE_SEAL_MISSILE_CLAMP while
  * they last, then dropped and faded out. Sized by the kart's item size. */
@@ -649,14 +661,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
             }
             KeepAtMost(work->rollVel, DEG_TO_RAD(5.0f));
             Angle_Turn(self->rotation.z, work->rollVel);
-            if (DEG_TO_RAD(45.0f) < Math_FAbs(self->rotation.z)) {
-                if (0.0f < self->rotation.z) {
-                    self->rotation.z = DEG_TO_RAD(45.0f);
-                } else {
-                    self->rotation.z = DEG_TO_RAD(-45.0f);
-                }
-                work->rollVel = 0.0f;
-            }
+            LimitRoll(self, work);
             break;
         }
         self->Place(m2);

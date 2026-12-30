@@ -303,12 +303,10 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (state->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->sprite.animated = 0;
-                self->SetState(ITEM_STATE_DONE);
-                return;
-            }
+        if (state->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->sprite.animated = 0;
+            self->SetState(ITEM_STATE_DONE);
+            return;
         }
         state->vy += -0.1f;
         state->anchor.y += state->vy;
@@ -328,11 +326,9 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
         self->EaseScale(2.0f);
-        if (state->timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->sprite.animated = 0;
-                self->SetState(ITEM_STATE_DONE);
-            }
+        if (state->timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->sprite.animated = 0;
+            self->SetState(ITEM_STATE_DONE);
         }
         break;
     }

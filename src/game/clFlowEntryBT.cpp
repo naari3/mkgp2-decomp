@@ -1,8 +1,8 @@
 /*
- * 0x8020DAA0..0x8020E2D8: battle entry flow. Shows how many cabinets have
- * joined and waits for the linked cabinets to sync; INPUT_CANCEL opens a
- * dialog that leaves for a solo Grand Prix instead. While it waits it also
- * has the card reader take in a card when the service settings allow it.
+ * battle entry flow. Shows how many cabinets have joined and waits for the
+ * linked cabinets to sync; INPUT_CANCEL opens a dialog that leaves for a solo
+ * Grand Prix instead. While it waits it also has the card reader take in a
+ * card when the service settings allow it.
  */
 
 #include "game/SpriteAnimIds.h"

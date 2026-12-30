@@ -1,11 +1,10 @@
 /*
- * TextRow (0x802170F0..0x802174F4): a row of text sprites laid out side by
- * side, used by the card prompts of clCpop.cpp and by the menus that hold
- * one. A unit of its own: its functions read a float pool of their own
- * (.sdata2 0x806DAEC0..0x806DAED4, padded to 8), in which 0.0 and 1.0 are
- * pooled again although clCpop.cpp, linked right behind, has both. Built
- * like clCpop.cpp with -inline deferred, so the functions are generated in
- * the reverse of this order.
+ * TextRow: a row of text sprites laid out side by side, used by the card
+ * prompts of clCpop.cpp and by the menus that hold one. A unit of its own: its
+ * functions read a float pool of their own (.sdata2 0x806DAEC0..0x806DAED4,
+ * padded to 8), in which 0.0 and 1.0 are pooled again although clCpop.cpp,
+ * linked right behind, has both. Built like clCpop.cpp with -inline deferred,
+ * so the functions are generated in the reverse of this order.
  */
 #include "game/TextRenderer_Draw.h"
 #include "game/FlowScene.h"

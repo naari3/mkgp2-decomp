@@ -1,8 +1,7 @@
 /*
- * The course path data singleton @ 0x801DC510..0x801DC630: the empty path
- * debug draw, the path lookup for the current round, and the release and
- * lazy getter of the singleton (an operator new(1) handle) that the lookup takes
- * as its owner.
+ * The course path data singleton: the empty path debug draw, the path lookup
+ * for the current round, and the release and lazy getter of the singleton (an
+ * operator new(1) handle) that the lookup takes as its owner.
  */
 #include "game/clLineManager.h"
 #include "game/clGame.h"
