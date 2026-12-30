@@ -2063,6 +2063,15 @@ static inline void Shield_FadeOut(DrawEffect *&part, float step) {
     if (part->slot.alpha < 0.0f) part->slot.alpha = 0.0f;
 }
 
+/* A part of its own model, hidden at first. */
+static inline void Shield_SpawnPart(DrawEffect *&part, int model) {
+    part = DrawEffect_SpawnDirect(Effect_Noop_Update);
+    if (part) {
+        part->slot.BindResourceEx(model);
+        part->slot.visible = 0;
+    }
+}
+
 /* The parts that may not be there are passed in anyway. */
 static inline void Shield_HidePart(DrawEffect *&part) {
     if (part) part->slot.visible = 0;
@@ -2132,25 +2141,13 @@ void KartFx_Shield_Update(DrawEffect *self) {
         else self->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD);
         self->slot.visible = 0;
         if (self->variant == SHIELDFX_PLAIN) {
-            self->work.children[SHIELD_ARROW] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[SHIELD_ARROW]) {
-                self->work.children[SHIELD_ARROW]->slot.BindResourceEx(FXMODEL_SIELD_ARROW);
-                self->work.children[SHIELD_ARROW]->slot.visible = 0;
-            }
+            Shield_SpawnPart(self->work.children[SHIELD_ARROW], FXMODEL_SIELD_ARROW);
         }
         if (self->variant == SHIELDFX_PLAIN) {
-            self->work.children[SHIELD_GLOW] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[SHIELD_GLOW]) {
-                self->work.children[SHIELD_GLOW]->slot.BindResourceEx(FXMODEL_SIELD_GLOW);
-                self->work.children[SHIELD_GLOW]->slot.visible = 0;
-            }
+            Shield_SpawnPart(self->work.children[SHIELD_GLOW], FXMODEL_SIELD_GLOW);
         }
         if (self->variant != SHIELDFX_PLAIN) {
-            self->work.children[SHIELD_REFLECT_ARROW] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-            if (self->work.children[SHIELD_REFLECT_ARROW]) {
-                self->work.children[SHIELD_REFLECT_ARROW]->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW);
-                self->work.children[SHIELD_REFLECT_ARROW]->slot.visible = 0;
-            }
+            Shield_SpawnPart(self->work.children[SHIELD_REFLECT_ARROW], FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW);
         }
         if (self->variant == SHIELDFX_PLAIN) {
             self->work.children[SHIELD_WAVE] = DrawEffect_SpawnDirect(Effect_Noop_Update);
