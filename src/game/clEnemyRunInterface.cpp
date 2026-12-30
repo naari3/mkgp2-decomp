@@ -662,10 +662,10 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     int nearest = path->FindNearest(0, candidate.position.x, candidate.position.y, candidate.position.z, 600.0f);
     float yaw;
     if (nearest >= 0) {
-        Waypoint *a = path->GetWaypointPtr(nearest);
-        Waypoint *b = path->GetWaypointPtr((nearest + 1) % path->GetTotalCount());
-        if (b->flag < 0) b = path->GetWaypointPtr(0);
-        yaw = a->SegmentYaw(b);
+        Waypoint *from = path->GetWaypointPtr(nearest);
+        Waypoint *to = path->GetWaypointPtr((nearest + 1) % path->GetTotalCount());
+        if (to->flag < 0) to = path->GetWaypointPtr(0);
+        yaw = from->SegmentYaw(to);
     } else
         yaw = GetCourseStartYaw();
     yaw = MTXDegToRad(90.0f) + yaw;

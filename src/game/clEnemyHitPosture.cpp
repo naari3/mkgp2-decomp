@@ -296,19 +296,19 @@ void clEnemyHitPress::Update() {
     int e = 30 - timer;
     if (e < 30) {
         rot.m[1][1] = Lerp(0.2f, 1.0f, (1.0f / 30.0f) * (float)(30 - e));
-        float v = Lerp(1.0f, 1.2f, Mul2((float)e, 1.0f / 30.0f));
-        rot.m[0][0] = v;
-        rot.m[2][2] = v;
+        float sideScale = Lerp(1.0f, 1.2f, Mul2((float)e, 1.0f / 30.0f));
+        rot.m[0][0] = sideScale;
+        rot.m[2][2] = sideScale;
     } else if (e < 50) {
         rot.m[1][1] = Lerp(0.2f, 1.2f, 0.05f * (float)(e - 30));
-        float v = Lerp(0.8f, 1.2f, 0.05f * (float)(50 - e));
-        rot.m[0][0] = v;
-        rot.m[2][2] = v;
+        float sideScale = Lerp(0.8f, 1.2f, 0.05f * (float)(50 - e));
+        rot.m[0][0] = sideScale;
+        rot.m[2][2] = sideScale;
     } else if (e < 30) {
         rot.m[1][1] = Lerp(1.0f, 1.2f, -0.05f * (float)(30 - e));
-        float v = Lerp(0.8f, 1.0f, -0.05f * (float)(e - 50));
-        rot.m[0][0] = v;
-        rot.m[2][2] = v;
+        float sideScale = Lerp(0.8f, 1.0f, -0.05f * (float)(e - 50));
+        rot.m[0][0] = sideScale;
+        rot.m[2][2] = sideScale;
     }
 }
 
@@ -363,11 +363,11 @@ void clEnemyHitTornado::Update() {
     int e = 120 - timer;
     if (phase == TORNADO_RISE) {
         float f = (float)e / 90.0f;
-        float a = MTXDegToRad(180.0f);
-        a *= f;
+        float angle = MTXDegToRad(180.0f);
+        angle *= f;
         float spin = MTXDegToRad(2160.0f);
         spin *= f;
-        float r = 20.0f * sinf(a);
+        float r = 20.0f * sinf(angle);
         float sn = sinf(spin);
         float cs = cosf(spin);
         MoveTo(r * sn, 50.0f * f, r * cs);
@@ -376,19 +376,19 @@ void clEnemyHitTornado::Update() {
             MoveTo(0.0f, 50.0f, 0.0f);
         }
     } else if (phase == TORNADO_DROP) {
-        float a = MTXDegToRad(90.0f);
-        a *= (float)(e - 90) / 15.0f;
-        MoveTo(0.0f, 50.0f * cosf(a), 0.0f);
+        float angle = MTXDegToRad(90.0f);
+        angle *= (float)(e - 90) / 15.0f;
+        MoveTo(0.0f, 50.0f * cosf(angle), 0.0f);
         if (e >= 105) {
             phase = TORNADO_GROW;
             MoveTo(0.0f, 0.0f, 0.0f);
         }
     } else if (phase == TORNADO_GROW) {
-        float v = 0.5f;
-        float base = v;
-        v *= (float)(e - 105) / 15.0f;
-        v += base;
-        rot.m[1][1] = v;
+        float yScale = 0.5f;
+        float base = yScale;
+        yScale *= (float)(e - 105) / 15.0f;
+        yScale += base;
+        rot.m[1][1] = yScale;
         if (e >= 120) {
             rot.m[1][1] = 1.0f;
             phase = TORNADO_OVER;
