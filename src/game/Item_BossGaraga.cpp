@@ -221,7 +221,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
  * that blocked it, tumbling (forwards on a fall, backwards otherwise). */
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Vec kpos;
-    Vec root;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -247,6 +246,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             self->RideGround(groundY, sub->groundY);
         }
     } else {
+        Vec root;
         sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         sub->target->GetRootPosition(&root);

@@ -368,10 +368,10 @@ void Effect_DengekiStickGlow_Init(DrawEffect *self) {
 /* Puts the glow and its two children on the stick's matrix, turned round
  * its axis toward the camera, at alpha. */
 void DrawEffect::DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha) {
-    float m[4][4];
-    float inv[4][4];
 
     if (this != 0) {
+        float m[4][4];
+        float inv[4][4];
         Vec local;
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_Inverse_GaussJordan(inv, m);
@@ -648,7 +648,6 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         "raly_x_smoke__T_T_4_joint",
         "raly_x_smoke__T_T_3_joint",
     };
-    Vec cur;
     Vec pos;
 
     switch (self->state) {
@@ -680,6 +679,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     Vec3_Scale(0.8f, &self->vel, &self->vel);
     self->MoveOffset();
     if (self->work.driver != 0) {
+        Vec cur;
         Vec delta;
         self->work.driver->GetRootPosition(&cur);
         Vec3_Subtract_DestFirst(&delta, &cur, &self->work.kartPos);
@@ -717,9 +717,9 @@ void Effect_KillerFire_Init(DrawEffect *self) {
  * each frame: hands the item's matrix to its Effect_KillerFire_Init
  * effect. */
 void DrawEffect::KillerFire_FollowItem(float (*matrix)[4]) {
-    float world[4][4];
 
     if (this != 0) {
+        float world[4][4];
         float spin[4][4];
         Angle_TurnBy(rot.z, 10.0f);
         Angle_TurnBy(work.wave.phase, 30.0f);
@@ -865,10 +865,9 @@ static inline void PlaceChild(DrawEffect *child, DrawEffect *self) {
 /* When it is over, six pieces fly off in a ring. */
 static inline void ThrowPieces(DrawEffect *self) {
     if (self->finished) {
-        int i;
         DrawEffect_FinishAndClear(&self->work.children[0]);
         float angle = 0.0f;
-        for (i = 0; i < 6; ++i) {
+        for (int i = 0; i < 6; ++i) {
             DrawEffect *piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (piece) {
                 Vec offset;
@@ -894,8 +893,7 @@ static inline void ThrowPieces(DrawEffect *self) {
 }
 
 static inline void ExplosionCompound_Setup(DrawEffect *self) {
-    int i;
-    for (i = 0; i < 2; ++i) {
+    for (int i = 0; i < 2; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
         if (child) {
             child->variant = (unsigned char)i;
@@ -911,7 +909,6 @@ static inline void ExplosionCompound_Setup(DrawEffect *self) {
  * the sparks; when the owner ends it, throws six pieces outwards. */
 void Effect_ExplosionCompound_Update(DrawEffect *self) {
     DrawEffect *child;
-    int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         ExplosionCompound_Setup(self);
@@ -924,7 +921,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
             PlaceChild(child, self);
         }
         if (!self->work.explosion.small) {
-            for (i = 0; i < 10; ++i) {
+            for (int i = 0; i < 10; ++i) {
                 child = DrawEffect_SpawnDirect(Effect_TipFire_Update);
                 if (child) {
                     PlaceChild(child, self);

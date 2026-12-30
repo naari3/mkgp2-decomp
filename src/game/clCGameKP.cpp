@@ -288,8 +288,6 @@ inline void BlackShell::Draw() {
  * last 10 frames. */
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
-    float scale;
-    float m[3][4];
 
     if (jobj == 0) {
         return;
@@ -297,11 +295,12 @@ inline void KoopaFireball::Draw() {
     proj = GetCourseScene3D()->GetInvViewMatrix();
     GXChannel channel(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 64; i++) {
+        float m[3][4];
         float rot[3][4];
         if (flames[i].life < 0.0f) {
             continue;
         }
-        scale = flames[i].scale * g_koopaFlameOuterScale;
+    float     scale = flames[i].scale * g_koopaFlameOuterScale;
     float     alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
@@ -1326,11 +1325,6 @@ int clCGameKP::Update() {
     float brake;
     float steer2;
     unsigned char busy;
-    unsigned char hitFlame;
-    int hit;
-    int debrisCount;
-    int coins;
-    CoinTable *divisor;
 
     if (!active) {
         active = 1;
@@ -1349,7 +1343,8 @@ int clCGameKP::Update() {
         bus->SnapshotAndFullReset();
         if (IsRaceStarted()) {
             busy = 0;
-                    Vec shellPos;
+              int hit;
+                  Vec shellPos;
     if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
                 busy = 1;
             }
@@ -1451,7 +1446,7 @@ int clCGameKP::Update() {
         MoveKart(stepMtx, pos);
 
         koopa->UpdateAnim();
-        hitFlame = koopa->fireball->HitsPlayer(pos);
+        unsigned char hitFlame = koopa->fireball->HitsPlayer(pos);
         if (hitFlame) {
             HitByFlame();
             if (blackShell->IsFlying()) {
@@ -1507,9 +1502,9 @@ int clCGameKP::Update() {
 
     if (demoMode != 0) {
         if (demoFrame == 0) {
-            coins = 0;
-            debrisCount = debris->CountActive();
-            divisor = MiniGame_GetCoinTable();
+            int coins = 0;
+            int debrisCount = debris->CountActive();
+            CoinTable *divisor = MiniGame_GetCoinTable();
             if (divisor != 0) {
                 if (debrisCount > 0 && debrisCount <= 4) {
                     coins = divisor->byCount[debrisCount - 1];

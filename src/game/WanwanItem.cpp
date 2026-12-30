@@ -189,7 +189,6 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec side;
     Vec wallNormal;
     int landed;
-    int i;
     float ang;
 
     switch (self->step) {
@@ -246,7 +245,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->angle = self->rotation.y;
         } else if (self->subStep == WANWAN_RUN_STEER) {
             if (work->timers[1] == 0) {
-                for (i = 0; i < 2; i++) {
+                for (int i = 0; i < 2; i++) {
                     if (i != 0) {
                         ang = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->angle);
                     } else {
@@ -265,7 +264,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
                 TurnAndMove(ahead, work->angle, self->position);
                 if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
-                    for (i = 0; i < 2; i++) {
+                    for (int i = 0; i < 2; i++) {
                         if (i != 0) {
                             ang = Angle_Wrap((DEG_TO_RAD(-90.0f)) + work->angle);
                         } else {

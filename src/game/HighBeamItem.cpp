@@ -236,15 +236,11 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec hit;
     Vec nrm;
     Vec step;
-    Vec rel;
-    Vec place;
-    Vec ring2Offset;
     float stretchX;
     float reachRatio;
     float heightLimit;
     float height;
     float stretchZ;
-    float groundY;
 
     if (self == 0) {
         return;
@@ -289,6 +285,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     beam = w->fx[1];
     if (beam != 0) {
         if (blocked) {
+            Vec rel;
             Vec3_Copy(&beam->pos, &hit);
             beam->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
             beam->scale = reach / dist;
@@ -314,6 +311,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     beam = w->fx[2];
     if (beam != 0) {
+        float groundY;
         if (ItemObject_GetGroundTypeAt(hit, &groundY)) {
             reachRatio = reach / dist;
             heightLimit = 5.0f * reachRatio;
@@ -353,6 +351,8 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     if (beam != 0) {
         float ring2Reach = reach - 5.0f;
         if (0.0f < ring2Reach) {
+            Vec place;
+            Vec ring2Offset;
             float ring2GroundY;
             Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
             Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);

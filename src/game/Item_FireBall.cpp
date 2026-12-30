@@ -122,7 +122,6 @@ static inline void Spawn(ItemObject *self) {
  * pulses in size, and its glow trail follows it. */
 void Item_Tick_FireBall(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
-    float mA[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -178,6 +177,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
         self->sprite.SetScaleUniform(self->scale * pulse);
     } else {
+        float mA[4][4];
         float mB[4][4];
         self->GetMatrix44(mA);
         Matrix4_Identity(mB);

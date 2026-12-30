@@ -316,9 +316,9 @@ inline void DrawEffect::ChainBuildMatrix(float m[4][4])
  * 2 and 3. */
 inline void DrawEffect::ChainUpdateEnds()
 {
-    Vec edge;
 
     if (this != 0) {
+        Vec edge;
         Vec ends[2];
         edge.z = 0.0f;
         edge.y = 0.0f;
@@ -1147,11 +1147,11 @@ static inline void Smoke_Setup(DrawEffect *self, Vec &kartPos) {
  * grows and fades out. */
 void KartFx_Smoke_Update(DrawEffect *self)
 {
-    float root[4][4];
     Vec kartPos;
     Vec pos;
 
     if (self->work.driver != 0) {
+        float root[4][4];
         self->work.driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&kartPos, root, g_smokeSparkOffset);
     }
@@ -1202,8 +1202,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
 
 /* Each piece takes the place of the one ahead of it. */
 static inline void ShiftBack(DrawEffectWork *mark) {
-    int i;
-    for (i = 4; i >= 1; i--) {
+    for (int i = 4; i >= 1; i--) {
         DrawEffect *cur = mark->children[i];
         if (cur != 0 && mark->children[i - 1] != 0) {
             Vec3_Copy(&cur->pos, &mark->children[i - 1]->pos);
@@ -1431,7 +1430,6 @@ static inline void SideWater_Setup(DrawEffect *self) {
  * (regalloc_patterns 62). */
 void KartFx_SideWater_Update(DrawEffect *self)
 {
-    float root[4][4];
     DrawEffect *controller;  /* the kart effect controller (KartFx_Master_Update) */
 
     switch (self->state) {
@@ -1471,6 +1469,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
     }
 
     if (self->slot.visible) {
+        float root[4][4];
         float scale[4][4];
         int idx = self->variant;
 
@@ -1725,7 +1724,6 @@ void KartFx_Mud_Update(DrawEffect *self)
  * the kart's speed. */
 void KartFx_GrassAhead_Update(DrawEffect *self)
 {
-    float root[4][4];
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1768,6 +1766,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     } else self->HideInFirstPerson();
 
     if (self->slot.visible && self->work.driver != 0) {
+        float root[4][4];
         float rot[4][4];
         self->work.driver->GetRootMatrix44(root);
         Matrix4_Identity(rot);
@@ -1782,7 +1781,6 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
  * animation is done. */
 void KartFx_GrassBehind_Update(DrawEffect *self)
 {
-    float root[4][4];
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1804,13 +1802,12 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
         return;
     }
     if (self->work.driver != 0) {
+        float root[4][4];
         float local[4][4];
-        float x;
-        float y;
 
         self->work.driver->GetRootMatrix44(root);
-        x = 5.0f * self->work.offset.x;
-        y = self->work.offset.y;
+        float x = 5.0f * self->work.offset.x;
+        float y = self->work.offset.y;
         float z = self->work.offset.z - 12.0f;
         Matrix4_Identity(local);
         Matrix4_PreMultiplyTranslation(x, y, z, local, local);
@@ -1935,8 +1932,6 @@ static inline void DriftGlow_Setup(DrawEffect *self) {
 void KartFx_DriftGlow_Update(DrawEffect *self)
 {
     float root[4][4];
-    float m[4][4];
-    float t[4][4];
 
     KartFxState *payload = &self->work.children[0]->kartFx;
 
@@ -1971,6 +1966,8 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
 
     self->scale = 1.5f * self->work.trail.charScale;
     if (self->slot.visible) {
+        float m[4][4];
+        float t[4][4];
         Vec off = { 0.0f, 0.0f, 0.0f };
         off.z = -8.0f * self->work.trail.charScale;
         Matrix4_Copy(m, root);
@@ -2218,10 +2215,6 @@ void KartFx_Shield_Update(DrawEffect *self) {
     int active = 0;
     Vec *camera;
     ShieldChildCursor *cursor;
-    int i;
-    int character;
-    float factor;
-    float scale;
     ItemEffectBus *motion = self->work.driver->itemBus;
     if (self->variant == SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_SHIELD)) active = 1;
     if (self->variant == SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active = 0;
@@ -2364,9 +2357,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
     Vec3_Subtract_DestFirst(&offset, &world, camera);
     Vec3_SetLength(&offset, &offset, -8.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &offset);
-    character = KartFx_GetCharacter(self->work.driver);
-    factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
-    scale = 1.3f * self->work.driver->GetFxSizeFactor();
+    int character = KartFx_GetCharacter(self->work.driver);
+    float factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
+    float scale = 1.3f * self->work.driver->GetFxSizeFactor();
     scale = self->work.charge.scale * scale;
     scale *= factor;
     self->scale = scale;
@@ -2399,7 +2392,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
      * Fakematch thread, 12-29: `work` as a reference, a reference local for
      * the child, 24 forms on top of Shield_HideInFirstPerson: 4 at best. */
     cursor = (ShieldChildCursor *)((unsigned char *)self + 0xD0);
-    for (i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
+    for (int i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
         if (cursor->child) {
             Shield_HideInFirstPerson(cursor->child, self->work.driver);
             Vec3_Copy(&cursor->child->pos, &self->pos);

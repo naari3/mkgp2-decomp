@@ -584,7 +584,6 @@ void RefillChoice::MoveCursor(int step) {
 
 /* Makes the plate and the card texts, both hidden, and looks up the last items. */
 ItemGridState::ItemGridState() {
-    int row;
     selected = 0;
     phase = PHASE_IDLE;
     done = 0;
@@ -608,9 +607,8 @@ ItemGridState::ItemGridState() {
     SpriteHandle_SetActiveFlag(handle, 0);
     SpriteHandle_RecomputeCull(handle);
 
-    for (row = 0; row < 3; ++row) {
-        int col;
-        for (col = 0; col < 4; ++col) {
+    for (int row = 0; row < 3; ++row) {
+        for (int col = 0; col < 4; ++col) {
             texts[row][col] = new TextManager;
             texts[row][col]->SetTexture("");
             texts[row][col]->advance = -1.0f;
@@ -827,12 +825,9 @@ ItemSelectState::ItemSelectState() {
     prompt->SetPos(123.0f, 194.0f);
     prompt->ApplyAlign();
     prompt->color = 0xffffff00;
-    PlayerData *player;
-    int row;
-    player = &g_playerData;
-    for (row = 0; row < 6; row++) {
-        int col;
-        for (col = 0; col < 11; col++) {
+    PlayerData *player = &g_playerData;
+    for (int row = 0; row < 6; row++) {
+        for (int col = 0; col < 11; col++) {
             int idx = row * 11 + col;
             unsigned int resource = RES_ITEM_TILE_UNKNOWN;
             int index = GridItem(g_itemGridIds, col, row);
@@ -1216,7 +1211,6 @@ int clFlowItem::Update() {
     int alpha;
     int decided;
     unsigned char ok;
-    int i;
     int id;
 
     if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
@@ -1241,7 +1235,7 @@ int clFlowItem::Update() {
             SetSpriteAlpha(hudSpr[0], alpha);
         }
         if (itemSelection->shownFlag == 1) {
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 id = pd->ResolveUnlockedIdByIndex(pd->selected[0]);
                 ok = pd->HasItem(id);
                 if (ok == 0) {
@@ -1296,12 +1290,12 @@ int clFlowItem::Update() {
         break;
     }
     frameCounter++;
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         if (bgSpr[i]) {
             bgSpr[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         SpriteHandle_RecomputeCull(hudSpr[i]);
     }
     itemSelection->Update();

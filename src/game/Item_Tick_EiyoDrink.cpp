@@ -31,7 +31,6 @@ float g_eiyoDrinkFxScale = 2.0f;
 /* The drink in the hand with its refresh effect above it, until used. */
 void Item_Tick_EiyoDrink(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    Mtx44 m;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -44,6 +43,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
     }
     self->HoldOnHandJoint(w->driver, g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale);
     if (w->fx) {
+        Mtx44 m;
         Vec pos;
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
         self->GetMatrix44(m);

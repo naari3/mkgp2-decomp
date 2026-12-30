@@ -476,8 +476,6 @@ inline void clCGameYI::ShowResult() {
  * sound). After the goal or time-out the result overlay shows, then the
  * scene goes to the result. */
 int clCGameYI::Update() {
-    int before;
-    int after;
     Vec eye, interest;
     if (active == 0) active = 1;
     GetRaceContextPtr()->PerFrameUpdate();
@@ -490,10 +488,10 @@ int clCGameYI::Update() {
         else goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     Challenge_UpdateSurroundings(lakitu, env);
-    before = car->GetDriver()->coins;
+    int before = car->GetDriver()->coins;
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
-        after = car->GetDriver()->coins;
+        int after = car->GetDriver()->coins;
         icons->SetIcons(Clamp<int>(after, 0, targetCoins));
         if (after != before && IsCardPlayAvailable() == 1) {
             if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;

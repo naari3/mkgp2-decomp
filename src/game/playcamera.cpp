@@ -433,8 +433,6 @@ inline Vec ZeroVec()
  * matrix (CAMHOLD_FOLLOW) or looks at the kart / the fixed point from where
  * it is; the world camera sits 8 above the kart's matrix. */
 void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
-    float y;
-    float x;
     KartMovement *src;
 
     if (shake.IsActive() != 0) {
@@ -442,8 +440,8 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (lineCam != 0) {
-        y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
-        x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
+        float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
+        float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
         float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
         float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
         src = this->src;
@@ -620,7 +618,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             y += groundBump;
             lineCam->LinePath_Step(out[0], x, y, hi - groundBump);
         } else {
-            float x;
             ClearFade(courseCamWeight);
             Matrix44 m;
             Matrix44 m2;
@@ -650,7 +647,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[0][0] += sh.x;
             out[1][0] += sh.y;
             out[2][0] += sh.z;
-            x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+            float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
             float hi = FadedDistance(lo, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo);

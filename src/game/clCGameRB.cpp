@@ -904,10 +904,7 @@ void RIRival::Tactics() {
     Vec side;
     Vec dir;
     Vec n;
-    Vec fwd;
-    Vec hit;
     float (*mtx)[4];
-    RRPathFollower *path;
 
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
@@ -938,7 +935,7 @@ void RIRival::Tactics() {
     float dot = PSVECDotProduct(&dir, &side);
 
     PickAccel(dist);
-    path = follower;
+    RRPathFollower *path = follower;
     int lane = path->lane;
     if (dist > 300.0f || dist < -300.0f) {
         if (laneCooldown == 0) {
@@ -990,6 +987,7 @@ void RIRival::Tactics() {
         car->GetDriver()->ResetHoldPose();
         ItemDone();
     } else if (aimFrames > 0) {
+        Vec fwd;
         aimFrames--;
         fwd.x = mtx[0][2];
         fwd.y = 0.0f;
@@ -998,6 +996,7 @@ void RIRival::Tactics() {
         if (PSVECDotProduct(&n, &fwd) > 0.98f) {
             aimFrames = 0;
         } else if (item != ITEM_BANANA && dist > 50.0f) {
+            Vec hit;
             Vec nrm;
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
                 aim = other;
@@ -1065,14 +1064,12 @@ inline void RRPathFollower::NextRoute() {
  * (to the next route after a warp zone). */
 void RIRival::Update() {
     float steer;
-    float accel;
     float (*mtx)[4];
-    float side;
     Vec toAim;
     Vec fwd;
     Vec right;
 
-    accel = steer = 0.0f;
+    float accel = steer = 0.0f;
 
     mtx = car->GetDriver()->GetKartRootMtx();
     float speed = car->GetCurrentSpeed();
@@ -1093,7 +1090,7 @@ void RIRival::Update() {
         if (holdFrames > 0) {
             holdFrames--;
         }
-        side = PSVECDotProduct(&toAim, &right);
+        float side = PSVECDotProduct(&toAim, &right);
         if (PSVECDotProduct(&toAim, &fwd) <= 0.0f) {
             if (side > 0.0f) {
                 side = 1.0f;
@@ -1162,10 +1159,9 @@ inline void clCGameRB::ShowResult() {
 
 /* The first of the two over the goal ends the race. */
 inline void clCGameRB::CheckGoal() {
-    int rival;
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         int mine = car->GetDriver()->lap;
-        rival = this->rival->car->GetDriver()->lap;
+        int rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;
             won = true;

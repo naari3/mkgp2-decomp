@@ -785,14 +785,13 @@ static unsigned char InStartZone(float (*mtx)[4]) {
  * course) speeding up; past the last line it rolls to a stop. An item press
  * gives a boost. Note: every goalSteer branch gives 0. */
 void clCGameDN::HandlePhysics() {
-    int buttons;
     float steer;
     float brake;
-    float accel;
     float (*mtx)[4];
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state < STATE_HOP) {
+        float accel;
         steer = pad->GetSteering();
         brake = pad->GetBrake();
         if (g_autoAccelerate == 0) {
@@ -804,7 +803,7 @@ void clCGameDN::HandlePhysics() {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
-        buttons = 0;
+    int     buttons = 0;
         if (IsRaceStarted() == 1) {
             buttons = pad->GetPressed(INPUT_ANY);
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {

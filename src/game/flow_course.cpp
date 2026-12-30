@@ -827,7 +827,6 @@ inline void CourseBanner::Draw() {
  * last, on top) and the arrows; in versus also the players' icons and the
  * banner of the course they picked. */
 void clFlowCourse::Draw() {
-    int i;
 
     DrawSprite(left);
     DrawSprite(right);
@@ -841,7 +840,7 @@ void clFlowCourse::Draw() {
     if (pulse != 0 && pulse->active) {
         pulse->sprite->Draw();
     }
-    for (i = 0; i < 18; i++) {
+    for (int i = 0; i < 18; i++) {
         if (i != selection && slots[i].sprite != 0) {
             slots[i].sprite->Draw();
         }
@@ -854,8 +853,7 @@ void clFlowCourse::Draw() {
         nextArrow->Draw();
     }
     if (g_gameMode == GAMEMODE_VS) {
-        int j;
-        for (j = 0; j < 4; j++) {
+        for (int j = 0; j < 4; j++) {
             icons[j]->ctrl.DrawOnce(icons[j]->layer);
         }
         if (banner != 0) {

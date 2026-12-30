@@ -236,22 +236,20 @@ static void SortPair(float &a, float &b) {
 /* Whether the sprite's rotated box (in resource 0x1B8C's size for a mode-2
  * rectangle) touches the 640x480 screen. */
 unsigned char ResCtrl::IsOnScreen() {
-    float sx;
     float hh;
-    float x;
 
     int id = RES_PLAIN_QUAD;
     if (mode != RESCTRL_TEV_COLOR) {
         id = resId;
     }
-    sx = scaleX;
+    float sx = scaleX;
     float sy = scaleY;
     float drawW = width;
     float drawH = height;
     if (resId != RESCTRL_TEV_COLOR) { /* sic: resId, not mode */
         ResourceTable_GetSizeXY(id, &drawW, &drawH);
     }
-    x = this->x;
+    float x = this->x;
     float y = this->y;
     float minX = x;
     float maxX = x;
@@ -1011,7 +1009,6 @@ void SpriteHandle::DrawDefault() {
     int modeChanged = 0;
     int tevChanged = 0;
     int tbl[4][4][2] = { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } };
-    GXTexCoordID coord;
 
     if (g_spriteCachedDepthTest != depthTest) {
         modeChanged = 1;
@@ -1065,6 +1062,7 @@ void SpriteHandle::DrawDefault() {
         }
     }
     if (tevChanged) {
+        GXTexCoordID coord;
         GXTexMapID map;
         if (useTex2) {
             GXSetNumTevStages(2);

@@ -231,13 +231,9 @@ inline SprFlag::SprFlag() {
 }
 
 clFlowRound::clFlowRound() {
-    bool first;
-    short cup;
-    int i;
-    int base;
 
     SpriteSystem_EnsureInit();
-    cup = g_cupRoundResRow[g_cupId];
+    short cup = g_cupRoundResRow[g_cupId];
     SetSyncTarget(FLOW_ROUND);
     PreloadResource(g_cupBannerRes[cup]);
     PreloadResource(g_cupBannerRes[cup] + 12);
@@ -267,11 +263,11 @@ clFlowRound::clFlowRound() {
     PreloadResource(RES_JOU_DIGIT_1_GLOW);
     PreloadResource(RES_ROUND_PANEL);
     PreloadResource(RES_ROUND_PANEL_GLOW);
-    first = true;
+    bool first = true;
     mode = g_roundIndex >= ROUND_INDEX_URA_FIRST;
     unlocked = 0;
-    base = mode == ROUNDS_URA ? 4 : 0;
-    for (i = 0; i < 4; i++) {
+    int base = mode == ROUNDS_URA ? 4 : 0;
+    for (int i = 0; i < 4; i++) {
         slots[i].state = TILE_NONE;
         slots[i].step = 0;
         slots[i].frame = 0;
@@ -304,7 +300,7 @@ clFlowRound::clFlowRound() {
     courseAlpha = 0.0f;
     mirrorLabelAlpha = 0.0f;
     roundLine = new Sprite(SPR_TAB_ROUNDSEL_LINE, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    for (i = 3; i >= 0; i--) {
+    for (int i = 3; i >= 0; i--) {
         if (g_playerData.RoundIsUnlocked(base + i) == 1) {
             round = i == 3 ? 3 : i + 1;
             break;
@@ -353,7 +349,6 @@ clFlowRound::clFlowRound() {
 }
 
 clFlowRound::~clFlowRound() {
-    int i;
 
     DestroyRumbleController();
     MenuInput_Disable();
@@ -367,7 +362,7 @@ clFlowRound::~clFlowRound() {
     delete roundLine;
     delete guide;
     delete modeFlag;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         delete slots[i].spr;
     }
     SpriteSystem_ReleaseResources();
@@ -575,8 +570,6 @@ int clFlowRound::Update() {
  * the course name, then the four tiles with the selected one over the
  * others: on top for the lower tiles (1, 3), first for the upper ones. */
 void clFlowRound::Draw() {
-    short cup;
-    int i;
 
     DrawSprite(guide);
     DrawSprite(roundLine);
@@ -585,7 +578,7 @@ void clFlowRound::Draw() {
     cupPanel.DrawOnce(5);
     modePanel.DrawOnce(5);
 
-    cup = g_cupRoundResRow[g_cupId];
+    short cup = g_cupRoundResRow[g_cupId];
     SprSlot_Create(g_roundMirrorLabels[round], 5, 0, 0, 0);
     SprSlot_SetPos(137.0f, 368.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, mirrorLabelAlpha);
@@ -605,7 +598,7 @@ void clFlowRound::Draw() {
     if (round % 2 == 0 && slots[round].spr != 0) {
         DrawSprite(slots[round].spr);
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (i != round && slots[i].spr != 0) {
             DrawSprite(slots[i].spr);
         }

@@ -341,7 +341,6 @@ unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNorm
  * both on a tie) is pushed out along the centre line and flagged as hit. */
 void ItemObject::CheckPairCollision(ItemObject *other) {
     ItemObject *obj[2];
-    Vec push;
     Vec pos[2];
     float rad[2];
     int i;
@@ -375,6 +374,7 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
 
         for (i = 0; i < 2; i++) {
             if (hit[i] != 0) {
+                Vec push;
                 obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = ITEMHIT_SRC_ITEM;
                 Vec3_Subtract_DestFirst(&push, &pos[i], &pos[1 - i]);
@@ -398,14 +398,13 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     float topR;
     float itemR;
     float y;
-    float scale;
 
     if (this == 0 || item == 0) {
         return;
     }
 
     Vec3_Copy(&kartPos, &position);
-    scale = this->scale;
+    float scale = this->scale;
     float radiusScale = kartCollision.radiusScale;
     height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;

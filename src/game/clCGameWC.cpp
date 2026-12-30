@@ -169,8 +169,6 @@ int clCGameWC::Update() {
     Vec off;
     Vec delta;
     Vec cur;
-    float accel;
-    float brake;
 
     if (started == 0) {
         started = 1;
@@ -184,8 +182,8 @@ int clCGameWC::Update() {
         } else {
             pedal = 0.8f;
         }
-        accel = pedal;
-        brake = input->GetBrake();
+        float accel = pedal;
+        float brake = input->GetBrake();
     float     steer = input->GetSteering();
         if (HandleBrakeInput(Challenge_HoldsBrake(pedal, brake)) == 1) {
             accel = 1.0f;

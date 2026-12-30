@@ -500,7 +500,6 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 /* Dust or a hit flash where the pen is; the effects belong to the kart the
  * pen holds, and the flash follows whatever hit the pen. */
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
-    DrawEffect *effect;
     int count = 1;
 
     if (kind != PENBURST_ONE) {
@@ -508,6 +507,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     }
     int signedKind = kind;
     for (int i = 0; i < count; i++) {
+        DrawEffect *effect;
         if (signedKind != PENBURST_STILL) {
             effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {

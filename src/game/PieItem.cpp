@@ -335,7 +335,6 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
 void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
-    Vec currentKartPosition;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         ItemObject_GetGroundTypeAt(item->position, &context->groundY);
@@ -366,6 +365,7 @@ void Item_Pie_FallRecovery(ItemObject *item, ItemWorkCommon *context)
             item->velocity.y += -0.1f;
         item->FollowGround(height, context->groundY);
     } else {
+        Vec currentKartPosition;
         context->vel.y += -0.1f;
         item->MoveWithKart(context, &currentKartPosition);
     }

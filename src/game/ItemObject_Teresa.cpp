@@ -250,9 +250,6 @@ enum TeresaBoundStep {
  * into six pieces and vanishes; while the target is not in the stolen state
  * its lifetime is cut short. */
 void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
-    float root[4][4];
-    Vec trans;
-    Vec target;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -299,6 +296,9 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         }
     }
     if (sub->target != 0) {
+        float root[4][4];
+        Vec trans;
+        Vec target;
         sub->target->GetJointMatrix44(KARTJOINT_TERESA, root);
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);

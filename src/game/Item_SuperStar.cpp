@@ -118,7 +118,6 @@ enum SuperStarStep {
  * g_superStarFadeHeight with phase, which the spin left at 0.
  * ITEM_LAUNCH_DISCARD removes it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
-    float m[4][4];
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -155,6 +154,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
+        float m[4][4];
         Vec place;
         Vec3_Copy(&place, &sub->anchor);
         place.y += sub->height;

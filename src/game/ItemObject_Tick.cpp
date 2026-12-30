@@ -993,7 +993,6 @@ static inline void Powerup_Spawn(ItemObject *self, HandheldItemWork *sub) {
 void Item_Tick_Powerup(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
-    float jm[4][4];
     Vec ofs;
     Vec rot;
     HandheldItemWork *sub = (HandheldItemWork *)self->work;
@@ -1048,6 +1047,7 @@ void Item_Tick_Powerup(ItemObject *self) {
     self->sprite.TickAnim();
     self->GetMatrix44(m);
     if (sub->fx != 0) {
+        float jm[4][4];
         Vec v;
         switch (self->kind) {
         case ITEM_STAR:
@@ -1420,7 +1420,6 @@ enum UsoAlarmStep {
  * for 180 frames with a child effect, and fades out. Its offset eases toward
  * a rest point and its scale pulses along a 4-segment keyframe curve. */
 void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
-    float root[4][4];
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1463,6 +1462,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float t = sub->angle;
     self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
+        float root[4][4];
         sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }

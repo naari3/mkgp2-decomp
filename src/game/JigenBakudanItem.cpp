@@ -539,7 +539,6 @@ static void BeginImpact(ItemObject *item, ItemWorkCommon *context, float brightn
 void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
-    Vec currentTranslation;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->groundY);
@@ -571,6 +570,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *item, ItemWorkCommon *context)
         item->FallUnlessTimeout(-0.1f);
         item->FollowGround(groundY, context->groundY);
     } else {
+        Vec currentTranslation;
         context->vel.y += -0.1f;
         item->MoveWithKart(context, &currentTranslation);
     }

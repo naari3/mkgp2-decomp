@@ -113,8 +113,6 @@ static inline void TickReact(ItemObject *self, StickyItemWork *w) {
  * plays, and keeps its laughing effect at the effect joint. */
 void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *w = (StickyItemWork *)self->work;
-    float x;
-    float t1;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -135,14 +133,14 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     float scale[3] = { 1.0f, 1.0f, 1.0f };
     if (self->sprite.anim == WARAIANIM_THROWN) {
-        x = 680.0f + self->sprite.frame;
+        float x = 680.0f + self->sprite.frame;
         for (int i = 0; i < 2; i++) {
             WaraiBukuroScaleKeys *key = &g_waraiBukuroScaleKeys[i];
             float *out = &scale[i];
             for (int j = 0; j < 8; j++) {
                 float t0 = key->t[j];
                 float v0 = key->v[j];
-                t1 = key->t[j + 1];
+                float t1 = key->t[j + 1];
                 float v1 = key->v[j + 1];
                 if (t0 <= x && x <= t1) {
                     *out = (x - t0) * ((v1 - v0) / (t1 - t0)) + v0;
@@ -389,13 +387,11 @@ static inline void Swing(ItemObject *self, StickyItemWork *w) {
 
 /* Slides around the kart to its place in front of the driver. */
 static inline void SlideHome(ItemObject *self, StickyItemWork *w, Vec &home) {
-    float mag;
-    float startMag;
     float t = w->t;
     w->offset.y = Blend(w->offset.y, home.y, t);
-    startMag = Vec3_HorizontalMagnitude(&w->offset);
+    float startMag = Vec3_HorizontalMagnitude(&w->offset);
     t = w->t;
-    mag = startMag * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
+    float mag = startMag * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
     if (startMag) {
         Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / startMag) * mag);
     } else {

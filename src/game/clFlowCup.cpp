@@ -160,7 +160,6 @@ inline int clFlowCup::GetRound() {
 }
 
 clFlowCup::clFlowCup() {
-    int i;
     int count;
     SpriteSystem_EnsureInit();
     PCBComm_PackAndTriggerCardSnapshot();
@@ -185,7 +184,7 @@ clFlowCup::clFlowCup() {
     PreloadResource(RES_TROPHY_GLOW);
     PreloadResource(RES_JOU_PEDALS_0);
     PreloadResource(RES_JOU_PEDALS_GLOW);
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         slots[i].state = TILE_NONE;
         slots[i].phase = 0;
         slots[i].ticks = 0;
@@ -241,7 +240,7 @@ clFlowCup::clFlowCup() {
     marks[1].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     marks[2].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     marks[3].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         roundState[i] = ROUND_MARK_HIDDEN;
     }
     message = new Sprite(SPR_TAB_TROPHY, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -274,8 +273,6 @@ clFlowCup::clFlowCup() {
 }
 
 clFlowCup::~clFlowCup() {
-    int i;
-    int j;
 
     DestroyRumbleController();
     g_roundIndex = GetRound();
@@ -293,11 +290,11 @@ clFlowCup::~clFlowCup() {
     delete switchBack;
     delete switchTitle;
     delete switchCaption;
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         delete slots[i].sprite;
         delete icons[i];
     }
-    for (j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
         delete marks[j].sprites[ROUND_MARK_NEXT];
         delete marks[j].sprites[ROUND_MARK_OPEN];
     }
@@ -467,8 +464,6 @@ inline void clFlowCup::StartSelection() {
  * frame out and returns the next scene once the banner has played out;
  * STATE_PAGE_TURN slides the pages over 20 frames. Returns -1 until then. */
 int clFlowCup::Update() {
-    int i;
-    int j;
 
     RumbleUpdate();
     if (advance != 0) {
@@ -546,7 +541,7 @@ int clFlowCup::Update() {
             break;
         }
         if (chosen != -1) {
-            for (i = 0; i < 9; i++) {
+            for (int i = 0; i < 9; i++) {
                 if (i == cursor) {
                     SetTileState(i, TILE_CHOSEN);
                 } else {
@@ -609,7 +604,7 @@ int clFlowCup::Update() {
         if (mode == PAGE_FIRST) {
             base = -640.0f + cupSlideX;
         }
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             slots[i].sprite->SetX(cupSlideX + g_cupIconIds[i].x);
             icons[i]->SetX(base + g_cupIconIds[i].x);
         }
@@ -633,11 +628,11 @@ int clFlowCup::Update() {
         pageBack->SetPos(322.0f + cupSlideX, 225.0f);
         pageBack->AdvanceAnim(0.0165f);
     }
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         TickSlot(i);
     }
     TickBanner();
-    for (j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
         if (roundState[j] != ROUND_MARK_HIDDEN) {
             marks[j].sprites[roundState[j]]->AdvanceAnim(0.0165f);
         }
@@ -669,14 +664,12 @@ inline void clFlowCup::DrawChosenCup() {
  * page its star), the cup name, the round marks and the message; during a
  * page turn also the other page and its icons. */
 void clFlowCup::Draw() {
-    int i;
-    int j;
 
     DrawSprite(pageTitle);
     DrawSprite(pageBack);
     DrawSprite(banner);
     DrawSprite(pageCaption);
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         if (i != cursor && slots[i].sprite != 0) {
             DrawSprite(slots[i].sprite);
         }
@@ -704,18 +697,17 @@ void clFlowCup::Draw() {
     SprSlot_SetPos(274.0f, 386.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, markAlpha);
     SprSlot_Commit();
-    for (j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
         if (roundState[j] != ROUND_MARK_HIDDEN) {
             marks[j].sprites[roundState[j]]->Draw();
         }
     }
     DrawSprite(message);
     if (state == STATE_PAGE_TURN) {
-        int k;
         switchTitle->Draw();
         switchBack->Draw();
         switchCaption->Draw();
-        for (k = 0; k < 9; k++) {
+        for (int k = 0; k < 9; k++) {
             icons[k]->Draw();
         }
     }
@@ -871,8 +863,6 @@ unsigned char clFlowCup::TickSlot(int index) {
  * message shows the fourth round's label or the cup's. The argument is
  * not used. */
 void clFlowCup::RefreshUnlocks(int) {
-    unsigned char first;
-    int i;
     if (cursor == 0) {
         SetCourseParams(CUP_YI, 0, 0, 0);
     }
@@ -898,9 +888,9 @@ void clFlowCup::RefreshUnlocks(int) {
         SetCourseParams(CUP_RB, 0, 0, 0);
     }
     unlockedRounds = 0;
-    first = 1;
+    unsigned char first = 1;
     int offset = mode == PAGE_SECOND ? 4 : 0;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (g_playerData.RoundIsUnlocked(i + offset)) {
             roundState[i] = ROUND_MARK_OPEN;
             unlockedRounds++;

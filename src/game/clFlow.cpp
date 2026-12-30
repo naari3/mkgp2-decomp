@@ -459,9 +459,8 @@ static inline void TickCaption() {
             }
             if (g_flowCaptionKind == FLOW_CUP) {
                 int frame = g_flowCaptionTimer;
-                float scale;
                 float y = 1.8f * (float)frame;
-                scale = 0.01f * (float)frame;
+                float scale = 0.01f * (float)frame;
                 g_flowCaptionSprite->y = 210.0f + y;
                 g_flowCaptionSprite->scaleY = 1.0f + scale;
                 if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
@@ -981,10 +980,9 @@ extern "C" double modf(double, double *);
  * style changes when the time drops below 6). The fraction of the second
  * drives both animations. */
 int FlowTimer_UpdateDigits(void) {
-    double integral;
-    double phase;
     if (g_flowTimerValue < 0.0f) return 0;
     if (g_flowTimerShown != g_flowTimerValue) {
+        double integral;
         int digit = (int)g_flowTimerValue;
         if ((float)digit >= 10.0f) {
             g_flowTimerDigitStyle = TIMER_TWO_DIGITS;
@@ -997,7 +995,7 @@ int FlowTimer_UpdateDigits(void) {
             g_flowTimerDigitStyle = TIMER_RED_DIGIT;
             *g_flowTimerDigitParams[4] = RES_JOU_RED_DIGIT_0 + digit % 10;
         }
-        phase = modf(g_flowTimerValue, &integral);
+        double phase = modf(g_flowTimerValue, &integral);
         if ((signed char)integral != g_flowTimerSecond) {
             if ((signed char)integral >= 6) {
                 /* Original slip: the second is -1 before the first one

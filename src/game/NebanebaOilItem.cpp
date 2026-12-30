@@ -382,7 +382,6 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
 
 /* The end: stops, falls (not on a time-out) and fades. */
 void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
-    float groundY;
     Vec kartTrans;
 
     switch (self->step) {
@@ -418,6 +417,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->target == 0) {
+        float groundY;
         if (self->mode != ITEM_REACT_TIMEOUT) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }

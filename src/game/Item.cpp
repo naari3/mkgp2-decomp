@@ -381,14 +381,13 @@ unsigned char KartDriver::InFirstPersonView()
 
 /* Out of the kart, to the side the camera sees. */
 inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
-    float dist;
-    Vec fromKart;
     if (target != 0) {
+        Vec fromKart;
         Vec kartCenter;
         target->GetRootPosition(&kartCenter);
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
-        dist = Vec3_HorizontalMagnitude(&fromKart);
+    float     dist = Vec3_HorizontalMagnitude(&fromKart);
     float     scale = 10.0f * target->GetBoostFxSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
@@ -418,11 +417,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 {
     ItemObject copy;
     Vec out;
-    Vec kartPos;
-    Vec itemPos;
-    Vec toKart;
     int hit;
-    float radius;
 
     if (this == 0) {
         return;
@@ -460,9 +455,12 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         target->RecordItemHit(this->kind, sprite.modelIndex);
     }
     if (pos == 0) {
+        Vec kartPos;
+        Vec itemPos;
+        Vec toKart;
         target->GetRootPosition(&kartPos);
         GetCenter(itemPos);
-        radius = this->scale * g_itemDescriptorTable[sprite.modelIndex].radius;
+        float radius = this->scale * g_itemDescriptorTable[sprite.modelIndex].radius;
         if (radius < 0.0f) {
             radius = 1.0f;
         }
@@ -721,9 +719,6 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     float root[4][4];
     float mtx[4][4];
     float sm[4][4];
-    float scale;
-    float frame;
-    float a;
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
         kart->GetJointTranslation(KARTJOINT_HAND, &pos);
@@ -733,7 +728,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     if (kart != 0) {
         rot.y = Mtx_GetYawOfPosZ(kart->GetKartRootMtx());
     }
-    scale = 1.0f;
+    float scale = 1.0f;
     if (kart != 0) {
         scale = kart->GetHeldItemScale();
     }
@@ -760,8 +755,8 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Matrix4_Multiply(mtx, sm, mtx);
     item->sprite.SetMatrix(mtx);
     if (kart != 0) {
-        frame = kart->animFrame;
-        a = 78.0f * (frame / 60.0f);
+        float frame = kart->animFrame;
+        float a = 78.0f * (frame / 60.0f);
         float x = item->sprite.frame;
         float b = a;
         float t = x;
@@ -804,11 +799,11 @@ static void BendInYawFrame(Vec *vel, float pitch, float *yaw)
  * ground under both), then tilted by pitch. */
 void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, float pitch)
 {
-    Vec probe;
     float groundY;
     Vec3_Set(vel, 0.0f, 0.0f, speed);
     Vec2_RotateY(vel, vel, yaw);
     if (ItemObject_GetGroundTypeAt(pos, &groundY)) {
+        Vec probe;
         float probeY;
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
@@ -982,7 +977,6 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
  * kart) and plays SE_GROUND_EXPLOSION there. */
 void ItemObject::SpawnGroundExplosionAndFX()
 {
-    float inverseMatrix[4][4];
     if (this != 0) {
         DrawEffect *effect;
         rotation.y = Vec3_ToYaw(&common.dir);
@@ -1002,6 +996,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
         }
         effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
+            float inverseMatrix[4][4];
             common.driver->GetRootMatrix44(inverseMatrix, inverseMatrix);
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
@@ -1129,18 +1124,17 @@ void ItemObject::DecrementCategoryBudget() {
  * plus the character's hand height, turned by yaw. mode is an ItemHoldMode. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
-    float root[4][4];
-    float local[4][4];
-    float adjust[4][4];
-    float factor;
     if (item) {
+        float root[4][4];
+        float local[4][4];
+        float adjust[4][4];
         switch (mode) {
         case ITEMHOLD_AS_IS: break;
         case ITEMHOLD_FADE_IN:
             item->FadeIn(0.1f);
             break;
         }
-        factor = item->common.driver->GetHeldItemScale();
+        float factor = item->common.driver->GetHeldItemScale();
         item->scale = scale * factor;
         item->common.driver->GetRootMatrix44(root);
         Vec rootPos;
@@ -1284,9 +1278,9 @@ inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
  * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
-    float inverse[4][4];
-    float matrix[4][4];
     if (self != 0) {
+        float inverse[4][4];
+        float matrix[4][4];
         self->sprite.alpha = 1.0f;
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         if (origin != 0) {
@@ -1461,8 +1455,8 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
  * no ground under it. */
 int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroundY)
 {
-    float groundY;
     if (this != 0) {
+        float groundY;
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
         if (manager->FindWarpZone(position.x, position.y, position.z) != -1) {
             return 0;
@@ -1499,8 +1493,8 @@ int ItemObject::AdvanceFallingDrop(float clearance, int *landed, float *outGroun
  * where there is no ground. */
 int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity)
 {
-    Vec nextPosition;
     if (this != 0) {
+        Vec nextPosition;
         float groundY;
         WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
         if (manager->FindWarpZone(position.x, position.y, position.z) != -1) {

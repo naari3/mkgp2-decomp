@@ -63,7 +63,6 @@ static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub);
  * falls when its time is up. */
 void Item_Tick_HigeMissile(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
-    Mtx44 m;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -107,6 +106,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx != 0) {
+        Mtx44 m;
         Mtx m34;
         Matrix4_Identity(m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m, m);

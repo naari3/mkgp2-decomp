@@ -183,10 +183,6 @@ static inline void EndTrain(ItemObject *self, GabyouTripleWork *sub) {
  * then (or when a car hits) they scatter and the kart gets
  * ITEMFX_BANANA_TRAIN_DONE. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
-    int landed;
-    Vec tgt;
-    Vec diff;
-    Vec save;
     ItemObject *n;
 
     switch (self->subStep) {
@@ -210,6 +206,9 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     self->HideInFirstPerson(sub->driver);
 
     for (int i = 0; i < TRIPLE_ITEMS; i++) {
+        int landed;
+        Vec tgt;
+        Vec diff;
         if (sub->items[i] == 0) {
             continue;
         }
@@ -290,6 +289,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);
         float dist = Vec3_Magnitude(&diff);
         if (25.0f < dist) {
+            Vec save;
             Vec3_Copy(&save, &sub->items[i]->position);
 
             BananaTrain_SetLength(&sub->items[i]->position, &diff, dist, 25.0f);

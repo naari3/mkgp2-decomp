@@ -97,8 +97,6 @@ static inline void Spawn(ItemObject *self, ThrownItemWork *w) {
  * (Effect_Kakukaku_SpawnChildren), placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
-    float m[4][4];
-    float mA[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -139,12 +137,14 @@ void Item_Tick_KartPart(ItemObject *self) {
     }
     self->Move();
     if (w->applyTransform) {
+        float m[4][4];
         Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
+        float mA[4][4];
         float mB[4][4];
         if (self->sprite.anim != PARTANIM_WIND_UP) {
             w->frame += 2.0f;
@@ -348,9 +348,8 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
                        { 1.0f, 1.0f, 1.0f },
                        { 1.0f, 1.0f, 0.0f },
                        { 0.4f, 0.4f, 0.8f } };
-    int i;
 
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (smoke != 0) {
             unsigned char part;

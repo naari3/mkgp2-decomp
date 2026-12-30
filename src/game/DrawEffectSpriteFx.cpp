@@ -488,12 +488,9 @@ void Effect_ParticleBurst_DrawCb(void *arg) {
 /* Draws the burst's pieces as coloured, turning quads in screen space. */
 void Effect_ParticleBurst_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    float m[4][4];
-    float m34[3][4];
     float x;
     float y;
     float z;
-    int red;
 
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
@@ -503,11 +500,13 @@ void Effect_ParticleBurst_Draw(void *arg) {
     for (int i = 0; i < 36; i++) {
         BurstParticle *p = &self->work.particles[i];
         if (p->dead == 0 && p->delay == 0) {
+            float m[4][4];
+            float m34[3][4];
             x = 0.0021f * (p->x - 320.0f);
             y = (-0.0021f) * (p->y - 240.0f);
             z = p->z - 1.0f;
             const unsigned char *color = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
-            red = color[0];
+            int red = color[0];
             int green = color[1];
             int blue = color[2];
             Matrix4_Identity(m);
@@ -617,16 +616,15 @@ void Effect_MagnetRing_DrawCb(void *arg) {
  * r30, r29, r28), and m must be declared before xf for the stack layout. */
 void Effect_MagnetRing_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    float m[4][4];
-    MagnetRingWork *fx;
-    int i;
 
     DrawEffect *actor = self->ring.slotB;
-    fx = &self->ring;
+    MagnetRingWork *fx = &self->ring;
     if (actor != 0) {
+        int i;
         cLNormal3DWrap_Slot *slot = actor->slot.slot;
         slot->SetColor(1.0f, 1.0f, 1.0f, self->slot.alpha);
         for (i = 0; i < 3; i++) {
+                      float m[4][4];
                       float xf[3][4];
   float scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
@@ -1018,7 +1016,6 @@ void Item_OjamaScreen_AddDraw(void *arg) {
 void Item_OjamaScreen_Render(void *arg) {
     ItemObject *self = (ItemObject *)arg;
     int i;
-    int corner;
     Carrots *carrots = (Carrots *)self->work;
     float m34[3][3][4];
     float m[3][4][4];
@@ -1039,6 +1036,7 @@ void Item_OjamaScreen_Render(void *arg) {
     }
 
     if (SpriteFx_SetupGX()) {
+        int corner;
         Vec out[2][3][4];
         Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f }, { 1.58029f, 1.54501f, 0.18735999f },
                        { 1.58029f, 5.03625f, 0.18735999f },   { -1.61452f, 5.03625f, 0.18735999f },
@@ -1092,7 +1090,6 @@ void Item_OjamaScreen_Render(void *arg) {
  * ITEMFX_USA_MIMI. While visible they follow the kart's KARTJOINT_HEAD,
  * scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
 void Item_UsaMimiEars_Update(ItemObject *self) {
-    float joint[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1127,6 +1124,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     }
 
     if (self->sprite.animated) {
+        float joint[4][4];
         float m[4][4];
         self->common.target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Matrix4_Identity(m);
@@ -1316,7 +1314,6 @@ static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
  * the overlay animation and the effect's level. */
 void PompInkDrip_Render(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    float sy;
 
     if (self->work.children[1] != 0 && self->work.animations[1] != 0) {
         Vec offsets[3] = {{300.0f, -40.0f, 0.0f}, {340.0f, -100.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
@@ -1324,16 +1321,16 @@ void PompInkDrip_Render(void *arg) {
         Vec oldOffsets[3] = {{90.0f, -22.0f, 0.0f}, {300.0f, -80.0f, 0.0f}, {642.0f, -40.0f, 0.0f}};
         float oldYaws[3] = {DEG_TO_RAD(100.0f), 0.0f, DEG_TO_RAD(200.0f)};
         float yaws[2] = {0.0f, DEG_TO_RAD(180.0f)};
-        float m[4][4];
         cLNormal3DWrap_Slot *wrap = self->work.children[1]->slot.slot;
         float sx = self->work.animations[1]->GetTotalScaleX();
-        sy = self->work.animations[1]->GetTotalScaleY();
+        float sy = self->work.animations[1]->GetTotalScaleY();
         float alpha = self->work.animations[1]->GetTotalValue();
         sx *= 0.04f;
         sy *= 0.04f;
         alpha *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, alpha);
         for (int i = 0; i < 2; i++) {
+            float m[4][4];
             float m34[3][4];
             Vec pos;
             float pitch;

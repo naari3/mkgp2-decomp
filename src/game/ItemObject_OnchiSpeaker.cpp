@@ -234,7 +234,6 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
  * that blocked it, tumbling (forwards on a fall, backwards otherwise). */
 void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     Vec initialRoot;
-    Vec root;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->StartSpriteAnim(ONCHIANIM_IDLE);
@@ -276,6 +275,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
             item->RideGround(height, state->height);
         }
     } else {
+        Vec root;
         state->vel.y += -0.1f;
         item->MoveWithKart(state, &root);
     }

@@ -101,11 +101,10 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
 
 /* Walks in curves around the spot where it fell, at most 100 away. */
 static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
-    float sn;
     Angle_TurnBy(sub->angle, 3.0f);
     Angle_TurnBy(sub->phase, 3.0f);
     self->rotation.y = sub->angle;
-    sn = sinf(self->rotation.y);
+    float sn = sinf(self->rotation.y);
     self->velocity.x = 0.5f * (3.0f * sn);
     sn = cosf(self->rotation.y);
     self->velocity.z = 0.5f * (3.0f * sn);

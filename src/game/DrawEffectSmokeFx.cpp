@@ -289,8 +289,6 @@ void Effect_HeartChild_Update(DrawEffect *self) {
 void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
     Vec childPos;
-    float orientation;
-    float tilt;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
     float scales[3] = { 0.8f, 0.6f, 0.4f };
@@ -304,6 +302,8 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     Angle_TurnBy(ring->turn.yaw, 5.0f);
     for (int i = 0; i < 6; ++i) {
         if (ring->children[i]) {
+            float orientation;
+            float tilt;
             switch (ring->heartRing.used) {
             case 0:
                 orientation = Angle_Wrap(
@@ -437,7 +437,6 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
 /* Moves the enraku smoke cloud (ItemObject_Enraku.cpp) to pos facing dir
  * and shows its live puffs at alpha. */
 void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
-    Vec anchor;
     DrawEffect *puff;
 
     if (this == 0) {
@@ -447,6 +446,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     Vec3_Copy(&vel, &dir);
     DrawEffectWork *set = &work;
     for (int i = 0; i < 8; i++) {
+        Vec anchor;
         Vec offset;
         puff = set->children[i];
         if (puff == 0 || !puff->work.puffState.active) {
@@ -707,13 +707,9 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
  * handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle
  * a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
-    Vec diff;
-    Vec dir;
-    float childScaleA;
-    float childScaleB;
-    float riseHeight;
 
     if (this != 0) {
+        Vec diff;
         DrawEffectWork *group = &work;
         Vec3_Subtract_DestFirst(&diff, &this->pos, &pos);
         float len = Vec3_Magnitude(&diff);
@@ -721,14 +717,15 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
             Vec3_Add_DestFirst(&this->pos, &pos, &diff);
         }
-        childScaleA = 0.5f * scale;
+        float childScaleA = 0.5f * scale;
         this->scale = scale;
-        childScaleB = 0.6f * scale;
-        riseHeight = 3.0f * scale;
+        float childScaleB = 0.6f * scale;
+        float riseHeight = 3.0f * scale;
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
             if (group->children[i] != 0) {
-                float lineFactor;
+                                Vec dir;
+float lineFactor;
                 group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:
