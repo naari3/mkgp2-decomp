@@ -41,20 +41,20 @@ struct RaceContextSlot {
     /* 0x000 */ int type;
     /* 0x004 */ int id;
     /* 0x008 */ int phase;
-    /* 0x00C */ int modeTimer;
+    /* 0x00C */ int phaseTimer;  /* frames until phase goes back to NONE (480 for a tracker's catch) */
     /* 0x010 */ float mtx[3][4];
     /* 0x040 */ float srcCopy[3][4];
     /* 0x070 */ float (*srcMtx)[4];
     /* 0x074 */ Vec pos;
     /* 0x080 */ struct Vec *srcPos;
-    /* 0x084 */ int driverIndex;
+    /* 0x084 */ int driverIndex;  /* the kart's index, -1 for an item; nothing reads it */
     /* 0x088 */ unsigned int word88;  /* word88, word8C: cleared with the slot, never read */
     /* 0x08C */ unsigned int word8C;
     /* 0x090 */ int target;
     /* 0x094 */ int lockedBy;  /* index of the slot locked onto this one (-1: none) */
     /* 0x098 */ int lockCount;
     /* 0x09C */ RaceContextSlot *targetSlot;
-    /* 0x0A0 */ float targetDist;
+    /* 0x0A0 */ float targetDist;  /* clEnemyItemDegu writes it; nothing reads it */
     /* 0x0A4 */ float scale;
     /* 0x0A8 */ struct ItemObject *item;
     /* 0x0AC */ int ownerIndex;
