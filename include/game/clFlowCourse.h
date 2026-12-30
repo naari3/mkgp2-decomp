@@ -91,6 +91,9 @@ private:
     inline void UpdatePreview(int track);
     inline void UpdateArrows(const struct ArrowLayout *arrows);
     inline void SetupExitSprites();
+    void FadeFrames(float alpha);
+    void BeginScroll(State scroll);
+    void ScrollFrames();
 };
 
 int FlowCourse_GetCup(int);
