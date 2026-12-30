@@ -5880,3 +5880,4 @@ Files:
 - 2026-12-30 lane 1: `clCGame::HandleBrakeInput` -> `clCGame::IsBrakeHeldLong` (`IsBrakeHeldLong__7clCGameFb` 0x80122BB0): 1 once the brake has been held 4 seconds; the challenges then drive at full throttle.
 - 2026-12-30 lane 1: `StrPcb::WaitForState1` -> `StrPcb::WaitUntilRunning` (`WaitUntilRunning__6StrPcbFv` 0x80037CC0; it waits for STRPCB_RUNNING).
 - 2026-12-30 lane 1: `clFlowCourse::AdvanceRow` -> `clFlowCourse::TickRow` (`TickRow__12clFlowCourseFi` 0x801CE918; it steps a row's animation and state each frame, as clFlowCup::TickSlot does for the cup tiles).
+- 2026-12-30 lane 3: `clEnemyRunInterface::UpdateSmoothing` -> `UpdateMovement` (the computer kart's frame of movement, no smoothing).

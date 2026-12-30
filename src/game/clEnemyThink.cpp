@@ -221,7 +221,7 @@ void clEnemyThink::Update() {
         driver->ToggleLapSegment(-1);
         run->SetWarped(1);
     }
-    run->UpdateSmoothing();
+    run->UpdateMovement();
     physics = run.get();
     physics->AddPush(posture->GetPush());
     HitPostureMgr *posture = this->posture.get();

@@ -93,7 +93,7 @@ public:
     int GetPath();
     int GetWaypointIndex() const;
     void PickStartDash();
-    void UpdateSmoothing();
+    void UpdateMovement();
     void GroundedMovement();
     float CalcRivalAvoidance();
     void ApplyMovementForce();

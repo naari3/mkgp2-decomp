@@ -155,7 +155,7 @@ clEnemyRunInterface::~clEnemyRunInterface() {
  * (or fly on while airborne), apply the knock-back, resolve walls and karts,
  * stand on the ground, and move the speed range toward its target by at most
  * the tuning's accelRate. */
-void clEnemyRunInterface::UpdateSmoothing() {
+void clEnemyRunInterface::UpdateMovement() {
     if (!path.get()) return;
     if (!IsRaceStarted()) return;
     velocity.x = position.x - previous.x;
@@ -1156,7 +1156,7 @@ void clEnemyRunInterface::RenewLine() {
 }
 
 /* The step along the heading, shared by the grounded movement and the
- * airborne branch of clEnemyRunInterface::UpdateSmoothing. A plain static: the
+ * airborne branch of clEnemyRunInterface::UpdateMovement. A plain static: the
  * deferred inliner expands it into both, but it is compiled here, between
  * clEnemyRunInterface::RenewLine and PickStartDash, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
