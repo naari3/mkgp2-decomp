@@ -4527,7 +4527,7 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
                     Backup_PublishShadowCopy_Inline();
                 }
             }
-        } else if (++sub > 0x5A) {
+        } else if (++sub > 90) { /* COMPLETE! for about 1.5 s */
             sub = 0;
         }
     }
