@@ -212,20 +212,20 @@ unsigned char YesNo_GetPromptActive(void) {
 
 /* Turns the "yes" side's highlight of the open yes/no window on or off.
  * Returns 0 when no window is open. */
-int YesNo_SetPromptActive(unsigned char v) {
+int YesNo_SetPromptActive(unsigned char active) {
     if (g_yesNoTasks == 0) {
         return 0;
     }
     clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        task->promptActive = v;
+        task->promptActive = active;
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
         if (l) {
-            if (l->promptActive != v) {
-                l->FadePrompt(v);
+            if (l->promptActive != active) {
+                l->FadePrompt(active);
             }
-            l->promptActive = v;
+            l->promptActive = active;
         }
         return 1;
     }

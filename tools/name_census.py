@@ -14,18 +14,22 @@ Each hit gets a reason when it is not a name still to give:
 
   members:   unread    a comment on the line says nothing reads it, or that
                        what it holds is not known
+             lib       outside src/game and include/game, no such comment
              check     no such comment
   arguments: lib       outside src/game and include/game (the SDK and the
                        middleware keep the names of their own headers, where
                        those are known)
-             colour    r, g, b, a together
+             colour    r, g, b, a together; w, h; u, v (size and texture
+                       coordinates, counted with the colours)
              matrix    m for a matrix
              callback  the void * argument of a callback
              setter    the one argument of Set* / Get* / Is* ... (the
                        function's name says what it is)
              pair      a, b / p, q of a function on two equal things
-                       (Distance, Lerp, Compare, Add, ...)
-             type      one letter that is the initial of a word of its type
+                       (Distance, Lerp, Compare, Add, ...), or a numbered
+                       run p0, p1, p2
+             type      one letter that is the initial of a word of its type,
+                       or c for a character
                        (PathEntry *e, Vec *v, Sprite *s)
              owner     a constructor's argument that it stores in a member
                        with the same initial
@@ -75,16 +79,23 @@ def _param_reason(area, fn, plist, names, name):
     base = fn.split('::')[-1]
     if {'r', 'g', 'b'} <= set(names) and name in ('r', 'g', 'b', 'a'):
         return 'colour'
+    if (name == 'h' and 'w' in names) or (name in ('u', 'v') and {'u', 'v'} <= set(names)):
+        return 'colour'
+    if name == 'c' and re.search(r'(?:unsigned\s+(?:short|char)|\bchar|wchar_t|u16)\s*\*?\s*c\b', plist):
+        return 'type'
     if name == 'm' and re.search(r'float\s*\*?\s*m\s*\[|Mtx\w*\s+m\b|Matrix\w*\s*[&*]?\s*m\b|float\s*\*\s*m\b', plist):
         return 'matrix'
     if re.search(r'\bvoid\s*\*\s*' + re.escape(name) + r'\b', plist) and len(names) <= 2:
         return 'callback'
-    if re.match(r'(Set|Get|Is|Has|Can|Add|Scale|Resume|Trigger|Draw)', base) and len(names) == 1:
+    if re.match(r'(Set|Get|Is|Has|Can|Add|Scale|Resume|Trigger|Draw)', base) and (len(names) == 1 or
+            re.match(r'Set', base) and name == names[-1]):
         return 'setter'
+    if re.match(r'^[a-z]\d$', name) and len([n for n in names if n[0] == name[0] and n[1:].isdigit()]) >= 2:
+        return 'pair'
     if PAIR.search(base) and len([n for n in names if PLACE.match(n)]) >= 2:
         return 'pair'
     m = re.search(r'([A-Za-z_][\w:<>]*)[\s\*&]*(?:const\s*)?[\s\*&]*' + re.escape(name) + r'\b', plist)
-    if len(name) == 1 and m and name.lower() in [w[0].lower() for w in re.findall(r'[A-Z][a-z]+|[a-z]+', m.group(1).split('::')[-1])]:
+    if len(name) == 1 and m and name.lower() in [w[0].lower() for w in re.findall(r'[A-Z][a-z]*|[a-z]+', m.group(1).split('::')[-1])]:
         return 'type'
     ctor = '::' in fn and base == fn.split('::')[-2]
     if ctor or (re.match(r'cl[A-Z]', fn) and '::' not in fn):
@@ -164,7 +175,7 @@ def scan(root=ROOT):
                             if OFFSET_MEMBER.match(nm) and not UNK.match(nm) and not NOT_OFFSET.match(nm):
                                 ln = lineof(i)
                                 near = ' '.join(lines[max(0, ln - 5):ln])
-                                why = 'unread' if UNREAD.search(near) else 'check'
+                                why = 'unread' if UNREAD.search(near) else 'lib' if area == 'libs' else 'check'
                                 hits.append(('offset_member', why, area, f, ln, nm))
                 last = i + 1
     return hits

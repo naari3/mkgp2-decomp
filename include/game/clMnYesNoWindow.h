@@ -5,7 +5,7 @@
 
 int YesNo_SetChoice(int choice);
 unsigned char YesNo_GetPromptActive(void);
-int YesNo_SetPromptActive(unsigned char v);
+int YesNo_SetPromptActive(unsigned char active);
 int YesNo_Open(int kind, unsigned char defYes);
 int YesNo_Close(void);
 int YesNo_Finish(void);

@@ -286,6 +286,37 @@ Not taken, because main.dol changes:
 
 clGame.cpp stays one file (one original unit); headings now mark its parts.
 
+## Names still placeholders, all of src and include (lane 1, 12-30 11:00Z)
+
+Counted with `python3 tools/restoration.py left` (address names, `unk_`
+members, decompiler names) and the new `python3 tools/name_census.py`
+(members named by their offset, placeholder argument names), over every
+tracked source, the SDK and middleware included. List one reason with
+`python3 tools/name_census.py --list <reason> [--kind param_def] [--area game_lo]`.
+
+| What | All | Left to name | Why the rest stay |
+| --- | ---: | ---: | --- |
+| `fn_8...` functions (symbols.txt and code) | 0 | 0 | 7611 of 7611 functions have a name |
+| `lbl_8...` data a source uses by name | 1 | 0 | the 1 is a compiler-made literal (amnet_priv.h); the 24,104 other unnamed data symbols are strings (14,023), float constants (7,393) and other pool entries (2,688) that no source names, unnamed in the original too |
+| Units named by address | 0 | 0 | |
+| `unk_` / `field_` members | 14 | 0 | all 14 carry a comment (layout known, use not: KartTuningEntry 4, autodata 3, amsys 2, ...) |
+| Decompiler names (`param_1`, `var_r31`) | 0 | 0 | |
+| Members named by offset (`x10`, `flag18`, `word88`) | 46 | 0 | 30 in game code with a comment that nothing reads them or that what they hold is not known (clMnCardInfo's a1..f4 and x134, RankSlot's flag18..value24, the clCGame* `x24`/`x38`, ...); 16 in the SDK and middleware (`be1..be4` of vi are the SDK's names; THPDec `x40C..x41D`, musyx `value7`/`off1`, TRK `_0C`/`_1C`, triforce `word20..28` have no source to check against) |
+| Placeholder arguments (`a`, `b`, `v`, `arg`, `p1`) | 2,071 | 211 | 912 in the SDK and middleware (dolphin/mtx 156, sysdolphin 98, triforce 89, TRK 43, MSL 34, musyx 24, ...: the SDK's own names where known); 948 explained by a rule: colour / size / texture coordinates 222, a type's initial 233, setters 192, two equal things 144, constructors' members 50, matrices 38, callbacks 41, math helpers 28 |
+
+The 211 left (149 in definitions, 62 in declarations): below 0x80140000
+72, 0x80140000-0x801D0000 48, 0x801D0000 and up 51, shared headers 40.
+Most are short helpers where one letter reads well enough (`Vec *p` for a
+point, `float g` for gravity, `int j` for a tile index); the ones worth a
+name are where the letter hides a unit or a role. Named on 12-30:
+KartVisual tire strength / rate and visual state, clRankLog round rank and
+time, KartMovement::TryJump strength, MovementOffset push and decay,
+FadeTrack, clACamera, the int / float counters and schedulers (from, to,
+frames), clEnemyThink::Respond outputs, clFaceEffect modes, NokoNoko hit
+radius, the setters of alpha, angle and scale, and others; members
+`BackupData::w08` -> `invalid` (boot reinitialises a backup where it is not
+0), and comments on the unread `x4` / `x0` / `m_b0` / `x38` / `x134`.
+
 ## Names to change after the 12-30 mkgp2-pc sync (lane 1, 12-30)
 
 Globals and functions that more than one file uses were read against every

@@ -33,6 +33,12 @@ SERIES = [
     ('offsets', 'Accesses by byte offset', lambda r: r.get('offset_accesses'), '', 'down',
      'reads and writes like *(float *)(p + 0x1C) instead of a member'),
     ('unk', 'Members without a name', lambda r: r.get('unk_members'), '', 'down', 'unk_10, field_0x10 and the like'),
+    ('offmembers', 'Members named by their offset, reason not given', lambda r: r.get('offset_members_check'), '', 'down',
+     'x10, flag18, word88 and the like in game code (tools/name_census.py) with no comment that nothing '
+     'reads them; the SDK and middleware ones are listed apart; counted since 2026-12-30'),
+    ('placeholders', 'Placeholder argument names to check', lambda r: r.get('placeholder_args_check'), '', 'down',
+     'a, b, v, arg, p1 ... in game functions that no rule explains (the SDK keeps its own names; colours, '
+     'matrices, setters, pairs and type initials are not counted; tools/name_census.py); counted since 2026-12-30'),
     ('units', 'Source units named by address', lambda r: r.get('units_addr_named'), '', 'down',
      'files like anon_80209FA4.cpp; data-only units not counted'),
     ('fakematch', 'Marked fakematches', lambda r: r.get('fm_marks'), '', 'down',
@@ -149,6 +155,14 @@ def tiles(s):
         out.append(tile('Byte-offset accesses left', fmt(s['offset_accesses']), 'goal 0: every access goes through a member'))
     if 'unk_members' in s:
         out.append(tile('Unnamed members left', fmt(s['unk_members']), 'unk_10, field_0x10 and the like'))
+    if 'offset_members' in s:
+        out.append(tile('Members named by offset', fmt(s['offset_members_check']),
+                        'in game code without a reason; %s in all (x10, flag18, word88 ...): the rest say nothing reads them, or are in the SDK and middleware'
+                        % fmt(s['offset_members'])))
+    if 'placeholder_args' in s:
+        out.append(tile('Placeholder argument names', fmt(s['placeholder_args_check']),
+                        'to check; %s in all (a, b, v, arg ...), the rest are SDK names or explained by a rule'
+                        % fmt(s['placeholder_args'])))
     if 'units' in s:
         out.append(tile('Units named by address', fmt(s['units_addr_named']),
                         'of %s source units; plus %s data-only units' % (fmt(s['units']), fmt(g('units_data_only', 0)))))

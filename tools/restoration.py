@@ -388,6 +388,10 @@ def collect(root=ROOT, dol=None):
     part('fakematch', lambda: fakematch_numbers(root))
     part('pragmas', lambda: pragma_numbers(src))
     part('nonmatching', lambda: nonmatching_numbers(root))
+    def _names():
+        import name_census
+        return name_census.numbers(root)
+    part('names', _names)
     return out
 
 
@@ -439,6 +443,12 @@ def summary(d):
                  extab_order_units=o['extab']['units'])
     if ok('pragmas'):
         s.update(codegen_pragmas=d['pragmas']['codegen_pragmas'])
+    if ok('names'):
+        n = d['names']
+        s.update(offset_members=n['offset_member']['count'],
+                 offset_members_check=n['offset_member']['reasons'].get('check', 0),
+                 placeholder_args=n['param_def']['count'] + n['param_decl']['count'],
+                 placeholder_args_check=n['param_def']['reasons'].get('check', 0) + n['param_decl']['reasons'].get('check', 0))
     if ok('nonmatching'):
         s.update(nm_units=d['nonmatching']['units'])
     return s

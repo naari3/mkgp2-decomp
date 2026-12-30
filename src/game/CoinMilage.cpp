@@ -119,16 +119,16 @@ int g_coinMilageBeforeRace;
 
 extern int g_coinMilestoneRewards[57];
 
-/* How far the race time d is over the par time: 0 under par, 1 within 5
- * seconds, 2 within 10, 3 more. */
-static int TimeRank(float d) {
-    if (d < 0.0f) {
+/* How far the race time is over the par time (`over`, in seconds): 0 under
+ * par, 1 within 5 seconds, 2 within 10, 3 more. */
+static int TimeRank(float over) {
+    if (over < 0.0f) {
         return 0;
     }
-    if (d < 5.0f) {
+    if (over < 5.0f) {
         return 1;
     }
-    if (d < 10.0f) {
+    if (over < 10.0f) {
         return 2;
     }
     return 3;

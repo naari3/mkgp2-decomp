@@ -264,9 +264,9 @@ int NokoNoko_CountDefeated(void) {
     return count;
 }
 
-/* Knocks this NokoNoko out if it is within r of pos: pushes it to the edge,
+/* Knocks this NokoNoko out if it is within radius of pos: pushes it to the edge,
  * spawns the hit effect 10 above it and copies that point to out. */
-inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
+inline unsigned char NokoNoko::TryHit(Vec *pos, float radius, Vec *out) {
     Vec d;
 
     if (state >= NOKO_KNOCKED) {
@@ -275,11 +275,11 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
     d.x = pos->x - this->pos.x;
     d.y = pos->y - (8.5f + this->pos.y);
     d.z = pos->z - this->pos.z;
-    if (PSVECMag(&d) < r) {
+    if (PSVECMag(&d) < radius) {
         PSVECNormalize(&d, &d);
-        this->pos.x = pos->x - d.x * r;
-        this->pos.y = pos->y - d.y * r;
-        this->pos.z = pos->z - d.z * r;
+        this->pos.x = pos->x - d.x * radius;
+        this->pos.y = pos->y - d.y * radius;
+        this->pos.z = pos->z - d.z * radius;
         yaw = atan2f(d.x, d.z);
         SoundMgr_PlaySE(SE_ITEM_HIT);
         d = this->pos;

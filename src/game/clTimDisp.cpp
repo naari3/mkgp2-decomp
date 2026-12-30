@@ -76,12 +76,12 @@ struct LastSecondsDigit {
         SpriteHandle_Hide(sprite);
     }
     ~LastSecondsDigit() { SpriteHandle_Destroy(sprite); }
-    void Start(int d) {
+    void Start(int digit) {
         active = 1;
         scale->Set(2.5f, 1.0f, 30);
         fade->Set(-256, 256, 30);
-        if (d >= 0 && d <= 5) {
-            SpriteLayer_SetResource(sprite, d + RES_LAST_DIGIT_0);
+        if (digit >= 0 && digit <= 5) {
+            SpriteLayer_SetResource(sprite, digit + RES_LAST_DIGIT_0);
         }
     }
     void Hide() {

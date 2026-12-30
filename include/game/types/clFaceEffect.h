@@ -69,8 +69,8 @@ public:
     bool IsIdle();
     void Hide();
     void FadeOut();
-    void Request(int m);
-    void Force(int m);
+    void Request(int newMode);
+    void Force(int newMode);
     void SetMode(int m);
     void UpdateSpecial(unsigned char draw, float px, float py);
     void DrawGlow(ResCtrl &r);

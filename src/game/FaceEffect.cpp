@@ -664,13 +664,13 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
 
 void clFaceEffect::SetMode(int m) { mode = m; }
 
-void clFaceEffect::Force(int m) {
-    mode = m;
+void clFaceEffect::Force(int newMode) {
+    mode = newMode;
     state = STATE_START;
 }
 
-void clFaceEffect::Request(int m) {
-    mode = m;
+void clFaceEffect::Request(int newMode) {
+    mode = newMode;
     if (state != STATE_GLOW_IN) {
         state = STATE_START;
     }

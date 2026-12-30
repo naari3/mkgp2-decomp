@@ -79,7 +79,7 @@ unsigned char clEnemyItemDegu::IsIdle() { return state == STATE_EMPTY; }
 
 /* Gives the kart an item: a versus client equips it at once, otherwise
  * only when empty and the kart can take one. */
-void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
+void clEnemyItemDegu::SetItem(int item, unsigned char checkNoItems) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(selfId);
         pendingItem = item;
@@ -88,7 +88,7 @@ void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     }
     if (state == STATE_EMPTY) {
         pendingItem = item;
-        if (kart->CanReceiveItem(arg) && item > 0 && item < ITEM_COUNT) {
+        if (kart->CanReceiveItem(checkNoItems) && item > 0 && item < ITEM_COUNT) {
             Equip(GetRaceContextPtr()->GetIfAlive(selfId), item);
         }
     }

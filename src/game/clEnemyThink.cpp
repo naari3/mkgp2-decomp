@@ -731,10 +731,10 @@ void clEnemyThink::HalfStep(Vec &velocity) {
  * drive step locks items, or while it has a banana train, unibo, magnet or
  * pump; otherwise the box hit is noted (UpdateKart then picks the item).
  * The three outputs are always 0. */
-int clEnemyThink::Respond(float *a, float *b, float *c) {
-    *a = 0.0f;
-    *b = 0.0f;
-    *c = 0.0f;
+int clEnemyThink::Respond(float *ox, float *oy, float *oz) {
+    *ox = 0.0f;
+    *oy = 0.0f;
+    *oz = 0.0f;
     if (driver->goalReached == 1) {
         return 0;
     }

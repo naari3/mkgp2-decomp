@@ -63,11 +63,11 @@ inline void clCSPartsMsgWindow::SetOffset(float offset) {
     py = 0.0f;
 }
 
-inline void clCSPartsMsgWindow::Scale(float sx2From, float sx2To, float sy2From, float sy2To, float from, float to, float k) {
-    sx2 = Lerp(sx2From, sx2To, k);
-    sy2 = Lerp(sy2From, sy2To, k);
-    sx = Lerp(from, to, k);
-    sy = Lerp(from, to, k);
+inline void clCSPartsMsgWindow::Scale(float sx2From, float sx2To, float sy2From, float sy2To, float from, float to, float t) {
+    sx2 = Lerp(sx2From, sx2To, t);
+    sy2 = Lerp(sy2From, sy2To, t);
+    sx = Lerp(from, to, t);
+    sy = Lerp(from, to, t);
 }
 
 /* Opens in 15 frames (to 1.1 times size by frame 10, then back to 1) and

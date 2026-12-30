@@ -23,7 +23,7 @@ struct KartAudioChannel;
 struct MovementOffset : Vec3c {
     float scale;
     float decay;
-    MovementOffset(float s, float d) : scale(s), decay(d) {
+    MovementOffset(float maxPush, float decayRate) : scale(maxPush), decay(decayRate) {
         x = 0.0f;
         y = 0.0f;
         z = 0.0f;
