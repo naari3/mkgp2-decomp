@@ -122,7 +122,7 @@ int clCamera::GetInterest(Vec *output) {
  * in kart space, or in CAMERA_ORBIT circles it 0.8 degrees a frame at
  * radius. While recording, keeps the kart's position every 100 units and,
  * once it is back within 100 of the start after more than 10 points, prints
- * them as a stLine2 table and stops. */
+ * them as a stLine2 table and stops. Nothing turns recording on. */
 int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     Vec vector;
     float x = 0.0f;
@@ -199,6 +199,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
             ++pointCount;
         }
     } else {
+        /* The diagonal, x only (docs/notes/original_bugs.md). */
         for (int j = 0; j < 3; j++) {
             points[j][j] = matrix[3];
         }
