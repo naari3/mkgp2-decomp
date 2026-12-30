@@ -158,7 +158,7 @@ static void ResetPairRecords()
         g_aiPairRecords[i].nearPlayerDistSq = 0.0f;
         g_aiPairRecords[i].nearestKart = -1;
         g_aiPairRecords[i].nearestDriver = 0;
-        g_aiPairRecords[i].distanceSquared = 0.0f;
+        g_aiPairRecords[i].nearestDistanceSq = 0.0f;
         g_aiPairRecords[i].paceState = AI_PACE_FREE;
         g_aiPairRecords[i].paceTimer = -1;
     }
@@ -358,9 +358,9 @@ static float FrameVecSquare(const Vec *v) {
 static inline void ResetNearest(AIPairRecord *record) {
     record->nearestKart = -1;
     record->nearestDriver = 0;
-    record->distanceSquared = 1000000.0f;
-    record->distanceSquared *= record->distanceSquared;
-    record->distanceSquared *= 3.0f;
+    record->nearestDistanceSq = 1000000.0f;
+    record->nearestDistanceSq *= record->nearestDistanceSq;
+    record->nearestDistanceSq *= 3.0f;
 }
 
 /* Refreshes every pair record against the player kart: rank difference,
@@ -388,8 +388,8 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
                     float y = m[1][3], z = m[2][3], x = m[0][3];
                     SetVec(&v, x, y, z);
                     float d = PSVECSquareDistance(&v, &pos);
-                    if (d < p->distanceSquared) {
-                        p->distanceSquared = d;
+                    if (d < p->nearestDistanceSq) {
+                        p->nearestDistanceSq = d;
                         p->nearestKart = j;
                         p->nearestDriver = other->driver;
                     }
@@ -397,7 +397,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             }
             float dz = z - pz;
             float dx = x - px;
-            p->playerDistance = dx * dx + dz * dz;
+            p->playerDistanceSq = dx * dx + dz * dz;
         }
     }
 }
@@ -531,18 +531,18 @@ void clEnemyThinkBoxGrandPrix::Update() {
             AIPairRecord *p = &g_aiPairRecords[i];
             state[i] = 0;
             if (p && p->driver) {
-                unsigned char old = p->inSpeedRange;
-                float bonus = p->speedBonus;
-                p->speedBonus = 0.0f;
-                p->inSpeedRange = 0;
-                if (p->playerDistance < radius2) {
+                unsigned char old = p->inGroupRange;
+                float bonus = p->groupBonus;
+                p->groupBonus = 0.0f;
+                p->inGroupRange = 0;
+                if (p->playerDistanceSq < radius2) {
                     ++count;
                     if (!old)
                         state[i] = 2;
                     else
                         state[i] = 1;
                     if (bonus != 0.0f) state[i] = 2;
-                    p->inSpeedRange = 1;
+                    p->inGroupRange = 1;
                 }
             }
         }
@@ -550,13 +550,13 @@ void clEnemyThinkBoxGrandPrix::Update() {
             float bonus = GroupBonusRule_GetBonus(mode);
             for (int i = 0; i < 8; ++i) {
                 AIPairRecord *p = &g_aiPairRecords[i];
-                if (p && state[i] == 2) p->speedBonus = bonus;
+                if (p && state[i] == 2) p->groupBonus = bonus;
             }
         }
     } else {
         for (int i = 0; i < 8; ++i) {
             AIPairRecord *p = &g_aiPairRecords[i];
-            if (p) p->speedBonus = 0.0f;
+            if (p) p->groupBonus = 0.0f;
         }
     }
 }
@@ -751,7 +751,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         AddBonus(min, max, bonus);
         bonus = DistanceBonus(ctrl, kart);
         AddBonus(min, max, bonus);
-        bonus = record->speedBonus;
+        bonus = record->groupBonus;
         AddBonus(min, max, bonus);
         UpdateItemUseLogic(kart);
         ctrl->SetSpeed(min, max);
@@ -928,8 +928,8 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
                 float nz = n[2][3];
                 SetVec(&to, n[0][3], ny, nz);
                 float distance = PSVECSquareDistance(&to, &from);
-                if (distance < record->distanceSquared) {
-                    record->distanceSquared = distance;
+                if (distance < record->nearestDistanceSq) {
+                    record->nearestDistanceSq = distance;
                     record->nearestKart = i;
                     record->nearestDriver = other->driver;
                 }
@@ -937,7 +937,7 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
         }
         float dz = z - pz;
         float dx = x - player->x;
-        record->playerDistance = dx * dx + dz * dz;
+        record->playerDistanceSq = dx * dx + dz * dz;
     }
 }
 
@@ -952,26 +952,26 @@ enum GroupBonusState {
 static void ClassifyRecord(AIPairRecord *record, float range, int *count, int *result) {
     *result = GROUP_OUT;
     if (record && record->driver) {
-        unsigned char active = record->inSpeedRange;
-        float previous = record->speedBonus;
-        record->speedBonus = 0.0f;
-        record->inSpeedRange = 0;
-        if (record->playerDistance < range) {
+        unsigned char active = record->inGroupRange;
+        float previous = record->groupBonus;
+        record->groupBonus = 0.0f;
+        record->inGroupRange = 0;
+        if (record->playerDistanceSq < range) {
             ++*count;
             if (!active)
                 *result = GROUP_BONUS;
             else
                 *result = GROUP_NO_BONUS;
             if (previous != 0.0f) *result = GROUP_BONUS;
-            record->inSpeedRange = 1;
+            record->inGroupRange = 1;
         }
     }
 }
 
 static void ResetSpeedBonus(AIPairRecord *record) {
     if (record) {
-        record->speedBonus = 0.0f;
-        record->inSpeedRange = 0;
+        record->groupBonus = 0.0f;
+        record->inGroupRange = 0;
     }
 }
 
@@ -979,7 +979,7 @@ static void ResetSpeedBonus(AIPairRecord *record) {
 static void UpdateRecords(int &i, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
         AIPairRecord *record = &g_aiPairRecords[i];
-        record->speedBonus = bonus;
+        record->groupBonus = bonus;
         UpdateRecord(record, position, pz);
     }
 }
@@ -1015,7 +1015,7 @@ void clEnemyThinkBoxVSsvr::Update() {
             float bonus = GroupBonusRule_GetBonus(setting);
             for (i = 0; i < 8; ++i) {
                 record = &g_aiPairRecords[i];
-                if (record && states[i] == GROUP_BONUS) record->speedBonus = bonus;
+                if (record && states[i] == GROUP_BONUS) record->groupBonus = bonus;
             }
         }
     } else {
@@ -1091,7 +1091,7 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         bonus = ctrl->LapBonus(kart);
         AddBonus(min, max, bonus);
         DecideAndUseItem(kart);
-        bonus = record->speedBonus;
+        bonus = record->groupBonus;
         AddBonus(min, max, bonus);
         ctrl->SetSpeed(min, max);
     }
@@ -1172,8 +1172,8 @@ static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
             p->y = py;
             p->z = pz;
             float d = PSVECSquareDistance(p, pos);
-            if (d < record->distanceSquared) {
-                record->distanceSquared = d;
+            if (d < record->nearestDistanceSq) {
+                record->nearestDistanceSq = d;
                 record->nearestKart = j;
                 record->nearestDriver = other->driver;
             }
@@ -1240,7 +1240,7 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
         if (AIItemSlot_GetItemUse(kart) != -1) {
             g_enemyThinks[kart]->SetItemTarget(RaceSlot_GetDriverPtr(AIItemSlot_GetItemTarget(kart)));
         }
-        bonus = record->speedBonus;
+        bonus = record->groupBonus;
         AddBonus(min, max, bonus);
         ctrl->SetSpeed(min, max);
     }

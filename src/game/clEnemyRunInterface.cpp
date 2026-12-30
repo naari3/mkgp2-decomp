@@ -253,7 +253,7 @@ void clEnemyRunInterface::GroundedMovement() {
             float magnitude = 1.0f;
             if (pair->nearestKart >= 0) {
                 rank = owner->rank;
-                float distance = sqrtf(pair->distanceSquared);
+                float distance = sqrtf(pair->nearestDistanceSq);
                 int driver = RaceSlot_GetDriverId(pair->nearestKart);
                 int pattern = RivalAvoidance_CalcPattern(rank, driver, distance);
                 if (pattern >= 0) {
@@ -618,7 +618,7 @@ inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &can
         float yaw = this->yaw;
         float angle = normalizeRivalAngle(atan2f(*rival->px - *entry->px, *rival->pz - *entry->pz) - yaw);
         if (-g_enemyAvoidAngle < angle && angle < g_enemyAvoidAngle) {
-            candidate.distance = tracking->distanceSquared;
+            candidate.distance = tracking->nearestDistanceSq;
             set_vector(candidate.position, *rival->px, *rival->py, *rival->pz);
             candidate.id = tracking->nearestKart;
             candidate.angle = angle;

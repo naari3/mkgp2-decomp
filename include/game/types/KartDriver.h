@@ -90,8 +90,8 @@ struct KartDriver {
     /* 0x178 */ int equipTimer;  /* the equip timer KartDriver::UpdateEquipped counts down */
     /* 0x17C */ float (*matrixSource)[4];
     /* 0x180 */ float matrix[3][4];  /* KartDriver::ItemStateMachine's world matrix copy */
-    /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
-    /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
+    /* 0x1B0 */ int gapToNext;  /* path nodes behind the human kart one place ahead (VS, clGameBattle); nothing reads it */
+    /* 0x1B4 */ int gapToLeader;  /* path nodes behind the leading human kart (VS, clGameBattle); car.cpp's boost blend reads it */
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
     /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of KartDriver::ItemStateMachine (KartItem.cpp) */
@@ -133,10 +133,10 @@ struct KartDriver {
     /* 0x2A4 */ int holdPose;  /* enum KartHoldPose (KartAnimId.h): how the held item is held, an offset into the KartAnimId groups */
     /* 0x2A8 */ signed char handPose;  /* HANDPOSE_*: which of the hand joints is shown */
     /* 0x2A9 */ signed char lastHandPose;  /* -1 at Init */
-    /* 0x2AC */ int participantIndex;
+    /* 0x2AC */ int participantIndex;  /* the kart's PathManager entry (path id), -1 none */
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartDriver::CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
-    /* 0x2B2 */ unsigned char noItemsClearPending;
+    /* 0x2B2 */ unsigned char noItemsClearPending;  /* clears noItems on the next update when 1; nothing sets it to 1 */
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase; /* ItemEffectPhase */
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
@@ -175,7 +175,7 @@ struct KartDriver {
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
     /* 0x378 */ struct clRubDisp *rubDisp;  /* drawn while rubDispId != -1 */
-    /* 0x37C */ float animStep;  /* set with animSpeed by the jump gauge, reset to 1 on landing */
+    /* 0x37C */ float animStep;  /* advances animFrame in its 60-frame loop (KartItem.cpp); the jump gauge sets it with animSpeed, 1 otherwise */
     /* 0x380 */ struct clRubStar *rubStar;
     /* start is the start matrix. */
     KartDriver(int disp, int chara, float (*matrix)[4], int slot, int a22C, int kartType);
