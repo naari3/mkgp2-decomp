@@ -2,7 +2,7 @@
  * 0x8016504C..0x80167310: clCSSceneTest, the debug test scene, and its five
  * pages clCSPartsTest (model viewer), clCSPartsRankTest (title names),
  * clCSPartsGetItemTest (item placement editor), clCSPartsTitleTest (title
- * preview) and clCSPartsSpriteTest (sprite/sound id viewer).
+ * preview) and clCSPartsSpriteTest (sprite id viewer).
  *
  * Compiled with -inline deferred: the scene's members are in reverse
  * address order. The page classes are written entirely inside their class
@@ -57,9 +57,9 @@ struct clCSModel;
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
 
-/* Sprite/sound id viewer (scene 3). */
 /* Auto-repeat count of the test pages: counts up while the accelerator is
- * held and down while the brake is, wrapping between 18 and 20. */
+ * held and down while the brake is, going back from 20 to 18 (-20 to -18),
+ * so a held pedal steps once, then every third frame from frame 20. */
 static void TickPedalRepeat(int *repeat) {
     if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
         if (*repeat < 0) {
@@ -78,13 +78,14 @@ static void TickPedalRepeat(int *repeat) {
     }
 }
 
+/* Sprite id viewer (scene 3): every sprite resource id in turn. */
 class clCSPartsSpriteTest : public clCTaskInterface {
 public:
     unsigned char quit;
     int layer; /* sprite layer the test screens draw to */
-    int soundId;
+    int spriteId;
     int repeat;
-    clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; layer = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
+    clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; layer = 0; spriteId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
     virtual void run() {
@@ -99,13 +100,13 @@ public:
             if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) step = -10;
             else step = -1;
         }
-        int old = soundId;
-        soundId += step;
-        if (soundId <= -1) soundId = 0x2aff;
-        if (soundId >= 0x2b00) soundId = 0;
-        if (old != soundId) ReleaseResource(old);
-        Draw2D_Sprite(layer, 320.0f, 240.0f, soundId);
-        Draw2D_TextF0(layer, 20.0f, 20.0f, "スプライトID %04d", soundId);
+        int old = spriteId;
+        spriteId += step;
+        if (spriteId <= -1) spriteId = 0x2aff;
+        if (spriteId >= 0x2b00) spriteId = 0;
+        if (old != spriteId) ReleaseResource(old);
+        Draw2D_Sprite(layer, 320.0f, 240.0f, spriteId);
+        Draw2D_TextF0(layer, 20.0f, 20.0f, "スプライトID %04d", spriteId);
     }
     virtual void Draw() {}
 };
@@ -444,8 +445,9 @@ void clCSSceneTest::Destroy() {
     delete this;
 }
 
-/* A test scene of kind id: a result screen (GP, TA, challenge with value
- * cups set as cleared) or a sprite test panel. */
+/* A test scene of kind id: a result screen (GP, TA once or over and over,
+ * challenge with value cups set as cleared) or one of the test pages above
+ * (sprite ids, title, item placement, title names, the model viewer 0..3). */
 clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     SpriteHandle_ResetAll();
     active = 0;
